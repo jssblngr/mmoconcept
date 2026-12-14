@@ -32,9 +32,11 @@ Run each case with both devices at 30 and 60 FPS. Record stopping distance, time
 
 Use 34 degrees above horizontal with a narrow perspective lens, with the character around 8% of viewport height. Test 6–13% character height across the zoom range. Keep foreground scenery opaque. The traveler can disappear behind trees and arches while the camera stays centered on them. Try gentle slopes and sliding along rocks before adding overlapping floors. Defer jumping and climbing.
 
-## Open combat decisions
+## Combat decisions
 
-- When does a swing become committed, and when is Balance spent?
-- How does the player select between adjacent creatures without a target menu?
+The [current prototype](combat.md) commits and spends Balance immediately. It favors the best aligned target with a small preference for the current opponent.
+
+Open questions
+
 - Does contact healing coast like an attack, given the healer's personal cost?
 - Where should friendly collision allow defensive lines, and where should it yield to prevent trapping?

@@ -31,8 +31,11 @@ Try pressing forward for an entire fight, then reset and try breaking contact to
 
 From the game directory, run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
 
-## Design notebook
+## Session handoff
 
+Start with [project status and reusable prompt](docs/project-status.md) and [collaboration guidelines](AGENTS.md). See the [roadmap](docs/roadmap.md), [decisions](docs/decisions.md), [architecture](docs/technical-architecture.md) and [playtests](docs/playtesting.md).
+
+## Design notebook
 
 - [Walking the Coast · POC 0.1 map and acceptance checklist](docs/coast.md)
 - [Art direction and interface](docs/art.md)

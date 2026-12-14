@@ -1,6 +1,6 @@
 # Scope and technical direction
 
-**POC 0.2 in development.** The Clearing is a milestone label. Later milestones remain proposals.
+**POC 0.2 playable.** See the [roadmap](roadmap.md) for the next iteration. The Clearing is a milestone label. Later milestones remain proposals.
 
 ## Constraints
 
@@ -23,7 +23,7 @@ For M2, start with one playable humanoid and two test characters covering Fighte
 
 ## Technology and validation
 
-Use Godot 4 with GDScript for the proof of concept, subject to validation. Pin the same stable release on both machines after approval. Compare footprint, animation workflow, Apple Silicon performance and headless testing before choosing. Target sustained 30 FPS minimum and 60 preferred. Measure after at least 30 minutes on the actual laptop and record resolution and scene load.
+Use Godot 4.7.2 with GDScript on both machines. Monitor footprint and Apple Silicon performance as assets evolve. Target sustained 30 FPS minimum and 60 preferred. Measure after at least 30 minutes on the actual laptop and record resolution and scene load.
 
 Keep simulation rules independent of rendering. The local prototype runs those rules locally. Local saves are untrusted development data. Before expanding M2 content, test contact movement with two clients under latency. For online play, clients send intentions and the server validates movement, combat, items and progression. Only trusted services write persistent state.
 
