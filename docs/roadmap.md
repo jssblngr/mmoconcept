@@ -2,7 +2,7 @@
 
 The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions.
 
-## Implemented · POC 0.25 technical groundwork
+## Accepted · POC 0.25 technical groundwork
 
 **Goal.** A future healer or second creature type can reuse the simulation without copying the spider encounter. Players should notice no change.
 
@@ -13,13 +13,13 @@ The [scope](scope.md) describes the larger game. This page orders the next exper
 
 Stop at behavior parity. Avoid new gameplay, general-purpose frameworks, a save schema, network services or a rendering rewrite. If a smaller change suffices, explain why.
 
-Automated parity passed on Linux. Confirm feel on the Mac before changing visuals.
+Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e038a6.
 
 ## Later proposals
 
 | Session focus | Smallest useful result |
 | --- | --- |
-| Visual production trial | One rigged orange-mantled traveler and one improved patch of the Clearing. Measure import size and sustained M1 performance before expanding. |
+| [0.26 Visual production trial](art.md#poc-026-production-trial-proposal) | One rigged orange-mantled traveler and one improved patch of the Clearing. Measure import size and sustained M1 performance before expanding. |
 | 0.3.1–2 Character and equipment | Named local character, Fighter and Healer test profiles, Spirit, versioned local save and one visible outfit swap that survives reload. |
 | 0.3.3 Training | Discover one teacher, select a lesson, earn advancement outdoors, receive qualitative feedback and return for instruction. |
 | 0.3.4 Healing | Restore an injured ally by contact, trade Spirit and Health, then test revival versus departure. |

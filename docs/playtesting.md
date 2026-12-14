@@ -8,6 +8,7 @@
 | 643bd2e | Disappearing scenery was distracting. Keep the scene intact even when the traveler is hidden. |
 | 3982c10 | Balance felt good. The player wanted a little more contact persistence and clearer swing feedback. |
 | 1ee22f3 | Added light grip, target preference and a visible swing arc. Creator liked the result as a starting point. Preserve it through 0.25. |
+| 8e038a6 | Mac playtest accepted POC 0.25. Movement and combat felt unchanged. Visual glitches appeared behind the arch. Combat might benefit from slightly more grip. Investigate the arch in 0.26 and defer grip tuning. |
 
 ## Automated baseline
 
@@ -37,3 +38,11 @@ The digest uses Godot binary serialization and exact floating-point values. Comp
 4. Let the traveler fall, press R, check the standing pose, full gauges, cleared messages and both spiders back at home, then follow the road center across the bridge. Check both zoom limits. Confirm the second spider on the left is optional.
 
 For longer tests record commit, device, resolution, zoom, F3 frame rate after 30 minutes and steps to reproduce issues. Target 30 FPS sustained, 60 preferred. See [coast checklist](coast.md) for remaining manual checks.
+
+## POC 0.26 starting measurements · 8e038a6
+
+Godot 4.7.2 official Linux x86_64. Route and combat each exited 0 with zero failures. The 617-tick seeded replay exited 0 and matched 1440734.
+
+A separate Compatibility render under Xvfb with Mesa llvmpipe at 1280 × 720 showed the expected spawn view. With coast.tscn instantiated at default zoom, idle and F3 off, after 12 frame_post_draw signals Godot's Performance monitors reported 323 draw calls, 3,458,535 primitives and 461 objects in frame. Repeat under the same conditions after integration. These are rendering counts from a single frame. Audio fell back to dummy and VSync was unavailable. M1 timing is still open.
+
+For paired Mac runs use F5 at the same recorded window pixel size, power mode and default zoom. Start fresh, turn on F3 and record spawn, north through arch and first right-hand fight. Reset and repeat over 30 minutes. Compare the same views at start and end, recording FPS ranges, visible stalls and profiler frame times where available. Separately test the arch from both directions and off center at both zoom limits. Capture a short clip with F3 if it glitches, noting whether stone, shadow or traveler pixels change.
