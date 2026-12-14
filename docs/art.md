@@ -4,7 +4,7 @@
 
 ## The Clearing
 
-Use [the overhead plan](coast.md) for geography only. In gameplay, start with a fixed elevated view near 55 degrees and a centered character around 8% of viewport height. Test limited zoom. Keep the burnt-orange mantle distinct against meadow greens, slate rock and teal water. Pair it with a dark teal tunic, leather satchel and boots. Try a hanging bronze ring on the arch as an unexplained detail.
+Use [the overhead plan](coast.md) for geography only. In gameplay, start with a fixed elevated view at 34 degrees with a 25-degree vertical field of view and a centered character around 8% of viewport height. Test limited zoom. Keep the burnt-orange mantle distinct against meadow greens, slate rock and teal water. Pair it with a dark teal tunic, leather satchel and boots. Try a hanging bronze ring on the arch as an unexplained detail.
 
 Use warm fixed late-afternoon light. Start with blocks and flat colors, then reuse a small set of rocks, trees, wall segments and grass clusters. Prioritize silhouette, shadows and animation over close-up detail. Track author, source, license and required credit for imported assets. Avoid paid packs during the prototype.
 

@@ -202,7 +202,7 @@ func build(world):
 		instance.material_override = mat
 		add_child(instance)
 
-func reveal(target: Vector3):
+func reveal(target: Vector3, pitch: float):
 	for group in blockers:
 		var delta = group.position-target
-		group.visible = not (abs(delta.x)<1.65 and delta.z>-.3 and delta.z<5.2)
+		group.visible = not (abs(delta.x)<2.1 and delta.z>-.3 and delta.z<(9.5+delta.y)/tan(deg_to_rad(pitch)))

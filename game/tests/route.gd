@@ -18,6 +18,13 @@ func _initialize():
 	root.add_child(scene)
 	await process_frame
 	m = scene.motion
+	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
+	var heading: Vector2 = m.steer(Vector2(150,-150),720)
+	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
+	check((projected-center).normalized().dot(Vector2(1,-1).normalized())>.999,"diagonal cursor alignment")
+	check(scene.land.blockers[0].visible,"arch visible at spawn")
+	scene.land.reveal(Vector3(50,0,-34),m.PITCH)
+	check(not scene.land.blockers[0].visible,"arch clears sightline after crossing")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true

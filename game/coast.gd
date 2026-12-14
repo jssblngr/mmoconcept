@@ -11,7 +11,7 @@ var info := Label.new()
 var hint := Label.new()
 var debug := false
 var age := 0.0
-var zoom := 16.0
+var zoom := 18.0
 
 func _ready():
 	add_child(land)
@@ -19,9 +19,9 @@ func _ready():
 	add_child(hero)
 	build_traveler()
 	add_child(camera)
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.rotation_degrees.x = -55
-	camera.size = zoom
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	camera.rotation_degrees.x = -motion.PITCH
+	camera.fov = 25.0
 	var sun := DirectionalLight3D.new()
 	add_child(sun)
 	sun.rotation_degrees = Vector3(-39,-48,0)
@@ -129,6 +129,5 @@ func _physics_process(dt: float):
 
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)
-	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z*36
-	camera.size = zoom
-	land.reveal(hero.position)
+	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+	land.reveal(hero.position, motion.PITCH)

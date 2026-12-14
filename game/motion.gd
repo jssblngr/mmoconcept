@@ -1,6 +1,7 @@
 extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
+const PITCH := 34.0
 var point := Vector2(50,22)
 var velocity := Vector2.ZERO
 var obstacles: Array[Vector3] = []
@@ -11,7 +12,7 @@ var brake := 46.0
 
 func steer(offset: Vector2, height: float) -> Vector2:
 	var distance := offset.length()/height
-	var heading := Vector2(offset.x, -offset.y/sin(deg_to_rad(55))).normalized()
+	var heading := Vector2(offset.x, -offset.y/sin(deg_to_rad(PITCH))).normalized()
 	return heading * clampf((distance-0.027)/0.21,0,1)
 
 func step(heading: Vector2, active: bool, dt: float):
