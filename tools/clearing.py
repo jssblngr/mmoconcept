@@ -74,6 +74,38 @@ for i in range(15):
     loft([[(r*cos(a), y, 3.24+r*sin(a)) for r,a in
            [(inner,start),(outer,start),(outer,end),(inner,end)]]
           for y in [-depth,depth]], (.49,.35,.18) if key else slate(), .046)
+# Half-buried ribs trace the opening. Missing outer courses on the east shoulder.
+saved = rng.getstate()
+for i in range(15):
+    if i == 7:
+        continue
+    for radius, width, depth in [(2.06,.14,.775),(2.92,.19,.766),(3.12,.24,.79)]:
+        if radius>3 and i in (2,3,4,11):
+            continue
+        lo,hi = (i+.012)*pi/15,(i+.988)*pi/15
+        loft([[(r*cos(a), y, 3.24+r*sin(a)) for r,a in
+               [(radius,lo),(radius+width,lo),(radius+width,hi),(radius,hi)]]
+              for y in [-depth,-.53]], (.37,.31,.21) if radius!=2.92 else (.17,.14,.105), .026)
+
+# An eclipse carved in relief above the hanging ring.
+for radius,depth,tint in [(.30,.94,(.11,.089,.059)),(.238,.994,(.64,.40,.135)),(.159,1.04,(.13,.10,.064))]:
+    loft([[(radius*cos(i*pi/9), y, 5.95+radius*sin(i*pi/9)) for i in range(18)]
+          for y in [-depth,-.84]],tint,.016)
+for i in range(8):
+    a = i*pi/4
+    loft([[(r*cos(t),y,5.95+r*sin(t)) for r,t in
+          [(.32,a-.19),(.45 if i%2 else .54,a),(.32,a+.19)]]
+          for y in [-.941,-.85]],(.68,.48,.18),.011)
+for side in [-1,1]:
+    x = 2.6*side
+    for dx in [-.41,.41]:
+        for bottom,top in [(.48,1.42),(1.44,2.54),(2.56,2.91)]:
+            loft([[(x+dx+w,y,z) for w,y in [(-.112,-.6),(-.087,-.81),(.087,-.81),(.112,-.6)]]
+                  for z in [bottom,top]],(.37,.32,.24),.023)
+    for z in [.64,2.8]:
+        loft([[(x+w,y,h) for w,y in [(-.65,-.85),(.65,-.85),(.65,.68),(-.65,.68)]]
+              for h in [z-.076,z+.076]],(.25,.215,.16),.023)
+rng.setstate(saved)
 export("old_arch")
 
 for variant in range(2):

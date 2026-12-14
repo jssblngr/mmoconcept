@@ -13,8 +13,9 @@ void fragment() {
 	vec2 uv = (world.xy + vec2(.48,-.71)*world.z) * vec2(.13,.22);
 	float stain = texture(grain, uv).r;
 	float chips = texture(grain, uv*4.1).r;
-	float moss = smoothstep(.55,.86,stain*.72+chips*.28+.11*up);
-	vec3 shade = COLOR.rgb * (.64+.35*stain+.32*chips);
-	ALBEDO = mix(shade, vec3(.33,.36,.17), moss*.77) * mix(.63,1.,smoothstep(.0,.6,world.y));
+	float pits = texture(grain,uv*12.).r;
+	float moss = smoothstep(.51,.72,stain*.48+chips*.32+pits*.20+.11*up);
+	vec3 shade = COLOR.rgb * (.42+.43*stain+.47*chips+.35*pits);
+	ALBEDO = mix(shade, vec3(.29,.32,.13)*(.43+1.06*pits), moss*.83) * mix(.63,1.,smoothstep(.0,.6,world.y));
 	ROUGHNESS = .96;
 }

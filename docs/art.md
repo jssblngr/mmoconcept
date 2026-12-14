@@ -52,3 +52,41 @@ godot --headless --path game --import
 ```
 
 The checked-in exports need only Godot for play. One geometry export plus two color and dressing revisions produced 549,696 bytes of GLBs and 223,603 bytes of imported Linux scene files. The fir accounts for most of this. Review it before multiplying tree variants. Future character production effort remains unknown.
+
+### POC 0.26B.2 · The eclipse arch
+
+| Godot 4.7.2, 1280 × 720 | b271be7 | B.2 |
+| --- | --- | --- |
+| Approach | [Before](art/approach.png) | [After](art/eclipse.png) |
+| Behind the crown, north 34 | [Before](art/behind-before.png) | [After](art/behind.png) |
+| First swing | [Before](art/contact.png) | [After](art/first-swing.png) |
+
+**What changed the read.** The [Clearing study](art/clearing.png) groups tiny marks into big shapes. The bright route passes in and out of shelter. Crowns overlap and break the outline of the walls. The first playable version gave almost every tuft equal weight and separated the grass, ruins and road into stripes. The [cavern study](art/cavern.png) also reserves its strongest warm accents for things worth looking at. In daylight the little gold eclipse repeats the hanging ring. A broken rim, heavier growth on one shoulder and shaded stone recesses help the opening read from a distance.
+
+Four rendered passes informed this version.
+
+1. Baked worn limestone and root shadows, branched trees and cutout ground cover. Dense bright grass formed horizontal bands. The hero started in heavy shade.
+2. Moved the sun across the road, increased cool fill, added relief and trailing ivy and broke the wall courses. The bright yellow-green canopy competed with the mantle. The western tree masked part of the second spider.
+3. Reduced overlapping sprays and color contrast, lowered that tree and painted quieter encounter patches. Replaced the rows of round bank stones visible beyond the fight with irregular shale. The channel, crossing, water and bridge models are unchanged.
+4. Bent the exposed roots and lower limbs, added streaked bark and planted the root plates. Retained one shadowed sun. The light change affects the whole scene.
+
+**Limits.** Compare the empty planes in the bridge and water with the road. They still expose the prototype. Even here the course spacing is fairly regular, foliage clumps recur and the trunks lack the individual growth patterns of a painted tree. Ground relief and soft foundation shadows are painted in. Rocks still have simple silhouettes. The concept has stronger long shadow shapes, more varied plant species and much more deliberate lost edges. The cavern's atmosphere would need local control of light and depth. Changing renderers alone would leave those art problems in place.
+
+### Sources and cost for B.2
+
+Codex created all new artwork and code for this project. No third-party assets, reference pixels or generated concept images were incorporated. No external attribution, royalties or third-party asset restrictions on redistribution in project source and commercial builds. No public license granted. Godot and build tools retain their own licenses.
+
+| File | Source and modifications |
+| --- | --- |
+| old_arch.glb | [Blender generator](../tools/clearing.py), original fitted stonework with new radial ribs, pier trim and a carved sun. Existing shale and wall exports reused. The previous fir remains available in the repository. |
+| causeway.png | [Paint generator](../tools/paint.py), seeded noise washes, warped and chipped courses with directional relief, foundation and root darkening. The 2048 square covers east 26–74 and north 4–52. |
+| sprays.png | Same generator. Eight 256 px cells of blade, blossom and split-leaf shapes with transparent cutouts. Grass, shrubs, tree crowns and ivy share this sheet. |
+| Shaders and tree geometry | Original Godot code in [art](../game/art), [thicket.gd](../game/thicket.gd) and [landscape.gd](../game/landscape.gd). Shared FastNoiseLite grain on stone and bark. |
+
+Run the Blender command above, then `python tools/paint.py` and `godot --headless --path game --import`. Tested with Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0. Only maintainers regenerating artwork need these tools. Keep the PNG import settings with mipmaps. Move painted foundation marks with the corresponding scenery if the layout changes.
+
+The PNGs total 7,874,190 bytes in Git and 6,982,388 bytes imported on Linux. Allow roughly 24 MiB for both as uncompressed RGBA textures with mipmaps. The arch grew from 85,784 to 274,740 bytes, 115,884 imported. Reuse the foliage atlas. A unique 48 m painting per patch would scale poorly. For another district, separate reusable paving and soil from a smaller site-specific mask and reserve unique paintings for landmarks. The costly step is reviewing composition at three zooms after each change. Generating variants is cheap. The best further art investment would be a hand-painted branch sheet and two individually sculpted tree silhouettes in Blender, using this camera for previews.
+
+**Free resource review.** The Khronos [plant](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant) and [scatter sample](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatterPlant) are potted material demonstrations. They would need substantial rebuilding. A CC0 scan from [Poly Haven](https://polyhaven.com/models) could improve the angular shale, and [ambientCG](https://ambientcg.com/) stone could supply a height mask for edge wear. Neither would provide the tree silhouettes or fit the paving to this road. For a future test, decimate one scanned rock, bake its creases, repaint the albedo in this palette and compare at 40 px per metre. These are leads only. No scan was imported, benchmarked or cleared individually. Verify and archive the specific asset page, author, source and license before adoption.
+
+On a separate Linux rebuild, Blender export took 4.5 s, PNG generation 7.2 s and clean Godot import 10.8 s. The arch and both PNGs reproduced byte-for-byte. These are wall times on this shared host, with other work running. They exclude design, coding, capture and review.

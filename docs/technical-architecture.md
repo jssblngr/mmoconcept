@@ -26,3 +26,9 @@ The standard Godot project lives under [game](../game). The entry point is [coas
 Create an Encounter and call step with a map-space heading including speed, the steering toggle and a fixed delta in seconds. A fresh encounter creates its own Motion by default. The scene passes its existing Motion so landscape obstacles survive R. The combat suite uses an empty obstacle list. The replay loads the populated scene and drives the same step directly.
 
 Creature definitions contain numbers shared across spawns. Health, pursuit and attack timers belong to each instance. Combat messages and models still assume bristlebacks. Revisit them when a second species actually needs them. No transport, database or save format is implied by the simulation API.
+
+## B.2 environment
+
+The obstacle RNG is still consumed in the original order. Landscape sends visual-only trees to [thicket.gd](../game/thicket.gd) with an independent seed. One MultiMesh each holds woody limbs, shadow-casting canopy and non-casting ground cover. Instance custom data selects the atlas cell. These cutouts rely on the locked camera direction. Terrain reads a unique patch in world coordinates. Stone and bark share one noise texture. Original scattered geometry is batched in 24 m cells so offscreen coastal and meadow instances can be culled. The three new batches still span the trial. Profile fill cost before extending them.
+
+Stay on Compatibility through the paired M1 test. Forward+ could add screen-space occlusion and fog options but would change lighting, shader compilation and GPU cost simultaneously. Painted contact shading works for fixed foundations. It cannot follow moving actors.

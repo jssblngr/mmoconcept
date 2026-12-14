@@ -9,9 +9,9 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.26 · The old arch
+## Play POC 0.26B.2 · The eclipse arch
 
-![Arch approach in Godot](docs/art/approach.png)
+![Arch approach in Godot](docs/art/eclipse.png)
 
 Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
 

@@ -10,6 +10,7 @@
 | 1ee22f3 | Added light grip, target preference and a visible swing arc. Creator liked the result as a starting point. Preserve it through 0.25. |
 | 8e038a6 | Mac playtest accepted POC 0.25. Movement and combat felt unchanged. Visual glitches appeared behind the arch. Combat might benefit from slightly more grip. Investigate the arch in 0.26 and defer grip tuning. |
 | 8e038a6 · performance | Creator reported consistent 60 FPS on the M1 Air. Resolution and duration unspecified. Use as the pre-art comparison. |
+| b271be7 · art | “Better, closer, warmer.” The creator still sees a considerable gap from the concept artwork. M1 performance and arch glitch verification remain open. |
 
 ## Automated baseline
 
@@ -54,3 +55,22 @@ For paired Mac runs use F5 at the same recorded window pixel size, power mode an
 On Godot 4.7.2 Linux, a clean import and all three suites passed. The populated obstacle list contained the same 663 entries in the same order as 8e038a6, compared by hash of the printed arrays. Render counts under the starting conditions fell to 302 draw calls, 1,647,896 primitives and 440 objects. These measurements include the simplified grass geometry and shadow change. They do not predict M1 FPS.
 
 After import, with a graphical display, run `godot --resolution 1280x720 -s tests/views.gd` from game/. It prints the spawn counts and writes approach, arch and contact captures in the displayed user data directory, replacing previous captures. Reviewed four positions from north 31.5 to 34 at default zoom. The crown remains solid and hides the traveler as expected. Still images cannot rule out transient flicker. Repeat the paired Mac run and report any remaining artifacts, stutter or distracting surface noise.
+
+## POC 0.26B.2 · visual trial
+
+Both b271be7 and B.2 passed route and combat with zero failures on Linux Godot 4.7.2. Both matched the 617-tick replay. A separate clean import from regenerated assets passed all three. The printed obstacle array had 663 entries with SHA-256 `0ee50ab0807e5437f3cbf2a18e0888c62ea4debfd589f1afeb95e42e2f16af01` on both. Fresh b271be7 approach and contact renders matched the earlier PNGs pixel for pixel.
+
+| Xvfb, Compatibility, Mesa llvmpipe | b271be7 | B.2 |
+| --- | ---: | ---: |
+| Spawn draws | 302 | 279 |
+| Spawn primitives | 1,647,896 | 625,100 |
+| Spawn objects | 440 | 417 |
+| Mean ms per sampled traversal frame | 556.5 | 571.6 |
+
+Use `tests/views.gd` as above for 1280 × 720 spawn counts and paired views. Run `godot --audio-driver Dummy --resolution 960x540 -s tests/traverse.gd` separately. After six warm-up frames this times nine fixed simulation and presentation steps through frame_post_draw per sample, excluding explicit readback and PNG saves. It collects 12 northbound samples apiece at zoom 11, 18 and 22 and writes walk00–35 to user://. The final script also writes 16 untimed fight samples at default zoom. Both sequences overwrite previous captures. Compare on the same Linux build and host. These are single runs in software. Final time was about 3% higher. Do not infer a reliable difference or Apple GPU FPS from this sample.
+
+The same B.2 route took 873.7 ms with four directional shadow splits and 647.0 ms with two. A single orthogonal sun shadow map retained the dappled silhouette at both zoom limits, so we kept it. The viewing camera remains perspective. Check moving shadow edges on Mac.
+
+The sampled sequence shows solid crown occlusion and a visible swing in the clearing. The ring briefly overlaps the traveler. These spaced frames cannot resolve rapid flicker or confirm real-time smoothness.
+
+**M1 decision.** Use the paired 30-minute run above at a fixed resolution. Note FPS at spawn, on both sides of the arch and in the first fight at minute 1 and 30. Watch the fine edges of leaves, joints, ring and traveler while crossing slowly in both directions and offset from center. Check minimum and maximum zoom. Record whether the orange mantle, spider legs and swing arc separate clearly. Report the frame range and recurring stalls even if the visuals feel good. Below 30 sustained, resolve performance before rigging. At 30–59 measure headroom before committing to this foliage density. Prefer steady 60.

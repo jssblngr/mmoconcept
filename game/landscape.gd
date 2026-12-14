@@ -1,5 +1,6 @@
 extends Node3D
 
+var plants = preload("res://thicket.gd").new()
 var motion
 var batches := {}
 var shapes := {}
@@ -52,7 +53,7 @@ func build_land():
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://art/meadow.gdshader")
 	var grain := ImageTexture.create_from_image(image)
-	mat.set_shader_parameter("grain",grain)
+	mat.set_shader_parameter("causeway",preload("res://art/causeway.png"))
 	stone_material.shader = preload("res://art/stone.gdshader")
 	stone_material.set_shader_parameter("grain",grain)
 	terrain.generate_normals()
@@ -64,32 +65,31 @@ func build_land():
 func rock(x,n,r,blocking=true):
 	var paint = ["777575","938779","b6a48d"][rng.randi_range(0,2)]
 	var angle := rng.randf()*6
-	if abs(x-50)<16 and n>12 and n<43:
+	if abs(x-50)<19 and n in [51,59] and not blocking:
+		var size := .69+.17*sin(x*1.79+n)
+		piece("bank",at(x,n+.19*sin(x*1.37),-.09),Vector3(size*1.34,size*1.08,size),"eadac2",angle)
+		piece("bank",at(x+.36,n+.49*sign(55-n),-.27),Vector3(.56,.68,.49),"bab6a9",-angle)
+	elif abs(x-50)<23 and n>7 and n<51:
 		placed_asset(preload("res://art/shale0.glb"),at(x,n),r,angle)
 	else:
 		piece("stone",at(x,n,r*.14),Vector3(2*r,1.7*r,1.9*r),paint,angle)
 	if blocking:
 		solid(x,n,r*.84)
 
-func placed_asset(asset: PackedScene, pos: Vector3, size: float, angle: float, stone := true):
+func placed_asset(asset: PackedScene, pos: Vector3, size: float, angle: float):
 	var model = asset.instantiate()
 	add_child(model)
 	model.position = pos
 	model.scale = Vector3.ONE*size
 	model.rotation.y = angle
-	var mat: Material = stone_material
-	if not stone:
-		var foliage := StandardMaterial3D.new()
-		foliage.vertex_color_use_as_albedo = true
-		mat = foliage
 	for mesh in model.find_children("*","MeshInstance3D",true,false):
-		mesh.material_override = mat
+		mesh.material_override = stone_material
 	return model
 
 func pine(x,n,h):
 	solid(x,n,.34)
-	if abs(x-50)<17 and n>8 and n<47:
-		placed_asset(preload("res://art/fir.glb"),at(x,n),h,x+n,false)
+	if abs(x-50)<24 and n>6 and n<51:
+		plants.tree(at(x,n),h*(.77 if x==44 and n==40 else 1.12))
 		return
 	var group := Node3D.new()
 	group.position = at(x,n)
@@ -126,6 +126,7 @@ func trail(start: Vector2,finish: Vector2,width: int):
 func build(world):
 	motion = world
 	rng.seed = 91
+	plants.rng.seed = 263
 	var stone := SphereMesh.new()
 	stone.radial_segments = 7
 	stone.rings = 3
@@ -139,6 +140,9 @@ func build(world):
 	var masonry = wall.find_children("*","MeshInstance3D",true,false)[0].mesh
 	wall.free()
 	shapes = {"wall":masonry,"stone":stone,"box":BoxMesh.new(),"blade":blade}
+	var bank = preload("res://art/shale1.glb").instantiate()
+	shapes["bank"] = bank.find_children("*","MeshInstance3D",true,false)[0].mesh
+	bank.free()
 	for key in shapes:
 		batches[key] = []
 	build_land()
@@ -213,35 +217,87 @@ func build(world):
 		var p := at(x,n,.04)
 		for j in 3:
 			var height := rng.randf_range(.21,.47)
-			if abs(x-50)<14 and n>12 and n<42:
+			if abs(x-50)<18 and n>8 and n<50:
 				continue
 			piece("blade",p+Vector3(.09*j,0,.06*j),Vector3(.12,height,.13),"6a8534" if j else "dae270")
-		if i%4==0 and (abs(x-50)>=14 or n<=12 or n>=42):
+		if i%4==0 and (abs(x-50)>=18 or n<=8 or n>=50):
 			piece("stone",p+Vector3.UP*.19,Vector3(.18,.16,.18),["fff0cc","ffbb19","9993ff"][i%3])
 	meadow_details()
+	# Small ferns at the roots tie the trees to the meadow.
+	var roots := RandomNumberGenerator.new()
+	roots.seed = 402
+	for trunk in plants.trunks:
+		for i in 14:
+			var pos: Vector3 = trunk+Vector3.RIGHT.rotated(Vector3.UP,i*2.4)*roots.randf_range(.34,1.05)
+			var h := roots.randf_range(.27,.65)
+			plants.spray(at(pos.x,-pos.z,h*.39),h*1.54,h,7 if i%3 else 0,.78)
+	plants.draw(self)
 	for key in shapes:
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.mesh = shapes[key]
-		mm.instance_count = batches[key].size()
-		for i in mm.instance_count:
-			var data = batches[key][i]
-			mm.set_instance_transform(i,data[0])
-			mm.set_instance_color(i,data[1])
-		var instance := MultiMeshInstance3D.new()
-		instance.multimesh = mm
-		if key == "blade":
-			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var mat := StandardMaterial3D.new()
-		mat.vertex_color_use_as_albedo = true
-		instance.material_override = stone_material if key == "wall" else mat
-		add_child(instance)
+		var regions := {}
+		for item in batches[key]:
+			var pos: Vector3 = item[0].origin
+			var region := Vector2i(floori(pos.x/24),floori(-pos.z/24))
+			if not regions.has(region):
+				regions[region] = []
+			regions[region].append(item)
+		for items in regions.values():
+			draw_batch(key,items)
+
+func draw_batch(key,items):
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = shapes[key]
+	mm.instance_count = items.size()
+	for i in mm.instance_count:
+		var data = items[i]
+		mm.set_instance_transform(i,data[0])
+		mm.set_instance_color(i,data[1])
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = mm
+	if key == "blade":
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	instance.material_override = stone_material if key in ["wall","bank"] else mat
+	add_child(instance)
 
 # Use a separate seed so dressing cannot change the playable obstacle layout.
 func meadow_details():
 	var detail := RandomNumberGenerator.new()
 	detail.seed = 2601
+	# Ivy follows the mouldings and trails down the damp western pier.
+	for i in 48:
+		var angle := detail.randf_range(.28,1.02) if i<19 else detail.randf_range(1.91,3.1)
+		var radius := detail.randf_range(3.15,3.35)
+		var x := radius*cos(angle)
+		var y := 3.24+radius*sin(angle)
+		var length := detail.randf_range(.14,.62)
+		if i%8==0:
+			length *= 2.6
+		for j in 6:
+			var w := detail.randf_range(.27,.53)*(1-j*.094)
+			plants.spray(Vector3(50+x+.07*sin(j),y-length*j/6,-26.16-detail.randf_range(-.07,.1)),w,w,4+j%4,detail.randf_range(.72,1.14))
+	for i in 60:
+		var h := detail.randf_range(.14,3.38)
+		plants.spray(Vector3(46.84+.23*sin(h*3)+detail.randfn(0,.13),h,-26.14),.49,.53,4+i%4,detail.randf_range(.71,1.1))
+	for item in batches["wall"]:
+		var t: Transform3D = item[0]
+		var p := t.origin
+		var tilt := detail.randf_range(-.14,.14)
+		t.basis = t.basis.rotated(Vector3.FORWARD,tilt)
+		t.origin.x += detail.randf_range(-.12,.12)
+		t.origin.y += detail.randf_range(-.052,.04)
+		item[0] = t
+		if detail.randf()<.47:
+			for j in 6:
+				plants.spray(p+Vector3(detail.randfn(0,.24),.23,detail.randfn(0,.28)),.64,.52,4+j%4,detail.randf_range(.61,.93))
+	for base in [Vector2(42,19),Vector2(61,25),Vector2(44,40),Vector2(56,9),Vector2(47.4,27),Vector2(52.6,27)]:
+		for i in 16:
+			var p: Vector2 = base+Vector2.from_angle(detail.randf()*TAU)*detail.randf_range(.28,1.46)
+			var h := detail.randf_range(.31,.92)
+			if abs(p.x-50)>2.05:
+				plants.spray(at(p.x,p.y,h*.37),h*1.58,h*1.23,4+i%4,detail.randf_range(.66,.98))
 	var rocks = [preload("res://art/shale0.glb"),preload("res://art/shale1.glb")]
 	for base in [Vector2(42,19),Vector2(61,25),Vector2(44,40),Vector2(47.4,27),Vector2(52.6,27)]:
 		for i in 5:
@@ -249,20 +305,38 @@ func meadow_details():
 			var p: Vector2 = base+offset
 			if abs(p.x-50)>2.1:
 				placed_asset(rocks[i%2],at(p.x,p.y),detail.randf_range(.19,.54),detail.randf()*TAU)
-	for i in 1300:
-		var x := detail.randf_range(36,64)
-		var n := detail.randf_range(12,42)
-		if abs(x-50)<1.76:
-			continue
-		var height := detail.randf_range(.12,.43)*smoothstep(1.5,3.0,abs(x-50))
-		var tint = ["465636","677532","7c853e","a59c53"][i%4]
+	# Fine grasses follow drifts, leaving a shorter sward in the fighting space.
+	for i in 490:
+		var cx := detail.randf_range(31,69)
+		var cy := detail.randf_range(9,50)
+		var flower := 1+i%3 if i%4==0 else 0
+		var scale_factor := detail.randf_range(.45,1.25)
 		for j in 9:
-			var p := at(x+detail.randfn(0,.19),n+detail.randfn(0,.15))
-			var h := height*detail.randf_range(.46,1.22)
-			piece("blade",p+Vector3.UP*h*.45,Vector3(.07,h,.065),tint,j)
-		if i%13 == 0:
+			var x := cx+detail.randfn(0,.74)
+			var n := cy+detail.randfn(0,.42)
+			var h := detail.randf_range(.32,.73)*scale_factor*smoothstep(1.35,2.65,abs(x-50))
+			h *= .23+.77*smoothstep(.5,3.1,Vector2(x-53.6,n-36).length())
+			if h>.13:
+				plants.spray(at(x,n,h*.44),h*1.22,h,flower if j<5 else 0,detail.randf_range(.64,1.0))
+	for side in [-1,1]:
+		for i in 72:
+			var n := detail.randf_range(26,49)
+			var x: float = 50+side*7+detail.randfn(0,.7)
+			if i<16:
+				n = detail.randfn(27,.68)
+				x = 50+side*detail.randf_range(2.62,4.55)
+			if (n>33.4 and n<36.6) or (n>43.5 and n<46.5):
+				continue
+			var h := detail.randf_range(.28,.91)
+			piece("wall",at(x,n,.04),Vector3(h,.6*h,h*.81),"998774",i)
 			for j in 4:
-				piece("stone",at(x+detail.randfn(0,.13),n+detail.randfn(0,.13),height*.78),Vector3(.085,.064,.085),"ffdf8c" if i%2 else "c7b5db")
+				plants.spray(at(x+detail.randfn(0,.32),n+detail.randfn(0,.32),h*.48),h*1.36,h*1.24,4+j%4,detail.randf_range(.58,1.1))
+		for i in 16:
+			var x: float = 50+side*(7+detail.randf_range(.4,7))
+			var n := detail.randf_range(13,45)
+			for j in 13:
+				var h := detail.randf_range(.56,1.52)
+				plants.spray(at(x+detail.randfn(0,.73),n+detail.randfn(0,.52),h*.41),h*1.5,h*1.44,4+j%4,detail.randf_range(.71,1.14))
 	for i in 430:
 		var x := 50+detail.randfn(1.52,.34)*(-1 if i%2 else 1)
 		var r := detail.randf_range(.04,.23)
