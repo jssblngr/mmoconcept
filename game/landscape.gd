@@ -4,6 +4,7 @@ var motion
 var batches := {}
 var shapes := {}
 var rng := RandomNumberGenerator.new()
+var stone_material := ShaderMaterial.new()
 var terrain := SurfaceTool.new()
 
 func ground(x: float,n: float) -> float:
@@ -14,7 +15,10 @@ func at(x: float,n: float,y:=0.0) -> Vector3:
 
 func piece(kind:String, p:Vector3, size:Vector3, paint:String, spin:=0.0):
 	var basis := Basis(Vector3.UP,spin).scaled_local(size)
-	batches[kind].append([Transform3D(basis,p),Color(paint)])
+	# Keep consuming the same placement RNG even when replacing old road tiles.
+	if kind == "road" and -p.z<51:
+		return
+	batches["box" if kind == "road" else kind].append([Transform3D(basis,p),Color(paint)])
 
 func solid(x,n,r):
 	motion.obstacles.append(Vector3(x,n,r+.28))
@@ -40,9 +44,17 @@ func build_land():
 				col = col.darkened(.21)
 			triangle(a,c,b,col)
 			triangle(a,d,c,col.lightened(.009))
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var noise := FastNoiseLite.new()
+	noise.frequency = .036
+	noise.fractal_octaves = 5
+	var image := noise.get_seamless_image(512,512)
+	image.generate_mipmaps()
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://art/meadow.gdshader")
+	var grain := ImageTexture.create_from_image(image)
+	mat.set_shader_parameter("grain",grain)
+	stone_material.shader = preload("res://art/stone.gdshader")
+	stone_material.set_shader_parameter("grain",grain)
 	terrain.generate_normals()
 	var land := MeshInstance3D.new()
 	land.mesh = terrain.commit()
@@ -50,12 +62,35 @@ func build_land():
 	add_child(land)
 
 func rock(x,n,r,blocking=true):
-	piece("stone",at(x,n,r*.14),Vector3(2*r,1.7*r,1.9*r),["777575","938779","b6a48d"][rng.randi_range(0,2)],rng.randf()*6)
+	var paint = ["777575","938779","b6a48d"][rng.randi_range(0,2)]
+	var angle := rng.randf()*6
+	if abs(x-50)<16 and n>12 and n<43:
+		placed_asset(preload("res://art/shale0.glb"),at(x,n),r,angle)
+	else:
+		piece("stone",at(x,n,r*.14),Vector3(2*r,1.7*r,1.9*r),paint,angle)
 	if blocking:
 		solid(x,n,r*.84)
 
+func placed_asset(asset: PackedScene, pos: Vector3, size: float, angle: float, stone := true):
+	var model = asset.instantiate()
+	add_child(model)
+	model.position = pos
+	model.scale = Vector3.ONE*size
+	model.rotation.y = angle
+	var mat: Material = stone_material
+	if not stone:
+		var foliage := StandardMaterial3D.new()
+		foliage.vertex_color_use_as_albedo = true
+		mat = foliage
+	for mesh in model.find_children("*","MeshInstance3D",true,false):
+		mesh.material_override = mat
+	return model
+
 func pine(x,n,h):
 	solid(x,n,.34)
+	if abs(x-50)<17 and n>8 and n<47:
+		placed_asset(preload("res://art/fir.glb"),at(x,n),h,x+n,false)
+		return
 	var group := Node3D.new()
 	group.position = at(x,n)
 	add_child(group)
@@ -86,7 +121,7 @@ func trail(start: Vector2,finish: Vector2,width: int):
 	for i in length:
 		for j in width:
 			var p := start.lerp(finish,float(i)/length)+forward.orthogonal()*(j-(width-1)*.5)*.64
-			piece("box",at(p.x,p.y,-.12+rng.randf()*.016),Vector3(.69,.30,.54),["ab8759","b9996e","bfa576","af885c"][rng.randi_range(0,3)], forward.angle()-PI/2+rng.randf_range(-.07,.07))
+			piece("road",at(p.x,p.y,-.12+rng.randf()*.016),Vector3(.69,.30,.54),["ab8759","b9996e","bfa576","af885c"][rng.randi_range(0,3)], forward.angle()-PI/2+rng.randf_range(-.07,.07))
 
 func build(world):
 	motion = world
@@ -98,7 +133,12 @@ func build(world):
 	blade.top_radius = 0
 	blade.radial_segments = 4
 	blade.height = 1
-	shapes = {"stone":stone,"box":BoxMesh.new(),"blade":blade}
+	blade.rings = 0
+	blade.cap_bottom = false
+	var wall = preload("res://art/wall.glb").instantiate()
+	var masonry = wall.find_children("*","MeshInstance3D",true,false)[0].mesh
+	wall.free()
+	shapes = {"wall":masonry,"stone":stone,"box":BoxMesh.new(),"blade":blade}
 	for key in shapes:
 		batches[key] = []
 	build_land()
@@ -140,21 +180,14 @@ func build(world):
 			var x = 50+s*7
 			solid(x,i,.61)
 			for j in rng.randi_range(2,4):
-				piece("box",at(x,i,.17+.34*j),Vector3(.88,.33,.99),"998970" if j else "807762",rng.randf()*.13)
+				piece("wall",at(x,i,.17+.34*j),Vector3(.88,.34,.99),["706855","998970","8b8069","aaa085"][j],rng.randf()*.13)
 		solid(50+s*2.6,27,.74)
-		for j in 7:
-			piece("box",at(50+s*2.6,27,.23+j*.46),Vector3(1.17,.44,1.3),"ceb891" if j%2 else "ad967b")
-	var arch := Node3D.new()
-	add_child(arch)
-	arch.position = at(50,27)
-	for i in 15:
-		var a := PI*(i+.5)/15
-		var block = part(arch,BoxMesh.new(),Vector3(cos(a)*2.6,3.12+sin(a)*2.6,0),Vector3(1.06,.56,1.23),"d4b88c" if i%2 else "b49a74")
-		block.rotation.z = a
+	var arch = placed_asset(preload("res://art/old_arch.glb"),at(50,27),1,0)
+	part(arch,BoxMesh.new(),Vector3(0,4.99,0),Vector3(.085,.24,.085),"654725")
 	var ring := TorusMesh.new()
 	ring.inner_radius = .39
 	ring.outer_radius = .49
-	part(arch,ring,Vector3(0,4.78,.15),Vector3.ONE,"f5ae37").rotation.x = PI/2
+	part(arch,ring,Vector3(0,4.49,0),Vector3.ONE,"c68a39").rotation.x = PI/2
 	for i in 180:
 		var x := rng.randf_range(12,94)
 		var n := rng.randf_range(6,94)
@@ -179,9 +212,13 @@ func build(world):
 			continue
 		var p := at(x,n,.04)
 		for j in 3:
-			piece("blade",p+Vector3(.09*j,0,.06*j),Vector3(.12,rng.randf_range(.21,.47),.13),"6a8534" if j else "dae270")
-		if i%4==0:
+			var height := rng.randf_range(.21,.47)
+			if abs(x-50)<14 and n>12 and n<42:
+				continue
+			piece("blade",p+Vector3(.09*j,0,.06*j),Vector3(.12,height,.13),"6a8534" if j else "dae270")
+		if i%4==0 and (abs(x-50)>=14 or n<=12 or n>=42):
 			piece("stone",p+Vector3.UP*.19,Vector3(.18,.16,.18),["fff0cc","ffbb19","9993ff"][i%3])
+	meadow_details()
 	for key in shapes:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -194,7 +231,39 @@ func build(world):
 			mm.set_instance_color(i,data[1])
 		var instance := MultiMeshInstance3D.new()
 		instance.multimesh = mm
+		if key == "blade":
+			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var mat := StandardMaterial3D.new()
 		mat.vertex_color_use_as_albedo = true
-		instance.material_override = mat
+		instance.material_override = stone_material if key == "wall" else mat
 		add_child(instance)
+
+# Use a separate seed so dressing cannot change the playable obstacle layout.
+func meadow_details():
+	var detail := RandomNumberGenerator.new()
+	detail.seed = 2601
+	var rocks = [preload("res://art/shale0.glb"),preload("res://art/shale1.glb")]
+	for base in [Vector2(42,19),Vector2(61,25),Vector2(44,40),Vector2(47.4,27),Vector2(52.6,27)]:
+		for i in 5:
+			var offset := Vector2.from_angle(detail.randf()*TAU)*detail.randf_range(.42,1.34)
+			var p: Vector2 = base+offset
+			if abs(p.x-50)>2.1:
+				placed_asset(rocks[i%2],at(p.x,p.y),detail.randf_range(.19,.54),detail.randf()*TAU)
+	for i in 1300:
+		var x := detail.randf_range(36,64)
+		var n := detail.randf_range(12,42)
+		if abs(x-50)<1.76:
+			continue
+		var height := detail.randf_range(.12,.43)*smoothstep(1.5,3.0,abs(x-50))
+		var tint = ["465636","677532","7c853e","a59c53"][i%4]
+		for j in 9:
+			var p := at(x+detail.randfn(0,.19),n+detail.randfn(0,.15))
+			var h := height*detail.randf_range(.46,1.22)
+			piece("blade",p+Vector3.UP*h*.45,Vector3(.07,h,.065),tint,j)
+		if i%13 == 0:
+			for j in 4:
+				piece("stone",at(x+detail.randfn(0,.13),n+detail.randfn(0,.13),height*.78),Vector3(.085,.064,.085),"ffdf8c" if i%2 else "c7b5db")
+	for i in 430:
+		var x := 50+detail.randfn(1.52,.34)*(-1 if i%2 else 1)
+		var r := detail.randf_range(.04,.23)
+		piece("stone",at(x,detail.randf_range(13,41)),Vector3(r,r*.43,r*.81),"87725a" if i%3 else "baa17c",i)

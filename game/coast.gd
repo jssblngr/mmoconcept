@@ -48,14 +48,14 @@ func _ready():
 	var sun := DirectionalLight3D.new()
 	add_child(sun)
 	sun.rotation_degrees = Vector3(-39,-48,0)
-	sun.light_color = Color("ffe3b3")
+	sun.light_color = Color("ffe2af")
 	sun.light_energy = .78
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 65
 	var env := Environment.new()
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("cddafa")
-	env.ambient_light_energy = .42
+	env.ambient_light_color = Color("bacae6")
+	env.ambient_light_energy = .37
 	camera.environment = env
 	for label in [hint,info]:
 		add_child(label)

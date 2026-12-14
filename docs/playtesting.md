@@ -9,6 +9,7 @@
 | 3982c10 | Balance felt good. The player wanted a little more contact persistence and clearer swing feedback. |
 | 1ee22f3 | Added light grip, target preference and a visible swing arc. Creator liked the result as a starting point. Preserve it through 0.25. |
 | 8e038a6 | Mac playtest accepted POC 0.25. Movement and combat felt unchanged. Visual glitches appeared behind the arch. Combat might benefit from slightly more grip. Investigate the arch in 0.26 and defer grip tuning. |
+| 8e038a6 · performance | Creator reported consistent 60 FPS on the M1 Air. Resolution and duration unspecified. Use as the pre-art comparison. |
 
 ## Automated baseline
 
@@ -16,6 +17,7 @@ From the repository root with Godot 4.7.2 on PATH, run these commands.
 
 ```sh
 cd game
+godot --headless --import # on a fresh checkout
 godot --headless -s tests/route.gd
 godot --headless -s tests/combat.gd
 # Linux x86_64 reference build only
@@ -46,3 +48,9 @@ Godot 4.7.2 official Linux x86_64. Route and combat each exited 0 with zero fail
 A separate Compatibility render under Xvfb with Mesa llvmpipe at 1280 × 720 showed the expected spawn view. With coast.tscn instantiated at default zoom, idle and F3 off, after 12 frame_post_draw signals Godot's Performance monitors reported 323 draw calls, 3,458,535 primitives and 461 objects in frame. Repeat under the same conditions after integration. These are rendering counts from a single frame. Audio fell back to dummy and VSync was unavailable. M1 timing is still open.
 
 For paired Mac runs use F5 at the same recorded window pixel size, power mode and default zoom. Start fresh, turn on F3 and record spawn, north through arch and first right-hand fight. Reset and repeat over 30 minutes. Compare the same views at start and end, recording FPS ranges, visible stalls and profiler frame times where available. Separately test the arch from both directions and off center at both zoom limits. Capture a short clip with F3 if it glitches, noting whether stone, shadow or traveler pixels change.
+
+## POC 0.26 environment checkpoint
+
+On Godot 4.7.2 Linux, a clean import and all three suites passed. The populated obstacle list contained the same 663 entries in the same order as 8e038a6, compared by hash of the printed arrays. Render counts under the starting conditions fell to 302 draw calls, 1,647,896 primitives and 440 objects. These measurements include the simplified grass geometry and shadow change. They do not predict M1 FPS.
+
+After import, with a graphical display, run `godot --resolution 1280x720 -s tests/views.gd` from game/. It prints the spawn counts and writes approach, arch and contact captures in the displayed user data directory, replacing previous captures. Reviewed four positions from north 31.5 to 34 at default zoom. The crown remains solid and hides the traveler as expected. Still images cannot rule out transient flicker. Repeat the paired Mac run and report any remaining artifacts, stutter or distracting surface noise.

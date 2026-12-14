@@ -1,4 +1,4 @@
-# Architecture at POC 0.25
+# Architecture at POC 0.26
 
 The standard Godot project lives under [game](../game). The entry point is [coast.tscn](../game/coast.tscn). Most objects are created at runtime, so the editor scene tree alone shows little.
 
@@ -8,7 +8,7 @@ The standard Godot project lives under [game](../game). The entry point is [coas
 | --- | --- |
 | [coast.gd](../game/coast.gd) | Scene setup, procedural traveler, input, physics orchestration, swing animation, camera, reset and debug display. |
 | [motion.gd](../game/motion.gd) | Position, velocity, steering, inertia and collision. Map coordinates increase east and north. World coordinates are east, elevation and negative north. Screen up maps to north. |
-| [landscape.gd](../game/landscape.gd) | Seeded geometry and elevation. Populates motion's circle obstacles. Channel and bridge constraints live in motion. |
+| [landscape.gd](../game/landscape.gd) | Seeded geometry and elevation, imported scenery and local terrain shader. A separate detail seed keeps dressing independent of obstacle placement. Populates motion's circle obstacles. Channel and bridge constraints live in motion. |
 | [encounter.gd](../game/encounter.gd) | Fixed step, spawn positions, shared read-only BRISTLEBACK definition, individual Creature instances, targeting, pursuit, random draws and messages. |
 | [player.gd](../game/player.gd) | Player tuning constants and per-player Health, Balance, facing, cooldown and feedback state. |
 | [bristleback.gd](../game/bristleback.gd) | Builds and animates one spider model from simulation state. |

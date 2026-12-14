@@ -6,12 +6,12 @@
 
 A local, single-player 3D blockout. Walk north through the arch, turn right into a bristleback or continue up the safe centerline across the bridge. Two spiders chase, bite, disengage and return. Contact swings use Balance and show a short arc. R resets the encounter. No saves, character creator, trainer, healer, inventory, server or account system yet. The [art study](art.md) describes later visual targets.
 
-## POC 0.26 · strategy awaiting agreement
+## POC 0.26 · environment ready for Mac review
 
-Review the [trial proposal](art.md#poc-026-production-trial-proposal) and collect the [M1 baseline](playtesting.md) before art changes. Investigate arch glitches. Keep combat grip unchanged.
+Creator approved the [production trial](art.md#poc-026-production-trial) and reported 60 FPS consistently on the baseline. The new road, meadow, fir, shale, walls and fitted arch are playable. Review them with the existing traveler. Recheck arch artifacts, contact visibility and sustained FPS on Mac. Grip tuning remains deferred.
 
-**Open checks.** Sustained performance on the M1, behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
+**Open checks.** Updated environment performance on the M1, behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
 
 ## Reusable opening prompt
 
-> Continue jssblngr/mmoconcept from main. Read AGENTS.md and docs/project-status.md, verify the checkout and run the baseline tests. Check the agreed scope in docs/art.md and my M1 measurements. Start with the arch reproduction and a matched render. Preserve gameplay and solid occlusion. Check with me before substantial asset production if direction is still open.
+> Continue jssblngr/mmoconcept from main. Read AGENTS.md and docs/project-status.md, verify the checkout and run the baseline tests. Review my environment feedback and the matched views in docs/art.md. If accepted, start POC 0.26C with one rigged orange-mantled traveler. Preserve camera, collision, timing, Balance, movement and the swing arc. Keep the same test views for comparison.
