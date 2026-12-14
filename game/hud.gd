@@ -1,5 +1,6 @@
 extends Control
 
+const Player = preload("res://player.gd")
 var fight
 const INK := Color("152724ef")
 const GOLD := Color("d5b476")
@@ -16,20 +17,20 @@ func panel(rect: Rect2):
 func text_at(pos: Vector2, value: String, color:=PAPER):
 	draw_string(ThemeDB.fallback_font,pos,value,HORIZONTAL_ALIGNMENT_LEFT,-1,15,color)
 
-func gauge(y: float, title: String, amount: float, color: Color):
+func gauge(y: float, title: String, amount: float, maximum: float, color: Color):
 	panel(Rect2(20,y,248,29))
 	text_at(Vector2(32,y+20),title)
 	draw_rect(Rect2(108,y+9,147,11),Color("0e1615"))
-	draw_rect(Rect2(108,y+9,147*amount/100,11),color)
-	draw_rect(Rect2(108,y+9,147*amount/100,2),Color(1,1,1,.24))
+	draw_rect(Rect2(108,y+9,147*amount/maximum,11),color)
+	draw_rect(Rect2(108,y+9,147*amount/maximum,2),Color(1,1,1,.24))
 
 func _draw():
 	if not fight:
 		return
-	gauge(20,"Health",fight.health,Color("c85342"))
-	gauge(54,"Balance",fight.balance,Color("dfa343"))
-	draw_rect(Rect2(108+147*fight.COST/100,61,2,15),PAPER)
-	if fight.exhausted:
+	gauge(20,"Health",fight.player.health,Player.MAX_HEALTH,Color("c85342"))
+	gauge(54,"Balance",fight.player.balance,Player.MAX_BALANCE,Color("dfa343"))
+	draw_rect(Rect2(108+147*Player.COST/Player.MAX_BALANCE,61,2,15),PAPER)
+	if fight.player.exhausted:
 		panel(Rect2(20,90,204,30))
 		text_at(Vector2(32,110),"Recovering balance…",GOLD)
 	if fight.message_time>0:
@@ -37,7 +38,7 @@ func _draw():
 		panel(Rect2(20,start,274,22*fight.events.size()+16))
 		for i in fight.events.size():
 			text_at(Vector2(33,start+22+i*22),fight.events[i])
-	if fight.health<=0:
+	if fight.player.health<=0:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))
 		text_at(p+Vector2(24,28),"You have fallen.",GOLD)

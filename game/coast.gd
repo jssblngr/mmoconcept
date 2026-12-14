@@ -1,10 +1,10 @@
 extends Node3D
 
 const Encounter = preload("res://encounter.gd")
-var fight = Encounter.new()
+var motion = preload("res://motion.gd").new()
+var fight = Encounter.new(motion)
 var hud = preload("res://hud.gd").new()
 var creatures := []
-var motion = preload("res://motion.gd").new()
 var land = preload("res://landscape.gd").new()
 var camera := Camera3D.new()
 var hero := Node3D.new()
@@ -108,7 +108,7 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
-				following = not following and fight.health>0
+				following = not following and fight.player.health>0
 				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -120,10 +120,13 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_R:
 				stop()
-				motion.point = Vector2(50,22)
-				fight = Encounter.new()
+				motion.point = motion.START
+				fight = Encounter.new(motion)
 				hud.fight = fight
 				hero.rotation = Vector3.ZERO
+				for i in creatures.size():
+					creatures[i].reset_stride()
+				present(Vector2.ZERO,0.0)
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
 			KEY_F11:
@@ -138,30 +141,31 @@ func _physics_process(dt: float):
 	var offset := viewport.get_mouse_position()-size*.5
 	var before: Vector2 = motion.point
 	var heading: Vector2 = motion.steer(offset,size.y)
-	if fight.health>0:
-		fight.move(motion,heading,following,dt)
-		fight.step(motion,heading,following,dt)
-		if fight.health<=0:
+	if fight.player.health>0:
+		fight.step(heading,following,dt)
+		if fight.player.health<=0:
 			stop()
+	present(motion.point-before,dt)
+
+func present(travel: Vector2, dt: float):
 	for i in creatures.size():
 		creatures[i].show_state(fight.spiders[i],land)
 	hud.queue_redraw()
-	var travel: Vector2 = motion.point-before
-	var speed := travel.length()/dt
+	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
 	phase += speed*dt*2.45
-	if fight.cooldown>Encounter.INTERVAL-.28:
-		travel = fight.swing_direction
+	if fight.player.cooldown>Encounter.Player.INTERVAL-.28:
+		travel = fight.player.swing_direction
 	if not travel.is_zero_approx():
 		hero.rotation.y = lerp_angle(hero.rotation.y,-atan2(travel.x,travel.y),.32)
 	var swing := sin(phase)*minf(.78,speed*.18)
 	for i in 4:
 		limbs[i].rotation.x = swing if i in [0,3] else -swing
-	var elapsed: float = Encounter.INTERVAL-fight.cooldown
+	var elapsed: float = Encounter.Player.INTERVAL-fight.player.cooldown
 	pose_swing(elapsed)
-	hero.rotation.z = PI*.5 if fight.health<=0 else fight.flash
+	hero.rotation.z = PI*.5 if fight.player.health<=0 else fight.player.flash
 	sync_view()
-	if fight.health<=0:
+	if fight.player.health<=0:
 		hero.position.y += .4
 	hero.position.y += abs(swing)*.09
 	hero.scale.y = 1+.009*sin(age*3)
@@ -179,8 +183,8 @@ func sync_view():
 func pose_swing(elapsed: float):
 	var arm: Node3D = limbs[3]
 	arm.rotation.y = 0
-	streak.visible = elapsed>=.08 and elapsed<.25 and fight.health>0
-	if elapsed>=.42 or fight.health<=0:
+	streak.visible = elapsed>=.08 and elapsed<.25 and fight.player.health>0
+	if elapsed>=.42 or fight.player.health<=0:
 		return
 	var lift := 1.0-smoothstep(.24,.42,elapsed)
 	var sweep := smoothstep(.06,.26,elapsed)

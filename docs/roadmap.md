@@ -2,7 +2,7 @@
 
 The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions.
 
-## Next · POC 0.25 technical groundwork
+## Implemented · POC 0.25 technical groundwork
 
 **Goal.** A future healer or second creature type can reuse the simulation without copying the spider encounter. Players should notice no change.
 
@@ -12,6 +12,8 @@ The [scope](scope.md) describes the larger game. This page orders the next exper
 4. Verify both original suites and new tests. Compare identical seeded input sequences before and after, including position, chosen target, health, Balance and attack timing. Verify R resets both the simulation and displayed state. Document the resulting ownership and any differences.
 
 Stop at behavior parity. Avoid new gameplay, general-purpose frameworks, a save schema, network services or a rendering rewrite. If a smaller change suffices, explain why.
+
+Automated parity passed on Linux. Confirm feel on the Mac before changing visuals.
 
 ## Later proposals
 

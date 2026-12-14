@@ -17,15 +17,23 @@ From the repository root with Godot 4.7.2 on PATH, run these commands.
 cd game
 godot --headless -s tests/route.gd
 godot --headless -s tests/combat.gd
+# Linux x86_64 reference build only
+godot --headless -s tests/replay.gd
 ```
 
 Both suites passed on Linux at gameplay revision 1ee22f3. Require successful exit, the corresponding zero-failure summary and no script errors. Route checks include camera alignment, scenery, controls, traversal and reset. Combat checks include contact, cadence, exhaustion, grip, misses, release, retreat, falling and the safe road. Tests do not measure subjective feel or display performance.
+
+### POC 0.25 Linux results
+
+Route and combat passed at 1440734 and after refactoring. Added checks cover competing targets, independent actors and RNG streams, and R restoring the HUD binding, pose and spider models. The seeded replay matched the original SHA-256 over 617 ticks at 60 Hz. It walks north on the populated map, places the traveler at contact, then presses, drifts, coasts, brakes and retreats. Each tick records motion, selected target, Health, Balance, swing timing and direction, exhaustion, RNG state and both spiders’ movement and combat state.
+
+The digest uses Godot binary serialization and exact floating-point values. Compare on the same Linux build. A different CPU or engine may give a different digest. Investigate a mismatch against the original trace before updating the reference.
 
 ## Short Mac regression pass
 
 1. Pull main and run with F5. Walk north at different cursor distances using mouse and trackpad. Coast, then compare with centering. Walk behind the arch.
 2. Approach the first spider to the right. Hold contact with small cursor deviations. Watch for one arc per swing. Look for the pause after four uninterrupted swings. Misses still spend Balance.
 3. Steer sideways, then retreat. Stand still and confirm no automatic response. Compare recovering Balance with persistent Health loss.
-4. Let the traveler fall, press R, then follow the road center across the bridge. Check both zoom limits. Confirm the second spider on the left is optional.
+4. Let the traveler fall, press R, check the standing pose, full gauges, cleared messages and both spiders back at home, then follow the road center across the bridge. Check both zoom limits. Confirm the second spider on the left is optional.
 
 For longer tests record commit, device, resolution, zoom, F3 frame rate after 30 minutes and steps to reproduce issues. Target 30 FPS sustained, 60 preferred. See [coast checklist](coast.md) for remaining manual checks.

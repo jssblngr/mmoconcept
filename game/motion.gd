@@ -2,7 +2,8 @@ extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
 const PITCH := 34.0
-var point := Vector2(50,22)
+const START := Vector2(50,22)
+var point := START
 var velocity := Vector2.ZERO
 var obstacles: Array[Vector3] = []
 var max_speed := 6.5

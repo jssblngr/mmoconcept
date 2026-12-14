@@ -80,11 +80,31 @@ func _initialize():
 			coast = m.point.y-start
 		else:
 			check(m.point.y-start<coast and coast>1,"braking beats coasting")
-	scene.fight.health = 0
+	var old = scene.fight
+	old.player.health = 0
+	old.player.balance = 3
+	old.spiders[0].health = 0
+	old.spiders[1].alert = true
+	old.log_event("You fall.")
+	scene.present(Vector2.ZERO,0.0)
+	check(not scene.creatures[0].visible and scene.hero.rotation.z>1,"fallen pose and dead spider")
+	scene.streak.visible = true
+	scene.following = true
+	m.velocity = Vector2.RIGHT
 	var reset_key := InputEventKey.new()
 	reset_key.keycode = KEY_R
 	reset_key.pressed = true
 	scene._unhandled_input(reset_key)
-	check(scene.fight.health==100 and scene.hud.fight==scene.fight and m.point==Vector2(50,22),"reset after falling")
+	check(scene.fight.player.health==100 and scene.hud.fight==scene.fight and m.point==Vector2(50,22),"reset after falling")
+	check(scene.fight.player.balance==100 and scene.fight.events.is_empty(),"resources and messages reset")
+	check(old.player.balance==3 and old.spiders[0].health==0,"reset leaves old actors independent")
+	check(not scene.following and m.velocity.is_zero_approx(),"reset stops steering and motion")
+	check(not scene.streak.visible and scene.hero.rotation.is_zero_approx(),"standing without swing")
+	check(scene.hero.position.is_equal_approx(scene.land.at(50,22)),"traveler back at spawn")
+	for i in 2:
+		var spider = scene.fight.spiders[i]
+		var model = scene.creatures[i]
+		check(spider.health==5 and not spider.alert and spider.point==scene.fight.HOMES[i],"fresh spider")
+		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
 	print("Route checks, failures = ",failures)
 	quit(failures)

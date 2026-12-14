@@ -22,6 +22,10 @@ func build(land):
 			var lower = land.part(joint,BoxMesh.new(),Vector3(.88*side,-.08,0),Vector3(.13,.94,.13),"20182a")
 			lower.rotation.z = .43*side
 
+func reset_stride():
+	last = Vector2.ZERO
+	stride = 0.0
+
 func show_state(s,land):
 	visible = s.health>0
 	if not visible:

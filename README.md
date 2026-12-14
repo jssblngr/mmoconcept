@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.2 uses temporary geometry and experimental combat tuning. Progression and networking are future milestones.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.25 uses temporary geometry and experimental combat tuning. Progression and networking are future milestones.
 
 ## Keep one local copy on your Mac
 
@@ -9,7 +9,7 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.2 · Bristlebacks
+## Play POC 0.25 · Bristlebacks
 
 ![Spider encounter in Godot](docs/art/bristlebacks.png)
 
@@ -29,7 +29,7 @@ Try pressing forward for an entire fight, then reset and try breaking contact to
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 
-From the game directory, run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
+From the game directory, run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. See [playtesting](docs/playtesting.md) for the Linux replay. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
 
 ## Session handoff
 
