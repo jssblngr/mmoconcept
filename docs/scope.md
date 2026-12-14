@@ -1,6 +1,6 @@
 # Scope and technical direction
 
-**POC 0.1 in development.** The Clearing is a milestone label. Later milestones remain proposals.
+**POC 0.2 in development.** The Clearing is a milestone label. Later milestones remain proposals.
 
 ## Constraints
 

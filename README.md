@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is the first playable movement study for an untitled cooperative fantasy MMORPG. POC 0.1 uses temporary geometry. Combat, progression and networking are future milestones.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.2 uses temporary geometry and experimental combat tuning. Progression and networking are future milestones.
 
 ## Keep one local copy on your Mac
 
@@ -9,23 +9,27 @@ The Clearing is the first playable movement study for an untitled cooperative fa
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play Walking the Coast
+## Play POC 0.2 · Bristlebacks
 
-![Godot prototype at the arch](docs/art/prototype.png)
+![Spider encounter in Godot](docs/art/bristlebacks.png)
 
 Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
 
 Click once above the traveler, then steer without holding. Increase cursor distance to run. Click again to coast or bring the pointer to the center to brake. Cross the bridge and look for the small western trail in the grove.
 
+Walk north under the arch. Keep to the center of the road for a peaceful crossing, or turn right toward the first spider. Keep steering into it for automatic swings. The notch on Balance marks the cost of one swing. Coasting can carry an attack through. Center the pointer while steering to brake, or steer away to withdraw. When idle, you can still be bitten. The second spider is on the left before the bridge.
+
+Try pressing forward for an entire fight, then reset and try breaking contact to recover Balance. Health does not regenerate in this build. R resets the whole encounter, including after falling. This is a test shortcut. Healers, departure and save files come later.
+
 | Input | Action |
 | --- | --- |
 | Wheel, pinch or + / − | Zoom |
 | Escape | Stop immediately |
-| R | Return to the starting road |
+| R | Reset health, position and both spiders |
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 
-From the game directory, run `godot --headless -s tests/route.gd` for route checks. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
+From the game directory, run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
 
 ## Design notebook
 

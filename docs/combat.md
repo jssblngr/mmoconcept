@@ -41,3 +41,9 @@ Equipment should feel distinct through reach, cost and rhythm. **Experimental.**
 | Repeat from front, side and rear with roles reversed | Both players and creatures benefit predictably from positioning |
 | Disengage before exhaustion versus maintaining contact | Withdrawal can preserve Health without becoming mandatory after every swing |
 | Solo beginner returns wounded | Can resume exploration without waiting for passive regeneration or another player to log in |
+
+## POC 0.2 playtest
+
+Two bristlebacks wait beside the road. They chase directly and return home when the player escapes. They do not plan routes around walls. Each resets its Health on arriving home. The player begins equipped, and a swing commits immediately when contact, direction, time and Balance allow it. The best aligned spider receives the swing. Only bites currently model directional defense. Health recovery, trained defenses and equipment changes remain deferred.
+
+Developer tuning lives in game/encounter.gd. The initial interval is 0.85 seconds with a cost of 31 and continuous recovery of 12 per second. Starting with full Balance, four consecutive swings are affordable before a pause. The goal is to feel the pause and decide whether to disengage earlier. R restarts this test without a penalty.

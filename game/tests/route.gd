@@ -80,5 +80,11 @@ func _initialize():
 			coast = m.point.y-start
 		else:
 			check(m.point.y-start<coast and coast>1,"braking beats coasting")
+	scene.fight.health = 0
+	var reset_key := InputEventKey.new()
+	reset_key.keycode = KEY_R
+	reset_key.pressed = true
+	scene._unhandled_input(reset_key)
+	check(scene.fight.health==100 and scene.hud.fight==scene.fight and m.point==Vector2(50,22),"reset after falling")
 	print("Route checks, failures = ",failures)
 	quit(failures)

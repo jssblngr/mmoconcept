@@ -1,5 +1,9 @@
 extends Node3D
 
+const Encounter = preload("res://encounter.gd")
+var fight = Encounter.new()
+var hud = preload("res://hud.gd").new()
+var creatures := []
 var motion = preload("res://motion.gd").new()
 var land = preload("res://landscape.gd").new()
 var camera := Camera3D.new()
@@ -18,6 +22,16 @@ func _ready():
 	land.build(motion)
 	add_child(hero)
 	build_traveler()
+	for spider in fight.spiders:
+		var model = preload("res://bristleback.gd").new()
+		add_child(model)
+		model.build(land)
+		model.show_state(spider,land)
+		creatures.append(model)
+	add_child(hud)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.fight = fight
 	add_child(camera)
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees.x = -motion.PITCH
@@ -43,7 +57,7 @@ func _ready():
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hint.position.y -= 54
-	info.position = Vector2(16,12)
+	info.position = Vector2(20,132)
 	sync_view()
 
 func build_traveler():
@@ -66,6 +80,9 @@ func build_traveler():
 		hero.add_child(arm)
 		arm.position = Vector3(.36*side,1.26,0)
 		limbs.append(arm)
+		if side==1:
+			land.part(arm,BoxMesh.new(),Vector3(0,-.54,-.5),Vector3(.11,.08,1.15),"dfebf1")
+			land.part(arm,BoxMesh.new(),Vector3(0,-.54,-.13),Vector3(.39,.1,.09),"d49635")
 		land.part(arm,BoxMesh.new(),Vector3(0,-.25,0),Vector3(.18,.52,.21),"164046")
 		land.part(arm,SphereMesh.new(),Vector3(0,-.54,0),Vector3(.2,.24,.22),"bc7845")
 
@@ -82,7 +99,7 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
-				following = not following
+				following = not following and fight.health>0
 				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -95,6 +112,9 @@ func _unhandled_input(event):
 			KEY_R:
 				stop()
 				motion.point = Vector2(50,22)
+				fight = Encounter.new()
+				hud.fight = fight
+				hero.rotation = Vector3.ZERO
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
 			KEY_F11:
@@ -108,24 +128,40 @@ func _physics_process(dt: float):
 	var size := viewport.get_visible_rect().size
 	var offset := viewport.get_mouse_position()-size*.5
 	var before: Vector2 = motion.point
-	motion.step(motion.steer(offset,size.y),following,dt)
+	var heading: Vector2 = motion.steer(offset,size.y)
+	if fight.health>0:
+		motion.step(heading,following,dt)
+		fight.step(motion,heading,following,dt)
+		if fight.health<=0:
+			stop()
+	for i in creatures.size():
+		creatures[i].show_state(fight.spiders[i],land)
+	hud.queue_redraw()
 	var travel: Vector2 = motion.point-before
 	var speed := travel.length()/dt
 	age += dt
 	phase += speed*dt*2.45
-	if speed>.01:
+	if fight.cooldown>Encounter.INTERVAL-.28:
+		travel = fight.facing
+	if not travel.is_zero_approx():
 		hero.rotation.y = lerp_angle(hero.rotation.y,-atan2(travel.x,travel.y),.32)
 	var swing := sin(phase)*minf(.78,speed*.18)
 	for i in 4:
 		limbs[i].rotation.x = swing if i in [0,3] else -swing
+	var elapsed: float = Encounter.INTERVAL-fight.cooldown
+	if elapsed<.32:
+		limbs[3].rotation.x = 1.2*sin(elapsed*PI/.32)
+	hero.rotation.z = PI*.5 if fight.health<=0 else fight.flash
 	sync_view()
+	if fight.health<=0:
+		hero.position.y += .4
 	hero.position.y += abs(swing)*.09
 	hero.scale.y = 1+.009*sin(age*3)
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom]
 	hint.visible = age < 10 and not following
-	hint.text = "THE CLEARING     ·     Click to steer or coast     ·     Scroll to zoom     ·     F3 metrics"
+	hint.text = "Click to steer or coast     ·     Approach a spider beyond the arch to fight     ·     R resets"
 
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)

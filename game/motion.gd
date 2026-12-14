@@ -20,15 +20,17 @@ func step(heading: Vector2, active: bool, dt: float):
 	if active and heading.is_zero_approx():
 		rate = brake
 	velocity = velocity.move_toward(heading*max_speed if active else Vector2.ZERO, rate*dt)
-	var next := point + velocity*dt
+	point = constrain(point, point + velocity*dt)
+
+func constrain(origin: Vector2, next: Vector2) -> Vector2:
 	for o in obstacles:
 		var diff := next - Vector2(o.x,o.y)
 		if diff.length_squared() < o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
 	# Keep the channel solid except on the deck. Slide along the bank or rail.
 	if abs(next.y-55)<4.3 and abs(next.x-50)>1.23:
-		if abs(point.y-55)>=4.3:
-			next.y = point.y
+		if abs(origin.y-55)>=4.3:
+			next.y = origin.y
 		else:
-			next.x = point.x
-	point = next.clamp(Vector2(9,4), Vector2(96,96))
+			next.x = origin.x
+	return next.clamp(Vector2(9,4), Vector2(96,96))
