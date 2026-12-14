@@ -22,9 +22,16 @@ func _initialize():
 	var heading: Vector2 = m.steer(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
 	check((projected-center).normalized().dot(Vector2(1,-1).normalized())>.999,"diagonal cursor alignment")
-	check(scene.land.blockers[0].visible,"arch visible at spawn")
-	scene.land.reveal(Vector3(50,0,-34),m.PITCH)
-	check(not scene.land.blockers[0].visible,"arch clears sightline after crossing")
+	# Stand north of the arch and a pine on the southern road.
+	for spot in [Vector2(50,34),Vector2(42,23)]:
+		m.point = spot
+		for distance in [11.0,22.0]:
+			scene.zoom = distance
+			scene.sync_view()
+			var anchor = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
+			check(anchor.distance_to(center)<.1,"camera stays centered behind scenery")
+			for item in scene.land.get_children():
+				check(item.is_visible_in_tree(),"foreground stays visible at %s" % spot)
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true

@@ -30,7 +30,7 @@ Run each case with both devices at 30 and 60 FPS. Record stopping distance, time
 
 ## Experimental camera and terrain
 
-Use 34 degrees above horizontal with a narrow perspective lens, with the character around 8% of viewport height. Test 6–13% character height across the zoom range. Check that trees fade when blocking the player and that equipment silhouettes read at ordinary scale. Try gentle slopes and sliding along rocks before adding overlapping floors. Defer jumping and climbing.
+Use 34 degrees above horizontal with a narrow perspective lens, with the character around 8% of viewport height. Test 6–13% character height across the zoom range. Keep foreground scenery opaque. The traveler can disappear behind trees and arches while the camera stays centered on them. Try gentle slopes and sliding along rocks before adding overlapping floors. Defer jumping and climbing.
 
 ## Open combat decisions
 

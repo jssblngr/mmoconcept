@@ -5,7 +5,6 @@ var batches := {}
 var shapes := {}
 var rng := RandomNumberGenerator.new()
 var terrain := SurfaceTool.new()
-var blockers := []
 
 func ground(x: float,n: float) -> float:
 	return 3*smoothstep(60,81,n) + (0.42*sin(x*.29)+.28*cos(n*.46))*smoothstep(5,18,abs(x-50))*smoothstep(5,15,abs(n-55))
@@ -60,7 +59,6 @@ func pine(x,n,h):
 	var group := Node3D.new()
 	group.position = at(x,n)
 	add_child(group)
-	blockers.append(group)
 	part(group,BoxMesh.new(),Vector3(0,h*.25,0),Vector3(.48,h*.5,.48),"623f31")
 	for i in 3:
 		var cone := CylinderMesh.new()
@@ -149,7 +147,6 @@ func build(world):
 	var arch := Node3D.new()
 	add_child(arch)
 	arch.position = at(50,27)
-	blockers.append(arch)
 	for i in 15:
 		var a := PI*(i+.5)/15
 		var block = part(arch,BoxMesh.new(),Vector3(cos(a)*2.6,3.12+sin(a)*2.6,0),Vector3(1.06,.56,1.23),"d4b88c" if i%2 else "b49a74")
@@ -201,8 +198,3 @@ func build(world):
 		mat.vertex_color_use_as_albedo = true
 		instance.material_override = mat
 		add_child(instance)
-
-func reveal(target: Vector3, pitch: float):
-	for group in blockers:
-		var delta = group.position-target
-		group.visible = not (abs(delta.x)<2.1 and delta.z>-.3 and delta.z<(9.5+delta.y)/tan(deg_to_rad(pitch)))

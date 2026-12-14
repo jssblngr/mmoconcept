@@ -130,4 +130,3 @@ func _physics_process(dt: float):
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)
 	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
-	land.reveal(hero.position, motion.PITCH)
