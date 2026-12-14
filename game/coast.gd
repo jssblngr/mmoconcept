@@ -9,6 +9,7 @@ var land = preload("res://landscape.gd").new()
 var camera := Camera3D.new()
 var hero := Node3D.new()
 var limbs := []
+var streak := Node3D.new()
 var following := false
 var phase := 0.0
 var info := Label.new()
@@ -22,6 +23,14 @@ func _ready():
 	land.build(motion)
 	add_child(hero)
 	build_traveler()
+	limbs[3].add_child(streak)
+	streak.position = Vector3(0,-.54,0)
+	streak.rotation.y = -.935
+	for i in 12:
+		var a := i*.085
+		var glint = land.part(streak,BoxMesh.new(),Vector3(-sin(a)*1.07,0,-cos(a)*1.07),Vector3(.13,.012+i*.006,.012+i*.008),"fff2b4")
+		glint.rotation.y = a
+		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	for spider in fight.spiders:
 		var model = preload("res://bristleback.gd").new()
 		add_child(model)
@@ -130,7 +139,7 @@ func _physics_process(dt: float):
 	var before: Vector2 = motion.point
 	var heading: Vector2 = motion.steer(offset,size.y)
 	if fight.health>0:
-		motion.step(heading,following,dt)
+		fight.move(motion,heading,following,dt)
 		fight.step(motion,heading,following,dt)
 		if fight.health<=0:
 			stop()
@@ -142,15 +151,14 @@ func _physics_process(dt: float):
 	age += dt
 	phase += speed*dt*2.45
 	if fight.cooldown>Encounter.INTERVAL-.28:
-		travel = fight.facing
+		travel = fight.swing_direction
 	if not travel.is_zero_approx():
 		hero.rotation.y = lerp_angle(hero.rotation.y,-atan2(travel.x,travel.y),.32)
 	var swing := sin(phase)*minf(.78,speed*.18)
 	for i in 4:
 		limbs[i].rotation.x = swing if i in [0,3] else -swing
 	var elapsed: float = Encounter.INTERVAL-fight.cooldown
-	if elapsed<.32:
-		limbs[3].rotation.x = 1.2*sin(elapsed*PI/.32)
+	pose_swing(elapsed)
 	hero.rotation.z = PI*.5 if fight.health<=0 else fight.flash
 	sync_view()
 	if fight.health<=0:
@@ -166,3 +174,15 @@ func _physics_process(dt: float):
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)
 	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+
+# Sweep across the silhouette so even a miss reads at the far zoom limit.
+func pose_swing(elapsed: float):
+	var arm: Node3D = limbs[3]
+	arm.rotation.y = 0
+	streak.visible = elapsed>=.08 and elapsed<.25 and fight.health>0
+	if elapsed>=.42 or fight.health<=0:
+		return
+	var lift := 1.0-smoothstep(.24,.42,elapsed)
+	var sweep := smoothstep(.06,.26,elapsed)
+	arm.rotation.x = .66*lift
+	arm.rotation.y = lerpf(-1.15,1.42,sweep)*lift

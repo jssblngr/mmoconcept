@@ -19,7 +19,7 @@ func reset():
 	world.velocity = Vector2.ZERO
 
 func tick(heading:=Vector2.ZERO, active:=false):
-	world.step(heading,active,DT)
+	fight.move(world,heading,active,DT)
 	fight.step(world,heading,active,DT)
 
 func _initialize():
@@ -64,6 +64,22 @@ func _initialize():
 	check(fight.exhausted and fight.cooldown==0,"insufficient balance")
 	tick(Vector2.RIGHT,true)
 	check(fight.cooldown>0,"resume once affordable")
+	reset()
+	tick(Vector2.RIGHT,true)
+	var start: Vector2 = world.point
+	for i in 60:
+		tick(Vector2.RIGHT.rotated(.18),true)
+	check(world.point.distance_to(start)<.02 and fight.balance<55,"small drift holds contact")
+	tick(Vector2.UP,true)
+	check(fight.engaged==null,"sideways steering releases grip")
+	reset()
+	tick(Vector2.RIGHT,true)
+	tick(Vector2.ZERO,true)
+	check(fight.engaged==null,"braking releases grip")
+	reset()
+	tick(Vector2.RIGHT,true)
+	tick(Vector2.LEFT,true)
+	check(fight.engaged==null,"retreat releases grip")
 	var saw_miss := false
 	for i in 100:
 		reset()

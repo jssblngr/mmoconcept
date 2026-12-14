@@ -29,6 +29,8 @@ var facing := NORTH
 var cooldown := 0.0
 var flash := 0.0
 var exhausted := false
+var engaged: Spider
+var swing_direction := NORTH
 var events: Array[String] = []
 var message_time := 0.0
 
@@ -79,6 +81,18 @@ func bite(s: Spider, direction: Vector2):
 	flash = .2
 	log_event("You fall." if health<=0 else "The bristleback bites you.")
 
+# Absorb sideways drift only while actively pressing into the same opponent.
+# Keep the original speed for a natural coast after releasing the toggle.
+func move(world, heading: Vector2, active: bool, dt: float):
+	if active and engaged and engaged.health>0 and not heading.is_zero_approx():
+		var axis: Vector2 = world.point.direction_to(engaged.point)
+		var alignment := axis.dot(heading.normalized())
+		if alignment>.8 and world.point.distance_to(engaged.point)<=CONTACT+.14:
+			var grip := smoothstep(.8,.965,alignment)
+			heading = heading.lerp(axis*heading.length(),grip)
+			world.velocity -= world.velocity.slide(axis)*grip
+	world.step(heading,active,dt)
+
 func step(world, heading: Vector2, active: bool, dt: float):
 	if health<=0:
 		return
@@ -100,11 +114,15 @@ func step(world, heading: Vector2, active: bool, dt: float):
 		if direction.length()<CONTACT:
 			world.point = world.constrain(world.point,s.point-direction.normalized()*CONTACT)
 		var score := facing.dot(direction.normalized())
+		if s == engaged:
+			score += .09
 		if direction.length()<=CONTACT+.14 and score>best and not intent.is_zero_approx():
 			target = s
 			best = score
+	engaged = target
 	exhausted = target!=null and balance<COST
 	if target and cooldown<=0 and not exhausted:
+		swing_direction = world.point.direction_to(target.point)
 		balance -= COST
 		cooldown = INTERVAL
 		if rng.randf()<.08:
@@ -112,6 +130,8 @@ func step(world, heading: Vector2, active: bool, dt: float):
 		else:
 			target.health -= 1
 			target.flash = .16
+			if target.health==0:
+				engaged = null
 			log_event("You strike the bristleback." if target.health else "The bristleback falls.")
 	for s in spiders:
 		if s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(world.point)<CONTACT+.12:
