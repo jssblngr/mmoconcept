@@ -1,6 +1,6 @@
 # Walking the Coast · POC 0.1
 
-**For review.** The agreed direction is a movement prototype in Godot 4, built with simple geometry first. The layout and checks below are proposed. Implementation awaits approval.
+**Approved for prototyping.** Godot 4.7.2 with GDScript. The first version uses temporary geometry and a joint-animated traveler. See [run instructions](../README.md).
 
 ![The Clearing, with a road north across a stream and an overlook to the west](art/clearing.png)
 
@@ -14,7 +14,7 @@ Use one continuous scene approximately 100 × 100 m including scenery. North is 
 
 | Landmark | East, north | Design purpose |
 | --- | --- | --- |
-| Start | 50, 14 | Safe open turning space with the arch visible at default zoom |
+| Start | 50, 22 | Safe open turning space with the arch visible at default zoom |
 | Old Arch | 50, 27 | Test foreground fading and passing through a narrow opening |
 | Broken walls | 42–58, 30–48 | Glance off corners, test sliding and return to the road through gaps |
 | Footbridge | 50, 55 | Aim for 3 m of clear width. Blend both ends into the banks without a step |
@@ -32,7 +32,7 @@ Block the stream outside the bridge, cliff edges, trunks, walls and steep rocks.
 
 ## Acceptance checklist
 
-Run on the M1 Air with both input devices. Record build, resolution, device, frame rate and issues. These checks have not run.
+Run on the M1 Air with both input devices. Record build, resolution, device, frame rate and issues. Automated Linux checks cover the route and motion. The manual Mac checks below remain open.
 
 - [ ] Launch into the clearing. Switch between resizable window and borderless fullscreen without losing cursor alignment.
 - [ ] Toggle once and steer without holding. Move from rest to a walk to a run and back smoothly. Lifting a finger from the trackpad leaves steering unchanged.

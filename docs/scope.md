@@ -1,6 +1,6 @@
 # Scope and technical direction
 
-**Pre-production only.** Review combat rules, visual targets, engine choice and the first environment before approving implementation. The Clearing is a milestone label. All playtests below are future acceptance checks.
+**POC 0.1 in development.** The Clearing is a milestone label. Later milestones remain proposals.
 
 ## Constraints
 

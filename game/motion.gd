@@ -1,0 +1,33 @@
+extends RefCounted
+
+# Map coordinates are east and north. Obstacles are circles expanded by body radius.
+var point := Vector2(50,22)
+var velocity := Vector2.ZERO
+var obstacles: Array[Vector3] = []
+var max_speed := 6.5
+var acceleration := 24.0
+var friction := 13.0
+var brake := 46.0
+
+func steer(offset: Vector2, height: float) -> Vector2:
+	var distance := offset.length()/height
+	var heading := Vector2(offset.x, -offset.y/sin(deg_to_rad(55))).normalized()
+	return heading * clampf((distance-0.027)/0.21,0,1)
+
+func step(heading: Vector2, active: bool, dt: float):
+	var rate := acceleration if active else friction
+	if active and heading.is_zero_approx():
+		rate = brake
+	velocity = velocity.move_toward(heading*max_speed if active else Vector2.ZERO, rate*dt)
+	var next := point + velocity*dt
+	for o in obstacles:
+		var diff := next - Vector2(o.x,o.y)
+		if diff.length_squared() < o.z*o.z:
+			next += diff.normalized()*(o.z-diff.length())
+	# Keep the channel solid except on the deck. Slide along the bank or rail.
+	if abs(next.y-55)<4.3 and abs(next.x-50)>1.23:
+		if abs(point.y-55)>=4.3:
+			next.y = point.y
+		else:
+			next.x = point.x
+	point = next.clamp(Vector2(9,4), Vector2(96,96))

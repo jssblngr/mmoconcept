@@ -1,0 +1,134 @@
+extends Node3D
+
+var motion = preload("res://motion.gd").new()
+var land = preload("res://landscape.gd").new()
+var camera := Camera3D.new()
+var hero := Node3D.new()
+var limbs := []
+var following := false
+var phase := 0.0
+var info := Label.new()
+var hint := Label.new()
+var debug := false
+var age := 0.0
+var zoom := 16.0
+
+func _ready():
+	add_child(land)
+	land.build(motion)
+	add_child(hero)
+	build_traveler()
+	add_child(camera)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.rotation_degrees.x = -55
+	camera.size = zoom
+	var sun := DirectionalLight3D.new()
+	add_child(sun)
+	sun.rotation_degrees = Vector3(-39,-48,0)
+	sun.light_color = Color("ffe3b3")
+	sun.light_energy = .78
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 65
+	var env := Environment.new()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("cddafa")
+	env.ambient_light_energy = .42
+	camera.environment = env
+	for label in [hint,info]:
+		add_child(label)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_color_override("font_color",Color("fff1ce"))
+		label.add_theme_constant_override("outline_size",5)
+		label.add_theme_color_override("font_outline_color",Color("20241fd0"))
+	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	hint.position.y -= 54
+	info.position = Vector2(16,12)
+	sync_view()
+
+func build_traveler():
+	land.part(hero,SphereMesh.new(),Vector3(0,1,0),Vector3(.65,.85,.46),"175059")
+	land.part(hero,SphereMesh.new(),Vector3(0,1.58,0),Vector3(.41,.46,.43),"c88354")
+	land.part(hero,SphereMesh.new(),Vector3(0,1.70,.054),Vector3(.48,.39,.5),"49251c")
+	var cape := CylinderMesh.new()
+	cape.top_radius = .23
+	cape.bottom_radius = .46
+	land.part(hero,cape,Vector3(0,1.15,.12),Vector3(1,.59,.86),"ee5919")
+	land.part(hero,BoxMesh.new(),Vector3(.24,.81,.27),Vector3(.35,.31,.17),"87461c")
+	for side in [-1,1]:
+		var leg := Node3D.new()
+		hero.add_child(leg)
+		leg.position = Vector3(.16*side,.77,0)
+		limbs.append(leg)
+		land.part(leg,BoxMesh.new(),Vector3(0,-.31,0),Vector3(.215,.62,.25),"28353c")
+		land.part(leg,BoxMesh.new(),Vector3(0,-.61,-.05),Vector3(.24,.31,.36),"4a291a")
+		var arm := Node3D.new()
+		hero.add_child(arm)
+		arm.position = Vector3(.36*side,1.26,0)
+		limbs.append(arm)
+		land.part(arm,BoxMesh.new(),Vector3(0,-.25,0),Vector3(.18,.52,.21),"164046")
+		land.part(arm,SphereMesh.new(),Vector3(0,-.54,0),Vector3(.2,.24,.22),"bc7845")
+
+func stop():
+	following = false
+	motion.velocity = Vector2.ZERO
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _notification(what):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		stop()
+
+func _unhandled_input(event):
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT:
+				following = not following
+				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
+			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
+			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
+	if event is InputEventMagnifyGesture:
+		zoom /= event.factor
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_ESCAPE: stop()
+			KEY_F3: debug = not debug
+			KEY_R:
+				stop()
+				motion.point = Vector2(50,22)
+			KEY_EQUAL, KEY_PLUS: zoom -= 1
+			KEY_MINUS: zoom += 1
+			KEY_F11:
+				stop()
+				var win := get_window()
+				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
+	zoom = clampf(zoom,11,22)
+
+func _physics_process(dt: float):
+	var viewport := get_viewport()
+	var size := viewport.get_visible_rect().size
+	var offset := viewport.get_mouse_position()-size*.5
+	var before: Vector2 = motion.point
+	motion.step(motion.steer(offset,size.y),following,dt)
+	var travel: Vector2 = motion.point-before
+	var speed := travel.length()/dt
+	age += dt
+	phase += speed*dt*2.45
+	if speed>.01:
+		hero.rotation.y = lerp_angle(hero.rotation.y,-atan2(travel.x,travel.y),.32)
+	var swing := sin(phase)*minf(.78,speed*.18)
+	for i in 4:
+		limbs[i].rotation.x = swing if i in [0,3] else -swing
+	sync_view()
+	hero.position.y += abs(swing)*.09
+	hero.scale.y = 1+.009*sin(age*3)
+	info.visible = debug
+	if debug:
+		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom]
+	hint.visible = age < 10 and not following
+	hint.text = "THE CLEARING     ·     Click to steer or coast     ·     Scroll to zoom     ·     F3 metrics"
+
+func sync_view():
+	hero.position = land.at(motion.point.x,motion.point.y)
+	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z*36
+	camera.size = zoom
+	land.reveal(hero.position)

@@ -1,0 +1,70 @@
+extends SceneTree
+
+var failures := 0
+var m
+func check(ok: bool, description: String):
+	if not ok:
+		failures += 1
+		printerr("FAIL ", description)
+
+func walk(start: Vector2, direction: Vector2, ticks: int):
+	m.point = start
+	m.velocity = Vector2.ZERO
+	for i in ticks:
+		m.step(direction,true,1.0/60)
+
+func _initialize():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	await process_frame
+	m = scene.motion
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	scene._unhandled_input(click)
+	check(scene.following,"toggle on")
+	scene._unhandled_input(click)
+	check(not scene.following,"toggle off")
+	click.button_index = MOUSE_BUTTON_WHEEL_UP
+	click.factor = 35
+	scene._unhandled_input(click)
+	check(scene.zoom==11,"near zoom limit")
+	click.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	scene._unhandled_input(click)
+	check(scene.zoom==22,"far zoom limit")
+	scene.following = true
+	m.velocity = Vector2.RIGHT
+	scene._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(not scene.following and m.velocity.is_zero_approx(),"focus safety")
+	check(scene.land.ground(50,80)>2.9,"grove elevation")
+	check(scene.land.ground(50,55)==0,"level crossing")
+	check(m.steer(Vector2(3,0),720).is_zero_approx(),"dead zone")
+	check(m.steer(Vector2(80,0),720).length()<1,"walk")
+	check(m.steer(Vector2(0,-200),720)==Vector2.UP*-1,"north")
+	for speed in [1.0,.4]:
+		walk(Vector2(50,19),Vector2.DOWN*speed,int(545/speed))
+		check(m.point.y>76,"arch and bridge north")
+		walk(m.point,Vector2.UP*speed,int(545/speed))
+		check(abs(m.point.y-19)<.1,"bridge south")
+	walk(Vector2(40,45),Vector2.DOWN,140)
+	check(m.point.y<51,"bank")
+	walk(Vector2(50,55),Vector2.RIGHT,90)
+	check(m.point.x<51.3,"rail")
+	walk(Vector2(50,38),Vector2(.98,.2),110)
+	check(m.point.x<57 and m.point.y>39,"slide")
+	walk(Vector2(50,77),Vector2(-1,-.2).normalized(),195)
+	walk(m.point,Vector2.LEFT,178)
+	check(m.point.x<12,"overlook")
+	var coast := 0.0
+	for active in [false,true]:
+		walk(Vector2(50,15),Vector2.DOWN,60)
+		var start: float = m.point.y
+		for i in 60:
+			m.step(Vector2.ZERO,active,1.0/60)
+		check(m.velocity.is_zero_approx(),"stop")
+		if not active:
+			coast = m.point.y-start
+		else:
+			check(m.point.y-start<coast and coast>1,"braking beats coasting")
+	print("Route checks, failures = ",failures)
+	quit(failures)
