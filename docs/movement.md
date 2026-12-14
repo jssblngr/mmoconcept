@@ -1,0 +1,40 @@
+# Movement and contact combat
+
+## Confirmed controls
+
+One primary click in the world engages continuous steering. A second releases steering and the character coasts to rest. Support both external mouse and built-in trackpad without requiring a held button. Keep the character centered under a fixed elevated camera. The cursor gives direction continuously. Greater distance from the character increases speed smoothly up to a maximum.
+
+With an appropriate weapon equipped, directing movement into a hostile creature triggers automatic attacks. **Releasing steering alone does not end engagement.** While momentum carries the character toward the creature, attacks remain eligible at their ordinary cadence until that momentum runs out. Centering the cursor on the character or steering even slightly away lets the player deliberately avoid another attack.
+
+## Proposed interpretation for testing
+
+Treat forward effort and visible displacement separately. A creature can block the player's feet while the player continues pressing toward it. Measuring only distance traveled would stop attacks at the instant of contact. On release, decay the remaining forward effort even when collision blocks travel. Never grant a free swing on toggle.
+
+While steering, centering should brake and suppress new attacks immediately. Steering away should suppress them even during the turn animation. After release, preserve the last direction for the coast. Test whether cursor motion during the coast should also cancel attacks. A trackpad user should be able to lift a finger without accidentally changing direction.
+
+Use a small central dead zone. Scale steering distances with the viewport so display resolution does not change control feel. UI clicks must not toggle movement. Propose stopping on focus loss, with an explicit click to resume.
+
+## Playtest cases
+
+Run each case with both devices at 30 and 60 FPS. Record stopping distance, time to rest and attack events. Use the same initial approach speed and attack readiness when comparing runs.
+
+| Situation | Expected result |
+| --- | --- |
+| Move the cursor outward slowly, then back | Smooth transition from slow walk to maximum speed and back to rest |
+| Press into a blocking enemy | Repeated eligible attacks even when collision prevents displacement |
+| Release just before a swing becomes ready | Swing can begin if forward momentum and contact remain |
+| Release with recovery longer than the remaining coast | No extra swing after rest |
+| Center or steer slightly away before the next swing | No new attack against that enemy |
+| Stand idle while an enemy approaches | No automatic retaliation from proximity alone |
+| Click a panel while stationary | No accidental steering |
+
+## Experimental camera and terrain
+
+Start at 55 degrees above horizontal, with the character around 8% of viewport height. Compare 6–13% zoom, orthographic and narrow perspective. Check that trees fade when blocking the player and that equipment silhouettes read at ordinary scale. Try gentle slopes and sliding along rocks before adding overlapping floors. Defer jumping and climbing.
+
+## Open combat decisions
+
+- When does a swing become committed, and when is Balance spent?
+- How does the player select between adjacent creatures without a target menu?
+- Does contact healing coast like an attack, given the healer's personal cost?
+- Where should friendly collision allow defensive lines, and where should it yield to prevent trapping?

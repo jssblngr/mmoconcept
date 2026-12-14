@@ -1,0 +1,33 @@
+# Vision
+
+**Confirmed.** Build an original spiritual successor to Clan Lord. A player who knows a safe passage, recognizes a creature's habits or can rescue a stranger has something valuable to offer. Discovery should change what players can do together.
+
+The world has room for eccentric humor, unsettling mysteries and serious philosophical questions. Exile is a possible theme. The title, setting and origin story remain open. Give the peoples, geography and cultures their own histories. Explore an aquatic civilization and a large highland people early in concept design.
+
+## Life in a small community
+
+- Aim for 20–100 concurrent players. Start with solo learning. Keep solo exploration possible later, with limited experience. Most meaningful progression beyond the opening should require companions.
+- Favor cooperative PvE. Any future competition requires consent. A veteran should feel substantially to overwhelmingly stronger than a newcomer. Preserve the experience of returning to once-dangerous places.
+- **Proposed.** Let a complementary pair make real progress. Reserve harder expeditions for larger groups. Test this with a sparse population before adding group-size requirements.
+- **Proposed.** Let multiple groups contribute to one encounter. Allow outgoing experience shares to five companions through chat or the interface. Count healing and protection alongside damage. Evaluate eligibility per participant, including proximity and activity. Keep mentoring rewards small and separate from ordinary hunting.
+
+## Character identity
+
+**Confirmed.** Start with Fighter and Healer. Keep basic play mouse-driven. Advanced hotkeys should answer situational needs without creating a repetitive rotation. Preserve Health, Balance and Spirit. Fighters manage sustained attack effort. Healers use contact, a healing implement, Spirit and some personal Health to restore allies.
+
+Progression has no level cap. Later gains take longer. Keep exact experience, ranks and formulas out of ordinary play. Show reliable qualitative consequences through dialogue, animation, resource bars and the event log. Design trade-offs that still matter after players work out the math.
+
+**Proposed training loop**
+
+1. Discover a teacher and unlock a lesson in the training ledger.
+2. Choose where future experience goes while traveling. Switching lessons leaves past investment intact.
+3. Improve in the field. Give a clear warning before instruction runs out. Offer a fallback lesson so earned progress is safe.
+4. Return for further instruction. Hidden teachers can reward specialized knowledge, including pathfinding.
+
+Reduce experience from increasingly easy creatures until trivial encounters give none. Combat training should influence this assessment. Learning a language should leave it unchanged.
+
+**Commitment.** Complete untraining is rare and permanently costly. A 30% loss is a candidate only. Model lost experience and lost ranks separately before choosing a penalty. With nonlinear costs they represent different amounts of play. Let players address imperfect choices through further training.
+
+**Proposed recovery.** A healer's rescue costs no experience. Voluntary departure returns the fallen character to an attuned temple and costs progress toward the next rank. Protect completed training. Test a limit on negative progress.
+
+**Deferred.** Advanced specializations, a restricted secondary discipline, mystic pursuits, shared professions, specialized training exchanges, distant and group healing, and very slow offline library study.
