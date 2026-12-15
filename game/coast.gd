@@ -22,6 +22,7 @@ var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
 var bundles := []
 var tending := false
+var save_clock := 0.0
 var action := Button.new()
 var bag_button := Button.new()
 
@@ -79,9 +80,13 @@ func _ready():
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.dismissed.connect(panel.toggle)
+	book.bind(fight)
 	if get_tree().current_scene == self and not book.restore(Wardrobe.SAVE):
 		book.file = ""
 		fight.log_event("Unreadable save. Saving off.")
+	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
+	if fight.player.health<=0:
+		hero.fallen = 1
 	refresh()
 	for button in [action,bag_button]:
 		add_child(button)
@@ -113,6 +118,10 @@ func stop():
 func _notification(what):
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		stop()
+		persist()
+
+func _exit_tree():
+	persist()
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed:
@@ -149,8 +158,13 @@ func _physics_process(dt: float):
 	var before: Vector2 = motion.point
 	var heading: Vector2 = motion.steer(offset,size.y)
 	if fight.player.health>0:
+		var hp: float = fight.player.health
 		fight.step(heading,following,dt)
 		recover(dt)
+		save_clock += dt
+		if hp!=fight.player.health and not tending or (save_clock>=.25 and (before!=motion.point or following or tending or fight.player.balance<fight.player.capacity or dirty)):
+			persist()
+		dirty = dirty or before!=motion.point or hp!=fight.player.health or fight.player.balance<fight.player.capacity
 		if fight.player.health<=0:
 			stop()
 	present(motion.point-before,dt)
@@ -207,9 +221,13 @@ func refresh():
 	hero.dress(book.worn.Mantle,book.worn.Head)
 	panel.refresh(book)
 
+var dirty := false
+
 func persist():
+	save_clock = 0
+	dirty = false
 	if not book.save():
-		fight.log_event("Could not save your satchel.")
+		fight.log_event("Could not save your journey.")
 
 func equip():
 	refresh()
@@ -235,9 +253,11 @@ func reset(wipe: bool):
 	age = 0
 	for model in creatures:
 		model.reset_stride()
+	book.bind(fight)
 	if wipe:
 		var path := book.file
 		book = Wardrobe.new()
+		book.bind(fight)
 		book.file = path
 		refresh()
 		persist()
@@ -247,6 +267,10 @@ func reset(wipe: bool):
 func reward(kind: Dictionary, point: Vector2):
 	if book.learn(kind)>0:
 		fight.log_event("You learn from the hunt.")
+	var items := book.spoils(kind)
+	persist()
+	if items.is_empty():
+		return
 	var marker := Node3D.new()
 	add_child(marker)
 	marker.position = land.at(point.x,point.y)
@@ -255,11 +279,7 @@ func reward(kind: Dictionary, point: Vector2):
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var pending := []
-	for b in bundles:
-		pending.append_array(b.items)
-	bundles.append({"marker":marker,"point":point,"items":book.spoils(kind,pending),"life":90.0})
-	persist()
+	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0})
 
 func nearby(b) -> bool:
 	return motion.point.distance_to(b.point)<4.75
@@ -294,14 +314,16 @@ func interact():
 		stop()
 		motion.point = motion.START
 		fight.player = Encounter.Player.new()
+		book.bind(fight)
 		fight.player.health = 25
+		persist()
 		fight.engaged = null
 		present(Vector2.ZERO,0)
 		fight.log_event("The font calls you home.")
 	elif bundles.any(nearby):
 		stop()
 		collect()
-	elif safe() and fight.player.health<Encounter.Player.MAX_HEALTH:
+	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
 
@@ -311,9 +333,9 @@ func recover(dt: float):
 	if following or not safe() or fight.player.health<=0:
 		tending = false
 		return
-	var rate := 8.0+minf(4,book.practice/45.0)
-	fight.player.health = minf(Encounter.Player.MAX_HEALTH,fight.player.health+dt*rate)
-	if fight.player.health>=Encounter.Player.MAX_HEALTH:
+	var rate := 10.0
+	fight.player.health = minf(fight.player.vitality,fight.player.health+dt*rate)
+	if fight.player.health>=fight.player.vitality:
 		tending = false
 		fight.log_event("The waters settle. You are well.")
 
@@ -329,7 +351,7 @@ func update_actions(dt: float):
 		prompt = "E    Return to the font"
 	elif bundles.any(nearby):
 		prompt = "E    Gather spoils nearby"
-	elif safe() and fight.player.health<Encounter.Player.MAX_HEALTH:
+	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
 	action.visible = prompt!=""
 	action.text = prompt

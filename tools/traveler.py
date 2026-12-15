@@ -17,7 +17,7 @@ assert (
     hashlib.sha256(source.read_bytes()).hexdigest()
     == "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
 )
-outfit = sys.argv[-2] if sys.argv[-2] in ("tide", "tunic") else "traveler"
+outfit = sys.argv[-2] if sys.argv[-2] in ("tide", "tunic", "fern", "dusk") else "traveler"
 rng = Random(26)
 tau = pi * 2
 
@@ -411,6 +411,17 @@ def mantle():
                      "184869","e3ad50","ffe4a0","349e97","123448"][j]
                 if j == 5 and i % 4 == 0:
                     c = "edbf6e"
+            elif outfit == "dusk":
+                # Two pointed swallow tails with a high central notch.
+                h += t**2 * b**3 * (.29*cos(5*a) - .045)
+                y -= .075*t*b**3
+                c = ["33274b","b28ac8","59387c","332047","694398",
+                     "44285f","362354","f9d390","885398","271534"][j]
+                if j == 6 and i % 4 == 0:
+                    c = "ffe5bd"
+            elif outfit == "fern":
+                c = ["203d39","ded486","7c9d4b","365034","73953b",
+                     "456439","29492c","e8b357","82953d","193831"][j]
             # Pull front folds up toward the clasp, leaving the back free.
             h += 0.028 * (1 - b) ** 3 * sin(3 * a + 5 * t)
             # Ease over the rear sleeve as the elbow swings back.
@@ -438,7 +449,7 @@ for z, r, d, c in [
 ]:
     loft(
         "Chest",
-        "286779" if outfit == "tide" else c,
+        {"tide":"286779","dusk":"643874","fern":"395836"}.get(outfit,c),
         [
             (z - 0.037, 0, 0, r * 0.74, d * 0.82, 0.54),
             (z, 0, 0, r, d),

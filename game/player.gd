@@ -14,3 +14,5 @@ var cooldown := 0.0
 var flash := 0.0
 var exhausted := false
 var swing_direction := Vector2.DOWN
+var capacity := MAX_BALANCE
+var vitality := MAX_HEALTH

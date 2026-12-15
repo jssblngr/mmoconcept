@@ -35,3 +35,21 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 		else:
 			next.x = origin.x
 	return next.clamp(Vector2(9,4), Vector2(96,96))
+
+func clear_spot(p: Vector2) -> bool:
+	if p!=p.clamp(Vector2(9,4),Vector2(96,96)) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
+		return false
+	for o in obstacles:
+		if p.distance_to(Vector2(o.x,o.y))<o.z-.001:
+			return false
+	return true
+
+func resume(p: Vector2) -> Vector2:
+	if clear_spot(p):
+		return p
+	for ring in range(1,33):
+		for i in 24:
+			var candidate := p+Vector2.from_angle(i*TAU/24)*ring*.25
+			if clear_spot(candidate):
+				return candidate
+	return START

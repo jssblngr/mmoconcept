@@ -6,6 +6,9 @@ func _initialize():
 func run():
 	var actor = preload("res://traveler.gd").new()
 	root.add_child(actor)
+	for cut in ["fern","dusk"]:
+		if "--"+cut in OS.get_cmdline_user_args():
+			actor.dress(cut,"crown")
 	if "--tide" in OS.get_cmdline_user_args():
 		actor.dress("tide","crown")
 	# Inspect the imported clips independently of runtime blending.

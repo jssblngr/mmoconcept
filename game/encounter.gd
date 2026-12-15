@@ -10,13 +10,13 @@ const RAT := {
 	"chase_speed":3.2, "return_speed":2.4, "aggro_radius":2.65,
 	"leash":5.0, "give_up_distance":4.2, "wake_leash":4.4,
 	"damage":5.0, "guard_reduction":2.0, "radius":.33, "respawn":26.0,
-	"xp":12, "limit":180, "drops":{"grain":.25,"tide":0.0},
+	"xp":12, "limit":180, "drops":{"grain":.09},
 }
 const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
 	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0,
-	"xp":40, "limit":960, "drops":{"silk":.5,"crown":0.0},
+	"xp":40, "limit":960, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 3.1,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
@@ -110,7 +110,7 @@ func advance_creature(s: Creature, dt: float):
 func bite(s: Creature, direction: Vector2):
 	s.cooldown = s.definition.bite_interval
 	s.lunge = .28
-	var guard := player.balance/Player.MAX_BALANCE
+	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
 	if rng.randf()<.06+.24*guard*(1-exposure):
 		log_event("You evade the bite.")
@@ -138,7 +138,7 @@ func step(heading: Vector2, active: bool, dt: float):
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
-	player.balance = minf(Player.MAX_BALANCE,player.balance+Player.REGEN*dt)
+	player.balance = minf(player.capacity,player.balance+Player.REGEN*dt)
 	# Releasing the toggle preserves momentum. Active braking cancels intent.
 	var intent: Vector2 = heading if active else motion.velocity
 	if not intent.is_zero_approx():

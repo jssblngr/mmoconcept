@@ -27,9 +27,9 @@ func gauge(y: float, title: String, amount: float, maximum: float, color: Color)
 func _draw():
 	if not fight:
 		return
-	gauge(20,"Health",fight.player.health,Player.MAX_HEALTH,Color("c85342"))
-	gauge(54,"Balance",fight.player.balance,Player.MAX_BALANCE,Color("dfa343"))
-	draw_rect(Rect2(108+147*Player.COST/Player.MAX_BALANCE,61,2,15),PAPER)
+	gauge(20,"Health",fight.player.health,fight.player.vitality,Color("c85342"))
+	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
+	draw_rect(Rect2(108+147*Player.COST/fight.player.capacity,61,2,15),PAPER)
 	if fight.player.exhausted:
 		panel(Rect2(20,135,204,30))
 		text_at(Vector2(32,155),"Recovering balance…",GOLD)

@@ -92,6 +92,7 @@ func arc_anchor() -> Vector3:
 
 # Share immutable skins across actors. Only the live skeleton owns animation state.
 const CUTS = {"ember": MODEL, "tide": preload("res://art/tide.glb"),
+	"fern": preload("res://art/fern.glb"), "dusk": preload("res://art/dusk.glb"),
 	"": preload("res://art/tunic.glb")}
 static var skins := {}
 var circlet: BoneAttachment3D

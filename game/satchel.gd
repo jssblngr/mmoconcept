@@ -95,7 +95,7 @@ func title(value: String,y: int,font_size:=16,color:=PAPER,x:=0,width:=348):
 	draw_string(ThemeDB.fallback_font,Vector2(x,y),value,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,color)
 
 func socket(x: int,y: int,id: String,equipped: bool):
-	var rect := Rect2(x,y,54,54)
+	var rect := Rect2(x,y,44,48)
 	var active := selected==id and equipped==worn
 	frame(rect,Color("354334") if active else DARK,PAPER if rect.has_point(hover) else GOLD if active else Color("786440"))
 	if id=="":
@@ -105,8 +105,8 @@ func socket(x: int,y: int,id: String,equipped: bool):
 	var color := Color(Wardrobe.ITEMS[id].color)
 	draw_set_transform(center)
 	match id:
-		"ember","tide":
-			var hem := 16 if id=="ember" else 6
+		"ember","tide","fern","dusk":
+			var hem := 16 if id!="tide" else 6
 			var outline := PackedVector2Array([Vector2(-6,-15),Vector2(-15,-7),Vector2(-18,hem),Vector2(0,hem+3),Vector2(18,hem),Vector2(15,-7),Vector2(6,-15)])
 			draw_colored_polygon(outline,color)
 			draw_polyline(outline,GOLD,2,true)
@@ -125,7 +125,7 @@ func socket(x: int,y: int,id: String,equipped: bool):
 				draw_line(Vector2(16*side,-4),Vector2(19*side,-16),Color("df5726"),5,true)
 	draw_set_transform(Vector2.ZERO)
 	if not equipped and book.bag[id]>1:
-		title(str(book.bag[id]),y+49,13,PAPER,x+27,26)
+		title(str(book.bag[id]),y+45,13,PAPER,x+18,26)
 
 func _draw():
 	if not book:
@@ -144,10 +144,10 @@ func _draw():
 		socket(24+i*246,125,book.worn[slot],true)
 		title(slot,200,14,MUTED,10+i*246,82)
 	title("Turn left   ·   Turn right",299,14,MUTED)
-	title("S A T C H E L",336,14,GOLD)
+	title("S A T C H E L    ·    %d glints"%book.purses,336,14,GOLD)
 	var ids: Array = book.bag.keys()
-	for i in 5:
-		socket(23+62*i,351,ids[i] if i<ids.size() else "",false)
+	for i in 7:
+		socket(13+46*i,351,ids[i] if i<ids.size() else "",false)
 	var item = Wardrobe.ITEMS[selected]
 	title(item.title,437,19)
 	title(item.note,464,14,MUTED)

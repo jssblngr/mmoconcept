@@ -2,6 +2,8 @@ extends RefCounted
 
 const ITEMS := {
 	"ember": {"title":"Ember mantle","slot":"Mantle","note":"Road wool with a long copper drape.","color":"ec7231"},
+	"fern": {"title":"Fern mantle","slot":"Mantle","note":"Deep green wool with a saffron selvage.","color":"65a45a"},
+	"dusk": {"title":"Vesper tails","slot":"Mantle","note":"Split indigo silk with a starry border.","color":"9365c8"},
 	"tide": {"title":"Tidekeeper’s cape","slot":"Mantle","note":"A grain porter’s short coat, edged in gold.","color":"39b9b7"},
 	"crown": {"title":"Bristle circlet","slot":"Head","note":"Two lacquered spines in a brass band.","color":"f5a54e"},
 	"grain": {"title":"Sun barley","slot":"","note":"Sweet grain from the ruined malt house.","color":"f6c269"},
@@ -32,64 +34,132 @@ func change(id: String, remove: bool) -> bool:
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
 
+const STOCK := {"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
+const PRICES := {"grain":2,"silk":4}
+const LESSONS := ["Endurance","Poise"]
+const FIRST_PAY := 3
+var purses := 0
+var visits := []
+var rats := 0
+var paid := false
+var focus := ""
+var lessons := {"Endurance":0,"Poise":0}
+var fight
+var checkpoint := {}
+var archive = preload("res://archive.gd").new()
+
+func trade(who: String,id: String) -> bool:
+	if who=="factor" and PRICES.has(id) and bag.get(id,0)>0:
+		purses += PRICES[id]
+		bag[id] -= 1
+		if bag[id]==0:
+			bag.erase(id)
+		return true
+	var price: int = STOCK.get(who,{}).get(id,-1)
+	if price<0 or purses<price or bag.has(id) or worn.values().has(id):
+		return false
+	purses -= price
+	add(id)
+	return true
+
+func wages() -> bool:
+	if rats<3 or paid:
+		return false
+	paid = true
+	purses += FIRST_PAY
+	return true
+
+func rank_for(xp: int) -> int:
+	return floori((sqrt(1.0+xp/5.0)-1)/2)
+
+func apply_training():
+	if fight:
+		fight.player.vitality = 100+8*rank_for(lessons.Endurance)
+		fight.player.capacity = 100+6*rank_for(lessons.Poise)
+
+func study(subject: String):
+	if subject in LESSONS:
+		focus = subject
+		lessons[focus] += practice-lessons.Endurance-lessons.Poise
+		apply_training()
+
 func learn(kind: Dictionary) -> int:
+	if kind.name=="granary rat":
+		rats += 1
 	var gain := ceili(kind.xp*maxf(0,1.0-float(practice)/kind.limit))
 	practice += gain
+	if focus!="":
+		var prior := rank_for(lessons[focus])
+		lessons[focus] += gain
+		if prior<rank_for(lessons[focus]):
+			apply_training()
+			if fight:
+				fight.log_event(focus+" deepens.")
 	return gain
 
-# A wearable is unique. Supplies always drop, with a chance of a second.
-func spoils(kind: Dictionary, pending: Array) -> Array[String]:
+func spoils(kind: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	for id in kind.drops:
-		if ITEMS[id].slot!="":
-			if not bag.has(id) and not worn.values().has(id) and not pending.has(id):
-				found.append(id)
-		else:
+		if rolls.randf()<kind.drops[id]:
 			found.append(id)
-			if rolls.randf()<kind.drops[id]:
-				found.append(id)
 	return found
 
 func lesson() -> String:
-	if practice >= 180:
-		return "The granary holds no more lessons."
-	if practice >= 60:
-		return "Your footing grows surer."
-	return "Still learning the trails."
+	if focus=="":
+		return "Seek a teacher in the village."
+	var xp: int = lessons[focus]
+	var rank := rank_for(xp)
+	var left := xp-20*rank*(rank+1)
+	var progress := float(left)/(40*(rank+1))
+	return focus+"   ·   "+("Nearly there" if progress>.75 else "Taking hold" if progress>.3 else "Finding your feet")
+
+func bind(encounter):
+	fight = encounter
+	apply_training()
 
 func save() -> bool:
-	if file == "":
+	if file=="":
 		return true
-	var temp := FileAccess.open(file+".new",FileAccess.WRITE)
-	if not temp:
-		return false
-	temp.store_string(JSON.stringify({"worn":worn,"bag":bag,"practice":practice}))
-	temp.flush()
-	var ok := temp.get_error()==OK
-	temp.close()
-	return ok and DirAccess.rename_absolute(ProjectSettings.globalize_path(file+".new"),ProjectSettings.globalize_path(file))==OK
+	if fight:
+		var p = fight.player
+		var point: Vector2 = fight.motion.point
+		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
+			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
+			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
+	return archive.write(file,{"version":2,"worn":worn,"bag":bag,"practice":practice,
+		"focus":focus,"lessons":lessons,"purses":purses,"rats":rats,"paid":paid,
+		"visits":visits,"state":checkpoint})
 
 func restore(path: String) -> bool:
 	file = path
-	if not FileAccess.file_exists(path):
+	var data = archive.read(path,ITEMS,LESSONS)
+	if data==null:
+		file = ""
+		return false
+	if data.is_empty():
 		return true
-	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Dictionary or not data.get("bag") is Dictionary or not data.get("worn") is Dictionary:
-		return false
-	if typeof(data.get("practice"))!=TYPE_FLOAT or data.practice<0 or data.practice>10000:
-		return false
-	for slot in worn:
-		var id = data.worn.get(slot)
-		if id!="" and (not ITEMS.has(id) or ITEMS[id].slot!=slot):
-			return false
-	for id in data.bag:
-		var count = data.bag[id]
-		if not ITEMS.has(id) or typeof(count)!=TYPE_FLOAT or count<1 or count!=floor(count):
-			return false
-	bag.clear()
-	for id in data.bag:
-		bag[id] = int(data.bag[id])
-	for slot in worn:
-		worn[slot] = data.worn[slot]
+	worn = data.worn
+	bag = data.bag
+	for id in bag:
+		bag[id] = int(bag[id])
 	practice = int(data.practice)
+	focus = data.get("focus","")
+	lessons = data.get("lessons",{"Endurance":0,"Poise":0})
+	for key in lessons:
+		lessons[key] = int(lessons[key])
+	purses = int(data.get("purses",0))
+	rats = int(data.get("rats",0))
+	paid = data.get("paid",false)
+	visits = data.get("visits",[])
+	checkpoint = data.get("state",{})
+	apply_training()
+	if fight and checkpoint:
+		var c := checkpoint
+		fight.motion.point = fight.motion.resume(Vector2(c.x,c.n))
+		var p = fight.player
+		p.health = minf(c.hp,p.vitality)
+		p.balance = minf(c.balance,p.capacity)
+		p.cooldown = c.cooldown
+		p.facing = Vector2(c.dx,c.dn).normalized()
+		p.swing_direction = Vector2(c.sx,c.sn).normalized()
 	return true
