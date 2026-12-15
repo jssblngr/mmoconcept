@@ -26,9 +26,15 @@ var save_clock := 0.0
 var action := Button.new()
 var bag_button := Button.new()
 
+const Residents = preload("res://residents.gd")
+var neighbors := preload("res://neighbors.gd").new()
+var talk := preload("res://conversation.gd").new()
+
 func _ready():
 	add_child(land)
 	land.build(motion)
+	add_child(neighbors)
+	neighbors.populate(land)
 	add_child(hero)
 	hero.pose(Vector2.ZERO,0,fight.player)
 	hero.add_child(streak)
@@ -77,6 +83,8 @@ func _ready():
 	info.position = Vector2(20,132)
 	build_font()
 	fight.defeated.connect(reward)
+	add_child(talk)
+	talk.choose.connect(respond)
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.dismissed.connect(panel.toggle)
@@ -127,6 +135,15 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
+				if talk.visible:
+					talk.hide()
+					return
+				var id := Residents.nearest(motion.point)
+				if id and fight.player.health>0:
+					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
+					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
+						converse(id)
+						return
 				following = not following and fight.player.health>0
 				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
@@ -136,6 +153,7 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
+				talk.hide()
 				stop()
 				if panel.visible:
 					panel.toggle()
@@ -170,6 +188,7 @@ func _physics_process(dt: float):
 	present(motion.point-before,dt)
 
 func present(travel: Vector2, dt: float):
+	neighbors.animate(motion.point,dt)
 	update_actions(dt)
 	for i in creatures.size():
 		var animal = fight.actors[i]
@@ -193,8 +212,8 @@ func present(travel: Vector2, dt: float):
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom]
-	hint.visible = age < 12 and not following and not panel.visible and fight.player.health>0
-	hint.text = "Click to steer or coast    ·    Follow the grain east to hunt rats    ·    Press toward a foe to swing"
+	hint.visible = age < 12 and not following and not panel.visible and not talk.visible and fight.player.health>0
+	hint.text = "Click to steer or coast    ·    Kettlewick west    ·    Malt house east    ·    Press toward a foe to swing"
 
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)
@@ -235,10 +254,12 @@ func equip():
 	persist()
 
 func open_bag():
+	talk.hide()
 	stop()
 	panel.toggle()
 
 func reset(wipe: bool):
+	talk.hide()
 	stop()
 	if panel.visible:
 		panel.toggle()
@@ -262,6 +283,8 @@ func reset(wipe: bool):
 		refresh()
 		persist()
 		fight.log_event("Fresh traveler.")
+	else:
+		persist()
 	present(Vector2.ZERO,0.0)
 
 func reward(kind: Dictionary, point: Vector2):
@@ -323,6 +346,10 @@ func interact():
 	elif bundles.any(nearby):
 		stop()
 		collect()
+	elif talk.visible:
+		talk.hide()
+	elif Residents.nearest(motion.point):
+		converse(Residents.nearest(motion.point))
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
@@ -346,12 +373,72 @@ func update_actions(dt: float):
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)
+	var id := Residents.nearest(motion.point)
+	if talk.visible and (id!=talk.speaker or fight.player.health<=0 or threatened()):
+		talk.hide()
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = "E    Return to the font"
 	elif bundles.any(nearby):
 		prompt = "E    Gather spoils nearby"
+	elif id and not tending and not threatened():
+		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
-	action.visible = prompt!=""
+	action.visible = prompt!="" and not talk.visible
 	action.text = prompt
+
+func threatened() -> bool:
+	return fight.actors.any(func(s): return s.health>0 and s.alert)
+
+func converse(id: String):
+	if not id or Residents.nearest(motion.point)!=id or threatened() or fight.player.health<=0:
+		return
+	stop()
+	if panel.visible:
+		panel.toggle()
+	talk.begin(id,book)
+	persist()
+
+func respond(key: String):
+	var id := talk.speaker
+	if not talk.visible or key=="leave" or id!=Residents.nearest(motion.point) or threatened() or fight.player.health<=0:
+		talk.hide()
+		return
+	var person = Residents.PEOPLE[id]
+	if person.topics.has(key):
+		talk.message = person.topics[key]
+	elif id=="care" and key=="aid":
+		if safe() and fight.player.health<fight.player.vitality:
+			tending = true
+			fight.log_event("Sella cools your wounds.")
+			talk.hide()
+		else:
+			talk.message = "Stand by the ring, just east of me." if not safe() else "Nothing here that needs a stitch."
+	elif id=="master" and key in Wardrobe.LESSONS:
+		book.study(key)
+		talk.message = key+" it is. From here on, every hard fight counts toward it. "+book.lesson()+"."
+	elif id=="master" and key=="review":
+		talk.message = book.lesson()+". "
+		for subject in Wardrobe.LESSONS:
+			var rank := book.rank_for(book.lessons[subject])
+			talk.message += subject+" — "+("untried" if not book.lessons[subject] else "a start" if not rank else "strong" if rank>2 else "improved")+". "
+		if book.practice>=180:
+			talk.message += "You’ve outgrown the rats."
+	elif id=="host" and key=="pay" and book.wages():
+		talk.message = "Three glints. And if anyone asks, those were very large rats."
+	elif Wardrobe.ITEMS.has(key):
+		var item = Wardrobe.ITEMS[key]
+		if book.trade(id,key):
+			if item.slot:
+				panel.selected = key
+				talk.message = item.title+" is yours. Try it on in your satchel."
+			else:
+				talk.message = "Good stock. I’ll take it. You’ve earned %d glints."%Wardrobe.PRICES[key]
+		elif book.bag.has(key) or book.worn.values().has(key):
+			talk.message = "You already have one."
+		else:
+			talk.message = "A few glints short, I’m afraid." if item.slot else "Bring some along next time."
+	refresh()
+	persist()
+	talk.queue_redraw()

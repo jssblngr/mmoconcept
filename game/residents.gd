@@ -1,0 +1,35 @@
+extends RefCounted
+
+const REACH := 2.65
+const PEOPLE := {
+	"care":{"title":"Sella  ·  Well tender","place":Vector2(46.55,22.7),"cut":"care","size":Vector3(.96,.94,.96),
+		"hello":"A moment by the water? You look as though you’ve been somewhere with teeth.",
+		"topics":{"Who lives here?":"Follow the paving west to Kettlewick. Bram teaches by the practice yard. At the inn, ask about work."}},
+	"master":{"title":"Bram  ·  Road guard","place":Vector2(37.7,18.65),"cut":"","size":Vector3(1.19,1.08,1.19),
+		"hello":"Choose what to work on. Endurance adds Health. Poise lets you hold more Balance. Take it out on the rats, then come see me.",
+		"topics":{"Can I change my mind?":"Often, if you like. You keep what you’ve learned. When the rats teach you nothing, cross the arch. Mind the bristles."}},
+	"host":{"title":"Orris  ·  The Copper Kettle","place":Vector2(29.5,26.13),"cut":"host","size":Vector3(1.29,.97,1.24),
+		"hello":"Pull up a stool. The short one’s mine. The shorter one used to be mine.",
+		"topics":{"Any work?":"Three fewer rats in the malt house and I’ll pay three glints, once. East past the well. Nib buys any sound barley.",
+			"Why the empty malt house?":"When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",
+			"Who stitched that hem?":"Someone who likes the sound of the surf more than the sound of my customers. Look for purple thread."}},
+	"factor":{"title":"Nib  ·  Malt factor","place":Vector2(40.3,23.2),"cut":"factor","size":Vector3(1.13,.89,1.13),
+		"hello":"Barley for the kettle. Silk for the sieve. If you fancy a little brasswork, I make that too.",
+		"topics":{}},
+	"loom":{"title":"Vey  ·  Clothier","place":Vector2(22.75,22.55),"cut":"loom","size":Vector3(.94,1.05,.94),
+		"hello":"The porters wore blue so we could count them home through the dust. The green is just for pleasure.",
+		"topics":{"What’s a glint?":"A brass flake stamped with the well ring. Orris pays in them. So does Nib, if you have barley or silk."}},
+	"reed":{"title":"Ula  ·  Salt dyer","place":Vector2(12.8,12.5),"cut":"reed","size":Vector3(.96,1.1,.96),
+		"hello":"Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
+		"topics":{"The bell below the kiln":"You heard it too? How odd. It’s hanging out beyond the breakers."}},
+}
+
+static func nearest(p: Vector2) -> String:
+	var best := REACH
+	var result := ""
+	for id in PEOPLE:
+		var distance := p.distance_to(PEOPLE[id].place)
+		if distance<best:
+			best = distance
+			result = id
+	return result

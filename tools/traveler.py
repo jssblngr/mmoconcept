@@ -18,6 +18,15 @@ assert (
     == "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
 )
 outfit = sys.argv[-2] if sys.argv[-2] in ("tide", "tunic", "fern", "dusk") else "traveler"
+residents = {
+    # cut, wool, hair, complexion
+    "host": ("tunic", "994229", "dbb384", "a55836"),
+    "loom": ("tide", "974160", "332023", "864528"),
+    "reed": ("dusk", "343149", "d7d0b6", "b18060"),
+    "factor": ("tunic", "be8732", "734329", "d79158"),
+    "care": ("fern", "d4c990", "c5bda4", "ad6241"),
+}
+export_name = sys.argv[-2] if sys.argv[-2] in residents else outfit
 rng = Random(26)
 tau = pi * 2
 
@@ -139,6 +148,8 @@ teal, leather, trim, brass, skin, hair = (
     "cd8156",
     "42221c",
 )
+if export_name in residents:
+    outfit, teal, hair, skin = residents[export_name]
 bones = {
     "Hips": (None, 0, 0, 0.96),
     "Chest": ("Hips", 0, 0, 1.07),
@@ -657,6 +668,9 @@ for name, (parent, x, y, z) in bones.items():
         b.parent = rig.edit_bones[parent]
 bpy.ops.object.mode_set(mode="OBJECT")
 m = bpy.data.meshes.new("Mantle")
+if export_name in residents:
+    carried = set(parts["Carry"])
+    F = [f for f in F if f[0] not in carried]
 if outfit == "tunic":
     hidden = set(parts["Mantle"])
     F = [f for f in F if f[0] not in hidden]
@@ -912,7 +926,7 @@ if outfit != "tunic":
     check_mantle()
 scene.frame_set(0)
 bpy.ops.export_scene.gltf(
-    filepath=str(root / f"game/art/{outfit}.glb"),
+    filepath=str(root / f"game/art/{export_name}.glb"),
     export_animations=outfit == "traveler",
     export_format="GLB",
     export_vertex_color="ACTIVE",

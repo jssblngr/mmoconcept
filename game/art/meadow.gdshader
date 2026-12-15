@@ -27,5 +27,13 @@ void fragment() {
 	float yard = max(abs(local.x)*.84,abs(local.y));
 	vec3 floor_stone = texture(causeway,vec2(abs(mod(local.x+1.2,4.8)-2.4)-1.2,local.y-13.)/48.+.5).rgb;
 	ALBEDO = mix(ALBEDO,floor_stone*vec3(.71,.61,.49),1.-smoothstep(2.12,3.22,yard));
+	// Crooked west lane, cobbled common and narrow path to the dye beds.
+	float crossroad = field.y-21.-sin(field.x*.42);
+	float spur = field.x-35.+sin(field.y*.65)*1.2;
+	float court = length((field-vec2(31.,21.))*vec2(.64,1.)) - 2.2;
+	float street = min(abs(crossroad)*1.24,min(court,abs(spur)*1.85+max(0.,field.y-21.)));
+	vec2 setts = vec2(abs(mod(field.x,4.8)-2.4)-1.2,abs(mod(field.y,12.)-6.)-15.);
+	vec3 cobble = texture(causeway,setts/48.+.5).rgb;
+	ALBEDO = mix(ALBEDO,cobble*vec3(.82,.73,.64),(1.-smoothstep(.86,2.44,street))*smoothstep(15.,21.,field.x)*(1.-smoothstep(45.,50.,field.x))*smoothstep(9.,13.,field.y));
 	ROUGHNESS = 1.;
 }

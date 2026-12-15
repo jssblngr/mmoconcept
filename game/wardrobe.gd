@@ -38,7 +38,7 @@ const STOCK := {"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5
 const PRICES := {"grain":2,"silk":4}
 const LESSONS := ["Endurance","Poise"]
 const FIRST_PAY := 3
-var purses := 0
+var glints := 0
 var visits := []
 var rats := 0
 var paid := false
@@ -50,15 +50,15 @@ var archive = preload("res://archive.gd").new()
 
 func trade(who: String,id: String) -> bool:
 	if who=="factor" and PRICES.has(id) and bag.get(id,0)>0:
-		purses += PRICES[id]
+		glints += PRICES[id]
 		bag[id] -= 1
 		if bag[id]==0:
 			bag.erase(id)
 		return true
 	var price: int = STOCK.get(who,{}).get(id,-1)
-	if price<0 or purses<price or bag.has(id) or worn.values().has(id):
+	if price<0 or glints<price or bag.has(id) or worn.values().has(id):
 		return false
-	purses -= price
+	glints -= price
 	add(id)
 	return true
 
@@ -66,7 +66,7 @@ func wages() -> bool:
 	if rats<3 or paid:
 		return false
 	paid = true
-	purses += FIRST_PAY
+	glints += FIRST_PAY
 	return true
 
 func rank_for(xp: int) -> int:
@@ -127,7 +127,7 @@ func save() -> bool:
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
 	return archive.write(file,{"version":2,"worn":worn,"bag":bag,"practice":practice,
-		"focus":focus,"lessons":lessons,"purses":purses,"rats":rats,"paid":paid,
+		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint})
 
 func restore(path: String) -> bool:
@@ -147,7 +147,7 @@ func restore(path: String) -> bool:
 	lessons = data.get("lessons",{"Endurance":0,"Poise":0})
 	for key in lessons:
 		lessons[key] = int(lessons[key])
-	purses = int(data.get("purses",0))
+	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))
 	paid = data.get("paid",false)
 	visits = data.get("visits",[])

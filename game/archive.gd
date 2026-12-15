@@ -26,7 +26,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version!=2 or not count(d.get("purses")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version!=2 or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or d.lessons.size()!=2:
 		return false

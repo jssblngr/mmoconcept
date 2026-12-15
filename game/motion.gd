@@ -5,6 +5,7 @@ const PITCH := 34.0
 const START := Vector2(50,22)
 var point := START
 var velocity := Vector2.ZERO
+var walls: Array[Rect2] = []
 var obstacles: Array[Vector3] = []
 var max_speed := 6.5
 var acceleration := 24.0
@@ -28,6 +29,16 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 		var diff := next - Vector2(o.x,o.y)
 		if diff.length_squared() < o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
+	for wall in walls:
+		if wall.has_point(next):
+			if origin.x<=wall.position.x:
+				next.x = wall.position.x-.001
+			elif origin.x>=wall.end.x:
+				next.x = wall.end.x
+			elif origin.y<=wall.position.y:
+				next.y = wall.position.y-.001
+			else:
+				next.y = wall.end.y
 	# Keep the channel solid except on the deck. Slide along the bank or rail.
 	if abs(next.y-55)<4.3 and abs(next.x-50)>1.23:
 		if abs(origin.y-55)>=4.3:
@@ -39,6 +50,9 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 func clear_spot(p: Vector2) -> bool:
 	if p!=p.clamp(Vector2(9,4),Vector2(96,96)) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
 		return false
+	for wall in walls:
+		if wall.has_point(p):
+			return false
 	for o in obstacles:
 		if p.distance_to(Vector2(o.x,o.y))<o.z-.001:
 			return false

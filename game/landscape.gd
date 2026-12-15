@@ -9,7 +9,8 @@ var stone_material := ShaderMaterial.new()
 var terrain := SurfaceTool.new()
 
 func ground(x: float,n: float) -> float:
-	return 3*smoothstep(60,81,n) + (0.42*sin(x*.29)+.28*cos(n*.46))*smoothstep(5,18,abs(x-50))*smoothstep(5,15,abs(n-55))
+	var outside := smoothstep(0,5,maxf(absf(x-29)-15,absf(n-21)-12))
+	return 3*smoothstep(60,81,n) + outside*(0.42*sin(x*.29)+.28*cos(n*.46))*smoothstep(5,18,abs(x-50))*smoothstep(5,15,abs(n-55))
 
 func at(x: float,n: float,y:=0.0) -> Vector3:
 	return Vector3(x,ground(x,n)+y,-n)
@@ -69,6 +70,8 @@ func rock(x,n,r,blocking=true):
 		var size := .69+.17*sin(x*1.79+n)
 		piece("bank",at(x,n+.19*sin(x*1.37),-.09),Vector3(size*1.34,size*1.08,size),"eadac2",angle)
 		piece("bank",at(x+.36,n+.49*sign(55-n),-.27),Vector3(.56,.68,.49),"bab6a9",-angle)
+	elif village_plot(x,n):
+		return
 	elif abs(x-50)<23 and n>7 and n<51:
 		placed_asset(preload("res://art/shale0.glb"),at(x,n),r,angle)
 	else:
@@ -86,7 +89,12 @@ func placed_asset(asset: PackedScene, pos: Vector3, size: float, angle: float):
 		mesh.material_override = stone_material
 	return model
 
+func village_plot(x,n):
+	return x>=11 and x<=44 and n>=8 and n<=33
+
 func pine(x,n,h):
+	if village_plot(x,n):
+		return
 	solid(x,n,.34)
 	plants.tree(at(x,n),h*(.77 if x==44 and n==40 else 1.12))
 
@@ -201,6 +209,10 @@ func build(world):
 			var pos: Vector3 = trunk+Vector3.RIGHT.rotated(Vector3.UP,i*2.4)*roots.randf_range(.34,1.05)
 			var h := roots.randf_range(.27,.65)
 			plants.spray(at(pos.x,-pos.z,h*.39),h*1.54,h,7 if i%3 else 0,.78)
+	plants.under = plants.under.filter(func(item):
+		var p: Vector3 = item[0].origin
+		return not village_plot(p.x,-p.z))
+	preload("res://hamlet.gd").new().build(self)
 	plants.draw(self)
 	for key in shapes:
 		var regions := {}
@@ -236,6 +248,8 @@ func draw_batch(key,items):
 		return
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
+	if key=="lit":
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	instance.material_override = stone_material if key in ["wall","bank"] else mat
 	add_child(instance)
 

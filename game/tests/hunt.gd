@@ -49,7 +49,7 @@ func run():
 	book.file = path
 	fight.rng.seed = 123
 	book.rolls.seed = 23
-	check(scene.motion.obstacles.size()==663,"terrain collision count")
+	check(scene.motion.obstacles.size()==660 and scene.motion.walls.size()==10,"terrain collision count")
 	var outfit = scene.hero.skeleton.get_node("Outfit")
 	var original = outfit.mesh
 	check(not book.change("tide",false),"cannot equip an absent cape")
@@ -61,7 +61,11 @@ func run():
 	for i in range(2,7):
 		hunt(fight.actors[i])
 	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
-	check(book.bag.get("grain",0)>=5 and book.bag.get("tide",0)==1,"collect five drops")
+	check(book.bag.get("grain",0)<5 and not book.bag.has("tide"),"scarce forage")
+	book.glints = 11
+	check(book.trade("loom","tide"),"buy porter cape")
+	scene.panel.selected = "tide"
+	scene.refresh()
 	check(book.practice>0 and fight.player.health>0,"survive and learn")
 	check(fight.player.health<100,"group bites")
 	for i in 60:
@@ -101,7 +105,7 @@ func run():
 	walk(Vector2(50,36))
 	hunt(fight.spiders[0])
 	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
-	check(book.bag.has("silk") and book.change("crown",false),"spider trophy")
+	check(book.trade("factor","crown") and book.change("crown",false),"buy circlet")
 	scene.equip()
 	check(scene.hero.circlet.visible,"attachment")
 	var restored := Wardrobe.new()
@@ -123,8 +127,9 @@ func run():
 	scene.reward(Encounter.RAT,scene.motion.point)
 	scene.reward(Encounter.RAT,scene.motion.point)
 	scene.collect()
-	check(scene.book.bag.get("tide",0)==1,"only one cape per batch")
-	scene.reward(Encounter.BRISTLEBACK,scene.motion.point)
+	check(not scene.book.bag.has("tide"),"no rat cape")
+	scene.reward({"name":"fixture","xp":1,"limit":960,"drops":{"silk":1.0}},scene.motion.point)
+	check(not scene.bundles.is_empty(),"fixture drops silk")
 	scene.update_actions(91)
 	check(scene.bundles.is_empty() and not scene.book.bag.has("silk"),"expired drops")
 	restored.practice=180
@@ -132,7 +137,10 @@ func run():
 	var bad := FileAccess.open(path,FileAccess.WRITE)
 	bad.store_string("{}")
 	bad.close()
+	check(restored.restore(path),"recover previous save")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path+".bak"))
 	check(not restored.restore(path),"reject damaged save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	scene.book.file = ""
 	print("Hunt checks, failures = ",failures)
 	quit(failures)
