@@ -31,8 +31,8 @@ func _draw():
 	gauge(54,"Balance",fight.player.balance,Player.MAX_BALANCE,Color("dfa343"))
 	draw_rect(Rect2(108+147*Player.COST/Player.MAX_BALANCE,61,2,15),PAPER)
 	if fight.player.exhausted:
-		panel(Rect2(20,90,204,30))
-		text_at(Vector2(32,110),"Recovering balance…",GOLD)
+		panel(Rect2(20,135,204,30))
+		text_at(Vector2(32,155),"Recovering balance…",GOLD)
 	if fight.message_time>0:
 		var start: float = size.y-36-fight.events.size()*22
 		panel(Rect2(20,start,274,22*fight.events.size()+16))
@@ -42,4 +42,4 @@ func _draw():
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))
 		text_at(p+Vector2(24,28),"You have fallen.",GOLD)
-		text_at(p+Vector2(24,53),"R   ·   Return to the old arch")
+		text_at(p+Vector2(24,53),"E   ·   Return wounded to the font")

@@ -16,6 +16,15 @@ var debug := false
 var age := 0.0
 var zoom := 18.0
 
+const Wardrobe = preload("res://wardrobe.gd")
+const FONT_POINT := Vector2(47.8,22)
+var book := Wardrobe.new()
+var panel := preload("res://satchel.gd").new()
+var bundles := []
+var tending := false
+var action := Button.new()
+var bag_button := Button.new()
+
 func _ready():
 	add_child(land)
 	land.build(motion)
@@ -65,6 +74,35 @@ func _ready():
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hint.position.y -= 54
 	info.position = Vector2(20,132)
+	build_font()
+	fight.defeated.connect(reward)
+	add_child(panel)
+	panel.changed.connect(equip)
+	panel.dismissed.connect(panel.toggle)
+	if get_tree().current_scene == self and not book.restore(Wardrobe.SAVE):
+		book.file = ""
+		fight.log_event("Unreadable save. Saving off.")
+	refresh()
+	for button in [action,bag_button]:
+		add_child(button)
+		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_color_override("font_color",hud.PAPER)
+		for style in ["normal","hover","pressed"]:
+			var edge := StyleBoxFlat.new()
+			edge.bg_color = hud.INK if style=="normal" else Color("40503a")
+			edge.border_color = hud.GOLD
+			edge.set_border_width_all(1)
+			edge.set_corner_radius_all(6)
+			button.add_theme_stylebox_override(style,edge)
+	bag_button.text = "I   ·   Satchel"
+	bag_button.position = Vector2(20,93)
+	bag_button.size = Vector2(142,32)
+	bag_button.pressed.connect(open_bag)
+	action.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	action.size = Vector2(300,36)
+	action.position -= Vector2(150,100)
+	action.pressed.connect(interact)
+	action.hide()
 	sync_view()
 
 func stop():
@@ -88,16 +126,14 @@ func _unhandled_input(event):
 		zoom /= event.factor
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
-			KEY_ESCAPE: stop()
-			KEY_F3: debug = not debug
-			KEY_R:
+			KEY_ESCAPE:
 				stop()
-				motion.point = motion.START
-				fight = Encounter.new(motion)
-				hud.fight = fight
-				for i in creatures.size():
-					creatures[i].reset_stride()
-				present(Vector2.ZERO,0.0)
+				if panel.visible:
+					panel.toggle()
+			KEY_I: open_bag()
+			KEY_E, KEY_H: interact()
+			KEY_F3: debug = not debug
+			KEY_R: reset(event.shift_pressed and event.ctrl_pressed)
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
 			KEY_F11:
@@ -114,11 +150,13 @@ func _physics_process(dt: float):
 	var heading: Vector2 = motion.steer(offset,size.y)
 	if fight.player.health>0:
 		fight.step(heading,following,dt)
+		recover(dt)
 		if fight.player.health<=0:
 			stop()
 	present(motion.point-before,dt)
 
 func present(travel: Vector2, dt: float):
+	update_actions(dt)
 	for i in creatures.size():
 		creatures[i].show_state(fight.actors[i],land,dt)
 	hud.queue_redraw()
@@ -135,9 +173,149 @@ func present(travel: Vector2, dt: float):
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom]
-	hint.visible = age < 10 and not following
-	hint.text = "Click to steer or coast     ·     Approach a spider beyond the arch to fight     ·     R resets"
+	hint.visible = age < 12 and not following and not panel.visible and fight.player.health>0
+	hint.text = "Click to steer or coast    ·    Follow the grain east to hunt rats    ·    Press toward a foe to swing"
 
 func sync_view():
 	hero.position = land.at(motion.point.x,motion.point.y)
 	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+
+func build_font():
+	# A low, walkable mosaic beneath a hovering brass eclipse.
+	var p := land.at(FONT_POINT.x,FONT_POINT.y)
+	for i in 12:
+		var a := TAU*i/12
+		land.part(land,BoxMesh.new(),p+Vector3(sin(a)*.74,.017,cos(a)*.74),Vector3(.36,.053,.16),"b79a66").rotation.y = a
+	var pool := CylinderMesh.new()
+	land.part(land,pool,p+Vector3.UP*.018,Vector3(1.36,.031,1.36),"278e80")
+	var halo := TorusMesh.new()
+	halo.inner_radius = .315
+	halo.outer_radius = .382
+	halo.rings = 30
+	halo.ring_segments = 8
+	land.part(land,halo,p+Vector3.UP*.79,Vector3.ONE,"e6b146").rotation.x = PI*.5
+	var light = land.part(land,SphereMesh.new(),p+Vector3.UP*.79,Vector3.ONE*.27,"85ffeb")
+	light.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+func refresh():
+	hero.dress(book.worn.Mantle,book.worn.Head)
+	panel.refresh(book)
+
+func persist():
+	if not book.save():
+		fight.log_event("Could not save your satchel.")
+
+func equip():
+	refresh()
+	fight.log_event("Changed your attire.")
+	persist()
+
+func open_bag():
+	stop()
+	panel.toggle()
+
+func reset(wipe: bool):
+	stop()
+	if panel.visible:
+		panel.toggle()
+	for b in bundles:
+		b.marker.queue_free()
+	bundles.clear()
+	motion.point = motion.START
+	fight = Encounter.new(motion)
+	fight.defeated.connect(reward)
+	hud.fight = fight
+	tending = false
+	age = 0
+	for model in creatures:
+		model.reset_stride()
+	if wipe:
+		var path := book.file
+		book = Wardrobe.new()
+		book.file = path
+		refresh()
+		persist()
+		fight.log_event("Fresh traveler.")
+	present(Vector2.ZERO,0.0)
+
+func reward(kind: Dictionary, point: Vector2):
+	if book.learn(kind)>0:
+		fight.log_event("You learn from the hunt.")
+	var marker := Node3D.new()
+	add_child(marker)
+	marker.position = land.at(point.x,point.y)
+	land.part(marker,SphereMesh.new(),Vector3.UP*.16,Vector3(.43,.32,.43),"ae6035")
+	land.part(marker,BoxMesh.new(),Vector3.UP*.29,Vector3(.21,.095,.21),"e3af58")
+	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
+	glint.rotation.z = PI*.25
+	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	bundles.append({"marker":marker,"point":point,"items":book.spoils(kind),"life":90.0})
+	persist()
+
+func nearby(b) -> bool:
+	return motion.point.distance_to(b.point)<2.55
+
+func collect():
+	for b in bundles.duplicate():
+		if nearby(b):
+			for id in b.items:
+				book.add(id)
+				panel.selected = id
+				fight.log_event("+ "+Wardrobe.ITEMS[id].title)
+			b.marker.queue_free()
+			bundles.erase(b)
+	refresh()
+	persist()
+
+func safe() -> bool:
+	if motion.point.distance_to(FONT_POINT)>2.4:
+		return false
+	for s in fight.actors:
+		if s.alert and s.health>0:
+			return false
+	return true
+
+func interact():
+	if fight.player.health<=0:
+		stop()
+		motion.point = motion.START
+		fight.player = Encounter.Player.new()
+		fight.player.health = 25
+		fight.engaged = null
+		present(Vector2.ZERO,0)
+		fight.log_event("The font calls you home.")
+	elif bundles.any(nearby):
+		stop()
+		collect()
+	elif safe() and fight.player.health<Encounter.Player.MAX_HEALTH:
+		stop()
+		tending = true
+
+func recover(dt: float):
+	if not tending:
+		return
+	if following or not safe() or fight.player.health<=0:
+		tending = false
+		return
+	var rate := 8.0+minf(4,book.practice/45.0)
+	fight.player.health = minf(Encounter.Player.MAX_HEALTH,fight.player.health+dt*rate)
+	if fight.player.health>=Encounter.Player.MAX_HEALTH:
+		tending = false
+		fight.log_event("The waters settle. You are well.")
+
+func update_actions(dt: float):
+	for b in bundles.duplicate():
+		b.life -= dt
+		b.marker.get_child(2).position.y = .59+.082*sin(age*4)
+		if b.life<=0:
+			b.marker.queue_free()
+			bundles.erase(b)
+	var prompt := ""
+	if fight.player.health<=0:
+		prompt = "E    Return to the font"
+	elif bundles.any(nearby):
+		prompt = "E    Gather spoils nearby"
+	elif safe() and fight.player.health<Encounter.Player.MAX_HEALTH:
+		prompt = "Resting at the font…" if tending else "E    Rest at the font"
+	action.visible = prompt!=""
+	action.text = prompt
