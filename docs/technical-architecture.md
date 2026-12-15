@@ -22,13 +22,13 @@ The standard Godot project lives under [game](../game). The entry point is [coas
 1. The physics callback samples cursor offset. Motion corrects the heading for pitch while speed uses distance relative to viewport height.
 2. Encounter.step(heading, active, dt) first damps lateral drift toward the previous opponent only during active steering. Motion integrates velocity and constrains displacement. Pressure can continue while displacement is blocked.
 3. The same step updates timers and Balance, uses heading while active or remaining velocity while coasting, advances creatures, resolves contact and selects a target. One eligible swing spends Balance before the hit roll. Surviving attackers can then bite.
-4. Scene and HUD present the result. A swing arc plays on hits and misses. The camera follows the traveler independently of scenery. R replaces the encounter, rebinds the HUD and resets motion and refreshes the pose, spider models and view immediately, without advancing time. Zoom and the F3 setting persist.
+4. Scene and HUD present the result. A swing arc plays on hits and misses. The camera follows the traveler independently of scenery. The V experiment rotates camera yaw and the pitch-corrected steering vector together. Coordinates, saved facing, geometry and projection stay fixed. R replaces the encounter, rebinds the HUD and resets motion and refreshes the pose, spider models and view immediately, without advancing time. Zoom and the F3 setting persist.
 
 ## Headless use
 
 Create an Encounter and call step with a map-space heading including speed, the steering toggle and a fixed delta in seconds. A fresh encounter creates its own Motion by default. The scene passes its existing Motion so landscape obstacles survive R. The combat suite uses an empty obstacle list. The replay loads the populated scene and drives the same step directly.
 
-The ordered actors array starts with the two original spiders. The spiders array references those same instances for the old regression trace. Rats forage on a local clock and spend no combat randomness until they fight. The defeated signal carries a definition and map point. Coast applies experience immediately. Independent rolls can leave a temporary bundle for 90 seconds. The ledger handles stacking, trades, training and equipment. Recovery follows combat. The panel emits a change after a successful swap so both models and the local save update together.
+The ordered actors array starts with the two original spiders. The spiders array references those same instances for the old regression trace. Passive rats forage on a local clock without threat, pursuit or bite rolls. The traveler can still swing at them. The defeated signal carries a definition and map point. Coast applies experience immediately. Independent rolls can leave a temporary bundle for 90 seconds. The ledger handles stacking, trades, training and equipment. Recovery follows combat. The panel emits a change after a successful swap so both models and the local save update together.
 
 ## Local persistence
 

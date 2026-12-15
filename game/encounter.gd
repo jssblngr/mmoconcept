@@ -6,10 +6,8 @@ const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
 const RAT := {
-	"name":"granary rat", "health":1, "wake_delay":.85, "bite_interval":1.65,
-	"chase_speed":3.2, "return_speed":2.4, "aggro_radius":2.65,
-	"leash":5.0, "give_up_distance":4.2, "wake_leash":4.4,
-	"damage":5.0, "guard_reduction":2.0, "radius":.33, "respawn":26.0,
+	"name":"granary rat", "health":1, "return_speed":1.6,
+	"radius":.11, "respawn":26.0,
 	"xp":12, "limit":180, "drops":{"grain":.09},
 }
 const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
@@ -18,7 +16,7 @@ const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0,
 	"xp":40, "limit":960, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
-	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 3.1,
+	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 5.25,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
 	"damage": 16.0, "guard_reduction": 7.0,
 }
@@ -42,7 +40,7 @@ class Creature:
 	func _init(kind: Dictionary, start: Vector2):
 		definition = kind
 		health = kind.health
-		cooldown = kind.wake_delay
+		cooldown = kind.get("wake_delay",0.0)
 		home = start
 		den = start
 		point = home
@@ -77,10 +75,13 @@ func advance_creature(s: Creature, dt: float):
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
 	s.clock += dt
-	if kind == RAT and not s.alert:
+	if kind == RAT:
 		# Short foraging dashes between pauses. Never consume combat rolls.
 		var beat := floorf(s.clock/1.8)
-		s.home = s.den + Vector2.from_angle(beat*2.4)*.48
+		s.home = s.den + Vector2.from_angle(beat*2.4)*.72
+		# Foraging has no threat state, pursuit or bite roll.
+		move_creature(s,s.home,kind.return_speed*dt)
+		return
 	var distance := s.point.distance_to(motion.point)
 	if s.alert and (motion.point.distance_to(s.home)>kind.leash or distance>kind.give_up_distance):
 		s.alert = false
@@ -95,17 +96,20 @@ func advance_creature(s: Creature, dt: float):
 		s.facing = s.point.direction_to(goal)
 	if not s.alert or distance>CONTACT:
 		var step: float = minf(kind.chase_speed*dt,maxf(0,distance-CONTACT)) if s.alert else kind.return_speed*dt
-		var next := s.point.move_toward(goal,step)
-		if not s.alert and step < goal.distance_to(s.point):
-			s.facing = s.point.direction_to(goal)
-		for other in actors:
-			var spacing: float = kind.radius + other.definition.radius
-			if other != s and other.health>0 and next.distance_to(other.point)<spacing:
-				next = other.point + other.point.direction_to(next)*spacing
-		if next != s.point:
-			s.point = motion.constrain(s.point,next)
+		move_creature(s,goal,step)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
+
+func move_creature(s: Creature,goal: Vector2,step: float):
+	var next := s.point.move_toward(goal,step)
+	if not s.alert and step < goal.distance_to(s.point):
+		s.facing = s.point.direction_to(goal)
+	for other in actors:
+		var spacing: float = s.definition.radius + other.definition.radius
+		if other != s and other.health>0 and next.distance_to(other.point)<spacing:
+			next = other.point + other.point.direction_to(next)*spacing
+	if next != s.point:
+		s.point = motion.constrain(s.point,next)
 
 func bite(s: Creature, direction: Vector2):
 	s.cooldown = s.definition.bite_interval
@@ -158,7 +162,12 @@ func step(heading: Vector2, active: bool, dt: float):
 			continue
 		advance_creature(s,dt)
 		var direction: Vector2 = s.point-motion.point
-		if direction.length()<CONTACT:
+		# A small rat can slip past a stationary traveler. Keep swing reach
+		# independent of body clearance so pursuing a tiny target is forgiving.
+		if s.definition==RAT:
+			if direction.length()<.55 and intent.dot(direction)>0:
+				motion.point = motion.constrain(motion.point,s.point-direction.normalized()*.55)
+		elif direction.length()<CONTACT:
 			motion.point = motion.constrain(motion.point,s.point-direction.normalized()*CONTACT)
 		var score := player.facing.dot(direction.normalized())
 		if s == engaged:

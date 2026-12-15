@@ -61,7 +61,7 @@ func run():
 					if scene.bundles.any(scene.nearby):
 						scene.collect()
 					break
-		check(book.rats==5 and p.vitality==108 and p.health<100,"hunt and improve")
+		check(book.rats==5 and p.vitality==108 and p.health==100,"passive hunt and improve")
 		walk(Vector2(48,22))
 		speak("care","aid")
 		for i in 700:

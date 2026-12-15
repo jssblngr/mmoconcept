@@ -15,6 +15,9 @@ var hint := Label.new()
 var debug := false
 var age := 0.0
 var zoom := 18.0
+# Temporary view study. Leave world coordinates and saved facing untouched.
+const VIEWS := [0,30,45]
+var view_index := 0
 
 const Wardrobe = preload("res://wardrobe.gd")
 const FONT_POINT := Vector2(47.8,22)
@@ -162,6 +165,11 @@ func _unhandled_input(event):
 					panel.toggle()
 			KEY_I: open_bag()
 			KEY_E: interact()
+			KEY_V:
+				stop()
+				view_index = (view_index+1)%VIEWS.size()
+				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+				sync_view()
 			KEY_F3: debug = not debug
 			KEY_R: reset(event.shift_pressed and event.ctrl_pressed)
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
@@ -172,12 +180,16 @@ func _unhandled_input(event):
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
 
+func screen_heading(offset: Vector2,height: float) -> Vector2:
+	var heading: Vector2 = motion.steer(offset,height)
+	return heading if view_index==0 else heading.rotated(deg_to_rad(VIEWS[view_index]))
+
 func _physics_process(dt: float):
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
 	var offset := viewport.get_mouse_position()-size*.5
 	var before: Vector2 = motion.point
-	var heading: Vector2 = motion.steer(offset,size.y)
+	var heading := screen_heading(offset,size.y)
 	if fight.player.health>0:
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
@@ -216,7 +228,7 @@ func present(travel: Vector2, dt: float):
 	sync_view()
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom]
+		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom,VIEWS[view_index]]
 	hint.visible = age < 12 and not following and not panel.visible and not talk.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Kettlewick west    ·    Malt house east    ·    Press toward a foe to swing"
 

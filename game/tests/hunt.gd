@@ -67,7 +67,8 @@ func run():
 	scene.panel.selected = "tide"
 	scene.refresh()
 	check(book.practice>0 and fight.player.health>0,"survive and learn")
-	check(fight.player.health<100,"group bites")
+	check(fight.player.health==100,"foraging rats do not bite")
+	fight.player.health = 87 # Exercise field and font recovery independently.
 	for i in 60:
 		tick(Vector2.ZERO)
 	check(not scene.creatures[6].visible,"death completes")

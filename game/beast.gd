@@ -38,8 +38,8 @@ func oval(p: Vector3, dims: Vector3, color: String, axis := Basis.IDENTITY):
 	multimesh.set_instance_color(index,Color(color).lerp(Color("ffc082"),tint))
 	index += 1
 
-func link(a: Vector3,b: Vector3,r: float,c: String):
-	oval(a.lerp(b,.5),Vector3(r,a.distance_to(b)*1.24,r),c,Basis(Quaternion(Vector3.UP,a.direction_to(b))))
+func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
+	oval(a.lerp(b,.5),Vector3(r,a.distance_to(b)*overlap,r),c,Basis(Quaternion(Vector3.UP,a.direction_to(b))))
 
 func show_state(s,land,dt:=0.0):
 	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
@@ -51,7 +51,7 @@ func show_state(s,land,dt:=0.0):
 		last = s.point
 		rotation.y = yaw
 	var travel := last.distance_to(s.point)
-	stride += travel*(15 if rat else 5.6)
+	stride += travel*(31 if rat else 5.6)
 	moving = move_toward(moving,1 if travel>.001 else 0,dt*9)
 	last = s.point
 	position = land.at(s.point.x,s.point.y)
@@ -66,32 +66,34 @@ func show_state(s,land,dt:=0.0):
 	else:
 		weaver(s.clock)
 	multimesh.visible_instance_count = index
-	scale = Vector3.ONE*(1-.99*smoothstep(.63,.86,s.dead_time))
+	scale = Vector3.ONE*(1.0/3.0 if rat else 1.0)*(1-.99*smoothstep(.63,.86,s.dead_time))
 
 func rodent(t: float):
-	var hip := offset*.62 + Vector3(0,.21+.038*moving*sin(stride)-.12*collapse,.065)
-	var head := hip+Vector3(.027*sin(t*6),.008+.023*sin(t*7),-.31)
-	oval(hip,Vector3(.39,.39,.62),"875239")
-	oval(hip+Vector3(0,.09,.06),Vector3(.32,.27,.48),"593428")
-	oval(head,Vector3(.298,.29,.35),"a16a48")
-	var nose := head+Vector3(0,-.043,-.245)
-	link(head,nose,.188,"deb181")
-	oval(nose,Vector3.ONE*.07,"6a3030")
+	# A sloping back, heavy haunches and a low wedge of a muzzle.
+	var hip := offset*.62 + Vector3(0,.174+.018*moving*sin(stride)-.105*collapse,.12)
+	var head := hip+Vector3(.024*sin(t*6),-.043+.016*sin(t*7),-.395)
+	oval(hip,Vector3(.326,.34,.46),"635247")
+	oval(hip+Vector3(0,.014,-.135),Vector3(.278,.262,.51),"4c443e",Basis(Vector3.RIGHT,-.16))
+	oval(hip+Vector3(0,.107,-.04),Vector3(.22,.124,.422),"393330",Basis(Vector3.RIGHT,-.16))
+	oval(head,Vector3(.205,.191,.265),"6b5949")
+	var nose := head+Vector3(0,-.056,-.24)
+	link(head,nose,.116,"897260")
+	oval(nose,Vector3(.056,.039,.042),"372627")
 	for side in [-1,1]:
-		var ear := head+Vector3(.143*side,.128,.053)
-		oval(ear,Vector3(.149,.166,.086),"66372d")
-		oval(ear+Vector3(0,.008,-.023),Vector3(.114,.131,.064),"e8997c")
-		oval(head+Vector3(.1*side,.032,-.116),Vector3(.061,.067,.066),"1e1420")
+		var ear := head+Vector3(.093*side,.077,.039)
+		oval(ear,Vector3(.085,.098,.054),"45372f",Basis(Vector3.BACK,-side*.52))
+		oval(ear+Vector3(0,.002,-.017),Vector3(.055,.068,.031),"987463")
+		oval(head+Vector3(.079*side,.012,-.077),Vector3.ONE*.034,"141212")
 		for j in 2:
-			link(nose+Vector3(0,0,.05),nose+Vector3(.21*side,.028*j,.034+j*.06),.009,"ffe4b9")
+			link(nose+Vector3(0,0,.045),nose+Vector3(.189*side,.035*j,.06+j*.085),.006,"c2b59f")
 			var phase: float = stride+PI*j+side*PI*.5
-			var foot := Vector3(side*.14,.051+maxf(0,sin(phase))*.08*moving,.2-j*.42+.11*cos(phase)*moving)
-			link(foot,hip+Vector3(.12*side,0,.14-.3*j),.124 if j==0 else .082,"71402e")
-			oval(foot,Vector3(.078,.062,.147),"e29775")
-	var tail := hip+Vector3(0,-.045,.19)
-	for j in 10:
-		var end := tail+Vector3(.045*sin(t*4-j*.55+stride*.3),(.046-tail.y)*.48,.072)
-		link(tail,end,.056-.004*j,"ce8260" if j%2 else "b87058")
+			var foot := Vector3(side*.114,.032+maxf(0,sin(phase))*.051*moving,.2-j*.46+.097*cos(phase)*moving)
+			link(foot,hip+Vector3(.105*side,0,.06-.34*j),.106 if j==0 else .057,"57463d")
+			oval(foot,Vector3(.055,.037,.134),"a57b6d")
+	var tail := hip+Vector3(0,-.055,.186)
+	for j in 13:
+		var end := tail+Vector3(.039*sin(t*2-j*.41+stride*.12),(.027-tail.y)*.52,.062)
+		link(tail,end,.048-.003*j,"987165",2.1)
 		tail = end
 
 func weaver(t: float):

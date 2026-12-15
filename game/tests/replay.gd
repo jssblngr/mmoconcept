@@ -6,8 +6,24 @@ const Encounter = preload("res://encounter.gd")
 func _initialize():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
-	var world = scene.motion
-	var fight = scene.fight
+	# The old 1440734 trace isolates changes to contact, movement and bite timing.
+	var legacy := replay(scene.motion,true)
+	var current := replay(scene.motion,false)
+	if legacy!="e6c1ac2c4b845b6268650b8bad50ad52ae57fbc7ab49f61078433ea0e59e7203" or current!="6abc73e60991b9f53cc50cfac8fdc59ebbe855004a7bd2a75fbd6379bb8d3915":
+		printerr("Seeded traces changed. Legacy ",legacy," current ",current)
+		quit(1)
+		return
+	print("Seeded replays match 1440734 and wider pursuit")
+	quit()
+
+func replay(world,legacy: bool) -> String:
+	world.point = world.START
+	world.velocity = Vector2.ZERO
+	var fight := Encounter.new(world)
+	if legacy:
+		for s in fight.spiders:
+			s.definition = s.definition.duplicate()
+			s.definition.aggro_radius = 3.1
 	fight.rng.seed = 123
 	var trace := PackedByteArray()
 	# Walk up the road, press east, drift, coast, brake and withdraw.
@@ -30,11 +46,4 @@ func _initialize():
 	var hash_context := HashingContext.new()
 	hash_context.start(HashingContext.HASH_SHA256)
 	hash_context.update(trace)
-	# Captured from 1440734 with Godot 4.7.2 Linux x86_64.
-	var digest := hash_context.finish().hex_encode()
-	if digest != "e6c1ac2c4b845b6268650b8bad50ad52ae57fbc7ab49f61078433ea0e59e7203":
-		printerr("Seeded trace changed: ",digest)
-		quit(1)
-		return
-	print("Seeded replay matches 1440734")
-	quit()
+	return hash_context.finish().hex_encode()

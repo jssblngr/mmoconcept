@@ -22,6 +22,18 @@ func _initialize():
 	var heading: Vector2 = m.steer(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
 	check((projected-center).normalized().dot(Vector2(1,-1).normalized())>.999,"diagonal cursor alignment")
+	var view_key := InputEventKey.new()
+	view_key.keycode = KEY_V
+	view_key.pressed = true
+	for angle in [30,45,0]:
+		scene.following = true
+		scene._unhandled_input(view_key)
+		check(scene.VIEWS[scene.view_index]==angle and not scene.following,"view selection and stop")
+		for offset in [Vector2(0,-150),Vector2(110,80),Vector2(-145,0)]:
+			var aim: Vector2 = scene.screen_heading(offset,720)
+			var cursor = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85+Vector3(aim.x,0,-aim.y))
+			check((cursor-center).normalized().dot(offset.normalized())>.999,"steering at %d degrees"%angle)
+	check(scene.motion.point==scene.motion.START and scene.fight.player.facing==Vector2.DOWN,"view leaves character unchanged")
 	# Stand north of the arch and a pine on the southern road.
 	for spot in [Vector2(50,34),Vector2(42,23)]:
 		m.point = spot

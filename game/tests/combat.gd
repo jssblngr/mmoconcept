@@ -50,7 +50,33 @@ func check_independence():
 	second.step(Vector2.RIGHT,true,DT)
 	check(first.rng.state==second.rng.state and first.events==second.events,"independent seeded rolls")
 
+func check_wildlife():
+	reset()
+	var rat = fight.actors[2]
+	var start: Vector2 = rat.den
+	world.point = start
+	var rolls: int = fight.rng.state
+	for i in 600:
+		tick()
+		check(not rat.alert and rat.lunge==0,"no rat aggression")
+	check(rat.point!=start and world.point==start,"forage without pushing player")
+	check(fight.player.health==100 and fight.rng.state==rolls and fight.events.is_empty(),"quiet rat yard")
+	reset()
+	var spider = fight.spiders[0]
+	world.point = spider.home + Vector2.LEFT*5.3
+	tick()
+	check(not spider.alert,"outside expanded spider range")
+	world.point = spider.home + Vector2.LEFT*5.2
+	tick()
+	check(spider.alert and spider.point!=spider.home,"spider pursues from five metres")
+	reset()
+	world.point = Vector2(50,36)
+	for i in 180:
+		tick()
+	check(fight.spiders[0].alert and fight.player.health<100,"lingering on road invites bites")
+
 func _initialize():
+	check_wildlife()
 	check_neighbors()
 	check_independence()
 	reset()
@@ -134,6 +160,6 @@ func _initialize():
 	world.point = Vector2(50,22)
 	for i in 460:
 		tick(Encounter.NORTH,true)
-	check(world.point.y>65 and fight.player.health==100 and fight.player.balance==100,"safe central road")
+	check(world.point.y>65 and fight.player.health==100 and fight.player.balance==100,"full speed road crossing")
 	print("Combat checks, failures = ", failures)
 	quit(failures)

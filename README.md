@@ -19,10 +19,11 @@ Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godoten
 
 Click to steer without holding. Move the pointer farther out to run. Click again to coast or center the pointer while steering to brake. Walk west to meet the residents. Click a nearby person or the prompt to speak. Go east from the blue font to the lamps and spilled barley. Press toward a rat to swing automatically. Face the next one as it approaches. The notch marks the cost of one swing. Coasting can carry an attack through. Standing still leaves you open to bites.
 
-Most creatures leave nothing. Bring occasional finds to town. Ask about work at the inn, learn from Bram and buy clothes from Vey. Rest by the blue font. Walk north under the arch and turn right to fight a bristleback, or stay on the centerline to cross in peace. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
+Most creatures leave nothing. Bring occasional finds to town. Ask about work at the inn, learn from Bram and buy clothes from Vey. Rest by the blue font. Rats forage peacefully. North of the arch a bristleback can spot you even on the central road. Keep running if you mean to cross. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
 
 | Input | Action |
 | --- | --- |
+| V | Stop and compare the original, 30° and 45° views. F3 shows the angle. |
 | Wheel, pinch or + / − | Zoom |
 | Escape | Close conversation or bag and stop |
 | E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
