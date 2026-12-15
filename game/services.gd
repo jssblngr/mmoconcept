@@ -8,7 +8,12 @@ static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
 	motion.point = motion.START
+	var prior = fight.player
 	fight.player = Encounter.Player.new()
+	fight.player.spirit = prior.spirit
+	fight.player.quiet = prior.quiet
+	fight.player.pulse = prior.pulse
+	fight.care.release()
 	book.bind(fight)
 	fight.player.balance = fight.player.capacity
 	fight.player.health = 25
@@ -33,6 +38,10 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	if person.topics.has(key):
 		result.message = person.topics[key]
+	elif id=="care" and key=="practice" and fight.care.equipped(book):
+		fight.care.practice()
+		fight.log_event("Press toward Sella to mend.")
+		result.close = true
 	elif id=="care" and key=="aid":
 		if safe and fight.player.health<fight.player.vitality:
 			result.tending = true

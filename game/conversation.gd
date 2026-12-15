@@ -64,6 +64,9 @@ func _draw():
 		option("review","How am I doing?",y)
 		y += 48
 	if speaker=="care":
+		if book.stone:
+			option("practice","Practise on Sella’s sore hand",y)
+			y += 48
 		option("aid","Tend my wounds",y)
 		y += 48
 	if speaker=="host" and not book.paid and book.rats>=3:

@@ -78,7 +78,8 @@ func run():
 		d.glints = value
 		write("",JSON.stringify(d))
 		check(not fresh.restore(path) and fresh.file=="","reject bad currency")
-	d.version = 3
+	d.glints = 16
+	d.version = 4
 	write("",JSON.stringify(d))
 	check(not fresh.restore(path),"unknown future save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

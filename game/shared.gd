@@ -77,6 +77,8 @@ func disconnect_user(reason: String):
 	if coast.panel.visible:
 		coast.panel.toggle()
 	coast.action.hide()
+	coast.stone.hide()
+	coast.mend.hide()
 	coast.hud.hide()
 	coast.bag_button.hide()
 	for other in others.values():

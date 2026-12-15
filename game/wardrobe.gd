@@ -10,6 +10,8 @@ const ITEMS := {
 	"silk": {"title":"Dusk silk","slot":"","note":"A fine coil with a faint violet sheen.","color":"cfb2ee"},
 }
 const SAVE := "user://clearing-v1.json"
+var profession := "Traveller"
+var stone := false
 var worn := {"Mantle":"ember","Head":""}
 var bag := {}
 var practice := 0
@@ -124,12 +126,13 @@ func save() -> bool:
 		var p = fight.player
 		var point: Vector2 = fight.motion.point
 		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
+			"spirit":p.spirit,"quiet":p.quiet,"pulse":p.pulse,"blow":p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
 	return archive.write(file,record())
 
 func record() -> Dictionary:
-	return {"version":2,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":3,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -145,6 +148,8 @@ func restore(path: String) -> bool:
 	return true
 
 func restore_record(data):
+	profession = data.get("profession","Traveller")
+	stone = data.get("stone",false)
 	worn = data.worn
 	bag = data.bag
 	for id in bag:
@@ -167,6 +172,10 @@ func restore_record(data):
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)
 		p.cooldown = c.cooldown
+		p.spirit = c.get("spirit",100)
+		p.pulse = c.get("pulse",0)
+		p.quiet = c.get("quiet",0)
+		p.blow = c.get("blow",0)
 		p.facing = Vector2(c.dx,c.dn).normalized()
 		p.swing_direction = Vector2(c.sx,c.sn).normalized()
 	return true

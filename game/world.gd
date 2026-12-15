@@ -19,6 +19,7 @@ var write_usec := 0
 class Guest:
 	var fight = Encounter.new()
 	var book = preload("res://wardrobe.gd").new()
+	var who := ""
 	var peer := 0
 	var expires := 0
 	var sequence := 0
@@ -36,6 +37,7 @@ class Guest:
 	var pulled := -120
 
 	func halt():
+		fight.care.release()
 		active = false
 		direction = Vector2.ZERO
 		fight.motion.velocity = Vector2.ZERO
@@ -82,6 +84,7 @@ func join(who: String,peer: int) -> String:
 			return "Cannot open this traveler. Check the server archive."
 		make_room(f.motion,g)
 		people[who] = g
+	g.who = who
 	g.peer = peer
 	g.request = 0
 	g.sequence = 0
@@ -93,7 +96,7 @@ func join(who: String,peer: int) -> String:
 
 func checkpoint(g: Guest):
 	var p = g.fight.player
-	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown]
+	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.pulse,p.quiet]
 	if not g.dirty and state==g.saved:
 		return
 	var start := Time.get_ticks_usec()
@@ -107,9 +110,15 @@ func checkpoint(g: Guest):
 	writes += 1
 	write_usec += Time.get_ticks_usec()-start
 
+func interrupt(g: Guest):
+	g.halt()
+	for other in people.values():
+		if other.fight.care.target==g.fight.get_instance_id():
+			other.fight.care.release()
+
 func leave(who: String):
 	var g: Guest = people[who]
-	g.halt()
+	interrupt(g)
 	g.peer = 0
 	g.tending = false
 	g.expires = tick+480
@@ -118,7 +127,7 @@ func leave(who: String):
 		people.erase(who)
 
 func steer(g: Guest,seq: int,direction: Vector2,active: bool):
-	if seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
+	if not g.peer or seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
 		return
 	g.sequence = seq
 	g.direction = direction.limit_length()
@@ -126,7 +135,7 @@ func steer(g: Guest,seq: int,direction: Vector2,active: bool):
 	g.received = tick
 
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
-	if number<=g.request:
+	if not g.peer or number<=g.request:
 		return {}
 	g.request = number
 	var f = g.fight
@@ -134,10 +143,16 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	if f.player.health<=0:
 		if verb!="return":
 			return {}
-		g.halt()
+		interrupt(g)
 		Services.depart(g.book)
 		make_room(f.motion,g)
 		f.log_event("The font calls you home.")
+	elif verb=="mend" and f.care.equipped(g.book):
+		g.halt()
+		f.care.self_care(g.book)
+	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
+		f.care.release()
+		g.book.stone = key=="on"
 	elif verb=="pull":
 		pull(g)
 		return {}
@@ -200,7 +215,7 @@ func advance(s):
 
 func award(s,finisher):
 	for who in s.contributors:
-		if not people.has(who) or tick-s.contributors[who]>600:
+		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
 		if g.fight.motion.point.distance_to(s.point)>9:
@@ -228,6 +243,8 @@ func step():
 			continue
 		if tick-g.received>20:
 			g.active = false
+		if g.fight.player.health<=0:
+			g.active = false
 		if g.fight.player.health>0:
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
@@ -253,10 +270,41 @@ func step():
 		var f = g.fight
 		var hp: float = f.player.health
 		if hp>0:
-			f.retaliate(who)
+			f.retaliate(who,tick)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
-		if g.dirty or hp>f.player.health or f.player.cooldown==f.player.INTERVAL or tick%15==0:
+			if hp>f.player.health:
+				g.dirty = true
+	for g in people.values():
+		if g.peer and g.fight.care.equipped(g.book):
+			offer(g)
+	for g in people.values():
+		var f = g.fight
+		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
 			checkpoint(g)
+
+func offer(g: Guest):
+	var f = g.fight
+	var patients := []
+	for other in people.values():
+		if other!=g and other.peer:
+			patients.append(other.fight)
+	if f.care.practice_patient:
+		patients.append(f.care.practice_patient)
+	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
+	if not patient:
+		return
+	g.dirty = true
+	for other in people.values():
+		if other.fight!=patient:
+			continue
+		other.dirty = true
+		# One recent bite can support one substantial treatment. Reuse
+		# the hit ledger so a fighting healer still earns only one share.
+		for s in f.spiders:
+			if s.alert and s.health>0 and tick-s.bites.get(other.who,-601)<=600 and patient.player.health>=f.care.MIN_SUPPORT:
+				if f.care.last_amount>=f.care.MIN_SUPPORT:
+					s.contributors[g.who] = tick
+				s.bites.erase(other.who)
 
 func snapshot() -> Array:
 	var beasts := []
@@ -269,7 +317,7 @@ func snapshot() -> Array:
 		var p = f.player
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending]
+			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,p.pulse,p.blow]
 	var piles := {}
 	for n in drops:
 		piles[n] = drops[n].point
@@ -317,7 +365,7 @@ func pull(g: Guest):
 	m.point = dest.point
 	dest.point = old
 	for guest in [g,partner]:
-		guest.halt()
+		interrupt(guest)
 		guest.pulled = tick
 		guest.fight.log_event("You swap places.")
 		checkpoint(guest)

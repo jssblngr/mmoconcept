@@ -1,3 +1,5 @@
+**0.33 mechanics checkpoint** · [Care checks](playtesting.md#033--the-first-healer) passed with fixtures. Character choice follows in 0.34.
+
 # The Clearing · POC 0.32 · A Shared World
 
 **Creator feedback on 0.31** — Approved in full, including Kettlewick, smaller passive rats, wider bristleback awareness, randomized respawns while camping and the default 30° view. The diagonal is substantially closer to the concept art. Preserve the feel and the single-player F5 workflow.

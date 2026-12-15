@@ -29,6 +29,8 @@ var save_clock := 0.0
 var dirty := false
 var save_path := ""
 var action := Button.new()
+var mend := Button.new()
+var stone := Button.new()
 var bag_button := Button.new()
 
 const Services = preload("res://services.gd")
@@ -111,7 +113,7 @@ func _ready():
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
-	for button in [action,bag_button]:
+	for button in [action,bag_button,mend,stone]:
 		add_child(button)
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_color_override("font_color",hud.PAPER)
@@ -122,6 +124,15 @@ func _ready():
 			edge.set_border_width_all(1)
 			edge.set_corner_radius_all(6)
 			button.add_theme_stylebox_override(style,edge)
+	mend.position = Vector2(174,125)
+	mend.size = Vector2(126,32)
+	mend.tooltip_text = "Use Spirit to tend yourself"
+	mend.pressed.connect(mend_self)
+	stone.position = Vector2(306,125)
+	stone.size = Vector2(154,32)
+	stone.pressed.connect(toggle_stone)
+	mend.hide()
+	stone.hide()
 	bag_button.text = "I   ·   Satchel"
 	bag_button.position = Vector2(20,93)
 	bag_button.size = Vector2(142,32)
@@ -136,7 +147,24 @@ func _ready():
 		add_child(net)
 		net.start(args)
 
+func mend_self():
+	stop()
+	if net:
+		net.send("mend")
+	else:
+		fight.care.self_care(book)
+		persist()
+
+func toggle_stone():
+	stop()
+	if net:
+		net.send("stone","","off" if book.stone else "on")
+	else:
+		book.stone = not book.stone
+		persist()
+
 func stop():
+	fight.care.release()
 	following = false
 	motion.velocity = Vector2.ZERO
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -222,13 +250,16 @@ func _physics_process(dt: float):
 		net.play(heading,dt)
 		return
 	if fight.player.health>0:
+		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
 		fight.step(heading,following,dt)
+		if fight.care.practice_patient:
+			fight.care.press(book,heading,following,[fight.care.practice_patient],dt)
 		recover(dt)
 		save_clock += dt
-		dirty = dirty or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
+		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
 		if (hp!=fight.player.health and not tending) or balance>fight.player.balance or (save_clock>=.25 and dirty):
 			persist()
 		if fight.player.health<=0:
@@ -419,6 +450,14 @@ func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
 
 func update_actions(dt: float):
+	hud.healer = book.profession=="Healer"
+	bag_button.position.y = 125 if hud.healer else 93
+	info.position.y = 208 if hud.healer else 132
+	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
+	mend.visible = stone.visible and book.stone
+	mend.text = "Settling…" if fight.player.pulse>0 else "Mend self"
+	mend.disabled = fight.player.pulse>0 or fight.player.health>=fight.player.vitality
+	stone.text = "Stow stone" if book.stone else "Equip moonstone"
 	for b in bundles.duplicate():
 		b.life -= dt
 		b.marker.get_child(2).position.y = .59+.082*sin(age*4)

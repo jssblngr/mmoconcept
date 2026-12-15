@@ -16,6 +16,11 @@ static func pose(p,row):
 	p.swing_direction = row[6]
 	p.flash = row[7]
 	p.exhausted = row[8]
+	if row.size()>=20:
+		p.spirit = row[14]
+		p.vitality = row[17]
+		p.pulse = row[18]
+		p.blow = row[19]
 
 func move(f,heading: Vector2,active: bool):
 	if f.player.health<=0:

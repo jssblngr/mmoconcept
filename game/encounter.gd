@@ -35,6 +35,7 @@ class Creature:
 	var den: Vector2
 	var quarry := ""
 	var contributors := {}
+	var bites := {}
 	var alert := false
 	var cooldown: float
 	var lunge := 0.0
@@ -53,6 +54,7 @@ var spiders: Array[Creature] = []
 var actors: Array[Creature] = []
 var spawn_rng := RandomNumberGenerator.new()
 var rng := RandomNumberGenerator.new()
+var care = preload("res://care.gd").new()
 var player := Player.new()
 var motion: Motion
 var engaged: Creature
@@ -93,6 +95,7 @@ func spawn_point(s: Creature) -> Vector2:
 	return motion.resume(s.habitat)
 
 func place_creature(s: Creature):
+	s.bites.clear()
 	s.contributors.clear()
 	s.quarry = ""
 	s.den = spawn_point(s)
@@ -152,6 +155,7 @@ func advance_creature(s: Creature, dt: float):
 		move_creature(s,goal,step)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
+		s.bites.clear()
 		s.contributors.clear()
 
 func move_creature(s: Creature,goal: Vector2,step: float):
@@ -173,7 +177,11 @@ func bite(s: Creature, direction: Vector2):
 	if rng.randf()<.06+.24*guard*(1-exposure):
 		log_event("You evade the bite.")
 		return
-	player.health = maxf(0, player.health-(s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure))
+	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)
+	player.health = maxf(0,player.health-damage)
+	if player.health<=0:
+		player.blow = damage
+		care.release()
 	player.flash = .2
 	log_event("You fall." if player.health<=0 else "The %s bites you." % s.definition.name)
 
@@ -202,6 +210,7 @@ func step(heading: Vector2, active: bool, dt: float):
 
 func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
+	care.advance(player,dt)
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
@@ -261,10 +270,13 @@ func strike(who:="",tick:=0):
 			else:
 				log_event("You strike the %s." % target.definition.name)
 
-func retaliate(who:=""):
+func retaliate(who:="",tick:=0):
 	for s in actors:
 		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<CONTACT+.12:
+			var before := player.health
 			bite(s,motion.point.direction_to(s.point))
+			if who and before-player.health>=care.MIN_SUPPORT:
+				s.bites[who] = tick
 			if player.health<=0:
 				motion.velocity = Vector2.ZERO
 				return

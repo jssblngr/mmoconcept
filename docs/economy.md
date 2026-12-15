@@ -19,8 +19,16 @@ Practice is lifetime combat experience. Earn ceil(base × max(0, 1 − practice 
 
 Unassigned gains, including 0.30 practice, go to the first chosen subject. Future gains go straight to the active subject. Changing it at Bram leaves both ledgers intact. Rank r requires cumulative 20 × r × (r + 1) in its own ledger. Thresholds begin at 40, 120 and 240. Each Endurance rank adds eight maximum Health. Each Poise rank adds six maximum Balance. The defensive fraction uses the new maximum. Capacity does not refill on learning. The initial 100/100, 31 swing cost, 12 per second regeneration, 0.85 s interval and 8% miss chance stand. Instructor review describes both subjects. The satchel reports progress through the next interval at 30% and 75%. Field messages announce gains. Revisit pacing once there are hunts beyond the bristlebacks.
 
-Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No passive Health, portable care or offline ticks. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
+Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No passive Health or offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
 
 ## 0.32 · Shared ownership
 
 The [server](multiplayer.md) reuses these prices and lessons. Each eligible participant learns independently at the existing diminishing rate. Roll for one shared bundle per kill. The first valid gather takes it, regardless of who struck the last blow. The wage remains once per character. Floor bundles last 90 seconds or until server shutdown.
+
+## 0.33 · Experimental moonstone tuning
+
+A Healer with the stone out presses toward a patient within 0.92 m for 0.38 s, then every 0.85 s. Active steering must reach 18% and point within about 31°. Coasting never qualifies. A pulse restores up to 12 Health for 14 Spirit and a quarter of the actual restoration in personal Health. Raising gives 20 for 32 Spirit and five Health. Never spend the last Health. A final blow after guard and exposure of at most 14 qualifies, even if only one Health remained. Older fallen records without damage qualify. Severe cases still have E. No advanced rescue or departure tax yet.
+
+Mend self spends 22 Spirit for up to ten Health. All uses share a cooldown. After three seconds without payment, regain four Spirit per second while alive, even on the road. Leave and rejoin without skipping the wait. Sella's water remains free and quicker than repeated self-care. Her sore hand is private repeatable practice with real costs and no experience.
+
+A single pulse restoring at least eight to a recent bite victim can enter the existing contributor ledger of the attacking spider. The bite must have taken at least eight within ten seconds. Consume the bite on treatment. The ordinary death, time, range and diminishing checks still apply. Healing and striking the same spider give one award in total. The finisher still rolls once.

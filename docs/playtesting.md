@@ -239,3 +239,7 @@ These are original Godot renders made from staged, in-process World snapshots wi
 ### 0.32 chat follow-up
 
 The creator confirmed multiplayer worked and reported a clipped entry field. [Updated Godot view at 800 × 450](art/chat.png). From game on Linux run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/chat.gd -- client name=Mara`. For the staged captures replace --headless with --audio-driver Dummy --resolution 800x450 on a display. Both passed with Godot 4.7.2. The test toggles steering while typing, cancels the draft, resizes to 980 × 640 and back, checks simultaneous bubbles, wraps 160 characters and expires speech. The seven gameplay suites, three launches and shared suite passed during the follow-up. Confirm the lower margin on Retina.
+
+## 0.33 · The First Healer
+
+Linux Godot 4.7.2. Before changes on 0604f58, the seven headless suites, delivery, chat, life and shared passed. From game run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/care.gd`. The fixture grants a stone before the choice UI exists. Passed active versus coasting, short contact, separation, costs, partial restoration, same-request retry, resource limits, recovery, save mid-pulse, swap, disconnect, support and practice. Two seeded bites at three Health both ended at zero. A nine-point blow allowed raising and a sixteen-point blow gave the severe verdict. This is experimental tuning pending human play.

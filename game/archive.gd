@@ -26,7 +26,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version!=2 or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if (d.version!=2 and d.version!=3) or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or d.lessons.size()!=2:
 		return false
@@ -45,6 +45,15 @@ func valid(d,items,subjects) -> bool:
 	var c = d.get("state")
 	if not c is Dictionary or not number(c.get("x"),-10000,10000) or not number(c.get("n"),-10000,10000):
 		return false
+	if d.version==3:
+		if d.get("profession") not in ["Traveller","Fighter","Healer"] or not d.get("stone") is bool:
+			return false
+		if d.stone and d.profession!="Healer":
+			return false
+		if not number(c.get("spirit"),0,100) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):
+			return false
+	elif d.has("profession") or d.has("stone"):
+		return false
 	for key in ["dx","dn","sx","sn"]:
 		if not number(c.get(key),-1,1):
 			return false
@@ -61,7 +70,7 @@ func read(path,items,subjects):
 		if parser.parse(FileAccess.get_file_as_string(path+suffix))!=OK:
 			continue
 		var d = parser.data
-		if d is Dictionary and d.get("version",0) is float and d.version>2:
+		if d is Dictionary and d.get("version",0) is float and d.version>3:
 			return null
 		if valid(d,items,subjects):
 			if suffix==".new":

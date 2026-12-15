@@ -1,6 +1,7 @@
 extends Control
 
 const Player = preload("res://player.gd")
+var healer := false
 var shared := false
 var fight
 const INK := Color("152724ef")
@@ -31,16 +32,18 @@ func _draw():
 	gauge(20,"Health",fight.player.health,fight.player.vitality,Color("c85342"))
 	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
 	draw_rect(Rect2(108+147*Player.COST/fight.player.capacity,61,2,15),PAPER)
+	if healer:
+		gauge(88,"Spirit",fight.player.spirit,100,Color("55c5cb"))
 	if fight.player.exhausted:
-		panel(Rect2(20,135,204,30))
-		text_at(Vector2(32,155),"Recovering balance…",GOLD)
+		panel(Rect2(20,174,204,30))
+		text_at(Vector2(32,194),"Recovering balance…",GOLD)
 	if fight.message_time>0:
 		var start: float = (315 if shared else size.y-36)-fight.events.size()*22
-		panel(Rect2(20,start,274,22*fight.events.size()+16))
+		panel(Rect2(20,start,320,22*fight.events.size()+16))
 		for i in fight.events.size():
 			text_at(Vector2(33,start+22+i*22),fight.events[i])
 	if fight.player.health<=0:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))
-		text_at(p+Vector2(24,28),"You have fallen.",GOLD)
+		text_at(p+Vector2(24,28),"Deep fall · return for care" if fight.player.blow>fight.care.LIGHT_BLOW else "Light fall · a healer can help",GOLD)
 		text_at(p+Vector2(24,53),"E   ·   Return wounded to the font")
