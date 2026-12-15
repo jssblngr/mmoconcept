@@ -1,5 +1,16 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.31 adds Kettlewick, a village of traders, a teacher and a well tender. One local character resumes where they left off. Networking is deferred.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.32 lets two travelers meet in Kettlewick and hunt together. F5 still plays solo.
+
+## Play together on one Mac
+
+1. Pull main and open game/project.godot once in standard Godot 4.7.2. Wait for import. Keep Godot.app in Applications.
+2. In Finder double-click [Kettlewick.command](Kettlewick.command) at the top of the checkout. Keep Terminal open. Enter the common in each window with separate names. The defaults are Mara and Thorn. Names reopen saved travelers on this server.
+3. Click to steer. Hover to identify a traveler. Enter speaks nearby, Escape cancels, **P** swaps places with the nearest adjacent traveler and F6 returns to name selection. The Conversation button shows recent speech. Online reset shortcuts are disabled.
+4. Close the game windows when done. In Terminal type **q** and press Return to save and stop the server. Type **1** or **2** and press Return to reopen a closed window during play.
+
+[Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [Trusted LAN and save details](docs/multiplayer.md)
+
+![Two travelers on the common](docs/art/meeting.jpg)
 
 ## Keep one local copy on your Mac
 
@@ -9,7 +20,7 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.31 · The First Settlement
+## Play solo · The First Settlement
 
 ![Kettlewick in Godot](docs/art/common.jpg)
 

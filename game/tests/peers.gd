@@ -49,7 +49,10 @@ func run():
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
+	var sent := Time.get_ticks_usec()
 	net.send("say","","By the well, café ☀")
+	await until(func():return net.lobby.lines.any(func(line):return line.begins_with(net.who)),"local echo")
+	print("Speech round trip us ",Time.get_ticks_usec()-sent)
 	net.send("wear","ember","off")
 	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].clothing==["",""],"speech and equipment")
 	var start: Vector2 = coast.motion.point
@@ -80,8 +83,10 @@ func run():
 		await until(func():return coast.book.glints==3,"inn wages")
 		await until(func():return coast.motion.point.x<23,"shop")
 		coast.converse("loom")
+		sent = Time.get_ticks_usec()
 		coast.respond("fern")
 		await until(func():return coast.book.bag.has("fern"),"purchase")
+		print("Purchase to ledger us ",Time.get_ticks_usec()-sent)
 		net.send("wear","fern","on")
 		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
 		coast.converse("master")

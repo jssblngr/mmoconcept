@@ -176,3 +176,62 @@ Route checks projected cursor alignment in three directions at each V angle. Run
 ### Reproduction while camping
 
 From game run `godot --headless -s tests/respawn.gd`. The test populates 128 seeded layouts and checks habitat bounds, solid ground, spacing and combat RNG isolation. For all seven creatures it advances the final two ticks of the respawn timer with the traveler on the den, away and fallen. The same seed must produce the same point on the same tick. Route also checks the new 30° initial angle. [Malt house at 30°](art/rats30.jpg) shows the small silhouettes at the closest gameplay zoom.
+
+## 0.32 · A Shared World
+
+**Creator feedback** — 0.31 through 9770989 accepted, including Kettlewick, wildlife, camping respawns and 30°. The creator confirmed travelers must be solid. [Mac itinerary](project-status.md) for 0.32 awaits feedback.
+
+### Linux Godot 4.7.2 verification
+
+Gameplay revision 1bfd617. At 9770989 and again after implementation, route, combat, traveler, hunt, replay, settlement and respawn passed. Both seeded traces matched. The three separate life launches passed hunt, resume and fallen. For a fresh import use the five commands near the top of this page plus settlement and respawn, then run `sh tools/life.sh` from the repository root.
+
+Run `sh tools/shared.sh` from the repository root on Linux. It creates temporary storage, starts a real headless server and two independent headless game processes, stops and restarts the server, opens a returning client and runs the isolated simulation tests. Check every exit code and search the printed log directory if interrupted. This test uses ENet on loopback. It drives client intent and menu handlers programmatically. No Mac, internet or LAN results yet.
+
+* Both clients joined, spoke Unicode text, saw equipment changes, moved and observed the same three rat deaths. Mara earned wages, bought and wore fern, studied Endurance, gathered barley, sold it and received care. Thorn saw the mantle. Speech outside the radius reached only the speaker. Both landed hits on the same spider and observed its death. Mara earned 35 rat practice and 39 spider practice. Thorn earned 40 spider practice. Thorn stayed connected during Mara's exit and return. A new server and new Mara process recovered 74 invested practice, two glints and the worn mantle.
+* Fixtures cut the walks between venues, seed the yard and combat rolls, supply one barley bundle and a wound, and place the pair on opposite sides of a spider. Actual contact inputs resolve the kills. Supply, proximity, movement and timing still need the linked human pass. In a separate Linux launcher rehearsal a wrapper added headless mode, automatic entry and timed client exits. Both defaults entered, option 1 reopened Mara and q closed the world. Finder launch and window management remain untested.
+* In-process tests additionally reject invalid names, duplicate sessions, repeated sales and a second gather. They check solid bridge contact, P, cooldown and wall rejection, uninvolved bystander exclusion, partial-write recovery, endangered reconnect, wounded return and empty-world respawn. The existing settlement test covers migration and invalid records.
+
+### Movement experiment
+
+[tests/shared.gd](../game/tests/shared.gd) uses a seeded queue in memory. A 12-second trial runs north from spawn, brakes, presses toward a spider and stops after death. The input and snapshot paths independently lose 3% probabilistically and add uniform ±1.2 ticks of jitter to half the nominal RTT, rounded to ticks. Zero uses neither impairment. The next input moves locally in one physics tick (16.7 ms), before acknowledgment. This measures simulation response, excluding display delay. All five traces killed the spider once, earned 40 practice and ended near 47.52 Health.
+
+| Nominal RTT ms | Corrections over 2 cm / accepted | Correction p95 / peak m | Simultaneous position disagreement p95 m | Longest snapshot gap ticks |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1 / 240 | 0 / .041 | 0 | 3 |
+| 50 | 25 / 230 | .108 / .433 | .217 | 7 |
+| 100 | 31 / 230 | .108 / .975 | .325 | 7 |
+| 150 | 28 / 230 | .108 / 1.192 | .542 | 7 |
+| 225 | 32 / 229 | .108 / 1.733 | .758 | 8 |
+
+Corrections measure the change to simulated position after replay, before visual smoothing. Disagreement compares the predicted and server positions at the same instant, so it includes the input lead. The largest correction occurred on release through a newly dead creature. Watch for a burst forward or late braking on a slow link. A single seeded pursuit cannot validate PvE contact generally.
+
+From game run `godot --headless -s tests/delivery.gd`. A separate 6 m/s remote straight run applied simulated deliveries to a real traveler skin. In 150 ticks after warmup, stationary frames numbered 0, 0, 1, 0 and 0 respectively, with a maximum step of 10 cm. Turns, contention and rendered frame pacing still need observation.
+
+### Budget and scaling
+
+Linux Cloud, two CPU quota cores. A headless server sampled near 130 MiB RSS and two independent headless clients near 132 MiB each in a short loopback visit. Shared memory may count multiple times. The server still loads art at boot. One 65-checkpoint integration run spent 32.9 ms total on writes, another under rendering load took 118.2 ms. Writes run on the simulation thread. In a separate timing pass the two clients saw their own chat echoes after 75 and 48 ms. The purchase reached the client ledger in 47 ms. These single samples include physics polling and startup scheduling.
+
+Synthetic ticks include all seven creatures, steering, body collision, combat and periodic checkpoint checks with disk disabled. Median and p95 use 90 ticks. Snapshot cost samples 30 builds plus one Variant serialization each. Payload is one full snapshot before headers. Remote pose costs come from a separate headless test with one fewer skin than total travelers, excluding local presentation, GPU work and transport.
+
+| Actors | Server median / p95 ms | Encode median µs | Bytes | Other skins median ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | .23 / .47 | 18 | 864 | .016 |
+| 5 | .44 / .74 | 28 | 1,344 | .061 |
+| 10 | .77 / 1.60 | 46 | 2,144 | .135 |
+| 20 | 1.46 / 1.80 | 78 | 3,744 | .316 |
+| 50 | 4.14 / 6.57 | 195 | 8,544 | 1.058 |
+| 100 | 10.37 / 14.35 | 414 | 16,544 | 2.165 |
+
+Only two independent clients were verified. At 20 Hz the synthetic payload implies 1.50 MB/s aggregate outbound at 20 and 33.1 MB/s at 100, excluding framing, retransmission and private messages. A full frame can fragment with as few as five travelers. Encoding separately per peer, scanning all bodies and synchronous file writes threaten the 16.67 ms budget. Under concurrent software rendering, synthetic 50 and 100 actor p95 rose to 33.7 and 49.7 ms. First measure actual 5–10 peer delivery. Then partition nearby entities, pack and reuse common updates, reduce stationary traffic and benchmark 20 real connections. Treat 100 as a longer-term target.
+
+### Godot visual review
+
+From game with a display, run the following.
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --audio-driver Dummy --resolution 960x540 -s tests/common.gd -- client name=Mara
+```
+
+[Gate](art/gate.jpg) · [Greeting](art/meeting.jpg) · [Running](art/together.jpg) · [Strike](art/pair.jpg) · [Crowd](art/crowd.jpg) · [Preview](art/shared.mp4) · [Slow contact](art/contact.mp4)
+
+These are original Godot renders made from staged, in-process World snapshots with fixture clothing, conversation, positions and a cut to combat. Six fixed ticks per image. The first movie uses frames 0–93 at 10 fps. The second shows 40–79 at 5 fps. The final crowd is a visual fixture. Compatibility on llvmpipe reported 119 draws and 586,798 primitives at the greeting, 135 and 573,844 moving, 139 and 609,730 in combat, 166 and 705,974 with ten travelers. The crowd uses wider zoom. Camera differences prevent isolating cost per player. No new third-party game assets.

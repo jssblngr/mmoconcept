@@ -40,3 +40,7 @@ Open questions
 
 - Does contact healing coast like an attack, given the healer's personal cost?
 - Where should friendly collision allow defensive lines, and where should it yield to prevent trapping?
+
+## 0.32 · Friendly contact
+
+The creator requires solid bodies so a traveler can block a path and a later healer can recognize contact. Walking into another traveler stops the blocked step. Back away to disengage or press P to exchange positions. No automatic push, swap or healing on contact. Try approaching from each side of the bridge and against an inn stool. See [shared rules](multiplayer.md).

@@ -1,6 +1,8 @@
-# Architecture at POC 0.31
+# Architecture at POC 0.32
 
 The standard Godot project lives under [game](../game). The entry point is [coast.tscn](../game/coast.tscn). Most objects are created at runtime, so the editor scene tree alone shows little.
+
+See [shared world](multiplayer.md) for ENet, authority, replication, persistence and recovery. The table describes shared components and the F5 path.
 
 ## Ownership today
 
@@ -44,9 +46,7 @@ Motion checks bounds, channel, circles and expanded wall rectangles. Try 24 dire
 
 [Hamlet](../game/hamlet.gd) defines the buildings, collision footprints and occupations. The inn has a permanently open south bay, with no load, camera change or roof switching. [Residents](../game/residents.gd) owns stable IDs, positions, character styling and dialogue topics. [Neighbors](../game/neighbors.gd) presents nearby actors on a 50 ms update budget. [Conversation](../game/conversation.gd) shares [Vellum](../game/vellum.gd) with the satchel. Coast validates range, threat and condition again on response. See [economy](economy.md) for rule ownership and values.
 
-For multiplayer, start with two clients under latency. Move encounter ticks, loot rolls, pickup eligibility, care, training and character snapshots to one authoritative world process. Keep camera, animation, dialogue layout and predicted steering local. Send intent with a character session, target ID and request number. Revalidate distance, stock, funds, ownership, lesson and combat state there. Commit item, currency and wage changes together and deduplicate retries. Current uniqueness checks prevent repeated purchases but cannot distinguish a retried stack sale from an intentional second sale.
-
-Costly seams to address before scaling include extracting collision from art construction, replacing array positions with persistent creature and drop IDs, moving service checks out of the scene, and separating lesson IDs from localized display text. Keep one canonical ledger. Do not accept local saves as online proof of possessions. Shared enemy persistence, encounter ownership and reconnect rules need decisions before player trade.
+[Services](../game/services.gd) shares conversation answers, care and return between solo and the authority. [World](../game/world.gd) owns the shared timeline and admits numbered commands. [Shared](../game/shared.gd) bridges Godot RPC and presentation. Creature indices are stable within the fixed roster. Drop serials last one server run. Lesson keys still use display text.
 
 ## B.2 environment
 
@@ -58,4 +58,4 @@ Stay on Compatibility through the paired M1 test. Forward+ could add screen-spac
 
 The entry scene populates the map after obstacle construction and on development reset. Isolated scene fixtures keep the original anchors unless they call populate. A dedicated random stream samples a disk by area around each immutable habitat center, within 1.15 m for rats and 2.4 m for spiders. Restrict rat dens to the yard and leave a 2.2 m strip on either side of the road center free of spider dens. The strip offers no protection from pursuit. Reject scenery and nearby live creatures. After 32 failed samples use the original anchor with terrain recovery to prevent starvation. The chosen den anchors foraging or retreat until the next death.
 
-Death timers run even while the local character is fallen. At 26 or 45 seconds, place the creature without consulting player distance. A nearby spider can notice the traveler on the next tick. Timer ownership and randomness should move to the authoritative world service together. The local process still recreates the population on relaunch.
+Death timers run even while the local character is fallen. At 26 or 45 seconds, place the creature without consulting player distance. A nearby spider can notice the traveler on the next tick. The shared server owns both timer and random stream. A solo relaunch or server restart recreates the population.

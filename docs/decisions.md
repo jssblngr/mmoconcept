@@ -35,3 +35,11 @@ Prototype choices include a one-time inn payment, two lessons, local well care, 
 Bristlebacks notice travelers within 5.25 m, up from 3.1 m. Preserve their speed, wake delay, leash and bite cadence. The road now rewards continuous movement. The granary is a quiet place to learn steering. Rats forage within about 0.72 m of their nests and never pursue or bite. Keep swing reach, experience and drop odds unchanged. The original project model now uses one-third scale, a narrower muzzle, reduced ears and eyes, a lower back and a tapering bare tail.
 
 The creator preferred the diagonal. Use 30° at launch and keep V for comparison without rotating the map. The 30° view exposes roof depth and still gives a good view of Orris. At 45° side walls take up more of the inn opening. Compare on foot before committing. A future test could extend one shop into a walkable room through a real doorway, with the camera-facing wall permanently cut low. Keeping its floor and occupants in the same scene preserves continuous movement and shared sightlines. No new interior transitions in this revision.
+
+## 0.32 · A Shared World
+
+**Creator decision.** The full 0.31 slice is accepted. Travelers must be solid and able to block paths. Leave ordinary bump contact available for healing.
+
+**Trial.** P pulls a nearby traveler into an exchange of positions. A swap preserves the occupied pair of spots and needs no extra destination beyond the other traveler. It can still move someone against their wishes. Evaluate consent, repeated pulls, tight groups and interference around danger before a broader test. No healing or player trade yet.
+
+Use the [shared authority and reconnect rules](multiplayer.md) for this trial. Keep an offline character independent. Test two real people before extrapolating from simulated latency or adding a persistent public service.

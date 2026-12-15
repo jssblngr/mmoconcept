@@ -20,3 +20,7 @@ Practice is lifetime combat experience. Earn ceil(base × max(0, 1 − practice 
 Unassigned gains, including 0.30 practice, go to the first chosen subject. Future gains go straight to the active subject. Changing it at Bram leaves both ledgers intact. Rank r requires cumulative 20 × r × (r + 1) in its own ledger. Thresholds begin at 40, 120 and 240. Each Endurance rank adds eight maximum Health. Each Poise rank adds six maximum Balance. The defensive fraction uses the new maximum. Capacity does not refill on learning. The initial 100/100, 31 swing cost, 12 per second regeneration, 0.85 s interval and 8% miss chance stand. Instructor review describes both subjects. The satchel reports progress through the next interval at 30% and 75%. Field messages announce gains. Revisit pacing once there are hunts beyond the bristlebacks.
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No passive Health, portable care or offline ticks. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
+
+## 0.32 · Shared ownership
+
+The [server](multiplayer.md) reuses these prices and lessons. Each eligible participant learns independently at the existing diminishing rate. Roll for one shared bundle per kill. The first valid gather takes it, regardless of who struck the last blow. The wage remains once per character. Floor bundles last 90 seconds or until server shutdown.

@@ -1,28 +1,21 @@
-# The Clearing · POC 0.31 · The First Settlement
+# The Clearing · POC 0.32 · A Shared World
 
-Kettlewick lies west of the road, across from the ruined malt house. A single local traveler now keeps their position, injuries, belongings and studies between visits. Pull main and press F5 in Godot 4.7.2 using the [Mac workflow](../README.md).
+**Creator feedback on 0.31** — Approved in full, including Kettlewick, smaller passive rats, wider bristleback awareness, randomized respawns while camping and the default 30° view. The diagonal is substantially closer to the concept art. Preserve the feel and the single-player F5 workflow.
 
-![Kettlewick common at the new default angle](art/square30.jpg)
+**0.32 awaits a Mac playtest.** A dedicated local Godot process now owns Kettlewick. Two independent clients can meet and hunt. [Linux checks and costs](playtesting.md#032--a-shared-world) are separate from creator approval.
 
-[Walk into town](art/homecoming.mp4) · [The Copper Kettle](art/host.jpg) · [Clothier](art/loom.jpg) · [Trade](art/market.jpg) · [Fern mantle in motion](art/fern.mp4)
+![Mara meets Thorn on the common](art/meeting.jpg)
 
-## 0.31 follow-up · Wildlife and diagonal views
+[Conversation and hunt preview](art/shared.mp4) · [Slow-motion contact](art/contact.mp4) · [Moving together](art/together.jpg) · [Shared contact](art/pair.jpg) · [Ten travelers](art/crowd.jpg) · [Architecture](multiplayer.md)
 
-The creator reports Kettlewick works well. The special merchant was found immediately. Keep that encounter accessible and consider a less obvious discovery on a later expedition. The creator requested smaller, less stylized, nonaggressive rats and wider spider awareness. Those revisions are ready for a Mac pass.
+## First evening on Mac
 
-Press **V** in the square to compare [north-up](art/square0.jpg), [30°](art/square30.jpg) and [45°](art/square45.jpg). Try again at the [arch](art/arch30.jpg), then steer through it. V stops movement. The creator preferred the diagonal. Relaunch restores 30° and V cycles through 45°, north-up and back to 30°. These are perspective views at the existing 34° pitch. The inn stays open. Watch for foreground buildings hiding the counter and for trees viewed edge-on. [Rat detail](art/rat-detail.jpg) uses a separate close-up. Check how easy rats are to spot and approach at normal zoom. On the road north, compare a steady run with pausing near a spider. Remain in the yard after a kill and check for a rat returning elsewhere after 26 seconds. Staying near a den formerly prevented its return. The same fix applies to spiders after 45 seconds.
+1. Pull main in GitHub Desktop. Open game/project.godot once in Godot 4.7.2, wait for import and stop any running game. In Finder double-click **Kettlewick.command** in the repository. Leave Terminal open. Choose **Enter the common** in each window with Mara and Thorn or type two distinct names. Reuse the same names to continue.
+2. Hover over your neighbor. Press Enter, type a greeting and press Enter again. Escape cancels. Click Conversation to expand recent lines. Walk into one another, then stand close and press **P** once. Try again beside the inn doorway. Check for overlap, jitter or an unwanted swap.
+3. Speak with Bram by the practice fence southeast of the common. Choose Endurance. Follow the paving east past the blue well and road into the ruined malt house. Press toward a rat. Check the other window when it falls. Each rat takes one successful hit. Let one traveler take three for the first payment. Gather with E if any barley appears.
+4. Go west. Nib buys barley. Ask Orris at the inn about pay, then visit Vey farther west, buy the fern mantle and equip it with I. Compare both windows. Try changing gear while your companion walks.
+5. Head north through the arch. Approach the eastern spider from different sides. Keep pressing toward it. With one mouse, switch windows soon after landing a hit so the other traveler can contribute within ten seconds. Switching focus stops steering. Two people on separate machines are better for sustained simultaneous inputs. Watch for overrun after the last hit. Try the bridge in both directions.
+6. Return to Sella by the blue ring for care and revisit Bram. E while fallen explicitly returns you wounded. Try **F6** on one client and keep playing on the other. Re-enter the first name. Close one game window and type **1** or **2** then Return in Terminal to reopen it. Disconnect near a spider only if willing to risk a bite.
+7. Close both clients, type **q** then Return in Terminal and wait for the server to close. Relaunch the command with the same names. Check location, injuries, clothing, purse, visits and lesson. F5 still opens the separate solo save.
 
-## One Mac pass
-
-1. Pull main, F5 and turn F3 on. Keep your 0.30 traveler. Check gear and the familiar road, then go west. Compare the common, shop awnings and inn at both zoom limits. Note Retina resolution and sustained FPS.
-2. Speak with Bram by the practice fence. Choose Endurance. Step between the stools in the open inn and ask Orris about work. Click a nearby resident or use the conversation prompt. Escape closes it.
-3. Cross the road east. Hunt the rats by pressing toward them, gathering only when a bundle appears. Check the arch and the quick turn out of the yard. Ask Sella for care by the blue ring. Try moving away mid-treatment.
-4. See Orris about pay. Sell any barley to Nib. Visit Vey, buy a mantle and equip it with I. Check its hem in the mirror, in a sprint and on a turn. Ask Bram how you’re doing and switch to Poise.
-5. Head north through the arch. Try the eastern bristleback, then withdraw. Watch the Balance notch, swing and Health. Explore beyond the bridge or follow a rumor. Return for care and review your studies.
-6. While wounded, stop off the road, note your facing and place, then F8 and F5. Check condition, clothing, purse and lesson. If you fall, repeat before choosing to return. Leave R and Ctrl + Shift + R alone during this pass.
-
-## Handoff
-
-**Creator feedback on 0.30.** Approved as the foundation, including the revised traveler, clothing, creatures, environment, inventory and loop. Steady 60 FPS filling the Retina screen at preserved aspect on the 16 GB M1 Air. Two corrections drove this build, persistent condition and scarce, plausible rewards.
-
-**Still open.** Compare the new sightlines and check performance during sustained play. Keep Linux [results](playtesting.md) separate from Mac feedback. [Balance notes](economy.md) and [authority review](technical-architecture.md) cover the prototype boundaries. Next technical question is contact under latency with two clients. Player healing, Spirit and resurrection remain open.
+Record F3 frame rate in each window after several minutes, window sizes, zoom, steering feel, whether both swing and bite outcomes read clearly and whether a pull feels fair. Next candidate is [0.33 · The First Healer](roadmap.md), beginning with deliberate friendly contact.

@@ -15,15 +15,19 @@ Stop at behavior parity. Avoid new gameplay, general-purpose frameworks, a save 
 
 Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e038a6.
 
-## In progress and proposed follow-ups
+## Accepted and proposed follow-ups
 
-| Session focus | Smallest useful result |
+The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. Future rows are proposals.
+
+| Milestone | First useful result |
 | --- | --- |
-| [0.26 Visual production trial](art.md#poc-026-production-trial) | B.2 scenery and revised traveler accepted as foundations. Rear cloak clearance still needs Mac review. |
-| [0.30 First hunt](project-status.md) | Local practice, two wearable slots, saves, repeatable hunts and the font ready for a combined Mac pass. |
-| 0.3.1–2 Character and equipment | Named local character, Fighter and Healer test profiles, Spirit, versioned local save and one visible outfit swap that survives reload. |
-| 0.3.3 Training | Discover one teacher, select a lesson, earn advancement outdoors, receive qualitative feedback and return for instruction. |
-| 0.3.4 Healing | Restore an injured ally by contact, trade Spirit and Health, then test revival versus departure. |
-| 0.4 Multiplayer | Two clients share an authoritative encounter. Validate movement under latency, contribution, reconnect and state consistency. |
-
-Before producing a settlement and many encounters, test two-client movement under latency. A small feasibility test can move earlier if contact synchronization affects simulation design. Defer the full world, economy and advanced classes.
+| 0.31 — The First Settlement (accepted) | Kettlewick, scarce materials, teachers, care, persistent condition and diagonal camera |
+| 0.32 — A Shared World | Two clients, authoritative hunt, solid travelers, conversation and reconnect. Mac review pending |
+| 0.33 — The First Healer | Bump a wounded ally to offer aid, verify intent and cost on the server and distinguish contact from P |
+| 0.34 — Character Identity | Contrast two recognizable starting roles and appearances |
+| 0.35 — The First Expedition | Test whether companions make one risky journey easier |
+| 0.36 — Beyond Kettlewick | Extend discovery past a known landmark |
+| 0.37 — A Living Economy | Test a repeatable source and sink with real participants |
+| 0.38 — Community | Make finding and meeting a familiar traveler easier |
+| 0.39 — A Persistent World | Harden identity, durability, interest filtering and recovery under measured load |
+| 0.40 — Private Alpha | Invite a small group after security and operational review |
