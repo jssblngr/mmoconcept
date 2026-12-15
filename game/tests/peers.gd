@@ -142,6 +142,7 @@ func run():
 	await until(func():return coast.motion.point.y>35,"paired hunt")
 	var started := false
 	var confirmed := false
+	var saw_pair := false
 	for i in 700:
 		if not lead and not started and coast.fight.player.spirit<99:
 			var key := InputEventKey.new()
@@ -153,10 +154,20 @@ func run():
 			confirmed = true
 		coast.following = true
 		net.play(coast.motion.point.direction_to(spider.point if lead else net.others[buddy].point),1./60)
+		var healer = net.others[buddy] if lead else coast.hero
+		var patient = coast.hero if lead else net.others[buddy]
+		if healer.halo and healer.halo.visible and patient.halo and patient.halo.visible:
+			# The Healer approaches the Fighter from the west in this yard.
+			if -sin(healer.rotation.y)>.99:
+				saw_pair = true
 		await physics_frame
 		if spider.health==0:
 			break
 	coast.stop()
+	if not saw_pair:
+		printerr("FAIL facing and shared glow on ",net.who)
+		quit(1)
+		return
 	if not lead and not confirmed:
 		printerr("FAIL self care during contact")
 		quit(1)

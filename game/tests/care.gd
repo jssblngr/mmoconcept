@@ -101,7 +101,7 @@ func _initialize():
 	p.health = 80
 	p.spirit = 0
 	press(25)
-	check(q.health==20,"exhaustion")
+	check(q.health==20 and not p.mending and not q.mending,"exhaustion ends glow")
 	p.spirit = 100
 	press(1,false)
 	press(15)
@@ -142,6 +142,18 @@ func _initialize():
 	for i in 82:
 		f.care.press(a.book,Vector2.RIGHT,true,[f.care.practice_patient],w.DT)
 	check(is_equal_approx(f.care.practice_patient.player.health,81) and a.book.practice==40,"solo practice")
+	check(w.snapshot()[4]>0,"Sella glows during practice")
+	for i in 20:
+		f.care.advance(p,w.DT)
+	check(not w.snapshot()[4],"Sella glow fades")
+	var services = preload("res://services.gd")
+	p.health = 80
+	services.recover(f,true,true,true,w.DT)
+	check(not p.mending,"interrupted well")
+	services.recover(f,true,false,true,w.DT)
+	check(p.mending>0,"well glow")
+	fall(f,0)
+	check(not p.mending,"fall clears glow")
 	for leading in [true,false]:
 		formation(leading)
 	simultaneous()

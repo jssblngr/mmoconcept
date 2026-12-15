@@ -1,6 +1,7 @@
 extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
+var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
 var elapsed := 0.0
@@ -48,7 +49,8 @@ func animate(point: Vector2,dt: float):
 		var look := p.direction_to(point)
 		var angle := -atan2(look.x,look.y) if distance<3.4 else PI+sin(clock*.68+p.x)*.43
 		actor.rotation.y = lerp_angle(actor.rotation.y,angle,.24)
-		actor.pose(Vector2.ZERO,elapsed,state)
+		state.mending = sella_glow if id=="care" else 0.0
+		actor.pose(Vector2.ZERO,elapsed,state,false)
 		var rig: Skeleton3D = actor.skeleton
 		var bone := rig.find_bone("Head")
 		var nod := .13*sin(clock*4) if distance<3 else .06*cos(clock+p.x)

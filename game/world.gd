@@ -335,17 +335,20 @@ func snapshot() -> Array:
 	for s in habitat.actors:
 		beasts.append([s.point,s.facing,s.health,s.alert,s.flash,s.lunge,s.dead_time])
 	var players := {}
+	var sella_glow := 0.0
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
 		var p = f.player
+		if g.peer and f.care.practice_patient:
+			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending]
 	var piles := {}
 	for n in drops:
 		piles[n] = drops[n].point
-	return [tick,players,beasts,piles]
+	return [tick,players,beasts,piles,sella_glow]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

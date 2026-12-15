@@ -181,6 +181,7 @@ func bite(s: Creature, direction: Vector2):
 	player.health = maxf(0,player.health-damage)
 	if player.health<=0:
 		player.blow = damage
+		player.mending = 0
 		care.release()
 	player.flash = .2
 	log_event("You fall." if player.health<=0 else "The %s bites you." % s.definition.name)
@@ -215,6 +216,10 @@ func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
 	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
+	return orient(heading,active)
+
+# Prediction and the server turn from the same intent, even at a solid body.
+func orient(heading: Vector2,active: bool) -> Vector2:
 	# Releasing the toggle preserves momentum. Active braking cancels intent.
 	var intent: Vector2 = heading if active else motion.velocity
 	if not intent.is_zero_approx():

@@ -63,6 +63,11 @@ func run():
 		var here: Vector2 = scene.motion.point+net.prediction.offset
 		scene.present(here-net.previous,1./60)
 		net.previous = here
+		if i==90:
+			await capture("contact")
+			if not scene.hero.halo.visible or not net.others.Thorn.halo.visible or scene.fight.care.self_active:
+				quit(1)
+				return
 		if i==23:
 			await capture("roles")
 			if net.others.Thorn.bar.visible:
@@ -72,6 +77,16 @@ func run():
 	scene.present(Vector2.ZERO,1./60)
 	await capture("mend")
 	if not net.others.Thorn.bar.visible or net.others.Thorn.filled<=0 or not scene.fight.care.self_active:
+		quit(1)
+		return
+	for i in 30:
+		world.steer(a,151+i,Vector2.ZERO,false)
+		world.step()
+		net.snapshot(world.snapshot())
+		net.others.Thorn.animate(scene,1./60)
+		scene.present(Vector2.ZERO,1./60)
+	await capture("self")
+	if not scene.hero.halo.visible or net.others.Thorn.halo.visible:
 		quit(1)
 		return
 	# No ENet peer in this in-process snapshot fixture.

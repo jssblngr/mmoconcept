@@ -55,7 +55,7 @@ func toggle():
 
 func _process(dt):
 	if visible:
-		actor.pose(Vector2.ZERO,dt,state)
+		actor.pose(Vector2.ZERO,dt,state,false)
 
 func _gui_input(event):
 	if event is InputEventMouseMotion:

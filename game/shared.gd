@@ -212,6 +212,7 @@ func snapshot(frame: Array):
 		coast.bag_button.show()
 		lobby.arrive(who)
 		get_window().title = who+"  ·  Kettlewick"
+	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:

@@ -75,8 +75,6 @@ func animate(coast,dt):
 		add_child(streak)
 	if streak:
 		show_arc(streak,state)
-	if point==before and state.cooldown<.55 and state.health>0:
-		rotation.y = lerp_angle(rotation.y,-atan2(state.facing.x,state.facing.y),.25)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
 	tag.visible = (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44
 

@@ -24,6 +24,8 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 		return false
 	if following or not safe or fight.player.health<=0:
 		return false
+	if fight.player.health<fight.player.vitality:
+		fight.player.glow()
 	var rate := 10.0
 	fight.player.health = minf(fight.player.vitality,fight.player.health+dt*rate)
 	if fight.player.health>=fight.player.vitality:

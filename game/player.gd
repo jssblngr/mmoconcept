@@ -22,3 +22,7 @@ var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
 var blow := 0.0
+
+# Long enough to bridge consecutive snapshots and fade on release.
+func glow():
+	mending = .24

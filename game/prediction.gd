@@ -28,7 +28,7 @@ func move(f,heading: Vector2,active: bool):
 	var origin: Vector2 = f.motion.point
 	f._move(heading,active,DT)
 	f.motion.block(origin,neighbors)
-	f.contact(heading if active else f.motion.velocity,DT)
+	f.contact(f.orient(heading,active),DT)
 	f.motion.block(origin,neighbors)
 
 func predict(f,heading: Vector2,active: bool):

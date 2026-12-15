@@ -20,6 +20,8 @@ var raised := false
 var practice_patient
 
 func release():
+	if practice_patient:
+		practice_patient.player.mending = 0
 	self_active = false
 	end_contact()
 
@@ -38,7 +40,10 @@ func practice():
 static func equipped(book) -> bool:
 	return book.profession=="Healer" and book.stone and book.fight.player.health>0
 
-static func advance(p,dt):
+func advance(p,dt):
+	if practice_patient:
+		var hand = practice_patient.player
+		hand.mending = maxf(0,hand.mending-dt)
 	p.mending = maxf(0,p.mending-dt)
 	p.quiet = maxf(0,p.quiet-dt)
 	if p.health>0 and p.quiet<=0:
@@ -135,7 +140,8 @@ func transfer(f,patient,dt: float) -> bool:
 	p.quiet = 3.0
 	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
 	ally.blow = 0
-	ally.mending = .24
+	p.glow()
+	ally.glow()
 	if raising:
 		f.log_event("Raised · Health & Spirit spent")
 		patient.log_event("You rise by moonstone.")
@@ -163,7 +169,7 @@ func mend_self(f,dt: float):
 	p.spirit = maxf(0,p.spirit-seconds*SELF_RATE*SELF_SPIRIT_PER_HP)
 	p.health += seconds*SELF_RATE-minf(seconds,overlap)*extra_rate
 	p.quiet = 3.0
-	p.mending = .24
+	p.glow()
 	if p.vitality-p.health<1e-9:
 		p.health = p.vitality
 		self_active = false

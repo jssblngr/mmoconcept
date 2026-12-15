@@ -251,7 +251,7 @@ At the 5028a85 checkpoint, the seven suites, delivery, chat, care, life, shared 
 **Linux Godot 4.7.2.** Passed route, combat, traveler, hunt, replay (both traces), settlement, respawn, delivery, chat, care and identity, plus the three life launches, shared integration and four offline archive-reader tests. Import with writable editor cache and config directories. From game after import, use the baseline commands above and the following additional checks.
 
 ```sh
-for name in settlement respawn delivery care identity cost; do
+for name in settlement respawn delivery care identity facing cost; do
     XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/$name.gd || exit 1
 done
 XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/chat.gd -- client name=Mara
@@ -280,4 +280,12 @@ Linux Godot 4.7.2 before (972c9c9) and after. The seven original suites, both se
 - Care checks every step of a second at 60 Hz, interrupting contact, a partial last tick, the one-Health floor, payment across two helpers and bounded checkpoint frequency. Starting from 60 Health, combined care ended the second at 62 with 87.4 Spirit and five Health restored to the companion. Stopping self-care kept contact. Coasting while self-care ran stopped only ally care.
 - A separate timing comparison from 40 to 100 Health took about 12.37 seconds including approach wind-up at 30, 60 and 120 simulated ticks per second. Each consumed 72 Spirit and six Health and produced one healer log entry. The original five payments took 3.78 seconds at 60 Hz. The well takes six seconds.
 - Try M during Sella’s exercise on Mac. Watch the Health bars change direction as self-care toggles and check whether holding a reserve feels worth the extra time. Test the button, steering and typing M in chat separately. New human playtest feedback is pending.
-- Inspected [combined care at 1280 × 720](art/moonstone.png) and the [800 × 450 portrait](art/healer.png). The in-process render fixture now leaves simulated online mode before opening the satchel so it cannot send a halt to a nonexistent peer. Both display runs passed after that correction.
+- Inspected combined care at 1280 × 720 and the [800 × 450 portrait](art/healer.png). The in-process render fixture now leaves simulated online mode before opening the satchel so it cannot send a halt to a nonexistent peer. Both display runs passed after that correction.
+
+### 0.34 follow-up · Facing and healing light
+
+On Linux with Godot 4.7.2, [the facing fixture](../game/tests/facing.gd) reproduced the local reversal on 39cdf10. It presses east while feeding the local model a 2 mm westward correction every tick for a second, then holds still for half a second. Snapshots arrive every third tick. The test compares the local and remote models to the server and checks an unacknowledged turn through replay.
+
+The two-client hunt checks the Healer’s direction and both glows from each window. The render fixture separates [contact alone](art/moonstone.png), combined care and self-care after release. Check the brightness on Mac in direct sun and shade. Compare both views while approaching from several directions, particularly when sliding around a stationary patient.
+
+Passed on Linux with Godot 4.7.2. The seven original suites, delivery, care, identity, facing, cost, chat, life, shared and four offline reader tests completed. Inspected renders at 1280 × 720 and 800 × 450. Software rendering verifies appearance only. Mac frame pacing and human LAN play remain open.

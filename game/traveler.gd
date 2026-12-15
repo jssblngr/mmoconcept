@@ -47,7 +47,7 @@ func blend(label: String, a: String, b: String):
 func sample(clip: String, t: float):
 	tree.set("parameters/"+clip+"Clock/seek_request",t)
 
-func pose(travel: Vector2, dt: float, state):
+func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	if dt == 0 and state.health > 0:
 		phase = 0
 		time = 0
@@ -59,11 +59,14 @@ func pose(travel: Vector2, dt: float, state):
 	if state.mending>0 or ripple:
 		show_mending(state.mending)
 	var elapsed: float = state.INTERVAL - state.cooldown
-	var facing: Vector2 = state.swing_direction if elapsed < .28 else travel
+	# Corrections and collision slides move the feet but must never steer
+	# the character. Only the opening swing briefly faces its strike.
+	var facing: Vector2 = state.swing_direction if elapsed < .28 else state.facing
 	if state.health <= 0:
 		fallen = minf(1,fallen+dt)
-	elif not facing.is_zero_approx():
-		rotation.y = lerp_angle(rotation.y,-atan2(facing.x,facing.y),.32)
+	elif steer_body and not facing.is_zero_approx():
+		var angle := -atan2(facing.x,facing.y)
+		rotation.y = angle if dt==0 else lerp_angle(rotation.y,angle,.32)
 	var distance := travel.length()
 	speed = move_toward(speed,distance/dt if dt>0 else 0.0,dt*42)
 	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
@@ -175,19 +178,41 @@ func show_stone(equipped: bool):
 	var gem := ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",stone_hand)
 	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-# A low, gently moving ring marks active care and shrinks on release.
+# Allocate only on first care. The shaders share the renderer clock, so
+# both ends of a transfer breathe together without an extra light pass.
 var ripple: MeshInstance3D
+var halo: MeshInstance3D
+var rim: ShaderMaterial
+var glow_strength := 0.0
 
 func show_mending(remaining: float):
 	if not ripple:
 		var ring := TorusMesh.new()
-		ring.inner_radius = .44
-		ring.outer_radius = .47
+		ring.inner_radius = .43
+		ring.outer_radius = .475
 		ring.rings = 28
 		ring.ring_segments = 5
-		ripple = ornament(ring,Vector3.ZERO,Vector3.ONE,"83ffdf",self)
+		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"62dfff",self)
 		ripple.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ripple.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ripple.visible = remaining>0
-	ripple.position.y = .25+.065*sin(time*3)
-	ripple.scale = Vector3.ONE*maxf(.01,smoothstep(0,.21,remaining))
+		halo = MeshInstance3D.new()
+		var quad := QuadMesh.new()
+		quad.size = Vector2(2.15,2.85)
+		halo.mesh = quad
+		halo.position.y = .86
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		halo.material_override = ShaderMaterial.new()
+		halo.material_override.shader = preload("res://art/healing.gdshader")
+		add_child(halo)
+		rim = ShaderMaterial.new()
+		rim.shader = preload("res://art/healing_rim.gdshader")
+	var strength := smoothstep(0,.21,remaining)
+	if strength==glow_strength:
+		return
+	glow_strength = strength
+	halo.visible = strength>0
+	ripple.visible = halo.visible
+	ripple.scale = Vector3.ONE*maxf(.01,strength)
+	halo.material_override.set_shader_parameter("strength",strength)
+	rim.set_shader_parameter("strength",strength)
+	skeleton.get_node("Outfit").material_overlay = rim if halo.visible else null

@@ -284,6 +284,9 @@ func _physics_process(dt: float):
 	present(motion.point-before,dt)
 
 func present(travel: Vector2, dt: float):
+	if not net:
+		var patient = fight.care.practice_patient
+		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt)
 	update_actions(dt)
 	for i in creatures.size():
