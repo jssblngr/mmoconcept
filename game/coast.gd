@@ -15,9 +15,9 @@ var hint := Label.new()
 var debug := false
 var age := 0.0
 var zoom := 18.0
-# Temporary view study. Leave world coordinates and saved facing untouched.
+# Rotate only presentation and steering. Saved positions and facing stay in world space.
 const VIEWS := [0,30,45]
-var view_index := 0
+var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
 const FONT_POINT := Vector2(47.8,22)
@@ -40,6 +40,8 @@ func _ready():
 	land.build(motion)
 	add_child(neighbors)
 	neighbors.populate(land)
+	if get_tree().current_scene==self:
+		fight.populate()
 	add_child(hero)
 	hero.pose(Vector2.ZERO,0,fight.player)
 	hero.add_child(streak)
@@ -61,7 +63,7 @@ func _ready():
 	hud.fight = fight
 	add_child(camera)
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
-	camera.rotation_degrees.x = -motion.PITCH
+	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	camera.fov = 25.0
 	var sun := DirectionalLight3D.new()
 	add_child(sun)
@@ -202,6 +204,8 @@ func _physics_process(dt: float):
 			persist()
 		if fight.player.health<=0:
 			stop()
+	else:
+		fight.step(Vector2.ZERO,false,dt)
 	present(motion.point-before,dt)
 
 func present(travel: Vector2, dt: float):
@@ -284,6 +288,8 @@ func reset(wipe: bool):
 	bundles.clear()
 	motion.point = motion.START
 	fight = Encounter.new(motion)
+	if get_tree().current_scene==self:
+		fight.populate()
 	fight.defeated.connect(reward)
 	hud.fight = fight
 	tending = false

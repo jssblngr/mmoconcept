@@ -19,13 +19,14 @@ func _initialize():
 	await process_frame
 	m = scene.motion
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
-	var heading: Vector2 = m.steer(Vector2(150,-150),720)
+	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
 	check((projected-center).normalized().dot(Vector2(1,-1).normalized())>.999,"diagonal cursor alignment")
 	var view_key := InputEventKey.new()
 	view_key.keycode = KEY_V
 	view_key.pressed = true
-	for angle in [30,45,0]:
+	check(scene.VIEWS[scene.view_index]==30,"default diagonal")
+	for angle in [45,0,30]:
 		scene.following = true
 		scene._unhandled_input(view_key)
 		check(scene.VIEWS[scene.view_index]==angle and not scene.following,"view selection and stop")

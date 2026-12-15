@@ -48,6 +48,9 @@ func run():
 	check(book.file==book.SAVE,"real save active")
 	var phase := OS.get_cmdline_user_args()[0]
 	if phase=="hunt":
+		check(scene.fight.actors.any(func(s): return s.den!=s.habitat),"entry scene scatters wildlife")
+		scene.fight.spawn_rng.seed = 328
+		scene.fight.populate()
 		scene.fight.rng.seed = 123
 		book.rolls.seed = 23
 		walk(Vector2(38,20.7))

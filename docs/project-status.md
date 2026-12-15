@@ -2,7 +2,7 @@
 
 Kettlewick lies west of the road, across from the ruined malt house. A single local traveler now keeps their position, injuries, belongings and studies between visits. Pull main and press F5 in Godot 4.7.2 using the [Mac workflow](../README.md).
 
-![Kettlewick common in Godot](art/common.jpg)
+![Kettlewick common at the new default angle](art/square30.jpg)
 
 [Walk into town](art/homecoming.mp4) · [The Copper Kettle](art/host.jpg) · [Clothier](art/loom.jpg) · [Trade](art/market.jpg) · [Fern mantle in motion](art/fern.mp4)
 
@@ -10,7 +10,7 @@ Kettlewick lies west of the road, across from the ruined malt house. A single lo
 
 The creator reports Kettlewick works well. The special merchant was found immediately. Keep that encounter accessible and consider a less obvious discovery on a later expedition. The creator requested smaller, less stylized, nonaggressive rats and wider spider awareness. Those revisions are ready for a Mac pass.
 
-Press **V** in the square to compare [north-up](art/square0.jpg), [30°](art/square30.jpg) and [45°](art/square45.jpg). Try again at the [arch](art/arch30.jpg), then steer through it. V stops movement. Relaunch restores north-up. These are perspective views at the existing 34° pitch. The inn stays open. Watch for foreground buildings hiding the counter and for trees viewed edge-on. [Rat detail](art/rat-detail.jpg) uses a separate close-up. Check how easy rats are to spot and approach at normal zoom. On the road north, compare a steady run with pausing near a spider.
+Press **V** in the square to compare [north-up](art/square0.jpg), [30°](art/square30.jpg) and [45°](art/square45.jpg). Try again at the [arch](art/arch30.jpg), then steer through it. V stops movement. The creator preferred the diagonal. Relaunch restores 30° and V cycles through 45°, north-up and back to 30°. These are perspective views at the existing 34° pitch. The inn stays open. Watch for foreground buildings hiding the counter and for trees viewed edge-on. [Rat detail](art/rat-detail.jpg) uses a separate close-up. Check how easy rats are to spot and approach at normal zoom. On the road north, compare a steady run with pausing near a spider. Remain in the yard after a kill and check for a rat returning elsewhere after 26 seconds. Staying near a den formerly prevented its return. The same fix applies to spiders after 45 seconds.
 
 ## One Mac pass
 

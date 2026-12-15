@@ -7,13 +7,13 @@ signal defeated(kind: Dictionary, position: Vector2)
 
 const RAT := {
 	"name":"granary rat", "health":1, "return_speed":1.6,
-	"radius":.11, "respawn":26.0,
+	"radius":.11, "respawn":26.0, "spread":1.15,
 	"xp":12, "limit":180, "drops":{"grain":.09},
 }
 const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
 	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
-	"name":"bristleback", "radius":.7, "respawn":45.0,
+	"name":"bristleback", "radius":.7, "respawn":45.0, "spread":2.4,
 	"xp":40, "limit":960, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 5.25,
@@ -31,6 +31,7 @@ class Creature:
 	var health: int
 	var dead_time := 0.0
 	var clock := 0.0
+	var habitat: Vector2
 	var den: Vector2
 	var alert := false
 	var cooldown: float
@@ -42,11 +43,13 @@ class Creature:
 		health = kind.health
 		cooldown = kind.get("wake_delay",0.0)
 		home = start
+		habitat = start
 		den = start
 		point = home
 
 var spiders: Array[Creature] = []
 var actors: Array[Creature] = []
+var spawn_rng := RandomNumberGenerator.new()
 var rng := RandomNumberGenerator.new()
 var player := Player.new()
 var motion: Motion
@@ -63,6 +66,52 @@ func _init(map_motion: Motion = Motion.new()):
 		var rat := Creature.new(RAT,nest)
 		rat.clock = nest.x*2.7
 		actors.append(rat)
+
+# Sample around the original habitat, never the last kill or the player.
+func spawn_point(s: Creature) -> Vector2:
+	for attempt in 32:
+		var distance: float = sqrt(spawn_rng.randf())*s.definition.spread
+		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
+		if s.definition==RAT:
+			# Leave room for short foraging runs inside the ruined walls.
+			if not Rect2(54,20.15,5,4.35).has_point(p):
+				continue
+		elif absf(p.x-50)<2.2:
+			continue
+		if not motion.clear_spot(p):
+			continue
+		var occupied := false
+		for other in actors:
+			if other!=s and other.health>0 and p.distance_to(other.point)<s.definition.radius+other.definition.radius+.25:
+				occupied = true
+				break
+		if not occupied:
+			return p
+	# A crowded habitat must still repopulate on time.
+	return motion.resume(s.habitat)
+
+func place_creature(s: Creature):
+	s.den = spawn_point(s)
+	s.home = s.den
+	s.point = s.den
+	s.health = s.definition.health
+	s.alert = false
+	s.cooldown = s.definition.get("wake_delay",0.0)
+	s.dead_time = 0
+	s.flash = 0
+	s.lunge = 0
+
+func populate():
+	# Only placements from this population should affect separation.
+	for s in actors:
+		s.health = 0
+	for s in actors:
+		place_creature(s)
+
+func advance_respawn(s: Creature,dt: float):
+	s.dead_time += dt
+	if s.dead_time+1e-8>=s.definition.respawn:
+		place_creature(s)
 
 func log_event(message: String):
 	events.append(message)
@@ -137,6 +186,9 @@ func _move(heading: Vector2, active: bool, dt: float):
 
 func step(heading: Vector2, active: bool, dt: float):
 	if player.health<=0:
+		for s in actors:
+			if s.health<=0:
+				advance_respawn(s,dt)
 		return
 	_move(heading,active,dt)
 	player.flash = maxf(0,player.flash-dt)
@@ -151,14 +203,7 @@ func step(heading: Vector2, active: bool, dt: float):
 	var target: Creature
 	for s in actors:
 		if s.health<=0:
-			s.dead_time += dt
-			if s.dead_time >= s.definition.respawn and motion.point.distance_to(s.den)>4.0:
-				s.health = s.definition.health
-				s.point = s.den
-				s.alert = false
-				s.dead_time = 0
-				s.flash = 0
-				s.lunge = 0
+			advance_respawn(s,dt)
 			continue
 		advance_creature(s,dt)
 		var direction: Vector2 = s.point-motion.point

@@ -20,13 +20,14 @@ func run():
 			break
 		scene.motion.point = Vector2(view[1],view[2])
 		scene.zoom = view[3]
-		for angle in ([0,30,45] if view[0]!="rats" else [0]):
-			if scene.VIEWS[scene.view_index]!=angle:
+		for angle in ([0,30,45] if view[0]!="rats" else [0,30]):
+			while scene.VIEWS[scene.view_index]!=angle:
 				scene._unhandled_input(key)
 			scene.present(Vector2.ZERO,.016)
 			for i in 2:
 				await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("user://%s%d.png"%[view[0],angle])
+	scene.camera.rotation_degrees = Vector3(-scene.motion.PITCH,0,0)
 	scene.hud.hide()
 	scene.bag_button.hide()
 	scene.creatures[2].rotation.y = 1.2
