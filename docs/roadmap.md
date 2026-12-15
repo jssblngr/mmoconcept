@@ -19,7 +19,7 @@ Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e0
 
 | Session focus | Smallest useful result |
 | --- | --- |
-| [0.26 Visual production trial](art.md#poc-026-production-trial) | One rigged orange-mantled traveler and one improved patch of the Clearing. Measure import size and sustained M1 performance before expanding. |
+| [0.26 Visual production trial](art.md#poc-026-production-trial) | B.2 art direction accepted. [Rigged traveler](traveler.md) in Mac review. Check motion, arch and sustained performance before expansion. |
 | 0.3.1–2 Character and equipment | Named local character, Fighter and Healer test profiles, Spirit, versioned local save and one visible outfit swap that survives reload. |
 | 0.3.3 Training | Discover one teacher, select a lesson, earn advancement outdoors, receive qualitative feedback and return for instruction. |
 | 0.3.4 Healing | Restore an injured ally by contact, trade Spirit and Health, then test revival versus departure. |

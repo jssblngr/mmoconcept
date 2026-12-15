@@ -11,6 +11,7 @@
 | 8e038a6 | Mac playtest accepted POC 0.25. Movement and combat felt unchanged. Visual glitches appeared behind the arch. Combat might benefit from slightly more grip. Investigate the arch in 0.26 and defer grip tuning. |
 | 8e038a6 · performance | Creator reported consistent 60 FPS on the M1 Air. Resolution and duration unspecified. Use as the pre-art comparison. |
 | b271be7 · art | “Better, closer, warmer.” The creator still sees a considerable gap from the concept artwork. M1 performance and arch glitch verification remain open. |
+| 351b606 · art | “Love it, much much closer!!” Creator approved the environmental direction and authorized character production. No B.2 M1 results or confirmation of the arch fix. |
 
 ## Automated baseline
 
@@ -73,4 +74,23 @@ The same B.2 route took 873.7 ms with four directional shadow splits and 647.0 m
 
 The sampled sequence shows solid crown occlusion and a visible swing in the clearing. The ring briefly overlaps the traveler. These spaced frames cannot resolve rapid flicker or confirm real-time smoothness.
 
-**M1 decision.** Use the paired 30-minute run above at a fixed resolution. Note FPS at spawn, on both sides of the arch and in the first fight at minute 1 and 30. Watch the fine edges of leaves, joints, ring and traveler while crossing slowly in both directions and offset from center. Check minimum and maximum zoom. Record whether the orange mantle, spider legs and swing arc separate clearly. Report the frame range and recurring stalls even if the visuals feel good. Below 30 sustained, resolve performance before rigging. At 30–59 measure headroom before committing to this foliage density. Prefer steady 60.
+**M1 decision.** Use the paired 30-minute run above at a fixed resolution. Note FPS at spawn, on both sides of the arch and in the first fight at minute 1 and 30. Watch the fine edges of leaves, joints, ring and traveler while crossing slowly in both directions and offset from center. Check minimum and maximum zoom. Record whether the orange mantle, spider legs and swing arc separate clearly. Report the frame range and recurring stalls even if the visuals feel good. Below 30 sustained, resolve performance before further production. At 30–59 measure headroom before committing to this foliage density. Prefer steady 60.
+
+## POC 0.26C · rigged traveler
+
+Before changes on 351b606 and after a fresh import of the new game directory, Linux Godot 4.7.2 passed route, combat and the exact 617-tick replay. The new route test checks the actual head bone after falling and after R. Add `godot --headless -s tests/traveler.gd` after the three baseline commands. It passed with zero failures, including planting, sweep direction, reaction, fall and restoration. All 663 obstacles matched the B.2 hash above.
+
+| Same host, Xvfb and llvmpipe | Fresh 351b606 | 0.26C |
+| --- | ---: | ---: |
+| Spawn draws | 279 | 251 |
+| Spawn primitives | 625,100 | 591,376 |
+| Spawn objects | 417 | 389 |
+| Mean sampled traversal frame ms | 1084.3 | 724.0 |
+
+Used the B.2 views and traverse commands. These single software runs vary substantially from the historical timings. The counts show a decrease. Timing alone cannot establish a speedup. None of the results establish M1 frame rate or flicker behavior.
+
+In the new test, a left boot point 10 cm below the ankle ranged from −0.7 to 118 mm at 1.4 m/s and −14 to 314 mm at 6.5 m/s. Lateral error near the floor stayed below 7 mm in both. A separate straight-line probe found residual fore-aft drift. Over 209 post-warmup ticks, mean absolute longitudinal speed of that point when within 29 mm of the floor with heel and toe within 40 mm vertically was 0.19 m/s walking, 0.46 at 2.8 m/s and 0.44 at top speed. This proxy includes touchdown and release. It excludes terrain, pivots and combat. Review short steps and transitions in motion.
+
+Run `godot --audio-driver Dummy --resolution 640x560 -s tests/turntable.gd` and `godot --audio-driver Dummy --resolution 768x432 -s tests/journey.gd` for the [character review](traveler.md). These overwrite numbered turn, clip and journey PNGs under user://. The first uses a separate studio camera. The second uses the game camera and simulation. Traversal samples at 11, 18 and 22 show a solid crown, distinct orange mantle and visible attack at contact. The foreground blocks much of a tight turn under the crown as intended.
+
+**Mac review.** Pull main in GitHub Desktop and open the same game/project.godot. F5 and F3. At default zoom creep, walk, run and reverse on the road. Coast and brake. At both zoom limits cross the arch slowly in both directions along the middle and near each pillar. Check shadow color, foot drift, clipping and flicker separately. Turn right into the first fight. Look for a single arc on hits and misses, visible recoil, Balance recovery and the familiar pause. Stop steering, let the traveler fall and press R. Confirm upright pose, full gauges and both spiders. Repeat the paired 30-minute protocol above. Report resolution, zoom, minute 1 and 30 ranges, recurring stalls and any glitch clip. Aim for steady 60, with 30 sustained as the floor.

@@ -6,7 +6,8 @@ The standard Godot project lives under [game](../game). The entry point is [coas
 
 | File | Role |
 | --- | --- |
-| [coast.gd](../game/coast.gd) | Scene setup, procedural traveler, input, physics orchestration, swing animation, camera, reset and debug display. |
+| [coast.gd](../game/coast.gd) | Scene setup, input, physics orchestration, visible swing arc, camera, reset and debug display. |
+| [traveler.gd](../game/traveler.gd) | Presents the skinned GLB. Manually advances a phase-synchronized AnimationTree from actual displacement, flash, health and cooldown. No events go back into the encounter. |
 | [motion.gd](../game/motion.gd) | Position, velocity, steering, inertia and collision. Map coordinates increase east and north. World coordinates are east, elevation and negative north. Screen up maps to north. |
 | [landscape.gd](../game/landscape.gd) | Seeded geometry and elevation, imported scenery and local terrain shader. A separate detail seed keeps dressing independent of obstacle placement. Populates motion's circle obstacles. Channel and bridge constraints live in motion. |
 | [encounter.gd](../game/encounter.gd) | Fixed step, spawn positions, shared read-only BRISTLEBACK definition, individual Creature instances, targeting, pursuit, random draws and messages. |

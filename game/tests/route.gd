@@ -86,8 +86,12 @@ func _initialize():
 	old.spiders[0].health = 0
 	old.spiders[1].alert = true
 	old.log_event("You fall.")
-	scene.present(Vector2.ZERO,0.0)
-	check(not scene.creatures[0].visible and scene.hero.rotation.z>1,"fallen pose and dead spider")
+	for i in 61:
+		scene.present(Vector2.ZERO,1.0/60)
+	var rig = scene.hero.skeleton
+	var head = rig.find_bone("Head")
+	check(rig.get_bone_global_pose(head).origin.y < .4,"head lowered after fall")
+	check(not scene.creatures[0].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
@@ -100,6 +104,7 @@ func _initialize():
 	check(old.player.balance==3 and old.spiders[0].health==0,"reset leaves old actors independent")
 	check(not scene.following and m.velocity.is_zero_approx(),"reset stops steering and motion")
 	check(not scene.streak.visible and scene.hero.rotation.is_zero_approx(),"standing without swing")
+	check(rig.get_bone_global_pose(head).origin.y > 1.4,"head restored after reset")
 	check(scene.hero.position.is_equal_approx(scene.land.at(50,22)),"traveler back at spawn")
 	for i in 2:
 		var spider = scene.fight.spiders[i]

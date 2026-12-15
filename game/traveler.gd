@@ -1,0 +1,91 @@
+extends Node3D
+
+const MODEL = preload("res://art/traveler.glb")
+const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
+var model := MODEL.instantiate()
+var player: AnimationPlayer
+var skeleton: Skeleton3D
+var tree := AnimationTree.new()
+var graph := AnimationNodeBlendTree.new()
+var phase := 0.0
+var speed := 0.0
+var time := 0.0
+var fallen := 0.0
+var reaction := 1.0
+var previous_flash := 0.0
+
+func _ready():
+	add_child(model)
+	player = model.get_node("AnimationPlayer")
+	skeleton = model.get_node("Traveler/Skeleton3D")
+	var mesh: MeshInstance3D = skeleton.get_node("Outfit")
+	# Compatibility needs explicit vertex albedo on this imported skin.
+	mesh.material_override = preload("res://art/traveler.tres")
+	for clip in CLIPS:
+		var anim := AnimationNodeAnimation.new()
+		anim.animation = clip
+		graph.add_node(clip,anim)
+		graph.add_node(clip+"Clock",AnimationNodeTimeSeek.new())
+		graph.connect_node(clip+"Clock",0,clip)
+	blend("Stride","WalkClock","RunClock")
+	blend("Move","IdleClock","Stride")
+	blend("Flinch","Move","HitClock")
+	blend("Attack","Flinch","SwingClock")
+	blend("Down","Attack","FallClock")
+	graph.connect_node("output",0,"Down")
+	add_child(tree)
+	tree.anim_player = tree.get_path_to(player)
+	tree.tree_root = graph
+	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	tree.active = true
+
+func blend(label: String, a: String, b: String):
+	graph.add_node(label,AnimationNodeBlend2.new())
+	graph.connect_node(label,0,a)
+	graph.connect_node(label,1,b)
+
+func sample(clip: String, t: float):
+	tree.set("parameters/"+clip+"Clock/seek_request",t)
+
+func pose(travel: Vector2, dt: float, state):
+	if dt == 0 and state.health > 0:
+		phase = 0
+		time = 0
+		speed = 0
+		fallen = 0
+		reaction = 1
+		rotation = Vector3.ZERO
+	time += dt
+	var elapsed: float = state.INTERVAL - state.cooldown
+	var facing: Vector2 = state.swing_direction if elapsed < .28 else travel
+	if state.health <= 0:
+		fallen = minf(1,fallen+dt)
+	elif not facing.is_zero_approx():
+		rotation.y = lerp_angle(rotation.y,-atan2(facing.x,facing.y),.32)
+	var distance := travel.length()
+	speed = move_toward(speed,distance/dt if dt>0 else 0.0,dt*42)
+	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
+	var run := smoothstep(1.85,4.6,speed)
+	var moving := minf(speed/.9,1)
+	phase = fposmod(phase + distance/(lerpf(1.38,3.15,run)*maxf(.22,moving)),1)
+	if state.flash > previous_flash:
+		reaction = 0
+	previous_flash = state.flash
+	reaction += dt
+	sample("Idle",fposmod(time,player.get_animation("Idle").length))
+	sample("Walk",phase)
+	sample("Run",phase*player.get_animation("Run").length)
+	sample("Hit",reaction)
+	sample("Swing",elapsed)
+	sample("Fall",fallen)
+	tree.set("parameters/Stride/blend_amount",run)
+	tree.set("parameters/Move/blend_amount",moving)
+	tree.set("parameters/Flinch/blend_amount",sin(PI*clampf(reaction/player.get_animation("Hit").length,0,1)))
+	tree.set("parameters/Attack/blend_amount",smoothstep(0,.05,elapsed)*(1-smoothstep(.31,.43,elapsed)))
+	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
+	tree.advance(0)
+
+# Visual only. The arc follows the baked motion even as the actor turns.
+func arc_anchor() -> Vector3:
+	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
+	return hand * Vector3(0,-.051,-.79)

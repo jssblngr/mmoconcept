@@ -1,0 +1,67 @@
+# Imported animation contract. No world, input or renderer required.
+extends SceneTree
+
+const DT := 1.0/60
+const Traveler = preload("res://traveler.gd")
+const Player = preload("res://player.gd")
+var failures := 0
+
+func _initialize():
+	run.call_deferred()
+
+func check(ok: bool, label: String):
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func run():
+	var actor := Traveler.new()
+	root.add_child(actor)
+	var state := Player.new()
+	var rig := actor.skeleton
+	for clip in Traveler.CLIPS:
+		check(actor.player.has_animation(clip),clip)
+	var foot := rig.find_bone("BootL")
+	var head := rig.find_bone("Head")
+	actor.pose(Vector2.ZERO,0,state)
+	var rest := rig.get_bone_global_pose(head)
+	for speed in [1.4,6.5]:
+		var low := INF
+		var high := -INF
+		var lateral := 0.0
+		for tick in 120:
+			actor.pose(Vector2.DOWN*speed*DT,DT,state)
+			if tick < 20:
+				continue
+			var boot := rig.get_bone_global_pose(foot)
+			var sole := boot*Vector3(0,-.1,0)
+			low = minf(low,sole.y)
+			high = maxf(high,sole.y)
+			if absf(sole.y)<.02:
+				lateral = maxf(lateral,absf(sole.x+.099))
+		print(speed," m/s, ankle minus sole height range ",low," to ",high," lateral error ",lateral)
+		check(low < .015 and low > -.025 and high > .07,"boot plants and lifts")
+		check(lateral < .025,"stable stance width")
+	actor.pose(Vector2.ZERO,0,state)
+	state.cooldown = state.INTERVAL-.1
+	actor.pose(Vector2.ZERO,DT,state)
+	check(actor.arc_anchor().x>.7,"wind up")
+	state.cooldown = state.INTERVAL-.24
+	actor.pose(Vector2.ZERO,DT,state)
+	check(actor.arc_anchor().x<-.7,"cross body")
+	state.cooldown = 0
+	state.flash = .2
+	for tick in 8:
+		actor.pose(Vector2.ZERO,DT,state)
+	check(rig.get_bone_global_pose(head).origin.distance_to(rest.origin)>.04,"hit reaction")
+	state.health = 0
+	var heel := INF
+	for tick in 75:
+		actor.pose(Vector2.ZERO,DT,state)
+		var ankle := rig.get_bone_global_pose(foot)
+		heel = minf(heel,(ankle*Vector3(0,-.1,.08)).y)
+	check(heel>-.025 and rig.get_bone_global_pose(head).origin.y<.25,"fall and hold")
+	actor.pose(Vector2.ZERO,0,Player.new())
+	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")
+	print("Traveler checks, failures = ",failures)
+	quit(1 if failures else 0)

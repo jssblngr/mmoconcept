@@ -1,0 +1,47 @@
+extends SceneTree
+
+func _initialize():
+	run.call_deferred()
+
+func run():
+	var actor = preload("res://traveler.gd").new()
+	root.add_child(actor)
+	# Inspect the imported clips independently of runtime blending.
+	actor.tree.active = false
+	var player = actor.player
+
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.position = Vector3(0,1.32,4.7)
+	camera.look_at(Vector3(0,.91,0))
+	camera.fov = 25
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("364749")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("adc8ee")
+	env.ambient_light_energy = .61
+	camera.environment = env
+	var sun := DirectionalLight3D.new()
+	root.add_child(sun)
+	sun.rotation_degrees = Vector3(-41,-42,0)
+	sun.light_color = Color("ffe4b5")
+	sun.light_energy = .9
+	player.play("Idle")
+	player.pause()
+	for i in 8:
+		actor.rotation.y = PI + TAU*i/8
+		player.seek(.4,true)
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("user://turn%d.png"%i)
+	for clip in ["Idle","Walk","Run","Swing","Hit","Fall"]:
+		player.play(clip)
+		player.pause()
+		actor.rotation.y = 1.95 if clip != "Swing" else 2.65
+		camera.position = Vector3(0,1.6,6.85) if clip == "Fall" else Vector3(0,1.5,5.75)
+		camera.look_at(Vector3(0,.83,0))
+		for i in 32:
+			player.seek(player.current_animation_length*i/31,true)
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("user://%s%02d.png"%[clip,i])
+	quit()

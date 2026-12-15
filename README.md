@@ -9,15 +9,15 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.26B.2 · The eclipse arch
+## Play POC 0.26C · The first rigged traveler
 
-![Arch approach in Godot](docs/art/eclipse.png)
+![Arch approach in Godot](docs/art/traveler.jpg)
 
 Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
 
 Click once above the traveler, then steer without holding. Increase cursor distance to run. Click again to coast or bring the pointer to the center to brake. Cross the bridge and look for the small western trail in the grove.
 
-Walk north under the arch. Keep to the center of the road for a peaceful crossing, or turn right toward the first spider. Keep steering into it for automatic swings. The notch on Balance marks the cost of one swing. Coasting can carry an attack through. Center the pointer while steering to brake, or steer away to withdraw. When idle, you can still be bitten. The second spider is on the left before the bridge.
+See the [character turnaround and motion previews](docs/traveler.md). Walk north under the arch. Keep to the center of the road for a peaceful crossing, or turn right toward the first spider. Keep steering into it for automatic swings. The notch on Balance marks the cost of one swing. Coasting can carry an attack through. Center the pointer while steering to brake, or steer away to withdraw. When idle, you can still be bitten. The second spider is on the left before the bridge.
 
 Try pressing forward for an entire fight, then reset and try breaking contact to recover Balance. Health does not regenerate in this build. R resets the whole encounter, including after falling. This is a test shortcut. Healers, departure and save files come later.
 
