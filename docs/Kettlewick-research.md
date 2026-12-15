@@ -2,6 +2,8 @@
 
 **Design review of The Clearing, POC 0.32 · Proposals for discussion**
 
+See also [two stories from the Clan Lord manual](manual-inspiration.md) on getting lost, looking for a friend and making a world.
+
 Keep the first healer next. Change what counts as success by the first expedition. **A player should be able to come home with something another player will want to ask them about.** A way home, a useful diagnosis, a trick for crossing a dangerous place or the name of someone who knows more would all count. Then test whether that knowledge survives the original party logging off.
 
 The [vision](https://github.com/jssblngr/mmoconcept/blob/main/docs/vision.md) already says discovery should change what people can do together. The [roadmap](https://github.com/jssblngr/mmoconcept/blob/main/docs/roadmap.md) asks whether companions make a risky journey easier. Two attackers killing the same spider faster could pass that test. It would tell us very little about the part of Clan Lord worth inheriting.

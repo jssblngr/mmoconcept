@@ -59,6 +59,7 @@ Start with [project status](docs/project-status.md) and [collaboration guideline
 
 ## Design notebook
 
+- [Clan Lord manual inspiration · Del at the bridge and the creation story](docs/manual-inspiration.md)
 - [Puddleopedia reader and design research](docs/puddleopedia.md)
 
 - [Walking the Coast · POC 0.1 map and acceptance checklist](docs/coast.md)
