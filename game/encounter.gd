@@ -10,13 +10,13 @@ const RAT := {
 	"chase_speed":3.2, "return_speed":2.4, "aggro_radius":2.65,
 	"leash":5.0, "give_up_distance":4.2, "wake_leash":4.4,
 	"damage":5.0, "guard_reduction":2.0, "radius":.33, "respawn":26.0,
-	"xp":12, "limit":180, "drops":{"grain":1.0,"tide":.12},
+	"xp":12, "limit":180, "drops":{"grain":.25,"tide":0.0},
 }
 const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
 	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0,
-	"xp":40, "limit":960, "drops":{"silk":1.0,"crown":.3},
+	"xp":40, "limit":960, "drops":{"silk":.5,"crown":0.0},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 3.1,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
@@ -102,7 +102,8 @@ func advance_creature(s: Creature, dt: float):
 			var spacing: float = kind.radius + other.definition.radius
 			if other != s and other.health>0 and next.distance_to(other.point)<spacing:
 				next = other.point + other.point.direction_to(next)*spacing
-		s.point = motion.constrain(s.point,next)
+		if next != s.point:
+			s.point = motion.constrain(s.point,next)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
 

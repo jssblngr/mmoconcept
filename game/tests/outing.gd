@@ -8,13 +8,28 @@ func run():
 	scene.set_physics_process(false)
 	scene.age = 12
 	print("Obstacles ",scene.motion.obstacles.size()," ",str(scene.motion.obstacles).sha256_text())
-	var stops := {"start":[50,22,18],"yard":[56,22,11],"den":[53,36,11],"span":[50,55,18],"grove":[50,74,18],"west":[16,73,18]}
+	scene.book.rolls.seed = 23
+	var stops := {"start":[50,22,18],"yard":[56,22,11],"pack":[54,22,11],"den":[52,36,11],"span":[50,55,18],"grove":[50,74,18],"west":[16,73,18]}
 	for place in stops:
 		var p = stops[place]
 		scene.motion.point = Vector2(p[0],p[1])
 		scene.zoom = p[2]
+		if place=="pack":
+			scene.reward(scene.Encounter.RAT,scene.motion.point)
+			scene.collect()
+			scene.book.change("tide",false)
+			scene.equip()
+			scene.open_bag()
+			print("Panel ",scene.panel.position," Action ",scene.action.position)
+		if place=="den":
+			scene.open_bag()
+			scene.reward(scene.Encounter.BRISTLEBACK,scene.motion.point)
+			scene.collect()
+			scene.book.change("crown",false)
+			scene.equip()
+			scene.fight.message_time=0
 		scene.present(Vector2.ZERO,.016)
-		for i in 3:
+		for i in (12 if place=="start" else 4):
 			await RenderingServer.frame_post_draw
 		print(place," draws / primitives ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 		root.get_texture().get_image().save_png("user://"+place+".png")

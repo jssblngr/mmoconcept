@@ -25,7 +25,7 @@ void fragment() {
 	ALBEDO = mix(north,texture(causeway,p/48.+.5).rgb,weight * (1.-step(52.,field.y)));
 	vec2 local = field-vec2(57.,22.);
 	float yard = max(abs(local.x)*.84,abs(local.y));
-	vec3 floor_stone = texture(causeway,vec2(local.x*.39,local.y-13.)/48.+.5).rgb;
+	vec3 floor_stone = texture(causeway,vec2(abs(mod(local.x+1.2,4.8)-2.4)-1.2,local.y-13.)/48.+.5).rgb;
 	ALBEDO = mix(ALBEDO,floor_stone*vec3(.71,.61,.49),1.-smoothstep(2.12,3.22,yard));
 	ROUGHNESS = 1.;
 }

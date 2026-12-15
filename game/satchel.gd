@@ -19,7 +19,7 @@ var slots := {}
 var hover := Vector2(-1,-1)
 
 func _ready():
-	set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
 	size = Vector2(348,610)
 	position -= Vector2(372,305)
 	hide()

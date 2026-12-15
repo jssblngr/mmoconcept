@@ -1,0 +1,138 @@
+extends SceneTree
+
+const Wardrobe = preload("res://wardrobe.gd")
+const Encounter = preload("res://encounter.gd")
+const DT := 1.0/60
+var scene
+var failures := 0
+var elapsed := 0
+
+func check(ok: bool,label: String):
+	if not ok:
+		printerr("FAIL ",label)
+		failures += 1
+
+func _initialize():
+	run.call_deferred()
+
+func tick(direction: Vector2):
+	var p: Vector2 = scene.motion.point
+	scene.fight.step(direction,true,DT)
+	scene.recover(DT)
+	scene.present(scene.motion.point-p,DT)
+	elapsed += 1
+
+func walk(goal: Vector2):
+	for i in 300:
+		if scene.motion.point.distance_to(goal)<.27:
+			scene.stop()
+			return
+		tick(scene.motion.point.direction_to(goal))
+	check(false,"reach "+str(goal)+" from "+str(scene.motion.point))
+
+func hunt(s):
+	for i in 800:
+		tick(scene.motion.point.direction_to(s.point))
+		if s.health==0:
+			scene.interact()
+			return
+	check(false,"hunt "+s.definition.name)
+
+func run():
+	scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	var fight = scene.fight
+	var book = scene.book
+	check(book.file=="","tests isolated from character save")
+	var path := "user://test-hunt-%s.json"%Time.get_ticks_usec()
+	book.file = path
+	fight.rng.seed = 123
+	book.rolls.seed = 23
+	check(scene.motion.obstacles.size()==663,"terrain collision count")
+	var outfit = scene.hero.skeleton.get_node("Outfit")
+	var original = outfit.mesh
+	check(not book.change("tide",false),"cannot equip an absent cape")
+	check(not book.change("grain",true),"cannot wear food")
+	for i in 140:
+		tick(Vector2.ZERO)
+	check(fight.player.health==100 and not fight.actors[2].alert,"start safe")
+	check(fight.actors[2].point!=fight.actors[2].den,"rat forages")
+	for i in range(2,7):
+		hunt(fight.actors[i])
+	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
+	check(book.bag.get("grain",0)>=5 and book.bag.get("tide",0)==1,"collect five drops")
+	check(book.practice>0 and fight.player.health>0,"survive and learn")
+	check(fight.player.health<100,"group bites")
+	for i in 60:
+		tick(Vector2.ZERO)
+	check(not scene.creatures[6].visible,"death completes")
+	scene.open_bag()
+	check(scene.panel.position.x>0 and scene.panel.position.y>0,"satchel inside viewport")
+	check(scene.action.position.y>0,"context prompt inside viewport")
+	check(scene.panel.selected=="tide" and not scene.panel.worn,"new wearable selected")
+	var click := InputEventMouseButton.new()
+	click.button_index=MOUSE_BUTTON_LEFT
+	click.pressed=true
+	click.position=scene.panel.ACTION.get_center()
+	scene.panel._gui_input(click)
+	check(outfit.mesh!=original and book.worn.Mantle=="tide" and book.bag.has("ember"),"panel swaps skins")
+	scene.panel._gui_input(click)
+	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
+	scene.panel._gui_input(click)
+	scene.open_bag()
+	var wounded: float = fight.player.health
+	scene.interact()
+	tick(Vector2.ZERO)
+	check(fight.player.health==wounded,"no field healing")
+	walk(scene.motion.START)
+	scene.interact()
+	check(scene.tending,"font starts")
+	scene.following=true
+	tick(Vector2.RIGHT)
+	check(not scene.tending,"leaving breaks recovery")
+	scene.stop()
+	scene.interact()
+	for i in 1600:
+		tick(Vector2.ZERO)
+	check(fight.player.health==100 and fight.player.balance==100,"recover at font")
+	for rat in fight.actors.slice(2):
+		check(rat.health==1 and not rat.alert,"rat repopulation")
+	walk(Vector2(50,36))
+	hunt(fight.spiders[0])
+	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
+	check(book.bag.has("silk") and book.change("crown",false),"spider trophy")
+	scene.equip()
+	check(scene.hero.circlet.visible,"attachment")
+	var restored := Wardrobe.new()
+	check(restored.restore(path) and restored.worn==book.worn and restored.bag==book.bag and restored.practice==book.practice,"save round trip")
+	walk(Vector2(50,36))
+	walk(scene.motion.START)
+	scene.interact()
+	for i in 2800:
+		tick(Vector2.ZERO)
+	check(fight.spiders[0].health==5 and fight.player.health==100,"return and repeat")
+	fight.player.health=0
+	scene.interact()
+	check(fight.player.health==25 and scene.motion.point==scene.motion.START,"wounded return")
+	scene.reward(Encounter.RAT,scene.motion.point)
+	scene.reset(false)
+	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")
+	scene.reset(true)
+	check(restored.restore(path) and restored.practice==0 and restored.bag.is_empty() and restored.worn.Mantle=="ember","full reset")
+	scene.reward(Encounter.RAT,scene.motion.point)
+	scene.reward(Encounter.RAT,scene.motion.point)
+	scene.collect()
+	check(scene.book.bag.get("tide",0)==1,"only one cape per batch")
+	scene.reward(Encounter.BRISTLEBACK,scene.motion.point)
+	scene.update_actions(91)
+	check(scene.bundles.is_empty() and not scene.book.bag.has("silk"),"expired drops")
+	restored.practice=180
+	check(restored.learn(Encounter.RAT)==0 and restored.learn(Encounter.BRISTLEBACK)>0,"outgrow rats")
+	var bad := FileAccess.open(path,FileAccess.WRITE)
+	bad.store_string("{}")
+	bad.close()
+	check(not restored.restore(path),"reject damaged save")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	print("Hunt checks, failures = ",failures)
+	quit(failures)

@@ -37,12 +37,17 @@ func learn(kind: Dictionary) -> int:
 	practice += gain
 	return gain
 
-func spoils(kind: Dictionary) -> Array[String]:
+# A wearable is unique. Supplies always drop, with a chance of a second.
+func spoils(kind: Dictionary, pending: Array) -> Array[String]:
 	var found: Array[String] = []
 	for id in kind.drops:
-		var first: bool = ITEMS[id].slot!="" and not bag.has(id) and not worn.values().has(id)
-		if first or rolls.randf()<kind.drops[id]:
+		if ITEMS[id].slot!="":
+			if not bag.has(id) and not worn.values().has(id) and not pending.has(id):
+				found.append(id)
+		else:
 			found.append(id)
+			if rolls.randf()<kind.drops[id]:
+				found.append(id)
 	return found
 
 func lesson() -> String:
@@ -81,6 +86,7 @@ func restore(path: String) -> bool:
 		var count = data.bag[id]
 		if not ITEMS.has(id) or typeof(count)!=TYPE_FLOAT or count<1 or count!=floor(count):
 			return false
+	bag.clear()
 	for id in data.bag:
 		bag[id] = int(data.bag[id])
 	for slot in worn:

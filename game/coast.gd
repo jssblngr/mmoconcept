@@ -37,11 +37,11 @@ func _ready():
 		var glint = land.part(streak,BoxMesh.new(),Vector3(-sin(a)*1.07,0,-cos(a)*1.07),Vector3(.13,.012+i*.006,.012+i*.008),"fff2b4")
 		glint.rotation.y = a
 		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	for spider in fight.actors:
+	for creature in fight.actors:
 		var model = preload("res://beast.gd").new()
 		add_child(model)
-		model.build(spider.definition == Encounter.RAT)
-		model.show_state(spider,land)
+		model.build(creature.definition == Encounter.RAT)
+		model.show_state(creature,land)
 		creatures.append(model)
 	add_child(hud)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -98,7 +98,7 @@ func _ready():
 	bag_button.position = Vector2(20,93)
 	bag_button.size = Vector2(142,32)
 	bag_button.pressed.connect(open_bag)
-	action.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	action.size = Vector2(300,36)
 	action.position -= Vector2(150,100)
 	action.pressed.connect(interact)
@@ -131,7 +131,7 @@ func _unhandled_input(event):
 				if panel.visible:
 					panel.toggle()
 			KEY_I: open_bag()
-			KEY_E, KEY_H: interact()
+			KEY_E: interact()
 			KEY_F3: debug = not debug
 			KEY_R: reset(event.shift_pressed and event.ctrl_pressed)
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
@@ -158,7 +158,13 @@ func _physics_process(dt: float):
 func present(travel: Vector2, dt: float):
 	update_actions(dt)
 	for i in creatures.size():
-		creatures[i].show_state(fight.actors[i],land,dt)
+		var animal = fight.actors[i]
+		# Beyond the farthest corner at max zoom, keep simulating without posing.
+		if motion.point.distance_squared_to(animal.point)>42*42:
+			creatures[i].visible = false
+			creatures[i].reset_stride()
+		else:
+			creatures[i].show_state(animal,land,dt)
 	hud.queue_redraw()
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
@@ -249,26 +255,34 @@ func reward(kind: Dictionary, point: Vector2):
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	bundles.append({"marker":marker,"point":point,"items":book.spoils(kind),"life":90.0})
+	var pending := []
+	for b in bundles:
+		pending.append_array(b.items)
+	bundles.append({"marker":marker,"point":point,"items":book.spoils(kind,pending),"life":90.0})
 	persist()
 
 func nearby(b) -> bool:
-	return motion.point.distance_to(b.point)<2.55
+	return motion.point.distance_to(b.point)<4.75
 
 func collect():
+	var haul := {}
 	for b in bundles.duplicate():
 		if nearby(b):
 			for id in b.items:
 				book.add(id)
-				panel.selected = id
-				fight.log_event("+ "+Wardrobe.ITEMS[id].title)
+				haul[id] = haul.get(id,0)+1
 			b.marker.queue_free()
 			bundles.erase(b)
+	for id in haul:
+		if Wardrobe.ITEMS[id].slot!="":
+			panel.selected = id
+			panel.worn = false
+		fight.log_event("+ %d  %s"%[haul[id],Wardrobe.ITEMS[id].title])
 	refresh()
 	persist()
 
 func safe() -> bool:
-	if motion.point.distance_to(FONT_POINT)>2.4:
+	if motion.point.distance_to(FONT_POINT)>2.75:
 		return false
 	for s in fight.actors:
 		if s.alert and s.health>0:

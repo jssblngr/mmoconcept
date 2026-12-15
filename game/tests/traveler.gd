@@ -15,8 +15,22 @@ func check(ok: bool, label: String):
 		printerr("FAIL ",label)
 
 func run():
+	for cut in Traveler.CUTS:
+		print("Garment ",cut)
+		check_cut(cut)
+	print("Traveler checks, failures = ",failures)
+	quit(1 if failures else 0)
+
+func check_cut(cut: String):
 	var actor := Traveler.new()
 	root.add_child(actor)
+	actor.dress(cut,"")
+	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
+	check(outfit.mesh.get_surface_count()==1,"single surface")
+	check(outfit.skin.get_bind_count()==16,"all bones")
+	for i in outfit.skin.get_bind_count():
+		var bone := actor.skeleton.find_bone(outfit.skin.get_bind_name(i))
+		check(bone>=0 and (actor.skeleton.get_bone_global_rest(bone)*outfit.skin.get_bind_pose(i)).is_equal_approx(Transform3D.IDENTITY),"inverse bind %d"%i)
 	var state := Player.new()
 	var rig := actor.skeleton
 	for clip in Traveler.CLIPS:
@@ -77,5 +91,4 @@ func run():
 	check(heel>-.025 and rig.get_bone_global_pose(head).origin.y<.25,"fall and hold")
 	actor.pose(Vector2.ZERO,0,Player.new())
 	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")
-	print("Traveler checks, failures = ",failures)
-	quit(1 if failures else 0)
+	actor.free()
