@@ -28,6 +28,7 @@ godot --headless --import # on a fresh checkout
 godot --headless -s tests/route.gd
 godot --headless -s tests/combat.gd
 godot --headless -s tests/traveler.gd
+godot --headless -s tests/hunt.gd
 # Linux x86_64 reference build only
 godot --headless -s tests/replay.gd
 ```
@@ -116,3 +117,30 @@ Toe pitch changes which frames qualify. This proxy excludes turns, slopes and co
 ## POC 0.26C.2 · rear cloak clearance
 
 Route, combat, seeded replay and traveler passed before and after on Godot 4.7.2 Linux. All six exported clips retained identical key times and values. Blender found sleeve or cuff intersections in 60 walk, 31 run and 19 swing samples at 6409ade. The revised export passed all 396 samples across six clips, checking the mantle against sleeves, cuffs and hands at every key and midpoint. This covers individual clips. Check blends on Mac by walking north, accelerating and easing off, then turning into the first fight.
+
+## POC 0.30 · Linux verification
+
+Creator feedback at c9770ad accepts the scenery and revised traveler as foundations. The Mac rear-cloak check is still open. No new Mac performance data yet. Use the [single itinerary](project-status.md).
+
+Godot 4.7.2 Linux x86_64 passed route, combat, traveler and replay at c9770ad and after integration. The populated route retained all 663 obstacles with the B.2 hash above. The 617-tick replay retained its original digest. Traveler now repeats its pose checks on the original, alternate and uncovered cuts, including all 16 inverse binds. Blender 4.3.2 found no mantle intersections with sleeves, cuffs or hands in 396 samples of the alternate cut. Blended transitions remain a visual check.
+
+The new hunt suite drives the populated scene at 60 Hz. With combat seed 123, it cleared five rats 7.48 simulated seconds after starting, including an initial idle period. Health was 91.44 and practice was 54. After resting and approaching by the road, a spider fell at 43.68 seconds with Health 60.30 and practice 92. The suite covers gathering, the panel action, removal, attachment, dying, interrupting care, repopulation, outgrowing rats, bundle expiry, uniqueness, save validation and both resets. It uses a temporary test file. A separate two-process launch in an isolated home directory restored the tide cut and 12 practice after a single rat. One fixed trajectory cannot establish difficulty across player skill levels.
+
+### Cost and captures
+
+At 1280 × 720 on Linux Compatibility under Xvfb and Mesa llvmpipe, the Godot monitors recorded these single frames. The first row uses the original views script. Its counters printed before a read-only output directory blocked PNG saving. Subsequent captures used a writable temporary home. Both spawn samples wait 12 frames. Other captures wait four. The panel and yard use different camera positions.
+
+| View | Draw calls | Primitives |
+| --- | ---: | ---: |
+| c9770ad spawn | 251 | 592,732 |
+| [0.30 spawn](art/start.jpg) | 228 | 587,962 |
+| [Malt house](art/yard.jpg) | 193 | 528,504 |
+| [Satchel](art/pack.jpg) | 243 | 526,438 |
+| [Bristleback](art/den.jpg) | 113 | 546,538 |
+| [Bridge](art/span.jpg) | 87 | 527,838 |
+| [Grove](art/grove.jpg) | 78 | 480,012 |
+| [West](art/west.jpg) | 67 | 404,652 |
+
+From game run `godot --headless -s tests/cost.gd`. Copy the same test to a c9770ad archive for comparison. At idle spawn after 40 warmups, 600 calls to step and present had a median of 145 µs and p95 of 290 µs with two old spiders. Two new spiders and five rats cost 640 µs median and 2,787 µs p95. The extra CPU work is measurable despite fewer spawn draws. Samples include collision, actor updates and render submission to the headless server. They exclude GPU work, frame scheduling and presentation on an M1. Check sustained frame delivery before increasing population.
+
+Run `godot --audio-driver Dummy --resolution 1280x720 -s tests/outing.gd` for staged stills. The satchel and circlet views inject rewards for inspection. For the [movie](art/hunt.mp4) run `godot --audio-driver Dummy --resolution 768x432 -s tests/first_steps.gd`. Encode hunt%03d.png at 10 fps. This is a scripted hunt with six simulation ticks per frame and a cut over the Balance wait and walk to spider contact. The [garment reel](art/tide.mp4) uses the separate turntable procedure in [traveler](traveler.md). Neither movie measures live FPS.

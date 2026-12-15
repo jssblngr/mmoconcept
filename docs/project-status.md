@@ -1,23 +1,20 @@
-# Session handoff
+# The Clearing · POC 0.30
 
-**Playable baseline · POC 0.25 · technical groundwork.** Movement and first combat have initial creator acceptance at 1ee22f3. The refactor matches the seeded Linux baseline at 1440734. The creator accepted the refactor on Mac at 8e038a6. The working title of the test area is The Clearing. The game has no final title. The creator has Godot 4.7.2 running on an M1 MacBook Air with 16 GB RAM and uses the [GitHub Desktop workflow](../README.md).
+The local Godot 4.7.2 build now connects the first hunt, outfit changes, recovery and repeat visits. Pull main and press F5 using the [Mac workflow](../README.md). The Clearing remains a working area name. There is no account, network service or final game title.
 
-## What exists
+[First hunt in Godot](art/hunt.mp4) · [Six cape poses in motion](art/tide.mp4) · [Measurements and checks](playtesting.md) · [Prototype values](decisions.md)
 
-A local, single-player 3D study with one skinned traveler and an art trial along the road. Walk north through the arch, turn right into a bristleback or continue up the safe centerline across the bridge. Two spiders chase, bite, disengage and return. Contact swings use Balance and show a short arc. R resets the encounter. No saves, character creator, trainer, healer, inventory, server or account system yet. The [art study](art.md) describes later visual targets.
+![The malt house](art/yard.jpg)
 
-## POC 0.26B.2 · environment direction accepted
+## One Mac pass
 
-The creator reported consistent 60 FPS before the art trial. For b271be7 the verdict was “Better, closer, warmer” with a considerable gap from the concept. The creator approved the scenery at 351b606. The later d559b49 Mac report covers both the arch and frame rate. See the [matched views and production notes](art.md#poc-026b2--the-eclipse-arch) and [Mac pass](playtesting.md). Four iterations explored a paved road, layered broadleaf canopy, weathering and eclipse relief with the original traveler. Grip remains deferred. Do not expand the terrain treatment yet.
+1. Start with F3 on. Note resolution, zoom and FPS. Check the rear cloak in a run and turn, then enter the ruined malt house east of the road. Press toward each rat. Compare luring one out with crossing the whole yard.
+2. Gather with E. Open I, select the cape, equip it and turn the preview. Remove it, put it back on and close the panel. Check the hem and upper arms during sprinting and abrupt reversals. Return west to the blue font and press E when wounded.
+3. Stay on the road through the arch. Check solid occlusion in both directions. Engage the first bristleback to the right, gather its circlet and try it on. Withdraw to the font, revisit the yard and look for returning rats. If you fall, E returns you wounded.
+4. Follow the centerline north across the bridge. Take the western trail through the grove to the water. Compare close and far zoom, foliage density and FPS after a sustained session. Stop with F8 and relaunch with F5 to verify gear and practice. R restarts the encounter. Ctrl + Shift + R clears the character.
 
-**Open checks.** Behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
+## Feedback still needed
 
-## POC 0.26C.2 · rear cloak clearance
+The creator accepted the arch treatment and revised traveler as foundations. The earlier d559b49 Mac report was stable 60 FPS with no continuing arch issue. Rear cloak clearance from c9770ad and the entire 0.30 build await a combined Mac verdict. Keep feedback separate from Linux results. No grip or camera change is pending.
 
-The creator reported stable 60 FPS on M1 and no remaining arch issues at d559b49. See [separate feedback and measurements](playtesting.md). Preserve the environment and solid occlusion. No measured performance problem calls for further tuning.
-
-The creator liked the direction at 6409ade and flagged arms breaking through the cloak from behind. Review the [rear comparison](traveler.md#poc-026c2--rear-cloak-clearance) and check transitions in play. Keep the waist free of bags and straps.
-
-## Next pass
-
-Start from main and run all four suites. Record the creator’s verdict on the revised traveler. If accepted, try one replacement garment in Blender on the same rig and check all six clips before considering runtime swaps. Preserve the environment, camera, movement, collision, Balance, timing and arc. Keep grip tuning deferred.
+Watch for crowding at contact, direct pursuit catching on scenery, cloth pinching during mixed clips, repeated paving and dense tree occlusion. This slice has two cosmetic slots and one local save. Trade goods are keepsakes for now. Future trainers, Spirit, healer rescue, departure costs, economy and multiplayer remain open. Start further work with the five [regression suites](playtesting.md).

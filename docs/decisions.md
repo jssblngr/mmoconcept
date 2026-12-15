@@ -13,3 +13,13 @@
 | Toolchain | Standard Godot 4.7.2 on Mac and Linux. Coordinate upgrades to avoid surprise scene migrations. GitHub main is the shared playtest source. |
 
 See [vision](vision.md) for longer-term systems and [combat](combat.md) for experimental values. Treat design proposals separately from implemented behavior.
+
+## 0.30 experiments
+
+* Use a ruined malt house beside the road for the first hunt. Spilled grain leads to five small targets. An open southern threshold preserves the fixed camera. Keep the road peaceful for a traveler who never enters the yard. Avoid adding collision to decorative rubble.
+* A local font provides care between trips. Press E inside 2.75 m while no living enemy is alert. Steering or renewed pursuit interrupts it. Falling offers a return to spawn at 25 Health with gear intact. This stops the expedition without settling future rescue or experience penalties.
+* Keep practice hidden. Gain the ceiling of base reward times the positive remainder of 1 minus practice divided by the species limit. Rats give up to 12 and stop at 180. Spiders give up to 40 and stop at 960. Those are teaching limits for two encounters. There is no character level. Practice improves font recovery from 8 to 12 Health per second over the first 180 points. No automatic field healing, offensive bonuses or permanent class choices.
+* A rat has one Health. Five bites in a crowd cost more than one rat alone. Base bite damage is 5 every 1.65 seconds after a 0.85 second warning, modified by Balance, defense and exposure. Spider timing is unchanged. Repopulation takes 26 seconds for rats and 45 for spiders, with the traveler more than four metres away from the den.
+* Practice arrives at defeat. E gathers bundles within 4.75 m for 90 seconds. Each rat provides barley with a 25% chance of a second unit. Each spider provides silk with a 50% chance of another. One cape and one circlet are guaranteed on their respective first kills and can drop again if left to expire. Supplies have no vendor or crafting use yet.
+
+All quantities and the link between practice and local care are prototype tuning. Evaluate the reward cadence and cost of withdrawing before adding trainers.

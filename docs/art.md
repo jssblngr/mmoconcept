@@ -95,3 +95,11 @@ On a separate Linux rebuild, Blender export took 4.5 s, PNG generation 7.2 s and
 ### POC 0.26C · The first rigged traveler
 
 The creator approved the **visual direction** at 351b606. M1 performance and arch glitch verification remain outstanding. Preserve the B.2 environment. The creator dropped the bag in favor of simple, replaceable clothing. See the [character record](traveler.md) for provenance, matched frames, animations and open art questions.
+
+## 0.30 · From the malt house to the coast
+
+[Granary](art/yard.jpg) · [Satchel](art/pack.jpg) · [Bristleback](art/den.jpg) · [Bridge](art/span.jpg) · [Grove](art/grove.jpg) · [Lookout](art/west.jpg)
+
+The environment now reuses the original baked road, plant atlas, shale and masonry across the existing map. A layered grain wash stains timber. Two moving noise scales break up the channel. The open malt house borrows the arch’s warm stone and hanging gold lights. The first render buried boards in the slope and obscured rats with shrubs. Paving follows the terrain now and the grain spill has an open foreground. Repeated paving, cutout leaves seen through dense crowns, the waterfall and the outer cliff line still warrant close review.
+
+The malt house, font, creature forms, animation code, satchel icons, circlet, cloth variants and shaders are original project work under the same terms as the earlier original assets. The two character exports retain the [CC0 head and source record](traveler.md#source-record). No new third-party assets, paid tools, animation libraries or concept pixels entered the build. The movies and stills are captured from Godot.

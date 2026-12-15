@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.26 trials original scenery alongside temporary geometry and experimental combat tuning. Progression and networking are future milestones.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.30 follows a new traveler from the ruined malt house to the bristlebacks. A single local character remembers gear and hunting practice. Networking is deferred.
 
 ## Keep one local copy on your Mac
 
@@ -9,23 +9,26 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.26C · The first rigged traveler
+## Play POC 0.30 · The malt house
 
-![Arch approach in Godot](docs/art/traveler.jpg)
+![Satchel beside the malt house in Godot](docs/art/pack.jpg)
 
 Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
 
-Click once above the traveler, then steer without holding. Increase cursor distance to run. Click again to coast or bring the pointer to the center to brake. Cross the bridge and look for the small western trail in the grove.
+[Watch a first hunt](docs/art/hunt.mp4) · [See the new cape in motion](docs/art/tide.mp4) · [Explore the route](docs/project-status.md)
 
-See the [character turnaround and motion previews](docs/traveler.md). Walk north under the arch. Keep to the center of the road for a peaceful crossing, or turn right toward the first spider. Keep steering into it for automatic swings. The notch on Balance marks the cost of one swing. Coasting can carry an attack through. Center the pointer while steering to brake, or steer away to withdraw. When idle, you can still be bitten. The second spider is on the left before the bridge.
+Click to steer without holding. Move the pointer farther out to run. Click again to coast or center the pointer while steering to brake. Go east from the blue font to the lamps and spilled barley. Press toward a rat to swing automatically. Face the next one as it approaches. The notch marks the cost of one swing. Coasting can carry an attack through. Standing still leaves you open to bites.
 
-Try pressing forward for an entire fight, then reset and try breaking contact to recover Balance. Health does not regenerate in this build. R resets the whole encounter, including after falling. This is a test shortcut. Healers, departure and save files come later.
+Gather the bundles, open the satchel and try on the short cape. Rest by the blue font. Walk north under the arch and turn right to fight a bristleback, or stay on the centerline to cross in peace. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
 
 | Input | Action |
 | --- | --- |
 | Wheel, pinch or + / − | Zoom |
 | Escape | Stop immediately |
-| R | Reset health, position and both spiders |
+| E or onscreen prompt | Gather nearby drops, rest at the font or return wounded after falling |
+| I or Satchel | Stop and inspect gear. Select an icon, then Equip or Remove. The world keeps moving. |
+| R | Development shortcut to restart the encounter while keeping equipment, items and practice |
+| Ctrl + Shift + R | Erase the local character and restart fresh |
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 
@@ -33,7 +36,7 @@ On a fresh checkout, open the project once or run `godot --headless --import` fr
 
 ## Session handoff
 
-Start with [project status and reusable prompt](docs/project-status.md) and [collaboration guidelines](AGENTS.md). See the [roadmap](docs/roadmap.md), [decisions](docs/decisions.md), [architecture](docs/technical-architecture.md) and [playtests](docs/playtesting.md).
+Start with [project status](docs/project-status.md) and [collaboration guidelines](AGENTS.md). See the [roadmap](docs/roadmap.md), [decisions](docs/decisions.md), [architecture](docs/technical-architecture.md) and [playtests](docs/playtesting.md).
 
 ## Design notebook
 
