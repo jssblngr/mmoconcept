@@ -1,5 +1,6 @@
 extends Node3D
 
+const SOUTH = preload("res://motion.gd").SOUTH
 var plants = preload("res://thicket.gd").new()
 var motion
 var batches := {}
@@ -10,6 +11,10 @@ var tiles := {}
 
 func ground(x: float,n: float) -> float:
 	if n<=0:
+		if n>SOUTH:
+			var slope := smoothstep(0,22,-n)*smoothstep(0,20,n-SOUTH)
+			return slope*(1.5+.85*sin(n*.081)+.38*sin(x*.27+n*.09))
+		n -= SOUTH
 		if absf(x-179)<6 and absf(n+11)<2.2:
 			return .8*cos((x-179)*PI/12)
 		return smoothstep(97,117,x)*smoothstep(8,23,absf(x-179))*smoothstep(0,7,-n)*(.32*sin(x*.23)+.24*cos(n*.34))*(1-smoothstep(230,242,x))
@@ -57,7 +62,7 @@ func build_land():
 				triangle(a,d,c,col.lightened(.009))
 	# A separate deterministic paint pass keeps the original layout RNG intact.
 	for x in range(7,300):
-		for n in range(-92,0 if x<126 else 38):
+		for n in range(int(SOUTH)-92,0 if x<126 else int(SOUTH)+38):
 			if x>=173 and x<185:
 				continue
 			var a := at(x,n)
@@ -77,6 +82,7 @@ func build_land():
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://art/meadow.gdshader")
 	var grain := ImageTexture.create_from_image(image)
+	mat.set_shader_parameter("south_origin",SOUTH)
 	mat.set_shader_parameter("causeway",preload("res://art/causeway.png"))
 	stone_material.shader = preload("res://art/stone.gdshader")
 	stone_material.set_shader_parameter("grain",grain)
@@ -242,6 +248,7 @@ func build(world):
 	var builder = preload("res://hamlet.gd").new()
 	builder.build(self)
 	preload("res://east.gd").new().build(self,builder)
+	preload("res://headland.gd").new().build(self,builder)
 	plants.draw(self)
 	for key in shapes:
 		var regions := {}

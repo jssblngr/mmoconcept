@@ -173,7 +173,7 @@ func save() -> bool:
 	return archive.write(file,record())
 
 func record() -> Dictionary:
-	return {"version":4,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":5,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -214,7 +214,11 @@ func restore_record(data):
 	apply_training()
 	if fight and checkpoint:
 		var c := checkpoint
-		fight.motion.point = fight.motion.resume(Vector2(c.x,c.n))
+		var spot := Vector2(c.x,c.n)
+		# v4 was the only release with the eastern district at this latitude.
+		if data.version==4 and spot.y<3:
+			spot.y += fight.motion.SOUTH
+		fight.motion.point = fight.motion.resume(spot)
 		var p = fight.player
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)

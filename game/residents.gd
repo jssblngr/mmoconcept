@@ -1,11 +1,12 @@
 extends RefCounted
 
+const SOUTH = preload("res://motion.gd").SOUTH
 const REACH := 2.65
 const PEOPLE := {
-	"quay":{"title":"Tarn  ·  Sailmaker","place":Vector2(39,-22),"cut":"host","size":Vector3.ONE,
+	"quay":{"title":"Tarn  ·  Sailmaker","place":Vector2(39,SOUTH-22),"cut":"host","size":Vector3.ONE,
 		"hello":"Welcome to Gullcross. Four roads, three good shirts between us. The carriers are out east again. Some take the pump, some the willow.",
 		"topics":{}},
-	"ash":{"title":"Iri  ·  Keeper of the drying frames","place":Vector2(247,-26),"cut":"reed","size":Vector3.ONE,
+	"ash":{"title":"Iri  ·  Keeper of the drying frames","place":Vector2(247,SOUTH-26),"cut":"reed","size":Vector3.ONE,
 		"hello":"I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 		"topics":{"What makes that red?":"The roots."}},
 	"care":{"title":"Sella  ·  Well tender","place":Vector2(46.55,22.7),"cut":"care","size":Vector3(.96,.94,.96),

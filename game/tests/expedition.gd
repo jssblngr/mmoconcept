@@ -1,5 +1,6 @@
 extends SceneTree
 
+const SOUTH = preload("res://motion.gd").SOUTH
 const World = preload("res://world.gd")
 const Book = preload("res://wardrobe.gd")
 var failures := 0
@@ -38,11 +39,19 @@ func march(route):
 				if foe.alert and foe.health>0 and foe.point.distance_to(here)<5:
 					aim = foe.point
 					break
+			# Swap if a fight leaves the Healer directly in the way.
+			var partner: Vector2 = healer.fight.motion.point
+			if world.tick-fighter.pulled>=120 and here.distance_to(partner)<.95 and here.direction_to(partner).dot(here.direction_to(aim))>.25:
+				world.pull(fighter)
+				here = fighter.fight.motion.point
 			world.steer(fighter,world.tick+1,here.direction_to(aim),true)
 			world.steer(healer,world.tick+1,healer.fight.motion.point.direction_to(here),true)
 			world.step()
 			aid += healer.fight.care.last_amount
 		if goal.distance_to(fighter.fight.motion.point)>.22:
+			print("Partner ",healer.fight.motion.point)
+			for foe in fighter.fight.spiders:
+				if foe.alert: print("Pursuit ",foe.point,foe.health)
 			check(false,"heading for %s stopped at %s with %s HP"%[goal,fighter.fight.motion.point,fighter.fight.player.health])
 			return false
 	print("Walk seconds ",(world.tick-start)/60.," HP ",fighter.fight.player.health," aid ",aid)
@@ -80,7 +89,7 @@ func run():
 		check(b.trade("quay",id) and b.change(id,false),"separate slot "+id)
 	for id in ["rust","oat","surf"]:
 		check(b.change(id,true) and b.change(id,false),"stow and wear "+id)
-	map.point = Vector2(179,-11)
+	map.point = Vector2(179,SOUTH-11)
 	check(scene.bearing().contains("Wind pump"),"bearings")
 	scene.survey(true)
 	scene.present(Vector2.ZERO,world.DT)
@@ -88,14 +97,14 @@ func run():
 	scene.survey(false)
 	check(scene.hud.visible and scene.bag_button.visible,"restore HUD")
 	for n in [-62,-24,1]:
-		check(not map.clear_spot(Vector2(179,n)),"water")
-		map.point = Vector2(169,n)
+		check(not map.clear_spot(Vector2(179,SOUTH+n)),"water")
+		map.point = Vector2(169,SOUTH+n)
 		for i in 130:
 			map.step(Vector2.RIGHT,true,world.DT)
 		check(map.point.x<173,"bank solid")
-	for p in [Vector2(179,-11),Vector2(179,-45),Vector2(217,-32.5)]:
+	for p in [Vector2(179,SOUTH-11),Vector2(179,SOUTH-45),Vector2(217,SOUTH-32.5)]:
 		check(map.clear_spot(p) and map.resume(p)==p,"safe to resume")
-	if not march([[35,-26],[86,-26],[99,-14],[110,-11],[131,-11],[166,-11],[191,-11],[222,-11],[231,-15],[239,-26],[246,-26]]):
+	if not march([[35,0],[26,-40],[21,-54],[21,-93],[35,-135],[35,SOUTH-26],[86,SOUTH-26],[99,SOUTH-14],[110,SOUTH-11],[166,SOUTH-11],[191,SOUTH-11],[222,SOUTH-11],[231,SOUTH-15],[239,SOUTH-26],[246,SOUTH-26]]):
 		quit(1)
 		return
 	check(aid>8 and healer.fight.motion.point.distance_to(fighter.fight.motion.point)<3,"travel and heal")
@@ -113,7 +122,7 @@ func run():
 		world.steer(healer,world.tick+1,Vector2.DOWN,true)
 		world.step()
 	healer.halt()
-	if not march([[240,-27],[231,-28],[230,-32.5],[190,-32.5],[190,-45],[108,-45],[99,-36],[91,-26],[35,-26],[35,21],[23,21]]):
+	if not march([[240,SOUTH-27],[231,SOUTH-28],[230,SOUTH-32.5],[190,SOUTH-32.5],[190,SOUTH-45],[108,SOUTH-45],[99,SOUTH-36],[91,SOUTH-26],[35,SOUTH-26],[35,-133],[51,-94],[51,-50],[35,-10],[35,21],[23,21]]):
 		quit(1)
 		return
 	world.action(fighter,3,"meet","loom","")
@@ -135,6 +144,15 @@ func run():
 	var saved = Book.new()
 	check(saved.restore(b.file) and saved.worn==b.worn and saved.hood and saved.bag==b.bag,"equipment reopened")
 	var legacy = JSON.parse_string(FileAccess.get_file_as_string(b.file))
+	legacy.version = 4.0
+	legacy.state.x = 179
+	legacy.state.n = -11
+	FileAccess.open("user://bridge.json",FileAccess.WRITE).store_string(JSON.stringify(legacy))
+	var migrant = Book.new()
+	migrant.bind(preload("res://encounter.gd").new())
+	migrant.fight.motion.share_map(map)
+	check(migrant.restore("user://bridge.json") and migrant.fight.motion.point==Vector2(179,SOUTH-11),"v4 bridge moved with district")
+	check(migrant.save() and migrant.restore("user://bridge.json") and migrant.fight.motion.point==Vector2(179,SOUTH-11),"bridge moved only once")
 	legacy.version = 3.0
 	legacy.erase("hood")
 	legacy.worn = {"Mantle":"ember","Head":"crown"}
@@ -155,13 +173,13 @@ func rescue():
 	fighter.halt()
 	healer.halt()
 	var patient = fighter.fight
-	patient.motion.point = Vector2(219,-32.5)
+	patient.motion.point = Vector2(219,SOUTH-32.5)
 	patient.player.health = 0
 	patient.player.blow = 10
 	var m = healer.fight.motion
-	m.point = Vector2(35,-26)
+	m.point = Vector2(35,SOUTH-26)
 	var start: int = world.tick
-	for pair in [[91,-26],[99,-36],[107,-39],[111,-45],[190,-45],[190,-32.5],[219,-32.5]]:
+	for pair in [[91,SOUTH-26],[99,SOUTH-36],[107,SOUTH-39],[111,SOUTH-45],[190,SOUTH-45],[190,SOUTH-32.5],[219,SOUTH-32.5]]:
 		var goal := Vector2(pair[0],pair[1])
 		for i in 950:
 			if m.point.distance_to(goal)<.21 or patient.player.health>0:

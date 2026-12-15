@@ -19,7 +19,7 @@ func run():
 			["gap",219,-33,16],["madder",246,-27,11],["hood",32,21,11]]:
 		scene.zoom = shot[3]
 		scene.survey(shot[0]!="hood")
-		scene.motion.point = Vector2(shot[1],shot[2])
+		scene.motion.point = Vector2(shot[1],shot[2]+(scene.motion.SOUTH if shot[2]<0 else 0))
 		if shot[0]=="hood":
 			for id in ["fern","surf","oat"]:
 				scene.book.add(id)

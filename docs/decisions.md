@@ -67,3 +67,15 @@ Remove automatic shoulder decorations from Healers and Fighters. Preserve worn c
 Each traveler can learn Iri’s dye secret and tell Vey. This gives an excuse to come home and an individual clothing reward. The more valuable discovery for someone else is how to get a rescuer across safely. Test whether that advice spreads after the original travelers sign off. Avoid adding a permanent map or automatic call for help until we know where human directions fail. A distant stranded player currently needs external communication.
 
 Keep even the old free Ember mantle. Stripping it would change an established silhouette and make a returning player wonder what else went missing. A new character earns it on return. Compare recognition of a white shirt under a mantle with a bare shirt at far zoom. All clothing remains cosmetic.
+
+## 0.35 playtest follow-up
+
+**Creator feedback.** Gullcross felt like part of Kettlewick. Keep the eastward exploration, farms and white shirt. Give bristlebacks room to roam and make rats slightly easier to see. The next social test should allow a friend to join from home.
+
+**Trial.** Put 144 m of headland between the old south cut and the moved district. Keep this leg peaceful so novices can reach the shops. Use two distinct landmarks and a pass between the roads. Bristlebacks leave their dens at 1.15 m/s, pause and return on different bearings. Limit the original hunting ground to 2.75 m excursions, allow 5.4 m in the east, and notice travelers within 6 m subject to the existing den limits. Keep wake delay, pursuit speed, bite timing and damage. Rats use 0.39 visual scale with unchanged collision, reach and rewards.
+
+### Rescue communication for discussion
+
+**Creator recollection of Clan Lord.** Command-click on Mac or Control-click on PC selected another character. The player list offered another way to select someone. Hotkeys started and stopped experience sharing. Sharing could reveal that someone had fallen and eventually suggest a broad area such as “in an eastern forest”. Mystics could locate people precisely. Players invented a distress signal by repeatedly sharing and unsharing when speech was impossible.
+
+**Proposal only.** Keep selection separate from steering and striking. Test both selection methods with an opt-in relationship before changing experience rewards. Decide who hears a fall when the link goes only one way. A delayed area clue could leave enough uncertainty to reward a guide. Reserve finer location for a future profession. Try the improvised signal with two players before adding a dedicated help action. Rate limits or silently coalescing repeated changes could erase it. Avoid paying experience per toggle or publishing a live location in a player list. No sharing, fall broadcast, locator or new selection controls shipped in this pass.

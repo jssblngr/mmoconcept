@@ -66,7 +66,7 @@ func show_state(s,land,dt:=0.0):
 	else:
 		weaver(s.clock)
 	multimesh.visible_instance_count = index
-	scale = Vector3.ONE*(1.0/3.0 if rat else 1.0)*(1-.99*smoothstep(.63,.86,s.dead_time))
+	scale = Vector3.ONE*(.39 if rat else 1.0)*(1-.99*smoothstep(.63,.86,s.dead_time))
 
 func rodent(t: float):
 	# A sloping back, heavy haunches and a low wedge of a muzzle.

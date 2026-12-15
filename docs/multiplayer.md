@@ -2,6 +2,8 @@
 
 [Mac playtest](project-status.md) · [Measurements](playtesting.md#032--a-shared-world) · [Local architecture](technical-architecture.md)
 
+For two computers see [Play with a trusted friend](friend-playtest.md). Host and Join use a separate world. Keep access private because names reopen saves.
+
 ## Running it
 
 F5 uses the existing solo scene. [Kettlewick.command](../Kettlewick.command) launches the standard Godot binary three times and waits for the listening message before opening the clients. The editor's Debug → Customize Run Instances facility is convenient for duplicate clients. A script also handles headless flags, readiness, placement, individual restarts and a clean stop without saving editor configuration. For a renamed Godot app, set GODOT to the full path of its Contents/MacOS/Godot executable.

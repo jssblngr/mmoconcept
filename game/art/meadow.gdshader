@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
+uniform float south_origin;
 varying vec2 field;
 
 void vertex() {
@@ -37,13 +38,13 @@ void fragment() {
 	ALBEDO = mix(ALBEDO,cobble*vec3(.82,.73,.64),(1.-smoothstep(.86,2.44,street))*smoothstep(15.,21.,field.x)*(1.-smoothstep(45.,50.,field.x))*smoothstep(9.,13.,field.y));
 	if (field.y < 12.) {
 		float x = field.x;
-		float n = field.y;
+		float n = field.y - south_origin;
 		float join = abs(x-35.+sin(n*.65)*.55);
 		float fork = smoothstep(83.,108.,x);
 		float jitter = sin(x*.19)*sin(x*.082);
 		float bend = 6.*(1.-smoothstep(2.,10.,abs(x-105.)));
 		float track = min(abs(n+26.-15.*fork-jitter),abs(n+26.+19.*fork-bend-jitter));
-		float square = length((field-vec2(35.,-26.))*vec2(.85,1.))-4.;
+		float square = length((vec2(x,n)-vec2(35.,-26.))*vec2(.85,1.))-4.;
 		float lane_east = min(track,square);
 		float path = min(lane_east,join);
 		float stone_end = smoothstep(60.,90.,x);
@@ -51,7 +52,17 @@ void fragment() {
 		vec3 grass = turf*mix(vec3(1.),vec3(.65,.79,.69),smoothstep(188.,212.,x));
 		float wear = (1.-smoothstep(.78,2.8,path+.26*sin(x*2.+n*3.)))*(1.-smoothstep(188.,211.,x));
 		vec3 south = mix(grass,dust,wear);
-		ALBEDO = mix(ALBEDO,south,1.-smoothstep(3.,11.,n));
+		if (n>0.) {
+			float t = -field.y;
+			float split = smoothstep(12.,52.,t)*smoothstep(12.,52.,n);
+			float sea = abs(x-35.+14.*split+sin(t*.24)*.72);
+			float hill = abs(x-35.-16.*split+sin(t*.19)*.68);
+			float trail_width = min(sea,hill*1.22)+.22*sin(x*2.+t*2.6);
+			vec3 sand = mix(turf,cobble,.45)*vec3(1.28,1.03,.74);
+			vec3 path_color = mix(cobble*vec3(.92,.8,.71),sand,smoothstep(4.,18.,min(t,n)));
+			south = mix(turf,path_color,1.-smoothstep(.61,2.46,trail_width));
+		}
+		ALBEDO = mix(ALBEDO,south,1.-smoothstep(3.,11.,field.y));
 	}
 	ROUGHNESS = 1.;
 }

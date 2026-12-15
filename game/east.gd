@@ -1,6 +1,7 @@
 extends RefCounted
 
 # Gullcross and the eastern walk. East / north coordinates, like Motion.
+const SOUTH = preload("res://motion.gd").SOUTH
 var land
 var town
 var rng := RandomNumberGenerator.new()
@@ -9,9 +10,7 @@ func build(map,builder):
 	land = map
 	town = builder
 	rng.seed = 351
-	land.motion.walls.append_array([
-		Rect2(7,2.8,25,1.2),Rect2(38,2.8,240,1.2),
-		Rect2(96,2.8,190,4)])
+	land.motion.walls.append(Rect2(68,SOUTH+2.8,218,4))
 	for x in range(97,282):
 		if x<173 or x>185:
 			stone(x,4,rng.randf_range(.87,1.65))
@@ -24,7 +23,7 @@ func build(map,builder):
 			stone(8+.35*sin(n),n,rng.randf_range(.82,1.48))
 		if n%3==0:
 			part("bank",7,n,-1.9,2.5,3.2,3.6,"d2b08a",n)
-	land.piece("water",Vector3(-41,-3.6,61),Vector3(100,.2,124),"227c88")
+	land.piece("water",Vector3(-41,-3.6,61-SOUTH),Vector3(100,.2,124),"227c88")
 	harbour()
 	farms()
 	river()
@@ -37,21 +36,28 @@ func build(map,builder):
 		var tile := rng.randi_range(1,3) if i%4==0 else 0
 		for j in 9:
 			var h := rng.randf_range(.26,.73)
-			land.plants.spray(land.at(x+rng.randfn(0,.63),n+rng.randfn(0,.52),h*.43),h*1.4,h,tile if j<4 else 0,.97)
+			land.plants.spray(at(x+rng.randfn(0,.63),n+rng.randfn(0,.52),h*.43),h*1.4,h,tile if j<4 else 0,.97)
+
+# Author architecture, vegetation and collision in district coordinates.
+func at(x,n,y:=0.0) -> Vector3:
+	return land.at(x,n+SOUTH,y)
+
+func solid(x,n,r):
+	land.solid(x,n+SOUTH,r)
 
 func part(kind,x,n,y,w,h,d,color,angle:=0.0):
-	land.piece(kind,land.at(x,n,y),Vector3(w,h,d),color,angle)
+	land.piece(kind,at(x,n,y),Vector3(w,h,d),color,angle)
 
 func stone(x,n,r):
 	part("bank",x,n,.08,r*1.3,r,r*1.3,"d6c1a4",rng.randf()*TAU)
 
 func tree(x,n,h):
-	land.solid(x,n,.37)
-	land.plants.tree(land.at(x,n),h)
+	solid(x,n,.37)
+	land.plants.tree(at(x,n),h)
 
 # Give every blocking run an unbroken visible base, then break up its outline.
 func hedge(x,n,w,d,masonry:=false):
-	land.motion.walls.append(Rect2(x-w*.5,n-d*.5,w,d).grow(.26))
+	land.motion.walls.append(Rect2(x-w*.5,n+SOUTH-d*.5,w,d).grow(.26))
 	var length: int = maxi(w,d)
 	for i in length:
 		var a: float = x if w==1 else x-w*.5+i+.5
@@ -60,15 +66,15 @@ func hedge(x,n,w,d,masonry:=false):
 			part("wall",a,b,.13+k*.29,1.06,.36,1.04,"c7a276" if masonry else "746649",rng.randf_range(-.09,.09))
 		if not masonry:
 			for j in 7:
-				land.plants.spray(land.at(a+rng.randfn(0,.29),b+rng.randfn(0,.3),rng.randf_range(.55,1.28)),1.52,1.31,4+j%4,rng.randf_range(.67,1.06))
+				land.plants.spray(at(a+rng.randfn(0,.29),b+rng.randfn(0,.3),rng.randf_range(.55,1.28)),1.52,1.31,4+j%4,rng.randf_range(.67,1.06))
 
 func harbour():
 	for site in [[19,-19,8],[26,-15,6],[43,-16,9],[54,-20,6],[66,-18,7],
 			[21,-41,9],[45,-42,7],[60,-39,6],[79,-19,6],[18,-4,7],[27,-54,7]]:
 		var x: int = site[0]
-		town.house(x,site[1],site[2],3.35+x%3*.46,2.7+x%2*.7,
+		town.house(x,site[1]+SOUTH,site[2],3.35+x%3*.46,2.7+x%2*.7,
 			["446a63","954328","783f42"][x%3],"e6b779",.43*sin(x))
-	town.shopfront(43,-16,"276b77")
+	town.shopfront(43,SOUTH-16,"276b77")
 	for side in [-1,1]:
 		hedge(67,-26+side*5,13,1,true)
 		hedge(73,-26+side*10,1,9,true)
@@ -84,12 +90,12 @@ func harbour():
 	for j in 22:
 		part("wood",2+j*.068,-21,-.95+j*.23,4.6-j*.19,.245,.13,"b04023" if j in [3,4,15] else "ffda95",.25)
 	for x in [11,14,16]:
-		town.base = land.at(x,-23)
+		town.base = at(x,-23)
 		town.barrel(0,0)
-		land.solid(x,-23,.4)
+		solid(x,-23,.4)
 	# The tide clock stands slightly off the crossroads.
-	town.base = land.at(31,-22)
-	land.solid(31,-22,1.25)
+	town.base = at(31,-22)
+	solid(31,-22,1.25)
 	for j in 6:
 		town.piece(0,.14+j*.27,0,2.9-j*.25,.28,2.9-j*.25,"ccb28a" if j%2 else "927355",0,"tub")
 	town.piece(0,3,0,1.04,3,1.04,"643222")
@@ -105,7 +111,7 @@ func harbour():
 	for p in [Vector2(25,-21),Vector2(48,-21),Vector2(18,-34),Vector2(40,-48),Vector2(55,-12),Vector2(76,-34)]:
 		tree(p.x,p.y,6.2)
 	for x in [31.8,38.2]:
-		town.base = land.at(x,4)
+		town.base = at(x,4)
 		town.piece(0,1.2,0,.24,2.4,.24,"643b23")
 		town.lantern(0,2.27,0)
 
@@ -130,16 +136,16 @@ func farms():
 				var n : float = plot.y+j*.44
 				var h := rng.randf_range(.61,.9)
 				if plot.y>-20:
-					town.base = land.at(x,n)
+					town.base = at(x,n)
 					for side in [-1,1]:
 						town.piece(0,h*.5,0,.046,h,.05,"b79939",.15*side)
 						town.piece(side*.065,h,0,.16,.31,.14,"ffca54",.18*side,"stone")
 				else:
-					land.plants.spray(land.at(x,n,h*.46),1.3,h,7,1.08)
-					land.plants.spray(land.at(x,n,h*.62),.88,h,2,1.25)
+					land.plants.spray(at(x,n,h*.46),1.3,h,7,1.08)
+					land.plants.spray(at(x,n,h*.62),.88,h,2,1.25)
 	for p in [Vector2(93,-18),Vector2(114,-15),Vector2(128,-49),Vector2(149,-7)]:
-		town.base = land.at(p.x,p.y)
-		land.solid(p.x,p.y,1.06)
+		town.base = at(p.x,p.y)
+		solid(p.x,p.y,1.06)
 		for i in 10:
 			var r := 2.2-.018*i*i
 			town.piece(0,.13+i*.21,0,r,.32,r,"bd8238" if i%3 else "d39e42",.03,"tub")
@@ -148,8 +154,8 @@ func farms():
 				part("wood",p.x+.46*r*cos(a),p.y+.46*r*sin(a),.11+.21*i,.18,.31,.29,"e1ad4f" if j%3 else "c38836",a)
 		town.piece(0,2.18,0,.15,.6,.15,"633924")
 	# A wheelwright's abandoned load overlooks the southern field.
-	town.base = land.at(139,-40)
-	land.motion.walls.append(Rect2(137,-41.36,4,2.72))
+	town.base = at(139,-40)
+	land.motion.walls.append(Rect2(137,SOUTH-41.36,4,2.72))
 	for j in 8:
 		town.piece(0,.94,j*.23-.8,3.3,.14,.22,"976041")
 	for side in [-1,1]:
@@ -164,12 +170,12 @@ func farms():
 		town.piece(.32,.88,side,.34,.34,.4,"d49440",0,"stone")
 		town.piece(side*.72,1.47,0,1.23,.88,1.21,"cf9e44")
 		town.piece(side*.72,1.49,0,.13,.89,1.23,"81502d")
-	land.solid(136,-40,.66)
+	solid(136,-40,.66)
 
 func river():
-	land.piece("water",Vector3(179,-.64,28),Vector3(12.5,.18,130),"227c88")
+	land.piece("water",Vector3(179,-.64,28-SOUTH),Vector3(12.5,.18,130),"227c88")
 	for span in [[-70,-46.5],[-43.5,-12.45],[-9.55,7]]:
-		land.motion.walls.append(Rect2(172.7,span[0],12.6,span[1]-span[0]))
+		land.motion.walls.append(Rect2(172.7,SOUTH+span[0],12.6,span[1]-span[0]))
 	for n in range(-83,27):
 		for side in [-1,1]:
 			var x : float = 179+side*6
@@ -179,7 +185,7 @@ func river():
 				if n%3==0:
 					part("box",x-side*1.18,n,-.54,.13,.024,1.13,"92cbc3",n*.17)
 				for i in 4:
-					land.plants.spray(land.at(x+side*.55,n+rng.randf(),.45),1.16,1.27,7,.86)
+					land.plants.spray(at(x+side*.55,n+rng.randf(),.45),1.16,1.27,7,.86)
 	for i in 30:
 		var x := 173.2+i*.4
 		part("wood",x,-11,-.09,.395,.22,3.95,"aa6236" if i%3 else "cf8b4e")
@@ -193,8 +199,8 @@ func river():
 		for side in [-1,1]:
 			part("wall",x,-45+side*1.92,.15,.43,.34,.43,"dcc29a")
 	# Pump sails and split willow are visible from either approach.
-	town.base = land.at(170,-6)
-	land.solid(170,-6,1.5)
+	town.base = at(170,-6)
+	solid(170,-6,1.5)
 	for side in [-1,1]:
 		for z in [-.7,.7]:
 			town.piece(side*.84,2.7,z,.3,5.7,.3,"603723",side*.21)
@@ -209,7 +215,7 @@ func river():
 			town.piece(-r*sin(a),5.7+r*cos(a),1.32,.29+j*.15,.38,.16,"b63722" if j==3 else "ffe2a0",a)
 	town.piece(0,5.7,1.45,.85,.85,.52,"c56d28",0,"stone")
 	for side in [-1,1]:
-		var root: Vector3 = land.at(170,-41)
+		var root: Vector3 = at(170,-41)
 		var tip := root+Vector3(side*1.9,2.45,.2)
 		land.plants.limb(root,tip,.88)
 		land.plants.tree(tip,4.3)
@@ -220,7 +226,7 @@ func river():
 			for j in range(4+i%5):
 				var droop := outward*.52*sin(.39*j)+Vector3.DOWN*j*.45
 				land.plants.spray(p+droop,.96-j*.069,1.47-j*.07,6+i%2,1.25-j*.045,true)
-	land.solid(170,-41,.74)
+	solid(170,-41,.74)
 
 func wood():
 	# A long thorn bank. The narrow break between two pale cairns bypasses
@@ -243,17 +249,17 @@ func wood():
 			continue
 		if absf(n+11)<3 or absf(n+45)<3 or absf(n+32.5)<2.3 or absf(x-217)<2 or absf(x-238)<3 or Vector2(x,n).distance_to(Vector2(247,-26))<8:
 			continue
-		if land.plants.trunks.any(func(p):return Vector2(x,n).distance_to(Vector2(p.x,-p.z))<3.55):
+		if land.plants.trunks.any(func(p):return Vector2(x,n).distance_to(Vector2(p.x,-p.z-SOUTH))<3.55):
 			continue
 		tree(x,n,rng.randf_range(4.3,8.6))
 	for x in [242,249]:
-		town.base = land.at(x,-22)
+		town.base = at(x,-22)
 		for side in [-1,1]:
 			town.piece(side*2,1.56,0,.17,3.25,.17,"753619",side*.04)
-			land.solid(x+side*2,-22,.17)
+			solid(x+side*2,-22,.17)
 		town.piece(0,2.96,0,4.66,.14,.18,"773719")
 		for i in 22:
 			var length := 1.81+.37*sin(i*.49)
 			town.piece((i-10.5)*.16,2.96-length*.5,.11*sin(i),.18,length,.13,"c73319" if i%5 else "e66521")
 		town.barrel(1.35,.81)
-		land.solid(x+1.35,-22.81,.38)
+		solid(x+1.35,-22.81,.38)

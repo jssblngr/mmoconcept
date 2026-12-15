@@ -292,8 +292,8 @@ func stage_hunt():
 		return
 	a.halt()
 	b.halt()
-	m.point = Vector2(171,-10.4)
-	b.fight.motion.point = Vector2(171,-11.6)
+	m.point = Vector2(171,m.SOUTH-10.4)
+	b.fight.motion.point = Vector2(171,m.SOUTH-11.6)
 	await until(func():return seen("Maracross") and seen("Thorncross"),"both crossed")
 	a.halt()
 	b.halt()

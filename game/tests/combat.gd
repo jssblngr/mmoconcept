@@ -63,12 +63,12 @@ func check_wildlife():
 	check(fight.player.health==100 and fight.rng.state==rolls and fight.events.is_empty(),"quiet rat yard")
 	reset()
 	var spider = fight.spiders[0]
-	world.point = spider.home + Vector2.LEFT*5.3
+	world.point = spider.home + Vector2.LEFT*6.1
 	tick()
 	check(not spider.alert,"outside expanded spider range")
-	world.point = spider.home + Vector2.LEFT*5.2
+	world.point = spider.home + Vector2.LEFT*5.9
 	tick()
-	check(spider.alert and spider.point!=spider.home,"spider pursues from five metres")
+	check(spider.alert and spider.point!=spider.home,"spider pursues from just under six metres")
 	reset()
 	world.point = Vector2(50,36)
 	for i in 180:
@@ -149,9 +149,24 @@ func _initialize():
 	for i in 240:
 		tick(Vector2.LEFT,true)
 	check(not fight.spiders[0].alert,"pursuit ends")
-	for i in 240:
+	var spider = fight.spiders[0]
+	var returned := false
+	var resumed := false
+	for i in 720:
 		tick()
-	check(fight.spiders[0].point.distance_to(fight.spiders[0].home)<.1,"returns home")
+		var radius: float = spider.point.distance_to(spider.home)
+		if radius<.1:
+			returned = true
+		if returned and radius>1.5:
+			resumed = true
+	check(returned and resumed,"returns home and resumes patrol")
+	var wild = fight.spiders[-1]
+	var farthest := 0.0
+	var rolls = fight.rng.state
+	for i in 1200:
+		fight.advance_creature(wild,DT)
+		farthest = maxf(farthest,wild.point.distance_to(wild.home))
+	check(farthest>3 and farthest<5.5 and rolls==fight.rng.state,"bounded roaming without combat rolls")
 	reset()
 	for i in 1800:
 		tick()

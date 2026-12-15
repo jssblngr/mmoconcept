@@ -69,3 +69,9 @@ Death timers run even while the local character is fallen. At 26 or 45 seconds, 
 Archive v4 stores five worn slots plus hood state. Versions 1 through 3 retain bag, head and mantle. Migration fills ordinary clothes and equips white linen for existing Healers, stowing flax. A removed piece shows a neutral base layer. A hood hides the circlet until lowered. Both discovery steps use the existing per-character history (root and pattern). Ownership and purchase checks run in the same ledger for solo and server. Loading a newer archive still fails closed.
 
 [Tailoring](../game/tailoring.gd) uses the existing skinned geometry and baked vertex dyes to identify cloth in the bind pose. Preserve the dye ranges when rebuilding the GLBs or replace them with explicit part attributes. Cache up to 24 mesh variants. A procedural cowl follows Head and shares the character material. No new third-party assets. The maps stay outside game/.
+
+## Headland extension
+
+[Headland](../game/headland.gd) fills the gap between Kettlewick and the district built by East. Motion.SOUTH is the north coordinate of that district’s local origin. East translates local placement into world coordinates. Terrain, the meadow shader, residents, dens and bearings use the same offset. Archive v5 moves only v4 checkpoints south of the original gate with that district before resolving collisions. Subsequent saves use world coordinates. All clients must upgrade together.
+
+Bristlebacks choose successive radial walks from their randomized den, sampling the collision map before departure. The authority keeps the patrol phase separate from combat and placement random streams. Existing position and facing packets drive stride. Pursuit interrupts patrol. A retreat returns to the den to heal before patrol resumes. The historical contact tests use their original awareness and stationary idle behavior. A third trace runs current behavior.

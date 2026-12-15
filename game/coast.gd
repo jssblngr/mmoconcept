@@ -267,7 +267,10 @@ func survey(enabled: bool):
 func bearing() -> String:
 	var p: Vector2 = motion.point
 	var area := "Kettlewick coast"
-	if p.y<3:
+	if p.y<3 and p.y>motion.SOUTH+4:
+		area = "Salt Head" if p.x<35 else "High road"
+	elif p.y<3:
+		p.y -= motion.SOUTH
 		area = "Gullcross"
 		if p.x>70: area = "East farms"
 		if p.x>120: area = "East fields"

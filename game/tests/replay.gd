@@ -7,23 +7,26 @@ func _initialize():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	# The old 1440734 trace isolates changes to contact, movement and bite timing.
-	var legacy := replay(scene.motion,true)
-	var current := replay(scene.motion,false)
-	if legacy!="e6c1ac2c4b845b6268650b8bad50ad52ae57fbc7ab49f61078433ea0e59e7203" or current!="6abc73e60991b9f53cc50cfac8fdc59ebbe855004a7bd2a75fbd6379bb8d3915":
-		printerr("Seeded traces changed. Legacy ",legacy," current ",current)
+	var legacy := replay(scene.motion,3.1)
+	var wider := replay(scene.motion,5.25)
+	var current := replay(scene.motion)
+	if legacy!="e6c1ac2c4b845b6268650b8bad50ad52ae57fbc7ab49f61078433ea0e59e7203" or current!="59ac5777a904587a6851532e608b8859e32de041a1e5785c0e2f0f969144d7ac" or wider!="6abc73e60991b9f53cc50cfac8fdc59ebbe855004a7bd2a75fbd6379bb8d3915":
+		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return
-	print("Seeded replays match 1440734 and wider pursuit")
+	print("Seeded replays match 1440734, wider pursuit and patrol")
 	quit()
 
-func replay(world,legacy: bool) -> String:
+func replay(world,historical_radius:=0.0) -> String:
 	world.point = world.START
 	world.velocity = Vector2.ZERO
 	var fight := Encounter.new(world)
-	if legacy:
+	# Isolate the two historical contact traces from the new idle behavior.
+	if historical_radius:
 		for s in fight.spiders.slice(0,2):
 			s.definition = s.definition.duplicate()
-			s.definition.aggro_radius = 3.1
+			s.definition.erase("patrol_speed")
+			s.definition.aggro_radius = historical_radius
 	fight.rng.seed = 123
 	var trace := PackedByteArray()
 	# Walk up the road, press east, drift, coast, brake and withdraw.

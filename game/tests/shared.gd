@@ -25,6 +25,15 @@ func run():
 	check(w.join("Mara",2)=="" and w.join("Thorn",3)=="" and w.join("Finn",4)=="","arrival")
 	check(w.join("Mara",5)!="" and w.join("../",5)!="","reject duplicate and invalid")
 	var a = w.people.Mara
+	var private_world = World.new(map,true)
+	check(private_world.join("Mara",2)=="" and private_world.people.Mara.book.file!=a.book.file,"friend archive isolated")
+	var scout = private_world.habitat.spiders[-1]
+	var extent := 0.0
+	for i in 600:
+		private_world.advance(scout)
+		extent = maxf(extent,scout.point.distance_to(scout.home))
+		check(map.clear_spot(scout.point),"patrol on open ground")
+	check(extent>3 and extent<=5.41,"authority patrols away from players")
 	var b = w.people.Thorn
 	var c = w.people.Finn
 	var m = a.fight.motion

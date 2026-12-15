@@ -93,7 +93,7 @@ func run():
 	scene.zoom = 11
 	scene.age = 40
 	var foe = world.habitat.spiders[3]
-	foe.home = Vector2(159,-11)
+	foe.home = Vector2(159,scene.motion.SOUTH-11)
 	foe.point = foe.home
 	b.fight.motion.point = foe.point+Vector2.LEFT*1.25
 	a.fight.motion.point = b.fight.motion.point+Vector2.LEFT*.81

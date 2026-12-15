@@ -8,6 +8,8 @@ const Residents = preload("res://residents.gd")
 const DT := 1.0/60
 const FONT := Vector2(47.8,22)
 const ROOT := "user://shared-v1/"
+const FRIENDS := "user://friends-v1/"
+var storage: String
 var habitat
 var people := {}
 var drops := {}
@@ -53,11 +55,12 @@ class Guest:
 	func safe() -> bool:
 		return fight.motion.point.distance_to(FONT)<=2.75 and not threatened()
 
-func _init(map):
+func _init(map,friends:=false):
+	storage = FRIENDS if friends else ROOT
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ROOT))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
 static func valid_name(who: String) -> bool:
 	if who.length()<2 or who.length()>16 or who!=who.capitalize():
@@ -81,7 +84,7 @@ func join(who: String,peer: int) -> String:
 		f.motion.share_map(habitat.motion)
 		f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
 		g.book.bind(f)
-		if not g.book.restore(ROOT+who+".json") or not g.book.save():
+		if not g.book.restore(storage+who+".json") or not g.book.save():
 			return "Cannot open this traveler. Check the server archive."
 		make_room(f.motion,g)
 		people[who] = g

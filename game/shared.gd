@@ -28,7 +28,7 @@ func start(args):
 	if "server" in args:
 		coast.set_physics_process(false)
 		coast.set_process_unhandled_input(false)
-		world = World.new(coast.motion)
+		world = World.new(coast.motion,"friends" in args)
 		var peer := ENetMultiplayerPeer.new()
 		peer.set_bind_ip(address)
 		multiplayer.server_relay = false

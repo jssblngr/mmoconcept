@@ -2,6 +2,8 @@ extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
 const PITCH := 34.0
+# World north of the original Gullcross district's local origin.
+const SOUTH := -144.0
 const START := Vector2(50,22)
 var point := START
 var velocity := Vector2.ZERO
@@ -90,7 +92,7 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 func bounds(p: Vector2) -> Vector2:
 	if p.y>=4:
 		return p.clamp(Vector2(9,4),Vector2(96,96))
-	return p.clamp(Vector2(9,-63),Vector2(266,4))
+	return p.clamp(Vector2(9,SOUTH-63),Vector2(266,4))
 
 func clear_spot(p: Vector2) -> bool:
 	if p!=bounds(p) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):

@@ -16,7 +16,7 @@ const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0, "spread":2.4,
 	"xp":40, "limit":960, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
-	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 5.25,
+	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 6.0, "patrol_speed": 1.15,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
 	"damage": 16.0, "guard_reduction": 7.0,
 }
@@ -35,6 +35,10 @@ class Creature:
 	var clock := 0.0
 	var habitat: Vector2
 	var den: Vector2
+	var returning := false
+	var patrol_goal: Vector2
+	var pause := 0.0
+	var leg := 0
 	var quarry := ""
 	var contributors := {}
 	var bites := {}
@@ -51,6 +55,11 @@ class Creature:
 		habitat = start
 		den = start
 		point = home
+		reset_patrol()
+
+	func reset_patrol():
+		patrol_goal = home
+		pause = 1.4+fposmod(home.x*.71+home.y*.17,2.2)
 
 	# One fixed-width block per actor in roster order, without Variant
 	# headers per field. Only presentation timers lose double precision.
@@ -98,7 +107,7 @@ func _init(map_motion: Motion = Motion.new()):
 		actors.append(rat)
 	# Append so all existing actor IDs, including the five rats, stay stable.
 	for den in EAST_DENS:
-		var spider := Creature.new(BRISTLEBACK,den)
+		var spider := Creature.new(BRISTLEBACK,den+Vector2(0,Motion.SOUTH))
 		actors.append(spider)
 		spiders.append(spider)
 
@@ -131,6 +140,8 @@ func place_creature(s: Creature):
 	s.quarry = ""
 	s.den = spawn_point(s)
 	s.home = s.den
+	s.reset_patrol()
+	s.returning = false
 	s.point = s.den
 	s.health = s.definition.health
 	s.alert = false
@@ -157,6 +168,42 @@ func log_event(message: String):
 		events.pop_front()
 	message_time = 4
 
+# Patrol by short out-and-back forays. Sample an open segment before
+# committing, so a spider never plans to walk through a hedge or river.
+# Den coordinates vary at spawn. No patrol consumes combat or spawn rolls.
+func patrol(s: Creature,dt: float):
+	if s.pause>0:
+		s.pause -= dt
+		return
+	if s.point.distance_squared_to(s.patrol_goal)<.003:
+		if s.patrol_goal!=s.home:
+			s.patrol_goal = s.home
+			s.pause = 1.15
+			return
+		var reach := 5.4 if s.habitat.y<0 else 2.75
+		for attempt in 6:
+			s.leg += 1
+			var a := s.home.x*1.73+s.home.y*.61+s.leg*2.4
+			var goal := s.home+Vector2.from_angle(a)*reach*(.86+.14*cos(a*3))
+			var open := true
+			for i in range(1,17):
+				if not motion.clear_spot(s.home.lerp(goal,i/16.0)):
+					open = false
+					break
+			if open:
+				s.patrol_goal = goal
+				break
+		if s.patrol_goal==s.home:
+			s.pause = 1
+			return
+	var before := s.point
+	move_creature(s,s.patrol_goal,s.definition.patrol_speed*dt)
+	if before.is_equal_approx(s.point):
+		s.patrol_goal = s.home
+		s.pause = .75
+	elif s.patrol_goal==s.home and s.point.distance_squared_to(s.home)<.003:
+		s.pause = 1.5
+
 func advance_creature(s: Creature, dt: float):
 	var kind := s.definition
 	s.flash = maxf(0,s.flash-dt)
@@ -172,11 +219,16 @@ func advance_creature(s: Creature, dt: float):
 	var distance := s.point.distance_to(motion.point)
 	if s.alert and (motion.point.distance_to(s.home)>kind.leash or distance>kind.give_up_distance):
 		s.alert = false
+		s.reset_patrol()
+		s.returning = true
 		log_event("The %s retreats." % kind.name)
 	elif not s.alert and distance<kind.aggro_radius and motion.point.distance_to(s.home)<kind.wake_leash:
 		s.alert = true
 		s.cooldown = kind.wake_delay
 		log_event("A %s stirs." % kind.name)
+	if not s.alert and kind.has("patrol_speed") and s.health==kind.health and not s.returning:
+		patrol(s,dt)
+		return
 	var goal: Vector2 = motion.point if s.alert else s.home
 	if s.alert:
 		s.cooldown = maxf(0,s.cooldown-dt)
@@ -186,6 +238,7 @@ func advance_creature(s: Creature, dt: float):
 		move_creature(s,goal,step)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
+		s.returning = false
 		s.bites.clear()
 		s.contributors.clear()
 
