@@ -126,9 +126,12 @@ func save() -> bool:
 		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
-	return archive.write(file,{"version":2,"worn":worn,"bag":bag,"practice":practice,
+	return archive.write(file,record())
+
+func record() -> Dictionary:
+	return {"version":2,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
-		"visits":visits,"state":checkpoint})
+		"visits":visits,"state":checkpoint}
 
 func restore(path: String) -> bool:
 	file = path
@@ -138,6 +141,10 @@ func restore(path: String) -> bool:
 		return false
 	if data.is_empty():
 		return true
+	restore_record(data)
+	return true
+
+func restore_record(data):
 	worn = data.worn
 	bag = data.bag
 	for id in bag:

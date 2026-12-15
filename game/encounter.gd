@@ -33,6 +33,8 @@ class Creature:
 	var clock := 0.0
 	var habitat: Vector2
 	var den: Vector2
+	var quarry := ""
+	var contributors := {}
 	var alert := false
 	var cooldown: float
 	var lunge := 0.0
@@ -91,6 +93,8 @@ func spawn_point(s: Creature) -> Vector2:
 	return motion.resume(s.habitat)
 
 func place_creature(s: Creature):
+	s.contributors.clear()
+	s.quarry = ""
 	s.den = spawn_point(s)
 	s.home = s.den
 	s.point = s.den
@@ -148,6 +152,7 @@ func advance_creature(s: Creature, dt: float):
 		move_creature(s,goal,step)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
+		s.contributors.clear()
 
 func move_creature(s: Creature,goal: Vector2,step: float):
 	var next := s.point.move_toward(goal,step)
@@ -190,6 +195,12 @@ func step(heading: Vector2, active: bool, dt: float):
 			if s.health<=0:
 				advance_respawn(s,dt)
 		return
+	var intent := prepare(heading,active,dt)
+	contact(intent,dt,true)
+	strike()
+	retaliate()
+
+func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
@@ -199,13 +210,18 @@ func step(heading: Vector2, active: bool, dt: float):
 	var intent: Vector2 = heading if active else motion.velocity
 	if not intent.is_zero_approx():
 		player.facing = intent.normalized()
+	return intent
+
+func contact(intent: Vector2,dt: float,advance:=false):
 	var best := .55
 	var target: Creature
 	for s in actors:
 		if s.health<=0:
-			advance_respawn(s,dt)
+			if advance:
+				advance_respawn(s,dt)
 			continue
-		advance_creature(s,dt)
+		if advance:
+			advance_creature(s,dt)
 		var direction: Vector2 = s.point-motion.point
 		# A small rat can slip past a stationary traveler. Keep swing reach
 		# independent of body clearance so pursuing a tiny target is forgiving.
@@ -222,13 +238,20 @@ func step(heading: Vector2, active: bool, dt: float):
 			best = score
 	engaged = target
 	player.exhausted = target!=null and player.balance<Player.COST
-	if target and player.cooldown<=0 and not player.exhausted:
+
+func strike(who:="",tick:=0):
+	var target := engaged
+	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
 		player.balance -= Player.COST
 		player.cooldown = Player.INTERVAL
 		if rng.randf()<Player.MISS_CHANCE:
 			log_event("Your swing misses.")
 		else:
+			if who:
+				target.contributors[who] = tick
+				if target.definition!=RAT and target.point.distance_to(motion.point)<=CONTACT+.14:
+					target.quarry = who
 			target.health -= 1
 			target.flash = .16
 			if target.health==0:
@@ -237,8 +260,10 @@ func step(heading: Vector2, active: bool, dt: float):
 				defeated.emit(target.definition,target.point)
 			else:
 				log_event("You strike the %s." % target.definition.name)
+
+func retaliate(who:=""):
 	for s in actors:
-		if s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<CONTACT+.12:
+		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<CONTACT+.12:
 			bite(s,motion.point.direction_to(s.point))
 			if player.health<=0:
 				motion.velocity = Vector2.ZERO

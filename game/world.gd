@@ -1,0 +1,264 @@
+extends RefCounted
+
+# One habitat clock. Each traveler has independent motion, combat and ledger,
+# referencing the same collision arrays and living creatures.
+const Encounter = preload("res://encounter.gd")
+const Services = preload("res://services.gd")
+const Residents = preload("res://residents.gd")
+const DT := 1.0/60
+const FONT := Vector2(47.8,22)
+const ROOT := "user://shared-v1/"
+var habitat
+var people := {}
+var drops := {}
+var serial := 0
+var tick := 0
+var writes := 0
+var write_usec := 0
+
+class Guest:
+	var fight = Encounter.new()
+	var book = preload("res://wardrobe.gd").new()
+	var peer := 0
+	var expires := 0
+	var sequence := 0
+	var received := 0
+	var request := 0
+	var speech := -60
+	var direction := Vector2.ZERO
+	var active := false
+	var tending := false
+	var intent := Vector2.ZERO
+	var changed := true
+	var dirty := true
+	var saved := []
+	var speaker := ""
+
+	func halt():
+		active = false
+		direction = Vector2.ZERO
+		fight.motion.velocity = Vector2.ZERO
+
+	func threatened() -> bool:
+		for s in fight.spiders:
+			if s.alert and s.health>0 and s.point.distance_to(fight.motion.point)<8:
+				return true
+		return false
+
+	func safe() -> bool:
+		return fight.motion.point.distance_to(FONT)<=2.75 and not threatened()
+
+func _init(map):
+	habitat = Encounter.new(map)
+	habitat.motion.point = Vector2(-100,-100)
+	habitat.populate()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ROOT))
+
+static func valid_name(who: String) -> bool:
+	if who.length()<2 or who.length()>16 or who!=who.capitalize():
+		return false
+	for c in who.to_lower():
+		if c<"a" or c>"z":
+			return false
+	return true
+
+func join(who: String,peer: int) -> String:
+	if not valid_name(who):
+		return "Choose a name of 2–16 letters (A–Z)."
+	var g: Guest = people.get(who)
+	if g and g.peer:
+		return "Already traveling. Choose another name or retry shortly."
+	if not g:
+		g = Guest.new()
+		var f = g.fight
+		f.actors = habitat.actors
+		f.spiders = habitat.spiders
+		f.motion.obstacles = habitat.motion.obstacles
+		f.motion.walls = habitat.motion.walls
+		f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
+		g.book.bind(f)
+		if not g.book.restore(ROOT+who+".json") or not g.book.save():
+			return "Cannot open this traveler. Check the server archive."
+		people[who] = g
+	g.peer = peer
+	g.request = 0
+	g.sequence = 0
+	g.speaker = ""
+	g.changed = true
+	g.dirty = true
+	g.halt()
+	return ""
+
+func checkpoint(g: Guest):
+	var p = g.fight.player
+	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown]
+	if not g.dirty and state==g.saved:
+		return
+	var start := Time.get_ticks_usec()
+	if g.book.save():
+		g.saved = state
+		g.dirty = false
+	else:
+		push_error("Unable to checkpoint "+g.book.file)
+		g.saved.clear()
+		g.fight.log_event("Save failed. Check server.")
+	writes += 1
+	write_usec += Time.get_ticks_usec()-start
+
+func leave(who: String):
+	var g: Guest = people[who]
+	g.halt()
+	g.peer = 0
+	g.tending = false
+	g.expires = tick+480
+	checkpoint(g)
+	if not g.threatened():
+		people.erase(who)
+
+func steer(g: Guest,seq: int,direction: Vector2,active: bool):
+	if seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
+		return
+	g.sequence = seq
+	g.direction = direction.limit_length()
+	g.active = active
+	g.received = tick
+
+func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
+	if number<=g.request:
+		return {}
+	g.request = number
+	var f = g.fight
+	var result := {}
+	if f.player.health<=0:
+		if verb!="return":
+			return {}
+		g.halt()
+		Services.depart(g.book)
+		f.log_event("The font calls you home.")
+	elif verb=="wear" and key in ["on","off"]:
+		if not g.book.change(id,key=="off"):
+			return {}
+		f.log_event("Changed your attire.")
+	elif verb=="rest" and g.safe():
+		g.halt()
+		g.tending = true
+	elif verb=="gather":
+		for n in drops.keys():
+			var b = drops[n]
+			if f.motion.point.distance_to(b.point)<4.75:
+				g.halt()
+				for item in b.items:
+					g.book.add(item)
+					f.log_event("+ 1  "+g.book.ITEMS[item].title)
+				drops.erase(n)
+	elif verb in ["meet","answer"] and id and Residents.nearest(f.motion.point)==id and not g.threatened():
+		g.halt()
+		if verb=="meet":
+			g.speaker = id
+			if not id in g.book.visits:
+				g.book.visits.append(id)
+		elif g.speaker==id:
+			result = Services.answer(g.book,id,key,g.safe())
+			g.tending = g.tending or result.has("tending")
+	else:
+		return {}
+	g.changed = true
+	g.dirty = true
+	checkpoint(g)
+	return result
+
+func advance(s):
+	if s.health<=0:
+		habitat.advance_respawn(s,DT)
+		return
+	if s.definition==Encounter.RAT:
+		habitat.advance_creature(s,DT)
+		return
+	var nearest := INF
+	var choice := ""
+	for who in people:
+		var f = people[who].fight
+		if f.player.health<=0:
+			continue
+		var d: float = f.motion.point.distance_to(s.point)
+		var home: float = f.motion.point.distance_to(s.home)
+		if who==s.quarry and s.alert and d<=s.definition.give_up_distance and home<=s.definition.leash:
+			choice = who
+			break
+		if d<nearest and d<s.definition.aggro_radius and home<s.definition.wake_leash:
+			nearest = d
+			choice = who
+	s.quarry = choice
+	var owner = habitat if choice=="" else people[choice].fight
+	owner.advance_creature(s,DT)
+
+func award(s,finisher):
+	for who in s.contributors:
+		if not people.has(who) or tick-s.contributors[who]>600:
+			continue
+		var g: Guest = people[who]
+		if g.fight.motion.point.distance_to(s.point)>9:
+			continue
+		if g.book.learn(s.definition)>0:
+			g.fight.log_event("You learn from the hunt.")
+		g.changed = true
+		g.dirty = true
+	var items = finisher.book.spoils(s.definition)
+	if items:
+		serial += 1
+		drops[serial] = {"point":s.point,"items":items,"until":tick+5400}
+	s.contributors.clear()
+
+func step():
+	tick += 1
+	for n in drops.keys():
+		if tick>=drops[n].until:
+			drops.erase(n)
+	for who in people.keys():
+		var g: Guest = people[who]
+		if not g.peer and tick>=g.expires:
+			checkpoint(g)
+			people.erase(who)
+			continue
+		if tick-g.received>20:
+			g.active = false
+		if g.fight.player.health>0:
+			g.intent = g.fight.prepare(g.direction,g.active,DT)
+	for s in habitat.actors:
+		advance(s)
+	for who in people:
+		var g: Guest = people[who]
+		var f = g.fight
+		if f.player.health<=0:
+			continue
+		f.contact(g.intent,DT)
+		var target = f.engaged
+		f.strike(who,tick)
+		if target and target.health==0:
+			award(target,g)
+	for who in people:
+		var g: Guest = people[who]
+		var f = g.fight
+		var hp: float = f.player.health
+		if hp>0:
+			f.retaliate(who)
+			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
+		if g.dirty or hp>f.player.health or f.player.cooldown==f.player.INTERVAL or tick%15==0:
+			checkpoint(g)
+
+func snapshot() -> Array:
+	var beasts := []
+	for s in habitat.actors:
+		beasts.append([s.point,s.facing,s.health,s.alert,s.flash,s.lunge,s.dead_time])
+	var players := {}
+	for who in people:
+		var g: Guest = people[who]
+		var f = g.fight
+		var p = f.player
+		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
+			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
+			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending]
+	var piles := {}
+	for n in drops:
+		piles[n] = drops[n].point
+	return [tick,players,beasts,piles]

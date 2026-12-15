@@ -31,6 +31,7 @@ var save_path := ""
 var action := Button.new()
 var bag_button := Button.new()
 
+const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 var talk := preload("res://conversation.gd").new()
@@ -354,11 +355,7 @@ func safe() -> bool:
 func interact():
 	if fight.player.health<=0:
 		stop()
-		motion.point = motion.START
-		fight.player = Encounter.Player.new()
-		book.bind(fight)
-		fight.player.balance = fight.player.capacity
-		fight.player.health = 25
+		Services.depart(book)
 		persist()
 		fight.engaged = null
 		present(Vector2.ZERO,0)
@@ -375,16 +372,7 @@ func interact():
 		tending = true
 
 func recover(dt: float):
-	if not tending:
-		return
-	if following or not safe() or fight.player.health<=0:
-		tending = false
-		return
-	var rate := 10.0
-	fight.player.health = minf(fight.player.vitality,fight.player.health+dt*rate)
-	if fight.player.health>=fight.player.vitality:
-		tending = false
-		fight.log_event("The waters settle. You are well.")
+	tending = Services.recover(fight,tending,following,safe(),dt)
 
 func update_actions(dt: float):
 	for b in bundles.duplicate():
@@ -425,40 +413,19 @@ func respond(key: String):
 	if not talk.visible or key=="leave" or id!=Residents.nearest(motion.point) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return
-	var person = Residents.PEOPLE[id]
-	if person.topics.has(key):
-		talk.message = person.topics[key]
-	elif id=="care" and key=="aid":
-		if safe() and fight.player.health<fight.player.vitality:
-			tending = true
-			fight.log_event("Sella cools your wounds.")
-			talk.hide()
-		else:
-			talk.message = "Stand by the ring, just east of me." if not safe() else "Nothing here that needs a stitch."
-	elif id=="master" and key in Wardrobe.LESSONS:
-		book.study(key)
-		talk.message = key+" it is. From here on, every hard fight counts toward it. "+book.lesson()+"."
-	elif id=="master" and key=="review":
-		talk.message = book.lesson()+". "
-		for subject in Wardrobe.LESSONS:
-			var rank := book.rank_for(book.lessons[subject])
-			talk.message += subject+" — "+("untried" if not book.lessons[subject] else "a start" if not rank else "strong" if rank>2 else "improved")+". "
-		if book.practice>=180:
-			talk.message += "You’ve outgrown the rats."
-	elif id=="host" and key=="pay" and book.wages():
-		talk.message = "Three glints. And if anyone asks, those were very large rats."
-	elif Wardrobe.ITEMS.has(key):
-		var item = Wardrobe.ITEMS[key]
-		if book.trade(id,key):
-			if item.slot:
-				panel.selected = key
-				talk.message = item.title+" is yours. Try it on in your satchel."
-			else:
-				talk.message = "Good stock. I’ll take it. You’ve earned %d glints."%Wardrobe.PRICES[key]
-		elif book.bag.has(key) or book.worn.values().has(key):
-			talk.message = "You already have one."
-		else:
-			talk.message = "A few glints short, I’m afraid." if item.slot else "Bring some along next time."
+	var result := Services.answer(book,id,key,safe())
+	apply_answer(result)
 	refresh()
 	persist()
+	talk.queue_redraw()
+
+func apply_answer(result):
+	if result.has("message"):
+		talk.message = result.message
+	if result.has("selected"):
+		panel.selected = result.selected
+	if result.has("tending"):
+		tending = true
+	if result.has("close"):
+		talk.hide()
 	talk.queue_redraw()
