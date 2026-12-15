@@ -29,13 +29,14 @@ func run():
 	sun.light_energy = .9
 	player.play("Idle")
 	player.pause()
+	var rear := "--rear" in OS.get_cmdline_user_args()
 	var portrait := "--portrait" in OS.get_cmdline_user_args()
 	if portrait:
 		camera.position = Vector3(0,1.65,1.5)
 		camera.look_at(Vector3(0,1.62,0))
 		camera.fov = 15
 	var prefix := "portrait" if portrait else "turn"
-	for i in 8:
+	for i in (0 if rear else 8):
 		actor.rotation.y = PI + TAU*i/8
 		player.seek(.4,true)
 		await RenderingServer.frame_post_draw
@@ -49,8 +50,13 @@ func run():
 		actor.rotation.y = 1.95 if clip != "Swing" else 2.65
 		camera.position = Vector3(0,1.6,6.85) if clip == "Fall" else Vector3(0,1.5,5.75)
 		camera.look_at(Vector3(0,.83,0))
+		if rear:
+			actor.rotation.y = 0
+			camera.position = Vector3(0,3.1,2.7)
+			camera.look_at(Vector3(0,1.15,0))
+			camera.fov = 19
 		for i in 32:
 			player.seek(player.current_animation_length*i/31,true)
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png("user://%s%02d.png"%[clip,i])
+			root.get_texture().get_image().save_png("user://%s%s%02d.png"%["rear" if rear else "",clip,i])
 	quit()

@@ -12,11 +12,11 @@ The creator reported consistent 60 FPS before the art trial. For b271be7 the ver
 
 **Open checks.** Behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
 
-## POC 0.26C.1 · traveler refinement awaiting review
+## POC 0.26C.2 · rear cloak clearance
 
 The creator reported stable 60 FPS on M1 and no remaining arch issues at d559b49. See [separate feedback and measurements](playtesting.md). Preserve the environment and solid occlusion. No measured performance problem calls for further tuning.
 
-The creator requested a more refined face and hair. Review the [new portrait and matched motion](traveler.md#poc-026c1--portrait-and-stride) and check the traveler in play. Keep the waist free of bags and straps. Character approval is pending.
+The creator liked the direction at 6409ade and flagged arms breaking through the cloak from behind. Review the [rear comparison](traveler.md#poc-026c2--rear-cloak-clearance) and check transitions in play. Keep the waist free of bags and straps.
 
 ## Next pass
 

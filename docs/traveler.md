@@ -73,3 +73,9 @@ The old profile exposed the eyes in front of the lids. The new head retains more
 The boot now approaches contact toe-up. The run brings the rear elbow closer in and the mantle follows the torso with a slight delay. Broader folds break up the vertical stripes. The shoulder cap blends toward the chest. Removing the disks inside the tunic edging and matching its bend lines to the cloth removes the bright wedges across the raised thigh in Run12. Some teal still shows along the shoulder at full extension. Check sharp turns and high strides before approving a replacement garment.
 
 The revised GLB is 515,232 bytes with 6,129 vertices and 11,624 triangles on one surface. Imported scene size was 255,662 bytes on Linux. The rig, six clip lengths and gameplay driver are unchanged. The earlier asset table describes d559b49.
+
+## POC 0.26C.2 · rear cloak clearance
+
+[Rear comparison in Godot](art/mantle.mp4) shows 6409ade above and the correction below. Left to right are Walk, Run and Swing, each stretched to two seconds. From game/ run `godot --audio-driver Dummy --resolution 360x320 -s tests/turntable.gd -- --rear` for 32 rear views per clip.
+
+The rear panels lost arm influence just where the elbows pushed back. The revised cut adds up to 65 mm of room behind the elbows and carries the side panels with the sleeves, fading toward the collar and spine. The central drape still follows Cape. The Blender generator now checks deformed triangles before export. This adds no runtime simulation or bones.

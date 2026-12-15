@@ -8,6 +8,7 @@ from pathlib import Path
 from math import sin, cos, pi, acos, atan2, hypot, exp
 from random import Random
 from mathutils import Vector, Euler
+from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 root = Path(__file__).resolve().parents[1]
@@ -407,7 +408,10 @@ def mantle():
             # Ease over the rear sleeve as the elbow swings back.
             h += 0.034 * outside * clamp(-y * 10) * sin(pi * t)
             w = mix("Chest", "Cape", clamp((1.37 - h) * 3) * clamp(1 - 5 * y))
-            arm_weight = outside * clamp((1.445 - h) * 8) * clamp((y + 0.19) * 7)
+            # Leave room behind the elbow and carry the whole side panel
+            # with the sleeve. Fade toward the spine and collar, not the back.
+            y -= 0.065 * outside * clamp(-y * 12) * clamp((1.45 - h) * 6)
+            arm_weight = clamp((abs(x) - 0.105) * 8) * clamp((1.455 - h) * 10)
             w = {n: v * (1 - arm_weight) for n, v in w.items()}
             w["ArmR" if x > 0 else "ArmL"] = arm_weight
             row.append(
@@ -857,6 +861,32 @@ def fall(t):
 bake("Swing", 13, swing)
 bake("Hit", 8, hit)
 bake("Fall", 30, fall)
+
+
+def check_mantle():
+    """Check deformed surfaces at each key and halfway to the next."""
+    def faces(*labels):
+        indices = {i for label in labels for i in parts[label]}
+        return [face for face in F if face[0] in indices]
+
+    cloth = faces("Mantle")
+    arms = faces("Sleeves", "Cuffs", "Hands")
+    samples = 0
+    for action in bpy.data.actions:
+        actor.animation_data.action = action
+        for tick in range(2 * int(action.frame_range[1]) + 1):
+            scene.frame_set(tick // 2, subframe=0.5 * (tick % 2))
+            mesh = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+            points = [v.co.copy() for v in mesh.vertices]
+            mantle_tree = BVHTree.FromPolygons(points, cloth)
+            if mantle_tree.overlap(BVHTree.FromPolygons(points, arms)):
+                raise ValueError(f"Arm through mantle in {action.name} at frame {tick / 2}")
+            samples += 1
+    actor.animation_data.action = None
+    print(f"Mantle clear of arms in {samples} poses")
+
+
+check_mantle()
 scene.frame_set(0)
 bpy.ops.export_scene.gltf(
     filepath=str(root / "game/art/traveler.glb"),

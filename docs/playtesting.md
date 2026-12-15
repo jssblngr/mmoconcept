@@ -15,6 +15,8 @@
 | d559b49 · character | “I wish his face and hair looked a little more refined and better.  Looks a little goofy.” Review the new portrait before a garment trial. |
 | d559b49 · arch | Creator reports no further flicker or visibility problems since the earliest builds. Keep solid occlusion. |
 | d559b49 · M1 Air | “stable 60fps always.” Resolution, zoom, run length and separate minute 1 and 30 readings unspecified. |
+| 6409ade · character | “Still a great improvement and definitely moving in the right direction!” |
+| 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
 
 ## Automated baseline
 
@@ -110,3 +112,7 @@ Godot 4.7.2 passed route, combat, replay and traveler before and after the revis
 | 6.5 m/s | 0.454 m/s, 168 | 0.395 m/s, 168 |
 
 Toe pitch changes which frames qualify. This proxy excludes turns, slopes and combat. Check the [matched motion](art/stride.mp4) alongside the figures. At 1280 × 720 in Compatibility with llvmpipe, views.gd counted 251 draws, 592,732 primitives and 389 objects at spawn. Draws and objects held steady against the recorded 0.26C result. The extra 1,356 primitives add about 0.23%. The revised build has no new Mac timing yet.
+
+## POC 0.26C.2 · rear cloak clearance
+
+Route, combat, seeded replay and traveler passed before and after on Godot 4.7.2 Linux. All six exported clips retained identical key times and values. Blender found sleeve or cuff intersections in 60 walk, 31 run and 19 swing samples at 6409ade. The revised export passed all 396 samples across six clips, checking the mantle against sleeves, cuffs and hands at every key and midpoint. This covers individual clips. Check blends on Mac by walking north, accelerating and easing off, then turning into the first fight.
