@@ -1,20 +1,22 @@
-# The Clearing · POC 0.30
+# The Clearing · POC 0.31 · The First Settlement
 
-The local Godot 4.7.2 build now connects the first hunt, outfit changes, recovery and repeat visits. Pull main and press F5 using the [Mac workflow](../README.md). The Clearing remains a working area name. There is no account, network service or final game title.
+Kettlewick lies west of the road, across from the ruined malt house. A single local traveler now keeps their position, injuries, belongings and studies between visits. Pull main and press F5 in Godot 4.7.2 using the [Mac workflow](../README.md).
 
-[First hunt in Godot](art/hunt.mp4) · [Six cape poses in motion](art/tide.mp4) · [Measurements and checks](playtesting.md) · [Prototype values](decisions.md)
+![Kettlewick common in Godot](art/common.jpg)
 
-![The malt house](art/yard.jpg)
+[Walk into town](art/homecoming.mp4) · [The Copper Kettle](art/host.jpg) · [Clothier](art/loom.jpg) · [Trade](art/market.jpg) · [Fern mantle in motion](art/fern.mp4)
 
 ## One Mac pass
 
-1. Start with F3 on. Note resolution, zoom and FPS. Check the rear cloak in a run and turn, then enter the ruined malt house east of the road. Press toward each rat. Compare luring one out with crossing the whole yard.
-2. Gather with E. Open I, select the cape, equip it and turn the preview. Remove it, put it back on and close the panel. Check the hem and upper arms during sprinting and abrupt reversals. Return west to the blue font and press E when wounded.
-3. Stay on the road through the arch. Check solid occlusion in both directions. Engage the first bristleback to the right, gather its circlet and try it on. Withdraw to the font, revisit the yard and look for returning rats. If you fall, E returns you wounded.
-4. Follow the centerline north across the bridge. Take the western trail through the grove to the water. Compare close and far zoom, foliage density and FPS after a sustained session. Stop with F8 and relaunch with F5 to verify gear and practice. R restarts the encounter. Ctrl + Shift + R clears the character.
+1. Pull main, F5 and turn F3 on. Keep your 0.30 traveler. Check gear and the familiar road, then go west. Compare the common, shop awnings and inn at both zoom limits. Note Retina resolution and sustained FPS.
+2. Speak with Bram by the practice fence. Choose Endurance. Step between the stools in the open inn and ask Orris about work. Click a nearby resident or use the conversation prompt. Escape closes it.
+3. Cross the road east. Hunt the rats by pressing toward them, gathering only when a bundle appears. Check the arch and the quick turn out of the yard. Ask Sella for care by the blue ring. Try moving away mid-treatment.
+4. See Orris about pay. Sell any barley to Nib. Visit Vey, buy a mantle and equip it with I. Check its hem in the mirror, in a sprint and on a turn. Ask Bram how you’re doing and switch to Poise.
+5. Head north through the arch. Try the eastern bristleback, then withdraw. Watch the Balance notch, swing and Health. Explore beyond the bridge or follow a rumor. Return for care and review your studies.
+6. While wounded, stop off the road, note your facing and place, then F8 and F5. Check condition, clothing, purse and lesson. If you fall, repeat before choosing to return. Leave R and Ctrl + Shift + R alone during this pass.
 
-## Feedback still needed
+## Handoff
 
-The creator accepted the arch treatment and revised traveler as foundations. The earlier d559b49 Mac report was stable 60 FPS with no continuing arch issue. Rear cloak clearance from c9770ad and the entire 0.30 build await a combined Mac verdict. Keep feedback separate from Linux results. No grip or camera change is pending.
+**Creator feedback on 0.30.** Approved as the foundation, including the revised traveler, clothing, creatures, environment, inventory and loop. Steady 60 FPS filling the Retina screen at preserved aspect on the 16 GB M1 Air. Two corrections drove this build, persistent condition and scarce, plausible rewards.
 
-Watch for crowding at contact, direct pursuit catching on scenery, cloth pinching during mixed clips, repeated paving and dense tree occlusion. This slice has two cosmetic slots and one local save. Trade goods are keepsakes for now. Future trainers, Spirit, healer rescue, departure costs, economy and multiplayer remain open. Start further work with the five [regression suites](playtesting.md).
+**Awaiting 0.31 feedback.** Check village readability, getting stuck behind buildings, ease of finding the teacher, the value of glints and whether a dry hunt still feels productive. Keep Linux [results](playtesting.md) separate from Mac feedback. [Balance notes](economy.md) and [authority review](technical-architecture.md) cover the prototype boundaries. Next technical question is contact under latency with two clients. Player healing, Spirit and resurrection remain open.

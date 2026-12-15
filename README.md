@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.30 follows a new traveler from the ruined malt house to the bristlebacks. A single local character remembers gear and hunting practice. Networking is deferred.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.31 adds Kettlewick, a village of traders, a teacher and a well tender. One local character resumes where they left off. Networking is deferred.
 
 ## Keep one local copy on your Mac
 
@@ -9,26 +9,26 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 
-## Play POC 0.30 · The malt house
+## Play POC 0.31 · The First Settlement
 
-![Satchel beside the malt house in Godot](docs/art/pack.jpg)
+![Kettlewick in Godot](docs/art/common.jpg)
 
 Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
 
-[Watch a first hunt](docs/art/hunt.mp4) · [See the new cape in motion](docs/art/tide.mp4) · [Explore the route](docs/project-status.md)
+[Walk into Kettlewick](docs/art/homecoming.mp4) · [See the fern mantle in motion](docs/art/fern.mp4) · [Explore the route](docs/project-status.md)
 
-Click to steer without holding. Move the pointer farther out to run. Click again to coast or center the pointer while steering to brake. Go east from the blue font to the lamps and spilled barley. Press toward a rat to swing automatically. Face the next one as it approaches. The notch marks the cost of one swing. Coasting can carry an attack through. Standing still leaves you open to bites.
+Click to steer without holding. Move the pointer farther out to run. Click again to coast or center the pointer while steering to brake. Walk west to meet the residents. Click a nearby person or the prompt to speak. Go east from the blue font to the lamps and spilled barley. Press toward a rat to swing automatically. Face the next one as it approaches. The notch marks the cost of one swing. Coasting can carry an attack through. Standing still leaves you open to bites.
 
-Gather the bundles, open the satchel and try on the short cape. Rest by the blue font. Walk north under the arch and turn right to fight a bristleback, or stay on the centerline to cross in peace. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
+Most creatures leave nothing. Bring occasional finds to town. Ask about work at the inn, learn from Bram and buy clothes from Vey. Rest by the blue font. Walk north under the arch and turn right to fight a bristleback, or stay on the centerline to cross in peace. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
 
 | Input | Action |
 | --- | --- |
 | Wheel, pinch or + / − | Zoom |
-| Escape | Stop immediately |
-| E or onscreen prompt | Gather nearby drops, rest at the font or return wounded after falling |
+| Escape | Close conversation or bag and stop |
+| E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
 | I or Satchel | Stop and inspect gear. Select an icon, then Equip or Remove. The world keeps moving. |
-| R | Development shortcut to restart the encounter while keeping equipment, items and practice |
-| Ctrl + Shift + R | Erase the local character and restart fresh |
+| R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
+| Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 

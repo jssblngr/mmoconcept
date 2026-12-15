@@ -144,3 +144,25 @@ At 1280 × 720 on Linux Compatibility under Xvfb and Mesa llvmpipe, the Godot mo
 From game run `godot --headless -s tests/cost.gd`. Copy the same test to a c9770ad archive for comparison. At idle spawn after 40 warmups, 600 calls to step and present had a median of 145 µs and p95 of 290 µs with two old spiders. Two new spiders and five rats cost 640 µs median and 2,787 µs p95. The extra CPU work is measurable despite fewer spawn draws. Samples include collision, actor updates and render submission to the headless server. They exclude GPU work, frame scheduling and presentation on an M1. Check sustained frame delivery before increasing population.
 
 Run `godot --audio-driver Dummy --resolution 1280x720 -s tests/outing.gd` for staged stills. The satchel and circlet views inject rewards for inspection. For the [movie](art/hunt.mp4) run `godot --audio-driver Dummy --resolution 768x432 -s tests/first_steps.gd`. Encode hunt%03d.png at 10 fps. This is a scripted hunt with six simulation ticks per frame and a cut over the Balance wait and walk to spider contact. The [garment reel](art/tide.mp4) uses the separate turntable procedure in [traveler](traveler.md). Neither movie measures live FPS.
+
+## 0.31 · The First Settlement
+
+**Creator report for 0.30.** Approved on the M1 MacBook Air with 16 GB RAM, steady 60 FPS across the Retina display with aspect preserved. The 0.31 Mac pass is [here](project-status.md).
+
+**Linux Godot 4.7.2.** Route, combat, traveler, hunt and replay passed on 8ef7943 and again on the completed build. Use the five headless commands above after import. The 617-tick combat trace still matches 1440734. The updated hunt buys the old cape and circlet with fixture money. It checks sparse drops and injects a guaranteed material for expiry. The yard cleared at 7.48 s with 86.81 Health and 54 practice. Spider down at 43.68 s with 74.26 Health and 92 practice. Collecting now stops movement only when there is loot, so hunt Health changed. The settlement map has 659 circles and ten wall rectangles.
+
+* From game run `godot --headless -s tests/settlement.gd`. Passed 0.30 migration, unallocated experience, interrupted writes, relocation, quantity and currency validation, repeated purchases and sales, all six approaches and stale interaction rejection. Seeded rolls produced 190 barley and 444 silk per 2,000 kills of each species.
+* From the repository root run `sh tools/life.sh` on Linux. It isolates user data under a fresh temporary directory and opens the actual entry scene in three processes. Passed teacher, hunt, care, inn, wages, cloak, sale, spider, resume, fallen reload, explicit departure and wipe. The test supplies one barley, sets exact injury, facing, cooldown and balance for comparison, and stages the fall. It uses simulation input and service calls rather than desktop clicks.
+* From game run `godot --audio-driver Dummy --resolution 1280x720 -s tests/village_views.gd`. Reviewed solid occlusion, the inn opening and conversational panels. The new foreground roof initially obscured Bram. Moving it south restored the sightline. A walk test exposed counter interference and led to a wider approach between stools. Nearby residents are solid. A human player crowd remains untested.
+* Run `godot --audio-driver Dummy --resolution 768x432 -s tests/homecoming.gd` for the [scripted preview](art/homecoming.mp4). The film uses six fixed ticks per frame, 10 fps, reading holds, three starting glints and cuts to the inn and shop. The clip demonstrates presentation and is unsuitable for timing performance.
+
+| Linux Compatibility, llvmpipe, 1280 × 720 | Draw calls | Primitives |
+| --- | ---: | ---: |
+| 0.30 spawn | 230 | 588,246 |
+| 0.31 spawn | 253 | 746,110 |
+| Common | 207 | 699,058 |
+| Inn | 116 | 575,618 |
+| Clothier with panel | 126 | 536,058 |
+| Market with panel | 218 | 670,096 |
+
+At spawn the increase was 10% in calls and 27% in primitives. From game run `godot --headless -s tests/cost.gd` for CPU samples after warmup. The original spawn median and p95 were 478 and 965 µs. First 0.31 pass gave 519 and 752 µs at spawn, 519 and 733 µs on the common and 323 and 555 µs north. Repeating after a Cloud restart gave 551 and 1,103 µs at spawn, 566 and 1,634 µs on the common and 338 and 740 µs north. Nearby actor counts were 12, 13 and two respectively, excluding the hero. The village includes up to six additional skeletons sampled around 20 Hz. These samples omit GPU work, file writes and frame scheduling. Check sustained Mac frame delivery separately.

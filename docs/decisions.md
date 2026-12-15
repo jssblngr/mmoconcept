@@ -23,3 +23,9 @@ See [vision](vision.md) for longer-term systems and [combat](combat.md) for expe
 * Practice arrives at defeat. E gathers bundles within 4.75 m for 90 seconds. Each rat provides barley with a 25% chance of a second unit. Each spider provides silk with a 50% chance of another. One cape and one circlet are guaranteed on their respective first kills and can drop again if left to expire. Supplies have no vendor or crafting use yet.
 
 All quantities and the link between practice and local care are prototype tuning. Evaluate the reward cadence and cost of withdrawing before adding trainers.
+
+## 0.31 · The First Settlement
+
+The creator approved 0.30 movement, combat and art as the baseline and requested persistent condition and scarcity. Keep the old camera, collision response on existing routes, solid scenery, swing arc and commitment timing. Kettlewick occupies the western meadow. The open-front inn lets the player enter the same shared space without a camera cut. Rooms behind closed cottage doors remain scenery.
+
+Prototype choices include a one-time inn payment, two lessons, local well care, six residents and cosmetic equipment. Keep distinctive garments with makers. Ordinary creatures teach first and occasionally yield a relevant material. [Tuning](economy.md) records the adjustable values. Test whether players can afford a first purchase and still enjoy the return journey without a guaranteed drop. Leave Spirit, player rescue, resurrection and networked ownership for subsequent trials.

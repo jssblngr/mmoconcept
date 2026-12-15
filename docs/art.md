@@ -103,3 +103,11 @@ The creator approved the **visual direction** at 351b606. M1 performance and arc
 The environment now reuses the original baked road, plant atlas, shale and masonry across the existing map. A layered grain wash stains timber. Two moving noise scales break up the channel. The open malt house borrows the arch’s warm stone and hanging gold lights. The first render buried boards in the slope and obscured rats with shrubs. Paving follows the terrain now and the grain spill has an open foreground. Repeated paving, cutout leaves seen through dense crowns, the waterfall and the outer cliff line still warrant close review.
 
 The malt house, font, creature forms, animation code, satchel icons, circlet, cloth variants and shaders are original project work under the same terms as the earlier original assets. The two character exports retain the [CC0 head and source record](traveler.md#source-record). No new third-party assets, paid tools, animation libraries or concept pixels entered the build. The movies and stills are captured from Godot.
+
+## 0.31 · Kettlewick
+
+[Common](art/common.jpg) · [Practice lane](art/lane.jpg) · [Inn](art/inn.jpg) · [Conversation](art/host.jpg) · [Clothier](art/loom.jpg) · [Market](art/market.jpg)
+
+The kiln bell and circular vent echo the eclipse ring. Sloped courses of painted slate, plastered gables, shuttered windows, ivy, striped awnings and a crooked cobbled lane connect the workshops. The open south bay exposes the stove, counter, bottles and table at the locked pitch. Moving the near cottage back exposed the practice yard. Removing the central stool opened a walkable line to Orris. Solid rooftops still occlude people directly behind the cottages.
+
+Original project work includes the settlement geometry, shop emblems, furnishings, clothing, dye palettes, smoke shader, dialogue, names and icon changes. The geometry uses existing timber, wall, spray, grain and road assets and the same culled landscape batches. No new third-party art or paid resources. Character variants retain the [CC0 head and rebuild record](traveler.md). The screenshots and movies are captures of the Godot project. The concept studies supplied direction only.
