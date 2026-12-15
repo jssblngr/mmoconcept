@@ -18,6 +18,8 @@
 
 ## Creator feedback
 
+**0.34 Mac review** — The creator liked the glow intensity and requested a slightly slower pulse. Both layers now pulse every 1.12 seconds, up from 0.90 seconds. The new cadence awaits review.
+
 **0.34 paired play** — The Healer sometimes appeared to face away on their own screen while the other player saw them facing the wound. The creator wants facing to remain trustworthy for directional damage and a prominent blue pulse on both participants. Self-care should light the Healer alone. Sound stays deferred.
 
 **0.34 follow-up** — Continuous companion healing is slower than the well. Self-care is continuous by experiment. During overlap, add Spirit costs and double the personal Health drain. Both roles keep their ordinary outfit. See [clothing plans for 0.35](roadmap.md).

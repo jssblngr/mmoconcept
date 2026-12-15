@@ -11,7 +11,7 @@ void vertex() {
 }
 
 void fragment() {
-	float beat = 0.5 + 0.5 * sin(TIME * 7.0);
+	float beat = 0.5 + 0.5 * sin(TIME * 5.6);
 	float r = length(UV * 2.0 - 1.0);
 	float haze = 1.0 - smoothstep(0.1, 0.82 + 0.18 * beat, r);
 	float core = 1.0 - smoothstep(0.0, 0.48, r);
