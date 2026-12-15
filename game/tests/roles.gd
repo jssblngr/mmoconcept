@@ -1,0 +1,78 @@
+# Stage production snapshots with a server-owned wound, then show a real pulse.
+extends SceneTree
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared.") or not "client" in OS.get_cmdline_user_args():
+		quit(2)
+		return
+	run.call_deferred()
+
+func capture(label):
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("user://"+label+".png")
+
+func run():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	var net = scene.net
+	net.set_physics_process(false)
+	var world = net.World.new(scene.motion)
+	world.join("Mara",2)
+	world.join("Thorn",3)
+	var a = world.people.Mara
+	var b = world.people.Thorn
+	for g in [a,b]:
+		g.book.learn(g.fight.RAT)
+		g.fight.motion.point = Vector2(48,22)
+		world.action(g,1,"meet","care","")
+		world.action(g,2,"answer","care","Healer" if g==a else "Fighter")
+	b.fight.motion.point = Vector2(49.8,23)
+	net.update_record(a.book.record(),[],{},"")
+	net.snapshot(world.snapshot())
+	scene.present(Vector2.ZERO,1./60)
+	scene.talk.begin("care",scene.book)
+	scene.apply_answer(world.action(a,3,"answer","care","Healer"))
+	scene.present(Vector2.ZERO,1./60)
+	await capture("choice")
+	net.online = false
+	scene.talk.hide()
+	net.online = true
+	b.fight.motion.point = Vector2(48,22)
+	world.action(b,3,"answer","care","pledge Fighter")
+	world.action(a,4,"answer","care","pledge Healer")
+	b.book.add("fern")
+	b.book.change("fern",false)
+	a.fight.motion.point = Vector2(32,21)
+	b.fight.motion.point = Vector2(33.9,21.4)
+	b.fight.player.facing = Vector2.LEFT
+	net.update_record(a.book.record(),[],{},"")
+	for i in 80:
+		if i==24:
+			b.fight.player.health = 51
+		world.steer(a,i+1,a.fight.motion.point.direction_to(b.fight.motion.point),i>=24)
+		world.step()
+		net.snapshot(world.snapshot())
+		net.prediction.offset = Vector2.ZERO
+		for other in net.others.values():
+			other.animate(scene,1./60)
+		var here: Vector2 = scene.motion.point+net.prediction.offset
+		scene.present(here-net.previous,1./60)
+		net.previous = here
+		if i==23:
+			await capture("roles")
+			if net.others.Thorn.bar.visible:
+				quit(1)
+				return
+	net.update_record({},a.fight.events,{},"")
+	scene.present(Vector2.ZERO,1./60)
+	await capture("mend")
+	if not net.others.Thorn.bar.visible or net.others.Thorn.filled<=0:
+		quit(1)
+		return
+	scene.open_bag()
+	scene.present(Vector2.ZERO,1./60)
+	await capture("portrait")
+	print("Renders ",OS.get_user_data_dir())
+	quit()

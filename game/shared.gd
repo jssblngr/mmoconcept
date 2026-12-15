@@ -207,7 +207,7 @@ func snapshot(frame: Array):
 		coast.hero.fallen = 1 if row[3]<=0 else 0
 		coast.hero.dye(who)
 		coast.panel.actor.dye(who)
-		coast.age = 15
+		coast.age = 0
 		coast.hud.show()
 		coast.bag_button.show()
 		lobby.arrive(who)

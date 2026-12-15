@@ -1,4 +1,4 @@
-# Architecture at POC 0.32
+# Architecture at POC 0.34
 
 The standard Godot project lives under [game](../game). The entry point is [coast.tscn](../game/coast.tscn). Most objects are created at runtime, so the editor scene tree alone shows little.
 
@@ -34,7 +34,7 @@ The ordered actors array starts with the two original spiders. The spiders array
 
 ## Local persistence
 
-Only the current entry scene opens `user://clearing-v1.json`. The historic filename lets 0.30 characters migrate in place. Embedded scenes use memory unless assigned a test file. [Wardrobe](../game/wardrobe.gd) binds to the active encounter, assembles a snapshot and delegates disk operations to [Archive](../game/archive.gd). Version 2 stores location, facing, swing direction, cooldown, Health, Balance, gear, inventory, glints, visited residents, wages, rat count and training. Zero Health means fallen. Derive maxima from study before restoring values. Legacy profiles retain bag, worn items and practice and start at the font because they lack coordinates.
+Only the current entry scene opens `user://clearing-v1.json`. The historic filename lets 0.30 characters migrate in place. Embedded scenes use memory unless assigned a test file. [Wardrobe](../game/wardrobe.gd) binds to the active encounter, assembles a snapshot and delegates disk operations to [Archive](../game/archive.gd). Version 3 adds profession, equipped moonstone, Spirit, pulse and recovery timers and final damage to version 2. Both store location, facing, swing direction, cooldown, Health, Balance, gear, inventory, glints, visited residents, wages, rat count and training. Zero Health means fallen. Derive maxima from study before restoring values. Legacy profiles retain bag, worn items and practice and start at the font because they lack coordinates.
 
 Checkpoint changed movement and resources at 250 ms intervals. Also save on damage, swing expenditure, rewards, interactions, gear changes, explicit return, loss of focus and scene exit. Sudden termination may lose the last fraction of a second. The closed sibling .new takes priority over the primary, followed by .bak. Validate before applying. Rotate a known valid primary before renaming the flushed new file. An unreadable set or future version disables normal saves. Back up all three files before manual repair. No multi-process locking or protection against local editing.
 
@@ -59,3 +59,5 @@ Stay on Compatibility through the paired M1 test. Forward+ could add screen-spac
 The entry scene populates the map after obstacle construction and on development reset. Isolated scene fixtures keep the original anchors unless they call populate. A dedicated random stream samples a disk by area around each immutable habitat center, within 1.15 m for rats and 2.4 m for spiders. Restrict rat dens to the yard and leave a 2.2 m strip on either side of the road center free of spider dens. The strip offers no protection from pursuit. Reject scenery and nearby live creatures. After 32 failed samples use the original anchor with terrain recovery to prevent starvation. The chosen den anchors foraging or retreat until the next death.
 
 Death timers run even while the local character is fallen. At 26 or 45 seconds, place the creature without consulting player distance. A nearby spider can notice the traveler on the next tick. The shared server owns both timer and random stream. A solo relaunch or server restart recreates the population.
+
+[Care](../game/care.gd) owns sustained contact, costs and novice raising. The encounter advances the personal timers. Solo and shared play supply candidates to the same solver. Sella’s repeatable exercise uses a private injured stand-in at her position. An old profile without a profession becomes a Traveller with full Spirit. A Healer always owns one stone, with the equipped flag stored separately from clothing. Archive validation rejects unsupported roles, a stone equipped by another role, invalid resources and future versions. Loading older profiles leaves all existing fields intact. Use matching builds after migration. See [network order and save boundaries](multiplayer.md).

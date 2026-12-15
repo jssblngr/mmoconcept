@@ -95,12 +95,17 @@ func _ready():
 		label.add_theme_color_override("font_outline_color",Color("20241fd0"))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	hint.position.y -= 54
+	hint.position.y -= 76
 	info.position = Vector2(20,132)
 	build_font()
 	fight.defeated.connect(reward)
 	add_child(talk)
 	talk.choose.connect(respond)
+	talk.hidden.connect(func():
+		book.reviewing = ""
+		if net and net.online:
+			net.send("bye")
+	)
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.dismissed.connect(panel.toggle)
@@ -117,9 +122,10 @@ func _ready():
 		add_child(button)
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_color_override("font_color",hud.PAPER)
-		for style in ["normal","hover","pressed"]:
+		button.add_theme_color_override("font_disabled_color",Color("b4b9a8"))
+		for style in ["normal","hover","pressed","disabled"]:
 			var edge := StyleBoxFlat.new()
-			edge.bg_color = hud.INK if style=="normal" else Color("40503a")
+			edge.bg_color = hud.INK if style in ["normal","disabled"] else Color("40503a")
 			edge.border_color = hud.GOLD
 			edge.set_border_width_all(1)
 			edge.set_corner_radius_all(6)
@@ -129,6 +135,7 @@ func _ready():
 	mend.tooltip_text = "Use Spirit to tend yourself"
 	mend.pressed.connect(mend_self)
 	stone.position = Vector2(306,125)
+	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
 	stone.size = Vector2(154,32)
 	stone.pressed.connect(toggle_stone)
 	mend.hide()
@@ -161,6 +168,7 @@ func toggle_stone():
 		net.send("stone","","off" if book.stone else "on")
 	else:
 		book.stone = not book.stone
+		refresh()
 		persist()
 
 func stop():
@@ -288,8 +296,14 @@ func present(travel: Vector2, dt: float):
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom,VIEWS[view_index]]
-	hint.visible = age < 12 and not following and not panel.visible and not talk.visible and fight.player.health>0
-	hint.text = "Click to steer or coast    ·    Kettlewick west    ·    Malt house east    ·    Press toward a foe to swing"
+	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
+	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
+	if hud.healer:
+		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Equip your moonstone to offer care"
+	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
+		hint.hide()
+	if book.profession=="Traveller":
+		hint.text = "Choose a path at Sella’s blue well   ·   You may stay a Traveller" if book.practice else "Click to steer   ·   Press into a rat east of the blue well, then visit Sella to choose a path"
 
 func sync_view():
 	var point: Vector2 = motion.point
@@ -316,6 +330,7 @@ func build_font():
 	light.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func refresh():
+	hero.identify(book.profession,book.stone)
 	hero.dress(book.worn.Mantle,book.worn.Head)
 	panel.refresh(book)
 
@@ -373,8 +388,9 @@ func reset(wipe: bool):
 	present(Vector2.ZERO,0.0)
 
 func reward(kind: Dictionary, point: Vector2):
+	var first := book.practice==0
 	if book.learn(kind)>0:
-		fight.log_event("You learn from the hunt.")
+		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 	var items := book.spoils(kind)
 	persist()
 	if items.is_empty():
@@ -508,6 +524,8 @@ func respond(key: String):
 	talk.queue_redraw()
 
 func apply_answer(result):
+	if result.has("review"):
+		talk.review = result.review
 	if result.has("message"):
 		talk.message = result.message
 	if result.has("selected"):

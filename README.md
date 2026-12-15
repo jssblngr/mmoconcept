@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.32 lets two travelers meet in Kettlewick and hunt together. F5 still plays solo.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.34 lets Travellers become Fighters and Healers in Kettlewick. F5 still plays solo.
 
 ## Play together on one Mac
 
@@ -10,7 +10,13 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 [Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [Trusted LAN and save details](docs/multiplayer.md)
 
-![Two travelers on the common](docs/art/meeting.jpg)
+![Moonstone care in Kettlewick](docs/art/moonstone.png)
+
+## Choose a path
+
+Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Use **Mend self** for personal care.
+
+Solo Healers can ask to practise on Sella’s hand. Click past her and keep steering toward her until the stone pulses. See the [Mac walkthrough](docs/project-status.md) for a shared hunt and rescue.
 
 ## Keep one local copy on your Mac
 

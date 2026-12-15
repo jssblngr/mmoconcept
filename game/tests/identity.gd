@@ -1,0 +1,115 @@
+extends SceneTree
+
+const World = preload("res://world.gd")
+var failures := 0
+
+func check(ok,label):
+	if not ok:
+		printerr("FAIL ",label)
+		failures += 1
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func run():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	var w = World.new(scene.motion)
+	for role in ["Healer","Fighter"]:
+		w.join(role,w.people.size()+2)
+		var g = w.people[role]
+		var b = g.book
+		var f = g.fight
+		f.motion.point = Vector2(48,22)
+		w.action(g,1,"meet","care","")
+		w.action(g,2,"answer","care",role)
+		w.action(g,3,"answer","care","pledge "+role)
+		check(b.profession=="Traveller" and not b.stone,"early refusal")
+		b.learn(f.RAT)
+		b.study("Poise")
+		w.action(g,4,"answer","care","pledge "+role)
+		check(b.profession=="Traveller","no review")
+		w.action(g,5,"answer","care",role)
+		w.action(g,6,"answer","care","later")
+		w.action(g,7,"answer","care","pledge "+role)
+		check(b.profession=="Traveller","postpone")
+		w.action(g,8,"answer","care",role)
+		f.motion.point = Vector2(30,20)
+		w.step()
+		f.motion.point = Vector2(48,22)
+		w.action(g,9,"answer","care","pledge "+role)
+		check(b.profession=="Traveller","stale review")
+		w.action(g,10,"meet","care","")
+		w.action(g,11,"answer","care",role)
+		w.action(g,11,"answer","care","pledge "+role)
+		check(b.profession=="Traveller","stale request")
+		w.action(g,12,"answer","care","pledge "+role)
+		w.action(g,13,"answer","care","Healer")
+		w.action(g,14,"answer","care","pledge Healer")
+		b.study("Endurance")
+		check(b.profession==role and b.stone==(role=="Healer") and b.lessons.Poise==12,"permanent")
+		w.leave(role)
+		w.join(role,7)
+		check(w.people[role].book.profession==role,"rejoin")
+	var fighter = w.people.Fighter.fight.player
+	var healer = w.people.Healer.fight.player
+	check(fighter.recovery>healer.recovery and fighter.swing_cost<healer.swing_cost,"sustain")
+	w.people.Healer.book.lessons.Poise = 202000
+	w.people.Healer.book.apply_training()
+	check(healer.swing_cost==45,"growing tradeoff")
+	# Solo, including full v2 ledger and real Sella collision.
+	var b = scene.book
+	var f = scene.fight
+	b.file = "user://legacy.json"
+	b.visits = ["master"]
+	b.glints = 9
+	b.add("fern")
+	b.study("Poise")
+	b.learn(f.RAT)
+	f.motion.point = Vector2(48,22)
+	f.player.health = 41
+	b.save()
+	var d = b.record()
+	d.version = 2
+	for key in ["profession","stone"]:
+		d.erase(key)
+	for key in ["spirit","pulse","quiet","blow"]:
+		d.state.erase(key)
+	FileAccess.open(b.file,FileAccess.WRITE).store_string(JSON.stringify(d))
+	scene.book = scene.Wardrobe.new()
+	b = scene.book
+	b.bind(f)
+	check(b.restore("user://legacy.json") and b.profession=="Traveller" and b.visits==["master"] and b.glints==9 and b.bag.fern==1 and b.lessons.Poise==12 and f.player.health==41 and f.motion.point==Vector2(48,22),"migrate v2")
+	scene.converse("care")
+	scene.respond("Healer")
+	scene.respond("pledge Healer")
+	scene.respond("practice")
+	for i in 100:
+		var heading = scene.motion.point.direction_to(scene.Residents.PEOPLE.care.place)
+		f.step(heading,true,w.DT)
+		f.care.press(b,heading,true,[f.care.practice_patient],w.DT)
+	check(f.care.practice_patient.player.health==100 and f.player.health==35,"practice")
+	for i in 55:
+		f.step(Vector2.ZERO,false,w.DT)
+	scene.present(Vector2.ZERO,1./60)
+	scene.mend.pressed.emit()
+	check(f.player.health==45 and f.player.spirit==50,"mouse self-care")
+	var restored = scene.Wardrobe.new()
+	restored.bind(scene.Encounter.new())
+	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and restored.fight.player.health==45 and restored.fight.player.spirit==50,"solo reopen")
+	var saved = JSON.parse_string(FileAccess.get_file_as_string(b.file))
+	for value in [-1,101,"100",null]:
+		saved.state.spirit = value
+		check(not b.archive.valid(saved,b.ITEMS,b.LESSONS),"invalid Spirit")
+	saved.state.spirit = 50.0
+	saved.profession = "Fighter"
+	check(not b.archive.valid(saved,b.ITEMS,b.LESSONS),"invalid stone")
+	scene.toggle_stone()
+	scene.reset(false)
+	check(b.profession=="Healer" and not b.stone,"ordinary restart")
+	print("Identity failures ",failures)
+	quit(failures)

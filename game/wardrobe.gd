@@ -10,6 +10,8 @@ const ITEMS := {
 	"silk": {"title":"Dusk silk","slot":"","note":"A fine coil with a faint violet sheen.","color":"cfb2ee"},
 }
 const SAVE := "user://clearing-v1.json"
+# Session only. Entry, leaving the well and other replies cancel a review.
+var reviewing := ""
 var profession := "Traveller"
 var stone := false
 var worn := {"Mantle":"ember","Head":""}
@@ -76,8 +78,27 @@ func rank_for(xp: int) -> int:
 
 func apply_training():
 	if fight:
+		var training := rank_for(lessons.Endurance)+rank_for(lessons.Poise)
+		var growth := float(training)/(100+training)
+		var p = fight.player
+		p.recovery = p.REGEN
+		p.swing_cost = p.COST
+		if profession=="Fighter":
+			p.recovery += 3+4*growth
+			p.swing_cost -= 2
+		elif profession=="Healer":
+			p.swing_cost += 1+26*growth
 		fight.player.vitality = 100+8*rank_for(lessons.Endurance)
 		fight.player.capacity = 100+6*rank_for(lessons.Poise)
+
+func choose(role: String) -> bool:
+	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
+		return false
+	profession = role
+	stone = role=="Healer"
+	reviewing = ""
+	apply_training()
+	return true
 
 func study(subject: String):
 	if subject in LESSONS:

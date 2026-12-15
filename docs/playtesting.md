@@ -243,3 +243,32 @@ The creator confirmed multiplayer worked and reported a clipped entry field. [Up
 ## 0.33 · The First Healer
 
 Linux Godot 4.7.2. Before changes on 0604f58, the seven headless suites, delivery, chat, life and shared passed. From game run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/care.gd`. The fixture grants a stone before the choice UI exists. Passed active versus coasting, short contact, separation, costs, partial restoration, same-request retry, resource limits, recovery, save mid-pulse, swap, disconnect, support and practice. Two seeded bites at three Health both ended at zero. A nine-point blow allowed raising and a sixteen-point blow gave the severe verdict. This is experimental tuning pending human play.
+
+At the 5028a85 checkpoint, the seven suites, delivery, chat, care, life, shared and offline reader tests passed again. The save-in-care fixture caught a JSON float versus integer membership check during development. Version checks now compare numeric values directly.
+
+## 0.34 · Character Identity
+
+**Linux Godot 4.7.2.** Passed route, combat, traveler, hunt, replay (both traces), settlement, respawn, delivery, chat, care and identity, plus the three life launches, shared integration and four offline archive-reader tests. Import with writable editor cache and config directories. From game after import, use the baseline commands above and the following additional checks.
+
+```sh
+for name in settlement respawn delivery care identity cost; do
+    XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/$name.gd || exit 1
+done
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/chat.gd -- client name=Mara
+# With an available display
+for dims in 800x450 1280x720; do
+    XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --audio-driver Dummy --resolution "$dims" -s tests/roles.gd -- client name=Mara
+done
+cd ..
+sh tools/life.sh
+sh tools/shared.sh
+python3 tools/test_puddleopedia.py
+```
+
+- Identity covers early refusal, missing and expired review, deferral, stale request numbers, repeated choice, continuing study, legacy v2 location and ledger, invalid resources, solo practice, the Mend self button signal, reload, restart and a synthetic hundred-rank curve. Settlement retains v1 migration coverage.
+- Care also checks simultaneous healers, a trivial wound, loss of input, disconnect during wind-up and both server insertion orders. A following Healer could previously crowd a Fighter through a spider in one order. Holding the provisional origin until contact fixed the failure.
+- The isolated loopback test retains the original common, chat, purchases, clothing, wages, rat hunt and two-hitter spider. Both fresh clients then review and pledge different roles, swap in the inn opening and take a second spider in formation. The Healer spent Spirit and retained full Balance while earning practice. Both clients observed a light fall and raise. The Fighter reconnected. Both characters resumed after server restart. Fixtures shorten travel, seed rolls, reset the spider and Balance and stage the rescue injury. Steering, contact, costs, dialogue and credit run through production authority.
+- Inspected Godot Compatibility renders on Linux Mesa llvmpipe at default zoom. [Choice](art/choice.png), [compact moonstone](art/healer.png) and [contact](art/moonstone.png) are staged in-process snapshots. The render test checks the bar is absent at full Health and present on injury. No external art was added.
+- Headless cost median/p95 in microseconds was 629/1261 at spawn and 674/1641 on the common. Two-player synthetic server ticks measured 356/598 with a 1,000-byte snapshot. At 100 simulated movers, p95 reached 23.3 ms and snapshots reached 23,344 bytes. This exceeds a 60 Hz tick budget and requires work before larger sessions. These results say little about Retina frame delivery.
+
+**Pending creator feedback.** Try the [Mac route](project-status.md). In particular, compare how easy it is to hold the rear position, read the bar while talking and keep enough Spirit for a rescue. No human LAN test or new M1 performance claim.

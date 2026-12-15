@@ -1,25 +1,25 @@
-**0.33 mechanics checkpoint** · [Care checks](playtesting.md#033--the-first-healer) passed with fixtures. Character choice follows in 0.34.
+# The Clearing · POC 0.34 · Character Identity
 
-# The Clearing · POC 0.32 · A Shared World
+**Ready for Mac review.** [The First Healer and Character Identity](0.33-0.34.md) are implemented together. [Linux verification](playtesting.md#034--character-identity) and [prototype tuning](economy.md) are separate from creator acceptance. No expedition work began.
+
+![Restoring a Fighter on the common at normal zoom](art/moonstone.png)
+
+[Choice at 800 × 450](art/choice.png) · [Healer portrait](art/healer.png) · [Shared play](multiplayer.md) · [Earlier meetup](art/meeting.jpg)
+
+## Mac walkthrough
+
+1. Pull main in GitHub Desktop, import game/project.godot in standard Godot 4.7.2 and stop play. Double-click **Kettlewick.command** in Finder and leave Terminal open. Pick two fresh names to try initiation. Returning names keep their history. F5 remains a separate solo character.
+2. Click once to steer, again to coast. Try Enter and a greeting while steering. Walk east along the paving past the blue well. In the malt house each Traveller should press toward a different rat until it falls. Existing practice already qualifies. Meet Bram by the practice fence for a lesson whenever you like.
+3. Return to Sella just west of the blue ring. Ask about each path and postpone once. Confirm Fighter in one window and Healer in the other. The choice is permanent. Inspect the shoulders in I, change a mantle if available and compare both windows. Stow and re-equip the stone.
+4. As Healer, ask to practise on Sella’s hand. Click **past** her to steer toward her and keep pressing until she responds. Watch Health and Spirit, coast and click **Mend self**. The Spirit notch marks the reserve for one light rescue. This exercise repeats in solo too.
+5. Stand close at the inn entrance and try P. Go north through the arch to the eastern bristleback. Put the Fighter in front and press toward the creature. Steer the Healer toward the Fighter from behind. Watch the small red bar above the name, the rising ring and each player’s messages. Stop early to save Spirit. A full bar disappears.
+6. One mouse switches focus and stops steering. For a solo rehearsal, take a bite, withdraw south and switch windows to heal. For sustained pressure use two people on a [trusted LAN](multiplayer.md). Face the spider with high Balance to favor a light fall. A Healer can raise it by pressing toward the fallen player. A deep fall needs **E** to return wounded in this trial. Sella still offers free recovery.
+7. F6 and re-enter the same name. Close both clients, type **q** then Return in Terminal, relaunch and check both characters. Check the same clothing, lesson, position, injury and stone state. Spirit recovers during online play. Record F3 frame rate in both windows, Retina legibility, how easily the pair held formation and whether the rescue felt predictable.
+
+## Creator feedback
+
+**During 0.34** — Requested a small red bar only while wounded and a smaller stone in the hand. Both changes are in the linked renders. Mac playtest pending.
 
 **Creator feedback on 0.31** — Approved in full, including Kettlewick, smaller passive rats, wider bristleback awareness, randomized respawns while camping and the default 30° view. The diagonal is substantially closer to the concept art. Preserve the feel and the single-player F5 workflow.
 
 **Creator feedback on 0.32** — Multiplayer works on Mac. The chat entry extended below the window. The creator requested speech bubbles and steering while typing.
-
-**Chat follow-up ready for Mac review.** A dedicated local Godot process now owns Kettlewick. Two independent clients can meet and hunt. [Linux checks and costs](playtesting.md#032--a-shared-world) are separate from creator approval.
-
-![Mara meets Thorn on the common](art/meeting.jpg)
-
-[Conversation and hunt preview](art/shared.mp4) · [Slow-motion contact](art/contact.mp4) · [Moving together](art/together.jpg) · [Shared contact](art/pair.jpg) · [Ten travelers](art/crowd.jpg) · [Architecture](multiplayer.md)
-
-## First evening on Mac
-
-1. Pull main in GitHub Desktop. Open game/project.godot once in Godot 4.7.2, wait for import and stop any running game. In Finder double-click **Kettlewick.command** in the repository. Leave Terminal open. Choose **Enter the common** in each window with Mara and Thorn or type two distinct names. Reuse the same names to continue.
-2. Hover over your neighbor. While steering, press Enter, type a greeting and press Enter again. Try clicking to coast and resume with the draft open. Escape cancels the draft. Check both bubbles and the lower margin after resizing. Click Conversation to expand recent lines. Walk into one another, then stand close and press **P** once. Try again beside the inn doorway. Check for overlap, jitter or an unwanted swap.
-3. Speak with Bram by the practice fence southeast of the common. Choose Endurance. Follow the paving east past the blue well and road into the ruined malt house. Press toward a rat. Check the other window when it falls. Each rat takes one successful hit. Let one traveler take three for the first payment. Gather with E if any barley appears.
-4. Go west. Nib buys barley. Ask Orris at the inn about pay, then visit Vey farther west, buy the fern mantle and equip it with I. Compare both windows. Try changing gear while your companion walks.
-5. Head north through the arch. Approach the eastern spider from different sides. Keep pressing toward it. With one mouse, switch windows soon after landing a hit so the other traveler can contribute within ten seconds. Switching focus stops steering. Two people on separate machines are better for sustained simultaneous inputs. Watch for overrun after the last hit. Try the bridge in both directions.
-6. Return to Sella by the blue ring for care and revisit Bram. E while fallen explicitly returns you wounded. Try **F6** on one client and keep playing on the other. Re-enter the first name. Close one game window and type **1** or **2** then Return in Terminal to reopen it. Disconnect near a spider only if willing to risk a bite.
-7. Close both clients, type **q** then Return in Terminal and wait for the server to close. Relaunch the command with the same names. Check location, injuries, clothing, purse, visits and lesson. F5 still opens the separate solo save.
-
-Record F3 frame rate in each window after several minutes, window sizes, zoom, steering feel, whether both swing and bite outcomes read clearly and whether a pull feels fair. Next candidate is [0.33 · The First Healer](roadmap.md), beginning with deliberate friendly contact.

@@ -17,14 +17,14 @@ Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e0
 
 ## Accepted and proposed follow-ups
 
-The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. Future rows are proposals.
+The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.33 and 0.34 await Mac playtesting. Rows from 0.35 are proposals.
 
 | Milestone | First useful result |
 | --- | --- |
 | 0.31 — The First Settlement (accepted) | Kettlewick, scarce materials, teachers, care, persistent condition and diagonal camera |
-| 0.32 — A Shared World | Two clients, authoritative hunt, solid travelers, conversation and reconnect. Mac review pending |
-| 0.33 — The First Healer | Bump a wounded ally to offer aid, verify intent and cost on the server and distinguish contact from P |
-| 0.34 — Character Identity | Contrast two recognizable starting roles and appearances |
+| 0.32 — A Shared World | Two clients, authoritative hunt, solid travelers, conversation and reconnect. Mac multiplayer confirmed, chat follow-up pending |
+| 0.33 — The First Healer | Implemented · moonstone care, self-care, light rescue and support credit |
+| 0.34 — Character Identity | Implemented · permanent profession choice, distinct silhouettes and Balance curves |
 | 0.35 — The First Expedition | Test whether companions make one risky journey easier |
 | 0.36 — Beyond Kettlewick | Extend discovery past a known landmark |
 | 0.37 — A Living Economy | Test a repeatable source and sink with real participants |

@@ -6,6 +6,7 @@ const REACH := .92
 const WINDUP := .38
 const INTERVAL := .85
 const LIGHT_BLOW := 14.0
+const RAISE_COST := 32.0
 const MIN_SUPPORT := 8.0
 var target := 0
 var held := 0.0
@@ -28,6 +29,7 @@ static func equipped(book) -> bool:
 	return book.profession=="Healer" and book.stone and book.fight.player.health>0
 
 static func advance(p,dt):
+	p.mending = maxf(0,p.mending-dt)
 	p.pulse = maxf(0,p.pulse-dt)
 	p.quiet = maxf(0,p.quiet-dt)
 	if p.health>0 and p.quiet<=0:
@@ -81,17 +83,17 @@ func give(book,patient) -> bool:
 	var own: bool = patient==f
 	var raising: bool = ally.health<=0
 	var amount := minf(10 if own else 20 if raising else 12,ally.vitality-ally.health)
-	var cost := 32.0 if raising else 22.0 if own else 14.0
+	var cost := RAISE_COST if raising else 22.0 if own else 14.0
 	var toll := 0.0 if own else amount*.25
 	if amount<=0 or p.pulse>0:
 		f.log_event("Already well." if amount<=0 else "Let the stone settle.")
 		return false
 	if raising and ally.blow>LIGHT_BLOW:
-		f.log_event("Too deep. Seek a master.")
+		f.log_event("Too deep. Advise E to return.")
 		patient.log_event("Deep fall. Use E to return.")
 		return false
 	if p.spirit<cost or p.health<=toll:
-		f.log_event("Rest to regain Spirit." if p.spirit<cost else "Too weak. Seek Sella.")
+		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost else "Too weak. Seek Sella.")
 		if not own:
 			patient.log_event("Your healer needs rest.")
 		return false
@@ -102,6 +104,7 @@ func give(book,patient) -> bool:
 	p.quiet = 3.0
 	ally.health = minf(ally.vitality,ally.health+amount)
 	ally.blow = 0
+	ally.mending = .65
 	if own:
 		f.log_event("Spirit knits your wounds.")
 	else:

@@ -45,7 +45,10 @@ func run():
 	buddy = "Thorn" if lead else "Mara"
 	await until(func(): return net.online,"join")
 	if "resume" in OS.get_cmdline_user_args():
-		await until(func():return coast.book.practice==74 and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==74 and coast.book.glints==2,"resume after restart")
+		if lead:
+			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==111 and coast.book.glints==2,"resume after restart")
+		else:
+			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -124,12 +127,47 @@ func run():
 	net.play(Vector2.ZERO,1./60)
 	await until(func():return coast.book.practice==(74 if lead else 40) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
+	await until(func():return coast.motion.point.distance_to(Vector2(48,22))<1.5,"back to Sella")
+	var role := "Fighter" if lead else "Healer"
+	coast.converse("care")
+	coast.respond(role)
+	await until(func():return coast.talk.review==role,"informed review")
+	coast.respond("pledge "+role)
+	await until(func():return coast.book.profession==role,"chose "+role)
+	await until(func():return coast.motion.point.x<32 and coast.motion.point.y>23,"doorway")
+	if lead:
+		net.send("pull")
+	await until(func():return absf(coast.motion.point.x-(31.9 if lead else 31.0))<.05,"doorway swap")
+	mark(net.who+"door")
+	await until(func():return coast.motion.point.y>35,"paired hunt")
+	for i in 700:
+		coast.following = true
+		net.play(coast.motion.point.direction_to(spider.point if lead else net.others[buddy].point),1./60)
+		await physics_frame
+		if spider.health==0:
+			break
+	coast.stop()
+	await until(func():return coast.book.practice==(111 if lead else 79) and spider.health==0,"support and fighter credit")
+	mark(net.who+"pair")
+	await until(func():return coast.fight.player.health<=0 if lead else buddy in net.others and net.others[buddy].state.health<=0,"light fall")
+	if not lead:
+		await until(func():return coast.fight.player.spirit>=32,"ready to raise")
+		for i in 140:
+			coast.following = true
+			net.play(coast.motion.point.direction_to(net.others[buddy].point),1./60)
+			await physics_frame
+			if net.others[buddy].state.health>0:
+				break
+		coast.stop()
+	await until(func():return coast.fight.player.health>=20 if lead else net.others[buddy].state.health>=20,"raised")
+	mark(net.who+"rise")
+	await until(func():return seen(buddy+"rise"),"both saw rescue")
 	if lead:
 		await until(func():return seen("Thornkill"),"both credited")
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.connect_user("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==74 and coast.motion.point.x>49,"reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>49,"reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -178,3 +216,35 @@ func stage_hunt():
 		g.halt()
 		g.fight.motion.point = s.point+Vector2(-1.3 if who=="Mara" else 1.3,0)
 		g.fight.rng.seed = 123
+	await until(func():return seen("Marakill") and seen("Thornkill"),"first hunt")
+	var b = w.people.Thorn
+	a.halt()
+	b.halt()
+	m.point = Vector2(48,22)
+	b.fight.motion.point = Vector2(47,21.3)
+	await until(func():return a.book.profession=="Fighter" and b.book.stone,"both initiated")
+	m.point = Vector2(31,23.5)
+	b.fight.motion.point = Vector2(31.9,23.5)
+	await until(func():return seen("Maradoor") and seen("Thorndoor"),"pulled at inn")
+	s.point = s.home
+	s.health = s.definition.health
+	s.dead_time = 0
+	s.cooldown = .3
+	s.alert = true
+	s.quarry = "Mara"
+	m.point = s.point+Vector2.LEFT*1.25
+	b.fight.motion.point = m.point+Vector2.LEFT*.82
+	a.fight.rng.seed = 123
+	a.fight.player.balance = 100
+	b.fight.player.balance = 100
+	a.fight.player.cooldown = 0
+	b.fight.player.health = 100
+	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
+	if b.fight.player.balance<100 or b.fight.player.spirit>=100:
+		printerr("FAIL support must pay and never swing")
+		quit(1)
+		return
+	a.halt()
+	b.halt()
+	a.fight.player.health = 0
+	a.fight.player.blow = 10

@@ -39,6 +39,7 @@ func _ready():
 
 func refresh(profile):
 	book = profile
+	actor.identify(book.profession,book.stone)
 	actor.dress(book.worn.Mantle,book.worn.Head)
 	if not book.bag.has(selected) and not book.worn.values().has(selected):
 		selected = "ember"
@@ -98,7 +99,7 @@ func _draw():
 	slots.clear()
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
 	frame(Rect2(6,6,336,598),Color.TRANSPARENT,Color("615638"))
-	title("The wayfarer",38,23,GOLD)
+	title(book.profession,38,23,GOLD)
 	title("×",36,24,PAPER,296,46)
 	for i in 6:
 		draw_circle(Vector2(174,170),110-i*13,Color("e9ad4610"))
@@ -108,7 +109,12 @@ func _draw():
 		var slot: String = ["Mantle","Head"][i]
 		socket(24+i*246,125,book.worn[slot],true)
 		title(slot,200,14,MUTED,10+i*246,82)
-	title("Turn left   ·   Turn right",299,14,MUTED)
+	var detail := "Turn left   ·   Turn right"
+	if book.profession=="Traveller":
+		detail = "Choose a path at Sella’s well" if book.practice else "Hunt a rat east of the well, then see Sella"
+	elif book.profession=="Healer":
+		detail = "Moonstone ready" if book.stone else "Moonstone stowed"
+	title(detail,299,14,MUTED)
 	title("S A T C H E L    ·    %d glints"%book.glints,336,14,GOLD)
 	var ids: Array = book.bag.keys()
 	for i in 7:

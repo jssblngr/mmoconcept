@@ -32,3 +32,7 @@ A Healer with the stone out presses toward a patient within 0.92 m for 0.38 s, t
 Mend self spends 22 Spirit for up to ten Health. All uses share a cooldown. After three seconds without payment, regain four Spirit per second while alive, even on the road. Leave and rejoin without skipping the wait. Sella's water remains free and quicker than repeated self-care. Her sore hand is private repeatable practice with real costs and no experience.
 
 A single pulse restoring at least eight to a recent bite victim can enter the existing contributor ledger of the attacking spider. The bite must have taken at least eight within ten seconds. Consume the bite on treatment. The ordinary death, time, range and diminishing checks still apply. Healing and striking the same spider give one award in total. The finisher still rolls once.
+
+## 0.34 · Experimental training curve
+
+Combine Endurance and Poise ranks as r. Set growth to r / (100 + r). A Traveller retains the original 31 Balance cost and 12 per second. Fighter costs 29 and recovers 15 + 4 × growth. Healer costs 32 + 26 × growth and recovers 12. At 100 combined ranks that means a 45 cost, with no breakpoint or cap on ranks. One swing still does one damage on success. Contact, miss chance, movement, guard and swing interval are unchanged. The current animals run out of teaching far earlier, so the long curve is a fixture check only. Existing practice counts toward initiation even before allocating it.

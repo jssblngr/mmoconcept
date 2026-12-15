@@ -43,3 +43,11 @@ The creator preferred the diagonal. Use 30° at launch and keep V for comparison
 **Trial.** P pulls a nearby traveler into an exchange of positions. A swap preserves the occupied pair of spots and needs no extra destination beyond the other traveler. It can still move someone against their wishes. Evaluate consent, repeated pulls, tight groups and interference around danger before a broader test. No healing or player trade yet.
 
 Use the [shared authority and reconnect rules](multiplayer.md) for this trial. Keep an offline character independent. Test two real people before extrapolating from simulated latency or adding a persistent public service.
+
+## 0.33 and 0.34 · The First Healer and Character Identity
+
+**Creator decisions.** Everyone begins as a Traveller. A profession survives changes of lesson and any ordinary untraining. Only a full reset to zero could undo it. Moonstone contact costs Spirit and personal Health. Healers can tend themselves and raise light falls. Damage determines severity. Keep the eventual experience cost of voluntary departure open for tuning. The creator requested a smaller hand stone and an injury-only red bar above the name in place of written wound labels.
+
+**Trials.** One field lesson qualifies either role. Meet Sella after the first rat or use existing practice. Keeping Bram independent lets a Traveller defer without missing training. A single rat is a small commitment and teaches pressure, though it asks the future Healer to fight first. Compare this with a supervised helping task in playtest feedback. Confirm separately and away from the original button to avoid a double-click pledge. Leave the existing solo development reset separate from ordinary play. No new reset, untraining, advanced teacher, rescue supply or departure penalty.
+
+The [costs and support threshold](economy.md) are original experiments. The last untruncated blow rewards facing and Balance even near zero. It can also make one unlucky bite decisive. Compare how often players anticipate the verdict before considering accumulated trauma. Keep the [archive evidence and commitments](puddleopedia.md) separate from these choices.

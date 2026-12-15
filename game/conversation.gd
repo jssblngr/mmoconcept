@@ -3,6 +3,7 @@ extends "res://vellum.gd"
 signal choose(key: String)
 const Residents = preload("res://residents.gd")
 var speaker := ""
+var review := ""
 var message := ""
 var choices := {}
 var hover := Vector2.ZERO
@@ -17,8 +18,12 @@ func _ready():
 
 func begin(id,profile):
 	book = profile
+	book.reviewing = ""
+	review = ""
 	speaker = id
 	message = Residents.PEOPLE[id].hello
+	if id=="care" and book.profession=="Traveller":
+		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else "Try a hunt before you choose. East past the well, steer into a rat at the malt house. Come back when it falls."
 	if id in book.visits:
 		message = "Welcome back. "+message
 	else:
@@ -57,6 +62,10 @@ func _draw():
 	title(person.title,42,22,GOLD,0,416)
 	draw_multiline_string(ThemeDB.fallback_font,Vector2(26,80),message,HORIZONTAL_ALIGNMENT_LEFT,364,16,5,PAPER)
 	var y := 176
+	if review:
+		option("later","Stay a Traveller for now",y)
+		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
+		return
 	if speaker=="master":
 		for subject in Wardrobe.LESSONS:
 			option(subject,("Practising  ·  " if subject==book.focus else "Study  ·  ")+subject,y)
@@ -64,6 +73,10 @@ func _draw():
 		option("review","How am I doing?",y)
 		y += 48
 	if speaker=="care":
+		if book.profession=="Traveller":
+			for role in ["Fighter","Healer"]:
+				option(role,"Tell me about the "+role,y)
+				y += 48
 		if book.stone:
 			option("practice","Practise on Sella’s sore hand",y)
 			y += 48

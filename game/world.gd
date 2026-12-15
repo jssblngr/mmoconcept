@@ -29,6 +29,8 @@ class Guest:
 	var direction := Vector2.ZERO
 	var active := false
 	var tending := false
+	var step_origin := Vector2.ZERO
+	var moved_tick := -1
 	var intent := Vector2.ZERO
 	var changed := true
 	var dirty := true
@@ -89,6 +91,7 @@ func join(who: String,peer: int) -> String:
 	g.request = 0
 	g.sequence = 0
 	g.speaker = ""
+	g.book.reviewing = ""
 	g.changed = true
 	g.dirty = true
 	g.halt()
@@ -147,6 +150,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		Services.depart(g.book)
 		make_room(f.motion,g)
 		f.log_event("The font calls you home.")
+	elif verb=="bye":
+		g.speaker = ""
+		g.book.reviewing = ""
+		return {}
 	elif verb=="mend" and f.care.equipped(g.book):
 		g.halt()
 		f.care.self_care(g.book)
@@ -176,6 +183,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.halt()
 		if verb=="meet":
 			g.speaker = id
+			g.book.reviewing = ""
 			if not id in g.book.visits:
 				g.book.visits.append(id)
 		elif g.speaker==id:
@@ -220,8 +228,9 @@ func award(s,finisher):
 		var g: Guest = people[who]
 		if g.fight.motion.point.distance_to(s.point)>9:
 			continue
+		var first: bool = g.book.practice==0
 		if g.book.learn(s.definition)>0:
-			g.fight.log_event("You learn from the hunt.")
+			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
 	var items = finisher.book.spoils(s.definition)
@@ -241,6 +250,9 @@ func step():
 			checkpoint(g)
 			people.erase(who)
 			continue
+		if g.speaker and (Residents.nearest(g.fight.motion.point)!=g.speaker or g.threatened() or g.fight.player.health<=0):
+			g.speaker = ""
+			g.book.reviewing = ""
 		if tick-g.received>20:
 			g.active = false
 		if g.fight.player.health<=0:
@@ -249,7 +261,10 @@ func step():
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
-			m.block(origin,neighbors(g))
+			m.block(origin,neighbors(g,true))
+			if m.point!=origin:
+				g.step_origin = origin
+				g.moved_tick = tick
 	for s in habitat.actors:
 		advance(s)
 	for who in people:
@@ -317,17 +332,21 @@ func snapshot() -> Array:
 		var p = f.player
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,p.pulse,p.blow]
+			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,p.pulse,p.blow,p.mending]
 	var piles := {}
 	for n in drops:
 		piles[n] = drops[n].point
 	return [tick,players,beasts,piles]
 
-func neighbors(guest) -> Array:
+func neighbors(guest,reserve:=false) -> Array:
 	var points := []
 	for g in people.values():
 		if g!=guest:
 			points.append(g.fight.motion.point)
+			# A provisional step into a creature can still be pushed back
+			# during contact. Don't let a following ally claim that space.
+			if reserve and g.moved_tick==tick:
+				points.append(g.step_origin)
 	return points
 
 func make_room(m,guest):

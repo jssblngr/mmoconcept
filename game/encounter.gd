@@ -214,7 +214,7 @@ func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
-	player.balance = minf(player.capacity,player.balance+Player.REGEN*dt)
+	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
 	# Releasing the toggle preserves momentum. Active braking cancels intent.
 	var intent: Vector2 = heading if active else motion.velocity
 	if not intent.is_zero_approx():
@@ -246,13 +246,13 @@ func contact(intent: Vector2,dt: float,advance:=false):
 			target = s
 			best = score
 	engaged = target
-	player.exhausted = target!=null and player.balance<Player.COST
+	player.exhausted = target!=null and player.balance<player.swing_cost
 
 func strike(who:="",tick:=0):
 	var target := engaged
 	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
-		player.balance -= Player.COST
+		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
 		if rng.randf()<Player.MISS_CHANCE:
 			log_event("Your swing misses.")

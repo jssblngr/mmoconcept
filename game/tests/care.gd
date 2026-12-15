@@ -127,5 +127,76 @@ func _initialize():
 	for i in 24:
 		f.care.press(a.book,Vector2.RIGHT,true,[f.care.practice_patient],w.DT)
 	check(f.care.practice_patient.player.health==88 and a.book.practice==40,"solo practice")
+	for leading in [true,false]:
+		formation(leading)
+	simultaneous()
 	print("Care failures ",failures)
 	quit(failures)
+
+func formation(fighter_first):
+	var world = World.new(Motion.new())
+	for role in (["Fighter","Healer"] if fighter_first else ["Healer","Fighter"]):
+		var guest = World.Guest.new()
+		guest.who = role
+		guest.peer = world.people.size()+2
+		world.people[role] = guest
+		guest.fight.actors = world.habitat.actors
+		guest.fight.spiders = world.habitat.spiders
+		guest.book.profession = role
+		guest.book.stone = role=="Healer"
+		guest.book.bind(guest.fight)
+	var lead = world.people.Fighter
+	var rear = world.people.Healer
+	var spider = world.habitat.spiders[0]
+	spider.point = Vector2(53.6,36)
+	spider.home = spider.point
+	lead.fight.motion.point = spider.point+Vector2.LEFT*1.25
+	rear.fight.motion.point = lead.fight.motion.point+Vector2.LEFT*.82
+	lead.fight.rng.seed = 123
+	for i in 420:
+		for g in [lead,rear]:
+			world.steer(g,i+1,Vector2.RIGHT,true)
+		world.step()
+		if spider.health==0:
+			break
+	check(lead.fight.motion.point.x<spider.point.x and spider.health==0,"keep the front")
+	check(rear.fight.player.balance==100 and rear.book.practice==40 and rear.fight.player.spirit<100,"support only")
+
+func simultaneous():
+	var world = World.new(Motion.new())
+	world.join("Sage",2)
+	world.join("Rush",3)
+	world.join("Reed",4)
+	var left = world.people.Sage
+	var right = world.people.Rush
+	var middle = world.people.Reed
+	middle.fight.motion.point = Vector2(30,20)
+	middle.fight.player.health = 97
+	for g in [left,right]:
+		g.book.profession = "Healer"
+		g.book.stone = true
+		g.fight.motion.point = middle.fight.motion.point+Vector2(.82 if g==right else -.82,0)
+	var s = world.habitat.spiders[0]
+	s.point = Vector2(30,22)
+	s.home = s.point
+	s.alert = true
+	s.quarry = middle.who
+	s.cooldown = 10
+	s.bites[middle.who] = world.tick
+	for i in 24:
+		world.steer(left,i+1,Vector2.RIGHT,true)
+		world.steer(right,i+1,Vector2.LEFT,true)
+		world.step()
+	check(middle.fight.player.health==100 and left.fight.player.spirit+right.fight.player.spirit==186,"one payment for last wound")
+	check(s.contributors.is_empty(),"trivial aid")
+	middle.fight.player.health = 50
+	for i in 30:
+		world.step()
+	check(middle.fight.player.health==50,"steering timeout")
+	for i in 20:
+		world.steer(right,i+40,Vector2.LEFT,true)
+		world.step()
+	world.leave(middle.who)
+	for i in 10:
+		world.step()
+	check(middle.fight.player.health==50 and not right.fight.care.target,"disconnect during windup")

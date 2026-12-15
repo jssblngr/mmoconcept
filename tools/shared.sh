@@ -31,6 +31,7 @@ wait "$second"
 stop stage
 start restart
 run_peer client auto name=Mara resume >"$XDG_DATA_HOME/resume.log" 2>&1
+run_peer client auto name=Thorn resume >"$XDG_DATA_HOME/healer.log" 2>&1
 stop restart
 cat "$XDG_DATA_HOME"/*.log
 if grep -E 'ERROR|FAIL' "$XDG_DATA_HOME"/*.log; then exit 1; fi

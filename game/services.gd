@@ -36,7 +36,24 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 	var result := {}
 	var fight = book.fight
 	var person = Residents.PEOPLE[id]
-	if person.topics.has(key):
+	if id=="care" and key in ["pledge Fighter","pledge Healer"]:
+		if book.choose(key.trim_prefix("pledge ")):
+			result.message = "A Fighter, then. Keep pressing and watch your Balance. Guard a healer while they work." if not book.stone else "Your moonstone is ready. Steer into a hurt neighbour and keep pressing. Try it on my hand. Mend self uses Spirit alone."
+			fight.log_event("You are a "+book.profession+".")
+		result.review = ""
+		return result
+	book.reviewing = ""
+	result.review = ""
+	if id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
+		if book.practice<=0:
+			result.message = "First, head east past the well to the malt house. Steer into a rat until it falls. Then come back to me."
+		else:
+			book.reviewing = key
+			result.review = key
+			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep all lessons and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep all lessons and gear."
+	elif key=="later":
+		result.message = "No hurry. Bram will teach you either way."
+	elif person.topics.has(key):
 		result.message = person.topics[key]
 	elif id=="care" and key=="practice" and fight.care.equipped(book):
 		fight.care.practice()
