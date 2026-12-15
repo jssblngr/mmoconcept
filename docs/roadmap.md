@@ -31,3 +31,9 @@ The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. Fu
 | 0.38 — Community | Make finding and meeting a familiar traveler easier |
 | 0.39 — A Persistent World | Harden identity, durability, interest filtering and recovery under measured load |
 | 0.40 — Private Alpha | Invite a small group after security and operational review |
+
+## Session references
+
+- [Combined 0.33 and 0.34 implementation prompt](0.33-0.34.md)
+- [0.35 geography, saved maps and player cartography test](0.35-world-geography.md)
+- [Puddleopedia design review and earlier expedition proposal](Kettlewick-research.md)
