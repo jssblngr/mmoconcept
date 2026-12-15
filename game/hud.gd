@@ -1,6 +1,7 @@
 extends Control
 
 const Player = preload("res://player.gd")
+var shared := false
 var fight
 const INK := Color("152724ef")
 const GOLD := Color("d5b476")
@@ -34,7 +35,7 @@ func _draw():
 		panel(Rect2(20,135,204,30))
 		text_at(Vector2(32,155),"Recovering balance…",GOLD)
 	if fight.message_time>0:
-		var start: float = size.y-36-fight.events.size()*22
+		var start: float = (315 if shared else size.y-36)-fight.events.size()*22
 		panel(Rect2(20,start,274,22*fight.events.size()+16))
 		for i in fight.events.size():
 			text_at(Vector2(33,start+22+i*22),fight.events[i])

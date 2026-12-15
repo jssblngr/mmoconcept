@@ -36,7 +36,13 @@ const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 var talk := preload("res://conversation.gd").new()
 
+var net
+
 func _ready():
+	var args := OS.get_cmdline_user_args()
+	if "server" in args or "client" in args:
+		net = preload("res://shared.gd").new()
+		net.name = "Shared"
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
@@ -97,7 +103,7 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.dismissed.connect(panel.toggle)
 	book.bind(fight)
-	if get_tree().current_scene == self:
+	if not net and get_tree().current_scene == self:
 		save_path = Wardrobe.SAVE
 		if not book.restore(save_path):
 			fight.log_event("Unreadable save. Saving off.")
@@ -126,6 +132,9 @@ func _ready():
 	action.pressed.connect(interact)
 	action.hide()
 	sync_view()
+	if net:
+		add_child(net)
+		net.start(args)
 
 func stop():
 	following = false
@@ -141,6 +150,8 @@ func _exit_tree():
 	persist()
 
 func _unhandled_input(event):
+	if net and (not net.online or net.lobby.input.visible):
+		return
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
@@ -174,7 +185,13 @@ func _unhandled_input(event):
 				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 				sync_view()
 			KEY_F3: debug = not debug
-			KEY_R: reset(event.shift_pressed and event.ctrl_pressed)
+			KEY_R:
+				if not net:
+					reset(event.shift_pressed and event.ctrl_pressed)
+			KEY_P:
+				if net:
+					stop()
+					net.send("pull")
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
 			KEY_F11:
@@ -193,6 +210,9 @@ func _physics_process(dt: float):
 	var offset := viewport.get_mouse_position()-size*.5
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
+	if net:
+		net.play(heading,dt)
+		return
 	if fight.player.health>0:
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
@@ -238,7 +258,10 @@ func present(travel: Vector2, dt: float):
 	hint.text = "Click to steer or coast    ·    Kettlewick west    ·    Malt house east    ·    Press toward a foe to swing"
 
 func sync_view():
-	hero.position = land.at(motion.point.x,motion.point.y)
+	var point: Vector2 = motion.point
+	if net:
+		point += net.prediction.offset
+	hero.position = land.at(point.x,point.y)
 	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
 
 func build_font():
@@ -322,6 +345,9 @@ func reward(kind: Dictionary, point: Vector2):
 	persist()
 	if items.is_empty():
 		return
+	mark_bundle(point,items)
+
+func mark_bundle(point,items):
 	var marker := Node3D.new()
 	add_child(marker)
 	marker.position = land.at(point.x,point.y)
@@ -353,6 +379,21 @@ func safe() -> bool:
 	return motion.point.distance_to(FONT_POINT)<=2.75 and not threatened()
 
 func interact():
+	if net:
+		if not net.online or net.lobby.input.visible:
+			return
+		stop()
+		if fight.player.health<=0:
+			net.send("return")
+		elif bundles.any(nearby):
+			net.send("gather")
+		elif talk.visible:
+			talk.hide()
+		elif Residents.nearest(motion.point):
+			converse(Residents.nearest(motion.point))
+		else:
+			net.send("rest")
+		return
 	if fight.player.health<=0:
 		stop()
 		Services.depart(book)
@@ -397,7 +438,7 @@ func update_actions(dt: float):
 	action.text = prompt
 
 func threatened() -> bool:
-	return fight.actors.any(func(s): return s.health>0 and s.alert)
+	return fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
 
 func converse(id: String):
 	if not id or Residents.nearest(motion.point)!=id or threatened() or fight.player.health<=0:
@@ -406,12 +447,17 @@ func converse(id: String):
 	if panel.visible:
 		panel.toggle()
 	talk.begin(id,book)
+	if net:
+		net.send("meet",id)
 	persist()
 
 func respond(key: String):
 	var id := talk.speaker
 	if not talk.visible or key=="leave" or id!=Residents.nearest(motion.point) or threatened() or fight.player.health<=0:
 		talk.hide()
+		return
+	if net:
+		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe())
 	apply_answer(result)

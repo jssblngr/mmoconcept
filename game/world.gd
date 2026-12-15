@@ -33,6 +33,7 @@ class Guest:
 	var dirty := true
 	var saved := []
 	var speaker := ""
+	var pulled := -120
 
 	func halt():
 		active = false
@@ -79,6 +80,7 @@ func join(who: String,peer: int) -> String:
 		g.book.bind(f)
 		if not g.book.restore(ROOT+who+".json") or not g.book.save():
 			return "Cannot open this traveler. Check the server archive."
+		make_room(f.motion,g)
 		people[who] = g
 	g.peer = peer
 	g.request = 0
@@ -134,7 +136,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		g.halt()
 		Services.depart(g.book)
+		make_room(f.motion,g)
 		f.log_event("The font calls you home.")
+	elif verb=="pull":
+		pull(g)
+		return {}
 	elif verb=="wear" and key in ["on","off"]:
 		if not g.book.change(id,key=="off"):
 			return {}
@@ -223,7 +229,10 @@ func step():
 		if tick-g.received>20:
 			g.active = false
 		if g.fight.player.health>0:
+			var m = g.fight.motion
+			var origin: Vector2 = m.point
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
+			m.block(origin,neighbors(g))
 	for s in habitat.actors:
 		advance(s)
 	for who in people:
@@ -231,7 +240,10 @@ func step():
 		var f = g.fight
 		if f.player.health<=0:
 			continue
+		var origin: Vector2 = f.motion.point
 		f.contact(g.intent,DT)
+		if origin!=f.motion.point:
+			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
 		f.strike(who,tick)
 		if target and target.health==0:
@@ -262,3 +274,50 @@ func snapshot() -> Array:
 	for n in drops:
 		piles[n] = drops[n].point
 	return [tick,players,beasts,piles]
+
+func neighbors(guest) -> Array:
+	var points := []
+	for g in people.values():
+		if g!=guest:
+			points.append(g.fight.motion.point)
+	return points
+
+func make_room(m,guest):
+	var points := neighbors(guest)
+	if not points.any(func(p): return p.distance_to(m.point)<m.BODY):
+		return
+	for ring in range(1,12):
+		for i in 24:
+			var spot: Vector2 = m.point+Vector2.from_angle(i*TAU/24)*ring*.82
+			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot):
+				m.point = spot
+				return
+
+func pull(g: Guest):
+	var m = g.fight.motion
+	var best := 1.32
+	var partner: Guest
+	for other in people.values():
+		var d: float = m.point.distance_to(other.fight.motion.point)
+		if other!=g and d<best:
+			partner = other
+			best = d
+	if not partner or tick-maxi(g.pulled,partner.pulled)<120:
+		g.fight.log_event("Stand close, then try again.")
+		return
+	var dest = partner.fight.motion
+	for i in range(1,16):
+		var spot: Vector2 = m.point.lerp(dest.point,i/16.0)
+		if not m.clear_spot(spot):
+			return
+		for other in people.values():
+			if other!=g and other!=partner and spot.distance_to(other.fight.motion.point)<m.BODY:
+				return
+	var old: Vector2 = m.point
+	m.point = dest.point
+	dest.point = old
+	for guest in [g,partner]:
+		guest.halt()
+		guest.pulled = tick
+		guest.fight.log_event("You swap places.")
+		checkpoint(guest)

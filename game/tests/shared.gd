@@ -1,0 +1,209 @@
+extends SceneTree
+const World = preload("res://world.gd")
+const Prediction = preload("res://prediction.gd")
+const Motion = preload("res://motion.gd")
+var failures := 0
+var map = Motion.new()
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func check(ok,label):
+	if not ok:
+		printerr("FAIL ",label)
+		failures += 1
+
+func run():
+	var land = preload("res://landscape.gd").new()
+	root.add_child(land)
+	land.build(map)
+	var w = World.new(map)
+	check(w.join("Mara",2)=="" and w.join("Thorn",3)=="" and w.join("Finn",4)=="","arrival")
+	check(w.join("Mara",5)!="" and w.join("../",5)!="","reject duplicate and invalid")
+	var a = w.people.Mara
+	var b = w.people.Thorn
+	var c = w.people.Finn
+	var m = a.fight.motion
+	var n = b.fight.motion
+	m.point = Vector2(50,54)
+	n.point = Vector2(50,55)
+	for i in 45:
+		w.steer(a,i+1,Vector2.DOWN,true)
+		w.step()
+	check(m.point.y<54.23 and m.point.y>54,"block on bridge")
+	var start: Vector2 = m.point
+	w.pull(a)
+	check(m.point.y==55 and n.point==start,"swap")
+	w.pull(b)
+	check(n.point==start,"swap cooldown")
+	a.pulled = -200
+	b.pulled = -200
+	m.walls.append(Rect2(49,54.5,2,.1))
+	w.pull(a)
+	check(n.point==start,"no swap across obstruction")
+	m.walls.pop_back()
+	m.point = Vector2(38,20.7)
+	w.action(a,1,"meet","master","")
+	w.action(a,2,"answer","master","Endurance")
+	check(a.book.focus=="Endurance","instruction")
+	m.point = Vector2(40,21)
+	n.point = Vector2(41,21)
+	w.drops[90] = {"point":m.point,"items":["grain","grain"],"until":999}
+	w.action(a,3,"gather","","")
+	w.action(b,1,"gather","","")
+	w.action(a,4,"meet","factor","")
+	for i in 2:
+		w.action(a,5,"answer","factor","grain")
+	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag.is_empty(),"atomic pickup and retry")
+	a.book.rats = 3
+	m.point = Vector2(29.55,24.15)
+	w.action(a,6,"meet","host","")
+	w.action(a,7,"answer","host","pay")
+	w.action(a,8,"answer","host","pay")
+	m.point = Vector2(22,21)
+	w.action(a,9,"meet","loom","")
+	w.action(a,10,"answer","loom","fern")
+	w.action(a,11,"wear","fern","on")
+	check(a.book.glints==2 and w.snapshot()[1].Mara[9]=="fern","wages and equipment")
+	m.point = Vector2(48,22)
+	a.fight.player.health = 40
+	w.action(a,12,"rest","","")
+	for i in 60:
+		w.step()
+	check(abs(a.fight.player.health-50)<.01,"care")
+	var spider = w.habitat.spiders[0]
+	spider.point = Vector2(53.6,36)
+	spider.home = spider.point
+	m.point = spider.point+Vector2.LEFT*1.25
+	n.point = spider.point+Vector2.RIGHT*1.25
+	c.fight.motion.point = spider.point+Vector2(0,-2)
+	a.fight.rng.seed = 123
+	b.fight.rng.seed = 456
+	for i in 400:
+		w.steer(a,i+100,m.point.direction_to(spider.point),true)
+		w.steer(b,i+100,n.point.direction_to(spider.point),true)
+		w.step()
+		if not spider.health:
+			break
+	check(not spider.health and a.book.practice==40 and b.book.practice==40 and c.book.practice==0,"contributors")
+	check(a.book.lessons.Endurance==40 and a.fight.player.vitality==108,"advancement")
+	w.leave("Mara")
+	var path = a.book.file
+	var saved = FileAccess.get_file_as_string(path)
+	var file = FileAccess.open(path+".new",FileAccess.WRITE)
+	file.store_string("{")
+	file.close()
+	w = World.new(map)
+	check(w.join("Mara",8)=="" and w.people.Mara.book.practice==40 and w.people.Mara.book.paid,"recover after restart")
+	a = w.people.Mara
+	w.habitat.spiders[0].point = a.fight.motion.point+Vector2.RIGHT*1.25
+	w.step()
+	w.leave("Mara")
+	check(w.people.has("Mara") and not a.peer,"danger grace")
+	check(w.join("Mara",9)=="" and w.people.Mara==a,"resume same body")
+	a.fight.player.health = 0
+	w.action(a,1,"return","","")
+	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
+	w.leave("Mara")
+	for s in w.habitat.actors:
+		s.health = 0
+		s.dead_time = s.definition.respawn-.01
+	w.step()
+	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
+	for ms in [0,50,100,150,225]:
+		latency(ms)
+	for population in [2,5,10,20,50,100]:
+		load_sample(population)
+	print("Shared failures ",failures)
+	quit(1 if failures else 0)
+
+func latency(ms):
+	var w = World.new(map)
+	w.habitat.spawn_rng.seed = 328
+	w.habitat.populate()
+	w.join("Trial",1)
+	var g = w.people.Trial
+	g.book.file = ""
+	g.fight.rng.seed = 123
+	g.fight.motion.point = Vector2(50,22)
+	var f = preload("res://encounter.gd").new()
+	f.motion.obstacles = map.obstacles
+	f.motion.walls = map.walls
+	var pred = Prediction.new()
+	pred.accept(f,w.snapshot(),"Trial")
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 44
+	var packets := []
+	var errors := []
+	var distances := []
+	var corrections := 0
+	var gaps := []
+	var previous := 0
+	for t in 720:
+		var heading := Vector2.ZERO
+		if t<117:
+			heading = Vector2.DOWN
+		elif t<146:
+			heading = Vector2.ZERO
+		elif f.spiders[0].health:
+			heading = f.motion.point.direction_to(f.spiders[0].point)
+		pred.predict(f,heading,true)
+		if ms==0 or rng.randf()>.03:
+			packets.append([t+delay(ms,rng),t+1,heading])
+		for packet in packets.duplicate():
+			if packet.size()==3 and packet[0]<=t:
+				w.steer(g,packet[1],packet[2],true)
+				packets.erase(packet)
+		w.step()
+		if t%3==0 and (ms==0 or rng.randf()>.03):
+			packets.append([t+delay(ms,rng),w.snapshot()])
+		for packet in packets.duplicate():
+			if packet.size()==2 and packet[0]<=t:
+				if pred.accept(f,packet[1],"Trial"):
+					errors.append(pred.correction)
+					if pred.correction>.02:
+						corrections += 1
+					gaps.append(t-previous)
+					previous = t
+				packets.erase(packet)
+		distances.append(f.motion.point.distance_to(g.fight.motion.point))
+	errors.sort()
+	distances.sort()
+	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
+	check(w.habitat.spiders[0].health==0 and g.book.practice==40 and distances.back()<2,"latency "+str(ms))
+
+func delay(ms,rng):
+	return maxi(0,roundi(ms*.03+rng.randf_range(-1.2,1.2))) if ms else 0
+
+func load_sample(count):
+	var w = World.new(map)
+	for i in count:
+		var g = World.Guest.new()
+		g.fight.motion.obstacles = map.obstacles
+		g.fight.motion.walls = map.walls
+		g.fight.motion.point = Vector2(24+i%10*2,15+floori(i/10.)*2)
+		g.fight.actors = w.habitat.actors
+		g.fight.spiders = w.habitat.spiders
+		g.book.bind(g.fight)
+		g.peer = i+1
+		g.dirty = false
+		w.people["Guest"+str(i)] = g
+	var samples := []
+	var wire := []
+	var bytes := 0
+	for i in 90:
+		for g in w.people.values():
+			w.steer(g,i+1,Vector2.RIGHT,true)
+		var start := Time.get_ticks_usec()
+		w.step()
+		samples.append(Time.get_ticks_usec()-start)
+		if i%3==0:
+			start = Time.get_ticks_usec()
+			bytes = var_to_bytes(w.snapshot()).size()
+			wire.append(Time.get_ticks_usec()-start)
+	samples.sort()
+	wire.sort()
+	print("Synthetic ",count," tick median/p95 us ",samples[45],"/",samples[85]," snapshot median us ",wire[15]," bytes ",bytes)

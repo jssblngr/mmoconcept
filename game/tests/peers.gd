@@ -1,0 +1,153 @@
+extends SceneTree
+
+var coast
+var net
+var lead := false
+var buddy := ""
+var root_path := ""
+
+func _initialize():
+	root_path = OS.get_environment("XDG_DATA_HOME")
+	if not root_path.begins_with("/tmp/shared.") or not OS.get_user_data_dir().begins_with(root_path+"/"):
+		quit(2)
+		return
+	run.call_deferred()
+
+func mark(label):
+	FileAccess.open(root_path+"/"+label,FileAccess.WRITE).close()
+
+func seen(label):
+	return FileAccess.file_exists(root_path+"/"+label)
+
+func until(test: Callable,label: String):
+	for i in 1050:
+		if net.online:
+			net.play(Vector2.ZERO,1./60)
+		if test.call():
+			print("Pass ",label)
+			return
+		await physics_frame
+	printerr("FAIL ",label," ",coast.motion.point," ",net.who)
+	quit(1)
+	await process_frame
+
+func run():
+	change_scene_to_file("res://coast.tscn")
+	await scene_changed
+	coast = current_scene
+	net = coast.net
+	if net.world:
+		if "stage" in OS.get_cmdline_user_args():
+			await stage_hunt()
+		return
+	coast.set_physics_process(false)
+	lead = net.who=="Mara"
+	buddy = "Thorn" if lead else "Mara"
+	await until(func(): return net.online,"join")
+	if "resume" in OS.get_cmdline_user_args():
+		await until(func():return coast.book.practice==40 and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==40 and coast.book.glints==2,"resume after restart")
+		quit()
+		return
+	await until(func():return net.others.has(buddy),"meet")
+	net.send("say","","By the well, café ☀")
+	net.send("wear","ember","off")
+	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].actor.clothing==["",""],"speech and equipment")
+	var start: Vector2 = coast.motion.point
+	for i in 28:
+		net.play(Vector2(0,-1),1./60)
+		coast.following = true
+		await physics_frame
+	coast.stop()
+	await until(func():return coast.motion.point.distance_to(start)>1,"movement")
+	mark(net.who)
+	if lead:
+		await until(func():return coast.motion.point.distance_to(Vector2(29.55,24.15))<.3,"inn")
+		coast.interact()
+		coast.respond("pay")
+		await until(func():return coast.book.glints==3,"inn wages")
+		await until(func():return coast.motion.point.x<23,"shop")
+		coast.converse("loom")
+		coast.respond("fern")
+		await until(func():return coast.book.bag.has("fern"),"purchase")
+		net.send("wear","fern","on")
+		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
+		coast.converse("master")
+		coast.respond("Endurance")
+		await until(func():return coast.book.focus=="Endurance","study")
+		await until(func():return not coast.bundles.is_empty() and coast.motion.point.x>39,"bundle")
+		coast.interact()
+		await until(func():return coast.book.bag.has("grain"),"gather")
+		coast.converse("factor")
+		coast.respond("grain")
+		await until(func():return coast.book.glints==2,"sale")
+		await until(func():return coast.motion.point.x>47,"well")
+		coast.converse("care")
+		coast.respond("aid")
+		await until(func():return coast.fight.player.health>=100,"care")
+	else:
+		await until(func():return net.others[buddy].actor.clothing==["fern",""],"other mantle")
+		await until(func():return seen("distant"),"outside earshot")
+		net.send("say","","Out of earshot")
+		await until(func():return net.lobby.lines.size()==3,"speaker echo")
+		mark("spoke")
+	await until(func():return coast.motion.point.x>49,"staged at hunt")
+	if lead and net.lobby.lines.size()!=2:
+		printerr("FAIL distant chat")
+		quit(1)
+		return
+	var spider = coast.fight.spiders[0]
+	for i in 600:
+		coast.following = true
+		net.play(coast.motion.point.direction_to(spider.point),1./60)
+		await physics_frame
+		if spider.health==0:
+			break
+	coast.stop()
+	net.play(Vector2.ZERO,1./60)
+	await until(func():return coast.book.practice==40 and spider.health==0,"shared kill and XP")
+	mark(net.who+"kill")
+	if lead:
+		await until(func():return seen("Thornkill"),"both credited")
+		net.disconnect_user("test")
+		await create_timer(1).timeout
+		net.connect_user("Mara")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==40 and coast.motion.point.x>49,"reconnected")
+		mark("returned")
+	else:
+		await until(func():return not net.others.has(buddy),"departure")
+		await until(func():return net.others.has(buddy),"return")
+		await until(func():return seen("returned"),"state restored")
+	quit()
+
+func stage_hunt():
+	await until(func():return seen("Mara") and seen("Thorn"),"two travelers ready")
+	var w = net.world
+	var a = w.people.Mara
+	var m = a.fight.motion
+	# Supply work history and one drop, and cut the walks between services.
+	a.book.rats = 3
+	a.changed = true
+	a.halt()
+	m.point = Vector2(29.55,24.15)
+	await until(func():return a.book.paid,"paid")
+	m.point = Vector2(22,21)
+	await until(func():return a.book.worn.Mantle=="fern","dressed")
+	m.point = Vector2(38,20.7)
+	await until(func():return a.book.focus=="Endurance","enrolled")
+	m.point = Vector2(40,21)
+	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
+	await until(func():return a.book.glints==2,"paid for grain")
+	m.point = Vector2(48,22)
+	a.fight.player.health = 93
+	w.people.Thorn.fight.motion.point = Vector2(22,21)
+	await create_timer(.75).timeout
+	mark("distant")
+	await until(func():return seen("spoke") and a.fight.player.health==100,"out of range and healed")
+	var s = w.habitat.spiders[0]
+	s.point = Vector2(53.6,36)
+	s.home = s.point
+	for who in ["Mara","Thorn"]:
+		var g = w.people[who]
+		g.halt()
+		g.fight.motion.point = s.point+Vector2(-1.3 if who=="Mara" else 1.3,0)
+		g.fight.rng.seed = 123

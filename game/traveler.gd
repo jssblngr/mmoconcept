@@ -135,3 +135,10 @@ func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String) -> Mesh
 	jewel.material_override = material
 	circlet.add_child(jewel)
 	return jewel
+
+# Stable development palette. Keep the actual purchased cuts unchanged.
+func dye(who: String):
+	var outfit = skeleton.get_node("Outfit")
+	var cloth = preload("res://art/traveler.tres").duplicate()
+	cloth.albedo_color = Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4])
+	outfit.material_override = cloth

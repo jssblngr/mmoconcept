@@ -1,5 +1,6 @@
 extends "res://vellum.gd"
 
+signal request_change(id: String,remove: bool)
 signal changed
 signal dismissed
 const ACTION := Rect2(21,513,306,37)
@@ -66,7 +67,9 @@ func _gui_input(event):
 		elif p.y>=268 and p.y<=313:
 			actor.rotation.y += .85 if p.x<174 else -.85
 		elif ACTION.has_point(p):
-			if book.change(selected,worn):
+			if request_change.has_connections():
+				request_change.emit(selected,worn)
+			elif book.change(selected,worn):
 				worn = not worn
 				changed.emit()
 		else:

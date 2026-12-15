@@ -67,3 +67,13 @@ func resume(p: Vector2) -> Vector2:
 			if clear_spot(candidate):
 				return candidate
 	return START
+
+# Keep contact solid even at a wall. A blocked step retains forward effort.
+const BODY := .78
+func block(origin: Vector2,neighbors: Array):
+	if point==origin:
+		return
+	for other in neighbors:
+		if point.distance_squared_to(other)<BODY*BODY and point.distance_squared_to(other)<origin.distance_squared_to(other):
+			point = origin
+			return

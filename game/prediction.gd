@@ -1,6 +1,7 @@
 extends RefCounted
 
 const DT := 1.0/60
+var neighbors := []
 var sequence := 0
 var history := []
 var last_tick := -1
@@ -19,8 +20,11 @@ static func pose(p,row):
 func move(f,heading: Vector2,active: bool):
 	if f.player.health<=0:
 		return
+	var origin: Vector2 = f.motion.point
 	f._move(heading,active,DT)
+	f.motion.block(origin,neighbors)
 	f.contact(heading if active else f.motion.velocity,DT)
+	f.motion.block(origin,neighbors)
 
 func predict(f,heading: Vector2,active: bool):
 	sequence += 1
@@ -28,11 +32,15 @@ func predict(f,heading: Vector2,active: bool):
 	if history.size()>60:
 		history.pop_front()
 	move(f,heading,active)
-	offset *= .78
+	offset = offset.move_toward(Vector2.ZERO,minf(.075,offset.length()*.22))
 
 func accept(f,frame,who) -> bool:
 	if frame[0]<=last_tick or not frame[1].has(who):
 		return false
+	neighbors.clear()
+	for name_tag in frame[1]:
+		if name_tag!=who:
+			neighbors.append(frame[1][name_tag][0])
 	var row = frame[1][who]
 	var before: Vector2 = f.motion.point
 	for i in f.actors.size():
@@ -55,9 +63,9 @@ func accept(f,frame,who) -> bool:
 		move(f,input[1],input[2])
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
-	if last_tick<0 or correction>1.5 or f.player.health<=0:
+	if last_tick<0 or correction>2.5 or f.player.health<=0:
 		offset = Vector2.ZERO
 	else:
-		offset = (offset+before-f.motion.point).limit_length(.7)
+		offset = (offset+before-f.motion.point).limit_length(2.5)
 	last_tick = frame[0]
 	return true
