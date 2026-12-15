@@ -80,6 +80,7 @@ func run():
 		check(book.glints==3,"wages once")
 		walk(Vector2(29.55,21))
 		walk(Vector2(22,21))
+		book.visits.append("pattern")
 		speak("loom","fern")
 		check(book.change("fern",false),"equip purchase")
 		scene.equip()
@@ -109,8 +110,8 @@ func run():
 	elif phase=="resume":
 		check(m.point==Vector2(50,31) and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
-		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and book.bag.has("ember"),"trade and equipment survive")
-		check(book.visits.size()==5 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
+		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
+		check(book.visits.size()==6 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
 		p.health = 0
 		scene._physics_process(DT)
 	elif phase=="fallen":

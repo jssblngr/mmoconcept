@@ -89,6 +89,25 @@ func run():
 	if not scene.hero.halo.visible or net.others.Thorn.halo.visible:
 		quit(1)
 		return
+	# Turn together into a real bite and swing in the northern fields.
+	scene.zoom = 11
+	scene.age = 40
+	var foe = world.habitat.spiders[3]
+	foe.home = Vector2(159,-11)
+	foe.point = foe.home
+	b.fight.motion.point = foe.point+Vector2.LEFT*1.25
+	a.fight.motion.point = b.fight.motion.point+Vector2.LEFT*.81
+	b.book.hood = true
+	b.fight.rng.seed = 123
+	for i in 73:
+		world.steer(a,181+i,Vector2.RIGHT,true)
+		world.steer(b,i+1,Vector2.RIGHT,true)
+		world.step()
+		net.snapshot(world.snapshot())
+		net.prediction.offset = Vector2.ZERO
+		net.others.Thorn.animate(scene,1./60)
+		scene.present(Vector2.ZERO,1./60)
+	await capture("field")
 	# No ENet peer in this in-process snapshot fixture.
 	net.online = false
 	scene.open_bag()

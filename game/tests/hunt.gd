@@ -49,7 +49,7 @@ func run():
 	book.file = path
 	fight.rng.seed = 123
 	book.rolls.seed = 23
-	check(scene.motion.obstacles.size()==659 and scene.motion.walls.size()==10,"terrain collision count")
+	check(scene.motion.obstacles.size()==767 and scene.motion.walls.size()==49,"terrain collision count")
 	var outfit = scene.hero.skeleton.get_node("Outfit")
 	var original = outfit.mesh
 	check(not book.change("tide",false),"cannot equip an absent cape")
@@ -63,6 +63,7 @@ func run():
 	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.bag.get("grain",0)<5 and not book.bag.has("tide"),"scarce forage")
 	book.glints = 11
+	book.visits.append("pattern")
 	check(book.trade("loom","tide"),"buy porter cape")
 	scene.panel.selected = "tide"
 	scene.refresh()
@@ -81,7 +82,7 @@ func run():
 	click.pressed=true
 	click.position=scene.panel.ACTION.get_center()
 	scene.panel._gui_input(click)
-	check(outfit.mesh!=original and book.worn.Mantle=="tide" and book.bag.has("ember"),"panel swaps skins")
+	check(outfit.mesh!=original and book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps skins")
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
 	scene.panel._gui_input(click)
@@ -101,7 +102,7 @@ func run():
 	for i in 1600:
 		tick(Vector2.ZERO)
 	check(fight.player.health==100 and fight.player.balance==100,"recover at font")
-	for rat in fight.actors.slice(2):
+	for rat in fight.actors.slice(2,7):
 		check(rat.health==1 and not rat.alert,"rat repopulation")
 	walk(Vector2(50,36))
 	hunt(fight.spiders[0])
@@ -124,7 +125,7 @@ func run():
 	scene.reset(false)
 	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")
 	scene.reset(true)
-	check(restored.restore(path) and restored.practice==0 and restored.bag.is_empty() and restored.worn.Mantle=="ember","full reset")
+	check(restored.restore(path) and restored.practice==0 and restored.bag.is_empty() and restored.worn.Mantle=="","full reset")
 	scene.reward(Encounter.RAT,scene.motion.point)
 	scene.reward(Encounter.RAT,scene.motion.point)
 	scene.collect()

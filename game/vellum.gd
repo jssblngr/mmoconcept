@@ -22,6 +22,17 @@ func icon(id: String, center: Vector2):
 	var color := Color(Wardrobe.ITEMS[id].color)
 	draw_set_transform(center)
 	match id:
+		"flax","rust","white":
+			draw_colored_polygon([Vector2(-18,-5),Vector2(-10,-14),Vector2(10,-14),Vector2(18,-5),Vector2(12,0),Vector2(10,-3),Vector2(10,14),Vector2(-10,14),Vector2(-10,-3),Vector2(-12,0)],color)
+			draw_circle(Vector2(0,-14),5,DARK)
+			draw_line(Vector2(0,-9),Vector2(0,6),GOLD,2)
+		"slate","oat","hide","surf":
+			var shoes := id in ["hide","surf"]
+			for side in [-1,1]:
+				draw_line(Vector2(side*5,-13),Vector2(side*7,14),color,10)
+				if shoes:
+					draw_line(Vector2(side*7,10),Vector2(side*16,10),color,9)
+			draw_line(Vector2(-11,-12),Vector2(11,-12),GOLD,3)
 		"ember","tide","fern","dusk":
 			var hem := 16 if id!="tide" else 6
 			var outline := PackedVector2Array([Vector2(-6,-15),Vector2(-15,-7),Vector2(-18,hem),Vector2(0,hem+3),Vector2(18,hem),Vector2(15,-7),Vector2(6,-15)])

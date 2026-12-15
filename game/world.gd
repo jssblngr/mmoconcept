@@ -78,8 +78,7 @@ func join(who: String,peer: int) -> String:
 		var f = g.fight
 		f.actors = habitat.actors
 		f.spiders = habitat.spiders
-		f.motion.obstacles = habitat.motion.obstacles
-		f.motion.walls = habitat.motion.walls
+		f.motion.share_map(habitat.motion)
 		f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
 		g.book.bind(f)
 		if not g.book.restore(ROOT+who+".json") or not g.book.save():
@@ -331,9 +330,10 @@ func offer(g: Guest):
 		break
 
 func snapshot() -> Array:
-	var beasts := []
-	for s in habitat.actors:
-		beasts.append([s.point,s.facing,s.health,s.alert,s.flash,s.lunge,s.dead_time])
+	var beasts := PackedFloat32Array()
+	beasts.resize(habitat.actors.size()*Encounter.Creature.WIDTH)
+	for i in habitat.actors.size():
+		habitat.actors[i].pack_into(beasts,i*Encounter.Creature.WIDTH)
 	var players := {}
 	var sella_glow := 0.0
 	for who in people:
@@ -344,7 +344,7 @@ func snapshot() -> Array:
 			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending]
+			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood]
 	var piles := {}
 	for n in drops:
 		piles[n] = drops[n].point

@@ -45,10 +45,11 @@ func run():
 	buddy = "Thorn" if lead else "Mara"
 	await until(func(): return net.online,"join")
 	if "resume" in OS.get_cmdline_user_args():
+		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==111 and coast.book.glints==2,"resume after restart")
+			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Endurance==111 and coast.book.glints==2,"resume after restart")
 		else:
-			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
+			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -56,8 +57,8 @@ func run():
 	net.send("say","","By the well, café ☀")
 	await until(func():return net.lobby.lines.any(func(line):return line.begins_with(net.who)),"local echo")
 	print("Speech round trip us ",Time.get_ticks_usec()-sent)
-	net.send("wear","ember","off")
-	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].clothing==["",""],"speech and equipment")
+	net.send("wear","hide","off")
+	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].clothing==["","","flax","slate","",false],"speech and equipment")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -91,6 +92,7 @@ func run():
 		await until(func():return coast.book.bag.has("fern"),"purchase")
 		print("Purchase to ledger us ",Time.get_ticks_usec()-sent)
 		net.send("wear","fern","on")
+		net.send("wear","hood","on")
 		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
 		coast.converse("master")
 		coast.respond("Endurance")
@@ -106,7 +108,7 @@ func run():
 		coast.respond("aid")
 		await until(func():return coast.fight.player.health>=100,"care")
 	else:
-		await until(func():return net.others[buddy].clothing==["fern",""],"other mantle")
+		await until(func():return net.others[buddy].clothing==["fern","","flax","slate","",true],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
 		net.send("say","","Out of earshot")
 		await until(func():return net.lobby.lines.size()==3,"speaker echo")
@@ -174,6 +176,24 @@ func run():
 		return
 	await until(func():return coast.book.practice==(111 if lead else 79) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
+	await until(func():return coast.motion.point.x>169 and net.others[buddy].point.x>169,"pump approach")
+	await until(func():return net.others[buddy].clothing[2]==("white" if lead else "flax"),"companion shirt")
+	for i in 215:
+		coast.following = true
+		net.play(Vector2.RIGHT,1./60)
+		if i==30:
+			net.send("wear","slate","off")
+			net.send("wear","hide","on")
+		if i==65:
+			net.send("say","","Crossing at the pump")
+		await physics_frame
+		if coast.motion.point.x>=188:
+			break
+	coast.stop()
+	await until(func():return coast.motion.point.x>185 and net.others[buddy].point.x>185,"far bank")
+	await until(func():return net.lobby.lines.any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
+	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
+	mark(net.who+"cross")
 	await until(func():return coast.fight.player.health<=0 if lead else buddy in net.others and net.others[buddy].state.health<=0,"light fall")
 	if not lead:
 		await until(func():return coast.fight.player.spirit>=32,"ready to raise")
@@ -192,7 +212,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.connect_user("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>49,"reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood,"reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -220,6 +240,7 @@ func stage_hunt():
 	a.halt()
 	m.point = Vector2(29.55,24.15)
 	await until(func():return a.book.paid,"paid")
+	a.book.visits.append("pattern")
 	m.point = Vector2(22,21)
 	await until(func():return a.book.worn.Mantle=="fern","dressed")
 	m.point = Vector2(38,20.7)
@@ -269,6 +290,11 @@ func stage_hunt():
 		printerr("FAIL support must pay and never swing")
 		quit(1)
 		return
+	a.halt()
+	b.halt()
+	m.point = Vector2(171,-10.4)
+	b.fight.motion.point = Vector2(171,-11.6)
+	await until(func():return seen("Maracross") and seen("Thorncross"),"both crossed")
 	a.halt()
 	b.halt()
 	a.fight.player.health = 0

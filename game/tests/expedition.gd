@@ -1,0 +1,179 @@
+extends SceneTree
+
+const World = preload("res://world.gd")
+const Book = preload("res://wardrobe.gd")
+var failures := 0
+var world
+var fighter
+var healer
+var aid := 0.0
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func check(ok,label):
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func march(route):
+	var start: int = world.tick
+	for pair in route:
+		var goal := Vector2(pair[0],pair[1])
+		if goal.x==222:
+			# Regroup on the far bank until Spirit recovers.
+			fighter.halt()
+			healer.halt()
+			for i in 1380:
+				world.step()
+		for i in 1200:
+			var here: Vector2 = fighter.fight.motion.point
+			if goal.distance_to(here)<.21:
+				break
+			var aim := goal
+			for foe in fighter.fight.spiders:
+				if foe.alert and foe.health>0 and foe.point.distance_to(here)<5:
+					aim = foe.point
+					break
+			world.steer(fighter,world.tick+1,here.direction_to(aim),true)
+			world.steer(healer,world.tick+1,healer.fight.motion.point.direction_to(here),true)
+			world.step()
+			aid += healer.fight.care.last_amount
+		if goal.distance_to(fighter.fight.motion.point)>.22:
+			check(false,"heading for %s stopped at %s with %s HP"%[goal,fighter.fight.motion.point,fighter.fight.player.health])
+			return false
+	print("Walk seconds ",(world.tick-start)/60.," HP ",fighter.fight.player.health," aid ",aid)
+	return true
+
+func run():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	var map = scene.motion
+	var plain = preload("res://motion.gd").new()
+	plain.obstacles = map.obstacles
+	plain.walls = map.walls
+	for o in map.obstacles:
+		var p: Vector2 = Vector2(o.x,o.y)+Vector2.RIGHT*o.z
+		check(map.constrain(p,p-Vector2.RIGHT*.1)==plain.constrain(p,p-Vector2.RIGHT*.1),"indexed collision")
+	world = World.new(map)
+	world.habitat.spawn_rng.seed = 351
+	world.habitat.populate()
+	for role in ["Fighter","Healer"]:
+		world.join(role,world.people.size()+2)
+		var g = world.people[role]
+		g.fight.rng.seed = 123
+		g.book.learn(g.fight.RAT)
+		g.book.reviewing = role
+		g.book.choose(role)
+		g.fight.motion.point = Vector2(35,21 if role=="Fighter" else 22)
+	fighter = world.people.Fighter
+	healer = world.people.Healer
+	var b = fighter.book
+	b.glints = 10
+	check(not b.trade("loom","fern") and not b.change("white",false) and not b.change("hood",false),"restricted")
+	check(healer.book.worn.Shirt=="white" and healer.book.bag.has("flax"),"recognition")
+	for id in ["rust","oat","surf"]:
+		check(b.trade("quay",id) and b.change(id,false),"separate slot "+id)
+	for id in ["rust","oat","surf"]:
+		check(b.change(id,true) and b.change(id,false),"stow and wear "+id)
+	map.point = Vector2(179,-11)
+	check(scene.bearing().contains("Wind pump"),"bearings")
+	scene.survey(true)
+	scene.present(Vector2.ZERO,world.DT)
+	check(not scene.hud.visible and not scene.bag_button.visible,"survey")
+	scene.survey(false)
+	check(scene.hud.visible and scene.bag_button.visible,"restore HUD")
+	for n in [-62,-24,1]:
+		check(not map.clear_spot(Vector2(179,n)),"water")
+		map.point = Vector2(169,n)
+		for i in 130:
+			map.step(Vector2.RIGHT,true,world.DT)
+		check(map.point.x<173,"bank solid")
+	for p in [Vector2(179,-11),Vector2(179,-45),Vector2(217,-32.5)]:
+		check(map.clear_spot(p) and map.resume(p)==p,"safe to resume")
+	if not march([[35,-26],[86,-26],[99,-14],[110,-11],[131,-11],[166,-11],[191,-11],[222,-11],[231,-15],[239,-26],[246,-26]]):
+		quit(1)
+		return
+	check(aid>8 and healer.fight.motion.point.distance_to(fighter.fight.motion.point)<3,"travel and heal")
+	world.action(fighter,1,"meet","ash","")
+	world.action(fighter,2,"answer","ash","What makes that red?")
+	check("root" in b.visits,"learned")
+	world.leave("Fighter")
+	world.join("Fighter",4)
+	fighter = world.people.Fighter
+	b = fighter.book
+	check("root" in b.visits and b.worn.Boots=="surf" and fighter.fight.motion.point.x>244,"return to frame")
+	# Allow space to turn around without pushing through a solid companion.
+	healer.halt()
+	for i in 22:
+		world.steer(healer,world.tick+1,Vector2.DOWN,true)
+		world.step()
+	healer.halt()
+	if not march([[240,-27],[231,-28],[230,-32.5],[190,-32.5],[190,-45],[108,-45],[99,-36],[91,-26],[35,-26],[35,21],[23,21]]):
+		quit(1)
+		return
+	world.action(fighter,3,"meet","loom","")
+	for i in [4,5]:
+		world.action(fighter,i,"answer","loom","root")
+	check(b.bag.get("ember")==1 and b.change("ember",false) and b.change("hood",false),"return only once")
+	check(b.trade("loom","fern"),"carrier access")
+	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
+	check(frame[1].Fighter.slice(21)==["rust","oat","surf",true],"authoritative clothing")
+	check(var_to_bytes(frame).size()<=1392,"equipped pair with drops")
+	var prediction = preload("res://prediction.gd").new()
+	check(prediction.accept(scene.fight,frame,"Fighter"),"packed snapshot")
+	for i in world.habitat.actors.size():
+		var source = world.habitat.actors[i]
+		var copy = scene.fight.actors[i]
+		check(source.point==copy.point and source.facing==copy.facing and source.alert==copy.alert and source.health==copy.health,"creature state")
+		check(is_equal_approx(source.flash,copy.flash) and is_equal_approx(source.lunge,copy.lunge) and is_equal_approx(source.dead_time,copy.dead_time),"creature timers")
+	b.save()
+	var saved = Book.new()
+	check(saved.restore(b.file) and saved.worn==b.worn and saved.hood and saved.bag==b.bag,"equipment reopened")
+	var legacy = JSON.parse_string(FileAccess.get_file_as_string(b.file))
+	legacy.version = 3.0
+	legacy.erase("hood")
+	legacy.worn = {"Mantle":"ember","Head":"crown"}
+	legacy.bag = {"fern":1.0,"silk":2.0}
+	legacy.profession = "Healer"
+	legacy.stone = true
+	FileAccess.open("user://old.json",FileAccess.WRITE).store_string(JSON.stringify(legacy))
+	check(saved.restore("user://old.json") and saved.worn.Shirt=="white" and saved.worn.Mantle=="ember" and saved.worn.Head=="crown" and saved.bag.fern==1 and saved.bag.silk==2,"legacy Healer")
+	var invalid = JSON.parse_string(FileAccess.get_file_as_string(b.file))
+	invalid.bag.white = 1.0
+	check(not saved.archive.valid(invalid,Book.ITEMS,Book.LESSONS),"white shirt ownership")
+	check(b.change("ember",true) and not b.hood,"remove lowers hood")
+	rescue()
+	print("Expedition failures ",failures)
+	quit(failures)
+
+func rescue():
+	fighter.halt()
+	healer.halt()
+	var patient = fighter.fight
+	patient.motion.point = Vector2(219,-32.5)
+	patient.player.health = 0
+	patient.player.blow = 10
+	var m = healer.fight.motion
+	m.point = Vector2(35,-26)
+	var start: int = world.tick
+	for pair in [[91,-26],[99,-36],[107,-39],[111,-45],[190,-45],[190,-32.5],[219,-32.5]]:
+		var goal := Vector2(pair[0],pair[1])
+		for i in 950:
+			if m.point.distance_to(goal)<.21 or patient.player.health>0:
+				break
+			world.steer(healer,world.tick+1,m.point.direction_to(goal),true)
+			world.step()
+		if m.point.distance_to(goal)>1:
+			check(false,"rescue stopped at %s toward %s"%[m.point,goal])
+			return
+	check(patient.player.health>=20,"light rescue from town")
+	print("Rescue seconds ",(world.tick-start)/60.)
+	patient.player.health = 0
+	patient.player.blow = 16
+	world.action(fighter,6,"return","","")
+	check(patient.motion.point==m.START and patient.player.health==25,"deep fall home")

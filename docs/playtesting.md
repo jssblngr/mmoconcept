@@ -289,3 +289,28 @@ On Linux with Godot 4.7.2, [the facing fixture](../game/tests/facing.gd) reprodu
 The two-client hunt checks the Healer’s direction and both glows from each window. The render fixture separates [contact alone](art/moonstone.png), combined care and self-care after release. Check the brightness on Mac in direct sun and shade. Compare both views while approaching from several directions, particularly when sliding around a stationary patient.
 
 Passed on Linux with Godot 4.7.2. The seven original suites, delivery, care, identity, facing, cost, chat, life, shared and four offline reader tests completed. Inspected renders at 1280 × 720 and 800 × 450. Software rendering verifies appearance only. Mac frame pacing and human LAN play remain open.
+
+## 0.35 · The First Expedition
+
+**Linux, Godot 4.7.2 official.** Started at 7878335. Before and after, the seven baseline suites (route, combat, traveler, hunt, replay, settlement, respawn), delivery, care, identity, facing, cost, chat, life, shared and the four offline reader tests passed. Both historical replay hashes still match over the original two spiders. Use the commands in the 0.34 section above. Use the guarded shared temporary directory and pass client arguments only to chat and the roles render.
+
+From game, after import, add the following. Use a graphical display for the second command. The scripts save captures to their temporary Godot user directory.
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/expedition.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --audio-driver Dummy --resolution 1280x720 -s tests/east_views.gd
+```
+
+**One seeded run, simulated seconds at 60 Hz.** The expedition test drives two independent guests with steering input, including a stop to recover Spirit. A separate staged fall tests a rescuer who already knows the way. These figures exclude human wayfinding, reading, guide writing and time spent finding help.
+
+| Journey | Seconds | Observation |
+| --- | ---: | --- |
+| Kettlewick common to the drying frames via the high span | 81.1 | Includes 23 seconds regrouping. The Healer transferred 121.4 Health. Fighter arrived with 64.8. |
+| Frames to Vey via the cairns and stone bridge | 46.7 | No new bites. Fighter returned with 70.4 Health. Both crossed and the Healer regained full Spirit. |
+| Gullcross clock to a light fall just beyond the cairns | 32.4 | Healer traveled alone and raised the Fighter. A separate deep fall returned wounded to Kettlewick. |
+
+A first north run with uninterrupted pressure exhausted Spirit and the Fighter fell. A later attempt with a rest still lost the Fighter near the frames. Moving a den to the northern flank left room to choose the fight. An extra solo scene run with the same spawn seed used the low bridge and gap, survived the last bristleback with 48 Health and learned the dye secret. Real play varies with den placements, misses, steering and training.
+
+**Checks.** The expedition suite compares indexed collision with a full scan at every circle, tests both decks and solid banks, checks role clothing, five slots, discovery, one-time reward, reopening, a legacy Healer with old possessions, and a forbidden white shirt. Life and merchant fixtures set the carrier flag to isolate trade checks. The shared script runs separate processes. It stages the approaches, then the clients steer across the high span, hear each other, change pants and boots while running, see a light fall and rescue on the far bank, rejoin and reopen the server saves. The continuous overland walk uses an in-process authority. No human guide handoff has been attempted.
+
+**Visual and performance review.** Godot Compatibility with Mesa llvmpipe rendered the road, clock, quay, farms, cart, bridges, forest, frames and clothing at zoom 11–22. The roles fixture at 800 × 450 and 1280 × 720 checked the glow and rendered a hooded Fighter in combat with a Healer in white. [Gallery and Mac route](project-status.md). A tree initially obscured that fight. It now stands farther south. Dividing terrain into tiles cut the clock view from about 548k to 381k submitted primitives. Headless median simulation and presentation times were 437 µs at spawn, 452 µs on the common, 104 µs at the clock, 261 µs on the span and 368 µs near the gap. These omit GPU time. A first two-guest snapshot was 1,592 bytes and triggered ENet’s 1,392-byte MTU warning. Packing the creature rows reduced this to 1,088 bytes in the synthetic test. The expedition test also serializes an equipped pair and checks all creature fields on receipt. Larger parties and many drops can still fragment updates. Revisit interest management before wider testing. Sustained M1 FPS and real LAN behavior remain open.

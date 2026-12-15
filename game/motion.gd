@@ -12,6 +12,36 @@ var acceleration := 24.0
 var friction := 13.0
 var brake := 46.0
 
+# Immutable after landscape and resident placement. Cells retain original
+# collision order, including neighbors a contact correction could push into.
+const CELL := 12.0
+var circles := {}
+
+func cell_at(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x/CELL),floori(p.y/CELL))
+
+func index_map():
+	circles.clear()
+	for o in obstacles:
+		var center := Vector2(o.x,o.y)
+		var reach := Vector2.ONE*(o.z+3)
+		var lo := cell_at(center-reach)
+		var hi := cell_at(center+reach)
+		for x in range(lo.x,hi.x+1):
+			for n in range(lo.y,hi.y+1):
+				var key := Vector2i(x,n)
+				if not circles.has(key):
+					circles[key] = []
+				circles[key].append(o)
+
+func share_map(map):
+	obstacles = map.obstacles
+	walls = map.walls
+	circles = map.circles
+
+func near(p: Vector2) -> Array:
+	return obstacles if circles.is_empty() else circles.get(cell_at(p),[])
+
 func steer(offset: Vector2, height: float) -> Vector2:
 	var distance := offset.length()/height
 	var heading := Vector2(offset.x, -offset.y/sin(deg_to_rad(PITCH))).normalized()
@@ -24,11 +54,20 @@ func step(heading: Vector2, active: bool, dt: float):
 	velocity = velocity.move_toward(heading*max_speed if active else Vector2.ZERO, rate*dt)
 	point = constrain(point, point + velocity*dt)
 
-func constrain(origin: Vector2, next: Vector2) -> Vector2:
-	for o in obstacles:
+func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
+	var start := next
+	for o: Vector3 in candidates:
 		var diff := next - Vector2(o.x,o.y)
 		if diff.length_squared() < o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
+			# Overlapping border rocks can propagate a correction beyond
+			# the cell padding when starting inside inaccessible terrain.
+			if next.distance_squared_to(start)>9 and not is_same(candidates,obstacles):
+				return resolve_circles(start,obstacles)
+	return next
+
+func constrain(origin: Vector2, next: Vector2) -> Vector2:
+	next = resolve_circles(next,near(next))
 	for wall in walls:
 		if wall.has_point(next):
 			if origin.x<=wall.position.x:
@@ -45,15 +84,21 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 			next.y = origin.y
 		else:
 			next.x = origin.x
-	return next.clamp(Vector2(9,4), Vector2(96,96))
+	return bounds(next)
+
+# The new southern district joins the old shelf only at the rock cut.
+func bounds(p: Vector2) -> Vector2:
+	if p.y>=4:
+		return p.clamp(Vector2(9,4),Vector2(96,96))
+	return p.clamp(Vector2(9,-63),Vector2(266,4))
 
 func clear_spot(p: Vector2) -> bool:
-	if p!=p.clamp(Vector2(9,4),Vector2(96,96)) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
+	if p!=bounds(p) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
 		return false
 	for wall in walls:
 		if wall.has_point(p):
 			return false
-	for o in obstacles:
+	for o: Vector3 in near(p):
 		if p.distance_to(Vector2(o.x,o.y))<o.z-.001:
 			return false
 	return true

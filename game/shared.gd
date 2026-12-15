@@ -67,6 +67,7 @@ func connect_user(value: String):
 	multiplayer.multiplayer_peer = peer
 
 func disconnect_user(reason: String):
+	coast.survey(false)
 	timeout = 0
 	online = false
 	multiplayer.multiplayer_peer.close()

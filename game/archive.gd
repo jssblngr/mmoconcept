@@ -12,9 +12,16 @@ func count(n) -> bool:
 func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
-	if not count(d.get("practice")) or d.worn.size()!=2:
+	var slots := ["Mantle","Head"]
+	if d.get("version")==4:
+		slots.append_array(["Shirt","Pants","Boots"])
+		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
+			return false
+		if d.get("profession")!="Healer" and ("white" in d.bag or d.worn.get("Shirt")=="white"):
+			return false
+	if not count(d.get("practice")) or d.worn.size()!=slots.size():
 		return false
-	for slot in ["Mantle","Head"]:
+	for slot in slots:
 		var id = d.worn.get(slot)
 		if id!="" and (not items.has(id) or items[id].slot!=slot):
 			return false
@@ -22,11 +29,11 @@ func valid(d,items,subjects) -> bool:
 		var n = d.bag[id]
 		if not items.has(id) or not count(n) or n<1:
 			return false
-		if items[id].slot and (n>1 or d.worn.values().has(id)):
+		if items[id].slot and (items[id].slot not in slots or n>1 or d.worn.values().has(id)):
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if (d.version!=2 and d.version!=3) or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or d.lessons.size()!=2:
 		return false
@@ -45,7 +52,7 @@ func valid(d,items,subjects) -> bool:
 	var c = d.get("state")
 	if not c is Dictionary or not number(c.get("x"),-10000,10000) or not number(c.get("n"),-10000,10000):
 		return false
-	if d.version==3:
+	if d.version>=3:
 		if d.get("profession") not in ["Traveller","Fighter","Healer"] or not d.get("stone") is bool:
 			return false
 		if d.stone and d.profession!="Healer":
@@ -70,7 +77,7 @@ func read(path,items,subjects):
 		if parser.parse(FileAccess.get_file_as_string(path+suffix))!=OK:
 			continue
 		var d = parser.data
-		if d is Dictionary and d.get("version",0) is float and d.version>3:
+		if d is Dictionary and d.get("version",0) is float and d.version>4:
 			return null
 		if valid(d,items,subjects):
 			if suffix==".new":

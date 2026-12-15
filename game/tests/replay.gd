@@ -21,7 +21,7 @@ func replay(world,legacy: bool) -> String:
 	world.velocity = Vector2.ZERO
 	var fight := Encounter.new(world)
 	if legacy:
-		for s in fight.spiders:
+		for s in fight.spiders.slice(0,2):
 			s.definition = s.definition.duplicate()
 			s.definition.aggro_radius = 3.1
 	fight.rng.seed = 123
@@ -41,7 +41,7 @@ func replay(world,legacy: bool) -> String:
 			trace.append_array(var_to_bytes([world.point,world.velocity,
 				fight.spiders.find(fight.engaged),fight.player.health,fight.player.balance,
 				fight.player.cooldown,fight.player.exhausted,fight.player.swing_direction,fight.rng.state]))
-			for s in fight.spiders:
+			for s in fight.spiders.slice(0,2):
 				trace.append_array(var_to_bytes([s.point,s.health,s.alert,s.cooldown,s.lunge]))
 	var hash_context := HashingContext.new()
 	hash_context.start(HashingContext.HASH_SHA256)

@@ -22,6 +22,8 @@ const BRISTLEBACK := {
 }
 const CONTACT := 1.25
 const HOMES := [Vector2(53.6,36),Vector2(46.4,45)]
+const EAST_DENS := [Vector2(137,-12),Vector2(159,-10),Vector2(146,-38),
+	Vector2(209,-11),Vector2(229,-4),Vector2(235,-24),Vector2(227,-45)]
 const NORTH := Vector2(0,1)
 
 class Creature:
@@ -50,6 +52,30 @@ class Creature:
 		den = start
 		point = home
 
+	# One fixed-width block per actor in roster order, without Variant
+	# headers per field. Only presentation timers lose double precision.
+	const WIDTH := 9
+
+	func pack_into(data: PackedFloat32Array, offset: int):
+		data[offset] = point.x
+		data[offset+1] = point.y
+		data[offset+2] = facing.x
+		data[offset+3] = facing.y
+		data[offset+4] = health
+		data[offset+5] = float(alert)
+		data[offset+6] = flash
+		data[offset+7] = lunge
+		data[offset+8] = dead_time
+
+	func read_from(data: PackedFloat32Array, offset: int):
+		point = Vector2(data[offset],data[offset+1])
+		facing = Vector2(data[offset+2],data[offset+3])
+		health = int(data[offset+4])
+		alert = data[offset+5]!=0
+		flash = data[offset+6]
+		lunge = data[offset+7]
+		dead_time = data[offset+8]
+
 var spiders: Array[Creature] = []
 var actors: Array[Creature] = []
 var spawn_rng := RandomNumberGenerator.new()
@@ -70,6 +96,11 @@ func _init(map_motion: Motion = Motion.new()):
 		var rat := Creature.new(RAT,nest)
 		rat.clock = nest.x*2.7
 		actors.append(rat)
+	# Append so all existing actor IDs, including the five rats, stay stable.
+	for den in EAST_DENS:
+		var spider := Creature.new(BRISTLEBACK,den)
+		actors.append(spider)
+		spiders.append(spider)
 
 # Sample around the original habitat, never the last kill or the player.
 func spawn_point(s: Creature) -> Vector2:
@@ -159,6 +190,8 @@ func advance_creature(s: Creature, dt: float):
 		s.contributors.clear()
 
 func move_creature(s: Creature,goal: Vector2,step: float):
+	if goal==s.point and s.habitat.x>100:
+		return
 	var next := s.point.move_toward(goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)

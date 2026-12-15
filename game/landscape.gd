@@ -6,11 +6,15 @@ var batches := {}
 var shapes := {}
 var rng := RandomNumberGenerator.new()
 var stone_material := ShaderMaterial.new()
-var terrain := SurfaceTool.new()
+var tiles := {}
 
 func ground(x: float,n: float) -> float:
+	if n<=0:
+		if absf(x-179)<6 and absf(n+11)<2.2:
+			return .8*cos((x-179)*PI/12)
+		return smoothstep(97,117,x)*smoothstep(8,23,absf(x-179))*smoothstep(0,7,-n)*(.32*sin(x*.23)+.24*cos(n*.34))*(1-smoothstep(230,242,x))
 	var outside := smoothstep(0,5,maxf(absf(x-29)-15,absf(n-21)-12))
-	return 3*smoothstep(60,81,n) + outside*(0.42*sin(x*.29)+.28*cos(n*.46))*smoothstep(5,18,abs(x-50))*smoothstep(5,15,abs(n-55))
+	return smoothstep(0,5,n)*3*smoothstep(60,81,n) + smoothstep(0,5,n)*outside*(0.42*sin(x*.29)+.28*cos(n*.46))*smoothstep(5,18,abs(x-50))*smoothstep(5,15,abs(n-55))
 
 func at(x: float,n: float,y:=0.0) -> Vector3:
 	return Vector3(x,ground(x,n)+y,-n)
@@ -26,12 +30,16 @@ func solid(x,n,r):
 	motion.obstacles.append(Vector3(x,n,r+.28))
 
 func triangle(a,b,c,color):
+	var cell := Vector2i(floori(a.x/32),floori(-a.z/32))
+	if not tiles.has(cell):
+		tiles[cell] = SurfaceTool.new()
+		tiles[cell].begin(Mesh.PRIMITIVE_TRIANGLES)
+	var terrain: SurfaceTool = tiles[cell]
 	terrain.set_color(color)
 	for v in [a,b,c]:
 		terrain.add_vertex(v)
 
 func build_land():
-	terrain.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for x in range(7,126):
 		for n in range(-24,126):
 			if n>=51 and n<59:
@@ -44,8 +52,23 @@ func build_land():
 			var col := Color("466832").lerp(Color("899545"),mix_factor).darkened(rng.randf()*.018)
 			if n>68 and abs(x-50)<21:
 				col = col.darkened(.21)
+			if n>=0:
+				triangle(a,c,b,col)
+				triangle(a,d,c,col.lightened(.009))
+	# A separate deterministic paint pass keeps the original layout RNG intact.
+	for x in range(7,300):
+		for n in range(-92,0 if x<126 else 38):
+			if x>=173 and x<185:
+				continue
+			var a := at(x,n)
+			var b := at(x+1,n)
+			var c := at(x+1,n+1)
+			var d := at(x,n+1)
+			var col := Color("466832").lerp(Color("a69942"),.5+.23*sin(x*.4+n*.31)+.24*sin(n*.56-x*.17))
+			if x>195:
+				col = col.darkened(.34)
 			triangle(a,c,b,col)
-			triangle(a,d,c,col.lightened(.009))
+			triangle(a,d,c,col)
 	var noise := FastNoiseLite.new()
 	noise.frequency = .036
 	noise.fractal_octaves = 5
@@ -57,15 +80,19 @@ func build_land():
 	mat.set_shader_parameter("causeway",preload("res://art/causeway.png"))
 	stone_material.shader = preload("res://art/stone.gdshader")
 	stone_material.set_shader_parameter("grain",grain)
-	terrain.generate_normals()
-	var land := MeshInstance3D.new()
-	land.mesh = terrain.commit()
-	land.material_override = mat
-	add_child(land)
+	for terrain in tiles.values():
+		terrain.generate_normals()
+		var land := MeshInstance3D.new()
+		land.mesh = terrain.commit()
+		land.material_override = mat
+		add_child(land)
+	tiles.clear()
 
 func rock(x,n,r,blocking=true):
 	rng.randi_range(0,2) # legacy stone tint
 	var angle := rng.randf()*6
+	if (n==4 and x>=32 and x<=38) or (x==96 and n<4) or (n==4 and x>96):
+		return
 	if n in [51,59] and not blocking:
 		var size := .69+.17*sin(x*1.79+n)
 		piece("bank",at(x,n+.19*sin(x*1.37),-.09),Vector3(size*1.34,size*1.08,size),"eadac2",angle)
@@ -212,7 +239,9 @@ func build(world):
 	plants.under = plants.under.filter(func(item):
 		var p: Vector3 = item[0].origin
 		return not village_plot(p.x,-p.z))
-	preload("res://hamlet.gd").new().build(self)
+	var builder = preload("res://hamlet.gd").new()
+	builder.build(self)
+	preload("res://east.gd").new().build(self,builder)
 	plants.draw(self)
 	for key in shapes:
 		var regions := {}
@@ -224,6 +253,11 @@ func build(world):
 			regions[region].append(item)
 		for items in regions.values():
 			draw_batch(key,items)
+	# MultiMeshes own the transforms now.
+	batches.clear()
+	plants.under.clear()
+	plants.crown.clear()
+	plants.limbs.clear()
 
 func draw_batch(key,items):
 	var mm := MultiMesh.new()

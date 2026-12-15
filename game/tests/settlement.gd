@@ -43,6 +43,7 @@ func run():
 	check(b.restore(path) and b.glints==21,"complete pending transaction")
 	check(not b.trade("factor","crown") and not b.trade("loom","tide"),"reject duplicate gear")
 	check(b.trade("factor","silk") and b.glints==25 and b.bag.silk==1,"sell single unit")
+	b.visits.append("pattern")
 	check(b.trade("reed","dusk") and not b.trade("reed","dusk") and b.glints==16,"unique cut in bag")
 	check(not b.trade("factor","dusk") and not b.trade("reed","silk") and b.glints==16,"no cross-shop sales")
 	check(b.change("dusk",false) and not b.change("dusk",false) and not b.trade("reed","dusk"),"equipped once")
@@ -79,7 +80,7 @@ func run():
 		write("",JSON.stringify(d))
 		check(not fresh.restore(path) and fresh.file=="","reject bad currency")
 	d.glints = 16
-	d.version = 4
+	d.version = 5
 	write("",JSON.stringify(d))
 	check(not fresh.restore(path),"unknown future save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

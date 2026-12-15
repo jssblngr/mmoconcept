@@ -75,6 +75,8 @@ func run():
 	b.save()
 	var d = b.record()
 	d.version = 2
+	d.worn = {"Mantle":"ember","Head":""}
+	d.erase("hood")
 	for key in ["profession","stone"]:
 		d.erase(key)
 	for key in ["spirit","pulse","quiet","blow"]:

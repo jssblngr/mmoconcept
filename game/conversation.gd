@@ -89,8 +89,16 @@ func _draw():
 		for key in Wardrobe.PRICES:
 			option(key,"Sell 1 %s  ·  %d glints  ·  Have %d"%[Wardrobe.ITEMS[key].title,Wardrobe.PRICES[key],book.bag.get(key,0)],y,true)
 			y += 80
+	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
+		option("root","Iri uses madder roots.",y)
+		y += 48
 	for key in Wardrobe.STOCK.get(speaker,{}):
-		var label := "Owned" if book.worn.values().has(key) or book.bag.has(key) else "Buy  ·  %d glints"%Wardrobe.STOCK[speaker][key]
+		var price: int = Wardrobe.STOCK[speaker][key]
+		var label := "Buy  ·  1 glint" if price==1 else "Buy  ·  %d glints"%price
+		if book.worn.values().has(key) or book.bag.has(key):
+			label = "Owned"
+		if label!="Owned" and Wardrobe.ITEMS[key].slot=="Mantle" and "pattern" not in book.visits:
+			label = "Carriers only"
 		option(key,Wardrobe.ITEMS[key].title+"    "+label,y,true)
 		y += 80
 	for topic in person.topics:

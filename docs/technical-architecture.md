@@ -1,4 +1,4 @@
-# Architecture at POC 0.34
+# Architecture at POC 0.35
 
 The standard Godot project lives under [game](../game). The entry point is [coast.tscn](../game/coast.tscn). Most objects are created at runtime, so the editor scene tree alone shows little.
 
@@ -10,7 +10,7 @@ See [shared world](multiplayer.md) for ENet, authority, replication, persistence
 | --- | --- |
 | [coast.gd](../game/coast.gd) | Scene setup, input, physics orchestration, visible swing arc, camera, reset and debug display. |
 | [traveler.gd](../game/traveler.gd) | Presents the skinned GLB. Manually advances a phase-synchronized AnimationTree from actual displacement, flash, health and cooldown. No events go back into the encounter. |
-| [motion.gd](../game/motion.gd) | Position, velocity, steering, inertia and collision. Map coordinates increase east and north. World coordinates are east, elevation and negative north. Screen up maps to north. |
+| [motion.gd](../game/motion.gd) | Position, velocity, steering, inertia and collision. Map coordinates increase east and north. World coordinates are east, elevation and negative north. North projects up and right on the default diagonal. |
 | [landscape.gd](../game/landscape.gd) | Seeded geometry and elevation, imported scenery and local terrain shader. A separate detail seed keeps dressing independent of obstacle placement. Populates motion's circle obstacles. Channel and bridge constraints live in motion. |
 | [encounter.gd](../game/encounter.gd) | Fixed step, spawn positions, shared RAT and BRISTLEBACK definitions, individual Creature instances, targeting, pursuit, random draws and messages. |
 | [player.gd](../game/player.gd) | Player tuning constants and per-player Health, Balance, facing, cooldown and feedback state. |
@@ -61,3 +61,11 @@ The entry scene populates the map after obstacle construction and on development
 Death timers run even while the local character is fallen. At 26 or 45 seconds, place the creature without consulting player distance. A nearby spider can notice the traveler on the next tick. The shared server owns both timer and random stream. A solo relaunch or server restart recreates the population.
 
 [Care](../game/care.gd) owns sustained contact, costs and novice raising. The encounter advances the personal timers. Solo and shared play supply candidates to the same solver. Sella’s repeatable exercise uses a private injured stand-in at her position. An old profile without a profession becomes a Traveller with full Spirit. A Healer always owns one stone, with the equipped flag stored separately from clothing. Archive validation rejects unsupported roles, a stone equipped by another role, invalid resources and future versions. Loading older profiles leaves all existing fields intact. Use matching builds after migration. See [network order and save boundaries](multiplayer.md).
+
+## 0.35 · Terrain and clothing
+
+[East](../game/east.gd) extends the landscape through the southern cut. The second river is impassable between bridge decks via shared rectangular walls. Bridge elevation is sampled by the same ground function as travelers. Seven more dens follow the original two spiders and five rats in actor order. Only the original pair enters the historical replay digest. The entire simulation stays resident. Rendering uses independently culled 32 m terrain tiles and existing plant and prop batches. Release temporary instance arrays after upload. Motion indexes static circles after the final resident placement. Prediction, solo movement and the authority use the same order. Long corrections inside overlapping rocks fall back to the full list.
+
+Archive v4 stores five worn slots plus hood state. Versions 1 through 3 retain bag, head and mantle. Migration fills ordinary clothes and equips white linen for existing Healers, stowing flax. A removed piece shows a neutral base layer. A hood hides the circlet until lowered. Both discovery steps use the existing per-character history (root and pattern). Ownership and purchase checks run in the same ledger for solo and server. Loading a newer archive still fails closed.
+
+[Tailoring](../game/tailoring.gd) uses the existing skinned geometry and baked vertex dyes to identify cloth in the bind pose. Preserve the dye ranges when rebuilding the GLBs or replace them with explicit part attributes. Cache up to 24 mesh variants. A procedural cowl follows Head and shares the character material. No new third-party assets. The maps stay outside game/.

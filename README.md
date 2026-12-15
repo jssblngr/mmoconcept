@@ -1,5 +1,5 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.34 lets Travellers become Fighters and Healers in Kettlewick. F5 still plays solo.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.35 opens a continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood. F5 still plays solo.
 
 ## Play together on one Mac
 
@@ -10,7 +10,13 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 [Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [Trusted LAN and save details](docs/multiplayer.md)
 
-![Moonstone care in Kettlewick](docs/art/moonstone.png)
+![Moonstone care in the East Fields](docs/art/expedition/field.jpg)
+
+## The First Expedition
+
+Take the paving south past Bram to the tide clock. Meet Tarn and look for a companion. Ask Vey in Kettlewick about the carriers before going east. Bring a description of the crossing you use. A Healer looking for you will need it.
+
+New Travellers wear a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
 
 ## Choose a path
 
@@ -48,6 +54,8 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | I or Satchel | Stop and inspect gear. Select an icon, then Equip or Remove. The world keeps moving. |
 | R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
 | Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
+| B | Brief local bearings relative to the current camera |
+| F4 | Hide or restore the interface for screenshots. Time keeps moving. |
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 

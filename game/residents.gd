@@ -2,9 +2,15 @@ extends RefCounted
 
 const REACH := 2.65
 const PEOPLE := {
+	"quay":{"title":"Tarn  ·  Sailmaker","place":Vector2(39,-22),"cut":"host","size":Vector3.ONE,
+		"hello":"Welcome to Gullcross. Four roads, three good shirts between us. The carriers are out east again. Some take the pump, some the willow.",
+		"topics":{}},
+	"ash":{"title":"Iri  ·  Keeper of the drying frames","place":Vector2(247,-26),"cut":"reed","size":Vector3.ONE,
+		"hello":"I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
+		"topics":{"What makes that red?":"The roots."}},
 	"care":{"title":"Sella  ·  Well tender","place":Vector2(46.55,22.7),"cut":"care","size":Vector3(.96,.94,.96),
 		"hello":"A moment by the water? You look as though you’ve been somewhere with teeth.",
-		"topics":{"Who lives here?":"Follow the paving west to Kettlewick. Bram teaches by the practice yard. At the inn, ask about work."}},
+		"topics":{"Who lives here?":"West for Kettlewick and work at the inn. Bram teaches by the yard. Go south past him for Gullcross and the tide clock."}},
 	"master":{"title":"Bram  ·  Road guard","place":Vector2(37.7,18.65),"cut":"","size":Vector3(1.19,1.08,1.19),
 		"hello":"Choose what to work on. Endurance adds Health. Poise lets you hold more Balance. Take it out on the rats, then come see me.",
 		"topics":{"Can I change my mind?":"Often, if you like. You keep what you’ve learned. When the rats teach you nothing, cross the arch. Mind the bristles."}},
@@ -17,7 +23,7 @@ const PEOPLE := {
 		"hello":"Barley for the kettle. Silk for the sieve. If you fancy a little brasswork, I make that too.",
 		"topics":{}},
 	"loom":{"title":"Vey  ·  Clothier","place":Vector2(22.75,22.55),"cut":"loom","size":Vector3(.94,1.05,.94),
-		"hello":"The porters wore blue so we could count them home through the dust. The green is just for pleasure.",
+		"hello":"I cut mantles for Iri’s carriers. Look for red wool beyond the eastern river. The road south past Bram leads to Gullcross.",
 		"topics":{"What’s a glint?":"A brass flake stamped with the well ring. Orris pays in them. So does Nib, if you have barley or silk."}},
 	"reed":{"title":"Ula  ·  Salt dyer","place":Vector2(12.8,12.5),"cut":"reed","size":Vector3(.96,1.1,.96),
 		"hello":"Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",

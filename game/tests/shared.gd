@@ -20,6 +20,7 @@ func run():
 	var land = preload("res://landscape.gd").new()
 	root.add_child(land)
 	land.build(map)
+	map.index_map()
 	var w = World.new(map)
 	check(w.join("Mara",2)=="" and w.join("Thorn",3)=="" and w.join("Finn",4)=="","arrival")
 	check(w.join("Mara",5)!="" and w.join("../",5)!="","reject duplicate and invalid")
@@ -59,6 +60,7 @@ func run():
 		w.action(a,5,"answer","factor","grain")
 	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag.is_empty(),"atomic pickup and retry")
 	a.book.rats = 3
+	a.book.visits.append("pattern")
 	m.point = Vector2(29.55,24.15)
 	w.action(a,6,"meet","host","")
 	w.action(a,7,"answer","host","pay")
@@ -130,8 +132,7 @@ func latency(ms):
 	g.fight.rng.seed = 123
 	g.fight.motion.point = Vector2(50,22)
 	var f = preload("res://encounter.gd").new()
-	f.motion.obstacles = map.obstacles
-	f.motion.walls = map.walls
+	f.motion.share_map(map)
 	var pred = Prediction.new()
 	pred.accept(f,w.snapshot(),"Trial")
 	var rng = RandomNumberGenerator.new()
@@ -182,8 +183,7 @@ func load_sample(count):
 	var w = World.new(map)
 	for i in count:
 		var g = World.Guest.new()
-		g.fight.motion.obstacles = map.obstacles
-		g.fight.motion.walls = map.walls
+		g.fight.motion.share_map(map)
 		g.fight.motion.point = Vector2(24+i%10*2,15+floori(i/10.)*2)
 		g.fight.actors = w.habitat.actors
 		g.fight.spiders = w.habitat.spiders
@@ -204,6 +204,8 @@ func load_sample(count):
 			start = Time.get_ticks_usec()
 			bytes = var_to_bytes(w.snapshot()).size()
 			wire.append(Time.get_ticks_usec()-start)
+	if count==2:
+		check(bytes<=1300,"two-player snapshot budget")
 	samples.sort()
 	wire.sort()
 	print("Synthetic ",count," tick median/p95 us ",samples[45],"/",samples[85]," snapshot median us ",wire[15]," bytes ",bytes)

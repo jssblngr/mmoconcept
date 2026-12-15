@@ -9,7 +9,7 @@
 | Movement | Mouse or trackpad toggle, continuous directional steering, variable speed, inertia and manual braking. Positioning is a learned skill. |
 | Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding. Centering or turning away releases it. Preserve the difference between coast and brake. |
 | Progression | Uncapped growth, a substantial veteran advantage and scarce numeric feedback. Switching lessons redirects future gains. Complete untraining is costly. The proposed 30% and whether it applies to experience or ranks remain unresolved. |
-| Art and UI | Painterly realism, recognizable silhouettes, orange starter mantle. Corner HUD, chat and equipment ideas are documented in [art](art.md). Preserve the approved 351b606 environment direction. No starter bag. Keep clothes simple and replaceable on a common skeleton. |
+| Art and UI | Painterly realism, recognizable silhouettes, orange mantle (earned from 0.35). Corner HUD, chat and equipment ideas are documented in [art](art.md). Preserve the approved 351b606 environment direction. No starter bag. Keep clothes simple and replaceable on a common skeleton. |
 | Toolchain | Standard Godot 4.7.2 on Mac and Linux. Coordinate upgrades to avoid surprise scene migrations. GitHub main is the shared playtest source. |
 
 See [vision](vision.md) for longer-term systems and [combat](combat.md) for experimental values. Treat design proposals separately from implemented behavior.
@@ -57,3 +57,13 @@ The [costs and support threshold](economy.md) are original experiments. The last
 The creator described steady contact healing and distinguished Clan Lord’s pulsed self-healing. The [community RankCounter adaptation](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1818-L1878) credits Gorvin. The original calculator was inaccessible here. Kettlewick tries continuous care for both. The creator chose additive Spirit costs and twice the personal Health drain during overlap. Actual [rates](economy.md) remain experimental. Retain distinct rescue verdicts and one payment for a raise.
 
 Remove automatic shoulder decorations from Healers and Fighters. Preserve worn clothing, role names and the small equipped stone. [Clothing slots and access](roadmap.md) belong to 0.35.
+
+## 0.35 · The First Expedition
+
+**Creator decisions.** Keep Kettlewick intact, add an original coastal town and one continuous eastern expedition, preserve player cartography and keep the island unfinished. Offer separate shirt, pants and boot slots, Healer-only white shirts, ordinary Fighter clothing and a restricted mantle with a hood option. Preserve saves and earned possessions.
+
+**Trial.** Put Gullcross south of the village to retain the northern hunt and west sea. Give it a four-way square, sailmaker and tide clock. Let an experienced traveler bypass several dens by teaching a narrow break in the thorn bank. Keep both broad routes available to every profession. A longer recovery stop or a guide should change a party’s odds without a compulsory party size.
+
+Each traveler can learn Iri’s dye secret and tell Vey. This gives an excuse to come home and an individual clothing reward. The more valuable discovery for someone else is how to get a rescuer across safely. Test whether that advice spreads after the original travelers sign off. Avoid adding a permanent map or automatic call for help until we know where human directions fail. A distant stranded player currently needs external communication.
+
+Keep even the old free Ember mantle. Stripping it would change an established silhouette and make a returning player wonder what else went missing. A new character earns it on return. Compare recognition of a white shirt under a mantle with a bare shirt at far zoom. All clothing remains cosmetic.

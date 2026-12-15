@@ -25,6 +25,9 @@ func check_cut(cut: String):
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.dress(cut,"")
+	if cut in ["","ember","fern","tide","dusk"]:
+		actor.dress(cut,"crown","white","oat","surf",cut!="")
+		check(actor.circlet.visible==(cut=="") and is_instance_valid(actor.cowl)==(cut!=""),"headwear")
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	check(outfit.mesh.get_surface_count()==1,"single surface")
 	check(outfit.skin.get_bind_count()==16,"all bones")

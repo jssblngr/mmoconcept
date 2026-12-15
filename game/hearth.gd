@@ -158,6 +158,7 @@ func _input(event):
 		redraw()
 		get_viewport().set_input_as_handled()
 	elif enter:
+		net.coast.survey(false)
 		input.show()
 		input.grab_focus()
 		redraw()

@@ -13,6 +13,7 @@ var following := false
 var info := Label.new()
 var hint := Label.new()
 var debug := false
+var surveying := false
 var age := 0.0
 var zoom := 18.0
 # Rotate only presentation and steering. Saved positions and facing stay in world space.
@@ -49,6 +50,7 @@ func _ready():
 	land.build(motion)
 	add_child(neighbors)
 	neighbors.populate(land)
+	motion.index_map()
 	if get_tree().current_scene==self:
 		fight.populate()
 	add_child(hero)
@@ -231,6 +233,8 @@ func _unhandled_input(event):
 				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 				sync_view()
 			KEY_F3: debug = not debug
+			KEY_F4: survey(not surveying)
+			KEY_B: fight.log_event(bearing())
 			KEY_F6:
 				if net:
 					net.disconnect_user("Choose a traveler to return.")
@@ -248,6 +252,30 @@ func _unhandled_input(event):
 				var win := get_window()
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
+
+func survey(enabled: bool):
+	surveying = enabled
+	hud.visible = not enabled
+	bag_button.visible = not enabled
+	if net:
+		net.lobby.visible = not enabled
+	if enabled:
+		talk.hide()
+		if panel.visible:
+			panel.toggle()
+
+func bearing() -> String:
+	var p: Vector2 = motion.point
+	var area := "Kettlewick coast"
+	if p.y<3:
+		area = "Gullcross"
+		if p.x>70: area = "East farms"
+		if p.x>120: area = "East fields"
+		if p.x>186: area = "Far bank"
+		if p.x>199: area = "Thornwood"
+		if p.distance_to(Vector2(179,-11))<11: area = "Wind pump"
+		if p.distance_to(Vector2(179,-45))<11: area = "Split willow"
+	return area+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
 	var heading: Vector2 = motion.steer(offset,height)
@@ -303,6 +331,10 @@ func present(travel: Vector2, dt: float):
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()
+	if surveying:
+		for control in [hint,info,action,mend,stone]:
+			control.hide()
+		return
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom,VIEWS[view_index]]
@@ -341,7 +373,7 @@ func build_font():
 
 func refresh():
 	hero.show_stone(book.stone)
-	hero.dress(book.worn.Mantle,book.worn.Head)
+	hero.outfit_from(book)
 	panel.refresh(book)
 
 func persist():
@@ -357,6 +389,7 @@ func equip():
 	persist()
 
 func open_bag():
+	survey(false)
 	talk.hide()
 	stop()
 	panel.toggle()
@@ -509,6 +542,7 @@ func threatened() -> bool:
 	return fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
 
 func converse(id: String):
+	survey(false)
 	if not id or Residents.nearest(motion.point)!=id or threatened() or fight.player.health<=0:
 		return
 	stop()

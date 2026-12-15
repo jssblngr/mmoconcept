@@ -1,30 +1,39 @@
-# The Clearing · POC 0.34 · Character Identity
+# The Clearing · POC 0.35 · The First Expedition
 
-**Ready for Mac review.** [The First Healer and Character Identity](0.33-0.34.md) are implemented together. [Linux verification](playtesting.md#034--character-identity) and [prototype tuning](economy.md) are separate from creator acceptance. No expedition work began.
+**Ready for Mac playtesting.** Kettlewick and Gullcross share one continuous coast. The east road opens into two approaches to the river. The playable world ends in the first belt of Thornwood. See [design references](0.35-world-geography.md), [tuning](economy.md), [implementation](technical-architecture.md) and [Linux checks](playtesting.md#035--the-first-expedition).
 
-![Restoring a Fighter on the common at normal zoom](art/moonstone.png)
+![Gullcross tide clock and the four approaches](art/expedition/gullcross.jpg)
 
-[Choice at 800 × 450](art/choice.png) · [Healer portrait](art/healer.png) · [Shared play](multiplayer.md) · [Earlier meetup](art/meeting.jpg)
+[Farm fork](art/expedition/farm.jpg) · [Southern fields](art/expedition/cart.jpg) · [Wind pump](art/expedition/pump.jpg) · [Split willow](art/expedition/willow.jpg) · [Field care](art/expedition/field.jpg) · [Hood and satchel](art/expedition/hood.jpg)
 
 ## Mac walkthrough
 
-1. Pull main in GitHub Desktop, import game/project.godot in standard Godot 4.7.2 and stop play. Double-click **Kettlewick.command** in Finder and leave Terminal open. Pick two fresh names to try initiation. Returning names keep their history. F5 remains a separate solo character.
-2. Click once to steer, again to coast. Try Enter and a greeting while steering. Walk east along the paving past the blue well. In the malt house each Traveller should press toward a different rat until it falls. Existing practice already qualifies. Meet Bram by the practice fence for a lesson whenever you like.
-3. Return to Sella just west of the blue ring. Ask about each path and postpone once. Confirm Fighter in one window and Healer in the other. The choice is permanent. Inspect the outfit in I, change a mantle if available and compare both windows. Stow and re-equip the stone.
-4. As Healer, ask to practise on Sella’s hand. Click **past** her to steer toward her and keep pressing until she responds. Watch Health and Spirit drain gradually. While still pressing, tap **M** to mend yourself too. Watch your Health turn upward and Spirit drain faster. Tap **M** again to stop self-care. Finish the exercise and try the mouse button alone. The Spirit notch marks the reserve for one light rescue. This exercise repeats in solo too.
-5. Stand close at the inn entrance and try P. Go north through the arch to the eastern bristleback. Put the Fighter in front and press toward the creature. Steer the Healer toward the Fighter from behind. Compare the Healer’s facing in both windows as the pair settles. Both should pulse blue while the Fighter’s red bar fills. Press M, then release steering. Only the Healer should keep glowing while self-care continues. Stop early to save Spirit. A full bar disappears.
-6. One mouse switches focus and stops steering. For a solo rehearsal, take a bite, withdraw south and switch windows to heal. For sustained pressure use two people on a [trusted LAN](multiplayer.md). Face the spider with high Balance to favor a light fall. A Healer can raise it by pressing toward the fallen player. A deep fall needs **E** to return wounded in this trial. Sella still offers free recovery.
-7. F6 and re-enter the same name. Close both clients, type **q** then Return in Terminal, relaunch and check both characters. Check the same clothing, lesson, position, injury and stone state. Spirit recovers during online play. Record F3 frame rate in both windows, Retina legibility, how easily the pair held formation and whether the rescue felt predictable.
+1. Pull main with GitHub Desktop. Import game/project.godot in standard Godot 4.7.2. F5 uses its own solo character. For shared play, stop F5 and double-click **Kettlewick.command**. Keep Terminal open. Two humans on a [trusted LAN](multiplayer.md) are best for sustained steering. Switching windows stops steering.
+2. Reopen existing characters, then compare fresh names. Each newcomer can take a rat east of the well and choose a permanent path at Sella. Check the Healer’s white shirt, stone, glow and self-care. Check any existing mantles, circlets, studies and injuries. Try I to turn the portrait and change pieces independently. A raised hood covers a circlet.
+3. Ask Vey about the carriers. Take the lantern road south past Bram. On the diagonal, south is down-left and east is down-right. Use B for bearings, V to compare angles and F4 for a clean shot. Meet at the Gullcross clock. Three rats earn a one-time payment at the inn that buys all three alternatives at Tarn’s.
+4. Walk east together. Split briefly in the farms, then try to find each other by describing what you see. Enter speaks only nearby. Record what you called the meeting spot. At a bristleback, press the Fighter forward and steer the Healer into their back. Break off together if Spirit runs low. Save the notch for a light fall. The Healer can raise by pressing into the fallen player. A deep fall needs E to return wounded.
+5. Find the red wool and talk to its keeper. Each traveler should ask for themselves. Try a different crossing on the way back. Tell Vey what you learned and compare both clients with a hood up and down. F6 and sign back in, then close the windows, type **q** and Return in Terminal, relaunch and check both outfits and positions.
+6. Repeat with a third person using only a player-made sketch or description. Time the first walk, guided return and rescue separately. Record the first wrong turn, any obscured bites and F3 frame rates at normal and maximum zoom after 1 and 30 minutes. Keep the route spoiler below for a second attempt.
+
+<details>
+<summary>Guide’s notes and discovery spoilers</summary>
+
+The wind pump marks the northern wooden span. Save time to regroup across it. The stone bridge by the split willow leads to a quieter bank. Look for [two pale cairns](art/expedition/gap.jpg) in the thorn bank between the two broad routes. The second hedge has a long southern end. [Iri’s drying frames](art/expedition/madder.jpg) stand beyond it. Learn the source of the dye and bring the news to Vey in Kettlewick. Existing Ember owners keep their original mantle and unlock the other cuts without receiving a duplicate.
+
+</details>
 
 ## Creator feedback
 
-**0.34 Mac review** — The creator liked the glow intensity and requested a slightly slower pulse. Both layers now pulse every 1.12 seconds, up from 0.90 seconds. The new cadence awaits review.
+**Milestone handoff** — The creator confirmed 0.33 and 0.34 complete and playtested. Preserve the diagonal, motion, contact, facing, continuous care and blue glow. Sound and PvP stay deferred.
+
+
+**0.34 Mac review** — The creator liked the glow intensity and requested a slightly slower pulse. Both layers now pulse every 1.12 seconds, up from 0.90 seconds.
 
 **0.34 paired play** — The Healer sometimes appeared to face away on their own screen while the other player saw them facing the wound. The creator wants facing to remain trustworthy for directional damage and a prominent blue pulse on both participants. Self-care should light the Healer alone. Sound stays deferred.
 
 **0.34 follow-up** — Continuous companion healing is slower than the well. Self-care is continuous by experiment. During overlap, add Spirit costs and double the personal Health drain. Both roles keep their ordinary outfit. See [clothing plans for 0.35](roadmap.md).
 
-**During 0.34** — Requested a small red bar only while wounded and a smaller stone in the hand. Both changes are in the linked renders. Mac playtest pending.
+**During 0.34** — Requested a small red bar only while wounded and a smaller stone in the hand. Both changes are in the linked renders.
 
 **Creator feedback on 0.31** — Approved in full, including Kettlewick, smaller passive rats, wider bristleback awareness, randomized respawns while camping and the default 30° view. The diagonal is substantially closer to the concept art. Preserve the feel and the single-player F5 workflow.
 

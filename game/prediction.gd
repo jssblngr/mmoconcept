@@ -50,14 +50,7 @@ func accept(f,frame,who) -> bool:
 	var before: Vector2 = f.motion.point
 	for i in f.actors.size():
 		var s = f.actors[i]
-		var data = frame[2][i]
-		s.point = data[0]
-		s.facing = data[1]
-		s.health = data[2]
-		s.alert = data[3]
-		s.flash = data[4]
-		s.lunge = data[5]
-		s.dead_time = data[6]
+		s.read_from(frame[2],i*s.WIDTH)
 	pose(f.player,row)
 	f.motion.point = row[0]
 	f.motion.velocity = row[1]

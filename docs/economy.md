@@ -1,4 +1,4 @@
-# Kettlewick tuning · 0.31
+# Kettlewick and Gullcross tuning · 0.35
 
 All numbers are prototype values. See [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [residents](../game/residents.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -7,6 +7,8 @@ All numbers are prototype values. See [encounter](../game/encounter.gd), [charac
 | Granary rat | 9% one sun barley, otherwise empty | Nib pays two brass glints for grain for the kettle |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
+| Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
+| Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |
 | Vey | Fern mantle for three or Tidekeeper’s cape for six | Appearance, mutually exclusive mantle slot |
 | Nib | Bristle circlet for five | Appearance, head slot |
 | Special merchant | Nine for an exclusive cut | Save and explore |

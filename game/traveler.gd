@@ -105,7 +105,19 @@ const CUTS = {"ember": MODEL, "tide": preload("res://art/tide.glb"),
 static var skins := {}
 var circlet: BoneAttachment3D
 
-func dress(cut: String, head: String):
+const Tailoring = preload("res://tailoring.gd")
+var cowl: BoneAttachment3D
+var attire := []
+
+func outfit_from(book):
+	var w = book.worn
+	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood)
+
+func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false):
+	var next := [cut,head,shirt,pants,boots,hood]
+	if attire==next:
+		return
+	attire = next
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	if not skins.has(cut):
 		var source = CUTS[cut].instantiate()
@@ -114,6 +126,19 @@ func dress(cut: String, head: String):
 		source.free()
 	outfit.mesh = skins[cut][0]
 	outfit.skin = skins[cut][1]
+	if shirt!="npc":
+		outfit.mesh = Tailoring.cloth(outfit.mesh,cut,shirt,pants,boots)
+	if cowl:
+		cowl.free()
+		cowl = null
+	if hood and cut:
+		cowl = BoneAttachment3D.new()
+		skeleton.add_child(cowl)
+		cowl.bone_name = "Head"
+		var hood_mesh := MeshInstance3D.new()
+		hood_mesh.mesh = Tailoring.cowl(Color(preload("res://wardrobe.gd").ITEMS[cut].color).darkened(.27))
+		hood_mesh.material_override = preload("res://art/traveler.tres")
+		cowl.add_child(hood_mesh)
 	if head == "" and not circlet:
 		return
 	if not circlet:
@@ -128,7 +153,7 @@ func dress(cut: String, head: String):
 		ornament(band,Vector3(0,.168,0),Vector3(1,1.4,1.15),"efb24c")
 		for side in [-1,1]:
 			ornament(SphereMesh.new(),Vector3(side*.107,.208,0),Vector3(.045,.15,.05),"e05328").rotation.z = -.43*side
-	circlet.visible = head != ""
+	circlet.visible = head != "" and not hood
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:
 	var jewel := MeshInstance3D.new()

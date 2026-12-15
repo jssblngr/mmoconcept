@@ -5,7 +5,8 @@ signal changed
 signal dismissed
 const ACTION := Rect2(21,513,306,37)
 var book
-var selected := "ember"
+const HOOD := Rect2(252,212,88,38)
+var selected := "flax"
 var worn := true
 var mirror := SubViewport.new()
 var actor := preload("res://traveler.gd").new()
@@ -40,9 +41,9 @@ func _ready():
 func refresh(profile):
 	book = profile
 	actor.show_stone(book.stone)
-	actor.dress(book.worn.Mantle,book.worn.Head)
+	actor.outfit_from(book)
 	if not book.bag.has(selected) and not book.worn.values().has(selected):
-		selected = "ember"
+		selected = "flax"
 	worn = book.worn.values().has(selected)
 	queue_redraw()
 
@@ -67,6 +68,11 @@ func _gui_input(event):
 			dismissed.emit()
 		elif p.y>=268 and p.y<=313:
 			actor.rotation.y += .85 if p.x<174 else -.85
+		elif HOOD.has_point(p) and book.worn.Mantle:
+			if request_change.has_connections():
+				request_change.emit("hood",book.hood)
+			elif book.change("hood",book.hood):
+				changed.emit()
 		elif ACTION.has_point(p):
 			if request_change.has_connections():
 				request_change.emit(selected,worn)
@@ -105,10 +111,15 @@ func _draw():
 		draw_circle(Vector2(174,170),110-i*13,Color("e9ad4610"))
 	draw_arc(Vector2(174,170),106,0,TAU,96,Color("af905773"),1,true)
 	draw_texture_rect(mirror.get_texture(),Rect2(94,60,160,219),false)
-	for i in 2:
-		var slot: String = ["Mantle","Head"][i]
-		socket(24+i*246,125,book.worn[slot],true)
-		title(slot,200,14,MUTED,10+i*246,82)
+	for i in 5:
+		var slot: String = ["Shirt","Pants","Boots","Head","Mantle"][i]
+		var x := 29 if i<3 else 274
+		var y := 55+71*(i%3)
+		socket(x,y,book.worn[slot],true)
+		title(slot,y+64,14,MUTED,x-19,82)
+	if book.worn.Mantle:
+		frame(HOOD,DARK,GOLD)
+		title("Lower hood" if book.hood else "Raise hood",236,13,PAPER,252,88)
 	var detail := "Turn left   ·   Turn right"
 	if book.profession=="Traveller":
 		detail = "Choose a path at Sella’s well" if book.practice else "Hunt a rat east of the well, then see Sella"
@@ -117,12 +128,12 @@ func _draw():
 	title(detail,299,14,MUTED)
 	title("S A T C H E L    ·    %d glints"%book.glints,336,14,GOLD)
 	var ids: Array = book.bag.keys()
-	for i in 7:
-		socket(13+46*i,351,ids[i] if i<ids.size() else "",false)
+	for i in 14:
+		socket(13+46*(i%7),344+50*int(i/7),ids[i] if i<ids.size() else "",false)
 	var item = Wardrobe.ITEMS[selected]
-	title(item.title,437,19)
-	title(item.note,464,14,MUTED)
-	title(("Worn   ·   " if worn else "")+item.slot+"   ·   Appearance" if item.slot else "Trade good",488,14,GOLD)
+	title(item.title,463,17)
+	title(item.note,483,13,MUTED)
+	title(("Worn   ·   " if worn else "")+item.slot+"   ·   Appearance" if item.slot else "Trade good",504,13,GOLD)
 	frame(ACTION,Color("344838") if ACTION.has_point(hover) else Color("203630"),GOLD)
 	title(("Remove" if worn else "Equip") if item.slot else "Stored in satchel",538,16)
 	title(book.lesson(),583,14,MUTED)

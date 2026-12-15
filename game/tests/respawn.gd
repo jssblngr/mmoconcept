@@ -29,7 +29,7 @@ func run():
 				if s!=other:
 					check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation")
 	check(fight.rng.state==rolls,"spawns do not consume combat rolls")
-	for index in [0,1,2,3,4,5,6]:
+	for index in fight.actors.size():
 		var points := []
 		for mode in ["camp","away","fallen"]:
 			var test := Encounter.new(world)

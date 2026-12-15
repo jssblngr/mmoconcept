@@ -1,6 +1,14 @@
 extends RefCounted
 
+const BASICS := {"Shirt":"flax","Pants":"slate","Boots":"hide"}
 const ITEMS := {
+	"flax":{"title":"Flax shirt","slot":"Shirt","note":"Sea green, with brass buttons.","color":"31888b"},
+	"white":{"title":"Well linen","slot":"Shirt","note":"White linen reserved for Healers.","color":"fffdf7"},
+	"rust":{"title":"Madder shirt","slot":"Shirt","note":"The red of a harbour sunset.","color":"cf4d32"},
+	"slate":{"title":"Slate pants","slot":"Pants","note":"Soft charcoal twill.","color":"62586e"},
+	"oat":{"title":"Oat pants","slot":"Pants","note":"Stout canvas in harvest gold.","color":"e8ac53"},
+	"hide":{"title":"Hide boots","slot":"Boots","note":"Chestnut leather with buckled cuffs.","color":"a45c32"},
+	"surf":{"title":"Surf boots","slot":"Boots","note":"Dyed blue with salt and woad.","color":"418bbe"},
 	"ember": {"title":"Ember mantle","slot":"Mantle","note":"Road wool with a long copper drape.","color":"ec7231"},
 	"fern": {"title":"Fern mantle","slot":"Mantle","note":"Deep green wool with a saffron selvage.","color":"65a45a"},
 	"dusk": {"title":"Vesper tails","slot":"Mantle","note":"Split indigo silk with a starry border.","color":"9365c8"},
@@ -14,14 +22,18 @@ const SAVE := "user://clearing-v1.json"
 var reviewing := ""
 var profession := "Traveller"
 var stone := false
-var worn := {"Mantle":"ember","Head":""}
+var hood := false
+var worn := {"Mantle":"","Head":"","Shirt":"flax","Pants":"slate","Boots":"hide"}
 var bag := {}
 var practice := 0
 var file := ""
 var rolls := RandomNumberGenerator.new()
 
 func change(id: String, remove: bool) -> bool:
-	if not ITEMS.has(id):
+	if id=="hood" and worn.Mantle:
+		hood = not remove
+		return true
+	if not ITEMS.has(id) or (id=="white" and profession!="Healer"):
 		return false
 	var slot: String = ITEMS[id].slot
 	if slot == "" or (remove and worn[slot]!=id) or (not remove and not bag.has(id)):
@@ -29,6 +41,8 @@ func change(id: String, remove: bool) -> bool:
 	if worn[slot] != "":
 		add(worn[slot])
 	worn[slot] = "" if remove else id
+	if slot=="Mantle" and remove:
+		hood = false
 	if not remove:
 		bag[id] -= 1
 		if bag[id] == 0:
@@ -38,7 +52,7 @@ func change(id: String, remove: bool) -> bool:
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
 
-const STOCK := {"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
+const STOCK := {"quay":{"rust":1,"oat":1,"surf":1},"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
 const PRICES := {"grain":2,"silk":4}
 const LESSONS := ["Endurance","Poise"]
 const FIRST_PAY := 3
@@ -59,6 +73,8 @@ func trade(who: String,id: String) -> bool:
 		if bag[id]==0:
 			bag.erase(id)
 		return true
+	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
+		return false
 	var price: int = STOCK.get(who,{}).get(id,-1)
 	if price<0 or glints<price or bag.has(id) or worn.values().has(id):
 		return false
@@ -96,6 +112,9 @@ func choose(role: String) -> bool:
 		return false
 	profession = role
 	stone = role=="Healer"
+	if stone:
+		add("white")
+		change("white",false)
 	reviewing = ""
 	apply_training()
 	return true
@@ -154,7 +173,7 @@ func save() -> bool:
 	return archive.write(file,record())
 
 func record() -> Dictionary:
-	return {"version":3,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":4,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -172,8 +191,14 @@ func restore(path: String) -> bool:
 func restore_record(data):
 	profession = data.get("profession","Traveller")
 	stone = data.get("stone",false)
-	worn = data.worn
-	bag = data.bag
+	hood = data.get("hood",false)
+	worn = data.worn.duplicate()
+	bag = data.bag.duplicate()
+	if data.get("version",1)<4:
+		worn.merge(BASICS)
+		if profession=="Healer":
+			add("white")
+			change("white",false)
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)

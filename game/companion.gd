@@ -64,9 +64,12 @@ func animate(coast,dt):
 		tag.text = name_tag+" · "+row[15]+condition
 		update_health_bar()
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
-	if clothing!=[row[9],row[10]]:
-		clothing = [row[9],row[10]]
-		dress(row[9],row[10])
+	var outfit := [row[9],row[10]]
+	if row.size()>=25:
+		outfit.append_array(row.slice(21,25))
+	if clothing!=outfit:
+		clothing = outfit
+		dress.callv(outfit)
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)
@@ -76,7 +79,7 @@ func animate(coast,dt):
 	if streak:
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
-	tag.visible = (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44
+	tag.visible = not coast.surveying and ((bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
 
 func update_health_bar():
 	bar.visible = state.health<state.vitality
