@@ -42,7 +42,7 @@ func start(args):
 		return
 	lobby = Lobby.new()
 	add_child(lobby)
-	lobby.build(self,who)
+	lobby.build(self,who,"guest" in args)
 	multiplayer.connected_to_server.connect(func(): enter.rpc_id(1,who))
 	multiplayer.connection_failed.connect(disconnect_user.bind("Could not reach Kettlewick."))
 	multiplayer.server_disconnected.connect(disconnect_user.bind("The server closed."))
@@ -53,7 +53,29 @@ func start(args):
 	if "auto" in args:
 		connect_user(who)
 
+static func private_address(ip: String) -> bool:
+	var parts := ip.split(".")
+	if parts.size()!=4:
+		return false
+	for part in parts:
+		var n := part.to_int()
+		if n<0 or n>255 or str(n)!=part:
+			return false
+	var second := parts[1].to_int()
+	match parts[0]:
+		"10": return true
+		"100": return second>=64 and second<=127
+		"172": return second>=16 and second<=31
+		"192": return second==168
+	return ip=="127.0.0.1"
+
 func connect_user(value: String):
+	if lobby.host_field:
+		address = lobby.host_field.text.strip_edges()
+		if not private_address(address):
+			lobby.show_login("Enter a private IPv4 address without a port.")
+			lobby.host_field.grab_focus()
+			return
 	who = value.strip_edges().capitalize()
 	if not World.valid_name(who):
 		lobby.show_login("Use 2–16 letters, A to Z.")

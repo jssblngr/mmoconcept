@@ -43,6 +43,8 @@ var net
 
 func _ready():
 	var args := OS.get_cmdline_user_args()
+	if OS.has_feature("friend_client"):
+		args = PackedStringArray(["client","guest"])
 	if "server" in args or "client" in args:
 		net = preload("res://shared.gd").new()
 		net.name = "Shared"

@@ -20,6 +20,10 @@ func run():
 	scene.set_physics_process(false)
 	var net = scene.net
 	net.set_physics_process(false)
+	for ip in ["10.0.0.1","172.31.0.1","192.168.1.2","100.64.0.1","100.127.255.254","127.0.0.1"]:
+		check(net.private_address(ip),"allow friend address "+ip)
+	for ip in ["","0.0.0.0","8.8.8.8","100.63.255.255","100.128.0.1","172.32.0.1","10.1.1.256","10.1.2","10.0.0.1:32732"]:
+		check(not net.private_address(ip),"reject address "+ip)
 	var chat = net.lobby
 	chat.set_process(false)
 	var world = net.World.new(scene.motion)

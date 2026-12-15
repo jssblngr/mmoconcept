@@ -324,3 +324,7 @@ The paired walk took 103.4 simulated seconds outbound via the beacon and 69.8 re
 Run tests/headland_views.gd like tests/east_views.gd above. Reviewed six 1280 × 720 software renders at zoom 9–25 including the fork, both paths, arrival, rats and farmland. The separate peer run passed the staged hunt, bridge crossing, clothing, care, rescue, reconnect and restart checks. The two-traveler synthetic snapshot remains 1,088 bytes.
 
 Launcher smoke tests used Linux Bash, headless clients with automated login, the real ENet server on loopback and isolated Godot directories. Both names reopened separate files in the two save directories. The launcher rejected public, wildcard and malformed addresses. Verify Finder, Windows, private networking across households, human rescue communication and sustained M1 performance separately.
+
+## Windows friend export
+
+The Windows x86-64 preset uses the official Godot 4.7.2 stable release template. Verified the template archive against the release SHA-512 list and compared Kettlewick.exe byte for byte with the official template. The exported PCK was run with the matching Linux release runtime on a virtual display. At 800 × 450 the host and traveler fields fit, Enter moved focus and submitted the name, and the server logged the same traveler arriving, departing with F6 and rejoining. Chat tests validate private address ranges and reject malformed and public addresses. ZIP integrity and bundled engine notices checked. Native Windows launch, Windows graphics drivers and a remote connection to a Mac remain to be tested.

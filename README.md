@@ -1,7 +1,7 @@
 # mmoconcept
 The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.35 opens a continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood. F5 still plays solo.
 
-For two computers see [Play with a trusted friend](docs/friend-playtest.md). Host and Join use a separate world. Keep access private because names reopen saves.
+For two computers see [Play with a trusted friend](docs/friend-playtest.md). The Mac can host a standalone Windows x64 guest. Host and Join use a separate world. Keep access private because names reopen saves.
 
 ## Play together on one Mac
 

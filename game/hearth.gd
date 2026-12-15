@@ -2,6 +2,7 @@ extends CanvasLayer
 
 var net
 var gate := PanelContainer.new()
+var host_field: LineEdit
 var field := LineEdit.new()
 var status := Label.new()
 var join := Button.new()
@@ -27,7 +28,7 @@ func skin(control,style: String):
 	control.add_theme_stylebox_override(style,border)
 	control.add_theme_color_override("font_color",Color("fff0ce"))
 
-func build(owner_net,who):
+func build(owner_net,who,guest:=false):
 	net = owner_net
 	add_child(gate)
 	gate.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -45,6 +46,13 @@ func build(owner_net,who):
 	title.add_theme_font_size_override("font_size",25)
 	for item in [title,status,field,join]:
 		stack.add_child(item)
+	if guest:
+		host_field = LineEdit.new()
+		host_field.placeholder_text = "Host’s Tailscale or LAN IPv4 address"
+		skin(host_field,"normal")
+		stack.add_child(host_field)
+		stack.move_child(host_field,2)
+		host_field.text_submitted.connect(func(_value): field.grab_focus())
 	field.text = who
 	field.max_length = 16
 	field.placeholder_text = "Traveler’s name"
@@ -72,7 +80,11 @@ func build(owner_net,who):
 	input.max_length = 160
 	input.placeholder_text = "Speak nearby   ·   Esc to cancel"
 	skin(input,"normal")
-	show_login("Choose a new name or return with your old one.")
+	if guest:
+		show_login("Join a trusted friend using their private address.")
+		host_field.grab_focus()
+	else:
+		show_login("Choose a new name or return with your old one.")
 
 func show_login(message):
 	for bubble in bubbles.values():
@@ -82,12 +94,16 @@ func show_login(message):
 	box.hide()
 	status.text = message
 	input.clear()
+	if host_field:
+		host_field.editable = true
 	field.editable = true
 	join.disabled = false
 	field.grab_focus()
 	field.select_all()
 
 func waiting():
+	if host_field:
+		host_field.editable = false
 	field.editable = false
 	join.disabled = true
 	status.text = "Waiting at the gate…"
