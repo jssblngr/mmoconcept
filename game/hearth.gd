@@ -75,6 +75,7 @@ func show_login(message):
 	gate.show()
 	box.hide()
 	status.text = message
+	input.clear()
 	field.editable = true
 	join.disabled = false
 	field.grab_focus()
@@ -90,6 +91,8 @@ func arrive(who):
 	box.show()
 	input.hide()
 	lines.clear()
+	expanded = false
+	linger = 0
 	toggle.text = who+"    ·    Enter to speak    ·    Conversation  ▴"
 	redraw()
 

@@ -142,3 +142,11 @@ func dye(who: String):
 	var cloth = preload("res://art/traveler.tres").duplicate()
 	cloth.albedo_color = Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4])
 	outfit.material_override = cloth
+
+func show_arc(streak,state):
+	var elapsed: float = state.INTERVAL-state.cooldown
+	streak.visible = elapsed>=.08 and elapsed<.25 and state.health>0
+	if streak.visible:
+		var tip := arc_anchor()
+		streak.position.y = tip.y
+		streak.rotation.y = atan2(-tip.x,-tip.z)-.935

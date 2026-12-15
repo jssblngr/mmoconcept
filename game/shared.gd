@@ -48,6 +48,7 @@ func start(args):
 	multiplayer.server_disconnected.connect(disconnect_user.bind("The server closed."))
 	coast.panel.request_change.connect(func(id,remove): send("wear",id,"off" if remove else "on"))
 	coast.hud.shared = true
+	coast.hud.hide()
 	coast.bag_button.hide()
 	if "auto" in args:
 		connect_user(who)
@@ -71,13 +72,15 @@ func disconnect_user(reason: String):
 	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	coast.stop()
+	coast.fight.events.clear()
 	coast.talk.hide()
 	if coast.panel.visible:
 		coast.panel.toggle()
 	coast.action.hide()
+	coast.hud.hide()
 	coast.bag_button.hide()
 	for other in others.values():
-		other.actor.queue_free()
+		other.queue_free()
 	others.clear()
 	prediction = Prediction.new()
 	lobby.show_login(reason)
@@ -129,6 +132,10 @@ func command(number: int,verb: String,id: String,key: String):
 	var g = sender()
 	if not g or number<=g.request:
 		return
+	if verb=="halt":
+		g.request = number
+		g.halt()
+		return
 	if verb=="say":
 		g.request = number
 		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
@@ -141,7 +148,7 @@ func command(number: int,verb: String,id: String,key: String):
 		return
 	var result = world.action(g,number,verb,id,key)
 	if result:
-		update_record.rpc_id(g.peer,g.book.record(),[],result,id)
+		update_record.rpc_id(g.peer,{},[],result,id)
 
 func send(verb: String,id:="",key:=""):
 	if online:
@@ -199,6 +206,7 @@ func snapshot(frame: Array):
 		coast.hero.dye(who)
 		coast.panel.actor.dye(who)
 		coast.age = 15
+		coast.hud.show()
 		coast.bag_button.show()
 		lobby.arrive(who)
 		get_window().title = who+"  ·  Kettlewick"
@@ -217,7 +225,7 @@ func snapshot(frame: Array):
 			coast.bundles.back().serial = n
 	for name_tag in others.keys():
 		if not frame[1].has(name_tag):
-			others[name_tag].actor.queue_free()
+			others[name_tag].queue_free()
 			others.erase(name_tag)
 	for name_tag in frame[1]:
 		if name_tag==who:
@@ -227,8 +235,8 @@ func snapshot(frame: Array):
 			var actor = preload("res://companion.gd").new()
 			coast.add_child(actor)
 			actor.setup(name_tag,data)
-			others[name_tag] = {"actor":actor}
-		others[name_tag].actor.receive(data,frame[0])
+			others[name_tag] = actor
+		others[name_tag].receive(data,frame[0])
 
 func play(heading: Vector2,dt: float):
 	if not online:
@@ -241,7 +249,7 @@ func play(heading: Vector2,dt: float):
 	for s in f.actors:
 		s.clock += dt
 	for other in others.values():
-		other.actor.animate(coast,dt)
+		other.animate(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset
 	var travel := display-previous
 	previous = display

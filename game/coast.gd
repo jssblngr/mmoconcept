@@ -143,6 +143,8 @@ func stop():
 
 func _notification(what):
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if net and net.online:
+			net.send("halt")
 		stop()
 		persist()
 
@@ -185,6 +187,9 @@ func _unhandled_input(event):
 				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 				sync_view()
 			KEY_F3: debug = not debug
+			KEY_F6:
+				if net:
+					net.disconnect_user("Choose a traveler to return.")
 			KEY_R:
 				if not net:
 					reset(event.shift_pressed and event.ctrl_pressed)
@@ -244,12 +249,7 @@ func present(travel: Vector2, dt: float):
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
 	hero.pose(travel,dt,fight.player)
-	var elapsed: float = Encounter.Player.INTERVAL-fight.player.cooldown
-	streak.visible = elapsed>=.08 and elapsed<.25 and fight.player.health>0
-	if streak.visible:
-		var tip := hero.arc_anchor()
-		streak.position.y = tip.y
-		streak.rotation.y = atan2(-tip.x,-tip.z)-.935
+	hero.show_arc(streak,fight.player)
 	sync_view()
 	info.visible = debug
 	if debug:

@@ -65,7 +65,7 @@ func run():
 				net.snapshot(world.snapshot())
 			var display: Vector2 = scene.motion.point+net.prediction.offset
 			for other in net.others.values():
-				other.actor.animate(scene,1./60)
+				other.animate(scene,1./60)
 			scene.present(display-net.previous,1./60)
 			net.previous = display
 		await RenderingServer.frame_post_draw

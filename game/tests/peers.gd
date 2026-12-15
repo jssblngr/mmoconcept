@@ -45,13 +45,13 @@ func run():
 	buddy = "Thorn" if lead else "Mara"
 	await until(func(): return net.online,"join")
 	if "resume" in OS.get_cmdline_user_args():
-		await until(func():return coast.book.practice==40 and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==40 and coast.book.glints==2,"resume after restart")
+		await until(func():return coast.book.practice==74 and coast.book.worn.Mantle=="fern" and coast.book.lessons.Endurance==74 and coast.book.glints==2,"resume after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
 	net.send("say","","By the well, café ☀")
 	net.send("wear","ember","off")
-	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].actor.clothing==["",""],"speech and equipment")
+	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].clothing==["",""],"speech and equipment")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -60,6 +60,19 @@ func run():
 	coast.stop()
 	await until(func():return coast.motion.point.distance_to(start)>1,"movement")
 	mark(net.who)
+	await until(func():return coast.motion.point.x>50,"malt house")
+	for i in range(2,5):
+		var rat = coast.fight.actors[i]
+		if lead:
+			for j in 250:
+				if not rat.health:
+					break
+				coast.following = true
+				net.play(coast.motion.point.direction_to(rat.point),1./60)
+				await physics_frame
+			coast.stop()
+		await until(func():return rat.health==0,"shared rat "+str(i))
+	mark(net.who+"rats")
 	if lead:
 		await until(func():return coast.motion.point.distance_to(Vector2(29.55,24.15))<.3,"inn")
 		coast.interact()
@@ -85,7 +98,7 @@ func run():
 		coast.respond("aid")
 		await until(func():return coast.fight.player.health>=100,"care")
 	else:
-		await until(func():return net.others[buddy].actor.clothing==["fern",""],"other mantle")
+		await until(func():return net.others[buddy].clothing==["fern",""],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
 		net.send("say","","Out of earshot")
 		await until(func():return net.lobby.lines.size()==3,"speaker echo")
@@ -104,14 +117,14 @@ func run():
 			break
 	coast.stop()
 	net.play(Vector2.ZERO,1./60)
-	await until(func():return coast.book.practice==40 and spider.health==0,"shared kill and XP")
+	await until(func():return coast.book.practice==(74 if lead else 40) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
 	if lead:
 		await until(func():return seen("Thornkill"),"both credited")
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.connect_user("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==40 and coast.motion.point.x>49,"reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==74 and coast.motion.point.x>49,"reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -124,9 +137,18 @@ func stage_hunt():
 	var w = net.world
 	var a = w.people.Mara
 	var m = a.fight.motion
-	# Supply work history and one drop, and cut the walks between services.
-	a.book.rats = 3
-	a.changed = true
+	# Deterministic yard. Both clients observe the same three deaths.
+	w.habitat.spawn_rng.seed = 328
+	w.habitat.populate()
+	a.fight.rng.seed = 123
+	a.book.rolls.seed = 23
+	a.halt()
+	m.point = Vector2(53,22)
+	w.people.Thorn.halt()
+	w.people.Thorn.fight.motion.point = Vector2(52,21)
+	await until(func():return seen("Mararats") and seen("Thornrats") and a.book.rats==3,"three rats")
+	w.drops.clear()
+	# Supply one drop and cut the walks between services.
 	a.halt()
 	m.point = Vector2(29.55,24.15)
 	await until(func():return a.book.paid,"paid")
