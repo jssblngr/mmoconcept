@@ -12,6 +12,7 @@ var toggle := Button.new()
 var lines := []
 var expanded := false
 var linger := 0.0
+var bubbles := {}
 
 func skin(control,style: String):
 	var border := StyleBoxFlat.new()
@@ -53,10 +54,12 @@ func build(owner_net,who):
 	join.pressed.connect(func(): net.connect_user(field.text))
 	field.text_submitted.connect(func(value): net.connect_user(value))
 	add_child(box)
-	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	box.position = Vector2(20,-20)+Vector2(0,get_viewport().get_visible_rect().size.y)
-	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	box.custom_minimum_size.x = 390
+	# Keep the last child a fixed distance from the bottom through layout changes.
+	box.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	box.offset_left = 20
+	box.offset_right = 410
+	box.offset_bottom = -20
+	box.alignment = BoxContainer.ALIGNMENT_END
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for item in [history,toggle,input]:
 		box.add_child(item)
@@ -72,6 +75,9 @@ func build(owner_net,who):
 	show_login("Choose a new name or return with your old one.")
 
 func show_login(message):
+	for bubble in bubbles.values():
+		bubble.queue_free()
+	bubbles.clear()
 	gate.show()
 	box.hide()
 	status.text = message
@@ -97,6 +103,12 @@ func arrive(who):
 	redraw()
 
 func hear(who,line):
+	if not bubbles.has(who):
+		var bubble = preload("res://speech.gd").new()
+		add_child(bubble)
+		skin(bubble,"normal")
+		bubbles[who] = bubble
+	bubbles[who].speak(line)
 	lines.append(who+"    "+line)
 	if lines.size()>20:
 		lines.pop_front()
@@ -104,15 +116,31 @@ func hear(who,line):
 	redraw()
 
 func redraw():
+	# Wrapping must use the final width even when the history was hidden.
+	history.size.x = box.size.x
 	history.text = "\n".join(lines.slice(-8 if expanded else -3))
 	history.max_lines_visible = 14 if expanded else 6
 	history.lines_skipped = maxi(0,history.get_line_count()-history.max_lines_visible)
+	history.update_minimum_size()
+	box.queue_sort()
 	history.visible = not lines.is_empty() and (expanded or linger>0 or input.visible)
 	toggle.visible = not input.visible
 	toggle.text = toggle.text.left(-1)+("▾" if expanded else "▴")
-	box.reset_size()
 
 func _process(dt):
+	if not bubbles.is_empty():
+		var occupied := []
+		for who in bubbles.keys():
+			var bubble = bubbles[who]
+			bubble.remaining -= dt
+			if bubble.remaining<=0:
+				bubbles.erase(who)
+				bubble.queue_free()
+				continue
+			var actor = net.coast.hero if who==net.who else net.others.get(who)
+			bubble.follow(actor,net.coast.camera,occupied)
+			if actor and actor!=net.coast.hero and bubble.visible:
+				actor.tag.hide()
 	if linger>0:
 		linger -= dt
 		if linger<=0:
@@ -130,7 +158,6 @@ func _input(event):
 		redraw()
 		get_viewport().set_input_as_handled()
 	elif enter:
-		net.coast.stop()
 		input.show()
 		input.grab_focus()
 		redraw()

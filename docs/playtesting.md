@@ -235,3 +235,7 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --audio-driver Dummy --res
 [Gate](art/gate.jpg) · [Greeting](art/meeting.jpg) · [Running](art/together.jpg) · [Strike](art/pair.jpg) · [Crowd](art/crowd.jpg) · [Preview](art/shared.mp4) · [Slow contact](art/contact.mp4)
 
 These are original Godot renders made from staged, in-process World snapshots with fixture clothing, conversation, positions and a cut to combat. Six fixed ticks per image. The first movie uses frames 0–93 at 10 fps. The second shows 40–79 at 5 fps. The final crowd is a visual fixture. Compatibility on llvmpipe reported 119 draws and 586,798 primitives at the greeting, 135 and 573,844 moving, 139 and 609,730 in combat, 166 and 705,974 with ten travelers. The crowd uses wider zoom. Camera differences prevent isolating cost per player. No new third-party game assets.
+
+### 0.32 chat follow-up
+
+The creator confirmed multiplayer worked and reported a clipped entry field. [Updated Godot view at 800 × 450](art/chat.png). From game on Linux run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/chat.gd -- client name=Mara`. For the staged captures replace --headless with --audio-driver Dummy --resolution 800x450 on a display. Both passed with Godot 4.7.2. The test toggles steering while typing, cancels the draft, resizes to 980 × 640 and back, checks simultaneous bubbles, wraps 160 characters and expires speech. The seven gameplay suites, three launches and shared suite passed during the follow-up. Confirm the lower margin on Retina.

@@ -152,16 +152,19 @@ func _exit_tree():
 	persist()
 
 func _unhandled_input(event):
-	if net and (not net.online or net.lobby.input.visible):
+	if net and not net.online:
+		return
+	var typing: bool = net!=null and net.lobby.input.visible
+	if typing and not event is InputEventMouseButton:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
-				if talk.visible:
+				if talk.visible and not typing:
 					talk.hide()
 					return
 				var id := Residents.nearest(motion.point)
-				if id and fight.player.health>0:
+				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
 						converse(id)
