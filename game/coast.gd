@@ -28,10 +28,10 @@ func _ready():
 		var glint = land.part(streak,BoxMesh.new(),Vector3(-sin(a)*1.07,0,-cos(a)*1.07),Vector3(.13,.012+i*.006,.012+i*.008),"fff2b4")
 		glint.rotation.y = a
 		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	for spider in fight.spiders:
-		var model = preload("res://bristleback.gd").new()
+	for spider in fight.actors:
+		var model = preload("res://beast.gd").new()
 		add_child(model)
-		model.build(land)
+		model.build(spider.definition == Encounter.RAT)
 		model.show_state(spider,land)
 		creatures.append(model)
 	add_child(hud)
@@ -120,7 +120,7 @@ func _physics_process(dt: float):
 
 func present(travel: Vector2, dt: float):
 	for i in creatures.size():
-		creatures[i].show_state(fight.spiders[i],land)
+		creatures[i].show_state(fight.actors[i],land,dt)
 	hud.queue_redraw()
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt

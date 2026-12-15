@@ -3,7 +3,20 @@ extends RefCounted
 # Times are seconds. Balance is spent once per commitment, including misses.
 const Motion = preload("res://motion.gd")
 const Player = preload("res://player.gd")
+signal defeated(kind: Dictionary, position: Vector2)
+
+const RAT := {
+	"name":"granary rat", "health":1, "wake_delay":.85, "bite_interval":1.65,
+	"chase_speed":3.2, "return_speed":2.4, "aggro_radius":2.65,
+	"leash":5.0, "give_up_distance":4.2, "wake_leash":4.4,
+	"damage":5.0, "guard_reduction":2.0, "radius":.33, "respawn":26.0,
+	"xp":12, "limit":180, "drops":{"grain":1.0,"tide":.12},
+}
+const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
+	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
+	"name":"bristleback", "radius":.7, "respawn":45.0,
+	"xp":40, "limit":960, "drops":{"silk":1.0,"crown":.3},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 3.1,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
@@ -18,6 +31,9 @@ class Creature:
 	var point: Vector2
 	var definition: Dictionary
 	var health: int
+	var dead_time := 0.0
+	var clock := 0.0
+	var den: Vector2
 	var alert := false
 	var cooldown: float
 	var lunge := 0.0
@@ -28,9 +44,11 @@ class Creature:
 		health = kind.health
 		cooldown = kind.wake_delay
 		home = start
+		den = start
 		point = home
 
 var spiders: Array[Creature] = []
+var actors: Array[Creature] = []
 var rng := RandomNumberGenerator.new()
 var player := Player.new()
 var motion: Motion
@@ -42,6 +60,11 @@ func _init(map_motion: Motion = Motion.new()):
 	motion = map_motion
 	for home in HOMES:
 		spiders.append(Creature.new(BRISTLEBACK,home))
+	actors.append_array(spiders)
+	for nest in NESTS:
+		var rat := Creature.new(RAT,nest)
+		rat.clock = nest.x*2.7
+		actors.append(rat)
 
 func log_event(message: String):
 	events.append(message)
@@ -49,18 +72,23 @@ func log_event(message: String):
 		events.pop_front()
 	message_time = 4
 
-func advance_spider(s: Creature, dt: float):
+func advance_creature(s: Creature, dt: float):
 	var kind := s.definition
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
+	s.clock += dt
+	if kind == RAT and not s.alert:
+		# Short foraging dashes between pauses. Never consume combat rolls.
+		var beat := floorf(s.clock/1.8)
+		s.home = s.den + Vector2.from_angle(beat*2.4)*.48
 	var distance := s.point.distance_to(motion.point)
 	if s.alert and (motion.point.distance_to(s.home)>kind.leash or distance>kind.give_up_distance):
 		s.alert = false
-		log_event("The spider retreats.")
+		log_event("The %s retreats." % kind.name)
 	elif not s.alert and distance<kind.aggro_radius and motion.point.distance_to(s.home)<kind.wake_leash:
 		s.alert = true
 		s.cooldown = kind.wake_delay
-		log_event("A bristleback stirs.")
+		log_event("A %s stirs." % kind.name)
 	var goal: Vector2 = motion.point if s.alert else s.home
 	if s.alert:
 		s.cooldown = maxf(0,s.cooldown-dt)
@@ -68,9 +96,12 @@ func advance_spider(s: Creature, dt: float):
 	if not s.alert or distance>CONTACT:
 		var step: float = minf(kind.chase_speed*dt,maxf(0,distance-CONTACT)) if s.alert else kind.return_speed*dt
 		var next := s.point.move_toward(goal,step)
-		for other in spiders:
-			if other != s and other.health>0 and next.distance_to(other.point)<1.4:
-				next = other.point + other.point.direction_to(next)*1.4
+		if not s.alert and step < goal.distance_to(s.point):
+			s.facing = s.point.direction_to(goal)
+		for other in actors:
+			var spacing: float = kind.radius + other.definition.radius
+			if other != s and other.health>0 and next.distance_to(other.point)<spacing:
+				next = other.point + other.point.direction_to(next)*spacing
 		s.point = motion.constrain(s.point,next)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
@@ -85,7 +116,7 @@ func bite(s: Creature, direction: Vector2):
 		return
 	player.health = maxf(0, player.health-(s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure))
 	player.flash = .2
-	log_event("You fall." if player.health<=0 else "The bristleback bites you.")
+	log_event("You fall." if player.health<=0 else "The %s bites you." % s.definition.name)
 
 # Absorb sideways drift only while actively pressing into the same opponent.
 # Keep the original speed for a natural coast after releasing the toggle.
@@ -113,10 +144,18 @@ func step(heading: Vector2, active: bool, dt: float):
 		player.facing = intent.normalized()
 	var best := .55
 	var target: Creature
-	for s in spiders:
+	for s in actors:
 		if s.health<=0:
+			s.dead_time += dt
+			if s.dead_time >= s.definition.respawn and motion.point.distance_to(s.den)>4.0:
+				s.health = s.definition.health
+				s.point = s.den
+				s.alert = false
+				s.dead_time = 0
+				s.flash = 0
+				s.lunge = 0
 			continue
-		advance_spider(s,dt)
+		advance_creature(s,dt)
 		var direction: Vector2 = s.point-motion.point
 		if direction.length()<CONTACT:
 			motion.point = motion.constrain(motion.point,s.point-direction.normalized()*CONTACT)
@@ -139,8 +178,11 @@ func step(heading: Vector2, active: bool, dt: float):
 			target.flash = .16
 			if target.health==0:
 				engaged = null
-			log_event("You strike the bristleback." if target.health else "The bristleback falls.")
-	for s in spiders:
+				log_event("The %s falls." % target.definition.name)
+				defeated.emit(target.definition,target.point)
+			else:
+				log_event("You strike the %s." % target.definition.name)
+	for s in actors:
 		if s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<CONTACT+.12:
 			bite(s,motion.point.direction_to(s.point))
 			if player.health<=0:
