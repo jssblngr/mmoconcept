@@ -25,20 +25,34 @@ func run():
 	var head := rig.find_bone("Head")
 	actor.pose(Vector2.ZERO,0,state)
 	var rest := rig.get_bone_global_pose(head)
-	for speed in [1.4,6.5]:
+	for speed in [1.4,2.8,6.5]:
+		actor.pose(Vector2.ZERO,0,state)
+		var previous_z := 0.0
+		var drift := 0.0
+		var contacts := 0
 		var low := INF
 		var high := -INF
 		var lateral := 0.0
-		for tick in 120:
+		for tick in 630:
 			actor.pose(Vector2.DOWN*speed*DT,DT,state)
-			if tick < 20:
-				continue
 			var boot := rig.get_bone_global_pose(foot)
 			var sole := boot*Vector3(0,-.1,0)
+			var slip := absf((sole.z-previous_z)/DT-speed)
+			previous_z = sole.z
+			if tick < 30:
+				continue
+			# Compare near-flat contacts only. Heel to toe spans 275 mm.
+			if absf(sole.y)<.029 and absf(boot.basis.z.y)*.275<.04:
+				drift += slip
+				contacts += 1
 			low = minf(low,sole.y)
 			high = maxf(high,sole.y)
 			if absf(sole.y)<.02:
 				lateral = maxf(lateral,absf(sole.x+.099))
+		drift /= maxi(contacts,1)
+		print(speed," m/s, mean boot drift ", drift," m/s over ",contacts," contacts")
+		check(contacts>140,"enough near-flat boot samples")
+		check(drift < (.12 if speed==1.4 else .34 if speed==2.8 else .48),"boot drift")
 		print(speed," m/s, ankle minus sole height range ",low," to ",high," lateral error ",lateral)
 		check(low < .015 and low > -.025 and high > .07,"boot plants and lifts")
 		check(lateral < .025,"stable stance width")

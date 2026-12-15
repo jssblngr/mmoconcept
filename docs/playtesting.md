@@ -12,6 +12,9 @@
 | 8e038a6 · performance | Creator reported consistent 60 FPS on the M1 Air. Resolution and duration unspecified. Use as the pre-art comparison. |
 | b271be7 · art | “Better, closer, warmer.” The creator still sees a considerable gap from the concept artwork. M1 performance and arch glitch verification remain open. |
 | 351b606 · art | “Love it, much much closer!!” Creator approved the environmental direction and authorized character production. No B.2 M1 results or confirmation of the arch fix. |
+| d559b49 · character | “I wish his face and hair looked a little more refined and better.  Looks a little goofy.” Review the new portrait before a garment trial. |
+| d559b49 · arch | Creator reports no further flicker or visibility problems since the earliest builds. Keep solid occlusion. |
+| d559b49 · M1 Air | “stable 60fps always.” Resolution, zoom, run length and separate minute 1 and 30 readings unspecified. |
 
 ## Automated baseline
 
@@ -22,11 +25,12 @@ cd game
 godot --headless --import # on a fresh checkout
 godot --headless -s tests/route.gd
 godot --headless -s tests/combat.gd
+godot --headless -s tests/traveler.gd
 # Linux x86_64 reference build only
 godot --headless -s tests/replay.gd
 ```
 
-Both suites passed on Linux at gameplay revision 1ee22f3. Require successful exit, the corresponding zero-failure summary and no script errors. Route checks include camera alignment, scenery, controls, traversal and reset. Combat checks include contact, cadence, exhaustion, grip, misses, release, retreat, falling and the safe road. Tests do not measure subjective feel or display performance.
+Route and combat passed on Linux at gameplay revision 1ee22f3. Require successful exit, the corresponding zero-failure summary and no script errors. Route checks include camera alignment, scenery, controls, traversal and reset. Combat checks include contact, cadence, exhaustion, grip, misses, release, retreat, falling and the safe road. Tests do not measure subjective feel or display performance.
 
 ### POC 0.25 Linux results
 
@@ -94,3 +98,15 @@ In the new test, a left boot point 10 cm below the ankle ranged from −0.7 to 1
 Run `godot --audio-driver Dummy --resolution 640x560 -s tests/turntable.gd` and `godot --audio-driver Dummy --resolution 768x432 -s tests/journey.gd` for the [character review](traveler.md). These overwrite numbered turn, clip and journey PNGs under user://. The first uses a separate studio camera. The second uses the game camera and simulation. Traversal samples at 11, 18 and 22 show a solid crown, distinct orange mantle and visible attack at contact. The foreground blocks much of a tight turn under the crown as intended.
 
 **Mac review.** Pull main in GitHub Desktop and open the same game/project.godot. F5 and F3. At default zoom creep, walk, run and reverse on the road. Coast and brake. At both zoom limits cross the arch slowly in both directions along the middle and near each pillar. Check shadow color, foot drift, clipping and flicker separately. Turn right into the first fight. Look for a single arc on hits and misses, visible recoil, Balance recovery and the familiar pause. Stop steering, let the traveler fall and press R. Confirm upright pose, full gauges and both spiders. Repeat the paired 30-minute protocol above. Report resolution, zoom, minute 1 and 30 ranges, recurring stalls and any glitch clip. Aim for steady 60, with 30 sustained as the floor.
+
+## POC 0.26C.1 · Linux verification
+
+Godot 4.7.2 passed route, combat, replay and traveler before and after the revision. The seeded 617-tick replay matched 1440734. The revised traveler suite measures mean absolute longitudinal speed of the left sole point over 600 ticks after 30 warm-up ticks at each speed. Count frames within 29 mm of ground with less than 40 mm height difference across 275 mm of boot. The baseline used the same probe on d559b49.
+
+| Speed | Baseline drift, samples | Revised drift, samples |
+| --- | --- | --- |
+| 1.4 m/s | 0.226 m/s, 375 | 0.061 m/s, 350 |
+| 2.8 m/s | 0.435 m/s, 255 | 0.260 m/s, 242 |
+| 6.5 m/s | 0.454 m/s, 168 | 0.395 m/s, 168 |
+
+Toe pitch changes which frames qualify. This proxy excludes turns, slopes and combat. Check the [matched motion](art/stride.mp4) alongside the figures. At 1280 × 720 in Compatibility with llvmpipe, views.gd counted 251 draws, 592,732 primitives and 389 objects at spawn. Draws and objects held steady against the recorded 0.26C result. The extra 1,356 primitives add about 0.23%. The revised build has no new Mac timing yet.

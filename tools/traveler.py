@@ -55,7 +55,7 @@ def join(a, b, closed=True):
         F.append([a[i - 1], a[i], b[i], b[i - 1]])
 
 
-def loft(bone, c, rows, n=12, fold=0, box=1):
+def loft(bone, c, rows, n=12, fold=0, box=1, caps=True):
     """Rows from sole to crown. Measures in metres, +Y forward."""
     prev = None
     for j, (z, x, y, rx, ry, *extra) in enumerate(rows):
@@ -81,10 +81,11 @@ def loft(bone, c, rows, n=12, fold=0, box=1):
             )
         if prev:
             join(prev, row)
-        else:
+        elif caps:
             F.append(row[::-1])
         prev = row
-    F.append(row)
+    if caps:
+        F.append(row)
 
 
 def oval(bone, c, x, y, z, w, d, h, n=10):
@@ -172,7 +173,11 @@ loft(
     teal,
     [
         (0.742, 0, 0, 0.263, 0.19, 0.53),
-        (0.79, 0, 0, 0.251, 0.18),
+        # Match the facing edges so the thigh bends both layers together.
+        (0.7585, 0, 0, 0.263, 0.189),
+        (0.7715, 0, 0, 0.257, 0.184),
+        (0.7935, 0, 0, 0.253, 0.181),
+        (0.8025, 0, 0, 0.246, 0.176),
         (0.91, 0, 0, 0.22, 0.155),
         (0.99, 0, 0, 0.151, 0.10, 0.57),
         (1.055, 0, 0, 0.147, 0.109),
@@ -215,6 +220,7 @@ for z, r, d, c, h in [
         [(z + i * h / 2, 0, 0, r - i * 0.004, d - i * 0.003) for i in [-1, 1]],
         32,
         0.049 if z < 0.9 else 0,
+        caps=z >= 0.9,  # A closed disk slices through the hem when it bends.
     )
 for c, y, w, h in [(brass, 0.146, 0.046, 0.034), ("583121", 0.153, 0.034, 0.023)]:
     loft(
@@ -236,7 +242,7 @@ for s in [-1, 1]:
         box=0.45,
     )
 part("Neck")
-loft("Chest", skin, [(1.398, 0, 0, 0.083, 0.08), (1.59, 0, 0.02, 0.066, 0.076)])
+loft("Chest", skin, [(1.398, 0, 0, 0.083, 0.08), (1.575, 0, 0, 0.054, 0.055)])
 # Solid padded boots, articulated knees and leather cuffs
 for s, k in sides:
     x = s * 0.099
@@ -319,6 +325,8 @@ for s, k in sides:
     part("Sleeves")
 
     def arm(p):
+        if p[2] > 1.3:
+            return mix("Arm" + k, "Chest", (p[2] - 1.3) * 6)
         return mix("Elbow" + k, "Arm" + k, (p[2] - 1.05) / 0.14)
 
     loft(
@@ -333,8 +341,8 @@ for s, k in sides:
                 (1.125, 0.26, 0.071, 1),
                 (1.18, 0.255, 0.083, 1.3),
                 (1.3, 0.24, 0.08, 0.68),
-                (1.365, 0.218, 0.076, 0.73),
-                (1.409, 0.206, 0.058, 1),
+                (1.365, 0.218, 0.068, 0.73),
+                (1.402, 0.206, 0.047, 1),
             ]
         ],
         16,
@@ -386,22 +394,24 @@ def mantle():
             t = j / 9
             a *= 1 - 0.295 * t
             f = (
-                0.051 * sin(12 * a + t * 2)
-                + 0.035 * cos(7 * a - 2 * t)
-                + 0.017 * sin(18 * a)
+                0.036 * sin(9 * a + t * 2 + 1.3 * sin(3 * a))
+                + 0.029 * cos(5 * a - 2 * t)
+                + 0.009 * sin(16 * a)
             )
             x = r * sin(a) * (1 + f)
             outside = clamp((abs(x) - 0.14) * 7)
             y = -d * cos(a) * (1 + f) - 0.034 * t * b + 0.016 * (1 - b)
             h = z - drop * (b**1.65) + 0.035 * t * sin(3 * a + 1) + f * 0.099
+            # Pull front folds up toward the clasp, leaving the back free.
+            h += 0.028 * (1 - b) ** 3 * sin(3 * a + 5 * t)
+            # Ease over the rear sleeve as the elbow swings back.
+            h += 0.034 * outside * clamp(-y * 10) * sin(pi * t)
             w = mix("Chest", "Cape", clamp((1.37 - h) * 3) * clamp(1 - 5 * y))
-            arm_weight = outside * clamp((1.445 - h) * 8) * clamp((y + 0.225) * 8)
+            arm_weight = outside * clamp((1.445 - h) * 8) * clamp((y + 0.19) * 7)
             w = {n: v * (1 - arm_weight) for n, v in w.items()}
             w["ArmR" if x > 0 else "ArmL"] = arm_weight
             row.append(
-                vertex(
-                    (x, y, h), c, w, light * (1 + 4.85 * f) * rng.uniform(0.93, 1.07)
-                )
+                vertex((x, y, h), c, w, light * (1 + 3.4 * f) * rng.uniform(0.93, 1.07))
             )
         if j:
             join(row, prev, False)
@@ -476,7 +486,7 @@ def face():
     bpy.ops.mesh.delete_loose()
     bpy.ops.object.mode_set(mode="OBJECT")
     mod = ob.modifiers.new("Simplify", "DECIMATE")
-    mod.ratio = 0.185
+    mod.ratio = 0.32
     bpy.ops.object.modifier_apply(modifier=mod.name)
     start = len(V)
     for v in m.vertices:
@@ -485,70 +495,130 @@ def face():
         lip = abs(x) < 0.026 and abs(z - 1.566) < 0.006 and y > 0.096
         vertex(
             (x, y, z),
-            "934539" if lip else "da9063",
+            "b96a51" if lip else "da9063",
             "Head",
-            (0.99 - 0.69 * eye) * (0.74 if z < 1.548 else 1),
+            (0.99 - 0.34 * eye) * (0.74 if z < 1.548 else 1),
         )
     for p in m.polygons:
         F.append([start + i for i in p.vertices])
     bpy.data.objects.remove(ob, do_unlink=True)
 
 
+def stroke(side, c, points):
+    """Tapered head details in millimetres, mirrored about the midline."""
+    cord(
+        "Head",
+        c,
+        [(side * x / 1000, y / 1000, z / 1000, r / 1000) for x, y, z, r in points],
+    )
+
+
 part("Head")
 face()
 for s, k in sides:
-    oval("Head", "c19574", s * 0.034, 0.091, 1.627, 0.014, 0.011, 0.006)
-    oval("Head", "341b19", s * 0.034, 0.101, 1.627, 0.006, 0.003, 0.005, 7)
-    cord(
-        "Head",
+    # Recess the iris under a curved upper lid.
+    oval("Head", "dfb99a", s * 0.034, 0.089, 1.628, 0.015, 0.008, 0.005)
+    oval("Head", "45291e", s * 0.033, 0.096, 1.629, 0.005, 0.0016, 0.0048)
+    oval("Head", "fce2ad", s * 0.032, 0.0976, 1.63, 0.0009, 0.0005, 0.0009, 6)
+    stroke(
+        s,
+        "52291f",
+        [
+            (20, 94, 1627, 0.4),
+            (27, 96, 1631, 1.2),
+            (35, 97, 1632, 1.6),
+            (42, 95, 1631, 1.3),
+            (49, 92, 1628, 0.4),
+        ],
+    )
+    stroke(
+        s,
         hair,
         [
-            (s * 0.013, 0.106, 1.641, 0.003),
-            (s * 0.038, 0.102, 1.647, 0.005),
-            (s * 0.058, 0.091, 1.642, 0.001),
+            (14, 103, 1641, 1),
+            (21, 104, 1642, 3),
+            (35, 102, 1645, 3.5),
+            (45, 99, 1646, 2.8),
+            (58, 92, 1641, 0.5),
         ],
     )
-# Swept chestnut locks. Leave one temple open.
+
+# Low side part, swept across the forehead and tucked behind the ears.
 part("Hair")
-oval("Head", hair, 0, -0.012, 1.689, 0.102, 0.116, 0.099, 18)
-oval("Head", hair, 0, -0.054, 1.63, 0.084, 0.074, 0.082, 14)
-for i in range(19):
-    a = i * tau / 19
+loft(
+    "Head",
+    hair,
+    [
+        (1.569, 0, -0.059, 0.048, 0.036, 0.55),
+        (1.596, 0, -0.046, 0.081, 0.077, 0.72),
+        (1.65, 0, -0.018, 0.097, 0.106),
+        (1.695, 0, -0.008, 0.099, 0.114),
+        (1.736, -0.005, -0.009, 0.083, 0.099),
+        (1.761, -0.009, -0.005, 0.048, 0.062),
+        (1.77, -0.01, 0, 0.014, 0.017),
+    ],
+    20,
+    0.018,
+)
+for i in range(15):
+    a = (i - 7) * 0.25
     x, y = sin(a), -cos(a)
-    length = 0.092 + 0.082 * cos(a) + 0.026 * sin(5 * a)
     cord(
         "Head",
-        rng.choice([hair, "552b1b", "60321e", "492113"]),
+        ["54291a", "45221b", "602e1b", "4b2519"][i % 4],
         [
-            (0.026 * x - 0.026, 0.045 * y, 1.765, 0.024),
-            (0.067 * x - 0.008, 0.086 * y, 1.729 + 0.015 * cos(4 * a), 0.036),
+            (0.018 * x + 0.016, 0.039 * y, 1.748, 0.016),
+            (0.064 * x, 0.086 * y, 1.731, 0.024),
+            (0.083 * x, 0.108 * y, 1.678, 0.021),
+            (0.089 * x, 0.112 * y - 0.017, 1.622 + 0.024 * x * x, 0.016),
             (
-                0.084 * x + 0.014,
-                0.103 * y,
-                1.702 + 0.014 * x + 0.012 * cos(6 * a),
-                0.03,
+                0.072 * x - 0.009,
+                0.065 * y - 0.035,
+                1.555 + 0.059 * x * x + 0.009 * sin(5 * a),
+                0.001,
             ),
-            (
-                0.093 * x + 0.02 * cos(a),
-                0.109 * y - 0.012,
-                1.724 - length * 0.63 + 0.021 * x,
-                0.024,
-            ),
-            (0.114 * x - 0.015, 0.118 * y - 0.06, 1.71 - length + 0.023 * x, 0.002),
         ],
     )
-for i in range(6):
-    x = i * 0.019 - 0.046
-    cord(
-        "Head",
-        ["683b24", "51291a", "623020"][i % 3],
+for s, k in sides:
+    stroke(s, hair, [(68, 54, 1695, 21), (82, 44, 1653, 13), (78, 43, 1611, 1)])
+    stroke(
+        s,
+        "552a19",
         [
-            (x - 0.026, 0.018, 1.764, 0.018),
-            (x, 0.079, 1.754 + 0.009 * sin(i * 2), 0.026),
-            (x + 0.024, 0.113, 1.719 + 0.014 * sin(i * 2), 0.018),
-            (x + 0.017, 0.114, 1.666 + 0.01 * i, 0.001),
+            (39 * s, 62, 1734, 13),
+            (68, 70, 1708, 19),
+            (87, 46, 1674, 15),
+            (95, -4, 1646, 10),
+            (92, -53, 1622, 1),
         ],
     )
+stroke(
+    1,
+    "61331e",
+    [
+        (36, 55, 1745, 15),
+        (2, 75, 1750, 22),
+        (-43, 76, 1732, 23),
+        (-74, 57, 1694, 17),
+        (-94, 5, 1656, 2),
+    ],
+)
+stroke(
+    1,
+    "562919",
+    [
+        (43, 77, 1724, 10),
+        (12, 94, 1732, 18),
+        (-27, 101, 1716, 17),
+        (-62, 85, 1689, 13),
+        (-84, 52, 1653, 1),
+    ],
+)
+stroke(
+    1,
+    "683820",
+    [(34, 93, 1711, 6), (9, 106, 1708, 10), (-29, 108, 1692, 8), (-47, 100, 1654, 1)],
+)
 # All bone rest axes point up. Pivot positions define segment lengths.
 rig = bpy.data.armatures.new("Traveler")
 actor = bpy.data.objects.new("Traveler", rig)
@@ -664,8 +734,8 @@ def gait(t, run):
     rot(
         "Cape",
         -0.365 - 0.094 * cos(2 * a) if run else -0.19 - 0.069 * cos(2 * a),
-        0.064 * sway,
-        -0.06 * sin(a),
+        0.058 * -sin(a - 0.42),
+        -0.075 * sin(a - 0.42),
     )
     for s, k in sides:
         u = (t + (0.5 if s > 0 else 0)) % 1
@@ -682,6 +752,8 @@ def gait(t, run):
                 (0.275 if run else 0.105) + (0.105 if run else 0.034) * cos(pi * v)
             )
             pitch = -arc * (0.76 if run else 0.46) * (0.8 + cos(pi * v))
+            # Lift the toes on the approach, rolling flat at contact.
+            pitch += (0.23 if run else 0.19) * sin(pi * clamp((v - 0.67) / 0.33))
         lift = max(
             lift,
             0.195 * max(0, -sin(pitch))
@@ -700,7 +772,9 @@ def gait(t, run):
         rot("Shin" + k, -2 * bend)
         rot("Boot" + k, pitch - upper + 2 * bend)
         arm = cos(tau * u - 0.23)
-        rot("Arm" + k, -0.32 - arm * (0.71 if run else 0.41), -s * 0.09, s * 0.04)
+        # Keep the rear elbow bent without pulling the sleeve over the mantle.
+        reach = -0.24 - arm * 0.63 if run else -0.32 - arm * 0.41
+        rot("Arm" + k, reach, -s * 0.09, s * 0.04)
         rot("Elbow" + k, (1.13 if run else 0.55) - 0.16 * arm)
         rot("Hand" + k, (-0.73 if run else -0.51) + 0.17 * arm)
 

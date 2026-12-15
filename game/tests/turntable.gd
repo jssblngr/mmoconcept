@@ -29,11 +29,20 @@ func run():
 	sun.light_energy = .9
 	player.play("Idle")
 	player.pause()
+	var portrait := "--portrait" in OS.get_cmdline_user_args()
+	if portrait:
+		camera.position = Vector3(0,1.65,1.5)
+		camera.look_at(Vector3(0,1.62,0))
+		camera.fov = 15
+	var prefix := "portrait" if portrait else "turn"
 	for i in 8:
 		actor.rotation.y = PI + TAU*i/8
 		player.seek(.4,true)
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("user://turn%d.png"%i)
+		root.get_texture().get_image().save_png("user://%s%d.png"%[prefix,i])
+	if portrait:
+		quit()
+		return
 	for clip in ["Idle","Walk","Run","Swing","Hit","Fall"]:
 		player.play(clip)
 		player.pause()

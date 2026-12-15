@@ -61,3 +61,15 @@ godot --headless --path game --import
 | CPU sample | Manual pose calls for 1 and 20 independent actors at 3 m/s in a headless tree took 14 and 281 microseconds median per batch, 16 and 458 at the 95th percentile. 20 warm-ups, 600 samples using Time.get_ticks_usec. Excludes rendering, deferred work and simulation |
 
 A recolor or hem change can reuse every action. A second build with the same proportions should mainly cost fitting and six-clip inspection. A new body type needs joint placement, grip, foot cadence and clipping work again. Twenty visible copies at full geometry would submit about 205,400 triangles before shadows and culling. Benchmark real animated groups on target hardware before investing in LODs or per-slot materials. A single prototype cannot establish a reliable hours-per-character budget.
+
+## POC 0.26C.1 · portrait and stride
+
+![Godot portrait comparison, original above and revision below](art/portrait.jpg)
+
+[Matched walk, run and swing](art/stride.mp4) · d559b49 above, revision below. Each column samples 32 evenly spaced poses over one clip, played over two seconds for inspection. To repeat the portrait pass from game/ use `godot --audio-driver Dummy --resolution 480x460 -s tests/turntable.gd -- --portrait`. The sheet uses portrait0 through portrait2 at the same idle time in each build. The earlier turnaround and movies above show the original.
+
+The old profile exposed the eyes in front of the lids. The new head retains more of the CC0 face, sets the eyes beneath a curved upper lid and softens the contrast around the sockets and mouth. A low side part and shorter swept locks replace the raised fringe and long spikes. The expression is fixed. Judge the gaze up close and the outline from behind in play.
+
+The boot now approaches contact toe-up. The run brings the rear elbow closer in and the mantle follows the torso with a slight delay. Broader folds break up the vertical stripes. The shoulder cap blends toward the chest. Removing the disks inside the tunic edging and matching its bend lines to the cloth removes the bright wedges across the raised thigh in Run12. Some teal still shows along the shoulder at full extension. Check sharp turns and high strides before approving a replacement garment.
+
+The revised GLB is 515,232 bytes with 6,129 vertices and 11,624 triangles on one surface. Imported scene size was 255,662 bytes on Linux. The rig, six clip lengths and gameplay driver are unchanged. The earlier asset table describes d559b49.

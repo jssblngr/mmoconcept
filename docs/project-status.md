@@ -8,14 +8,16 @@ A local, single-player 3D study with one skinned traveler and an art trial along
 
 ## POC 0.26B.2 · environment direction accepted
 
-The creator reported consistent 60 FPS before the art trial. For b271be7 the verdict was “Better, closer, warmer” with a considerable gap from the concept. The creator approved the scenery at 351b606. No subsequent M1 performance or arch verification has been reported. See the [matched views and production notes](art.md#poc-026b2--the-eclipse-arch) and [Mac pass](playtesting.md). Four iterations explored a paved road, layered broadleaf canopy, weathering and eclipse relief with the original traveler. Grip remains deferred. Do not expand the terrain treatment yet.
+The creator reported consistent 60 FPS before the art trial. For b271be7 the verdict was “Better, closer, warmer” with a considerable gap from the concept. The creator approved the scenery at 351b606. The later d559b49 Mac report covers both the arch and frame rate. See the [matched views and production notes](art.md#poc-026b2--the-eclipse-arch) and [Mac pass](playtesting.md). Four iterations explored a paved road, layered broadleaf canopy, weathering and eclipse relief with the original traveler. Grip remains deferred. Do not expand the terrain treatment yet.
 
-**Open checks.** Updated environment performance on the M1, behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
+**Open checks.** Behavior in dense groups and multiplayer latency remain unmeasured. Direct pursuit can get stuck at walls. The prototype currently spends Balance and resolves the outcome immediately before showing the animation. Preserve that timing through the visual trial.
 
-## POC 0.26C · first traveler ready for review
+## POC 0.26C.1 · traveler refinement awaiting review
 
-See the [actual frames, motion and asset record](traveler.md). The creator removed the satchel and wants simple replaceable clothing. The generator has named groups on one rig. Runtime swaps are deferred. Review the character in motion before committing to the next outfit. M1 performance, arch flicker and character approval are **open**. Do not extend the landscape or tune grip.
+The creator reported stable 60 FPS on M1 and no remaining arch issues at d559b49. See [separate feedback and measurements](playtesting.md). Preserve the environment and solid occlusion. No measured performance problem calls for further tuning.
 
-## Reusable opening prompt
+The creator requested a more refined face and hair. Review the [new portrait and matched motion](traveler.md#poc-026c1--portrait-and-stride) and check the traveler in play. Keep the waist free of bags and straps. Character approval is pending.
 
-> Continue jssblngr/mmoconcept from main. Read AGENTS.md, docs/project-status.md and docs/traveler.md. Check the checkout and all four suites. Record my 0.26C character, arch and sustained M1 results separately. Prioritize a reproducible performance or visibility problem first. Otherwise refine the weakest observed movement or garment deformation in matched Godot clips. If accepted, test one replacement garment on this rig in Blender before designing runtime equipment. Preserve the environment, camera, solid occlusion, collision, movement, Balance, swing timing and arc. Update documentation, commit, push main and verify the remote.
+## Next pass
+
+Start from main and run all four suites. Record the creator’s verdict on the revised traveler. If accepted, try one replacement garment in Blender on the same rig and check all six clips before considering runtime swaps. Preserve the environment, camera, movement, collision, Balance, timing and arc. Keep grip tuning deferred.
