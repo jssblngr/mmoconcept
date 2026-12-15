@@ -1,0 +1,5 @@
+# Private research cache and portable copy. Do not redistribute third-party articles.
+/.puddleopedia/
+/Puddleopedia-reference.zip
+/Puddleopedia-reference.zip.tmp
+/tools/__pycache__/

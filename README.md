@@ -52,6 +52,8 @@ Start with [project status](docs/project-status.md) and [collaboration guideline
 
 ## Design notebook
 
+- [Puddleopedia reader and design research](docs/puddleopedia.md)
+
 - [Walking the Coast · POC 0.1 map and acceptance checklist](docs/coast.md)
 - [Art direction and interface](docs/art.md)
 - [Vision and character progression](docs/vision.md)

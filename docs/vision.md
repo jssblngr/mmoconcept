@@ -13,7 +13,7 @@ The world has room for eccentric humor, unsettling mysteries and serious philoso
 
 ## Character identity
 
-**Confirmed.** Start with Fighter and Healer. Keep basic play mouse-driven. Advanced hotkeys should answer situational needs without creating a repetitive rotation. Preserve Health, Balance and Spirit. Fighters manage sustained attack effort. Healers use contact, a healing implement, Spirit and some personal Health to restore allies.
+**Confirmed.** Start as a Traveller. After early experience or a task, choosing Fighter or Healer is permanent through untraining. A full reset to zero restores Traveller status. See [creator decisions and research questions](puddleopedia.md). Keep basic play mouse-driven. Advanced hotkeys should answer situational needs without creating a repetitive rotation. Preserve Health, Balance and Spirit. Fighters manage sustained attack effort. Healers use a moonstone, contact, Spirit and some personal Health to restore allies. They can also heal themselves. Advanced teaching allows them to raise more seriously fallen companions.
 
 Progression has no level cap. Later gains take longer. Keep exact experience, ranks and formulas out of ordinary play. Show reliable qualitative consequences through dialogue, animation, resource bars and the event log. Design trade-offs that still matter after players work out the math.
 
@@ -28,6 +28,6 @@ Reduce experience from increasingly easy creatures until trivial encounters give
 
 **Commitment.** Complete untraining is rare and permanently costly. A 30% loss is a candidate only. Model lost experience and lost ranks separately before choosing a penalty. With nonlinear costs they represent different amounts of play. Let players address imperfect choices through further training.
 
-**Proposed recovery.** A healer's rescue costs no experience. Voluntary departure returns the fallen character to an attuned temple and costs progress toward the next rank. Protect completed training. Test a limit on negative progress.
+**Confirmed.** Voluntary departure costs experience. **Proposed recovery.** A healer's rescue costs no experience. Departure returns the fallen character to an attuned temple and costs progress toward the next rank. Protect completed training. Test a limit on negative progress.
 
 **Deferred.** Advanced specializations, a restricted secondary discipline, mystic pursuits, shared professions, specialized training exchanges, distant and group healing, and very slow offline library study.
