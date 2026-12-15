@@ -11,6 +11,21 @@ void fragment() {
 	vec2 p = field - vec2(50.,28.);
 	float weight = (1.-smoothstep(16.,23.,abs(p.x))) * (1.-smoothstep(18.,23.,abs(p.y)));
 	weight = max(weight, (1.-smoothstep(2.,3.,abs(p.x))) * smoothstep(4.,5.,field.y));
-	ALBEDO = mix(COLOR.rgb,texture(causeway,p/48.+.5).rgb,weight * (1.-step(52.,field.y)));
+	// Mirror clean strips of the original painting away from the foundations.
+	vec2 meadow = abs(mod(field,vec2(17.,44.))-vec2(8.5,22.))+vec2(12.,0.);
+	vec3 turf = texture(causeway,meadow/48.+.5).rgb*(.77+COLOR.rgb*.68);
+	float east = field.y-63.-p.x*.155;
+	float west = field.y-73.-max(0.,field.x-30.)*.2;
+	float trail = p.x>0. ? east*1.52 : west*2.04;
+	float lane = abs(p.x)<abs(trail) ? p.x : trail;
+	float course = abs(p.x)<abs(trail) ? field.y : field.x;
+	vec2 stone = vec2(lane,abs(mod(course,18.)-9.)-15.);
+	vec3 road = texture(causeway,stone/48.+.5).rgb;
+	vec3 north = mix(turf,road,(1.-smoothstep(1.55,2.68,abs(lane)))*step(58.,field.y));
+	ALBEDO = mix(north,texture(causeway,p/48.+.5).rgb,weight * (1.-step(52.,field.y)));
+	vec2 local = field-vec2(57.,22.);
+	float yard = max(abs(local.x)*.84,abs(local.y));
+	vec3 floor_stone = texture(causeway,vec2(local.x*.39,local.y-13.)/48.+.5).rgb;
+	ALBEDO = mix(ALBEDO,floor_stone*vec3(.71,.61,.49),1.-smoothstep(2.12,3.22,yard));
 	ROUGHNESS = 1.;
 }

@@ -24,6 +24,17 @@ func draw(parent):
 	batch(parent,limbs,wood,bark,true)
 
 func batch(parent,items,mesh,mat,shadows):
+	var cells := {}
+	for item in items:
+		var pos: Vector3 = item[0].origin
+		var cell := Vector2i(floori(pos.x/18),floori(pos.z/18))
+		if not cells.has(cell):
+			cells[cell] = []
+		cells[cell].append(item)
+	for group in cells.values():
+		draw_cell(parent,group,mesh,mat,shadows)
+
+func draw_cell(parent,items,mesh,mat,shadows):
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
