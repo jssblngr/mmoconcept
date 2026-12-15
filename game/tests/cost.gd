@@ -8,6 +8,12 @@ func run():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
+	for p in [Vector2(50,22),Vector2(31,21),Vector2(50,74)]:
+		scene.motion.point = p
+		measure(scene)
+	quit()
+
+func measure(scene):
 	var samples := []
 	for i in 640:
 		var start := Time.get_ticks_usec()
@@ -16,5 +22,8 @@ func run():
 		if i>=40:
 			samples.append(Time.get_ticks_usec()-start)
 	samples.sort()
-	print("Models ",scene.creatures.size()," median us ",samples[300]," p95 us ",samples[570])
-	quit()
+	var nearby := 0
+	for model in scene.creatures+scene.neighbors.actors.values():
+		if model.visible:
+			nearby += 1
+	print(scene.motion.point," nearby models ",nearby," median us ",samples[300]," p95 us ",samples[570])

@@ -6,6 +6,7 @@ const HONEY := "aa6031"
 const BRASS := "e6ad50"
 var land
 var rng := RandomNumberGenerator.new()
+var smoke := ShaderMaterial.new()
 var base := Vector3.ZERO
 
 func piece(x,y,z,w,h,d,color,roll:=0.0,kind:="wood"):
@@ -83,10 +84,32 @@ func house(x,n,w,eaves,rise,tiles,plaster,offset,inn:=false):
 		piece(w*.5*side+.35*side,eaves-.22,-2.1,.25,.31,5.66,OAK)
 	for i in 16:
 		piece(offset,eaves+rise+.21+.09*sin(i*.49),.64-i*.36,.43,.32,.43,HONEY,0,"wall")
-	window(offset,eaves+.88,.14)
+	# Cross braces on tall bays. The kettle has a circular attic vent.
+	for side in [-1,1]:
+		piece(offset+side*w*.205,eaves+rise*.23,.145,.135,rise*.61,.17,OAK,side*.74)
+		for j in 5:
+			piece(side*(w*.5+.04),1.75,-.44-j*.86,.13,2.01,.095,HONEY)
+	if inn:
+		for j in 24:
+			var a := j*TAU/24
+			piece(offset+cos(a)*.92,eaves+1.38+sin(a)*.92,.25,.23,.27,.34,BRASS if j%3==0 else OAK,a)
+		piece(offset,eaves+1.38,.15,1.68,1.68,.2,"ffc150",0,"stone")
+		for j in 8:
+			piece(offset,eaves+1.38,.32,.062,1.84,.09,OAK,TAU*j/16)
+		piece(offset,eaves+1.38,.4,.54,.54,.19,"ffe497",0,"lit")
+	else:
+		window(offset,eaves+.88,.14)
 	for i in 12:
 		piece(-w*.3,eaves+1.1+i*.25,-2,.72 if i<10 else .91,.26,.75,"965444" if i%2 else "ae7653",.04,"wall")
 	piece(-w*.3,eaves+4,-2,.51,.08,.54,"392822")
+	if inn or x==16.6:
+		var plume := MeshInstance3D.new()
+		plume.mesh = QuadMesh.new()
+		plume.mesh.size = Vector2(3,5)
+		plume.position = base+Vector3(-w*.3+.78,eaves+6.42,-2)
+		plume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		plume.material_override = smoke
+		land.add_child(plume)
 	vines(-w*.47,eaves+.3,.34)
 	if not inn:
 		piece(0,1.21,.17,1.78,2.48,.31,OAK)
@@ -116,6 +139,8 @@ func hearth():
 			piece(3.68*side,1+j*.4,1.1,.57,.1,1.8,HONEY)
 			for k in 5:
 				piece(3.66*side,1.2+j*.4,.5+.28*k,.18,.29,.19,["3b7163","cb8b49","792d28"][(j+k)%3],0,"tub")
+	for j in 4:
+		piece(0,2.12+j*.31,.79,2.31-j*.25,.32,.31,"8b6856",0,"wall")
 	piece(0,1.59,.33,2.4,3.22,.72,"84644c")
 	piece(0,1,.73,1.76,2,.22,"311c1a")
 	for i in 14:
@@ -127,7 +152,7 @@ func hearth():
 	block(29.45,24.86,3.74,.91)
 	for i in 5:
 		piece(-3+i*.31,1.21,2.68,.2,.29,.2,BRASS,0,"tub")
-	for i in 3:
+	for i in [0,2]:
 		piece(-2.87+i,.36,3.58,.49,.72,.49,HONEY,0,"tub")
 		land.solid(28.13+i,24.42,.24)
 	barrel(3.17,1.14)
@@ -138,6 +163,8 @@ func hearth():
 
 func build(map):
 	land = map
+	smoke.shader = preload("res://art/chimney.gdshader")
+	smoke.set_shader_parameter("grain",land.stone_material.get_shader_parameter("grain"))
 	rng.seed = 734
 	var c := CylinderMesh.new()
 	c.height = 1
@@ -167,7 +194,7 @@ func build(map):
 	piece(0,1.65,1,1.68,.07,.09,"33272a")
 	piece(0,1.4,1,.044,.55,.04,"302225")
 	piece(0,1.01,1,.94,.69,.81,"b35727",0,"stone")
-	piece(0,1.26,1,.83,.11,.76,BRASS,0,"tub")
+	piece(0,1.26,1,.83,.07,.76,"9a5237",0,"tub")
 	for i in 6:
 		piece(.26*i-.65,.14,1.13,.25,.21,.46,"774029",.24,"wall")
 	for i in 4:
@@ -182,6 +209,8 @@ func build(map):
 		piece(.78*side,2.61,0,.16,1.16,.24,HONEY,-side*.61)
 		lantern(1.45*side,2.41,0)
 	piece(0,3.08,0,3.39,.24,.36,HONEY)
+	for j in 8:
+		piece(-1.43+.41*j,3.45+.08*cos(j*.9),0,.45,.14,.62,"396665",.04*sin(j))
 	piece(0,3.29,0,3,.15,.4,"447064")
 	piece(0,2.49,0,.75,1.11,.75,"b0662c",0,"tub")
 	for i in 6:

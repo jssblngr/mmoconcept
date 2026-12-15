@@ -19,6 +19,7 @@ func run():
 			scene.open_bag()
 			print("Panel ",scene.panel.position," Action ",scene.action.position)
 		if frame==65:
+			scene.book.add("tide")
 			scene.book.change("tide",false)
 			scene.equip()
 		if frame==74:

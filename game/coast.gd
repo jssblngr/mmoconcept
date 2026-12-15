@@ -23,6 +23,8 @@ var panel := preload("res://satchel.gd").new()
 var bundles := []
 var tending := false
 var save_clock := 0.0
+var dirty := false
+var save_path := ""
 var action := Button.new()
 var bag_button := Button.new()
 
@@ -89,9 +91,10 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.dismissed.connect(panel.toggle)
 	book.bind(fight)
-	if get_tree().current_scene == self and not book.restore(Wardrobe.SAVE):
-		book.file = ""
-		fight.log_event("Unreadable save. Saving off.")
+	if get_tree().current_scene == self:
+		save_path = Wardrobe.SAVE
+		if not book.restore(save_path):
+			fight.log_event("Unreadable save. Saving off.")
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
 	if fight.player.health<=0:
 		hero.fallen = 1
@@ -177,12 +180,14 @@ func _physics_process(dt: float):
 	var heading: Vector2 = motion.steer(offset,size.y)
 	if fight.player.health>0:
 		var hp: float = fight.player.health
+		var balance: float = fight.player.balance
+		var facing: Vector2 = fight.player.facing
 		fight.step(heading,following,dt)
 		recover(dt)
 		save_clock += dt
-		if hp!=fight.player.health and not tending or (save_clock>=.25 and (before!=motion.point or following or tending or fight.player.balance<fight.player.capacity or dirty)):
+		dirty = dirty or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
+		if (hp!=fight.player.health and not tending) or balance>fight.player.balance or (save_clock>=.25 and dirty):
 			persist()
-		dirty = dirty or before!=motion.point or hp!=fight.player.health or fight.player.balance<fight.player.capacity
 		if fight.player.health<=0:
 			stop()
 	present(motion.point-before,dt)
@@ -240,12 +245,11 @@ func refresh():
 	hero.dress(book.worn.Mantle,book.worn.Head)
 	panel.refresh(book)
 
-var dirty := false
-
 func persist():
 	save_clock = 0
 	dirty = false
 	if not book.save():
+		dirty = true
 		fight.log_event("Could not save your journey.")
 
 func equip():
@@ -274,16 +278,21 @@ func reset(wipe: bool):
 	age = 0
 	for model in creatures:
 		model.reset_stride()
-	book.bind(fight)
 	if wipe:
-		var path := book.file
+		var path := book.file if book.file else save_path
 		book = Wardrobe.new()
 		book.bind(fight)
 		book.file = path
 		refresh()
 		persist()
+		if path and not dirty:
+			# Replace even a pre-reset recovery copy.
+			persist()
 		fight.log_event("Fresh traveler.")
 	else:
+		book.bind(fight)
+		fight.player.health = fight.player.vitality
+		fight.player.balance = fight.player.capacity
 		persist()
 	present(Vector2.ZERO,0.0)
 
@@ -317,20 +326,12 @@ func collect():
 			b.marker.queue_free()
 			bundles.erase(b)
 	for id in haul:
-		if Wardrobe.ITEMS[id].slot!="":
-			panel.selected = id
-			panel.worn = false
 		fight.log_event("+ %d  %s"%[haul[id],Wardrobe.ITEMS[id].title])
 	refresh()
 	persist()
 
 func safe() -> bool:
-	if motion.point.distance_to(FONT_POINT)>2.75:
-		return false
-	for s in fight.actors:
-		if s.alert and s.health>0:
-			return false
-	return true
+	return motion.point.distance_to(FONT_POINT)<=2.75 and not threatened()
 
 func interact():
 	if fight.player.health<=0:
@@ -338,6 +339,7 @@ func interact():
 		motion.point = motion.START
 		fight.player = Encounter.Player.new()
 		book.bind(fight)
+		fight.player.balance = fight.player.capacity
 		fight.player.health = 25
 		persist()
 		fight.engaged = null

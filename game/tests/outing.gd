@@ -17,6 +17,7 @@ func run():
 		if place=="pack":
 			scene.reward(scene.Encounter.RAT,scene.motion.point)
 			scene.collect()
+			scene.book.add("tide")
 			scene.book.change("tide",false)
 			scene.equip()
 			scene.open_bag()
@@ -25,6 +26,7 @@ func run():
 			scene.open_bag()
 			scene.reward(scene.Encounter.BRISTLEBACK,scene.motion.point)
 			scene.collect()
+			scene.book.add("crown")
 			scene.book.change("crown",false)
 			scene.equip()
 			scene.fight.message_time=0

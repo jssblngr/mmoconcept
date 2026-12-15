@@ -8,7 +8,7 @@ const PEOPLE := {
 	"master":{"title":"Bram  ·  Road guard","place":Vector2(37.7,18.65),"cut":"","size":Vector3(1.19,1.08,1.19),
 		"hello":"Choose what to work on. Endurance adds Health. Poise lets you hold more Balance. Take it out on the rats, then come see me.",
 		"topics":{"Can I change my mind?":"Often, if you like. You keep what you’ve learned. When the rats teach you nothing, cross the arch. Mind the bristles."}},
-	"host":{"title":"Orris  ·  The Copper Kettle","place":Vector2(29.5,26.13),"cut":"host","size":Vector3(1.29,.97,1.24),
+	"host":{"title":"Orris  ·  The Copper Kettle","place":Vector2(29.5,26.00),"cut":"host","size":Vector3(1.29,.97,1.24),
 		"hello":"Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 		"topics":{"Any work?":"Three fewer rats in the malt house and I’ll pay three glints, once. East past the well. Nib buys any sound barley.",
 			"Why the empty malt house?":"When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",

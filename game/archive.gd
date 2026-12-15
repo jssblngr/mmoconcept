@@ -64,7 +64,12 @@ func read(path,items,subjects):
 		if d is Dictionary and d.get("version",0) is float and d.version>2:
 			return null
 		if valid(d,items,subjects):
-			primary_ok = suffix==""
+			if suffix==".new":
+				# Keep the recovered record intact if the next save also fails.
+				var base := ProjectSettings.globalize_path(path)
+				primary_ok = DirAccess.rename_absolute(base+".new",base)==OK
+			else:
+				primary_ok = suffix==""
 			return d
 	return {} if missing else null
 
