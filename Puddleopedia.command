@@ -6,9 +6,11 @@ if ! command -v python3 >/dev/null; then
     exit 1
 fi
 if [ "$#" -eq 0 ] && [ -t 0 ]; then
-    echo "Press Return for 30 priority pages or type all for the full index."
+    echo "Type entries for encyclopedia articles, all for the full index, or press Return for 30 pages."
     echo "The full run may take hours. Completed pages are cached."
     read -r choice
-    if [ "$choice" = all ]; then set -- --all; fi
+    case "$choice" in
+        entries|all) set -- "--$choice" ;;
+    esac
 fi
 python3 tools/puddleopedia.py "$@"

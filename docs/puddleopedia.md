@@ -2,7 +2,13 @@
 
 [Wayback calendar supplied by the creator](https://web.archive.org/web/20230915000000*/puddleopedia.org) · [Project vision](vision.md) · [Current economy](economy.md)
 
-Puddleopedia is a research lead for the social experience of Clan Lord. The calendar is a starting point. It does not establish that every article was captured on that date. No archived article has been verified for this page yet.
+Puddleopedia is a research lead for the social experience of Clan Lord. The calendar is a starting point. It does not establish that every article was captured on that date. The creator supplied a partial archive. The following observations come from the uploaded text. The links identify its captures.
+
+## Findings from the first sample
+
+- [Moonstone, September 23, 2023](https://web.archive.org/web/20230923150416id_/http://puddleopedia.org/entry.php?n=Entry.Moonstone) describes a stone awarded after an introductory healer trial, touch healing with Spirit and self-care. This supports trying a practical first lesson. It gives no cost formula.
+- [Healing Messages, June 23, 2024](https://web.archive.org/web/20240623055444id_/https://puddleopedia.org/entry.php?n=Entry.HealingMessages) lists eleven increasingly severe responses for insufficient Horus training. This suggests giving a novice useful feedback after an unsuccessful rescue. It does not establish how damage determines severity.
+- [Trainer Messages, September 23, 2023](https://web.archive.org/web/20230923145537id_/http://puddleopedia.org/entry.php?n=Entry.TrainerMessages) maps trainer dialogue to ranges of ranks. Consider qualitative progress reports with original wording and thresholds suited to our pace.
 
 ## Creator decisions for the first healer
 
@@ -27,11 +33,11 @@ For each verified finding, record the article title, original URL, actual replay
 
 ## Obtaining a private reading copy
 
-1. On a Mac with Python 3.9 or newer, double-click **Puddleopedia.command** at the repository root. Press Return for up to 30 priority pages or type **all** and press Return to try the entire Wayback index for this site. It prints the candidate count. Each successful page includes its original and replay URLs.
+1. On a Mac with Python 3.9 or newer, double-click **Puddleopedia.command** at the repository root. Type **entries** and press Return for the encyclopedia. The first index had 3,571 Entry pages among 3,934 candidates, including unrelated pages outside that group. Pressing Return alone selects 30 priority pages. **all** requests the full index. It prints the candidate count. Each successful page includes its original and replay URLs.
 2. Look for **Puddleopedia-reference.zip** beside the launcher. This is the portable text collection. Attach it to a future chat for private reading if the cloud environment cannot access Wayback. A local copy on your Mac does not reach a separate cloud checkout through Git.
-3. Run the launcher again to resume. From the repository root in Terminal, use `./Puddleopedia.command --all` for the full candidate list or `./Puddleopedia.command --refresh` to replace the index. Stop with Ctrl+C. Completed pages survive in `.puddleopedia/`. Check `.puddleopedia/errors.log` after a completed pass. A later 30-page run rebuilds the ZIP with only that selection.
+3. Run the launcher again with the same selection to resume. The reader retries old binary captures and keeps readable pages. From the repository root in Terminal, use `./Puddleopedia.command --all` for the full candidate list or `./Puddleopedia.command --refresh` to replace the index. Stop with Ctrl+C. Completed pages survive in `.puddleopedia/`. Check `.puddleopedia/errors.log` after a completed pass. A later 30-page run rebuilds the ZIP with only that selection.
 
-The [reader](../tools/puddleopedia.py) uses Python's standard library. It picks one available HTML capture per page nearest September 15, 2023, potentially on either side. It reads only the bare and www hosts, accepts plain paths and the wiki's presumed n parameter, and ignores other query strings. It prefers a wikitext block and falls back to general page text. It excludes scripts and downloads no media. Check the results for site navigation, archive error pages, changed domains and duplicate articles before drawing conclusions. The index may be incomplete. Network access and site size remain unverified.
+The [reader](../tools/puddleopedia.py) uses Python's standard library. It picks one available HTML capture per page nearest September 15, 2023, potentially on either side. It reads only the bare and www hosts, accepts plain paths and the wiki's presumed n parameter, and ignores other query strings. It prefers a wikitext block and falls back to general page text. It excludes scripts and downloads no media. Check the results for site navigation, archive error pages, changed domains and duplicate articles before drawing conclusions. The index may be incomplete. The actual availability of each page depends on Wayback.
 
 Requests run sequentially with a two-second pause, bounded retries and early stopping on access denial, rate limits or repeated errors. Offline tests run with `python3 tools/test_puddleopedia.py`. [Wayback Machine Downloader](https://github.com/hartator/wayback-machine-downloader) is an alternative for file-level restoration. This project needs searchable text with per-page provenance.
 

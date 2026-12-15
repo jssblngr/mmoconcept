@@ -1,6 +1,9 @@
 """Build a local, searchable Puddleopedia reader from Wayback captures."""
 import argparse
+import gzip
 import hashlib
+import io
+import zlib
 import json
 import re
 import sys
@@ -30,6 +33,26 @@ class ReplayOnly(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def unpack(data, limit):
+    # Some raw Wayback replays retain gzip bytes without a Content-Encoding header.
+    if data.startswith(b"\x1f\x8b"):
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+                data = stream.read(limit + 1)
+        except (EOFError, OSError, zlib.error) as exc:
+            raise ValueError("Damaged gzip capture") from exc
+    if len(data) > limit or b"\x00" in data:
+        raise ValueError("Oversized or binary response")
+    return data
+
+
+def readable(path):
+    if not path.exists():
+        return False
+    body = path.read_bytes().partition(b"\n\n")[2]
+    return len(body.strip()) >= 20 and b"\0" not in body
+
+
 def fetch(url, limit):
     for attempt in range(3):
         try:
@@ -38,7 +61,7 @@ def fetch(url, limit):
                 data = reply.read(limit + 1)
                 if len(data) > limit:
                     raise ValueError("Response exceeds size limit")
-                return data.decode(reply.headers.get_content_charset() or "utf-8", "replace"), reply.url
+                return unpack(data, limit).decode(reply.headers.get_content_charset() or "utf-8", "replace"), reply.url
         except HTTPError as exc:
             if exc.code == 429:
                 raise SystemExit("Wayback rate limit. Stop here and resume later.")
@@ -134,7 +157,7 @@ def save(path, text):
     temp.replace(path)
 
 
-def collect(root, limit, refresh=False):
+def collect(root, limit, refresh=False, entries=False):
     cache = root / ".puddleopedia"
     cache.mkdir(exist_ok=True)
     index = cache / "captures.json"
@@ -147,6 +170,8 @@ def collect(root, limit, refresh=False):
         pages = select(json.loads(raw))
         save(index, json.dumps(pages, indent=2))
     pages = json.loads(index.read_text(encoding="utf-8"))
+    if entries:
+        pages = [row for row in pages if row[0].startswith("Entry.")]
     print(len(pages), "candidate pages. Reading mechanics entries first.", flush=True)
     errors, files = [], []
     failed_in_a_row = 0
@@ -156,7 +181,7 @@ def collect(root, limit, refresh=False):
         slug = re.sub(r"[^a-zA-Z0-9_.-]", "_", key)[:90]
         suffix = hashlib.sha256(url.encode()).hexdigest()[:12]
         path = cache / f"{slug}-{stamp}-{suffix}.txt"
-        if not path.exists():
+        if not readable(path):
             print("Reading", key, stamp, flush=True)
             time.sleep(2)
             try:
@@ -193,10 +218,12 @@ def collect(root, limit, refresh=False):
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--all", action="store_true", help="Try every indexed article instead of the first 30")
+    scope = args.add_mutually_exclusive_group()
+    scope.add_argument("--entries", action="store_true", help="Only encyclopedia articles in the Entry group")
+    scope.add_argument("--all", action="store_true", help="Try every indexed article instead of the first 30")
     args.add_argument("--refresh", action="store_true", help="Update the cached capture list")
     options = args.parse_args()
     try:
-        sys.exit(collect(ROOT, None if options.all else 30, options.refresh))
+        sys.exit(collect(ROOT, None if options.all or options.entries else 30, options.refresh, options.entries))
     except (ValueError, OSError) as error:
         sys.exit(f"Archive unavailable. {error}")
