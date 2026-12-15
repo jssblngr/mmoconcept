@@ -213,6 +213,7 @@ func snapshot(frame: Array):
 		lobby.arrive(who)
 		get_window().title = who+"  ·  Kettlewick"
 	coast.tending = row[13]
+	f.care.self_active = row[18]
 	if row[3]<=0:
 		coast.stop()
 	elif coast.hero.fallen>0:

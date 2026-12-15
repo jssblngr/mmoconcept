@@ -59,19 +59,32 @@ func _initialize():
 	b.fight.motion.point = Vector2(30.82,20)
 	press(14)
 	check(q.health==80,"break contact")
-	press(12)
-	check(q.health==92 and p.spirit==86 and p.health==97,"paid pulse")
+	press(8)
+	var writes: int = w.writes
+	for i in 60:
+		press(1)
+		check(is_equal_approx(q.health,80+(i+1)*5./60),"smooth ally transfer")
+	check(is_equal_approx(p.spirit,94) and is_equal_approx(p.health,99.5),"one second costs")
+	check(w.writes-writes<=10,"no per-frame saves")
+	press(1,false)
+	check(is_equal_approx(q.health,85),"coast stops flow")
+	w.checkpoint(a)
 	var copy = World.new(Motion.new())
 	copy.join("June",4)
 	var saved = copy.people.June.fight.player
-	check(saved.health==97 and saved.pulse>0 and saved.spirit==86,"checkpoint during care")
-	press(110)
-	check(q.health==100 and p.health==95 and p.spirit==72,"only missing health")
-	w.action(a,2,"mend","","")
-	w.action(a,2,"mend","","")
-	check(p.health==100 and p.spirit==50,"self care once")
+	check(is_equal_approx(saved.health,99.5) and is_equal_approx(saved.spirit,94),"checkpoint during care")
+	press(22+180)
+	check(q.health==100 and is_equal_approx(p.health,98) and is_equal_approx(p.spirit,76),"only missing health")
+	w.action(a,2,"mend","","on")
+	w.action(a,2,"mend","","on")
+	check(p.health<99,"no instant self healing")
+	press(20,false)
+	check(is_equal_approx(p.health,99) and is_equal_approx(p.spirit,73.8),"self care flow")
+	w.action(a,3,"mend","","off")
+	press(1)
+	check(not f.care.self_active and is_equal_approx(p.health,99),"toggle off")
 	press(240,false)
-	check(p.spirit>50,"spirit returns")
+	check(p.spirit>73.8,"spirit returns")
 	fall(b.fight,0)
 	check(q.health==0 and q.blow==16,"deep fall")
 	press(30)
@@ -79,11 +92,11 @@ func _initialize():
 	press(1,false)
 	fall(b.fight,100)
 	check(q.health==0 and q.blow==9,"light fall")
-	press(30)
+	press(23)
 	check(q.health==20 and q.blow==0,"raised")
-	p.health = 3
+	p.health = 1
 	press(60)
-	check(p.health==3 and q.health==20,"preserve life")
+	check(p.health==1 and q.health==20,"preserve life")
 	press(1,false)
 	p.health = 80
 	p.spirit = 0
@@ -96,9 +109,9 @@ func _initialize():
 	w.step()
 	check(q.health==20 and not f.care.target,"swap breaks pressure")
 	w.leave("May")
-	press(30)
+	press(23)
 	check(q.health==20,"disconnect")
-	w.action(a,3,"stone","","off")
+	w.action(a,4,"stone","","off")
 	check(not a.book.stone,"stow")
 	# A live spider bites May. June never swings and earns a single
 	# diminishing award only by repairing substantial recent damage.
@@ -116,20 +129,23 @@ func _initialize():
 	s.quarry = "May"
 	s.cooldown = 0
 	a.book.stone = true
-	press(25)
+	press(100)
+	check(not s.contributors.has("June"),"minor aid still pending")
+	press(20)
 	check(s.contributors.has("June") and not s.bites.has("May"),"paid support")
 	w.award(s,b)
 	check(a.book.practice==40,"learn once")
 	f.care.practice()
 	f.motion.point = f.care.practice_patient.motion.point+Vector2.LEFT*.8
 	f.motion.velocity = Vector2.ZERO
-	p.pulse = 0
-	for i in 24:
+	f.care.release()
+	for i in 82:
 		f.care.press(a.book,Vector2.RIGHT,true,[f.care.practice_patient],w.DT)
-	check(f.care.practice_patient.player.health==88 and a.book.practice==40,"solo practice")
+	check(is_equal_approx(f.care.practice_patient.player.health,81) and a.book.practice==40,"solo practice")
 	for leading in [true,false]:
 		formation(leading)
 	simultaneous()
+	combined()
 	print("Care failures ",failures)
 	quit(failures)
 
@@ -182,12 +198,12 @@ func simultaneous():
 	s.alert = true
 	s.quarry = middle.who
 	s.cooldown = 10
-	s.bites[middle.who] = world.tick
-	for i in 24:
+	s.bites[middle.who] = {"tick":world.tick,"aid":{}}
+	for i in 45:
 		world.steer(left,i+1,Vector2.RIGHT,true)
 		world.steer(right,i+1,Vector2.LEFT,true)
 		world.step()
-	check(middle.fight.player.health==100 and left.fight.player.spirit+right.fight.player.spirit==186,"one payment for last wound")
+	check(middle.fight.player.health==100 and is_equal_approx(left.fight.player.spirit+right.fight.player.spirit,196.4),"one payment for last wound")
 	check(s.contributors.is_empty(),"trivial aid")
 	middle.fight.player.health = 50
 	for i in 30:
@@ -200,3 +216,39 @@ func simultaneous():
 	for i in 10:
 		world.step()
 	check(middle.fight.player.health==50 and not right.fight.care.target,"disconnect during windup")
+
+func combined():
+	w = World.new(Motion.new())
+	w.join("Elm",2)
+	w.join("Ash",3)
+	a = w.people.Elm
+	b = w.people.Ash
+	a.book.profession = "Healer"
+	a.book.stone = true
+	a.fight.motion.point = Vector2(30,20)
+	b.fight.motion.point = Vector2(30.82,20)
+	var p = a.fight.player
+	var q = b.fight.player
+	p.health = 60
+	q.health = 70
+	press(22)
+	w.action(a,1,"mend","","on")
+	press(60)
+	check(is_equal_approx(p.health,62) and is_equal_approx(q.health,75),"combined double toll")
+	check(is_equal_approx(p.spirit,87.4),"additive Spirit cost")
+	w.action(a,2,"mend","","off")
+	press(60)
+	check(is_equal_approx(p.health,61.5) and is_equal_approx(q.health,80),"switch without losing contact")
+	w.action(a,3,"mend","","on")
+	press(60,false)
+	check(is_equal_approx(p.health,64.5) and is_equal_approx(q.health,80),"self only on release")
+	p.health = 99.99
+	press(1,false)
+	check(p.health==100 and not a.fight.care.self_active,"stop at full")
+	p.health = 50
+	press(22)
+	p.spirit = .155
+	w.action(a,4,"mend","","on")
+	press(2)
+	check(is_zero_approx(p.spirit) and is_equal_approx(q.health,80+5./60),"partial last tick")
+	check(is_equal_approx(p.health,50-.5/60+2.5/120),"partial overlap")

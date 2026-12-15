@@ -51,3 +51,9 @@ Use the [shared authority and reconnect rules](multiplayer.md) for this trial. K
 **Trials.** One field lesson qualifies either role. Meet Sella after the first rat or use existing practice. Keeping Bram independent lets a Traveller defer without missing training. A single rat is a small commitment and teaches pressure, though it asks the future Healer to fight first. Compare this with a supervised helping task in playtest feedback. Confirm separately and away from the original button to avoid a double-click pledge. Leave the existing solo development reset separate from ordinary play. No new reset, untraining, advanced teacher, rescue supply or departure penalty.
 
 The [costs and support threshold](economy.md) are original experiments. The last untruncated blow rewards facing and Balance even near zero. It can also make one unlucky bite decisive. Compare how often players anticipate the verdict before considering accumulated trauma. Keep the [archive evidence and commitments](puddleopedia.md) separate from these choices.
+
+### 0.34 follow-up · Continuous care
+
+The creator described steady contact healing and distinguished Clan Lord’s pulsed self-healing. The [community RankCounter adaptation](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1818-L1878) credits Gorvin. The original calculator was inaccessible here. Kettlewick tries continuous care for both. The creator chose additive Spirit costs and twice the personal Health drain during overlap. Actual [rates](economy.md) remain experimental. Retain distinct rescue verdicts and one payment for a raise.
+
+Remove automatic shoulder decorations from Healers and Fighters. Preserve worn clothing, role names and the small equipped stone. [Clothing slots and access](roadmap.md) belong to 0.35.

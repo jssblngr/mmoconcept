@@ -88,19 +88,25 @@ func run():
 	scene.respond("Healer")
 	scene.respond("pledge Healer")
 	scene.respond("practice")
-	for i in 100:
+	for i in 330:
 		var heading = scene.motion.point.direction_to(scene.Residents.PEOPLE.care.place)
 		f.step(heading,true,w.DT)
 		f.care.press(b,heading,true,[f.care.practice_patient],w.DT)
-	check(f.care.practice_patient.player.health==100 and f.player.health==35,"practice")
+	check(f.care.practice_patient.player.health==100 and is_equal_approx(f.player.health,38.6),"practice")
 	for i in 55:
 		f.step(Vector2.ZERO,false,w.DT)
 	scene.present(Vector2.ZERO,1./60)
 	scene.mend.pressed.emit()
-	check(f.player.health==45 and f.player.spirit==50,"mouse self-care")
+	for i in 60:
+		scene._physics_process(w.DT)
+	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,64.6),"mouse self-care")
+	scene.mend.pressed.emit()
+	scene._physics_process(w.DT)
+	check(not f.care.self_active and is_equal_approx(f.player.health,41.6),"stop mending")
+	scene.persist()
 	var restored = scene.Wardrobe.new()
 	restored.bind(scene.Encounter.new())
-	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and restored.fight.player.health==45 and restored.fight.player.spirit==50,"solo reopen")
+	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,41.6) and is_equal_approx(restored.fight.player.spirit,64.6),"solo reopen")
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(b.file))
 	for value in [-1,101,"100",null]:
 		saved.state.spirit = value

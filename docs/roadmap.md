@@ -32,6 +32,10 @@ The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.
 | 0.39 — A Persistent World | Harden identity, durability, interest filtering and recovery under measured load |
 | 0.40 — Private Alpha | Invite a small group after security and operational review |
 
+## Clothing decisions for 0.35
+
+Add separate equippable shirts, pants and boots. Reserve access to white shirts for Healers. Fighters start in ordinary clothes. Offer a hood-up appearance for mantles or cloaks and make them a later reward or restricted item. Decide how to honor previously earned garments before changing access. The current starter mantle and existing purchases remain in place for 0.34. Keep the expedition references below.
+
 ## Session references
 
 - [Combined 0.33 and 0.34 implementation prompt](0.33-0.34.md)

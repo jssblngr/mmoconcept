@@ -1,4 +1,4 @@
-# Stage production snapshots with a server-owned wound, then show a real pulse.
+# Stage production snapshots with a server-owned wound and continuous care.
 extends SceneTree
 
 func _initialize():
@@ -48,9 +48,12 @@ func run():
 	b.fight.motion.point = Vector2(33.9,21.4)
 	b.fight.player.facing = Vector2.LEFT
 	net.update_record(a.book.record(),[],{},"")
-	for i in 80:
+	for i in 150:
 		if i==24:
 			b.fight.player.health = 51
+			a.fight.player.health = 72
+		if i==95:
+			world.action(a,5,"mend","","on")
 		world.steer(a,i+1,a.fight.motion.point.direction_to(b.fight.motion.point),i>=24)
 		world.step()
 		net.snapshot(world.snapshot())
@@ -68,9 +71,11 @@ func run():
 	net.update_record({},a.fight.events,{},"")
 	scene.present(Vector2.ZERO,1./60)
 	await capture("mend")
-	if not net.others.Thorn.bar.visible or net.others.Thorn.filled<=0:
+	if not net.others.Thorn.bar.visible or net.others.Thorn.filled<=0 or not scene.fight.care.self_active:
 		quit(1)
 		return
+	# No ENet peer in this in-process snapshot fixture.
+	net.online = false
 	scene.open_bag()
 	scene.present(Vector2.ZERO,1./60)
 	await capture("portrait")

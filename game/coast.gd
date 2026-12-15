@@ -132,7 +132,7 @@ func _ready():
 			button.add_theme_stylebox_override(style,edge)
 	mend.position = Vector2(174,125)
 	mend.size = Vector2(126,32)
-	mend.tooltip_text = "Use Spirit to tend yourself"
+	mend.tooltip_text = "M · Mend until well or toggle off. Both heals together double Health drain."
 	mend.pressed.connect(mend_self)
 	stone.position = Vector2(306,125)
 	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
@@ -155,12 +155,14 @@ func _ready():
 		net.start(args)
 
 func mend_self():
-	stop()
+	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
+		return
+	var enabled: bool = not fight.care.self_active
+	tending = false
 	if net:
-		net.send("mend")
+		net.send("mend","","on" if enabled else "off")
 	else:
-		fight.care.self_care(book)
-		persist()
+		fight.care.self_care(book,enabled)
 
 func toggle_stone():
 	stop()
@@ -172,6 +174,8 @@ func toggle_stone():
 		persist()
 
 func stop():
+	if net and net.online and fight.care.self_active:
+		net.send("halt")
 	fight.care.release()
 	following = false
 	motion.velocity = Vector2.ZERO
@@ -219,6 +223,7 @@ func _unhandled_input(event):
 				if panel.visible:
 					panel.toggle()
 			KEY_I: open_bag()
+			KEY_M: mend_self()
 			KEY_E: interact()
 			KEY_V:
 				stop()
@@ -263,12 +268,14 @@ func _physics_process(dt: float):
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
 		fight.step(heading,following,dt)
-		if fight.care.practice_patient:
-			fight.care.press(book,heading,following,[fight.care.practice_patient],dt)
+		var damaged: bool = hp>fight.player.health
+		if fight.care.self_active or fight.care.practice_patient:
+			var patient = fight.care.practice_patient
+			fight.care.press(book,heading,following,[patient] if patient else [],dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
-		if (hp!=fight.player.health and not tending) or balance>fight.player.balance or (save_clock>=.25 and dirty):
+		if damaged or balance>fight.player.balance or (save_clock>=.25 and dirty):
 			persist()
 		if fight.player.health<=0:
 			stop()
@@ -330,7 +337,7 @@ func build_font():
 	light.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func refresh():
-	hero.identify(book.profession,book.stone)
+	hero.show_stone(book.stone)
 	hero.dress(book.worn.Mantle,book.worn.Head)
 	panel.refresh(book)
 
@@ -471,8 +478,8 @@ func update_actions(dt: float):
 	info.position.y = 208 if hud.healer else 132
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
 	mend.visible = stone.visible and book.stone
-	mend.text = "Settling…" if fight.player.pulse>0 else "Mend self"
-	mend.disabled = fight.player.pulse>0 or fight.player.health>=fight.player.vitality
+	mend.text = "M · Stop" if fight.care.self_active else "M · Mend self"
+	mend.disabled = fight.player.health>=fight.player.vitality
 	stone.text = "Stow stone" if book.stone else "Equip moonstone"
 	for b in bundles.duplicate():
 		b.life -= dt

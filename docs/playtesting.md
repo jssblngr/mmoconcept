@@ -272,3 +272,12 @@ python3 tools/test_puddleopedia.py
 - Headless cost median/p95 in microseconds was 629/1261 at spawn and 674/1641 on the common. Two-player synthetic server ticks measured 356/598 with a 1,000-byte snapshot. At 100 simulated movers, p95 reached 23.3 ms and snapshots reached 23,344 bytes. This exceeds a 60 Hz tick budget and requires work before larger sessions. These results say little about Retina frame delivery.
 
 **Pending creator feedback.** Try the [Mac route](project-status.md). In particular, compare how easy it is to hold the rear position, read the bar while talking and keep enough Spirit for a rescue. No human LAN test or new M1 performance claim.
+
+### 0.34 follow-up · Continuous care
+
+Linux Godot 4.7.2 before (972c9c9) and after. The seven original suites, both seeded replays, delivery, care, identity, chat, life, shared and four offline reader tests passed. The two-client hunt now starts the Healer injured and presses M during contact. The client confirms concurrent self-care through server snapshots before receiving support credit. The pair also tested the light rescue, reconnect and reopening both characters after restart.
+
+- Care checks every step of a second at 60 Hz, interrupting contact, a partial last tick, the one-Health floor, payment across two helpers and bounded checkpoint frequency. Starting from 60 Health, combined care ended the second at 62 with 87.4 Spirit and five Health restored to the companion. Stopping self-care kept contact. Coasting while self-care ran stopped only ally care.
+- A separate timing comparison from 40 to 100 Health took about 12.37 seconds including approach wind-up at 30, 60 and 120 simulated ticks per second. Each consumed 72 Spirit and six Health and produced one healer log entry. The original five payments took 3.78 seconds at 60 Hz. The well takes six seconds.
+- Try M during Sella’s exercise on Mac. Watch the Health bars change direction as self-care toggles and check whether holding a reserve feels worth the extra time. Test the button, steering and typing M in chat separately. New human playtest feedback is pending.
+- Inspected [combined care at 1280 × 720](art/moonstone.png) and the [800 × 450 portrait](art/healer.png). The in-process render fixture now leaves simulated online mode before opening the satchel so it cannot send a halt to a nonexistent peer. Both display runs passed after that correction.

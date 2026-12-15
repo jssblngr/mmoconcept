@@ -99,7 +99,7 @@ func join(who: String,peer: int) -> String:
 
 func checkpoint(g: Guest):
 	var p = g.fight.player
-	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.pulse,p.quiet]
+	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet]
 	if not g.dirty and state==g.saved:
 		return
 	var start := Time.get_ticks_usec()
@@ -154,9 +154,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.speaker = ""
 		g.book.reviewing = ""
 		return {}
-	elif verb=="mend" and f.care.equipped(g.book):
-		g.halt()
-		f.care.self_care(g.book)
+	elif verb=="mend" and f.care.equipped(g.book) and key in ["on","off"]:
+		g.tending = false
+		f.care.self_care(g.book,key=="on")
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
 		g.book.stone = key=="on"
@@ -253,8 +253,9 @@ func step():
 		if g.speaker and (Residents.nearest(g.fight.motion.point)!=g.speaker or g.threatened() or g.fight.player.health<=0):
 			g.speaker = ""
 			g.book.reviewing = ""
-		if tick-g.received>20:
+		if tick-g.received>20 and (g.active or g.fight.care.self_active):
 			g.active = false
+			g.fight.care.release()
 		if g.fight.player.health<=0:
 			g.active = false
 		if g.fight.player.health>0:
@@ -308,18 +309,26 @@ func offer(g: Guest):
 	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
 	if not patient:
 		return
-	g.dirty = true
+	# Continuous transfers use the ordinary quarter-second checkpoint.
+	# Save both sides of a raise immediately.
+	var raised: bool = f.care.raised
+	g.dirty = g.dirty or raised
 	for other in people.values():
 		if other.fight!=patient:
 			continue
-		other.dirty = true
-		# One recent bite can support one substantial treatment. Reuse
-		# the hit ledger so a fighting healer still earns only one share.
+		other.dirty = other.dirty or raised
 		for s in f.spiders:
-			if s.alert and s.health>0 and tick-s.bites.get(other.who,-601)<=600 and patient.player.health>=f.care.MIN_SUPPORT:
-				if f.care.last_amount>=f.care.MIN_SUPPORT:
-					s.contributors[g.who] = tick
+			var wound = s.bites.get(other.who)
+			if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
+				continue
+			var total: float = wound.aid.get(g.who,0.0)+f.care.last_amount
+			wound.aid[g.who] = total
+			if total+1e-9>=f.care.MIN_SUPPORT:
+				s.contributors[g.who] = tick
 				s.bites.erase(other.who)
+			elif patient.player.health>=patient.player.vitality:
+				s.bites.erase(other.who)
+		break
 
 func snapshot() -> Array:
 	var beasts := []
@@ -332,7 +341,7 @@ func snapshot() -> Array:
 		var p = f.player
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,p.pulse,p.blow,p.mending]
+			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending]
 	var piles := {}
 	for n in drops:
 		piles[n] = drops[n].point

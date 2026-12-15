@@ -57,7 +57,7 @@ func animate(coast,dt):
 	position = coast.land.at(point.x,point.y)
 	preload("res://prediction.gd").pose(state,row)
 	if row.size()>=21:
-		identify(row[15],row[16])
+		show_stone(row[16])
 		var condition := ""
 		if state.health<=0:
 			condition = " · Deep fall" if state.blow>coast.fight.care.LIGHT_BLOW else " · Light fall"

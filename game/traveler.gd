@@ -58,8 +58,6 @@ func pose(travel: Vector2, dt: float, state):
 	time += dt
 	if state.mending>0 or ripple:
 		show_mending(state.mending)
-	if gem:
-		gem.scale = Vector3.ONE*(.09+.004*sin(time*3)+.022*smoothstep(.38,.85,state.pulse))
 	var elapsed: float = state.INTERVAL - state.cooldown
 	var facing: Vector2 = state.swing_direction if elapsed < .28 else travel
 	if state.health <= 0:
@@ -155,51 +153,29 @@ func show_arc(streak,state):
 		streak.position.y = tip.y
 		streak.rotation.y = atan2(-tip.x,-tip.z)-.935
 
-# Attach to the live rig so the same regalia fits every cut and the satchel.
-var regalia := []
-var identity := ""
-var gem: MeshInstance3D
+# Keep the tool attached across changes of clothing.
+var stone_hand: BoneAttachment3D
 
-func badge(bone: String) -> BoneAttachment3D:
-	var joint := BoneAttachment3D.new()
-	skeleton.add_child(joint)
-	joint.bone_name = bone
-	regalia.append(joint)
-	return joint
-
-func identify(role: String,ready_stone: bool):
-	var key := role+str(ready_stone)
-	if identity==key:
+func show_stone(equipped: bool):
+	if stone_hand:
+		stone_hand.visible = equipped
 		return
-	identity = key
-	for joint in regalia:
-		joint.queue_free()
-	regalia.clear()
-	gem = null
-	if role=="Fighter":
-		for side in [-1,1]:
-			var arm := badge("ArmL" if side<0 else "ArmR")
-			ornament(SphereMesh.new(),Vector3(side*.08,-.046,0),Vector3(.35,.32,.44),"233752",arm)
-			ornament(SphereMesh.new(),Vector3(side*.08,-.015,0),Vector3(.41,.21,.51),"e69a35",arm)
-			ornament(SphereMesh.new(),Vector3(side*.08,.035,0),Vector3(.34,.25,.43),"425878",arm)
-	elif role=="Healer":
-		var chest := badge("Chest")
-		for side in [-1,1]:
-			ornament(SphereMesh.new(),Vector3(side*.19,.37,0),Vector3(.28,.15,.44),"fff3c9",chest).rotation.z = side*.38
-			ornament(SphereMesh.new(),Vector3(side*.21,.325,0),Vector3(.29,.14,.45),"178d8b",chest).rotation.z = side*.38
-		if ready_stone:
-			var hand := badge("HandL")
-			var center := Vector3(-.045,-.065,-.042)
-			var ring := TorusMesh.new()
-			ring.inner_radius = .049
-			ring.outer_radius = .063
-			ring.rings = 20
-			ring.ring_segments = 6
-			ornament(ring,center,Vector3.ONE,"ffc665",hand).rotation.x = 1.05
-			gem = ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",hand)
-			gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if not equipped:
+		return
+	stone_hand = BoneAttachment3D.new()
+	skeleton.add_child(stone_hand)
+	stone_hand.bone_name = "HandL"
+	var center := Vector3(-.045,-.065,-.042)
+	var ring := TorusMesh.new()
+	ring.inner_radius = .049
+	ring.outer_radius = .063
+	ring.rings = 20
+	ring.ring_segments = 6
+	ornament(ring,center,Vector3.ONE,"ffc665",stone_hand).rotation.x = 1.05
+	var gem := ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",stone_hand)
+	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-# One short rising ring on the recipient, visible even behind the healer.
+# A low, gently moving ring marks active care and shrinks on release.
 var ripple: MeshInstance3D
 
 func show_mending(remaining: float):
@@ -213,6 +189,5 @@ func show_mending(remaining: float):
 		ripple.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ripple.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ripple.visible = remaining>0
-	var phase_left := remaining/.65
-	ripple.position.y = 1.7-1.55*phase_left
-	ripple.scale = Vector3.ONE*(.26+.83*sin(PI*phase_left))
+	ripple.position.y = .25+.065*sin(time*3)
+	ripple.scale = Vector3.ONE*maxf(.01,smoothstep(0,.21,remaining))

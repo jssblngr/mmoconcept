@@ -39,7 +39,7 @@ func _ready():
 
 func refresh(profile):
 	book = profile
-	actor.identify(book.profession,book.stone)
+	actor.show_stone(book.stone)
 	actor.dress(book.worn.Mantle,book.worn.Head)
 	if not book.bag.has(selected) and not book.worn.values().has(selected):
 		selected = "ember"

@@ -20,6 +20,5 @@ var capacity := MAX_BALANCE
 var vitality := MAX_HEALTH
 var spirit := 100.0
 var mending := 0.0
-var pulse := 0.0
 var quiet := 0.0
 var blow := 0.0

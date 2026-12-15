@@ -146,8 +146,9 @@ func save() -> bool:
 	if fight:
 		var p = fight.player
 		var point: Vector2 = fight.motion.point
+		# Retain a zero pulse timer for readers of the original v3 format.
 		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
-			"spirit":p.spirit,"quiet":p.quiet,"pulse":p.pulse,"blow":p.blow,
+			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
 	return archive.write(file,record())
@@ -194,7 +195,6 @@ func restore_record(data):
 		p.balance = minf(c.balance,p.capacity)
 		p.cooldown = c.cooldown
 		p.spirit = c.get("spirit",100)
-		p.pulse = c.get("pulse",0)
 		p.quiet = c.get("quiet",0)
 		p.blow = c.get("blow",0)
 		p.facing = Vector2(c.dx,c.dn).normalized()

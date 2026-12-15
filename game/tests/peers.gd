@@ -140,13 +140,27 @@ func run():
 	await until(func():return absf(coast.motion.point.x-(31.9 if lead else 31.0))<.05,"doorway swap")
 	mark(net.who+"door")
 	await until(func():return coast.motion.point.y>35,"paired hunt")
+	var started := false
+	var confirmed := false
 	for i in 700:
+		if not lead and not started and coast.fight.player.spirit<99:
+			var key := InputEventKey.new()
+			key.keycode = KEY_M
+			key.pressed = true
+			coast._unhandled_input(key)
+			started = true
+		if not lead and coast.fight.care.self_active:
+			confirmed = true
 		coast.following = true
 		net.play(coast.motion.point.direction_to(spider.point if lead else net.others[buddy].point),1./60)
 		await physics_frame
 		if spider.health==0:
 			break
 	coast.stop()
+	if not lead and not confirmed:
+		printerr("FAIL self care during contact")
+		quit(1)
+		return
 	await until(func():return coast.book.practice==(111 if lead else 79) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	await until(func():return coast.fight.player.health<=0 if lead else buddy in net.others and net.others[buddy].state.health<=0,"light fall")
@@ -238,7 +252,7 @@ func stage_hunt():
 	a.fight.player.balance = 100
 	b.fight.player.balance = 100
 	a.fight.player.cooldown = 0
-	b.fight.player.health = 100
+	b.fight.player.health = 80
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
 	if b.fight.player.balance<100 or b.fight.player.spirit>=100:
 		printerr("FAIL support must pay and never swing")

@@ -12,7 +12,6 @@ static func depart(book):
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit
 	fight.player.quiet = prior.quiet
-	fight.player.pulse = prior.pulse
 	fight.care.release()
 	book.bind(fight)
 	fight.player.balance = fight.player.capacity
@@ -38,7 +37,7 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	if id=="care" and key in ["pledge Fighter","pledge Healer"]:
 		if book.choose(key.trim_prefix("pledge ")):
-			result.message = "A Fighter, then. Keep pressing and watch your Balance. Guard a healer while they work." if not book.stone else "Your moonstone is ready. Steer into a hurt neighbour and keep pressing. Try it on my hand. Mend self uses Spirit alone."
+			result.message = "A Fighter, then. Keep pressing and watch your Balance. Guard a healer while they work." if not book.stone else "Keep steering into a wounded friend. Try my hand. Press M to mend yourself too. Both double the Health cost."
 			fight.log_event("You are a "+book.profession+".")
 		result.review = ""
 		return result

@@ -25,13 +25,22 @@ Sella tends the well. Her dialogue and the ring shortcut use the same local reco
 
 The [server](multiplayer.md) reuses these prices and lessons. Each eligible participant learns independently at the existing diminishing rate. Roll for one shared bundle per kill. The first valid gather takes it, regardless of who struck the last blow. The wage remains once per character. Floor bundles last 90 seconds or until server shutdown.
 
-## 0.33 · Experimental moonstone tuning
+## 0.34 · Continuous moonstone care
 
-A Healer with the stone out presses toward a patient within 0.92 m for 0.38 s, then every 0.85 s. Active steering must reach 18% and point within about 31°. Coasting never qualifies. A pulse restores up to 12 Health for 14 Spirit and a quarter of the actual restoration in personal Health. Raising gives 20 for 32 Spirit and five Health. Never spend the last Health. A final blow after guard and exposure of at most 14 qualifies, even if only one Health remained. Older fallen records without damage qualify. Severe cases still have E. No advanced rescue or departure tax yet.
+These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press M to independently toggle self-care until full or out of Spirit.
 
-Mend self spends 22 Spirit for up to ten Health. All uses share a cooldown. After three seconds without payment, regain four Spirit per second while alive, even on the road. Leave and rejoin without skipping the wait. Sella's water remains free and quicker than repeated self-care. Her sore hand is private repeatable practice with real costs and no experience.
+| Per second at full flow | Companion Health | Healer Health, net | Spirit spent |
+| --- | ---: | ---: | ---: |
+| Sella’s well on the visitor | — | +10 | 0 |
+| Companion only | +5 | −0.5 | 6 |
+| Self only | — | +3 | 6.6 |
+| Both | +5 | +2 | 12.6 |
 
-A single pulse restoring at least eight to a recent bite victim can enter the existing contributor ledger of the attacking spider. The bite must have taken at least eight within ten seconds. Consume the bite on treatment. The ordinary death, time, range and diminishing checks still apply. Healing and striking the same spider give one award in total. The finisher still rolls once.
+While both run, spend 1 Health per second and recover 3. Charge only for actual healing and double the toll only during overlap. Give the companion priority on the last fraction of Spirit. Preserve one Health. After three seconds without payment, regain four Spirit per second while alive. Rejoining preserves that delay. Sella’s hand is repeatable private practice with real costs and no experience.
+
+A light rescue still restores 20 for 32 Spirit and five Health as one payment. The Spirit notch marks this reserve. A final blow after guard and exposure of at most 14 qualifies, even if only one Health remained. Older fallen records without damage qualify. Severe cases still have E. No advanced rescue or departure tax yet.
+
+Accumulate actual healing by helper against a recent substantial bite. A bite must take at least eight Health and be within ten seconds. Eight restored Health earns a place in the spider’s contributor ledger. Consume that opportunity on qualification or full recovery. The ordinary death, time, range and diminishing checks apply. Healing and striking the same spider give one award in total. The finisher rolls once.
 
 ## 0.34 · Experimental training curve
 

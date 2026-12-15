@@ -276,7 +276,10 @@ func retaliate(who:="",tick:=0):
 			var before := player.health
 			bite(s,motion.point.direction_to(s.point))
 			if who and before-player.health>=care.MIN_SUPPORT:
-				s.bites[who] = tick
+				# Further bites may land before the first eight Health flow back.
+				if not s.bites.has(who) or tick-s.bites[who].tick>600:
+					s.bites[who] = {"tick":tick,"aid":{}}
+				s.bites[who].tick = tick
 			if player.health<=0:
 				motion.velocity = Vector2.ZERO
 				return

@@ -14,9 +14,9 @@ The Clearing is a playable movement and combat study for an untitled cooperative
 
 ## Choose a path
 
-Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Use **Mend self** for personal care.
+Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Toggle **Mend self** with the mouse or **M**. You can mend yourself while helping a companion. The two Spirit costs add together and the Health drain doubles while both run.
 
-Solo Healers can ask to practise on Sella’s hand. Click past her and keep steering toward her until the stone pulses. See the [Mac walkthrough](docs/project-status.md) for a shared hunt and rescue.
+Solo Healers can ask to practise on Sella’s hand. Click past her and keep steering toward her until she flexes her hand. See the [Mac walkthrough](docs/project-status.md) for a shared hunt and rescue.
 
 ## Keep one local copy on your Mac
 
@@ -44,6 +44,7 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | Wheel, pinch or + / − | Zoom |
 | Escape | Close conversation or bag and stop |
 | E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
+| M or Mend self | Toggle continuous self-care with the moonstone equipped. Press M again to stop while keeping contact. |
 | I or Satchel | Stop and inspect gear. Select an icon, then Equip or Remove. The world keeps moving. |
 | R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
 | Ctrl + Shift + R | Development only. Erase the local character and restart fresh |

@@ -1,23 +1,33 @@
 extends RefCounted
 
-# A fresh approach must hold through the wind-up. Cooldown belongs to the
-# healer, so changing patients or clicking twice cannot hurry a pulse.
 const REACH := .92
 const WINDUP := .38
-const INTERVAL := .85
+const ALLY_RATE := 5.0
+const SELF_RATE := 3.0
+const SPIRIT_PER_HP := 1.2
+const SELF_SPIRIT_PER_HP := 2.2
+const HEALTH_PER_HP := .1
 const LIGHT_BLOW := 14.0
 const RAISE_COST := 32.0
 const MIN_SUPPORT := 8.0
 var target := 0
 var held := 0.0
 var blocked := false
+var self_active := false
+var flowing := false
 var last_amount := 0.0
+var raised := false
 var practice_patient
 
 func release():
+	self_active = false
+	end_contact()
+
+func end_contact():
 	target = 0
 	held = 0
 	blocked = false
+	flowing = false
 
 func practice():
 	practice_patient = load("res://encounter.gd").new()
@@ -30,86 +40,130 @@ static func equipped(book) -> bool:
 
 static func advance(p,dt):
 	p.mending = maxf(0,p.mending-dt)
-	p.pulse = maxf(0,p.pulse-dt)
 	p.quiet = maxf(0,p.quiet-dt)
 	if p.health>0 and p.quiet<=0:
 		p.spirit = minf(100,p.spirit+4*dt)
 
+func self_care(book,enabled: bool):
+	var f = book.fight
+	self_active = enabled and equipped(book) and f.player.health<f.player.vitality
+	if self_active:
+		f.log_event("Mending with Spirit.")
+
 func press(book,heading: Vector2,active: bool,patients: Array,dt: float):
-	if not active or heading.length()<.18 or not equipped(book):
+	if not equipped(book):
 		release()
 		return null
 	var f = book.fight
+	last_amount = 0
+	raised = false
+	var patient = contact(f,heading,active,patients,dt)
+	# Give the companion first claim on the remaining Spirit.
+	if self_active:
+		mend_self(f,dt)
+	return patient
+
+func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
+	if not active or heading.length()<.18:
+		end_contact()
+		return null
+	var patient = select_patient(f,heading.normalized(),patients)
+	if not patient:
+		end_contact()
+		return null
+	if target!=patient.get_instance_id():
+		end_contact()
+		target = patient.get_instance_id()
+	held += dt
+	if held<WINDUP or blocked:
+		return null
+	if not transfer(f,patient,dt):
+		blocked = true
+		return null
+	if patient.player.health>=patient.player.vitality:
+		if patient==practice_patient:
+			f.log_event("Sella flexes her hand. ‘Good!’")
+		end_contact()
+	return patient
+
+func select_patient(f,heading: Vector2,patients: Array):
 	var patient
 	var best := .86
 	for other in patients:
 		if other==f or other.player.health>=other.player.vitality:
 			continue
 		var delta: Vector2 = other.motion.point-f.motion.point
-		var score := heading.normalized().dot(delta.normalized())
+		var score := heading.dot(delta.normalized())
 		if delta.length()<=REACH and score>best:
 			var clear := true
 			for i in range(1,8):
 				if other!=practice_patient and not f.motion.clear_spot(f.motion.point+delta*(i/8.0)):
 					clear = false
+					break
 			if clear:
 				patient = other
 				best = score
-	if not patient:
-		release()
-		return null
-	if target!=patient.get_instance_id():
-		release()
-		target = patient.get_instance_id()
-	held += dt
-	if held<WINDUP or blocked or f.player.pulse>0:
-		return null
-	if not give(book,patient):
-		blocked = true
-		return null
-	if patient.player.health>=patient.player.vitality:
-		release()
 	return patient
 
-func self_care(book):
-	release()
-	if equipped(book):
-		give(book,book.fight)
-
-func give(book,patient) -> bool:
-	var f = book.fight
+# Charge for the fraction actually restored, including the final short tick.
+# A light rescue stays atomic so an interrupted attempt cannot leave a
+# standing companion with a fraction of one Health.
+func transfer(f,patient,dt: float) -> bool:
 	var p = f.player
 	var ally = patient.player
-	var own: bool = patient==f
 	var raising: bool = ally.health<=0
-	var amount := minf(10 if own else 20 if raising else 12,ally.vitality-ally.health)
-	var cost := RAISE_COST if raising else 22.0 if own else 14.0
-	var toll := 0.0 if own else amount*.25
-	if amount<=0 or p.pulse>0:
-		f.log_event("Already well." if amount<=0 else "Let the stone settle.")
-		return false
 	if raising and ally.blow>LIGHT_BLOW:
 		f.log_event("Too deep. Advise E to return.")
 		patient.log_event("Deep fall. Use E to return.")
 		return false
-	if p.spirit<cost or p.health<=toll:
-		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost else "Too weak. Seek Sella.")
-		if not own:
-			patient.log_event("Your healer needs rest.")
+	var missing: float = ally.vitality-ally.health
+	var amount := minf(missing,ALLY_RATE*dt)
+	amount = minf(amount,p.spirit/SPIRIT_PER_HP)
+	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
+	if raising:
+		amount = 20
+	var cost := RAISE_COST if raising else amount*SPIRIT_PER_HP
+	var toll := 5.0 if raising else amount*HEALTH_PER_HP
+	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
+		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost or p.spirit<1e-9 else "Too weak. Seek Sella.")
+		patient.log_event("Your healer needs rest.")
 		return false
 	last_amount = amount
-	p.spirit -= cost
-	p.health -= toll
-	p.pulse = INTERVAL
+	raised = raising
+	p.spirit = maxf(0,p.spirit-cost)
+	p.health = maxf(1,p.health-toll)
 	p.quiet = 3.0
-	ally.health = minf(ally.vitality,ally.health+amount)
+	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
 	ally.blow = 0
-	ally.mending = .65
-	if own:
-		f.log_event("Spirit knits your wounds.")
-	else:
-		f.log_event("Raised · Health & Spirit spent" if raising else "Mended · Health & Spirit spent")
-		patient.log_event("You rise by moonstone." if raising else "A healer shares their strength.")
-		if patient==practice_patient and ally.health>=ally.vitality:
-			f.log_event("Sella flexes her hand. ‘Good!’")
+	ally.mending = .24
+	if raising:
+		f.log_event("Raised · Health & Spirit spent")
+		patient.log_event("You rise by moonstone.")
+	elif not flowing:
+		f.log_event("Sharing Health and Spirit.")
+		patient.log_event("A healer shares their strength.")
+	flowing = true
 	return true
+
+func mend_self(f,dt: float):
+	var p = f.player
+	var missing: float = p.vitality-p.health
+	if missing<=0 or p.spirit<1e-9:
+		self_active = false
+		if missing>0:
+			f.log_event("Low Spirit. Rest and retry.")
+		return
+	# Double the ally toll only during overlap. A partial last tick can
+	# end either stream early. A raise has its own fixed cost.
+	var overlap := 0.0 if raised else last_amount/ALLY_RATE
+	var extra_rate := ALLY_RATE*HEALTH_PER_HP
+	var seconds := minf(dt,p.spirit/(SELF_RATE*SELF_SPIRIT_PER_HP))
+	seconds = minf(seconds,missing/(SELF_RATE-extra_rate))
+	seconds = minf(seconds,(missing+overlap*extra_rate)/SELF_RATE)
+	p.spirit = maxf(0,p.spirit-seconds*SELF_RATE*SELF_SPIRIT_PER_HP)
+	p.health += seconds*SELF_RATE-minf(seconds,overlap)*extra_rate
+	p.quiet = 3.0
+	p.mending = .24
+	if p.vitality-p.health<1e-9:
+		p.health = p.vitality
+		self_active = false
