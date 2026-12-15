@@ -6,6 +6,8 @@ func _initialize():
 func run():
 	var actor = preload("res://traveler.gd").new()
 	root.add_child(actor)
+	if "--tide" in OS.get_cmdline_user_args():
+		actor.dress("tide","crown")
 	# Inspect the imported clips independently of runtime blending.
 	actor.tree.active = false
 	var player = actor.player

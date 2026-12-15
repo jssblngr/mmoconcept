@@ -89,3 +89,45 @@ func pose(travel: Vector2, dt: float, state):
 func arc_anchor() -> Vector3:
 	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
 	return hand * Vector3(0,-.051,-.79)
+
+# Share immutable skins across actors. Only the live skeleton owns animation state.
+const CUTS = {"ember": MODEL, "tide": preload("res://art/tide.glb"),
+	"": preload("res://art/tunic.glb")}
+static var skins := {}
+var circlet: BoneAttachment3D
+
+func dress(cut: String, head: String):
+	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
+	if not skins.has(cut):
+		var source = CUTS[cut].instantiate()
+		var part = source.get_node("Traveler/Skeleton3D/Outfit")
+		skins[cut] = [part.mesh,part.skin]
+		source.free()
+	outfit.mesh = skins[cut][0]
+	outfit.skin = skins[cut][1]
+	if head == "" and not circlet:
+		return
+	if not circlet:
+		circlet = BoneAttachment3D.new()
+		skeleton.add_child(circlet)
+		circlet.bone_name = "Head"
+		var band := TorusMesh.new()
+		band.inner_radius = .106
+		band.outer_radius = .125
+		band.rings = 24
+		band.ring_segments = 6
+		ornament(band,Vector3(0,.168,0),Vector3(1,1.4,1.15),"efb24c")
+		for side in [-1,1]:
+			ornament(SphereMesh.new(),Vector3(side*.107,.208,0),Vector3(.045,.15,.05),"e05328").rotation.z = -.43*side
+	circlet.visible = head != ""
+
+func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String) -> MeshInstance3D:
+	var jewel := MeshInstance3D.new()
+	jewel.mesh = shape
+	jewel.position = offset
+	jewel.scale = dims
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(tint)
+	jewel.material_override = material
+	circlet.add_child(jewel)
+	return jewel

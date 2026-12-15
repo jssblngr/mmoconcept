@@ -17,6 +17,7 @@ assert (
     hashlib.sha256(source.read_bytes()).hexdigest()
     == "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
 )
+outfit = sys.argv[-2] if sys.argv[-2] in ("tide", "tunic") else "traveler"
 rng = Random(26)
 tau = pi * 2
 
@@ -131,7 +132,7 @@ def cord(bone, c, points, n=7):
 
 
 teal, leather, trim, brass, skin, hair = (
-    "216267",
+    "453660" if outfit == "tide" else "216267",
     "673720",
     "bc7840",
     "eeb453",
@@ -403,6 +404,13 @@ def mantle():
             outside = clamp((abs(x) - 0.14) * 7)
             y = -d * cos(a) * (1 + f) - 0.034 * t * b + 0.016 * (1 - b)
             h = z - drop * (b**1.65) + 0.035 * t * sin(3 * a + 1) + f * 0.099
+            if outfit == "tide":
+                # Short scalloped shoulder cape with a woven two-tone border.
+                h += drop * b**1.65 * .81 + t**3 * (.032*cos(8*a) + .05*b)
+                c = ["153c56","63c6bc","31888e","195474","247f8b",
+                     "184869","e3ad50","ffe4a0","349e97","123448"][j]
+                if j == 5 and i % 4 == 0:
+                    c = "edbf6e"
             # Pull front folds up toward the clasp, leaving the back free.
             h += 0.028 * (1 - b) ** 3 * sin(3 * a + 5 * t)
             # Ease over the rear sleeve as the elbow swings back.
@@ -430,7 +438,7 @@ for z, r, d, c in [
 ]:
     loft(
         "Chest",
-        c,
+        "286779" if outfit == "tide" else c,
         [
             (z - 0.037, 0, 0, r * 0.74, d * 0.82, 0.54),
             (z, 0, 0, r, d),
@@ -638,6 +646,9 @@ for name, (parent, x, y, z) in bones.items():
         b.parent = rig.edit_bones[parent]
 bpy.ops.object.mode_set(mode="OBJECT")
 m = bpy.data.meshes.new("Mantle")
+if outfit == "tunic":
+    hidden = set(parts["Mantle"])
+    F = [f for f in F if f[0] not in hidden]
 m.from_pydata(V, [], F)
 m.update()
 for p in m.polygons:
@@ -886,10 +897,12 @@ def check_mantle():
     print(f"Mantle clear of arms in {samples} poses")
 
 
-check_mantle()
+if outfit != "tunic":
+    check_mantle()
 scene.frame_set(0)
 bpy.ops.export_scene.gltf(
-    filepath=str(root / "game/art/traveler.glb"),
+    filepath=str(root / f"game/art/{outfit}.glb"),
+    export_animations=outfit == "traveler",
     export_format="GLB",
     export_vertex_color="ACTIVE",
     export_animation_mode="ACTIONS",
