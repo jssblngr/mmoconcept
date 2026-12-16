@@ -172,7 +172,7 @@ def shirt(body, name, marks):
     # Lacing at the front of the neck: a few dark crossings.
     front = q[neckline & (p[:, 1] > centre[1]) & (np.abs(p[:, 0]) < .03)]
     if len(front):
-        lacing(piece, front[np.argmin(front[:, 2])])
+        lacing(piece, front[np.argmin(front[:, 2])], q[np.array([i for f in faces for i in f])])
     if cut.get("collar"):
         collar(piece, centre, nx, ny)
     # The skirt of the shirt, from the waist to the hem, flaring.
@@ -248,16 +248,36 @@ def collar(piece, centre, nx, ny):
     piece.add(pts, faces, np.full(3, .95), w, 5)
 
 
-def lacing(piece, bottom):
-    """Three crossed laces up the slit at the throat."""
+def lacing(piece, bottom, surface):
+    """A short laced opening down the front of the shirt from the neckline: a dark
+    slit and three leather crossings lying on the cloth."""
     w = np.zeros(len(BONES))
     w[B["Chest"]] = 1
+    front = surface[surface[:, 1] > bottom[1] - .06]
+
+    def on_cloth(x, z, lift=.0025):
+        d = np.hypot(front[:, 0] - x, front[:, 2] - z)
+        near = front[d < max(.012, d.min() + .004)]
+        return np.array([x, near[:, 1].max() + lift, z])
+
+    top, depth = bottom[2] + .004, .058
+    # The slit: a narrow dark strip, wider at the neck.
+    rows = np.linspace(0, 1, 6)
+    pts, faces = [], []
+    for i, f in enumerate(rows):
+        z = top - depth * f
+        half = .0045 * (1 - .7 * f)
+        pts += [on_cloth(-half, z, .0015), on_cloth(half, z, .0015)]
+        if i:
+            faces.append([2 * i - 2, 2 * i - 1, 2 * i + 1, 2 * i])
+    piece.add(np.array(pts), faces, np.full(3, .8), w, "dark")
+    # Laces crossing it, each a thin flat cord.
     for i in range(3):
-        z = bottom[2] + .012 + i * .016
+        z = top - .012 - i * .016
         for s in (-1, 1):
-            a = np.array([-.011 * s, bottom[1] + .004, z])
-            b = np.array([.011 * s, bottom[1] + .004, z + .014])
-            d = np.array([0, 0, .0018])
+            a = on_cloth(-.011 * s, z)
+            b = on_cloth(.011 * s, z - .013)
+            d = np.array([0, 0, .0017])
             piece.add([a - d, b - d, b + d, a + d], [[0, 1, 2, 3]], np.full(3, .9), w, "leather")
 
 
@@ -317,6 +337,8 @@ def breeches(body):
     # seen except through the slits. Draw them in there, so a thigh raised in the
     # run or the swing stays behind the skirt instead of pushing through it.
     ease -= .022 * smooth(p[:, 2], .68, .78)
+    # Likewise inside the boot shaft (its top is at .41 m): tucked in, never seen.
+    ease -= .014 * smooth(.43 - p[:, 2], 0, .03)
     q = relax(p + n * ease[:, None], cloth.faces, cloth.edge, 3)
     shade = folds(p, 7, 2) * (1 - .1 * smooth(.1 - np.abs(p[:, 0]), 0, .1) * smooth(.95 - p[:, 2], 0, .1))
     # Knee creases.
@@ -327,14 +349,21 @@ def breeches(body):
 
 
 def boots(body):
-    """Knee boots with a turned cuff, stitched soles and a strap at the ankle."""
+    """Calf boots with a turned cuff and a stitched welt at the sole."""
     top = .41
     piece = Piece("Boots")
     cloth = Cloth(body, "helper-tights", lambda q: q[:, 2] < top)
-    cloth.flatten_edge(lambda q: q[:, 2] > top - .03, top)
+    # Every vertex of the top edge goes onto one level line, then the shaft below
+    # is relaxed so no triangle is left stretched up to meet it.
+    level = cloth.flatten_edge(lambda q: q[:, 2] > .25, top)
+    even = relax(cloth.p, cloth.faces, cloth.edge | (cloth.p[:, 2] < top - .09), 6)
+    cloth.p[:, 2] = even[:, 2]          # heights only, so the shaft keeps its girth
     p, n, w = cloth.p, cloth.n, cloth.w
     foot = p[:, 2] < .1
-    ease = .006 + .004 * smooth(p[:, 2], .15, .35) + .002 * foot
+    # The turned cuff: the top 5 cm folds down over the shaft and stands a little
+    # proud of it, following the leg all the way round.
+    cuff = smooth(p[:, 2], top - .058, top - .048)
+    ease = .006 + .004 * smooth(p[:, 2], .15, .35) + .002 * foot + .009 * cuff
     q = p + n * ease[:, None]
     # A flat sole: everything near the ground sits on it.
     sole = q[:, 2] < .022
@@ -343,22 +372,11 @@ def boots(body):
     shade = 1 - .08 * noise(p, 60, 9) - .25 * (q[:, 2] < .018)
     # A darker welt where the upper meets the sole.
     shade *= 1 - .2 * np.exp(-((q[:, 2] - .022) / .005) ** 2)
-    strap = np.abs(p[:, 2] - .12) < .012
-    slot[strap] = 11
+    # The cuff's lower edge throws a thin shadow on the shaft; its rim is worn paler.
+    shade *= 1 - .3 * np.exp(-((p[:, 2] - (top - .06)) / .006) ** 2)
+    shade *= .9 + .1 * cuff
+    shade *= 1 + .12 * smooth(p[:, 2], top - .012, top)
     piece.add(q, cloth.faces, np.repeat(shade[:, None], 3, 1), w, slot)
-    # Turned cuff at the top.
-    for k, s in (("L", -1), ("R", 1)):
-        sel = cloth.edge & (p[:, 2] > top - .005) & (np.sign(p[:, 0]) == s)
-        ring = q[sel]
-        c = ring.mean(0)
-        rx = np.abs(ring[:, 0] - c[0]).max() + .007
-        ry = np.abs(ring[:, 1] - c[1]).max() + .007
-        pts, faces = ring_tube(c + [0, 0, -.022], rx, ry, .05, 20)
-        # Flare the lower edge of the cuff a touch.
-        pts[:20, :2] = c[:2] + (pts[:20, :2] - c[:2]) * 1.06
-        wt = np.zeros((len(pts), len(BONES)))
-        wt[:, B["Shin" + k]] = 1
-        piece.add(pts, faces, np.full(3, .82), wt, "boots")
     return piece
 
 

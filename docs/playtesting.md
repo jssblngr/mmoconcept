@@ -508,4 +508,6 @@ The crowd test puts 24 mixed travellers at play zoom: 96 draw calls and 780,546 
 
 **Results.** Linux, Godot 4.7.2, after a fresh import: route, combat, traveler (0 failures), hunt (yard cleared at 7.53 s, spider down at 43.22 s, 0 failures), replay, settlement and respawn all exited 0. `sh tools/life.sh` passed and `sh tools/shared.sh` with isolated storage ended `Shared failures 0`. Traveler passed again after the last shader change. Two generator runs into fresh folders gave byte-identical files that match the committed ones. The crowd test: 96 draw calls and 787,437 primitives (+0.9%, from the larger hood), 10,937 triangles per character on average and 12,024 at most.
 
+**Second round.** The creator found the shirt lacing sitting on the neck and a boot cuff that didn't wrap the leg. The lacing now lies on the shirt below the neckline, as a dark slit with three leather crossings. The separate cuff ring is gone; the cuff is shaped from the boot itself and the top edge is level. The breeches are drawn in inside the boot so they don't show under the cuff, and the jagged ankle strap colour band was removed. All seven suites, life and shared passed again afterwards, with the same hunt timings.
+
 **Mac check.** Cloth reads up to six texture samples per pixel now. Watch F3 in the common with many characters on screen and at the closest zoom.
