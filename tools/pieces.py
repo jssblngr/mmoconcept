@@ -111,8 +111,8 @@ def landmarks(body):
     front = q[q[:, 1] > q[:, 1].max() - .006]
     width = np.ptp(front[:, 0]) * 1.4
     marks["mouth"] = {"centre": np.array([0, front[:, 1].max(), front[:, 2].mean()]), "width": width,
-                      "upper": .0085 if body.name == "elf" else .0075,
-                      "lower": .0105 if body.name == "elf" else .0095}
+                      "upper": .0085 if body.name in ("elf", "dwarf_f") else .0075,
+                      "lower": .0105 if body.name in ("elf", "dwarf_f") else .0095}
     head = body.bone_weights[:, B["Head"]] > .95
     skin = group_ids(body, "body")
     h = p[np.intersect1d(skin, np.where(head)[0])]
@@ -175,7 +175,8 @@ def skin(body, marks, part):
         style = STYLES[body.name]
         az, el = spherical(marks, p)
         scalp = (el > hairline(style, az) + .04) & (body.ear[vid] == 0)
-        slot[scalp] = SLOTS["hair"]
+        if not body.name.startswith("dwarf"):
+            slot[scalp] = SLOTS["hair"]
         color[scalp] = .5
     piece.add(p, faces, color, body.bone_weights[vid], slot, uv)
     piece.source = vid
@@ -226,7 +227,7 @@ def surface_snap(skin_points, skin_normals, q, lift):
 def brows(body, marks, sp, sn):
     """Each brow is a few tapered strands following the brow ridge."""
     piece = Piece("Brows")
-    elf = body.name == "elf"
+    elf = body.name in ("elf", "dwarf_f")
     for e in marks["eyes"]:
         c = e["centre"]
         s = np.sign(c[0])
@@ -312,6 +313,12 @@ STYLES = {
             "fringe": {"side": -1, "base": .06, "lean": .26}, "colour": "aaa49a",
             "hang": 1.3, "hang_from": 2.05, "release": -.42},
 }
+
+
+STYLES["dwarf_m"] = dict(STYLES["human"], pole=(.08, -.86, 1), locks=18, thick=.026,
+                          twist=.56, seed=17, tip=.042, fringe=None)
+STYLES["dwarf_f"] = dict(STYLES["elf"], locks=20, thick=.02, twist=-1.8, seed=23,
+                          gather={"around": 2.18, "el": .18, "reach": .93}, hang=1.48)
 
 
 def hairline(style, az):
@@ -528,6 +535,8 @@ def swept_back(body, marks, style, head, rng, sp, sn):
               i * (rows + 1) + k + 1] for i in range(cols - 1) for k in range(rows)]
     flat = pts.reshape(-1, 3)
     piece.add(flat, faces, np.repeat(shade.reshape(-1, 1), 3, 1), hair_weights(flat, marks), "hair")
+    if body.name == "dwarf_f":
+        return piece  # dwarves.adorn closes the gather with a coil
     # The tail: a grooved tube from the gathered ends to the upper back.
     ends = pts[:, -1]
     top_c = ends.mean(0)
@@ -674,6 +683,6 @@ def head_pieces(body):
     marks["scalp"] = lambda q: smooth(spherical(marks, q)[1] - hairline(style, spherical(marks, q)[0]),
                                       -.03, .03)
     out = [s, skin(body, marks, "hands"), eyes(body, marks), lashes(body), brows(body, marks, sp, sn), hair(body, marks, sp, sn)]
-    if body.name == "human":
+    if body.name in ("human", "dwarf_m"):
         out.append(beard(body, marks))
     return out, marks

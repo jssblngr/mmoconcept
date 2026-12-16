@@ -1,5 +1,5 @@
 # Character review renders. Run with a display after import:
-#   godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> [heads|bodies]
+#   godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> [heads|bodies|dwarves|dwarf_reel]
 # Saves frames into user://<folder>/ under the game's sun, sky and grading.
 extends SceneTree
 
@@ -71,9 +71,56 @@ func run():
 	DirAccess.make_dir_recursive_absolute("user://"+folder)
 	root.add_child(camera)
 	light()
+	if mode=="dwarf_reel":
+		await dwarf_reel(folder)
+		quit()
+		return
 	var everything := ["Skin","Hands","Eyes","Lashes","Brows","Hair"]
 	var people := [figure("human",everything),figure("elf",everything,{"hair":"aaa49a","skin":"d9a98a"})]
 	var views := {"front":PI,"three":PI*.78,"side":PI/2,"back":0.0,"rear":-PI*.25,"above":PI*.85}
+	if mode=="dwarves":
+		for p in people:
+			p.free()
+		var Traveler = load("res://traveler.gd")
+		var row := []
+		for body in ["human","dwarf_m","dwarf_f","elf"]:
+			var t = Traveler.new()
+			root.add_child(t)
+			t.set_body(body)
+			t.dress("","","flax","slate","hide")
+			t.pose(Vector2.ZERO,0,load("res://player.gd").new())
+			t.tree.active = false
+			t.player.play("Idle")
+			t.player.pause()
+			t.player.seek(.4,true)
+			t.position.x = (row.size()-1.5)*.78
+			t.rotation.y = PI*.9
+			row.append(t)
+		camera.fov = 25
+		camera.position = Vector3(0,1.04,5.34)
+		camera.look_at(Vector3(0,.9,0))
+		await shot(folder,"line")
+		row.pop_back().free()
+		row.pop_front().free()
+		for i in 2:
+			var p = row[i]
+			p.dress("fern" if i==0 else "dusk","","flax" if i==0 else "white","slate","hide")
+		for view in ["front","three","side","back"]:
+			for i in 2:
+				row[i].position.x = (i-.5)*.99
+				row[i].rotation.y = views[view]
+			camera.position = Vector3(0,.94,3.77)
+			camera.look_at(Vector3(0,.68,0))
+			await shot(folder,"pair_"+view)
+			for i in 2:
+				row[i].position.x = (i-.5)*.48
+			camera.position = Vector3(0,1.25,1.61)
+			camera.look_at(Vector3(0,1.15,0))
+			await shot(folder,"portrait_"+view)
+		for i in 2:
+			row[i].dress("ember","crown","white","oat","hide",true)
+			row[i].rotation.y = PI*.89
+		await shot(folder,"hood")
 	if mode=="heads":
 		camera.fov = 11
 		for who in people.size():
@@ -223,3 +270,35 @@ func run():
 				p.free()
 	print(ProjectSettings.globalize_path("user://"+folder))
 	quit()
+
+# Both dwarf fits in the same light. Stretch short clips for review at 24 fps.
+func dwarf_reel(folder: String):
+	var row := []
+	for body in ["dwarf_m","dwarf_f"]:
+		var t = load("res://traveler.gd").new()
+		root.add_child(t)
+		t.set_body(body)
+		t.tree.active = false
+		if row.is_empty():
+			t.dress("fern","","flax","slate","hide")
+		else:
+			t.dress("dusk","crown","white","slate","hide")
+		t.position.x = (row.size()-.5)*1.47
+		t.rotation.y = PI*.82
+		row.append(t)
+	camera.fov = 25
+	camera.position = Vector3(-.14,1.25,4.97)
+	camera.look_at(Vector3(-.14,.67,0))
+	var frame := 0
+	for section in [["Idle",24,1],["Walk",30,2],["Run",20,3],["Swing",20,1],["Hit",13,1],["Fall",36,1]]:
+		var clip: String = section[0]
+		for t in row:
+			t.player.play(clip)
+			t.player.pause()
+		for i in section[1]*section[2]:
+			for t in row:
+				var duration: float = t.player.get_animation(clip).length
+				t.player.seek(duration*(i%section[1])/section[1],true)
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("user://%s/frame%03d.png" % [folder,frame])
+			frame += 1

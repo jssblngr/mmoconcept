@@ -511,3 +511,11 @@ The crowd test puts 24 mixed travellers at play zoom: 96 draw calls and 780,546 
 **Second round.** The creator found the shirt lacing sitting on the neck and a boot cuff that didn't wrap the leg. The lacing now lies on the shirt below the neckline, as a dark slit with three leather crossings. The separate cuff ring is gone; the cuff is shaped from the boot itself and the top edge is level. The breeches are drawn in inside the boot so they don't show under the cuff, and the jagged ankle strap colour band was removed. All seven suites, life and shared passed again afterwards, with the same hunt timings.
 
 **Mac check.** Cloth reads up to six texture samples per pixel now. Watch F3 in the common with many characters on screen and at the closest zoom.
+
+### 0.37 · Dwarf review
+
+Linux, Godot 4.7.2, Blender 4.3.2. The seven baseline suites and life passed before and after. The final run also passed care and expedition in isolated storage. The two-client shared suite passed during the fit pass. The last revision adjusted the skirt panels and hidden breeches. Two builds of the final dwarf assets produced byte-identical GLBs and PNGs.
+
+The route test cycles F7 through the four bodies with the original clothes, checks the satchel mirror and measures planted ankles after each switch. The traveler test checks both dwarves with all four mantle cuts and no mantle, including hood and circlet handling, beard visibility, inverse binds, a single surface, six clips, hit, swing, fall and reset. Near-flat boot drift averaged 0.037, 0.105 and 0.130 m/s at 1.4, 2.8 and 6.5 m/s. All three pass the existing limits of 0.12, 0.34 and 0.48 m/s.
+
+With Healer linen, circlet and Fern, the male and female outfits measured 13,044 and 13,913 triangles respectively. The same human and elf outfits measured 11,007 and 12,070. [Review frames and reel](traveler.md) were captured with Mesa llvmpipe. Check the high knee, cuff folds, beard clearance and mantle edges in mixed turns on the Mac, along with F3 frame pacing. Solo body switching does not exercise networked race selection.

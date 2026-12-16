@@ -2,7 +2,10 @@ extends Node3D
 
 const Character = preload("res://character.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
-# Every body shares the human skeleton and clips. An elf is the same rig drawn taller.
+# Each pair shares a rig and six clips. Order also defines the solo F7 cycle.
+const LABELS := {"human":"human", "elf":"elf", "dwarf_m":"male dwarf", "dwarf_f":"female dwarf"}
+const STRIDES := {"human":Vector2(1.38,3.15), "dwarf_m":Vector2(1.04,2.32)}
+var rig_id := "human"
 var model: Node3D = Character.BODIES["human"].instantiate()
 var body := "human"
 var player: AnimationPlayer
@@ -79,7 +82,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
 	var run := smoothstep(1.85,4.6,speed)
 	var moving := minf(speed/.9,1)
-	phase = fposmod(phase + distance/(lerpf(1.38,3.15,run)*maxf(.22,moving)),1)
+	var strides: Vector2 = STRIDES[rig_id]
+	phase = fposmod(phase + distance/(lerpf(strides.x,strides.y,run)*maxf(.22,moving)),1)
 	if state.flash > previous_flash:
 		reaction = 0
 	previous_flash = state.flash
@@ -114,7 +118,8 @@ const LINEN := "eee7d6"
 const RESIDENTS = {"host": ["994229","dbb384","a55836","human"], "loom": ["974160","332023","864528","human"],
 	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human"],
 	"care": ["d4c990","c5bda4","ad6241","human"]}
-const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"}}
+const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"},
+	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 # What the character is wearing, by piece. Tests and the healing glow read this.
@@ -138,6 +143,25 @@ func set_body(next: String):
 		dress.callv(again)
 
 func shape(next: String):
+	# Keep the animation graph, phase, attachments and outfit node across a rig swap.
+	var target := "dwarf_m" if next.begins_with("dwarf_") else "human"
+	if target!=rig_id:
+		var source: Node = Character.BODIES[target].instantiate()
+		var rest: Skeleton3D = source.get_node("Traveler/Skeleton3D")
+		var clips: AnimationPlayer = source.get_node("AnimationPlayer")
+		tree.active = false
+		tree.anim_player = NodePath()
+		for i in skeleton.get_bone_count():
+			var j := rest.find_bone(skeleton.get_bone_name(i))
+			skeleton.set_bone_rest(i,rest.get_bone_rest(j))
+		skeleton.reset_bone_poses()
+		player.remove_animation_library("")
+		player.add_animation_library("",clips.get_animation_library(""))
+		tree.clear_caches()
+		tree.anim_player = tree.get_path_to(player)
+		tree.active = true
+		source.free()
+		rig_id = target
 	body = next
 	model.scale = Vector3.ONE*(1.035 if body=="elf" else 1.0)
 
@@ -171,7 +195,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		palette.skin = resident[2]
 	hooded = hood and mantle!=""
 	names.append("Hood" if hooded else "Hair")
-	if beard and Character.has_piece(body,"Beard"):
+	if (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
 	if shirt!="npc":
 		names.append("Sword")

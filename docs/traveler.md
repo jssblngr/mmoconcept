@@ -1,4 +1,31 @@
-# Characters · the human and the elf
+# Characters · humans, elves and dwarves
+
+## 0.37 · Dwarves
+
+![Male and female dwarf in Fern and Vesper](art/characters/dwarves.jpg)
+
+[Four bodies in flax](art/characters/dwarf-line.jpg) · [Faces](art/characters/dwarf-faces.jpg) · [Rear view](art/characters/dwarf-back.jpg) · [Hoods](art/characters/dwarf-hoods.jpg) · [Six clips slowed for review](art/characters/dwarves.mp4)
+
+In solo play, **F7** cycles human → elf → male dwarf → female dwarf → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
+
+The dwarves stand about 1.39 m tall including hair. Both have broader shoulders, short legs, full-size feet and round ears. He has a copper beard with two bound plaits and a swept moustache. She has temple braids and a coiled knot held by a brass pin. The hood replaces scalp hair, leaving the beard. A wide leather belt with a diamond buckle and studs ties the two outfits together.
+
+**Building a second rig.** [makehuman.py](../tools/makehuman.py) uses the same verified CC0 inputs with two additional physique and face recipes. The generator first tailors the garments around each body at the original working height. [dwarves.py](../tools/dwarves.py) maps the joints and dressed vertices together, shortening the shins and thighs more than the torso while preserving the face. The hand prop moves rigidly. Shirt sleeves are selected by arm weights below the waist. The skirt panels move with the thighs below the belt. The back of the mantle has extra clearance for the buckle band.
+
+The two rigs have the same 16 bone names and hierarchy. The dwarf pair shares six clips baked against its own joint positions in dwarf_m.glb. The female GLB holds her fitted pieces and inverse binds. Switching rigs replaces the rest transforms and animation library together, retaining the outfit node, attachments and animation graph. The walk and run cycles cover 1.04 and 2.32 metres. The animation solver softens the landing and lifts the toes early, and the driver advances phase by distance. Movement and combat rules stay the same.
+
+**Rebuild just this pair** with Blender 4.3.2 and NumPy from the repository root.
+
+```sh
+python3 tools/makehuman.py /tmp/makehuman
+blender -b --factory-startup --python-exit-code 1 -P tools/characters.py -- /tmp/makehuman game/art/character --dwarves
+godot --headless --path game --import
+godot --headless --path game -s tests/traveler.gd
+godot --headless --path game -s tests/route.gd
+```
+
+Omit `--dwarves` to rebuild all four. With a display, use the review script below with mode `dwarves` at 1100×760 for stills or `dwarf_reel` at 960×540 for frames at 24 fps. The reel shows Idle, Walk, Run, Swing, Hit and Fall. It stretches short clips to make clothing and contact easier to inspect.
+
 
 ## 0.37 · Rebuilt from one skeleton
 
@@ -20,16 +47,16 @@ One skinned mesh and one material per character. [character.gd](../game/characte
 
 [traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
 
-**Playing as the elf.** In solo play press **F7** to switch between human and elf. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
+**Playing as the elf.** In solo play press **F7** to switch through all four bodies. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
 
-**What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice (human or elf); skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
+**What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice; skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
 
 ### Source record
 
 All body inputs are from MakeHuman (makehumancommunity/makehuman) at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482, Data Collection AB, Joel Palmius and Jonas Hauquier. [tools/makehuman.py](../tools/makehuman.py) downloads 76 files and checks each against the SHA-256 in [makehuman.json](../tools/makehuman.json): the hm08 base mesh, macro and detail targets (gender, muscle, weight, height, proportions, breasts, face, ears), the default skeleton and its weights.
 
 * **Licence.** The repository's [LICENSE.md](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) places the base mesh and targets under CC0 1.0 (sections C and D). The skeleton and weight files state CC0 in their own headers. CC0 allows modification, commercial use and redistribution without attribution. Nothing from MakeHuman's community asset downloads is used.
-* **Changes.** Morphed into two bodies, posed into the game's rest pose, heads enlarged, elf ears reshaped, decimated, re-weighted onto the game's 17 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
+* **Changes.** Morphed into two bodies, posed into the game's rest pose, heads enlarged, elf ears reshaped, decimated, re-weighted onto the game's 16 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
 * **Credit.** None is required. A courtesy credit, "Bodies based on MakeHuman (CC0)", is welcome but optional. No public licence for the project's own work is implied.
 
 No other third-party assets, textures, motion libraries or references are included.
@@ -45,7 +72,7 @@ python3 tools/makehuman.py /tmp/makehuman
 godot --headless --path game --import
 ```
 
-Add `--quick` after the output folder to skip baking the clips while iterating. The generator writes human.glb (with the six clips), elf.glb (pieces only; she plays the human's clips) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 5642a888…, elf.glb ce0d2abf…, fabric.png d0e58557…). The three character textures import with mipmaps and without VRAM compression.
+Add `--quick` after the output folder to skip baking the clips while iterating. The generator also writes both dwarf GLBs and their atlases alongside human.glb (with the six clips), elf.glb (pieces only; she plays the human's clips) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 5642a888…, elf.glb ce0d2abf…, fabric.png d0e58557…). The three character textures import with mipmaps and without VRAM compression.
 
 **Review renders.** From game/, with a display: `godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode>`, where mode is heads, bodies, motion, lineup, healer or residents. `tests/crowd.gd` puts 24 dressed travellers on screen at play zoom and prints the cost.
 

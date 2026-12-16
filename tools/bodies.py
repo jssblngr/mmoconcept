@@ -22,7 +22,7 @@ import makehuman as mh  # noqa: E402
 SOLE = 0.016
 # The human is 1.76 m in boots. The elf shares his skeleton and is drawn
 # 3.5% larger in the game, so she stands about 1.82 m.
-HEIGHT = {"human": 1.76, "elf": 1.76}
+HEIGHT = dict.fromkeys(mh.BODIES, 1.76)  # common tailoring space, before rig fitting
 ELF_SCALE = 1.035
 
 # MakeHuman's 163 bones collapse onto the 17 game bones. A dict splits weight.
@@ -389,7 +389,7 @@ def stretch_ears(body, length=.06, tilt=.7, lift=.62, sweep=.3, size=1.5):
 
 
 def fit(body, joints):
-    """Move the elf's joints onto the shared skeleton along each limb, keeping her widths."""
+    """Move the body’s joints onto the shared skeleton along each limb, keeping her widths."""
     delta = {}
     for n, target in joints.items():
         d = target - body.joints[n]

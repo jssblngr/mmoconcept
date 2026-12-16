@@ -100,7 +100,7 @@ def paint(pos, nor, hit, marks, name):
     nose = np.exp(-(np.linalg.norm(p - marks["nose"], axis=-1) / .014) ** 2)
     ear = smooth(np.abs(x), marks["skull"], marks["skull"] + .012) * (z > 1.55)
     warm = np.clip(.55 * cheek + .5 * nose + .35 * ear, 0, 1)[..., None]
-    rgb *= 1 + warm * (np.array([.04, -.07, -.06]) * (1.25 if name == "elf" else 1))
+    rgb *= 1 + warm * (np.array([.04, -.07, -.06]) * (1.25 if name in ("elf", "dwarf_f") else 1))
     # Eye sockets and lid creases read as soft shadow at close range.
     for eye in marks["eyes"]:
         d = p - eye["centre"]
@@ -108,8 +108,8 @@ def paint(pos, nor, hit, marks, name):
         rgb *= 1 - .1 * socket[..., None]
         lid = dist_to_points(p, eye["upper"])
         lower = dist_to_points(p, eye["lower"])
-        liner = np.exp(-(lid / (.0022 if name == "elf" else .0018)) ** 2)
-        rgb *= 1 - (.62 if name == "elf" else .5) * liner[..., None]
+        liner = np.exp(-(lid / (.0022 if name in ("elf", "dwarf_f") else .0018)) ** 2)
+        rgb *= 1 - (.62 if name in ("elf", "dwarf_f") else .5) * liner[..., None]
         rgb *= 1 - .2 * np.exp(-(lower / .0015) ** 2)[..., None]
         crease = np.exp(-((lid - .007) / .003) ** 2) * (z > eye["centre"][2])
         rgb *= 1 - .1 * crease[..., None]
@@ -121,12 +121,12 @@ def paint(pos, nor, hit, marks, name):
     upper = np.clip(1 - (dz / (m["upper"] * (.35 + .65 * across))) ** 2, 0, 1) * (dz >= 0)
     lower = np.clip(1 - (dz / (m["lower"] * (.4 + .6 * across))) ** 2, 0, 1) * (dz < 0)
     lips = (smooth(upper + lower, 0, .35) * across ** .35 * (y > m["centre"][1] - .02))[..., None]
-    tint = np.array([.99, .74, .75]) if name == "elf" else np.array([.97, .8, .78])
+    tint = np.array([.99, .74, .75]) if name in ("elf", "dwarf_f") else np.array([.97, .8, .78])
     rgb = rgb * (1 - lips) + rgb * tint * lips
     parting = np.exp(-(dz / .0012) ** 2) * across ** .6 * (y > m["centre"][1] - .02)
     rgb *= 1 - .45 * parting[..., None]
     # A shaved shadow along his jaw and upper lip.
-    if name == "human":
+    if name in ("human", "dwarf_m"):
         jaw = smooth(m["centre"][2] + .03 - z, 0, .02) * smooth(z, m["centre"][2] - .07, m["centre"][2] - .045)
         lip = np.exp(-((dz - .012) / .007) ** 2) * (np.abs(x) < half * 1.1)
         beard = np.clip(jaw * (y > marks["jaw_back"]) + lip, 0, 1) * (1 + .3 * noise(p, 900, 3))
@@ -143,7 +143,8 @@ def paint(pos, nor, hit, marks, name):
     return out
 
 
-IRIS = {"human": (.42, .29, .17), "elf": (.47, .55, .4)}
+IRIS = {"dwarf_m": (.36, .51, .57), "dwarf_f": (.58, .34, .14),
+        "human": (.42, .29, .17), "elf": (.47, .55, .4)}
 
 
 def paint_eye(size, rect, name):

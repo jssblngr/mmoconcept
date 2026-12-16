@@ -18,6 +18,18 @@ func _initialize():
 	root.add_child(scene)
 	await process_frame
 	m = scene.motion
+	var switch := InputEventKey.new()
+	switch.keycode = KEY_F7
+	switch.pressed = true
+	var clothes: Array = scene.hero.attire.duplicate()
+	for body in ["elf","dwarf_m","dwarf_f","human"]:
+		scene._unhandled_input(switch)
+		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
+		check(scene.hero.attire==clothes,"F7 keeps clothes")
+		scene.hero.pose(Vector2.ZERO,0,scene.fight.player)
+		var rig: Skeleton3D = scene.hero.skeleton
+		var foot := rig.find_bone("BootR")
+		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
