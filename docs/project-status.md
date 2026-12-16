@@ -46,6 +46,8 @@ The wind pump marks the northern wooden span. Save time to regroup across it. Th
 
 **0.36 request** — Turn the 0.35 slice into a real online world for friends over the internet, with accounts, persistence, security, standalone clients and the first sharing and rescue communication. No new geography, sound, PvP or professions. Feedback from the first online playtest goes here, separate from the test results.
 
+**0.36 first online playtest** — The creator hosted the packaged server on a Windows PC with UDP 32732 forwarded on the home router. They played on a Mac with their brother, who was on Windows. The brother said it felt great and responsive. On the Mac it felt slightly stuttery at 70–80 FPS. One possible cause, not yet investigated: movement steps at a fixed 60 Hz with no physics interpolation, while the Mac draws at a different rate. The creator called it a huge success. This is the first native Windows server run and the first real two-player session over the internet.
+
 **0.35 first pass** — The farms, eastern exploration and white shirt worked well. Gullcross felt too close, stationary enemies too easy to avoid and rats slightly too small. [Rescue communication and selection recollections](decisions.md#rescue-communication-for-discussion) are recorded separately from the implemented changes.
 
 **Milestone handoff** — The creator confirmed 0.33 and 0.34 complete and playtested. Preserve the diagonal, motion, contact, facing, continuous care and blue glow. Sound and PvP stay deferred.
