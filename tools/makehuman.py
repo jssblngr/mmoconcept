@@ -1,0 +1,141 @@
+"""Pinned CC0 MakeHuman inputs for the character generator.
+
+Run with plain Python 3 to download and verify the inputs into a cache folder
+outside the repository:
+
+    python3 tools/makehuman.py /tmp/makehuman
+
+tools/characters.py imports this module inside Blender to read them. Every
+file comes from one commit of makehumancommunity/makehuman. The base mesh,
+targets, skeleton and weights are all CC0 1.0 (see docs/traveler.md). Nothing
+here is copied into game/.
+"""
+
+import hashlib
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+COMMIT = "a8bc2d54ff0ac92e78ff71431b1023eda42bf482"
+URL = f"https://raw.githubusercontent.com/makehumancommunity/makehuman/{COMMIT}/makehuman/"
+
+# Body recipes. Values follow MakeHuman's sliders, 0..1 with 0.5 average.
+# Ancestry stays an even mix so complexion is a colour slot, not a mesh.
+BODIES = {
+    "human": {"gender": 1.0, "muscle": 0.64, "weight": 0.46, "height": 0.56,
+              "proportions": 0.78, "cup": 0.5, "firmness": 0.5},
+    "elf": {"gender": 0.0, "muscle": 0.54, "weight": 0.38, "height": 0.72,
+            "proportions": 0.9, "cup": 0.56, "firmness": 0.62},
+}
+EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
+        "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]
+
+
+def levels(value, low, mid, high):
+    """MakeHuman's three-point interpolation. Returns {name: weight}."""
+    if value < 0.5:
+        out = {low: 1 - 2 * value, mid: 2 * value}
+    else:
+        out = {mid: 2 - 2 * value, high: 2 * value - 1}
+    return {k: v for k, v in out.items() if v > 1e-6}
+
+
+def macro_targets(body):
+    """Weighted target files for one body recipe, as MakeHuman composes them."""
+    sexes = {k: v for k, v in {"female": 1 - body["gender"], "male": body["gender"]}.items() if v > 1e-6}
+    muscle = levels(body["muscle"], "minmuscle", "averagemuscle", "maxmuscle")
+    weight = levels(body["weight"], "minweight", "averageweight", "maxweight")
+    out = {}
+
+    def add(path, w):
+        if w > 1e-6:
+            out["data/targets/" + path] = out.get("data/targets/" + path, 0) + w
+
+    for sex, ws in sexes.items():
+        for race in ("african", "asian", "caucasian"):
+            add(f"macrodetails/{race}-{sex}-young.target", ws / 3)
+        for m, wm in muscle.items():
+            for g, wg in weight.items():
+                w = ws * wm * wg
+                stem = f"{sex}-young-{m}-{g}"
+                add(f"macrodetails/universal-{stem}.target", w)
+                h = body["height"]
+                add(f"macrodetails/height/{stem}-{'max' if h > .5 else 'min'}height.target",
+                    w * abs(2 * h - 1))
+                p = body["proportions"]
+                add(f"macrodetails/proportions/{stem}-{'ideal' if p > .5 else 'uncommon'}proportions.target",
+                    w * abs(2 * p - 1))
+                for cup, wc in levels(body["cup"], "mincup", "averagecup", "maxcup").items():
+                    for firm, wf in levels(body["firmness"], "minfirmness", "averagefirmness", "maxfirmness").items():
+                        # The average cup and firmness is the base mesh itself.
+                        if (cup, firm) != ("averagecup", "averagefirmness"):
+                            add(f"breast/{stem}-{cup}-{firm}.target", w * wc * wf)
+    return out
+
+
+FILES = ["data/3dobjs/base.obj", "data/rigs/default.mhskel", "data/rigs/default_weights.mhw"]
+FILES += ["data/targets/" + e for e in EARS]
+for recipe in BODIES.values():
+    FILES += [f for f in macro_targets(recipe) if f not in FILES]
+
+# SHA-256 of every pinned input, checked on download and on every build.
+MANIFEST = json.loads((Path(__file__).with_name("makehuman.json")).read_text()) \
+    if Path(__file__).with_name("makehuman.json").exists() else {}
+
+
+def fetch(cache, record=False):
+    cache = Path(cache)
+    for name in FILES:
+        path = cache / name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with urllib.request.urlopen(URL + name) as reply:
+                path.write_bytes(reply.read())
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if record:
+            MANIFEST[name] = digest
+        elif MANIFEST.get(name) != digest:
+            raise ValueError(f"{name} does not match its pinned SHA-256")
+    if record:
+        Path(__file__).with_name("makehuman.json").write_text(json.dumps(MANIFEST, indent=1, sort_keys=True) + "\n")
+    return cache
+
+
+def verify(cache):
+    cache = Path(cache)
+    for name in FILES:
+        if hashlib.sha256((cache / name).read_bytes()).hexdigest() != MANIFEST.get(name):
+            raise ValueError(f"{name} is missing or differs from its pinned SHA-256. Run tools/makehuman.py")
+    return cache
+
+
+def read_obj(path):
+    """Vertices, UVs and faces with their group. MakeHuman units are decimetres, +Y up, +Z forward."""
+    verts, uvs, faces = [], [], []
+    group = None
+    for line in Path(path).read_text().splitlines():
+        if line.startswith("v "):
+            verts.append(tuple(map(float, line.split()[1:4])))
+        elif line.startswith("vt "):
+            uvs.append(tuple(map(float, line.split()[1:3])))
+        elif line.startswith("g "):
+            group = line.split()[1]
+        elif line.startswith("f "):
+            ids = [k.split("/") for k in line.split()[1:]]
+            faces.append((group, [int(k[0]) - 1 for k in ids], [int(k[1]) - 1 for k in ids]))
+    return verts, uvs, faces
+
+
+def read_target(path):
+    out = []
+    for line in Path(path).read_text().splitlines():
+        if line and not line.startswith("#"):
+            i, x, y, z = line.split()
+            out.append((int(i), float(x), float(y), float(z)))
+    return out
+
+
+if __name__ == "__main__":
+    fetch(sys.argv[1] if len(sys.argv) > 1 else "/tmp/makehuman", "--record" in sys.argv)
+    print(f"{len(FILES)} pinned MakeHuman inputs verified")
