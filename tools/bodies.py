@@ -318,7 +318,9 @@ class Body:
 
     # Pattern measures: identity on the human skeleton (see RIGS).
     cloth = tall = wide = hand = neck = collar = blade = bake = 1.0
-    refined = False
+    # The finishing steps written with the halflings (see docs/traveler.md).
+    # A body made before them can switch them off to keep its first cut.
+    refined = True
 
     def drop(self, h, d):
         """A length d measured down from the human height h, on this body."""
@@ -462,9 +464,6 @@ def reshape(body, rig):
     body.hand = rig["arm"] * rig["hand"]
     body.neck = (rig["z"]["neck"] - rig["z"]["shoulder"]) / (REF["neck"] - REF["shoulder"])
     body.collar, body.blade = rig["girth"]["neck"], rig["blade"]
-    # Finishing steps written after the human and elf were approved. They keep
-    # their first cut until the creator asks for these on them too.
-    body.refined = True
 
 
 def enlarge_head(body, k=1.12):

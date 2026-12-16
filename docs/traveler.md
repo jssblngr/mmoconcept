@@ -14,16 +14,18 @@ Two new bodies, a halfling man and a halfling woman, built by the same scripts a
 
 ### What changed in the workflow
 
-The human and elf pipeline is unchanged in its outputs: a full rebuild still gives byte-identical human.glb, elf.glb and atlases. Every improvement below is switched on only for bodies marked `refined` in [bodies.py](../tools/bodies.py), which today means the halflings. I propose applying them to the human and elf next, as a separate reviewed step, because it would change their look slightly.
+Every improvement below was first switched on only for the halflings, so the approved human and elf stayed byte-identical. The creator then asked for them on the human and elf too. They now apply to all four bodies. The switch (`refined` in [bodies.py](../tools/bodies.py)) is on unless a body turns it off.
+
+**What that changed on the human and elf.** [Heads before and after](art/characters/refined-heads.jpg) · [Hooded linen in motion, before and after](art/characters/refined-motion-linen.jpg) · [Shirts, linen, Ember, Fern](art/characters/refined-looks-a.jpg) · [Vesper tails, Tidekeeper, hood, circlet](art/characters/refined-looks-b.jpg). Bodies, proportions, faces, hair, colours, skeleton and clips are the same. The neck no longer shows seam lines, and the lips are painted where the mouth is (the human's sat off-centre and the elf's read as a pink bar). Tunic and linen skirts fall straight instead of belling in under the seat, hems, cuffs and the waist are level, and the smudge across the back of the shirts is gone. Mantles stand a little fuller over the shoulders and upper back, which is the one change to the silhouette. The sleeve through the cape and the breeches through the linen in the walk and run are gone. The images in the 0.37 section below show the bodies as they were then.
 
 * **A body is a table entry.** A recipe of MakeHuman targets, a rig entry (landmark heights, girths, limb lengths) and a motion entry make a new body. Patterns are written against landmarks (`body.z()` maps a human height to this body's) instead of fixed metres, so the same garment code cut the halflings.
 * **Faces keep their triangles.** Before thinning, the mesh is magnified around the face and shrunk back afterwards, so Blender's decimation spends its budget there. The face reads cleanly at the same total (about 3,000 skin triangles).
 * **One skin, no seams.** The skin is welded into one surface with UVs per corner. Vertices on atlas seams are pinned during thinning and the UVs are carried across afterwards, chart by chart. The atlas gives the face a chart up to 3.6 times larger, and unpainted texels are filled with skin tone, so mipmaps can't bleed white.
-* **Paint follows the mesh.** The lip line is measured from the real mouth instead of a landmark box, so lips sit where the mouth is. Freckles, liner and blush are per-body numbers.
+* **Paint follows the mesh.** The lip line is measured from the real mouth instead of a landmark box, so lips sit where the mouth is. Only vertices near the mouth are measured, since other skin can share that corner of MakeHuman's UV map (it does on the elf). Freckles, liner and blush are per-body numbers.
 * **Curly hair.** A new generator builds sculpted curls on a geodesic sphere with a hairline curve per body, alongside the swept shells.
-* **Cloth that stays outside the body.** Skirts fall straight from their fullest point. The belt is fitted to the shirt it sits on. Skirts and the breeches hidden under them share one set of weights, so a raised thigh can't come through. Mantles sit higher on the shoulders and the cloth behind each upper arm follows that arm; the hood's cape takes the same weights. On the halflings this removes the two faults the human and elf still show: a sleeve through the cape in the walk and run, and breeches through the linen in the run.
+* **Cloth that stays outside the body.** Skirts fall straight from their fullest point. The belt is fitted to the shirt it sits on. Skirts and the breeches hidden under them share one set of weights, so a raised thigh can't come through. Mantles sit higher on the shoulders and the cloth behind each upper arm follows that arm; the hood's cape takes the same weights. This removes the two faults the 0.37 human and elf showed: a sleeve through the cape in the walk and run, and breeches through the linen in the run. A skirt's whole lower edge is brought onto the hem, which cured a ragged corner on the human's and elf's long linen where the base mesh's rows step.
 * **Stride belongs to the body.** [character.gd](../game/character.gd) holds, per body, the ground covered by a walk and run cycle, the sword's point, the swing's reach and the hand's size. tests/traveler.gd now checks that a planted boot passes under each body at the speed of travel. That check found the elf's feet sliding 3.5%, because she is drawn 1.035 larger on the human's stride; her stride constant is corrected.
-* **Faster iteration.** `--only=halfling_m,halfling_f` rebuilds two bodies in about 40 s; `--quick` skips the clips. [sheet.py](../tools/sheet.py) tiles review frames into the contact sheets linked here.
+* **Faster iteration.** `--only=halfling_m,halfling_f` rebuilds two bodies in about 40 s (all four take about two minutes); `--quick` skips the clips. [sheet.py](../tools/sheet.py) tiles review frames into the contact sheets linked here.
 
 ### In the game
 
@@ -35,18 +37,20 @@ The human and elf pipeline is unchanged in its outputs: a full rebuild still giv
 
 | Measured on Linux, Godot 4.7.2, Compatibility, llvmpipe | Human | Elf | Halfling man | Halfling woman |
 | --- | --- | --- | --- | --- |
-| Flax shirt, Ember, sword (sum of pieces) | 10,823 | 11,839 | 11,775 | 11,896 |
-| GLB on disk | 0.88 MB | 0.81 MB | 1.03 MB (with clips) | 0.93 MB |
-| Skin atlas | 0.16 MB | 0.14 MB | 0.23 MB | 0.19 MB |
+| Flax shirt, Ember, sword (sum of pieces) | 11,105 | 12,125 | 11,775 | 11,896 |
+| The same before the refinements | 10,823 | 11,839 | | |
+| GLB on disk | 1.00 MB (with clips) | 0.94 MB | 1.03 MB (with clips) | 0.93 MB |
+| Skin atlas | 0.20 MB | 0.17 MB | 0.23 MB | 0.19 MB |
 
-24 travellers at play zoom, 96 draw calls each time: human and elf 784,701 primitives (10,899 triangles a character, 11,986 at most); all four bodies 802,485 (11,146 / 12,005); halflings only 825,519 (11,466 / 12,005). A halfling is about 5% heavier than the human and elf mix, from the denser face and the curls, and stays inside the 8–12k budget apart from the hooded linen at 12,005. Software rendering can't measure M1 frame time; check F3 on the Mac.
+24 travellers at play zoom, 96 draw calls each time: human and elf 805,125 primitives (11,183 triangles a character, 12,270 at most), against 784,701 (10,899 / 11,986) before the refinements; all four bodies 812,697 (11,288 / 12,005 in that mix); halflings only 825,519 (11,466 / 12,005). The refinements cost the human and elf about 280 triangles each (2.6% in the crowd), from the denser face and from hands that keep their atlas seams. That puts the elf, whose long hair is the heaviest piece, 1–2% over the 12k budget whenever she wears a mantle. Software rendering can't measure M1 frame time; check F3 on the Mac.
 
 ### Known compromises
 
 * Curls are a sculpted shell like the other hair, so they don't move.
 * The halfling woman shares the man's skeleton at 0.955, so her hands and stride are his scaled, not her own.
 * The run's longest stride opens the linen's front slit over the raised knee. It reads as cloth, not as a fault, in the frames.
-* The elf and human keep their two known cloth faults until the refinements are applied to them.
+* The elf in a mantle is 12,125–12,270 triangles, just over the 12k budget. Thinning her hair or hands a little would bring her back under; I left the look alone until you have seen it.
+* Mantles on the human and elf are a little fuller at the shoulders than the ones you approved.
 
 
 ## 0.37 · Rebuilt from one skeleton

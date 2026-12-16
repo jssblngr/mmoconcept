@@ -134,6 +134,8 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 **The halflings.** An original small people: adults a little under five heads tall, sturdy rather than childlike, with round freckled faces, upturned noses, small leaf-pointed ears and tight curls (chestnut on him, a copper bob on her). They wear the same items in their own cut and move on their own skeleton. [Line-up](art/characters/halfling-lineup.jpg) · [Heads](art/characters/halfling-heads.jpg) · [Play zoom](art/characters/halfling-play.jpg). At play zoom the height, the curls and the mantle carry the read. Height, build, faces and hair are provisional until the creator has seen them in motion.
 
+**The human and elf, refined.** The same two people, rebuilt with the halflings' workflow: seam-free necks, lips placed from the mesh, level hems and cuffs, straight-falling skirts and slightly fuller mantles. [Heads before and after](art/characters/refined-heads.jpg) · [Looks](art/characters/refined-looks-a.jpg) · [More looks](art/characters/refined-looks-b.jpg). The other character pictures on this page predate that step.
+
 **Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
 
 Provenance, rebuild and cost are in the [character record](traveler.md).

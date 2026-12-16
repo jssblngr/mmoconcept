@@ -140,7 +140,8 @@ def landmarks(body):
         outer = {i for f in body.groups["body"] for i, t in zip(body.faces[f][1], body.faces[f][2])
                  if not (body.uvs[t][0] > .76 and body.uvs[t][1] < .135)}
         lip = p[sorted(set(inside) & outer)]
-        lip = lip[lip[:, 1] > front[:, 1].max() - .02]
+        # Near the mouth only: other skin can share that corner of the UV map.
+        lip = lip[(lip[:, 1] > front[:, 1].max() - .02) & (np.linalg.norm(lip - front.mean(0), axis=1) < .05)]
         rise, level = np.polyfit(lip[:, 0] ** 2, lip[:, 2], 1)
         marks["mouth"].update(width=np.ptp(lip[:, 0]) + .003, line=(level, rise))
         marks["mouth"]["centre"][2] = level

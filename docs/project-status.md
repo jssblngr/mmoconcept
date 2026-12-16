@@ -6,7 +6,7 @@
 
 [Create account](art/online/register.jpg) · [Characters](art/online/characters.jpg) · [Player list and selection](art/online/world.jpg) · [Fall notices](art/online/fallen.jpg) · [Version message](art/online/version.jpg) · [Exported client in Kettlewick](art/online/exported-client.jpg)
 
-## 0.37 · New characters · on the session branch, ready for your Mac review
+## 0.37 · New characters · on main
 
 ![Old traveller, new human, new elf](art/characters/lineup.jpg)
 
@@ -14,7 +14,7 @@ A new human traveller and a new elf, built by script on one shared skeleton with
 
 **Follow-up, cloth and the hood.** Cloth now has a woven surface and leather a grained, polished one, so neither looks like plastic. The hood covers the forehead, its brim sits on the brows and it shades the eyes. [Close range](art/characters/materials.jpg) · [Hood](art/characters/headwear.jpg).
 
-**Mac route.**
+**Mac route.** The pictures in this section show the human and elf as first built; the follow-up below refined them.
 1. Pull and press F5. Look at your traveller up close in the satchel (I). Change shirts, including the white linen if your traveller is a Healer, plus the pants, boots, each mantle you own and the hood. Zoom in: do the shirts and mantles read as wool and linen, and the boots as leather? With the hood up, does the brim sit on the brows and shade the eyes?
 2. Press **F7** to switch to the elf; press it again to switch back. It's solo only and isn't saved. Repeat step 1 as the elf.
 3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle as the elf. Watch for arms through cloaks, and for legs through the tunic hem.
@@ -24,23 +24,26 @@ A new human traveller and a new elf, built by script on one shared skeleton with
 
 **Not verified here.** No Mac or Apple GPU run, no native Windows run, and no online session with an elf: remote players are always drawn as humans until a networked race choice is added (proposed next).
 
-## 0.37 follow-up · Halflings · on the session branch, ready for your Mac review
+## 0.37 follow-up · Halflings and a refined human and elf · on main, ready for your Mac review
 
 ![Human, elf, halfling man, halfling woman](art/characters/halfling-lineup.jpg)
 
-A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts, on their own skeleton with their own six clips, wearing every garment in their own cut. [Heads](art/characters/halfling-heads.jpg) · [Looks](art/characters/halfling-looks-a.jpg) · [More looks](art/characters/halfling-looks-b.jpg) · [Motion](art/characters/halfling-motion-ember.jpg) · [Play zoom](art/characters/halfling-play.jpg) · [In Kettlewick](art/characters/halfling-game.jpg) · [What changed in the workflow, source and cost](traveler.md#037-follow-up--halflings-and-a-sharper-workflow). The human and elf files are byte-identical to before.
+A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts, on their own skeleton with their own six clips, wearing every garment in their own cut. [Heads](art/characters/halfling-heads.jpg) · [Looks](art/characters/halfling-looks-a.jpg) · [More looks](art/characters/halfling-looks-b.jpg) · [Motion](art/characters/halfling-motion-ember.jpg) · [Play zoom](art/characters/halfling-play.jpg) · [In Kettlewick](art/characters/halfling-game.jpg) · [What changed in the workflow, source and cost](traveler.md#037-follow-up--halflings-and-a-sharper-workflow).
+
+**The human and elf, refined.** At your request the workflow improvements made for the halflings now apply to the human and elf too. Same bodies, faces, hair and motion; cleaner necks and mouths, level hems and cuffs, skirts that fall straight, slightly fuller mantles, and no sleeve through the cape or breeches through the linen. [Heads before and after](art/characters/refined-heads.jpg) · [Hooded linen in motion, before and after](art/characters/refined-motion-linen.jpg) · [Looks](art/characters/refined-looks-a.jpg) · [More looks](art/characters/refined-looks-b.jpg).
 
 **Mac route.**
-1. Pull the session branch and press F5. Press **F7** three times: elf, halfling man, halfling woman. A fourth press returns to the human. It is solo only and isn't saved.
+1. Pull `main` in GitHub Desktop and press F5. Press **F7** three times: elf, halfling man, halfling woman. A fourth press returns to the human. It is solo only and isn't saved.
 2. As each halfling, open the satchel (I) and look at the face, curls, ears and freckles. Try the shirts, each mantle you own, the hood and the circlet.
 3. Walk, run, fight a rat and let yourself fall. Watch the stride at full speed (does it read as a sprint or a scurry?), the cape over the arms, and the linen over the legs.
 4. Stand next to a resident for scale. Check that the swing streak and the hand stone sit on the sword and in the hand.
 5. Check F3 at normal and maximum zoom in the common.
 6. Tell me: is this the right height and build? Do they read as adults? Which face or hair would you change first?
+7. As the human and as the elf, look at the mouth and neck in the satchel, then walk and run in Ember and in the hooded linen. Are the fuller mantles and straight skirts an improvement on what you approved?
 
-**Decisions waiting for you.** Whether to apply the same refinements to the human and elf (sharper faces, no sleeve through the cape, no breeches through the linen; their look changes slightly). Whether halflings should differ in play at all (speed, reach), or stay cosmetic as now. Whether a halfling should appear among the residents.
+**Decisions waiting for you.** Whether the elf may sit 1–2% over the 12k triangle budget in a mantle, or should have her hair or hands thinned. Whether halflings should differ in play at all (speed, reach), or stay cosmetic as now. Whether a halfling should appear among the residents.
 
-**Not verified here.** No Mac or Apple GPU run and no frame times. The swing streak's new size was checked by measurement, not by eye. Mixed transitions (a swing while running, a hit during a turn) were not rendered. Remote players, companions and name tags are still drawn as humans.
+**Not verified here.** No Mac or Apple GPU run and no frame times. The refined human and elf were reviewed in still frames and motion sheets, not in live play. The swing streak's new size was checked by measurement, not by eye. Mixed transitions (a swing while running, a hit during a turn) were not rendered. Remote players, companions and name tags are still drawn as humans.
 
 ## Lighting and colour pass · ready for your Mac review
 

@@ -218,7 +218,10 @@ def shirt(body, name, marks):
     # The skirt of the shirt, from the waist to the hem, flaring.
     hem = body.z(cut["hem"])
     low = Cloth(body, "helper-skirt", lambda q: (q[:, 2] > hem - .03 * K) & (q[:, 2] < waist + .03 * K))
-    low.flatten_edge(lambda q: q[:, 2] < hem + .02 * K, hem)
+    # The helper's rows are not level, so the cut can step between two of them:
+    # every vertex of the lower edge goes onto the hem, however far it has to come.
+    reach = (hem + waist) / 2 if body.refined else hem + .02 * K
+    low.flatten_edge(lambda q: q[:, 2] < reach, hem)
     low.flatten_edge(lambda q: q[:, 2] > waist - .02 * K, waist + .006 * K)
     p, n, w = low.p, low.n, low.w
     t = smooth(waist - p[:, 2], 0, waist - hem)
