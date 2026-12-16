@@ -529,3 +529,23 @@ The crowd test puts 24 mixed travellers at play zoom: 96 draw calls and 780,546 
 *Renders.* For the human and elf, before and after: six views of each head, all eight looks from three sides, and walk, run, swing and fall sheets in Ember, Vesper tails and hooded linen. Also the eight residents (beards and hats intact), the four-body lineup and Healer sheets, and the coast scene as each body with the satchel open. Crowd of 24 humans and elves: 96 draw calls, 805,125 primitives (+2.6%), 11,183 triangles a character and 12,270 at most (10,899 and 11,986 before).
 
 *Mac check.* Step 7 of the route in [project status](project-status.md). Not run on a Mac or an Apple GPU, and not seen in live play.
+
+### 0.37 · Dwarf review
+
+Linux, Godot 4.7.2, Blender 4.3.2. The seven baseline suites and life passed before and after. The final run also passed care and expedition in isolated storage. The two-client shared suite passed during the fit pass. The last revision adjusted the skirt panels and hidden breeches. Two builds of the final dwarf assets produced byte-identical GLBs and PNGs.
+
+The route test cycles F7 through the bodies with the original clothes, checks the satchel mirror and measures planted ankles after each switch. The traveler test checks both dwarves with all four mantle cuts and no mantle, including hood and circlet handling, beard visibility, inverse binds, a single surface, six clips, hit, swing, fall and reset. Near-flat boot drift averaged 0.037, 0.105 and 0.130 m/s at 1.4, 2.8 and 6.5 m/s. All three pass the existing limits of 0.12, 0.34 and 0.48 m/s.
+
+With Healer linen, circlet and Fern, the male and female outfits measured 13,044 and 13,913 triangles respectively. The same human and elf outfits measured 11,007 and 12,070. [Review frames and reel](traveler.md) were captured with Mesa llvmpipe. Check the high knee, cuff folds, beard clearance and mantle edges in mixed turns on the Mac, along with F3 frame pacing. Solo body switching does not exercise networked race selection.
+
+### 0.37 · Dwarves and halflings together
+
+**Change.** main (dwarves) and the halfling branch were merged. One generator builds six bodies. character.gd lists the dwarves beside the others (skeleton, drawn size, stature, stride, sword point, swing reach), and traveler.gd mounts the model for whichever skeleton a body uses, which replaces main's in-place rig swap. F7 steps human, elf, male dwarf, female dwarf, halfling man, halfling woman. The dwarves' swing streak is now sized to their reach (0.935 of the human's). No protocol, save, account or server change.
+
+**Generator check.** A full build into a fresh folder reproduced human.glb, elf.glb, both halfling GLBs and all four of their atlases byte for byte. The dwarf atlases also matched main's byte for byte. The dwarf GLBs can't match by bytes here, because main's were exported with Blender 4.3.2 and this machine has bpy 5.3.1; compared number by number, every vertex position and bone weight is identical and the six clips agree to within float rounding (1e-7). main's dwarf files are kept as committed.
+
+**Results.** Linux, Godot 4.7.2, after a fresh import: route (F7 through all six bodies with the mirror, clothes and planted ankles checked after each), combat, traveler (0 failures over 29 body and cut combinations, the dwarves now also under the planted-boot speed check: 1.402, 2.834 and 6.555 m/s at 1.4, 2.8 and 6.5), hunt, replay, settlement and respawn exited 0. `sh tools/life.sh` passed, `sh tools/shared.sh` ended `Shared failures 0`, and care and expedition passed in isolated storage, as main ran them. Both sides had passed the suites before the merge. The accounts, sharing, select and online checks were not run, since nothing they cover changed.
+
+**Renders.** [All six in a line](art/characters/six-lineup.jpg), main's dwarf review stills, both dwarf heads, and the coast scene as each of the six with the satchel open were inspected. Crowd of 24, 96 draw calls each time: human and elf 805,125 primitives; all six bodies 846,543 (11,758 triangles a character, 13,759 at most); dwarves only 897,831 (12,471 / 13,829). The dwarves are the heaviest bodies and sit above the 12k budget, as main's record already says.
+
+**Mac check.** F7 through all six bodies, then the routes in [project status](project-status.md). Nothing here was run on a Mac or an Apple GPU.

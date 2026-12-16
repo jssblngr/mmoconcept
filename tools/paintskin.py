@@ -99,6 +99,8 @@ LOOKS = {
                    "shaved": True, "freckles": .5},
     "halfling_f": {"blush": 1.7, "liner": (.0018, .5), "under": .12, "lips": (1.0, .7, .7), "freckles": .8},
 }
+# The dwarves are painted as the human and the elf are.
+LOOKS["dwarf_m"], LOOKS["dwarf_f"] = LOOKS["human"], LOOKS["elf"]
 
 
 def paint(pos, nor, hit, marks, name):
@@ -176,7 +178,8 @@ def paint(pos, nor, hit, marks, name):
     return out
 
 
-IRIS = {"human": (.42, .29, .17), "elf": (.47, .55, .4), "halfling_m": (.36, .42, .2), "halfling_f": (.3, .42, .5)}
+IRIS = {"human": (.42, .29, .17), "elf": (.47, .55, .4), "halfling_m": (.36, .42, .2), "halfling_f": (.3, .42, .5),
+        "dwarf_m": (.36, .51, .57), "dwarf_f": (.58, .34, .14)}
 
 
 def paint_eye(size, rect, name):

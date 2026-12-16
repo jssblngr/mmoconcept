@@ -129,6 +129,7 @@ func _ready():
 		for body in Character.BODIES:
 			if "--"+body in OS.get_cmdline_user_args():
 				play_as.call_deferred(body)
+				break
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()

@@ -26,6 +26,10 @@ func run():
 		for cut in ["","ember","dusk"]:
 			print(body," garment ",cut)
 			check_cut(cut,body)
+	for body in ["dwarf_m","dwarf_f"]:
+		for cut in ["","ember","fern","dusk","tide"]:
+			print(body," garment ",cut)
+			check_cut(cut,body)
 	print("Traveler checks, failures = ",failures)
 	quit(1 if failures else 0)
 
@@ -41,6 +45,8 @@ func check_cut(cut: String, body := "human"):
 		check(("Hood" in actor.wearing)==(cut!="") and ("Hair" in actor.wearing)==(cut==""),"hood replaces hair")
 		check("Linen" in actor.wearing,"Healer linen cut")
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
+	if body.begins_with("dwarf_"):
+		check(("Beard" in actor.wearing)==(body=="dwarf_m"),"dwarf beard with headwear")
 	check(outfit.mesh.get_surface_count()==1,"single surface")
 	check(outfit.skin.get_bind_count()==actor.skeleton.get_bone_count(),"all bones")
 	for i in outfit.skin.get_bind_count():

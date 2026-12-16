@@ -23,6 +23,10 @@ URL = f"https://raw.githubusercontent.com/makehumancommunity/makehuman/{COMMIT}/
 # Body recipes. Values follow MakeHuman's sliders, 0..1 with 0.5 average.
 # Ancestry stays an even mix so complexion is a colour slot, not a mesh.
 BODIES = {
+    "dwarf_m": {"gender": 1., "muscle": .91, "weight": .5, "height": .5,
+                "proportions": .5, "cup": .5, "firmness": .5},
+    "dwarf_f": {"gender": 0., "muscle": .81, "weight": .5, "height": .5,
+                "proportions": .5, "cup": .58, "firmness": .6},
     "human": {"gender": 1.0, "muscle": 0.64, "weight": 0.46, "height": 0.56,
               "proportions": 0.78, "cup": 0.5, "firmness": 0.5},
     "elf": {"gender": 0.0, "muscle": 0.54, "weight": 0.38, "height": 0.72,
@@ -44,6 +48,13 @@ def both(stem, w):
 # finer nose and chin, fuller lips, larger eyes and a long neck. Both have
 # slightly larger eyes, part of the stylised MMO head the creator asked for.
 DETAILS = {
+    "dwarf_m": {"head/head-square.target": .68, "chin/chin-prominent-incr.target": .42,
+                "nose/nose-hump-incr.target": .35, "eyebrows/eyebrows-trans-down.target": .32,
+                **both("cheek/{}-cheek-bones-incr.target", .46), **both("eyes/{}-eye-scale-incr.target", .17)},
+    "dwarf_f": {"head/head-square.target": .22, "head/head-age-decr.target": .15,
+                "mouth/mouth-upperlip-volume-incr.target": .33, "mouth/mouth-cupidsbow-incr.target": .22,
+                "eyebrows/eyebrows-angle-up.target": .19, "chin/chin-prominent-incr.target": .15,
+                **both("cheek/{}-cheek-bones-incr.target", .55), **both("eyes/{}-eye-scale-incr.target", .32)},
     "human": {"head/head-square.target": .25, "chin/chin-prominent-incr.target": .3,
               "nose/nose-hump-incr.target": .2, "eyebrows/eyebrows-trans-down.target": .2,
               **both("cheek/{}-cheek-bones-incr.target", .3), **both("eyes/{}-eye-scale-incr.target", .15)},
@@ -139,6 +150,7 @@ FILES += ["data/targets/" + e for e in EARS]
 FILES += ["data/targets/" + d for body in DETAILS.values() for d in body if "data/targets/" + d not in FILES]
 FILES += [f for f in ("data/targets/" + stem.format(side) for shapes in EAR_SHAPES.values()
                       for stem in shapes for side in "lr") if f not in FILES]
+FILES = list(dict.fromkeys(FILES))
 for recipe in BODIES.values():
     FILES += [f for f in macro_targets(recipe) if f not in FILES]
 

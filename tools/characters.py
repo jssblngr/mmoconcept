@@ -1,10 +1,10 @@
-"""Blender 5.3.1 (bpy). The human and elf characters. See docs/traveler.md.
+"""Blender 4.3.2 or bpy 5.3.1. Playable character generator. See docs/traveler.md.
 
     python3 tools/makehuman.py /tmp/makehuman
     blender -b --factory-startup --python-exit-code 1 -P tools/characters.py -- /tmp/makehuman [out] [--quick]
 
-Bodies come from the CC0 MakeHuman base (tools/bodies.py). Both share one
-17-bone skeleton and the six clips of the first traveler. Metres, origin
+Bodies come from the CC0 MakeHuman base (tools/bodies.py). Each pair shares a
+skeleton and the six clips of the first traveler. Metres, origin
 between the soles, Blender +Y forward and +Z up. Godot faces -Z.
 """
 
@@ -18,6 +18,7 @@ from mathutils import Euler
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "tools"))
+import dwarves  # noqa: E402
 import bodies  # noqa: E402
 import makehuman as mh  # noqa: E402
 import garments  # noqa: E402
@@ -45,6 +46,9 @@ def srgb(hexcode):
 # Each skeleton is defined by its first body, which also carries the clips.
 # The others are fitted to it and play its clips.
 FAMILIES = (("human", "elf"), ("halfling_m", "halfling_f"))
+# Dwarves are tailored on the human's skeleton, then every point and joint is
+# carried onto their own by dwarves.fit. The first carries their clips.
+DWARVES = ("dwarf_m", "dwarf_f")
 
 
 def write_png(path, rgba):
@@ -153,7 +157,7 @@ def make_object(piece, rig, ratio=None):
     return ob
 
 
-def make_rig(name, JOINTS):
+def make_rig(name, joints):
     data = bpy.data.armatures.new(name)
     rig = bpy.data.objects.new("Traveler", data)
     bpy.context.collection.objects.link(rig)
@@ -167,8 +171,8 @@ def make_rig(name, JOINTS):
     # All rest axes point up, as in the first traveler. Pivots set the lengths.
     for bone in bodies.BONES:
         b = data.edit_bones.new(bone)
-        b.head = tuple(JOINTS[bone])
-        b.tail = tuple(JOINTS[bone] + [0, 0, .085])
+        b.head = tuple(joints[bone])
+        b.tail = tuple(joints[bone] + [0, 0, .085])
     for bone, parent in parents.items():
         if parent:
             data.edit_bones[bone].parent = data.edit_bones[parent]
@@ -184,6 +188,9 @@ def make_rig(name, JOINTS):
 MOTION = {
     "human": {"leg": 1.0, "walk": (1.38, .52), "run": (3.15, .265)},
     "halfling_m": {"leg": None, "walk": (.9, .52), "run": (2.6, .2)},
+    # The dwarf's clips keep the human's distances and are tuned by hand below.
+    # Only the fall scales with the leg ("fall", measured when the rig is made).
+    "dwarf_m": {"leg": 1.0, "walk": (1.04, .52), "run": (2.32, .265), "dwarf": True, "fall": None},
 }
 
 
@@ -194,6 +201,8 @@ def bake_clips(rig, JOINTS, motion):
     ANKLE = float(JOINTS["BootR"][2])
     # Distances in the clips are the human's; M carries them to this leg.
     M = motion["leg"]
+    dwarf = motion.get("dwarf", False)
+    span = motion.get("fall", 1.0)
 
     def leg_geometry(k):
         a = JOINTS["Shin" + k] - JOINTS["Thigh" + k]
@@ -251,7 +260,7 @@ def bake_clips(rig, JOINTS, motion):
         for s, k in sides:
             # Soft knees: the hips sit 29 mm low and the feet stay planted.
             leg(k, -.018 + .006 * s, HIP - .029 * M - ANKLE, -s * .02, 0)
-            rot("Arm" + k, -.16 - .044 * s, -.04 * s)
+            rot("Arm" + k, -.16 - .044 * s, (-.12 if dwarf else -.04) * s)
             rot("Elbow" + k, .32 + .056 * s)
             rot("Hand" + k, -.45)
 
@@ -264,6 +273,11 @@ def bake_clips(rig, JOINTS, motion):
         sway = -sin(a + .03)
         twist = cos(a) * (.12 if run else .085)
         height = HIP / M - .091 - .034 * roll if run else HIP / M - .069 - .039 * cos(2 * a - .12)
+        if dwarf:
+            height = HIP + (height - HIP) * .9
+            if run:
+                # Compress through landing so the short leg never snaps straight.
+                height -= .033 * (.5 + .5 * cos(2 * a + .48)) ** 4
         hips(sway * (.017 if run else .033), height - HIP / M)
         height *= M
         rot("Hips", 0, 0, -twist)
@@ -285,6 +299,14 @@ def bake_clips(rig, JOINTS, motion):
                 pitch = -arc * (.76 if run else .46) * (.8 + cos(pi * v))
                 # Lift the toes on the approach, rolling flat at contact.
                 pitch += (.23 if run else .19) * sin(pi * clamp((v - .67) / .33))
+                if dwarf:
+                    # Keep the roll visible on full-sized boots, even with short shins.
+                    lift *= .86 if run else 1.05
+                    pitch *= 1.16
+                    if run:
+                        # A steeper heel lead keeps the toes clear until contact.
+                        pitch += .24 * sin(pi * clamp((v - .76) / .24))
+                        y += stride * 3 * v**4 * (1 - v)**2
             lift = max(lift, .195 * max(0, -sin(pitch)) + .08 * max(0, sin(pitch)) + ANKLE / M * (cos(pitch) - 1))
             hip = s * hip_x - sway * (.017 if run else .033)
             lateral = s * hip_x - hip * cos(twist) + y * sin(twist)
@@ -293,7 +315,7 @@ def bake_clips(rig, JOINTS, motion):
             arm = cos(tau * u - .23)
             # Keep the rear elbow bent without pulling the sleeve over the mantle.
             reach = -.24 - arm * .63 if run else -.32 - arm * .41
-            rot("Arm" + k, reach, -s * .09, s * .04)
+            rot("Arm" + k, reach, -s * (.16 if dwarf else .09), s * .04)
             rot("Elbow" + k, (1.13 if run else .55) - .16 * arm)
             rot("Hand" + k, (-.73 if run else -.51) + .17 * arm)
 
@@ -316,11 +338,11 @@ def bake_clips(rig, JOINTS, motion):
                 leg(k, -.018 + .006 * s - .03 * effort * s, HIP - .029 - .045 * effort - ANKLE, -s * .02, 0)
         rot("Chest", -.06 - .13 * effort, -.12 * effort, .042 + turn)
         rot("Head", .036, .022, -.06 - turn * .79)
-        rot("ArmR", -.204 + effort * (1.055 + .23 * cross), -.04 - .22 * effort,
+        rot("ArmR", -.204 + effort * (1.055 + .23 * cross), (-.12 if dwarf else -.04) - .22 * effort,
             -.54 * effort + cross * effort * .98)
         rot("ElbowR", .376 + effort * (.45 - .65 * cross))
         rot("HandR", -.45 + effort * (-.81 + .14 * cross), 0, turn * .23)
-        rot("ArmL", -.116 - .49 * effort, .04 + .33 * effort)
+        rot("ArmL", -.116 - .49 * effort, (.12 if dwarf else .04) + .33 * effort)
         rot("Cape", -.28 * effort, 0, -.47 * turn)
 
     def hit(t):
@@ -337,7 +359,9 @@ def bake_clips(rig, JOINTS, motion):
         settle = ease((t - .78) / .22)
         roll = 1.51 * drop + .03 * settle
         height = HIP / M - .029 - .36 * sink - .413 * drop + .022 * sin(pi * settle)
-        hips(0, height - HIP / M, .38 * sink)
+        if dwarf:
+            height = HIP - .029 - .21 * sink - .25 * drop + .018 * sin(pi * settle)
+        hips(0, height - HIP / M, .38 * span * sink)
         height *= M
         rot("Hips", roll, 0, -.16 * sink)
         rot("Chest", -.06 - .34 * sink + .39 * drop, .07 * sink, .11 * drop)
@@ -346,7 +370,7 @@ def bake_clips(rig, JOINTS, motion):
         for s, k in sides:
             # Bend into a seated fall, then let the heels slide out on impact.
             pitch = 1.08 * drop
-            reach = (.38 * sink + .44 * drop + .033 * s) * M
+            reach = (.38 * sink + .44 * drop + .033 * s) * M * span
             down = height - ANKLE * cos(pitch) - (.08 * sin(pitch) + .008 * drop) * M if M != 1 else \
                 height - ANKLE * cos(pitch) - .08 * sin(pitch) - .008 * drop
             l1, r1, l2, r2 = leg_geometry(k)
@@ -392,10 +416,21 @@ def character(body, joints, animations):
         for item in list(store):
             store.remove(item)
     joints = {n: j * body.bake for n, j in joints.items()} if body.bake != 1 else joints
+    dwarf = body.name in DWARVES
+    if dwarf:
+        joints = {n: dwarves.fit(p) for n, p in joints.items()}
     rig = make_rig(body.name, joints)
     parts, marks = pieces.head_pieces(body)
     write_png(out / f"{body.name}_skin.png", pieces.atlas(body, parts[:2], marks))
     parts += garments.all_garments(body, marks)
+    if dwarf:
+        dwarves.adorn(parts, marks)
+        for part in parts:
+            if part.name == "Sword":
+                centre = part.points[0].mean(0)
+                part.points = [p + (dwarves.fit(centre) - centre) for p in part.points]
+            else:
+                part.points = [dwarves.fit(p) for p in part.points]
     total = 0
     for piece in parts:
         piece.bake = body.bake
@@ -406,11 +441,13 @@ def character(body, joints, animations):
     print(f"{body.name}: {total} triangles in all pieces")
     if animations:
         motion = dict(MOTION[body.name])
+        leg = float(joints["Hips"][2] - joints["BootR"][2])
         if motion["leg"] is None:
-            ref = MOTION["human"]["hip"]
-            motion["leg"] = float(joints["Hips"][2] - joints["BootR"][2]) / ref
+            motion["leg"] = leg / MOTION["human"]["hip"]
+        elif "fall" in motion:
+            motion["fall"] = leg / MOTION["human"]["hip"]
         else:
-            MOTION[body.name]["hip"] = float(joints["Hips"][2] - joints["BootR"][2])
+            MOTION[body.name]["hip"] = leg
         bake_clips(rig, joints, motion)
     export(rig, out / f"{body.name}.glb", animations)
 
@@ -418,6 +455,8 @@ def character(body, joints, animations):
 # Only a skeleton's first body carries clips: the others play them on the same rig.
 quick = "--quick" in flags
 only = next((a.split("=")[1].split(",") for a in flags if a.startswith("--only=")), None)
+if "--dwarves" in flags:
+    only = list(DWARVES)
 for first, *others in FAMILIES:
     lead = bodies.build(cache, first)
     if not only or first in only:
@@ -427,3 +466,7 @@ for first, *others in FAMILIES:
     for name in others:
         if not only or name in only:
             character(bodies.build(cache, name, lead.joints), lead.joints, False)
+    if first == "human":
+        for name in DWARVES:
+            if not only or name in only:
+                character(bodies.build(cache, name, lead.joints), lead.joints, name == DWARVES[0] and not quick)

@@ -22,7 +22,7 @@ import makehuman as mh  # noqa: E402
 SOLE = 0.016
 # The human is 1.76 m in boots. The elf shares his skeleton and is drawn
 # 3.5% larger in the game, so she stands about 1.82 m.
-HEIGHT = {"human": 1.76, "elf": 1.76}
+HEIGHT = dict.fromkeys(mh.BODIES, 1.76)  # common tailoring space, before rig fitting
 ELF_SCALE = 1.035
 
 # Heights of the human's landmarks. Every cut in pieces.py and garments.py was
@@ -53,7 +53,11 @@ RIGS = {
 # Which skeleton each body is bound to, and its size in the game against the
 # body that defines the skeleton.
 SPEC = {"human": {"rig": "human"}, "elf": {"rig": "human", "draw": ELF_SCALE},
-        "halfling_m": {"rig": "halfling"}, "halfling_f": {"rig": "halfling", "draw": .955}}
+        "halfling_m": {"rig": "halfling"}, "halfling_f": {"rig": "halfling", "draw": .955},
+        # Dwarves are tailored on the human skeleton and carried onto their own
+        # afterwards (tools/dwarves.py). They were made before the finishing steps
+        # below reached the human and elf, and keep their first cut for now.
+        "dwarf_m": {"rig": "human", "refined": False}, "dwarf_f": {"rig": "human", "refined": False}}
 
 # MakeHuman's 163 bones collapse onto the 17 game bones. A dict splits weight.
 ARM = {"shoulder01": {"Arm": .78, "Chest": .22}, "upperarm01": "Arm", "upperarm02": "Arm",
@@ -141,6 +145,7 @@ class Body:
             self.add_target(p, cache / "data/targets" / path, w)
         self.ear = np.zeros(len(p))
         self.rig = SPEC[name]["rig"]
+        self.refined = SPEC[name].get("refined", True)
         for stem, w in mh.EAR_SHAPES.get(name, {}).items():
             for side in "lr":
                 moved = self.add_target(p, cache / "data/targets" / stem.format(side), w)
@@ -508,7 +513,7 @@ def stretch_ears(body, length=.06, tilt=.7, lift=.62, sweep=.3, size=1.5):
 
 
 def fit(body, joints):
-    """Move the elf's joints onto the shared skeleton along each limb, keeping her widths."""
+    """Move the body’s joints onto the shared skeleton along each limb, keeping her widths."""
     delta = {}
     for n, target in joints.items():
         d = target - body.joints[n]

@@ -88,6 +88,8 @@ FACES = {
                    "brows": {"inner": 1.05, "outer": 1.4, "strands": 4, "arch": .0045, "slope": .002,
                              "lift": .0115, "gap": .0019, "droop": .004, "width": .0019}},
 }
+# The dwarves take the human's and the elf's lips and brows.
+FACES["dwarf_m"], FACES["dwarf_f"] = FACES["human"], FACES["elf"]
 
 
 # ---------------------------------------------------------------- landmarks
@@ -316,7 +318,8 @@ def skin(body, marks, part):
         style = STYLES[body.name]
         az, el = spherical(marks, p)
         scalp = (el > scalp_line(style, az) + .04) & (body.ear[vid] == 0)
-        slot[scalp] = SLOTS["hair"]
+        if not body.name.startswith("dwarf"):
+            slot[scalp] = SLOTS["hair"]
         color[scalp] = .5
     piece.add(p, faces, color, body.bone_weights[vid], slot, uv)
     piece.source = vid
@@ -477,6 +480,12 @@ STYLES["halfling_f"] = {
              (1.5, .1), (1.8, .08), (1.95, -.5), (2.1, -1.3), (np.pi, -1.35)],
     "curl": 3, "seed": 12, "bulk": (.025, .032), "edge": .1, "pole": (0, 0, 1), "colour": "a8552a",
     "release": -.18, "drop": .08}
+
+
+STYLES["dwarf_m"] = dict(STYLES["human"], pole=(.08, -.86, 1), locks=18, thick=.026,
+                          twist=.56, seed=17, tip=.042, fringe=None)
+STYLES["dwarf_f"] = dict(STYLES["elf"], locks=20, thick=.02, twist=-1.8, seed=23,
+                          gather={"around": 2.18, "el": .18, "reach": .93}, hang=1.48)
 
 
 def hairline(style, az):
@@ -802,6 +811,8 @@ def swept_back(body, marks, style, head, rng, sp, sn):
               i * (rows + 1) + k + 1] for i in range(cols - 1) for k in range(rows)]
     flat = pts.reshape(-1, 3)
     piece.add(flat, faces, np.repeat(shade.reshape(-1, 1), 3, 1), hair_weights(flat, marks), "hair")
+    if body.name == "dwarf_f":
+        return piece  # dwarves.adorn closes the gather with a coil
     # The tail: a grooved tube from the gathered ends to the upper back.
     ends = pts[:, -1]
     top_c = ends.mean(0)

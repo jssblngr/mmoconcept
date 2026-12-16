@@ -1,4 +1,4 @@
-# Characters · the human, the elf and the halflings
+# Characters · humans, elves, dwarves and halflings
 
 ## 0.37 follow-up · Halflings, and a sharper workflow
 
@@ -8,13 +8,13 @@ Two new bodies, a halfling man and a halfling woman, built by the same scripts a
 
 **Bodies.** The man stands 1.12 m and the woman 1.07 m, a little under five heads tall. They are adults, not children: the head is the human's size on a short, sturdy body, with a deep chest, a soft belly on him and full hips on her, short limbs, broad hands and feet. Both have round cheeks, a short upturned nose, a wide mouth that turns up at the corners, freckles and small leaf-pointed ears that stand out from the head. He has tight chestnut curls with sideburns; she has a copper curly bob that hangs behind the ears. A beard piece exists for him and is unused so far. These are prototype choices of mine for you to react to; height, build, faces, hair and colours are each a few numbers in the scripts.
 
-**Their own skeleton and clips.** Halflings don't play the human's clips. Scaling a human run down to this leg gives a slow-motion giant. The same 17 bones are fitted to the halfling man, and the six clips are baked again for his leg: every distance in a clip scales with leg length, and the strides are his own (0.9 m a walk cycle, 2.5 m a run cycle, against 1.38 m and 3.15 m). The woman is fitted to his skeleton and drawn at 0.955, as the elf is fitted to the human's. The server still decides speed, and it is the same for everyone, so at 6.5 m/s a halfling takes about five steps a second where the human takes four. That reads as a sprint, not a scurry, in the frames; judge it in motion on the Mac.
+**Their own skeleton and clips.** Halflings don't play the human's clips. Scaling a human run down to this leg gives a slow-motion giant. The same 16 bones are fitted to the halfling man, and the six clips are baked again for his leg: every distance in a clip scales with leg length, and the strides are his own (0.9 m a walk cycle, 2.5 m a run cycle, against 1.38 m and 3.15 m). The woman is fitted to his skeleton and drawn at 0.955, as the elf is fitted to the human's. The server still decides speed, and it is the same for everyone, so at 6.5 m/s a halfling takes about five steps a second where the human takes four. That reads as a sprint, not a scurry, in the frames; judge it in motion on the Mac.
 
 **Clothing.** Every garment is cut for both bodies from the same patterns: flax and madder shirts, the Healer's linen, belt, breeches, boots, four mantles, hood, circlet and a sword scaled to the hand. Item ids, the Healer-only white, Ember ownership and the hood option are untouched.
 
 ### What changed in the workflow
 
-Every improvement below was first switched on only for the halflings, so the approved human and elf stayed byte-identical. The creator then asked for them on the human and elf too. They now apply to all four bodies. The switch (`refined` in [bodies.py](../tools/bodies.py)) is on unless a body turns it off.
+Every improvement below was first switched on only for the halflings, so the approved human and elf stayed byte-identical. The creator then asked for them on the human and elf too. They now apply to the human, the elf and both halflings. The switch (`refined` in [bodies.py](../tools/bodies.py)) is on unless a body turns it off, and the dwarves, made on main at the same time, turn it off to keep the cut that was reviewed there.
 
 **What that changed on the human and elf.** [Heads before and after](art/characters/refined-heads.jpg) · [Hooded linen in motion, before and after](art/characters/refined-motion-linen.jpg) · [Shirts, linen, Ember, Fern](art/characters/refined-looks-a.jpg) · [Vesper tails, Tidekeeper, hood, circlet](art/characters/refined-looks-b.jpg). Bodies, proportions, faces, hair, colours, skeleton and clips are the same. The neck no longer shows seam lines, and the lips are painted where the mouth is (the human's sat off-centre and the elf's read as a pink bar). Tunic and linen skirts fall straight instead of belling in under the seat, hems, cuffs and the waist are level, and the smudge across the back of the shirts is gone. Mantles stand a little fuller over the shoulders and upper back, which is the one change to the silhouette. The sleeve through the cape and the breeches through the linen in the walk and run are gone. The images in the 0.37 section below show the bodies as they were then.
 
@@ -25,11 +25,11 @@ Every improvement below was first switched on only for the halflings, so the app
 * **Curly hair.** A new generator builds sculpted curls on a geodesic sphere with a hairline curve per body, alongside the swept shells.
 * **Cloth that stays outside the body.** Skirts fall straight from their fullest point. The belt is fitted to the shirt it sits on. Skirts and the breeches hidden under them share one set of weights, so a raised thigh can't come through. Mantles sit higher on the shoulders and the cloth behind each upper arm follows that arm; the hood's cape takes the same weights. This removes the two faults the 0.37 human and elf showed: a sleeve through the cape in the walk and run, and breeches through the linen in the run. A skirt's whole lower edge is brought onto the hem, which cured a ragged corner on the human's and elf's long linen where the base mesh's rows step.
 * **Stride belongs to the body.** [character.gd](../game/character.gd) holds, per body, the ground covered by a walk and run cycle, the sword's point, the swing's reach and the hand's size. tests/traveler.gd now checks that a planted boot passes under each body at the speed of travel. That check found the elf's feet sliding 3.5%, because she is drawn 1.035 larger on the human's stride; her stride constant is corrected.
-* **Faster iteration.** `--only=halfling_m,halfling_f` rebuilds two bodies in about 40 s (all four take about two minutes); `--quick` skips the clips. [sheet.py](../tools/sheet.py) tiles review frames into the contact sheets linked here.
+* **Faster iteration.** `--only=halfling_m,halfling_f` rebuilds two bodies in about 40 s (all six take about three minutes); `--quick` skips the clips. [sheet.py](../tools/sheet.py) tiles review frames into the contact sheets linked here.
 
 ### In the game
 
-**F7** in solo play now steps through human, elf, halfling man and halfling woman. Launching with `-- --elf`, `-- --halfling_m` or `-- --halfling_f` starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
+**F7** in solo play steps through human, elf, male dwarf, female dwarf, halfling man and halfling woman. Launching with `-- --elf`, `-- --dwarf_m`, `-- --halfling_f` and so on starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
 
 [traveler.gd](../game/traveler.gd) mounts the model for the body's skeleton and swaps it when the body changes skeleton. The footing shade, the healing halo and ripple, the hand stone and the swing streak scale with the body, and the satchel mirror steps closer to a small traveller without hiding that they are small. Unchanged, and worth your judgement: movement speed, melee range and collision are the same for every body, so a halfling's sword visibly reaches about 0.9 m where the human's reaches 1.4 m, while hits land at the same range. Name tags, companions and remote players are still drawn as humans.
 
@@ -52,6 +52,35 @@ Every improvement below was first switched on only for the halflings, so the app
 * The elf in a mantle is 12,125–12,270 triangles, just over the 12k budget. Thinning her hair or hands a little would bring her back under; I left the look alone until you have seen it.
 * Mantles on the human and elf are a little fuller at the shoulders than the ones you approved.
 
+**Six bodies, one pipeline.** The halflings and the dwarves were made at the same time on two branches and are merged here. [Line-up of all six](art/characters/six-lineup.jpg). The dwarves are tailored at human size and carried onto their skeleton afterwards; the halflings are reshaped first and tailored at their own size. Both routes stay, since each body's files depend on its route.
+
+
+## 0.37 · Dwarves
+
+![Male and female dwarf in Fern and Vesper](art/characters/dwarves.jpg)
+
+[Four bodies in flax](art/characters/dwarf-line.jpg) · [Faces](art/characters/dwarf-faces.jpg) · [Rear view](art/characters/dwarf-back.jpg) · [Hoods](art/characters/dwarf-hoods.jpg) · [Six clips slowed for review](art/characters/dwarves.mp4)
+
+In solo play, **F7** cycles human → elf → male dwarf → female dwarf → halfling man → halfling woman → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
+
+The dwarves stand about 1.39 m tall including hair. Both have broader shoulders, short legs, full-size feet and round ears. He has a copper beard with two bound plaits and a swept moustache. She has temple braids and a coiled knot held by a brass pin. The hood replaces scalp hair, leaving the beard. A wide leather belt with a diamond buckle and studs ties the two outfits together.
+
+**Building a second rig.** [makehuman.py](../tools/makehuman.py) uses the same verified CC0 inputs with two additional physique and face recipes. The generator first tailors the garments around each body at the original working height. [dwarves.py](../tools/dwarves.py) maps the joints and dressed vertices together, shortening the shins and thighs more than the torso while preserving the face. The hand prop moves rigidly. Shirt sleeves are selected by arm weights below the waist. The skirt panels move with the thighs below the belt. The back of the mantle has extra clearance for the buckle band.
+
+The two rigs have the same 16 bone names and hierarchy. The dwarf pair shares six clips baked against its own joint positions in dwarf_m.glb. The female GLB holds her fitted pieces and inverse binds. Since the merge with the halflings, switching to a body on another skeleton mounts that skeleton's model with its own clips ([traveler.gd](../game/traveler.gd), `mount`), and the per-body numbers live in [character.gd](../game/character.gd). The walk and run cycles cover 1.04 and 2.32 metres. The animation solver softens the landing and lifts the toes early, and the driver advances phase by distance. Movement and combat rules stay the same.
+
+**Rebuild just this pair** with Blender 4.3.2 and NumPy from the repository root. The committed dwarf GLBs came from Blender 4.3.2; bpy 5.3.1 gives the same vertices, weights and clips in a file that differs by bytes.
+
+```sh
+python3 tools/makehuman.py /tmp/makehuman
+blender -b --factory-startup --python-exit-code 1 -P tools/characters.py -- /tmp/makehuman game/art/character --dwarves
+godot --headless --path game --import
+godot --headless --path game -s tests/traveler.gd
+godot --headless --path game -s tests/route.gd
+```
+
+Omit `--dwarves` to rebuild all six. With a display, use the review script below with mode `dwarves` at 1100×760 for stills or `dwarf_reel` at 960×540 for frames at 24 fps. The reel shows Idle, Walk, Run, Swing, Hit and Fall. It stretches short clips to make clothing and contact easier to inspect.
+
 
 ## 0.37 · Rebuilt from one skeleton
 
@@ -73,16 +102,16 @@ One skinned mesh and one material per character. [character.gd](../game/characte
 
 [traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
 
-**Playing as the elf.** In solo play press **F7** to switch between human and elf. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
+**Playing as the elf.** In solo play press **F7** to switch through all four bodies. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
 
-**What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice (human or elf); skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
+**What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice; skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
 
 ### Source record
 
 All body inputs are from MakeHuman (makehumancommunity/makehuman) at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482, Data Collection AB, Joel Palmius and Jonas Hauquier. [tools/makehuman.py](../tools/makehuman.py) downloads 103 files (76 before the halflings) and checks each against the SHA-256 in [makehuman.json](../tools/makehuman.json): the hm08 base mesh, macro and detail targets (gender, muscle, weight, height, proportions, breasts, face, ears, and for the halflings cheeks, chin, nose, mouth, head shape, hips and stomach), the default skeleton and its weights. The 27 added targets come from the same commit under the same CC0 terms; the 76 earlier hashes are unchanged.
 
 * **Licence.** The repository's [LICENSE.md](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) places the base mesh and targets under CC0 1.0 (sections C and D). The skeleton and weight files state CC0 in their own headers. CC0 allows modification, commercial use and redistribution without attribution. Nothing from MakeHuman's community asset downloads is used.
-* **Changes.** Morphed into four bodies, posed into the game's rest pose, heads enlarged, elf and halfling ears reshaped, halfling limbs and trunk reproportioned, decimated, re-weighted onto the game's 17 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
+* **Changes.** Morphed into six bodies, posed into the game's rest pose, heads enlarged, elf and halfling ears reshaped, halfling limbs and trunk reproportioned, dwarves carried onto a shorter skeleton after tailoring, decimated, re-weighted onto the game's 16 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
 * **Credit.** None is required. A courtesy credit, "Bodies based on MakeHuman (CC0)", is welcome but optional. No public licence for the project's own work is implied.
 
 No other third-party assets, textures, motion libraries or references are included.
@@ -98,7 +127,7 @@ python3 tools/makehuman.py /tmp/makehuman
 godot --headless --path game --import
 ```
 
-Add `--quick` after the output folder to skip baking the clips while iterating, and `--only=halfling_m,halfling_f` to rebuild just the named bodies. The generator writes human.glb and halfling_m.glb (each with its six clips), elf.glb and halfling_f.glb (pieces only; each plays the clips of the body whose skeleton it shares) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 5642a888…, elf.glb ce0d2abf…, halfling_m.glb 62883fa9…, fabric.png d0e58557…). The character textures import with mipmaps and without VRAM compression.
+Add `--quick` after the output folder to skip baking the clips while iterating, and `--only=halfling_m,halfling_f` to rebuild just the named bodies. `--dwarves` is short for `--only=dwarf_m,dwarf_f`. The generator writes human.glb, dwarf_m.glb and halfling_m.glb (each with its six clips), elf.glb, dwarf_f.glb and halfling_f.glb (pieces only; each plays the clips of the body whose skeleton it shares) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 9e2f2a9b…, elf.glb 801ae18c…, halfling_m.glb 62883fa9…, fabric.png d0e58557…); the dwarf files are the exception described above. The character textures import with mipmaps and without VRAM compression.
 
 **Review renders.** From game/, with a display: `godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode>`, where mode is heads, bodies, motion, lineup, healer or residents. Add `who=halfling_m,halfling_f` (any bodies, comma separated) to choose who is rendered; tests/crowd.gd takes the same argument. `tests/crowd.gd` puts 24 dressed travellers on screen at play zoom and prints the cost.
 

@@ -119,12 +119,16 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 
 **Follow-up decisions.** The creator asked for cloth that reads as fabric, leather that differs from cloth, and a hood whose brim sits on the brows and shades the face. Implemented with one character shader (surface kind per slot, a generated 256 px weave and grain texture, pattern fixed to the bind pose) and a baked face shade when hooded, so it stays one material and adds no draws.
 
+**Dwarf follow-up.** The creator requested both dwarf bodies and beards for men. The male dwarf wears a full beard by default. Existing human beard choices are unchanged. Both dwarves use the same bone hierarchy as the human and elf, with shorter limb lengths, their own shared animation library and distance-based stride lengths. This keeps the solo body switch independent of simulation, saves and the network. See the [build notes](traveler.md).
+
 ### 0.37 follow-up · Halflings
 
 **Creator decisions.** Add male and female halfling models that meet or exceed the human and elf, and improve the workflow that made them.
 
 **Implemented choices (prototype tuning, open to change).** Heights of 1.12 m and 1.07 m with a human-sized head, adult faces, curly hair, small pointed ears and boots. Halflings have their own skeleton and clips rather than scaled human ones. The workflow refinements were first limited to the halflings, so the approved human and elf stayed byte-identical. Body choice stays a solo development toggle (F7). Movement speed, melee range and collision are the same for every body; only what is drawn differs. The elf's stride constant was corrected by 3.5% so her feet stop sliding; her model is untouched.
 
-**Creator decision, after seeing the halfling report.** Apply the same refinements to the human and elf, then merge to main. Done: all four bodies are built the same way. The elf in a mantle now sits 1–2% over the 12k triangle budget; whether to thin her is open.
+**Creator decision, after seeing the halfling report.** Apply the same refinements to the human and elf, then merge to main. Done: human, elf and halflings are built the same way. The elf in a mantle now sits 1–2% over the 12k triangle budget; whether to thin her is open.
+
+**Merging with the dwarves.** The dwarf pair was made on main while the halflings were made on a branch. Both are kept. One generator builds all six bodies and one set of tables in character.gd drives them in the game. The dwarves keep their first cut: the refinements are switched off for them, so their models are exactly the ones reviewed on main. Refining them is the creator's call.
 
 **Proposed next.** A networked body choice (character record, protocol.gd and config/version together). A halfling resident. Whether small bodies should ever differ in play is a design question for the creator, not an engineering default.

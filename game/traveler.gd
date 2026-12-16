@@ -143,7 +143,8 @@ const RESIDENTS = {"host": ["994229","dbb384","a55836","human"], "loom": ["97416
 	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human"],
 	"care": ["d4c990","c5bda4","ad6241","human"]}
 const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"},
-	"halfling_m": {"skin":"d39a76","hair":"7a4a26"}, "halfling_f": {"skin":"e0ab8c","hair":"a8552a"}}
+	"halfling_m": {"skin":"d39a76","hair":"7a4a26"}, "halfling_f": {"skin":"e0ab8c","hair":"a8552a"},
+	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 # What the character is wearing, by piece. Tests and the healing glow read this.
@@ -201,7 +202,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		palette.skin = resident[2]
 	hooded = hood and mantle!=""
 	names.append("Hood" if hooded else "Hair")
-	if beard and Character.has_piece(body,"Beard"):
+	if (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
 	if shirt!="npc":
 		names.append("Sword")

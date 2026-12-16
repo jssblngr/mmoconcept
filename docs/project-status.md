@@ -8,21 +8,23 @@
 
 ## 0.37 · New characters · on main
 
-![Old traveller, new human, new elf](art/characters/lineup.jpg)
+![Human, male dwarf, female dwarf and elf](art/characters/dwarf-line.jpg)
 
-A new human traveller and a new elf, built by script on one shared skeleton with the same six clips. Every garment has been remade in a separate cut for each body: the flax, Healer linen and madder shirts, breeches, boots, the four mantles, the hood and the circlet. [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg) · [Details, source and cost](traveler.md). Item ids, saves, the Healer-only white, Ember ownership and the hood are unchanged. A dressed character is 10.8–12k triangles in one draw, against 11.6–20k in several draws before.
+**Dwarves.** Both new bodies have a shorter rig, six refitted clips and their own garment cuts. His beard stays on under the hood. [Pair](art/characters/dwarves.jpg) · [Faces](art/characters/dwarf-faces.jpg) · [Motion review](art/characters/dwarves.mp4) · [Build notes](traveler.md)
+
+A new human traveller and a new elf, built by script on one shared skeleton with the same six clips. Every garment has been remade in a separate cut for each body: the flax, Healer linen and madder shirts, breeches, boots, the four mantles, the hood and the circlet. [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg) · [Details, source and cost](traveler.md). Item ids, saves, the Healer-only white, Ember ownership and the hood are unchanged. A dressed human or elf is 10.8–12k triangles in one draw, against 11.6–20k in several draws before.
 
 **Follow-up, cloth and the hood.** Cloth now has a woven surface and leather a grained, polished one, so neither looks like plastic. The hood covers the forehead, its brim sits on the brows and it shades the eyes. [Close range](art/characters/materials.jpg) · [Hood](art/characters/headwear.jpg).
 
 **Mac route.** The pictures in this section show the human and elf as first built; the follow-up below refined them.
 1. Pull and press F5. Look at your traveller up close in the satchel (I). Change shirts, including the white linen if your traveller is a Healer, plus the pants, boots, each mantle you own and the hood. Zoom in: do the shirts and mantles read as wool and linen, and the boots as leather? With the hood up, does the brim sit on the brows and shade the eyes?
-2. Press **F7** to switch to the elf; press it again to switch back. It's solo only and isn't saved. Repeat step 1 as the elf.
-3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle as the elf. Watch for arms through cloaks, and for legs through the tunic hem.
+2. Press **F7** to cycle human → elf → male dwarf → female dwarf → halfling man → halfling woman → human. Repeat step 1 on both dwarves. The choice lasts for this solo session.
+3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle on each body. Watch for arms through cloaks, and for legs through the tunic hem.
 4. Visit Kettlewick. Ula is now an elf; Orris and Bram have real beards.
 5. Check F3 at normal and maximum zoom in the common, against your earlier 60 FPS.
 6. Tell me how the faces, ears, hair and the head size feel at play zoom, and which garment looks least natural.
 
-**Not verified here.** No Mac or Apple GPU run, no native Windows run, and no online session with an elf: remote players are always drawn as humans until a networked race choice is added (proposed next).
+**Not verified here.** No Mac or Apple GPU run, no native Windows run, and no online body selection. Remote players are always drawn as humans until a networked race choice is added (proposed next).
 
 ## 0.37 follow-up · Halflings and a refined human and elf · on main, ready for your Mac review
 
@@ -33,7 +35,7 @@ A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts
 **The human and elf, refined.** At your request the workflow improvements made for the halflings now apply to the human and elf too. Same bodies, faces, hair and motion; cleaner necks and mouths, level hems and cuffs, skirts that fall straight, slightly fuller mantles, and no sleeve through the cape or breeches through the linen. [Heads before and after](art/characters/refined-heads.jpg) · [Hooded linen in motion, before and after](art/characters/refined-motion-linen.jpg) · [Looks](art/characters/refined-looks-a.jpg) · [More looks](art/characters/refined-looks-b.jpg).
 
 **Mac route.**
-1. Pull `main` in GitHub Desktop and press F5. Press **F7** three times: elf, halfling man, halfling woman. A fourth press returns to the human. It is solo only and isn't saved.
+1. Pull `main` in GitHub Desktop and press F5. Press **F7** four times to reach the halfling man and once more for the halfling woman (the order is human, elf, male dwarf, female dwarf, halfling man, halfling woman). It is solo only and isn't saved.
 2. As each halfling, open the satchel (I) and look at the face, curls, ears and freckles. Try the shirts, each mantle you own, the hood and the circlet.
 3. Walk, run, fight a rat and let yourself fall. Watch the stride at full speed (does it read as a sprint or a scurry?), the cape over the arms, and the linen over the legs.
 4. Stand next to a resident for scale. Check that the swing streak and the hand stone sit on the sword and in the hand.
@@ -41,7 +43,9 @@ A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts
 6. Tell me: is this the right height and build? Do they read as adults? Which face or hair would you change first?
 7. As the human and as the elf, look at the mouth and neck in the satchel, then walk and run in Ember and in the hooded linen. Are the fuller mantles and straight skirts an improvement on what you approved?
 
-**Decisions waiting for you.** Whether the elf may sit 1–2% over the 12k triangle budget in a mantle, or should have her hair or hands thinned. Whether halflings should differ in play at all (speed, reach), or stay cosmetic as now. Whether a halfling should appear among the residents.
+**All six together.** The dwarves were made on main while the halflings were made on a branch; they are now merged. [Line-up of all six](art/characters/six-lineup.jpg). The dwarf models are exactly the ones already on main. They were not given the refinements, so their necks, hems and mantles are as you last saw them.
+
+**Decisions waiting for you.** Whether the dwarves should get the same refinements as the human and elf. Whether the elf may sit 1–2% over the 12k triangle budget in a mantle, or should have her hair or hands thinned. Whether halflings should differ in play at all (speed, reach), or stay cosmetic as now. Whether a halfling should appear among the residents.
 
 **Not verified here.** No Mac or Apple GPU run and no frame times. The refined human and elf were reviewed in still frames and motion sheets, not in live play. The swing streak's new size was checked by measurement, not by eye. Mixed transitions (a swing while running, a hit during a turn) were not rendered. Remote players, companions and name tags are still drawn as humans.
 

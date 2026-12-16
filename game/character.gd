@@ -5,28 +5,34 @@ extends RefCounted
 
 const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"pants":6,
 	"boots":7,"mantle":8,"mantle_trim":9,"metal":10,"leather":11,"dark":12,"accent":13}
+# The order is also the order F7 steps through in solo play.
 const BODIES := {"human":preload("res://art/character/human.glb"),"elf":preload("res://art/character/elf.glb"),
+	"dwarf_m":preload("res://art/character/dwarf_m.glb"),"dwarf_f":preload("res://art/character/dwarf_f.glb"),
 	"halfling_m":preload("res://art/character/halfling_m.glb"),"halfling_f":preload("res://art/character/halfling_f.glb")}
 const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":preload("res://art/character/elf_skin.png"),
+	"dwarf_m":preload("res://art/character/dwarf_m_skin.png"),"dwarf_f":preload("res://art/character/dwarf_f_skin.png"),
 	"halfling_m":preload("res://art/character/halfling_m_skin.png"),"halfling_f":preload("res://art/character/halfling_f_skin.png")}
-const NAMES := {"human":"human","elf":"elf","halfling_m":"halfling man","halfling_f":"halfling woman"}
+const NAMES := {"human":"human","elf":"elf","dwarf_m":"male dwarf","dwarf_f":"female dwarf",
+	"halfling_m":"halfling man","halfling_f":"halfling woman"}
 # Each body is bound to a skeleton, and the body named here carries its clips.
-const RIGS := {"human":"human","elf":"human","halfling_m":"halfling_m","halfling_f":"halfling_m"}
+const RIGS := {"human":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
+	"halfling_m":"halfling_m","halfling_f":"halfling_m"}
 # Drawn size against the body that defines the skeleton.
-const DRAW := {"human":1.0,"elf":1.035,"halfling_m":1.0,"halfling_f":.955}
+const DRAW := {"human":1.0,"elf":1.035,"dwarf_m":1.0,"dwarf_f":1.0,"halfling_m":1.0,"halfling_f":.955}
 # Height against the human, for what is drawn around a character.
-const STATURE := {"human":1.0,"elf":1.0,"halfling_m":.64,"halfling_f":.61}
+const STATURE := {"human":1.0,"elf":1.0,"dwarf_m":.78,"dwarf_f":.78,"halfling_m":.64,"halfling_f":.61}
 # Ground covered by one walk and one run cycle, as tools/characters.py baked
 # them and at the size the body is drawn, and the speeds between which the
 # walk hands over to the run.
 const GAIT := {"human":[1.38,3.15,1.85,4.6],"elf":[1.428,3.26,1.85,4.6],
+	"dwarf_m":[1.04,2.32,1.85,4.6],"dwarf_f":[1.04,2.32,1.85,4.6],
 	"halfling_m":[.9,2.54,1.5,3.9],"halfling_f":[.86,2.425,1.5,3.9]}
 # By skeleton: the sword's point in the right hand's space, and the reach of
 # the swing against the human's.
-const TIP := {"human":Vector3(0,-.051,-.79),"halfling_m":Vector3(0,-.041,-.526)}
-const REACH := {"human":1.0,"halfling_m":.685}
+const TIP := {"human":Vector3(0,-.051,-.79),"dwarf_m":Vector3(0,-.051,-.79),"halfling_m":Vector3(0,-.041,-.526)}
+const REACH := {"human":1.0,"dwarf_m":.935,"halfling_m":.685}
 # By skeleton: the size of the hand against the human's.
-const HAND := {"human":1.0,"halfling_m":.8}
+const HAND := {"human":1.0,"dwarf_m":1.0,"halfling_m":.8}
 # Defaults for any slot a palette leaves out.
 const BASE := {"fixed":"ffffff","skin":"c98a68","hair":"3b2a20","eyes":"ffffff","shirt":"8e7652",
 	"shirt_trim":"6b5a40","pants":"332723","boots":"30241e","mantle":"5a4a3c","mantle_trim":"b08a4a",

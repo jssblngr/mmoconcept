@@ -117,6 +117,11 @@ CUTS = {
 }
 
 
+for garment in ("Tunic", "Linen"):
+    CUTS["dwarf_m", garment] = dict(CUTS["human", garment], sleeve=.012, flare=.022)
+    CUTS["dwarf_f", garment] = dict(CUTS["elf", garment], sleeve=.012, flare=.036)
+
+
 def neck_ring(body, marks):
     """Centre and half-sizes of the neck where a collar sits."""
     z = marks["eye_z"] - .135
@@ -136,7 +141,14 @@ def shirt(body, name, marks):
     piece = Piece(name)
     # Body and both sleeves from the tights, from the waist up. The helper has no hands,
     # so each sleeve ends at the wrist.
-    top = Cloth(body, "helper-tights", lambda q: q[:, 2] > waist - .03 * K)
+    # A horizontal waist cut would also amputate a dwarf's sleeves, which hang below the belt.
+    dwarf = body.name.startswith("dwarf")
+    if dwarf:
+        ids = group_ids(body, "helper-tights")
+        sleeve_mask = arm_share(body.bone_weights[ids]) > .5
+        top = Cloth(body, "helper-tights", lambda q: (q[:, 2] > waist - .04) | sleeve_mask)
+    else:
+        top = Cloth(body, "helper-tights", lambda q: q[:, 2] > waist - .03 * K)
     if body.refined:
         # The cut edge at the waist lies level inside the belt, where a close
         # belt still covers it.
@@ -227,6 +239,8 @@ def shirt(body, name, marks):
     t = smooth(waist - p[:, 2], 0, waist - hem)
     out = unit_rows(np.column_stack([p[:, 0], p[:, 1] - .01, np.zeros(len(p))]))
     q = p + out * ((cut["ease"] + .012 + cut["flare"] * t ** 1.4) * K)[:, None]
+    if dwarf:
+        q -= out * (.017 * (1 - smooth(waist - p[:, 2], .025, .095)))[:, None]
     if body.refined:
         # Cloth hangs from the fullest part of the hips and seat: below it the
         # skirt falls straight and never draws in under them.
@@ -242,8 +256,16 @@ def shirt(body, name, marks):
     slot = np.where(band, 5, 4)
     shade = folds(p, 5, 2.5) * (.94 + .06 * (1 - t))
     # Riding slits at the front and back, so each half of the skirt follows its own leg.
-    faces, q, shade, slot, t = slit(low.faces, q, shade, slot, t, p, hem + (waist - hem) * .55)
+    split = waist - .065 if dwarf else hem + (waist - hem) * .55
+    faces, q, shade, slot, t = slit(low.faces, q, shade, slot, t, p, split)
     w = skirt_weights(q, t) if not body.refined else hang(body, q)[0]
+    if dwarf:
+        # A high knee carries each front panel from the hip, independent of hem
+        # length. Ease in just below the belt so the upper edge remains seated.
+        leg = smooth(waist - q[:, 2], .018, .125)
+        w[:, B["Hips"]] = 1 - leg
+        w[:, B["ThighR"]] = leg * (q[:, 0] > 0)
+        w[:, B["ThighL"]] = leg * (q[:, 0] <= 0)
     piece.add(q, faces, np.repeat(shade[:, None], 3, 1), w, slot)
     return piece
 
@@ -369,8 +391,14 @@ def belt(body, marks, shirts=()):
     piece = Piece("Belt")
     K = body.cloth
     z = body.joints["Hips"][2] + .045 * K
-    c, a, r = outline(body, ("helper-skirt", "helper-tights"), z, 32, .02 * K)
-    r = r + .016 * K
+    dwarf = body.name.startswith("dwarf")
+    if dwarf:
+        # Exclude the hanging sleeves from the belt outline.
+        c, a, r = outline(body, ("helper-skirt",), z, 32, .035)
+        r = r + .014
+    else:
+        c, a, r = outline(body, ("helper-skirt", "helper-tights"), z, 32, .02 * K)
+        r = r + .016 * K
     rings = [r, r]
     if body.refined and shirts:
         # Worn on the shirt, not on the body under it. Each edge of the belt
@@ -391,8 +419,9 @@ def belt(body, marks, shirts=()):
             rings.append(np.maximum(own, .5 * own + .25 * (np.roll(own, 1) + np.roll(own, -1))) + .0045)
         r = np.maximum(*rings)
     n = len(a)
+    half = .032 if dwarf else .018
     pts = np.concatenate([np.column_stack([q * np.sin(a), c[1] + q * np.cos(a), np.full(n, z + h * K)])
-                          for q, h in zip(rings, (-.018, .018))])
+                          for q, h in zip(rings, (-half, half))])
     faces = [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
     w = np.zeros((len(pts), len(BONES)))
     w[:, B["Hips"]] = 1
@@ -402,7 +431,19 @@ def belt(body, marks, shirts=()):
     box = np.array([[x, y, h] for h in (-.017, .017) for x, y in
                     ((-.016, 0), (.016, 0), (.016, .006), (-.016, .006))]) * K + front
     faces = [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]
-    piece.add(box, faces, np.full(3, 1.0), w[0], "metal")
+    if dwarf:
+        # Faceted brass lozenge and paired studs on a broad leather band.
+        ring = np.column_stack([r * np.sin(a), c[1] + r * np.cos(a)])
+        for i in (10, 13, 16, 19, 22):
+            normal = np.array([np.sin(a[i]), np.cos(a[i]), 0])
+            tangent = np.array([normal[1], -normal[0], 0])
+            centre = np.r_[ring[i], z] + normal * .004
+            width = .032 if i == 16 else .01
+            corners = [centre + width*d for d in (tangent, np.array([0,0,-1.2]), -tangent, np.array([0,0,1.2]))]
+            piece.add(corners + [centre + .012*normal], [[k, (k+1)%4, 4] for k in range(4)],
+                      np.full(3, 1.12), w[0], "metal")
+    else:
+        piece.add(box, faces, np.full(3, 1.0), w[0], "metal")
     return piece
 
 
@@ -425,6 +466,8 @@ def breeches(body):
     # seen except through the slits. Draw them in there, so a thigh raised in the
     # run or the swing stays behind the skirt instead of pushing through it.
     ease -= .022 * smooth(p[:, 2], Z(.68), Z(.78))
+    if body.name.startswith("dwarf"):
+        ease -= .025 * smooth(p[:, 2], .77, .9)
     # Likewise inside the boot shaft (its top is at .41 m): tucked in, never seen.
     ease -= .014 * smooth(Z(.43) - p[:, 2], 0, .03 * T)
     q = relax(p + n * (ease * K)[:, None], cloth.faces, cloth.edge, 3)
@@ -582,6 +625,9 @@ def mantle(body, name, marks, hull):
             # More room behind each shoulder, where the upper arm swings back.
             lift = lift + .03 * K * np.exp(-((np.abs(a) - .95) / .55) ** 2) \
                 * smooth(shoulder + .03 * T - h, 0, .1 * T) * (1 - smooth(shoulder - h, .3 * T, .5 * T))
+        if body.name.startswith("dwarf"):
+            # Leave the back of the broad belt clear, even in the troughs of folds.
+            lift = lift + .042 * back * smooth(shoulder - h, .14, .35)
         r = np.maximum(r_body + lift, collar_r) if k > 0 else np.full(cols, collar_r + .01)
         # Folds deepen toward the hem.
         r *= 1 + (.02 + .04 * f) * f * np.sin(spec["folds"] * a + 1.7 * np.sin(3 * a)) * (.3 + .7 * back)
