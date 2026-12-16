@@ -1,8 +1,10 @@
 extends Node3D
 
-const MODEL = preload("res://art/traveler.glb")
+const Character = preload("res://character.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
-var model := MODEL.instantiate()
+# Every body shares the human skeleton and clips. An elf is the same rig drawn taller.
+var model: Node3D = Character.BODIES["human"].instantiate()
+var body := "human"
 var player: AnimationPlayer
 var skeleton: Skeleton3D
 var tree := AnimationTree.new()
@@ -19,9 +21,13 @@ func _ready():
 	preload("res://daylight.gd").footing(self,.95)
 	player = model.get_node("AnimationPlayer")
 	skeleton = model.get_node("Traveler/Skeleton3D")
-	var mesh: MeshInstance3D = skeleton.get_node("Outfit")
-	# Compatibility needs explicit vertex albedo on this imported skin.
-	mesh.material_override = preload("res://art/traveler.tres")
+	# The imported pieces are a library. One merged, dyed mesh is what draws.
+	for child in skeleton.get_children():
+		child.free()
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Outfit"
+	skeleton.add_child(mesh)
+	mesh.skeleton = NodePath("..")
 	for clip in CLIPS:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
@@ -96,65 +102,89 @@ func arc_anchor() -> Vector3:
 	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
 	return hand * Vector3(0,-.051,-.79)
 
-# Share immutable skins across actors. Only the live skeleton owns animation state.
-const CUTS = {"ember": MODEL, "tide": preload("res://art/tide.glb"),
-	"host":preload("res://art/host.glb"), "care":preload("res://art/care.glb"),
-	"reed":preload("res://art/reed.glb"), "loom":preload("res://art/loom.glb"),
-	"factor":preload("res://art/factor.glb"),
-	"fern": preload("res://art/fern.glb"), "dusk": preload("res://art/dusk.glb"),
-	"": preload("res://art/tunic.glb")}
-static var skins := {}
-var circlet: BoneAttachment3D
-
+# Wearable cuts by mantle id. Residents' own cuts keep their names for the map.
+const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
+	"host": "", "factor": "", "care": "Fern", "loom": "Tide", "reed": "Dusk"}
+# Mantle wool and trim. A hood is cut from the same cloth.
+const MANTLES = {"Ember": ["df6326","fbb543"], "Fern": ["365034","e8b357"],
+	"Dusk": ["59387c","f9d390"], "Tide": ["247f8b","e3ad50"]}
+# The Healer's white is unbleached well linen: pale, never paper white.
+const LINEN := "eee7d6"
+# Residents: wool, hair, skin, and body.
+const RESIDENTS = {"host": ["994229","dbb384","a55836","human"], "loom": ["974160","332023","864528","human"],
+	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human"],
+	"care": ["d4c990","c5bda4","ad6241","human"]}
+const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"}}
 const Tailoring = preload("res://tailoring.gd")
-var cowl: BoneAttachment3D
 var attire := []
+# What the character is wearing, by piece. Tests and the healing glow read this.
+var wearing: Array = []
+var hooded := false
+# Residents may wear a beard; a character creator would set this too.
+var beard := false
 
 func outfit_from(book):
 	var w = book.worn
 	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood)
+
+# Development and residents: change the body under the same clothes.
+func set_body(next: String):
+	if next==body or not Character.BODIES.has(next):
+		return
+	shape(next)
+	var again := attire
+	attire = []
+	if again.size():
+		dress.callv(again)
+
+func shape(next: String):
+	body = next
+	model.scale = Vector3.ONE*(1.035 if body=="elf" else 1.0)
 
 func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false):
 	var next := [cut,head,shirt,pants,boots,hood]
 	if attire==next:
 		return
 	attire = next
-	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
-	if not skins.has(cut):
-		var source = CUTS[cut].instantiate()
-		var part = source.get_node("Traveler/Skeleton3D/Outfit")
-		skins[cut] = [part.mesh,part.skin]
-		source.free()
-	outfit.mesh = skins[cut][0]
-	outfit.skin = skins[cut][1]
+	var resident: Array = RESIDENTS.get(cut,[])
+	if resident and body!=resident[3]:
+		shape(resident[3])
+	var mantle: String = CUTS.get(cut,"")
+	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
+	var palette: Dictionary = LOOKS[body].duplicate()
+	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
+	names.append("Linen" if shirt=="white" else "Tunic")
+	if shirt=="white":
+		top = Color(LINEN)
+	names.append_array(["Belt","Breeches","Boots"])
+	if mantle:
+		names.append(mantle)
+		palette.mantle = MANTLES[mantle][0]
+		palette.mantle_trim = MANTLES[mantle][1]
+	if resident:
+		# Residents wear their own wool: the mantle if they have one, else the shirt.
+		if mantle:
+			palette.mantle = resident[0]
+		else:
+			top = Color(resident[0])
+		palette.hair = resident[1]
+		palette.skin = resident[2]
+	hooded = hood and mantle!=""
+	names.append("Hood" if hooded else "Hair")
+	if beard and Character.has_piece(body,"Beard"):
+		names.append("Beard")
 	if shirt!="npc":
-		outfit.mesh = Tailoring.cloth(outfit.mesh,cut,shirt,pants,boots)
-	if cowl:
-		cowl.free()
-		cowl = null
-	if hood and cut:
-		cowl = BoneAttachment3D.new()
-		skeleton.add_child(cowl)
-		cowl.bone_name = "Head"
-		var hood_mesh := MeshInstance3D.new()
-		hood_mesh.mesh = Tailoring.cowl(Color(preload("res://wardrobe.gd").ITEMS[cut].color).darkened(.27))
-		hood_mesh.material_override = preload("res://art/traveler.tres")
-		cowl.add_child(hood_mesh)
-	if head == "" and not circlet:
-		return
-	if not circlet:
-		circlet = BoneAttachment3D.new()
-		skeleton.add_child(circlet)
-		circlet.bone_name = "Head"
-		var band := TorusMesh.new()
-		band.inner_radius = .106
-		band.outer_radius = .125
-		band.rings = 24
-		band.ring_segments = 6
-		ornament(band,Vector3(0,.168,0),Vector3(1,1.4,1.15),"efb24c")
-		for side in [-1,1]:
-			ornament(SphereMesh.new(),Vector3(side*.107,.208,0),Vector3(.045,.15,.05),"e05328").rotation.z = -.43*side
-	circlet.visible = head != "" and not hood
+		names.append("Sword")
+	if head!="" and not hooded:
+		names.append("Circlet")
+	palette.shirt = top.to_html(false)
+	palette.shirt_trim = top.darkened(.3).to_html(false)
+	palette.pants = Tailoring.DYES.get(pants,Color("332723")).to_html(false)
+	palette.boots = Tailoring.DYES.get(boots,Color("30241e")).to_html(false)
+	wearing = names
+	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
+	outfit.mesh = Character.build(body,names,palette)
+	outfit.skin = Character.skin(body)
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:
 	var jewel := MeshInstance3D.new()
@@ -164,13 +194,13 @@ func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(tint)
 	jewel.material_override = material
-	(parent if parent else circlet).add_child(jewel)
+	(parent if parent else self).add_child(jewel)
 	return jewel
 
 # Stable development palette. Keep the actual purchased cuts unchanged.
 func dye(who: String):
 	var outfit = skeleton.get_node("Outfit")
-	var cloth = preload("res://art/traveler.tres").duplicate()
+	var cloth = Character.material(body).duplicate()
 	cloth.albedo_color = Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4])
 	outfit.material_override = cloth
 

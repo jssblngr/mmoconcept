@@ -484,3 +484,20 @@ This saves the same twelve views into user://<folder>/. Before is on the left, a
 **Mac check.** Pull, press F5 and compare the Kettlewick common, the eastern fields and Iri's frames with the images above. Check F3 at default and maximum zoom against your earlier 60 FPS. Note anything that now feels too dark, too dull or too busy.
 
 **Missing arch, found in the Mac review.** The Kettlewick arch and the shale rocks were invisible from 83272d0 onward. Smoothing turned on physics interpolation after the scenery was already built. Godot kept a blank previous position for anything placed earlier, and because nothing moves it again, it was never drawn. The lighting pass didn't cause it, but its first renders shared the same broken baseline. Interpolation now starts before anything is built, and the images above were remade against 70dfd2a. Every view matched that build's draw count, plus the contact shade. The seven suites, life, shared, and smooth at 75, 60 and 144 FPS passed again. smooth needs `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`.
+
+## 0.37 · Characters
+
+**Change.** A new human and a new elf replace the traveller ([record](traveler.md)). traveler.gd builds one merged, dyed mesh per character from named pieces. Tests updated with it: tests/traveler.gd measures stance width and ankle height from the rig instead of the old fixed numbers, checks every bind against the skeleton, checks that the hood replaces the hair, that white selects the Linen cut, and runs three cuts on the elf. tests/hunt.gd checks the circlet by the pieces worn. No protocol, save or server change.
+
+**Results.** Linux, Godot 4.7.2. Before the change, on main: the seven suites, life and shared all passed. After the change, after a fresh import: route, combat, traveler, hunt, replay, settlement and respawn passed (traveler 0 failures; the yard cleared at 7.53 s, spider down at 43.22 s), `sh tools/life.sh` passed and `sh tools/shared.sh` with isolated storage ended `Shared failures 0`. A scripted solo start with `-- --elf` began as the elf, and F7 switched the traveller and the satchel mirror back to the human. Two generator runs gave byte-identical GLBs and atlases.
+
+**Renders and cost.** From game/, with a display:
+
+```sh
+godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- look <heads|bodies|motion|lineup|healer|residents>
+godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd.gd
+```
+
+The crowd test puts 24 mixed travellers at play zoom: 96 draw calls and 780,546 primitives with shadows, against 141 and 981,552 on main; 10,842 triangles per character on average and 12,024 at most, against 13,632 and 20,360. Across the twelve light_views scenes, draw calls rose by 0–6 and primitives moved between −4% and +7%. llvmpipe frame times don't predict an M1. Check F3 on the Mac.
+
+**Mac check.** See the route in [project status](project-status.md). Also look for anything that clips in mixed transitions (a swing while running, a hit during a turn), which the still frames can't show.

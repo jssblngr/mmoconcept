@@ -6,6 +6,22 @@
 
 [Create account](art/online/register.jpg) · [Characters](art/online/characters.jpg) · [Player list and selection](art/online/world.jpg) · [Fall notices](art/online/fallen.jpg) · [Version message](art/online/version.jpg) · [Exported client in Kettlewick](art/online/exported-client.jpg)
 
+## 0.37 · New characters · on the session branch, ready for your Mac review
+
+![Old traveller, new human, new elf](art/characters/lineup.jpg)
+
+A new human traveller and a new elf, built by script on one shared skeleton with the same six clips. Every garment has been remade in a separate cut for each body: the flax, Healer linen and madder shirts, breeches, boots, the four mantles, the hood and the circlet. [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg) · [Details, source and cost](traveler.md). Item ids, saves, the Healer-only white, Ember ownership and the hood are unchanged. A dressed character is 10.8–12k triangles in one draw, against 11.6–20k in several draws before.
+
+**Mac route.**
+1. Pull and press F5. Look at your traveller up close in the satchel (I). Change shirts, including the white linen if your traveller is a Healer, plus the pants, boots, each mantle you own and the hood.
+2. Press **F7** to switch to the elf; press it again to switch back. It's solo only and isn't saved. Repeat step 1 as the elf.
+3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle as the elf. Watch for arms through cloaks, and for legs through the tunic hem.
+4. Visit Kettlewick. Ula is now an elf; Orris and Bram have real beards.
+5. Check F3 at normal and maximum zoom in the common, against your earlier 60 FPS.
+6. Tell me how the faces, ears, hair and the head size feel at play zoom, and which garment looks least natural.
+
+**Not verified here.** No Mac or Apple GPU run, no native Windows run, and no online session with an elf: remote players are always drawn as humans until a networked race choice is added (proposed next).
+
 ## Lighting and colour pass · ready for your Mac review
 
 ![Kettlewick before and after](art/light/common.jpg)

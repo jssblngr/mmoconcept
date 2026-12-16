@@ -125,6 +125,61 @@ func run():
 				camera.look_at(Vector3(0,.9,0))
 				await shot(folder,"body_%s_%s_play"%[look,who])
 				p.free()
+	if mode=="lineup" or mode=="healer":
+		# The old traveller beside the new human and elf, at close range and play zoom.
+		for p in people:
+			p.free()
+		var Traveler = load("res://traveler.gd")
+		var row := []
+		# The old traveller (art/traveler.glb, before 0.37) can be restored from Git
+		# history for a fresh comparison; docs/art/characters/lineup.jpg keeps one.
+		if mode=="lineup" and ResourceLoader.exists("res://art/traveler.glb"):
+			var old: Node3D = load("res://art/traveler.glb").instantiate()
+			root.add_child(old)
+			row.append(old)
+		for body in ["human","elf"]:
+			var t = Traveler.new()
+			root.add_child(t)
+			t.set_body(body)
+			if mode=="lineup":
+				t.dress("ember","","flax","slate","hide")
+			else:
+				t.dress("","","white","slate","hide")
+			t.show_stone(true)
+			row.append(t)
+		for i in row.size():
+			row[i].position.x = (i-(row.size()-1)/2.0)*.95
+		camera.fov = 25
+		for view in ["front","three","side","back"]:
+			for r in row:
+				r.rotation.y = views[view]
+			camera.position = Vector3(0,.95,6.2)
+			camera.rotation = Vector3(-.01,0,0)
+			await shot(folder,"%s_%s"%[mode,view])
+		for zoom: float in [18.0,11.0]:
+			for r in row:
+				r.rotation.y = views["three"]
+			var distance: float = 40.6*zoom/18.0
+			camera.position = Vector3(0,.9,0)+Vector3(0,sin(deg_to_rad(34)),cos(deg_to_rad(34)))*distance
+			camera.look_at(Vector3(0,.9,0))
+			await shot(folder,"%s_play%d"%[mode,int(zoom)])
+	if mode=="residents":
+		# Everyone in Kettlewick as the village dresses them, hats included.
+		for p in people:
+			p.free()
+		var village = load("res://neighbors.gd").new()
+		root.add_child(village)
+		village.populate(load("res://tests/stand_in_land.gd").new())
+		var row: Array = village.actors.values()
+		for i in row.size():
+			row[i].position.x = (i-(row.size()-1)/2.0)*.95
+		camera.fov = 25
+		for view in ["front","three","back"]:
+			for r in row:
+				r.rotation.y = views[view]
+			camera.position = Vector3(0,.95,9.5)
+			camera.rotation = Vector3(-.01,0,0)
+			await shot(folder,"residents_%s"%view)
 	if mode=="motion":
 		# Clip frames for clipping checks: every look that hangs, on both bodies.
 		for p in people:

@@ -13,6 +13,7 @@ func populate(land):
 		var p: Vector2 = person.place
 		var actor := Traveler.new()
 		add_child(actor)
+		actor.beard = id in ["host","master"]
 		actor.dress(person.cut,"")
 		actor.position = land.at(p.x,p.y)
 		actor.rotation.y = PI
@@ -28,8 +29,6 @@ func populate(land):
 			land.part(head,SphereMesh.new(),Vector3(.025,.236,0),Vector3(.39,.19,.38),tint).rotation.z=.18
 			land.part(head,CylinderMesh.new(),Vector3(0,.192,0),Vector3(.67 if id=="reed" else .38,.038,.59 if id=="reed" else .41),"e3ad54")
 			land.part(head,SphereMesh.new(),Vector3(.127,.35,0),Vector3(.069,.32,.043),"ffe4a3").rotation.z=-.47
-		if id in ["host","master"]:
-			land.part(head,SphereMesh.new(),Vector3(0,.031,-.088),Vector3(.186,.25,.146),"d7ad78" if id=="host" else "5a3928")
 		if id=="care":
 			land.part(head,SphereMesh.new(),Vector3(0,.213,.117),Vector3(.25,.24,.23),"c7b98f")
 			land.part(head,CylinderMesh.new(),Vector3(0,.19,0),Vector3(.254,.07,.273),"ede9c7")

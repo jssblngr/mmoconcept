@@ -1,12 +1,79 @@
-# POC 0.26C · The first rigged traveler
+# Characters · the human and the elf
 
-## Production plan
+## 0.37 · Rebuilt from one skeleton
+
+![Old traveller, new human and new elf](art/characters/lineup.jpg)
+
+The 0.26–0.36 traveller is replaced by a new human and a new elf. Both are built from a script, share one skeleton and the six clips, and wear every garment in their own cut. [Healer linen on both](art/characters/healer.jpg) · [Shirts](art/characters/shirts.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Heads](art/characters/heads.jpg) · [Motion: Ember](art/characters/motion-ember.jpg), [Vesper tails](art/characters/motion-dusk.jpg), [linen, hood and Fern](art/characters/motion-linen.jpg) · [Residents](art/characters/residents.jpg) · [24 in a crowd](art/characters/crowd.jpg) · [Silhouette proof](art/characters/proof-lineup.jpg)
+
+**Bodies.** The human is 1.76 m and about seven heads tall. The elf is slimmer and drawn at 1.035 scale, about 1.82 m. She has a defined waist and hips, a modest bust and long leaf ears that point sideways, as the creator asked, so they read at play zoom. Heads are 12% larger than life for a little MMO stylisation, then each body is scaled back to its height. Faces, hands, hair and skin are separate pieces. The human has short tousled hair. The elf has silver hair swept back and tied with leather. A short beard is a separate piece, so far worn only by Orris and Bram.
+
+**Clothing.** Shirts, breeches and boots are cut from each body's own fitted MakeHuman helper meshes, so the same item follows his straighter frame and her waist and hips. Shirts have a scooped neckline laced at the throat, cuffs and a hem band in a darker trim, a belt with a brass buckle, and riding slits front and back so each half follows its leg. The Healer's white is a separate, longer **Linen** cut in pale unbleached linen. Mantles are shaped around the posed body with a rolled collar, a brass brooch at the right shoulder, folds that deepen toward the hem and a sharp trim band. Ember keeps its long copper drape behind. Fern falls to the elbow with a saffron selvage. Vesper tails have two swallow tails and a pale starred border. Tidekeeper's cape is short and boxy with a gold border. The hood is a deep wool cowl with a short shoulder cape; it hides the hair and the elf's ears pass through it. The circlet is a thin brass band with a lacquered stone and two swept pins. The traveller carries a plain arming sword through the right fist, blade forward as before, so the swing arc keeps its anchor.
+
+**Motion and clearance.** Weights carry the clothes: shirts and breeches keep the helper's own weights, skirts move from the hips at the waist to their own leg at the hem, and mantles use Chest at the collar, the Cape bone for the drape and the arms for the side panels. The long drapes hang between the arms, so swinging arms pass beside them. There is no cloth simulation. Remaining compromises: the front slit shows the breeches when a thigh lifts high, sleeves fold at a full elbow bend, and the run's front thigh can touch the tunic hem.
+
+### What each character is made of
+
+One skinned mesh and one material per character. [character.gd](../game/character.gd) merges the chosen pieces from human.glb or elf.glb into a single surface and paints every vertex from its colour slot: skin, hair, eyes, shirt, shirt trim, pants, boots, mantle, mantle trim, metal, leather, dark and accent. Each vertex stores its slot and a fold shade in UV2. A 1024 px painted atlas per body holds the faces, hands, eyes and lips. Built meshes are cached by body, pieces and palette.
+
+[traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
+
+**Playing as the elf.** In solo play press **F7** to switch between human and elf. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
+
+**What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice (human or elf); skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
+
+### Source record
+
+All body inputs are from MakeHuman (makehumancommunity/makehuman) at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482, Data Collection AB, Joel Palmius and Jonas Hauquier. [tools/makehuman.py](../tools/makehuman.py) downloads 76 files and checks each against the SHA-256 in [makehuman.json](../tools/makehuman.json): the hm08 base mesh, macro and detail targets (gender, muscle, weight, height, proportions, breasts, face, ears), the default skeleton and its weights.
+
+* **Licence.** The repository's [LICENSE.md](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) places the base mesh and targets under CC0 1.0 (sections C and D). The skeleton and weight files state CC0 in their own headers. CC0 allows modification, commercial use and redistribution without attribution. Nothing from MakeHuman's community asset downloads is used.
+* **Changes.** Morphed into two bodies, posed into the game's rest pose, heads enlarged, elf ears reshaped, decimated, re-weighted onto the game's 17 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
+* **Credit.** None is required. A courtesy credit, "Bodies based on MakeHuman (CC0)", is welcome but optional. No public licence for the project's own work is implied.
+
+No other third-party assets, textures, motion libraries or references are included.
+
+### Rebuild
+
+Blender 5.3.1 as the `bpy` module from PyPI (Python 3.13), which needs no window or GPU. From the repository root:
+
+```sh
+python3 -m venv /tmp/bpyenv && /tmp/bpyenv/bin/pip install bpy==5.3.1 numpy
+python3 tools/makehuman.py /tmp/makehuman
+/tmp/bpyenv/bin/python tools/characters.py -- /tmp/makehuman game/art/character
+godot --headless --path game --import
+```
+
+Add `--quick` after the output folder to skip baking the clips while iterating. The generator writes human.glb (with the six clips), elf.glb (pieces only; she plays the human's clips) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Two builds into fresh folders gave byte-identical GLBs and PNGs (human.glb de55b22c…, elf.glb 19d157be…).
+
+**Review renders.** From game/, with a display: `godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode>`, where mode is heads, bodies, motion, lineup, healer or residents. `tests/crowd.gd` puts 24 dressed travellers on screen at play zoom and prints the cost.
+
+### Cost
+
+Budget: 8–12k triangles for a dressed character, one material, no extra textures beyond the 1024 px atlas per body.
+
+| Measured on Linux, Godot 4.7.2, Compatibility, llvmpipe | Old traveller (main) | New |
+| --- | --- | --- |
+| Human, flax shirt, Ember, sword | 11,624 | 10,860 |
+| Elf, flax shirt, Ember, sword | — | 11,877 |
+| 24 mixed travellers: mean / largest per character | 13,632 / 20,360 | 10,842 / 12,024 |
+| 24 travellers: draw calls / primitives (shadows included) | 141 / 981,552 | 96 / 780,546 |
+| GLB on disk | 10 outfit GLBs, 0.5 MB each | human 0.88 MB, elf 0.81 MB, atlases 0.30 MB |
+
+Hooded or circleted characters were separate draws before; now everything is one mesh. The largest character is the hooded elf, just over 12k. Across the twelve light_views scenes the counts moved slightly: draw calls +0 to +6 and primitives between −4% and +7%, because residents now have full heads and the elf uses her own material. Software rendering can't measure M1 frame time, so check F3 on the Mac.
+
+## History · the first traveller (0.26C–0.36)
+
+The sections below describe the retired traveller. Its generator (tools/traveler.py), ten outfit GLBs and material were removed in 0.37 and remain in Git history.
+
+### POC 0.26C · The first rigged traveler
+
+### Production plan
 
 1. Read the [cavern figure](art/cavern.png) from the hair down. Aim for 1.76 m, just over seven heads, hip at 0.94 m, shoulders at 1.43 m. Compare against the oversized round head and cone of [351b606](art/eclipse.png). At 720p and zoom 18 we get about 40 pixels per metre before foreshortening. Reserve a dark gap between boots, a broken line of gold at the hem and an uninterrupted orange back. Open the front into two triangles over a teal coat. Leave the waist clear per the creator’s mid-trial direction. No bag or strap. Keep the face and hair a provisional casting study.
 2. Establish the silhouette in Godot. Use fitted ring sections, soft joint weights, vertex washes and a single material. Spend geometry on the profile, folds and contact poses. Compare a free anatomical base against drawing the head entirely from ellipsoids.
 3. Bake paired strides and action clips. Check the feet against the road and the moving mantle against the arms. Measure the cost and verify reset, contact and replay before asking for Mac review.
 
-## Source record
+### Source record
 
 MakeHuman Team, hm08 [base.obj](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj), Data Collection AB, Joel Palmius and Jonas Hauquier (2020). The file header explicitly dedicates the mesh to CC0. [Project license, sections C and D](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md). CC0 1.0 permits modification, commercial use and redistribution in source and builds without attribution. Only the head region is needed. Do not infer rights to community downloads from the bundled mesh license.
 
@@ -14,7 +81,7 @@ Codex cropped the head, reduced the mesh, reshaped it to fit, added vertex shadi
 
 The character design, clothing geometry, washes, skeleton, baked poses, integration and capture code are original project work by Codex under creator direction. No extra attribution or royalty is due for distributing this character in project source or commercial builds. No public license for the project's original work is implied. The CC0 source retains its own terms.
 
-## Actual Godot review
+### Actual Godot review
 
 ![Matched before and after crops](art/comparison.png)
 
@@ -33,14 +100,14 @@ The [cavern reference](art/cavern.png) gives its traveler a high warm collar, tw
 
 The figure is still more uniform and polished than the illustration. Hair forms chunky locks, the hands have a fixed grip, the face has little expression and the buckle and boots look new. The repeated folds lack cloth tension at the clasp. One rough surface and vertex washes separate colors better than they distinguish leather, metal and wool. The next worthwhile artistic intervention would be to sculpt the clasp folds and hair by hand in Blender, soften the sleeve transitions and paint an asymmetrical wear mask in Krita. Compare at game size first. More procedural ridges would amplify the striping.
 
-## Rig, motion and revisions
+### Rig, motion and revisions
 
 * The early export read as white under Compatibility. The shared [material](../game/art/traveler.tres) explicitly reads vertex color. The first sleeve broke through the shoulder. Lowering the cap and blending outside panels toward the arm bones improved that. The bag and strap were removed and the source split into named selection groups.
 * The first moving pass exposed a pelvis translation in bone coordinates, a vertical attack and lateral boot wander. Compose poses in model axes, convert to the bone basis and bake. A two-link solve follows a backward contact path and a curved return. Offset lateral motion against hip sway and yaw. During the seated fall, bend the knees around the planted feet before sliding the heels forward. The last frame holds until R.
 * [Traveler](../game/traveler.gd) drives Godot's AnimationTree manually. Distance advances a shared phase over 1.38 m walk and 3.15 m run cycles. Displacement stops at a blocker even if combat intent continues. Movement blends from idle and into run between 1.85 and 4.6 m/s. Yaw still eases toward travel or the active swing. The cape is driven by one secondary bone and neighboring arm weights. There is no cloth solver, terrain IK, turn-in-place clip or root travel.
 * A rising damage flash triggers Hit. Swing blends over it from the existing cooldown. The arc still appears at 0.08–0.25 s on hits and misses and now follows the hand. Simulation outcomes precede presentation. Whole-body clips can suppress a flinch during a swing and pull the feet toward idle when attacking on the move. Abrupt reversals pivot on sliding boots. The mantle can pinch at the armpits, the hem can overlap the thighs in a high stride and the back can sink into sloping ground on defeat. Check these before adding outfits.
 
-## Rebuild and cost
+### Rebuild and cost
 
 From the root with Blender 4.3.2, download the pinned CC0 input once. The script checks its SHA-256 and overwrites the runtime GLB. F5 needs only the committed game files and standard Godot 4.7.2.
 
@@ -62,7 +129,7 @@ godot --headless --path game --import
 
 A recolor or hem change can reuse every action. A second build with the same proportions should mainly cost fitting and six-clip inspection. A new body type needs joint placement, grip, foot cadence and clipping work again. Twenty visible copies at full geometry would submit about 205,400 triangles before shadows and culling. Benchmark real animated groups on target hardware before investing in LODs or per-slot materials. A single prototype cannot establish a reliable hours-per-character budget.
 
-## POC 0.26C.1 · portrait and stride
+### POC 0.26C.1 · portrait and stride
 
 ![Godot portrait comparison, original above and revision below](art/portrait.jpg)
 
@@ -74,19 +141,19 @@ The boot now approaches contact toe-up. The run brings the rear elbow closer in 
 
 The revised GLB is 515,232 bytes with 6,129 vertices and 11,624 triangles on one surface. Imported scene size was 255,662 bytes on Linux. The rig, six clip lengths and gameplay driver are unchanged. The earlier asset table describes d559b49.
 
-## POC 0.26C.2 · rear cloak clearance
+### POC 0.26C.2 · rear cloak clearance
 
 [Rear comparison in Godot](art/mantle.mp4) shows 6409ade above and the correction below. Left to right are Walk, Run and Swing, each stretched to two seconds. From game/ run `godot --audio-driver Dummy --resolution 360x320 -s tests/turntable.gd -- --rear` for 32 rear views per clip.
 
 The rear panels lost arm influence just where the elbows pushed back. The revised cut adds up to 65 mm of room behind the elbows and carries the side panels with the sleeves, fading toward the collar and spine. The central drape still follows Cape. The Blender generator now checks deformed triangles before export. This adds no runtime simulation or bones.
 
-## 0.26D · Tidekeeper’s cape
+### 0.26D · Tidekeeper’s cape
 
 [Six Godot clips with the circlet](art/tide.mp4) show Idle, Walk, Run above Swing, Hit and Fall. Each clip spans 32 samples in two seconds for comparison. Generate the short cape and the uncovered tunic by inserting `tide` or `tunic` between `--` and `/tmp/hm08.obj` in the rebuild command above. Capture with `godot --audio-driver Dummy --resolution 320x300 -s tests/turntable.gd -- --tide` from game. The new cuts reuse the same CC0 head, original body, coordinates, arm weights and skeleton. The scalloped shoulder folds rise over a plum tunic. Alternating gold stitches follow the shortened hem.
 
 A Mantle item selects a fitted whole-body mesh and Skin pair. An empty slot selects the tunic. Export without actions for replacement cuts. Keep all 16 inverse binds, the Outfit name and ground origin. Cache one resource pair per cut and swap them on the existing MeshInstance3D. The original animation tree and current phase persist. This trades duplicated body geometry on disk for a single skinned surface per visible character. It does not support arbitrary mix-and-match sleeves. Rigid accessories use a BoneAttachment3D with offsets in bone space. The circlet follows Head. Check every new cut against all six clips and mixed transitions.
 
-## 0.31 · Clothing and residents
+### 0.31 · Clothing and residents
 
 The new long fern mantle carries a saffron border. The second cut has a raised central notch, twin tails and contrasting stitches. Each passed the Blender clearance check against arms in 396 sampled poses. [Fern reel](art/fern.mp4) shows Idle, Walk, Run, Swing, Hit and Fall. Inspect mixed transitions separately on the Mac. All new skins use the same pinned CC0 face above, original clothed body, vertex colors and skeleton. Commercial redistribution and modification of the face remain permitted under CC0.
 

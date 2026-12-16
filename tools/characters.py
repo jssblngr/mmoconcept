@@ -28,6 +28,7 @@ flags = {a for a in args if a.startswith("--")}
 paths = [a for a in args if not a.startswith("--")]
 cache = mh.verify(paths[0] if paths else "/tmp/makehuman")
 out = Path(paths[1]) if len(paths) > 1 else root / "game/art/character"
+out.mkdir(parents=True, exist_ok=True)
 tau = 2 * pi
 
 
@@ -314,7 +315,7 @@ def export(rig, path, animations):
 
 # Decimation per piece. Pieces built at their final density are left alone.
 RATIO = {"Skin": .34, "Hands": .13, "Tunic": .6, "Linen": .6, "Breeches": .6, "Boots": .55,
-         "Hood": .7}
+         "Hood": .7, "Beard": .5, "Hair": .72}
 
 
 def character(body, animations):

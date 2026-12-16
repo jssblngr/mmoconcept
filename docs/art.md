@@ -102,7 +102,7 @@ The creator approved the **visual direction** at 351b606. M1 performance and arc
 
 The environment now reuses the original baked road, plant atlas, shale and masonry across the existing map. A layered grain wash stains timber. Two moving noise scales break up the channel. The open malt house borrows the arch’s warm stone and hanging gold lights. The first render buried boards in the slope and obscured rats with shrubs. Paving follows the terrain now and the grain spill has an open foreground. Repeated paving, cutout leaves seen through dense crowns, the waterfall and the outer cliff line still warrant close review.
 
-The malt house, font, creature forms, animation code, satchel icons, circlet, cloth variants and shaders are original project work under the same terms as the earlier original assets. The two character exports retain the [CC0 head and source record](traveler.md#source-record). No new third-party assets, paid tools, animation libraries or concept pixels entered the build. The movies and stills are captured from Godot.
+The malt house, font, creature forms, animation code, satchel icons, circlet, cloth variants and shaders are original project work under the same terms as the earlier original assets. The two character exports retained the CC0 head recorded in the [character history](traveler.md#history--the-first-traveller-026c036). No new third-party assets, paid tools, animation libraries or concept pixels entered the build. The movies and stills are captured from Godot.
 
 ## 0.31 · Kettlewick
 
@@ -117,3 +117,17 @@ Original project work includes the settlement geometry, shop emblems, furnishing
 [Common](art/light/common.jpg) · [Field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [Bristlebacks](art/light/contact.jpg) · [Shade](art/light/madder.jpg) · [Healing glow](art/light/glow.jpg)
 
 The pass moves toward the [Clearing study](art/clearing.png) without new models: an olive base with sunlit gold patches, deeper and cooler shade, and calmer cobbles and dirt. The light comes from one place, [daylight.gd](../game/daylight.gd). The ground and plant patches share [patches.gdshaderinc](../game/art/patches.gdshaderinc), and the contact shade is [footing.gdshader](../game/art/footing.gdshader). These are original project code with no third-party assets. The remaining gap is mostly modelling: busy, evenly spread vegetation and primitive creatures. See the [review](review-0.36.md).
+
+## 0.37 · Characters
+
+[Old and new side by side](art/characters/lineup.jpg) · [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Heads](art/characters/heads.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg)
+
+**Direction.** Grounded medieval dark fantasy: wool, linen and leather with visible tailoring. Necklines are bound and laced, cuffs and hems carry a darker trim band, belts have brass buckles, tunics have riding slits, and mantles hang from a rolled collar with a brooch at the right shoulder. Heads are 12% larger than life, a light MMO stylisation the creator asked for. Bodies, faces and proportions stay realistic. Dyes stay muted; the burnt-orange Ember and the Healer's white remain the loudest reads.
+
+**The elf.** An original people of this world, not a franchise copy: tall and narrow, with long leaf ears that sweep out sideways rather than up, and silver hair tied back with leather, so the ears stay visible at play zoom. Green eyes and a finer face. She wears the same items as the human in her own cut.
+
+**What holds at play zoom.** Each mantle's colour and silhouette (long drape, elbow cape, swallow tails, short box), the white linen, the elf's ears and hair, and the sword. What doesn't: faces, lacing, brooches and trim widths are close-up detail. Judge them in the satchel mirror.
+
+**Open art questions.** Sleeves fold sharply at a full elbow bend. The breeches show through the front slit when a thigh lifts high. Shading comes from vertex washes, so leather, wool and linen differ by colour more than by surface. The next step up would be a small painted wear mask per garment in the existing atlas. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
+
+Provenance, rebuild and cost are in the [character record](traveler.md).

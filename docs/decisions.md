@@ -108,3 +108,11 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 - **The player list.** It shows online names and who you share with. It never shows location, Health, profession or level.
 
 **Open questions for playtest.** Is 10% enough to feel like a gift without becoming a tax? Should recipients be able to refuse a share? Today anyone can share with anyone, which also lets a sharer sense a stranger's region after three minutes. Is three minutes the right time to mature? Does the S U S U pattern emerge without being taught?
+
+## 0.37 · Characters
+
+**Creator decisions.** Player models are the priority. A new human and a female elf, both original, share one skeleton and the six clips. Heads are slightly larger than life, MMO style. The elf's ears are large and point sideways so they read at play zoom. Her hair is silver. Every garment keeps its identity and gets a cut per body.
+
+**Implemented choices.** Characters are built by script from pinned CC0 MakeHuman inputs (tools/), never hand-edited. One merged mesh and one material per character, with colour slots for skin, hair, eyes and every dye. Bodies and hair are separate pieces, ready for a character creator. Race is a solo development toggle (F7) for now; Ula is an elf resident. The old traveller's generator and outfit GLBs are retired to Git history.
+
+**Proposed next.** A networked race choice on the character screen, which changes the character record, protocol.gd and config/version together. More hair pieces and beard on or off for a creator. A painted wear mask per garment if surfaces still read as plastic on the Mac.

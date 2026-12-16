@@ -109,7 +109,7 @@ func run():
 	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.trade("factor","crown") and book.change("crown",false),"buy circlet")
 	scene.equip()
-	check(scene.hero.circlet.visible,"attachment")
+	check("Circlet" in scene.hero.wearing,"attachment")
 	var restored := Wardrobe.new()
 	check(restored.restore(path) and restored.worn==book.worn and restored.bag==book.bag and restored.practice==book.practice,"save round trip")
 	walk(Vector2(50,36))

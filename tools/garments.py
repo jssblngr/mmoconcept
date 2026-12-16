@@ -608,10 +608,49 @@ def circlet(body, marks):
     return piece
 
 
+def box(c, size):
+    """An axis-aligned box: 8 corners and 6 quads."""
+    h = np.asarray(size) / 2
+    pts = np.array([[x, y, z] for z in (-1, 1) for y in (-1, 1) for x in (-1, 1)]) * h + c
+    faces = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]
+    return pts, faces
+
+
+def sword(body):
+    """A plain arming sword through the right fist, blade forward as the old traveller
+    carried it, so the swing arc keeps its anchor."""
+    piece = Piece("Sword")
+    ids = group_ids(body, "body")
+    hand = body.points[ids][body.bone_weights[ids, B["HandR"]] > .9]
+    j = body.joints["HandR"]
+    fist = hand[hand[:, 2] < j[2] - .04].mean(0)
+    w = np.zeros(len(BONES))
+    w[B["HandR"]] = 1
+    grip, faces = box(fist, (.024, .13, .026))
+    piece.add(grip, faces, np.full(3, .8), w, "leather")
+    for y, size in ((fist[1] + .075, (.17, .018, .022)), (fist[1] - .078, (.034, .026, .034))):
+        pts, faces = box([fist[0], y, fist[2]], size)
+        piece.add(pts, faces, np.full(3, 1.0), w, "metal")
+    # Blade: a flat diamond section tapering to the point; a fuller darkens the middle.
+    base, length = fist[1] + .084, .7
+    rows = []
+    for t in np.linspace(0, 1, 7):
+        half = .021 * (1 - t ** 3) + .001
+        y = base + length * t
+        rows.append([[fist[0], y, fist[2] + half], [fist[0] + .004, y, fist[2]],
+                     [fist[0], y, fist[2] - half], [fist[0] - .004, y, fist[2]]])
+    pts = np.array(rows).reshape(-1, 3)
+    faces = [[k * 4 + i, k * 4 + (i + 1) % 4, (k + 1) * 4 + (i + 1) % 4, (k + 1) * 4 + i]
+             for k in range(6) for i in range(4)]
+    shade = np.tile([.86, .62, .86, .62], 7)
+    piece.add(pts, faces, np.repeat(shade[:, None], 3, 1), w, "fixed")
+    return piece
+
+
 def all_garments(body, marks):
     hull = Hull(body)
     out = [shirt(body, "Tunic", marks), shirt(body, "Linen", marks), belt(body, marks),
            breeches(body), boots(body)]
     out += [mantle(body, m, marks, hull) for m in MANTLES]
-    out += [hood(body, marks, hull), circlet(body, marks)]
+    out += [hood(body, marks, hull), circlet(body, marks), sword(body)]
     return out

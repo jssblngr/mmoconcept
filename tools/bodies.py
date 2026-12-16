@@ -6,7 +6,7 @@ It can also run on its own for quick checks:
     python3 tools/bodies.py /tmp/makehuman
 
 Game coordinates are metres with the origin between the soles, +X to the
-character's right, +Y forward and +Z up, as in tools/traveler.py.
+character's right, +Y forward and +Z up, as the game expects.
 """
 
 import json

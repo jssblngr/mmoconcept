@@ -18,19 +18,26 @@ func run():
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
 		check_cut(cut)
+	for cut in ["","ember","dusk"]:
+		print("Elf garment ",cut)
+		check_cut(cut,"elf")
 	print("Traveler checks, failures = ",failures)
 	quit(1 if failures else 0)
 
-func check_cut(cut: String):
+func check_cut(cut: String, body := "human"):
 	var actor := Traveler.new()
 	root.add_child(actor)
+	actor.set_body(body)
 	actor.dress(cut,"")
+	check(actor.body==("elf" if cut=="reed" else body),"body")
 	if cut in ["","ember","fern","tide","dusk"]:
 		actor.dress(cut,"crown","white","oat","surf",cut!="")
-		check(actor.circlet.visible==(cut=="") and is_instance_valid(actor.cowl)==(cut!=""),"headwear")
+		check(("Circlet" in actor.wearing)==(cut=="") and actor.hooded==(cut!=""),"headwear")
+		check(("Hood" in actor.wearing)==(cut!="") and ("Hair" in actor.wearing)==(cut==""),"hood replaces hair")
+		check("Linen" in actor.wearing,"Healer linen cut")
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	check(outfit.mesh.get_surface_count()==1,"single surface")
-	check(outfit.skin.get_bind_count()==16,"all bones")
+	check(outfit.skin.get_bind_count()==actor.skeleton.get_bone_count(),"all bones")
 	for i in outfit.skin.get_bind_count():
 		var bone := actor.skeleton.find_bone(outfit.skin.get_bind_name(i))
 		check(bone>=0 and (actor.skeleton.get_bone_global_rest(bone)*outfit.skin.get_bind_pose(i)).is_equal_approx(Transform3D.IDENTITY),"inverse bind %d"%i)
@@ -40,6 +47,9 @@ func check_cut(cut: String):
 		check(actor.player.has_animation(clip),clip)
 	var foot := rig.find_bone("BootL")
 	var head := rig.find_bone("Head")
+	# Measure from this rig's own ankle height and stance, not fixed numbers.
+	var ankle_height := rig.get_bone_global_rest(foot).origin.y
+	var stance := rig.get_bone_global_rest(foot).origin.x
 	actor.pose(Vector2.ZERO,0,state)
 	var rest := rig.get_bone_global_pose(head)
 	for speed in [1.4,2.8,6.5]:
@@ -53,7 +63,7 @@ func check_cut(cut: String):
 		for tick in 630:
 			actor.pose(Vector2.DOWN*speed*DT,DT,state)
 			var boot := rig.get_bone_global_pose(foot)
-			var sole := boot*Vector3(0,-.1,0)
+			var sole := boot*Vector3(0,-ankle_height,0)
 			var slip := absf((sole.z-previous_z)/DT-speed)
 			previous_z = sole.z
 			if tick < 30:
@@ -65,7 +75,7 @@ func check_cut(cut: String):
 			low = minf(low,sole.y)
 			high = maxf(high,sole.y)
 			if absf(sole.y)<.02:
-				lateral = maxf(lateral,absf(sole.x+.099))
+				lateral = maxf(lateral,absf(sole.x-stance))
 		drift /= maxi(contacts,1)
 		print(speed," m/s, mean boot drift ", drift," m/s over ",contacts," contacts")
 		check(contacts>140,"enough near-flat boot samples")

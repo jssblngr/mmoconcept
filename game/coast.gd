@@ -123,6 +123,8 @@ func _ready():
 		if not book.restore(save_path):
 			fight.log_event("Unreadable save. Saving off.")
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
+	if not net and "--elf" in OS.get_cmdline_user_args():
+		play_as.call_deferred("elf")
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
@@ -244,6 +246,10 @@ func _unhandled_input(event):
 				sync_view()
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
+			KEY_F7:
+				# Development: try the elf body in solo play. Not saved, not sent.
+				if not net:
+					play_as("human" if hero.body=="elf" else "elf")
 			KEY_B: fight.log_event(bearing())
 			KEY_F6:
 				if net:
@@ -403,6 +409,12 @@ func build_font():
 	land.part(land,halo,p+Vector3.UP*.79,Vector3.ONE,"e6b146").rotation.x = PI*.5
 	var light = land.part(land,SphereMesh.new(),p+Vector3.UP*.79,Vector3.ONE*.27,"85ffeb")
 	light.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+func play_as(body: String):
+	hero.set_body(body)
+	panel.actor.set_body(body)
+	panel.refresh(book)
+	fight.log_event("Playing as the %s. F7 switches (development)." % body)
 
 func refresh():
 	hero.show_stone(book.stone)

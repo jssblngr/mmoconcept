@@ -253,6 +253,35 @@ def brows(body, marks, sp, sn):
     return piece
 
 
+def beard(body, marks):
+    """A short full beard: a shell over the jaw, chin and upper lip, lips left bare.
+    Worn by some residents. Hair slot, so it always matches the hair."""
+    piece = Piece("Beard")
+    p = body.points
+    m = marks["mouth"]
+    mz, my = m["centre"][2], m["centre"][1]
+    faces = [body.faces[f][1] for f in body.groups["body"]]
+    normals = vertex_normals(p, faces)
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    head = (body.bone_weights[:, B["Head"]] > .5) & (body.ear == 0)
+    lips = (np.abs(x) < m["width"] / 2 + .004) & (z > mz - m["lower"] - .001) & (z < mz + m["upper"])
+    under = mz - .06 + .03 * smooth(np.abs(x), .02, .07)
+    top = np.where(np.abs(x) > .055, marks["eye_z"] - .03, mz + .016 + .012 * smooth(np.abs(x), .02, .05))
+    keep = head & ~lips & (z > under) & (z < top) & (y > marks["jaw_back"] + .01) & (normals[:, 2] < .7)
+    faces = [f for f in faces if keep[f].all()]
+    used = sorted({i for f in faces for i in f})
+    index = {v: k for k, v in enumerate(used)}
+    q = p[used]
+    chin = 1 - smooth(np.abs(q[:, 0]), .01, .07)
+    rng = np.random.default_rng(31)
+    lift = .004 + .007 * chin + .002 * rng.random(len(q))
+    pts = q + normals[used] * lift[:, None]
+    shade = .7 + .12 * rng.random(len(q)) - .08 * chin
+    piece.add(pts, [[index[i] for i in f] for f in faces], np.repeat(shade[:, None], 3, 1),
+              bone(("Head", 1)), "hair")
+    return piece
+
+
 def unit_rows(v):
     return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
 
@@ -645,4 +674,6 @@ def head_pieces(body):
     marks["scalp"] = lambda q: smooth(spherical(marks, q)[1] - hairline(style, spherical(marks, q)[0]),
                                       -.03, .03)
     out = [s, skin(body, marks, "hands"), eyes(body, marks), lashes(body), brows(body, marks, sp, sn), hair(body, marks, sp, sn)]
+    if body.name == "human":
+        out.append(beard(body, marks))
     return out, marks
