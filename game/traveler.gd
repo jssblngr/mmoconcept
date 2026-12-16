@@ -2,13 +2,17 @@ extends Node3D
 
 const Character = preload("res://character.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
-# Every body shares the human skeleton and clips. An elf is the same rig drawn taller.
-var model: Node3D = Character.BODIES["human"].instantiate()
+# A body is bound to one skeleton, and the model of that skeleton carries its
+# clips (Character.RIGS). An elf is the human rig drawn taller; halflings have
+# their own rig and their own clips.
+var model: Node3D
 var body := "human"
+var rig := ""
 var player: AnimationPlayer
 var skeleton: Skeleton3D
-var tree := AnimationTree.new()
-var graph := AnimationNodeBlendTree.new()
+var tree: AnimationTree
+var graph: AnimationNodeBlendTree
+var shade: MeshInstance3D
 var phase := 0.0
 var speed := 0.0
 var time := 0.0
@@ -17,8 +21,27 @@ var reaction := 1.0
 var previous_flash := 0.0
 
 func _ready():
+	shade = preload("res://daylight.gd").footing(self,.95)
+	mount()
+
+# Bring in the model this body is bound to. Changing between bodies on one
+# skeleton keeps it; a body on another skeleton swaps the model and its clips.
+func mount():
+	var stature: float = Character.STATURE[body]
+	shade.scale = Vector3.ONE*lerpf(1,stature,.6)
+	if model and rig==Character.RIGS[body]:
+		model.scale = Vector3.ONE*Character.DRAW[body]
+		return
+	var stone := stone_hand!=null and stone_hand.visible
+	if model:
+		tree.free()
+		model.free()
+		stone_hand = null
+		glow_strength = 0.0
+	rig = Character.RIGS[body]
+	model = Character.BODIES[rig].instantiate()
+	model.scale = Vector3.ONE*Character.DRAW[body]
 	add_child(model)
-	preload("res://daylight.gd").footing(self,.95)
 	player = model.get_node("AnimationPlayer")
 	skeleton = model.get_node("Traveler/Skeleton3D")
 	# The imported pieces are a library. One merged, dyed mesh is what draws.
@@ -28,6 +51,8 @@ func _ready():
 	mesh.name = "Outfit"
 	skeleton.add_child(mesh)
 	mesh.skeleton = NodePath("..")
+	tree = AnimationTree.new()
+	graph = AnimationNodeBlendTree.new()
 	for clip in CLIPS:
 		var anim := AnimationNodeAnimation.new()
 		anim.animation = clip
@@ -45,6 +70,7 @@ func _ready():
 	tree.tree_root = graph
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
+	show_stone(stone)
 
 func blend(label: String, a: String, b: String):
 	graph.add_node(label,AnimationNodeBlend2.new())
@@ -77,9 +103,11 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	var distance := travel.length()
 	speed = move_toward(speed,distance/dt if dt>0 else 0.0,dt*42)
 	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
-	var run := smoothstep(1.85,4.6,speed)
+	# Each body covers its own ground: stride lengths match the baked clips.
+	var gait: Array = Character.GAIT[body]
+	var run := smoothstep(gait[2],gait[3],speed)
 	var moving := minf(speed/.9,1)
-	phase = fposmod(phase + distance/(lerpf(1.38,3.15,run)*maxf(.22,moving)),1)
+	phase = fposmod(phase + distance/(lerpf(gait[0],gait[1],run)*maxf(.22,moving)),1)
 	if state.flash > previous_flash:
 		reaction = 0
 	previous_flash = state.flash
@@ -100,7 +128,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 # Visual only. The arc follows the baked motion even as the actor turns.
 func arc_anchor() -> Vector3:
 	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
-	return hand * Vector3(0,-.051,-.79)
+	return model.transform * (hand * Character.TIP[rig])
 
 # Wearable cuts by mantle id. Residents' own cuts keep their names for the map.
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
@@ -114,7 +142,8 @@ const LINEN := "eee7d6"
 const RESIDENTS = {"host": ["994229","dbb384","a55836","human"], "loom": ["974160","332023","864528","human"],
 	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human"],
 	"care": ["d4c990","c5bda4","ad6241","human"]}
-const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"}}
+const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"},
+	"halfling_m": {"skin":"d39a76","hair":"7a4a26"}, "halfling_f": {"skin":"e0ab8c","hair":"a8552a"}}
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 # What the character is wearing, by piece. Tests and the healing glow read this.
@@ -139,7 +168,8 @@ func set_body(next: String):
 
 func shape(next: String):
 	body = next
-	model.scale = Vector3.ONE*(1.035 if body=="elf" else 1.0)
+	if is_inside_tree():
+		mount()
 
 func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false):
 	var next := [cut,head,shirt,pants,boots,hood]
@@ -211,6 +241,7 @@ func show_arc(streak,state):
 		var tip := arc_anchor()
 		streak.position.y = tip.y
 		streak.rotation.y = atan2(-tip.x,-tip.z)-.935
+		streak.scale = Vector3.ONE*Character.REACH[rig]
 
 # Keep the tool attached across changes of clothing.
 var stone_hand: BoneAttachment3D
@@ -224,14 +255,18 @@ func show_stone(equipped: bool):
 	stone_hand = BoneAttachment3D.new()
 	skeleton.add_child(stone_hand)
 	stone_hand.bone_name = "HandL"
+	# The stone is sized to the hand that holds it.
+	var palm := Node3D.new()
+	stone_hand.add_child(palm)
+	palm.scale = Vector3.ONE*Character.HAND[rig]
 	var center := Vector3(-.045,-.065,-.042)
 	var ring := TorusMesh.new()
 	ring.inner_radius = .049
 	ring.outer_radius = .063
 	ring.rings = 20
 	ring.ring_segments = 6
-	ornament(ring,center,Vector3.ONE,"ffc665",stone_hand).rotation.x = 1.05
-	var gem := ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",stone_hand)
+	ornament(ring,center,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
+	var gem := ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",palm)
 	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 # Allocate only on first care. The shaders share the renderer clock, so
@@ -263,12 +298,15 @@ func show_mending(remaining: float):
 		rim = ShaderMaterial.new()
 		rim.shader = preload("res://art/healing_rim.gdshader")
 	var strength := smoothstep(0,.21,remaining)
+	var stature: float = Character.STATURE[body]
+	halo.scale = Vector3(lerpf(1,stature,.6),stature,1)
+	halo.position.y = .86*stature
 	if strength==glow_strength:
 		return
 	glow_strength = strength
 	halo.visible = strength>0
 	ripple.visible = halo.visible
-	ripple.scale = Vector3.ONE*maxf(.01,strength)
+	ripple.scale = Vector3.ONE*maxf(.01,strength)*lerpf(1,stature,.6)
 	halo.material_override.set_shader_parameter("strength",strength)
 	rim.set_shader_parameter("strength",strength)
 	skeleton.get_node("Outfit").material_overlay = rim if halo.visible else null

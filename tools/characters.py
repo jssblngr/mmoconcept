@@ -42,11 +42,9 @@ def srgb(hexcode):
 
 # ---------------------------------------------------------------- bodies
 
-human = bodies.build(cache, "human")
-elf = bodies.build(cache, "elf", human.joints)
-JOINTS = human.joints
-HIP = float(JOINTS["Hips"][2])
-ANKLE = float(JOINTS["BootR"][2])
+# Each skeleton is defined by its first body, which also carries the clips.
+# The others are fitted to it and play its clips.
+FAMILIES = (("human", "elf"), ("halfling_m", "halfling_f"))
 
 
 def write_png(path, rgba):
@@ -70,12 +68,36 @@ scene = bpy.context.scene
 scene.render.fps = 30
 
 
+def magnify(points, centre, reach, gain, back=False):
+    """Swell space around a point, or undo it.
+
+    The decimator spends triangles by size, so a piece thinned while its
+    important part is swollen keeps more of that part.
+    """
+    d = points - centre
+    r = np.linalg.norm(d, axis=1)
+    grow = lambda q: q * (1 + gain * np.exp(-(q / reach) ** 2))
+    if not back:
+        return centre + d * (grow(r) / np.maximum(r, 1e-9))[:, None]
+    lo, hi = np.zeros(len(r)), r.copy()
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        over = grow(mid) > r
+        hi[over], lo[~over] = mid[over], mid[~over]
+    return centre + d * (hi / np.maximum(r, 1e-9))[:, None]
+
+
 def make_object(piece, rig, ratio=None):
     """A skinned mesh with two UV maps: the atlas, and (slot, shade) for the dyes.
 
     glTF stores V downward, so the shade is written flipped and reads back as is.
     """
     points, faces, uv, color, weights, slot = piece.arrays()
+    focus = getattr(piece, "focus", None) if ratio else None
+    if focus:
+        points = magnify(points, *focus)
+    if piece.bake != 1:
+        points = points * piece.bake
     m = bpy.data.meshes.new(piece.name)
     m.from_pydata([tuple(p) for p in points], [], faces)
     m.update()
@@ -86,6 +108,9 @@ def make_object(piece, rig, ratio=None):
     for name, data in (("UVMap", uv), ("Slot", np.column_stack([slot + .5, 1 - shade]))):
         layer = m.uv_layers.new(name=name)
         layer.data.foreach_set("uv", data[loops].astype(np.float32).ravel())
+    if hasattr(piece, "corner_uv"):
+        # A welded mesh with its own UV on every face corner.
+        m.uv_layers["UVMap"].data.foreach_set("uv", np.concatenate(piece.corner_uv).astype(np.float32).ravel())
     ob = bpy.data.objects.new(piece.name, m)
     bpy.context.collection.objects.link(ob)
     ob.parent = rig
@@ -97,14 +122,38 @@ def make_object(piece, rig, ratio=None):
         mod = ob.modifiers.new("Decimate", "DECIMATE")
         mod.ratio = ratio
         mod.use_collapse_triangulate = True
+        if focus:
+            mod.ratio = FINE.get(piece.name, ratio)
+        if hasattr(piece, "pin"):
+            # The decimator leaves alone any vertex with no weight in its group.
+            g = ob.vertex_groups.new(name="Free")
+            g.add([int(i) for i in np.nonzero(~piece.pin)[0]], 1.0, "REPLACE")
+            mod.vertex_group, mod.vertex_group_factor = "Free", 1000.0
+            print(f"{piece.name}: {int(piece.pin.sum())} of {len(piece.pin)} vertices pinned on seams")
         bpy.context.view_layer.objects.active = ob
         bpy.ops.object.modifier_apply(modifier=mod.name)
+        if "Free" in ob.vertex_groups:
+            ob.vertex_groups.remove(ob.vertex_groups["Free"])
+        thin = ob.data
+        co = np.zeros(len(thin.vertices) * 3)
+        thin.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3) / piece.bake
+        if focus:
+            co = magnify(co, *focus, back=True)
+            thin.vertices.foreach_set("co", (co * piece.bake).ravel())
+            thin.update()
+        if hasattr(piece, "chart"):
+            # Thinning smears UVs over the chart seams: lay them out again.
+            tris = np.zeros(len(thin.loops), int)
+            thin.loops.foreach_get("vertex_index", tris)
+            uvs = pieces.carry_uv(piece, co, tris.reshape(-1, 3))
+            thin.uv_layers["UVMap"].data.foreach_set("uv", uvs.astype(np.float32).ravel())
     mod = ob.modifiers.new("Skin", "ARMATURE")
     mod.object = rig
     return ob
 
 
-def make_rig(name):
+def make_rig(name, JOINTS):
     data = bpy.data.armatures.new(name)
     rig = bpy.data.objects.new("Traveler", data)
     bpy.context.collection.objects.link(rig)
@@ -130,15 +179,26 @@ def make_rig(name):
 # ---------------------------------------------------------------- clips
 # The first traveler's motion, re-solved for the new leg lengths.
 
-def leg_geometry(k):
-    a = JOINTS["Shin" + k] - JOINTS["Thigh" + k]
-    b = JOINTS["Boot" + k] - JOINTS["Shin" + k]
-    return (hypot(a[1], a[2]), atan2(a[1], -a[2]), hypot(b[1], b[2]), atan2(b[1], -b[2]))
+# How each skeleton moves. `leg` scales every distance in the clips against the
+# human's leg. Strides are metres per cycle and must match game/traveler.gd.
+MOTION = {
+    "human": {"leg": 1.0, "walk": (1.38, .52), "run": (3.15, .265)},
+    "halfling_m": {"leg": None, "walk": (.9, .52), "run": (2.6, .2)},
+}
 
 
-def bake_clips(rig):
+def bake_clips(rig, JOINTS, motion):
     pose = rig.pose.bones
     rig.animation_data_create()
+    HIP = float(JOINTS["Hips"][2])
+    ANKLE = float(JOINTS["BootR"][2])
+    # Distances in the clips are the human's; M carries them to this leg.
+    M = motion["leg"]
+
+    def leg_geometry(k):
+        a = JOINTS["Shin" + k] - JOINTS["Thigh" + k]
+        b = JOINTS["Boot" + k] - JOINTS["Shin" + k]
+        return (hypot(a[1], a[2]), atan2(a[1], -a[2]), hypot(b[1], b[2]), atan2(b[1], -b[2]))
 
     def rot(n, x=0, y=0, z=0):
         # Blender aligns local Y to the bone. Compose the pose in model axes.
@@ -147,11 +207,12 @@ def bake_clips(rig):
         bone.rotation_euler = (basis.transposed() @ Euler((x, y, z)).to_matrix() @ basis).to_euler()
 
     def hips(x, up, back=0):
-        pose["Hips"].location = (x, up, back)
+        pose["Hips"].location = (x * M, up * M, back * M)
 
     def leg(k, forward, drop, lateral, pitch, spread=0):
         """Two-link solve in the sagittal plane, knee forward. Angles in model axes."""
         l1, r1, l2, r2 = leg_geometry(k)
+        forward, lateral = forward * M, lateral * M
         side = atan2(lateral, drop)
         drop = hypot(drop, lateral)
         d = clamp(hypot(forward, drop), abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4)
@@ -180,7 +241,7 @@ def bake_clips(rig):
         rig.animation_data.action = None
 
     sides = [(-1, "L"), (1, "R")]
-    hip_x = abs(JOINTS["ThighR"][0])
+    hip_x = abs(JOINTS["ThighR"][0]) / M
 
     def idle(t):
         a = sin(t * tau)
@@ -189,20 +250,22 @@ def bake_clips(rig):
         rot("Head", .036, .022, -.06 + .054 * cos(t * tau))
         for s, k in sides:
             # Soft knees: the hips sit 29 mm low and the feet stay planted.
-            leg(k, -.018 + .006 * s, HIP - .029 - ANKLE, -s * .02, 0)
+            leg(k, -.018 + .006 * s, HIP - .029 * M - ANKLE, -s * .02, 0)
             rot("Arm" + k, -.16 - .044 * s, -.04 * s)
             rot("Elbow" + k, .32 + .056 * s)
             rot("Hand" + k, -.45)
 
     def gait(t, run):
         # Contact occupies a little over half a walk cycle, less than a third at speed.
-        stride, stance = (3.15, .265) if run else (1.38, .52)
+        stride, stance = motion["run"] if run else motion["walk"]
+        stride = stride / M      # leg() scales it back
         a = t * tau
         roll = sin(2 * a - .22)
         sway = -sin(a + .03)
         twist = cos(a) * (.12 if run else .085)
-        height = HIP - .091 - .034 * roll if run else HIP - .069 - .039 * cos(2 * a - .12)
-        hips(sway * (.017 if run else .033), height - HIP)
+        height = HIP / M - .091 - .034 * roll if run else HIP / M - .069 - .039 * cos(2 * a - .12)
+        hips(sway * (.017 if run else .033), height - HIP / M)
+        height *= M
         rot("Hips", 0, 0, -twist)
         rot("Chest", -.235 + .045 * roll if run else -.085 + .017 * roll, -sway * .044, twist * 2.12)
         rot("Head", .15 if run else .048, .026 * sway, -twist * .82)
@@ -222,11 +285,11 @@ def bake_clips(rig):
                 pitch = -arc * (.76 if run else .46) * (.8 + cos(pi * v))
                 # Lift the toes on the approach, rolling flat at contact.
                 pitch += (.23 if run else .19) * sin(pi * clamp((v - .67) / .33))
-            lift = max(lift, .195 * max(0, -sin(pitch)) + .08 * max(0, sin(pitch)) + ANKLE * (cos(pitch) - 1))
+            lift = max(lift, .195 * max(0, -sin(pitch)) + .08 * max(0, sin(pitch)) + ANKLE / M * (cos(pitch) - 1))
             hip = s * hip_x - sway * (.017 if run else .033)
             lateral = s * hip_x - hip * cos(twist) + y * sin(twist)
             y = y * cos(twist) + hip * sin(twist)
-            leg(k, y, height - ANKLE - lift, lateral, pitch)
+            leg(k, y, height - ANKLE - lift * M, lateral, pitch)
             arm = cos(tau * u - .23)
             # Keep the rear elbow bent without pulling the sleeve over the mantle.
             reach = -.24 - arm * .63 if run else -.32 - arm * .41
@@ -248,7 +311,9 @@ def bake_clips(rig):
         turn = (-.63 + 1.31 * cross) * effort
         hips(-.039 * effort, -.029 - .045 * effort, -.027 * effort)
         for s, k in sides:
-            leg(k, -.018 + .006 * s - .03 * effort * s, HIP - .029 - .045 * effort - ANKLE, -s * .02, 0)
+            leg(k, -.018 + .006 * s - .03 * effort * s, HIP - (.029 + .045 * effort) * M - ANKLE, -s * .02, 0) \
+                if M != 1 else \
+                leg(k, -.018 + .006 * s - .03 * effort * s, HIP - .029 - .045 * effort - ANKLE, -s * .02, 0)
         rot("Chest", -.06 - .13 * effort, -.12 * effort, .042 + turn)
         rot("Head", .036, .022, -.06 - turn * .79)
         rot("ArmR", -.204 + effort * (1.055 + .23 * cross), -.04 - .22 * effort,
@@ -271,8 +336,9 @@ def bake_clips(rig):
         drop = ease((t - .24) / .59)
         settle = ease((t - .78) / .22)
         roll = 1.51 * drop + .03 * settle
-        height = HIP - .029 - .36 * sink - .413 * drop + .022 * sin(pi * settle)
-        hips(0, height - HIP, .38 * sink)
+        height = HIP / M - .029 - .36 * sink - .413 * drop + .022 * sin(pi * settle)
+        hips(0, height - HIP / M, .38 * sink)
+        height *= M
         rot("Hips", roll, 0, -.16 * sink)
         rot("Chest", -.06 - .34 * sink + .39 * drop, .07 * sink, .11 * drop)
         rot("Head", -.31 * sink + .22 * settle, .32 * drop)
@@ -280,8 +346,9 @@ def bake_clips(rig):
         for s, k in sides:
             # Bend into a seated fall, then let the heels slide out on impact.
             pitch = 1.08 * drop
-            reach = .38 * sink + .44 * drop + .033 * s
-            down = height - ANKLE * cos(pitch) - .08 * sin(pitch) - .008 * drop
+            reach = (.38 * sink + .44 * drop + .033 * s) * M
+            down = height - ANKLE * cos(pitch) - (.08 * sin(pitch) + .008 * drop) * M if M != 1 else \
+                height - ANKLE * cos(pitch) - .08 * sin(pitch) - .008 * drop
             l1, r1, l2, r2 = leg_geometry(k)
             d = clamp(hypot(reach, down), abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4)
             thigh = atan2(reach, down) + acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1))
@@ -313,32 +380,50 @@ def export(rig, path, animations):
         export_animation_mode="ACTIONS", export_force_sampling=True, export_yup=True)
 
 
+# Refined bodies keep more of the head, thinned with the face in focus.
+FINE = {"Skin": .36}
 # Decimation per piece. Pieces built at their final density are left alone.
 RATIO = {"Skin": .34, "Hands": .13, "Tunic": .6, "Linen": .6, "Breeches": .6, "Boots": .55,
          "Hood": .7, "Beard": .5, "Hair": .72}
 
 
-def character(body, animations):
+def character(body, joints, animations):
     for store in (bpy.data.objects, bpy.data.meshes, bpy.data.armatures, bpy.data.actions):
         for item in list(store):
             store.remove(item)
-    rig = make_rig(body.name)
+    joints = {n: j * body.bake for n, j in joints.items()} if body.bake != 1 else joints
+    rig = make_rig(body.name, joints)
     parts, marks = pieces.head_pieces(body)
     write_png(out / f"{body.name}_skin.png", pieces.atlas(body, parts[:2], marks))
     parts += garments.all_garments(body, marks)
     total = 0
     for piece in parts:
-        ob = make_object(piece, rig, RATIO.get(piece.name))
+        piece.bake = body.bake
+        ob = make_object(piece, rig, getattr(piece, "ratio", RATIO.get(piece.name)))
         tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
         total += tris
         print(f"{body.name} {piece.name}: {len(ob.data.vertices)} vertices, {tris} triangles")
     print(f"{body.name}: {total} triangles in all pieces")
     if animations:
-        bake_clips(rig)
+        motion = dict(MOTION[body.name])
+        if motion["leg"] is None:
+            ref = MOTION["human"]["hip"]
+            motion["leg"] = float(joints["Hips"][2] - joints["BootR"][2]) / ref
+        else:
+            MOTION[body.name]["hip"] = float(joints["Hips"][2] - joints["BootR"][2])
+        bake_clips(rig, joints, motion)
     export(rig, out / f"{body.name}.glb", animations)
 
 
-# The elf carries no clips of her own: she plays the human's on the same skeleton.
+# Only a skeleton's first body carries clips: the others play them on the same rig.
 quick = "--quick" in flags
-character(human, not quick)
-character(elf, False)
+only = next((a.split("=")[1].split(",") for a in flags if a.startswith("--only=")), None)
+for first, *others in FAMILIES:
+    lead = bodies.build(cache, first)
+    if not only or first in only:
+        character(lead, lead.joints, not quick)
+    elif first == "human":
+        MOTION[first]["hip"] = float(lead.joints["Hips"][2] - lead.joints["BootR"][2])
+    for name in others:
+        if not only or name in only:
+            character(bodies.build(cache, name, lead.joints), lead.joints, False)

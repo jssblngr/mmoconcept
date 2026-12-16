@@ -24,6 +24,24 @@ A new human traveller and a new elf, built by script on one shared skeleton with
 
 **Not verified here.** No Mac or Apple GPU run, no native Windows run, and no online session with an elf: remote players are always drawn as humans until a networked race choice is added (proposed next).
 
+## 0.37 follow-up · Halflings · on the session branch, ready for your Mac review
+
+![Human, elf, halfling man, halfling woman](art/characters/halfling-lineup.jpg)
+
+A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts, on their own skeleton with their own six clips, wearing every garment in their own cut. [Heads](art/characters/halfling-heads.jpg) · [Looks](art/characters/halfling-looks-a.jpg) · [More looks](art/characters/halfling-looks-b.jpg) · [Motion](art/characters/halfling-motion-ember.jpg) · [Play zoom](art/characters/halfling-play.jpg) · [In Kettlewick](art/characters/halfling-game.jpg) · [What changed in the workflow, source and cost](traveler.md#037-follow-up--halflings-and-a-sharper-workflow). The human and elf files are byte-identical to before.
+
+**Mac route.**
+1. Pull the session branch and press F5. Press **F7** three times: elf, halfling man, halfling woman. A fourth press returns to the human. It is solo only and isn't saved.
+2. As each halfling, open the satchel (I) and look at the face, curls, ears and freckles. Try the shirts, each mantle you own, the hood and the circlet.
+3. Walk, run, fight a rat and let yourself fall. Watch the stride at full speed (does it read as a sprint or a scurry?), the cape over the arms, and the linen over the legs.
+4. Stand next to a resident for scale. Check that the swing streak and the hand stone sit on the sword and in the hand.
+5. Check F3 at normal and maximum zoom in the common.
+6. Tell me: is this the right height and build? Do they read as adults? Which face or hair would you change first?
+
+**Decisions waiting for you.** Whether to apply the same refinements to the human and elf (sharper faces, no sleeve through the cape, no breeches through the linen; their look changes slightly). Whether halflings should differ in play at all (speed, reach), or stay cosmetic as now. Whether a halfling should appear among the residents.
+
+**Not verified here.** No Mac or Apple GPU run and no frame times. The swing streak's new size was checked by measurement, not by eye. Mixed transitions (a swing while running, a hit during a turn) were not rendered. Remote players, companions and name tags are still drawn as humans.
+
 ## Lighting and colour pass · ready for your Mac review
 
 ![Kettlewick before and after](art/light/common.jpg)

@@ -10,6 +10,7 @@ var selected := "flax"
 var worn := true
 var mirror := SubViewport.new()
 var actor := preload("res://traveler.gd").new()
+var camera := Camera3D.new()
 var state := preload("res://player.gd").new()
 var slots := {}
 var hover := Vector2(-1,-1)
@@ -26,11 +27,9 @@ func _ready():
 	add_child(mirror)
 	mirror.add_child(actor)
 	actor.rotation.y = 2.7
-	var camera := Camera3D.new()
 	mirror.add_child(camera)
-	camera.position = Vector3(0,1.23,4.47)
-	camera.look_at(Vector3(0,.91,0))
 	camera.fov = 25
+	look()
 	var lamp := DirectionalLight3D.new()
 	mirror.add_child(lamp)
 	lamp.rotation_degrees = Vector3(-32,-37,0)
@@ -38,8 +37,16 @@ func _ready():
 	lamp.light_energy = 1.12
 	mouse_exited.connect(func(): hover = Vector2(-1,-1); queue_redraw())
 
+# The mirror steps closer to a small traveler, though not so close that it
+# hides how small they are.
+func look():
+	var near := lerpf(preload("res://character.gd").STATURE[actor.body],1,.4)
+	camera.position = Vector3(0,1.23,4.47)*near
+	camera.look_at(Vector3(0,.91,0)*near)
+
 func refresh(profile):
 	book = profile
+	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
 	if not book.bag.has(selected) and not book.worn.values().has(selected):

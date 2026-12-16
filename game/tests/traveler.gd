@@ -4,6 +4,7 @@ extends SceneTree
 const DT := 1.0/60
 const Traveler = preload("res://traveler.gd")
 const Player = preload("res://player.gd")
+const Character = preload("res://character.gd")
 var failures := 0
 
 func _initialize():
@@ -21,6 +22,10 @@ func run():
 	for cut in ["","ember","dusk"]:
 		print("Elf garment ",cut)
 		check_cut(cut,"elf")
+	for body in ["halfling_m","halfling_f"]:
+		for cut in ["","ember","dusk"]:
+			print(body," garment ",cut)
+			check_cut(cut,body)
 	print("Traveler checks, failures = ",failures)
 	quit(1 if failures else 0)
 
@@ -43,6 +48,12 @@ func check_cut(cut: String, body := "human"):
 		check(bone>=0 and (actor.skeleton.get_bone_global_rest(bone)*outfit.skin.get_bind_pose(i)).is_equal_approx(Transform3D.IDENTITY),"inverse bind %d"%i)
 	var state := Player.new()
 	var rig := actor.skeleton
+	# Lengths below were set on the human and scale with a smaller skeleton.
+	var size: float = Character.STATURE[Character.RIGS[body]]
+	var reach: float = Character.REACH[Character.RIGS[body]]
+	# A short leg at the same speed plants for less of each stride, so fewer
+	# samples are flat and more of them fall on the edges of a contact.
+	var short := size<.9
 	for clip in Traveler.CLIPS:
 		check(actor.player.has_animation(clip),clip)
 	var foot := rig.find_bone("BootL")
@@ -60,47 +71,57 @@ func check_cut(cut: String, body := "human"):
 		var low := INF
 		var high := -INF
 		var lateral := 0.0
+		var planted := []
 		for tick in 630:
 			actor.pose(Vector2.DOWN*speed*DT,DT,state)
 			var boot := rig.get_bone_global_pose(foot)
-			var sole := boot*Vector3(0,-ankle_height,0)
-			var slip := absf((sole.z-previous_z)/DT-speed)
+			# In the world: a body can be drawn larger or smaller than its skeleton.
+			var sole := actor.model.transform*(boot*Vector3(0,-ankle_height,0))
+			var pace := (sole.z-previous_z)/DT
+			var slip := absf(pace-speed)
 			previous_z = sole.z
 			if tick < 30:
 				continue
+			if absf(sole.y)<.01*size:
+				planted.append(pace)
 			# Compare near-flat contacts only. Heel to toe spans 275 mm.
-			if absf(sole.y)<.029 and absf(boot.basis.z.y)*.275<.04:
+			if absf(sole.y)<.029*size and absf(boot.basis.z.y)*.275<.04:
 				drift += slip
 				contacts += 1
 			low = minf(low,sole.y)
 			high = maxf(high,sole.y)
-			if absf(sole.y)<.02:
-				lateral = maxf(lateral,absf(sole.x-stance))
+			if absf(sole.y)<.02*size:
+				lateral = maxf(lateral,absf(sole.x-stance*actor.model.scale.x))
 		drift /= maxi(contacts,1)
 		print(speed," m/s, mean boot drift ", drift," m/s over ",contacts," contacts")
-		check(contacts>140,"enough near-flat boot samples")
-		check(drift < (.12 if speed==1.4 else .34 if speed==2.8 else .48),"boot drift")
+		check(contacts>(100 if short else 140),"enough near-flat boot samples")
+		check(drift < (.12 if speed==1.4 else (.36 if short else .34) if speed==2.8 else (.54 if short else .48)),"boot drift")
+		# A planted boot passes under the body at the speed of travel.
+		planted.sort()
+		var middle: float = planted[planted.size()/2]
+		print(speed," m/s, planted boot passes at ",middle," m/s")
+		check(speed==2.8 or absf(middle-speed)<.04*speed,"stride matches the clip")
 		print(speed," m/s, ankle minus sole height range ",low," to ",high," lateral error ",lateral)
-		check(low < .015 and low > -.025 and high > .07,"boot plants and lifts")
+		check(low < .015 and low > -.025 and high > .07*size,"boot plants and lifts")
 		check(lateral < .025,"stable stance width")
 	actor.pose(Vector2.ZERO,0,state)
 	state.cooldown = state.INTERVAL-.1
 	actor.pose(Vector2.ZERO,DT,state)
-	check(actor.arc_anchor().x>.7,"wind up")
+	check(actor.arc_anchor().x>.7*reach,"wind up")
 	state.cooldown = state.INTERVAL-.24
 	actor.pose(Vector2.ZERO,DT,state)
-	check(actor.arc_anchor().x<-.7,"cross body")
+	check(actor.arc_anchor().x<-.7*reach,"cross body")
 	state.cooldown = 0
 	state.flash = .2
 	for tick in 8:
 		actor.pose(Vector2.ZERO,DT,state)
-	check(rig.get_bone_global_pose(head).origin.distance_to(rest.origin)>.04,"hit reaction")
+	check(rig.get_bone_global_pose(head).origin.distance_to(rest.origin)>.04*size,"hit reaction")
 	state.health = 0
 	var heel := INF
 	for tick in 75:
 		actor.pose(Vector2.ZERO,DT,state)
 		var ankle := rig.get_bone_global_pose(foot)
-		heel = minf(heel,(ankle*Vector3(0,-.1,.08)).y)
+		heel = minf(heel,(ankle*(Vector3(0,-.1,.08)*size)).y)
 	check(heel>-.025 and rig.get_bone_global_pose(head).origin.y<.25,"fall and hold")
 	actor.pose(Vector2.ZERO,0,Player.new())
 	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")

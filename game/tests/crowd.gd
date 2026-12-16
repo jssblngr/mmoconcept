@@ -1,5 +1,7 @@
 # Cost of a crowd of dressed travellers at play zoom. Run with a display after import:
 #   godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd.gd
+# The crowd alternates human and elf unless told who stands in it:
+#   ... -s tests/crowd.gd -- who=human,elf,halfling_m,halfling_f
 # Prints draw calls, primitives and mean frame time for 24 actors walking in place.
 extends SceneTree
 
@@ -21,13 +23,16 @@ func run():
 	root.add_child(sun)
 	sun.rotation_degrees = Vector3(-41,-67,0)
 	sun.shadow_enabled = true
+	var who := ["human","elf"]
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("who="):
+			who = Array(a.trim_prefix("who=").split(","))
 	var actors := []
 	for i in 24:
 		var actor = Traveler.new()
 		root.add_child(actor)
 		actor.position = Vector3((i%6-2.5)*1.6,0,(i/6-1.5)*1.6)
-		if actor.has_method("set_body") and i%2:
-			actor.set_body("elf")
+		actor.set_body(who[i%who.size()])
 		actor.dress(CUTS[i%CUTS.size()],"crown" if i%3==0 else "",SHIRTS[i%SHIRTS.size()],"slate","hide",i%4==1)
 		actors.append(actor)
 	var state = Player.new()

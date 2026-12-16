@@ -132,6 +132,8 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 **The hood.** Worn up, it now closes over the forehead. The brim sits on the eyebrow line and stands forward, and the face below it is in shadow, strongest at the eyes, so a hooded traveller's face is partly hidden.
 
+**The halflings.** An original small people: adults a little under five heads tall, sturdy rather than childlike, with round freckled faces, upturned noses, small leaf-pointed ears and tight curls (chestnut on him, a copper bob on her). They wear the same items in their own cut and move on their own skeleton. [Line-up](art/characters/halfling-lineup.jpg) · [Heads](art/characters/halfling-heads.jpg) · [Play zoom](art/characters/halfling-play.jpg). At play zoom the height, the curls and the mantle carry the read. Height, build, faces and hair are provisional until the creator has seen them in motion.
+
 **Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
 
 Provenance, rebuild and cost are in the [character record](traveler.md).

@@ -1,5 +1,6 @@
 extends Node3D
 
+const Character = preload("res://character.gd")
 const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
 var fight = Encounter.new(motion)
@@ -123,8 +124,11 @@ func _ready():
 		if not book.restore(save_path):
 			fight.log_event("Unreadable save. Saving off.")
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
-	if not net and "--elf" in OS.get_cmdline_user_args():
-		play_as.call_deferred("elf")
+	# Development: start solo play in another body, for example -- --halfling_f.
+	if not net:
+		for body in Character.BODIES:
+			if "--"+body in OS.get_cmdline_user_args():
+				play_as.call_deferred(body)
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
@@ -247,9 +251,10 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_F7:
-				# Development: try the elf body in solo play. Not saved, not sent.
+				# Development: try each body in solo play. Not saved, not sent.
 				if not net:
-					play_as("human" if hero.body=="elf" else "elf")
+					var bodies: Array = Character.BODIES.keys()
+					play_as(bodies[(bodies.find(hero.body)+1)%bodies.size()])
 			KEY_B: fight.log_event(bearing())
 			KEY_F6:
 				if net:
@@ -414,7 +419,7 @@ func play_as(body: String):
 	hero.set_body(body)
 	panel.actor.set_body(body)
 	panel.refresh(book)
-	fight.log_event("Playing as the %s. F7 switches (development)." % body)
+	fight.log_event("Playing as the %s. F7 switches (development)." % Character.NAMES[body])
 
 func refresh():
 	hero.show_stone(book.stone)

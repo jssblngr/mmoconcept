@@ -27,6 +27,12 @@ BODIES = {
               "proportions": 0.78, "cup": 0.5, "firmness": 0.5},
     "elf": {"gender": 0.0, "muscle": 0.54, "weight": 0.38, "height": 0.72,
             "proportions": 0.9, "cup": 0.56, "firmness": 0.62},
+    # Halflings: sturdy and well fed. tools/bodies.py shortens the limbs and
+    # trunk afterwards, so these only set the build.
+    "halfling_m": {"gender": 1.0, "muscle": 0.6, "weight": 0.62, "height": 0.5,
+                   "proportions": 0.62, "cup": 0.5, "firmness": 0.5},
+    "halfling_f": {"gender": 0.0, "muscle": 0.5, "weight": 0.6, "height": 0.5,
+                   "proportions": 0.8, "cup": 0.58, "firmness": 0.6},
 }
 # Local refinements on top of the macro shape, as target: weight.
 def both(stem, w):
@@ -52,9 +58,38 @@ DETAILS = {
             "eyebrows/eyebrows-trans-up.target": .2, "neck/neck-scale-horiz-decr.target": .3,
             "neck/neck-scale-vert-incr.target": .2,
             **both("cheek/{}-cheek-bones-incr.target", .3), **both("eyes/{}-eye-scale-incr.target", .3)},
+    # Halflings have round, open faces: full cheeks, a short upturned nose,
+    # large eyes and the corners of the mouth turned up. He has a broad jaw,
+    # a wide nose and a lower brow; she has a finer chin and fuller lips.
+    "halfling_m": {"head/head-round.target": .5, "head/head-fat-incr.target": .25,
+                   "head/head-square.target": .2, "nose/nose-scale-vert-decr.target": .3,
+                   "nose/nose-point-up.target": .35, "nose/nose-scale-horiz-incr.target": .4,
+                   "nose/nose-nostrils-width-incr.target": .3, "mouth/mouth-angles-up.target": .7,
+                   "mouth/mouth-scale-horiz-incr.target": .25, "mouth/mouth-lowerlip-volume-incr.target": .2,
+                   "chin/chin-width-incr.target": .35, "chin/chin-prominent-incr.target": .25,
+                   "chin/chin-bones-incr.target": .3, "eyebrows/eyebrows-trans-down.target": .25,
+                   "stomach/stomach-tone-decr.target": .5,
+                   **both("cheek/{}-cheek-volume-incr.target", .45), **both("cheek/{}-cheek-bones-incr.target", .2),
+                   **both("eyes/{}-eye-scale-incr.target", .3)},
+    "halfling_f": {"head/head-round.target": .5, "head/head-age-decr.target": .3,
+                   "nose/nose-scale-vert-decr.target": .5, "nose/nose-point-up.target": .55,
+                   "nose/nose-point-width-decr.target": .2, "nose/nose-hump-decr.target": .4,
+                   "mouth/mouth-angles-up.target": .7, "mouth/mouth-upperlip-volume-incr.target": .25,
+                   "mouth/mouth-lowerlip-volume-incr.target": .3, "mouth/mouth-cupidsbow-incr.target": .3,
+                   "chin/chin-height-decr.target": .2, "chin/chin-width-decr.target": .3,
+                   "hip/hip-scale-horiz-incr.target": .25,
+                   **both("cheek/{}-cheek-volume-incr.target", .45), **both("eyes/{}-eye-scale-incr.target", .5)},
 }
 EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
         "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]
+# Ear targets by body, as stem: weight. The pointed target also marks which
+# vertices are ear. The elf keeps the list above (tools/bodies.py).
+EAR_SHAPES = {
+    "halfling_m": {"ears/{}-ear-shape-pointed.target": .75, "ears/{}-ear-scale-incr.target": .5,
+                   "ears/{}-ear-wing-incr.target": .35},
+    "halfling_f": {"ears/{}-ear-shape-pointed.target": .7, "ears/{}-ear-scale-incr.target": .35,
+                   "ears/{}-ear-wing-incr.target": .3},
+}
 
 
 def levels(value, low, mid, high):
@@ -101,7 +136,9 @@ def macro_targets(body):
 
 FILES = ["data/3dobjs/base.obj", "data/rigs/default.mhskel", "data/rigs/default_weights.mhw"]
 FILES += ["data/targets/" + e for e in EARS]
-FILES += ["data/targets/" + d for body in DETAILS.values() for d in body]
+FILES += ["data/targets/" + d for body in DETAILS.values() for d in body if "data/targets/" + d not in FILES]
+FILES += [f for f in ("data/targets/" + stem.format(side) for shapes in EAR_SHAPES.values()
+                      for stem in shapes for side in "lr") if f not in FILES]
 for recipe in BODIES.values():
     FILES += [f for f in macro_targets(recipe) if f not in FILES]
 

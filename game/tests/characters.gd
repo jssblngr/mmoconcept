@@ -1,5 +1,8 @@
 # Character review renders. Run with a display after import:
-#   godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> [heads|bodies]
+#   godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode> [looks] [who=a,b]
+# Modes: heads, bodies, motion, lineup, healer, residents. `who` names the bodies,
+# human and elf unless given, for example who=halfling_m,halfling_f. The camera
+# frames each body by its own height. tools/sheet.py tiles the frames.
 # Saves frames into user://<folder>/ under the game's sun, sky and grading.
 extends SceneTree
 
@@ -20,8 +23,15 @@ const PALETTES := {
 func _initialize():
 	run.call_deferred()
 
+# Review looks: skin and hair as the game dresses each body.
+const LOOKS := {"human":{},"elf":{"hair":"aaa49a","skin":"d9a98a"},
+	"halfling_m":{"hair":"7a4a26","skin":"d39a76"},"halfling_f":{"hair":"a8552a","skin":"e0ab8c"}}
+# Standing height in the game, for framing.
+const TALL := {"human":1.76,"elf":1.82,"halfling_m":1.12,"halfling_f":1.07}
+var who: Array = ["human","elf"]
+
 func figure(body: String, names: Array, palette := {}) -> Node3D:
-	var model: Node3D = Character.BODIES["human"].instantiate()
+	var model: Node3D = Character.BODIES[Character.RIGS[body]].instantiate()
 	root.add_child(model)
 	var skeleton: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	for child in skeleton.get_children():
@@ -32,8 +42,7 @@ func figure(body: String, names: Array, palette := {}) -> Node3D:
 	outfit.skeleton = NodePath("..")
 	outfit.skin = Character.skin(body)
 	outfit.mesh = Character.build(body,names.filter(func(n): return Character.has_piece(body,n)),palette)
-	if body=="elf":
-		model.scale = Vector3.ONE*1.035
+	model.scale = Vector3.ONE*Character.DRAW[body]
 	var player: AnimationPlayer = model.get_node_or_null("AnimationPlayer")
 	if player:
 		player.play("Idle")
@@ -65,14 +74,20 @@ func shot(folder: String, label: String):
 	root.get_texture().get_image().save_png("user://%s/%s.png" % [folder,label])
 
 func run():
-	var args := OS.get_cmdline_user_args()
+	var args := Array(OS.get_cmdline_user_args())
+	for a in args.duplicate():
+		if a.begins_with("who="):
+			who = Array(a.trim_prefix("who=").split(","))
+			args.erase(a)
 	var folder: String = args[0] if args.size() else "characters"
 	var mode: String = args[1] if args.size()>1 else "heads"
 	DirAccess.make_dir_recursive_absolute("user://"+folder)
 	root.add_child(camera)
 	light()
 	var everything := ["Skin","Hands","Eyes","Lashes","Brows","Hair"]
-	var people := [figure("human",everything),figure("elf",everything,{"hair":"aaa49a","skin":"d9a98a"})]
+	var people := []
+	for body in who:
+		people.append(figure(body,everything,LOOKS[body]))
 	var views := {"front":PI,"three":PI*.78,"side":PI/2,"back":0.0,"rear":-PI*.25,"above":PI*.85}
 	if mode=="heads":
 		camera.fov = 11
@@ -81,12 +96,13 @@ func run():
 				people[i].visible = i==who
 			for view in views:
 				people[who].rotation.y = views[view]
-				camera.position = Vector3(0,1.68,2.4)
+				var top: float = minf(TALL[self.who[who]],1.76)
+				camera.position = Vector3(0,top-.08,2.4)
 				camera.rotation = Vector3(-.03,0,0)
 				if view=="above":
-					camera.position = Vector3(0,3.1,2.2)
-					camera.look_at(Vector3(0,1.62,0))
-				await shot(folder,"head_%s_%s"%[["human","elf"][who],view])
+					camera.position = Vector3(0,top+1.34,2.2)
+					camera.look_at(Vector3(0,top-.14,0))
+				await shot(folder,"head_%s_%s"%[self.who[who],view])
 	if mode=="bodies":
 		# Each look alone, front, three-quarter, side and back, close and at play zoom.
 		for p in people:
@@ -105,26 +121,28 @@ func run():
 		for look in looks:
 			if only!="" and not look in only.split(","):
 				continue
-			for who in ["human","elf"]:
+			for who in self.who:
 				var names: Array = everything + looks[look]
 				if "Hood" in names:
 					names.erase("Hair")
 				var palette: Dictionary = PALETTES[look].duplicate()
-				if who=="elf":
-					palette.merge({"hair":"aaa49a","skin":"d9a98a"})
+				palette.merge(LOOKS[who])
 				var p := figure(who,names,palette)
+				# Frame by height: a halfling fills the frame as a human does.
+				var k: float = TALL[who]/1.76 if TALL[who]<1.76 else 1.0
 				camera.fov = 25
 				for view in ["front","three","side","back"]:
 					p.rotation.y = views[view]
-					camera.position = Vector3(0,.95,5.2)
+					camera.position = Vector3(0,.95*k,5.2*k)
 					camera.rotation = Vector3(-.01,0,0)
 					await shot(folder,"body_%s_%s_%s"%[look,who,view])
 				# Close range: the weave, the leather and the hood's shadow.
 				for close in [["chest",1.3,9.0],["face",1.6,5.5],["feet",.3,7.0]]:
 					p.rotation.y = views["three"]
 					camera.fov = close[2]
-					camera.position = Vector3(0,close[1]+.25,5.2)
-					camera.look_at(Vector3(0,close[1],0))
+					var at: float = close[1]*k if close[0]!="face" else minf(TALL[who],1.76)-.16
+					camera.position = Vector3(0,at+.25,5.2)
+					camera.look_at(Vector3(0,at,0))
 					await shot(folder,"body_%s_%s_%s"%[look,who,close[0]])
 				camera.fov = 25
 				# Play camera: 34 degrees down, 25 degree field, 40 px per metre.
@@ -145,7 +163,7 @@ func run():
 			var old: Node3D = load("res://art/traveler.glb").instantiate()
 			root.add_child(old)
 			row.append(old)
-		for body in ["human","elf"]:
+		for body in who:
 			var t = Traveler.new()
 			root.add_child(t)
 			t.set_body(body)
@@ -199,15 +217,15 @@ func run():
 		for look in looks:
 			if only!="" and not look in only.split(","):
 				continue
-			for who in ["human","elf"]:
+			for who in self.who:
 				var names: Array = everything + looks[look]
 				if "Hood" in names:
 					names.erase("Hair")
 				var palette: Dictionary = PALETTES[look].duplicate()
-				if who=="elf":
-					palette.merge({"hair":"aaa49a","skin":"d9a98a"})
+				palette.merge(LOOKS[who])
 				var p := figure(who,names,palette)
 				var player: AnimationPlayer = p.get_node("AnimationPlayer")
+				var k: float = TALL[who]/1.76 if TALL[who]<1.76 else 1.0
 				camera.fov = 25
 				for clip in ["Walk","Run","Swing","Fall"]:
 					var length := player.get_animation(clip).length
@@ -217,7 +235,7 @@ func run():
 						player.pause()
 						for view in ["three","back"]:
 							p.rotation.y = views[view] if view!="three" else PI*.7
-							camera.position = Vector3(0,.95,5.2)
+							camera.position = Vector3(0,.95*k,5.2*k)
 							camera.rotation = Vector3(-.01,0,0)
 							await shot(folder,"move_%s_%s_%s%d_%s"%[look,who,clip,i,view])
 				p.free()

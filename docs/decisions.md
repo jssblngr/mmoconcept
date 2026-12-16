@@ -118,3 +118,11 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 **Proposed next.** A networked race choice on the character screen, which changes the character record, protocol.gd and config/version together. More hair pieces and beard on or off for a creator. A painted wear mask per garment only if the Mac review still finds surfaces flat.
 
 **Follow-up decisions.** The creator asked for cloth that reads as fabric, leather that differs from cloth, and a hood whose brim sits on the brows and shades the face. Implemented with one character shader (surface kind per slot, a generated 256 px weave and grain texture, pattern fixed to the bind pose) and a baked face shade when hooded, so it stays one material and adds no draws.
+
+### 0.37 follow-up · Halflings
+
+**Creator decisions.** Add male and female halfling models that meet or exceed the human and elf, and improve the workflow that made them.
+
+**Implemented choices (prototype tuning, open to change).** Heights of 1.12 m and 1.07 m with a human-sized head, adult faces, curly hair, small pointed ears and boots. Halflings have their own skeleton and clips rather than scaled human ones. The workflow refinements apply only to bodies marked `refined`, so the approved human and elf are byte-identical. Body choice stays a solo development toggle (F7). Movement speed, melee range and collision are the same for every body; only what is drawn differs. The elf's stride constant was corrected by 3.5% so her feet stop sliding; her model is untouched.
+
+**Proposed next.** Apply the refinements to the human and elf after review. A networked body choice (character record, protocol.gd and config/version together). A halfling resident. Whether small bodies should ever differ in play is a design question for the creator, not an engineering default.

@@ -1,4 +1,53 @@
-# Characters · the human and the elf
+# Characters · the human, the elf and the halflings
+
+## 0.37 follow-up · Halflings, and a sharper workflow
+
+![Human, elf, halfling man and halfling woman](art/characters/halfling-lineup.jpg)
+
+Two new bodies, a halfling man and a halfling woman, built by the same scripts as the human and the elf. [Heads](art/characters/halfling-heads.jpg) · [Shirts, linen, Ember, Fern](art/characters/halfling-looks-a.jpg) · [Vesper tails, Tidekeeper, hood, circlet](art/characters/halfling-looks-b.jpg) · [Healer linen on all four](art/characters/halfling-healer.jpg) · [Motion: Ember](art/characters/halfling-motion-ember.jpg), [Vesper tails](art/characters/halfling-motion-dusk.jpg), [linen, hood and Fern](art/characters/halfling-motion-linen.jpg) · [Play zoom](art/characters/halfling-play.jpg) · [In Kettlewick and the satchel mirror](art/characters/halfling-game.jpg)
+
+**Bodies.** The man stands 1.12 m and the woman 1.07 m, a little under five heads tall. They are adults, not children: the head is the human's size on a short, sturdy body, with a deep chest, a soft belly on him and full hips on her, short limbs, broad hands and feet. Both have round cheeks, a short upturned nose, a wide mouth that turns up at the corners, freckles and small leaf-pointed ears that stand out from the head. He has tight chestnut curls with sideburns; she has a copper curly bob that hangs behind the ears. A beard piece exists for him and is unused so far. These are prototype choices of mine for you to react to; height, build, faces, hair and colours are each a few numbers in the scripts.
+
+**Their own skeleton and clips.** Halflings don't play the human's clips. Scaling a human run down to this leg gives a slow-motion giant. The same 17 bones are fitted to the halfling man, and the six clips are baked again for his leg: every distance in a clip scales with leg length, and the strides are his own (0.9 m a walk cycle, 2.5 m a run cycle, against 1.38 m and 3.15 m). The woman is fitted to his skeleton and drawn at 0.955, as the elf is fitted to the human's. The server still decides speed, and it is the same for everyone, so at 6.5 m/s a halfling takes about five steps a second where the human takes four. That reads as a sprint, not a scurry, in the frames; judge it in motion on the Mac.
+
+**Clothing.** Every garment is cut for both bodies from the same patterns: flax and madder shirts, the Healer's linen, belt, breeches, boots, four mantles, hood, circlet and a sword scaled to the hand. Item ids, the Healer-only white, Ember ownership and the hood option are untouched.
+
+### What changed in the workflow
+
+The human and elf pipeline is unchanged in its outputs: a full rebuild still gives byte-identical human.glb, elf.glb and atlases. Every improvement below is switched on only for bodies marked `refined` in [bodies.py](../tools/bodies.py), which today means the halflings. I propose applying them to the human and elf next, as a separate reviewed step, because it would change their look slightly.
+
+* **A body is a table entry.** A recipe of MakeHuman targets, a rig entry (landmark heights, girths, limb lengths) and a motion entry make a new body. Patterns are written against landmarks (`body.z()` maps a human height to this body's) instead of fixed metres, so the same garment code cut the halflings.
+* **Faces keep their triangles.** Before thinning, the mesh is magnified around the face and shrunk back afterwards, so Blender's decimation spends its budget there. The face reads cleanly at the same total (about 3,000 skin triangles).
+* **One skin, no seams.** The skin is welded into one surface with UVs per corner. Vertices on atlas seams are pinned during thinning and the UVs are carried across afterwards, chart by chart. The atlas gives the face a chart up to 3.6 times larger, and unpainted texels are filled with skin tone, so mipmaps can't bleed white.
+* **Paint follows the mesh.** The lip line is measured from the real mouth instead of a landmark box, so lips sit where the mouth is. Freckles, liner and blush are per-body numbers.
+* **Curly hair.** A new generator builds sculpted curls on a geodesic sphere with a hairline curve per body, alongside the swept shells.
+* **Cloth that stays outside the body.** Skirts fall straight from their fullest point. The belt is fitted to the shirt it sits on. Skirts and the breeches hidden under them share one set of weights, so a raised thigh can't come through. Mantles sit higher on the shoulders and the cloth behind each upper arm follows that arm; the hood's cape takes the same weights. On the halflings this removes the two faults the human and elf still show: a sleeve through the cape in the walk and run, and breeches through the linen in the run.
+* **Stride belongs to the body.** [character.gd](../game/character.gd) holds, per body, the ground covered by a walk and run cycle, the sword's point, the swing's reach and the hand's size. tests/traveler.gd now checks that a planted boot passes under each body at the speed of travel. That check found the elf's feet sliding 3.5%, because she is drawn 1.035 larger on the human's stride; her stride constant is corrected.
+* **Faster iteration.** `--only=halfling_m,halfling_f` rebuilds two bodies in about 40 s; `--quick` skips the clips. [sheet.py](../tools/sheet.py) tiles review frames into the contact sheets linked here.
+
+### In the game
+
+**F7** in solo play now steps through human, elf, halfling man and halfling woman. Launching with `-- --elf`, `-- --halfling_m` or `-- --halfling_f` starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
+
+[traveler.gd](../game/traveler.gd) mounts the model for the body's skeleton and swaps it when the body changes skeleton. The footing shade, the healing halo and ripple, the hand stone and the swing streak scale with the body, and the satchel mirror steps closer to a small traveller without hiding that they are small. Unchanged, and worth your judgement: movement speed, melee range and collision are the same for every body, so a halfling's sword visibly reaches about 0.9 m where the human's reaches 1.4 m, while hits land at the same range. Name tags, companions and remote players are still drawn as humans.
+
+### Cost
+
+| Measured on Linux, Godot 4.7.2, Compatibility, llvmpipe | Human | Elf | Halfling man | Halfling woman |
+| --- | --- | --- | --- | --- |
+| Flax shirt, Ember, sword (sum of pieces) | 10,823 | 11,839 | 11,775 | 11,896 |
+| GLB on disk | 0.88 MB | 0.81 MB | 1.03 MB (with clips) | 0.93 MB |
+| Skin atlas | 0.16 MB | 0.14 MB | 0.23 MB | 0.19 MB |
+
+24 travellers at play zoom, 96 draw calls each time: human and elf 784,701 primitives (10,899 triangles a character, 11,986 at most); all four bodies 802,485 (11,146 / 12,005); halflings only 825,519 (11,466 / 12,005). A halfling is about 5% heavier than the human and elf mix, from the denser face and the curls, and stays inside the 8–12k budget apart from the hooded linen at 12,005. Software rendering can't measure M1 frame time; check F3 on the Mac.
+
+### Known compromises
+
+* Curls are a sculpted shell like the other hair, so they don't move.
+* The halfling woman shares the man's skeleton at 0.955, so her hands and stride are his scaled, not her own.
+* The run's longest stride opens the linen's front slit over the raised knee. It reads as cloth, not as a fault, in the frames.
+* The elf and human keep their two known cloth faults until the refinements are applied to them.
+
 
 ## 0.37 · Rebuilt from one skeleton
 
@@ -26,10 +75,10 @@ One skinned mesh and one material per character. [character.gd](../game/characte
 
 ### Source record
 
-All body inputs are from MakeHuman (makehumancommunity/makehuman) at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482, Data Collection AB, Joel Palmius and Jonas Hauquier. [tools/makehuman.py](../tools/makehuman.py) downloads 76 files and checks each against the SHA-256 in [makehuman.json](../tools/makehuman.json): the hm08 base mesh, macro and detail targets (gender, muscle, weight, height, proportions, breasts, face, ears), the default skeleton and its weights.
+All body inputs are from MakeHuman (makehumancommunity/makehuman) at commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482, Data Collection AB, Joel Palmius and Jonas Hauquier. [tools/makehuman.py](../tools/makehuman.py) downloads 103 files (76 before the halflings) and checks each against the SHA-256 in [makehuman.json](../tools/makehuman.json): the hm08 base mesh, macro and detail targets (gender, muscle, weight, height, proportions, breasts, face, ears, and for the halflings cheeks, chin, nose, mouth, head shape, hips and stomach), the default skeleton and its weights. The 27 added targets come from the same commit under the same CC0 terms; the 76 earlier hashes are unchanged.
 
 * **Licence.** The repository's [LICENSE.md](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) places the base mesh and targets under CC0 1.0 (sections C and D). The skeleton and weight files state CC0 in their own headers. CC0 allows modification, commercial use and redistribution without attribution. Nothing from MakeHuman's community asset downloads is used.
-* **Changes.** Morphed into two bodies, posed into the game's rest pose, heads enlarged, elf ears reshaped, decimated, re-weighted onto the game's 17 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
+* **Changes.** Morphed into four bodies, posed into the game's rest pose, heads enlarged, elf and halfling ears reshaped, halfling limbs and trunk reproportioned, decimated, re-weighted onto the game's 17 bones and split into pieces. Skin, eyes, lips and brows are painted by script. Hair, beard, clothing, sword, colour slots and clips are original project work by Codex under creator direction.
 * **Credit.** None is required. A courtesy credit, "Bodies based on MakeHuman (CC0)", is welcome but optional. No public licence for the project's own work is implied.
 
 No other third-party assets, textures, motion libraries or references are included.
@@ -45,9 +94,9 @@ python3 tools/makehuman.py /tmp/makehuman
 godot --headless --path game --import
 ```
 
-Add `--quick` after the output folder to skip baking the clips while iterating. The generator writes human.glb (with the six clips), elf.glb (pieces only; she plays the human's clips) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 5642a888…, elf.glb ce0d2abf…, fabric.png d0e58557…). The three character textures import with mipmaps and without VRAM compression.
+Add `--quick` after the output folder to skip baking the clips while iterating, and `--only=halfling_m,halfling_f` to rebuild just the named bodies. The generator writes human.glb and halfling_m.glb (each with its six clips), elf.glb and halfling_f.glb (pieces only; each plays the clips of the body whose skeleton it shares) and a skin atlas for each. Editable sources are the scripts: [bodies.py](../tools/bodies.py) (morph, pose, skeleton fit), [pieces.py](../tools/pieces.py) (skin, eyes, brows, hair, beard), [garments.py](../tools/garments.py) (clothing, sword), [paintskin.py](../tools/paintskin.py) (atlas) and [characters.py](../tools/characters.py) (Blender export and clips). Then run `python3 tools/fabric.py game/art/character/fabric.png` (NumPy only) for the detail texture. Two builds into fresh folders gave byte-identical GLBs and PNGs, matching the committed files (human.glb 5642a888…, elf.glb ce0d2abf…, halfling_m.glb 62883fa9…, fabric.png d0e58557…). The character textures import with mipmaps and without VRAM compression.
 
-**Review renders.** From game/, with a display: `godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode>`, where mode is heads, bodies, motion, lineup, healer or residents. `tests/crowd.gd` puts 24 dressed travellers on screen at play zoom and prints the cost.
+**Review renders.** From game/, with a display: `godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode>`, where mode is heads, bodies, motion, lineup, healer or residents. Add `who=halfling_m,halfling_f` (any bodies, comma separated) to choose who is rendered; tests/crowd.gd takes the same argument. `tests/crowd.gd` puts 24 dressed travellers on screen at play zoom and prints the cost.
 
 ### Cost
 

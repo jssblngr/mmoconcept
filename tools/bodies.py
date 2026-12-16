@@ -25,6 +25,36 @@ SOLE = 0.016
 HEIGHT = {"human": 1.76, "elf": 1.76}
 ELF_SCALE = 1.035
 
+# Heights of the human's landmarks. Every cut in pieces.py and garments.py was
+# first written in these metres. Body.z() carries such a height onto another
+# skeleton, so one cutting pattern serves every race.
+REF = {"sole": SOLE, "ankle": .09, "knee": .529, "hip": .948, "chest": 1.038, "shoulder": 1.366, "neck": 1.519}
+ORDER = ("sole", "ankle", "knee", "hip", "chest", "shoulder", "neck")
+
+# The human's head against MakeHuman's: enlarged 12%, then scaled back to height.
+HUMAN_HEAD = 1.1034
+# Skeletons other than the human's. Each race is shaped at "pattern size",
+# where its head is as large as the human's, so every measure on the head
+# carries over unchanged; tools/characters.py then scales the finished pieces
+# and joints by `bake`. Heights are where the landmarks land at pattern size.
+# `girth` is how wide the body is against the human's at each landmark, `arm`
+# and `hand` how long, and `stance` how far each foot moves in under the hip. The last three scale the cutting patterns: `cloth` for
+# seam allowances, trims and buckles, `tall` for lengths down the body and
+# `wide` for distances across it.
+RIGS = {
+    # About 1.12 m in boots and under five heads tall: short legs, a long
+    # trunk for the height, a short neck, large hands and feet.
+    "halfling": {
+        "z": {"sole": SOLE, "ankle": .074, "knee": .304, "hip": .53, "chest": .6, "shoulder": .845, "neck": .94},
+        "girth": {"sole": .9, "ankle": .88, "knee": .86, "hip": .78, "chest": .8, "shoulder": .79, "neck": .86},
+        "arm": .74, "arm_girth": 1.1, "hand": 1.12, "head": 1.0, "bake": .95, "stance": .02,
+        "cloth": .8, "tall": .62, "wide": .78, "blade": .68},
+}
+# Which skeleton each body is bound to, and its size in the game against the
+# body that defines the skeleton.
+SPEC = {"human": {"rig": "human"}, "elf": {"rig": "human", "draw": ELF_SCALE},
+        "halfling_m": {"rig": "halfling"}, "halfling_f": {"rig": "halfling", "draw": .955}}
+
 # MakeHuman's 163 bones collapse onto the 17 game bones. A dict splits weight.
 ARM = {"shoulder01": {"Arm": .78, "Chest": .22}, "upperarm01": "Arm", "upperarm02": "Arm",
        "lowerarm01": "Elbow", "lowerarm02": "Elbow", "wrist": "Hand"}
@@ -110,6 +140,12 @@ class Body:
         for path, w in mh.DETAILS[name].items():
             self.add_target(p, cache / "data/targets" / path, w)
         self.ear = np.zeros(len(p))
+        self.rig = SPEC[name]["rig"]
+        for stem, w in mh.EAR_SHAPES.get(name, {}).items():
+            for side in "lr":
+                moved = self.add_target(p, cache / "data/targets" / stem.format(side), w)
+                if "pointed" in stem:
+                    self.ear = np.maximum(self.ear, moved)
         if name == "elf":
             for path in mh.EARS:
                 moved = self.add_target(p, cache / "data/targets" / path,
@@ -280,12 +316,31 @@ class Body:
         r, t = self.world[bone]
         return r @ self.head(bone) + t
 
+    # Pattern measures: identity on the human skeleton (see RIGS).
+    cloth = tall = wide = hand = neck = collar = blade = bake = 1.0
+    refined = False
+
+    def drop(self, h, d):
+        """A length d measured down from the human height h, on this body."""
+        return d if self.rig == "human" else self.z(h) - self.z(h - d)
+
+    def z(self, h):
+        """A height written for the human, carried to this body's skeleton."""
+        if self.rig == "human":
+            return h
+        rig = RIGS[self.rig]
+        src = [0.0] + [REF[k] for k in ORDER]
+        dst = [0.0] + [rig["z"][k] for k in ORDER]
+        h = np.asarray(h, float)
+        out = np.where(h > src[-1], dst[-1] + (h - src[-1]) * rig["head"], np.interp(h, src, dst))
+        return out if out.ndim else float(out)
+
     def to_game(self):
         """Metres, +Z up, +Y forward, +X to the right, soles at SOLE."""
         body = sorted({i for f in self.groups["body"] for i in self.faces[f][1]})
         lo = self.posed[body, 1].min()
         hi = self.posed[body, 1].max()
-        self.scale = (HEIGHT[self.name] - SOLE) / (hi - lo)
+        self.scale = (HEIGHT.get(self.name, 1.76) - SOLE) / (hi - lo)
         self.lo = lo
 
         def convert(p):
@@ -333,11 +388,17 @@ def build(cache, name, joints=None):
     body.pose()
     body.to_game()
     body.bone_weights = body.game_weights()
+    if body.rig != "human":
+        reshape(body, RIGS[body.rig])
+        if joints is not None:
+            fit(body, joints)
+        return body
     enlarge_head(body)
     # The larger head should not make anyone taller: scale back to height.
     skin = sorted({i for f in body.groups["body"] for i in body.faces[f][1]})
     top = body.points[skin, 2].max()
     k = (HEIGHT[name] - SOLE) / (top - SOLE)
+    body.head_scale = 1.12 * k
     body.points = (body.points - [0, 0, SOLE]) * k + [0, 0, SOLE]
     body.joints = {n: (j - [0, 0, SOLE]) * k + [0, 0, SOLE] for n, j in body.joints.items()}
     if name == "elf":
@@ -345,6 +406,65 @@ def build(cache, name, joints=None):
     if joints is not None:
         fit(body, joints)
     return body
+
+
+def reshape(body, rig):
+    """Carry a human-sized body onto a differently proportioned skeleton.
+
+    Every landmark height moves to the rig's, the trunk and legs change girth,
+    each arm shortens about its shoulder and each hand about its wrist, and the
+    head keeps its size. Regions follow the bone weights, so the joins are as
+    smooth as the skinning. The body's own landmarks are the source, so a
+    second body of the same race lands on the same skeleton.
+    """
+    p, w, j = body.points, body.bone_weights, body.joints
+    col = {n: i for i, n in enumerate(BONES)}
+    mine = {"sole": SOLE, "ankle": j["BootR"][2], "knee": j["ShinR"][2], "hip": j["Hips"][2],
+            "chest": j["Chest"][2], "shoulder": j["ArmR"][2], "neck": j["Head"][2]}
+    src = np.array([0.0] + [mine[k] for k in ORDER] + [mine["neck"] + .3])
+    dst = [0.0] + [rig["z"][k] for k in ORDER]
+    dst = np.array(dst + [dst[-1] + .3 * (dst[-1] - dst[-2]) / (src[-2] - src[-3])])
+    wide = np.array([rig["girth"]["sole"]] + [rig["girth"][k] for k in ORDER] + [rig["girth"]["neck"]])
+
+    def trunk(q):
+        q = np.atleast_2d(q)
+        g = np.interp(q[:, 2], src, wide)
+        # Short legs under wide hips would stand astride: bring the feet in.
+        inward = rig["stance"] * np.clip(1 - q[:, 2] / mine["hip"], 0, 1) * np.clip(np.abs(q[:, 0]) / .03, 0, 1)
+        return np.column_stack([q[:, 0] * g - np.sign(q[:, 0]) * inward, q[:, 1] * g, np.interp(q[:, 2], src, dst)])
+
+    def about(pivot, moved, k, axis=None, thick=1.0):
+        def carry(q):
+            d = np.atleast_2d(q) - pivot
+            if axis is not None:
+                along = (d @ axis)[:, None] * axis
+                d = along + (d - along) * thick
+            return moved + d * k
+        return carry
+
+    head = about(j["Head"], trunk(j["Head"])[0], rig["head"] * HUMAN_HEAD)
+    out = trunk(p) * (1 - w[:, [col["Head"]]])
+    out += head(p) * w[:, [col["Head"]]]
+    moved = {n: trunk(j[n])[0] for n in ("Hips", "Chest", "Head", "Cape")}
+    for k in "LR":
+        arm = about(j["Arm" + k], trunk(j["Arm" + k])[0], rig["arm"],
+                    unit(j["Hand" + k] - j["Arm" + k]), rig["arm_girth"])
+        hand = about(j["Hand" + k], arm(j["Hand" + k])[0], rig["arm"] * rig["hand"])
+        wa = w[:, [col["Arm" + k]]] + w[:, [col["Elbow" + k]]]
+        wh = w[:, [col["Hand" + k]]]
+        out += (arm(p) - trunk(p)) * wa + (hand(p) - trunk(p)) * wh
+        for n in ("Thigh", "Shin", "Boot", "Arm"):
+            moved[n + k] = trunk(j[n + k])[0]
+        for n in ("Elbow", "Hand"):
+            moved[n + k] = arm(j[n + k])[0]
+    body.points, body.joints = out, moved
+    body.cloth, body.tall, body.wide, body.bake = rig["cloth"], rig["tall"], rig["wide"], rig["bake"]
+    body.hand = rig["arm"] * rig["hand"]
+    body.neck = (rig["z"]["neck"] - rig["z"]["shoulder"]) / (REF["neck"] - REF["shoulder"])
+    body.collar, body.blade = rig["girth"]["neck"], rig["blade"]
+    # Finishing steps written after the human and elf were approved. They keep
+    # their first cut until the creator asks for these on them too.
+    body.refined = True
 
 
 def enlarge_head(body, k=1.12):

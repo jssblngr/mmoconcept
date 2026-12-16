@@ -89,6 +89,18 @@ def dist_to_points(p, pts):
     return best
 
 
+# Painted character by body: how strongly the cheeks, nose and ears flush, the
+# lash line's width and darkness, and the lip tint.
+LOOKS = {
+    "human": {"blush": 1, "liner": (.0018, .5), "lips": (.97, .8, .78), "shaved": True},
+    "elf": {"blush": 1.25, "liner": (.0022, .62), "lips": (.99, .74, .75)},
+    # Halflings: ruddy and freckled. "under" is the line along the lower lid.
+    "halfling_m": {"blush": 1.5, "liner": (.0013, .32), "under": .08, "lips": (.96, .8, .77),
+                   "shaved": True, "freckles": .5},
+    "halfling_f": {"blush": 1.7, "liner": (.0018, .5), "under": .12, "lips": (1.0, .7, .7), "freckles": .8},
+}
+
+
 def paint(pos, nor, hit, marks, name):
     """Paint the skin multipliers from landmarks. Returns float RGBA."""
     rgb = np.ones(pos.shape)
@@ -98,9 +110,10 @@ def paint(pos, nor, hit, marks, name):
     rgb *= 1 + .035 * noise(p, 90, 1)[..., None]
     cheek = sum(np.exp(-(np.linalg.norm(p - c, axis=-1) / .022) ** 2) for c in marks["cheeks"])
     nose = np.exp(-(np.linalg.norm(p - marks["nose"], axis=-1) / .014) ** 2)
-    ear = smooth(np.abs(x), marks["skull"], marks["skull"] + .012) * (z > 1.55)
+    look = LOOKS[name]
+    ear = smooth(np.abs(x), marks["skull"], marks["skull"] + .012) * (z > marks.get("ear_floor", 1.55))
     warm = np.clip(.55 * cheek + .5 * nose + .35 * ear, 0, 1)[..., None]
-    rgb *= 1 + warm * (np.array([.04, -.07, -.06]) * (1.25 if name == "elf" else 1))
+    rgb *= 1 + warm * (np.array([.04, -.07, -.06]) * look["blush"])
     # Eye sockets and lid creases read as soft shadow at close range.
     for eye in marks["eyes"]:
         d = p - eye["centre"]
@@ -108,9 +121,9 @@ def paint(pos, nor, hit, marks, name):
         rgb *= 1 - .1 * socket[..., None]
         lid = dist_to_points(p, eye["upper"])
         lower = dist_to_points(p, eye["lower"])
-        liner = np.exp(-(lid / (.0022 if name == "elf" else .0018)) ** 2)
-        rgb *= 1 - (.62 if name == "elf" else .5) * liner[..., None]
-        rgb *= 1 - .2 * np.exp(-(lower / .0015) ** 2)[..., None]
+        liner = np.exp(-(lid / look["liner"][0]) ** 2)
+        rgb *= 1 - look["liner"][1] * liner[..., None]
+        rgb *= 1 - look.get("under", .2) * np.exp(-(lower / .0015) ** 2)[..., None]
         crease = np.exp(-((lid - .007) / .003) ** 2) * (z > eye["centre"][2])
         rgb *= 1 - .1 * crease[..., None]
     # Lips: from the measured lip line, fuller below the parting.
@@ -118,15 +131,35 @@ def paint(pos, nor, hit, marks, name):
     half = m["width"] / 2
     across = np.clip(1 - (np.abs(x - m["centre"][0]) / half) ** 2.2, 0, 1)
     dz = z - m["centre"][2]
-    upper = np.clip(1 - (dz / (m["upper"] * (.35 + .65 * across))) ** 2, 0, 1) * (dz >= 0)
+    bow = 1
+    if "line" in m:
+        # The parting follows the mouth's own curve, and the upper lip dips in the middle.
+        dz = z - (m["line"][0] + m["line"][1] * np.minimum(np.abs(x - m["centre"][0]), half) ** 2)
+        bow = 1 - .2 * np.exp(-((x - m["centre"][0]) / (.09 * m["width"])) ** 2)
+    upper = np.clip(1 - (dz / (m["upper"] * bow * (.35 + .65 * across))) ** 2, 0, 1) * (dz >= 0)
     lower = np.clip(1 - (dz / (m["lower"] * (.4 + .6 * across))) ** 2, 0, 1) * (dz < 0)
     lips = (smooth(upper + lower, 0, .35) * across ** .35 * (y > m["centre"][1] - .02))[..., None]
-    tint = np.array([.99, .74, .75]) if name == "elf" else np.array([.97, .8, .78])
+    tint = np.array(look["lips"])
     rgb = rgb * (1 - lips) + rgb * tint * lips
     parting = np.exp(-(dz / .0012) ** 2) * across ** .6 * (y > m["centre"][1] - .02)
     rgb *= 1 - .45 * parting[..., None]
+    if "line" in m:
+        # A soft light on the fullest part of the lower lip.
+        full = np.exp(-((dz + .5 * m["lower"]) / (.3 * m["lower"])) ** 2) * across ** 2 * (y > m["centre"][1] - .02)
+        rgb *= 1 + .07 * full[..., None]
+    if look.get("freckles"):
+        # Freckles scattered over the nose and cheeks, thickest on the bridge.
+        r = np.random.default_rng(len(name) * 7 + 5)
+        spots = np.zeros(x.shape)
+        near = (y > marks["eye_y"] - .03) & hit
+        for _ in range(110):
+            fx, fz = r.normal(0, .03), marks["nose"][2] + .012 + r.normal(0, .011)
+            size = r.uniform(.0007, .0013)
+            d2 = (x[near] - fx) ** 2 + (z[near] - fz) ** 2
+            spots[near] = np.maximum(spots[near], r.uniform(.5, 1) * np.exp(-d2 / size ** 2))
+        rgb *= 1 - (look["freckles"] * .3 * spots)[..., None] * np.array([.6, 1, 1.2])
     # A shaved shadow along his jaw and upper lip.
-    if name == "human":
+    if look.get("shaved"):
         jaw = smooth(m["centre"][2] + .03 - z, 0, .02) * smooth(z, m["centre"][2] - .07, m["centre"][2] - .045)
         lip = np.exp(-((dz - .012) / .007) ** 2) * (np.abs(x) < half * 1.1)
         beard = np.clip(jaw * (y > marks["jaw_back"]) + lip, 0, 1) * (1 + .3 * noise(p, 900, 3))
@@ -143,7 +176,7 @@ def paint(pos, nor, hit, marks, name):
     return out
 
 
-IRIS = {"human": (.42, .29, .17), "elf": (.47, .55, .4)}
+IRIS = {"human": (.42, .29, .17), "elf": (.47, .55, .4), "halfling_m": (.36, .42, .2), "halfling_f": (.3, .42, .5)}
 
 
 def paint_eye(size, rect, name):

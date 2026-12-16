@@ -100,12 +100,20 @@ def folds(p, seed, vertical=1.0):
 # ---------------------------------------------------------------- shirts
 
 CUTS = {
-    # name: (hem height, flare at hem, ease on body, sleeve ease, neck opening depth)
+    # Hem height, flare at hem, ease on body, sleeve ease, neck opening depth. Every
+    # measure is written for the human skeleton; Body.z and its pattern scales carry
+    # it to the others.
     ("human", "Tunic"): {"hem": .74, "flare": .05, "ease": .007, "sleeve": .009, "neck": .1, "belt": True},
     ("elf", "Tunic"): {"hem": .8, "flare": .07, "ease": .005, "sleeve": .007, "neck": .085, "belt": True},
     # The Healer's linen: longer, fuller sleeves gathered at laced cuffs, a band collar.
     ("human", "Linen"): {"hem": .64, "flare": .07, "ease": .01, "sleeve": .02, "neck": .07, "belt": True},
     ("elf", "Linen"): {"hem": .64, "flare": .1, "ease": .006, "sleeve": .024, "neck": .06, "belt": True},
+    # Halfling cuts are roomier for the size: a full tunic over the belly, and hers
+    # flares over the hips.
+    ("halfling_m", "Tunic"): {"hem": .68, "flare": .012, "ease": .009, "sleeve": .011, "neck": .09, "belt": True},
+    ("halfling_f", "Tunic"): {"hem": .7, "flare": .03, "ease": .007, "sleeve": .009, "neck": .08, "belt": True},
+    ("halfling_m", "Linen"): {"hem": .6, "flare": .03, "ease": .011, "sleeve": .021, "neck": .065, "belt": True},
+    ("halfling_f", "Linen"): {"hem": .58, "flare": .055, "ease": .008, "sleeve": .024, "neck": .06, "belt": True},
 }
 
 
@@ -122,24 +130,30 @@ def neck_ring(body, marks):
 def shirt(body, name, marks):
     cut = CUTS[(body.name, name)]
     j = body.joints
-    waist = j["Hips"][2] + .05
+    K, T, W = body.cloth, body.tall, body.wide
+    waist = j["Hips"][2] + .05 * K
     centre, nx, ny = neck_ring(body, marks)
     piece = Piece(name)
     # Body and both sleeves from the tights, from the waist up. The helper has no hands,
     # so each sleeve ends at the wrist.
-    top = Cloth(body, "helper-tights", lambda q: q[:, 2] > waist - .03)
+    top = Cloth(body, "helper-tights", lambda q: q[:, 2] > waist - .03 * K)
+    if body.refined:
+        # The cut edge at the waist lies level inside the belt, where a close
+        # belt still covers it.
+        top.flatten_edge(lambda q: (q[:, 2] < waist + .01 * K) & (arm_share(top.w) < .2), waist - .012 * K)
     p, n, w = top.p, top.n, top.w
     arms = arm_share(w)
     # The neckline: a height around the neck, scooped lower in front and a little at
     # the sides. Faces above it go; the edge left behind is snapped onto it.
     theta = np.arctan2(p[:, 0], p[:, 1] - centre[1])
-    cut_z = centre[2] + .005 - cut["neck"] * smooth(np.cos(theta), .25, 1) - .022 * np.sin(theta) ** 2
-    near = np.hypot(p[:, 0] / (nx + .05), (p[:, 1] - centre[1]) / (ny + .06)) < 1
+    cut_z = centre[2] + .005 - cut["neck"] * body.neck * smooth(np.cos(theta), .25, 1) \
+        - .022 * body.neck * np.sin(theta) ** 2
+    near = np.hypot(p[:, 0] / (nx + .05 * W), (p[:, 1] - centre[1]) / (ny + .06 * W)) < 1
     above = near & (p[:, 2] > cut_z) & (arms < .5)
     faces = [f for f in top.faces if above[f].sum() * 2 < len(f)]
     used = np.zeros(len(p), bool)
     used[[i for f in faces for i in f]] = True
-    neckline = used & near & (np.abs(p[:, 2] - cut_z) < .03) & (arms < .5)
+    neckline = used & near & (np.abs(p[:, 2] - cut_z) < (.03 if not body.refined else .028)) & (arms < .5)
     edge = np.zeros(len(p), bool)
     count = {}
     for f in faces:
@@ -152,18 +166,44 @@ def shirt(body, name, marks):
     neckline &= edge
     q = p.copy()
     q[neckline, 2] = cut_z[neckline]
+    if body.refined:
+        # Draw the cut edge into one smooth curve, then put it back on its height.
+        ring_nb = {}
+        for (a, b), c in count.items():
+            if c == 1 and neckline[a] and neckline[b]:
+                ring_nb.setdefault(a, []).append(b)
+                ring_nb.setdefault(b, []).append(a)
+        for _ in range(4):
+            moved = q.copy()
+            for i, nb in ring_nb.items():
+                if len(nb) == 2:
+                    moved[i] = .5 * q[i] + .25 * (q[nb[0]] + q[nb[1]])
+            q = moved
+        th = np.arctan2(q[:, 0], q[:, 1] - centre[1])
+        level = centre[2] + .005 - cut["neck"] * body.neck * smooth(np.cos(th), .25, 1) \
+            - .022 * body.neck * np.sin(th) ** 2
+        q[neckline, 2] = level[neckline]
     q = relax(q, faces, top.edge | neckline, 6)
-    ring = np.where(near, (p[:, 2] - cut_z) / .012 + 2, 9)   # for the binding below
+    ring = np.where(near, (p[:, 2] - cut_z) / (.012 * K) + 2, 9)   # for the binding below
     # Ease: looser over the chest and the upper sleeve, close at the wrist.
     wrist = np.minimum(np.linalg.norm(p - j["HandL"], axis=1), np.linalg.norm(p - j["HandR"], axis=1))
-    sleeve = cut["sleeve"] * smooth(wrist, .02, .16)
-    ease = cut["ease"] * (1 - arms) + sleeve * arms + .003
+    sleeve = cut["sleeve"] * smooth(wrist, .02 * body.hand, .16 * body.hand)
+    ease = (cut["ease"] * (1 - arms) + sleeve * arms + .003) * K
     q = q + n * ease[:, None]
     # Laced cuffs and a bound neckline in the trim colour, and a yoke seam across the back.
-    cuff = (wrist < .06) & (arms > .5)
+    cuff = (wrist < .06 * body.hand) & (arms > .5)
     q[cuff] += n[cuff] * .002
+    if body.refined:
+        # A level sleeve end at the wrist, square to the forearm.
+        for k in "LR":
+            axis = unit(j["Hand" + k] - j["Elbow" + k])
+            end = top.edge & (arms > .5) & (np.linalg.norm(p - j["Hand" + k], axis=1) < .09 * body.hand)
+            along = (q[end] - j["Hand" + k]) @ axis
+            q[end] += np.outer(.004 * body.hand - along, axis)
     binding = near & (ring > 0) & ~cuff
-    yoke = (np.abs(p[:, 2] - (j["ArmR"][2] + .03)) < .006) & (p[:, 1] < centre[1]) & (arms < .5)
+    yoke = (np.abs(p[:, 2] - (j["ArmR"][2] + .03 * T)) < .006) & (p[:, 1] < centre[1]) & (arms < .5)
+    if body.refined:
+        yoke[:] = False     # a squashed row is no longer level enough to read as a seam
     slot = np.full(len(p), 4)
     slot[cuff | binding | yoke] = 5
     shade = folds(p, 3) * (1 - .18 * smooth(-n[:, 2], .3, 1) * (1 - arms))
@@ -172,27 +212,49 @@ def shirt(body, name, marks):
     # Lacing at the front of the neck: a few dark crossings.
     front = q[neckline & (p[:, 1] > centre[1]) & (np.abs(p[:, 0]) < .03)]
     if len(front):
-        lacing(piece, front[np.argmin(front[:, 2])], q[np.array([i for f in faces for i in f])])
+        lacing(piece, front[np.argmin(front[:, 2])], q[np.array([i for f in faces for i in f])], body.neck)
     if cut.get("collar"):
         collar(piece, centre, nx, ny)
     # The skirt of the shirt, from the waist to the hem, flaring.
-    hem = cut["hem"]
-    low = Cloth(body, "helper-skirt", lambda q: (q[:, 2] > hem - .03) & (q[:, 2] < waist + .03))
-    low.flatten_edge(lambda q: q[:, 2] < hem + .02, hem)
-    low.flatten_edge(lambda q: q[:, 2] > waist - .02, waist + .006)
+    hem = body.z(cut["hem"])
+    low = Cloth(body, "helper-skirt", lambda q: (q[:, 2] > hem - .03 * K) & (q[:, 2] < waist + .03 * K))
+    low.flatten_edge(lambda q: q[:, 2] < hem + .02 * K, hem)
+    low.flatten_edge(lambda q: q[:, 2] > waist - .02 * K, waist + .006 * K)
     p, n, w = low.p, low.n, low.w
     t = smooth(waist - p[:, 2], 0, waist - hem)
     out = unit_rows(np.column_stack([p[:, 0], p[:, 1] - .01, np.zeros(len(p))]))
-    q = p + out * (cut["ease"] + .012 + cut["flare"] * t ** 1.4)[:, None]
+    q = p + out * ((cut["ease"] + .012 + cut["flare"] * t ** 1.4) * K)[:, None]
+    if body.refined:
+        # Cloth hangs from the fullest part of the hips and seat: below it the
+        # skirt falls straight and never draws in under them.
+        ang = np.arctan2(q[:, 0], q[:, 1] - .01)
+        rad = np.hypot(q[:, 0], q[:, 1] - .01)
+        full = rad.copy()
+        for k in range(len(q)):
+            above = (np.abs(np.angle(np.exp(1j * (ang - ang[k])))) < .16) & (q[:, 2] >= q[k, 2])
+            full[k] = rad[above].max()
+        q[:, 0], q[:, 1] = q[:, 0] * full / rad, .01 + (q[:, 1] - .01) * full / rad
     # A weighted hem: a band of trim and a slight inward roll.
-    band = p[:, 2] < hem + .025
+    band = p[:, 2] < hem + .025 * K
     slot = np.where(band, 5, 4)
     shade = folds(p, 5, 2.5) * (.94 + .06 * (1 - t))
     # Riding slits at the front and back, so each half of the skirt follows its own leg.
     faces, q, shade, slot, t = slit(low.faces, q, shade, slot, t, p, hem + (waist - hem) * .55)
-    w = skirt_weights(q, t)
+    w = skirt_weights(q, t) if not body.refined else hang(body, q)[0]
     piece.add(q, faces, np.repeat(shade[:, None], 3, 1), w, slot)
     return piece
+
+
+def hang(body, q):
+    """Bone weights of anything worn under or as a skirt on a refined body.
+
+    Every skirt hands over from the hips to the legs at the same rate, set by
+    the shortest one, and the breeches under them do the same. Layers that
+    move alike cannot pass through each other.
+    """
+    waist = body.joints["Hips"][2] + .05 * body.cloth
+    hem = body.z(max(cut["hem"] for (who, _), cut in CUTS.items() if who == body.name))
+    return skirt_weights(q, smooth(waist - q[:, 2], 0, waist - hem), .2 * body.wide), hem
 
 
 def slit(faces, q, shade, slot, t, p, top):
@@ -215,10 +277,12 @@ def slit(faces, q, shade, slot, t, p, top):
     return out, q, np.concatenate([shade, shade[idx]]), np.concatenate([slot, slot[idx]]), t
 
 
-def skirt_weights(q, t):
+def skirt_weights(q, t, width=None):
     """From the hips at the waist to mostly the leg on its own side at the hem."""
     out = np.zeros((len(q), len(BONES)))
     side = np.abs(q[:, 0]) / np.maximum(np.abs(q[:, 0]).max(), 1e-9)
+    if width:
+        side = np.clip(np.abs(q[:, 0]) / width, 0, 1)
     leg = t ** .8 * (.92 - .3 * side)
     out[:, B["Hips"]] = 1 - leg
     right = q[:, 0] > 0
@@ -248,19 +312,19 @@ def collar(piece, centre, nx, ny):
     piece.add(pts, faces, np.full(3, .95), w, 5)
 
 
-def lacing(piece, bottom, surface):
+def lacing(piece, bottom, surface, k=1.0):
     """A short laced opening down the front of the shirt from the neckline: a dark
     slit and three leather crossings lying on the cloth."""
     w = np.zeros(len(BONES))
     w[B["Chest"]] = 1
-    front = surface[surface[:, 1] > bottom[1] - .06]
+    front = surface[surface[:, 1] > bottom[1] - .06 * k]
 
     def on_cloth(x, z, lift=.0025):
         d = np.hypot(front[:, 0] - x, front[:, 2] - z)
         near = front[d < max(.012, d.min() + .004)]
         return np.array([x, near[:, 1].max() + lift, z])
 
-    top, depth = bottom[2] + .004, .058
+    top, depth = bottom[2] + .004, .058 * k
     # The slit: a narrow dark strip, wider at the neck.
     rows = np.linspace(0, 1, 6)
     pts, faces = [], []
@@ -273,10 +337,10 @@ def lacing(piece, bottom, surface):
     piece.add(np.array(pts), faces, np.full(3, .8), w, "dark")
     # Laces crossing it, each a thin flat cord.
     for i in range(3):
-        z = top - .012 - i * .016
+        z = top - (.012 + i * .016) * k if k != 1 else top - .012 - i * .016
         for s in (-1, 1):
             a = on_cloth(-.011 * s, z)
-            b = on_cloth(.011 * s, z - .013)
+            b = on_cloth(.011 * s, z - .013 * k)
             d = np.array([0, 0, .0017])
             piece.add([a - d, b - d, b + d, a + d], [[0, 1, 2, 3]], np.full(3, .9), w, "leather")
 
@@ -297,23 +361,43 @@ def outline(body, groups, z, n=32, band=.012):
     return c, a, out
 
 
-def belt(body, marks):
+def belt(body, marks, shirts=()):
     """A leather belt at the waist with a brass buckle. Covers the shirt's seam."""
     piece = Piece("Belt")
-    z = body.joints["Hips"][2] + .045
-    c, a, r = outline(body, ("helper-skirt", "helper-tights"), z, 32, .02)
-    r = r + .016
+    K = body.cloth
+    z = body.joints["Hips"][2] + .045 * K
+    c, a, r = outline(body, ("helper-skirt", "helper-tights"), z, 32, .02 * K)
+    r = r + .016 * K
+    rings = [r, r]
+    if body.refined and shirts:
+        # Worn on the shirt, not on the body under it. Each edge of the belt
+        # follows the fullest shirt around it, so the band leans with the cloth
+        # over the hollow of the back and the seat below it.
+        rings = []
+        for lo, hi in ((-.05, .012), (-.005, .03)):
+            own = np.zeros(len(a))
+            for shirt in shirts:
+                p, _, _, _, w, _ = shirt.arrays()
+                p = p[(arm_share(w) < .2) & (p[:, 2] > z + lo * K) & (p[:, 2] < z + hi * K)]
+                ang = np.arctan2(p[:, 0], p[:, 1] - c[1])
+                rad = np.hypot(p[:, 0], p[:, 1] - c[1])
+                turn = np.abs(np.angle(np.exp(1j * (ang[None] - a[:, None]))))
+                near = np.where(turn < np.pi / len(a), rad[None], 0).max(1)
+                wide = np.where(turn < 2.2 * np.pi / len(a), rad[None], 0).max(1)
+                own = np.maximum(own, np.where(near > 0, near, wide))
+            rings.append(np.maximum(own, .5 * own + .25 * (np.roll(own, 1) + np.roll(own, -1))) + .0045)
+        r = np.maximum(*rings)
     n = len(a)
-    ring = np.column_stack([r * np.sin(a), c[1] + r * np.cos(a)])
-    pts = np.concatenate([np.column_stack([ring, np.full(n, z + h)]) for h in (-.018, .018)])
+    pts = np.concatenate([np.column_stack([q * np.sin(a), c[1] + q * np.cos(a), np.full(n, z + h * K)])
+                          for q, h in zip(rings, (-.018, .018))])
     faces = [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
     w = np.zeros((len(pts), len(BONES)))
     w[:, B["Hips"]] = 1
     piece.add(pts, faces, np.full(3, .9), w, "leather")
     # Buckle: a small raised plate at the front, a little off centre.
-    front = np.array([.03, c[1] + r[n // 2] + .002, z])
+    front = np.array([.03 * K, c[1] + r[n // 2] + .002, z])
     box = np.array([[x, y, h] for h in (-.017, .017) for x, y in
-                    ((-.016, 0), (.016, 0), (.016, .006), (-.016, .006))]) + front
+                    ((-.016, 0), (.016, 0), (.016, .006), (-.016, .006))]) * K + front
     faces = [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]
     piece.add(box, faces, np.full(3, 1.0), w[0], "metal")
     return piece
@@ -324,46 +408,56 @@ def belt(body, marks):
 def breeches(body):
     """Trousers from the tights, waist to mid-shin, tucked into the boots."""
     j = body.joints
-    waist = j["Hips"][2] + .06
+    Z, K, T, W = body.z, body.cloth, body.tall, body.wide
+    waist = j["Hips"][2] + .06 * K
     piece = Piece("Breeches")
-    cloth = Cloth(body, "helper-tights", lambda q: (q[:, 2] < waist) & (q[:, 2] > .3))
+    cloth = Cloth(body, "helper-tights", lambda q: (q[:, 2] < waist) & (q[:, 2] > Z(.3)))
     cloth.faces = [f for f in cloth.faces if arm_share(cloth.w[f]).max() < .3]
     p, n, w = cloth.p, cloth.n, cloth.w
     legs = leg_share(w)
-    thigh = smooth(p[:, 2], .45, .75)
+    thigh = smooth(p[:, 2], Z(.45), Z(.75))
     # Close at the waistband, under the shirt; fuller over the thigh; gathered into the boot.
-    ease = (.008 + .012 * thigh + .004 * (1 - legs)) * smooth(waist - .02 - p[:, 2], 0, .12) + .002
+    ease = (.008 + .012 * thigh + .004 * (1 - legs)) * smooth(waist - .02 * K - p[:, 2], 0, .12 * T) + .002
     # Under every shirt's skirt (the shortest hem is .64 m) the breeches are never
     # seen except through the slits. Draw them in there, so a thigh raised in the
     # run or the swing stays behind the skirt instead of pushing through it.
-    ease -= .022 * smooth(p[:, 2], .68, .78)
+    ease -= .022 * smooth(p[:, 2], Z(.68), Z(.78))
     # Likewise inside the boot shaft (its top is at .41 m): tucked in, never seen.
-    ease -= .014 * smooth(.43 - p[:, 2], 0, .03)
-    q = relax(p + n * ease[:, None], cloth.faces, cloth.edge, 3)
-    shade = folds(p, 7, 2) * (1 - .1 * smooth(.1 - np.abs(p[:, 0]), 0, .1) * smooth(.95 - p[:, 2], 0, .1))
+    ease -= .014 * smooth(Z(.43) - p[:, 2], 0, .03 * T)
+    q = relax(p + n * (ease * K)[:, None], cloth.faces, cloth.edge, 3)
+    shade = folds(p, 7, 2) * (1 - .1 * smooth(.1 * W - np.abs(p[:, 0]), 0, .1 * W)
+                              * smooth(Z(.95) - p[:, 2], 0, .1 * T))
     # Knee creases.
-    knee = np.exp(-((p[:, 2] - j["ShinR"][2]) / .03) ** 2) * (p[:, 1] < j["ShinR"][1])
+    knee = np.exp(-((p[:, 2] - j["ShinR"][2]) / (.03 * T)) ** 2) * (p[:, 1] < j["ShinR"][1])
     shade *= 1 - .12 * knee
+    if body.refined:
+        # Under the skirt the breeches move as the skirt does, so a raised
+        # thigh carries the cloth with it and cannot come through. Below the
+        # shortest hem, where they show, they follow the leg alone.
+        like, hem = hang(body, q)
+        hidden = smooth(q[:, 2], hem, hem + .04 * T)[:, None]
+        w = w * (1 - hidden) + like * hidden
     piece.add(q, cloth.faces, np.repeat(shade[:, None], 3, 1), w, "pants")
     return piece
 
 
 def boots(body):
     """Calf boots with a turned cuff and a stitched welt at the sole."""
-    top = .41
+    Z, K, T = body.z, body.cloth, body.tall
+    top = Z(.41)
     piece = Piece("Boots")
     cloth = Cloth(body, "helper-tights", lambda q: q[:, 2] < top)
     # Every vertex of the top edge goes onto one level line, then the shaft below
     # is relaxed so no triangle is left stretched up to meet it.
-    level = cloth.flatten_edge(lambda q: q[:, 2] > .25, top)
-    even = relax(cloth.p, cloth.faces, cloth.edge | (cloth.p[:, 2] < top - .09), 6)
+    level = cloth.flatten_edge(lambda q: q[:, 2] > Z(.25), top)
+    even = relax(cloth.p, cloth.faces, cloth.edge | (cloth.p[:, 2] < top - .09 * T), 6)
     cloth.p[:, 2] = even[:, 2]          # heights only, so the shaft keeps its girth
     p, n, w = cloth.p, cloth.n, cloth.w
-    foot = p[:, 2] < .1
+    foot = p[:, 2] < Z(.1)
     # The turned cuff: the top 5 cm folds down over the shaft and stands a little
     # proud of it, following the leg all the way round.
-    cuff = smooth(p[:, 2], top - .058, top - .048)
-    ease = .006 + .004 * smooth(p[:, 2], .15, .35) + .002 * foot + .009 * cuff
+    cuff = smooth(p[:, 2], top - .058 * T, top - .048 * T)
+    ease = (.006 + .004 * smooth(p[:, 2], Z(.15), Z(.35)) + .002 * foot + .009 * cuff) * K
     q = p + n * ease[:, None]
     # A flat sole: everything near the ground sits on it.
     sole = q[:, 2] < .022
@@ -373,9 +467,9 @@ def boots(body):
     # A darker welt where the upper meets the sole.
     shade *= 1 - .2 * np.exp(-((q[:, 2] - .022) / .005) ** 2)
     # The cuff's lower edge throws a thin shadow on the shaft; its rim is worn paler.
-    shade *= 1 - .3 * np.exp(-((p[:, 2] - (top - .06)) / .006) ** 2)
+    shade *= 1 - .3 * np.exp(-((p[:, 2] - (top - .06 * T)) / (.006 * T)) ** 2)
     shade *= .9 + .1 * cuff
-    shade *= 1 + .12 * smooth(p[:, 2], top - .012, top)
+    shade *= 1 + .12 * smooth(p[:, 2], top - .012 * T, top)
     piece.add(q, cloth.faces, np.repeat(shade[:, None], 3, 1), w, slot)
     return piece
 
@@ -404,24 +498,27 @@ class Hull:
     def __init__(self, body):
         ids = np.concatenate([group_ids(body, "body"), group_ids(body, "helper-tights")])
         p = body.points[ids]
-        keep = (p[:, 2] > .3) & (p[:, 2] < 1.6)
+        keep = (p[:, 2] > body.z(.3)) & (p[:, 2] < body.z(1.6))
         self.p = p[keep]
         self.arm = arm_share(body.bone_weights[ids[keep]]) > .3
-        self.cy = float(np.median(self.p[np.abs(self.p[:, 2] - 1.3) < .05, 1]))
+        self.cy = float(np.median(self.p[np.abs(self.p[:, 2] - body.z(1.3)) < .05 * body.tall, 1]))
+        self.tall, self.wide = body.tall, body.wide
 
-    def radius(self, a, h, band=.03, torso=None):
+    def radius(self, a, h, band=None, torso=None):
         """Largest distance from the axis in direction a (0 = behind) at height h and above.
         Where `torso` is set, the arms are left out: a drape there hangs between them."""
+        band = .03 * self.tall if band is None else band
         rel = self.p - [0, self.cy, 0]
         ang = np.arctan2(rel[:, 0], -rel[:, 1])
         r = np.hypot(rel[:, 0], rel[:, 1])
         out = np.zeros(len(a))
         torso = np.zeros(len(a), bool) if torso is None else torso
         for i, (ai, hi) in enumerate(zip(a, h)):
-            sel = (np.abs(np.angle(np.exp(1j * (ang - ai)))) < .18) & (rel[:, 2] > hi - band) & (rel[:, 2] < hi + .25)
+            sel = (np.abs(np.angle(np.exp(1j * (ang - ai)))) < .18) & (rel[:, 2] > hi - band) \
+                & (rel[:, 2] < hi + .25 * self.tall)
             if torso[i]:
                 sel &= ~self.arm
-            out[i] = r[sel].max() if sel.any() else .12
+            out[i] = r[sel].max() if sel.any() else .12 * self.wide
         return out
 
 
@@ -441,8 +538,9 @@ def band_steps(n, lo, hi, edge, gap, ends=(True, True)):
 def mantle(body, name, marks, hull):
     spec = MANTLES[name]
     j = body.joints
+    Z, K, T, W = body.z, body.cloth, body.tall, body.wide
     neck = marks["eye_z"] - .155
-    shoulder = j["ArmR"][2] + .07
+    shoulder = j["ArmR"][2] + .07 * T
     rows = 15
     half = np.pi - spec["open"]
     edge = spec["trim"] / .2      # the front edges' trim, in radians at shoulder radius
@@ -450,30 +548,37 @@ def mantle(body, name, marks, hull):
     cols = len(a)
     back = (1 + np.cos(a)) / 2           # 1 behind, 0 in front
     # Length: front, sides, then the drape behind, which is narrower than the shoulders.
-    fs = spec["front"] + (spec["side"] - spec["front"]) * smooth(back, 0, .5)
+    fs = Z(spec["front"]) + (Z(spec["side"]) - Z(spec["front"])) * smooth(back, 0, .5)
     drape = smooth(back, .74, .94)
-    hem = fs + (spec["back"] - fs) * drape
+    hem = fs + (Z(spec["back"]) - fs) * drape
     if spec["tails"]:
         # Two swallow tails either side of the spine, notched between.
         tail = np.exp(-((np.abs(a) - .4) / .2) ** 2)
-        hem = hem + (1 - tail) * drape * .38 - .02
+        hem = hem + (1 - tail) * drape * .38 * T - .02 * T
     # Rows run from the collar to the hem, closer together over the shoulder,
     # with a trim band at the hem.
     span = neck - .01 - hem
-    t = np.clip(spec["trim"] / span, .01, .2)
-    base = (np.linspace(0, 1, rows) ** 1.6)[None, :] * (1 - t - .012 / span)[:, None]
+    t = np.clip(spec["trim"] * K / span, .01, .2)
+    base = (np.linspace(0, 1, rows) ** 1.6)[None, :] * (1 - t - .012 * K / span)[:, None]
     u = np.concatenate([base, (1 - t)[:, None], np.ones((cols, 1))], 1)
     nrow = u.shape[1]
     pts = np.zeros((cols, nrow, 3))
-    collar_r = .082
+    collar_r = .082 * body.collar
+    # How far the cloth stands off the shoulders. A refined body's sits higher,
+    # so a sleeve swung back in the walk stays under it.
+    seat = .024 if body.refined else .014
     for k in range(nrow):
         f = u[:, k]
         h = neck - .01 - span * f
-        r_body = hull.radius(a, h, torso=(drape > .2) & (h < shoulder - .12))
+        r_body = hull.radius(a, h, torso=(drape > .2) & (h < shoulder - .12 * T))
         # Over the shoulder the cloth sits on the body; below it falls clear, flaring
         # more behind than in front.
-        lift = .014 + .02 * smooth(shoulder - h, 0, .2) \
-            + spec["flare"] * smooth(shoulder - h, .1, .6) * (.35 + .65 * back)
+        lift = (seat + .02 * smooth(shoulder - h, 0, .2 * T)
+                + spec["flare"] * smooth(shoulder - h, .1 * T, .6 * T) * (.35 + .65 * back)) * K
+        if body.refined:
+            # More room behind each shoulder, where the upper arm swings back.
+            lift = lift + .03 * K * np.exp(-((np.abs(a) - .95) / .55) ** 2) \
+                * smooth(shoulder + .03 * T - h, 0, .1 * T) * (1 - smooth(shoulder - h, .3 * T, .5 * T))
         r = np.maximum(r_body + lift, collar_r) if k > 0 else np.full(cols, collar_r + .01)
         # Folds deepen toward the hem.
         r *= 1 + (.02 + .04 * f) * f * np.sin(spec["folds"] * a + 1.7 * np.sin(3 * a)) * (.3 + .7 * back)
@@ -496,26 +601,38 @@ def mantle(body, name, marks, hull):
         # A starry border: pale flecks along the hem band.
         star = (np.arange(cols)[:, None] % 4 == 0) & (np.arange(nrow)[None, :] == nrow - 1)
         shade = np.where(star, 1.35, shade)
-    piece.add(flat, faces, np.repeat(shade.ravel()[:, None], 3, 1), mantle_weights(flat, j, hull), slot)
+    piece.add(flat, faces, np.repeat(shade.ravel()[:, None], 3, 1), mantle_weights(flat, j, hull, body), slot)
     # Rolled collar and a brooch at the right shoulder, holding the fronts.
-    ring, rfaces = ring_tube(np.array([0, hull.cy + .005, neck - .005]), .092, .085, spec["collar"], 32)
+    ring, rfaces = ring_tube(np.array([0, hull.cy + .005, neck - .005]), .092 * body.collar,
+                             .085 * body.collar, spec["collar"] * K, 32)
     a2 = np.arctan2(ring[:, 0], -(ring[:, 1] - hull.cy))
     rfaces = [f for f in rfaces if np.abs(a2[f]).max() < np.pi - spec["open"] * .7]
     wt = np.zeros((len(ring), len(BONES)))
     wt[:, B["Chest"]] = 1
     piece.add(ring, rfaces, np.full(3, .85), wt, "mantle_trim" if name != "Ember" else "mantle")
-    brooch(piece, np.array([.075, hull.cy + .085, neck - .045]))
+    brooch(piece, np.array([.075 * body.collar, hull.cy + .085 * body.collar, neck - .045 * body.neck]), K ** .5)
     return piece
 
 
-def mantle_weights(p, j, hull):
+def mantle_weights(p, j, hull, body):
     """Chest at the collar, the Cape bone for the drape behind, the arms at the sides."""
+    Z, T, W = body.z, body.tall, body.wide
     w = np.zeros((len(p), len(BONES)))
-    behind = smooth(hull.cy - p[:, 1], -.02, .06)
-    cape = smooth(1.37 - p[:, 2], 0, .3) * behind
-    arm = smooth(np.abs(p[:, 0]) - .12, 0, .1) * smooth(1.45 - p[:, 2], 0, .1) \
-        * (1 - smooth(hull.cy - .08 - p[:, 1], 0, .05))
+    behind = smooth(hull.cy - p[:, 1], -.02 * W, .06 * W)
+    cape = smooth(Z(1.37) - p[:, 2], 0, .3 * T) * behind
+    arm = smooth(np.abs(p[:, 0]) - .12 * W, 0, .1 * W) * smooth(Z(1.45) - p[:, 2], 0, .1 * T) \
+        * (1 - smooth(hull.cy - .08 * W - p[:, 1], 0, .05 * W))
     arm = np.minimum(arm, .75)
+    if body.refined:
+        # The cloth over the back of the upper arm goes with the arm too, so
+        # an arm swung back in the run lifts the cape instead of passing through it.
+        # Only cloth outboard of the shoulder may do so: nearer the spine it would
+        # dive into the back when the same arm swings forward.
+        beside = 1 - smooth(hull.cy - .08 * W - p[:, 1], 0, .05 * W)
+        behind = smooth(np.abs(p[:, 0]) - .15 * W, 0, .04 * W)
+        arm = smooth(np.abs(p[:, 0]) - .12 * W, 0, .1 * W) * smooth(Z(1.45) - p[:, 2], 0, .1 * T) \
+            * np.maximum(beside, behind) * (1 - .2 * smooth(Z(1.2) - p[:, 2], 0, .25 * T))
+        arm = np.minimum(arm, .9)
     rest = 1 - arm
     w[:, B["Chest"]] = rest * (1 - cape)
     w[:, B["Cape"]] = rest * cape
@@ -525,11 +642,11 @@ def mantle_weights(p, j, hull):
     return w
 
 
-def brooch(piece, at):
+def brooch(piece, at, k=1.0):
     """A round brass brooch with a pin."""
     n = 14
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    face = np.column_stack([.016 * np.cos(a), np.zeros(n), .016 * np.sin(a)])
+    face = np.column_stack([.016 * np.cos(a), np.zeros(n), .016 * np.sin(a)]) * k
     pts = np.concatenate([at + face, at + face * .7 + [0, .006, 0], [at + [0, .008, 0]]])
     faces = [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
     faces += [[n + i, n + (i + 1) % n, 2 * n] for i in range(n)]
@@ -565,7 +682,8 @@ def hood(body, marks, hull):
     # Half-width of the opening, as an angle each side of the front.
     opening = np.concatenate([np.zeros(len(closed)), [.8, .9, .86, .74], np.linspace(.7, .34, 6)])
     cols, cape = 49, 6
-    shoulder = body.joints["ArmR"][2] + .04
+    K, T = body.cloth, body.tall
+    shoulder = body.joints["ArmR"][2] + .04 * T
     rows = []
     for k in range(crown + cape):
         half = np.pi - opening[k]
@@ -588,8 +706,11 @@ def hood(body, marks, hull):
         else:
             f = [.2, .4, .6, .8, .9, 1.0][k - crown]
             z0 = c[2] + np.sin(els[-1]) * .13
-            h = z0 + (shoulder - .1 - z0) * f
-            r = hull.radius(a, np.full(cols, h)) + .02 + .03 * f
+            h = z0 + (shoulder - .1 * T - z0) * f
+            r = hull.radius(a, np.full(cols, h)) + .02 * K + .03 * f * K
+            if body.refined:
+                # Over the mantle, which stands higher on a refined body's shoulders.
+                r = r + (.012 + .04 * np.exp(-((np.abs(a) - .95) / .6) ** 2)) * K
             rows.append(np.column_stack([r * np.sin(a), hull.cy - r * np.cos(a), np.full(cols, h)]))
     pts = np.array(rows).transpose(1, 0, 2)          # cols x rows
     shut = len(closed)
@@ -617,9 +738,16 @@ def hood(body, marks, hull):
     trim[:, -2:] = True
     shade = (.9 + .08 * np.sin(np.linspace(0, 1, cols)[:, None] * 40) * np.linspace(0, 1, nrow)[None, :]).ravel()
     w = np.zeros((len(flat), len(BONES)))
-    low = smooth(c[2] - .14 - flat[:, 2], 0, .06)
+    low = smooth(c[2] - .14 - flat[:, 2], 0, .06 * body.neck)
     w[:, B["Head"]] = 1 - low
     w[:, B["Chest"]] = low
+    if body.refined:
+        # The short cape lies on the mantle and takes the same share of each arm,
+        # so the two move as one layer when the arms swing.
+        under = mantle_weights(flat, body.joints, hull, body)
+        for arm in ("ArmL", "ArmR"):
+            w[:, B[arm]] = low * under[:, B[arm]]
+            w[:, B["Chest"]] -= w[:, B[arm]]
     used = np.unique(np.array(faces).ravel())
     remap = np.full(len(flat), -1)
     remap[used] = np.arange(len(used))
@@ -682,22 +810,24 @@ def sword(body):
     ids = group_ids(body, "body")
     hand = body.points[ids][body.bone_weights[ids, B["HandR"]] > .9]
     j = body.joints["HandR"]
-    fist = hand[hand[:, 2] < j[2] - .04].mean(0)
+    # A smaller hand carries a shorter sword, in proportion (see RIGS).
+    H = body.hand
+    fist = hand[hand[:, 2] < j[2] - .04 * H].mean(0)
     w = np.zeros(len(BONES))
     w[B["HandR"]] = 1
-    grip, faces = box(fist, (.024, .13, .026))
+    grip, faces = box(fist, np.array((.024, .13, .026)) * H)
     piece.add(grip, faces, np.full(3, .8), w, "leather")
-    for y, size in ((fist[1] + .075, (.17, .018, .022)), (fist[1] - .078, (.034, .026, .034))):
-        pts, faces = box([fist[0], y, fist[2]], size)
+    for y, size in ((fist[1] + .075 * H, (.17, .018, .022)), (fist[1] - .078 * H, (.034, .026, .034))):
+        pts, faces = box([fist[0], y, fist[2]], np.array(size) * H)
         piece.add(pts, faces, np.full(3, 1.0), w, "metal")
     # Blade: a flat diamond section tapering to the point; a fuller darkens the middle.
-    base, length = fist[1] + .084, .7
+    base, length = fist[1] + .084 * H, .7 * body.blade
     rows = []
     for t in np.linspace(0, 1, 7):
-        half = .021 * (1 - t ** 3) + .001
+        half = (.021 * (1 - t ** 3) + .001) * H
         y = base + length * t
-        rows.append([[fist[0], y, fist[2] + half], [fist[0] + .004, y, fist[2]],
-                     [fist[0], y, fist[2] - half], [fist[0] - .004, y, fist[2]]])
+        rows.append([[fist[0], y, fist[2] + half], [fist[0] + .004 * H, y, fist[2]],
+                     [fist[0], y, fist[2] - half], [fist[0] - .004 * H, y, fist[2]]])
     pts = np.array(rows).reshape(-1, 3)
     faces = [[k * 4 + i, k * 4 + (i + 1) % 4, (k + 1) * 4 + (i + 1) % 4, (k + 1) * 4 + i]
              for k in range(6) for i in range(4)]
@@ -708,8 +838,8 @@ def sword(body):
 
 def all_garments(body, marks):
     hull = Hull(body)
-    out = [shirt(body, "Tunic", marks), shirt(body, "Linen", marks), belt(body, marks),
-           breeches(body), boots(body)]
+    out = [shirt(body, "Tunic", marks), shirt(body, "Linen", marks)]
+    out += [belt(body, marks, out[:2]), breeches(body), boots(body)]
     out += [mantle(body, m, marks, hull) for m in MANTLES]
     out += [hood(body, marks, hull), circlet(body, marks), sword(body)]
     return out
