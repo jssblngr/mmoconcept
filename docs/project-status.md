@@ -6,6 +6,14 @@
 
 [Create account](art/online/register.jpg) · [Characters](art/online/characters.jpg) · [Player list and selection](art/online/world.jpg) · [Fall notices](art/online/fallen.jpg) · [Version message](art/online/version.jpg) · [Exported client in Kettlewick](art/online/exported-client.jpg)
 
+## Lighting and colour pass · ready for your Mac review
+
+![Kettlewick before and after](art/light/common.jpg)
+
+A warmer sun, cooler and deeper shade, calmer colour, sunlit patches across the ground and soft contact shade under characters and creatures. Lamps, windows and the healing glow are unchanged. [Field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [Bristlebacks](art/light/contact.jpg) · [Shade](art/light/madder.jpg) · [Glow](art/light/glow.jpg) · [Details and tests](playtesting.md#036-follow-up--lighting-and-colour). Press F5 and walk the common, the eastern fields and Iri's frames. Check F3 against your earlier 60 FPS. All values are in [daylight.gd](../game/daylight.gd).
+
+The [0.36 review](review-0.36.md) and the [creator tools now on the roadmap](roadmap.md#creator-tools--accepted-direction-from-the-036-review) come next.
+
 ## Decisions waiting for you
 
 1. **Where the world lives.** I recommend the smallest Linux VPS, roughly €6–7 a month, so the world stays up while your Mac sleeps. A free Oracle machine and home hosting are the alternatives. The trade-offs are in [host guide section 1](host-guide.md#1-where-to-run-it). Nothing has been bought or exposed.

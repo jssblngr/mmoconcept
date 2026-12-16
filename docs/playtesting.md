@@ -446,3 +446,25 @@ The suite walks the character across open ground and records the camera once per
 The camera stayed locked to the drawn character in every run. Everything is drawn about one step (17 ms) behind the simulation. This is the usual cost of interpolation, and small next to typical internet delay. It has not yet been felt on the Mac.
 
 **Mac check.** Pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
+
+## 0.36 follow-up · Lighting and colour
+
+**Request.** After the [0.36 review](review-0.36.md), the creator asked for a lighting and colour pass on its own, with no new models or map changes.
+
+**Change.** The sun is warmer and a little stronger, and the sky fill is cooler and weaker, so shade has depth. Saturation is slightly lower and contrast slightly higher. Ground and grass share gentle patches of sunlit gold and cooler hollows a few metres across. Characters and creatures have a soft contact shade. The tonemap stays linear, so lamps, windows and the healing glow keep their approved brightness. All values live in [daylight.gd](../game/daylight.gd) and [patches.gdshaderinc](../game/art/patches.gdshaderinc).
+
+**Rejected during the pass.** The AgX and Filmic tonemaps gave richer highlights, but dimmed the lamps, windows and healing glow and turned sunlit grass beige. Sky-coloured ambient light washed the scene out. A rim light on characters barely showed from this camera, so the character material is unchanged.
+
+**Matched views.** From game/, with a display:
+
+```sh
+godot --audio-driver Dummy --resolution 1280x720 -s tests/light_views.gd -- <folder>
+```
+
+This saves the same twelve views into user://<folder>/. Before is on the left, after on the right: [common](art/light/common.jpg) · [eastern field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [first bristlebacks](art/light/contact.jpg) · [Iri's frames in shade](art/light/madder.jpg) · [healing glow](art/light/glow.jpg).
+
+**Cost.** The contact shade adds 1–8 draw calls per view, at most about 4% (common 159 → 165, arch 193 → 201, field 77 → 79), and a few primitives. The colour adjustment adds one full-screen pass on the GPU. Software rendering can't measure that, so check F3 on the Mac.
+
+**Results.** Linux, Godot 4.7.2, Compatibility with Mesa llvmpipe at 1280 × 720. Before and after, the seven original suites and life passed. After the change, shared (`Shared failures 0`) and smooth at 75 and 60 FPS also passed. The existing roles render fixture hung on the unchanged code in this environment, so the glow was checked with the staged view above instead.
+
+**Mac check.** Pull, press F5 and compare the Kettlewick common, the eastern fields and Iri's frames with the images above. Check F3 at default and maximum zoom against your earlier 60 FPS. Note anything that now feels too dark, too dull or too busy.

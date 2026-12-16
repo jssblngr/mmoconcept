@@ -1,5 +1,7 @@
 # Review at POC 0.36
 
+**Follow-up.** Recommendation 1 is built and awaiting Mac review ([lighting and colour](playtesting.md#036-follow-up--lighting-and-colour)). Recommendation 2 landed as [smooth frames](playtesting.md#036-follow-up--smooth-frames). Recommendations 3–5 are on the [roadmap](roadmap.md#creator-tools--accepted-direction-from-the-036-review), with the world workshop inside the Godot editor.
+
 A focused outside review of the engine, graphics, tooling and vision fit after the first online playtest. Networking, storage and security were reviewed during 0.36 and are not covered here.
 
 **How to read this.** **Verified** means I read it in the code, the docs or a committed render. **Proposal** means it is my recommendation and still needs testing. Godot isn't installed in this review environment, so I made no new renders and ran no tests. Every visual suggestion still needs checking on the Mac.

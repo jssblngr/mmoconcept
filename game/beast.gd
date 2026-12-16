@@ -13,6 +13,7 @@ var offset := Vector3.ZERO
 
 func build(small: bool):
 	rat = small
+	preload("res://daylight.gd").footing(self,1.25 if small else 1.7,.42 if small else .55)  # rats draw at .39 scale
 	if not shape:
 		shape = SphereMesh.new()
 		shape.radial_segments = 10

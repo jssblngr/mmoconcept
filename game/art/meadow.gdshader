@@ -3,9 +3,12 @@ render_mode cull_disabled;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform float south_origin;
 varying vec2 field;
+varying vec2 world_xz;
+#include "res://art/patches.gdshaderinc"
 
 void vertex() {
 	field = VERTEX.xz * vec2(1.0,-1.0);
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
 
 void fragment() {
@@ -64,5 +67,6 @@ void fragment() {
 		}
 		ALBEDO = mix(ALBEDO,south,1.-smoothstep(3.,11.,field.y));
 	}
+	ALBEDO *= patch_tint(world_xz);
 	ROUGHNESS = 1.;
 }

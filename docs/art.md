@@ -111,3 +111,9 @@ The malt house, font, creature forms, animation code, satchel icons, circlet, cl
 The kiln bell and circular vent echo the eclipse ring. Sloped courses of painted slate, plastered gables, shuttered windows, ivy, striped awnings and a crooked cobbled lane connect the workshops. The open south bay exposes the stove, counter, bottles and table at the locked pitch. Moving the near cottage back exposed the practice yard. Removing the central stool opened a walkable line to Orris. Solid rooftops still occlude people directly behind the cottages.
 
 Original project work includes the settlement geometry, shop emblems, furnishings, clothing, dye palettes, smoke shader, dialogue, names and icon changes. The geometry uses existing timber, wall, spray, grain and road assets and the same culled landscape batches. No new third-party art or paid resources. Character variants retain the [CC0 head and rebuild record](traveler.md). The screenshots and movies are captures of the Godot project. The concept studies supplied direction only.
+
+## 0.36 follow-up · Lighting and colour
+
+[Common](art/light/common.jpg) · [Field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [Bristlebacks](art/light/contact.jpg) · [Shade](art/light/madder.jpg) · [Healing glow](art/light/glow.jpg)
+
+The pass moves toward the [Clearing study](art/clearing.png) without new models: an olive base with sunlit gold patches, deeper and cooler shade, and calmer cobbles and dirt. The light comes from one place, [daylight.gd](../game/daylight.gd). The ground and plant patches share [patches.gdshaderinc](../game/art/patches.gdshaderinc), and the contact shade is [footing.gdshader](../game/art/footing.gdshader). These are original project code with no third-party assets. The remaining gap is mostly modelling: busy, evenly spread vegetation and primitive creatures. See the [review](review-0.36.md).

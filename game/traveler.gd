@@ -16,6 +16,7 @@ var previous_flash := 0.0
 
 func _ready():
 	add_child(model)
+	preload("res://daylight.gd").footing(self,.95)
 	player = model.get_node("AnimationPlayer")
 	skeleton = model.get_node("Traveler/Skeleton3D")
 	var mesh: MeshInstance3D = skeleton.get_node("Outfit")

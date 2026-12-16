@@ -1,8 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+varying vec2 world_xz;
+#include "res://art/patches.gdshaderinc"
 
 void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	UV = (UV*.98+.01+INSTANCE_CUSTOM.xy) / vec2(4.,2.);
 	// The fine leaves face many directions within each spray.
 	NORMAL = (vec4(0.,.92,.39,0.) * MODEL_MATRIX).xyz / vec3(
@@ -11,7 +14,7 @@ void vertex() {
 
 void fragment() {
 	vec4 ink = texture(atlas,UV,.24);
-	ALBEDO = ink.rgb * COLOR.rgb;
+	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz);
 	ALPHA = ink.a;
 	ALPHA_SCISSOR_THRESHOLD = .36;
 	ROUGHNESS = 1.;
