@@ -76,7 +76,7 @@ def build_body():
     body = bodies.build(cache, NAME, human.joints)
     # Long blades held almost level, as on the sheet.
     bodies.stretch_ears(body, length=.085, tilt=.95, lift=.12, sweep=.25, size=1.35)
-    pieces.FACES[NAME] = {"lips": (.0068, .0088)}
+    pieces.FACES[NAME] = {"lips": (.0078, .0102)}
     pieces.STYLES[NAME] = {"line": finehair.HAIRLINE}
     marks = pieces.landmarks(body)
     marks["layout"] = pieces.relayout(body, marks)

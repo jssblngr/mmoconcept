@@ -30,6 +30,10 @@ evaluated = source.evaluated_get(bpy.context.evaluated_depsgraph_get())
 mesh = bpy.data.meshes.new_from_object(evaluated)
 mesh.transform(Matrix.Rotation(pi, 4, 'Z') @ source.matrix_world)
 mesh.materials.clear()
+# The FBX marks every face sharp, which would split each triangle's corners.
+for name in ("sharp_face", "sharp_edge"):
+    if name in mesh.attributes:
+        mesh.attributes.remove(mesh.attributes[name])
 mesh.shade_smooth()
 obj = bpy.data.objects.new("HumanNew", mesh)
 bpy.context.collection.objects.link(obj)

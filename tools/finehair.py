@@ -15,9 +15,9 @@ from finegeo import Part, rect_uv, smooth, unit_rows, B
 from bodies import BONES
 
 # Lowest hair at each angle round the head (0 forward, pi behind), as an
-# elevation from the head's centre: a high brow with a slight peak, clear of
-# the ears, down to the nape.
-HAIRLINE = [(0, .6), (.25, .56), (.55, .53), (.85, .42), (1.1, .3), (1.35, .25), (1.7, .24),
+# elevation from the head's centre: a brow of ordinary height, a little
+# back at the temples, clear of the ears, down to the nape.
+HAIRLINE = [(0, .47), (.25, .455), (.55, .45), (.85, .39), (1.1, .3), (1.35, .25), (1.7, .24),
             (1.95, .14), (2.2, -.28), (2.6, -.62), (np.pi, -.72)]
 AROUND = 2.8          # how far round from the front the shell's roots run
 SIDE_BRAID = 1.2      # angle of the small plait on each side
@@ -70,10 +70,12 @@ def shell(head, marks, style, rects, atlas, cols=76, rows=13):
     r = head.radius(dirs.reshape(-1, 3)).reshape(cols + 1, rows + 1)
     top = np.cos(az / 2) ** 2
     # Depth of hair over the skull: lifted above the brow, closer at the sides.
-    full = (.006 + .011 * top)[:, None] * smooth(u, 0, .38)[None] * (1 - .5 * smooth(u, .7, 1.0))[None]
-    lift = (.007 * np.exp(-(az / .55) ** 2))[:, None] * np.exp(-((u - .27) / .16) ** 2)[None]
+    # Drawn back, as on the sheet: it stands a little off the brow and lies
+    # close above the ears and at the back, where a fuller shell reads as a cap.
+    full = (.005 + .012 * top)[:, None] * smooth(u, 0, .38)[None] * (1 - .6 * smooth(u, .6, 1.0))[None]
+    lift = (.008 * np.exp(-(az / .7) ** 2))[:, None] * np.exp(-((u - .25) / .16) ** 2)[None]
     rng = np.random.default_rng(5)
-    lock = np.interp(np.linspace(0, 1, cols + 1), np.linspace(0, 1, 27), rng.uniform(.75, 1.15, 27))
+    lock = np.interp(np.linspace(0, 1, cols + 1), np.linspace(0, 1, 27), rng.uniform(.7, 1.2, 27))
     braid = np.exp(-((np.abs(az) - SIDE_BRAID) / .07) ** 2)
     t = .0012 + (full + lift) * lock[:, None] + .0035 * braid[:, None] * smooth(u, .05, .25)[None]
     pts = c + dirs * (r + t)[..., None]
@@ -97,7 +99,7 @@ def shell(head, marks, style, rects, atlas, cols=76, rows=13):
     k.shade(.7 + .3 * coarse)
     k.shade(.9 + .18 * mid)
     k.shade(.95 + .1 * fine)
-    k.shade(.66 + .34 * lock)
+    k.shade(.56 + .44 * lock)
     k.shade(.9 + .2 * each)
     k.shade(.88 + .12 * smooth(k.t, 0, .14))
     k.shade(1 + .08 * np.exp(-((k.t - .4) / .14) ** 2))
@@ -196,6 +198,7 @@ def wisps(head, marks, rects, atlas):
     lanes = 3
     # Angle and elevation of the root, length, width, lane of the atlas, wave.
     spots = [(.93, .3, .15, .012, 0, 1.0), (1.08, .22, .115, .009, 1, -1.0), (.8, .4, .08, .008, 2, .6),
+             (.76, .42, .17, .013, 1, -1.5), (1.2, .24, .2, .012, 0, 1.4), (.5, .46, .06, .009, 2, 1.0),
              (2.2, -.33, .07, .011, 2, 1.0), (2.5, -.56, .06, .01, 1, -1.0)]
     for sign in (-1, 1):
         for az, el, length, width, lane, wave in spots:
@@ -208,7 +211,8 @@ def wisps(head, marks, rects, atlas):
             fore = np.array([0, 1.0 if az < 1.5 else -1.0, 0])
             line = start[None] + np.array([0, 0, -1.0]) * (length * f)[:, None] \
                 + out * (.003 + .011 * f ** 1.4 + .004 * np.sin(np.pi * f))[:, None] \
-                + fore * (.01 * f + wave * .009 * np.sin(2 * np.pi * f * .9))[:, None]
+                + fore * (.004 * f + wave * .006 * np.sin(2 * np.pi * f * .9))[:, None] \
+                + out * (np.abs(wave) * .008 * f * np.sin(2 * np.pi * f * 1.3 + lane))[:, None]
             across = np.cross(out, [0, 0, 1.0])
             half = width / 2 * (1 - .25 * f)
             pts = np.stack([line - across * half[:, None], line + across * half[:, None]], 1)

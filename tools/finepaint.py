@@ -350,9 +350,9 @@ def folds(c, kind, depth, count, seed, sharp=1.0, at=None):
 
 # ---------------------------------------------------------------- skin
 
-SKIN = rgb("bb8866")
-HAIR = rgb("b9ab94")          # pale ash silver, warm in the light
-HAIR_ROOT = rgb("8f8472")
+SKIN = rgb("8c664f")          # sun-browned, as the sheet paints him
+HAIR = rgb("958a7b")          # ash grey, warm in the light
+HAIR_ROOT = rgb("6c6357")
 
 
 def skin(atlas, body, marks, skins, pieces):
@@ -404,6 +404,15 @@ def face(pos, nor, hit, marks, pieces):
     front = smooth(y, marks["eye_y"] - .05, marks["eye_y"] - .01)
     eye_z, nose, mouth = marks["eye_z"], marks["nose"], marks["mouth"]
     mz = mouth["centre"][2]
+    # The planes of the head, painted in as the sheet paints them: a soft light
+    # from above and a little to his right, so the brow shades the eyes, the
+    # nose has sides and the jaw turns under. The sun still lights him; this
+    # only keeps the face from going flat when it does so head on.
+    key = np.array([.3, .62, .72]) / np.linalg.norm([.3, .62, .72])
+    wrap = .5 + .5 * (nor @ key)
+    form = .66 + .34 * smooth(wrap, .3, .92)
+    head = smooth(z, marks["ear_floor"] - .1, marks["ear_floor"] - .06)
+    tone *= (1 - head * (1 - form))[..., None] * (1 + .05 * head * (1 - form))[..., None] ** np.array([1, 0, -1])
     # Blood near the surface: cheeks, the nose, the chin, and above all the ears.
     cheek = sum(np.exp(-((x - c[0]) / .026) ** 2 - ((z - c[2] - .004) / .02) ** 2) for c in marks["cheeks"]) * front
     nose_tip = np.exp(-(np.linalg.norm(p - nose, axis=-1) / .016) ** 2)
@@ -412,10 +421,22 @@ def face(pos, nor, hit, marks, pieces):
     ear = smooth(ax, marks["skull"] - .012, marks["skull"] + .02) * (z > marks["ear_floor"] - .02) * (z < eye_z + .09)
     tip = smooth(ax, marks["skull"] + .02, marks["skull"] + .075) * ear
     flush = np.clip(.5 * cheek + .55 * nose_tip + .25 * bridge + .22 * chin + .5 * ear + .5 * tip, 0, 1.3)[..., None]
-    tone *= 1 + flush * np.array([.035, -.085, -.1])
+    tone *= 1 + flush * np.array([.06, -.09, -.11])
     # The hollow under each cheekbone, which gives the long face its planes.
     hollow = sum(np.exp(-((x - c[0] * 1.08) / .02) ** 2 - ((z - c[2] + .034) / .017) ** 2) for c in marks["cheeks"]) * front
-    tone *= 1 - hollow[..., None] * np.array([.07, .1, .1])
+    tone *= 1 - hollow[..., None] * np.array([.15, .19, .19])
+    # The sides of the nose, the groove above the lip and the shade below it.
+    sides = sum(np.exp(-((x - s_ * .0125) / .006) ** 2) for s_ in (-1, 1)) \
+        * smooth(z, nose[2] - .004, nose[2] + .012) * (1 - smooth(z, eye_z - .012, eye_z + .004)) * front
+    tone *= 1 - sides[..., None] * np.array([.1, .13, .13])
+    ridge_light = np.exp(-(x / .0042) ** 2) * smooth(z, nose[2] + .004, nose[2] + .02) * (1 - smooth(z, eye_z - .01, eye_z + .006)) * front
+    tone *= 1 + .07 * ridge_light[..., None]
+    under_nose = np.exp(-(x / .014) ** 2 - ((z - nose[2] + .014) / .005) ** 2) * front
+    tone *= 1 - under_nose[..., None] * np.array([.14, .17, .17])
+    under_lip = np.exp(-(x / .016) ** 2 - ((z - mz + mouth["lower"] * 1.75) / .0045) ** 2) * front
+    tone *= 1 - under_lip[..., None] * np.array([.13, .16, .16])
+    cheek_light = sum(np.exp(-((x - c[0] * 1.02) / .017) ** 2 - ((z - c[2] - .012) / .008) ** 2) for c in marks["cheeks"]) * front
+    tone *= 1 + .05 * cheek_light[..., None]
     # Paler across the brow, cooler and a shade darker along the shaved jaw.
     brow = np.exp(-(x / .05) ** 2 - ((z - eye_z - .05) / .022) ** 2) * front
     tone *= 1 + .05 * brow[..., None]
@@ -440,8 +461,11 @@ def face(pos, nor, hit, marks, pieces):
         side = np.sign(c[0])
         d = p - c
         near = (np.linalg.norm(d, axis=-1) < .05) & hit
-        socket = np.exp(-((d[..., 0] / .024) ** 2 + ((d[..., 2] - .002) / .015) ** 2)) * front
-        tone *= 1 - socket[..., None] * np.array([.1, .15, .15])
+        socket = np.exp(-((d[..., 0] / .026) ** 2 + ((d[..., 2] - .004) / .014) ** 2)) * front
+        tone *= 1 - socket[..., None] * np.array([.2, .26, .26])
+        # Deepest by the bridge of the nose, under the inner end of the brow.
+        inner_shade = np.exp(-(((d[..., 0] * side + .017) / .008) ** 2 + ((d[..., 2] - .004) / .011) ** 2)) * front
+        tone *= 1 - inner_shade[..., None] * np.array([.12, .15, .15])
         under = np.exp(-((d[..., 0] / .016) ** 2 + ((d[..., 2] + .013) / .006) ** 2)) * front
         tone *= 1 - under[..., None] * np.array([.05, .08, .06])
         upper = np.full(x.shape, 1.0)
@@ -449,28 +473,29 @@ def face(pos, nor, hit, marks, pieces):
         upper[near] = near_curve(p[near], eye["upper"])
         lower[near] = near_curve(p[near], eye["lower"])
         out = smooth(d[..., 0] * side, -.004, .014)
-        lash = np.exp(-(upper / (.0013 + .0011 * out)) ** 2) * (d[..., 2] > -.004)
+        lash = np.exp(-(upper / (.0016 + .0012 * out)) ** 2) * (d[..., 2] > -.004)
         lash = np.clip(lash * 1.25, 0, 1)
         tone = tone * (1 - .88 * lash[..., None]) + np.array([.1, .07, .06]) * .88 * lash[..., None]
-        tone *= 1 - .34 * np.exp(-(lower / .0011) ** 2)[..., None]
-        crease = np.exp(-((upper - .0068) / .0016) ** 2) * (d[..., 2] > .002) * (np.abs(d[..., 0]) < .019)
-        tone *= 1 - .2 * crease[..., None]
+        tone *= 1 - .4 * np.exp(-(lower / .0011) ** 2)[..., None]
+        crease = np.exp(-((upper - .0058) / .0016) ** 2) * (d[..., 2] > .002) * (np.abs(d[..., 0]) < .019)
+        tone *= 1 - .28 * crease[..., None]
         lid = np.exp(-((upper - .0034) / .003) ** 2) * (d[..., 2] > .001) * (np.abs(d[..., 0]) < .018)
         tone *= 1 + .05 * lid[..., None]
         inner = np.exp(-(((d[..., 0] * side + .0145) / .003) ** 2 + (d[..., 2] / .003) ** 2)) * front
         tone *= 1 + inner[..., None] * np.array([.02, -.16, -.14])
-        # The brow: strokes of hair laid along a level bar that thins outward.
-        u = (d[..., 0] * side + .019) / .047          # 0 by the nose, 1 at the tail
+        # The brow: a heavy, nearly straight bar set low over the eye, lowest
+        # by the nose, of strokes that thin toward the tail.
+        u = (d[..., 0] * side + .021) / .051          # 0 by the nose, 1 at the tail
         top = eye["upper"][:, 2].max()
-        ridge = top + .0085 + .0035 * np.sin(np.clip(u, 0, 1) * np.pi * .8) - .004 * np.clip(u - .6, 0, 1) ** 2 * 6
-        thick = .0046 * (1 - .6 * np.clip(u, 0, 1) ** 1.6) * smooth(u, -.06, .12)
+        ridge = top + .0044 + .0038 * np.clip(u, 0, 1) ** .8 - .003 * np.clip(u - .7, 0, 1) ** 2 * 11
+        thick = .0064 * (1 - .62 * np.clip(u, 0, 1) ** 1.8) * smooth(u, -.06, .1)
         across = (z - ridge) / np.maximum(thick, 1e-5)
         body_ = (1 - smooth(np.abs(across), .55, 1.15)) * (u > -.06) * (u < 1.02) * front
         # Strokes lean outward and upward by the nose, flatter toward the tail.
         lean = .9 - .7 * np.clip(u, 0, 1)
         strand = paintskin.noise(np.stack([(d[..., 0] * side - (z - ridge) * lean) * 1.0, y * 0, (z - ridge) * .12], -1), 2100, 31)
         hairs = body_ * np.clip(.84 + .18 * strand, 0, 1) * (1 - .35 * smooth(np.abs(across), .2, 1))
-        tone = tone * (1 - hairs[..., None]) + np.array([.27, .22, .18]) * hairs[..., None]
+        tone = tone * (1 - hairs[..., None]) + np.array([.17, .14, .12]) * hairs[..., None]
         rough = np.where(hairs > .3, .7, rough)
     # Lips: muted, the upper thinner and darker, a soft light on the lower.
     half = mouth["width"] / 2
@@ -481,10 +506,10 @@ def face(pos, nor, hit, marks, pieces):
     low = np.clip(1 - (dz / (mouth["lower"] * (.35 + .65 * across))) ** 2, 0, 1) * (dz < 0)
     near_mouth = (y > mouth["centre"][1] - .02)
     lips = smooth(up + low, 0, .5) * across ** .4 * near_mouth
-    lip_tone = np.array([.72, .44, .4]) * (1 - .1 * (dz >= 0))[..., None] * (1 + .04 * fine[..., None])
+    lip_tone = np.array([.56, .33, .29]) * (1 - .14 * (dz >= 0))[..., None] * (1 + .04 * fine[..., None])
     tone = tone * (1 - .82 * lips[..., None]) + lip_tone * .82 * lips[..., None]
-    part = np.exp(-(dz / .0011) ** 2) * across ** .5 * near_mouth
-    tone *= 1 - .55 * part[..., None]
+    part = np.exp(-(dz / .0008) ** 2) * across ** .5 * near_mouth
+    tone *= 1 - .5 * part[..., None]
     full = np.exp(-((dz + .52 * mouth["lower"]) / (.3 * mouth["lower"])) ** 2) * across ** 2 * near_mouth
     tone *= 1 + .1 * full[..., None]
     rough = np.where(lips > .4, .42, rough)
@@ -520,12 +545,12 @@ def iris(n):
     a = np.arctan2(g[..., 1], g[..., 0])
     iris_r, pupil_r = .5, .17
     veins = fbm(g[..., 0], g[..., 1], 3, 3)
-    sclera = np.array([.9, .86, .82]) * (1 - .32 * smooth(r, .5, 1.0))[..., None] * (1 - .05 * veins[..., None])
+    sclera = np.array([.68, .63, .58]) * (1 - .32 * smooth(r, .5, 1.0))[..., None] * (1 - .05 * veins[..., None])
     sclera *= 1 - .1 * smooth(r, .75, 1.0)[..., None] * np.array([0, .5, .6])
     fibre = fbm(a * 9, r * 3, 1, 7, 3)
     ring = .7 + .55 * smooth(r, pupil_r, iris_r * .75) - .5 * smooth(r, iris_r * .78, iris_r)
-    inner = np.array([.55, .5, .3])
-    outer = np.array([.31, .4, .34])
+    inner = np.array([.5, .4, .22])
+    outer = np.array([.3, .33, .22])
     mix = smooth(r, pupil_r, iris_r * .7)[..., None]
     col = (inner * (1 - mix) + outer * mix) * (ring * (.8 + .4 * fibre))[..., None]
     out = sclera.copy()
@@ -534,6 +559,6 @@ def iris(n):
     pupil = (1 - smooth(r, pupil_r * .9, pupil_r * 1.1))[..., None]
     out = out * (1 - pupil) + np.array([.03, .025, .025]) * pupil
     # The upper lid's shadow across the top of the eye.
-    out *= (1 - .3 * smooth(g[..., 1], .1, .6))[..., None]
+    out *= (1 - .5 * smooth(g[..., 1], -.05, .55))[..., None]
     glint = (1 - smooth(np.linalg.norm(g - [-.15, .17], axis=-1), .035, .07))[..., None]
     return np.clip(out * (1 - glint) + glint, 0, 1)

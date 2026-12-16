@@ -63,15 +63,17 @@ The [0.36 review](review-0.36.md) and the [creator tools now on the roadmap](roa
 
 ![Concept sheet beside the Godot render](art/characters/fine-elf-sheet.jpg)
 
-One character rebuilt with painted colour, bump and baked shadow maps, a painted and feathered hairline, alpha-cut loose hair and a modelled plait. [Heads, current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth](art/characters/fine-elf-cloth.jpg) · [Clips](art/characters/fine-elf-motion.jpg) · [In the coast beside The Tidal Gate](art/characters/fine-elf-world.jpg) · [What changed, what is short and what it costs](traveler.md#trial--a-male-elf-with-painted-maps-branch-only)
+One character rebuilt with painted colour, bump and baked shadow maps, a painted and feathered hairline, alpha-cut loose hair and a modelled plait. A second pass reworked his face, skin tone and hairline: [face against the sheet, before and after](art/characters/fine-elf-face.jpg). The branch also carries main's Human New with a smooth-shading fix: [both trial bodies](art/characters/trial-bodies.jpg) · [their heads](art/characters/trial-heads.jpg). [Heads, current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth](art/characters/fine-elf-cloth.jpg) · [Clips](art/characters/fine-elf-motion.jpg) · [In the coast beside The Tidal Gate](art/characters/fine-elf-world.jpg) · [What changed, what is short and what it costs](traveler.md#trial--a-male-elf-with-painted-maps-branch-only)
 
 **Mac route.** Check out the branch in GitHub Desktop, press F5 and wait for the import. Press **F7** seven times until the log reads "male elf (fine-detail trial)"; the first press is Human New, the Krea and AccuRIG character. Zoom fully in, turn with V, walk, run, swing and fall. Compare with the bodies before him in the F7 cycle. Report the FPS from F3 in the common at zoom 11 and 18 beside your usual 60.
 
-**Tested on Linux.** Route, combat, traveler, hunt, replay, settlement, respawn and the three life launches passed before and after. Route cycles all eight bodies. The human, elf and halfling files rebuild byte-identical. Real renders reviewed at sheet, close-up, play and painting scale.
+**Tested on Linux.** Route, combat, traveler, hunt, replay, settlement, respawn and the three life launches passed before and after the first build, after merging main's Human New, and after the face pass. Route cycles all eight bodies. The human, elf and halfling files rebuilt byte-identical at the first build; the face pass changed only the trial's recipe. Real renders reviewed at portrait, sheet, close-up, play and painting scale, and Human New through the same script.
 
-**Not verified.** No Mac or Apple GPU run, so no frame rate. He costs 24.8k triangles and about 45 MB of video memory, two to three times the budget.
+**Not verified.** No Mac or Apple GPU run, so no frame rate. He costs 24.9k triangles and about 45 MB of video memory, two to three times the budget. Human New is 29.7k triangles.
 
-**Your call.** (1) Is this the quality you want? (2) If so, should the camera come closer than zoom 11, since at today's zooms most of the gain is invisible? (3) Fixed outfits like this, or the wardrobe rebuilt this way one garment at a time?
+**Creator feedback, 16 December.** The trial is "getting much closer to what I am hoping to set our standard. The face is still a little off." Human New's quality "looks great also".
+
+**Your call.** (1) Which route should make the faces? Human New's sculpted, painted face is better than the trial's morphed one; the trial's cloth, hairline and maps respond to the game's light and can be dyed and rebuilt. A proposal, not built: generate each people's head from its concept sheet as Human New was made, and fit it to this pipeline's body, clothing and rig. The smallest test is one elf head. (2) Before more generated assets go on public main, the Krea, Tripo and AccuRIG terms need recording. (3) Should the camera come closer than zoom 11, since at today's zooms most of the gain is invisible? (4) Fixed outfits like these, or the wardrobe rebuilt this way one garment at a time?
 
 ## Decisions waiting for you
 

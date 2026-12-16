@@ -1,7 +1,7 @@
 # Review renders for the fine-detail character trial (tools/fine.py).
 # Run from game/ with a display, after import:
 #   godot --audio-driver Dummy --resolution 1122x1402 -s tests/fine.gd -- <folder> <mode> [body]
-# Modes: sheet (front and back, framed like the concept sheet), close (head,
+# Modes: sheet (front and back, framed like the concept sheet), face, close (head,
 # chest, waist and boots from six sides), turn, play (a row of four at the
 # play camera's angle and two zooms), motion (frames of the six clips) and
 # world (the real coast, played as him). Saves into user://<folder>/.
@@ -108,6 +108,16 @@ func run():
 					camera.position = Vector3(0,region[1]+.12,5.2)
 					camera.look_at(Vector3(0,region[1],0))
 					await shot(folder,"%s_%s"%[region[0],view])
+	if mode=="face":
+		# The face alone, as near as a portrait, from three sides.
+		var p := figure()
+		rest(p)
+		for view in [["front",PI],["three",PI*.8],["side",PI*.55]]:
+			p.rotation.y = view[1]
+			camera.fov = 4.2
+			camera.position = Vector3(0,tall-.15,5.2)
+			camera.look_at(Vector3(0,tall-.165,0))
+			await shot(folder,"face_"+view[0])
 	if mode=="play":
 		ground("7c8a55")
 		var row := []
