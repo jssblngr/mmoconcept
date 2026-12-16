@@ -1,99 +1,362 @@
 extends Node
 
+# Client session: gate, encrypted connection, character choice, prediction,
+# remote travelers, chat, sharing and reconnection. The authority lives in
+# server/host.gd. Names kept from 0.35 (world, prediction, others, lobby,
+# send, play, snapshot, hear, update_record) are used by the test fixtures.
+
 const World = preload("res://world.gd")
 const Prediction = preload("res://prediction.gd")
 const Lobby = preload("res://hearth.gd")
+const Gate = preload("res://client/gate.gd")
+const Roster = preload("res://client/roster.gd")
+const Profile = preload("res://client/profile.gd")
+const Protocol = preload("res://protocol.gd")
+const DEV_PASSWORD := "kettlewick-dev"
+# Close reasons that should not trigger an automatic reconnect.
+const FINAL := ["elsewhere","idle","shutdown","kicked","disabled","logout","flood","protocol"]
+
 var coast
 var world
-var sessions := {}
-var address := "127.0.0.1"
-var port := 32732
+var lobby
+var gate
+var roster
+var profile
 var who := ""
 var online := false
-var lobby
 var prediction := Prediction.new()
 var request := 0
 var others := {}
 var previous := Vector2.ZERO
 var timeout := 0.0
-var stop_file := ""
+var phase := "gate"   # gate, resolving, connecting, select, world, lost
+var pending := {}
+var token := ""
+var target := {}
+var override := {}
+var welcome := {}
+var character := ""
+var closed := []
+var quick := ""
+var quick_step := ""
+var selected := ""
+var shares := {"names":[],"out":[],"in":[]}
+var characters := {}
+var resolving := -1
+var resolve_left := 0.0
+var lost_until := 0.0
+var retry_in := 0.0
+var probing := false
+var auto_enter := ""
 
 func start(args):
 	coast = get_parent()
+	profile = Profile.new()
 	for arg in args:
-		if arg.begins_with("address="): address = arg.trim_prefix("address=")
-		if arg.begins_with("port="): port = int(arg.trim_prefix("port="))
-		if arg.begins_with("name="): who = arg.trim_prefix("name=").capitalize()
-		if arg.begins_with("stop="): stop_file = arg.trim_prefix("stop=")
-	if "server" in args:
-		coast.set_physics_process(false)
-		coast.set_process_unhandled_input(false)
-		world = World.new(coast.motion,"friends" in args)
-		var peer := ENetMultiplayerPeer.new()
-		peer.set_bind_ip(address)
-		multiplayer.server_relay = false
-		if peer.create_server(port,100)!=OK:
-			printerr("Cannot listen on ",address," ",port)
-			get_tree().quit(1)
-			return
-		multiplayer.peer_disconnected.connect(depart)
-		multiplayer.multiplayer_peer = peer
-		print("Kettlewick listening ",address," UDP ",port)
-		return
+		if arg.begins_with("address="): override.address = arg.trim_prefix("address=")
+		if arg.begins_with("port="): override.port = int(arg.trim_prefix("port="))
+		if arg.begins_with("quick="): quick = arg.trim_prefix("quick=").capitalize()
+		if arg.begins_with("name=") and not quick: quick = arg.trim_prefix("name=").capitalize()
 	lobby = Lobby.new()
 	add_child(lobby)
-	lobby.build(self,who,"guest" in args)
-	multiplayer.connected_to_server.connect(func(): enter.rpc_id(1,who))
-	multiplayer.connection_failed.connect(disconnect_user.bind("Could not reach Kettlewick."))
-	multiplayer.server_disconnected.connect(disconnect_user.bind("The server closed."))
+	lobby.build(self)
+	gate = Gate.new()
+	add_child(gate)
+	gate.build(self)
+	roster = Roster.new()
+	add_child(roster)
+	roster.build(self)
+	refresh_server()
+	var mp: SceneMultiplayer = multiplayer
+	mp.auth_callback = on_auth
+	mp.auth_timeout = 40
+	mp.peer_authenticating.connect(greet)
+	mp.connected_to_server.connect(on_connected)
+	mp.connection_failed.connect(on_failed)
+	mp.server_disconnected.connect(on_lost)
+	mp.peer_packet.connect(on_packet)
 	coast.panel.request_change.connect(func(id,remove): send("wear",id,"off" if remove else "on"))
 	coast.hud.shared = true
 	coast.hud.hide()
 	coast.bag_button.hide()
-	if "auto" in args:
-		connect_user(who)
+	if quick and target:
+		quick_login(quick)
+	elif target:
+		gate.show_login()
+	else:
+		gate.show_server("Enter the server address your host gave you.")
 
-static func private_address(ip: String) -> bool:
-	var parts := ip.split(".")
-	if parts.size()!=4:
-		return false
-	for part in parts:
-		var n := part.to_int()
-		if n<0 or n>255 or str(n)!=part:
-			return false
-	var second := parts[1].to_int()
-	match parts[0]:
-		"10": return true
-		"100": return second>=64 and second<=127
-		"172": return second>=16 and second<=31
-		"192": return second==168
-	return ip=="127.0.0.1"
+# A method, not a lambda: a lambda that captured the SceneMultiplayer would
+# keep it alive through its own signal and leak at exit.
+func greet(_id: int):
+	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()}))
 
-func connect_user(value: String):
-	if lobby.host_field:
-		address = lobby.host_field.text.strip_edges()
-		if not private_address(address):
-			lobby.show_login("Enter a private IPv4 address without a port.")
-			lobby.host_field.grab_focus()
-			return
-	who = value.strip_edges().capitalize()
-	if not World.valid_name(who):
-		lobby.show_login("Use 2–16 letters, A to Z.")
-		return
+func refresh_server():
+	target = profile.server()
+	if override:
+		target = {"name":"","address":override.get("address",target.get("address","127.0.0.1")),"port":override.get("port",target.get("port",Protocol.DEFAULT_PORT))}
+	if target:
+		var label: String = target.get("name","")
+		gate.server_line = (label+"  ·  " if label else "")+target.address+("" if target.port==Protocol.DEFAULT_PORT else ":"+str(target.port))
+
+func server_name() -> String:
+	return welcome.get("name",target.get("name","Kettlewick"))
+
+# ---------------------------------------------------------------- connect
+
+var dial_ip := ""
+var dial_attempts := 0
+
+func begin(message: Dictionary,silent:=false):
+	pending = message
+	dial_attempts = 0
+	if not target:
+		return gate.show_server("Enter the server address first.")
+	close_peer()
+	if not silent:
+		gate.show_busy("Knocking at the gate of %s…" % target.address)
+	phase = "resolving" if phase!="lost" else "lost"
+	if target.address.is_valid_ip_address():
+		dial(target.address)
+	else:
+		resolving = IP.resolve_hostname_queue_item(target.address)
+		resolve_left = 8
+
+func dial(ip: String):
+	dial_ip = ip
 	var peer := ENetMultiplayerPeer.new()
-	if peer.create_client(address,port)!=OK:
-		lobby.show_login("Check the server address.")
-		return
-	lobby.waiting()
-	timeout = 8
+	if peer.create_client(ip,target.port)!=OK:
+		return fail("This computer could not open a network connection.")
+	var pem: String = profile.pinned(target.address,target.port)
+	var options := TLSOptions.client_unsafe()
+	if pem and not probing:
+		var cert := X509Certificate.new()
+		if cert.load_from_string(pem)==OK:
+			options = TLSOptions.client(cert,Protocol.CERT_NAME)
+	peer.host.dtls_client_setup(Protocol.CERT_NAME,options)
 	multiplayer.multiplayer_peer = peer
+	if phase!="lost":
+		phase = "connecting"
+	timeout = 10
 
-func disconnect_user(reason: String):
-	coast.survey(false)
-	timeout = 0
-	online = false
-	multiplayer.multiplayer_peer.close()
+func cancel():
+	close_peer()
+	phase = "gate"
+	pending = {}
+	gate.show_login()
+
+func close_peer():
+	if resolving>=0:
+		IP.erase_resolve_item(resolving)
+		resolving = -1
+	if multiplayer.multiplayer_peer and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+
+func on_auth(_id: int,data: PackedByteArray):
+	var parser := JSON.new()
+	if data.size()>8192 or parser.parse(data.get_string_from_utf8())!=OK or not parser.data is Dictionary:
+		return fail("The server sent an unexpected reply.")
+	var msg: Dictionary = parser.data
+	match msg.get("op",""):
+		"welcome":
+			welcome = msg
+			gate.registration = str(msg.get("registration","invite"))
+			var pem := Protocol.clean_pem(str(msg.get("certificate","")))
+			if probing:
+				probing = false
+				var known: String = profile.pinned(target.address,target.port)
+				close_peer()
+				if known and pem!=known:
+					return fail("This server’s identity has changed since your last visit. If your host moved or rebuilt it, ask them for a new download, or choose Forget saved identity under Server.",true)
+				return fail("The server answered but refused a secure connection. Try again in a moment.",true)
+			if not profile.pinned(target.address,target.port) and pem.begins_with("-----BEGIN CERTIFICATE"):
+				profile.pin(target.address,target.port,pem)
+			if pending:
+				multiplayer.send_auth(1,Protocol.auth_bytes(pending))
+		"accepted":
+			token = str(msg.get("token",""))
+			if pending.get("op")!="resume":
+				pending = {}
+			multiplayer.complete_auth(1)
+		"denied":
+			denied(str(msg.get("code","")),str(msg.get("text","The server refused.")))
+
+func denied(code: String,text: String):
+	var op: String = pending.get("op","")
+	close_peer()
+	if quick and code=="credentials" and quick_step=="login":
+		quick_step = "register"
+		return begin({"op":"register","account":quick.to_lower(),"password":DEV_PASSWORD,"invite":""},true)
+	if op=="resume" or phase=="lost":
+		token = ""
+		return fail(text if code!="expired" else "Your session ended. Please sign in again.",true)
+	phase = "gate"
+	match op:
+		"register": gate.show_register(text,true)
+		"recover": gate.show_recover(text,true)
+		_: gate.show_login(text,true)
+
+func on_connected():
+	timeout = 0
+	if phase=="lost":
+		lobby.status("")
+	phase = "select"
+	retry_in = 0
+
+func on_failed():
+	if phase=="lost":
+		retry_in = 2
+		return
+	# A lost or reordered handshake packet fails the secure connection on
+	# poor links. Retry quietly before blaming the server.
+	dial_attempts += 1
+	if dial_attempts<3 and not probing:
+		get_tree().create_timer(.4*dial_attempts).timeout.connect(redial)
+		return
+	if profile.pinned(target.address,target.port) and not probing:
+		probing = true
+		return dial(dial_ip)
+	probing = false
+	fail("%s isn’t answering at %s. The server may be offline, or the address may have changed. Check with your host." % [server_name(),target.address],true)
+
+func redial():
+	if phase=="connecting" and pending and dial_ip:
+		dial(dial_ip)
+
+func on_lost():
+	var code: String = closed[0] if closed else ""
+	var text: String = closed[1] if closed else ""
+	closed = []
+	if code in FINAL or not token or phase not in ["world","select"]:
+		token = token if code not in ["logout","elsewhere","disabled"] else ""
+		return fail(text if text else "The connection to %s closed." % server_name(),code not in ["logout"])
+	lose()
+
+# Keep the world on screen and retry with the session token.
+func lose():
+	close_peer()
+	if phase=="world":
+		auto_enter = character
+	phase = "lost"
+	online = false
+	coast.stop()
+	lost_until = Time.get_ticks_msec()/1000.0+45
+	retry_in = .5
+	lobby.status("Connection lost. Reconnecting…")
+
+func fail(text: String,warn:=true):
+	teardown()
+	phase = "gate"
+	pending = {}
+	lobby.status("")
+	gate.show_login(text,warn)
+
+# ---------------------------------------------------------------- session
+
+func linked() -> bool:
+	return multiplayer.multiplayer_peer is ENetMultiplayerPeer and multiplayer.multiplayer_peer.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED and 1 in multiplayer.get_peers()
+
+func send_json(message: Array):
+	if linked() and phase in ["select","world"]:
+		multiplayer.send_bytes(Protocol.json_bytes(message),1,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+
+func send(verb: String,id:="",key:=""):
+	if online:
+		request += 1
+		send_json(["act",request,verb,id,key])
+
+func enter_character(name_tag: String):
+	if name_tag:
+		gate.show_busy("Stepping into the world as %s…" % name_tag)
+		send_json(["enter",name_tag])
+
+func create_character(name_tag: String):
+	gate.show_busy("Writing %s into the ledger…" % name_tag)
+	send_json(["create",name_tag])
+
+func sign_out():
+	send_json(["logout"])
+	token = ""
+	close_peer()
+	phase = "gate"
+	gate.show_login("Signed out.")
+
+func return_to_select():
+	if phase!="world":
+		return
+	send_json(["leave"])
+	teardown_world()
+	phase = "select"
+	gate.show_busy("Returning to your travelers…")
+
+func on_packet(_id: int,bytes: PackedByteArray):
+	if bytes.is_empty():
+		return
+	if bytes[0]==Protocol.S_SNAPSHOT:
+		if phase=="world":
+			var frame := Protocol.decode_snapshot(bytes,coast.fight.actors.size())
+			if frame:
+				snapshot(frame)
+		return
+	var data = Protocol.read_message(bytes)
+	match bytes[0]:
+		Protocol.S_CHARACTERS:
+			characters = data
+			if phase=="world":
+				return
+			var names: Array = data.characters.map(func(c): return c.name)
+			if quick:
+				if quick in names:
+					enter_character(quick)
+				elif quick_step!="create":
+					quick_step = "create"
+					create_character(quick)
+				else:
+					gate.show_characters(data,"Could not create "+quick,true)
+				return
+			if auto_enter and auto_enter in names:
+				enter_character(auto_enter)
+				auto_enter = ""
+				return
+			gate.show_characters(data)
+		Protocol.S_ENTERED:
+			who = data.name
+			character = who
+			phase = "world"
+			request = 0
+			prediction = Prediction.new()
+			timeout = 10
+			gate.hide_gate()
+			if data.get("motd",""):
+				lobby.note(data.motd)
+		Protocol.S_RECORD:
+			update_record(data[0],data[1],data[2],data[3])
+		Protocol.S_HEAR:
+			hear(data[0],data[1])
+		Protocol.S_CLOSE:
+			closed = data
+		Protocol.S_ROSTER:
+			shares = data
+			if selected and selected not in shares.names:
+				select("")
+			roster.refresh()
+		Protocol.S_NOTICE:
+			var kind: String = data[0]
+			if kind in ["create","enter"]:
+				gate.show_characters(characters,data[1],true)
+			elif kind=="host":
+				lobby.note("Host · "+data[1])
+				coast.fight.log_event("Message from your host")
+			elif kind=="alert":
+				lobby.note(data[1])
+				coast.fight.log_event(data[1])
+			else:
+				lobby.note(data[1])
+
+func teardown_world():
+	coast.survey(false)
+	online = false
 	coast.stop()
 	coast.fight.events.clear()
 	coast.talk.hide()
@@ -104,87 +367,92 @@ func disconnect_user(reason: String):
 	coast.mend.hide()
 	coast.hud.hide()
 	coast.bag_button.hide()
+	roster.close()
 	for other in others.values():
 		other.queue_free()
 	others.clear()
+	selected = ""
+	lobby.leave()
 	prediction = Prediction.new()
-	lobby.show_login(reason)
 
-func depart(peer):
-	if sessions.has(peer):
-		print("Depart ",sessions[peer])
-		world.leave(sessions[peer])
-		sessions.erase(peer)
+func teardown():
+	close_peer()
+	timeout = 0
+	teardown_world()
 
-func _exit_tree():
-	if world:
-		for g in world.people.values():
-			world.checkpoint(g)
-		print("Kettlewick closed. Saves ",world.writes," total us ",world.write_usec)
-	if is_inside_tree():
-		multiplayer.multiplayer_peer.close()
+# Development shortcut: sign in, or register and create, with the shared
+# development password. Only a dev server accepts registration without a code.
+func quick_login(name_tag: String):
+	quick = name_tag.capitalize()
+	quick_step = "login"
+	begin({"op":"login","account":quick.to_lower(),"password":DEV_PASSWORD})
 
-func sender():
-	if world:
-		return world.people.get(sessions.get(multiplayer.get_remote_sender_id(),""))
-	return null
+# Development and compatibility shortcut: F6 used to reopen the gate.
+func disconnect_user(reason: String):
+	token = ""
+	fail(reason,false)
 
-@rpc("any_peer","reliable")
-func enter(value: String):
-	var peer := multiplayer.get_remote_sender_id()
-	if not world or sessions.has(peer):
-		return
-	var reason: String = world.join(value,peer)
-	if reason:
-		rejected.rpc_id(peer,reason)
-		return
-	sessions[peer] = value
-	print("Arrive ",value," #",peer)
-	update_record.rpc_id(peer,world.people[value].book.record(),[],{},"")
+# ---------------------------------------------------------------- social
 
-@rpc("authority","reliable")
-func rejected(reason: String):
-	disconnect_user.call_deferred(reason)
+func select(name_tag: String):
+	selected = name_tag
+	for tag in others:
+		others[tag].set_selected(tag==selected)
+	roster.refresh()
 
-@rpc("any_peer","call_remote","unreliable_ordered",1)
-func steer(seq: int,heading: Vector2,active: bool):
-	var g = sender()
-	if g:
-		world.steer(g,seq,heading,active)
+# Command-click on Mac or Control-click elsewhere. Empty ground clears.
+func select_at(screen: Vector2):
+	var best := 48.0
+	var choice := ""
+	for tag in others:
+		var actor = others[tag]
+		if not actor.visible:
+			continue
+		var anchor: Vector2 = coast.camera.unproject_position(actor.global_position+Vector3.UP*(.4 if actor.fallen else 1.0))
+		if anchor.distance_to(screen)<best:
+			best = anchor.distance_to(screen)
+			choice = tag
+	select(choice)
+	if choice:
+		coast.fight.log_event("Selected "+choice+(" · S shares, U unshares" if choice not in shares.out else " · U unshares"))
 
-@rpc("any_peer","reliable")
-func command(number: int,verb: String,id: String,key: String):
-	var g = sender()
-	if not g or number<=g.request:
-		return
-	if verb=="halt":
-		g.request = number
-		g.halt()
-		return
-	if verb=="say":
-		g.request = number
-		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
-		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
-			return
-		g.speech = world.tick
-		for listener in world.people.values():
-			if listener.peer and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
-				hear.rpc_id(listener.peer,sessions[g.peer],line)
-		return
-	var result = world.action(g,number,verb,id,key)
-	if result:
-		update_record.rpc_id(g.peer,{},[],result,id)
+var last_social := []   # the latest share, unshare or sense request
 
-func send(verb: String,id:="",key:=""):
-	if online:
-		request += 1
-		command.rpc_id(1,request,verb,id,key)
+func toggle_share(name_tag: String,on: bool):
+	if name_tag and online:
+		last_social = ["share" if on else "unshare",name_tag]
+		send_json(last_social)
 
-@rpc("authority","reliable")
+func sense(name_tag: String):
+	if name_tag and online:
+		last_social = ["sense",name_tag]
+		send_json(last_social)
+
+# Clan Lord style commands typed into speech. Returns true when handled.
+func slash(line: String) -> bool:
+	if not line.begins_with("/"):
+		return false
+	var words := line.substr(1).split(" ",false)
+	var verb := words[0].to_lower() if words else ""
+	var name_tag := words[1].capitalize() if words.size()>1 else selected
+	match verb:
+		"share","unshare":
+			if not name_tag:
+				coast.fight.log_event("Select a traveler or type /"+verb+" Name")
+			toggle_share(name_tag,verb=="share")
+		"sense":
+			sense(name_tag)
+		"who","travelers":
+			roster.toggle()
+		_:
+			coast.fight.log_event("Try /share, /unshare, /sense or /who")
+	return true
+
+# ---------------------------------------------------------------- frames
+
 func hear(name_tag: String,line: String):
 	lobby.hear(name_tag,line)
 
-@rpc("authority","reliable")
 func update_record(record: Dictionary,events: Array,result: Dictionary,id: String):
 	if record:
 		record.state = {}
@@ -195,28 +463,44 @@ func update_record(record: Dictionary,events: Array,result: Dictionary,id: Strin
 	if result and coast.talk.visible and coast.talk.speaker==id:
 		coast.apply_answer(result)
 
-func _physics_process(dt):
-	if not world:
-		if timeout>0:
-			timeout -= dt
-			if timeout<=0:
-				disconnect_user("No response. Try again.")
-		return
-	world.step()
-	if world.tick%15==0 and stop_file and FileAccess.file_exists(stop_file):
-		get_tree().quit()
-	if world.tick%3!=0:
-		return
-	var state = world.snapshot()
-	for g in world.people.values():
-		if g.peer:
-			if g.changed or g.fight.events:
-				update_record.rpc_id(g.peer,g.book.record() if g.changed else {},g.fight.events,{},"")
-			snapshot.rpc_id(g.peer,state)
-		g.fight.events.clear()
-		g.changed = false
+func _process(dt):
+	if resolving>=0:
+		resolve_left -= dt
+		var state := IP.get_resolve_item_status(resolving)
+		if state==IP.RESOLVER_STATUS_DONE:
+			var ip := IP.get_resolve_item_address(resolving)
+			IP.erase_resolve_item(resolving)
+			resolving = -1
+			dial(ip)
+		elif state==IP.RESOLVER_STATUS_ERROR or resolve_left<=0:
+			IP.erase_resolve_item(resolving)
+			resolving = -1
+			if phase=="lost":
+				retry_in = 3
+			else:
+				fail("Couldn’t find a server called %s. Check the address with your host." % target.address)
+	if phase=="lost":
+		if Time.get_ticks_msec()/1000.0>lost_until:
+			token = ""
+			return fail("The connection to %s was lost. Sign in again when it’s back." % server_name())
+		if retry_in>0:
+			retry_in -= dt
+			if retry_in<=0:
+				begin({"op":"resume","token":token},true)
 
-@rpc("authority","call_remote","unreliable_ordered",2)
+func _physics_process(dt):
+	if timeout>0:
+		timeout -= dt
+		if timeout<=0:
+			if phase in ["world"]:
+				lose()
+			elif phase=="lost":
+				retry_in = 1
+			elif phase=="connecting":
+				probing = false
+				close_peer()
+				fail("%s isn’t answering at %s. The server may be offline, or the address may have changed. Check with your host." % [server_name(),target.address])
+
 func snapshot(frame: Array):
 	var f = coast.fight
 	if not prediction.accept(f,frame,who):
@@ -234,7 +518,8 @@ func snapshot(frame: Array):
 		coast.hud.show()
 		coast.bag_button.show()
 		lobby.arrive(who)
-		get_window().title = who+"  ·  Kettlewick"
+		get_window().title = who+"  ·  "+server_name()
+		send_json(["roster"])
 	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
 	coast.tending = row[13]
 	f.care.self_active = row[18]
@@ -262,6 +547,7 @@ func snapshot(frame: Array):
 			var actor = preload("res://companion.gd").new()
 			coast.add_child(actor)
 			actor.setup(name_tag,data)
+			actor.set_selected(name_tag==selected)
 			others[name_tag] = actor
 		others[name_tag].receive(data,frame[0])
 
@@ -270,7 +556,8 @@ func play(heading: Vector2,dt: float):
 		return
 	var f = coast.fight
 	prediction.predict(f,heading,coast.following)
-	steer.rpc_id(1,prediction.sequence,heading,coast.following)
+	if linked():
+		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,coast.following),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
 	f.message_time -= dt
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
 	for s in f.actors:
@@ -281,3 +568,7 @@ func play(heading: Vector2,dt: float):
 	var travel := display-previous
 	previous = display
 	coast.present(travel if travel.length()<.5 else Vector2.ZERO,dt)
+
+func _exit_tree():
+	if is_inside_tree() and multiplayer.multiplayer_peer:
+		multiplayer.multiplayer_peer.close()

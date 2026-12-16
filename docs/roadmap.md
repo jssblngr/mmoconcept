@@ -17,7 +17,7 @@ Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e0
 
 ## Accepted and proposed follow-ups
 
-The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.33 and 0.34 are playtested. 0.35 is ready for Mac review. Rows from 0.36 are proposals.
+The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.33 and 0.34 are playtested. 0.35 is in playtest. 0.36 is implemented and awaits its first online playtest. Later rows are proposals, renumbered because the online work came first.
 
 | Milestone | First useful result |
 | --- | --- |
@@ -26,11 +26,11 @@ The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.
 | 0.33 — The First Healer | Implemented · moonstone care, self-care, light rescue and support credit |
 | 0.34 — Character Identity | Implemented · permanent profession choice, distinct silhouettes and Balance curves |
 | 0.35 — The First Expedition | Implemented · two crossings, field rescue, a way home and clothing slots |
-| 0.36 — Beyond Kettlewick | Extend discovery past a known landmark |
-| 0.37 — A Living Economy | Test a repeatable source and sink with real participants |
-| 0.38 — Community | Make finding and meeting a familiar traveler easier |
-| 0.39 — A Persistent World | Harden identity, durability, interest filtering and recovery under measured load |
-| 0.40 — Private Alpha | Invite a small group after security and operational review |
+| 0.36 — The Online World | Implemented · accounts, encrypted internet play, an always-on server, standalone clients, player list, selection, sharing and rescue messages |
+| 0.37 — Beyond Kettlewick | Extend discovery past a known landmark |
+| 0.38 — A Living Economy | Test a repeatable source and sink with real participants. SQLite becomes worthwhile once players trade. |
+| 0.39 — Community | Make finding and meeting a familiar traveler easier |
+| 0.40 — Scale and Private Alpha | Spatial interest grid and delta snapshots toward 100 players, then invite a small group after an operational review |
 
 ## Clothing decisions for 0.35
 

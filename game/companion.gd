@@ -10,6 +10,8 @@ var bar := Sprite3D.new()
 var filled := -1
 var clothing := []
 var streak: Node3D
+var selected := false
+var ring: MeshInstance3D
 
 func setup(who,row):
 	point = row[0]
@@ -79,7 +81,30 @@ func animate(coast,dt):
 	if streak:
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
-	tag.visible = not coast.surveying and ((bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+
+# A quiet ring at the feet. Selection never steers, strikes or heals.
+func set_selected(enabled: bool):
+	selected = enabled
+	if enabled and not ring:
+		ring = MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		torus.inner_radius = .5
+		torus.outer_radius = .56
+		torus.rings = 32
+		torus.ring_segments = 4
+		ring.mesh = torus
+		ring.scale = Vector3(1,.06,1)
+		ring.position.y = .03
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.albedo_color = Color(1,.86,.52,.62)
+		ring.material_override = material
+		add_child(ring)
+	if ring:
+		ring.visible = enabled
 
 func update_health_bar():
 	bar.visible = state.health<state.vitality

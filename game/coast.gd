@@ -43,9 +43,15 @@ var net
 
 func _ready():
 	var args := OS.get_cmdline_user_args()
-	if OS.has_feature("friend_client"):
-		args = PackedStringArray(["client","guest"])
-	if "server" in args or "client" in args:
+	# Exported games open the gate unless asked to serve. boot.gd sends
+	# "admin" to the admin tool before this scene is built.
+	# Server packages carry the server_package feature and serve by default.
+	if OS.has_feature("template") and not ("server" in args or "client" in args):
+		args.append("server" if OS.has_feature("server_package") else "client")
+	if "server" in args:
+		net = preload("res://server/host.gd").new()
+		net.name = "Host"
+	elif "client" in args:
 		net = preload("res://shared.gd").new()
 		net.name = "Shared"
 	add_child(land)
@@ -204,6 +210,10 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
+				# Selection is separate from steering, striking and care.
+				if net and event.is_command_or_control_pressed():
+					net.select_at(event.position)
+					return
 				if talk.visible and not typing:
 					talk.hide()
 					return
@@ -239,7 +249,16 @@ func _unhandled_input(event):
 			KEY_B: fight.log_event(bearing())
 			KEY_F6:
 				if net:
-					net.disconnect_user("Choose a traveler to return.")
+					net.return_to_select()
+			KEY_O:
+				if net:
+					net.roster.toggle()
+			KEY_S, KEY_U:
+				if net and not event.is_command_or_control_pressed():
+					if net.selected:
+						net.toggle_share(net.selected,event.keycode==KEY_S)
+					else:
+						fight.log_event("⌘/Ctrl-click a traveler first, or press O")
 			KEY_R:
 				if not net:
 					reset(event.shift_pressed and event.ctrl_pressed)
@@ -325,7 +344,7 @@ func present(travel: Vector2, dt: float):
 	for i in creatures.size():
 		var animal = fight.actors[i]
 		# Beyond the farthest corner at max zoom, keep simulating without posing.
-		if motion.point.distance_squared_to(animal.point)>42*42:
+		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42:
 			creatures[i].visible = false
 			creatures[i].reset_stride()
 		else:
@@ -354,7 +373,7 @@ func present(travel: Vector2, dt: float):
 
 func sync_view():
 	var point: Vector2 = motion.point
-	if net:
+	if net and net.get("prediction"):
 		point += net.prediction.offset
 	hero.position = land.at(point.x,point.y)
 	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))

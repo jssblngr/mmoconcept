@@ -1,0 +1,802 @@
+extends Node
+
+# Dedicated authoritative server. Runs headless inside the ordinary scene so
+# collision placement matches the clients exactly. Nothing here renders.
+#
+# Connection lifecycle
+#   1. ENet + DTLS handshake with this server's certificate.
+#   2. SceneMultiplayer authentication: hello (versions), then login,
+#      register, recover or resume. No game message is accepted before this.
+#   3. Character list, creation and entry.
+#   4. In-world steering, commands, sharing and per-viewer snapshots.
+
+const World = preload("res://world.gd")
+const Protocol = preload("res://protocol.gd")
+const Vault = preload("res://server/vault.gd")
+const Settings = preload("res://server/settings.gd")
+const Admin = preload("res://server/admin.gd")
+const DEV_PASSWORD := "kettlewick-dev"
+const TOKEN_HOURS := 12
+const GATE_MINUTES := 15
+const MAX_JOBS := 2
+const MAX_QUEUE := 16
+const MAX_GATE_MESSAGES := 6    # hello plus a few sign-in attempts per connection
+const MAX_AUTH_PER_MINUTE := 120 # across every address, protects the hashing workers
+
+class Session:
+	var peer := 0
+	var ip := ""
+	var account: Dictionary
+	var who := ""
+	var since := 0
+	var gate_tick := 0
+	var steer_budget := 120.0
+	var command_budget := 20.0
+	var strikes := 0
+
+var coast
+var world
+var vault
+var settings = Settings.new()
+var cert: X509Certificate
+var cert_pem := ""
+var dev := false
+var stop_file := ""
+var gates := {}        # peer -> {"ip","hello","busy","account","since"}
+var sessions := {}     # peer -> Session in the world or choosing a character
+var by_character := {} # character -> peer
+var tokens := {}       # sha256(token) -> {"account": name, "expires": unix}
+var jobs := []         # [{"peer","kind","task","result",...}]
+var queue := []
+var failures := {}     # account -> {"count", "until"}
+var attempts := {}     # address key -> Array of msec
+var all_attempts := [] # msec of every sign-in attempt, for the global cap
+var drops := {}        # peer -> tick to disconnect
+var links := {}        # every ENet peer still connected, authenticated or not
+var closing := -1
+var close_reason := ""
+var roster_dirty := false
+var last_backup := 0
+var console := Thread.new()
+var console_lines := []
+var console_lock := Mutex.new()
+var crypto := Crypto.new()
+var online := false
+var started := false
+
+func log_line(text: String):
+	print(Time.get_datetime_string_from_system(false,true)," ",text)
+
+func fail(text: String):
+	printerr(text)
+	get_tree().quit(1)
+
+# ---------------------------------------------------------------- start
+
+static func default_root(dev_mode: bool) -> String:
+	if OS.has_feature("template"):
+		var base := OS.get_executable_path().get_base_dir()
+		if base.ends_with(".app/Contents/MacOS"):
+			base = base.get_base_dir().get_base_dir().get_base_dir()
+		return base.path_join("world-data-dev" if dev_mode else "world-data")
+	return "user://dev-world" if dev_mode else "user://server-world"
+
+func start(args):
+	coast = get_parent()
+	coast.set_physics_process(false)
+	coast.set_process_unhandled_input(false)
+	dev = "dev" in args
+	var root := default_root(dev)
+	var overrides := {}
+	if dev:
+		overrides = {"bind_address":"127.0.0.1","registration":"open","password_iterations":20000}
+	for arg in args:
+		if arg.begins_with("data="): root = arg.trim_prefix("data=")
+		if arg.begins_with("port="): overrides.port = int(arg.trim_prefix("port="))
+		if arg.begins_with("address="): overrides.bind_address = arg.trim_prefix("address=")
+		if arg.begins_with("stop="): stop_file = arg.trim_prefix("stop=")
+	vault = Vault.new(root)
+	var problem: String = vault.prepare()
+	if problem:
+		return fail(problem)
+	if not vault.acquire():
+		return fail("Another server (process %d) is using %s. Stop it first." % [vault.holder(),ProjectSettings.globalize_path(root)])
+	problem = settings.load_from(vault.path("server.cfg"),overrides)
+	if not problem:
+		problem = vault.load_all()
+	if problem:
+		vault.release()
+		return fail(problem)
+	if dev and not settings.values.bind_address in ["127.0.0.1","::1"]:
+		vault.release()
+		return fail("Development mode only listens on this computer, because its accounts share a known password. Start without dev to accept other players.")
+	vault.iterations = settings.values.password_iterations
+	var pair: Array = Settings.identity(vault)
+	if pair.is_empty():
+		vault.release()
+		return fail("Cannot create or read the server identity in "+vault.path("identity"))
+	cert = pair[1]
+	cert_pem = Settings.certificate_text(vault)
+	Settings.write_connect(vault,settings,cert)
+	if dev:
+		adopt_dev_travelers()
+	if vault.accounts:
+		if vault.backup("start"):
+			vault.prune_backups(settings.values.backup_keep)
+	last_backup = Time.get_ticks_msec()
+	world = World.new(coast.motion,vault.characters_dir())
+	var peer := ENetMultiplayerPeer.new()
+	peer.set_bind_ip(settings.values.bind_address)
+	if peer.create_server(settings.values.port,settings.values.max_connections)!=OK:
+		vault.release()
+		return fail("Cannot listen on UDP %s %d. Is another server running?" % [settings.values.bind_address,settings.values.port])
+	if peer.host.dtls_server_setup(TLSOptions.server(pair[0],cert))!=OK:
+		vault.release()
+		return fail("Cannot enable encryption.")
+	var mp: SceneMultiplayer = multiplayer
+	mp.server_relay = false
+	mp.auth_timeout = 30
+	mp.auth_callback = authenticate
+	mp.peer_authenticating.connect(arrive)
+	mp.peer_authentication_failed.connect(unlink)
+	mp.peer_connected.connect(admit)
+	mp.peer_disconnected.connect(depart)
+	mp.peer_packet.connect(receive)
+	mp.multiplayer_peer = peer
+	if OS.get_stdin_type()!=OS.STD_HANDLE_INVALID and OS.get_stdin_type()!=OS.STD_HANDLE_UNKNOWN:
+		console.start(read_console)
+	started = true
+	log_line("Kettlewick listening %s UDP %d · %s · %s registration · data %s" % [settings.values.bind_address,settings.values.port,Protocol.version(),settings.values.registration,ProjectSettings.globalize_path(vault.root)])
+	if not vault.accounts and settings.values.registration=="invite":
+		log_line("No accounts yet. Type invite and press Return to make the first invitation code.")
+	log_line("Type help for commands. Type stop to save and close.")
+
+# Loopback development only: give each 0.32–0.35 shared traveler an account
+# of the same name with the development password. Copies, never moves.
+func adopt_dev_travelers():
+	if vault.accounts:
+		return
+	if not DirAccess.dir_exists_absolute("user://shared-v1"):
+		return
+	for file in DirAccess.get_files_at("user://shared-v1"):
+		if not file.ends_with(".json"):
+			continue
+		var who := file.trim_suffix(".json")
+		if not World.valid_name(who) or vault.name_taken(who):
+			continue
+		var account = vault.create_account(who.to_lower(),who,vault.new_hash(DEV_PASSWORD),{"dev":true})
+		if account:
+			log_line(vault.import_character("user://shared-v1/"+file,account.name,who))
+
+# ---------------------------------------------------------------- console
+
+func read_console():
+	while true:
+		var line := OS.read_string_from_stdin(4096)
+		if line.is_empty():
+			return
+		console_lock.lock()
+		console_lines.append(line.strip_edges())
+		console_lock.unlock()
+
+func run_admin(line: String) -> String:
+	return Admin.run(self,vault,line)
+
+func poll_admin():
+	console_lock.lock()
+	var lines := console_lines.duplicate()
+	console_lines.clear()
+	console_lock.unlock()
+	for line in lines:
+		if line:
+			print(run_admin(line))
+	if world.tick%30!=0:
+		return
+	for file in DirAccess.get_files_at(vault.path("admin/inbox")):
+		if not file.ends_with(".cmd"):
+			continue
+		var source: String = vault.path("admin/inbox/"+file)
+		var command := FileAccess.get_file_as_string(source).strip_edges()
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(source))
+		var reply := run_admin(command)
+		var out := FileAccess.open(vault.path("admin/outbox/"+file.get_basename()+".out"),FileAccess.WRITE)
+		if out:
+			out.store_string(reply)
+			out.close()
+
+# ---------------------------------------------------------------- gate
+
+func address_of(peer: int) -> String:
+	var enet: ENetMultiplayerPeer = multiplayer.multiplayer_peer
+	var packet_peer := enet.get_peer(peer)
+	return packet_peer.get_remote_address() if packet_peer else ""
+
+# Rate limits key IPv6 addresses on their /64, which one household or
+# server usually holds whole.
+static func address_key(ip: String) -> String:
+	if not ":" in ip:
+		return ip
+	var halves := ip.split("::")
+	var head := halves[0].split(":",false)
+	var tail := halves[1].split(":",false) if halves.size()>1 else PackedStringArray()
+	var groups := Array(head)
+	for i in 8-head.size()-tail.size():
+		groups.append("0")
+	groups.append_array(Array(tail))
+	return ":".join(groups.slice(0,4)).to_lower()+"::/64"
+
+func unlink(peer: int):
+	gates.erase(peer)
+	drops.erase(peer)
+	links.erase(peer)
+
+func arrive(peer: int):
+	links[peer] = true
+	var ip := address_of(peer)
+	var same := 0
+	for g in gates.values():
+		same += int(g.ip==ip)
+	for s in sessions.values():
+		same += int(s.ip==ip)
+	if closing>=0 or (same>=6 and not ip in ["127.0.0.1","::1"]):
+		drop(peer,0)
+		return
+	gates[peer] = {"ip":ip,"hello":false,"busy":false,"account":{},"since":Time.get_ticks_msec(),"messages":0}
+
+func reply(peer: int,message: Dictionary):
+	multiplayer.send_auth(peer,Protocol.auth_bytes(message))
+
+func deny(peer: int,code: String,text: String):
+	reply(peer,{"op":"denied","code":code,"text":text})
+	# Each attempt uses a fresh connection. The reply flushes before the drop.
+	gates.erase(peer)
+	drop(peer,30)
+
+# The earliest deadline wins, so further messages cannot postpone a drop.
+func drop(peer: int,ticks: int):
+	var at: int = (world.tick if world else 0)+ticks
+	drops[peer] = mini(drops.get(peer,at),at)
+
+func rate_ok(ip: String) -> bool:
+	if ip in ["127.0.0.1","::1"] and dev:
+		return true
+	var now := Time.get_ticks_msec()
+	var key := address_key(ip)
+	var history: Array = attempts.get(key,[]).filter(func(t): return now-t<60000)
+	attempts[key] = history
+	all_attempts = all_attempts.filter(func(t): return now-t<60000)
+	if history.size()>=settings.values.auth_per_minute or all_attempts.size()>=MAX_AUTH_PER_MINUTE:
+		return false
+	history.append(now)
+	all_attempts.append(now)
+	return true
+
+# A household may sign in two people at once; more waits its turn.
+func job_pending(ip: String) -> bool:
+	if ip in ["127.0.0.1","::1"] and dev:
+		return false
+	var key := address_key(ip)
+	var count := 0
+	for job in queue+jobs:
+		if gates.has(job.peer) and address_key(gates[job.peer].ip)==key:
+			count += 1
+	return count>=2
+
+func authenticate(peer: int,data: PackedByteArray):
+	var gate = gates.get(peer)
+	if not gate or drops.has(peer):
+		return
+	gate.messages += 1
+	if gate.messages>MAX_GATE_MESSAGES:
+		gates.erase(peer)
+		return drop(peer,0)
+	var msg := Protocol.read_auth(data)
+	if msg.is_empty() or not msg.get("op") is String:
+		return deny(peer,"malformed","The server did not understand this client.")
+	if gate.busy:
+		return
+	var op: String = msg.op
+	if op=="hello":
+		if gate.hello:
+			return deny(peer,"malformed","The server did not understand this client.")
+		var protocol = msg.get("protocol")
+		var version = msg.get("version")
+		if not protocol is float or int(protocol)!=Protocol.PROTOCOL or not version is String or version!=Protocol.version():
+			var theirs: String = version.left(24) if version is String else "unknown"
+			return deny(peer,"version","This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()])
+		gate.hello = true
+		reply(peer,{"op":"welcome","name":settings.values.name,"motd":settings.values.motd,"version":Protocol.version(),
+			"registration":settings.values.registration,"certificate":cert_pem,"dev":dev})
+		return
+	if not gate.hello:
+		return deny(peer,"malformed","Say hello first.")
+	if job_pending(gate.ip) or not rate_ok(gate.ip):
+		return deny(peer,"slow","Too many attempts from your connection. Wait a minute and try again.")
+	if str(msg.get("password","")).length()>Vault.MAX_PASSWORD:
+		return deny(peer,"credentials","That account name and password don’t match.")
+	var account_name := Vault.canonical(str(msg.get("account","")))
+	match op:
+		"resume":
+			var entry = tokens.get(digest(str(msg.get("token",""))))
+			if not entry or Time.get_unix_time_from_system()>entry.expires or not vault.accounts.has(entry.account):
+				return deny(peer,"expired","Please sign in again.")
+			accept(peer,vault.accounts[entry.account],false)
+		"login":
+			var lock = failures.get(account_name,{})
+			if lock and Time.get_unix_time_from_system()<lock.until:
+				return deny(peer,"locked","Too many attempts for this account. Wait a few minutes.")
+			var account = vault.accounts.get(account_name)
+			var h: Dictionary = account.hash if account else {"salt":vault.random_hex(16),"iterations":float(vault.iterations),"key":""}
+			queue_job(peer,"login",{"account":account_name,"password":str(msg.get("password","")),"salt":h.salt,"iterations":int(h.iterations),"expect":h.key})
+		"register":
+			if settings.values.registration=="closed":
+				return deny(peer,"closed","New accounts are closed on this server. Ask your host.")
+			var display := str(msg.get("account","")).strip_edges()
+			if not Vault.valid_account_name(account_name):
+				return deny(peer,"account","Account names use 3–24 letters, numbers, dots, dashes or underscores.")
+			var password := str(msg.get("password",""))
+			# The invitation comes first so strangers cannot probe for account names.
+			if settings.values.registration=="invite" and not vault.invite_ok(str(msg.get("invite",""))):
+				return deny(peer,"invite","That invitation code isn’t valid. Check it with your host.")
+			var problem := Vault.password_problem(account_name,password)
+			if problem:
+				return deny(peer,"password",problem)
+			if vault.accounts.has(account_name):
+				return deny(peer,"taken","That account name is taken.")
+			queue_job(peer,"register",{"account":account_name,"display":display,"password":password,"invite":str(msg.get("invite",""))})
+		"recover":
+			var account = vault.accounts.get(account_name)
+			var password := str(msg.get("password",""))
+			if not account or not vault.recovery_ok(account,str(msg.get("code",""))):
+				return deny(peer,"recovery","That recovery code isn’t valid for this account. Ask your host for a new one.")
+			var problem := Vault.password_problem(account_name,password)
+			if problem:
+				return deny(peer,"password",problem)
+			queue_job(peer,"recover",{"account":account_name,"password":password})
+		_:
+			deny(peer,"malformed","The server did not understand this client.")
+
+func digest(text: String) -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(text.to_utf8_buffer())
+	return ctx.finish().hex_encode()
+
+# ---------------------------------------------------------------- hashing
+
+func queue_job(peer: int,kind: String,data: Dictionary):
+	if queue.size()>=MAX_QUEUE:
+		return deny(peer,"busy","The server is busy. Try again in a moment.")
+	gates[peer].busy = true
+	data.peer = peer
+	data.kind = kind
+	queue.append(data)
+
+# Each worker reads only its own copied arguments and writes only its own
+# result array, which the main thread reads after the task completes.
+func pump_jobs():
+	while queue and jobs.size()<MAX_JOBS:
+		var job: Dictionary = queue.pop_front()
+		if job.peer!=0 and not gates.has(job.peer):
+			continue
+		var rounds: int = job.get("iterations",vault.iterations)
+		var salt: String = job.get("salt",vault.random_hex(16))
+		var password: String = job.password
+		var out := [""]
+		job.salt = salt
+		job.iterations = rounds
+		job.out = out
+		job.task = WorkerThreadPool.add_task(func(): out[0] = Vault.derive(password,salt,rounds))
+		jobs.append(job)
+	var done := []
+	for job in jobs:
+		if WorkerThreadPool.is_task_completed(job.task):
+			done.append(job)
+	for job in done:
+		WorkerThreadPool.wait_for_task_completion(job.task)
+		jobs.erase(job)
+		job.result = job.out[0]
+		finish_job(job)
+
+func revoke_tokens(account_name: String):
+	for key in tokens.keys():
+		if tokens[key].account==account_name:
+			tokens.erase(key)
+
+func finish_job(job: Dictionary):
+	var peer: int = job.peer
+	var name: String = job.account
+	if job.kind=="upgrade":
+		# Apply only if the password has not changed while this ran.
+		var account = vault.accounts.get(name)
+		if account and account.hash.salt==job.old_salt:
+			account.hash = {"kdf":Vault.KDF,"iterations":job.iterations,"salt":job.salt,"key":job.result}
+			vault.save_account(account)
+		return
+	if not gates.has(peer):
+		return
+	match job.kind:
+		"login":
+			var account = vault.accounts.get(name)
+			# Compare with the password as it is now, not as it was when queued.
+			var current: bool = account and account.hash.salt==job.salt and int(account.hash.iterations)==job.iterations
+			if not current or not job.expect or not Vault.same(job.result,job.expect):
+				var lock: Dictionary = failures.get(name,{"count":0,"until":0})
+				lock.count += 1
+				lock.last = Time.get_unix_time_from_system()
+				if lock.count>=5:
+					lock.until = Time.get_unix_time_from_system()+mini(900,30*(1<<mini(lock.count-5,5)))
+				failures[name] = lock
+				log_line("Failed sign-in for %s from %s" % [name,gates[peer].ip])
+				return deny(peer,"credentials","That account name and password don’t match.")
+			failures.erase(name)
+			if int(account.hash.iterations)<vault.iterations:
+				queue.append({"peer":0,"kind":"upgrade","account":name,"password":job.password,"old_salt":account.hash.salt})
+			accept(peer,account,true)
+		"register":
+			if vault.accounts.has(name):
+				return deny(peer,"taken","That account name is taken.")
+			if settings.values.registration=="invite" and not vault.invite_ok(job.invite):
+				return deny(peer,"invite","That invitation code isn’t valid. Check it with your host.")
+			var hashed := {"kdf":Vault.KDF,"iterations":job.iterations,"salt":job.salt,"key":job.result}
+			var account = vault.create_account(name,job.display,hashed)
+			if not account:
+				return deny(peer,"storage","The server could not save the account. Tell your host.")
+			if settings.values.registration=="invite":
+				vault.spend_invite(job.invite)
+			log_line("New account %s from %s" % [name,gates[peer].ip])
+			accept(peer,account,true)
+		"recover":
+			var account = vault.accounts[name]
+			account.hash = {"kdf":Vault.KDF,"iterations":job.iterations,"salt":job.salt,"key":job.result}
+			account.erase("recovery")
+			vault.save_account(account)
+			failures.erase(name)
+			revoke_tokens(name)
+			log_line("Password reset for %s" % name)
+			accept(peer,account,true)
+
+func accept(peer: int,account: Dictionary,fresh: bool):
+	if account.disabled:
+		return deny(peer,"disabled","This account is paused. Contact your host.")
+	for other in sessions.values():
+		if other.account.id==account.id:
+			close(other.peer,"elsewhere","You signed in from another place.")
+			release(other)
+	var token: String = vault.random_hex(32)
+	tokens[digest(token)] = {"account":account.name,"expires":Time.get_unix_time_from_system()+TOKEN_HOURS*3600}
+	if fresh:
+		vault.touch_login(account)
+	gates[peer].account = account
+	gates[peer].busy = false
+	reply(peer,{"op":"accepted","account":account.display,"token":token})
+	multiplayer.complete_auth(peer)
+
+func admit(peer: int):
+	var gate = gates.get(peer)
+	if not gate or not gate.account:
+		drop(peer,0)
+		return
+	var s := Session.new()
+	s.peer = peer
+	s.ip = gate.ip
+	s.account = gate.account
+	s.since = Time.get_ticks_msec()
+	s.gate_tick = world.tick
+	sessions[peer] = s
+	gates.erase(peer)
+	log_line("Signed in %s #%d" % [s.account.name,peer])
+	send_characters(s)
+
+func depart(peer: int):
+	unlink(peer)
+	var s = sessions.get(peer)
+	if s:
+		release(s)
+		sessions.erase(peer)
+		log_line("Signed out %s #%d" % [s.account.name,peer])
+
+func release(s: Session):
+	if s.who and by_character.get(s.who)==s.peer:
+		log_line("Depart "+s.who)
+		by_character.erase(s.who)
+		if world.people.has(s.who):
+			world.leave(s.who)
+		roster_dirty = true
+	s.who = ""
+
+# ---------------------------------------------------------------- messages
+
+# Sessions can outlive their ENet link by a frame or two.
+func reachable(peer: int) -> bool:
+	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if not links.has(peer) or not enet:
+		return false
+	var link := enet.get_peer(peer)
+	return link!=null and link.get_state()==ENetPacketPeer.STATE_CONNECTED
+
+func send(peer: int,kind: int,payload,channel:=Protocol.CH_RELIABLE):
+	if not reachable(peer):
+		return
+	multiplayer.send_bytes(Protocol.message(kind,payload),peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,channel)
+
+func close(peer: int,code: String,text: String):
+	if sessions.has(peer):
+		send(peer,Protocol.S_CLOSE,[code,text])
+	drop(peer,20)
+
+func send_characters(s: Session):
+	var list := []
+	for who in vault.characters_of(s.account.id):
+		var data = Vault.read_json(vault.characters_dir()+who+".json")
+		if world.people.has(who):
+			data = world.people[who].book.record()
+		if data:
+			list.append({"name":who,"profession":data.get("profession","Traveller"),"worn":data.get("worn",{}),"hood":data.get("hood",false)})
+	send(s.peer,Protocol.S_CHARACTERS,{"account":s.account.display,"characters":list,"limit":settings.values.characters_per_account,"server":settings.values.name})
+
+func receive(peer: int,bytes: PackedByteArray):
+	var s = sessions.get(peer)
+	if not s or drops.has(peer):
+		return
+	if bytes.size()>Protocol.MAX_CLIENT_BYTES or bytes.is_empty():
+		log_line("Oversized message from "+s.account.name)
+		return close(peer,"protocol","The connection sent something unexpected.")
+	if bytes[0]==Protocol.C_STEER:
+		if s.steer_budget<1:
+			return strike(s)
+		s.steer_budget -= 1
+		var steer := Protocol.read_steer(bytes)
+		if steer.is_empty():
+			return strike(s)
+		if s.who and world.people.has(s.who):
+			world.steer(world.people[s.who],steer[0],steer[1],steer[2])
+		return
+	if bytes[0]!=Protocol.C_JSON or s.command_budget<1:
+		return strike(s)
+	s.command_budget -= 1
+	var msg := Protocol.read_json(bytes)
+	if msg.is_empty():
+		return strike(s)
+	handle(s,msg)
+
+func strike(s: Session):
+	s.strikes += 1
+	if s.strikes>300:
+		log_line("Flooding from "+s.account.name+" "+s.ip)
+		close(s.peer,"flood","Too many messages. Check your connection and sign in again.")
+
+func text_arg(msg: Array,i: int) -> String:
+	return msg[i] if msg.size()>i and msg[i] is String else ""
+
+func handle(s: Session,msg: Array):
+	var op: String = msg[0]
+	var g = world.people.get(s.who) if s.who else null
+	match op:
+		"characters":
+			send_characters(s)
+		"create":
+			var who := text_arg(msg,1).strip_edges().capitalize()
+			var problem := ""
+			if not World.valid_name(who):
+				problem = "Use 2–16 letters, A to Z."
+			elif Vault.reserved(who):
+				problem = "That name belongs to someone in town. Choose another."
+			elif vault.name_taken(who):
+				problem = "Another traveler already has that name."
+			elif vault.characters_of(s.account.id).size()>=settings.values.characters_per_account:
+				problem = "This account already has its full company of travelers."
+			elif not world.create(who,s.account.id):
+				problem = "The server could not save that traveler."
+			if problem:
+				send(s.peer,Protocol.S_NOTICE,["create",problem])
+				return
+			vault.owners[who] = s.account.id
+			log_line("New traveler %s for %s" % [who,s.account.name])
+			send_characters(s)
+		"enter":
+			enter(s,text_arg(msg,1))
+		"leave":
+			release(s)
+			s.gate_tick = world.tick
+			send_characters(s)
+		"logout":
+			revoke_tokens(s.account.name)
+			close(s.peer,"logout","Signed out.")
+		"act":
+			if g and msg.size()==5 and msg[1] is float:
+				act(s,g,int(msg[1]),text_arg(msg,2),text_arg(msg,3),text_arg(msg,4))
+		"share","unshare","sense":
+			if not g:
+				return
+			var other := text_arg(msg,1).strip_edges().capitalize()
+			var line := ""
+			if op=="share": line = world.sharing.share(s.who,other)
+			elif op=="unshare": line = world.sharing.unshare(s.who,other)
+			else: line = world.sharing.sense(s.who,other)
+			if line:
+				world.tell(s.who,line)
+			roster_dirty = true
+		"roster":
+			if g:
+				send_roster(s)
+		_:
+			strike(s)
+
+func enter(s: Session,who: String):
+	if s.who:
+		return
+	if vault.owners.get(who,"")!=s.account.id:
+		send(s.peer,Protocol.S_NOTICE,["enter","That traveler is not on this account."])
+		return
+	if by_character.has(who):
+		var other = sessions.get(by_character[who])
+		if other:
+			close(other.peer,"elsewhere","You signed in from another place.")
+			release(other)
+	if by_character.size()>=settings.values.max_players:
+		send(s.peer,Protocol.S_NOTICE,["enter","The world is full right now. Try again soon."])
+		return
+	var reason: String = world.join(who,s.peer,s.account.id)
+	if reason:
+		send(s.peer,Protocol.S_NOTICE,["enter",reason])
+		return
+	s.who = who
+	by_character[who] = s.peer
+	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
+	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd})
+	send(s.peer,Protocol.S_RECORD,[world.people[who].book.public_record(),[],{},""])
+	roster_dirty = true
+
+func act(s: Session,g,number: int,verb: String,id: String,key: String):
+	if number<=g.request:
+		return
+	if verb=="halt":
+		g.request = number
+		g.halt()
+		return
+	if verb=="say":
+		g.request = number
+		g.idle_tick = world.tick
+		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
+		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
+			return
+		g.speech = world.tick
+		for listener in world.people.values():
+			if listener.peer and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
+				send(listener.peer,Protocol.S_HEAR,[s.who,line])
+		return
+	var result: Dictionary = world.action(g,number,verb,id,key)
+	if result:
+		send(s.peer,Protocol.S_RECORD,[{},[],result,id])
+
+func send_roster(s: Session):
+	var names := []
+	for who in by_character:
+		names.append(who)
+	names.sort()
+	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":world.sharing.outgoing(s.who),"in":world.sharing.incoming(s.who)})
+
+# ---------------------------------------------------------------- loop
+
+func _physics_process(_dt):
+	if not started:
+		return
+	pump_jobs()
+	world.step()
+	poll_admin()
+	for note in world.notices:
+		var peer = by_character.get(note[0])
+		if peer:
+			send(peer,Protocol.S_NOTICE,["alert" if note[2] else "social",note[1]])
+	if world.notices:
+		roster_dirty = true
+	world.notices.clear()
+	for peer in drops.keys():
+		if world.tick>=drops[peer]:
+			drops.erase(peer)
+			if links.has(peer):
+				links.erase(peer)
+				multiplayer.multiplayer_peer.disconnect_peer(peer)
+	if world.tick%60==0:
+		housekeeping()
+	if closing>=0:
+		closing -= 1
+		if closing<=0:
+			get_tree().quit()
+		return
+	if world.tick%3!=0:
+		return
+	for s in sessions.values():
+		s.steer_budget = minf(120,s.steer_budget+4.5)
+		s.command_budget = minf(20,s.command_budget+.6)
+		if s.strikes>0 and world.tick%180==0:
+			s.strikes -= 1
+	if roster_dirty:
+		roster_dirty = false
+		for s in sessions.values():
+			if s.who:
+				send_roster(s)
+	for s in sessions.values():
+		if not s.who or not world.people.has(s.who):
+			continue
+		var g = world.people[s.who]
+		if g.changed or g.fight.events:
+			send(s.peer,Protocol.S_RECORD,[g.book.public_record() if g.changed else {},g.fight.events,{},""])
+		if reachable(s.peer):
+			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g)),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+	for g in world.people.values():
+		g.fight.events.clear()
+		g.changed = false
+
+func housekeeping():
+	var now := Time.get_ticks_msec()
+	if world.tick%300==0:
+		if not vault.owns_lock():
+			log_line("Another process took the world data lock. Closing without further saves.")
+			started = false
+			get_tree().quit(1)
+			return
+		vault.refresh_lock()
+	for peer in gates.keys():
+		if now-gates[peer].since>40000 and not drops.has(peer):
+			drop(peer,0)
+	var idle_ticks: int = settings.values.idle_minutes*3600
+	for s in sessions.values():
+		if drops.has(s.peer):
+			continue
+		if s.who and world.people.has(s.who) and world.tick-world.people[s.who].idle_tick>idle_ticks:
+			log_line("Idle "+s.who)
+			close(s.peer,"idle","You were still for a long while, so the server saved and signed you out.")
+		elif not s.who and world.tick-s.gate_tick>GATE_MINUTES*3600:
+			close(s.peer,"idle","Signed out after a long wait at the gate.")
+	var unix := Time.get_unix_time_from_system()
+	for key in attempts.keys():
+		if attempts[key].is_empty() or now-attempts[key][-1]>60000:
+			attempts.erase(key)
+	for key in failures.keys():
+		if unix>maxf(failures[key].until,failures[key].get("last",0))+900:
+			failures.erase(key)
+	for key in tokens.keys():
+		if unix>tokens[key].expires:
+			tokens.erase(key)
+	if stop_file and FileAccess.file_exists(stop_file):
+		stop_file = ""
+		shutdown("The server is closing. Your traveler is saved.")
+	if now-last_backup>settings.values.backup_hours*3600000:
+		backup("auto")
+
+func save_all():
+	for g in world.people.values():
+		g.dirty = true
+		world.checkpoint(g)
+
+func backup(label: String) -> String:
+	save_all()
+	last_backup = Time.get_ticks_msec()
+	var name: String = vault.backup(label)
+	if name:
+		vault.prune_backups(settings.values.backup_keep)
+		log_line("Backup "+vault.path(name))
+	else:
+		log_line("BACKUP FAILED. Older backups were kept. Check free disk space.")
+	return name
+
+func shutdown(reason: String):
+	if closing>=0:
+		return
+	log_line("Closing: "+reason)
+	for s in sessions.values():
+		send(s.peer,Protocol.S_CLOSE,["shutdown",reason])
+	save_all()
+	backup("stop")
+	closing = 45
+
+func _exit_tree():
+	if world and started:
+		save_all()
+		log_line("Kettlewick closed. Saves %d total us %d" % [world.writes,world.write_usec])
+	if vault:
+		vault.release()
+	if is_inside_tree() and multiplayer.multiplayer_peer:
+		multiplayer.multiplayer_peer.close()

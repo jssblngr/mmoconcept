@@ -13,6 +13,10 @@ func _initialize():
 		return
 	run.call_deferred()
 
+# Speech only: social notices (✦) share the conversation panel.
+func spoken() -> Array:
+	return net.lobby.lines.filter(func(line): return not line.begins_with("✦"))
+
 func mark(label):
 	FileAccess.open(root_path+"/"+label,FileAccess.WRITE).close()
 
@@ -27,7 +31,13 @@ func until(test: Callable,label: String):
 			print("Pass ",label)
 			return
 		await physics_frame
-	printerr("FAIL ",label," ",coast.motion.point," ",net.who)
+	if net.get("world"):
+		for who in net.world.people:
+			var g = net.world.people[who]
+			printerr("  server ",who," at ",g.fight.motion.point," velocity ",g.fight.motion.velocity," seq ",g.sequence," health ",g.fight.player.health)
+	else:
+		printerr("  client prediction correction ",net.prediction.correction," offset ",net.prediction.offset," history ",net.prediction.history.size()," following ",coast.following)
+	printerr("FAIL ",label," ",coast.motion.point," ",net.get("who")," ",net.others.keys() if net.get("others") is Dictionary else ""," practice ",coast.book.practice," spider ",coast.fight.spiders[0].health if coast.fight.spiders else -1)
 	quit(1)
 	await process_frame
 
@@ -41,9 +51,9 @@ func run():
 			await stage_hunt()
 		return
 	coast.set_physics_process(false)
+	await until(func(): return net.online,"join")
 	lead = net.who=="Mara"
 	buddy = "Thorn" if lead else "Mara"
-	await until(func(): return net.online,"join")
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
@@ -55,10 +65,10 @@ func run():
 	await until(func():return net.others.has(buddy),"meet")
 	var sent := Time.get_ticks_usec()
 	net.send("say","","By the well, café ☀")
-	await until(func():return net.lobby.lines.any(func(line):return line.begins_with(net.who)),"local echo")
+	await until(func():return spoken().any(func(line):return line.begins_with(net.who)),"local echo")
 	print("Speech round trip us ",Time.get_ticks_usec()-sent)
 	net.send("wear","hide","off")
-	await until(func():return net.lobby.lines.size()==2 and net.others[buddy].clothing==["","","flax","slate","",false],"speech and equipment")
+	await until(func():return spoken().size()==2 and net.others[buddy].clothing==["","","flax","slate","",false],"speech and equipment")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -111,10 +121,10 @@ func run():
 		await until(func():return net.others[buddy].clothing==["fern","","flax","slate","",true],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
 		net.send("say","","Out of earshot")
-		await until(func():return net.lobby.lines.size()==3,"speaker echo")
+		await until(func():return spoken().size()==3,"speaker echo")
 		mark("spoke")
 	await until(func():return coast.motion.point.x>49,"staged at hunt")
-	if lead and net.lobby.lines.size()!=2:
+	if lead and spoken().size()!=2:
 		printerr("FAIL distant chat")
 		quit(1)
 		return
@@ -191,7 +201,7 @@ func run():
 			break
 	coast.stop()
 	await until(func():return coast.motion.point.x>185 and net.others[buddy].point.x>185,"far bank")
-	await until(func():return net.lobby.lines.any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
+	await until(func():return spoken().any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
 	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
 	mark(net.who+"cross")
 	await until(func():return coast.fight.player.health<=0 if lead else buddy in net.others and net.others[buddy].state.health<=0,"light fall")
@@ -211,7 +221,7 @@ func run():
 		await until(func():return seen("Thornkill"),"both credited")
 		net.disconnect_user("test")
 		await create_timer(1).timeout
-		net.connect_user("Mara")
+		net.quick_login("Mara")
 		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood,"reconnected")
 		mark("returned")
 	else:
@@ -220,8 +230,14 @@ func run():
 		await until(func():return seen("returned"),"state restored")
 	quit()
 
+# Staged teleports must not race inputs still crossing a slow link
+# (tools/shared.sh with NETEM). Real play never teleports.
+func settle():
+	await create_timer(.8).timeout
+
 func stage_hunt():
 	await until(func():return seen("Mara") and seen("Thorn"),"two travelers ready")
+	await settle()
 	var w = net.world
 	var a = w.people.Mara
 	var m = a.fight.motion
@@ -234,7 +250,12 @@ func stage_hunt():
 	m.point = Vector2(53,22)
 	w.people.Thorn.halt()
 	w.people.Thorn.fight.motion.point = Vector2(52,21)
-	await until(func():return seen("Mararats") and seen("Thornrats") and a.book.rats==3,"three rats")
+	var t = w.people.Thorn
+	await until(func():return seen("Mararats") and seen("Thornrats") and a.book.rats+t.book.rats==3,"three rats")
+	await settle()
+	# Over a slow, lossy link Thorn can land a finishing blow first. The inn
+	# step checks the payment, so credit Mara with the yard either way.
+	a.book.rats = 3
 	w.drops.clear()
 	# Supply one drop and cut the walks between services.
 	a.halt()
@@ -254,6 +275,7 @@ func stage_hunt():
 	await create_timer(.75).timeout
 	mark("distant")
 	await until(func():return seen("spoke") and a.fight.player.health==100,"out of range and healed")
+	await settle()
 	var s = w.habitat.spiders[0]
 	s.point = Vector2(53.6,36)
 	s.home = s.point
@@ -263,6 +285,7 @@ func stage_hunt():
 		g.fight.motion.point = s.point+Vector2(-1.3 if who=="Mara" else 1.3,0)
 		g.fight.rng.seed = 123
 	await until(func():return seen("Marakill") and seen("Thornkill"),"first hunt")
+	await settle()
 	var b = w.people.Thorn
 	a.halt()
 	b.halt()
@@ -272,6 +295,7 @@ func stage_hunt():
 	m.point = Vector2(31,23.5)
 	b.fight.motion.point = Vector2(31.9,23.5)
 	await until(func():return seen("Maradoor") and seen("Thorndoor"),"pulled at inn")
+	await settle()
 	s.point = s.home
 	s.health = s.definition.health
 	s.dead_time = 0
@@ -286,6 +310,7 @@ func stage_hunt():
 	a.fight.player.cooldown = 0
 	b.fight.player.health = 80
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
+	await settle()
 	if b.fight.player.balance<100 or b.fight.player.spirit>=100:
 		printerr("FAIL support must pay and never swing")
 		quit(1)
@@ -295,6 +320,7 @@ func stage_hunt():
 	m.point = Vector2(171,m.SOUTH-10.4)
 	b.fight.motion.point = Vector2(171,m.SOUTH-11.6)
 	await until(func():return seen("Maracross") and seen("Thorncross"),"both crossed")
+	await settle()
 	a.halt()
 	b.halt()
 	a.fight.player.health = 0

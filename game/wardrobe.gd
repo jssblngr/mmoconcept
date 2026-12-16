@@ -27,6 +27,8 @@ var worn := {"Mantle":"","Head":"","Shirt":"flax","Pants":"slate","Boots":"hide"
 var bag := {}
 var practice := 0
 var file := ""
+# Server only. The account that owns this character. Never sent to clients.
+var owner := ""
 var rolls := RandomNumberGenerator.new()
 
 func change(id: String, remove: bool) -> bool:
@@ -125,10 +127,19 @@ func study(subject: String):
 		lessons[focus] += practice-lessons.Endurance-lessons.Poise
 		apply_training()
 
-func learn(kind: Dictionary) -> int:
+func gain_for(kind: Dictionary) -> int:
+	return ceili(kind.xp*maxf(0,1.0-float(practice)/kind.limit))
+
+# A negative amount uses the ordinary diminishing gain. Shared play may keep
+# less after diverting part of it to companions.
+func learn(kind: Dictionary,amount:=-1) -> int:
 	if kind.name=="granary rat":
 		rats += 1
-	var gain := ceili(kind.xp*maxf(0,1.0-float(practice)/kind.limit))
+	var gain := gain_for(kind) if amount<0 else amount
+	absorb(gain)
+	return gain
+
+func absorb(gain: int):
 	practice += gain
 	if focus!="":
 		var prior := rank_for(lessons[focus])
@@ -137,7 +148,6 @@ func learn(kind: Dictionary) -> int:
 			apply_training()
 			if fight:
 				fight.log_event(focus+" deepens.")
-	return gain
 
 func spoils(kind: Dictionary) -> Array[String]:
 	var found: Array[String] = []
@@ -173,6 +183,12 @@ func save() -> bool:
 	return archive.write(file,record())
 
 func record() -> Dictionary:
+	var data := public_record()
+	if owner:
+		data.owner = owner
+	return data
+
+func public_record() -> Dictionary:
 	return {"version":5,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
@@ -189,6 +205,7 @@ func restore(path: String) -> bool:
 	return true
 
 func restore_record(data):
+	owner = data.get("owner","") if data.get("owner") is String else ""
 	profession = data.get("profession","Traveller")
 	stone = data.get("stone",false)
 	hood = data.get("hood",false)

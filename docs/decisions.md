@@ -79,3 +79,31 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 **Creator recollection of Clan Lord.** Command-click on Mac or Control-click on PC selected another character. The player list offered another way to select someone. Hotkeys started and stopped experience sharing. Sharing could reveal that someone had fallen and eventually suggest a broad area such as “in an eastern forest”. Mystics could locate people precisely. Players invented a distress signal by repeatedly sharing and unsharing when speech was impossible.
 
 **Proposal only.** Keep selection separate from steering and striking. Test both selection methods with an opt-in relationship before changing experience rewards. Decide who hears a fall when the link goes only one way. A delayed area clue could leave enough uncertainty to reward a guide. Reserve finer location for a future profession. Try the improvised signal with two players before adding a dedicated help action. Rate limits or silently coalescing repeated changes could erase it. Avoid paying experience per toggle or publishing a live location in a player list. No sharing, fall broadcast, locator or new selection controls shipped in this pass.
+
+0.36 implemented an interpretation of this. See below.
+
+## 0.36 · The Online World
+
+**Creator decisions.** A friend on Windows and the creator on a Mac join one persistent world over the internet, with no Godot, VPN or networking knowledge. The world outlives any client. Accounts replace names as identity. Existing saves and possessions are preserved, and nobody can claim a character by name. The budget stays near zero, with no purchases or public exposure without approval. There is no Mystic yet, but the room for one is kept.
+
+**Engineering choices.**
+
+- **Transport.** Keep ENet and add DTLS with a per-server self-signed certificate, distributed in connect.cfg. There is no certificate authority or domain to buy. A client without the file pins on first contact, like SSH. The weakness of that first contact is documented in the [host guide](host-guide.md).
+- **Authentication.** Use Godot's SceneMultiplayer authentication stage, so unauthenticated peers never reach game code.
+- **Passwords.** PBKDF2-HMAC-SHA256 at 600,000 rounds, built on Godot's HMAC and checked against RFC test vectors. Argon2 or bcrypt would need a native extension, and this is the established standard that is available.
+- **Registration.** By invitation code from the host's console. Recovery is a host-issued one-time code. No email.
+- **Storage.** Atomic JSON files behind one storage interface, not SQLite yet. See [multiplayer](multiplayer.md#saving) for the trade-off and the point where SQLite earns its cost.
+- **Replication.** Per-viewer snapshots within 50 m, packed binary. That fits 10 players easily. A spatial grid, shared row encoding and deltas are the measured next step toward 100 ([numbers](playtesting.md#036--the-online-world)).
+- **Hosting.** Recommend a small Linux VPS for the always-on world, and rehearse on the Mac. A sleeping laptop cannot keep the world alive, and home hosting means opening a port. Packages exist for Linux (x86-64 and ARM), Windows and Mac servers, so the world can move.
+- **Clients.** Unsigned and ad-hoc signed for the private playtest. Signing and notarization cost money and can wait for a wider audience.
+
+**Sharing experiment (prototype tuning in [sharing.gd](../game/server/sharing.gd)).**
+
+- **Share.** Select with ⌘/Ctrl-click or the player list. S shares and U unshares, or use /share and /unshare. Selection never moves, strikes or heals.
+- **Cost.** A share diverts 10% of the sharer's own awards to the recipient, for at most 5 recipients. The diversion happens inside the existing death-time contribution ledger, so it applies equally to Fighter hits and Healer support credit. Sharing creates no experience. If the recipient has outgrown that creature, the sharer keeps the portion, so a veteran can't be fed by shares from rat-killers. A share pays nothing on its own, so passive sharing earns nothing. Fractions carry over, so small gains are not lost.
+- **Direction.** The sharer pays and the sharer hears. They learn when the recipient falls, rises or returns to the font. The recipient learns that someone started or stopped sharing, which is also the channel for improvised signals.
+- **Place.** After 180 seconds online together, a fall also brings a coarse region 20 seconds later, such as "out in the eastern fields". Sense gives the same on request, after 6 seconds, once a minute. Six regions cover today's map. They are prototype map data in one function, `Sharing.region`, to replace when the final geography arrives. There are no coordinates, markers, arrows or teleports. Finding someone still needs description, landmarks and a guide. Finer location is reserved for a future Mystic.
+- **Distress.** Toggles are not coalesced. A fallen player can share, unshare, share, unshare with 0.2 s between toggles and up to 14 in ten seconds. Fallen players can also still speak to anyone within 16 m.
+- **The player list.** It shows online names and who you share with. It never shows location, Health, profession or level.
+
+**Open questions for playtest.** Is 10% enough to feel like a gift without becoming a tax? Should recipients be able to refuse a share? Today anyone can share with anyone, which also lets a sharer sense a stranger's region after three minutes. Is three minutes the right time to mature? Does the S U S U pattern emerge without being taught?

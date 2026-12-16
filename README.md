@@ -1,16 +1,16 @@
 # mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.35 opens a continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood. F5 still plays solo.
+The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.36 puts the continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood online. Friends join one persistent world over the internet with their own accounts. F5 still plays solo.
 
-For two computers see [Play with a trusted friend](docs/friend-playtest.md). The Mac can host a standalone Windows x64 guest. Host and Join use a separate world. Keep access private because names reopen saves.
+To run a world for friends, see the [host guide](docs/host-guide.md). To join one, see the [player guide](docs/player-guide.md). The [walkthrough](docs/project-status.md) has the first online playtest route.
 
 ## Play together on one Mac
 
 1. Pull main and open game/project.godot once in standard Godot 4.7.2. Wait for import. Keep Godot.app in Applications.
-2. In Finder double-click [Kettlewick.command](Kettlewick.command) at the top of the checkout. Keep Terminal open. Enter the common in each window with separate names. The defaults are Mara and Thorn. Names reopen saved travelers on this server.
-3. Click to steer. Hover to identify a traveler. Enter speaks nearby, Escape cancels, **P** swaps places with the nearest adjacent traveler and F6 returns to name selection. The Conversation button shows recent speech. Online reset shortcuts are disabled.
+2. In Finder double-click [Kettlewick.command](Kettlewick.command) at the top of the checkout. Keep Terminal open. A private development server starts and Mara and Thorn sign in by themselves.
+3. Click to steer. Enter speaks nearby. **O** lists who is online. **⌘-click** another traveler to select them, then **S** shares and **U** unshares experience. A sharer hears when their companion falls and, after a while together, roughly where. **P** swaps places with an adjacent traveler and F6 returns to your traveler list.
 4. Close the game windows when done. In Terminal type **q** and press Return to save and stop the server. Type **1** or **2** and press Return to reopen a closed window during play.
 
-[Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [Trusted LAN and save details](docs/multiplayer.md)
+[Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [How the online world works](docs/multiplayer.md)
 
 ![Moonstone care in the East Fields](docs/art/expedition/field.jpg)
 
@@ -61,7 +61,7 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |
 
-On a fresh checkout, open the project once or run `godot --headless --import` from the game directory to import the models. Then run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. See [playtesting](docs/playtesting.md) for the Linux replay. To package with matching export templates installed, use `godot --headless --export-release macOS ../Clearing.zip`. The universal ZIP is a local test build without Apple notarization. Prefer the editor workflow if Gatekeeper blocks it.
+On a fresh checkout, open the project once or run `godot --headless --import` from the game directory to import the models. Then run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. See [playtesting](docs/playtesting.md) for the Linux replay. To build every client and server download with matching export templates installed, run `sh tools/package.sh` from the repository root. See [host guide](docs/host-guide.md#3-make-the-downloads). The builds are unsigned or ad-hoc signed and not notarized.
 
 ## Session handoff
 

@@ -1,6 +1,7 @@
 extends SceneTree
 const World = preload("res://world.gd")
 const Prediction = preload("res://prediction.gd")
+const Protocol = preload("res://protocol.gd")
 const Motion = preload("res://motion.gd")
 var failures := 0
 var map = Motion.new()
@@ -218,3 +219,20 @@ func load_sample(count):
 	samples.sort()
 	wire.sort()
 	print("Synthetic ",count," tick median/p95 us ",samples[45],"/",samples[85]," snapshot median us ",wire[15]," bytes ",bytes)
+	# 0.36 wire format: one packed snapshot per viewer, limited to 50 m.
+	for layout in ["clustered","spread"]:
+		if layout=="spread":
+			var k := 0
+			for g in w.people.values():
+				g.fight.motion.point = Vector2(20+(k*37)%200,22-(k*53)%190)
+				k += 1
+		var sizes := []
+		var start := Time.get_ticks_usec()
+		for g in w.people.values():
+			sizes.append(Protocol.encode_snapshot(w.snapshot(g)).size())
+		var round_us := Time.get_ticks_usec()-start
+		sizes.sort()
+		var largest: int = sizes.back()
+		if count<=10:
+			check(largest<=1350,"packed snapshot fits one datagram with %d %s" % [count,layout])
+		print("Packed ",count," ",layout," bytes median/max ",sizes[sizes.size()/2],"/",largest," all viewers us ",round_us," per-client kB/s ",snappedf(sizes[sizes.size()/2]*20/1024.0,.1)," fragments ",ceili(largest/1350.0))

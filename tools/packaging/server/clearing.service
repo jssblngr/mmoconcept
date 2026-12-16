@@ -1,0 +1,32 @@
+# systemd unit for a Linux VPS. install-linux.sh fills in the folder.
+[Unit]
+Description=The Clearing dedicated server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clearing
+Group=clearing
+WorkingDirectory=@DIR@
+Environment=XDG_DATA_HOME=@DIR@/world-data/engine
+ExecStart=@DIR@/clearing-server --headless -- server
+ExecStop=@DIR@/stop.sh
+# Godot exits without saving on signals, so stop.sh asks it to save first.
+KillMode=mixed
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=10
+StandardInput=null
+# The journal keeps logs within a size limit: journalctl -u clearing -f
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=@DIR@/world-data
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

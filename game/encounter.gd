@@ -43,6 +43,8 @@ class Creature:
 	var contributors := {}
 	var bites := {}
 	var alert := false
+	# Client only. Outside the server's interest radius for this viewer.
+	var hidden := false
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0

@@ -1,0 +1,82 @@
+extends RefCounted
+
+# Client preferences in user://client.cfg. Never stores a password.
+# A connect.cfg beside the game (from the host's client package) supplies the
+# server address and its certificate. Without one, the first successful
+# contact pins the certificate, like SSH, and later changes are refused.
+
+const Protocol = preload("res://protocol.gd")
+const FILE := "user://client.cfg"
+var cfg := ConfigFile.new()
+var bundled := {}
+
+func _init():
+	cfg.load(FILE)
+	for candidate in bundle_paths():
+		var c := ConfigFile.new()
+		if FileAccess.file_exists(candidate) and c.load(candidate)==OK and str(c.get_value("server","address","")).strip_edges():
+			bundled = {"name":str(c.get_value("server","name","Kettlewick")),"address":str(c.get_value("server","address","")).strip_edges(),
+				"port":int(c.get_value("server","port",Protocol.DEFAULT_PORT)),"certificate":str(c.get_value("server","certificate",""))}
+			if bundled.certificate:
+				pin(bundled.address,bundled.port,bundled.certificate)
+			break
+
+static func bundle_paths() -> Array:
+	if not OS.has_feature("template"):
+		return []
+	var base := OS.get_executable_path().get_base_dir()
+	var paths := [base.path_join("connect.cfg")]
+	if base.ends_with(".app/Contents/MacOS"):
+		paths.append(base.get_base_dir().path_join("Resources/connect.cfg"))
+		paths.append(base.get_base_dir().get_base_dir().get_base_dir().path_join("connect.cfg"))
+	return paths
+
+func save():
+	cfg.save(FILE)
+
+func server() -> Dictionary:
+	var address := str(cfg.get_value("server","address",""))
+	if address:
+		return {"name":str(cfg.get_value("server","name","")),"address":address,"port":int(cfg.get_value("server","port",Protocol.DEFAULT_PORT))}
+	if bundled:
+		return bundled.duplicate()
+	if OS.has_feature("template"):
+		return {}
+	return {"name":"Local development","address":"127.0.0.1","port":Protocol.DEFAULT_PORT}
+
+func set_server(address: String,port: int):
+	if bundled and address==bundled.address and port==bundled.port:
+		use_bundled()
+	else:
+		cfg.set_value("server","address",address)
+		cfg.set_value("server","port",port)
+		cfg.set_value("server","name","")
+	save()
+
+func use_bundled():
+	if cfg.has_section("server"):
+		cfg.erase_section("server")
+	save()
+
+func remembered_account() -> String:
+	return str(cfg.get_value("account","name","")) if cfg.get_value("account","remember",true) else ""
+
+func remember(account: String,enabled: bool):
+	cfg.set_value("account","remember",enabled)
+	cfg.set_value("account","name",account if enabled else "")
+	save()
+
+static func key(address: String,port: int) -> String:
+	return address.to_lower()+"_"+str(port)
+
+func pinned(address: String,port: int) -> String:
+	return Protocol.clean_pem(str(cfg.get_value("pins",key(address,port),"")))
+
+func pin(address: String,port: int,pem: String):
+	cfg.set_value("pins",key(address,port),Protocol.clean_pem(pem))
+	save()
+
+func forget(address: String,port: int):
+	if cfg.has_section_key("pins",key(address,port)):
+		cfg.erase_section_key("pins",key(address,port))
+		save()

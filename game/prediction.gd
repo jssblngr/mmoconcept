@@ -48,8 +48,14 @@ func accept(f,frame,who) -> bool:
 			neighbors.append(frame[1][name_tag][0])
 	var row = frame[1][who]
 	var before: Vector2 = f.motion.point
+	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	for i in f.actors.size():
 		var s = f.actors[i]
+		s.hidden = not present.is_empty() and not present[i]
+		if s.hidden:
+			# Far beyond reach and view. Treat as absent for prediction.
+			s.health = 0
+			continue
 		s.read_from(frame[2],i*s.WIDTH)
 	pose(f.player,row)
 	f.motion.point = row[0]

@@ -1,0 +1,376 @@
+extends CanvasLayer
+
+# Sign-in, account creation, recovery, server choice and character selection.
+# Launch → Log in → Select character → Enter world. Connection details stay
+# behind the small Server link unless something goes wrong.
+
+const INK := Color("10241fee")
+const GOLD := Color("c89f60")
+const BRIGHT := Color("edca82")
+const PAPER := Color("fff0ce")
+const MUTED := Color("c9c0a4")
+const WARN := Color("f29a7a")
+const ITEMS = preload("res://wardrobe.gd").ITEMS
+
+var net
+var panel := PanelContainer.new()
+var shade := ColorRect.new()
+var stack := VBoxContainer.new()
+var status := Label.new()
+var screen := ""
+var fields := {}
+var registration := "invite"
+var server_line := ""
+var characters := []
+var chosen := ""
+var account_title := ""
+var limit := 4
+
+func build(owner_net):
+	net = owner_net
+	layer = 5
+	add_child(shade)
+	shade.color = Color("07110f6a")
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var box := StyleBoxFlat.new()
+	box.bg_color = INK
+	box.border_color = GOLD
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(8)
+	box.set_content_margin_all(22)
+	box.shadow_color = Color(0,0,0,.35)
+	box.shadow_size = 10
+	panel.add_theme_stylebox_override("panel",box)
+	panel.add_child(stack)
+	stack.custom_minimum_size.x = 400
+	stack.add_theme_constant_override("separation",9)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.custom_minimum_size.x = 380
+
+func visible_gate() -> bool:
+	return panel.visible
+
+func hide_gate():
+	panel.hide()
+	shade.hide()
+
+func reveal():
+	panel.show()
+	shade.show()
+
+# ---------------------------------------------------------------- widgets
+
+func clear():
+	fields.clear()
+	for child in stack.get_children():
+		stack.remove_child(child)
+		if child!=status:
+			child.queue_free()
+
+# Deferred, so the screen may have changed again before it runs.
+func focus(control: Control):
+	if is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
+		control.grab_focus()
+
+func heading(subtitle: String):
+	var title := Label.new()
+	title.text = "K E T T L E W I C K"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color",BRIGHT)
+	title.add_theme_font_size_override("font_size",26)
+	stack.add_child(title)
+	if subtitle:
+		var sub := label(subtitle,MUTED,14)
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(sub)
+	stack.add_child(status)
+
+func label(text: String,color:=PAPER,font_size:=15) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_color_override("font_color",color)
+	l.add_theme_font_size_override("font_size",font_size)
+	return l
+
+func style(control: Control,fill:=Color("0b1a17"),border:=Color("8f744a"),font_color:=PAPER):
+	for state in ["normal","focus","read_only","hover","pressed","disabled"]:
+		var s := StyleBoxFlat.new()
+		s.bg_color = fill if state!="hover" and state!="pressed" else fill.lightened(.08)
+		s.border_color = GOLD if state in ["focus","hover"] else border
+		s.set_border_width_all(1)
+		s.set_corner_radius_all(5)
+		s.content_margin_left = 12
+		s.content_margin_right = 12
+		s.content_margin_top = 6
+		s.content_margin_bottom = 6
+		control.add_theme_stylebox_override(state,s)
+	control.add_theme_color_override("font_color",font_color)
+	control.add_theme_color_override("font_placeholder_color",Color("8d8a78"))
+	control.add_theme_color_override("font_hover_color",BRIGHT)
+	control.add_theme_color_override("font_disabled_color",Color("7f7d6f"))
+
+func field(key: String,caption: String,secret:=false,value:="",limit_length:=64) -> LineEdit:
+	stack.add_child(label(caption,MUTED,13))
+	var edit := LineEdit.new()
+	edit.secret = secret
+	edit.text = value
+	edit.max_length = limit_length
+	edit.custom_minimum_size.y = 34
+	style(edit)
+	edit.text_submitted.connect(func(_t): advance(key))
+	stack.add_child(edit)
+	fields[key] = edit
+	return edit
+
+func button(text: String,action: Callable,primary:=false) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size.y = 36 if primary else 28
+	if primary:
+		style(b,Color("2e4a37"),GOLD,BRIGHT)
+	else:
+		b.flat = true
+		b.add_theme_color_override("font_color",MUTED)
+		b.add_theme_color_override("font_hover_color",BRIGHT)
+		b.add_theme_font_size_override("font_size",13)
+	b.pressed.connect(action)
+	return b
+
+func row(controls: Array) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation",14)
+	for c in controls:
+		h.add_child(c)
+	stack.add_child(h)
+	return h
+
+func say(text: String,warn:=false):
+	status.text = text
+	status.visible = text!=""
+	status.add_theme_color_override("font_color",WARN if warn else PAPER)
+
+func text_of(key: String) -> String:
+	return fields[key].text.strip_edges() if fields.has(key) else ""
+
+# Enter moves to the next empty field, then submits.
+func advance(key: String):
+	var keys := fields.keys()
+	var i := keys.find(key)
+	for k in keys.slice(i+1):
+		if fields[k].text=="":
+			fields[k].grab_focus()
+			return
+	submit()
+
+func submit():
+	match screen:
+		"login": sign_in()
+		"register": register()
+		"recover": recover()
+		"characters": create()
+		"server": save_server()
+
+func footer():
+	var where := server_line if server_line else "No server chosen"
+	row([button("Server · "+where,show_server)])
+
+# ---------------------------------------------------------------- screens
+
+func show_login(message:="",warn:=false):
+	screen = "login"
+	clear()
+	reveal()
+	heading("")
+	say(message,warn)
+	var remembered: String = net.profile.remembered_account()
+	field("account","Account",false,remembered,24)
+	field("password","Password",true,"",128)
+	var keep := CheckBox.new()
+	keep.text = "Remember account name"
+	keep.button_pressed = net.profile.cfg.get_value("account","remember",true)
+	keep.add_theme_color_override("font_color",MUTED)
+	keep.add_theme_font_size_override("font_size",13)
+	keep.focus_mode = Control.FOCUS_NONE
+	stack.add_child(keep)
+	fields["remember"] = keep
+	stack.add_child(button("Enter",sign_in,true))
+	row([button("Create an account",show_register),button("Forgot password",show_recover)])
+	footer()
+	focus.call_deferred(fields.password if remembered else fields.account)
+
+func sign_in():
+	var account := text_of("account")
+	var password: String = fields.password.text
+	if account.is_empty() or password.is_empty():
+		return say("Enter your account name and password.",true)
+	net.profile.remember(account,fields.remember.button_pressed)
+	net.begin({"op":"login","account":account,"password":password})
+
+func show_register(message:="",warn:=false):
+	screen = "register"
+	clear()
+	reveal()
+	heading("Create an account")
+	say(message if message else "Your account is private. Travelers are what others see.",warn)
+	field("account","Account name (3–24 letters or numbers)",false,text_of("account"),24)
+	field("password","Password (at least 8 characters)",true,"",128)
+	field("again","Password again",true,"",128)
+	if registration!="open":
+		field("invite","Invitation code from your host",false,"",20)
+	stack.add_child(button("Create account and enter",register,true))
+	row([button("Back to sign in",show_login)])
+	footer()
+	focus.call_deferred(fields.account)
+
+func register():
+	var account := text_of("account")
+	if fields.password.text!=fields.again.text:
+		return say("The two passwords differ.",true)
+	if account.length()<3 or fields.password.text.length()<8:
+		return say("Use an account name of at least 3 letters and a password of at least 8 characters.",true)
+	net.profile.remember(account,true)
+	net.begin({"op":"register","account":account,"password":fields.password.text,"invite":text_of("invite")})
+
+func show_recover(message:="",warn:=false):
+	screen = "recover"
+	clear()
+	reveal()
+	heading("Reset your password")
+	say(message if message else "Ask your host for a recovery code.",warn)
+	field("account","Account",false,text_of("account"),24)
+	field("code","Recovery code",false,"",20)
+	field("password","New password",true,"",128)
+	field("again","New password again",true,"",128)
+	stack.add_child(button("Reset and enter",recover,true))
+	row([button("Back to sign in",show_login)])
+	footer()
+
+func recover():
+	if fields.password.text!=fields.again.text:
+		return say("The two passwords differ.",true)
+	net.begin({"op":"recover","account":text_of("account"),"code":text_of("code"),"password":fields.password.text})
+
+func show_server(message:="",warn:=false):
+	screen = "server"
+	clear()
+	reveal()
+	heading("Server")
+	say(message if message else "Your host can tell you this. Most players never need to change it.",warn)
+	var current: Dictionary = net.profile.server()
+	field("address","Address (name or IP)",false,current.get("address",""),120)
+	field("port","Port",false,str(current.get("port",preload("res://protocol.gd").DEFAULT_PORT)),5)
+	stack.add_child(button("Save",save_server,true))
+	var options := [button("Back",show_login)]
+	if net.profile.bundled:
+		options.append(button("Use the packaged server",func():
+			net.profile.use_bundled()
+			net.refresh_server()
+			show_login("Using "+server_line+".")))
+	options.append(button("Forget saved identity",func():
+		net.profile.forget(text_of("address"),int(text_of("port")))
+		say("The next visit will trust this server again.")))
+	row(options)
+	focus.call_deferred(fields.address)
+
+func save_server():
+	var address := text_of("address")
+	var port := int(text_of("port"))
+	if address.is_empty() or " " in address or address.contains("/") or address.contains(":") and not address.is_valid_ip_address():
+		return say("Enter a host name or IP address without a port.",true)
+	if port<1024 or port>65535:
+		return say("Ports are numbers from 1024 to 65535.",true)
+	net.profile.set_server(address,port)
+	net.refresh_server()
+	show_login("Saved.")
+
+func show_busy(message: String):
+	screen = "busy"
+	clear()
+	reveal()
+	heading("")
+	say(message)
+	row([button("Cancel",func(): net.cancel())])
+
+func show_characters(data: Dictionary,message:="",warn:=false):
+	screen = "characters"
+	characters = data.get("characters",[])
+	limit = data.get("limit",4)
+	account_title = data.get("account","")
+	clear()
+	reveal()
+	heading(data.get("server",""))
+	say(message if message else "Welcome, %s. Choose a traveler." % account_title,warn)
+	var names := characters.map(func(c): return c.name)
+	if chosen not in names:
+		chosen = names[0] if names else ""
+	for c in characters:
+		stack.add_child(card(c))
+	if characters:
+		stack.add_child(button("Enter the world as "+chosen,func(): net.enter_character(chosen),true))
+	if characters.size()<limit:
+		stack.add_child(label("A new traveler starts in Kettlewick as a Traveller." if characters else "Name your first traveler. Others will know you by it.",MUTED,13))
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation",8)
+		var edit := LineEdit.new()
+		edit.placeholder_text = "Traveler’s name (2–16 letters)"
+		edit.max_length = 16
+		edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		edit.custom_minimum_size.y = 34
+		style(edit)
+		edit.text_submitted.connect(func(_t): create())
+		fields["name"] = edit
+		h.add_child(edit)
+		var make := button("Create",create,true)
+		make.custom_minimum_size.x = 92
+		h.add_child(make)
+		stack.add_child(h)
+	row([button("Sign out",func(): net.sign_out()),button("Server · "+server_line,show_server)])
+	if not characters:
+		focus.call_deferred(fields.name)
+
+func create():
+	var who := text_of("name").capitalize()
+	if who.is_empty():
+		if chosen:
+			net.enter_character(chosen)
+		return
+	net.create_character(who)
+
+func card(c: Dictionary) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(380,50)
+	b.toggle_mode = true
+	b.button_pressed = c.name==chosen
+	b.focus_mode = Control.FOCUS_NONE
+	style(b,Color("173b31") if c.name==chosen else Color("0b1a17"),GOLD if c.name==chosen else Color("5e5137"))
+	b.text = "      "+c.name+"   ·   "+c.profession
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size",17)
+	var swatches := Control.new()
+	swatches.position = Vector2(10,10)
+	swatches.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var worn: Dictionary = c.get("worn",{})
+	swatches.draw.connect(func():
+		var i := 0
+		for slot in ["Mantle","Shirt","Pants","Boots"]:
+			var id = worn.get(slot,"")
+			if id and ITEMS.has(id):
+				swatches.draw_rect(Rect2(0,i*7.5,14,6),Color(ITEMS[id].color))
+				i += 1
+	)
+	b.add_child(swatches)
+	b.pressed.connect(func():
+		if chosen==c.name:
+			net.enter_character(c.name)
+		else:
+			chosen = c.name
+			show_characters({"characters":characters,"limit":limit,"account":account_title,"server":net.server_name()}))
+	return b

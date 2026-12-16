@@ -1,0 +1,308 @@
+The Clearing: host guide
+========================
+
+This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
+
+The server is one program and one folder:
+
+- The program is `clearing-server` on Linux, `The Clearing Server.exe` on Windows, or `The Clearing.app` with Start Server.command on a Mac.
+- The world-data folder holds accounts, travelers, invitations, settings, the server identity and backups.
+
+Copy world-data to another computer and the same world continues there. Everything else can be downloaded again.
+
+## 1. Where to run it
+
+The world only lives while the server runs. If you want your friend to keep playing after you close your laptop, the server must run on a computer that stays on.
+
+| Option | Cost | Good for | Problems |
+| --- | --- | --- | --- |
+| Linux VPS (recommended) | Roughly €6–7 a month for the smallest Hetzner plan with an IPv4 address, checked December 2026 [1]. Similar plans elsewhere cost $5–7. | An always-on world, a fixed address, nothing opened on your home network | A small monthly bill. You type a few commands over SSH. |
+| Oracle Cloud Always Free (ARM) | Free, but asks for a card at signup | The same as a VPS, at no cost | Free capacity is often unavailable in popular regions. Oracle may reclaim Always Free machines that look idle for a week, and a small game server looks idle. Upgrading to Pay As You Go keeps the free allowance and avoids reclaiming, but needs the card [2]. |
+| Your MacBook Air at home | Free | An evening session while you play too | The world stops when the Mac sleeps or leaves home. Needs router port forwarding and fails behind carrier-grade NAT. Reveals your home address to players. |
+| A Windows PC left on at home | Electricity only | An always-on world if you already have such a PC | The same home-network problems as the Mac, plus Windows updates and sleep settings |
+
+My recommendation: develop and rehearse on your Mac with the two-window launcher. When you want the real friend test, rent the smallest Linux VPS for a month. It is the only option here that is always on, has a stable address and keeps your home network closed. Cancel it any time. Keep your backups copied to your Mac, and the world can move home or to another provider later.
+
+Home hosting is worth knowing about, but it is fragile:
+
+- **Port forwarding.** Your router must send UDP port 32732 to the computer running the server. That opens a port on your home network, so only do it once you are happy to.
+- **Carrier-grade NAT.** Many internet and mobile providers share one public address between customers, and then forwarding cannot work. Compare the WAN or internet address on your router's status page with the address a site such as whatismyip shows. If they differ, or the router shows an address beginning 100.64–100.127, you are behind carrier-grade NAT.
+- **Changing address.** Home addresses change from time to time. You can send friends the new one, or use a free dynamic-DNS name.
+- **Tunnels.** A tunnel service such as playit.gg can get around carrier-grade NAT. It adds another company in the middle, and every player then appears to come from one address, which weakens the server's per-address limits. Treat it as a last resort.
+
+[1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
+[2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
+
+The server is light. With ten players it spends under a millisecond per update and sends each player about 20 kB/s. The smallest VPS is plenty.
+
+## 2. Try it on your Mac first
+
+From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's.
+
+To try the real server on your Mac, double-click Host Kettlewick.command, or use the Mac server package. The Terminal window that opens is the server console: type `invite`, `status` or `stop` there. It keeps its world in:
+
+- from source: `~/Library/Application Support/Godot/app_userdata/The Clearing/server-world/`
+- from the package: `world-data` beside Start Server.command
+
+Then double-click Join Kettlewick.command and use the server address 127.0.0.1 with an invitation code from the console.
+
+## 3. Make the downloads
+
+On your Mac, with Godot 4.7.2 in Applications and its export templates installed (Godot → Editor → Manage Export Templates → Download):
+
+```bash
+sh tools/package.sh
+```
+
+That writes these files to `dist/0.36.0/`, which Git ignores:
+
+| File | For |
+| --- | --- |
+| TheClearing-0.36.0-Windows.zip | Players on Windows (x86-64) |
+| TheClearing-0.36.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| TheClearingServer-0.36.0-Linux-x86_64.zip | Most VPS plans |
+| TheClearingServer-0.36.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| TheClearingServer-0.36.0-Windows.zip | A Windows PC server |
+| TheClearingServer-0.36.0-Mac.zip | A Mac server |
+
+Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
+
+```bash
+sh tools/package.sh --only clients --connect ~/Desktop/connect.cfg
+```
+
+## 4. Bring a Linux VPS online
+
+These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Replace `ADDRESS` with the VPS's IPv4 address.
+
+1. Create the smallest plan with Ubuntu 24.04. Add your SSH key if the provider offers it.
+2. Copy the server package up:
+
+```bash
+scp ~/path/to/dist/0.36.0/TheClearingServer-0.36.0-Linux-x86_64.zip root@ADDRESS:
+```
+
+3. Sign in to the VPS and install:
+
+```bash
+ssh root@ADDRESS
+```
+
+```bash
+apt update && apt install -y unzip
+```
+
+```bash
+unzip TheClearingServer-0.36.0-Linux-x86_64.zip
+```
+
+```bash
+cd "The Clearing Server 0.36.0 Linux x86_64" && sh install-linux.sh
+```
+
+The installer copies the server to /opt/clearing and creates a `clearing` user with no login. It starts the server as a service that restarts after crashes and reboots. It does not open any firewall port.
+
+4. Tell the server its public address, so its connect.cfg is ready to bundle:
+
+```bash
+systemctl stop clearing
+```
+
+```bash
+nano /opt/clearing/world-data/server.cfg
+```
+
+Set `public_address="ADDRESS"`. You can also change `name` and `motd`. Save with Ctrl+O and Enter, then leave with Ctrl+X.
+
+```bash
+systemctl start clearing
+```
+
+5. When you are ready to let friends in, allow the game port. In the provider's web console, add a firewall rule for inbound UDP 32732. If Ubuntu's own firewall is active, also run:
+
+```bash
+ufw allow OpenSSH && ufw allow 32732/udp
+```
+
+This step makes the server reachable from the internet. Undo it by removing the rule.
+
+6. Bring connect.cfg back to your Mac. In a Mac Terminal:
+
+```bash
+scp root@ADDRESS:/opt/clearing/world-data/connect.cfg ~/Desktop/
+```
+
+Then build the player downloads as in step 3.
+
+## 5. Invite a friend
+
+On the VPS:
+
+```bash
+sudo -u clearing /opt/clearing/admin.sh invite 1 7 for-my-friend
+```
+
+This prints a code that works once for seven days. Send the download and the code separately, for example the ZIP through a file-sharing link and the code in a text message. Send them [the player guide](player-guide.md), which is included in the ZIP as How to play.txt.
+
+## 6. Everyday commands
+
+On a VPS, `admin.sh` works whether the server is running or stopped:
+
+```bash
+sudo -u clearing /opt/clearing/admin.sh status
+```
+
+| Command | Does |
+| --- | --- |
+| `status` | Who is online |
+| `invite [uses] [days] [note]` | Make an invitation code |
+| `invites` / `revoke CODE` | List or cancel unused codes |
+| `accounts` | Accounts and their travelers |
+| `recover ACCOUNT` | One-time code your friend enters under Forgot password (24 hours) |
+| `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
+| `kick NAME` | Sign a traveler out. They can return. |
+| `say MESSAGE` | A notice to everyone online |
+| `backup` | Save everyone and write a backup now |
+| `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
+| `restore FILE` | Replace the world from a backup (server stopped) |
+| `stop` | Save everyone, back up and close |
+
+On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window, type the same commands directly.
+
+| Task | Linux VPS | Windows | Mac |
+| --- | --- | --- | --- |
+| Start | `systemctl start clearing` | Start Server.bat | Start Server.command |
+| Stop safely | `systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
+| Logs | `journalctl -u clearing -f` | its window | its window |
+
+Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play.
+
+## 7. Backups
+
+The server backs up world-data by itself:
+
+- when it starts
+- when it stops cleanly
+- every 6 hours
+
+It keeps the newest 30. Each backup is a ZIP in `world-data/backups/`. It checks that each new backup reads back whole before it deletes any old one.
+
+A backup on the same machine does not protect you if that machine is lost. Copy the backups to your Mac at least weekly. From a Mac Terminal:
+
+```bash
+rsync -av root@ADDRESS:/opt/clearing/world-data/backups/ ~/ClearingBackups/
+```
+
+Keep backups private. They contain password hashes and the server's private identity key. Passwords themselves are never stored.
+
+Try a restore once, before you need it.
+
+## 8. Restore a backup
+
+1. Stop the server: `systemctl stop clearing`
+2. Restore, using the backup's full path:
+
+```bash
+sudo -u clearing /opt/clearing/admin.sh restore /opt/clearing/world-data/backups/world-20261216-090000-auto.zip
+```
+
+3. Start the server: `systemctl start clearing`
+
+The data being replaced is moved into `world-data/replaced-DATE/`, never deleted. If you restored the wrong file, restore again or move those folders back.
+
+## 9. Bring your earlier travelers across
+
+Older playtests saved travelers on your Mac, in `~/Library/Application Support/Godot/app_userdata/The Clearing/`:
+
+| Saved under | Was |
+| --- | --- |
+| `shared-v1/Name.json` | 0.32–0.35 shared play |
+| `friends-v1/Name.json` | Friend trials |
+| `clearing-v1.json` | Your solo F5 traveler |
+
+The server never claims these by name. You choose which account receives each one. The original file is copied and never changed.
+
+1. Create the account first: sign in through the game with your invitation.
+2. On your Mac, copy the file to the server:
+
+```bash
+scp ~/Library/Application\ Support/Godot/app_userdata/The\ Clearing/shared-v1/Mara.json root@ADDRESS:/tmp/
+```
+
+3. On the server, import it onto the account:
+
+```bash
+sudo -u clearing /opt/clearing/admin.sh import /tmp/Mara.json youraccount
+```
+
+Add a name at the end to give the traveler a new name, which the solo traveler needs. Possessions, clothing, training and discoveries come across intact.
+
+When the server runs from source on your Mac, `legacy` lists these files with ready-to-paste paths. Put a path in double quotes if it contains spaces.
+
+## 10. Update to a new version
+
+Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
+
+1. Pull the new main and package as in step 3.
+2. Copy the new Linux package to the VPS, unzip it and run `sh install-linux.sh` again from its folder. The installer stops the server, which saves and backs up first. It replaces the program and starts it again, and world-data stays untouched.
+3. Send friends the new client ZIP.
+
+If an update misbehaves, reinstall the previous package the same way. If needed, restore the backup made when the server stopped.
+
+## 11. Move the world to another computer
+
+1. Stop the server.
+2. Copy the whole `world-data` folder to the new place, beside the new server program. You can leave out `world-data/engine`.
+3. Start the server there.
+
+The identity folder travels with the world, so players' games still recognise it. If the address changed, set the new `public_address` and send new downloads. Alternatively, friends can type the new address under Server at the gate. The format is the same on Linux, Windows and Mac.
+
+## 12. Settings (server.cfg)
+
+Stop the server before editing world-data/server.cfg.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| name | Kettlewick | Shown at the gate |
+| public_address | (empty) | The hostname or IP friends use, written into connect.cfg |
+| bind_address | * | Network interface. 127.0.0.1 keeps it on this computer. |
+| port | 32732 | UDP port |
+| registration | invite | invite, open (anyone who can reach the server) or closed |
+| max_players | 24 | Travelers in the world at once |
+| max_connections | 48 | Including people at the gate |
+| characters_per_account | 4 | |
+| idle_minutes | 60 | Save and sign out travelers left idle |
+| backup_hours | 6 | Automatic backup interval |
+| backup_keep | 30 | Automatic backups kept |
+| auth_per_minute | 8 | Sign-in attempts per address each minute |
+| password_iterations | 600000 | Password hashing strength |
+| motd | (empty) | A short line at the gate |
+
+## 13. Security: what is covered and what is not
+
+Covered:
+
+- **Encrypted traffic.** All traffic is encrypted with DTLS, using the server's own certificate. Downloads built with connect.cfg recognise the real server from the first launch. A game that has seen a server refuses it if its identity later changes.
+- **Passwords.** They are hashed with PBKDF2-SHA256 and never written down or logged. You cannot read them.
+- **Access.** New accounts need your invitation codes. Each account can be signed in at only one place, and only its owner can enter its travelers.
+- **Untrusted players.** The server decides all movement, combat, healing, possessions and experience, and treats every player message as untrusted. Malformed and oversized messages are refused. Sign-in attempts and message floods are rate-limited.
+- **Administration.** It only works on the server machine. No player can reach it.
+
+Not covered yet:
+
+- **First contact without connect.cfg.** A download built without connect.cfg trusts the first server it reaches, like SSH does. Always send downloads built with connect.cfg.
+- **Unsigned downloads.** The games are not signed by Microsoft or Apple, so friends see a warning once. Signing costs money: about $99 a year for Apple's developer program, which also covers notarization. Microsoft-trusted signing for individuals starts around $10 a month where available. Neither is needed for a private playtest.
+- **Flooding.** A determined attacker can flood any small server's connection. A VPS provider absorbs more of this than a home connection.
+- **Recovery is manual.** There is no email. Use `recover` when a friend forgets a password.
+
+## 14. When something goes wrong
+
+| You see | Try |
+| --- | --- |
+| Another server (process N) is using … | A server is already running on this world. Stop it, or wait 20 seconds if it crashed. |
+| Cannot listen on UDP … | Something else is using the port. Change `port` or stop the other program. |
+| Development mode only listens on this computer | `dev` is for testing only. Start without it. |
+| Unreadable account file … | Restore the newest backup (section 8). |
+| BACKUP FAILED | The disk is probably full. Free space. Older backups were kept. |
+| Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. |
+| A friend sees "identity has changed" | Did you rebuild world-data without its identity folder? Restore identity/ from a backup, or send new downloads. |

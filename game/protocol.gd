@@ -1,0 +1,253 @@
+extends RefCounted
+
+# Shared wire contract between client and dedicated server.
+# Clients are untrusted: everything they send is small, typed and bounded.
+# The server is trusted by its pinned DTLS certificate, so its replies use
+# Godot Variant encoding (objects are never decoded) except for snapshots,
+# which are packed by hand to stay well under one ENet fragment.
+
+const PROTOCOL := 2
+const DEFAULT_PORT := 32732
+const CERT_NAME := "kettlewick-server"
+const MAX_AUTH_BYTES := 2048
+const MAX_CLIENT_BYTES := 1024
+
+# Client to server. The first byte of every packet selects the message.
+const C_STEER := 1
+const C_JSON := 2
+# Server to client.
+const S_SNAPSHOT := 101
+const S_RECORD := 102
+const S_HEAR := 103
+const S_CHARACTERS := 104
+const S_CLOSE := 105
+const S_ROSTER := 106
+const S_NOTICE := 107
+const S_ENTERED := 108
+
+const CH_RELIABLE := 0
+const CH_STEER := 1
+const CH_SNAPSHOT := 2
+
+static func version() -> String:
+	var v := str(ProjectSettings.get_setting("application/config/version",""))
+	return v if v else "0.36.0"
+
+# Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
+static func clean_pem(text: String) -> String:
+	return text.replace(char(0xFFFD),"").strip_edges()
+
+static func pem(cert: X509Certificate) -> String:
+	return clean_pem(cert.save_to_string())
+
+# Item and profession tables for packed rows. Append only.
+const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer"]
+
+static func steer_bytes(seq: int,heading: Vector2,active: bool) -> PackedByteArray:
+	var b := PackedByteArray()
+	b.resize(14)
+	b.encode_u8(0,C_STEER)
+	b.encode_u32(1,seq)
+	b.encode_float(5,heading.x)
+	b.encode_float(9,heading.y)
+	b.encode_u8(13,1 if active else 0)
+	return b
+
+# Returns [seq, heading, active] or [] when malformed.
+static func read_steer(b: PackedByteArray) -> Array:
+	if b.size()!=14:
+		return []
+	var heading := Vector2(b.decode_float(5),b.decode_float(9))
+	if not heading.is_finite() or heading.length_squared()>1.001 or b[13]>1:
+		return []
+	return [b.decode_u32(1),heading,b[13]==1]
+
+static func json_bytes(message: Array) -> PackedByteArray:
+	var b := PackedByteArray([C_JSON])
+	b.append_array(JSON.stringify(message).to_utf8_buffer())
+	return b
+
+# A JSON array whose first element names the operation, or [] when malformed.
+static func read_json(b: PackedByteArray,limit:=MAX_CLIENT_BYTES) -> Array:
+	if b.size()<3 or b.size()>limit:
+		return []
+	var parser := JSON.new()
+	var body := b.slice(1)
+	if not utf8_ok(body) or parser.parse(body.get_string_from_utf8())!=OK:
+		return []
+	var data = parser.data
+	if not data is Array or data.is_empty() or not data[0] is String or data.size()>6:
+		return []
+	for value in data:
+		if not (value is String or value is float or value is bool):
+			return []
+		if value is String and value.length()>200:
+			return []
+	return data
+
+static func auth_bytes(message: Dictionary) -> PackedByteArray:
+	return JSON.stringify(message).to_utf8_buffer()
+
+# Strict UTF-8 check, so hostile bytes are refused without engine log noise.
+static func utf8_ok(b: PackedByteArray) -> bool:
+	var i := 0
+	var n := b.size()
+	while i<n:
+		var c := b[i]
+		var extra := 0
+		var low := 0
+		if c<0x80:
+			i += 1
+			continue
+		elif c>=0xC2 and c<=0xDF:
+			extra = 1; low = 0x80
+		elif c>=0xE0 and c<=0xEF:
+			extra = 2; low = 0x800
+		elif c>=0xF0 and c<=0xF4:
+			extra = 3; low = 0x10000
+		else:
+			return false
+		if i+extra>=n:
+			return false
+		var code := c&(0x3F>>extra)
+		for k in range(1,extra+1):
+			if b[i+k]&0xC0!=0x80:
+				return false
+			code = (code<<6)|(b[i+k]&0x3F)
+		if code<low or code>0x10FFFF or (code>=0xD800 and code<=0xDFFF):
+			return false
+		i += extra+1
+	return true
+
+static func read_auth(b: PackedByteArray) -> Dictionary:
+	if b.size()<2 or b.size()>MAX_AUTH_BYTES or b[0]!=0x7B or not utf8_ok(b):
+		return {}
+	var parser := JSON.new()
+	if parser.parse(b.get_string_from_utf8())!=OK or not parser.data is Dictionary:
+		return {}
+	for key in parser.data:
+		var value = parser.data[key]
+		if not key is String or not (value is String or value is float or value is bool):
+			return {}
+		if value is String and value.length()>1600:
+			return {}
+	return parser.data
+
+static func message(kind: int,payload) -> PackedByteArray:
+	var b := PackedByteArray([kind])
+	b.append_array(var_to_bytes(payload))
+	return b
+
+static func read_message(b: PackedByteArray):
+	if b.size()<2:
+		return null
+	return bytes_to_var(b.slice(1))
+
+static func token(code: String) -> int:
+	return maxi(0,STRINGS.find(code))
+
+# Snapshot layout, little endian:
+# u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
+# u8 creatures { u8 roster index, 9 × f32 }, u8 piles { u32 serial, 2 × f32 }.
+# A row keeps the 25-field array contract used by Prediction and Companion.
+static func encode_snapshot(frame: Array) -> PackedByteArray:
+	var s := StreamPeerBuffer.new()
+	s.put_u8(S_SNAPSHOT)
+	s.put_u32(frame[0])
+	s.put_float(frame[4])
+	s.put_u8(frame[1].size())
+	for who in frame[1]:
+		var name_bytes: PackedByteArray = who.to_utf8_buffer()
+		s.put_u8(name_bytes.size())
+		s.put_data(name_bytes)
+		put_row(s,frame[1][who])
+	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
+	var beasts: PackedFloat32Array = frame[2]
+	var count := beasts.size()/9
+	var shown := []
+	for i in count:
+		if present.is_empty() or present[i]:
+			shown.append(i)
+	s.put_u8(shown.size())
+	for i in shown:
+		s.put_u8(i)
+		for k in 9:
+			s.put_float(beasts[i*9+k])
+	s.put_u8(frame[3].size())
+	for n in frame[3]:
+		s.put_u32(n)
+		s.put_float(frame[3][n].x)
+		s.put_float(frame[3][n].y)
+	return s.data_array
+
+static func decode_snapshot(bytes: PackedByteArray,roster: int) -> Array:
+	var s := StreamPeerBuffer.new()
+	s.data_array = bytes
+	if s.get_u8()!=S_SNAPSHOT:
+		return []
+	var tick := s.get_u32()
+	var glow := s.get_float()
+	var players := {}
+	for i in s.get_u8():
+		var who := s.get_data(s.get_u8())[1].get_string_from_utf8() as String
+		players[who] = get_row(s)
+	var beasts := PackedFloat32Array()
+	beasts.resize(roster*9)
+	var present := PackedByteArray()
+	present.resize(roster)
+	for i in s.get_u8():
+		var index := s.get_u8()
+		for k in 9:
+			var value := s.get_float()
+			if index<roster:
+				beasts[index*9+k] = value
+		if index<roster:
+			present[index] = 1
+	var piles := {}
+	for i in s.get_u8():
+		var n := s.get_u32()
+		piles[n] = Vector2(s.get_float(),s.get_float())
+	if s.get_position()!=s.get_size():
+		return []
+	return [tick,players,beasts,piles,glow,present]
+
+static func put_row(s: StreamPeerBuffer,row: Array):
+	for v in [row[0],row[1],row[2]]:
+		s.put_float(v.x)
+		s.put_float(v.y)
+	for k in [3,4,5]:
+		s.put_float(row[k])
+	s.put_float(row[6].x)
+	s.put_float(row[6].y)
+	for k in [7,14,17,19,20]:
+		s.put_float(row[k])
+	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4
+	s.put_u8(flags)
+	for k in [9,10,15,21,22,23]:
+		s.put_u8(token(row[k]))
+	s.put_u32(row[11])
+	s.put_8(row[12])
+
+static func get_row(s: StreamPeerBuffer) -> Array:
+	var row := []
+	row.resize(25)
+	row[0] = Vector2(s.get_float(),s.get_float())
+	row[1] = Vector2(s.get_float(),s.get_float())
+	row[2] = Vector2(s.get_float(),s.get_float())
+	for k in [3,4,5]:
+		row[k] = s.get_float()
+	row[6] = Vector2(s.get_float(),s.get_float())
+	for k in [7,14,17,19,20]:
+		row[k] = s.get_float()
+	var flags := s.get_u8()
+	row[8] = flags&1!=0
+	row[13] = flags&2!=0
+	row[16] = flags&4!=0
+	row[18] = flags&8!=0
+	row[24] = flags&16!=0
+	for k in [9,10,15,21,22,23]:
+		var n := s.get_u8()
+		row[k] = STRINGS[n] if n<STRINGS.size() else ""
+	row[11] = s.get_u32()
+	row[12] = s.get_8()
+	return row

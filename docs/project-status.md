@@ -1,19 +1,39 @@
-# The Clearing · POC 0.35 · The First Expedition
+# The Clearing · POC 0.36 · The Online World
 
-**Ready for a second Mac pass.** [Play with a trusted friend](friend-playtest.md). Kettlewick and Gullcross share one continuous coast. The east road opens into two approaches to the river. The playable world ends in the first belt of Thornwood. See [design references](0.35-world-geography.md), [tuning](economy.md), [implementation](technical-architecture.md) and [Linux checks](playtesting.md#035--the-first-expedition).
+**Built and tested on Linux. Ready for the first real online playtest.** A friend on Windows and you on a Mac can share one persistent world over the internet, with accounts, encryption, player-owned travelers and a server that keeps running without you. See the [host guide](host-guide.md), [player guide](player-guide.md), [design](multiplayer.md), [decisions](decisions.md#036--the-online-world) and [test results](playtesting.md#036--the-online-world).
 
-![Gullcross tide clock and the four approaches](art/expedition/gullcross.jpg)
+![Sign-in gate](art/online/login.jpg)
 
-[Salt Head](art/expedition/clifftop.jpg) · [High road](art/expedition/ruin.jpg) · [Town approach](art/expedition/arrival.jpg) · [Granary](art/expedition/rats.jpg) · [Farm fork](art/expedition/farm.jpg) · [Southern fields](art/expedition/cart.jpg) · [Wind pump](art/expedition/pump.jpg) · [Split willow](art/expedition/willow.jpg) · [Field care](art/expedition/field.jpg) · [Hood and satchel](art/expedition/hood.jpg)
+[Create account](art/online/register.jpg) · [Characters](art/online/characters.jpg) · [Player list and selection](art/online/world.jpg) · [Fall notices](art/online/fallen.jpg) · [Version message](art/online/version.jpg) · [Exported client in Kettlewick](art/online/exported-client.jpg)
+
+## Decisions waiting for you
+
+1. **Where the world lives.** I recommend the smallest Linux VPS, roughly €6–7 a month, so the world stays up while your Mac sleeps. A free Oracle machine and home hosting are the alternatives. The trade-offs are in [host guide section 1](host-guide.md#1-where-to-run-it). Nothing has been bought or exposed.
+2. **Opening the port.** Allowing UDP 32732 on the VPS or router is the step that puts the world online. It is yours to take.
 
 ## Mac walkthrough
 
-1. Pull main with GitHub Desktop. Import game/project.godot in standard Godot 4.7.2. F5 uses its own solo character. For shared play, stop F5 and double-click **Kettlewick.command**. Keep Terminal open. Two humans on a [trusted LAN](multiplayer.md) are best for sustained steering. Switching windows stops steering.
-2. Reopen existing characters, then compare fresh names. Each newcomer can take a rat east of the well and choose a permanent path at Sella. Check the Healer’s white shirt, stone, glow and self-care. Check any existing mantles, circlets, studies and injuries. Try I to turn the portrait and change pieces independently. A raised hood covers a circlet.
-3. Ask Vey about the carriers. Take the lantern road south past Bram. On the diagonal, south is down-left and east is down-right. Use B for bearings, V to compare angles and F4 for a clean shot. Take separate paths after the cut and meet at the Gullcross clock. Time the trip and try to describe where you parted. Three rats earn a one-time payment at the inn that buys all three alternatives at Tarn’s.
-4. Walk east together. Split briefly in the farms, then try to find each other by describing what you see. Enter speaks only nearby. Record what you called the meeting spot. Watch a den through a full patrol. At a bristleback, press the Fighter forward and steer the Healer into their back. Break off together if Spirit runs low. Save the notch for a light fall. The Healer can raise by pressing into the fallen player. A deep fall needs E to return wounded.
-5. Find the red wool and talk to its keeper. Each traveler should ask for themselves. Try a different crossing on the way back. Tell Vey what you learned and compare both clients with a hood up and down. F6 and sign back in, then close the windows, type **q** and Return in Terminal, relaunch and check both outfits and positions.
-6. Repeat with a third person using only a player-made sketch or description. Time the first walk, guided return and rescue separately. Record the first wrong turn, any obscured bites and F3 frame rates at normal and maximum zoom after 1 and 30 minutes. Keep the route spoiler below for a second attempt.
+1. **Rehearse on one Mac.** Pull main with GitHub Desktop. F5 still plays your solo traveler. Double-click Kettlewick.command. Mara and Thorn sign in by themselves on a private development server.
+   - ⌘-click Thorn in Mara's window and watch for the subtle ring. Press S to share. Press O for the player list.
+   - Let Thorn fall to a bristleback. Mara hears of it at once. After three minutes together she also learns the region, 20 seconds after the fall.
+   - From the fallen window, ⌘-click Mara and try S U S U.
+2. **Bring the server up.** Follow [host guide sections 3–5](host-guide.md#3-make-the-downloads). Build the downloads with the server's connect.cfg and make an invitation. Send your friend the Windows ZIP and, separately, the code. Make yourself an account the same way. Use the Mac ZIP, or Join Kettlewick.command with the server address.
+3. **Bring your travelers across.** Use [host guide section 9](host-guide.md#9-bring-your-earlier-travelers-across). Your 0.32–0.35 saves are copied onto your new account and never changed.
+4. **The acceptance route.**
+   - Meet in Kettlewick and describe where you are rather than pointing.
+   - Choose clothing at Tarn's or in the satchel, and check that each of you sees the other's.
+   - Travel through Gullcross to the eastern fields. Share with each other, then hunt.
+   - Separate. Let one of you fall out of earshot. The other should hear of the fall, then the rough region. The fallen one can signal with S U S U. Find each other by description and rescue.
+   - Return home and both sign out. Let your friend play on while you are away. Sign in the next day and check positions, clothing, possessions and training.
+5. **Record what you notice.**
+   - Does movement feel the same as F5? Note any snapping or rubber-banding.
+   - How SmartScreen or Gatekeeper looked to your friend.
+   - Any message that confused either of you.
+   - F3 frame rate at normal and maximum zoom.
+   - Whether the region clue was too vague or too precise.
+   - Whether S U S U was understood without explanation.
+
+**Not verified here.** I have not launched the Windows or Mac builds natively or played over the real internet. Retina rendering, Apple GPU frame pacing and SmartScreen wording are also unchecked. Everything else is in the [test results](playtesting.md#036--the-online-world).
 
 <details>
 <summary>Guide’s notes and discovery spoilers</summary>
@@ -23,6 +43,8 @@ The wind pump marks the northern wooden span. Save time to regroup across it. Th
 </details>
 
 ## Creator feedback
+
+**0.36 request** — Turn the 0.35 slice into a real online world for friends over the internet, with accounts, persistence, security, standalone clients and the first sharing and rescue communication. No new geography, sound, PvP or professions. Feedback from the first online playtest goes here, separate from the test results.
 
 **0.35 first pass** — The farms, eastern exploration and white shirt worked well. Gullcross felt too close, stationary enemies too easy to avoid and rats slightly too small. [Rescue communication and selection recollections](decisions.md#rescue-communication-for-discussion) are recorded separately from the implemented changes.
 

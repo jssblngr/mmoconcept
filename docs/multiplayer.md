@@ -1,25 +1,76 @@
-# A Shared World · 0.32
+# The online world · 0.36
 
-[Mac playtest](project-status.md) · [Measurements](playtesting.md#032--a-shared-world) · [Local architecture](technical-architecture.md)
+[Host guide](host-guide.md) · [Player guide](player-guide.md) · [Architecture](technical-architecture.md) · [Measurements](playtesting.md#036--the-online-world)
 
-For two computers see [Play with a trusted friend](friend-playtest.md). Host and Join use a separate world. Keep access private because names reopen saves.
+One headless server holds the world. Players sign in with accounts and own their travelers. Traffic is encrypted. The server decides everything that matters, and the world keeps running when any player, the host included, leaves.
 
 ## Running it
 
-F5 uses the existing solo scene. [Kettlewick.command](../Kettlewick.command) launches the standard Godot binary three times and waits for the listening message before opening the clients. The editor's Debug → Customize Run Instances facility is convenient for duplicate clients. A script also handles headless flags, readiness, placement, individual restarts and a clean stop without saving editor configuration. For a renamed Godot app, set GODOT to the full path of its Contents/MacOS/Godot executable.
+| You want | Do |
+| --- | --- |
+| Solo play | F5 in Godot. Uses `user://clearing-v1.json` only. |
+| Two windows on one Mac | Double-click Kettlewick.command. A development server on 127.0.0.1 with Mara and Thorn signed in automatically. |
+| The real server from source | Host Kettlewick.command. The Terminal window is the admin console. |
+| A client from source | Join Kettlewick.command, which opens at the sign-in gate |
+| Friends over the internet | The packaged server on a VPS or an always-on computer, and the packaged clients. See the [host guide](host-guide.md). |
 
-For manual use, run each line separately from game after import. Pick an unused stop-file path. Creating that file tells the running server to checkpoint and quit.
+Manual commands from game/ after import:
 
 ```sh
-godot --headless -- server stop=/tmp/close-my-visit
-godot -- client name=Mara
-godot -- client name=Thorn
-touch /tmp/close-my-visit
+godot --headless -- server dev stop=/tmp/close-dev
+godot -- client quick=Mara
+godot --headless -- server
+godot --headless -- admin invite
 ```
 
-The default is UDP 32732 on 127.0.0.1. For two computers on a **trusted private LAN**, use the same revision and append the host's actual private interface address, for example `address=192.168.1.42`, to all three Godot commands. An optional `port=32733` must also match. Run only one server per data directory. No port forwarding. Never expose this build publicly. A full snapshot timeout returns to the gate. If the name remains in use after a crash, allow the previous peer to time out.
+`server` takes `data=DIR`, `port=N`, `address=IP` and `stop=FILE`. Creating the stop file makes the server save, back up and quit. `client` takes `address=`, `port=` and, against a dev server, `quick=Name`.
 
-## From cursor to contact
+### Keep the worlds apart
+
+| World | From source (user://) | From a package (beside the program) |
+| --- | --- | --- |
+| Solo F5 | clearing-v1.json | not used |
+| Development server (`dev`) | dev-world/ | world-data-dev/ |
+| Real server | server-world/ | world-data/ |
+| 0.32–0.35 saves | shared-v1/, friends-v1/ | not read |
+
+On a Mac, user:// is `~/Library/Application Support/Godot/app_userdata/The Clearing/`. Development mode refuses any address but loopback. It allows open registration with cheap password hashing. On its first start it gives each shared-v1 traveler an account of the same name with the password `kettlewick-dev`, using copies. The real server never claims an old traveler by name. The host imports each one onto a chosen account (host guide section 9).
+
+## Connecting
+
+1. **Transport.** ENet over DTLS on UDP 32732. The server has a self-signed certificate in world-data/identity/. A client built with the host's connect.cfg trusts only that certificate. Without one, the client pins the certificate it first sees, like SSH, and refuses a later change. Plain UDP is refused.
+2. **Hello.** The first message carries the protocol number and game version. A mismatch gets a plain-language "ask your host for the matching download". The welcome reply carries the server's name, message of the day and registration mode, never private data.
+3. **Sign-in** happens inside Godot's SceneMultiplayer authentication. No game message is accepted until it completes. The options are login, register (with an invitation unless the host opened registration), recover (with a host-issued code) and resume (a 12-hour token held in memory, used for quiet reconnects). Passwords use PBKDF2-HMAC-SHA256 with a 16-byte salt and 600,000 rounds, hashed on worker threads. Unknown accounts take the same time as wrong passwords and get the same message. Five failures lock an account for up to 15 minutes. Each address gets 8 attempts a minute, with a global cap. IPv6 addresses share a limit per /64.
+4. **Characters.** The account sees only its own travelers. Names are unique across the server regardless of case, and residents' names are reserved. Entering checks ownership against the account id stored inside the archive.
+5. **One place at a time.** A second sign-in to the same account closes the first with "You signed in from another place". The new session takes over the same body, so nothing is duplicated.
+
+The client reconnects quietly after a short loss using its resume token. A server restart sends everyone back to the gate with a message.
+
+## Authority and limits
+
+Every client message is untrusted. Steering is a fixed 14-byte packet: a sequence number and a finite heading no longer than one. Commands are short JSON arrays with at most six plain values. The server spends a per-session budget on both, refilled each tick. Repeated floods end the session. Authentication messages are limited per connection, must be valid UTF-8 and stay under 2 KB. A refused connection is dropped within half a second, and further messages cannot delay that.
+
+Movement, contact, damage, Balance, care, raising, possessions, purchases, clothing, discoveries, experience and sharing all run on the server. Clients predict only their own movement and replay it on correction (below).
+
+## What each player receives
+
+Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Speech reaches 16 m.
+
+## Saving
+
+The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters checkpoint every 0.25 s while changed and immediately on significant events. Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
+
+**Why files and not SQLite yet.** Godot has no built-in SQLite. Adding a GDExtension brings native binaries for every platform, a new build dependency and its own upgrade path. With one server process, a few dozen accounts and per-character archives, atomic files are simpler to back up, inspect and move. They also survive crashes and reuse the tested archive migrations. SQLite becomes worthwhile when two characters must change in one transaction: trading, a shared bank, durable floor items or an audit trail. Keep vault.gd the only storage interface so that switch stays contained.
+
+## Sharing and rescue
+
+See [decisions](decisions.md#036--the-online-world) for the design. [Sharing](../game/server/sharing.gd) is server-only. A share is one-way and diverts 10% of each of the sharer's actual awards to the recipient. The recipient must still be able to learn from that creature, so nothing is created and nothing can be farmed passively. Recipients hear nothing about the sharer's position. Sharers hear when the recipient falls, rises or returns home. After 180 seconds online together, a fall also brings a coarse region 20 seconds later. Sense gives the same region on request, after 6 seconds, at most once a minute. Toggles stay fast enough for share-unshare signals but are capped against floods, and the cap survives leaving and rejoining.
+
+## Earlier shared-world notes (0.32–0.35)
+
+These sections still describe prediction, encounters, care and archives. Where they mention names reopening saves, private networks, full-world snapshots or Tailscale, 0.36 replaces that with the design above.
+
+### From cursor to contact
 
 [Coast](../game/coast.gd) samples the same camera-relative heading in both modes. [Shared](../game/shared.gd) uses Godot's SceneMultiplayer over ENet with peer relay off. Reliable ordered calls carry entry, numbered actions, private ledger changes, dialogue replies and speech. Separate unreliable ordered channels carry current input at 60 Hz and full snapshots at 20 Hz. Sequence and tick checks discard stale data. A lost turn is superseded by the next heading. No client supplies elapsed time, damage, currency, position or item counts. The server releases steering after 20 missed ticks. Focus loss requests a halt.
 

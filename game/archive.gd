@@ -89,16 +89,29 @@ func read(path,items,subjects):
 			return d
 	return {} if missing else null
 
-func write(path,data) -> bool:
-	var base := ProjectSettings.globalize_path(path)
+# Write text to base.new and confirm the whole of it reached the disk. A full
+# disk can leave an empty file while every FileAccess call reports success.
+static func put_checked(base: String,text: String) -> bool:
+	var bytes := text.to_utf8_buffer()
 	var temp := FileAccess.open(base+".new",FileAccess.WRITE)
 	if not temp:
 		return false
-	temp.store_string(JSON.stringify(data,"",true,true))
+	temp.store_buffer(bytes)
 	temp.flush()
 	var ok := temp.get_error()==OK
 	temp.close()
+	if ok:
+		var check := FileAccess.open(base+".new",FileAccess.READ)
+		ok = check!=null and check.get_length()==bytes.size()
+		if check:
+			check.close()
 	if not ok:
+		DirAccess.remove_absolute(base+".new")
+	return ok
+
+func write(path,data) -> bool:
+	var base := ProjectSettings.globalize_path(path)
+	if not put_checked(base,JSON.stringify(data,"",true,true)):
 		return false
 	if primary_ok and DirAccess.rename_absolute(base,base+".bak")!=OK:
 		return false

@@ -1,11 +1,7 @@
 extends CanvasLayer
 
 var net
-var gate := PanelContainer.new()
-var host_field: LineEdit
-var field := LineEdit.new()
-var status := Label.new()
-var join := Button.new()
+var banner := Label.new()
 var box := VBoxContainer.new()
 var history := Label.new()
 var input := LineEdit.new()
@@ -28,39 +24,8 @@ func skin(control,style: String):
 	control.add_theme_stylebox_override(style,border)
 	control.add_theme_color_override("font_color",Color("fff0ce"))
 
-func build(owner_net,who,guest:=false):
+func build(owner_net):
 	net = owner_net
-	add_child(gate)
-	gate.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	gate.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	gate.grow_vertical = Control.GROW_DIRECTION_BOTH
-	skin(gate,"panel")
-	var stack := VBoxContainer.new()
-	gate.add_child(stack)
-	stack.custom_minimum_size.x = 430
-	stack.add_theme_constant_override("separation",12)
-	var title := Label.new()
-	title.text = "K E T T L E W I C K"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override("font_color",Color("edca82"))
-	title.add_theme_font_size_override("font_size",25)
-	for item in [title,status,field,join]:
-		stack.add_child(item)
-	if guest:
-		host_field = LineEdit.new()
-		host_field.placeholder_text = "Host’s Tailscale or LAN IPv4 address"
-		skin(host_field,"normal")
-		stack.add_child(host_field)
-		stack.move_child(host_field,2)
-		host_field.text_submitted.connect(func(_value): field.grab_focus())
-	field.text = who
-	field.max_length = 16
-	field.placeholder_text = "Traveler’s name"
-	skin(field,"normal")
-	join.text = "Enter the common"
-	skin(join,"normal")
-	join.pressed.connect(func(): net.connect_user(field.text))
-	field.text_submitted.connect(func(value): net.connect_user(value))
 	add_child(box)
 	# Keep the last child a fixed distance from the bottom through layout changes.
 	box.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
@@ -78,44 +43,45 @@ func build(owner_net,who,guest:=false):
 	toggle.pressed.connect(func(): expanded = not expanded; redraw())
 	skin(toggle,"normal")
 	input.max_length = 160
-	input.placeholder_text = "Speak nearby   ·   Esc to cancel"
+	input.placeholder_text = "Speak nearby   ·   /share Name   ·   Esc to cancel"
 	skin(input,"normal")
-	if guest:
-		show_login("Join a trusted friend using their private address.")
-		host_field.grab_focus()
-	else:
-		show_login("Choose a new name or return with your old one.")
+	add_child(banner)
+	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	banner.position.y = 18
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	skin(banner,"normal")
+	banner.hide()
+	box.hide()
 
-func show_login(message):
+# Connection state shown over the world without hiding it.
+func status(text: String):
+	banner.text = text
+	banner.visible = text!=""
+
+func leave():
 	for bubble in bubbles.values():
 		bubble.queue_free()
 	bubbles.clear()
-	gate.show()
 	box.hide()
-	status.text = message
 	input.clear()
-	if host_field:
-		host_field.editable = true
-	field.editable = true
-	join.disabled = false
-	field.grab_focus()
-	field.select_all()
-
-func waiting():
-	if host_field:
-		host_field.editable = false
-	field.editable = false
-	join.disabled = true
-	status.text = "Waiting at the gate…"
+	input.hide()
 
 func arrive(who):
-	gate.hide()
 	box.show()
 	input.hide()
-	lines.clear()
 	expanded = false
 	linger = 0
 	toggle.text = who+"    ·    Enter to speak    ·    Conversation  ▴"
+	redraw()
+
+# Sharing, falls and host messages. Kept in the conversation so a distress
+# pattern or a fall can be reread after the event log fades.
+func note(line):
+	lines.append("✦  "+line.trim_prefix("✦ "))
+	if lines.size()>20:
+		lines.pop_front()
+	linger = 9
 	redraw()
 
 func hear(who,line):
@@ -167,8 +133,9 @@ func _input(event):
 		return
 	var enter: bool = event.keycode in [KEY_ENTER,KEY_KP_ENTER]
 	if input.visible and (enter or event.keycode==KEY_ESCAPE):
-		if enter and input.text.strip_edges():
-			net.send("say","",input.text)
+		var line := input.text.strip_edges()
+		if enter and line and not net.slash(line):
+			net.send("say","",line)
 		input.clear()
 		input.hide()
 		redraw()

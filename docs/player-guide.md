@@ -1,0 +1,82 @@
+The Clearing: joining a friend's world
+======================================
+
+This is a small private playtest. You need the download your host sent you, an invitation code and about five minutes. You do not need Godot, a VPN or any other software.
+
+1. Unpack it
+------------
+
+Windows: right-click the ZIP and choose Extract All, then open the new folder. Do not run the game from inside the ZIP.
+
+Mac: double-click the ZIP. Keep The Clearing.app and connect.cfg together in the same folder.
+
+2. Open it the first time
+-------------------------
+
+This build is not signed by Microsoft or Apple yet, so your computer will be cautious once. Only continue if the file came directly from your host.
+
+Windows: open The Clearing.exe. If you see "Windows protected your PC", choose More info, then Run anyway.
+
+Mac: open The Clearing.app. If macOS says it cannot verify the app, choose Done. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway next to The Clearing. Confirm with your password.
+
+3. Create your account
+----------------------
+
+Choose Create an account. Enter:
+
+- an account name. Only you and your host see it.
+- a password of at least 8 characters. Use one you do not use anywhere else.
+- the invitation code from your host.
+
+If the gate asks for a server, type the address your host gave you. Choose Save.
+
+Then name your first traveler. Other players know you by your traveler's name. Choose Enter.
+
+Next time it is just: open the game, Sign in, choose your traveler, Enter. The game can remember your account name. It never saves your password.
+
+Playing together
+----------------
+
+| Do this | To |
+| --- | --- |
+| Click and hold | Walk toward the pointer |
+| Enter | Speak to people nearby |
+| E | Talk to someone or use something in front of you |
+| I | Open your satchel and choose clothing |
+| M | Mend yourself (Healers) |
+| O | Show who is online |
+| Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
+| S / U | Share / unshare experience with your selected traveler |
+| V | Change the camera angle |
+| B | Ask yourself which way you are facing |
+| F6 | Return to your traveler list |
+| F11 | Full screen |
+
+You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into speech.
+
+Sharing
+-------
+
+Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. While you share with someone, you hear when they fall, rise or return home.
+
+After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
+
+If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
+
+Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
+
+If something goes wrong
+-----------------------
+
+| Message | What to do |
+| --- | --- |
+| … isn’t answering at … | The host may have stopped the server, or the address changed. Check with your host. |
+| This game is version … but the server runs … | Ask your host for the new download. |
+| That account name and password don’t match | Check both. After several tries, wait a few minutes. |
+| Forgot password | Ask your host for a recovery code. Choose Forgot password at the gate. |
+| You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |
+| This server’s identity has changed | Stop and tell your host. If they moved the server, they will send a new download. Otherwise it may not be their server. |
+
+If your connection drops, the game tries to reconnect by itself for a short while. Your traveler stays where you left them.
+
+Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.

@@ -1,8 +1,41 @@
-# Architecture at POC 0.35
+# Architecture at POC 0.36
 
-The standard Godot project lives under [game](../game). The entry point is [coast.tscn](../game/coast.tscn). Most objects are created at runtime, so the editor scene tree alone shows little.
+The standard Godot project lives under [game](../game). The main scene is [boot.tscn](../game/boot.tscn). It opens the host's admin tool or [coast.tscn](../game/coast.tscn), which serves, joins or plays solo. Most objects are created at runtime, so the editor scene tree alone shows little.
 
-See [shared world](multiplayer.md) for ENet, authority, replication, persistence and recovery. The table describes shared components and the F5 path.
+See [the online world](multiplayer.md) for the protocol, accounts, authority, replication and persistence. Operating a server is in the [host guide](host-guide.md).
+
+## One project, four roles
+
+```mermaid
+flowchart LR
+    subgraph Player computers
+        A[Windows client<br/>The Clearing.exe]
+        B[Mac client<br/>The Clearing.app]
+    end
+    subgraph Host[Server computer: VPS, Mac or PC]
+        H[host.gd<br/>gate, sessions, budgets]
+        W[world.gd + encounter, care,<br/>services, sharing]
+        V[(world-data/<br/>accounts · characters · invites<br/>identity · backups)]
+        T[admin tool<br/>console · inbox · offline]
+    end
+    A -- "UDP 32732 · ENet over DTLS" --> H
+    B -- "UDP 32732 · ENet over DTLS" --> H
+    H --> W
+    W -- "checkpoint every 0.25 s" --> V
+    H -- "accounts, tokens" --> V
+    T -- "local files only" --> V
+```
+
+| Layer | Files | Runs on |
+| --- | --- | --- |
+| Shared rules | encounter, motion, care, services, wardrobe, archive, world, landscape and residents | Client prediction, solo play and server authority |
+| Protocol | [protocol.gd](../game/protocol.gd): version, message kinds, channels, size limits, packed snapshot and steering codecs, UTF-8 and JSON validation | Both ends |
+| Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) player list, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
+| Server | [host.gd](../game/server/host.gd) connections and authentication, [sharing](../game/server/sharing.gd), world loop | Headless, no display needed |
+| Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
+| Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
+
+The server still builds the scene headlessly to reuse deterministic collision placement, then disables presentation. Extracting collision generation would cut server memory, about 200 MB now, but it is not needed for a small playtest.
 
 ## Ownership today
 

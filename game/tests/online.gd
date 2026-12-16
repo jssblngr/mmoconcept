@@ -1,0 +1,401 @@
+# Adversarial and account checks against a real dedicated server process.
+# Started by tools/online.sh, which runs a production-mode server (invites,
+# real DTLS, rate limits) on loopback with disposable storage.
+#   godot --headless -s tests/online.gd -- port=N data=DIR phase=first|second
+extends SceneTree
+
+const Protocol = preload("res://protocol.gd")
+
+var failures := 0
+var port := 0
+var data := ""
+var phase := "first"
+var pem := ""
+var serial := 0
+
+class Conn:
+	var tree: SceneTree
+	var node: Node
+	var mp := SceneMultiplayer.new()
+	var auths := []
+	var packets := []
+	var state := "connecting"   # connecting, connected, failed, closed
+	var greet := true
+	var hello := {}
+
+	func open(owner: SceneTree,label: String,port: int,pem: String,dtls:=true):
+		tree = owner
+		node = Node.new()
+		node.name = label
+		tree.root.add_child(node)
+		mp.root_path = node.get_path()
+		tree.set_multiplayer(mp,node.get_path())
+		mp.auth_timeout = 20
+		mp.auth_callback = func(_id,b): auths.append(Protocol.read_auth(b))
+		mp.peer_authenticating.connect(on_authenticating)
+		mp.connected_to_server.connect(func(): state = "connected")
+		mp.connection_failed.connect(func(): state = "failed")
+		mp.server_disconnected.connect(func(): state = "closed")
+		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0]==Protocol.S_SNAPSHOT else Protocol.read_message(b)]))
+		var peer := ENetMultiplayerPeer.new()
+		peer.create_client("127.0.0.1",port)
+		if dtls:
+			var options := TLSOptions.client_unsafe()
+			if pem:
+				var cert := X509Certificate.new()
+				cert.load_from_string(pem)
+				options = TLSOptions.client(cert,Protocol.CERT_NAME)
+			peer.host.dtls_client_setup(Protocol.CERT_NAME,options)
+		mp.multiplayer_peer = peer
+
+	func on_authenticating(_id):
+		if greet:
+			auth(hello if hello else {"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()})
+
+	func auth(message: Dictionary):
+		mp.send_auth(1,Protocol.auth_bytes(message))
+
+	func raw_auth(bytes: PackedByteArray):
+		mp.send_auth(1,bytes)
+
+	func complete():
+		mp.complete_auth(1)
+
+	func json(message: Array):
+		mp.send_bytes(Protocol.json_bytes(message),1,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+
+	func raw(bytes: PackedByteArray,channel:=Protocol.CH_RELIABLE):
+		mp.send_bytes(bytes,1,MultiplayerPeer.TRANSFER_MODE_RELIABLE,channel)
+
+	func last_auth(op: String) -> Dictionary:
+		for a in auths:
+			if a.get("op")==op:
+				return a
+		return {}
+
+	func of(kind: int) -> Array:
+		return packets.filter(func(p): return p[0]==kind).map(func(p): return p[1])
+
+	func shut():
+		if mp.multiplayer_peer:
+			mp.multiplayer_peer.close()
+		mp.multiplayer_peer = null
+		tree.set_multiplayer(null,node.get_path())
+		node.queue_free()
+
+func check(ok,label):
+	if ok:
+		print("Pass ",label)
+	else:
+		printerr("FAIL ",label)
+		failures += 1
+
+func _initialize():
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("port="): port = int(arg.trim_prefix("port="))
+		if arg.begins_with("data="): data = arg.trim_prefix("data=")
+		if arg.begins_with("phase="): phase = arg.trim_prefix("phase=")
+	if not port or not data.begins_with("/tmp/"):
+		quit(2)
+		return
+	run.call_deferred()
+
+func wait(test: Callable,seconds:=6.0) -> bool:
+	var until := Time.get_ticks_msec()+int(seconds*1000)
+	while Time.get_ticks_msec()<until:
+		if test.call():
+			return true
+		await process_frame
+	return false
+
+func open(dtls:=true,pin:=true) -> Conn:
+	serial += 1
+	var c := Conn.new()
+	c.open(self,"c%d" % serial,port,pem if pin else "",dtls)
+	return c
+
+# Fresh connection through welcome, then one auth request.
+func attempt(message: Dictionary) -> Array:
+	var c := open()
+	await wait(func(): return c.last_auth("welcome") or c.last_auth("denied") or c.state=="failed")
+	c.auth(message)
+	await wait(func(): return c.last_auth("accepted") or c.last_auth("denied") or c.state!="connecting",12)
+	return [c,c.last_auth("accepted") if c.last_auth("accepted") else c.last_auth("denied")]
+
+func sign_in(account: String,password: String) -> Conn:
+	var result: Array = await attempt({"op":"login","account":account,"password":password})
+	var c: Conn = result[0]
+	if result[1].get("op")!="accepted":
+		printerr("sign-in refused ",account," ",result[1])
+		return c
+	c.complete()
+	await wait(func(): return c.of(Protocol.S_CHARACTERS).size()>0)
+	return c
+
+func code_from(file: String) -> String:
+	return FileAccess.get_file_as_string(data+"/"+file).strip_edges() if FileAccess.file_exists(data+"/"+file) else ""
+
+func run():
+	pem = FileAccess.get_file_as_string(data+"/identity/server.crt")
+	pem = Protocol.clean_pem(pem)
+	if phase=="second":
+		await second()
+	else:
+		await first()
+	print("Online failures ",failures)
+	quit(1 if failures else 0)
+
+func first():
+	# Transport: no plain connections, and a pinned client refuses an impostor.
+	var plain := open(false)
+	await wait(func(): return plain.state!="connecting",4)
+	check(plain.state!="connected" and plain.auths.is_empty(),"plain UDP client refused")
+	plain.shut()
+	var crypto := Crypto.new()
+	var fake := crypto.generate_self_signed_certificate(crypto.generate_rsa(2048),"CN="+Protocol.CERT_NAME,"20250101000000","20450101000000")
+	var saved := pem
+	pem = Protocol.pem(fake)
+	var impostor := open()
+	await wait(func(): return impostor.state!="connecting" or impostor.auths.size()>0,6)
+	check(impostor.auths.is_empty() and impostor.state!="connected","pinned client rejects another certificate")
+	impostor.shut()
+	pem = saved
+	var unpinned := open(true,false)
+	await wait(func(): return unpinned.last_auth("welcome"),6)
+	check(Protocol.clean_pem(str(unpinned.last_auth("welcome").get("certificate","")))==pem,"welcome carries the certificate for first-use pinning")
+	check(not unpinned.last_auth("welcome").has("token") and unpinned.last_auth("welcome").get("dev")==false,"welcome reveals nothing private")
+	unpinned.shut()
+
+	# Version and malformed handshakes
+	var old := Conn.new()
+	old.hello = {"op":"hello","protocol":1.0,"version":"0.35.0"}
+	serial += 1
+	old.open(self,"c%d" % serial,port,pem)
+	await wait(func(): return old.last_auth("denied") or old.state=="failed")
+	var denial := old.last_auth("denied")
+	check(denial.get("code")=="version" and Protocol.version() in str(denial.get("text")) and "0.35.0" in str(denial.get("text")),"version mismatch explained")
+	await wait(func(): return old.state!="connecting",3)
+	check(old.state!="connected","mismatched client disconnected")
+	old.shut()
+	var rude := Conn.new()
+	rude.greet = false
+	serial += 1
+	rude.open(self,"c%d" % serial,port,pem)
+	await wait(func(): return rude.mp.get_authenticating_peers().size()>0)
+	rude.auth({"op":"login","account":"ash","password":"whatever1"})
+	await wait(func(): return rude.last_auth("denied"))
+	check(rude.last_auth("denied").get("code")=="malformed","must say hello first")
+	rude.shut()
+	var noisy := Conn.new()
+	noisy.greet = false
+	serial += 1
+	noisy.open(self,"c%d" % serial,port,pem)
+	await wait(func(): return noisy.mp.get_authenticating_peers().size()>0)
+	var junk := PackedByteArray()
+	junk.resize(3000)
+	junk.fill(91)
+	noisy.raw_auth(junk)
+	await wait(func(): return noisy.last_auth("denied") or noisy.state!="connecting")
+	check(noisy.last_auth("denied").get("code","malformed")=="malformed","oversized handshake refused")
+	noisy.shut()
+	for message in [{"op":"hello","protocol":"2","version":[]},{"op":"hello","protocol":"2","version":"x"},{"op":"hello","protocol":true,"version":36},{"op":7},{"nested":{"a":1}},{"op":"login","account":1e300,"password":true}]:
+		var odd := Conn.new()
+		odd.greet = false
+		serial += 1
+		odd.open(self,"c%d" % serial,port,pem)
+		await wait(func(): return odd.mp.get_authenticating_peers().size()>0)
+		odd.auth(message)
+		await wait(func(): return odd.last_auth("denied") or odd.state!="connecting")
+		check(odd.last_auth("denied") or odd.state!="connected","odd handshake "+JSON.stringify(message))
+		odd.shut()
+
+	# A refused handshake is disconnected promptly, and nothing it sends
+	# afterwards is processed or postpones that.
+	var pest := open()
+	await wait(func(): return pest.last_auth("welcome"))
+	pest.auth({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()})
+	for i in 6:
+		pest.raw_auth(PackedByteArray([0x7B,0xFF,0xFE,0x7D]))
+	await wait(func(): return pest.state!="connecting",4)
+	check(pest.last_auth("denied").get("code")=="malformed","second hello refused")
+	check(pest.state in ["closed","failed"] and pest.auths.size()<=2,"refused connection closed promptly")
+	pest.shut()
+	var long: Array = await attempt({"op":"login","account":"ash","password":"x".repeat(1500)})
+	check(long[1].get("code")=="credentials","oversized password refused before hashing")
+	long[0].shut()
+
+	# Registration needs a valid invitation and a sound password.
+	var invite := code_from("invite.txt")
+	var r: Array = await attempt({"op":"register","account":"ash","password":"embers in the grate"})
+	check(r[1].get("code")=="invite","registration needs an invitation")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"ash","password":"embers in the grate","invite":"AAAA-BBBB-CCCC"})
+	check(r[1].get("code")=="invite","invented invitation refused")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"ash","password":"short","invite":invite})
+	check(r[1].get("code")=="password","weak password refused")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"../ash","password":"embers in the grate","invite":invite})
+	check(r[1].get("code")=="account","path-like account refused")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"Ash","password":"embers in the grate","invite":invite.to_lower()})
+	check(r[1].get("op")=="accepted" and str(r[1].get("token","")).length()==64,"registered with invitation")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"ash2","password":"embers in the grate","invite":invite})
+	check(r[1].get("code")=="invite","single-use invitation spent")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"birch","password":"birch bark letters","invite":code_from("invite2.txt")})
+	check(r[1].get("op")=="accepted","second account")
+	r[0].shut()
+	r = await attempt({"op":"register","account":"ASH","password":"embers in the grate","invite":code_from("invite2.txt")})
+	check(r[1].get("code")=="taken","account names unique regardless of case")
+	r[0].shut()
+
+	# Sign-in failures are generic, then the account locks for a while.
+	r = await attempt({"op":"login","account":"nobody","password":"embers in the grate"})
+	var unknown: Dictionary = r[1]
+	r[0].shut()
+	r = await attempt({"op":"login","account":"birch","password":"wrong password"})
+	check(unknown.get("code")=="credentials" and r[1].get("code")=="credentials" and unknown.get("text")==r[1].get("text"),"unknown account and wrong password look alike")
+	r[0].shut()
+	for i in 4:
+		r = await attempt({"op":"login","account":"birch","password":"wrong password"})
+		r[0].shut()
+	r = await attempt({"op":"login","account":"birch","password":"birch bark letters"})
+	check(r[1].get("code")=="locked","account locks after repeated failures")
+	r[0].shut()
+
+	# Characters belong to accounts.
+	var ash := await sign_in("ash","embers in the grate")
+	check(ash.of(Protocol.S_CHARACTERS).back().characters.is_empty(),"new account has no travelers")
+	ash.json(["create","Tarn"])
+	await wait(func(): return ash.of(Protocol.S_NOTICE).size()>0)
+	check(ash.of(Protocol.S_NOTICE).back()[0]=="create","resident names reserved")
+	ash.json(["create","Ember"])
+	await wait(func(): return ash.of(Protocol.S_CHARACTERS).size()>1)
+	check(ash.of(Protocol.S_CHARACTERS).back().characters.map(func(c): return c.name)==["Ember"],"create traveler")
+	ash.json(["enter","Ember"])
+	await wait(func(): return ash.of(Protocol.S_ENTERED).size()>0)
+	check(ash.of(Protocol.S_ENTERED).size()==1,"enter owned traveler")
+	await wait(func(): return ash.of(Protocol.S_SNAPSHOT).size()>3)
+	check(ash.of(Protocol.S_SNAPSHOT).size()>3,"snapshots flow")
+
+	var ash_token: String = ""
+	# A second sign-in on the same account takes over; one traveler exists.
+	var again: Array = await attempt({"op":"login","account":"ash","password":"embers in the grate"})
+	ash_token = str(again[1].get("token",""))
+	var ash2: Conn = again[0]
+	ash2.complete()
+	await wait(func(): return ash.of(Protocol.S_CLOSE).size()>0 and ash2.of(Protocol.S_CHARACTERS).size()>0)
+	check(ash.of(Protocol.S_CLOSE).size()==1 and ash.of(Protocol.S_CLOSE)[0][0]=="elsewhere","earlier session told it was replaced")
+	ash2.json(["enter","Ember"])
+	await wait(func(): return ash2.of(Protocol.S_ENTERED).size()>0)
+	check(ash2.of(Protocol.S_ENTERED).size()==1,"takeover enters the same traveler")
+	await wait(func(): return ash.state!="connected",4)
+	check(ash.state!="connected","replaced connection closed")
+	ash.shut()
+
+	# Birch cannot see or enter Ember, and cannot take the name.
+	await create_timer(1.0).timeout
+	var birch_lock := true
+	for i in 12:
+		var probe: Array = await attempt({"op":"login","account":"birch","password":"birch bark letters"})
+		birch_lock = probe[1].get("code")=="locked"
+		if not birch_lock:
+			probe[0].complete()
+			var birch: Conn = probe[0]
+			await wait(func(): return birch.of(Protocol.S_CHARACTERS).size()>0)
+			birch.json(["enter","Ember"])
+			birch.json(["create","ember"])
+			await wait(func(): return birch.of(Protocol.S_NOTICE).size()>=2)
+			var notes: Array = birch.of(Protocol.S_NOTICE)
+			check(notes.size()>=2 and notes[0][0]=="enter" and notes[1][0]=="create","another account cannot enter or rename onto Ember")
+			check(birch.of(Protocol.S_ENTERED).is_empty(),"no entry into another's traveler")
+			birch.json(["create","Fennel"])
+			await wait(func(): return birch.of(Protocol.S_CHARACTERS).size()>1)
+			birch.json(["enter","Fennel"])
+			await wait(func(): return birch.of(Protocol.S_ENTERED).size()>0)
+			# Malformed and hostile messages after sign-in. The server
+			# ignores them, and repeated abuse ends the session.
+			birch.raw(PackedByteArray([99,1,2,3]))
+			birch.raw(PackedByteArray([Protocol.C_JSON])+"{\"op\":1}".to_utf8_buffer())
+			birch.raw(PackedByteArray([Protocol.C_JSON])+"[\"act\",\"x\",{},[]]".to_utf8_buffer())
+			birch.raw(PackedByteArray([Protocol.C_JSON])+"[\"act\",1e308,\"wear\",\"crown\",\"on\"]".to_utf8_buffer())
+			var nan := Protocol.steer_bytes(5,Vector2.ZERO,true)
+			nan.encode_float(5,NAN)
+			birch.raw(nan,Protocol.CH_STEER)
+			birch.raw(Protocol.steer_bytes(6,Vector2(5,5),true),Protocol.CH_STEER)
+			birch.json(["say","x".repeat(199)])
+			birch.json(["share","../../etc"])
+			birch.json(["sense","Ember"])
+			birch.json(["act",1.0,"wear","crown","on"])
+			await create_timer(.5).timeout
+			check(birch.state=="connected" and birch.of(Protocol.S_CLOSE).is_empty(),"bad messages ignored without harm")
+			var roster := false
+			birch.json(["roster"])
+			await wait(func(): return birch.of(Protocol.S_ROSTER).size()>0)
+			for entry in birch.of(Protocol.S_ROSTER):
+				roster = entry.names==["Ember","Fennel"] and not "ash" in JSON.stringify(entry) and not "point" in JSON.stringify(entry)
+			check(roster,"player list names travelers only")
+			for k in 900:
+				birch.raw(PackedByteArray([Protocol.C_JSON])+"[\"roster\"]".to_utf8_buffer())
+			await wait(func(): return birch.of(Protocol.S_CLOSE).size()>0,6)
+			check(birch.of(Protocol.S_CLOSE).size()>0 and birch.of(Protocol.S_CLOSE)[0][0]=="flood","flooding ends the session")
+			var huge := PackedByteArray([Protocol.C_JSON])
+			huge.resize(1500)
+			birch.raw(huge)
+			birch.shut()
+			break
+		probe[0].shut()
+		await create_timer(5.0).timeout
+	check(not birch_lock,"lockout expires")
+
+	# Resume with the token after an abrupt drop; a forged token fails.
+	ash2.shut()
+	await create_timer(.5).timeout
+	r = await attempt({"op":"resume","token":ash_token})
+	check(r[1].get("op")=="accepted","resume after network loss")
+	var resumed: Conn = r[0]
+	resumed.complete()
+	await wait(func(): return resumed.of(Protocol.S_CHARACTERS).size()>0)
+	resumed.json(["enter","Ember"])
+	await wait(func(): return resumed.of(Protocol.S_ENTERED).size()>0)
+	for i in 60:
+		resumed.raw(Protocol.steer_bytes(i+1,Vector2(0,-1),true),Protocol.CH_STEER)
+		await physics_frame
+	await create_timer(1).timeout
+	resumed.json(["logout"])
+	await wait(func(): return resumed.of(Protocol.S_CLOSE).size()>0)
+	check(resumed.of(Protocol.S_CLOSE).size()>0 and resumed.of(Protocol.S_CLOSE)[0][0]=="logout","logout")
+	resumed.shut()
+	r = await attempt({"op":"resume","token":ash_token})
+	check(r[1].get("code")=="expired","logout revokes resume tokens")
+	r[0].shut()
+	r = await attempt({"op":"resume","token":"0".repeat(64)})
+	check(r[1].get("code")=="expired","forged token refused")
+	r[0].shut()
+
+	# Address rate limit (lowered for this run in server.cfg).
+	var slowed := false
+	for i in 60:
+		r = await attempt({"op":"resume","token":"bad"})
+		r[0].shut()
+		if r[1].get("code")=="slow":
+			slowed = true
+			break
+	check(slowed,"too many attempts from one address slowed")
+	var mark := FileAccess.open(data+"/first-done",FileAccess.WRITE)
+	mark.close()
+
+# After a server restart, accounts, travelers and position persist.
+func second():
+	var r: Array = await attempt({"op":"login","account":"ash","password":"embers in the grate"})
+	check(r[1].get("op")=="accepted","account survives restart")
+	var c: Conn = r[0]
+	c.complete()
+	await wait(func(): return c.of(Protocol.S_CHARACTERS).size()>0)
+	var list = c.of(Protocol.S_CHARACTERS).back().characters
+	check(list.size()==1 and list[0].name=="Ember","traveler survives restart")
+	c.json(["enter","Ember"])
+	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
+	c.shut()

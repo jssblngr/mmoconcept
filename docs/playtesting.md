@@ -325,6 +325,97 @@ Run tests/headland_views.gd like tests/east_views.gd above. Reviewed six 1280 ×
 
 Launcher smoke tests used Linux Bash, headless clients with automated login, the real ENet server on loopback and isolated Godot directories. Both names reopened separate files in the two save directories. The launcher rejected public, wildcard and malformed addresses. Verify Finder, Windows, private networking across households, human rescue communication and sustained M1 performance separately.
 
-## Windows friend export
+## Windows friend export (0.35, retired in 0.36)
 
 The Windows x86-64 preset uses the official Godot 4.7.2 stable release template. Verified the template archive against the release SHA-512 list and compared Kettlewick.exe byte for byte with the official template. The exported PCK was run with the matching Linux release runtime on a virtual display. At 800 × 450 the host and traveler fields fit, Enter moved focus and submitted the name, and the server logged the same traveler arriving, departing with F6 and rejoining. Chat tests validate private address ranges and reject malformed and public addresses. ZIP integrity and bundled engine notices checked. Native Windows launch, Windows graphics drivers and a remote connection to a Mac remain to be tested.
+
+## 0.36 · The Online World
+
+**What kind of evidence this is.** Everything below ran on Linux with Godot 4.7.2.
+
+| Kind | Status |
+| --- | --- |
+| Automated simulation | Separate client and server processes on loopback, plus in-process suites |
+| Simulated internet | A loopback UDP proxy adding delay, jitter and loss ([netem.py](../tools/netem.py)) |
+| Exported builds | Run on Linux only: the packaged Linux server, and an exported Linux client under a virtual display |
+| Native Windows or Mac | Not run here |
+| Real internet | Not run here: no remote host, home network or second household |
+
+Those last two need the creator's first playtest.
+
+### Suites
+
+From game/, each with disposable storage:
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/accounts.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/sharing.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/select.gd -- client
+```
+
+From the repository root:
+
+```sh
+sh tools/online.sh
+sh tools/shared.sh
+NETEM="40 10 0.01" sh tools/shared.sh
+NETEM="110 30 0.03" sh tools/shared.sh
+PACKAGE="/path/to/The Clearing Server 0.36.0 Linux x86_64" sh tools/online.sh
+```
+
+| Suite | Covers |
+| --- | --- |
+| accounts | PBKDF2 against RFC vectors, lock, names, passwords, hashes, invitations, recovery, ownership, legacy import (paths with spaces, never claiming owned archives), admin commands, verified writes, backup, restore (refuses path escapes), pruning, settings, identity, UTF-8 and IPv6 limit keys |
+| online.sh | A production-mode server and a raw-protocol client process. Checks plain UDP and wrong certificates refused, welcome without private data, version mismatch explained, hello required, oversized, mistyped and odd handshakes, prompt drop after refusal, oversized passwords, invitations (required, single use, expiry), weak or path-like names, case-insensitive uniqueness, identical messages for unknown accounts and wrong passwords, lockout and expiry, reserved names, creation, entry, snapshots, takeover, other accounts unable to enter or claim, bad messages ignored, names-only player list, flood kick, resume after loss, logout revoking tokens, forged tokens, address rate limit. Then a restart: account and traveler survive. Fails on any script error or a plaintext password in logs or files. 48 checks. |
+| shared.sh | Two client processes and a development server. Covers the staged hunt and expedition, clothing sync, care and rescue, reconnect, server restart and resume. |
+| sharing | Share and unshare, limits (which survive leaving and rejoining), no duplication, outgrown creatures, carried fractions, fall and rise notices, maturity, regions, sense delay and cooldown, toggle pattern and flood cap |
+| select | ⌘/Ctrl-click selection, ring indicator, player list selection, no movement, strike or care from selecting, S/U hotkeys |
+
+**Results at this revision.** Every suite above passed, along with the seven original suites, delivery, care, identity, facing, cost, expedition, chat, life and the reader tests. The packaged Linux server passed all 48 online checks. Its start.sh, admin.sh and stop.sh made an invitation, reported status and stopped with a verified backup. Ctrl+C in its window did the same.
+
+An exported Linux client created an account against the packaged server, entered the world and rendered Kettlewick ([frame](art/online/exported-client.jpg)). The Windows and Mac archives were built from the same project with official templates. They have not been launched natively.
+
+**Security review.** An independent read-only review found ten issues and confirmed four by experiment. All are fixed and have regression checks:
+
+- refused peers not dropped until the auth timeout
+- wrong-typed hello fields raising script errors, and invalid UTF-8 filling logs
+- a full disk replacing saves with empty files and pruning good backups
+- unbounded password length
+- one address saturating the hashing workers, and IPv6 rotation
+- a login racing a password reset, and tokens surviving reset or disable
+- a cross-thread Dictionary race in hashing jobs
+- account names probeable without an invitation
+- leave-and-rejoin resetting share toggle limits
+- development mode reachable from the network
+
+### Measurements
+
+Per-viewer packed snapshots at 20 Hz, from tests/shared.gd on one Linux core:
+
+| Players | Layout | Snapshot bytes | Server time per send round | Per client | Datagrams |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 | together | 437 | 0.10 ms | 8.5 kB/s | 1 |
+| 10 | together | 1,101 | 0.96 ms | 21.5 kB/s | 1 |
+| 10 | spread | median 95 · max 354 | | | 1 |
+| 20 | together | 1,941 | 2.9 ms | | 2 |
+| 50 | together | 4,461 | 17 ms | | |
+| 50 | spread | median 664 | 4.2 ms | | |
+| 100 | together | 8,661 | 65.6 ms | 169 kB/s | 7 |
+| 100 | spread | median 1,354 · max 1,634 | 15.6 ms | 26 kB/s | |
+
+The 0.35 full-world snapshot was 3,256 bytes for 10 players and 27,376 for 100. The world tick takes a median of 0.32 ms at 10 players and 5.85 ms at 100.
+
+**Reading the table.** 2–10 players are comfortable. 100 players spread across the map are feasible. 100 in one crowd are not yet: those sends cost more than a 60 Hz tick. The fix is a spatial grid for interest queries, one encoded row per actor shared across viewers, and quantized or delta fields. These are noted, not built.
+
+The packaged server uses about 200 MB of memory and about 3% of one core while idle.
+
+**Network impairment through tools/netem.py:**
+
+| Profile | One-way delay | Jitter | Loss | Result |
+| --- | ---: | ---: | ---: | --- |
+| Home | 40 ms | ±10 ms | 1% | Every shared.sh check passed |
+| Harsh | 110 ms | ±30 ms | 3% | Every check passed. Speech round trip about 282 ms, purchase about 317 ms. |
+
+Lost DTLS handshake packets log a server "TLS handshake error". Clients redial quietly. One harsh run stalled the script: Thorn landed a finishing blow on a rat before Mara, and the scripted inn payment expects Mara's three rats. The stage now credits the yard to Mara after all three die, and the rerun passed. The proxy is a simulation and does not model bandwidth or real routers.
+
+**Screens.** [Sign in](art/online/login.jpg) · [Create account](art/online/register.jpg) · [Server](art/online/server.jpg) · [Unavailable](art/online/unavailable.jpg) · [Version](art/online/version.jpg) · [Characters](art/online/characters.jpg) · [World with player list and selection](art/online/world.jpg) · [Fallen notices](art/online/fallen.jpg). Rendered with Mesa llvmpipe under Xvfb by tests/online_views.gd. Retina scaling and Apple GPU frame pacing need the Mac.

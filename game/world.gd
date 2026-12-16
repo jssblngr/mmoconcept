@@ -9,7 +9,15 @@ const DT := 1.0/60
 const FONT := Vector2(47.8,22)
 const ROOT := "user://shared-v1/"
 const FRIENDS := "user://friends-v1/"
+const Sharing = preload("res://server/sharing.gd")
+# Replicate travelers, creatures and bundles only within this distance of a
+# viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
+# and keeps exact positions of distant travelers off other clients.
+const INTEREST := 50.0
 var storage: String
+var sharing = Sharing.new(self)
+# [character name, line] for the host to deliver to that character only.
+var notices := []
 var habitat
 var people := {}
 var drops := {}
@@ -39,6 +47,8 @@ class Guest:
 	var saved := []
 	var speaker := ""
 	var pulled := -120
+	var last_health := 1.0
+	var idle_tick := 0
 
 	func halt():
 		fight.care.release()
@@ -55,8 +65,12 @@ class Guest:
 	func safe() -> bool:
 		return fight.motion.point.distance_to(FONT)<=2.75 and not threatened()
 
-func _init(map,friends:=false):
-	storage = FRIENDS if friends else ROOT
+# The second argument is either the legacy friends flag or a directory path.
+func _init(map,place=false):
+	if place is String:
+		storage = place if place.ends_with("/") else place+"/"
+	else:
+		storage = FRIENDS if place else ROOT
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
@@ -70,21 +84,47 @@ static func valid_name(who: String) -> bool:
 			return false
 	return true
 
-func join(who: String,peer: int) -> String:
+func path_for(who: String) -> String:
+	return storage+who+".json"
+
+func guest() -> Guest:
+	var g := Guest.new()
+	var f = g.fight
+	f.actors = habitat.actors
+	f.spiders = habitat.spiders
+	f.motion.share_map(habitat.motion)
+	f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
+	g.book.bind(f)
+	return g
+
+# Write a fresh traveler owned by an account. Fails if the name is taken.
+func create(who: String,owner: String) -> bool:
+	if not valid_name(who) or FileAccess.file_exists(path_for(who)) or FileAccess.file_exists(path_for(who)+".new"):
+		return false
+	var g := guest()
+	if not g.book.restore(path_for(who)):
+		return false
+	g.book.owner = owner
+	return g.book.save()
+
+# Owner is empty only for trusted local fixtures. Online play always passes
+# the authenticated account so a name alone never opens a traveler.
+func join(who: String,peer: int,owner:="") -> String:
 	if not valid_name(who):
 		return "Choose a name of 2–16 letters (A–Z)."
 	var g: Guest = people.get(who)
 	if g and g.peer:
 		return "Already traveling. Choose another name or retry shortly."
+	if g and owner and g.book.owner!=owner:
+		return "That traveler belongs to another account."
 	if not g:
-		g = Guest.new()
+		g = guest()
 		var f = g.fight
-		f.actors = habitat.actors
-		f.spiders = habitat.spiders
-		f.motion.share_map(habitat.motion)
-		f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
-		g.book.bind(f)
-		if not g.book.restore(storage+who+".json") or not g.book.save():
+		if not g.book.restore(path_for(who)):
+			return "Cannot open this traveler. Check the server archive."
+		if owner and g.book.owner!=owner:
+			return "That traveler belongs to another account."
+		if not g.book.save():
 			return "Cannot open this traveler. Check the server archive."
 		make_room(f.motion,g)
 		people[who] = g
@@ -96,8 +136,14 @@ func join(who: String,peer: int) -> String:
 	g.book.reviewing = ""
 	g.changed = true
 	g.dirty = true
+	g.idle_tick = tick
+	g.last_health = g.fight.player.health
 	g.halt()
 	return ""
+
+# urgent news (a fall, a sensed region) also reaches the event log.
+func tell(who: String,line: String,urgent:=false):
+	notices.append([who,line,urgent])
 
 func checkpoint(g: Guest):
 	var p = g.fight.player
@@ -123,6 +169,7 @@ func interrupt(g: Guest):
 
 func leave(who: String):
 	var g: Guest = people[who]
+	sharing.leave(who)
 	interrupt(g)
 	g.peer = 0
 	g.tending = false
@@ -134,6 +181,8 @@ func leave(who: String):
 func steer(g: Guest,seq: int,direction: Vector2,active: bool):
 	if not g.peer or seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
 		return
+	if active!=g.active or (active and direction.distance_squared_to(g.direction)>.0004):
+		g.idle_tick = tick
 	g.sequence = seq
 	g.direction = direction.limit_length()
 	g.active = active
@@ -143,6 +192,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	if not g.peer or number<=g.request:
 		return {}
 	g.request = number
+	g.idle_tick = tick
 	var f = g.fight
 	var result := {}
 	if f.player.health<=0:
@@ -152,6 +202,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		Services.depart(g.book)
 		make_room(f.motion,g)
 		f.log_event("The font calls you home.")
+		g.last_health = f.player.health
+		sharing.risen(g.who,true)
 	elif verb=="bye":
 		g.speaker = ""
 		g.book.reviewing = ""
@@ -231,7 +283,8 @@ func award(s,finisher):
 		if g.fight.motion.point.distance_to(s.point)>9:
 			continue
 		var first: bool = g.book.practice==0
-		if g.book.learn(s.definition)>0:
+		var kept: int = sharing.divert(who,s.definition,g.book.gain_for(s.definition))
+		if g.book.learn(s.definition,kept)>0:
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
@@ -296,6 +349,18 @@ func step():
 		if g.peer and g.fight.care.equipped(g.book):
 			offer(g)
 	for g in people.values():
+		var hp: float = g.fight.player.health
+		if g.last_health>0 and hp<=0:
+			sharing.fallen(g.who)
+			g.dirty = true
+		elif g.last_health<=0 and hp>0:
+			sharing.risen(g.who,false)
+		g.last_health = hp
+	if tick%60==0:
+		sharing.advance(1.0)
+	elif sharing.pending:
+		sharing.advance(0.0)
+	for g in people.values():
 		var f = g.fight
 		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
 			checkpoint(g)
@@ -332,11 +397,22 @@ func offer(g: Guest):
 				s.bites.erase(other.who)
 		break
 
-func snapshot() -> Array:
+# Without a viewer, everything is included for in-process fixtures. With one,
+# only nearby travelers, creatures and bundles are sent. frame[5] marks which
+# roster creatures are present.
+func snapshot(viewer: Guest = null) -> Array:
+	var width: int = Encounter.Creature.WIDTH
 	var beasts := PackedFloat32Array()
-	beasts.resize(habitat.actors.size()*Encounter.Creature.WIDTH)
+	beasts.resize(habitat.actors.size()*width)
+	var present := PackedByteArray()
+	present.resize(habitat.actors.size())
+	var centre: Vector2 = viewer.fight.motion.point if viewer else Vector2.ZERO
+	var reach := INTEREST*INTEREST
 	for i in habitat.actors.size():
-		habitat.actors[i].pack_into(beasts,i*Encounter.Creature.WIDTH)
+		var s = habitat.actors[i]
+		if not viewer or s.point.distance_squared_to(centre)<=reach:
+			s.pack_into(beasts,i*width)
+			present[i] = 1
 	var players := {}
 	var sella_glow := 0.0
 	for who in people:
@@ -345,13 +421,16 @@ func snapshot() -> Array:
 		var p = f.player
 		if g.peer and f.care.practice_patient:
 			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
+		if viewer and g!=viewer and f.motion.point.distance_squared_to(centre)>reach:
+			continue
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood]
 	var piles := {}
 	for n in drops:
-		piles[n] = drops[n].point
-	return [tick,players,beasts,piles,sella_glow]
+		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:
+			piles[n] = drops[n].point
+	return [tick,players,beasts,piles,sella_glow,present]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []
