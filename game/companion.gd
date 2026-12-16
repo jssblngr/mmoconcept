@@ -56,7 +56,11 @@ func animate(coast,dt):
 	visible = point.distance_to(coast.motion.point)<35
 	if not visible:
 		return
-	position = coast.land.at(point.x,point.y)
+	var spot: Vector3 = coast.land.at(point.x,point.y)
+	var jumped := position.distance_squared_to(spot)>2.25
+	position = spot
+	if jumped:
+		reset_physics_interpolation()
 	preload("res://prediction.gd").pose(state,row)
 	if row.size()>=21:
 		show_stone(row[16])

@@ -28,7 +28,7 @@ func follow(actor,camera,occupied: Array):
 	if not actor or not actor.visible:
 		hide()
 		return
-	var head: Vector3 = actor.global_position+Vector3.UP*(.65 if actor.fallen else 2.05)
+	var head: Vector3 = actor.get_global_transform_interpolated().origin+Vector3.UP*(.65 if actor.fallen else 2.05)
 	var screen := get_viewport_rect().grow(-8)
 	var anchor: Vector2 = camera.unproject_position(head)
 	if camera.is_position_behind(head) or not screen.has_point(anchor):
