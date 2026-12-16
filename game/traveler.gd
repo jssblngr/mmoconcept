@@ -180,6 +180,14 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	var resident: Array = RESIDENTS.get(cut,[])
 	if resident and body!=resident[3]:
 		shape(resident[3])
+	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
+	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
+	if body=="human_new":
+		hooded = false
+		wearing = ["HumanNew", "Sword"]
+		outfit.mesh = Character.fixed_human()
+		outfit.skin = Character.skin("human")
+		return
 	var mantle: String = CUTS.get(cut,"")
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
@@ -213,7 +221,6 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	palette.pants = Tailoring.DYES.get(pants,Color("332723")).to_html(false)
 	palette.boots = Tailoring.DYES.get(boots,Color("30241e")).to_html(false)
 	wearing = names
-	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	outfit.mesh = Character.build(body,names,palette)
 	outfit.skin = Character.skin(body)
 

@@ -22,9 +22,13 @@ func _initialize():
 	switch.keycode = KEY_F7
 	switch.pressed = true
 	var clothes: Array = scene.hero.attire.duplicate()
-	for body in ["elf","dwarf_m","dwarf_f","halfling_m","halfling_f","human"]:
+	for body in ["human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","human"]:
 		scene._unhandled_input(switch)
 		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
+		if body=="human_new":
+			var preview: MeshInstance3D = scene.hero.skeleton.get_node("Outfit")
+			check(preview.mesh.get_surface_count()==2 and preview.mesh.surface_get_material(0) is StandardMaterial3D,"fixed outfit and prop")
+			check(scene.panel.actor.skeleton.get_node("Outfit").mesh==preview.mesh,"preview in mirror")
 		check(scene.hero.attire==clothes,"F7 keeps clothes")
 		scene.hero.pose(Vector2.ZERO,0,scene.fight.player)
 		var rig: Skeleton3D = scene.hero.skeleton

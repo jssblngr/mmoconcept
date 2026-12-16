@@ -6,25 +6,25 @@ extends RefCounted
 const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"pants":6,
 	"boots":7,"mantle":8,"mantle_trim":9,"metal":10,"leather":11,"dark":12,"accent":13}
 # The order is also the order F7 steps through in solo play.
-const BODIES := {"human":preload("res://art/character/human.glb"),"elf":preload("res://art/character/elf.glb"),
+const BODIES := {"human":preload("res://art/character/human.glb"),"human_new":preload("res://art/character/human_new.glb"),"elf":preload("res://art/character/elf.glb"),
 	"dwarf_m":preload("res://art/character/dwarf_m.glb"),"dwarf_f":preload("res://art/character/dwarf_f.glb"),
 	"halfling_m":preload("res://art/character/halfling_m.glb"),"halfling_f":preload("res://art/character/halfling_f.glb")}
 const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":preload("res://art/character/elf_skin.png"),
 	"dwarf_m":preload("res://art/character/dwarf_m_skin.png"),"dwarf_f":preload("res://art/character/dwarf_f_skin.png"),
 	"halfling_m":preload("res://art/character/halfling_m_skin.png"),"halfling_f":preload("res://art/character/halfling_f_skin.png")}
-const NAMES := {"human":"human","elf":"elf","dwarf_m":"male dwarf","dwarf_f":"female dwarf",
+const NAMES := {"human":"human","human_new":"Human New","elf":"elf","dwarf_m":"male dwarf","dwarf_f":"female dwarf",
 	"halfling_m":"halfling man","halfling_f":"halfling woman"}
 # Each body is bound to a skeleton, and the body named here carries its clips.
-const RIGS := {"human":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
+const RIGS := {"human":"human","human_new":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
 	"halfling_m":"halfling_m","halfling_f":"halfling_m"}
 # Drawn size against the body that defines the skeleton.
-const DRAW := {"human":1.0,"elf":1.035,"dwarf_m":1.0,"dwarf_f":1.0,"halfling_m":1.0,"halfling_f":.955}
+const DRAW := {"human":1.0,"human_new":1.0,"elf":1.035,"dwarf_m":1.0,"dwarf_f":1.0,"halfling_m":1.0,"halfling_f":.955}
 # Height against the human, for what is drawn around a character.
-const STATURE := {"human":1.0,"elf":1.0,"dwarf_m":.78,"dwarf_f":.78,"halfling_m":.64,"halfling_f":.61}
+const STATURE := {"human":1.0,"human_new":1.0,"elf":1.0,"dwarf_m":.78,"dwarf_f":.78,"halfling_m":.64,"halfling_f":.61}
 # Ground covered by one walk and one run cycle, as tools/characters.py baked
 # them and at the size the body is drawn, and the speeds between which the
 # walk hands over to the run.
-const GAIT := {"human":[1.38,3.15,1.85,4.6],"elf":[1.428,3.26,1.85,4.6],
+const GAIT := {"human":[1.38,3.15,1.85,4.6],"human_new":[1.38,3.15,1.85,4.6],"elf":[1.428,3.26,1.85,4.6],
 	"dwarf_m":[1.04,2.32,1.85,4.6],"dwarf_f":[1.04,2.32,1.85,4.6],
 	"halfling_m":[.9,2.54,1.5,3.9],"halfling_f":[.86,2.425,1.5,3.9]}
 # By skeleton: the sword's point in the right hand's space, and the reach of
@@ -158,3 +158,21 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 		meshes.erase(meshes.keys()[0])
 	meshes[key] = mesh
 	return mesh
+
+# Solo preview. The conversion uses the human bind order, including the hand prop.
+static var fixed_mesh: ArrayMesh
+
+static func fixed_human() -> ArrayMesh:
+	if fixed_mesh == null:
+		var scene: Node = BODIES["human_new"].instantiate()
+		var source: MeshInstance3D = scene.get_node("Traveler/Skeleton3D/HumanNew")
+		fixed_mesh = source.mesh.duplicate()
+		scene.free()
+		var cloth := StandardMaterial3D.new()
+		cloth.albedo_texture = load("res://art/character/human_new.png")
+		cloth.roughness = .92
+		fixed_mesh.surface_set_material(0,cloth)
+		var prop := build("human",["Sword"],{})
+		fixed_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,prop.surface_get_arrays(0))
+		fixed_mesh.surface_set_material(1,prop.surface_get_material(0))
+	return fixed_mesh

@@ -20,7 +20,7 @@ A new human traveller and a new elf, built by script on one shared skeleton with
 
 **Mac route.** The pictures in this section show the human and elf as first built; the follow-up below refined them.
 1. Pull and press F5. Look at your traveller up close in the satchel (I). Change shirts, including the white linen if your traveller is a Healer, plus the pants, boots, each mantle you own and the hood. Zoom in: do the shirts and mantles read as wool and linen, and the boots as leather? With the hood up, does the brim sit on the brows and shade the eyes?
-2. Press **F7** to cycle human → elf → male dwarf → female dwarf → halfling man → halfling woman → human. Repeat step 1 on both dwarves. The choice lasts for this solo session.
+2. Press **F7** to cycle human → Human New → elf → male dwarf → female dwarf → halfling man → halfling woman → human. Repeat step 1 on both dwarves. The choice lasts for this solo session.
 3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle on each body. Watch for arms through cloaks, and for legs through the tunic hem.
 4. Visit Kettlewick. Ula is now an elf; Orris and Bram have real beards. Vey, Nib, Ula and Sella no longer wear hats: can you still tell them apart at play zoom?
 5. Check F3 at normal and maximum zoom in the common, against your earlier 60 FPS.
@@ -37,7 +37,7 @@ A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts
 **The human and elf, refined.** At your request the workflow improvements made for the halflings now apply to the human and elf too. Same bodies, faces, hair and motion; cleaner necks and mouths, level hems and cuffs, skirts that fall straight, slightly fuller mantles, and no sleeve through the cape or breeches through the linen. [Heads before and after](art/characters/refined-heads.jpg) · [Hooded linen in motion, before and after](art/characters/refined-motion-linen.jpg) · [Looks](art/characters/refined-looks-a.jpg) · [More looks](art/characters/refined-looks-b.jpg).
 
 **Mac route.**
-1. Pull `main` in GitHub Desktop and press F5. Press **F7** four times to reach the halfling man and once more for the halfling woman (the order is human, elf, male dwarf, female dwarf, halfling man, halfling woman). It is solo only and isn't saved.
+1. Pull `main` in GitHub Desktop and press F5. Press **F7** five times to reach the halfling man and once more for the halfling woman (the order is human, Human New, elf, male dwarf, female dwarf, halfling man, halfling woman). It is solo only and isn't saved.
 2. As each halfling, open the satchel (I) and look at the face, curls, ears and freckles. Try the shirts, each mantle you own, the hood and the circlet.
 3. Walk, run, fight a rat and let yourself fall. Watch the stride at full speed (does it read as a sprint or a scurry?), the cape over the arms, and the linen over the legs.
 4. Stand next to a resident for scale. Check that the swing streak and the hand stone sit on the sword and in the hand.

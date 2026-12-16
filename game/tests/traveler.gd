@@ -22,6 +22,7 @@ func run():
 	for cut in ["","ember","dusk"]:
 		print("Elf garment ",cut)
 		check_cut(cut,"elf")
+	check_cut("fern","human_new")
 	for body in ["halfling_m","halfling_f"]:
 		for cut in ["","ember","dusk"]:
 			print(body," garment ",cut)
@@ -39,7 +40,10 @@ func check_cut(cut: String, body := "human"):
 	actor.set_body(body)
 	actor.dress(cut,"")
 	check(actor.body==("elf" if cut=="reed" else body),"body")
-	if cut in ["","ember","fern","tide","dusk"]:
+	if body=="human_new":
+		actor.dress(cut,"crown","white","oat","surf",true)
+		check(not actor.hooded and actor.wearing==["HumanNew","Sword"],"fixed outfit")
+	elif cut in ["","ember","fern","tide","dusk"]:
 		actor.dress(cut,"crown","white","oat","surf",cut!="")
 		check(("Circlet" in actor.wearing)==(cut=="") and actor.hooded==(cut!=""),"headwear")
 		check(("Hood" in actor.wearing)==(cut!="") and ("Hair" in actor.wearing)==(cut==""),"hood replaces hair")
@@ -47,7 +51,7 @@ func check_cut(cut: String, body := "human"):
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	if body.begins_with("dwarf_"):
 		check(("Beard" in actor.wearing)==(body=="dwarf_m"),"dwarf beard with headwear")
-	check(outfit.mesh.get_surface_count()==1,"single surface")
+	check(outfit.mesh.get_surface_count()==(2 if body=="human_new" else 1),"expected surfaces")
 	check(outfit.skin.get_bind_count()==actor.skeleton.get_bone_count(),"all bones")
 	for i in outfit.skin.get_bind_count():
 		var bone := actor.skeleton.find_bone(outfit.skin.get_bind_name(i))
