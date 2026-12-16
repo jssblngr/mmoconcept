@@ -5,6 +5,7 @@
 | Collaboration | The creator wants candid technical and creative pushback. Test risky assumptions cheaply on the actual target hardware. |
 | Scale | Build for a small community of 20–100 concurrent players. Thousands remain an aspiration pending measurement. |
 | World | Original cooperative fantasy with warmth, absurdity and philosophical darkness. Exile is a possible theme. Geography and hidden knowledge carry value. Solo onboarding gives way to meaningful group dependence. Any PvP would be consensual. |
+| Prototype geography | Keep systems and reusable assets independent of the current map. Kettlewick, Gullcross and their surroundings may be replaced when the creator designs the [game world](vision.md#the-prototype-and-the-game-world). |
 | Camera | Fixed 34° downward pitch, 25° vertical field of view. The old 55° orthographic view looked too overhead. The player stays centered, so occluding trees and arches remain solid. |
 | Movement | Mouse or trackpad toggle, continuous directional steering, variable speed, inertia and manual braking. Positioning is a learned skill. |
 | Combat | Fixed cadence while affordable, cost on a miss, defense tied to current Balance. Mild grip reduces accidental sliding. Centering or turning away releases it. Preserve the difference between coast and brake. |
