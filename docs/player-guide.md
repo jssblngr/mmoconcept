@@ -58,19 +58,19 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into s
 Training
 --------
 
-Find Bram west of Sella’s well. Press **E**, collect a lesson, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. A lesson covers two ranks. When it runs out, visit the named teacher and collect the next lesson. Practice earned without an active lesson goes to the next lesson you activate.
+Find Bram west of Sella’s well. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger shows lessons completed and remaining in your current materials. When the set runs out, experience goes to waste until you start another set. You can switch to materials you already carry or return to the named teacher for more.
 
-Carry three lessons. Switching preserves each progress bar. To make room, choose **Remove** and confirm. You keep completed ranks and lose only the unfinished part of that lesson.
+Carry three sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
 
 | Teacher | Students | Lessons |
 | --- | --- | --- |
-| Bram | Everyone | Fitness improves six physical skills through rank four. Renewal restores Health very slowly. |
+| Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
-| Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after Fitness 4 |
+| Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
 | Ena | Healers | Spirit, Flow for Spirit recovery and Endurance for Health |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep earned ranks. A lesson outside your profession stays inactive until you qualify or remove it.
+Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
 Sharing
 -------

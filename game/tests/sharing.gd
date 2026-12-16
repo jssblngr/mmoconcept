@@ -94,6 +94,17 @@ func run():
 	check(sol.book.practice+lone_world.people.Tam.book.practice-sum_before==gain,"kill credit conserved through sharing")
 	check(lone_world.people.Tam.book.practice>0,"recipient learns at a distance")
 
+	# Exhausted recipients lose their share until they activate new material.
+	var tam = lone_world.people.Tam.book
+	tam.collect("master","Renewal")
+	tam.manage("Renewal","train")
+	tam.absorb(1120-tam.practice)
+	check(lone_world.sharing.divert("Sol",kind,10)==9 and tam.practice==1120 and not tam.reserve,"spent materials discard incoming shares")
+	tam.collect("master","Renewal")
+	tam.manage("Renewal","train")
+	lone_world.sharing.divert("Sol",kind,10)
+	check(tam.lessons.Renewal==1121 and tam.completed("Renewal")==0,"shares resume with the new set")
+
 	# Toggling is quick enough for share-unshare-share-unshare, but floods stop.
 	steps(13)
 	s.unshare("Mara","Thorn")

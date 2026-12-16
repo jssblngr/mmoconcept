@@ -57,9 +57,9 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==111 and coast.book.glints==2,"resume after restart")
+			await until(func():return coast.book.practice==114 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==114 and coast.book.glints==2,"resume after restart")
 		else:
-			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
+			await until(func():return coast.book.practice==80 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -139,7 +139,7 @@ func run():
 			break
 	coast.stop()
 	net.play(Vector2.ZERO,1./60)
-	await until(func():return coast.book.practice==(74 if lead else 40) and spider.health==0,"shared kill and XP")
+	await until(func():return coast.book.practice==(75 if lead else 40) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
 	await until(func():return coast.motion.point.distance_to(Vector2(48,22))<1.5,"back to Sella")
 	var role := "Fighter" if lead else "Healer"
@@ -186,7 +186,7 @@ func run():
 		printerr("FAIL self care during contact")
 		quit(1)
 		return
-	await until(func():return coast.book.practice==(111 if lead else 79) and spider.health==0,"support and fighter credit")
+	await until(func():return coast.book.practice==(114 if lead else 80) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	await until(func():return coast.motion.point.x>169 and net.others[buddy].point.x>169,"pump approach")
 	await until(func():return net.others[buddy].clothing[2]==("white" if lead else "flax"),"companion shirt")
@@ -224,7 +224,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood,"reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==114 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood,"reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")

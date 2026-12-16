@@ -113,4 +113,10 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 
 The creator wants NPC pickup, portable activation, separate progress, limited lessons, profession gates and a capped public path to physical training. A lesson is the material you carry. A rank is a permanent improvement. Only removing the lesson forfeits partial progress.
 
-Prototype choices are three slots, two ranks per visit, four ranks of Fitness, and grouped instructors in the yard. Unfocused gains and excess practice at exhaustion wait for the next selection. [Combination weights](economy.md#instruction) are original tuning informed by the community calculator. Try one full renewal cycle before deciding whether to add capacity equipment or distant experts. Watch for players banking an entire lesson before their first visit.
+Initial prototype choices were three slots, two ranks per visit, four ranks of Fitness and grouped instructors. See the revision below. [Combination weights](economy.md#instruction) are original tuning informed by the community calculator. Try one full renewal cycle before deciding whether to add capacity equipment or distant experts. Watch for players banking an entire lesson before their first visit.
+
+## 0.37.1 · Lessons and discovery
+
+The creator wants to hide partial progress and lifetime ranks. One set of training materials covers several lessons. Show completed and remaining lessons for that set only. Name the exhausted skill and discard overflow and subsequent gains until the player activates another set.
+
+Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine lessons per set. Fitness ends at seven. Fighters who already collected Vanguard retain access. Bristlebacks now teach through 2,400 practice because the old 960 ceiling made seven lessons unreachable. This supports a full Fitness and Vanguard set together. Check the pacing before adding more powerful instructors.

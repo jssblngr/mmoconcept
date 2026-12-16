@@ -1,26 +1,25 @@
 extends RefCounted
 
 const SLOTS := 3
-const BATCH := 2
-const FITNESS_CAP := 4
+const FITNESS_CAP := 7
 const COURSES := {
-	"master":{"role":"","name":"Bram","skills":{
+	"master":{"role":"","name":"Bram","count":FITNESS_CAP,"skills":{
 		"Fitness":"All six physical skills",
 		"Renewal":"Slow passive Health recovery"}},
-	"guard":{"role":"Fighter","name":"Kest","skills":{
+	"guard":{"role":"Fighter","name":"Kest","count":5,"skills":{
 		"Poise":"Maximum Balance",
 		"Footwork":"Balance recovery",
 		"Dodge":"Evade attacks"}},
-	"captain":{"role":"Fighter","name":"Orla","skills":{
+	"captain":{"role":"Fighter","name":"Orla","count":6,"skills":{
 		"Aim":"Attack accuracy",
 		"Force":"Attack damage",
 		"Endurance":"Maximum Health",
 		"Vanguard":"All six physical skills"}},
-	"spring":{"role":"Healer","name":"Ena","skills":{
+	"spring":{"role":"Healer","name":"Ena","count":8,"skills":{
 		"Spirit":"Maximum Spirit",
 		"Flow":"Spirit recovery",
 		"Endurance":"Maximum Health"}},
-	"hospice":{"role":"Healer","name":"Tovin","skills":{
+	"hospice":{"role":"Healer","name":"Tovin","count":9,"skills":{
 		"Mending":"Heal others faster",
 		"Solace":"Heal yourself faster",
 		"Stewardship":"Spirit, Flow, Mending and Health"}}
@@ -39,11 +38,19 @@ static func rank(xp: int) -> int:
 static func threshold(level: int) -> int:
 	return 20*level*(level+1)
 
-static func limit(skill: String,level: int) -> int:
-	return mini(FITNESS_CAP,level+BATCH) if skill=="Fitness" else level+BATCH
+static func batch(role: String,skill: String) -> int:
+	var id := teacher(role,skill)
+	# A legacy Traveller may still carry restricted material.
+	return COURSES[id].count if id else 2
+
+static func limit(role: String,skill: String,level: int) -> int:
+	return FITNESS_CAP if skill=="Fitness" else level+batch(role,skill)
 
 static func eligible(role: String,skill: String,xp: Dictionary) -> bool:
-	return teacher(role,skill)!="" and (skill!="Vanguard" or rank(xp.get("Fitness",0))>=FITNESS_CAP)
+	if not teacher(role,skill):
+		return false
+	# Keep access for Fighters who already collected Vanguard under the old cap.
+	return skill!="Vanguard" or rank(xp.get("Fitness",0))>=(4 if "Vanguard" in xp else FITNESS_CAP)
 
 static func spirit_max(xp: Dictionary) -> float:
 	return 100+8*(rank(xp.get("Spirit",0))+.35*rank(xp.get("Stewardship",0)))

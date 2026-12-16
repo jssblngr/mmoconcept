@@ -488,7 +488,7 @@ func reset(wipe: bool):
 
 func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
-	if book.learn(kind)>0:
+	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 	panel.queue_redraw()
 	var items := book.spoils(kind)

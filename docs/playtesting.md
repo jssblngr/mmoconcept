@@ -452,3 +452,7 @@ The camera stayed locked to the drawn character in every run. Everything is draw
 From game, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/training.gd`. The new suite covers profession and teacher checks, a three-slot ledger, the 50% switch, renewal and overflow, removal confirmation, Fitness and Vanguard, trained care, saved Spirit above 100 and invalid material. The shared hunt now collects Renewal at Bram and activates it separately, then checks persistence after restart.
 
 Linux Godot 4.7.2 passed the seven original suites, care, identity, expedition, accounts, sharing, select, training, life, shared and 48 online checks. The [800 × 450 ledger](art/training-ledger.png) was inspected with Mesa software rendering. No Mac performance or human pacing results yet.
+
+### 0.37.1 · Lesson counts
+
+The ledger fixture now checks hidden partial progress, counts for the current set, renewal, exhaustion across a reload, a named warning, old material expansion and completing Fitness plus Vanguard with ordinary bristleback rewards. Sharing checks that an exhausted recipient loses the incoming share and resumes learning only after activation. For a visual check, run training on a display at 800 × 450 and inspect /tmp/ledger.png. The active Footwork lesson is halfway complete internally and should show zero completed lessons and five left.

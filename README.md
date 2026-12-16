@@ -22,7 +22,7 @@ New Travellers wear a flax shirt, slate pants and hide boots. Tarn sells alterna
 
 ## Training Ledger · 0.37
 
-Collect a lesson from Bram west of the well. Press **L** to train or switch between three lessons. Return to the teacher after two ranks. See the [teacher list](docs/player-guide.md#training).
+Collect training materials from Bram west of the well. Press **L** to train or switch between three sets. Return to the teacher when you finish the set. See the [teacher list](docs/player-guide.md#training).
 
 ## Choose a path
 

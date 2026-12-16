@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 3
+const PROTOCOL := 4
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -31,7 +31,7 @@ const CH_SNAPSHOT := 2
 
 static func version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version",""))
-	return v if v else "0.37.0"
+	return v if v else "0.37.1"
 
 # Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
 static func clean_pem(text: String) -> String:

@@ -287,7 +287,7 @@ func award(s,finisher):
 			continue
 		var first: bool = g.book.practice==0
 		var kept: int = sharing.divert(who,s.definition,g.book.gain_for(s.definition))
-		if g.book.learn(s.definition,kept)>0:
+		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true

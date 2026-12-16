@@ -14,7 +14,7 @@ const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
 	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0, "spread":2.4,
-	"xp":40, "limit":960, "drops":{"silk":.22},
+	"xp":40, "limit":2400, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 6.0, "patrol_speed": 1.15,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,

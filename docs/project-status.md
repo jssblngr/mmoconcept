@@ -1,6 +1,6 @@
-# The Clearing · POC 0.37 · Training Ledger
+# The Clearing · POC 0.37.1 · Training Ledger
 
-Press E at Bram, take Fitness and Renewal, then L to start one. Hunt a rat, switch and switch back to check both progress bars. Earn two ranks, renew at Bram and try a third lesson south of the yard after choosing a profession. Check [teachers](player-guide.md#training) and [tuning](economy.md#instruction). Upgrade client and host together. Mac feel and progression pacing still need a playtest.
+Press E at Bram, take Fitness and Renewal, then L to start one. Hunt a rat and switch back and forth. Only finished lessons change the counts. Try a specialist south of the yard after choosing a profession. When materials run out, check the warning, then renew or switch. Check [teachers](player-guide.md#training) and [tuning](economy.md#instruction). Upgrade client and host together. Mac feel and progression pacing still need a playtest.
 
 ![Training Ledger](art/training-ledger.png)
 

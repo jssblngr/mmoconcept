@@ -41,20 +41,29 @@ func run():
 	check(b.focus=="Footwork","ledger click")
 	b.absorb(20)
 	b.manage("Poise","train")
-	check(b.percent("Poise")==0 and b.percent("Footwork")==50,"independent progress")
+	check(b.lessons.Poise==0 and b.lessons.Footwork==20,"independent progress")
 	b.absorb(40)
 	b.manage("Footwork","train")
-	check(b.percent(b.focus)==50 and p.capacity==106,"resume")
+	check(b.lessons[b.focus]==20 and p.capacity==106,"resume")
 	if DisplayServer.get_name()!="headless":
 		panel.queue_redraw()
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("/tmp/ledger.png")
-	b.absorb(105)
-	check(not b.focus and b.reserve==5 and b.level("Footwork")==2 and not b.manage("Footwork","train"),"exhaustion and overflow")
+	check(b.materials.Fitness==7 and b.materials.Footwork==5,"teacher-specific sets")
+	b.absorb(585)
+	check(not b.focus and not b.reserve and b.completed("Footwork")==5 and not b.manage("Footwork","train"),"exhaustion and overflow")
+	check(b.practice==640 and b.exhausted=="Footwork" and "Footwork" in f.events.back(),"named warning")
+	var saved = JSON.parse_string(JSON.stringify(b.record()))
+	check(b.archive.valid_ledger(saved),"exhausted material is valid")
+	var resumed := Book.new()
+	resumed.restore_record(saved)
+	check(resumed.learn(f.BRISTLEBACK)==0 and resumed.absorb(10)==0 and resumed.practice==640 and not resumed.reserve,"no gains after restore")
 	b.collect("guard","Footwork")
+	check(b.completed("Footwork")==0 and not b.absorb(20),"renewal resets set only and requires activation")
 	b.manage("Footwork","train")
+	b.absorb(5)
 	b.collect("guard","Footwork")
-	check(b.lessons.Footwork==125 and b.materials.Footwork==4,"renew and no stacking")
+	check(b.lessons.Footwork==605 and b.materials.Footwork==10,"renew and no stacking")
 	panel.queue_redraw()
 	await process_frame
 	click.position = Vector2(200,175)
@@ -62,16 +71,28 @@ func run():
 	check("Footwork" in b.materials and panel.confirm=="Footwork","confirm before discarding")
 	panel._gui_input(click)
 	b.collect("guard","Footwork")
-	check(b.lessons.Footwork==120 and not b.focus and b.reserve==0 and p.recovery>16,"only partial rank lost")
-	for i in 2:
-		b.collect("master","Fitness")
-		b.manage("Fitness","train")
-		b.absorb(120 if i==0 else 280)
+	check(b.lessons.Footwork==600 and not b.focus and b.reserve==0 and p.recovery>16,"only partial rank lost")
+	b.manage("Fitness","train")
+	b.absorb(840)
+	b.collect("captain","Vanguard")
+	check("Vanguard" not in b.materials and b.completed("Fitness")==6,"six lessons insufficient")
+	b.absorb(280)
 	b.collect("master","Fitness")
 	check(not b.manage("Fitness","train") and p.dodge>0 and p.bonus_hit>0 and p.miss<.08,"Fitness cap and benefits")
 	b.manage("Fitness","remove")
 	b.collect("captain","Vanguard")
 	check(b.manage("Vanguard","train"),"permanent unlock")
+	# The available prey must support both sets without synthetic awards.
+	var novice := Book.new()
+	novice.profession = "Fighter"
+	for pair in [["master","Fitness"],["captain","Vanguard"]]:
+		novice.collect(pair[0],pair[1])
+		check(novice.manage(pair[1],"train"),"start "+pair[1])
+		for i in 200:
+			novice.learn(f.BRISTLEBACK)
+			if not novice.focus:
+				break
+		check(novice.exhausted==pair[1],"reachable on bristlebacks "+pair[1])
 	var h := Book.new()
 	h.bind(Encounter.new())
 	h.profession = "Healer"
@@ -103,6 +124,14 @@ func run():
 	h.fight.care.transfer(h.fight,f,1.0)
 	check(is_equal_approx(p.health,55.08),"trained contact healing")
 	var d = JSON.parse_string(FileAccess.get_file_as_string(h.file))
+	var old = d.duplicate(true)
+	old.version = 6.0
+	old.erase("starts")
+	old.erase("exhausted")
+	old.materials = {"Renewal":2.0,"Stewardship":2.0}
+	var migrated := Book.new()
+	migrated.restore_record(old)
+	check(migrated.completed("Renewal")==1 and migrated.materials.Renewal==7 and migrated.lessons.Renewal==41,"expand old set without losing progress")
 	d.materials.Renewal = 99.0
 	check(not h.archive.valid(d,h.ITEMS,h.LESSONS),"reject counterfeit material")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(h.file))

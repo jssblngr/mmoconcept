@@ -52,7 +52,7 @@ This is a good proof that everything works, and good for evenings at home. The w
 
 ### Set it up
 
-1. Get **TheClearingServer-0.37.0-Windows.zip**, from `sh tools/package.sh` on the Mac or a copy you were sent.
+1. Get **TheClearingServer-0.37.1-Windows.zip**, from `sh tools/package.sh` on the Mac or a copy you were sent.
 2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
 3. Extract to a plain folder such as `C:\ClearingServer`.
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
@@ -105,16 +105,16 @@ On your Mac, with Godot 4.7.2 in Applications and its export templates installed
 sh tools/package.sh
 ```
 
-That writes these files to `dist/0.37.0/`, which Git ignores:
+That writes these files to `dist/0.37.1/`, which Git ignores:
 
 | File | For |
 | --- | --- |
-| TheClearing-0.37.0-Windows.zip | Players on Windows (x86-64) |
-| TheClearing-0.37.0-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
-| TheClearingServer-0.37.0-Linux-x86_64.zip | Most VPS plans |
-| TheClearingServer-0.37.0-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
-| TheClearingServer-0.37.0-Windows.zip | A Windows PC server |
-| TheClearingServer-0.37.0-Mac.zip | A Mac server |
+| TheClearing-0.37.1-Windows.zip | Players on Windows (x86-64) |
+| TheClearing-0.37.1-Mac.zip | Players on a Mac (Apple Silicon and Intel) |
+| TheClearingServer-0.37.1-Linux-x86_64.zip | Most VPS plans |
+| TheClearingServer-0.37.1-Linux-arm64.zip | ARM VPS plans (Hetzner CAX, Oracle A1) |
+| TheClearingServer-0.37.1-Windows.zip | A Windows PC server |
+| TheClearingServer-0.37.1-Mac.zip | A Mac server |
 
 Once your server is running, build the player downloads again with its connect.cfg (step 4). The game then knows the address and can recognise the real server from the very first launch:
 
@@ -130,7 +130,7 @@ These steps assume Ubuntu 24.04 and that you can open Terminal on your Mac. Repl
 2. Copy the server package up:
 
 ```bash
-scp ~/path/to/dist/0.37.0/TheClearingServer-0.37.0-Linux-x86_64.zip root@ADDRESS:
+scp ~/path/to/dist/0.37.1/TheClearingServer-0.37.1-Linux-x86_64.zip root@ADDRESS:
 ```
 
 3. Sign in to the VPS and install:
@@ -144,11 +144,11 @@ apt update && apt install -y unzip
 ```
 
 ```bash
-unzip TheClearingServer-0.37.0-Linux-x86_64.zip
+unzip TheClearingServer-0.37.1-Linux-x86_64.zip
 ```
 
 ```bash
-cd "The Clearing Server 0.37.0 Linux x86_64" && sh install-linux.sh
+cd "The Clearing Server 0.37.1 Linux x86_64" && sh install-linux.sh
 ```
 
 The installer copies the server to /opt/clearing and creates a `clearing` user with no login. It starts the server as a service that restarts after crashes and reboots. It does not open any firewall port.
@@ -292,7 +292,7 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 
 ## 10. Update to a new version
 
-The Training Ledger build uses protocol 3 and traveler archive 6. Back up the world before upgrading. The server migrates older travelers when they play. Rolling back requires the matching pre-upgrade backup.
+The Training Ledger build uses protocol 4 and traveler archive 7. Back up the world before upgrading. The server migrates older travelers when they play. Rolling back requires the matching pre-upgrade backup.
 
 Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 

@@ -178,7 +178,7 @@ func draw_ledger():
 	controls.clear()
 	title("Training Ledger",39,23,GOLD)
 	title("×",36,24,PAPER,296,46)
-	title("%d / %d lessons    ·    %d practice saved"%[book.materials.size(),book.Training.SLOTS,book.reserve],66,14,MUTED)
+	title("Training materials    ·    %d / %d slots"%[book.materials.size(),book.Training.SLOTS],66,14,MUTED)
 	var y := 84
 	for skill in book.materials:
 		var level: int = book.level(skill)
@@ -186,29 +186,34 @@ func draw_ledger():
 		var teacher: String = book.Training.teacher(book.profession,skill)
 		var active: bool = book.focus==skill
 		frame(Rect2(18,y,312,121),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
-		title("%s   ·   Rank %d"%[skill,level],y+25,17,GOLD)
-		var status := "%d%%    ·    %d %s left"%[book.percent(skill),remaining,"rank" if remaining==1 else "ranks"]
+		var name_tag: String = book.Training.COURSES[teacher].name if teacher else "Legacy"
+		title(skill+"   ·   "+name_tag,y+28,17,GOLD)
+		title("Lessons    ·    %d completed    ·    %d left"%[book.completed(skill),remaining],y+55,14,PAPER)
+		var status := "Training"
 		if not teacher:
-			status = "Legacy lesson  ·  Restricted"
+			status = "Restricted"
 		elif not remaining:
-			status = "Mastered" if skill=="Fitness" and level==book.Training.FITNESS_CAP else "Renew with "+book.Training.COURSES[teacher].name
-		title(status,y+48,14,PAPER)
-		draw_rect(Rect2(34,y+58,280,4),INK)
-		draw_rect(Rect2(34,y+58,2.8*book.percent(skill),4),GOLD)
+			status = "Mastered" if skill=="Fitness" and level==book.Training.FITNESS_CAP else "See "+name_tag
 		if confirm==skill:
 			ledger_button(Rect2(31,y+75,132,32),skill,"cancel","Keep")
-			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Lose %d%% · Remove"%book.percent(skill))
+			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove set")
 		else:
 			if remaining and teacher and not active:
 				ledger_button(Rect2(31,y+75,132,32),skill,"train","Train")
 			else:
-				title("Training" if active else "Inactive",y+96,14,GOLD,31,132)
+				title(status,y+96,14,GOLD,31,132)
 			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove…")
 		y += 131
 	if not book.materials:
 		title("Visit Bram by the yard",223,18,GOLD)
 		title("west of Sella’s well.",248,16,PAPER)
-		title("Collect a lesson, then train here.",284,15,MUTED)
-	title("Switch freely. Removing a lesson",501,14,MUTED)
-	title("loses only its unfinished rank.",521,14,MUTED)
-	title("Saved practice goes to your next lesson.",542,13,PAPER)
+		title("Collect materials, then train here.",284,15,MUTED)
+	if confirm:
+		title("Remove "+confirm+" materials?",503,15,GOLD)
+		title("Only unfinished progress will be lost.",527,14,PAPER)
+	elif book.exhausted:
+		title(book.exhausted+" materials exhausted",503,15,GOLD)
+		title("Choose training or experience will be lost.",527,14,PAPER)
+	else:
+		title("Train one skill at a time.",503,15,MUTED)
+		title("You keep your progress when you switch.",527,14,MUTED)

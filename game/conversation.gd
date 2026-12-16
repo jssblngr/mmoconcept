@@ -76,11 +76,11 @@ func _draw():
 			for skill in course.skills:
 				var label: String = course.skills[skill]
 				if skill=="Vanguard" and not Wardrobe.Training.eligible(book.profession,skill,book.lessons):
-					label = "Requires Fitness 4"
+					label = "Finish Bram’s Fitness"
 				elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
 					label = "Mastered"
 				elif skill in book.materials:
-					label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew lesson"
+					label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
 				option(skill,skill+"  ·  "+label,y)
 				y += 48
 	if speaker=="care":

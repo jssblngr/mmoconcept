@@ -51,7 +51,7 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 		else:
 			book.reviewing = key
 			result.review = key
-			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep all lessons and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep all lessons and gear."
+			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep your training and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key=="What makes that red?":
