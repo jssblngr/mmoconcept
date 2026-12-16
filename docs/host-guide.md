@@ -298,6 +298,8 @@ Players and server must run the same version. A mismatched player sees a message
 2. Copy the new Linux package to the VPS, unzip it and run `sh install-linux.sh` again from its folder. The installer stops the server, which saves and backs up first. It replaces the program and starts it again, and world-data stays untouched.
 3. Send friends the new client ZIP.
 
+**On a Windows PC.** Type `stop` in the server window, or run Stop Server.bat, and wait for the window to close. Unblock the new server ZIP as before. Open it and copy everything inside its folder into your server folder, replacing files when asked. `world-data` is not in the ZIP, so your world, accounts and connect.cfg stay as they are. Start Server.bat again. VERSION.txt in the folder names the commit you are running.
+
 If an update misbehaves, reinstall the previous package the same way. If needed, restore the backup made when the server stopped.
 
 ## 11. Move the world to another computer

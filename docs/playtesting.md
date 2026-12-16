@@ -431,7 +431,7 @@ Lost DTLS handshake packets log a server "TLS handshake error". Clients redial q
 **Check.** From game/, with disposable storage, try several frame rates:
 
 ```sh
-XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 75 -s tests/smooth.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 75 -s tests/smooth.gd
 ```
 
 The suite walks the character across open ground and records the camera once per drawn frame.
@@ -445,4 +445,16 @@ The suite walks the character across open ground and records the camera once per
 
 The camera stayed locked to the drawn character in every run. Everything is drawn about one step (17 ms) behind the simulation. This is the usual cost of interpolation, and small next to typical internet delay. It has not yet been felt on the Mac.
 
-**Mac check.** Pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
+**Second cause, from the creator's recording.** On a 10-second Mac recording of that build, phase correlation measured ground movement per frame. Movement was a steady 4–5 px a frame, but every 0.3–0.6 s it jumped about 11 px and then crawled 1–2 px for three frames. The server stepped every tick with the newest heading and acknowledged the newest input. A 75 FPS client sends 0, 1 or 2 inputs per frame. The server's moves and acknowledgements therefore drifted apart by one tick, and the client corrected by one step (10.8 cm). Windows at 60 FPS sends one input per frame, so it rarely happened there. The server now consumes inputs in order ([multiplayer](multiplayer.md)).
+
+A real server and a headless client at 75 FPS walked east for 6 seconds, through tools/netem.py:
+
+| Link | Corrections over 1 cm, before | After | Camera step 5th–95th, before | After |
+| --- | ---: | ---: | --- | --- |
+| Loopback | 46 of 120 updates | 0–1 | 0.071–0.097 m | 0.084–0.087 m |
+| Home (40 ms ±10, 1% loss) | 60 of 118 | 0 | 0.051–0.104 m | 0.085–0.087 m |
+| Harsh (110 ms ±30, 3% loss) | 66 of 119 | 5 | 0.057–0.109 m | 0.068–0.087 m |
+
+tests/smooth.gd now also feeds the in-process server inputs that arrive one or two ticks late. Walking straight needs no correction: 23 corrections of 10.8 cm before, 0 after. The remaining harsh-link corrections come from lost packets.
+
+**Mac check.** Update the server on the Windows PC (host guide, section 10). Then pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
