@@ -457,4 +457,6 @@ A real server and a headless client at 75 FPS walked east for 6 seconds, through
 
 tests/smooth.gd now also feeds the in-process server inputs that arrive one or two ticks late. Walking straight needs no correction: 23 corrections of 10.8 cm before, 0 after. The remaining harsh-link corrections come from lost packets.
 
-**Mac check.** Update the server on the Windows PC (host guide, section 10). Then pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
+**Mac result.** After the Windows server update, the creator reported "super smooth" movement on the Mac.
+
+**Repeat check.** Update the server on the Windows PC (host guide, section 10). Then pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
