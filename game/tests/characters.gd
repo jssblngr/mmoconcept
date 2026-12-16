@@ -5,6 +5,17 @@ extends SceneTree
 
 const Character = preload("res://character.gd")
 var camera := Camera3D.new()
+# Dye sets for review: the shirt families and each mantle's colours.
+const PALETTES := {
+	"tunic":{"shirt":"216267","shirt_trim":"173f43","pants":"423939","boots":"673720"},
+	"linen":{"shirt":"f2ede0","shirt_trim":"c9bfa8","pants":"423939","boots":"673720"},
+	"ember":{"shirt":"8e7652","pants":"332723","boots":"30241e","mantle":"d05a22","mantle_trim":"f0a848"},
+	"fern":{"shirt":"edac48","pants":"332723","boots":"30241e","mantle":"365034","mantle_trim":"e8b357"},
+	"dusk":{"shirt":"c8391e","pants":"423939","boots":"30241e","mantle":"4e3270","mantle_trim":"e8c886"},
+	"tide":{"shirt":"8e7652","pants":"332723","boots":"2966b5","mantle":"247f8b","mantle_trim":"e3ad50"},
+	"hood":{"shirt":"8e7652","pants":"332723","boots":"30241e","mantle":"365034","mantle_trim":"e8b357"},
+	"circlet":{"shirt":"f2ede0","shirt_trim":"c9bfa8","pants":"423939","boots":"673720"},
+}
 
 func _initialize():
 	run.call_deferred()
@@ -18,6 +29,7 @@ func figure(body: String, names: Array, palette := {}) -> Node3D:
 	var outfit := MeshInstance3D.new()
 	outfit.name = "Outfit"
 	skeleton.add_child(outfit)
+	outfit.skeleton = NodePath("..")
 	outfit.skin = Character.skin(body)
 	outfit.mesh = Character.build(body,names.filter(func(n): return Character.has_piece(body,n)),palette)
 	if body=="elf":
@@ -75,5 +87,76 @@ func run():
 					camera.position = Vector3(0,3.1,2.2)
 					camera.look_at(Vector3(0,1.62,0))
 				await shot(folder,"head_%s_%s"%[["human","elf"][who],view])
+	if mode=="bodies":
+		# Each look alone, front, three-quarter, side and back, close and at play zoom.
+		for p in people:
+			p.free()
+		var looks := {
+			"tunic":["Tunic","Belt","Breeches","Boots"],
+			"linen":["Linen","Belt","Breeches","Boots"],
+			"ember":["Tunic","Belt","Breeches","Boots","Ember"],
+			"fern":["Tunic","Belt","Breeches","Boots","Fern"],
+			"dusk":["Tunic","Belt","Breeches","Boots","Dusk"],
+			"tide":["Tunic","Belt","Breeches","Boots","Tide"],
+			"hood":["Tunic","Belt","Breeches","Boots","Fern","Hood"],
+			"circlet":["Linen","Belt","Breeches","Boots","Circlet"],
+		}
+		var only: String = args[2] if args.size()>2 else ""
+		for look in looks:
+			if only!="" and not look in only.split(","):
+				continue
+			for who in ["human","elf"]:
+				var names: Array = everything + looks[look]
+				if "Hood" in names:
+					names.erase("Hair")
+				var palette: Dictionary = PALETTES[look].duplicate()
+				if who=="elf":
+					palette.merge({"hair":"aaa49a","skin":"d9a98a"})
+				var p := figure(who,names,palette)
+				camera.fov = 25
+				for view in ["front","three","side","back"]:
+					p.rotation.y = views[view]
+					camera.position = Vector3(0,.95,5.2)
+					camera.rotation = Vector3(-.01,0,0)
+					await shot(folder,"body_%s_%s_%s"%[look,who,view])
+				# Play camera: 34 degrees down, 25 degree field, 40 px per metre.
+				p.rotation.y = views["three"]
+				camera.position = Vector3(0,.9,0)+Vector3(0,sin(deg_to_rad(34)),cos(deg_to_rad(34)))*40.6
+				camera.look_at(Vector3(0,.9,0))
+				await shot(folder,"body_%s_%s_play"%[look,who])
+				p.free()
+	if mode=="motion":
+		# Clip frames for clipping checks: every look that hangs, on both bodies.
+		for p in people:
+			p.free()
+		var looks := {"ember":["Tunic","Belt","Breeches","Boots","Ember"],
+			"dusk":["Tunic","Belt","Breeches","Boots","Dusk"],
+			"linen":["Linen","Belt","Breeches","Boots","Fern","Hood"]}
+		var only: String = args[2] if args.size()>2 else ""
+		for look in looks:
+			if only!="" and not look in only.split(","):
+				continue
+			for who in ["human","elf"]:
+				var names: Array = everything + looks[look]
+				if "Hood" in names:
+					names.erase("Hair")
+				var palette: Dictionary = PALETTES[look].duplicate()
+				if who=="elf":
+					palette.merge({"hair":"aaa49a","skin":"d9a98a"})
+				var p := figure(who,names,palette)
+				var player: AnimationPlayer = p.get_node("AnimationPlayer")
+				camera.fov = 25
+				for clip in ["Walk","Run","Swing","Fall"]:
+					var length := player.get_animation(clip).length
+					for i in 4:
+						player.play(clip)
+						player.seek(length*(i+.5)/4.0,true)
+						player.pause()
+						for view in ["three","back"]:
+							p.rotation.y = views[view] if view!="three" else PI*.7
+							camera.position = Vector3(0,.95,5.2)
+							camera.rotation = Vector3(-.01,0,0)
+							await shot(folder,"move_%s_%s_%s%d_%s"%[look,who,clip,i,view])
+				p.free()
 	print(ProjectSettings.globalize_path("user://"+folder))
 	quit()

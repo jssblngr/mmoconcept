@@ -4,13 +4,13 @@
 extends RefCounted
 
 const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"pants":6,
-	"boots":7,"mantle":8,"mantle_trim":9,"metal":10,"leather":11,"dark":12}
+	"boots":7,"mantle":8,"mantle_trim":9,"metal":10,"leather":11,"dark":12,"accent":13}
 const BODIES := {"human":preload("res://art/character/human.glb"),"elf":preload("res://art/character/elf.glb")}
 const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":preload("res://art/character/elf_skin.png")}
 # Defaults for any slot a palette leaves out.
 const BASE := {"fixed":"ffffff","skin":"c98a68","hair":"3b2a20","eyes":"ffffff","shirt":"8e7652",
 	"shirt_trim":"6b5a40","pants":"332723","boots":"30241e","mantle":"5a4a3c","mantle_trim":"b08a4a",
-	"metal":"c99a4e","leather":"4a3322","dark":"2a1e19"}
+	"metal":"c99a4e","leather":"4a3322","dark":"2a1e19","accent":"e05328"}
 static var parts := {}
 static var meshes := {}
 static var materials := {}

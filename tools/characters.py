@@ -20,6 +20,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "tools"))
 import bodies  # noqa: E402
 import makehuman as mh  # noqa: E402
+import garments  # noqa: E402
 import pieces  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -312,7 +313,8 @@ def export(rig, path, animations):
 
 
 # Decimation per piece. Pieces built at their final density are left alone.
-RATIO = {"Skin": .34, "Hands": .13}
+RATIO = {"Skin": .34, "Hands": .13, "Tunic": .6, "Linen": .6, "Breeches": .6, "Boots": .55,
+         "Hood": .7}
 
 
 def character(body, animations):
@@ -322,6 +324,7 @@ def character(body, animations):
     rig = make_rig(body.name)
     parts, marks = pieces.head_pieces(body)
     write_png(out / f"{body.name}_skin.png", pieces.atlas(body, parts[:2], marks))
+    parts += garments.all_garments(body, marks)
     total = 0
     for piece in parts:
         ob = make_object(piece, rig, RATIO.get(piece.name))

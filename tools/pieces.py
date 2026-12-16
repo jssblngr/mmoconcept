@@ -13,7 +13,7 @@ from bodies import BONES, unit
 B = {n: i for i, n in enumerate(BONES)}
 # Colour slots. traveler.gd keeps the same table.
 SLOTS = {"fixed": 0, "skin": 1, "hair": 2, "eyes": 3, "shirt": 4, "shirt_trim": 5, "pants": 6,
-         "boots": 7, "mantle": 8, "mantle_trim": 9, "metal": 10, "leather": 11, "dark": 12}
+         "boots": 7, "mantle": 8, "mantle_trim": 9, "metal": 10, "leather": 11, "dark": 12, "accent": 13}
 WHITE = (.205, .3)       # a plain white texel, in atlas UV
 EYE_RECT = (.3, .5, .46, .66)   # the iris disc, on unused torso UVs
 
@@ -33,7 +33,7 @@ class Piece:
         self.color.append(np.broadcast_to(color, (n, 3)) if color.ndim == 1 else color)
         weights = np.asarray(weights, float)
         self.weights.append(np.broadcast_to(weights, (n, len(BONES))) if weights.ndim == 1 else weights)
-        self.slot.append(np.full(n, SLOTS[slot]) if isinstance(slot, str) else np.asarray(slot))
+        self.slot.append(np.full(n, SLOTS[slot]) if isinstance(slot, str) else np.broadcast_to(slot, n).copy())
         self.uv.append(np.broadcast_to(WHITE, (n, 2)) if uv is None else np.asarray(uv, float))
 
     def arrays(self):
