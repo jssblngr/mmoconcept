@@ -120,7 +120,7 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 ## 0.37 · Characters
 
-[Old and new side by side](art/characters/lineup.jpg) · [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Heads](art/characters/heads.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg)
+[Old and new side by side](art/characters/lineup.jpg) · [Healer linen on both](art/characters/healer.jpg) · [Mantles](art/characters/mantles.jpg) · [Hood and circlet](art/characters/headwear.jpg) · [Close range: cloth, leather, hood](art/characters/materials.jpg) · [Heads](art/characters/heads.jpg) · [Motion](art/characters/motion-ember.jpg) · [Residents](art/characters/residents.jpg)
 
 **Direction.** Grounded medieval dark fantasy: wool, linen and leather with visible tailoring. Necklines are bound and laced, cuffs and hems carry a darker trim band, belts have brass buckles, tunics have riding slits, and mantles hang from a rolled collar with a brooch at the right shoulder. Heads are 12% larger than life, a light MMO stylisation the creator asked for. Bodies, faces and proportions stay realistic. Dyes stay muted; the burnt-orange Ember and the Healer's white remain the loudest reads.
 
@@ -128,6 +128,10 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 **What holds at play zoom.** Each mantle's colour and silhouette (long drape, elbow cape, swallow tails, short box), the white linen, the elf's ears and hair, and the sword. What doesn't: faces, lacing, brooches and trim widths are close-up detail. Judge them in the satchel mirror.
 
-**Open art questions.** Sleeves fold sharply at a full elbow bend. The breeches show through the front slit when a thigh lifts high. Shading comes from vertex washes, so leather, wool and linen differ by colour more than by surface. The next step up would be a small painted wear mask per garment in the existing atlas. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
+**Surfaces.** At the creator's request, cloth must not look like plastic and leather must differ from cloth. Each material now has its own surface: wool twill on mantles and the hood, a coarse homespun weave on the flax and madder shirts, a finer linen for the Healer's white, twill breeches, pebbled leather on boots and belts with a soft rubbed polish, and metallic brass. Cloth is matte with a faint fuzzy sheen; only leather, metal, eyes and gems catch highlights. A soft wear layer breaks up every flat colour. The weave shows only close up, in the satchel mirror and the review renders; at play zoom it averages out rather than shimmering, and the difference reads as dull cloth against polished leather.
+
+**The hood.** Worn up, it now closes over the forehead. The brim sits on the eyebrow line and stands forward, and the face below it is in shadow, strongest at the eyes, so a hooded traveller's face is partly hidden.
+
+**Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
 
 Provenance, rebuild and cost are in the [character record](traveler.md).

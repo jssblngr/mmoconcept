@@ -115,4 +115,6 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 
 **Implemented choices.** Characters are built by script from pinned CC0 MakeHuman inputs (tools/), never hand-edited. One merged mesh and one material per character, with colour slots for skin, hair, eyes and every dye. Bodies and hair are separate pieces, ready for a character creator. Race is a solo development toggle (F7) for now; Ula is an elf resident. The old traveller's generator and outfit GLBs are retired to Git history.
 
-**Proposed next.** A networked race choice on the character screen, which changes the character record, protocol.gd and config/version together. More hair pieces and beard on or off for a creator. A painted wear mask per garment if surfaces still read as plastic on the Mac.
+**Proposed next.** A networked race choice on the character screen, which changes the character record, protocol.gd and config/version together. More hair pieces and beard on or off for a creator. A painted wear mask per garment only if the Mac review still finds surfaces flat.
+
+**Follow-up decisions.** The creator asked for cloth that reads as fabric, leather that differs from cloth, and a hood whose brim sits on the brows and shades the face. Implemented with one character shader (surface kind per slot, a generated 256 px weave and grain texture, pattern fixed to the bind pose) and a baked face shade when hooded, so it stays one material and adds no draws.

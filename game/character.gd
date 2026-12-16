@@ -11,6 +11,12 @@ const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":prel
 const BASE := {"fixed":"ffffff","skin":"c98a68","hair":"3b2a20","eyes":"ffffff","shirt":"8e7652",
 	"shirt_trim":"6b5a40","pants":"332723","boots":"30241e","mantle":"5a4a3c","mantle_trim":"b08a4a",
 	"metal":"c99a4e","leather":"4a3322","dark":"2a1e19","accent":"e05328"}
+const SHADER := preload("res://art/character.gdshader")
+const DETAIL := preload("res://art/character/fabric.png")
+# Surface kinds in character.gdshader, by slot. Pieces can refine it below.
+# Fixed is the eyes' painted texture (and the sword blade, below); accent is gems.
+const KINDS := {"skin":0,"eyes":8,"dark":0,"hair":6,"shirt":2,"shirt_trim":2,"pants":3,
+	"boots":4,"leather":4,"mantle":1,"mantle_trim":1,"metal":5,"fixed":8,"accent":8}
 static var parts := {}
 static var meshes := {}
 static var materials := {}
@@ -33,18 +39,21 @@ static func has_piece(body: String, piece: String) -> bool:
 static func skin(body: String) -> Skin:
 	return pieces(body)["@skin"]
 
-static func material(body: String) -> StandardMaterial3D:
+static func material(body: String) -> ShaderMaterial:
 	if not materials.has(body):
-		var m := StandardMaterial3D.new()
+		var m := ShaderMaterial.new()
 		m.resource_name = "Character"
-		m.albedo_texture = SKINS[body]
-		m.vertex_color_use_as_albedo = true
-		m.vertex_color_is_srgb = true
-		m.roughness = .86
-		# Hair curtains, cloaks and hems are open sheets.
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.shader = SHADER
+		m.set_shader_parameter("atlas",SKINS[body])
+		m.set_shader_parameter("detail",DETAIL)
 		materials[body] = m
 	return materials[body]
+
+# Under a hood the brim shades the brow and eyes. Heights in the bind pose.
+static func hood_shade(p: Vector3, brow: float) -> float:
+	if absf(p.x)>.075:
+		return 1.0
+	return 1.0-.58*clampf((p.y-(brow-.15))/.14,0.0,1.0)
 
 # Pieces must exist for this body. Palette maps slot names to colours.
 static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
@@ -52,11 +61,19 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 	if meshes.has(key):
 		return meshes[key]
 	var colors := []
+	var kinds := []
 	for slot in SLOTS:
 		colors.append(Color(palette.get(slot,BASE[slot])))
+		kinds.append(KINDS[slot])
+	var hooded := "Hood" in names
+	var brow := 0.0
+	if hooded:
+		for p in pieces(body)["Eyes"][Mesh.ARRAY_VERTEX]:
+			brow = maxf(brow,p.y+.012)
 	var vertex := PackedVector3Array()
 	var normal := PackedVector3Array()
 	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
 	var color := PackedColorArray()
 	var bones := PackedInt32Array()
 	var weights := PackedFloat32Array()
@@ -66,14 +83,35 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 		var a: Array = source[name]
 		var base := vertex.size()
 		var shade: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
-		vertex.append_array(a[Mesh.ARRAY_VERTEX])
+		var points: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var atlas: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+		var face: bool = hooded and name in ["Skin","Eyes","Lashes","Brows"]
+		var fine: bool = name=="Linen"
+		var blade: bool = name=="Sword"
+		vertex.append_array(points)
 		normal.append_array(a[Mesh.ARRAY_NORMAL])
-		uv.append_array(a[Mesh.ARRAY_TEX_UV])
 		bones.append_array(a[Mesh.ARRAY_BONES])
 		weights.append_array(a[Mesh.ARRAY_WEIGHTS])
-		for s in shade:
-			var c: Color = colors[clampi(int(s.x),0,colors.size()-1)]
-			color.append(Color(c.r*s.y,c.g*s.y,c.b*s.y))
+		for i in shade.size():
+			var slot := clampi(int(shade[i].x),0,colors.size()-1)
+			var c: Color = colors[slot]
+			var v: float = shade[i].y
+			if face:
+				v *= hood_shade(points[i],brow)
+			color.append(Color(c.r*v,c.g*v,c.b*v))
+			var kind: int = kinds[slot]
+			if fine and kind==2:
+				kind = 7
+			elif blade and kind==8:
+				kind = 5
+			if kind==0 or kind==8:
+				uv.append(atlas[i])
+				uv2.append(Vector2(0,kind))
+			else:
+				# Bind-pose position: the shader's weave and grain stay put.
+				var p := points[i]
+				uv.append(Vector2(p.x,p.y))
+				uv2.append(Vector2(p.z,kind))
 		for i in a[Mesh.ARRAY_INDEX]:
 			index.append(base+i)
 	var arrays := []
@@ -81,6 +119,7 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 	arrays[Mesh.ARRAY_VERTEX] = vertex
 	arrays[Mesh.ARRAY_NORMAL] = normal
 	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2
 	arrays[Mesh.ARRAY_COLOR] = color
 	arrays[Mesh.ARRAY_BONES] = bones
 	arrays[Mesh.ARRAY_WEIGHTS] = weights

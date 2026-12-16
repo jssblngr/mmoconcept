@@ -501,3 +501,11 @@ godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd.gd
 The crowd test puts 24 mixed travellers at play zoom: 96 draw calls and 780,546 primitives with shadows, against 141 and 981,552 on main; 10,842 triangles per character on average and 12,024 at most, against 13,632 and 20,360. Across the twelve light_views scenes, draw calls rose by 0–6 and primitives moved between −4% and +7%. llvmpipe frame times don't predict an M1. Check F3 on the Mac.
 
 **Mac check.** See the route in [project status](project-status.md). Also look for anything that clips in mixed transitions (a swing while running, a hit during a turn), which the still frames can't show.
+
+### 0.37 follow-up · Cloth, leather and the hood
+
+**Change.** A character shader with surface kinds by slot and a generated detail texture (tools/fabric.py). The hood was rebuilt to close over the forehead with a brim on the brow line, and character.gd darkens the face under it. The breeches are drawn in under the skirt and the skirt follows its leg more closely, which removed the dark thigh patches on the white linen in the run and swing frames. The character textures now import with mipmaps. No protocol, save or server change.
+
+**Results.** Linux, Godot 4.7.2, after a fresh import: route, combat, traveler (0 failures), hunt (yard cleared at 7.53 s, spider down at 43.22 s, 0 failures), replay, settlement and respawn all exited 0. `sh tools/life.sh` passed and `sh tools/shared.sh` with isolated storage ended `Shared failures 0`. Traveler passed again after the last shader change. Two generator runs into fresh folders gave byte-identical files that match the committed ones. The crowd test: 96 draw calls and 787,437 primitives (+0.9%, from the larger hood), 10,937 triangles per character on average and 12,024 at most.
+
+**Mac check.** Cloth reads up to six texture samples per pixel now. Watch F3 in the common with many characters on screen and at the closest zoom.

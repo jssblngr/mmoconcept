@@ -219,7 +219,7 @@ def skirt_weights(q, t):
     """From the hips at the waist to mostly the leg on its own side at the hem."""
     out = np.zeros((len(q), len(BONES)))
     side = np.abs(q[:, 0]) / np.maximum(np.abs(q[:, 0]).max(), 1e-9)
-    leg = t * (.85 - .3 * side)
+    leg = t ** .8 * (.92 - .3 * side)
     out[:, B["Hips"]] = 1 - leg
     right = q[:, 0] > 0
     out[right, B["ThighR"]] = leg[right]
@@ -313,6 +313,10 @@ def breeches(body):
     thigh = smooth(p[:, 2], .45, .75)
     # Close at the waistband, under the shirt; fuller over the thigh; gathered into the boot.
     ease = (.008 + .012 * thigh + .004 * (1 - legs)) * smooth(waist - .02 - p[:, 2], 0, .12) + .002
+    # Under every shirt's skirt (the shortest hem is .64 m) the breeches are never
+    # seen except through the slits. Draw them in there, so a thigh raised in the
+    # run or the swing stays behind the skirt instead of pushing through it.
+    ease -= .022 * smooth(p[:, 2], .68, .78)
     q = relax(p + n * ease[:, None], cloth.faces, cloth.edge, 3)
     shade = folds(p, 7, 2) * (1 - .1 * smooth(.1 - np.abs(p[:, 0]), 0, .1) * smooth(.95 - p[:, 2], 0, .1))
     # Knee creases.
@@ -519,8 +523,11 @@ def brooch(piece, at):
 # ---------------------------------------------------------------- head
 
 def hood(body, marks, hull):
-    """A deep wool hood worn up, with a short shoulder cape. The face opening narrows
-    under the chin. Elves' ears pass through it at the sides."""
+    """A deep wool hood worn up, with a short shoulder cape. It closes over the
+    forehead: the brim sits on the brow line and stands a little forward, so the
+    eyes are in its shade (character.gd darkens the face under it). The opening
+    falls past the cheeks and narrows under the chin. Elves' ears pass through
+    it at the sides."""
     piece = Piece("Hood")
     c = marks["centre"] + [0, -.01, 0]
     ids = group_ids(body, "body")
@@ -529,44 +536,78 @@ def hood(body, marks, hull):
     rel = head - c
     dist = np.linalg.norm(rel, axis=1)
     dirs = rel / dist[:, None]
-    cols, crown, cape = 40, 11, 6
-    els = np.linspace(1.5, -.55, crown)
-    opening = np.concatenate([np.full(crown, .95), np.linspace(.75, .32, cape)])
+    # Elevation (from the head's centre) of the brow line, just above the eyes.
+    brow_r = dist[(np.abs(dirs[:, 0]) < .2) & (dirs[:, 1] > .6)].max()
+    brow = np.arcsin(np.clip((marks["eye_z"] + .016 - c[2]) / brow_r, -1, 1))
+    # Closed rows over the crown and forehead, then the face opening.
+    closed = np.concatenate([np.linspace(1.5, brow + .45, 6), np.linspace(brow + .3, brow + .07, 3)])
+    open_ = np.array([brow, brow - .2, brow - .4, brow - .58])
+    els = np.concatenate([closed, open_])
+    crown = len(els)
+    # Half-width of the opening, as an angle each side of the front.
+    opening = np.concatenate([np.zeros(len(closed)), [.8, .9, .86, .74], np.linspace(.7, .34, 6)])
+    cols, cape = 49, 6
     shoulder = body.joints["ArmR"][2] + .04
     rows = []
     for k in range(crown + cape):
         half = np.pi - opening[k]
-        a = np.linspace(-half, half, cols)
+        # Two pairs of columns at each edge, a hair apart, give the trim a crisp
+        # inner line instead of a smear across a whole column.
+        inner = half - .09
+        a = np.concatenate([[-half], np.linspace(-inner, inner, cols - 2), [half]])
         if k < crown:
             el = els[k]
             d = np.column_stack([np.cos(el) * np.sin(a), -np.cos(el) * np.cos(a), np.full(cols, np.sin(el))])
             r = np.array([dist[dirs @ v > np.cos(.28)].max(initial=.1) for v in d]) + .028
             # A soft peak at the back of the crown, as wool hoods fold there.
-            r += .03 * smooth(el, .6, 1.2) * smooth(np.cos(a), .3, 1)
-            rows.append(c + d * r[:, None])
+            r += .012 * smooth(el, .6, 1.2) * smooth(np.cos(a), .3, 1)
+            # The brim: around the brow the cloth stands forward and a little down.
+            front = smooth(-np.cos(a), .55, .95)
+            near = np.exp(-((el - brow - .06) / .16) ** 2)
+            p = c + d * (r + .03 * front * near)[:, None]
+            p[:, 2] -= .012 * front * near
+            rows.append(p)
         else:
-            f = (k - crown + 1) / cape
+            f = [.2, .4, .6, .8, .9, 1.0][k - crown]
             z0 = c[2] + np.sin(els[-1]) * .13
             h = z0 + (shoulder - .1 - z0) * f
             r = hull.radius(a, np.full(cols, h)) + .02 + .03 * f
             rows.append(np.column_stack([r * np.sin(a), hull.cy - r * np.cos(a), np.full(cols, h)]))
     pts = np.array(rows).transpose(1, 0, 2)          # cols x rows
+    shut = len(closed)
     for _ in range(2):
         pts[:, 1:-1] = .5 * pts[:, 1:-1] + .25 * (pts[:, :-2] + pts[:, 2:])
-        pts[1:-1] = .5 * pts[1:-1] + .25 * (pts[:-2] + pts[2:])
+        inner = .5 * pts[1:-1] + .25 * (pts[:-2] + pts[2:])
+        # Closed rows wrap around the front: smooth across the seam too.
+        seam = .5 * pts[0, :shut] + .25 * (pts[1, :shut] + pts[-2, :shut])
+        pts[1:-1] = inner
+        pts[0, :shut] = pts[-1, :shut] = seam
+    # Repeat the column and row just inside each trimmed edge: the trim then
+    # ends in a crisp line instead of a smear across a whole column.
+    pts = np.concatenate([pts[:2], pts[1:-1], pts[-2:]], 0)
+    pts = np.concatenate([pts[:, :-1], pts[:, -2:]], 1)
+    cols = len(pts)
     nrow = pts.shape[1]
     flat = pts.reshape(-1, 3)
-    faces = [[i * nrow + k, (i + 1) * nrow + k, (i + 1) * nrow + k + 1, i * nrow + k + 1]
+    # Weld the two ends of each closed row into one vertex at the forehead.
+    index = np.arange(len(flat)).reshape(cols, nrow)
+    index[-1, :shut] = index[0, :shut]
+    faces = [[index[i, k], index[i + 1, k], index[i + 1, k + 1], index[i, k + 1]]
              for i in range(cols - 1) for k in range(nrow - 1)]
     trim = np.zeros((cols, nrow), bool)
-    trim[:2] = trim[-2:] = True
-    trim[:, -1] = True
+    trim[:2, shut:] = trim[-2:, shut:] = True
+    trim[:, -2:] = True
     shade = (.9 + .08 * np.sin(np.linspace(0, 1, cols)[:, None] * 40) * np.linspace(0, 1, nrow)[None, :]).ravel()
     w = np.zeros((len(flat), len(BONES)))
     low = smooth(c[2] - .14 - flat[:, 2], 0, .06)
     w[:, B["Head"]] = 1 - low
     w[:, B["Chest"]] = low
-    piece.add(flat, faces, np.repeat(shade[:, None], 3, 1), w, np.where(trim.ravel(), 9, 8))
+    used = np.unique(np.array(faces).ravel())
+    remap = np.full(len(flat), -1)
+    remap[used] = np.arange(len(used))
+    faces = remap[np.array(faces)]
+    piece.add(flat[used], faces, np.repeat(shade[used, None], 3, 1), w[used],
+              np.where(trim.ravel()[used], 9, 8))
     return piece
 
 

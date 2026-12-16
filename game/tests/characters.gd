@@ -119,6 +119,14 @@ func run():
 					camera.position = Vector3(0,.95,5.2)
 					camera.rotation = Vector3(-.01,0,0)
 					await shot(folder,"body_%s_%s_%s"%[look,who,view])
+				# Close range: the weave, the leather and the hood's shadow.
+				for close in [["chest",1.3,9.0],["face",1.6,5.5],["feet",.3,7.0]]:
+					p.rotation.y = views["three"]
+					camera.fov = close[2]
+					camera.position = Vector3(0,close[1]+.25,5.2)
+					camera.look_at(Vector3(0,close[1],0))
+					await shot(folder,"body_%s_%s_%s"%[look,who,close[0]])
+				camera.fov = 25
 				# Play camera: 34 degrees down, 25 degree field, 40 px per metre.
 				p.rotation.y = views["three"]
 				camera.position = Vector3(0,.9,0)+Vector3(0,sin(deg_to_rad(34)),cos(deg_to_rad(34)))*40.6

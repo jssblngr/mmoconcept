@@ -201,7 +201,7 @@ func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent:
 func dye(who: String):
 	var outfit = skeleton.get_node("Outfit")
 	var cloth = Character.material(body).duplicate()
-	cloth.albedo_color = Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4])
+	cloth.set_shader_parameter("tint",Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4]))
 	outfit.material_override = cloth
 
 func show_arc(streak,state):
