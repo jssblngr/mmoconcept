@@ -54,7 +54,11 @@ func show_state(s,land,dt:=0.0):
 	stride += travel*(31 if rat else 5.6)
 	moving = move_toward(moving,1 if travel>.001 else 0,dt*9)
 	last = s.point
-	position = land.at(s.point.x,s.point.y)
+	var spot: Vector3 = land.at(s.point.x,s.point.y)
+	var jumped := position.distance_squared_to(spot)>2.25
+	position = spot
+	if jumped:
+		reset_physics_interpolation()
 	rotation.y = lerp_angle(rotation.y,yaw,minf(1,dt*14))
 	collapse = smoothstep(.02,.57,s.dead_time)
 	tint = .65*maxf(0,s.flash-s.dead_time)/.16

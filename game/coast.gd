@@ -81,6 +81,14 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.fight = fight
 	add_child(camera)
+	# The world steps 60 times a second, but screens draw at their own rate
+	# (70-80 on the creator's Mac), so a step could show for two frames and
+	# look like a stutter. Players draw between the last two steps; the camera
+	# follows the drawn character every frame. The server draws nothing.
+	if not (net and net.name=="Host"):
+		get_tree().physics_interpolation = true
+		Engine.physics_jitter_fix = 0.0
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	camera.fov = 25.0
@@ -375,8 +383,19 @@ func sync_view():
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
-	hero.position = land.at(point.x,point.y)
-	camera.position = hero.position + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+	var spot: Vector3 = land.at(point.x,point.y)
+	var jumped := hero.position.distance_squared_to(spot)>2.25
+	hero.position = spot
+	if jumped:
+		# Arriving, respawning or travelling: appear there rather than slide.
+		hero.reset_physics_interpolation()
+	place_camera(hero.position)
+
+func place_camera(focus: Vector3):
+	camera.position = focus + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+
+func _process(_dt: float):
+	place_camera(hero.get_global_transform_interpolated().origin)
 
 func build_font():
 	# A low, walkable mosaic beneath a hovering brass eclipse.

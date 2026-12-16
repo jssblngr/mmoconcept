@@ -419,3 +419,30 @@ The packaged server uses about 200 MB of memory and about 3% of one core while i
 Lost DTLS handshake packets log a server "TLS handshake error". Clients redial quietly. One harsh run stalled the script: Thorn landed a finishing blow on a rat before Mara, and the scripted inn payment expects Mara's three rats. The stage now credits the yard to Mara after all three die, and the rerun passed. The proxy is a simulation and does not model bandwidth or real routers.
 
 **Screens.** [Sign in](art/online/login.jpg) · [Create account](art/online/register.jpg) · [Server](art/online/server.jpg) · [Unavailable](art/online/unavailable.jpg) · [Version](art/online/version.jpg) · [Characters](art/online/characters.jpg) · [World with player list and selection](art/online/world.jpg) · [Fallen notices](art/online/fallen.jpg). Rendered with Mesa llvmpipe under Xvfb by tests/online_views.gd. Retina scaling and Apple GPU frame pacing need the Mac.
+
+## 0.36 follow-up · Smooth frames
+
+**Feedback.** In the first internet playtest, the Mac felt slightly stuttery at 70–80 FPS, while Windows felt smooth.
+
+**Cause.** The world steps 60 times a second. Movement, the camera and every character moved only on those steps. A screen drawing 75 frames a second therefore showed one step twice in every five frames, so everything paused briefly.
+
+**Change.** Clients use Godot's physics interpolation, which draws characters, creatures and the camera between the last two steps. The camera now follows the drawn character every frame. Speech bubbles anchor to the drawn position. Arrivals, respawns and long moves appear immediately instead of sliding. The server is unchanged, and so are game rules, prediction and the network.
+
+**Check.** From game/, with disposable storage, try several frame rates:
+
+```sh
+XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 75 -s tests/smooth.gd
+```
+
+The suite walks the character across open ground and records the camera once per drawn frame.
+
+| Frame rate | Before: repeated frames | After: repeated frames | After: 5th–95th percentile step |
+| ---: | ---: | ---: | --- |
+| 75 | 30 of 149 | 0 | 0.087–0.088 m |
+| 60 | | 0 | 0.108–0.110 m |
+| 144 | | 0 | 0.034–0.045 m |
+| 50 | | 0 | 0.130–0.132 m |
+
+The camera stayed locked to the drawn character in every run. Everything is drawn about one step (17 ms) behind the simulation. This is the usual cost of interpolation, and small next to typical internet delay. It has not yet been felt on the Mac.
+
+**Mac check.** Pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
