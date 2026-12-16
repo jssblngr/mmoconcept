@@ -54,6 +54,15 @@ func _ready():
 	elif "client" in args:
 		net = preload("res://shared.gd").new()
 		net.name = "Shared"
+	# The world steps 60 times a second, but screens draw at their own rate
+	# (70-80 on the creator's Mac), so a step could show for two frames and
+	# look like a stutter. Players draw between the last two steps; the camera
+	# follows the drawn character every frame. The server draws nothing.
+	# Turn this on before building anything: scenery placed earlier keeps a
+	# blank previous transform and is never drawn (the Kettlewick arch was).
+	if not (net and net.name=="Host"):
+		get_tree().physics_interpolation = true
+		Engine.physics_jitter_fix = 0.0
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
@@ -81,13 +90,6 @@ func _ready():
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.fight = fight
 	add_child(camera)
-	# The world steps 60 times a second, but screens draw at their own rate
-	# (70-80 on the creator's Mac), so a step could show for two frames and
-	# look like a stutter. Players draw between the last two steps; the camera
-	# follows the drawn character every frame. The server draws nothing.
-	if not (net and net.name=="Host"):
-		get_tree().physics_interpolation = true
-		Engine.physics_jitter_fix = 0.0
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)

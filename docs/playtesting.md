@@ -477,8 +477,10 @@ godot --audio-driver Dummy --resolution 1280x720 -s tests/light_views.gd -- <fol
 
 This saves the same twelve views into user://<folder>/. Before is on the left, after on the right: [common](art/light/common.jpg) · [eastern field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [first bristlebacks](art/light/contact.jpg) · [Iri's frames in shade](art/light/madder.jpg) · [healing glow](art/light/glow.jpg).
 
-**Cost.** The contact shade adds 1–8 draw calls per view, at most about 4% (common 159 → 165, arch 193 → 201, field 77 → 79), and a few primitives. The colour adjustment adds one full-screen pass on the GPU. Software rendering can't measure that, so check F3 on the Mac.
+**Cost.** Against 70dfd2a, the last build before smoothing, the contact shade adds 1–8 draw calls per view, at most about 4% (common 182 → 188, arch 259 → 267, field 77 → 79), and a few primitives. The colour adjustment adds one full-screen pass on the GPU. Software rendering can't measure that, so check F3 on the Mac.
 
 **Results.** Linux, Godot 4.7.2, Compatibility with Mesa llvmpipe at 1280 × 720. Before and after, the seven original suites and life passed. After the change, shared (`Shared failures 0`) and smooth at 75 and 60 FPS also passed. The existing roles render fixture hung on the unchanged code in this environment, so the glow was checked with the staged view above instead.
 
 **Mac check.** Pull, press F5 and compare the Kettlewick common, the eastern fields and Iri's frames with the images above. Check F3 at default and maximum zoom against your earlier 60 FPS. Note anything that now feels too dark, too dull or too busy.
+
+**Missing arch, found in the Mac review.** The Kettlewick arch and the shale rocks were invisible from 83272d0 onward. Smoothing turned on physics interpolation after the scenery was already built. Godot kept a blank previous position for anything placed earlier, and because nothing moves it again, it was never drawn. The lighting pass didn't cause it, but its first renders shared the same broken baseline. Interpolation now starts before anything is built, and the images above were remade against 70dfd2a. Every view matched that build's draw count, plus the contact shade. The seven suites, life, shared, and smooth at 75, 60 and 144 FPS passed again. smooth needs `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`.
