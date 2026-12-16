@@ -180,13 +180,22 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	var resident: Array = RESIDENTS.get(cut,[])
 	if resident and body!=resident[3]:
 		shape(resident[3])
+	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
+	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
+	if not Character.FINE.has(body) and skeleton.has_node("Blade"):
+		skeleton.get_node("Blade").free()
+	if body=="human_new":
+		hooded = false
+		wearing = ["HumanNew", "Sword"]
+		outfit.mesh = Character.fixed_human()
+		outfit.skin = Character.skin("human")
+		return
 	if Character.FINE.has(body):
 		# A fine-detail trial body is one fixed outfit; only the sword comes and goes.
 		wearing = ["Outfit"]
 		hooded = false
-		var whole: MeshInstance3D = skeleton.get_node("Outfit")
-		whole.mesh = Character.fine(body)
-		whole.skin = Character.skin(body)
+		outfit.mesh = Character.fine(body)
+		outfit.skin = Character.skin(body)
 		var blade: MeshInstance3D = skeleton.get_node_or_null("Blade")
 		if not blade:
 			blade = MeshInstance3D.new()
@@ -194,11 +203,9 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			skeleton.add_child(blade)
 			blade.skeleton = NodePath("..")
 		blade.mesh = Character.fine(body,"Sword")
-		blade.skin = whole.skin
+		blade.skin = outfit.skin
 		blade.visible = shirt!="npc"
 		return
-	if skeleton.has_node("Blade"):
-		skeleton.get_node("Blade").free()
 	var mantle: String = CUTS.get(cut,"")
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
@@ -232,7 +239,6 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	palette.pants = Tailoring.DYES.get(pants,Color("332723")).to_html(false)
 	palette.boots = Tailoring.DYES.get(boots,Color("30241e")).to_html(false)
 	wearing = names
-	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	outfit.mesh = Character.build(body,names,palette)
 	outfit.skin = Character.skin(body)
 

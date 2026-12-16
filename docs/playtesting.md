@@ -554,6 +554,6 @@ With Healer linen, circlet and Fern, the male and female outfits measured 13,044
 
 ## Trial · male elf with painted maps
 
-Linux Godot 4.7.2, bpy 5.3.1. Before changes on 361ede9 and after: route, combat, traveler, hunt, replay, settlement, respawn and `sh tools/life.sh` passed with zero failures. Route's F7 check now cycles seven bodies. A full rebuild of the six wardrobe bodies matched the committed human, elf and halfling GLBs and all six atlases byte for byte; the dwarf GLBs matched a rebuild from 361ede9 with the same Blender. Two builds of the trial gave identical files.
+Linux Godot 4.7.2, bpy 5.3.1. Before changes on 361ede9 and after: route, combat, traveler, hunt, replay, settlement, respawn and `sh tools/life.sh` passed with zero failures. Route's F7 check cycles all eight bodies, Human New included. A full rebuild of the six wardrobe bodies matched the committed human, elf and halfling GLBs and all six atlases byte for byte; the dwarf GLBs matched a rebuild from 361ede9 with the same Blender. Two builds of the trial gave identical files.
 
 From game on a display, `godot --audio-driver Dummy --resolution 1122x1402 -s tests/fine.gd -- <folder> sheet`. Other modes: close, turn, play, motion, world. Reviewed front and back against the sheet, 24 close-ups, four frames of each clip from two sides, and the real coast at zoom 18, 11 and 6. Software rendering only. No Mac run, no frame rate, no judgement of likeness by the creator yet. [Results and gaps](traveler.md#trial--a-male-elf-with-painted-maps-branch-only).

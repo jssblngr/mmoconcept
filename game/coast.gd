@@ -420,6 +420,9 @@ func play_as(body: String):
 	hero.set_body(body)
 	panel.actor.set_body(body)
 	panel.refresh(book)
+	if body=="human_new":
+		fight.log_event("Human New • fixed outfit. F7 switches models.")
+		return
 	fight.log_event("Playing as the %s. F7 switches (development)." % Character.NAMES[body])
 
 func refresh():

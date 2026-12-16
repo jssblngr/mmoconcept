@@ -2,6 +2,14 @@
 
 Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
 
+## 0.37 · Human New solo trial
+
+Press **F7** once from the original human, or launch with `-- --human_new`. Open the satchel with **I**. The fixed outfit follows the player and mirror. Clothing choices still apply when switching back. The six human clips and movement rules are unchanged.
+
+The creator’s son supplied the Krea and AccuRIG character in `Human-20261216T210611Z-1-001.zip`. The project owner confirmed permission to share the converted model and texture on public main for this trial. No broader reuse license is asserted. The original FBX stays outside the project.
+
+To rebuild from the project root, run `blender -b --python-exit-code 1 -P tools/human_new.py -- "/path/to/Human Rigged.fbx"` with Blender 4.3.2 and reimport in Godot. The conversion fits the arms, folds the AccuRIG weights onto the human rig and reduces the texture to 2048 square. The open hand is an approximation.
+
 ## Trial · a male elf with painted maps (branch only)
 
 ![Concept sheet beside the Godot render](art/characters/fine-elf-sheet.jpg)
@@ -68,7 +76,7 @@ Every improvement below was first switched on only for the halflings, so the app
 
 ### In the game
 
-**F7** in solo play steps through human, elf, male dwarf, female dwarf, halfling man and halfling woman. Launching with `-- --elf`, `-- --dwarf_m`, `-- --halfling_f` and so on starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
+**F7** in solo play steps through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. Launching with `-- --elf`, `-- --dwarf_m`, `-- --halfling_f` and so on starts as that body. As before it is a development toggle: not saved, not sent, and the server never sees it. No protocol, save or account change.
 
 [traveler.gd](../game/traveler.gd) mounts the model for the body's skeleton and swaps it when the body changes skeleton. The footing shade, the healing halo and ripple, the hand stone and the swing streak scale with the body, and the satchel mirror steps closer to a small traveller without hiding that they are small. Unchanged, and worth your judgement: movement speed, melee range and collision are the same for every body, so a halfling's sword visibly reaches about 0.9 m where the human's reaches 1.4 m, while hits land at the same range. Name tags, companions and remote players are still drawn as humans.
 
@@ -81,7 +89,7 @@ Every improvement below was first switched on only for the halflings, so the app
 | GLB on disk | 1.00 MB (with clips) | 0.94 MB | 1.03 MB (with clips) | 0.93 MB |
 | Skin atlas | 0.20 MB | 0.17 MB | 0.23 MB | 0.19 MB |
 
-24 travellers at play zoom, 96 draw calls each time: human and elf 805,125 primitives (11,183 triangles a character, 12,270 at most), against 784,701 (10,899 / 11,986) before the refinements; all four bodies 812,697 (11,288 / 12,005 in that mix); halflings only 825,519 (11,466 / 12,005). The refinements cost the human and elf about 280 triangles each (2.6% in the crowd), from the denser face and from hands that keep their atlas seams. That puts the elf, whose long hair is the heaviest piece, 1–2% over the 12k budget whenever she wears a mantle. Software rendering can't measure M1 frame time; check F3 on the Mac.
+24 travellers at play zoom, 96 draw calls each time: human and elf 805,125 primitives (11,183 triangles a character, 12,270 at most), against 784,701 (10,899 / 11,986) before the refinements; all seven models 812,697 (11,288 / 12,005 in that mix); halflings only 825,519 (11,466 / 12,005). The refinements cost the human and elf about 280 triangles each (2.6% in the crowd), from the denser face and from hands that keep their atlas seams. That puts the elf, whose long hair is the heaviest piece, 1–2% over the 12k budget whenever she wears a mantle. Software rendering can't measure M1 frame time; check F3 on the Mac.
 
 ### Known compromises
 
@@ -100,7 +108,7 @@ Every improvement below was first switched on only for the halflings, so the app
 
 [Four bodies in flax](art/characters/dwarf-line.jpg) · [Faces](art/characters/dwarf-faces.jpg) · [Rear view](art/characters/dwarf-back.jpg) · [Hoods](art/characters/dwarf-hoods.jpg) · [Six clips slowed for review](art/characters/dwarves.mp4)
 
-In solo play, **F7** cycles human → elf → male dwarf → female dwarf → halfling man → halfling woman → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
+In solo play, **F7** cycles human → Human New → elf → male dwarf → female dwarf → halfling man → halfling woman → human. The satchel mirror follows the choice. Start directly with `-- --dwarf_m` or `-- --dwarf_f`. As with the elf, the choice lasts for the solo session. It stays out of saves and network messages.
 
 The dwarves stand about 1.39 m tall including hair. Both have broader shoulders, short legs, full-size feet and round ears. He has a copper beard with two bound plaits and a swept moustache. She has temple braids and a coiled knot held by a brass pin. The hood replaces scalp hair, leaving the beard. A wide leather belt with a diamond buckle and studs ties the two outfits together.
 
@@ -141,7 +149,7 @@ One skinned mesh and one material per character. [character.gd](../game/characte
 
 [traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
 
-**Playing as the elf.** In solo play press **F7** to switch through all four bodies. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
+**Playing as the elf.** In solo play press **F7** to switch through all seven models. It isn't saved or sent anywhere. Launching with `-- --elf` starts as the elf. A networked race choice needs a field in the character record, the character screen and protocol.gd with config/version. That's a small change, but it touches accounts, so I propose it for the next milestone. Ula, the salt dyer, is now an elf, so the race appears in the world.
 
 **What a character creator would need next.** Each of these is a colour or a piece swap, not a new model. A creator would need: body choice; skin, hair and eye colour from a curated palette; two or three more hair pieces per body built by the same generator (a braid, cropped hair, loose long hair); beard on or off; and perhaps one face variant per body made from MakeHuman's own face targets. It also needs a save field and the networked race field above. Height and build sliders would need a new skeleton fit per character, so I'd leave those out.
 
