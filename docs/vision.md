@@ -2,6 +2,8 @@
 
 **Confirmed.** Build an original spiritual successor to Clan Lord. A player who knows a safe passage, recognizes a creature's habits or can rescue a stranger has something valuable to offer. Discovery should change what players can do together.
 
+In [The Tidal Gate](art/concepts/README.md), a Thoom scholar reads the mechanism and a Ghorak Zo fighter pulls the chain. Both see daylight through the opening. Use this as the model for shared discovery. What can one player learn that changes what a companion does next?
+
 The world has room for eccentric humor, unsettling mysteries and serious philosophical questions. Exile is a possible theme. The title, setting and origin story remain open. Give the peoples, geography and cultures their own histories. Explore an aquatic civilization and a large highland people early in concept design.
 
 ## The prototype and the game world

@@ -2,6 +2,8 @@
 
 **Confirmed direction.** Painterly realism with grounded proportions, hand-shaped silhouettes and occasional eccentric architecture. Use the warmth of the coastal study, the woodland's directional light and the cave's contrast between cool shadows and amber landmarks. Keep the walking surface quieter than the edges. Test readability at gameplay scale before adding texture detail.
 
+Start visual reviews with [The Tidal Gate](art/concepts/README.md). Follow the line from the dial to the doors at play zoom. Keep the route visible between characters, reserve bright accents for changes players need to notice and leave the centre free of interface panels.
+
 ## The Clearing
 
 Use [the overhead plan](coast.md) for geography only. In gameplay, start with a fixed elevated view at 34 degrees with a 25-degree vertical field of view and a centered character around 8% of viewport height. Test limited zoom. Keep the burnt-orange mantle distinct against meadow greens, slate rock and teal water. Pair it with a dark teal tunic, a plain belt and leather boots. Try a hanging bronze ring on the arch as an unexplained detail.

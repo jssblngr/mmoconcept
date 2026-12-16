@@ -1,5 +1,7 @@
 # The Clearing · POC 0.36 · The Online World
 
+**Future direction** · [The Tidal Gate, encounter paintings and character sheets](art/concepts/README.md) guide upcoming work. The playable build is described below.
+
 **Built and tested on Linux. Ready for the first real online playtest.** A friend on Windows and you on a Mac can share one persistent world over the internet, with accounts, encryption, player-owned travelers and a server that keeps running without you. See the [host guide](host-guide.md), [player guide](player-guide.md), [design](multiplayer.md), [decisions](decisions.md#036--the-online-world) and [test results](playtesting.md#036--the-online-world).
 
 ![Sign-in gate](art/online/login.jpg)

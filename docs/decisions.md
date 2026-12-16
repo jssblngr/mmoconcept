@@ -1,5 +1,7 @@
 # Decisions to preserve
 
+**Creator direction · Cooperative discovery.** [The Tidal Gate](art/concepts/README.md) is the primary reference for shared puzzles. Design for players to exchange knowledge, act together and see a shared result. Use the [current character sheets](art/concepts/README.md#character-sheets) for likeness across all seven peoples.
+
 | Topic | Decision and reason |
 | --- | --- |
 | Collaboration | The creator wants candid technical and creative pushback. Test risky assumptions cheaply on the actual target hardware. |

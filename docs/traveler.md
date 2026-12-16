@@ -1,5 +1,7 @@
 # Characters · humans, elves, dwarves and halflings
 
+Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
+
 ## 0.37 follow-up · Halflings, and a sharper workflow
 
 ![Human, elf, halfling man and halfling woman](art/characters/halfling-lineup.jpg)

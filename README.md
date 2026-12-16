@@ -1,6 +1,8 @@
 # mmoconcept
 The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.36 puts the continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood online. Friends join one persistent world over the internet with their own accounts. F5 still plays solo.
 
+**Design reference** · [The Tidal Gate and all 14 character sheets](docs/art/concepts/README.md). A Thoom scholar solves a tidal puzzle while a Ghorak Zo fighter opens the gate. This is the kind of cooperation we want to build.
+
 To run a world for friends, see the [host guide](docs/host-guide.md). To join one, see the [player guide](docs/player-guide.md). The [walkthrough](docs/project-status.md) has the first online playtest route.
 
 ## Play together on one Mac

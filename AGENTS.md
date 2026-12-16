@@ -2,6 +2,8 @@
 
 Start with [current status](docs/project-status.md). Check the checkout, recent commits and local edits. Read only the topic pages and source needed for the task. The creator leads design and tests on a Mac. Codex handles engineering, design critique, verification and documentation.
 
+For character, environment, interface and encounter work, consult [The Tidal Gate and the concept gallery](docs/art/concepts/README.md). Use the current sheets for likeness and The Tidal Gate for cooperative discovery. Check changes against the relevant painting at play zoom. Keep proposed mechanics separate from implemented behaviour.
+
 - For class, healing, rescue or training design, read [creator decisions and Puddleopedia research](docs/puddleopedia.md). Distinguish verified sources, creator decisions and proposals. Check for a private reading copy when researching the reference.
 - Challenge expensive or fragile choices. Explain the trade-off in plain language and suggest the smallest experiment that could resolve it. Protect discovery, character identity and movement feel. Distinguish creator decisions, prototype tuning and future proposals.
 - Work within the requested milestone. Keep the zero-budget M1 Air target in mind. Record provenance and redistribution terms before adding third-party assets. Use original worldbuilding.
