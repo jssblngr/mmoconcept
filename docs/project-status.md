@@ -1,4 +1,10 @@
-# The Clearing · POC 0.36 · The Online World
+# The Clearing · POC 0.37 · Training Ledger
+
+Press E at Bram, take Fitness and Renewal, then L to start one. Hunt a rat, switch and switch back to check both progress bars. Earn two ranks, renew at Bram and try a third lesson south of the yard after choosing a profession. Check [teachers](player-guide.md#training) and [tuning](economy.md#instruction). Upgrade client and host together. Mac feel and progression pacing still need a playtest.
+
+![Training Ledger](art/training-ledger.png)
+
+## 0.36 · The Online World
 
 **Built and tested on Linux. Ready for the first real online playtest.** A friend on Windows and you on a Mac can share one persistent world over the internet, with accounts, encryption, player-owned travelers and a server that keeps running without you. See the [host guide](host-guide.md), [player guide](player-guide.md), [design](multiplayer.md), [decisions](decisions.md#036--the-online-world) and [test results](playtesting.md#036--the-online-world).
 

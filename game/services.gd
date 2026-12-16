@@ -77,16 +77,8 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 			result.close = true
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
-	elif id=="master" and key in Wardrobe.LESSONS:
-		book.study(key)
-		result.message = key+" it is. From here on, every hard fight counts toward it. "+book.lesson()+"."
-	elif id=="master" and key=="review":
-		result.message = book.lesson()+". "
-		for subject in Wardrobe.LESSONS:
-			var rank = book.rank_for(book.lessons[subject])
-			result.message += subject+" — "+("untried" if not book.lessons[subject] else "a start" if not rank else "strong" if rank>2 else "improved")+". "
-		if book.practice>=180:
-			result.message += "You’ve outgrown the rats."
+	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:
+		result.message = book.collect(id,key)
 	elif id=="host" and key=="pay" and book.wages():
 		result.message = "Three glints. And if anyone asks, those were very large rats."
 	elif Wardrobe.ITEMS.has(key):

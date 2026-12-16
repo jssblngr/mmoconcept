@@ -262,7 +262,7 @@ func bite(s: Creature, direction: Vector2):
 	s.lunge = .28
 	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
-	if rng.randf()<.06+.24*guard*(1-exposure):
+	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge:
 		log_event("You evade the bite.")
 		return
 	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)
@@ -347,14 +347,15 @@ func strike(who:="",tick:=0):
 		player.swing_direction = motion.point.direction_to(target.point)
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
-		if rng.randf()<Player.MISS_CHANCE:
+		if rng.randf()<player.miss:
 			log_event("Your swing misses.")
 		else:
 			if who:
 				target.contributors[who] = tick
 				if target.definition!=RAT and target.point.distance_to(motion.point)<=CONTACT+.14:
 					target.quarry = who
-			target.health -= 1
+			var damage := 2 if player.bonus_hit>0 and rng.randf()<player.bonus_hit else 1
+			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
 				engaged = null

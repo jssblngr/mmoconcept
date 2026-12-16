@@ -26,8 +26,11 @@ func run():
 	var m = scene.motion
 	write("",JSON.stringify({"bag":{"silk":2},"worn":{"Mantle":"tide","Head":"crown"},"practice":93}))
 	check(b.restore(path) and b.practice==93 and b.bag.silk==2 and b.worn.Head=="crown","migrate v1")
-	b.study("Poise")
-	b.study("Endurance")
+	b.profession = "Fighter"
+	b.collect("guard","Poise")
+	b.manage("Poise","train")
+	b.collect("captain","Endurance")
+	b.manage("Endurance","train")
 	check(b.lessons.Poise==93 and scene.fight.player.capacity==106 and b.lessons.Endurance==0,"allocate practice once")
 	m.point = Vector2(31,30)
 	scene.fight.player.health = 17
@@ -80,7 +83,7 @@ func run():
 		write("",JSON.stringify(d))
 		check(not fresh.restore(path) and fresh.file=="","reject bad currency")
 	d.glints = 16
-	d.version = 6
+	d.version = 7
 	write("",JSON.stringify(d))
 	check(not fresh.restore(path),"unknown future save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

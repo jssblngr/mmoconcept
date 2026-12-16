@@ -126,6 +126,7 @@ func _ready():
 	)
 	add_child(panel)
 	panel.changed.connect(equip)
+	panel.ledger_action.connect(manage_lesson)
 	panel.dismissed.connect(panel.toggle)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
@@ -245,6 +246,7 @@ func _unhandled_input(event):
 				if panel.visible:
 					panel.toggle()
 			KEY_I: open_bag()
+			KEY_L: open_bag(true)
 			KEY_M: mend_self()
 			KEY_E: interact()
 			KEY_V:
@@ -431,11 +433,22 @@ func equip():
 	fight.log_event("Changed your attire.")
 	persist()
 
-func open_bag():
+func manage_lesson(skill: String,verb: String):
+	if fight.player.health<=0:
+		return
+	if net:
+		net.send("ledger",skill,verb)
+	elif book.manage(skill,verb):
+		refresh()
+		persist()
+
+func open_bag(training:=false):
 	survey(false)
 	talk.hide()
 	stop()
-	panel.toggle()
+	if panel.visible and panel.ledger!=training:
+		panel.toggle()
+	panel.toggle(training)
 
 func reset(wipe: bool):
 	talk.hide()
@@ -477,6 +490,7 @@ func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
 	if book.learn(kind)>0:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
+	panel.queue_redraw()
 	var items := book.spoils(kind)
 	persist()
 	if items.is_empty():

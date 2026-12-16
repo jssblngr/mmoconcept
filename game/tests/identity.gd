@@ -30,7 +30,8 @@ func run():
 		w.action(g,3,"answer","care","pledge "+role)
 		check(b.profession=="Traveller" and not b.stone,"early refusal")
 		b.learn(f.RAT)
-		b.study("Poise")
+		b.collect("master","Renewal")
+		b.manage("Renewal","train")
 		w.action(g,4,"answer","care","pledge "+role)
 		check(b.profession=="Traveller","no review")
 		w.action(g,5,"answer","care",role)
@@ -50,8 +51,9 @@ func run():
 		w.action(g,12,"answer","care","pledge "+role)
 		w.action(g,13,"answer","care","Healer")
 		w.action(g,14,"answer","care","pledge Healer")
-		b.study("Endurance")
-		check(b.profession==role and b.stone==(role=="Healer") and b.lessons.Poise==12,"permanent")
+		b.collect("master","Fitness")
+		b.manage("Fitness","train")
+		check(b.profession==role and b.stone==(role=="Healer") and b.lessons.Renewal==12,"permanent")
 		w.leave(role)
 		w.join(role,7)
 		check(w.people[role].book.profession==role,"rejoin")
@@ -68,7 +70,9 @@ func run():
 	b.visits = ["master"]
 	b.glints = 9
 	b.add("fern")
-	b.study("Poise")
+	b.profession = "Fighter"
+	b.collect("guard","Poise")
+	b.manage("Poise","train")
 	b.learn(f.RAT)
 	f.motion.point = Vector2(48,22)
 	f.player.health = 41

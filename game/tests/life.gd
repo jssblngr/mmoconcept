@@ -54,7 +54,11 @@ func run():
 		scene.fight.rng.seed = 123
 		book.rolls.seed = 23
 		walk(Vector2(38,20.7))
-		speak("master","Endurance")
+		book.profession = "Fighter"
+		walk(Vector2(37,16.25))
+		speak("captain","Endurance")
+		scene.manage_lesson("Endurance","train")
+		walk(Vector2(38,20.7))
 		walk(Vector2(50,22))
 		for i in range(2,7):
 			var enemy = scene.fight.actors[i]
@@ -71,7 +75,9 @@ func run():
 			step(Vector2.ZERO)
 		check(p.health==108,"resident healing")
 		walk(Vector2(38,20.7))
-		speak("master","Poise")
+		walk(Vector2(33,16.25))
+		speak("guard","Poise")
+		scene.manage_lesson("Poise","train")
 		check(book.lessons.Endurance>40 and book.focus=="Poise","retain investment")
 		walk(Vector2(29.55,21))
 		walk(Vector2(29.55,24.15))
@@ -111,7 +117,7 @@ func run():
 		check(m.point==Vector2(50,31) and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
 		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
-		check(book.visits.size()==6 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
+		check(book.visits.size()==7 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
 		p.health = 0
 		scene._physics_process(DT)
 	elif phase=="fallen":

@@ -446,3 +446,9 @@ The suite walks the character across open ground and records the camera once per
 The camera stayed locked to the drawn character in every run. Everything is drawn about one step (17 ms) behind the simulation. This is the usual cost of interpolation, and small next to typical internet delay. It has not yet been felt on the Mac.
 
 **Mac check.** Pull main, press F5 and walk in long lines across the farmland with F3 on. Watch the ground and the camera for small hitches, then compare with Windows.
+
+## 0.37 · Training Ledger
+
+From game, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/training.gd`. The new suite covers profession and teacher checks, a three-slot ledger, the 50% switch, renewal and overflow, removal confirmation, Fitness and Vanguard, trained care, saved Spirit above 100 and invalid material. The shared hunt now collects Renewal at Bram and activates it separately, then checks persistence after restart.
+
+Linux Godot 4.7.2 passed the seven original suites, care, identity, expedition, accounts, sharing, select, training, life, shared and 48 online checks. The [800 × 450 ledger](art/training-ledger.png) was inspected with Mesa software rendering. No Mac performance or human pacing results yet.

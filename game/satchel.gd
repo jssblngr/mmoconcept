@@ -1,6 +1,11 @@
 extends "res://vellum.gd"
 
 signal request_change(id: String,remove: bool)
+signal ledger_action(skill: String,action: String)
+var ledger := false
+var confirm := ""
+var controls := {}
+const PAGE := Rect2(21,558,306,36)
 signal changed
 signal dismissed
 const ACTION := Rect2(21,513,306,37)
@@ -47,15 +52,21 @@ func refresh(profile):
 	worn = book.worn.values().has(selected)
 	queue_redraw()
 
-func toggle():
+func toggle(training:=false):
 	visible = not visible
-	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible else SubViewport.UPDATE_DISABLED
+	ledger = training and visible
+	confirm = ""
+	controls.clear()
+	update_mirror()
 	if visible:
 		hover = get_local_mouse_position()
 		queue_redraw()
 
+func update_mirror():
+	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and not ledger else SubViewport.UPDATE_DISABLED
+
 func _process(dt):
-	if visible:
+	if visible and not ledger:
 		actor.pose(Vector2.ZERO,dt,state,false)
 
 func _gui_input(event):
@@ -66,6 +77,22 @@ func _gui_input(event):
 		var p: Vector2 = event.position
 		if p.y<50 and p.x>298:
 			dismissed.emit()
+		elif PAGE.has_point(p):
+			ledger = not ledger
+			update_mirror()
+			confirm = ""
+			controls.clear()
+		elif ledger:
+			for rect in controls:
+				if rect.has_point(p):
+					var pair = controls[rect]
+					if pair[1]=="remove" and confirm!=pair[0]:
+						confirm = pair[0]
+					else:
+						confirm = ""
+						if pair[1]!="cancel":
+							ledger_action.emit(pair[0],pair[1])
+					break
 		elif p.y>=268 and p.y<=313:
 			actor.rotation.y += .85 if p.x<174 else -.85
 		elif HOOD.has_point(p) and book.worn.Mantle:
@@ -105,6 +132,11 @@ func _draw():
 	slots.clear()
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
 	frame(Rect2(6,6,336,598),Color.TRANSPARENT,Color("615638"))
+	frame(PAGE,DARK,GOLD if PAGE.has_point(hover) else MUTED)
+	title("I  ·  Satchel" if ledger else "L  ·  Ledger  ·  "+book.lesson(),581,14,PAPER)
+	if ledger:
+		draw_ledger()
+		return
 	title(book.profession,38,23,GOLD)
 	title("×",36,24,PAPER,296,46)
 	for i in 6:
@@ -136,4 +168,47 @@ func _draw():
 	title(("Worn   ·   " if worn else "")+item.slot+"   ·   Appearance" if item.slot else "Trade good",504,13,GOLD)
 	frame(ACTION,Color("344838") if ACTION.has_point(hover) else Color("203630"),GOLD)
 	title(("Remove" if worn else "Equip") if item.slot else "Stored in satchel",538,16)
-	title(book.lesson(),583,14,MUTED)
+
+func ledger_button(rect: Rect2,skill: String,verb: String,label: String):
+	controls[rect] = [skill,verb]
+	frame(rect,Color("354334") if rect.has_point(hover) else DARK,GOLD if verb=="train" else MUTED)
+	title(label,int(rect.position.y)+21,14,PAPER,int(rect.position.x),int(rect.size.x))
+
+func draw_ledger():
+	controls.clear()
+	title("Training Ledger",39,23,GOLD)
+	title("×",36,24,PAPER,296,46)
+	title("%d / %d lessons    ·    %d practice saved"%[book.materials.size(),book.Training.SLOTS,book.reserve],66,14,MUTED)
+	var y := 84
+	for skill in book.materials:
+		var level: int = book.level(skill)
+		var remaining: int = book.materials[skill]-level
+		var teacher: String = book.Training.teacher(book.profession,skill)
+		var active: bool = book.focus==skill
+		frame(Rect2(18,y,312,121),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
+		title("%s   ·   Rank %d"%[skill,level],y+25,17,GOLD)
+		var status := "%d%%    ·    %d %s left"%[book.percent(skill),remaining,"rank" if remaining==1 else "ranks"]
+		if not teacher:
+			status = "Legacy lesson  ·  Restricted"
+		elif not remaining:
+			status = "Mastered" if skill=="Fitness" and level==book.Training.FITNESS_CAP else "Renew with "+book.Training.COURSES[teacher].name
+		title(status,y+48,14,PAPER)
+		draw_rect(Rect2(34,y+58,280,4),INK)
+		draw_rect(Rect2(34,y+58,2.8*book.percent(skill),4),GOLD)
+		if confirm==skill:
+			ledger_button(Rect2(31,y+75,132,32),skill,"cancel","Keep")
+			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Lose %d%% · Remove"%book.percent(skill))
+		else:
+			if remaining and teacher and not active:
+				ledger_button(Rect2(31,y+75,132,32),skill,"train","Train")
+			else:
+				title("Training" if active else "Inactive",y+96,14,GOLD,31,132)
+			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove…")
+		y += 131
+	if not book.materials:
+		title("Visit Bram by the yard",223,18,GOLD)
+		title("west of Sella’s well.",248,16,PAPER)
+		title("Collect a lesson, then train here.",284,15,MUTED)
+	title("Switch freely. Removing a lesson",501,14,MUTED)
+	title("loses only its unfinished rank.",521,14,MUTED)
+	title("Saved practice goes to your next lesson.",542,13,PAPER)

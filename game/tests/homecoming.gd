@@ -16,7 +16,7 @@ func run():
 			scene.stop()
 			scene.converse("master")
 		if frame==21:
-			scene.respond("Poise")
+			scene.respond("Fitness")
 		if frame==30:
 			scene.talk.hide()
 		if frame==44:

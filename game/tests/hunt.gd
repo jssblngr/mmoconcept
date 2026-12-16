@@ -49,7 +49,7 @@ func run():
 	book.file = path
 	fight.rng.seed = 123
 	book.rolls.seed = 23
-	check(scene.motion.obstacles.size()==877 and scene.motion.walls.size()==54,"terrain collision count")
+	check(scene.motion.obstacles.size()==881 and scene.motion.walls.size()==54,"terrain collision count")
 	var outfit = scene.hero.skeleton.get_node("Outfit")
 	var original = outfit.mesh
 	check(not book.change("tide",false),"cannot equip an absent cape")

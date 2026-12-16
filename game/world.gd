@@ -217,6 +217,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="pull":
 		pull(g)
 		return {}
+	elif verb=="ledger":
+		if not g.book.manage(id,key):
+			return {}
 	elif verb=="wear" and key in ["on","off"]:
 		if not g.book.change(id,key=="off"):
 			return {}

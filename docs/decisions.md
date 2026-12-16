@@ -108,3 +108,9 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 - **The player list.** It shows online names and who you share with. It never shows location, Health, profession or level.
 
 **Open questions for playtest.** Is 10% enough to feel like a gift without becoming a tax? Should recipients be able to refuse a share? Today anyone can share with anyone, which also lets a sharer sense a stranger's region after three minutes. Is three minutes the right time to mature? Does the S U S U pattern emerge without being taught?
+
+## 0.37 · Training Ledger
+
+The creator wants NPC pickup, portable activation, separate progress, limited lessons, profession gates and a capped public path to physical training. A lesson is the material you carry. A rank is a permanent improvement. Only removing the lesson forfeits partial progress.
+
+Prototype choices are three slots, two ranks per visit, four ranks of Fitness, and grouped instructors in the yard. Unfocused gains and excess practice at exhaustion wait for the next selection. [Combination weights](economy.md#instruction) are original tuning informed by the community calculator. Try one full renewal cycle before deciding whether to add capacity equipment or distant experts. Watch for players banking an entire lesson before their first visit.

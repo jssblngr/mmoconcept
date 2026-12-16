@@ -57,7 +57,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Endurance==111 and coast.book.glints==2,"resume after restart")
+			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==111 and coast.book.glints==2,"resume after restart")
 		else:
 			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
 		quit()
@@ -105,8 +105,10 @@ func run():
 		net.send("wear","hood","on")
 		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
 		coast.converse("master")
-		coast.respond("Endurance")
-		await until(func():return coast.book.focus=="Endurance","study")
+		coast.respond("Renewal")
+		await until(func():return "Renewal" in coast.book.materials,"lesson collected")
+		coast.manage_lesson("Renewal","train")
+		await until(func():return coast.book.focus=="Renewal","study")
 		await until(func():return not coast.bundles.is_empty() and coast.motion.point.x>39,"bundle")
 		coast.interact()
 		await until(func():return coast.book.bag.has("grain"),"gather")
@@ -265,7 +267,7 @@ func stage_hunt():
 	m.point = Vector2(22,21)
 	await until(func():return a.book.worn.Mantle=="fern","dressed")
 	m.point = Vector2(38,20.7)
-	await until(func():return a.book.focus=="Endurance","enrolled")
+	await until(func():return a.book.focus=="Renewal","enrolled")
 	m.point = Vector2(40,21)
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
 	await until(func():return a.book.glints==2,"paid for grain")

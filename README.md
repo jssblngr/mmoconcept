@@ -20,6 +20,10 @@ Take the paving south past Bram to the tide clock. Meet Tarn and look for a comp
 
 New Travellers wear a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
 
+## Training Ledger · 0.37
+
+Collect a lesson from Bram west of the well. Press **L** to train or switch between three lessons. Return to the teacher after two ranks. See the [teacher list](docs/player-guide.md#training).
+
 ## Choose a path
 
 Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Toggle **Mend self** with the mouse or **M**. You can mend yourself while helping a companion. The two Spirit costs add together and the Health drain doubles while both run.
