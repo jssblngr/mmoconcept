@@ -14,6 +14,8 @@ const Sharing = preload("res://server/sharing.gd")
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
 # and keeps exact positions of distant travelers off other clients.
 const INTEREST := 50.0
+const MAX_PENDING := 8    # steering inputs held at most; older ones are skipped
+const GUESS_TICKS := 6    # repeat the last direction this long while inputs are late
 var storage: String
 var sharing = Sharing.new(self)
 # [character name, line] for the host to deliver to that character only.
@@ -32,7 +34,9 @@ class Guest:
 	var who := ""
 	var peer := 0
 	var expires := 0
-	var sequence := 0
+	var sequence := 0     # newest steering input received
+	var simulated := 0    # newest input the server's position accounts for
+	var pending := {}     # received inputs waiting for their tick, by sequence
 	var received := 0
 	var request := 0
 	var speech := -60
@@ -132,6 +136,8 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.peer = peer
 	g.request = 0
 	g.sequence = 0
+	g.simulated = 0
+	g.pending.clear()
 	g.speaker = ""
 	g.book.reviewing = ""
 	g.changed = true
@@ -184,9 +190,37 @@ func steer(g: Guest,seq: int,direction: Vector2,active: bool):
 	if active!=g.active or (active and direction.distance_squared_to(g.direction)>.0004):
 		g.idle_tick = tick
 	g.sequence = seq
-	g.direction = direction.limit_length()
-	g.active = active
 	g.received = tick
+	if seq<=g.simulated:
+		# Late: its tick already ran on a guess. Steer the next guesses instead.
+		g.direction = direction.limit_length()
+		g.active = active
+	else:
+		g.pending[seq] = [direction.limit_length(),active]
+		while g.pending.size()>MAX_PENDING:
+			g.pending.erase(g.pending.keys().min())
+
+# Clients predict one move per input and send one input per tick, but packets
+# arrive in bursts: a display faster than 60 Hz sends two in one frame and none
+# in the next. Taking only the newest input each tick let the server move a
+# different number of times than the inputs it acknowledged, so the client
+# corrected by a whole step several times a second. Instead consume inputs in
+# order, one per tick. If the next one hasn't arrived, repeat the last direction
+# and count it as used; when walking straight the guess is exact. The server
+# still moves once per tick, so sending extra inputs gains no speed.
+func consume(g: Guest):
+	var next := g.simulated+1
+	if g.pending.is_empty():
+		if g.simulated>0 and tick-g.received<=GUESS_TICKS:
+			g.simulated = next
+		return
+	if not g.pending.has(next):
+		next = g.pending.keys().min()   # lost input, or a fresh sequence
+	var input: Array = g.pending[next]
+	g.pending.erase(next)
+	g.simulated = next
+	g.direction = input[0]
+	g.active = input[1]
 
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
 	if not g.peer or number<=g.request:
@@ -308,6 +342,7 @@ func step():
 		if g.speaker and (Residents.nearest(g.fight.motion.point)!=g.speaker or g.threatened() or g.fight.player.health<=0):
 			g.speaker = ""
 			g.book.reviewing = ""
+		consume(g)
 		if tick-g.received>20 and (g.active or g.fight.care.self_active):
 			g.active = false
 			g.fight.care.release()
@@ -425,7 +460,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.sequence,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood]
 	var piles := {}
 	for n in drops:
 		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:
