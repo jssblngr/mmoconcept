@@ -129,6 +129,8 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 
 **Creator decision, after seeing the halfling report.** Apply the same refinements to the human and elf, then merge to main. Done: human, elf and halflings are built the same way. The elf in a mantle now sits 1–2% over the 12k triangle budget; whether to thin her is open.
 
+**Creator decision.** Remove the residents' primitive hats. Done in neighbors.gd; nothing replaces them yet.
+
 **Merging with the dwarves.** The dwarf pair was made on main while the halflings were made on a branch. Both are kept. One generator builds all six bodies and one set of tables in character.gd drives them in the game. The dwarves keep their first cut: the refinements are switched off for them, so their models are exactly the ones reviewed on main. Refining them is the creator's call.
 
 **Proposed next.** A networked body choice (character record, protocol.gd and config/version together). A halfling resident. Whether small bodies should ever differ in play is a design question for the creator, not an engineering default.

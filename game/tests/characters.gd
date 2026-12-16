@@ -239,7 +239,7 @@ func run():
 			camera.look_at(Vector3(0,.9,0))
 			await shot(folder,"%s_play%d"%[mode,int(zoom)])
 	if mode=="residents":
-		# Everyone in Kettlewick as the village dresses them, hats included.
+		# Everyone in Kettlewick as the village dresses them.
 		for p in people:
 			p.free()
 		var village = load("res://neighbors.gd").new()

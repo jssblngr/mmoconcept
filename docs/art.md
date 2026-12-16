@@ -136,6 +136,6 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 **The human and elf, refined.** The same two people, rebuilt with the halflings' workflow: seam-free necks, lips placed from the mesh, level hems and cuffs, straight-falling skirts and slightly fuller mantles. [Heads before and after](art/characters/refined-heads.jpg) · [Looks](art/characters/refined-looks-a.jpg) · [More looks](art/characters/refined-looks-b.jpg). The other character pictures on this page predate that step.
 
-**Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. Hats on residents are still primitives.
+**Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. The residents' hats, which were squashed spheres and discs, were removed at the creator's request. Vey, Nib, Ula and Sella are now told apart by clothes, hair and build alone; real hats would be new pieces from the character generator.
 
 Provenance, rebuild and cost are in the [character record](traveler.md).

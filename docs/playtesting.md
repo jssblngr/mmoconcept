@@ -549,3 +549,5 @@ With Healer linen, circlet and Fern, the male and female outfits measured 13,044
 **Renders.** [All six in a line](art/characters/six-lineup.jpg), main's dwarf review stills, both dwarf heads, and the coast scene as each of the six with the satchel open were inspected. Crowd of 24, 96 draw calls each time: human and elf 805,125 primitives; all six bodies 846,543 (11,758 triangles a character, 13,759 at most); dwarves only 897,831 (12,471 / 13,829). The dwarves are the heaviest bodies and sit above the 12k budget, as main's record already says.
 
 **Mac check.** F7 through all six bodies, then the routes in [project status](project-status.md). Nothing here was run on a Mac or an Apple GPU.
+
+**Then: residents' hats removed.** The creator asked for the sphere-and-disc hats on Vey, Nib, Ula and Sella to go. neighbors.gd no longer adds them. Linux, Godot 4.7.2: the seven suites, `sh tools/life.sh` and `sh tools/shared.sh` passed before (the merge above) and after. The [residents sheet](art/characters/residents.jpg) was re-rendered and inspected. Not seen on a Mac.

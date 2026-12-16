@@ -20,7 +20,7 @@ A new human traveller and a new elf, built by script on one shared skeleton with
 1. Pull and press F5. Look at your traveller up close in the satchel (I). Change shirts, including the white linen if your traveller is a Healer, plus the pants, boots, each mantle you own and the hood. Zoom in: do the shirts and mantles read as wool and linen, and the boots as leather? With the hood up, does the brim sit on the brows and shade the eyes?
 2. Press **F7** to cycle human → elf → male dwarf → female dwarf → halfling man → halfling woman → human. Repeat step 1 on both dwarves. The choice lasts for this solo session.
 3. Walk, run, fight a rat and let yourself fall, once in Ember and once in a long mantle on each body. Watch for arms through cloaks, and for legs through the tunic hem.
-4. Visit Kettlewick. Ula is now an elf; Orris and Bram have real beards.
+4. Visit Kettlewick. Ula is now an elf; Orris and Bram have real beards. Vey, Nib, Ula and Sella no longer wear hats: can you still tell them apart at play zoom?
 5. Check F3 at normal and maximum zoom in the common, against your earlier 60 FPS.
 6. Tell me how the faces, ears, hair and the head size feel at play zoom, and which garment looks least natural.
 

@@ -21,17 +21,6 @@ func populate(land):
 		actor.time = p.x
 		actors[id] = actor
 		land.solid(p.x,p.y,.24)
-		var head := BoneAttachment3D.new()
-		actor.skeleton.add_child(head)
-		head.bone_name = "Head"
-		if id in ["reed","factor","loom"]:
-			var tint := "54375e" if id=="reed" else "a55527" if id=="factor" else "29706c"
-			land.part(head,SphereMesh.new(),Vector3(.025,.236,0),Vector3(.39,.19,.38),tint).rotation.z=.18
-			land.part(head,CylinderMesh.new(),Vector3(0,.192,0),Vector3(.67 if id=="reed" else .38,.038,.59 if id=="reed" else .41),"e3ad54")
-			land.part(head,SphereMesh.new(),Vector3(.127,.35,0),Vector3(.069,.32,.043),"ffe4a3").rotation.z=-.47
-		if id=="care":
-			land.part(head,SphereMesh.new(),Vector3(0,.213,.117),Vector3(.25,.24,.23),"c7b98f")
-			land.part(head,CylinderMesh.new(),Vector3(0,.19,0),Vector3(.254,.07,.273),"ede9c7")
 
 func animate(point: Vector2,dt: float):
 	elapsed += dt
