@@ -8,25 +8,30 @@ const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"p
 # The order is also the order F7 steps through in solo play.
 const BODIES := {"human":preload("res://art/character/human.glb"),"elf":preload("res://art/character/elf.glb"),
 	"dwarf_m":preload("res://art/character/dwarf_m.glb"),"dwarf_f":preload("res://art/character/dwarf_f.glb"),
-	"halfling_m":preload("res://art/character/halfling_m.glb"),"halfling_f":preload("res://art/character/halfling_f.glb")}
+	"halfling_m":preload("res://art/character/halfling_m.glb"),"halfling_f":preload("res://art/character/halfling_f.glb"),
+	"elf_m":preload("res://art/character/fine/elf_m.glb")}
+# The fine-detail trial (tools/fine.py): a body that is one fixed outfit with
+# its own painted maps instead of dyed pieces. Colour, then normal/roughness/metal.
+const FINE := {"elf_m":[preload("res://art/character/fine/elf_m_albedo.png"),preload("res://art/character/fine/elf_m_normal.png")]}
+const FINE_SHADER := preload("res://art/character_fine.gdshader")
 const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":preload("res://art/character/elf_skin.png"),
 	"dwarf_m":preload("res://art/character/dwarf_m_skin.png"),"dwarf_f":preload("res://art/character/dwarf_f_skin.png"),
 	"halfling_m":preload("res://art/character/halfling_m_skin.png"),"halfling_f":preload("res://art/character/halfling_f_skin.png")}
 const NAMES := {"human":"human","elf":"elf","dwarf_m":"male dwarf","dwarf_f":"female dwarf",
-	"halfling_m":"halfling man","halfling_f":"halfling woman"}
+	"halfling_m":"halfling man","halfling_f":"halfling woman","elf_m":"male elf (fine-detail trial)"}
 # Each body is bound to a skeleton, and the body named here carries its clips.
 const RIGS := {"human":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
-	"halfling_m":"halfling_m","halfling_f":"halfling_m"}
+	"halfling_m":"halfling_m","halfling_f":"halfling_m","elf_m":"human"}
 # Drawn size against the body that defines the skeleton.
-const DRAW := {"human":1.0,"elf":1.035,"dwarf_m":1.0,"dwarf_f":1.0,"halfling_m":1.0,"halfling_f":.955}
+const DRAW := {"human":1.0,"elf":1.035,"dwarf_m":1.0,"dwarf_f":1.0,"halfling_m":1.0,"halfling_f":.955,"elf_m":1.06}
 # Height against the human, for what is drawn around a character.
-const STATURE := {"human":1.0,"elf":1.0,"dwarf_m":.78,"dwarf_f":.78,"halfling_m":.64,"halfling_f":.61}
+const STATURE := {"human":1.0,"elf":1.0,"dwarf_m":.78,"dwarf_f":.78,"halfling_m":.64,"halfling_f":.61,"elf_m":1.0}
 # Ground covered by one walk and one run cycle, as tools/characters.py baked
 # them and at the size the body is drawn, and the speeds between which the
 # walk hands over to the run.
 const GAIT := {"human":[1.38,3.15,1.85,4.6],"elf":[1.428,3.26,1.85,4.6],
 	"dwarf_m":[1.04,2.32,1.85,4.6],"dwarf_f":[1.04,2.32,1.85,4.6],
-	"halfling_m":[.9,2.54,1.5,3.9],"halfling_f":[.86,2.425,1.5,3.9]}
+	"halfling_m":[.9,2.54,1.5,3.9],"halfling_f":[.86,2.425,1.5,3.9],"elf_m":[1.463,3.339,1.85,4.6]}
 # By skeleton: the sword's point in the right hand's space, and the reach of
 # the swing against the human's.
 const TIP := {"human":Vector3(0,-.051,-.79),"dwarf_m":Vector3(0,-.051,-.79),"halfling_m":Vector3(0,-.041,-.526)}
@@ -69,11 +74,26 @@ static func material(body: String) -> ShaderMaterial:
 	if not materials.has(body):
 		var m := ShaderMaterial.new()
 		m.resource_name = "Character"
-		m.shader = SHADER
-		m.set_shader_parameter("atlas",SKINS[body])
-		m.set_shader_parameter("detail",DETAIL)
+		if FINE.has(body):
+			m.shader = FINE_SHADER
+			m.set_shader_parameter("albedo",FINE[body][0])
+			m.set_shader_parameter("detail",FINE[body][1])
+		else:
+			m.shader = SHADER
+			m.set_shader_parameter("atlas",SKINS[body])
+			m.set_shader_parameter("detail",DETAIL)
 		materials[body] = m
 	return materials[body]
+
+# A fine-detail body's own mesh, whole ("Outfit") or its sword, as imported.
+static func fine(body: String, piece := "Outfit") -> ArrayMesh:
+	var key := [body,piece]
+	if not meshes.has(key):
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,pieces(body)[piece])
+		mesh.surface_set_material(0,material(body))
+		meshes[key] = mesh
+	return meshes[key]
 
 # Under a hood the brim shades the brow and eyes. Heights in the bind pose.
 static func hood_shade(p: Vector3, brow: float) -> float:

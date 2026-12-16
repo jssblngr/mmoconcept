@@ -59,6 +59,20 @@ A warmer sun, cooler and deeper shade, calmer colour, sunlit patches across the 
 
 The [0.36 review](review-0.36.md) and the [creator tools now on the roadmap](roadmap.md#creator-tools--accepted-direction-from-the-036-review) come next.
 
+## Trial · a male elf close to his concept sheet · branch `claude/keen-brahmagupta-b0pd98`, not on main
+
+![Concept sheet beside the Godot render](art/characters/fine-elf-sheet.jpg)
+
+One character rebuilt with painted colour, bump and baked shadow maps, a painted and feathered hairline, alpha-cut loose hair and a modelled plait. [Heads, current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth](art/characters/fine-elf-cloth.jpg) · [Clips](art/characters/fine-elf-motion.jpg) · [In the coast beside The Tidal Gate](art/characters/fine-elf-world.jpg) · [What changed, what is short and what it costs](traveler.md#trial--a-male-elf-with-painted-maps-branch-only)
+
+**Mac route.** Check out the branch in GitHub Desktop, press F5 and wait for the import. Press **F7** six times until the log reads "male elf (fine-detail trial)". Zoom fully in, turn with V, walk, run, swing and fall. Compare with the bodies before him in the F7 cycle. Report the FPS from F3 in the common at zoom 11 and 18 beside your usual 60.
+
+**Tested on Linux.** Route, combat, traveler, hunt, replay, settlement, respawn and the three life launches passed before and after. Route now cycles seven bodies. The human, elf and halfling files rebuild byte-identical. Real renders reviewed at sheet, close-up, play and painting scale.
+
+**Not verified.** No Mac or Apple GPU run, so no frame rate. He costs 24.8k triangles and about 45 MB of video memory, two to three times the budget.
+
+**Your call.** (1) Is this the quality you want? (2) If so, should the camera come closer than zoom 11, since at today's zooms most of the gain is invisible? (3) Fixed outfits like this, or the wardrobe rebuilt this way one garment at a time?
+
 ## Decisions waiting for you
 
 1. **Where the world lives.** I recommend the smallest Linux VPS, roughly €6–7 a month, so the world stays up while your Mac sleeps. A free Oracle machine and home hosting are the alternatives. The trade-offs are in [host guide section 1](host-guide.md#1-where-to-run-it). Nothing has been bought or exposed.

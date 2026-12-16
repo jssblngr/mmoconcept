@@ -180,6 +180,25 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	var resident: Array = RESIDENTS.get(cut,[])
 	if resident and body!=resident[3]:
 		shape(resident[3])
+	if Character.FINE.has(body):
+		# A fine-detail trial body is one fixed outfit; only the sword comes and goes.
+		wearing = ["Outfit"]
+		hooded = false
+		var whole: MeshInstance3D = skeleton.get_node("Outfit")
+		whole.mesh = Character.fine(body)
+		whole.skin = Character.skin(body)
+		var blade: MeshInstance3D = skeleton.get_node_or_null("Blade")
+		if not blade:
+			blade = MeshInstance3D.new()
+			blade.name = "Blade"
+			skeleton.add_child(blade)
+			blade.skeleton = NodePath("..")
+		blade.mesh = Character.fine(body,"Sword")
+		blade.skin = whole.skin
+		blade.visible = shirt!="npc"
+		return
+	if skeleton.has_node("Blade"):
+		skeleton.get_node("Blade").free()
 	var mantle: String = CUTS.get(cut,"")
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()

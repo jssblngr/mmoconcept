@@ -37,6 +37,10 @@ BODIES = {
                    "proportions": 0.62, "cup": 0.5, "firmness": 0.5},
     "halfling_f": {"gender": 0.0, "muscle": 0.5, "weight": 0.6, "height": 0.5,
                    "proportions": 0.8, "cup": 0.58, "firmness": 0.6},
+    # The male elf of the fine-detail trial (tools/fine.py): tall, lean and
+    # narrow, after docs/art/concepts/characters/elf-male.png.
+    "elf_m": {"gender": 1.0, "muscle": 0.56, "weight": 0.36, "height": 0.8,
+              "proportions": 0.9, "cup": 0.5, "firmness": 0.5},
 }
 # Local refinements on top of the macro shape, as target: weight.
 def both(stem, w):
@@ -82,6 +86,21 @@ DETAILS = {
                    "stomach/stomach-tone-decr.target": .5,
                    **both("cheek/{}-cheek-volume-incr.target", .45), **both("cheek/{}-cheek-bones-incr.target", .2),
                    **both("eyes/{}-eye-scale-incr.target", .3)},
+    # A long, lean face: high cheekbones over hollow cheeks, a long straight
+    # nose, a firm narrow chin, level brows set low and eyes lifted at the
+    # outer corner.
+    "elf_m": {"head/head-oval.target": .45, "head/head-diamond.target": .3,
+              "head/head-scale-vert-incr.target": .25, "chin/chin-width-decr.target": .25,
+              "chin/chin-prominent-incr.target": .25, "chin/chin-height-incr.target": .2,
+              "chin/chin-bones-incr.target": .25, "nose/nose-scale-vert-incr.target": .3,
+              "nose/nose-point-width-decr.target": .35, "nose/nose-nostrils-width-decr.target": .25,
+              "nose/nose-hump-decr.target": .15, "nose/nose-width1-decr.target": .3,
+              "mouth/mouth-scale-horiz-decr.target": .1, "mouth/mouth-cupidsbow-incr.target": .2,
+              "eyebrows/eyebrows-trans-down.target": .45, "eyebrows/eyebrows-angle-down.target": .25,
+              "neck/neck-scale-vert-incr.target": .35, "neck/neck-scale-horiz-decr.target": .15,
+              **both("cheek/{}-cheek-bones-incr.target", .6), **both("cheek/{}-cheek-inner-decr.target", .5),
+              **both("cheek/{}-cheek-volume-decr.target", .35), **both("eyes/{}-eye-corner2-up.target", .4),
+              **both("eyes/{}-eye-scale-incr.target", .12)},
     "halfling_f": {"head/head-round.target": .5, "head/head-age-decr.target": .3,
                    "nose/nose-scale-vert-decr.target": .5, "nose/nose-point-up.target": .55,
                    "nose/nose-point-width-decr.target": .2, "nose/nose-hump-decr.target": .4,
@@ -100,6 +119,7 @@ EAR_SHAPES = {
                    "ears/{}-ear-wing-incr.target": .35},
     "halfling_f": {"ears/{}-ear-shape-pointed.target": .7, "ears/{}-ear-scale-incr.target": .35,
                    "ears/{}-ear-wing-incr.target": .3},
+    "elf_m": {"ears/{}-ear-shape-pointed.target": 1.0, "ears/{}-ear-rot-backward.target": .55},
 }
 
 

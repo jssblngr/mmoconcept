@@ -2,6 +2,43 @@
 
 Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
 
+## Trial · a male elf with painted maps (branch only)
+
+![Concept sheet beside the Godot render](art/characters/fine-elf-sheet.jpg)
+
+One character built to see how close the game as it is can come to its [concept sheet](art/concepts/characters/elf-male.png) and to [The Tidal Gate](art/concepts/scenes/tidal-gate.png). [Heads: the current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth and boots](art/characters/fine-elf-cloth.jpg) · [The six clips](art/characters/fine-elf-motion.jpg) · [In the real coast at three zooms, beside the painting](art/characters/fine-elf-world.jpg). The sheet and close-ups are lit by a soft key from the front left, as the concept sheets are. The coast captures use the game's own sun and sky.
+
+He is a seventh body, `elf_m`, reachable only in solo play with **F7** or `-- --elf_m`. He is one fixed outfit and ignores the wardrobe. Saves, the network, the six wardrobe bodies and their files are unchanged.
+
+**Why the six look sloppy up close, and what the trial does instead.**
+
+| | Six wardrobe bodies | Trial |
+|---|---|---|
+| Colour of cloth, leather, hair | one flat dye per vertex, with a tiling weave | painted in a 2048 px atlas at real size: weave, figure, trim, stitches, wear |
+| Bump | one shared 256 px detail texture | a normal map from the same painting: folds, seams, nubs, braids |
+| Contact shadow | a shade per vertex | ambient occlusion of the assembled figure, baked into the colour (Cycles, 96 samples) |
+| Hairline | where the polygons of the hair end | painted on the scalp and feathered; the hair over it starts behind that line and its edge is cut into strands by alpha |
+| Loose hair | none | alpha-cut locks by the ears and nape, a modelled plait |
+| Garments | cut from MakeHuman helper meshes | even grids wrapped on the posed body, so a trim band follows a hem exactly |
+| Face | about 3k triangles | about 5k, same paint method at the same 1024 px |
+
+**What is still short of the sheet.** The face is a MakeHuman face with elf settings, not a likeness: the eyes are too open and the features too even. The hair is a shell with painted locks, so it has less loose volume than the painting. Folds are mostly painted, so the cowl and coat hang stiffer than the drawn wool. The hands are thinned MakeHuman hands at rest, half closed. The hem and cuffs are regular where the painting is hand-made.
+
+**Cost.** 24,842 triangles against the 8–12k budget, in one draw. Two 2048 px maps without VRAM compression, about 45 MB of video memory with mipmaps, against about 5.6 MB for a wardrobe body's atlas. 11.9 MB in the repository against about 1.2 MB a body. About a third of the triangles are hidden under other cloth and could be removed. None of this has been run on a Mac.
+
+**What the painting asks of the camera.** Figures in The Tidal Gate stand about a third of the screen high. In play a 1.86 m figure is a tenth of the screen at the starting zoom of 18 and a sixth at the closest zoom of 11, so most of what the trial adds cannot be seen in play today. The world capture at zoom 6 matches the painting's scale. Whether the camera should come that close is a design question, not part of this trial.
+
+**Source and terms.** No new source. He is the same CC0 MakeHuman hm08 base at the same commit, with 12 more target files pinned in [makehuman.json](../tools/makehuman.json) (115 in all, earlier hashes unchanged). Clothing, hair, textures and code are original project work.
+
+**Rebuild.** From the repository root, after `tools/makehuman.py`:
+
+```sh
+/tmp/bpyenv/bin/python tools/fine.py -- /tmp/makehuman            # into game/art/character/fine, about 2.5 minutes
+/tmp/bpyenv/bin/python tools/fine.py -- /tmp/makehuman out --draft # no baked shadow, about 40 seconds
+```
+
+[fine.py](../tools/fine.py) assembles and exports. [finegeo.py](../tools/finegeo.py) wraps grids on the body, [finepaint.py](../tools/finepaint.py) paints the atlas and the face, [finecloth.py](../tools/finecloth.py) is the outfit and [finehair.py](../tools/finehair.py) the hair. In Godot the two PNGs import lossless with mipmaps, the second with `process/fix_alpha_border=false`; the GLB imports without generated LODs. [character_fine.gdshader](../game/art/character_fine.gdshader) draws him. Review renders: `godot --audio-driver Dummy --resolution 1122x1402 -s tests/fine.gd -- <folder> <sheet|close|turn|play|motion|world>` from game/ on a display.
+
 ## 0.37 follow-up · Halflings, and a sharper workflow
 
 ![Human, elf, halfling man and halfling woman](art/characters/halfling-lineup.jpg)

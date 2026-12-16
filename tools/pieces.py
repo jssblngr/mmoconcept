@@ -132,6 +132,9 @@ def landmarks(body):
     inside = [i for f in body.groups["body"] for i, t in zip(body.faces[f][1], body.faces[f][2])
               if body.uvs[t][0] > .76 and body.uvs[t][1] < .135]
     q = p[sorted(set(inside))]
+    # A fingertip shares that corner of the UV map and, on a long arm, hangs
+    # as far forward as the lips: only the head counts.
+    q = q[q[:, 2] > eye_z - .15]
     front = q[q[:, 1] > q[:, 1].max() - .006]
     width = np.ptp(front[:, 0]) * 1.4
     marks["mouth"] = {"centre": np.array([0, front[:, 1].max(), front[:, 2].mean()]), "width": width,
