@@ -1,7 +1,7 @@
 """Blender 5.3.1 (bpy). The human and elf characters. See docs/traveler.md.
 
     python3 tools/makehuman.py /tmp/makehuman
-    blender -b --factory-startup --python-exit-code 1 -P tools/characters.py -- /tmp/makehuman [out] [--proof]
+    blender -b --factory-startup --python-exit-code 1 -P tools/characters.py -- /tmp/makehuman [out] [--quick]
 
 Bodies come from the CC0 MakeHuman base (tools/bodies.py). Both share one
 17-bone skeleton and the six clips of the first traveler. Metres, origin
@@ -20,13 +20,13 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "tools"))
 import bodies  # noqa: E402
 import makehuman as mh  # noqa: E402
+import pieces  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 flags = {a for a in args if a.startswith("--")}
 paths = [a for a in args if not a.startswith("--")]
 cache = mh.verify(paths[0] if paths else "/tmp/makehuman")
 out = Path(paths[1]) if len(paths) > 1 else root / "game/art/character"
-proof = "--proof" in flags
 tau = 2 * pi
 
 
@@ -47,96 +47,18 @@ HIP = float(JOINTS["Hips"][2])
 ANKLE = float(JOINTS["BootR"][2])
 
 
-class Piece:
-    """One named, skinned part of a character before it becomes a Blender object."""
+def write_png(path, rgba):
+    """A plain, deterministic RGBA PNG without extra libraries."""
+    import struct
+    import zlib
+    h, w, _ = rgba.shape
+    raw = b"".join(b"\x00" + rgba[y].tobytes() for y in range(h))
 
-    def __init__(self, name):
-        self.name = name
-        self.points, self.faces, self.colors, self.weights, self.slots = [], [], [], [], []
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
 
-    def add(self, points, faces, colors, weights, slot=0):
-        base = len(self.points)
-        self.points.extend(map(tuple, points))
-        self.faces.extend([[base + i for i in f] for f in faces])
-        self.colors.extend(colors)
-        self.weights.extend(weights)
-        self.slots.extend([slot] * len(points))
-
-
-def subset(body, groups, keep=None):
-    """Compact vertices and faces of some MakeHuman groups."""
-    faces = [body.faces[f][1] for g in groups for f in body.groups.get(g, [])]
-    if keep is not None:
-        faces = [f for f in faces if all(keep[i] for i in f)]
-    used = sorted({i for f in faces for i in f})
-    index = {v: k for k, v in enumerate(used)}
-    return np.array(used), [[index[i] for i in f] for f in faces]
-
-
-def body_piece(body):
-    """Proof body: clay skin with a plain base layer for modesty."""
-    piece = Piece("Body")
-    ids, faces = subset(body, ["body"])
-    p = body.points[ids]
-    w = body.bone_weights[ids]
-    col = {n: i for i, n in enumerate(bodies.BONES)}
-    torso = w[:, col["Chest"]] + w[:, col["Hips"]]
-    colors = []
-    for (x, y, z), t in zip(p, torso):
-        hips = HIP - .2 < z < HIP + .09 and abs(x) < .2 and (t > .3 or z > HIP - .1)
-        top = body.name == "elf" and 1.12 < z < 1.33 and t > .55
-        colors.append(srgb("6e5f52" if hips or top else "c9bfb2"))
-    piece.add(p, faces, colors, w, 1)
-    for g in ("helper-l-eye", "helper-r-eye"):
-        ids, faces = subset(body, [g])
-        piece.add(body.points[ids], faces, [srgb("ddd6cb")] * len(ids), body.bone_weights[ids], 0)
-    return piece
-
-
-def hair_block(body, piece):
-    """Proof only: a plain mass to judge the head outline. Real locks come next."""
-    ids, faces = subset(body, ["body"])
-    p = body.points[ids]
-    w = body.bone_weights[ids]
-    head = w[:, bodies.BONES.index("Head")] > .9
-    # Hairline height around the skull: high at the brow, low at the nape.
-    centre = np.array([0, -.005, 1.66])
-    around = np.arctan2(p[:, 0] - centre[0], p[:, 1] - centre[1])
-    front = ((1 + np.cos(around)) / 2) ** 1.6
-    line = 1.575 + .145 * front - .02 * np.exp(-((np.abs(around) - 1.15) / .35) ** 2)
-    keep = head & (p[:, 2] > line - .012)
-    # Clear the ears: hair passes behind and above them.
-    ear = np.array(body.ear[ids] > 0) if body.name == "elf" else np.zeros(len(p), bool)
-    keep &= ~ear
-    sel = [f for f in faces if all(keep[i] for i in f)]
-    used = sorted({i for f in sel for i in f})
-    index = {v: k for k, v in enumerate(used)}
-    q = p[used]
-    normal = q - centre
-    normal /= np.linalg.norm(normal, axis=1, keepdims=True)
-    lift = .009
-    # Taper to the skin at the hairline so the edge reads as growth, not a cap.
-    edge = np.clip((q[:, 2:3] - line[used][:, None] + .012) / .03, 0, 1) ** .7
-    shell = q + normal * (.0015 + edge * (lift + .014 * np.clip((q[:, 2:3] - 1.64) / .1, 0, 1)))
-    piece.add(shell, [[index[i] for i in f] for f in sel], [srgb("4a2b1e")] * len(used),
-              [np.eye(len(bodies.BONES))[bodies.BONES.index("Head")]] * len(used), 2)
-    if body.name == "elf":
-        # A long gathered tail down the back, tied at the nape.
-        rows = []
-        for j, (z, r, y) in enumerate([(1.68, .05, -.075), (1.6, .032, -.105), (1.52, .036, -.112),
-                                       (1.4, .04, -.118), (1.28, .034, -.115), (1.18, .012, -.11)]):
-            rows.append([(r * cos(a), y + .85 * r * sin(a), z) for a in np.linspace(0, tau, 9)[:-1]])
-        pts = [pt for row in rows for pt in row]
-        fs = [[j * 8 + i, j * 8 + (i + 1) % 8, (j + 1) * 8 + (i + 1) % 8, (j + 1) * 8 + i]
-              for j in range(len(rows) - 1) for i in range(8)]
-        wt = []
-        for x, y, z in pts:
-            t = clamp((1.6 - z) / .12)
-            v = np.zeros(len(bodies.BONES))
-            v[bodies.BONES.index("Head")] = 1 - t
-            v[bodies.BONES.index("Chest")] = t
-            wt.append(v)
-        piece.add(np.array(pts), fs, [srgb("4a2b1e")] * len(pts), wt, 2)
+    Path(path).write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+                           + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
 # ---------------------------------------------------------------- Blender
@@ -146,26 +68,33 @@ scene = bpy.context.scene
 scene.render.fps = 30
 
 
-def make_object(piece, rig, decimate=None):
+def make_object(piece, rig, ratio=None):
+    """A skinned mesh with two UV maps: the atlas, and (slot, shade) for the dyes.
+
+    glTF stores V downward, so the shade is written flipped and reads back as is.
+    """
+    points, faces, uv, color, weights, slot = piece.arrays()
     m = bpy.data.meshes.new(piece.name)
-    m.from_pydata(piece.points, [], piece.faces)
+    m.from_pydata([tuple(p) for p in points], [], faces)
     m.update()
-    for poly in m.polygons:
-        poly.use_smooth = True
-    color = m.color_attributes.new(name="Color", type="BYTE_COLOR", domain="POINT")
-    for v, c in zip(color.data, piece.colors):
-        v.color = (*c[:3], 1)
+    m.polygons.foreach_set("use_smooth", [True] * len(m.polygons))
+    loops = np.zeros(len(m.loops), int)
+    m.loops.foreach_get("vertex_index", loops)
+    shade = color.mean(1)
+    for name, data in (("UVMap", uv), ("Slot", np.column_stack([slot + .5, 1 - shade]))):
+        layer = m.uv_layers.new(name=name)
+        layer.data.foreach_set("uv", data[loops].astype(np.float32).ravel())
     ob = bpy.data.objects.new(piece.name, m)
     bpy.context.collection.objects.link(ob)
     ob.parent = rig
-    groups = {n: ob.vertex_groups.new(name=n) for n in bodies.BONES}
-    for i, w in enumerate(piece.weights):
-        for k, v in enumerate(w):
-            if v > 0:
-                groups[bodies.BONES[k]].add([i], float(v), "REPLACE")
-    if decimate:
+    for k, n in enumerate(bodies.BONES):
+        g = ob.vertex_groups.new(name=n)
+        for i in np.nonzero(weights[:, k] > 0)[0]:
+            g.add([int(i)], float(weights[i, k]), "REPLACE")
+    if ratio:
         mod = ob.modifiers.new("Decimate", "DECIMATE")
-        mod.ratio = decimate
+        mod.ratio = ratio
+        mod.use_collapse_triangulate = True
         bpy.context.view_layer.objects.active = ob
         bpy.ops.object.modifier_apply(modifier=mod.name)
     mod = ob.modifiers.new("Skin", "ARMATURE")
@@ -378,8 +307,12 @@ def export(rig, path, animations):
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
         filepath=str(path), use_selection=True, export_animations=animations,
-        export_format="GLB", export_vertex_color="ACTIVE", export_animation_mode="ACTIONS",
-        export_force_sampling=True, export_yup=True)
+        export_format="GLB", export_vertex_color="NONE", export_materials="NONE",
+        export_animation_mode="ACTIONS", export_force_sampling=True, export_yup=True)
+
+
+# Decimation per piece. Pieces built at their final density are left alone.
+RATIO = {"Skin": .34, "Hands": .13}
 
 
 def character(body, animations):
@@ -387,28 +320,21 @@ def character(body, animations):
         for item in list(store):
             store.remove(item)
     rig = make_rig(body.name)
-    piece = body_piece(body)
-    ob = make_object(piece, rig, decimate=.45)
-    hair = Piece("Hair")
-    hair_block(body, hair)
-    joined = make_object(hair, rig)
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in (ob, joined):
-        for mod in list(o.modifiers):
-            o.modifiers.remove(mod)
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = ob
-    bpy.ops.object.join()
-    mod = ob.modifiers.new("Skin", "ARMATURE")
-    mod.object = rig
-    ob.name = "Outfit"
-    tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
-    print(f"{body.name}: {len(ob.data.vertices)} vertices, {tris} triangles")
+    parts, marks = pieces.head_pieces(body)
+    write_png(out / f"{body.name}_skin.png", pieces.atlas(body, parts[:2], marks))
+    total = 0
+    for piece in parts:
+        ob = make_object(piece, rig, RATIO.get(piece.name))
+        tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
+        total += tris
+        print(f"{body.name} {piece.name}: {len(ob.data.vertices)} vertices, {tris} triangles")
+    print(f"{body.name}: {total} triangles in all pieces")
     if animations:
         bake_clips(rig)
     export(rig, out / f"{body.name}.glb", animations)
 
 
 # The elf carries no clips of her own: she plays the human's on the same skeleton.
-character(human, True)
+quick = "--quick" in flags
+character(human, not quick)
 character(elf, False)

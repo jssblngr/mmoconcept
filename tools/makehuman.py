@@ -29,9 +29,29 @@ BODIES = {
             "proportions": 0.9, "cup": 0.56, "firmness": 0.62},
 }
 # Local refinements on top of the macro shape, as target: weight.
+def both(stem, w):
+    return {stem.format(side): w for side in "lr"}
+
+
+# Local refinements on top of the macro shape, as target: weight. The human
+# gets a firmer jaw, cheekbones and a lower brow. The elf gets an oval face,
+# finer nose and chin, fuller lips, larger eyes and a long neck. Both have
+# slightly larger eyes, part of the stylised MMO head the creator asked for.
 DETAILS = {
-    "human": {},
-    "elf": {"buttocks/buttocks-volume-decr.target": .45},
+    "human": {"head/head-square.target": .25, "chin/chin-prominent-incr.target": .3,
+              "nose/nose-hump-incr.target": .2, "eyebrows/eyebrows-trans-down.target": .2,
+              **both("cheek/{}-cheek-bones-incr.target", .3), **both("eyes/{}-eye-scale-incr.target", .15)},
+    "elf": {"buttocks/buttocks-volume-decr.target": .45, "head/head-oval.target": .5,
+            "head/head-invertedtriangular.target": .25, "head/head-age-decr.target": .25,
+            "chin/chin-width-decr.target": .5, "chin/chin-prominent-decr.target": .2,
+            "nose/nose-scale-horiz-decr.target": .35, "nose/nose-point-width-decr.target": .4,
+            "nose/nose-nostrils-width-decr.target": .3, "nose/nose-scale-vert-decr.target": .15,
+            "nose/nose-hump-decr.target": .4, "mouth/mouth-upperlip-volume-incr.target": .25,
+            "mouth/mouth-lowerlip-volume-incr.target": .3, "mouth/mouth-scale-horiz-decr.target": .15,
+            "mouth/mouth-cupidsbow-incr.target": .3, "eyebrows/eyebrows-angle-up.target": .3,
+            "eyebrows/eyebrows-trans-up.target": .2, "neck/neck-scale-horiz-decr.target": .3,
+            "neck/neck-scale-vert-incr.target": .2,
+            **both("cheek/{}-cheek-bones-incr.target", .3), **both("eyes/{}-eye-scale-incr.target", .3)},
 }
 EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
         "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]

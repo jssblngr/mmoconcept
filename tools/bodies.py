@@ -118,6 +118,7 @@ class Body:
                 if "pointed" in path:
                     self.ear = np.maximum(self.ear, moved)
         self.rest = p
+        self.unit_scale = .0955  # metres per MakeHuman decimetre, for reports
         skeleton = json.loads((cache / "data/rigs/default.mhskel").read_text())
         self.parent = {k: v["parent"] for k, v in skeleton["bones"].items()}
         self.joint = {k: p[v].mean(0) for k, v in skeleton["joints"].items()}
@@ -169,6 +170,7 @@ class Body:
             leg1 = np.array([s * .018, -1, .012]) * np.linalg.norm(leg0)
             rot["upperleg01." + side] = swing(leg0, leg1)
         self.rotations = rot
+        local = self.curl_fingers()
         # World transforms: posed head plus a world rotation about the rest head.
         order, seen = [], set()
 
@@ -187,7 +189,7 @@ class Body:
             par = self.parent[b]
             pr, pt = self.world[par] if par else (np.eye(3), np.zeros(3))
             h = self.head(b)
-            r = rot.get(b, pr)
+            r = rot.get(b, pr @ local.get(b, np.eye(3)))
             # Rotation about the rest head, carried by the parent.
             moved = pr @ h + pt
             self.world[b] = (r, moved - r @ h)
@@ -199,6 +201,80 @@ class Body:
         unweighted = self.weights.sum(1) == 0
         posed[unweighted] = self.rest[unweighted]
         self.posed = posed
+
+    # Finger curl per joint in radians: knuckle, middle, tip. Thumb separately.
+    GRIP = {"R": ((1.32, 1.6, .95), (.55, .5, .55)), "L": ((.42, .62, .38), (.22, .25, .2))}
+
+    def curl_fingers(self):
+        """Close the right hand round a sword grip and cup the left for the stone.
+
+        Each phalanx turns toward the palm about an axis across the finger,
+        measured on the rest mesh, so the grip follows this hand's own shape.
+        """
+        local = {}
+        for side in "LR":
+            h = lambda b: self.head(b + "." + side)  # noqa: E731
+            t = lambda b: self.joint[b + "." + side + "____tail"]  # noqa: E731
+            across = h("finger2-1") - h("finger5-1")
+            middle = t("finger3-3") - h("finger3-1")
+            palm = unit(np.cross(middle, across)) * (1 if side == "L" else -1)
+            self.palm = getattr(self, "palm", {})
+            self.palm[side] = palm
+            fingers, thumb = self.GRIP[side]
+            for f in range(1, 6):
+                spread = 1 + .08 * (f - 3)  # the little finger curls a touch more
+                for j in range(1, 4):
+                    bone = f"finger{f}-{j}.{side}"
+                    d = t(f"finger{f}-{j}") - h(f"finger{f}-{j}")
+                    angle = (thumb if f == 1 else fingers)[j - 1] * (1 if f == 1 else spread)
+                    axis = np.cross(d, palm if f > 1 else unit(palm + .9 * unit(across)))
+                    local[bone] = axis_angle(axis, angle)
+            local["finger1-1." + side] = self.wrap_thumb(side, local, palm)
+        return local
+
+    def wrap_thumb(self, side, local, palm):
+        """Turn the thumb's base so its pad closes over the index finger.
+
+        In the fist it lands on the index's middle joint. In the relaxed hand
+        it lies along the first joint, just off the palm.
+        """
+        h = lambda b: self.head(b + "." + side)  # noqa: E731
+        f21, f22, f23 = (local[f"finger2-{j}.{side}"] for j in (1, 2, 3))
+        knuckle = h("finger2-1")
+        middle = knuckle + f21 @ (h("finger2-2") - knuckle)
+        if side == "R":
+            target = middle + f21 @ f22 @ (h("finger2-3") - h("finger2-2")) * .35 - palm * .014
+        else:
+            target = knuckle + .62 * (middle - knuckle) + palm * .012
+        a, b, c = h("finger1-1"), h("finger1-2"), h("finger1-3")
+        tip = self.joint[f"finger1-3.{side}____tail"]
+        bend2 = np.cross(c - b, palm)
+        bend3 = np.cross(tip - c, palm)
+        rng = np.random.default_rng(7)
+        axes = rng.normal(size=(3000, 3))
+        axes /= np.linalg.norm(axes, axis=1, keepdims=True)
+        best = (1e9, np.eye(3))
+        for angle in np.linspace(.1, 1.9, 19):
+            # Rodrigues for every axis at once.
+            k = axes
+            kx = np.zeros((len(k), 3, 3))
+            kx[:, 0, 1], kx[:, 0, 2], kx[:, 1, 2] = -k[:, 2], k[:, 1], -k[:, 0]
+            kx[:, 1, 0], kx[:, 2, 0], kx[:, 2, 1] = k[:, 2], -k[:, 1], k[:, 0]
+            r1 = np.eye(3) + np.sin(angle) * kx + (1 - np.cos(angle)) * kx @ kx
+            for c2 in (.2, .5, .8, 1.1):
+                for c3 in (.2, .5, .8, 1.1):
+                    r2 = r1 @ axis_angle(bend2, c2)
+                    r3 = r2 @ axis_angle(bend3, c3)
+                    end = a + r1 @ (b - a) + r2 @ (c - b) + r3 @ (tip - c)
+                    cost = np.linalg.norm(end - target, axis=1) + .003 * (angle + c2 + c3)
+                    i = int(np.argmin(cost))
+                    if cost[i] < best[0]:
+                        best = (cost[i], r1[i], c2, c3)
+        local[f"finger1-2.{side}"] = axis_angle(bend2, best[2])
+        local[f"finger1-3.{side}"] = axis_angle(bend3, best[3])
+        self.thumb_miss = getattr(self, "thumb_miss", {})
+        self.thumb_miss[side] = best[0] * self.unit_scale
+        return best[1]
 
     def posed_head(self, bone):
         r, t = self.world[bone]
@@ -258,6 +334,12 @@ def build(cache, name, joints=None):
     body.to_game()
     body.bone_weights = body.game_weights()
     enlarge_head(body)
+    # The larger head should not make anyone taller: scale back to height.
+    skin = sorted({i for f in body.groups["body"] for i in body.faces[f][1]})
+    top = body.points[skin, 2].max()
+    k = (HEIGHT[name] - SOLE) / (top - SOLE)
+    body.points = (body.points - [0, 0, SOLE]) * k + [0, 0, SOLE]
+    body.joints = {n: (j - [0, 0, SOLE]) * k + [0, 0, SOLE] for n, j in body.joints.items()}
     if name == "elf":
         stretch_ears(body)
     if joints is not None:
@@ -265,14 +347,18 @@ def build(cache, name, joints=None):
     return body
 
 
-def enlarge_head(body, k=1.07):
-    """About seven heads tall: grow the head about the neck, blending down it."""
+def enlarge_head(body, k=1.12):
+    """A slightly large, stylised head, as in many character-led games.
+
+    The head grows about the neck, blending down it. build() then scales the
+    whole body back to its height, so he stays 1.76 m and about 6.7 heads tall.
+    """
     head = body.bone_weights[:, BONES.index("Head")][:, None]
     pivot = body.joints["Head"]
     body.points = body.points + head * (body.points - pivot) * (k - 1)
 
 
-def stretch_ears(body, length=.07, tilt=.7, lift=.62, sweep=.3, size=1.5):
+def stretch_ears(body, length=.06, tilt=.7, lift=.62, sweep=.3, size=1.5):
     """Turn the pointed ear out sideways into a long, broad blade.
 
     The outer ear swings out about its root until its axis rises only `lift`
