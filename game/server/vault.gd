@@ -152,7 +152,17 @@ static func valid_account(d) -> bool:
 static func canonical(account: String) -> String:
 	return account.strip_edges().to_lower()
 
+# Windows treats these as devices, whatever the extension, so a server on a
+# Windows PC could never save an account or traveler named after one.
+static func device_name(text: String) -> bool:
+	var base := text.to_lower().get_slice(".",0)
+	if base in ["con","prn","aux","nul"]:
+		return true
+	return base.length()==4 and (base.begins_with("com") or base.begins_with("lpt")) and base[3] in "123456789"
+
 static func valid_account_name(account: String) -> bool:
+	if device_name(account):
+		return false
 	if account.length()<3 or account.length()>24 or not (account[0]>="a" and account[0]<="z" or account[0]>="0" and account[0]<="9"):
 		return false
 	for c in account:
@@ -387,8 +397,8 @@ func import_character(source: String,account_name: String,rename:="") -> String:
 	var who := rename if rename else file.trim_suffix(".json").capitalize()
 	if file=="clearing-v1.json" and not rename:
 		return "Give the solo traveler a name: import <file> <account> <Name>"
-	if not preload("res://world.gd").valid_name(who):
-		return who+" is not a valid traveler name (2–16 letters)."
+	if not preload("res://world.gd").valid_name(who) or device_name(who):
+		return who+" is not a valid traveler name (2–16 letters, not CON, PRN, AUX or NUL)."
 	if name_taken(who):
 		return who+" already exists on this server."
 	# Read only the named file. Archive.read could promote a sibling .new,

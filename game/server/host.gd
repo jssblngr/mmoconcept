@@ -162,7 +162,7 @@ func adopt_dev_travelers():
 		if not file.ends_with(".json"):
 			continue
 		var who := file.trim_suffix(".json")
-		if not World.valid_name(who) or vault.name_taken(who):
+		if not World.valid_name(who) or Vault.device_name(who) or vault.name_taken(who):
 			continue
 		var account = vault.create_account(who.to_lower(),who,vault.new_hash(DEV_PASSWORD),{"dev":true})
 		if account:
@@ -582,6 +582,8 @@ func handle(s: Session,msg: Array):
 				problem = "Use 2–16 letters, A to Z."
 			elif Vault.reserved(who):
 				problem = "That name belongs to someone in town. Choose another."
+			elif Vault.device_name(who):
+				problem = "That name can’t be used. Choose another."
 			elif vault.name_taken(who):
 				problem = "Another traveler already has that name."
 			elif vault.characters_of(s.account.id).size()>=settings.values.characters_per_account:

@@ -46,6 +46,57 @@ To try the real server on your Mac, double-click Host Kettlewick.command, or use
 
 Then double-click Join Kettlewick.command and use the server address 127.0.0.1 with an invitation code from the console.
 
+## Run the server on a Windows PC
+
+This is a good proof that everything works, and good for evenings at home. The world is only up while the PC is on and awake.
+
+### Set it up
+
+1. Get **TheClearingServer-0.36.0-Windows.zip**, from `sh tools/package.sh` on the Mac or a copy you were sent.
+2. Before extracting, right-click the ZIP, choose Properties, tick **Unblock** and choose OK. This stops Windows warning about each file inside.
+3. Extract to a plain folder such as `C:\ClearingServer`.
+   - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
+   - Avoid Program Files, because writing there needs administrator rights.
+4. Double-click **Start Server.bat**. The window should say `Kettlewick listening * UDP 32732`.
+   - The first time, Windows Defender Firewall asks about The Clearing Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
+   - A `world-data` folder appears beside the program. That folder is your world.
+5. Type `invite 3 7` and press Enter. You get one code that works three times for seven days, enough for you and a test account. If typing in the server window does nothing, double-click **Admin.bat** and type it there instead.
+
+Leave the server window open while anyone plays.
+
+### Prove it in three steps
+
+**On the same PC.**
+
+1. Extract the Windows client ZIP to another folder and open The Clearing.exe.
+2. At the Server screen, enter address `127.0.0.1` and port `32732`, then choose Save.
+3. Choose Create an account, use the invitation code, make a traveler and Enter.
+
+**From your Mac at home.**
+
+1. On the PC, open Command Prompt, type `ipconfig` and note the IPv4 Address of your connection, for example `192.168.1.42`.
+2. In Settings, open Network & internet and your connection. Check that Network profile type is **Private**.
+3. On the Mac, open Join Kettlewick.command or the Mac client, and use that address as the server. Each account can be signed in at only one place, so use a second account for the Mac.
+
+**Your friend over the internet.** This step opens a port on your router, so take it only when you're ready.
+
+1. In your router, give the PC a fixed address, usually called a DHCP reservation. Then forward **UDP 32732** to that address.
+2. Check that you are not behind carrier-grade NAT (section 1).
+3. Find your public address with a site such as whatismyip.
+4. Type `stop` in the server window. Open `world-data\server.cfg` in Notepad, set `public_address="YOUR.PUBLIC.ADDRESS"` and save. Start the server again.
+5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside The Clearing.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
+6. Make your friend their own invitation with `invite` and send the code separately.
+
+At home, keep using the PC's local address. Many routers can't reach their own public address from inside the house.
+
+### Day to day
+
+- **Stop safely.** Type `stop`, or double-click Stop Server.bat. Closing the window with X skips the final backup, though play is still saved to within a quarter second.
+- **Keep it awake.** In Settings, open System, then Power, and set sleep when plugged in to Never. Set Windows Update active hours so it doesn't restart the PC during play.
+- **Back up.** Backups collect in `world-data\backups`. Copy them to another drive or your Mac now and then.
+- **When your home address changes.** Update `public_address`, restart the server and send your friend the new connect.cfg. Alternatively, they can type the new address under Server at the gate. The identity is unchanged, so their game still trusts it.
+- **Moving to a VPS later.** Section 11 covers it. The world-data folder moves as it is.
+
 ## 3. Make the downloads
 
 On your Mac, with Godot 4.7.2 in Applications and its export templates installed (Godot → Editor → Manage Export Templates → Download):

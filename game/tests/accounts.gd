@@ -182,6 +182,13 @@ func run():
 	check(pair.size()==2 and Protocol.pem(pair[1])==Protocol.pem(again[1]),"stable server identity")
 	check(Protocol.pem(pair[1]).ends_with("-----END CERTIFICATE-----"),"clean certificate text")
 
+	# Windows device names cannot be files on a Windows server.
+	for name in ["con","Nul","aux.x","com1","lpt9"]:
+		check(Vault.device_name(name) and not Vault.valid_account_name(name.to_lower()),"device name refused "+name)
+	for name in ["cone","nulla","com","com0","console","auxiliary"]:
+		check(not Vault.device_name(name),"ordinary name allowed "+name)
+	check(not vault.import_character(source,"mara","Aux").begins_with("Imported"),"import refuses a device name")
+
 	# Hostile input helpers and safe writes
 	check(Protocol.utf8_ok("Wren ✦ 🌿".to_utf8_buffer()),"utf8 accepts text")
 	for bytes in [[0xC0,0x80],[0xED,0xA0,0x80],[0xFF],[0x61,0xE2,0x82],[0xF4,0x90,0x80,0x80]]:
