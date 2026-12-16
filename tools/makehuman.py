@@ -28,6 +28,11 @@ BODIES = {
     "elf": {"gender": 0.0, "muscle": 0.54, "weight": 0.38, "height": 0.72,
             "proportions": 0.9, "cup": 0.56, "firmness": 0.62},
 }
+# Local refinements on top of the macro shape, as target: weight.
+DETAILS = {
+    "human": {},
+    "elf": {"buttocks/buttocks-volume-decr.target": .45},
+}
 EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
         "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]
 
@@ -76,6 +81,7 @@ def macro_targets(body):
 
 FILES = ["data/3dobjs/base.obj", "data/rigs/default.mhskel", "data/rigs/default_weights.mhw"]
 FILES += ["data/targets/" + e for e in EARS]
+FILES += ["data/targets/" + d for body in DETAILS.values() for d in body]
 for recipe in BODIES.values():
     FILES += [f for f in macro_targets(recipe) if f not in FILES]
 

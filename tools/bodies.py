@@ -1,0 +1,330 @@
+"""Shape and pose the CC0 MakeHuman body for The Clearing. NumPy only.
+
+The character generator (tools/characters.py) calls build() inside Blender.
+It can also run on its own for quick checks:
+
+    python3 tools/bodies.py /tmp/makehuman
+
+Game coordinates are metres with the origin between the soles, +X to the
+character's right, +Y forward and +Z up, as in tools/traveler.py.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import makehuman as mh  # noqa: E402
+
+# Sole thickness of every boot. The body stands on it.
+SOLE = 0.016
+# The human is 1.76 m in boots. The elf shares his skeleton and is drawn
+# 3.5% larger in the game, so she stands about 1.82 m.
+HEIGHT = {"human": 1.76, "elf": 1.76}
+ELF_SCALE = 1.035
+
+# MakeHuman's 163 bones collapse onto the 17 game bones. A dict splits weight.
+ARM = {"shoulder01": {"Arm": .78, "Chest": .22}, "upperarm01": "Arm", "upperarm02": "Arm",
+       "lowerarm01": "Elbow", "lowerarm02": "Elbow", "wrist": "Hand"}
+LEG = {"upperleg01": "Thigh", "upperleg02": "Thigh", "lowerleg01": "Shin", "lowerleg02": "Shin",
+       "foot": "Boot"}
+TRUNK = {"root": "Hips", "spine05": "Hips", "pelvis": "Hips", "spine04": "Chest", "spine03": "Chest",
+         "spine02": "Chest", "spine01": "Chest", "clavicle": "Chest", "breast": "Chest",
+         "neck01": {"Chest": .55, "Head": .45}, "neck02": "Head", "neck03": "Head"}
+
+
+def game_bone(name):
+    base, _, side = name.partition(".")
+    side = {"L": "L", "R": "R"}.get(side, "")
+    for table in (ARM, LEG):
+        if base in table:
+            v = table[base]
+            return {k + side if k not in ("Chest",) else k: w for k, w in v.items()} \
+                if isinstance(v, dict) else {v + side: 1.0}
+    if base in TRUNK:
+        v = TRUNK[base]
+        return v if isinstance(v, dict) else {v: 1.0}
+    if base.startswith(("finger", "metacarpal")):
+        return {"Hand" + side: 1.0}
+    if base.startswith("toe"):
+        return {"Boot" + side: 1.0}
+    return {"Head": 1.0}  # face, jaw, eyes, tongue
+
+
+BONES = ["Hips", "Chest", "Head", "Cape"] + [n + k for k in "LR" for n in
+                                             ("Thigh", "Shin", "Boot", "Arm", "Elbow", "Hand")]
+
+
+def unit(v):
+    return v / np.linalg.norm(v)
+
+
+def frame(a, b):
+    """Orthonormal basis with first axis a and b in the first plane."""
+    a = unit(a)
+    b = unit(b - a * a.dot(b))
+    return np.column_stack([a, b, np.cross(a, b)])
+
+
+def align(a0, b0, a1, b1):
+    return frame(a1, b1) @ frame(a0, b0).T
+
+
+def axis_angle(axis, angle):
+    x, y, z = unit(np.asarray(axis, float))
+    c, s = np.cos(angle), np.sin(angle)
+    return np.array([[c + x * x * (1 - c), x * y * (1 - c) - z * s, x * z * (1 - c) + y * s],
+                     [y * x * (1 - c) + z * s, c + y * y * (1 - c), y * z * (1 - c) - x * s],
+                     [z * x * (1 - c) - y * s, z * y * (1 - c) + x * s, c + z * z * (1 - c)]])
+
+
+def swing(a, b):
+    """Shortest rotation taking direction a to b."""
+    a, b = unit(a), unit(b)
+    axis = np.cross(a, b)
+    if np.linalg.norm(axis) < 1e-9:
+        return np.eye(3)
+    return axis_angle(axis, np.arccos(np.clip(a.dot(b), -1, 1)))
+
+
+def twist_split(r, axis, share):
+    """Keep the swing of r and only a share of its twist about axis."""
+    s = swing(axis, r @ axis)
+    t = s.T @ r
+    angle = np.arctan2((t[2, 1] - t[1, 2]) * axis[0] + (t[0, 2] - t[2, 0]) * axis[1]
+                       + (t[1, 0] - t[0, 1]) * axis[2], np.trace(t) - 1)
+    return s @ axis_angle(axis, angle * share)
+
+
+class Body:
+    def __init__(self, cache, name):
+        cache = Path(cache)
+        self.name = name
+        verts, self.uvs, self.faces = mh.read_obj(cache / "data/3dobjs/base.obj")
+        p = np.array(verts)
+        recipe = mh.BODIES[name]
+        for path, w in mh.macro_targets(recipe).items():
+            self.add_target(p, cache / path, w)
+        for path, w in mh.DETAILS[name].items():
+            self.add_target(p, cache / "data/targets" / path, w)
+        self.ear = np.zeros(len(p))
+        if name == "elf":
+            for path in mh.EARS:
+                moved = self.add_target(p, cache / "data/targets" / path,
+                                        1.0 if "pointed" in path else .55)
+                # Only the pointed shape is confined to the ear itself.
+                if "pointed" in path:
+                    self.ear = np.maximum(self.ear, moved)
+        self.rest = p
+        skeleton = json.loads((cache / "data/rigs/default.mhskel").read_text())
+        self.parent = {k: v["parent"] for k, v in skeleton["bones"].items()}
+        self.joint = {k: p[v].mean(0) for k, v in skeleton["joints"].items()}
+        weights = json.loads((cache / "data/rigs/default_weights.mhw").read_text())["weights"]
+        self.names = sorted(weights)
+        index = {n: i for i, n in enumerate(self.names)}
+        self.weights = np.zeros((len(p), len(self.names)))
+        for n, rows in weights.items():
+            for i, w in rows:
+                self.weights[int(i), index[n]] = w
+        total = self.weights.sum(1, keepdims=True)
+        self.weights /= np.where(total > 0, total, 1)
+        self.groups = {}
+        for i, (g, ids, _) in enumerate(self.faces):
+            self.groups.setdefault(g, []).append(i)
+
+    @staticmethod
+    def add_target(p, path, w):
+        moved = np.zeros(len(p))
+        for i, x, y, z in mh.read_target(path):
+            p[i] += w * np.array([x, y, z])
+            moved[i] = np.linalg.norm([x, y, z])
+        return moved
+
+    def head(self, bone):
+        return self.joint[bone + "____head"]
+
+    def pose(self):
+        """Lower the A-pose arms to hang at the sides and stand the feet under the hips."""
+        rot = {}
+        for side, s in (("L", 1), ("R", -1)):
+            h = lambda b: self.head(b + "." + side)  # noqa: E731
+            u0 = h("lowerarm01") - h("upperarm01")
+            f0 = h("wrist") - h("lowerarm01")
+            thumb0 = h("finger1-2") - h("wrist")
+            # Upper arm about 9 degrees from the body, the elbow eased 7 degrees
+            # forward and the palm toward the thigh with the thumb ahead.
+            u1 = np.array([s * np.sin(.16), -np.cos(.16), .05])
+            f1 = np.array([s * np.sin(.2), -np.cos(.2), .16])
+            up = align(u0, np.cross(u0, f0), u1, np.cross(u1, [0, 0, 1]))
+            fore = align(f0, thumb0, f1, np.array([-s * .12, 0, 1]))
+            # The deltoid follows part of the way. Twist bones take half the roll.
+            rot["shoulder01." + side] = twist_split(swing(u0, up @ u0 * .7 + u0 * .3), unit(u0), 0)
+            rot["upperarm01." + side] = twist_split(up, unit(u0), .5)
+            rot["upperarm02." + side] = up
+            rot["lowerarm01." + side] = twist_split(fore, unit(f0), .5)
+            rot["lowerarm02." + side] = fore
+            leg0 = h("foot") - h("upperleg01")
+            leg1 = np.array([s * .018, -1, .012]) * np.linalg.norm(leg0)
+            rot["upperleg01." + side] = swing(leg0, leg1)
+        self.rotations = rot
+        # World transforms: posed head plus a world rotation about the rest head.
+        order, seen = [], set()
+
+        def visit(b):
+            if b in seen:
+                return
+            if self.parent[b]:
+                visit(self.parent[b])
+            seen.add(b)
+            order.append(b)
+
+        for b in self.parent:
+            visit(b)
+        self.world = {}
+        for b in order:
+            par = self.parent[b]
+            pr, pt = self.world[par] if par else (np.eye(3), np.zeros(3))
+            h = self.head(b)
+            r = rot.get(b, pr)
+            # Rotation about the rest head, carried by the parent.
+            moved = pr @ h + pt
+            self.world[b] = (r, moved - r @ h)
+        posed = np.zeros_like(self.rest)
+        for i, n in enumerate(self.names):
+            r, t = self.world[n]
+            w = self.weights[:, i:i + 1]
+            posed += w * (self.rest @ r.T + t)
+        unweighted = self.weights.sum(1) == 0
+        posed[unweighted] = self.rest[unweighted]
+        self.posed = posed
+
+    def posed_head(self, bone):
+        r, t = self.world[bone]
+        return r @ self.head(bone) + t
+
+    def to_game(self):
+        """Metres, +Z up, +Y forward, +X to the right, soles at SOLE."""
+        body = sorted({i for f in self.groups["body"] for i in self.faces[f][1]})
+        lo = self.posed[body, 1].min()
+        hi = self.posed[body, 1].max()
+        self.scale = (HEIGHT[self.name] - SOLE) / (hi - lo)
+        self.lo = lo
+
+        def convert(p):
+            p = np.atleast_2d(p)
+            return np.column_stack([-p[:, 0], p[:, 2], p[:, 1] - lo]) * self.scale + [0, 0, SOLE]
+
+        self.convert = convert
+        self.points = convert(self.posed)
+        j = {}
+        for side in "LR":
+            for ours, theirs in (("Thigh", "upperleg01"), ("Shin", "lowerleg01"), ("Boot", "foot"),
+                                 ("Arm", "upperarm01"), ("Elbow", "lowerarm01"), ("Hand", "wrist")):
+                j[ours + side] = convert(self.posed_head(theirs + "." + side))[0]
+        # Mirror so both sides share exactly one joint each.
+        for n in ("Thigh", "Shin", "Boot", "Arm", "Elbow", "Hand"):
+            left, right = j[n + "L"], j[n + "R"]
+            avg = (right * [1, 1, 1] + left * [-1, 1, 1]) / 2
+            j[n + "R"], j[n + "L"] = avg, avg * [-1, 1, 1]
+        j["Hips"] = np.array([0, (j["ThighL"][1] + j["ThighR"][1]) / 2, j["ThighL"][2]])
+        j["Chest"] = convert(self.posed_head("spine04"))[0] * [0, 1, 1]
+        j["Head"] = convert(self.posed_head("neck02"))[0] * [0, 1, 1]
+        back = self.points[body]
+        near = back[np.abs(back[:, 2] - 1.37) < .03]
+        j["Cape"] = np.array([0, near[:, 1].min() + .05, 1.37])
+        self.joints = j
+
+    def game_weights(self):
+        """Per-vertex weights on the 17 game bones, at most four, normalised."""
+        out = np.zeros((len(self.rest), len(BONES)))
+        col = {n: i for i, n in enumerate(BONES)}
+        for i, n in enumerate(self.names):
+            for g, share in game_bone(n).items():
+                out[:, col[g]] += share * self.weights[:, i]
+        keep = np.argsort(-out, 1)[:, :4]
+        mask = np.zeros_like(out, bool)
+        np.put_along_axis(mask, keep, True, 1)
+        out[~mask] = 0
+        out[out < .01] = 0
+        out /= np.maximum(out.sum(1, keepdims=True), 1e-9)
+        return out
+
+
+def build(cache, name, joints=None):
+    body = Body(cache, name)
+    body.pose()
+    body.to_game()
+    body.bone_weights = body.game_weights()
+    enlarge_head(body)
+    if name == "elf":
+        stretch_ears(body)
+    if joints is not None:
+        fit(body, joints)
+    return body
+
+
+def enlarge_head(body, k=1.07):
+    """About seven heads tall: grow the head about the neck, blending down it."""
+    head = body.bone_weights[:, BONES.index("Head")][:, None]
+    pivot = body.joints["Head"]
+    body.points = body.points + head * (body.points - pivot) * (k - 1)
+
+
+def stretch_ears(body, length=.07, tilt=.7, lift=.62, sweep=.3, size=1.5):
+    """Turn the pointed ear out sideways into a long, broad blade.
+
+    The outer ear swings out about its root until its axis rises only `lift`
+    radians above horizontal, angled `sweep` radians back. The upper rim
+    becomes the top edge of the blade and the tip lengthens along the axis,
+    so the ear reads from the overhead camera. Lengths are metres in the game.
+    """
+    ear = body.ear > 0
+    p = body.points
+    for s in (-1, 1):
+        sel = ear & (np.sign(p[:, 0]) == s)
+        q = p[sel]
+        low, high = q[:, 2].min(), q[:, 2].max()
+        root = np.array([np.abs(q[:, 0]).min() * s, q[:, 1].mean(), low + .12 * (high - low)])
+        # Distance from the skull keeps the attachment still.
+        skull = np.clip((np.abs(q[:, 0]) - abs(root[0])) / .01, 0, 1) ** .8
+        h = np.clip((q[:, 2] - root[2]) / (high - root[2]), 0, 1.2)
+        # Enlarge the outer ear so the blade has height as well as length.
+        d = (q - root) * (1 + (size - 1) * skull[:, None])
+        out = s * tilt * np.clip(h, 0, 1) ** .55 * skull
+        x = d[:, 0] * np.cos(out) + d[:, 2] * np.sin(out)
+        z = -d[:, 0] * np.sin(out) + d[:, 2] * np.cos(out)
+        back = -s * sweep * np.clip(h, 0, 1) ** .7 * skull
+        x, y = x * np.cos(back) - d[:, 1] * np.sin(back), x * np.sin(back) + d[:, 1] * np.cos(back)
+        axis = unit(np.array([s * np.cos(lift) * np.cos(sweep), -np.cos(lift) * np.sin(sweep), np.sin(lift)]))
+        grow = length * h ** 1.05 * skull
+        p[sel] = root + np.column_stack([x, y, z]) + axis * grow[:, None]
+
+
+def fit(body, joints):
+    """Move the elf's joints onto the shared skeleton along each limb, keeping her widths."""
+    delta = {}
+    for n, target in joints.items():
+        d = target - body.joints[n]
+        if n[:-1] in ("Arm", "Elbow", "Hand", "Thigh", "Shin", "Boot"):
+            d = d * [0, 1, 1]
+        delta[n] = d
+    shift = np.zeros_like(body.points)
+    for i, n in enumerate(BONES):
+        if n in delta:
+            shift += body.bone_weights[:, i:i + 1] * delta[n]
+    body.points = body.points + shift
+    for n in body.joints:
+        body.joints[n] = body.joints[n] + delta.get(n, 0)
+
+
+if __name__ == "__main__":
+    cache = sys.argv[1] if len(sys.argv) > 1 else "/tmp/makehuman"
+    mh.verify(cache)
+    human = build(cache, "human")
+    elf = build(cache, "elf")
+    for b in (human, elf):
+        print(b.name, "scale", round(b.scale, 5))
+        for n in BONES:
+            print("  %-7s %s" % (n, np.round(b.joints[n], 3)))

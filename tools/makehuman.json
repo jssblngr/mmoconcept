@@ -14,6 +14,7 @@
  "data/targets/breast/female-young-maxmuscle-minweight-averagecup-maxfirmness.target": "cb35d792634d1cba1a532c7e172f44bd6db563ab45b42faa91fe794e8cb1e697",
  "data/targets/breast/female-young-maxmuscle-minweight-maxcup-averagefirmness.target": "1ea8f093dda8a93c04608a4f78bc54898e6979105244f21946e11db3f7514c2a",
  "data/targets/breast/female-young-maxmuscle-minweight-maxcup-maxfirmness.target": "4a4230c96fbe4d7dc68f6088923c1705d47f81534c50573afd9366e191a96aac",
+ "data/targets/buttocks/buttocks-volume-decr.target": "cbead3b5ea8fb4726e77b2ef16d8c4fa3df54ed3787338bc9bc8271cd400dcc9",
  "data/targets/ears/l-ear-rot-backward.target": "6009f9c29551bef24bccba597650759e14bbfcad9f3de413d7525f452a8088b7",
  "data/targets/ears/l-ear-shape-pointed.target": "fb69b849f07de8297473f070f1fbddbc0c821f96770634ecb2af54691ac54414",
  "data/targets/ears/r-ear-rot-backward.target": "fc43aa242102a08c0079635ec3c090225a43763775d9ec87eddaf272ab80b502",
