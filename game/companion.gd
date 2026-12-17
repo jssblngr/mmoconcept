@@ -70,6 +70,13 @@ func animate(coast,dt):
 		tag.text = name_tag+" · "+row[15]+condition
 		update_health_bar()
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
+	if row.size()>=26 and row[25]!=body:
+		set_body(row[25])
+		if body=="human_new":
+			skeleton.get_node("Outfit").material_override = null
+		else:
+			dye(name_tag)
+		tag.position.y = 2.15*lerpf(Character.STATURE[body],1,.25)
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))

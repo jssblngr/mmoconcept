@@ -49,6 +49,7 @@ Playing together
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
 | B | Ask yourself which way you are facing |
+| F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman). Everyone sees it and it is kept. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
 

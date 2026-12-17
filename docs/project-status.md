@@ -8,6 +8,12 @@
 
 [Create account](art/online/register.jpg) · [Characters](art/online/characters.jpg) · [Player list and selection](art/online/world.jpg) · [Fall notices](art/online/fallen.jpg) · [Version message](art/online/version.jpg) · [Exported client in Kettlewick](art/online/exported-client.jpg)
 
+## 0.36.2 · Race on the live server · released
+
+**F7 now works online.** Press F7 to step through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. The server keeps the choice with your traveller, everyone nearby sees it, and it survives sign-out and restarts. Only the appearance changes. Downloads for Windows (client and server), Mac and Linux are attached to the [0.36.2 release](https://github.com/jssblngr/mmoconcept/releases/tag/v0.36.2). Server and clients must all be 0.36.2. [Decision](decisions.md#0362--race-on-the-live-server) · [Tests](playtesting.md#0362--race-on-the-live-server)
+
+**Mac route.** Update the server to 0.36.2 (host guide section 10). Sign in from the Mac and a second client. Press F7 a few times and check that the other window shows the same body. Sign out and back in, and check that it stayed. Not yet run on a Mac, an Apple GPU or Windows.
+
 ## 0.37 · New characters · on main
 
 ![Human, male dwarf, female dwarf and elf](art/characters/dwarf-line.jpg)

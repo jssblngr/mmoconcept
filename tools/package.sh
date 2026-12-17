@@ -93,6 +93,15 @@ if [ "$only" != servers ]; then
     cp "$root/docs/player-guide.md" "$m/How to play.txt"
     bundle_connect "$m"
     finish "$m" "TheClearing-$version-Mac"
+
+    # Linux client (x86-64).
+    x="$work/The Clearing $version Linux x86_64"
+    mkdir -p "$x"
+    export_preset "Linux client" "$x/the-clearing"
+    chmod 755 "$x/the-clearing"
+    cp "$root/docs/player-guide.md" "$x/How to play.txt"
+    bundle_connect "$x"
+    finish "$x" "TheClearing-$version-Linux-x86_64"
 fi
 
 if [ "$only" != clients ]; then

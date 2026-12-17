@@ -551,3 +551,13 @@ With Healer linen, circlet and Fern, the male and female outfits measured 13,044
 **Mac check.** F7 through all six bodies, then the routes in [project status](project-status.md). Nothing here was run on a Mac or an Apple GPU.
 
 **Then: residents' hats removed.** The creator asked for the sphere-and-disc hats on Vey, Nib, Ula and Sella to go. neighbors.gd no longer adds them. Linux, Godot 4.7.2: the seven suites, `sh tools/life.sh` and `sh tools/shared.sh` passed before (the merge above) and after. The [residents sheet](art/characters/residents.jpg) was re-rendered and inspected. Not seen on a Mac.
+
+## 0.36.2 · Race on the live server
+
+**Change.** F7 works online (see [decisions](decisions.md#0362--race-on-the-live-server)). wardrobe.gd stores `body` in the record. world.gd accepts the `body` action. protocol.gd adds the body as a 26th row field. companion.gd redraws remote players in their body, with the name tag at their height. Protocol 3, version 0.36.2. tools/package.sh now also builds the Linux client.
+
+**Tests added.** tests/shared.gd: a valid body is stored, an unknown one is refused, the row carries it through encode and decode, it survives a record round trip, older records load as human, and Wardrobe.BODIES matches the models in character.gd. tests/peers.gd (run by `sh tools/shared.sh`): Mara presses F7 twice (human → Human New → elf) and her own model and satchel mirror follow the server. Thorn sees her as an elf, sends an unknown body (refused) and then the female dwarf, and Mara sees it. Both bodies are back after the server restart and after Mara reconnects.
+
+**Results.** Linux, Godot 4.7.2. Before and after the change: route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing and select exited 0, `sh tools/life.sh` passed, `sh tools/shared.sh` ended `Shared failures 0` and `sh tools/online.sh` ended `Online failures 0`. A render with seven remote players set to each body (llvmpipe, 1280 × 720) showed each in its own body and mantle.
+
+**Not verified here.** No Mac, Apple GPU or native Windows run, and no play over the internet. The packaged builds were launched on Linux only.

@@ -18,11 +18,16 @@ const ITEMS := {
 	"silk": {"title":"Dusk silk","slot":"","note":"A fine coil with a faint violet sheen.","color":"cfb2ee"},
 }
 const SAVE := "user://clearing-v1.json"
+# Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
+# the choice and shows it to others but never reads it for play. Matches the
+# keys of Character.BODIES, which the server need not load to check a name.
+const BODIES := ["human","human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
 var profession := "Traveller"
 var stone := false
 var hood := false
+var body := "human"
 var worn := {"Mantle":"","Head":"","Shirt":"flax","Pants":"slate","Boots":"hide"}
 var bag := {}
 var practice := 0
@@ -189,7 +194,7 @@ func record() -> Dictionary:
 	return data
 
 func public_record() -> Dictionary:
-	return {"version":5,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":5,"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -209,6 +214,7 @@ func restore_record(data):
 	profession = data.get("profession","Traveller")
 	stone = data.get("stone",false)
 	hood = data.get("hood",false)
+	body = data.get("body","human") if data.get("body") in BODIES else "human"
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
 	if data.get("version",1)<4:

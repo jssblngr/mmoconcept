@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 2
+const PROTOCOL := 3
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -31,7 +31,7 @@ const CH_SNAPSHOT := 2
 
 static func version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version",""))
-	return v if v else "0.36.0"
+	return v if v else "0.36.2"
 
 # Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
 static func clean_pem(text: String) -> String:
@@ -41,6 +41,7 @@ static func pem(cert: X509Certificate) -> String:
 	return clean_pem(cert.save_to_string())
 
 # Item and profession tables for packed rows. Append only.
+const BODIES: Array = preload("res://wardrobe.gd").BODIES
 const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer"]
 
 static func steer_bytes(seq: int,heading: Vector2,active: bool) -> PackedByteArray:
@@ -149,7 +150,8 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u8 creatures { u8 roster index, 9 × f32 }, u8 piles { u32 serial, 2 × f32 }.
-# A row keeps the 25-field array contract used by Prediction and Companion.
+# A row keeps the 26-field array contract used by Prediction and Companion.
+# The last field, the body, is one u8 index into Wardrobe.BODIES.
 static func encode_snapshot(frame: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
 	s.put_u8(S_SNAPSHOT)
@@ -227,10 +229,11 @@ static func put_row(s: StreamPeerBuffer,row: Array):
 		s.put_u8(token(row[k]))
 	s.put_u32(row[11])
 	s.put_8(row[12])
+	s.put_u8(maxi(0,BODIES.find(row[25])))
 
 static func get_row(s: StreamPeerBuffer) -> Array:
 	var row := []
-	row.resize(25)
+	row.resize(26)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -250,4 +253,6 @@ static func get_row(s: StreamPeerBuffer) -> Array:
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = s.get_8()
+	var body := s.get_u8()
+	row[25] = BODIES[body] if body<BODIES.size() else "human"
 	return row

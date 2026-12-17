@@ -136,3 +136,11 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 **Merging with the dwarves.** The dwarf pair was made on main while the halflings were made on a branch. Both are kept. One generator builds all six bodies and one set of tables in character.gd drives them in the game. The dwarves keep their first cut: the refinements are switched off for them, so their models are exactly the ones reviewed on main. Refining them is the creator's call.
 
 **Proposed next.** A networked body choice (character record, protocol.gd and config/version together). A halfling resident. Whether small bodies should ever differ in play is a design question for the creator, not an engineering default.
+
+### 0.36.2 · Race on the live server
+
+**Creator request.** Publish client and server builds as GitHub releases, and let players change race on the live server with F7.
+
+**Implemented choices (prototype, open to change).** F7 online sends a request; the server checks the name against Wardrobe.BODIES, stores it as `body` in the traveller's record and sends it to everyone nearby in the snapshot row (one byte). The choice persists across sign-out and server restarts. It is cosmetic only: movement, reach and collision are unchanged. There is no cooldown beyond the normal command rate limit, and a fallen traveller can't change. Records without `body` load as human. Solo F7 is unchanged and still not saved. Protocol 3 and version 0.36.2 change together, so 0.36.1 clients are asked to update.
+
+**Proposed next.** Move the choice to the character screen when a character creator exists, and decide whether a live race change should stay available once it does.

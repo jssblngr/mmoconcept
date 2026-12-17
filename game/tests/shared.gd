@@ -2,6 +2,7 @@ extends SceneTree
 const World = preload("res://world.gd")
 const Prediction = preload("res://prediction.gd")
 const Protocol = preload("res://protocol.gd")
+const Wardrobe = preload("res://wardrobe.gd")
 const Motion = preload("res://motion.gd")
 var failures := 0
 var map = Motion.new()
@@ -80,9 +81,23 @@ func run():
 	w.action(a,10,"answer","loom","fern")
 	w.action(a,11,"wear","fern","on")
 	check(a.book.glints==2 and w.snapshot()[1].Mara[9]=="fern","wages and equipment")
+	w.action(a,12,"body","","halfling_f")
+	w.action(a,13,"body","","giant")
+	var row: Array = w.snapshot()[1].Mara
+	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot()),w.habitat.actors.size())
+	check(a.book.body=="halfling_f" and row[25]=="halfling_f" and wire[1].Mara[25]=="halfling_f","body chosen, unknown refused, sent")
+	check(Wardrobe.BODIES==preload("res://character.gd").BODIES.keys(),"server body list matches the models")
+	var copy := Wardrobe.new()
+	copy.restore_record(a.book.public_record())
+	check(copy.body=="halfling_f","body kept in the record")
+	var legacy: Dictionary = a.book.public_record()
+	legacy.erase("body")
+	copy.restore_record(legacy)
+	check(copy.body=="human","older records are human")
+	w.action(a,14,"body","","human")
 	m.point = Vector2(48,22)
 	a.fight.player.health = 40
-	w.action(a,12,"rest","","")
+	w.action(a,15,"rest","","")
 	for i in 60:
 		w.step()
 	check(abs(a.fight.player.health-50)<.01,"care")

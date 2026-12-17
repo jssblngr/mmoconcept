@@ -252,10 +252,15 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_F7:
-				# Development: try each body in solo play. Not saved, not sent.
-				if not net:
-					var bodies: Array = Character.BODIES.keys()
-					play_as(bodies[(bodies.find(hero.body)+1)%bodies.size()])
+				# Step to the next body. Solo: this session only, not saved.
+				# Online: a request; the server keeps the choice with the
+				# traveller and shows it to everyone once it agrees.
+				var bodies: Array = Wardrobe.BODIES
+				var next: String = bodies[(bodies.find(hero.body)+1)%bodies.size()]
+				if net:
+					net.send("body","",next)
+				else:
+					play_as(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F6:
 				if net:
@@ -423,9 +428,11 @@ func play_as(body: String):
 	if body=="human_new":
 		fight.log_event("Human New • fixed outfit. F7 switches models.")
 		return
-	fight.log_event("Playing as the %s. F7 switches (development)." % Character.NAMES[body])
+	fight.log_event("Playing as the %s. F7 switches%s." % [Character.NAMES[body],"" if net else " (development)"])
 
 func refresh():
+	if net and book.body!=hero.body:
+		play_as(book.body)
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
 	panel.refresh(book)

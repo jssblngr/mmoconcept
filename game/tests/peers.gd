@@ -57,9 +57,9 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Endurance==111 and coast.book.glints==2,"resume after restart")
+			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Endurance==111 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100,"resume healer after restart")
+			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -69,6 +69,21 @@ func run():
 	print("Speech round trip us ",Time.get_ticks_usec()-sent)
 	net.send("wear","hide","off")
 	await until(func():return spoken().size()==2 and net.others[buddy].clothing==["","","flax","slate","",false],"speech and equipment")
+	# F7 online: a request the server answers; the choice is kept and shown.
+	if lead:
+		var f7 := InputEventKey.new()
+		f7.keycode = KEY_F7
+		f7.pressed = true
+		coast._unhandled_input(f7)
+		await until(func():return coast.book.body=="human_new" and coast.hero.body=="human_new","F7 online human_new")
+		coast._unhandled_input(f7)
+		await until(func():return coast.book.body=="elf" and coast.hero.body=="elf" and coast.panel.actor.body=="elf","F7 online elf")
+	else:
+		await until(func():return net.others[buddy].body=="elf","companion body")
+		net.send("body","","giant")
+		net.send("body","","dwarf_f")
+		await until(func():return coast.book.body=="dwarf_f" and coast.hero.body=="dwarf_f","unknown body refused, dwarf kept")
+	await until(func():return net.others[buddy].body==("dwarf_f" if lead else "elf"),"both bodies seen")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -222,7 +237,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood,"reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood and coast.hero.body=="elf","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")

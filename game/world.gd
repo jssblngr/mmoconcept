@@ -5,6 +5,7 @@ extends RefCounted
 const Encounter = preload("res://encounter.gd")
 const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
+const Wardrobe = preload("res://wardrobe.gd")
 const DT := 1.0/60
 const FONT := Vector2(47.8,22)
 const ROOT := "user://shared-v1/"
@@ -255,6 +256,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
+	elif verb=="body" and key in Wardrobe.BODIES and key!=g.book.body:
+		g.book.body = key
 	elif verb=="rest" and g.safe():
 		g.halt()
 		g.tending = true
@@ -460,7 +463,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body]
 	var piles := {}
 	for n in drops:
 		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:

@@ -19,6 +19,8 @@ func valid(d,items,subjects) -> bool:
 			return false
 		if d.get("profession")!="Healer" and ("white" in d.bag or d.worn.get("Shirt")=="white"):
 			return false
+	if d.has("body") and not d.body is String:
+		return false
 	if not count(d.get("practice")) or d.worn.size()!=slots.size():
 		return false
 	for slot in slots:
