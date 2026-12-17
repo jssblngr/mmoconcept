@@ -156,3 +156,11 @@ Initial prototype choices were three slots, two ranks per visit, four ranks of F
 The creator wants to hide partial progress and lifetime ranks. One set of training materials covers several lessons. Show completed and remaining lessons for that set only. Name the exhausted skill and discard overflow and subsequent gains until the player activates another set.
 
 Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine lessons per set. Fitness ends at seven. Fighters who already collected Vanguard retain access. Bristlebacks now teach through 2,400 practice because the old 960 ceiling made seven lessons unreachable. This supports a full Fitness and Vanguard set together. Check the pacing before adding more powerful instructors.
+
+## 17 December · Direction after 0.37
+
+**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in [docs/maps](maps/), especially the area around the main settlement, without making an exact copy.
+
+**Creator idea, not yet a decision.** Set the game in the same world or island chain as Clan Lord, hundreds of years earlier, building on Puddleopedia's lore as a prequel.
+
+**Proposals from the [0.37 review](review-0.37.md), awaiting the creator.** A prequel in spirit with our own names, kept in data so they can change in one edit. The six wardrobe bodies as the development standard. An adjustable departure cost. The town and the walk east as the first region, at about 1.2 km square, built in grey first on a tiled map. Placeholder shapes for new creatures. See the [roadmap](roadmap.md).

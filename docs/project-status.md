@@ -1,5 +1,9 @@
 # The Clearing · POC 0.36.3 · Training Ledger
 
+## Review and new roadmap · 17 December · for your decision
+
+The creator paused character and creature model work and asked for a project review and a roadmap update. [Review](review-0.37.md) · [Roadmap](roadmap.md). The proposed order is stakes and plain-text content (0.38), the world workshop (0.39), a grey walkable west of the island (0.40), then creatures, teachers and a shared discovery. Eight [decisions](review-0.37.md#decisions-for-you) wait for you, starting with whether the world is a Clan Lord prequel in name or in spirit. Documentation only. Nothing was run and no gameplay changed.
+
 ## 0.36.3 · Training Ledger · on main, ready for your Mac review
 
 Built by Codex as two local commits (`99b3ff3`, `38956c7` on `work`), recovered from GitHub and merged onto 0.36.2 with the male elf. Renumbered from Codex's 0.37 / 0.37.1 to 0.36.3, because 0.37 already names the character work. Protocol 4, traveller archive 7. Older saves migrate on load.
