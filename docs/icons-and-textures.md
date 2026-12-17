@@ -1,6 +1,8 @@
 # Icons and textures
 
-Two libraries of free third-party assets, added for the world workshop (0.38b) and later interface work. **Nothing in the game uses them yet.** No existing file was changed; they sit beside the game until a milestone wires them in.
+Two libraries of free third-party assets, added for the world workshop and later interface work, merged into 0.40.1 as new files only. **Nothing in the game uses them yet**; they sit beside the game until a milestone wires them in.
+
+**On main since 0.40.1.** Nothing on main used `game/icons` or `game/art/textures` before, so no path collides. The workshop's painted ground does not read these textures: it reads only `game/world/tiles/<tile>_ground.png` and `_height.png` (the six colours in `world/ground-colours.png`), and its bake lists props only from `game/props`, so the texture folder changes no bake and no prop list. The workshop's ground is still drawn by `world/ground.gdshader`; using these surfaces there would be a later change.
 
 | Library | Where | Count | Size in Git | Licence |
 | --- | --- | --- | --- | --- |
@@ -88,15 +90,9 @@ godot --path game --resolution 1280x720 res://art/textures/swatches.tscn -- capt
 - **CC0 (Zeromancer's icon and all Poly Haven textures).** No conditions. CREDITS.md credits them as a courtesy.
 - **Excluded.** The repository's `badges/` and `various-artists/` folders have no clear author or terms and were never considered. No share-alike, non-commercial or custom-licence asset was used.
 
-## Follow-up needed: ship the credits
+## Credits ship with the game
 
-CREDITS.md is **not yet included in exports or shown in game**, because `game/export_presets.cfg` and the interface were off limits for this change. Godot only packs non-resource files that are listed, so the follow-up is one line in each client preset (macOS, Windows and Linux client) of `export_presets.cfg`:
-
-```
-include_filter="CREDITS.md"
-```
-
-The servers don't need it. Later, a Credits page reachable from the sign-in gate would show it in game. Until the filter is set, do not distribute a build that uses any of these icons.
+Since 0.40.1 every export preset (macOS, Windows, Linux client and the three servers) adds `CREDITS.md` to `include_filter`, beside the workshop's data files. A `--export-pack "Linux client"` was checked to contain it. A Credits page reachable from the sign-in gate, so players can read it in game, is still to come; until then the file travels inside every download.
 
 ## Skipped or blocked
 

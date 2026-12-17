@@ -948,3 +948,27 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon
 
 **Results.** Linux, Godot 4.7.2. Before (0d3050b) and after: all 33 suites exited 0 with zero failures, `tools/life.sh` (`hunt`, `resume`, `fallen failures 0`), `tools/online.sh` (`Online failures 0` twice) and `tools/shared.sh` (`Shared failures 0`) passed. **Replay digests unchanged** (`Seeded replays match 1440734, wider pursuit and patrol`, identical output), walls `Wall failures 0`. The 5,202 runs and 4,164 loose circles are identical in place and order to 0.40.0 (hashed); only their new kind differs. No bake changed: the tile check is the same. Error lines: the expected 6 TLS refusals in online and 2 in chat, and walls' 2 broken-script lines, the same before and after.
 
+
+## 0.40.1 with free assets
+
+The four free asset libraries (props, sounds, icons, surface textures) merged onto 0.40.1 and re-fitted (branch `claude/assets-on-main`). No gameplay, protocol, save or data file changed. Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`), suites as in 0.40 (`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`, select with `-- client`, chat with `-- client name=Mara`).
+
+**Before (main, 155125d) and after (this branch).** All 33 suites exited 0 with the same summary lines (`Route checks, failures = 0` … `Lagoon failures 0`; delivery and cost exit 0), `tools/life.sh` (`hunt`, `resume`, `fallen failures 0`), `tools/shared.sh` (`Shared failures 0`) and `tools/online.sh` (`Online failures 0` twice) passed. Seeded output is identical: replay (`Seeded replays match 1440734, wider pursuit and patrol`), route, combat, hunt (yard cleared at 21.05 s, bristleback down at 142.02 s) and the whole of `tools/life.sh`'s output. Lines that differ between any two runs on main itself (the creatures suite's solo-fight seconds, the group table, cost, delivery, leak object counts, ports in online and shared) differed here too; leaks counts one more object and resource at start (the soundscape script `coast.tscn` now names) and the same growth. Error lines: the same 10 expected lines before and after (TLS refusals, walls' deliberately broken script). `godot --headless --editor --quit`: exit 0, no errors, no tracked file changed.
+
+**New checks.**
+
+```sh
+python3 tools/props_check.py                       # the 36 props: models, scenes, props.json, provenance
+cd game
+godot --headless -s world/rebake.gd                # 361 tiles, problems 0, no bake changed
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd   # Trace failures 0 (98 checks)
+xvfb-run -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 -s tests/props_views.gd [-- shelf]
+```
+
+`tests/props_views.gd` is a render, not a suite: the new props beside the workshop's own on the Highsward at zooms 18 and 11 (23 props: 89 draw calls, 186k primitives at zoom 18 on llvmpipe), or the shelf viewer. A throwaway tile 20_20 (not committed) holding `mossy_rock_c`, `rock_face_a`, `barrel_a`, `chest` (turned 90°), `log_fallen` (45°), `shrub_b`, the old `rocks/boulder`, `shore_rocks_b` and the walk-through `fern_a`, `grass_clump_a` and `branches`, baked by `world/bake.gd` and loaded as the only map tile: eight circle groups for the eight blocking props and none for the three plants; a traveller walking into each blocking prop from four sides came no closer than its circles (−0.01 to +0.04 m); the plants were walked straight through.
+
+**Dedicated server.** From source, `godot --headless -- server data=…`: listening as 0.40.1, no sound device opened, resident memory 12 s after listening 254 MB on main and 254 MB here. With the soundscape forced on and the `server` argument, the node removes itself.
+
+**Exported pack.** `--export-pack "Linux client"` (no template needed): 2,910 files, among them `CREDITS.md`, `audio/sounds.json`, all 55 imported Oggs, the 36 new prop scenes with their imported models and textures, `props/props.json`, the 19 surface textures and the icons.
+
+**Not run.** Packaged downloads built with export templates, a Mac, an Apple GPU or audio device, a hands-on editor session, and any online session with the sound.

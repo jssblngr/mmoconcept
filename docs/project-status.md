@@ -1,5 +1,26 @@
 # The Clearing · POC 0.40 · Teachers and a Shared Discovery
 
+## 0.40.1 with free assets · branch `claude/assets-on-main`
+
+**What arrived.** The four free libraries you approved, re-fitted to the west region. Nothing about play, saves or the protocol changes: still version 0.40.1, protocol 10, archive 10, and no tile was touched. Third-party assets are CC0 or CC BY only, because the repository is public ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)).
+
+- **36 Poly Haven props you can drag into a tile** like the workshop's own: more `rocks` (mossy rocks, rock faces, coast and shore rocks), new `wood`, `plants` and `goods` folders in `game/props`. They block by their footprints; ferns, grass, flowers and branches are Walk Through. `props/_shelf.tscn` (F6) shows every prop side by side. [Props](props.md)
+- **Sound** that follows the west: the walled wind in Tallowquay, surf on the shores and in the harbour (a murmur at the lagoon), footfalls by painted ground (cobbles, decks, soft ground), a voice for each creature kind, and the care, raise, lesson and interface cues, online too. **F8** mutes, **F1/F2** change volume (F9/F10 stay the jump and helper). Nobody has heard it yet. [Sound](sound.md)
+- **Icons and surface textures**, new files only, not used yet. [Icons and textures](icons-and-textures.md)
+- **Credits** ship in every export. [Assets](assets.md)
+
+![The new props beside the workshop's own on the Highsward at zoom 18](art/props/west-zoom18.jpg)
+
+**Mac route (10 minutes).**
+1. Pull and press F5. The first import takes a minute or two (new models, textures and sounds). Afterwards GitHub Desktop should show no changed files; if it does, tell me which.
+2. **Listen** by the font, then walk east into the Kilnside malt yard (a hammer, squeaking rats, stone underfoot), then west to the Netting quay and out on the pier (surf over the town, wooden steps). F8, F1, F2. The longer [listening route](sound.md#mac-listening-route) covers the shore, the lagoon, the fields, the bridge and Gloamholt.
+3. **Place props:** open a quiet tile such as `world/tiles/11_13.tscn` (the Highsward), drag in `props/rocks/mossy_rock_c.tscn`, `props/goods/barrel_a.tscn` and `props/plants/fern_a.tscn`, press F5 (with `--at=highsward`, or F9) and walk into them: the rock and barrel stop you, the fern does not. Undo it in GitHub Desktop (discard the tile and its bake).
+4. **Browse:** open `props/_shelf.tscn` and press F6. Which pieces would you use first, which never?
+
+**Tested here.** Linux, Godot 4.7.2, on main (155125d) before and on this branch after: all 33 headless suites, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh` passed, with the seeded replay and hunt timings identical; the workshop bake changed no tile. `audio/trace.gd` (98 checks) walks the west region with the sound forced on; `tools/props_check.py` checks every prop. A throwaway tile (not committed) of new and old props, baked and walked into from four sides: blocking props held the traveller at their circles, walk-through plants were crossed. The dedicated server loads, plays no sound and holds the same memory as main (254 MB). An exported Linux client pack holds `CREDITS.md`, the sounds and the new prop scenes and models. [Details](playtesting.md#0401-with-free-assets)
+
+**Not verified here.** Nothing seen or heard on the Mac; no hands-on editor session (dragging, rings and F5 were exercised through files and scripts); no online play with the sound (raise and lesson cues online were emulated); frame rate with many scanned props on the M1 Air.
+
 ## 0.40.1 · The ways can be walked · branch `claude/confident-johnson-1tnunw`
 
 **What was wrong.** In your solo test the open causeway stopped you about 10 m out from the beach. Every concealed way had the same fault, in solo play, on a real server and in client prediction: since 0.39 the straight edges of the shore are smooth walls you slide along, and the code for walking inside a way still pushed you off those walls, so you stopped a few metres out (the reed gap and the low-tide path too). The tests missed it because they built their worlds from a bare movement model without those walls, so their travellers crossed.

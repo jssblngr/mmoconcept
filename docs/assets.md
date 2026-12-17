@@ -1,15 +1,22 @@
 # Free third-party assets
 
-Added on 17 December from a survey of free asset sources. Everything here is CC0 except the interface icons, which are CC BY 3.0 and credited in [game/CREDITS.md](../game/CREDITS.md). That file is included in every export preset. Each library records author, source, licence and changes in its own manifest.
+Four libraries from a survey of free asset sources (17 December), merged into 0.40.1. Everything is CC0 except the interface icons, which are CC BY 3.0 and credited in [game/CREDITS.md](../game/CREDITS.md); that file also lists the CC0 sources as a courtesy and ships in every export preset. Each library records author, source, licence, hashes and changes beside its build script.
 
 | Library | Where | Source and licence | In the running game? | Details |
 | --- | --- | --- | --- | --- |
-| Prop shelf, 36 props | `game/props/` | Poly Haven, CC0 | No. A library for the world workshop (0.38b). View with `game/props/shelf.tscn` and F6. | [props](props.md) |
-| Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn`. | [icons and textures](icons-and-textures.md) |
-| Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn`. | [icons and textures](icons-and-textures.md) |
-| Sounds, 26 | `game/audio/` | OpenGameArt, CC0 | Yes. One node in `coast.tscn`. F8 mutes, F9 and F10 change volume. | [sound](sound.md) |
+| Props, 36 | Workshop scenes in `game/props/{rocks,wood,plants,goods}/`, models in `game/art/props/` | Poly Haven, CC0 | Placeable in the world workshop like any prop; no tile uses them yet. Browse with `game/props/_shelf.tscn` and F6 | [props](props.md) |
+| Sounds, 26 | `game/audio/` | OpenGameArt, CC0 | Yes. One node in `coast.tscn`, following the west region's markers, ground and creature kinds. F8 mutes, F1 and F2 change volume | [sound](sound.md) |
+| Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn` | [icons and textures](icons-and-textures.md) |
+| Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn` | [icons and textures](icons-and-textures.md) |
 
-**Rules followed.** Only CC0 and CC BY were accepted, because the repository is public and every file is redistributed as-is. No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
+**Rules followed.** Only CC0 and CC BY are accepted, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
+
+| Library | Build | Sources and record |
+| --- | --- | --- |
+| Props | `tools/props.py` (Blender's `bpy`), then `tools/props.py workshop` | `tools/props_sources.json`; check with `tools/props_check.py` |
+| Sounds | `tools/sounds.py` (ffmpeg, NumPy, SciPy) | `tools/sounds_sources.json`, `game/audio/sounds.json`; wiring checked by `game/audio/trace.gd` |
+| Surfaces | `tools/textures.py` | `tools/textures_sources.json`, `game/art/textures/textures.json` |
+| Icons | `tools/icons.py` | `game/icons/icons.json` |
 
 **Not adopted.** A trial of the Quaternius Universal Animation Library (CC0) is on branch `claude/animation-trial`. It recommends using library motion only for clips the game lacks.
 

@@ -1,6 +1,6 @@
 # Sound · first pass
 
-**Not yet heard by anyone.** Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
+**Not yet heard by anyone.** Merged into 0.40.1 and re-fitted to the west region: the beds, footfalls and creature voices now follow the region's markers, painted ground and creature kinds (below). Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
 
 **Creator direction (17 December).** Add sounds now if assets fit the game and vision, with freedom for creative choices. Sound should make the world feel inhabited and help players read what happened without a HUD. Restraint over coverage: if a sound does not clearly fit, leave it out. The [0.36 review](review-0.36.md) noted that much of the remembered atmosphere of games like this comes from sound.
 
@@ -8,30 +8,35 @@
 
 | Where or when | What plays | Trigger the soundscape watches |
 | --- | --- | --- |
-| Meadow, firs, high road | Wind over open ground (`bed_country`), a bird call now and then, somewhere 9–22 m away | Your position; birds every 8–20 s, fewer near town and shore |
-| Kettlewick, Gullcross | The same wind, darker, as if behind walls (`bed_town`). A hammer on an anvil in short bursts, an inn sign creaking | Inside or near the two towns; the hammer and sign are fixed points in each town |
-| The western shore | Surf (`bed_coast`) | Distance from the sea edge at east 7; full within about 9 m, gone by 30 m |
-| Walking and running | Footfalls on grass, the paved road through the arch (stone), the channel bridge and the wind-pump span (wood), the split-willow bridge (stone) | The stride phase of your traveller passing each foot's landing; louder when running. Companions' footfalls are 6 dB quieter |
+| Open country: the farms (Ryebarrow, Lowfold, Sorrelmead), the Highsward and Reedsward, beside the Wend, Gloamholt | Wind over open ground (`bed_country`), a bird call now and then, somewhere 9–22 m away; birds a little more often in Gloamholt | Your nearest region marker; birds every 6–15 s at full density, thinner in town and on the shore |
+| Tallowquay: Brassring, Bellward, Threadmarket, Kilnside | The same wind, darker, as if behind walls (`bed_town`). A hammer on an anvil in short bursts in Kilnside's malt yard and in Threadmarket; a sign creaking by the font | Your nearest region marker is one of the four quarters. Each spot sits at the middle of that region's markers |
+| The Netting | The town's wind with the harbour's surf over it, and rigging creaking | The Netting's markers, and harbour water nearby |
+| The north and south shores, the harbour | Surf (`bed_coast`) | Water that belongs to a shore region (the Netting, the north and south shores) within 48 m: full within 16 m. The Wend and the field ponds bring no surf |
+| The lagoon (tile 2_15) | The surf drops to a murmur inside the ring of the pool, and fewer birds | Within about 34 m of the lagoon's centre marker |
+| Walking and running | Footfalls on soft ground (grass, earth, sand), on cobbles (stone) and on bridges, piers, the jetty and stepping stones (wood) | The stride phase of your traveller passing each foot's landing, and the painted ground under that foot; louder when running. Companions' footfalls are 6 dB quieter |
 | Swinging | `swing` when the blow meets a creature, `miss` (longer, airier) when it meets air | Your Balance cooldown starting a new swing; whether a creature flashes within three steps |
 | A blow lands | `hit` on the creature, and on you when bitten | A creature's or traveller's hit flash |
-| Granary rats | A squeak when struck, a smaller one when one falls | Rat flash and health |
-| Bristlebacks | A low hiss when one stirs, a voice on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Alert, lunge, health; a lunge that draws no flash on you |
+| Rats, hares and stoats | A squeak when struck, a smaller one when one falls | The creature's kind (`rat`, `hare`, `stoat` in `data/creatures.json`), its flash and health |
+| Striders, bristlebacks, hounds and mossbacks | A low hiss when one notices you, a snarl on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Kind, alert, lunge, health; a lunge that draws no flash on you |
+| Crabs | Only the blows: no voice in the library fits a crab | |
 | Falling | A soft body thud | Health reaching zero |
 | Moonstone care | A slow-blooming open fifth of soft bells that swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
-| A traveller rises by moonstone | A fuller, rising bloom of the same bells | Health returning while the glow is on |
-| Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts | The panels opening and closing |
-| A lesson completes | One soft low ring, no fanfare, nothing to count | The number of completed lessons going up |
+| A traveller rises by moonstone | A fuller, rising bloom of the same bells, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
+| Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts (any resident, teacher or Ommet) | The panels opening and closing |
+| A lesson completes | One soft low ring, no fanfare, nothing to count | The ledger's line "… lesson completed." in the message log, solo or from the server |
+| Untraining | Nothing beyond Ommet's page turn. Losing lessons does not chime; the walk home is silent | |
 
 No music. There is no looping gameplay music, and no CC0 piece was found that clearly fits the sign-in gate (the candidates were synthesised renders), so the gate has only the wind.
 
 ## Choices and their reasons
 
 - **Healing is the signature, so it is made, not picked.** No CC0 "heal" sound fitted: the candidates were harp arpeggios or game chimes, which read as rewards. The care loop uses two plain struck bells by PWL, taken an octave and a fifth down so they are warm rather than bright, with the strike removed so each note blooms instead of rings. Five notes overlap at irregular times in an eight-second loop, so it never pulses in time with anything and never resolves like a jingle. The raise uses the same bells stacked root, fifth and octave a quarter second apart, so a rescue sounds like care completing rather than a separate effect.
-- **Birds are placed, not baked.** The bird calls are six short phrases played at random points around you, so they thin out near town and the shore, and could thin at dusk if a time of day is ever added (there is none now; the light is fixed late afternoon). One number in `soundscape.gd` (`density` in `birds()`) controls it.
-- **The town has no hens and no busy bed.** No CC0 hen recording was found. The town is the country wind filtered as if heard between walls, with two place sounds: a hammer and a sign. The hammer's positions are invented (Kettlewick's west side by Ula and Gullcross harbour) since neither town has a smithy yet. Move them in `SPOTS`.
+- **Birds are placed, not baked.** The bird calls are six short phrases played at random points around you, so they thin out in town, on the shore and at the lagoon, and could thin at dusk if a time of day is ever added (there is none now). One line in `soundscape.gd` (`density` in `birds()`) controls it.
+- **The town has no hens and no busy bed.** No CC0 hen recording was found. Tallowquay is the country wind filtered as if heard between walls, with two place sounds: a hammer (Kilnside's malt yard and Threadmarket, the working quarters) and a creak (a sign by the font, rigging in the Netting). There is no smithy yet; the positions are the middle of each region's markers, so moving markers moves them. Change the regions in `SPOTS`.
+- **Where you are comes from the workshop's own data.** Beds follow the nearest region marker (the regions in `data/names.json`), surf follows painted water near a shore region, the lagoon's quiet follows its centre marker. Nothing is a coordinate in code, so editing tiles and markers in the workshop moves the sound with them. A new region counts as open country until it is added to a list at the top of `soundscape.gd`.
 - **Surf is built from four recorded waves.** The longer coastal recordings on OpenGameArt are either non-commercial, river water, or city-park ambience. Four clean single waves are layered at irregular intervals with a quieter, slowed, low-passed layer underneath, so the wash never drops out. Listen for repetition.
-- **Footsteps only where the ground clearly changes.** Grass everywhere by default; stone on the paved road through the arch and the split-willow bridge; wood on the two wooden bridges. No sand step: no walkable beach exists. Other surfaces (town ground, the harbour) are left as grass until you say what they should be.
-- **Creature voices are the weakest part.** The squeaky rat is a real rat recording edited by qubodup. The bristleback's hiss, lunge and collapse are from rubberduck's creature pack, pitched down; they may sound like a person voicing a creature. They are the first thing to replace if they break the mood.
+- **Footsteps follow the painted ground.** Cobbles sound as stone; deck (bridges, piers, the jetty, logs and stepping stones, which the bake paints as deck) as wood; grass, earth and sand as soft ground (the grass takes were recorded on sand). The stepping stones at Heron Steps therefore sound wooden; a stone deck would need a ground kind the workshop does not have.
+- **Creature voices are the weakest part, and now stretched over eight kinds.** The squeaky rat is a real rat recording edited by qubodup; it also stands in for hares and stoats. The bristleback's hiss, lunge and collapse are from rubberduck's creature pack, pitched down; they now also voice striders, hounds and mossbacks, by kind, so a hound sounds like a bristleback. Crabs are silent apart from the blows. These are the first sounds to replace, or to give a pitch per kind, once you have heard them. Voices go by the kind in `data/creatures.json`, never by display name or variant, and a new kind is silent until it is added to `VOICES`.
 
 ## Library and provenance
 
@@ -168,48 +173,40 @@ Change a sound by editing `tools/sounds_sources.json` (cuts, filters, gains, vol
 
 ## Mute and volume
 
-**F8** sound on and off, **F9** quieter, **F10** louder (3 dB steps, −30 to +6 dB). The event log confirms each press. The choice is kept in `user://client.cfg` under `[sound]`, the same preferences file the online client uses, so it survives restarts in solo and online play. On a Mac keyboard the F keys may need **fn**.
+**F8** sound on and off, **F1** quieter, **F2** louder (3 dB steps, −30 to +6 dB). The event log confirms each press. They were F9 and F10 on the sound branch; since 0.38c those keys are the solo region jump and (0.40) the development helper. The keys do nothing while you type in chat. The choice is kept in `user://client.cfg` under `[sound]`, the same preferences file the online client uses, so it survives restarts in solo and online play. On a Mac keyboard the F keys may need **fn**.
 
 ## How it fits the game
 
-`game/audio/soundscape.gd` is one node, added as a child of the Clearing in `coast.tscn`. It reads the manifest and every step it compares what the scene shows with what it showed last step: the stride phase, Balance cooldown, hit flashes, health and care glow of you and nearby travellers; creature flashes, lunges, alertness and health; whether the satchel, ledger or a conversation is open; and the completed-lesson count. It changes nothing, draws from its own random stream and sends nothing, so seeded results, saves and the protocol are untouched. It removes itself on a dedicated server, in headless runs and when Godot falls back to the Dummy audio driver. It listens from just above your traveller, turned with the camera, so left and right match the screen.
+`game/audio/soundscape.gd` is one node, added as a child of the Clearing in `coast.tscn` (still the client's world scene: `boot.tscn` changes to it). It reads the manifest and every step it compares what the scene shows with what it showed last step: the stride phase, Balance cooldown, hit flashes, health and care glow of you and nearby travellers; creature flashes, lunges, alertness, health and kind; whether the satchel, ledger or a conversation is open; and new lines in the message log. Four times a second it asks the region's map (`world/map.gd`, which the client already holds) for the nearest region marker and for painted water nearby; each footfall asks for the painted ground. It changes nothing, draws from its own random stream and sends nothing, so seeded results, saves and the protocol are untouched. It removes itself on a dedicated server (the `server` argument or a server package), in headless runs and when Godot falls back to the Dummy audio driver. It listens from just above your traveller, turned with the camera, so left and right match the screen.
 
-No `export_presets.cfg` change is needed: a `--export-pack` of the Linux client contained the Oggs and `sounds.json`, and the trace passed when run from that pack. Optionally, the three server presets could add `audio/*` to `exclude_filter` (for example `exclude_filter="tests/*, audio/*"`) to leave 2.4 MB of sound out of server downloads.
+It reads nine names from `coast.gd` (`fight`, `hero`, `motion`, `land`, `camera`, `book`, `panel`, `talk`, `net`); all still exist in 0.40.1. Since 0.40 an online client is not told its lesson counts, so the lesson cue listens for the ledger's own line instead of counting lessons. If that line is ever removed (a question in [decisions](decisions.md#040--teachers-and-a-shared-discovery)), the lesson ring falls silent with it.
+
+`game/CREDITS.md` and the Oggs are in every export (`include_filter` adds `CREDITS.md`; the Oggs and `sounds.json` are resources). Optionally, the three server presets could add `audio/*` to `exclude_filter` to leave 2.4 MB of sound out of server downloads.
 
 ## What was verified (Linux, Godot 4.7.2)
 
-- **Before and after the wiring**, `route`, `combat`, `traveler`, `hunt`, `replay`, `settlement` and `respawn` exited 0 and `sh tools/life.sh` passed, with output identical line for line (yard cleared at 7.53 s, spider down at 43.22 s, replays match 1440734, drops 190 and 444). `sh tools/shared.sh` ended `Shared failures 0` after the wiring. The accounts, sharing, select and online suites were not run: no networking, storage or protocol changed.
-- **Dedicated server.** `godot --headless -- server dev` started and listened normally with the node in the scene.
-- **Triggers.** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder) first confirms that a headless scene drops the soundscape, then forces it on and walks a solo route: 56 checks, 0 failures. Stone footfalls on the road and grass beside it at an even 14–15 frames (a quarter second) between footfalls when running; five rats give five hits, five swings and five death squeaks, with the swing on the same step as the hit; satchel, ledger and conversation sounds in order; one lesson cue; the care loop starting with self-care and fading when it stops; a bristleback's hiss, a voice on every lunge, `hit` for bites that land and `glance` only for those evaded, one fall; the raise (emulated, since solo has no fallen companion); birds in the meadow and none in Kettlewick; hammer and sign in town.
-- **Exported pack.** The Linux client pack loaded all 26 sounds from inside the pack.
-- **Listening room.** Rendered under Xvfb at 1280 × 720 and inspected.
+**Re-fit to 0.40.1.**
+- **Triggers.** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 98 checks, 0 failures. A headless scene drops the soundscape; forced on, it walks the west region solo. Beds: the font all town; the north shore 0.96 surf; the Netting quay full surf with the town behind it; the lagoon's centre 0.3 surf; the Highsward, Ryebarrow, the Wend bank and Gloamholt all country with no surf (the river brings none). Every creature kind in `data/creatures.json` has a voice entry and every creature in the west has a kind. Surfaces: cobbles by the font stone, Tollboard Bridge's deck wood, the Highsward soft. The walk to the Kilnside malt yard gave 29 stone and 37 soft footfalls; four rats gave four hits, four swings and four death squeaks, never a bristleback sound; a minute in the malt yard, Kilnside's hammer 5–6 times and no birds; a minute by the font, the sign 4–6 times and no hammer; satchel, ledger and conversation in order; a solo lesson and two server-style lesson lines gave one cue each, another log line none; the care loop starts and fades; untraining (Ommet's two steps) unpicked the lessons and sent the traveller home without a lesson, fall or footfall sound; the farm-edge bristleback hissed, snarled on each lunge, landed bites and the weakened traveller fell once; a fall beyond reach plays nothing, the rise plays the raise once; Tollboard Bridge gave 7 wooden footfalls; soft footfalls every 14–15 frames when running; 3–5 birds in a minute on the Highsward.
+- **Server.** Started with the `server` argument and the soundscape forced on, the node still removes itself. The dedicated server from source listened normally, opened no sound device and held 254 MB resident 12 s after listening, the same as main without the sound (254 MB).
+- **Exported pack.** `--export-pack "Linux client"` holds `CREDITS.md`, `audio/sounds.json` and all 55 imported Oggs.
+- Suites: see [the project status](project-status.md) for 0.40.1 with assets.
 
-**Not verified.** Nothing has been heard. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise were not exercised (the trace is solo). CPU cost was not measured; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds.
+**Not verified.** Nothing has been heard. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise or lesson were not exercised (the trace is solo; the server's lesson line was emulated by calling the same `log_event`). CPU cost was not measured; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds, and about 300 ground lookups four times a second.
 
 ## Mac listening route
 
-Pull the branch, press F5. Headphones first, then the laptop speakers.
+Pull, press F5. Headphones first, then the laptop speakers. North is up on the [overview](art/west-overview.png). F9 jumps between named regions in solo play if you want to skip a walk.
 
-1. **Stand still at the start for half a minute.** Wind, a bird now and then. Is the wind steady without hiss? Does a bird sound out of place for a northern coast?
-2. **Walk west into Kettlewick, past the Copper Kettle.** The wind should darken and the birds stop. Listen for the sign and a distant hammer. Too frequent? Too loud?
-3. **Keep going west to the sea.** Surf should rise over about 20 m. Wait a minute: can you hear the four waves repeating?
-4. **Back to the arch road and walk north, then step onto the grass and run.** Stone, then grass. Are footsteps too loud against the wind? Do they line up with the feet at walk and run?
-5. **Cross the channel bridge into the firs.** Wooden steps, then grass and wind.
-6. **Hunt the rats east of the well.** Swing, hit, squeak. Wait for a miss: is the difference audible without being fussy?
-7. **Wake the first bristleback right of the road and let it bite you until you fall.** Hiss, lunge, a hit or a cloth scuff, then the fall. Do the creature voices fit, or do they sound like a person?
-8. **Become a Healer at Sella, equip the stone, press M.** The care loop should swell and fade. This is the one to judge most carefully: warm and quiet, or too bright, too long, too sweet?
-9. **Press I, L, then speak to someone. Finish a lesson.** Are the interface sounds quiet enough? Does the lesson ring feel like the ledger, or like a game reward?
-10. **Kettlewick.command.** Let Thorn fall and raise him as Mara. Does the raise read as care completing? Does Mara hear Thorn's footsteps?
-11. **F8, F9, F10.** Check the setting survives a restart.
+1. **Stand by the font in Brassring for half a minute.** The walled wind, a sign creaking now and then, no birds. Is the wind steady without hiss?
+2. **Walk about 100 m east along the East Road into Kilnside** and stand in the malt yard south of the road. A hammer in short bursts. Too frequent? Too loud? Hunt the granary rats: swing, hit, squeak. Wait for a miss.
+3. **West through Threadmarket to the Netting** (the harbour). Cobbles under your feet should sound as stone; on the quay the surf rises over the town's wind; the pier and jetty planks sound as wood. Does the harbour sound like a harbour, or too much like open sea?
+4. **North along the shore to the lagoon** (tile 2_15). The surf should be full on the beach and drop to a murmur inside the pool's ring. Wait a minute on the beach: can you hear the four waves repeating?
+5. **East through the Ryebarrow farms to the Highsward.** Open wind, birds every so often, soft footfalls. Strike a reed stoat in the Reedsward or let a grey strider chase you: stoats squeak; a strider hisses when it sees you and snarls as it lunges. Do these fit, or do they sound like a person voicing a creature?
+6. **The East Road to Tollboard Bridge.** Wooden steps on the bridge; the Wend beside you brings no surf. Look at the mossback across the bridge from a safe distance: a hiss when it turns to you.
+7. **Into Gloamholt.** Birds a little more often under the trees. A hound's voice is the bristleback's: acceptable or wrong?
+8. **Become a Healer at Sella, equip the stone, press M.** The care loop should swell and fade. Judge carefully: warm and quiet, or too bright, too long, too sweet?
+9. **Press I, L, then speak to a teacher. Finish a lesson.** Are the interface sounds quiet enough? Does the lesson ring feel like the ledger, or like a game reward?
+10. **Online, with a Healer friend:** fall to the Holt hounds and let the Healer raise you, alone and then two Healers together. The raise should sound once, as care completing. Finish a lesson online: the ring should still come.
+11. **F8, F1, F2.** Check the setting survives a restart, and that F9 and F10 still jump and place the helper.
 
 Tell me which sound to replace first, which to turn up or down, and whether anything should go entirely.
-
-## Merged with 0.38a
-
-origin/main at 9992513 (0.38a parts 1 and 2) was merged into this branch without conflicts. The nine names the soundscape reads from coast.gd are unchanged, and the files behind them (traveler, companion, player, care, satchel, conversation, shared, landscape, motion) were not touched by 0.38a. One change followed: creature display names now come from data/names.json, so the soundscape recognises a rat by comparing with `Encounter.RAT` rather than by the name "granary rat".
-
-On the merged result, Linux, Godot 4.7.2, fresh import: route, combat, traveler, hunt, replay, settlement, respawn, training, care, identity, expedition, delivery, cost, facing, accounts, sharing, select, chat, content and departure exited 0; `sh tools/life.sh` passed; `sh tools/shared.sh` ended `Shared failures 0`; `sh tools/online.sh` ended `Online failures 0`; audio/trace.gd ended `Trace failures 0`; the dev server started listening as 0.38.0. Hunt timings and replay digests were unchanged.
-
-## For merging with 0.38a
-
-One existing file changes, in a commit of its own: `game/coast.tscn` gains four lines (an `ext_resource` for `res://audio/soundscape.gd` with id `2`, and a `Soundscape` node under the root). No other existing file, protocol, version, save, server or test changes. If 0.38a also edits `coast.tscn`, keep both: the soundscape needs nothing from `coast.gd` beyond the names it already has (`fight`, `hero`, `motion`, `land`, `camera`, `book`, `panel`, `talk`, `net`). Should any of those be renamed, `soundscape.gd` is the only place to follow.

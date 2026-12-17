@@ -58,7 +58,7 @@ When you press F5, the game writes a fourth file, `game/world/baked/4_9.json`. T
 - **Your own footprint.** If the red rings are wrong, drag `world/markers/footprint.tscn` onto the prop in the **Scene** dock so it becomes the prop's child, move it and set its **Radius**. Once a prop has its own footprints, the red rings go away and only yours count. A footprint on its own, not under a prop, is an invisible blocker.
 - **Keep props inside the 64 m square.** A prop past the edge is reported when you press F5. Put it in the neighbouring tile instead.
 
-The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `walls` and `grey`. Every prop is listed in `game/props/props.json` with its footprint, triangle count, source and licence. The game fills that file in; if you add a new prop yourself, write where it came from in `source` and its licence in `licence`. [Prop list format](data-files.md#props).
+The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `walls` and `grey`, and since 0.40.1 the Poly Haven `wood`, `plants` and `goods` with more `rocks` ([props](props.md)). To see them all side by side, open `props/_shelf.tscn` and press F6. Every prop is listed in `game/props/props.json` with its footprint, triangle count, source and licence. The game fills that file in; if you add a new prop yourself, write where it came from in `source` and its licence in `licence`. [Prop list format](data-files.md#props).
 
 ### The grey building blocks
 
