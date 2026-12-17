@@ -70,13 +70,17 @@ func build():
 	for folder in folders:
 		var placed := []
 		var depth := 1.0
+		var height := 0.0
 		for entry in by_folder[folder]:
 			var prop: Node3D = load("res://" + entry.path).instantiate()
 			add_child(prop)
 			var box := extent(prop)
 			placed.append([entry, prop, box])
 			depth = maxf(depth, box.size.z)
-		var row_z := z + depth * .5
+			height = maxf(height, box.size.y)
+		# From the play camera's 34 degrees a prop h metres tall hides about
+		# 1.5 h of ground behind it, so tall rows stand further forward.
+		var row_z := z + maxf(depth * .5, height * 1.5)
 		rows[folder] = row_z
 		label(folder.capitalize(), Vector3(-2.2, 0, row_z), 96, Color("fff1ce"))
 		var x := 0.0
