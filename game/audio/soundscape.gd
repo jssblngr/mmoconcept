@@ -3,28 +3,63 @@ extends Node
 # Client-only sound for The Clearing. Added once as a child of the Clearing
 # scene (coast.tscn). It reads res://audio/sounds.json, watches what the scene
 # already shows (positions, stride, swings, creature flashes, the care glow,
-# the satchel and ledger) and plays what it sees. It never writes game state,
-# draws from no game random stream and sends nothing over the network, so
-# gameplay, saves and the protocol do not depend on it. On a dedicated
-# server, in headless runs and with the Dummy audio driver it removes itself.
+# the satchel and ledger, the message log) and plays what it sees. It never
+# writes game state, draws from no game random stream and sends nothing over
+# the network, so gameplay, saves and the protocol do not depend on it. On a
+# dedicated server, in headless runs and with the Dummy audio driver it
+# removes itself.
 #
-# Keys: F8 sound on/off, F9 quieter, F10 louder. The choice is kept in
-# user://client.cfg under [sound]. docs/sound.md explains the palette.
+# Where you are comes from the west region's own data, as the client already
+# has it (world/map.gd): the region markers (town quarters, the Netting,
+# shores, farms, fields, the Wend, Gloamholt), the painted ground under your
+# feet (cobbles, decks, grass, earth, sand) and the lagoon's site marker.
+#
+# Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
+# development jump and helper). The choice is kept in user://client.cfg
+# under [sound]. docs/sound.md explains the palette.
 
 const MANIFEST := "res://audio/sounds.json"
-const Encounter = preload("res://encounter.gd")
+const Ground = preload("res://world/ground.gd")
 const PREFS := "user://client.cfg"
-const SOUTH := -144.0
-# Places with a settlement bed, as east/north rectangles like Motion.
-const TOWNS := [Rect2(11,8,33,25), Rect2(15,SOUTH-54,65,50)]
-# Occasional sounds tied to a place: a hammer somewhere in each town and the
-# inn and shop signs. every: seconds between bursts; burst: strikes per burst.
+# Region ids (data/names.json) by the bed they belong to. A region not listed
+# here (a new one) counts as open country.
+const TOWN := ["square","bellward","threadmarket","kilnside"]
+const HARBOUR := ["netting"]
+const SHORES := ["netting","north_shore","south_shore"]
+const FOREST := ["gloamholt"]
+# Surf: water belonging to a shore region within this many metres.
+const SURF_NEAR := 16.0
+const SURF_FAR := 48.0
+# The lagoon is sheltered: inside this ring round its centre marker the surf
+# drops to a murmur.
+const LAGOON_RING := 34.0
+# Occasional sounds tied to a place, placed at the middle of a region's
+# markers: a hammer in Kilnside's malt yard and in Threadmarket, a sign
+# creaking by the font and rigging in the Netting. every: seconds between
+# bursts; burst: strikes per burst.
 const SPOTS := [
-	{"id":"town_hammer","at":Vector2(15,30),"range":36.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
-	{"id":"town_hammer","at":Vector2(60,SOUTH-40),"range":36.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
-	{"id":"town_creak","at":Vector2(29.5,27.5),"range":24.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
-	{"id":"town_creak","at":Vector2(43,SOUTH-16),"range":24.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
+	{"id":"town_hammer","region":"kilnside","range":60.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
+	{"id":"town_hammer","region":"threadmarket","range":50.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
+	{"id":"town_creak","region":"square","range":26.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
+	{"id":"town_creak","region":"netting","range":30.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
 ]
+# Creature voices by kind (the "kind" of data/creatures.json, whatever the
+# variant or its display name). Small creatures squeal when struck and when
+# they fall; the large ones hiss when they notice you, snarl as they lunge
+# and groan as they fall. Crabs have no voice in the library, only the blows.
+# A kind not listed here is silent but for the blows.
+const VOICES := {
+	"rat":{"hurt":"rat_hurt","die":"rat_die"},
+	"hare":{"hurt":"rat_hurt","die":"rat_die"},
+	"stoat":{"hurt":"rat_hurt","die":"rat_die"},
+	"crab":{},
+	"strider":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"bristleback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"hound":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"mossback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+}
+# Log lines (fight.log_event, solo and from the server) that carry a cue.
+const LESSON_LINE := " lesson completed."
 # Stride phase at which a foot lands (walk and run clips share phase).
 const FOOTFALLS := [0.0, 0.5]
 
@@ -32,6 +67,7 @@ const FOOTFALLS := [0.0, 0.5]
 static var force := false
 
 var coast
+var map
 var library := {}
 var rng := RandomNumberGenerator.new()
 var listener: AudioListener3D
@@ -47,13 +83,18 @@ var frame := 0
 var settle := 1.5
 var bird_clock := 3.0
 var spot_clocks: Array = []
+var spot_places: Array = []
 var bursts: Array = []
 var last_pick := {}
+var lagoon := Vector2.INF
+var zone_clock := 0.0
+var zone := {"coast":0.0,"town":0.0,"harbour":0.0,"forest":0.0,"lagoon":0.0}
 
 # What was seen last step, to notice changes.
 var fight_id := 0
 var book_id := 0
-var lessons := 0
+var heard: Array = []
+var heard_time := 0.0
 var walkers := {}
 var animals := []
 var swings := []
@@ -92,6 +133,10 @@ func start():
 		queue_free()
 		return
 	rng.randomize()
+	map = coast.motion.map
+	for site in map.sites:
+		if site.site=="lagoon" and site.part=="centre":
+			lagoon = site.at
 	listener = AudioListener3D.new()
 	add_child(listener)
 	listener.make_current()
@@ -125,6 +170,7 @@ func start():
 		add_child(care)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
+		spot_places.append(middle(spot.region))
 	load_prefs()
 	baseline()
 	set_physics_process(true)
@@ -189,32 +235,57 @@ func at(p: Vector2, height := .4) -> Vector3:
 
 # ------------------------------------------------------------ where am I
 
-static func surface(p: Vector2) -> String:
-	if absf(p.x-50)<1.9 and p.y>50.8 and p.y<59.4:
-		return "wood"     # Kettlewick channel bridge
-	if absf(p.x-179)<6.8 and absf(p.y-(SOUTH-11))<1.7:
-		return "wood"     # the high span by the wind pump
-	if absf(p.x-179)<6.8 and absf(p.y-(SOUTH-45))<1.7:
-		return "stone"    # the low bridge by the split willow
-	if absf(p.x-50)<2.0 and p.y>4 and p.y<50.8:
-		return "stone"    # the paved road through the arch
+# The middle of a region's markers, or nowhere if the region has none.
+func middle(region: String) -> Vector2:
+	var sum := Vector2.ZERO
+	var count := 0
+	for r in map.regions:
+		if r.region==region:
+			sum += r.at
+			count += 1
+	return sum/count if count else Vector2.INF
+
+# Footfalls follow the painted ground: cobbles ring as stone, bridges, piers
+# and other decks as wood, everything soft (grass, earth, sand) as grass.
+func surface(p: Vector2) -> String:
+	match map.kind_at(p):
+		Ground.COBBLES: return "stone"
+		Ground.DECK: return "wood"
 	return "grass"
 
-static func near_rect(p: Vector2, r: Rect2, fade: float) -> float:
-	var d := Vector2(maxf(maxf(r.position.x-p.x,0),p.x-r.end.x),maxf(maxf(r.position.y-p.y,0),p.y-r.end.y)).length()
-	return 1.0-smoothstep(0.0,fade,d)
+# Metres to the nearest water that belongs to a shore region (the sea, the
+# harbour, the lagoon), up to SURF_FAR. The Wend and the field ponds belong
+# to inland regions and bring no surf.
+func sea_distance(p: Vector2) -> float:
+	var best := INF
+	for k in 12:
+		var dir := Vector2.from_angle(TAU*k/12)
+		var r := 2.0
+		while r<=SURF_FAR and r<best:
+			var q := p+dir*r
+			if map.kind_at(q)==Ground.WATER:
+				if map.region_at(q) in SHORES:
+					best = r
+				break
+			r += 2.0
+	return best
 
-# 0..1 weights for the shore (the sea lies west of east 7 everywhere) and towns.
-static func zones(p: Vector2) -> Dictionary:
-	var town := 0.0
-	for r in TOWNS:
-		town = maxf(town,near_rect(p,r,9.0))
-	return {"coast":1.0-smoothstep(9.0,30.0,p.x),"town":town}
+# 0..1 weights for where the listener is. The town, harbour and forest come
+# from the nearest region marker (the bed gains glide, so its edges blur);
+# the surf from shore water nearby; the lagoon from its centre marker.
+func zones(p: Vector2) -> Dictionary:
+	var region: String = map.region_at(p)
+	var sea := 1.0-smoothstep(SURF_NEAR,SURF_FAR,sea_distance(p))
+	var pool := 1.0-smoothstep(LAGOON_RING*.6,LAGOON_RING,p.distance_to(lagoon)) if lagoon.is_finite() else 0.0
+	return {"coast":sea*(1.0-.7*pool),"town":1.0 if region in TOWN else (.6 if region in HARBOUR else 0.0),
+		"harbour":1.0 if region in HARBOUR else 0.0,"forest":1.0 if region in FOREST else 0.0,"lagoon":pool}
 
-static func bed_gains(p: Vector2) -> Dictionary:
-	var z := zones(p)
+static func gains_for(z: Dictionary) -> Dictionary:
 	return {"bed_coast":z.coast,"bed_town":z.town*(1.0-.5*z.coast),
 		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
+
+func bed_gains(p: Vector2) -> Dictionary:
+	return gains_for(zones(p))
 
 # ------------------------------------------------------------ watching
 
@@ -238,7 +309,8 @@ func baseline():
 	swings.clear()
 	bites.clear()
 	book_id = coast.book.get_instance_id()
-	lessons = lesson_count()
+	heard = f.events.duplicate()
+	heard_time = f.message_time
 	panel_open = coast.panel.visible
 	panel_ledger = coast.panel.ledger
 	talking = coast.talk.visible
@@ -248,11 +320,23 @@ func remember(actor, state):
 	walkers[actor.get_instance_id()] = {"phase":actor.phase,"cooldown":state.cooldown,"health":state.health,
 		"flash":state.flash,"mending":state.mending,"rise":0}
 
-func lesson_count() -> int:
-	var total := 0
-	for skill in coast.book.lessons:
-		total += coast.book.level(skill)
-	return total
+# Lines added to the message log since the last step. Solo play and the
+# server both report through fight.log_event, which keeps the last three
+# and restarts message_time; a restart with the same three lines still
+# means one new line.
+func new_lines(f) -> Array:
+	var now: Array = f.events
+	var fresh := []
+	if now!=heard:
+		var k: int = mini(heard.size(),now.size())
+		while k>0 and heard.slice(heard.size()-k)!=now.slice(0,k):
+			k -= 1
+		fresh = now.slice(k)
+	elif f.message_time>heard_time+.01 and now:
+		fresh = [now[-1]]
+	heard = now.duplicate()
+	heard_time = f.message_time
+	return fresh
 
 func _physics_process(dt: float):
 	observe(dt)
@@ -278,9 +362,14 @@ func observe(dt: float):
 	was_online = online
 	anchor = point
 	settle = maxf(0,settle-dt)
-	update_beds(point,dt)
+	zone_clock -= dt
+	if zone_clock<=0:
+		zone_clock = .25
+		zone = zones(point)
+	update_beds(dt)
 	if not online:
 		return
+	log_cues(f)
 	creatures(f)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
@@ -290,8 +379,8 @@ func observe(dt: float):
 	birds(point,dt)
 	spots(point,dt)
 
-func update_beds(point: Vector2,dt: float):
-	var gains := bed_gains(point)
+func update_beds(dt: float):
+	var gains := gains_for(zone)
 	for id in beds:
 		var bed = beds[id]
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
@@ -306,20 +395,20 @@ func creatures(f):
 		var near: bool = not s.hidden and coast.motion.point.distance_to(s.point)<40
 		if near and not was.hidden and settle<=0:
 			var spot := at(s.point,.3)
-			# Compare with the rat definition itself: its display name now lives
-			# in data/names.json and may be renamed.
-			var rat: bool = s.definition==Encounter.RAT
+			# By kind, not by name or variant: names live in data/names.json.
+			var voice: Dictionary = VOICES.get(s.definition.get("kind",""),{})
 			if s.flash>was.flash+.05:
 				play("hit",spot)
 				was.struck = frame
-				if s.health>0 and rat:
-					play("rat_hurt",spot)
-			if s.health<=0 and was.health>0:
-				play("rat_die" if rat else "bristle_die",spot)
-			if s.alert and not was.alert and not rat:
-				play("bristle_stir",spot)
+				if s.health>0 and voice.has("hurt"):
+					play(voice.hurt,spot)
+			if s.health<=0 and was.health>0 and voice.has("die"):
+				play(voice.die,spot)
+			if s.alert and not was.alert and voice.has("stir"):
+				play(voice.stir,spot)
 			if s.lunge>was.lunge+.1:
-				play("bristle_bite",spot)
+				if voice.has("bite"):
+					play(voice.bite,spot)
 				# Compare with the hero's flash before this step: in solo play
 				# the bite resolves in the same step as the lunge.
 				var hero: Dictionary = walkers.get(coast.hero.get_instance_id(),{})
@@ -406,10 +495,14 @@ func interface():
 	if coast.talk.visible and not talking and settle<=0:
 		play("ui_page")
 	talking = coast.talk.visible
-	var count := lesson_count()
-	if count>lessons and settle<=0:
-		play("lesson")
-	lessons = count
+
+# A completed lesson (solo or reported by the server: since 0.40 an online
+# client is not told its lesson counts, only the line in the log). Losing
+# lessons to the unteacher plays nothing.
+func log_cues(f):
+	for line in new_lines(f):
+		if String(line).ends_with(LESSON_LINE) and settle<=0:
+			play("lesson")
 
 # Moonstone care: one soft loop that swells while anyone close is glowing.
 func update_care(dt: float):
@@ -435,8 +528,8 @@ func update_care(dt: float):
 		trace.append([frame,"care_end",null])
 
 func birds(point: Vector2,dt: float):
-	var z := zones(point)
-	var density: float = (1.0-z.town)*(1.0-.85*z.coast)
+	var z := zone
+	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
 	bird_clock -= dt
 	if bird_clock>0:
 		return
@@ -453,11 +546,12 @@ func spots(point: Vector2,dt: float):
 		if spot_clocks[i]>0:
 			continue
 		spot_clocks[i] = rng.randf_range(spot.every[0],spot.every[1])
-		if point.distance_to(spot.at)>spot.range:
+		var place: Vector2 = spot_places[i]
+		if not place.is_finite() or point.distance_to(place)>spot.range:
 			continue
 		var t := 0.0
 		for strike in rng.randi_range(spot.burst[0],spot.burst[1]):
-			bursts.append({"id":spot.id,"at":spot.at,"in":t})
+			bursts.append({"id":spot.id,"at":place,"in":t})
 			t += rng.randf_range(spot.gap[0],spot.gap[1])
 	for b in bursts.duplicate():
 		b.in -= dt
@@ -470,15 +564,17 @@ func spots(point: Vector2,dt: float):
 func _unhandled_input(event):
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if coast.net and (not coast.net.online or coast.net.lobby.input.visible):
+		return
 	match event.keycode:
 		KEY_F8:
 			muted = not muted
 			say("Sound off" if muted else "Sound on")
-		KEY_F9:
+		KEY_F1:
 			volume_db = maxf(-30.0,volume_db-3.0)
 			muted = false
 			say("Sound quieter")
-		KEY_F10:
+		KEY_F2:
 			volume_db = minf(6.0,volume_db+3.0)
 			muted = false
 			say("Sound louder")
