@@ -7,6 +7,7 @@ const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
+const Lagoon = preload("res://lagoon.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -82,6 +83,8 @@ func _init(map,place=false):
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
+	lagoon = Lagoon.new(habitat.motion.map)
+	habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
 static func valid_name(who: String) -> bool:
@@ -407,6 +410,7 @@ func step():
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
+	tide()
 	for s in habitat.actors:
 		advance(s)
 	for who in people:
@@ -451,6 +455,25 @@ func step():
 		var f = g.fight
 		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
 			checkpoint(g)
+
+# The lagoon (0.40, lagoon.gd): only living, connected travellers press its
+# stones or touch its spring; the server alone decides when the way opens.
+var lagoon
+func tide():
+	if not lagoon.present():
+		return
+	var near := []
+	for g in people.values():
+		var f = g.fight
+		if not g.peer or f.player.health<=0:
+			continue
+		near.append([f.motion.point,Lagoon.touching(f.care.equipped(g.book),g.active,f.motion.point,g.direction,lagoon.spring)])
+	lagoon.advance(DT,near)
+	var sites: Dictionary = habitat.motion.map.open_sites
+	if lagoon.open:
+		sites[Lagoon.SITE] = true
+	else:
+		sites.erase(Lagoon.SITE)
 
 # 0.40: how deep the Healers near each fallen traveller could raise them
 # together, and the band the fallen (and those near) are shown.
@@ -545,7 +568,7 @@ func snapshot(viewer: Guest = null) -> Array:
 	for n in drops:
 		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:
 			piles[n] = drops[n].point
-	return [tick,players,beasts,piles,sella_glow,present]
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else []]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

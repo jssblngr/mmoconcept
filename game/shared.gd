@@ -522,6 +522,8 @@ func snapshot(frame: Array):
 		get_window().title = who+"  ·  "+server_name()
 		send_json(["roster"])
 	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
+	if frame.size()>6:
+		coast.set_tide(frame[6])
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:

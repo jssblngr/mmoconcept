@@ -60,7 +60,9 @@
 			"cut": "loom",
 			"size": [1, 1, 1],
 			"hello": "Deepen your reserves or learn to fill them faster. Press L to train. Come back when you finish.",
-			"topics": {}
+			"topics": {
+				"Where does the water come from?": "Deep down, and from the west. There’s a spring above the lagoon that tastes the same. Old healers swore a light hand on it would hold the sea back a good while, if the sea was already listening."
+			}
 		},
 		"hospice": {
 			"title": "Tovin  ·  Healer practice",
@@ -104,7 +106,8 @@
 			"size": [0.96, 1.1, 0.96],
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
 			"topics": {
-				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers."
+				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
+				"The west lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
 			}
 		},
 		"warden": {

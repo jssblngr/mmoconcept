@@ -190,6 +190,13 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u32(n)
 		s.put_float(frame[3][n].x)
 		s.put_float(frame[3][n].y)
+	# The lagoon (0.40): pressed stones and spring, water level, open, set.
+	var site: Array = frame[6] if frame.size()>6 else []
+	s.put_u8(1 if site.size()==4 else 0)
+	if site.size()==4:
+		s.put_u8(int(site[0]))
+		s.put_float(site[1])
+		s.put_u8(int(site[2])|int(site[3])<<1)
 	return s.data_array
 
 # roster is the client's own creature list (or its id -> place lookup from
@@ -223,9 +230,15 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	for i in s.get_u8():
 		var n := s.get_u32()
 		piles[n] = Vector2(s.get_float(),s.get_float())
+	var site := []
+	if s.get_u8()==1:
+		var held := s.get_u8()
+		var level := s.get_float()
+		var flags := s.get_u8()
+		site = [held,level,flags&1!=0,flags&2!=0]
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present]
+	return [tick,players,beasts,piles,glow,present,site]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:

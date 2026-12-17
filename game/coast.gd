@@ -39,6 +39,14 @@ const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
+# The lagoon (0.40): solo play runs it here; online the server sends it.
+const Lagoon = preload("res://lagoon.gd")
+var lagoon
+var lagoon_view
+# Development, solo only (F10): a helper who stands where you leave them.
+var helper_at := Vector2.INF
+var helper
+var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 
 var net
@@ -75,6 +83,12 @@ func _ready():
 	var serving: bool = net!=null and net.name=="Host"
 	neighbors.populate(land,not serving)
 	motion.index_map()
+	lagoon = Lagoon.new(motion.map)
+	motion.map.open_sites.erase(Lagoon.SITE)
+	if not serving:
+		lagoon_view = preload("res://lagoon_view.gd").new()
+		add_child(lagoon_view)
+		lagoon_view.build(motion.map,land)
 	if not serving:
 		stream = preload("res://world/stream.gd").new()
 		stream.name = "Workshop"
@@ -282,6 +296,8 @@ func _unhandled_input(event):
 				else:
 					play_as(next)
 			KEY_B: fight.log_event(bearing())
+			KEY_F10:
+				place_helper()
 			KEY_F9:
 				# Development, solo only: to the next named region.
 				if not net:
@@ -403,13 +419,61 @@ func _physics_process(dt: float):
 			stop()
 	else:
 		fight.step(Vector2.ZERO,false,dt)
+	tide(heading,dt)
 	present(motion.point-before,dt)
+
+# Solo: the hero (and the development helper) at the lagoon.
+func tide(heading: Vector2,dt: float):
+	if not lagoon.present():
+		return
+	var near := []
+	if fight.player.health>0:
+		near.append([motion.point,Lagoon.touching(fight.care.equipped(book),following,motion.point,heading,lagoon.spring)])
+	if helper_at.is_finite():
+		near.append([helper_at,false])
+	lagoon.advance(dt,near)
+	set_tide(lagoon.state())
+
+# The lagoon's state, from the solo game or the server's snapshot: the way
+# opens for prediction as it does on the server, and the place shows it.
+func set_tide(state: Array):
+	if state.size()!=4:
+		return
+	if state[2]:
+		motion.map.open_sites[Lagoon.SITE] = true
+	else:
+		motion.map.open_sites.erase(Lagoon.SITE)
+	if lagoon_view:
+		lagoon_view.show_state(state,get_physics_process_delta_time())
+
+# Development, solo only: F10 leaves a helper standing where you are, or
+# moves them there; F10 beside them sends them away. They press whatever
+# they stand on and count as company. Never online.
+func place_helper():
+	if net:
+		return
+	if helper_at.is_finite() and motion.point.distance_to(helper_at)<1.6:
+		helper_at = Vector2.INF
+		if helper:
+			helper.queue_free()
+			helper = null
+		fight.log_event("The helper wanders off.")
+		return
+	helper_at = motion.point
+	if not helper:
+		helper = preload("res://traveler.gd").new()
+		add_child(helper)
+		helper.dress("guard","")
+	helper.position = land.at(helper_at.x,helper_at.y)
+	fight.log_event("A helper waits here. F10 beside them sends them away.")
 
 func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt)
+	if helper:
+		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	for i in creatures.size():
 		var animal = fight.actors[i]
@@ -665,7 +729,9 @@ func converse(id: String):
 
 # Solo play: who stands near, for residents who care (services.gd allowed).
 func context() -> Dictionary:
-	return {"company":0}
+	# The solo helper (F10) counts as company.
+	var near := 1 if helper_at.is_finite() and motion.point.distance_to(helper_at)<=World.COMPANY else 0
+	return {"company":near}
 
 func respond(key: String):
 	var id := talk.speaker
