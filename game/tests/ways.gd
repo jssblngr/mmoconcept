@@ -131,5 +131,117 @@ func run():
 	var before: Vector2 = b.fight.motion.point
 	w.pull(a)
 	check(b.fight.motion.point==before,"no pulling a companion into the river")
+	walked()
 	print("Way failures ",failures)
 	quit(1 if failures else 0)
+
+# 0.40.1: the same walks on a motion that knows the whole map, as solo play,
+# the server and every client have it (index_map: props, shore circles and
+# the straight runs of shore). Before 0.40.1 the runs of shore along each
+# bank stopped a pathfinder a few metres in, though the motions above, which
+# hold no runs, crossed. Every step is steered; nothing is placed mid-way.
+func walked():
+	var indexed := Motion.new()
+	indexed.index_map()
+	check(not indexed.lines.is_empty() and not indexed.circles.is_empty(),"an indexed motion holds runs and circles")
+	var ford := way("WendFord")
+	var tide := way("LowTide")
+	var both := {"WendFord":true,"LowTide":true}
+	for w in [ford,tide]:
+		var m := Motion.new()
+		m.share_map(indexed)
+		m.passes = both
+		m.point = w.a
+		check(walk(m,w.b,14).distance_to(w.b)<.5,"%s: a pathfinder walks the whole way, step by step (stopped %.1f m short)" % [w.name,m.point.distance_to(w.b)])
+		check(walk(m,w.a,14).distance_to(w.a)<.5,"%s: and all the way back (stopped %.1f m short)" % [w.name,m.point.distance_to(w.a)])
+		# Without the way the bank still holds, on the same indexed motion.
+		var plain := Motion.new()
+		plain.share_map(indexed)
+		plain.point = w.a
+		var stop: Vector2 = walk(plain,w.b,8)
+		check((stop-w.a).dot(w.a.direction_to(w.b))<w.a.distance_to(w.b)*.5 and not Map.shared().blocked(stop),"%s: without Pathfinding the bank holds (%.1f m out)" % [w.name,stop.distance_to(w.a)])
+		# Slightly off the line: the side of the way slides, it does not stop
+		# you dead (open water lies beyond it, with no shore to slide along).
+		for turn in [25.0,-40.0]:
+			m.point = w.a.lerp(w.b,.25)
+			m.velocity = Vector2.ZERO
+			var heading: Vector2 = w.a.direction_to(w.b).rotated(deg_to_rad(turn))
+			var frozen := 0
+			var wet := 0.0
+			for i in 360:
+				var before: Vector2 = m.point
+				m.step(heading,true,1.0/60)
+				if m.point==before:
+					frozen += 1
+				if Map.shared().blocked(m.point):
+					wet = maxf(wet,m.point.distance_to(Geometry2D.get_closest_point_to_segment(m.point,w.a,w.b))-w.r)
+				if (m.point-w.a).dot(w.a.direction_to(w.b))>w.a.distance_to(w.b):
+					break
+			check(frozen==0,"%s: steering %+.0f° off the line slides along its side (%d frames stuck)" % [w.name,turn,frozen])
+			check((m.point-w.a).dot(w.a.direction_to(w.b))>w.a.distance_to(w.b)-.5,"%s: and reaches the far end (%.1f of %.1f m)" % [w.name,(m.point-w.a).dot(w.a.direction_to(w.b)),w.a.distance_to(w.b)])
+			check(wet<=0.0,"%s: never in the water beside the way (%.3f m out)" % [w.name,wet])
+	# Real props still stand in a way: a rock set down across it, or a row
+	# of a prop's circles (a wall), stops a pathfinder; the same row as a
+	# ground edge (a run of shore) does not.
+	var mid: Vector2 = ford.a.lerp(ford.b,.5)
+	var rock := Motion.new()
+	rock.obstacles = [Vector3(mid.x,mid.y,1.6)]
+	rock.index_map()
+	rock.passes = both
+	rock.point = ford.a
+	var after_rock: Vector2 = walk(rock,ford.b,8)
+	check(after_rock.x<mid.x and after_rock.distance_to(mid)>=1.6-.002,"a rock across a way still stops you (%.2f m from it)" % after_rock.distance_to(mid))
+	# (Map.PROP and Map.EDGE: a prop's row, a run of shore.)
+	for kind in [0.0,1.0]:
+		var walled := Motion.new()
+		walled.index_map()
+		walled.passes = both
+		walled.index_line(AABB(Vector3(mid.x,mid.y-4,.6),Vector3(mid.x,mid.y+4,kind)))
+		walled.point = ford.a
+		var end: Vector2 = walk(walled,ford.b,8)
+		if kind==0.0:
+			check(end.x<mid.x-.59,"a wall across a way still stops you (%.2f m short of it)" % (mid.x-end.x))
+		else:
+			check(end.distance_to(ford.b)<.5,"a run of shore across a way does not (%.1f m short)" % end.distance_to(ford.b))
+	# Creatures never take a way, on the indexed map either.
+	var p: Vector2 = ford.a
+	var beast := Motion.new()
+	beast.share_map(indexed)
+	beast.passes = both
+	for i in 600:
+		p = beast.constrain(p,p+Vector2(.06,0),false)
+	check(p.x<ford.a.x+10,"a creature cannot take the ford on the indexed map")
+	# On the server, a traveller steered across each way and back, and their
+	# own client predicting every step: the same positions, bit for bit.
+	var server_map := Motion.new()
+	server_map.share_map(indexed)
+	var w = World.new(server_map,"user://ways-walked/")
+	w.join("Tarn",2)
+	var g = w.people.Tarn
+	g.book.lessons.Pathfinding = Training.threshold(2)
+	g.book.apply_training()
+	var client := Book.new()
+	client.bind(Encounter.new(Motion.new()))
+	client.fight.motion.share_map(indexed)
+	client.restore_view(Protocol.read_message(Protocol.message(Protocol.S_RECORD,[g.book.view(),[],{},""]))[0])
+	check(client.fight.motion.passes.has("WendFord") and client.fight.motion.passes.has("LowTide"),"the client is told both ways")
+	var prediction = load("res://prediction.gd").new()
+	var seq := 0
+	for x in [ford,tide]:
+		g.fight.motion.point = x.a
+		g.fight.motion.velocity = Vector2.ZERO
+		client.fight.motion.point = g.fight.motion.point
+		client.fight.motion.velocity = Vector2.ZERO
+		var same := true
+		for target in [x.b,x.a]:
+			for i in 900:
+				if g.fight.motion.point.distance_to(target)<.3:
+					break
+				var heading: Vector2 = g.fight.motion.point.direction_to(target)
+				seq += 1
+				w.steer(g,seq,heading,true)
+				w.step()
+				prediction.move(client.fight,heading,true)
+				same = same and client.fight.motion.point==g.fight.motion.point
+			check(g.fight.motion.point.distance_to(target)<.3,"%s on the server: steered to the %s end (%.1f m short)" % [x.name,"far" if target==x.b else "near",g.fight.motion.point.distance_to(target)])
+		check(same,"%s: the client predicts every step exactly" % x.name)

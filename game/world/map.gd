@@ -34,9 +34,15 @@ var circles: Array[Vector3] = []  # east, north, radius including body
 # of catching in the dips between circles. Worked out from the circles when
 # the tiles load, the same on every client and the server, so the tile check
 # already covers it. Each segment is AABB(position (a.x, a.y, radius),
-# size (b.x, b.y, 0)) for its two end points a and b.
+# size (b.x, b.y, kind)) for its two end points a and b; kind is PROP (0, a
+# row of a prop's circles) or EDGE (1, a straight run of the shore circles
+# that line painted water and cliff). A way (0.40) is walked over the ground
+# edge, so inside one only PROP runs and prop circles hold (motion.gd).
 var segments: Array[AABB] = []
+const PROP := 0.0
+const EDGE := 1.0
 var loose: Array[Vector3] = []    # circles that are not part of a straight run
+var loose_props: Array[Vector3] = []  # those of them that come from props (not shore)
 var prop_circles := 0             # circles[0 .. prop_circles) come from the bakes
 var circle_groups := PackedInt32Array()  # how many of those each prop (or marker) gave, in order
 var dens := []           # {tile, name, creature, count, variant, at}
@@ -281,6 +287,7 @@ const SHORE_RUN := 3
 func straighten():
 	segments.clear()
 	loose.clear()
+	loose_props.clear()
 	var covered := PackedByteArray()
 	covered.resize(circles.size())
 	rows(covered)
@@ -289,6 +296,8 @@ func straighten():
 	for i in circles.size():
 		if not covered[i]:
 			loose.append(circles[i])
+			if i<prop_circles:
+				loose_props.append(circles[i])
 
 static func linked(a: Vector3,b: Vector3) -> bool:
 	if absf(a.z-b.z)>.011:
@@ -296,8 +305,8 @@ static func linked(a: Vector3,b: Vector3) -> bool:
 	var d := Vector2(a.x,a.y).distance_to(Vector2(b.x,b.y))
 	return d>.02 and d<=a.z*RUN
 
-static func segment(a: Vector2,b: Vector2,r: float) -> AABB:
-	return AABB(Vector3(a.x,a.y,r),Vector3(b.x,b.y,0))
+static func segment(a: Vector2,b: Vector2,r: float,kind:=PROP) -> AABB:
+	return AABB(Vector3(a.x,a.y,r),Vector3(b.x,b.y,kind))
 
 static func flat(c: Vector3) -> Vector2:
 	return Vector2(c.x,c.y)
@@ -374,7 +383,7 @@ func shore_runs(covered: PackedByteArray):
 			if n<SHORE_RUN:
 				continue
 			var end := circles[at[pixel_key(gx+d.x*(n-1),gy+d.y*(n-1))]]
-			segments.append(segment(flat(c),flat(end),c.z))
+			segments.append(segment(flat(c),flat(end),c.z,EDGE))
 			for m in n:
 				covered[at[pixel_key(gx+d.x*m,gy+d.y*m)]] = 1
 
@@ -431,10 +440,11 @@ static func line_key(s: AABB) -> Vector3i:
 	var normal := Vector2.from_angle(angle).orthogonal()
 	return Vector3i(roundi(s.position.z*100),turn,roundi(normal.dot(a)/.1))
 
-# One segment covering both, or null when they are not in one line.
+# One segment covering both, or null when they are not in one line. A prop's
+# run and a ground edge never join: a way passes one and not the other.
 static func join(s: AABB,t: AABB) -> Variant:
 	var r := s.position.z
-	if absf(r-t.position.z)>.011:
+	if absf(r-t.position.z)>.011 or s.size.z!=t.size.z:
 		return null
 	var a := Vector2(s.position.x,s.position.y)
 	var b := Vector2(s.size.x,s.size.y)
@@ -450,7 +460,7 @@ static func join(s: AABB,t: AABB) -> Variant:
 	var hi := maxf(dir.dot(c-a),dir.dot(d-a))
 	if lo>length+r*RUN or hi<-r*RUN:
 		return null
-	return segment(a+dir*minf(0,lo),a+dir*maxf(length,hi),r)
+	return segment(a+dir*minf(0,lo),a+dir*maxf(length,hi),r,s.size.z)
 
 # A pixel given in a tile's rows and columns that may lie in a neighbour.
 func open_pixel(key: Vector2i,row: int,col: int) -> bool:

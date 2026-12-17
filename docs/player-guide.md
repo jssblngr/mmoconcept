@@ -117,6 +117,8 @@ Version 0.39.0 brought the creatures above. Your traveler keeps everything. Your
 
 Version 0.40.0 brought more teachers, and words instead of numbers for training. Your traveler keeps everything. Your host and every player need the 0.40.0 download at the same time.
 
+Version 0.40.1 lets you walk the whole of a hidden way, and the lagoon's causeway once it is open; before, they stopped you a few steps from the shore. Your traveler keeps everything. Your host and every player need the 0.40.1 download at the same time.
+
 If something goes wrong
 -----------------------
 

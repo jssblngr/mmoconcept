@@ -21,6 +21,9 @@ var circles := {}
 # Straight runs (map.gd segments: capsules) by cell, pushed against before
 # circles, so a wall or the side of a house slides instead of catching.
 var lines := {}
+# Prop circles alone (not the shore circles that line painted water and
+# cliff), by cell: what still holds inside a way (constrain).
+var props := {}
 # The authored tile world (world/map.gd). Its edges and painted water hold
 # for every motion; its circles join the cell index in index_map.
 var map = preload("res://world/map.gd").shared()
@@ -32,18 +35,22 @@ func cell_at(p: Vector2) -> Vector2i:
 func index_map():
 	circles.clear()
 	lines.clear()
+	props.clear()
 	for o in obstacles:
 		index_circle(o)
+		index_circle(o,props)
 	map = preload("res://world/map.gd").shared()
 	fallback = []
 	if map.circles:
 		fallback = obstacles+map.loose
 		for o in map.loose:
 			index_circle(o)
+		for o in map.loose_props:
+			index_circle(o,props)
 		for s in map.segments:
 			index_line(s)
 
-func index_circle(o: Vector3):
+func index_circle(o: Vector3,into:=circles):
 	var center := Vector2(o.x,o.y)
 	var reach := Vector2.ONE*(o.z+3)
 	var lo := cell_at(center-reach)
@@ -51,9 +58,9 @@ func index_circle(o: Vector3):
 	for x in range(lo.x,hi.x+1):
 		for n in range(lo.y,hi.y+1):
 			var key := Vector2i(x,n)
-			if not circles.has(key):
-				circles[key] = []
-			circles[key].append(o)
+			if not into.has(key):
+				into[key] = []
+			into[key].append(o)
 
 func index_line(s: AABB):
 	var r := s.position.z+3
@@ -71,6 +78,7 @@ func share_map(other):
 	walls = other.walls
 	circles = other.circles
 	lines = other.lines
+	props = other.props
 	map = other.map
 	fallback = other.fallback
 
@@ -90,8 +98,11 @@ func step(heading: Vector2, active: bool, dt: float):
 	point = constrain(point, point + velocity*dt)
 
 # Out of a capsule along its normal: the part of a step along the wall is kept.
-static func resolve_lines(next: Vector2,candidates: Array,origin: Vector2) -> Vector2:
+# Without edges, the straight runs of shore (map.gd EDGE) are passed over.
+static func resolve_lines(next: Vector2,candidates: Array,origin: Vector2,edges:=true) -> Vector2:
 	for s: AABB in candidates:
+		if not edges and s.size.z!=0.0:
+			continue
 		var a := Vector2(s.position.x,s.position.y)
 		var b := Vector2(s.size.x,s.size.y)
 		var r := s.position.z
@@ -144,11 +155,46 @@ func opening(p: Vector2,origin:=Vector2.INF) -> bool:
 # walker is false for creatures: they never take a concealed way.
 func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
 	if walker and opening(next,origin):
-		# Inside a way this walker knows: water, rock and shore do not stop
-		# them there. Walls still do, and nothing lies beyond the tiles.
-		if not lines.is_empty():
-			next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
-		return next if map.covers(next) else origin
+		return along_way(origin,next)
+	var kept := ground(origin,next)
+	# Stopped dead at the side of a way this walker is on (open water beyond
+	# it, with no shore to slide along): slide along the way's side instead,
+	# as along a wall, keeping the part of the step along the way.
+	if walker and kept==origin and next!=origin:
+		for way in ways_at(origin):
+			var q := Geometry2D.get_closest_point_to_segment(next,way.a,way.b)
+			var side: Vector2 = q+(next-q).limit_length(way.r-.001)
+			if side!=origin and opening(side,origin):
+				return along_way(origin,side)
+	return kept
+
+# Inside a way this walker may use: water, rock and shore (the ground edge's
+# circles and runs) do not stop them there. Props (walls, houses, rocks set
+# down as props) and residents still do, and nothing lies beyond the tiles.
+func along_way(origin: Vector2,next: Vector2) -> Vector2:
+	if not lines.is_empty():
+		next = resolve_lines(next,lines.get(cell_at(next),[]),origin,false)
+	for o: Vector3 in (obstacles if circles.is_empty() else props.get(cell_at(next),[])):
+		var diff := next-Vector2(o.x,o.y)
+		if diff.length_squared()<o.z*o.z:
+			next += diff.normalized()*(o.z-diff.length())
+	for wall in walls:
+		if wall.has_point(next):
+			return origin
+	if not map.covers(next) or (map.blocked(next) and not opening(next,origin)):
+		return origin
+	return next
+
+# The ways whose strip holds p and that this walker could ever use.
+func ways_at(p: Vector2) -> Array:
+	var out := []
+	for way in map.ways:
+		if (way.site or passes.has(way.name)) and p.distance_to(Geometry2D.get_closest_point_to_segment(p,way.a,way.b))<=way.r:
+			out.append(way)
+	return out
+
+# Everything but a way: runs, circles, old walls, the tiles' edges and ground.
+func ground(origin: Vector2, next: Vector2) -> Vector2:
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))

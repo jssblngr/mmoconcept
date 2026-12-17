@@ -10,6 +10,7 @@ const Motion = preload("res://motion.gd")
 const Lagoon = preload("res://lagoon.gd")
 const Protocol = preload("res://protocol.gd")
 const Encounter = preload("res://encounter.gd")
+const Places = preload("res://tests/places.gd")
 const DT := 1.0/60
 
 var failures := 0
@@ -39,16 +40,28 @@ func run_all():
 	forged()
 	late()
 	creatures()
+	walked()
 	await solo()
 	print("Lagoon failures ",failures)
 	quit(1 if failures else 0)
 
-func fresh() -> Array:
+# indexed: the server's motion knows the whole map, as on a real server
+# (host.gd hands the world the scene's indexed motion): prop circles, shore
+# circles and the straight runs of shore. A plain Motion.new() holds none
+# of them, so ground edges are only the painted pixels.
+var indexed_map: Motion
+func fresh(indexed:=false) -> Array:
 	scene_no += 1
-	w = World.new(Motion.new(),"user://lagoon-%d" % scene_no)
+	var m := Motion.new()
+	if indexed:
+		if not indexed_map:
+			indexed_map = Motion.new()
+			indexed_map.index_map()
+		m.share_map(indexed_map)
+	w = World.new(m,"user://lagoon-%d" % scene_no)
 	var names := []
 	for who in ["Aster","Briar","Cress"]:
-		var name: String = who+"abcdefghij"[scene_no].to_lower()
+		var name: String = who+"abcdefghijklmnop"[scene_no].to_lower()
 		names.append(name)
 	return names
 
@@ -250,6 +263,86 @@ func creatures():
 	check(walker.constrain(from,to,true)==from,"shut: the traveller may not step out along it")
 	check(walker.constrain(to,from,true)==from,"but may always step back toward shore")
 
+# Steer g toward each point in turn, one server tick at a time; a client
+# predicting the same inputs (if given) must stay with the server exactly.
+# Returns how far short of the last point g stopped.
+func steer_through(g,points: Array,client=null,prediction=null) -> float:
+	for target in points:
+		for i in 60*20:
+			if g.fight.motion.point.distance_to(target)<.4:
+				break
+			var heading: Vector2 = g.fight.motion.point.direction_to(target)
+			w.steer(g,g.sequence+1,heading,true)
+			w.step()
+			if client:
+				prediction.move(client,heading,true)
+				if client.motion.point!=g.fight.motion.point:
+					check(false,"the client predicts every step on the causeway exactly (%s against %s)" % [client.motion.point,g.fight.motion.point])
+					client = null
+		if g.fight.motion.point.distance_to(target)>=.4:
+			return g.fight.motion.point.distance_to(target)
+	return 0.0
+
+# 0.40.1: on a server whose motion knows the whole map, one traveller holds
+# a stone while the other walks from the far stone round to the beach, out
+# along the open causeway to the islet and back, every step steered. Before
+# 0.40.1 the runs of shore stopped them 10 m out (two() above, on a plain
+# motion with no runs, crossed).
+func walked():
+	var names := fresh(true)
+	var l = w.lagoon
+	var a = join(names[0],l.stones[0])
+	var b = join(names[1],l.stones[1])
+	run(2.2)
+	check(open(),"indexed: both stones open the way")
+	var client = Encounter.new(Motion.new())
+	client.motion.share_map(w.habitat.motion)
+	var prediction = load("res://prediction.gd").new()
+	var beach: Vector2 = way.a+Vector2(0,-1.5)
+	var islet: Vector2 = way.b+Vector2(0,1.5)
+	var route: Array = Places.route(w.habitat.motion,b.fight.motion.point,beach)
+	check(not route.is_empty() and steer_through(b,route)==0.0,"from the far stone round to the beach on foot (at %s)" % b.fight.motion.point)
+	client.motion.point = b.fight.motion.point
+	client.motion.velocity = b.fight.motion.velocity
+	var short := steer_through(b,[islet],client,prediction)
+	check(short==0.0,"indexed: out along the open causeway to the islet, step by step (%.1f m short, at %s)" % [short,b.fight.motion.point])
+	check(open(),"still open while a stone is held")
+	short = steer_through(b,[beach],client,prediction)
+	check(short==0.0,"indexed: and back to the beach (%.1f m short, at %s)" % [short,b.fight.motion.point])
+	# A little off the line: the causeway's side slides like a wall.
+	steer_through(b,[way.a.lerp(way.b,.6)])
+	var frozen := 0
+	var heading := Vector2(0,1).rotated(deg_to_rad(-30))  # north (map y), 30° off
+	for i in 180:
+		var before: Vector2 = b.fight.motion.point
+		w.steer(b,b.sequence+1,heading,true)
+		w.step()
+		if b.fight.motion.point==before:
+			frozen += 1
+		if b.fight.motion.point.y>way.b.y:
+			break
+	check(frozen==0 and b.fight.motion.point.y>way.b.y-.5,"steering 30° off the causeway slides along its side to the islet (%d ticks stuck, at %s)" % [frozen,b.fight.motion.point])
+	# Out on the islet, A steps off: it closes, and the causeway still leads
+	# back, now only toward shore.
+	steer_through(b,[islet])
+	hold(a,l.stones[0]+Vector2(0,-6))
+	run(Lagoon.LINGER+4.5)
+	check(not open() and l.level<.1,"indexed: it closes after the last steps off")
+	var mid: Vector2 = way.a.lerp(way.b,.5)
+	check(steer_through(b,[way.a.lerp(way.b,.8)])==0.0,"shut: back onto the causeway toward shore")
+	var out_from: Vector2 = b.fight.motion.point
+	steer_through(b,[islet+Vector2(0,1)])
+	check(b.fight.motion.point.distance_to(way.a)<=out_from.distance_to(way.a)+1e-6,"shut: no step back out toward the islet (%.2f m)" % (b.fight.motion.point.distance_to(way.a)-out_from.distance_to(way.a)))
+	short = steer_through(b,[mid,beach])
+	check(short==0.0,"shut: the causeway leads all the way back to the beach, step by step (%.1f m short, at %s)" % [short,b.fight.motion.point])
+	# Creatures never step onto it, on the indexed map either.
+	w.habitat.motion.map.open_sites[Lagoon.SITE] = true
+	var p: Vector2 = beach
+	for i in 600:
+		p = w.habitat.motion.constrain(p,p+Vector2(0,.06),false)
+	check(p.y<way.a.lerp(way.b,.6).y-2 and not w.habitat.motion.map.blocked(p),"a creature cannot walk out along the open causeway (stopped at %s)" % p)
+	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
+
 # Solo play cannot open it; the development helper (F10, solo only) can
 # stand on the other stone, and counts as company.
 func solo():
@@ -270,6 +363,23 @@ func solo():
 	for i in 240:
 		scene.tide(Vector2.ZERO,DT)
 	check(l.open and scene.motion.map.open_sites.has(Lagoon.SITE),"with the helper on the other stone it opens")
+	# 0.40.1: and the hero can cross it, walking from the stone round to the
+	# beach, out to the islet and back, steered every frame as in play
+	# (before 0.40.1 the runs of shore stopped them 10 m out, at 973.6 m).
+	var beach: Vector2 = way.a+Vector2(0,-1.5)
+	var islet: Vector2 = way.b+Vector2(0,1.5)
+	for leg in [[Places.route(scene.motion,scene.motion.point,beach),"solo: from the stone round to the beach"],[[islet],"solo: across the open causeway to the islet with the helper"],[[beach],"solo: and back to the beach"]]:
+		var target: Vector2
+		for t in leg[0]:
+			target = t
+			for i in 60*20:
+				if scene.motion.point.distance_to(target)<.4:
+					break
+				var heading: Vector2 = scene.motion.point.direction_to(target)
+				scene.fight.step(heading,true,DT)
+				scene.tide(heading,DT)
+		check(scene.motion.point.distance_to(target)<.4,"%s (%.1f m short, at %s)" % [leg[1],scene.motion.point.distance_to(target),scene.motion.point])
+	check(l.open,"the helper holds it open all the while")
 	scene.motion.point = l.stones[0]
 	scene.place_helper()
 	check(not scene.helper_at.is_finite(),"F10 beside the helper sends them away")

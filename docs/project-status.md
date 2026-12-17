@@ -1,5 +1,23 @@
 # The Clearing · POC 0.40 · Teachers and a Shared Discovery
 
+## 0.40.1 · The ways can be walked · branch `claude/confident-johnson-1tnunw`
+
+**What was wrong.** In your solo test the open causeway stopped you about 10 m out from the beach. Every concealed way had the same fault, in solo play, on a real server and in client prediction: since 0.39 the straight edges of the shore are smooth walls you slide along, and the code for walking inside a way still pushed you off those walls, so you stopped a few metres out (the reed gap and the low-tide path too). The tests missed it because they built their worlds from a bare movement model without those walls, so their travellers crossed.
+
+**What changed.** Inside a way, ground edges (water, cliff, shore) never stop you; props, residents and walls still do, and creatures still never pass. Stepping a little off the side of a way now slides along it, like a wall, instead of stopping dead. A closed causeway still only lets you walk back toward the shore. Movement everywhere else is unchanged (the replay traces match). Version 0.40.1, **protocol 10**, same archive 10: the server and every player update together.
+
+**Also decided.** The ledger keeps words instead of lesson counts (your answer to the first 0.40 question, recorded in [decisions](decisions.md#040--teachers-and-a-shared-discovery)).
+
+**Mac route (3 minutes).**
+1. Pull the branch in GitHub Desktop and press F5. Press F9 until the place reads "on the north shore": the west lagoon (tile 2_15) is about 35 m north.
+2. Stand on one flat stone and press **F10** to leave the helper there. Run round to the other stone and wait for the water to draw back.
+3. Walk to the beach end of the causeway and straight out to Seren on the islet, then back. Try steering a little off the line on the way: you should slide along the edge, not stop.
+4. If your solo traveller has Pathfinding, cross the Wend reed gap about 90 m north of Tollboard Bridge (tile 14_10) and back.
+
+**Tested here.** Linux, Godot 4.7.2, before and after: all 33 headless suites, `tools/life.sh`, `tools/online.sh` and `tools/shared.sh` passed; the replay traces are unchanged. New step-by-step walks in ways and lagoon cross the reed gap, the low-tide path and the causeway both ways (solo with the helper, and server travellers with a predicting client), and they fail on 0.40.0, reproducing your stop at 973.6 m ([details](playtesting.md#0401--the-ways-can-be-walked)).
+
+**Not verified here.** No Mac, mouse or Windows run; the walks are scripted headless steering, solo and on an in-process server with a predicting client. No real network play for this fix (`tools/online.sh` and `tools/shared.sh` passed, but neither crosses a way).
+
 ## 0.40 · Teachers and a Shared Discovery · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
 
 Built and tested on Linux; not yet on `main`. Version 0.40.0, **protocol 9, traveller archive 10**: the server and every player update together. Back up `world-data` before updating a server; old saves open unchanged. Everything new is prototype tuning, listed with the questions it raises for you in [decisions](decisions.md#040--teachers-and-a-shared-discovery).
