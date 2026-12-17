@@ -9,3 +9,5 @@ world-data/
 world-data-dev/
 connect.cfg
 *.key
+# macOS Finder metadata.
+.DS_Store
