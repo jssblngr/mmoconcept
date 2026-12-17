@@ -1,0 +1,209 @@
+# Sound · first pass
+
+**Not yet heard by anyone.** Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
+
+**Creator direction (17 December).** Add sounds now if assets fit the game and vision, with freedom for creative choices. Sound should make the world feel inhabited and help players read what happened without a HUD. Restraint over coverage: if a sound does not clearly fit, leave it out. The [0.36 review](review-0.36.md) noted that much of the remembered atmosphere of games like this comes from sound.
+
+## What you should hear
+
+| Where or when | What plays | Trigger the soundscape watches |
+| --- | --- | --- |
+| Meadow, firs, high road | Wind over open ground (`bed_country`), a bird call now and then, somewhere 9–22 m away | Your position; birds every 8–20 s, fewer near town and shore |
+| Kettlewick, Gullcross | The same wind, darker, as if behind walls (`bed_town`). A hammer on an anvil in short bursts, an inn sign creaking | Inside or near the two towns; the hammer and sign are fixed points in each town |
+| The western shore | Surf (`bed_coast`) | Distance from the sea edge at east 7; full within about 9 m, gone by 30 m |
+| Walking and running | Footfalls on grass, the paved road through the arch (stone), the channel bridge and the wind-pump span (wood), the split-willow bridge (stone) | The stride phase of your traveller passing each foot's landing; louder when running. Companions' footfalls are 6 dB quieter |
+| Swinging | `swing` when the blow meets a creature, `miss` (longer, airier) when it meets air | Your Balance cooldown starting a new swing; whether a creature flashes within three steps |
+| A blow lands | `hit` on the creature, and on you when bitten | A creature's or traveller's hit flash |
+| Granary rats | A squeak when struck, a smaller one when one falls | Rat flash and health |
+| Bristlebacks | A low hiss when one stirs, a voice on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Alert, lunge, health; a lunge that draws no flash on you |
+| Falling | A soft body thud | Health reaching zero |
+| Moonstone care | A slow-blooming open fifth of soft bells that swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
+| A traveller rises by moonstone | A fuller, rising bloom of the same bells | Health returning while the glow is on |
+| Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts | The panels opening and closing |
+| A lesson completes | One soft low ring, no fanfare, nothing to count | The number of completed lessons going up |
+
+No music. There is no looping gameplay music, and no CC0 piece was found that clearly fits the sign-in gate (the candidates were synthesised renders), so the gate has only the wind.
+
+## Choices and their reasons
+
+- **Healing is the signature, so it is made, not picked.** No CC0 "heal" sound fitted: the candidates were harp arpeggios or game chimes, which read as rewards. The care loop uses two plain struck bells by PWL, taken an octave and a fifth down so they are warm rather than bright, with the strike removed so each note blooms instead of rings. Five notes overlap at irregular times in an eight-second loop, so it never pulses in time with anything and never resolves like a jingle. The raise uses the same bells stacked root, fifth and octave a quarter second apart, so a rescue sounds like care completing rather than a separate effect.
+- **Birds are placed, not baked.** The bird calls are six short phrases played at random points around you, so they thin out near town and the shore, and could thin at dusk if a time of day is ever added (there is none now; the light is fixed late afternoon). One number in `soundscape.gd` (`density` in `birds()`) controls it.
+- **The town has no hens and no busy bed.** No CC0 hen recording was found. The town is the country wind filtered as if heard between walls, with two place sounds: a hammer and a sign. The hammer's positions are invented (Kettlewick's west side by Ula and Gullcross harbour) since neither town has a smithy yet. Move them in `SPOTS`.
+- **Surf is built from four recorded waves.** The longer coastal recordings on OpenGameArt are either non-commercial, river water, or city-park ambience. Four clean single waves are layered at irregular intervals with a quieter, slowed, low-passed layer underneath, so the wash never drops out. Listen for repetition.
+- **Footsteps only where the ground clearly changes.** Grass everywhere by default; stone on the paved road through the arch and the split-willow bridge; wood on the two wooden bridges. No sand step: no walkable beach exists. Other surfaces (town ground, the harbour) are left as grass until you say what they should be.
+- **Creature voices are the weakest part.** The squeaky rat is a real rat recording edited by qubodup. The bristleback's hiss, lunge and collapse are from rubberduck's creature pack, pitched down; they may sound like a person voicing a creature. They are the first thing to replace if they break the mood.
+
+## Library and provenance
+
+26 sounds, 55 Ogg Vorbis files (mono for positional sounds, stereo for the three beds), 2,388,083 bytes. The whole `game/audio` folder, with import files, scripts, the manifest and the listening room, is 2.46 MB. Every source is CC0 1.0 as shown on its own OpenGameArt page, checked on 17 December 2026, the date fetched. Kenney asks for optional credit; nobody requires it. The manifest `game/audio/sounds.json` carries the same fields per sound (title, author, page, URL, licence, SHA-256, date fetched, changes).
+
+| Sound | Takes | Source | Changes |
+| --- | ---: | --- | --- |
+| `bed_country` | 1 | [Park ambiences](https://opengameart.org/content/park-ambiences) · Thimras | 56 s excerpt from 0:20 (the calmest stretch, no gust more than 3 dB above the average), high-passed at 170 Hz (removes microphone wind rumble, 97% of the raw energy), low-passed at 7 kHz and presence cut, 6 s equal-power loop crossfade, loudness normalised. |
+| `bed_town` | 1 | [Park ambiences](https://opengameart.org/content/park-ambiences) · Thimras | 48 s excerpt from the start (a calm stretch), high-passed at 150 Hz and low-passed at 2.4 kHz so it reads as wind heard from behind buildings, 6 s loop crossfade, loudness normalised. |
+| `bed_coast` | 1 | [Beach Ocean Waves](https://opengameart.org/content/beach-ocean-waves) · qubodup | 48 placements in all of the four recorded waves at irregular 2.3-3.3 s intervals over 40 s (some re-pitched by up to 6%), panned, with a second, quieter and denser layer of the same waves slowed 10% and low-passed at 900 Hz for distant surf, so the wash never drops out; tails wrapped across the loop point so the seam is continuous; loudness normalised. No gulls: no CC0 gull recording with clear provenance was found. |
+| `bird` | 6 | [Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) · isaiah658 | Six call phrases cut from the recording with 60 ms fades, high-passed at 900 Hz, mono, each normalised. |
+| `step_grass` | 6 | [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) · qubodup | Low-passed at 7 kHz, mono, normalised. |
+| `step_stone` | 6 | [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) · qubodup | Low-passed at 7 kHz, mono, normalised. |
+| `step_wood` | 5 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Low-passed at 6 kHz, mono, normalised. |
+| `swing` | 4 | [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) · qubodup | Four unclipped takes, high-passed at 160 Hz to remove breath on the microphone, low-passed at 8 kHz, normalised. |
+| `miss` | 3 | [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) · qubodup | Three longer unclipped takes, high-passed at 200 Hz, low-passed at 7 kHz, normalised. |
+| `hit` | 3 | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) · AntumDeluge (Jordan Irwin) | Low-passed at 5 kHz to soften the slap, normalised. |
+| `glance` | 2 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 120 Hz, normalised. |
+| `fall` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Dropped leather pitched down three semitones and low-passed at 4 kHz so it reads as a body settling, normalised. |
+| `rat_hurt` | 1 | [Squeaky Rat](https://opengameart.org/content/squeaky-rat) · qubodup | Low-passed at 9 kHz, normalised. |
+| `rat_die` | 1 | [Squeaky Rat](https://opengameart.org/content/squeaky-rat) · qubodup | Low-passed at 9 kHz, normalised. |
+| `bristle_stir` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about four semitones, low-passed at 6 kHz, normalised. |
+| `bristle_bite` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about three semitones, low-passed at 6.5 kHz, normalised. |
+| `bristle_die` | 1 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) · rubberduck | Pitched down about three and a half semitones, low-passed at 5 kHz, normalised. |
+| `care` | 1 | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) · PWL | Two struck bells taken an octave and a fifth down, the strike removed with slow fade-ins so each note blooms rather than rings, five overlapping notes at irregular times over 8 s with tails wrapped across the loop point, a short room echo, low-passed at 2.2 kHz, loudness normalised. |
+| `raise` | 1 | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) · PWL | The care bells stacked root, fifth and octave a quarter second apart with soft attacks, a room echo, low-passed at 3.2 kHz, 1.2 s fade, normalised. |
+| `lesson` | 1 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) · StarNinjas | Pitched down a fifth, strike softened with a 40 ms fade-in, low-passed at 3.5 kHz, faded out, normalised. |
+| `ui_satchel` | 2 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 100 Hz, normalised. |
+| `ui_ledger_open` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 100 Hz, normalised. |
+| `ui_ledger_close` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 100 Hz, low-passed at 6 kHz, normalised. |
+| `ui_page` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Band-limited to 200 Hz to 8 kHz, normalised. |
+| `town_hammer` | 1 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) · VishwaJai | Low-passed at 3.8 kHz with a faint 90 ms reflection so it sits at a distance, normalised. |
+| `town_creak` | 2 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Low-passed at 4.5 kHz, normalised. |
+
+| Source key | Original file | Author | SHA-256 |
+| --- | --- | --- | --- |
+| park_wind | [park_ambience_wind.wav](https://opengameart.org/sites/default/files/park_ambience_wind.wav) | Thimras | `5c381856745b4706e7eba55eb9271a61a530e90c05df8126adb2db89ecfa6c5a` |
+| birds | [birds-isaiah658_0.ogg](https://opengameart.org/sites/default/files/birds-isaiah658_0.ogg) | isaiah658 | `359e4e3f9da9d75aac64cede511c7e3ef8b461f9d9f8c230f8f80e44c4b3e35f` |
+| wave1 | [wave_01_cc0-18363__jasinski__alkaibeach.flac](https://opengameart.org/sites/default/files/wave_01_cc0-18363__jasinski__alkaibeach.flac) | qubodup, extracted from jasinski (freesound 18363, CC0) | `fcfca178eca2eac536e8c2a4ed5cf8096e44c921acd587047b3d9f1d7845435c` |
+| wave2 | [wave_02_cc0-18363__jasinski__alkaibeach.flac](https://opengameart.org/sites/default/files/wave_02_cc0-18363__jasinski__alkaibeach.flac) | qubodup, extracted from jasinski (freesound 18363, CC0) | `53b5c28c0edc36f049e77e65f2cf8a86135103328c44c1507c416e6469d18096` |
+| wave3 | [wave_03_cc0-18363__jasinski__alkaibeach.flac](https://opengameart.org/sites/default/files/wave_03_cc0-18363__jasinski__alkaibeach.flac) | qubodup, extracted from jasinski (freesound 18363, CC0) | `fc795f95f352b354867d69a587daecb8815334e28e3b56a7798c5f3005349054` |
+| wave4 | [wave_04_cc0-18363__jasinski__alkaibeach.flac](https://opengameart.org/sites/default/files/wave_04_cc0-18363__jasinski__alkaibeach.flac) | qubodup, extracted from jasinski (freesound 18363, CC0) | `3c490e736365fdd617ce8405470d8878fc6146d9a8dba448d622addb01cfff3b` |
+| fantozzi | [Fantozzi-footsteps.7z](https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z) | qubodup, sliced from Fantozzi (freesound pack 10338, CC0) | `415d360e0911c1c1c5355ee94023b772e6f4044f59b9b580610e7dbffd1840fd` |
+| kenney_rpg | [RPGsounds_Kenney.zip](https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip) | Kenney | `3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231` |
+| swoshes | [swoshes.7z](https://opengameart.org/sites/default/files/swoshes.7z) | qubodup | `2d55b26f918a4d8042e2c97a4db81392757195f5aaac9039f5ec2c557b6f11f2` |
+| thwack | [thwack-1.0.zip](https://opengameart.org/sites/default/files/thwack-1.0.zip) | AntumDeluge (Jordan Irwin) | `8edb002735a01369ef4d6259573be4885f9fe32c9a9efa89dfbbb14067c8c8e5` |
+| rat | [qubodupSqueakyRat.7z](https://opengameart.org/sites/default/files/qubodupSqueakyRat.7z) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | `966649ba0e136ec2d473623e15d11710b7fcc8f73a30897758453e8d43bb75a7` |
+| creature1 | [80-CC0-creature-SFX_0.zip](https://opengameart.org/sites/default/files/80-CC0-creature-SFX_0.zip) | rubberduck | `5d4002eea42f278e76543bb36e8ddd2cb978588a13271984191d8228f5d26768` |
+| creature2 | [80-CC0-creature-sfx-2.zip](https://opengameart.org/sites/default/files/80-CC0-creature-sfx-2.zip) | rubberduck | `6d251aeaaaa9c2fffed8fc2f64bab3104725ceabf9259a8441994e7a20cfe22f` |
+| hammer | [blacksmithhammer.wav](https://opengameart.org/sites/default/files/blacksmithhammer.wav) | VishwaJai | `a26c2e964e468fb7e68c8adf2b1c1d6e6778fe6e5ef4842463ae211e55ec7ae2` |
+| bell3 | [bell_ding3.wav](https://opengameart.org/sites/default/files/bell_ding3.wav) | PWL | `99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434` |
+| bell4 | [bell_ding4.wav](https://opengameart.org/sites/default/files/bell_ding4.wav) | PWL | `b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876` |
+| dings | [ding_-_starninjas.zip](https://opengameart.org/sites/default/files/ding_-_starninjas.zip) | StarNinjas | `2da62025a7eb90c91a62f68b6b25a7c54e632ccb82bca9446f6eda7110a6ebe2` |
+
+
+**Left out.** Gulls (the only CC0 gull pack is cut from a YouTube video whose uploader is not the author, and the other is a synthesiser imitation), hens, sand footsteps, music, Still North Media's medieval weapon library (CC0 and good, but 175 MB of downloads for a swing), the Park ambiences birds track (a dense flock, not sparse birdsong), the AMB Morning and AMB Outside recordings (traffic rumble and a steady high whine), and every CC BY, CC BY-SA and OGA-BY asset.
+
+## Loudness and checks
+
+Each file is normalised before mixing: beds and the care loop to an integrated loudness (ITU-R BS.1770), short sounds to the loudness of their loudest 100 ms, all with true peaks kept below −1 dBTP by turning down (never limiting). Very transient sounds (footsteps, clicks) stop at the peak ceiling and land 1–6 dB below their target; the manifest's `volume_db` then sets the mix. Loops are made by an equal-power crossfade of the recording into itself and filtered as if repeating forever, so the seam has no step. `seam` is the jump across the loop point divided by the 99th-percentile sample-to-sample step: below 1.1 everywhere, so no click.
+
+```
+id               file                       sec     dBTP LUFS-I  M-max     seam
+bed_country      bed_country.ogg          56.00    -4.88  -20.2  -15.1     0.69
+bed_town         bed_town.ogg             48.00    -6.37  -22.2  -16.1     1.09
+bed_coast        bed_coast.ogg            40.00    -4.31  -20.2  -13.1     0.01
+bird             bird_1.ogg                4.55    -5.42  -24.3  -16.1         
+bird             bird_2.ogg                4.30    -5.51  -23.4  -16.2         
+bird             bird_3.ogg                4.70    -9.93  -27.0  -16.3         
+bird             bird_4.ogg                2.70    -7.20  -24.3  -16.0         
+bird             bird_5.ogg                1.80    -7.07  -20.9  -16.5         
+bird             bird_6.ogg                3.50    -7.87  -23.1  -16.1         
+step_grass       step_grass_1.ogg          0.44    -1.52  -22.3  -17.1         
+step_grass       step_grass_2.ogg          0.43    -1.23  -23.7  -20.3         
+step_grass       step_grass_3.ogg          0.32    -1.74  -23.8  -18.2         
+step_grass       step_grass_4.ogg          0.34    -1.67  -25.6  -21.7         
+step_grass       step_grass_5.ogg          0.31    -0.98  -24.7  -20.5         
+step_grass       step_grass_6.ogg          0.34    -1.59  -21.3  -16.6         
+step_stone       step_stone_1.ogg          0.37    -2.77  -21.9  -16.4         
+step_stone       step_stone_2.ogg          0.35    -1.71  -21.0  -16.2         
+step_stone       step_stone_3.ogg          0.33    -3.92  -21.4  -16.3         
+step_stone       step_stone_4.ogg          0.32    -1.97  -20.7  -16.3         
+step_stone       step_stone_5.ogg          0.33    -3.71  -21.2  -16.3         
+step_stone       step_stone_6.ogg          0.34    -1.88  -19.5  -16.3         
+step_wood        step_wood_1.ogg           0.27    -1.22  -24.1  -18.1         
+step_wood        step_wood_2.ogg           0.26    -1.39  -25.0  -19.2         
+step_wood        step_wood_3.ogg           0.32    -0.96  -23.2  -17.3         
+step_wood        step_wood_4.ogg           0.26    -0.71  -23.4  -17.4         
+step_wood        step_wood_5.ogg           0.25    -1.15  -22.0  -16.0         
+swing            swing_1.ogg               0.32    -2.71  -21.8  -16.1         
+swing            swing_2.ogg               0.25    -3.69  -21.6  -16.0         
+swing            swing_3.ogg               0.42    -6.21  -21.7  -16.0         
+swing            swing_4.ogg               0.38    -3.19  -21.8  -16.1         
+miss             miss_1.ogg                0.71    -2.67  -21.3  -16.0         
+miss             miss_2.ogg                0.74    -5.35  -21.7  -16.0         
+miss             miss_3.ogg                0.49    -7.24  -21.0  -16.0         
+hit              hit_1.ogg                 0.21    -1.50  -25.4  -19.4         
+hit              hit_2.ogg                 0.35    -1.40  -21.7  -16.0         
+hit              hit_3.ogg                 0.41    -0.78  -22.1  -16.8         
+glance           glance_1.ogg              0.66    -1.71  -23.7  -20.0         
+glance           glance_2.ogg              0.41    -0.84  -22.0  -17.9         
+fall             fall.ogg                  0.49    -3.97  -21.3  -16.1         
+rat_hurt         rat_hurt.ogg              0.15    -9.17  -21.9  -16.2         
+rat_die          rat_die.ogg               0.40    -9.89  -18.5  -16.1         
+bristle_stir     bristle_stir.ogg          0.83    -3.95  -23.2  -16.1         
+bristle_bite     bristle_bite.ogg          0.42    -2.04  -22.2  -16.3         
+bristle_die      bristle_die.ogg           0.97    -6.18  -22.3  -16.3         
+care             care.ogg                  8.00    -3.81  -20.0  -13.2     0.02
+raise            raise.ogg                 4.81    -5.49  -22.1  -16.0         
+lesson           lesson.ogg                3.25    -6.06  -24.7  -16.0         
+ui_satchel       ui_satchel_1.ogg          0.34    -0.78  -24.4  -18.7         
+ui_satchel       ui_satchel_2.ogg          0.30    -1.22  -23.7  -18.1         
+ui_ledger_open   ui_ledger_open.ogg        0.15    -1.66  -24.5  -18.5         
+ui_ledger_close  ui_ledger_close.ogg       0.23    -1.26  -25.1  -19.1         
+ui_page          ui_page.ogg               0.43    -1.66  -26.4  -23.5         
+town_hammer      town_hammer.ogg           0.59    -7.43  -21.1  -16.0         
+town_creak       town_creak_1.ogg          0.66    -7.59  -21.9  -16.0         
+town_creak       town_creak_2.ogg          0.83    -6.70  -22.6  -16.1         
+
+55 Ogg files, 2.39 MB
+```
+
+## Rebuild
+
+```sh
+sudo apt install ffmpeg p7zip-full      # or brew install ffmpeg p7zip
+pip install numpy scipy
+python3 tools/sounds.py                 # fetches originals into ~/.cache/mmoconcept-sounds, checks hashes, writes game/audio
+python3 tools/sounds.py --verify        # re-measures the committed files
+cd game && godot --headless --import
+```
+
+Change a sound by editing `tools/sounds_sources.json` (cuts, filters, gains, volumes, pitch spread) and rebuilding. Every original's SHA-256 is checked; a changed upstream file stops the build. The build is deterministic on one machine.
+
+## Mute and volume
+
+**F8** sound on and off, **F9** quieter, **F10** louder (3 dB steps, −30 to +6 dB). The event log confirms each press. The choice is kept in `user://client.cfg` under `[sound]`, the same preferences file the online client uses, so it survives restarts in solo and online play. On a Mac keyboard the F keys may need **fn**.
+
+## How it fits the game
+
+`game/audio/soundscape.gd` is one node, added as a child of the Clearing in `coast.tscn`. It reads the manifest and every step it compares what the scene shows with what it showed last step: the stride phase, Balance cooldown, hit flashes, health and care glow of you and nearby travellers; creature flashes, lunges, alertness and health; whether the satchel, ledger or a conversation is open; and the completed-lesson count. It changes nothing, draws from its own random stream and sends nothing, so seeded results, saves and the protocol are untouched. It removes itself on a dedicated server, in headless runs and when Godot falls back to the Dummy audio driver. It listens from just above your traveller, turned with the camera, so left and right match the screen.
+
+No `export_presets.cfg` change is needed: a `--export-pack` of the Linux client contained the Oggs and `sounds.json`, and the trace passed when run from that pack. Optionally, the three server presets could add `audio/*` to `exclude_filter` (for example `exclude_filter="tests/*, audio/*"`) to leave 2.4 MB of sound out of server downloads.
+
+## What was verified (Linux, Godot 4.7.2)
+
+- **Before and after the wiring**, `route`, `combat`, `traveler`, `hunt`, `replay`, `settlement` and `respawn` exited 0 and `sh tools/life.sh` passed, with output identical line for line (yard cleared at 7.53 s, spider down at 43.22 s, replays match 1440734, drops 190 and 444). `sh tools/shared.sh` ended `Shared failures 0` after the wiring. The accounts, sharing, select and online suites were not run: no networking, storage or protocol changed.
+- **Dedicated server.** `godot --headless -- server dev` started and listened normally with the node in the scene.
+- **Triggers.** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder) first confirms that a headless scene drops the soundscape, then forces it on and walks a solo route: 56 checks, 0 failures. Stone footfalls on the road and grass beside it at an even 14–15 frames (a quarter second) between footfalls when running; five rats give five hits, five swings and five death squeaks, with the swing on the same step as the hit; satchel, ledger and conversation sounds in order; one lesson cue; the care loop starting with self-care and fading when it stops; a bristleback's hiss, a voice on every lunge, `hit` for bites that land and `glance` only for those evaded, one fall; the raise (emulated, since solo has no fallen companion); birds in the meadow and none in Kettlewick; hammer and sign in town.
+- **Exported pack.** The Linux client pack loaded all 26 sounds from inside the pack.
+- **Listening room.** Rendered under Xvfb at 1280 × 720 and inspected.
+
+**Not verified.** Nothing has been heard. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise were not exercised (the trace is solo). CPU cost was not measured; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds.
+
+## Mac listening route
+
+Pull the branch, press F5. Headphones first, then the laptop speakers.
+
+1. **Stand still at the start for half a minute.** Wind, a bird now and then. Is the wind steady without hiss? Does a bird sound out of place for a northern coast?
+2. **Walk west into Kettlewick, past the Copper Kettle.** The wind should darken and the birds stop. Listen for the sign and a distant hammer. Too frequent? Too loud?
+3. **Keep going west to the sea.** Surf should rise over about 20 m. Wait a minute: can you hear the four waves repeating?
+4. **Back to the arch road and walk north, then step onto the grass and run.** Stone, then grass. Are footsteps too loud against the wind? Do they line up with the feet at walk and run?
+5. **Cross the channel bridge into the firs.** Wooden steps, then grass and wind.
+6. **Hunt the rats east of the well.** Swing, hit, squeak. Wait for a miss: is the difference audible without being fussy?
+7. **Wake the first bristleback right of the road and let it bite you until you fall.** Hiss, lunge, a hit or a cloth scuff, then the fall. Do the creature voices fit, or do they sound like a person?
+8. **Become a Healer at Sella, equip the stone, press M.** The care loop should swell and fade. This is the one to judge most carefully: warm and quiet, or too bright, too long, too sweet?
+9. **Press I, L, then speak to someone. Finish a lesson.** Are the interface sounds quiet enough? Does the lesson ring feel like the ledger, or like a game reward?
+10. **Kettlewick.command.** Let Thorn fall and raise him as Mara. Does the raise read as care completing? Does Mara hear Thorn's footsteps?
+11. **F8, F9, F10.** Check the setting survives a restart.
+
+Tell me which sound to replace first, which to turn up or down, and whether anything should go entirely.
+
+## For merging with 0.38a
+
+One existing file changes, in a commit of its own: `game/coast.tscn` gains four lines (an `ext_resource` for `res://audio/soundscape.gd` with id `2`, and a `Soundscape` node under the root). No other existing file, protocol, version, save, server or test changes. If 0.38a also edits `coast.tscn`, keep both: the soundscape needs nothing from `coast.gd` beyond the names it already has (`fight`, `hero`, `motion`, `land`, `camera`, `book`, `panel`, `talk`, `net`). Should any of those be renamed, `soundscape.gd` is the only place to follow.
