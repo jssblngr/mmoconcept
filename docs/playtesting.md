@@ -788,3 +788,86 @@ Single runs varied by up to 50 % on this machine, so compare the shape, not the 
 **Repository size.** The 0.38c commits add about 2.9 MB to the Git history (zlib-compressed objects; 16.9 MB uncompressed, mostly the 361 bakes at 13 MB, the tile scenes at 1.5 MB and the overview and three renders at 0.76 MB). Git packs compress the bakes further: they are about 0.5 MB gzipped.
 
 **Not verified here.** No Mac, Apple GPU or Windows run, so frame rate and feel on the M1 Air are untested. No hands-on editor session: dragging grey blocks, resizing them in the Inspector and saving from the editor were not exercised, only opening tiles headless. No packaged downloads built with export templates; no internet play. Distances and navigation were judged from renders, the flood fill and calculations, not by playing with a mouse. Walls and houses are rows of circles; walking into one within about 20° of head-on stops instead of sliding along, unlike the old rectangle walls.
+
+## 0.39 · Things That Live There
+
+Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`). Suites as in 0.38c (`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`, select with `-- client`, chat with `-- client name=Mara`). Always run headless suites under `timeout`: a script error leaves headless Godot waiting.
+
+**Before any change (ee4f8ba, 0.38c).** All 22 suites exited 0 with zero failures, `tools/life.sh` passed (`hunt`, `resume`, `fallen failures 0`), `tools/online.sh` ended `Online failures 0` twice in each of two runs, `tools/shared.sh` ended `Shared failures 0`. Replay matched `18d1c6e1…4c65`, `8b0356c1…1204`, `5770ccb7…3404`.
+
+**Part 0 (e460305, 5ccd4b1, 5dbaecf).** Walls slide; a broken script stops the bake; four unused shaders removed. **Part 1a (7defe26):** creatures described by data and habits, only the rat and bristleback present, the old limit rule still in place, protocol 8. At both points all suites, life, online and shared passed and **the three 0.38c replay digests still matched**: the wall change touched no traced step, and the data refactor changed no behaviour.
+
+**New suites.**
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/walls.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/creatures.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/pace.gd
+```
+
+| Suite | Covers |
+| --- | --- |
+| walls | The bakes' circle groups and the straight runs built from them. Pushing at full speed into the longest house side, wall, fence, hedge, pier edge and straight shore at 5° to 85° off head-on, both ways along: always slides, never ends inside. The same pushes against the bare circles still catch at 8° (a control, so the old behaviour can't quietly return). Round a house corner without a stop; pushing into 10+ wall joints from every direction never gets through or inside. A creature slides too. Server and client prediction give bit-identical positions. Every tile, prop and marker script loads; a deliberately broken one is reported and nothing is baked (this prints 2 expected ERROR lines). |
+| creatures | **Habits:** a barn rat flees but stays within its leash, turns and bites when cornered ("The barn rat turns on you."), the granary rat never runs; the farm-edge bristleback wakes, chases, gives up, goes home; struck reed stoats bring their den-mates while a territorial pair does not; shingle crabs stay hidden until 2.2 m and chase only briefly; grey striders walk a round across at least three tiles and come back; a strider chases more than 30 m (bounded by its leash), crosses a tile edge and returns home, while a bristleback gives up much sooner; a Holt hound chases over Tollboard Bridge and home without entering the water; the Ford mossback watches from afar, wakes only close and stays near its spot. **Danger:** a new traveller clears the malt yard unharmed; falls to the Holt hounds (6.1 s, all three standing); a traveller at 0.38's old cap falls to the elder mossback (6.6 s, 26 of its 34 hits left). **Variants:** each variant's numbers equal its data, scale and tint differ, tells (flee distance, notice distance, call distance, chase distance) differ as stated. **Mixes:** seeded per creature; the HighNorth den raises only pale bristlebacks; the granary's barn share over many returns is 0.28–0.39 for a 1 in 3 mix; rolling variants uses no combat or spawn dice; server and solo agree. **Sleeping:** a creature sleeps exactly beyond 60 m, wakes when someone comes near, respawns on time both near a traveller and far from everyone; an empty world sleeps; a seeded trace is reproducible. **Teaching:** full, fading and nothing by standing; different builds fade at different rates; kill lines from a real strike; shares between a veteran and a newcomer and to a Healer, debt paid first. **Payloads:** a record round trip through the real protocol contains no digits in any line; the record has no standing, lesson or debt keys; a snapshot's alive slot is only 0 or 1. |
+| pace | Prints the kills-to-rank table and the first-hour comparison in [economy](economy.md#039--what-a-kill-teaches) from the live data, and fails if the first three ranks take more than 30% more or fewer kills than under the 0.38 rule. |
+
+`tests/first_ranks.gd`, `tests/server_cost.gd` and `tests/creature_views.gd` are measurements and render scripts, not suites.
+
+**After (final tree).** All 26 suites exited 0 with zero failures: `Route checks, failures = 0`, `Combat checks, failures = 0`, `Traveler checks, failures = 0`, `Hunt checks, failures = 0`, `Seeded replays match 1440734, wider pursuit and patrol`, `Settlement failures 0`, `Respawn failures 0`, `Training failures 0`, `Care failures 0`, `Identity failures 0`, `Expedition failures 0`, delivery and cost exit 0, `Facing and healing feedback failures 0`, `Chat failures 0`, `Account failures 0`, `Sharing failures 0`, `Selection failures 0`, `Content failures 0`, `Departure failures 0`, `Workshop failures 0`, `West failures 0`, `Wall failures 0`, `Creature failures 0`, `Pace failures 0`. Error lines: chat's 2 expected TLS refusals and walls' 2 expected broken-script lines, no others.
+
+`sh tools/life.sh`: `hunt failures 0`, `resume failures 0`, `fallen failures 0`. `sh tools/online.sh` twice, each `Online failures 0` twice (6 expected TLS refusals per run, no other errors). `sh tools/shared.sh`: `Shared failures 0`. `godot --headless --editor --quit`: no errors or warnings, no files changed. `sh tools/west.sh --overview` redrew the [overview](art/west-overview.png) with the new dens.
+
+**New replay digests.** Content changed, so the traces changed: legacy `44f1c589…12d6`, current `0e938947…d861`, wider `f90496a4…a530` (full values in tests/replay.gd). The traced pair is still the two Gloamholt nest bristlebacks, now found by den name, and the trace records the engaged creature by its place in the pair instead of its place in the whole roster (which grew). Checked: with sleeping switched off, the final code and content produced exactly the trace the parity commit 7defe26 (0.38c behaviour) produced with the same recording, so legacy and wider differ from the 0.38c digests only because the engaged creature is recorded differently, and the 70 new creatures elsewhere do not touch the traced pair; current differs also because the second bristleback sleeps until the traveller comes within 60 m, which starts its patrol pause later.
+
+**Changed expectations.** Mechanic tests keep their assertions; fixtures are now found by den name instead of list position, and expected experience is computed from the rule instead of written as a number. No test was skipped or loosened.
+
+| Suite | Before | Now |
+| --- | --- | --- |
+| combat, route, west, common, journey, traverse, views, angle_study, roles, departure | "the first bristleback" (`spiders[0]`, `spiders[1]`, `spiders[3]`, `spiders[-1]`, `actors[2]`), "the third rat of the list" | Named dens: `ReedSouth` and `ReedPond` (one plain bristleback each), `HighNorth` (pale), `FarmEdge`, `HoltSouth`, `MaltYardRats` creature 3 |
+| places (helper) | The bristleback whose den is nearest the font | The `FarmEdge` den, pinned to the plain variant |
+| replay | Pair = the first two bristlebacks within 10 m of each other; engaged creature by roster index | `Encounter.from_den(…,"HoltNests","15_13")`; engaged by index in the pair; new digests (above) |
+| hunt | Outgrow rats at `practice = 180`; fixture creature `limit 960` | Outgrow rats at three ranks of saved experience (`reserve = threshold(3)`); the fixture has `lesson 99` |
+| care | "learn once", "solo practice" and "support only" expected 40 | Expected = `gain_for` of that creature before the award (now 50: a fresh traveller below a bristleback gets the 25% bonus); new "fresh healer learns in full" |
+| sharing | "outgrown creatures do not transfer" by practice | By standing (the recipient trained three ranks past the creature); new "elder far above a fresh companion", "far-above creatures do not transfer", "near prey shares in full" |
+| training | "reachable on bristlebacks" (a practice limit high enough for every rank) | A ladder of creatures that keeps teaching: "reachable on the region's creatures" through at least four kinds including the rat (found: rat, hare, stoat, crab, strider, mossback, hound) |
+| shared (tools/shared.sh) | Contributors, advancement, restart and latency expected 40 per bristleback | `Wardrobe.new().gain_for(bristleback)` (50); new "a creature far from everyone sleeps"; the scout patrols with Mara 30 m away so its creatures stay awake |
+| peers (tools/shared.sh) | Shared kill practice 75/40, support 114/80, Thorn and resume values from 0.38 | 86/50, 136/98, resume 136 and Renewal 136, Thorn 98, reconnect 136 (the same rule applied to 50 instead of 40); new audit: no log line that names a creature or mentions learning contains a digit; the lead waits for the finisher's kill line in words; the first hunt fails if a creature's health ever arrives above 1 |
+| expedition | Creature state copied with health; whole-world frame ≤ 1,392 bytes | Health only standing or fallen (≤ 1); the packed frame the fighter is actually sent ≤ 1,392 bytes |
+| shared (two-player budget) | Whole in-process frame ≤ 1,300 bytes | The packed frame one viewer is sent ≤ 1,300 bytes (the in-process frame grows with every den and is only timed) |
+| workshop | 12–24 creatures from dens; non-rats hunt; first rat by kind | 60–100; every kind that bites hunts; the malt yard rat; the moved-den identity test uses the same indexed motion as the first |
+| west | Rats within 320 m; bristlebacks beyond 300 m and more of them further out; 9–13 bristlebacks | Danger (bite rate × hits, by mix) rises band by band and the strongest den grows band by band (town edge 3.8, farms 7.7, near 31.3, far 117.9, river and forest 290.5); only weak creatures at the town's edge; no hunting den within 12 m of a road inside 330 m; at least one hunting den beside a road beyond 450 m (FordStoats); 60–100 creatures (91); the staging green out of every creature's reach |
+| content | | New: kill lines (missing `{name}`, digits, missing key), noticing distance of 70 m reported "under 50 m", standing weights (missing Aim, "Fitnes" → Did you mean "Fitness"), the share window |
+
+**Measurements.** Linux, editor binary, headless; the machine is shared, so small differences are noise.
+
+| | 0.38c (ee4f8ba) | 0.39 |
+| --- | --- | --- |
+| Creatures | 17 in 13 dens | 91 in 44 dens |
+| Solo step, median µs (tests/cost.gd, median of 3 alternating runs): font, Vey, malt yard, granary, bridge, Iri, nests | 474, 558, 779, 626, 461, 490, 782 | 319, 335, 486, 314, 201, 227, 436 |
+| Server world tick, nobody in (tests/server_cost.gd) | 200–211 µs (1.2% of a 60 Hz tick) | 61 µs (0.4%) |
+| Server world tick, four travellers hunting in different places | 410 µs median (2.5%) | 636 µs median, 1,953 µs p95 (3.8%) |
+| Static memory in the measuring process | 43.4 MB | 46.6 MB |
+| Fresh solo traveller to the experience for ranks 1, 2, 3 (tests/first_ranks.gd bot) | 8.9, 24.6, 45.5 min | 5.6, 7.6, 16.9 min |
+
+The server tick is measured in process (world.gd's step with all creatures and travellers, no network), not as operating-system load. Before sleeping and neighbour lists, the four-traveller tick was 1,195 µs. The 0.38c bot found only bristlebacks near its start and spent most of its time walking to the well; the 0.39 bot found rats, barn rats and hares close by. That is a bot's route, not a player's: tests/pace.gd's kill counts are the fairer comparison (17 kills to the third rank in 0.38, 15 in 0.39).
+
+**Exported server.** `--export-pack "Linux server"` with no preset change; run with the 4.7.2 editor binary and `--main-pack`, it prints `World tiles 361 · tile check 7c4a948efb74`, the same as the source server, and `PACKAGE=… sh tools/online.sh` passed twice (`Online failures 0` twice each). The same measurement on a pack exported from ee4f8ba, three runs each, no players: resident memory 12 s after listening, then the process's processor time over the next 30 s.
+
+| Pack | Resident memory | Idle processor use |
+| --- | --- | --- |
+| 0.38c (ee4f8ba) | 236–237 MB | 4.2–4.4% of one core |
+| 0.39 | 240–242 MB | 2.9–3.1% of one core |
+
+Idle use is mostly the engine's own loop; creatures asleep make the world's share smaller than before even with five times as many. A real server with four networked players was not measured; the in-process tick above stands in for it.
+
+**Drawing.** Xvfb with Mesa llvmpipe, Compatibility, 1280 × 720, `tests/creature_views.gd`. Images: [contact sheet zoom 18](art/creatures-sheet.jpg), [zoom 22](art/creatures-sheet-zoom22.jpg), [forest hounds](art/creatures-forest.jpg), [north coves](art/creatures-coves.jpg), [Highsward striders](art/creatures-field.jpg). I looked at each: every silhouette reads differently at zoom 18; the first gloam hound read too close to the holt hound and was made darker and larger.
+
+| View | Zoom 18: draw calls, primitives | Zoom 22 |
+| --- | --- | --- |
+| Contact sheet (all 20 variants and a traveller) | 116, 246k | 115, 237k |
+| Holt hounds at the forest edge | 49, 114k | 53, 117k |
+| North cove crabs | 39, 114k | 39, 107k |
+| Highsward striders | 36, 82k | 35, 90k |
+| Malt yard, busiest place with creatures | 63, 153k | 69, 144k |
+
+The busiest place is dominated by buildings; 40 m around the malt yard holds four creatures.

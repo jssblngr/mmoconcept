@@ -6,9 +6,9 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | --- | --- |
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
-| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, and the price of departing with its two log lines. |
-| [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods, and Orris's first wage. |
-| [creatures.json](../game/data/creatures.json) | The rat and the bristleback: health, speed, reach, experience, teaching limit and drops. Where they live is set by den markers on the world tiles (since 0.38c). |
+| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, and (since 0.39) how combat standing is counted and how a kill's teaching fades. |
+| [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. |
+| [creatures.json](../game/data/creatures.json) | Since 0.39, eight kinds of creature, each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 
 Each file starts with an `about` line that explains its fields.
 
@@ -19,7 +19,7 @@ Each file starts with an `about` line that explains its fields.
 - Positions are east and north in metres, as F3 shows them: `[300, 608]` is the font.
 - To use a place name in someone's words, write its id from names.json in curly brackets: `Welcome to {tallowquay}.`
 - Iri's topic "What makes that red?" starts the madder-root errand. Keep the question; change the answer freely.
-- New skills, new creatures and new clothing styles need a programmer, because the game must be told what they do. The check says so if you try.
+- New skills, new habits, new creature shapes and new clothing styles need a programmer, because the game must be told what they do. The check says so if you try. A new creature kind or variant using an existing habit and shape needs no code (since 0.39).
 
 ## When something is wrong
 
@@ -38,6 +38,42 @@ godot --headless -s tests/content.gd
 ```
 
 It ends with `Content failures 0` when every file is fine.
+
+## Creatures
+
+Since 0.39 everything that makes one creature different from another is in creatures.json. **This file is full of spoilers**; the [bestiary](bestiary.md) explains the current creatures for the creator.
+
+Each kind (`"rat"`, `"hound"`, …) has:
+
+| Field | Meaning |
+| --- | --- |
+| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`. The file's `habits` section explains each one and lists its settings in plain words. |
+| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`. |
+| `health` | Hits it takes. |
+| `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
+| `respawn`, `spread` | Seconds before it comes back after falling, and how far from its den. |
+| `xp`, `lesson` | The experience a kill gives a fresh traveller, and how much it has to teach on the hidden standing scale ([what a kill teaches](economy.md#039--what-a-kill-teaches)). |
+| `drops` | Chance of each item per kill, for example `{"hare_pelt": 0.2}`. |
+| `underfoot`, `errand` | Optional. Small enough to slip past a standing traveller; counts for Orris's wage. |
+| the habit's settings | For example `aggro_radius`, `chase_speed`, `give_up_distance`, `leash`, `damage`, `bite_interval`, `flee_radius`, `call_radius`, `loop_radius`, `watch_radius`. Every distance at which it notices or chases must be under 50 m. |
+| `variants` | Two or three variants by id. The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
+
+`kill_lines` holds what the log says when a creature falls: `defeat` while it still teaches, `little` when it barely does, `slaughter` when it teaches nothing. Each needs `{name}` and may not contain digits.
+
+In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
+
+**Add a variant.** Under the kind's `variants`, copy an existing entry and give it a new id, for example `"marsh_hare"`. Change its `tint`, `scale` and any numbers. Add its name under `"creatures"` in names.json: `"marsh_hare": "marsh hare"`. Give it `"weight": 0` if it should appear only where a den asks for it. Press F5.
+
+**Add a kind.** Copy a whole kind with the habit and shape you want, give it a new id and its own first variant (the first variant's id is usually the kind's), and name every variant in names.json. New drops need an entry in items.json first (and a price under Nib's `buys` to make it sellable).
+
+**Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-the-font-and-the-arrival-point)).
+
+The check names mistakes in plain words, for example:
+
+```
+data/creatures.json, creature "hare": habit "skitish" is not one the game knows (skittish, territorial, pack, ambusher, roamer, sentinel). A new habit needs a programmer. Did you mean "skittish"?
+world/tiles/9_8.tscn, den "Hares": variant "jak_hare" should be one of field_hare, dune_hare, jack_hare, or a mix such as "field_hare: 3, jack_hare: 1". Did you mean "jack_hare"?
+```
 
 ## Online
 

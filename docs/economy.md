@@ -1,4 +1,4 @@
-# Kettlewick and Gullcross tuning · 0.38a
+# Kettlewick and Gullcross tuning · 0.39
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -6,6 +6,7 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | --- | --- | --- |
 | Granary rat | 9% one sun barley, otherwise empty | Nib pays two brass glints for grain for the kettle |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
+| 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
 | Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
 | Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |
@@ -17,7 +18,7 @@ A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per 
 
 ## Instruction
 
-Practice includes invested and saved experience. Earn ceil(base × max(0, 1 − practice / teaching limit)). Base and limit are 12 and 180 for rats, 40 and 2,400 for spiders. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
+**Until 0.38:** practice included invested and saved experience. A kill earned ceil(base × max(0, 1 − practice / teaching limit)). Base and limit were 12 and 180 for rats, 40 and 2,400 for bristlebacks. **Since 0.39** the limit is gone; see [what a kill teaches](#039--what-a-kill-teaches). Practice is still counted but only as a record. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
 
 See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Endurance adds 8 Health, Poise adds 6 Balance and Footwork adds 0.6 Balance per second. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
@@ -25,9 +26,44 @@ The [community RankCounter adaptation credited to Gorvin](https://github.com/max
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
 
+## 0.39 · What a kill teaches
+
+Prototype tuning, replacing the fixed practice limit with the creator's original rule. Implemented in [training.gd](../game/training.gd) (`standing`, `teaching`, `reaching`) and [wardrobe.gd](../game/wardrobe.gd) (`gain_for`, `kill_line`, `share_of`). Values in [teachers.json](../game/data/teachers.json) `standing`.
+
+- **Combat standing** (hidden, server only) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
+- **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 20 for the elder mossback.
+- **Gain** = the creature's xp × teaching, rounded. The gap is standing − lesson.
+  - At or below the creature (gap ≤ 0): full, plus 5% for each level the creature is above you, at most 25% more (`above_per_rank`, `above_most`).
+  - Above it: fading smoothly (smoothstep) to nothing at 3 levels past it (`fade_over`).
+- **The log line**, from creatures.json `kill_lines`: "You defeat the {name}." while a kill teaches at least a third (`little_below` 0.34), "You defeat the {name}. It had little left to teach you." below that, and "You slaughter the {name}." when it teaches nothing. No numbers.
+- **Shared gain.** The sharer's own gain (judged by the sharer's standing) × 10% × the recipient's *reach*, paid as before to up to five companions. Reach is the creature's teaching for the recipient, never above full, and it fades from 1 to 0 as the creature stands 6 to 10 levels above the recipient (`share_from`, `share_to`). So a veteran who slaughters something shares nothing, and what still teaches a veteran is too far above a newcomer to carry them. A Healer who never strikes still learns from shares and from support credit (their own full gain judged by their own standing). Departure debt takes its cut first from anything that arrives.
+- **Ceiling.** Nothing in the world teaches past a standing of about 23 (the elder mossback, lesson 20, fades out 3 levels past). That is the practical ceiling until more land exists. A traveller at 0.38's old cap (Fitness 7 and Vanguard 7, standing 14) still has gloam hounds, lichen mossbacks and the elder to learn from, all in the forest and too strong to face alone.
+
+**Kills to the next rank** for a few builds. Generated by `tests/pace.gd` from the live data, not by hand: rerun it after changing creatures.json or teachers.json and paste its output here. A dash means the creature teaches that build nothing. Each build has nothing saved and nothing in training beyond the next rank.
+
+| Build, training for the next rank in | granary rat | field hare | shingle crab | reed stoat | bristleback | pale bristleback | grey strider | holt hound | mossback | gloam hound | lichen mossback | elder mossback |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A fresh traveller → Fitness 1 | 4 | 3 | 2 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 1 |
+| Fighter, Fitness 3 → Fitness 4 | — | 20 | 8 | 8 | 4 | 3 | 5 | 3 | 2 | 2 | 1 | 1 |
+| Fighter, Fitness 5 and Vanguard 3 → Vanguard 4 | — | — | — | — | — | 4 | 11 | 3 | 2 | 2 | 1 | 1 |
+| Guard, Fitness 3 and Poise 5 → Poise 6 | — | — | — | 24 | 8 | 5 | 8 | 4 | 3 | 3 | 2 | 1 |
+| Healer, Fitness 2 and Renewal 5 → Renewal 6 | — | 30 | 12 | 11 | 6 | 4 | 7 | 4 | 3 | 3 | 2 | 1 |
+| At 0.38's old cap, Fitness 7 and Vanguard 7 → Vanguard 8 | — | — | — | — | — | — | — | — | — | 5 | 3 | 2 |
+
+**The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if 0.39 is more than 30% faster or slower.
+
+| A fresh traveller, rats then bristlebacks | to 40 | to 120 | to 240 |
+|---|---|---|---|
+| 0.38 kills (rats + bristlebacks) | 4 (4 + 0) | 10 (10 + 0) | 17 (15 + 2) |
+| 0.39 kills (rats + bristlebacks) | 4 (4 + 0) | 12 (12 + 0) | 15 (12 + 3) |
+| 0.38 blows | 4 | 10 | 25 |
+| 0.39 blows | 4 | 12 | 27 |
+
+Experience 40, 120 and 240 buy the first three Fitness ranks.
+
 ## 0.38a · Departure
 
-Prototype tuning. Departing (E while fallen) adds hidden debt. A Healer's raise adds none. Later gains pay the debt before anything reaches a lesson, saved practice or the exhausted-set waste. Paying it does not advance practice, so it never uses up a creature's teaching limit. Completed lessons are never touched.
+Prototype tuning. Departing (E while fallen) adds hidden debt. A Healer's raise adds none. Later gains pay the debt before anything reaches a lesson, saved practice or the exhausted-set waste. Paying it does not advance practice (which since 0.39 is only a record). Completed lessons are never touched.
 
 | Value in [teachers.json](../game/data/teachers.json) `departure` | Now | Meaning |
 | --- | ---: | --- |

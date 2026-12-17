@@ -74,10 +74,25 @@ Carry three sets. Switching preserves your unfinished work. To make room, choose
 
 Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
+Creatures
+---------
+
+Many kinds of creature live around Tallowquay, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
+
+When a creature falls, the log tells you how much it taught you:
+
+| The log says | It means |
+| --- | --- |
+| You defeat the … | It taught you well. |
+| You defeat the … It had little left to teach you. | You have nearly outgrown it. Look further afield. |
+| You slaughter the … | It taught you nothing. You have outgrown it. |
+
+What counts is how far your training has come, fighting most of all, not how many of that creature you have killed. Creatures stronger than you teach a little more. Some creatures leave something behind; Nib, the malt factor, may buy it.
+
 Sharing
 -------
 
-Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. While you share with someone, you hear when they fall, rise or return home.
+Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. A companion learns from your share only as far as that creature could teach them: nothing from a creature they have outgrown, and less and less from one far beyond them. While you share with someone, you hear when they fall, rise or return home.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
@@ -91,6 +106,8 @@ When you fall, a Healer can raise you where you lie. That costs you nothing. You
 Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
 
 Version 0.38.2 replaced the old village with a new, larger world around the harbour town of Tallowquay. Travelers saved before then wake at the font in the town square with everything they carried, learned and owed. Your host and every player need the 0.38.2 download at the same time.
+
+Version 0.39.0 brought the creatures above. Your traveler keeps everything. Your host and every player need the 0.39.0 download at the same time.
 
 If something goes wrong
 -----------------------

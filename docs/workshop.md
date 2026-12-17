@@ -109,7 +109,7 @@ Drag a marker from `game/world/markers` into the tile, then choose in the Inspec
 
 | Marker | Inspector | What it does |
 | --- | --- | --- |
-| `den.tscn` (red) | **Creature** from `data/creatures.json`, **Count** 1–12 | That many creatures live, roam and come back here, by the same rules as the old dens. |
+| `den.tscn` (red) | **Creature** (a kind from `data/creatures.json`), **Count** 1–12, **Variant** (since 0.39) | That many creatures live here and come back here after they fall, behaving by their kind's habit. **Variant** blank: each creature rolls the kind's usual mix. One variant id, such as `jack_hare`: only that one. A mix such as `field_hare: 6, jack_hare: 1`: mostly field hares, rarely a jack. Each creature rolls again every time it comes back, the same way on every computer. The marker's label shows the first variant's name. |
 | `resident.tscn` (blue) | **Resident** from `data/residents.json` | That resident stands here instead of their old place and can be talked to. A resident stands in one place only. |
 | `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue, fall and bearing messages. Every point on the tiles takes the nearest region marker, so a large area has several markers with the same region. At least one is needed. F9 visits one marker per region. |
 | `font.tscn` | none | The font: where travellers rest, are healed by Sella and return when they depart. Keep exactly one; it is in 4_9. |
