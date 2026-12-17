@@ -1,7 +1,9 @@
 # Credits
 
-Credits for the icon and surface libraries in game/icons and game/art/textures.
-Provenance for the project's other art is recorded in docs/art.md and
+Credits for the third-party libraries: icons in game/icons, surface textures
+in game/art/textures, props in game/art/props and sounds in game/audio. Only
+the icons require credit (CC BY 3.0); the rest is CC0 and listed as a
+courtesy. Provenance for the project's own art is recorded in docs/art.md and
 docs/traveler.md.
 
 ## Icons · game-icons.net
@@ -57,6 +59,65 @@ attribution. Downscaled, softened and recoloured by tools/textures.py.
 | bark | [Pine Bark](https://polyhaven.com/a/pine_bark) | Dimitrios Savva |
 | tilled-soil | [Farm Soil](https://polyhaven.com/a/farm_soil) | Amal Kumar |
 | river-bed | [River Small Rocks](https://polyhaven.com/a/river_small_rocks) | Rob Tuytel (Photography, Processing); Rico Cilliers (Minor adjustment) |
+
+## Props · Poly Haven
+
+Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no
+attribution. Reduced, re-textured and recoloured by tools/props.py; every
+change is listed in tools/props_sources.json. Workshop props in game/props.
+
+| Source | Authors | Props |
+| --- | --- | --- |
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen | rocks/mossy_rock_a, rocks/mossy_rock_b, rocks/mossy_rock_c |
+| [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) | Kless Gyzen | rocks/mossy_rock_d, rocks/mossy_rock_e, rocks/mossy_slab |
+| [Boulder 01](https://polyhaven.com/a/boulder_01) | Rico Cilliers | rocks/pitted_boulder |
+| [Rock Face 01](https://polyhaven.com/a/rock_face_01) | Dario Barresi | rocks/rock_face_a |
+| [Rock Face 02](https://polyhaven.com/a/rock_face_02) | Dario Barresi, Rico Cilliers | rocks/rock_face_b |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel | wood/stump_a |
+| [Tree Stump 02](https://polyhaven.com/a/tree_stump_02) | Rob Tuytel | wood/stump_b |
+| [Dead Tree Trunk](https://polyhaven.com/a/dead_tree_trunk) | Rob Tuytel | wood/log_thin |
+| [Dead Tree Trunk 02](https://polyhaven.com/a/dead_tree_trunk_02) | Jenelle van Heerden, Rico Cilliers | wood/log_fallen |
+| [Dry Branches Medium 01](https://polyhaven.com/a/dry_branches_medium_01) | Rico Cilliers | wood/branches |
+| [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | plants/fern_a, plants/fern_b, plants/fern_c |
+| [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | plants/grass_clump_a |
+| [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | plants/shrub_a, plants/shrub_b |
+| [Shrub 03](https://polyhaven.com/a/shrub_03) | Rico Cilliers | plants/seed_spikes |
+| [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | plants/dandelions |
+| [Celandine 01](https://polyhaven.com/a/celandine_01) | Rob Tuytel, Rico Cilliers | plants/celandine |
+| [Coast Rocks 05](https://polyhaven.com/a/coast_rocks_05) | Rob Tuytel | rocks/coast_rock |
+| [Coast Land Rocks 02](https://polyhaven.com/a/coast_land_rocks_02) | Rob Tuytel, Rico Cilliers | rocks/shore_rocks_a |
+| [Coast Land Rocks 03](https://polyhaven.com/a/coast_land_rocks_03) | Rob Tuytel, Rico Cilliers | rocks/shore_rocks_b |
+| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | James Ray Cock | goods/wine_barrel |
+| [Wooden Barrels 01](https://polyhaven.com/a/wooden_barrels_01) | James Ray Cock | goods/barrel_a, goods/barrel_b |
+| [Wooden Crate 01](https://polyhaven.com/a/wooden_crate_01) | James Ray Cock | goods/crate_a |
+| [Wooden Crate 02](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger | goods/crate_b |
+| [Wooden Bucket 01](https://polyhaven.com/a/wooden_bucket_01) | James Ray Cock | goods/bucket_a |
+| [Wooden Bucket 02](https://polyhaven.com/a/wooden_bucket_02) | James Ray Cock | goods/bucket_b |
+| [Wicker Basket 02](https://polyhaven.com/a/wicker_basket_02) | Kuutti Siitonen | goods/basket_lidded |
+| [Wooden Lantern 01](https://polyhaven.com/a/wooden_lantern_01) | James Ray Cock | goods/lantern |
+| [Treasure Chest](https://polyhaven.com/a/treasure_chest) | Rico Cilliers | goods/chest |
+
+## Sounds · OpenGameArt
+
+Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+and need no attribution. Trimmed, filtered, levelled and encoded as Ogg Vorbis
+by tools/sounds.py; per-sound changes are in game/audio/sounds.json.
+
+| Source | Author | Sounds |
+| --- | --- | --- |
+| [Park ambiences (park_ambience_wind.wav)](https://opengameart.org/content/park-ambiences) | Thimras | bed_country, bed_town |
+| [Beach Ocean Waves](https://opengameart.org/content/beach-ocean-waves) | qubodup, extracted from jasinski (freesound 18363, CC0) | bed_coast |
+| [Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) | isaiah658 | bird |
+| [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup, sliced from Fantozzi (freesound pack 10338, CC0) | step_grass, step_stone |
+| [50 RPG sound effects (RPG Audio)](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | fall, glance, step_wood, town_creak, ui_ledger_close, ui_ledger_open, ui_page, ui_satchel |
+| [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | qubodup | miss, swing |
+| [Thwack Sounds](https://opengameart.org/content/thwack-sounds) | AntumDeluge (Jordan Irwin) | hit |
+| [Squeaky Rat](https://opengameart.org/content/squeaky-rat) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | rat_die, rat_hurt |
+| [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | bristle_bite, bristle_stir |
+| [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) | rubberduck | bristle_die |
+| [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) | PWL | care, raise |
+| [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
+| [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
 ## Engine
 
