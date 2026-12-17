@@ -1,4 +1,26 @@
-# The Clearing · POC 0.36.3 · Training Ledger
+# The Clearing · POC 0.38a · Stakes and plain-text content
+
+## 0.38a · Stakes and plain-text content · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+
+The first checkpoint of The New West. Built and tested on Linux; not yet on `main`. Version 0.38.0, protocol 5, traveller archive 8: the server and every player update together, and older travellers migrate on load.
+
+**Words and numbers in plain text.** Residents' titles, greetings and topics, the teachers and their lessons, what each rank gives, items, shops and prices, the two creatures and their dens, and every place, people and creature name now live in [game/data](../game/data). Change one, save and press F5. A mistake stops the world and names the file and the entry, for example `data/items.json, shop "quay" sells "rusty", but there is no item with that id. Did you mean "rust"?` [How to edit them](data-files.md). The map, scripted replies and profession curves are still code.
+
+**Departing has a price.** A Healer's raise is free. Pressing E to return to the font adds a hidden debt: what you earn next pays it before anything reaches a lesson or saved practice. Finished lessons are never lost, and paying it doesn't use up what a creature can teach. One departure costs half of the next lesson in the skill you're training, capped at one lesson; a traveller with nothing trained owes about one rat. You see "The font asks a price of your lessons." and later "The font’s price is paid.", never a number. All values are prototype tuning in [teachers.json](../game/data/teachers.json); 0 turns it off. [Tuning](economy.md#038a--departure) · [Decisions](decisions.md#038a--stakes-and-plain-text-content) · [Tests](playtesting.md#038a--stakes-and-plain-text-content)
+
+**Mac route.**
+1. In GitHub Desktop, switch to `claude/confident-johnson-1tnunw` and press F5.
+2. Open `game/data/residents.json` in TextEdit (Format › Make Plain Text) or any code editor. Change Orris's `hello` line (`"host"`), save, press F5 and speak to him at the Copper Kettle.
+3. Break a file on purpose: delete a comma, or change `"rust"` under `shops` to `"rusty"` in items.json. Press F5 and read the page. Undo it and press F5 again.
+4. Collect Fitness from Bram and train it. Let a bristleback drop you and press E. Look for "The font asks a price of your lessons." Hunt rats. After two or three, "The font’s price is paid." appears and lessons count again. Completed lessons in the ledger never drop.
+5. Online, with two clients on the 0.38.0 server: let one fall and have a Healer raise them. No price line should appear and their lessons should continue at once. Back up `world-data` before updating the server.
+6. Tell me whether the price feels like a reason to wait for a Healer, or just a nuisance.
+
+**Not verified here.** No Mac, Apple GPU or native Windows run. No editor F5 run: the check, the error page and the log lines were tested headless and in a Linux software render. No packaged downloads built with export templates and no internet play. The departure amounts have not been felt in play.
+
+## Review and new roadmap · 17 December · for your decision
+
+The creator paused character and creature model work and asked for a project review and a roadmap update. [Review](review-0.37.md) · [Roadmap](roadmap.md). The creator chose an original world inspired by Clan Lord, with a frog people in place of the Thoom, and retired the 12k triangle budget after a stable 60 FPS on the M1 Air. The agreed order is The New West (0.38: stakes and plain-text content, the world workshop, then a grey walkable west), Things That Live There (0.39), Teachers and a Shared Discovery (0.40), Makers (0.41) and the private alpha (0.42). Remaining [decisions](review-0.37.md#decisions-for-you): departure cost, the first region, retiring Kettlewick, placeholder creatures, sound and the reference maps. Documentation only. Nothing was run and no gameplay changed.
 
 ## 0.36.3 · Training Ledger · on main, ready for your Mac review
 

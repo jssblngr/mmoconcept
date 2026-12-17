@@ -1,0 +1,510 @@
+extends RefCounted
+
+# Plain-text game content in res://data. Each file is read once, checked and
+# turned into the plain dictionaries the game used to keep as constants.
+# A mistake is reported with the file and the entry, never quietly replaced
+# by a default. boot.gd refuses to start the world while any file is wrong,
+# and tests/content.gd runs the same check headless.
+
+const FOLDER := "res://data/"
+const FILES := ["names","residents","teachers","items","creatures"]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
+const STARTING := ["Shirt","Pants","Boots"]
+const ROLES := ["","Fighter","Healer"]
+# Residents' clothing styles, as traveler.gd names them.
+const CUTS := ["","host","factor","care","loom","reed"]
+# The madder-root errand starts from this question to Iri (services.gd).
+const ERRAND_TOPIC := "What makes that red?"
+# Ids the code refers to by name, so they cannot be removed in data alone.
+const NEEDED := {
+	"residents":["care","master","host","factor","loom","ash"],
+	"regions":["town","headland","gullcross","farms","fields","forest"],
+	"places":["kettlewick","kettlewick_coast","gullcross","thornwood","salt_head","high_road","east_farms","east_fields","far_bank","wind_pump","split_willow"],
+	"creatures":["rat","bristleback"],
+}
+# What one rank of each skill may set. training.gd reads exactly these.
+const RANKS := {
+	"Endurance":["health"],
+	"Poise":["balance"],
+	"Footwork":["balance_per_second"],
+	"Aim":["accuracy"],
+	"Dodge":["evasion","evasion_limit"],
+	"Force":["extra_damage"],
+	"Renewal":["health_per_second","health_per_second_limit"],
+	"Spirit":["spirit"],
+	"Flow":["spirit_per_second"],
+	"Mending":["heal_others","heal_others_limit"],
+	"Solace":["heal_self"],
+	"Fitness":["physical"],
+	"Vanguard":["physical"],
+	"Stewardship":["Spirit","Flow","Mending","Endurance"],
+}
+const CREATURE := ["health","return_speed","radius","respawn","spread","xp","limit","drops","dens"]
+const FIGHTER := ["wake_delay","bite_interval","chase_speed","aggro_radius","patrol_speed",
+	"leash","give_up_distance","wake_leash","damage","guard_reduction","east_dens"]
+const WHOLE := ["health","xp","limit"]
+
+static var _raw := {}
+static var _built := {}
+
+# The game's view of one file, checked once per run.
+static func data(file: String) -> Dictionary:
+	if not _built.has(file):
+		var problems: Array[String] = []
+		_built[file] = build(file,{},problems)
+		for line in problems:
+			push_error(line)
+	return _built[file]
+
+static func names() -> Dictionary:
+	return data("names")
+
+# Every problem in every file on disk, in plain words. Empty when all is well.
+static func check() -> Array[String]:
+	var problems: Array[String] = []
+	for file in FILES:
+		build(file,{},problems)
+	return problems
+
+# Check one file's contents without touching the disk copy. Other files
+# come from disk unless given in sources (file name -> parsed contents).
+static func problems_in(file: String,contents,sources:={}) -> Array[String]:
+	var problems: Array[String] = []
+	var given: Dictionary = sources.duplicate()
+	given[file] = contents
+	build(file,given,problems)
+	return problems
+
+# Parse text as a data file would be parsed. Returns null and reports a
+# problem when it is not valid JSON.
+static func parse(file: String,text: String,problems: Array[String]):
+	var parser := JSON.new()
+	if parser.parse(text)!=OK:
+		problems.append("%s, line %d: this is not valid JSON (%s). Look for a missing comma, quote or bracket on that line or just before it." % [path(file),parser.get_error_line()+1,parser.get_error_message()])
+		return null
+	if not parser.data is Dictionary:
+		problems.append("%s: the whole file must be one group in { }." % path(file))
+		return null
+	return parser.data
+
+static func path(file: String) -> String:
+	return "data/"+file+".json"
+
+static func raw(file: String,sources: Dictionary,problems=null):
+	if sources.has(file):
+		return sources[file]
+	if problems==null and _raw.has(file):
+		return _raw[file]
+	var found: Array[String] = []
+	var full := FOLDER+file+".json"
+	var result = null
+	if not FileAccess.file_exists(full):
+		found.append("%s: the file is missing." % path(file))
+	else:
+		result = parse(file,FileAccess.get_file_as_string(full),found)
+	_raw[file] = result
+	if problems!=null:
+		problems.append_array(found)
+	return result
+
+static func build(file: String,sources: Dictionary,problems: Array[String]) -> Dictionary:
+	var source = raw(file,sources,problems)
+	if source==null:
+		return {}
+	if not source is Dictionary:
+		problems.append("%s: the whole file must be one group in { }." % path(file))
+		return {}
+	var c := Checker.new(file,problems)
+	match file:
+		"names": return build_names(c,source)
+		"residents": return build_residents(c,source,raw("names",sources))
+		"teachers": return build_teachers(c,source,raw("residents",sources))
+		"items": return build_items(c,source,raw("residents",sources))
+		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
+	problems.append("%s: no such data file." % path(file))
+	return {}
+
+# Other files are only consulted when they could be read. Their own
+# problems are reported against them, not repeated here.
+static func section(other,key: String) -> Dictionary:
+	if other is Dictionary and other.get(key) is Dictionary:
+		return other[key]
+	return {}
+
+static func build_names(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","places","regions","peoples","creatures"],"the file")
+	var out := {}
+	var places: Dictionary = c.texts(source,"places","the file")
+	var resolved := {}
+	for id in places:
+		resolved[id] = c.fill(places[id],places,'place "%s"' % id)
+	out["places"] = resolved
+	for group in ["regions","peoples","creatures"]:
+		var entries: Dictionary = c.texts(source,group,"the file")
+		var filled := {}
+		for id in entries:
+			filled[id] = c.fill(entries[id],places,'%s "%s"' % [group.trim_suffix("s"),id])
+		out[group] = filled
+	for group in ["places","regions","creatures"]:
+		for id in NEEDED[group]:
+			if source.get(group) is Dictionary and not out[group].has(id):
+				c.say('%s: "%s" is missing. The game uses it, so keep the id and change only the words.' % [group,id])
+	return out
+
+static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","residents"],"the file")
+	var places := section(names,"places")
+	var people: Dictionary = c.group(source,"residents","the file")
+	var out := {}
+	for id in people:
+		var where := 'resident "%s"' % id
+		var d = people[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","place","cut","size","hello","topics"],where)
+		var person := {}
+		person["title"] = c.text(d,"title",where)
+		person["place"] = c.point(d,"place",where)
+		person["cut"] = c.text(d,"cut",where)
+		if d.get("cut") is String and d.cut not in CUTS:
+			c.say('%s: cut "%s" is not a clothing style. Use one of %s.' % [where,d.cut,", ".join(CUTS.slice(1))+" or empty \"\""])
+		var size: Array = c.numbers(d,"size",3,where)
+		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
+		person["hello"] = c.fill(c.text(d,"hello",where),places,where+" hello")
+		var topics: Dictionary = c.texts(d,"topics",where)
+		var filled := {}
+		for topic in topics:
+			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
+		person["topics"] = filled
+		out[id] = person
+	if source.get("residents") is Dictionary:
+		for id in NEEDED.residents:
+			if not out.has(id):
+				c.say('resident "%s" is missing. The game refers to them by this id.' % id)
+		if out.has("ash") and source.residents.ash.get("topics") is Dictionary and ERRAND_TOPIC not in out.ash.topics:
+			c.say('resident "ash": keep the topic "%s". The madder-root errand starts there; change its answer freely.' % ERRAND_TOPIC)
+	return out
+
+static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","ledger_slots","fitness_cap","departure","teachers","ranks"],"the file")
+	var known := section(residents,"residents")
+	var out := {}
+	out["slots"] = c.whole(source,"ledger_slots","the file",1)
+	out["fitness_cap"] = c.whole(source,"fitness_cap","the file",1)
+	var leaving: Dictionary = c.group(source,"departure","the file")
+	c.only(leaving,["fraction_of_next_lesson","untrained","cap_in_lessons","on_depart","on_cleared"],"departure")
+	out["departure"] = {
+		"fraction":c.number(leaving,"fraction_of_next_lesson","departure",0.0,10.0),
+		"untrained":c.whole(leaving,"untrained","departure",0),
+		"cap":c.number(leaving,"cap_in_lessons","departure",0.0,100.0),
+		"on_depart":c.text(leaving,"on_depart","departure"),
+		"on_cleared":c.text(leaving,"on_cleared","departure"),
+	}
+	for key in ["on_depart","on_cleared"]:
+		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
+			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
+	var ranks: Dictionary = c.group(source,"ranks","the file")
+	var effects := {}
+	for skill in ranks:
+		var where := 'rank "%s"' % skill
+		if skill not in RANKS:
+			c.say('%s: the game does not know this skill. A new skill needs a programmer.%s' % [where,c.guess(skill,RANKS.keys())])
+			continue
+		var d = ranks[skill]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,RANKS[skill],where)
+		var values := {}
+		for key in RANKS[skill]:
+			values[key] = c.number(d,key,where)
+		effects[skill] = values
+	if source.get("ranks") is Dictionary:
+		for skill in RANKS:
+			if not ranks.has(skill):
+				c.say('ranks: "%s" is missing. Every skill needs its numbers.' % skill)
+	out["ranks"] = effects
+	var teachers: Dictionary = c.group(source,"teachers","the file")
+	var courses := {}
+	for id in teachers:
+		var where := 'teacher "%s"' % id
+		var d = teachers[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		if residents is Dictionary and not known.has(id):
+			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
+		c.only(d,["name","role","lessons","skills"],where)
+		var course := {}
+		course["role"] = c.text(d,"role",where)
+		if d.get("role") is String and d.role not in ROLES:
+			c.say('%s: role "%s" should be Fighter, Healer or empty "".' % [where,d.role])
+		course["name"] = c.text(d,"name",where)
+		course["lessons"] = c.whole(d,"lessons",where,1)
+		course["skills"] = c.texts(d,"skills",where)
+		for skill in course.skills:
+			if source.get("ranks") is Dictionary and not effects.has(skill):
+				c.say('%s teaches "%s", but ranks has no numbers for it.%s' % [where,skill,c.guess(skill,RANKS.keys())])
+		courses[id] = course
+	out["courses"] = courses
+	return out
+
+static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","items","starting_clothes","shops","selling","first_pay"],"the file")
+	var known := section(residents,"residents")
+	var out := {}
+	var items: Dictionary = c.group(source,"items","the file")
+	var catalogue := {}
+	for id in items:
+		var where := 'item "%s"' % id
+		var d = items[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","slot","note","color"],where)
+		var item := {}
+		item["title"] = c.text(d,"title",where)
+		item["slot"] = c.text(d,"slot",where)
+		if d.get("slot") is String and d.slot not in SLOTS:
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head or empty "".' % [where,d.slot])
+		item["note"] = c.text(d,"note",where)
+		item["color"] = c.text(d,"color",where)
+		if d.get("color") is String and not Color.html_is_valid(d.color):
+			c.say('%s: color "%s" is not a hex colour such as "31888b".' % [where,d.color])
+		catalogue[id] = item
+	out["items"] = catalogue
+	var listed: bool = source.get("items") is Dictionary
+	for id in ["white","ember"]:
+		if listed and not catalogue.has(id):
+			c.say('item "%s" is missing. The game gives it out by this id.' % id)
+	var basics: Dictionary = c.texts(source,"starting_clothes","the file")
+	c.only(basics,STARTING,"starting_clothes")
+	for slot in STARTING:
+		if source.get("starting_clothes") is Dictionary and not basics.has(slot):
+			c.say('starting_clothes: "%s" is missing.' % slot)
+		elif basics.has(slot) and listed and catalogue.get(basics[slot],{}).get("slot")!=slot:
+			c.say('starting_clothes: "%s" should name an item worn as %s.' % [basics[slot],slot])
+	out["basics"] = basics
+	var stock := {}
+	var shops: Dictionary = c.group(source,"shops","the file")
+	for who in shops:
+		var where := 'shop "%s"' % who
+		if residents is Dictionary and not known.has(who):
+			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(who,known.keys())])
+		var wares := {}
+		var d = shops[who]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		for id in d:
+			wares[id] = c.whole(d,id,where,0)
+			if listed and not catalogue.has(id):
+				c.say('%s sells "%s", but there is no item with that id.%s' % [where,id,c.guess(id,catalogue.keys())])
+			elif listed and catalogue[id].slot=="":
+				c.say('%s sells "%s", which cannot be worn. Shops sell clothing; goods go under selling.' % [where,id])
+		stock[who] = wares
+	out["stock"] = stock
+	var prices := {}
+	var selling: Dictionary = c.group(source,"selling","the file")
+	for id in selling:
+		prices[id] = c.whole(selling,id,"selling",0)
+		if listed and not catalogue.has(id):
+			c.say('selling: "%s" is not an item.%s' % [id,c.guess(id,catalogue.keys())])
+		elif listed and catalogue[id].slot!="":
+			c.say('selling: "%s" is clothing. Only goods with an empty slot can be sold.' % id)
+	out["prices"] = prices
+	out["first_pay"] = c.whole(source,"first_pay","the file",0)
+	return out
+
+static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
+	c.only(source,["about","creatures"],"the file")
+	var called := section(names,"creatures")
+	var catalogue := section(items,"items")
+	var creatures: Dictionary = c.group(source,"creatures","the file")
+	var out := {}
+	for id in creatures:
+		var where := 'creature "%s"' % id
+		if id not in NEEDED.creatures:
+			c.say('%s: the game only knows %s so far. A new creature needs a programmer.%s' % [where," and ".join(NEEDED.creatures),c.guess(id,NEEDED.creatures)])
+			continue
+		var d = creatures[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		var keys: Array = CREATURE+(FIGHTER if id!="rat" else [])
+		c.only(d,keys,where)
+		var name: String = called.get(id,id)
+		if names is Dictionary and not called.has(id):
+			c.say('%s has no name in names.json under creatures.' % where)
+		var kind := {"name":name,"id":id}
+		for key in keys:
+			if key in ["dens","east_dens"]:
+				continue
+			if key=="drops":
+				var drops := {}
+				var given: Dictionary = c.group(d,"drops",where)
+				for item in given:
+					drops[item] = c.number(given,item,where+" drops",0.0,1.0)
+					if items is Dictionary and not catalogue.has(item):
+						c.say('%s drops "%s", but there is no item with that id.%s' % [where,item,c.guess(item,catalogue.keys())])
+				kind["drops"] = drops
+			elif key in WHOLE:
+				kind[key] = c.whole(d,key,where,1 if key!="xp" else 0)
+			else:
+				kind[key] = c.number(d,key,where)
+		var entry := {"kind":kind,"dens":c.points(d,"dens",where,1)}
+		if id!="rat":
+			entry["east_dens"] = c.points(d,"east_dens",where,0)
+		out[id] = entry
+	if source.get("creatures") is Dictionary:
+		for id in NEEDED.creatures:
+			if not creatures.has(id):
+				c.say('creature "%s" is missing. The game refers to it by this id.' % id)
+	return out
+
+# Reads values and records problems in plain words.
+class Checker:
+	var prefix: String
+	var problems: Array[String]
+
+	func _init(file: String,list: Array[String]):
+		prefix = "data/"+file+".json"
+		problems = list
+
+	func say(line: String):
+		problems.append("%s, %s" % [prefix,line])
+
+	# Suggest the closest known word for a likely typo.
+	func guess(word: String,options: Array) -> String:
+		var best := ""
+		var nearest := mini(3,maxi(1,word.length()/3)+1)
+		for option in options:
+			var d := distance(word.to_lower(),String(option).to_lower())
+			if d<nearest:
+				nearest = d
+				best = option
+		return ' Did you mean "%s"?' % best if best else ""
+
+	# Edits needed to turn a into b, counting a swap of neighbours as one.
+	static func distance(a: String,b: String) -> int:
+		var rows := []
+		for i in a.length()+1:
+			var row := []
+			row.resize(b.length()+1)
+			row[0] = i
+			rows.append(row)
+		for j in b.length()+1:
+			rows[0][j] = j
+		for i in range(1,a.length()+1):
+			for j in range(1,b.length()+1):
+				var cost := 0 if a[i-1]==b[j-1] else 1
+				rows[i][j] = mini(mini(rows[i-1][j]+1,rows[i][j-1]+1),rows[i-1][j-1]+cost)
+				if i>1 and j>1 and a[i-1]==b[j-2] and a[i-2]==b[j-1]:
+					rows[i][j] = mini(rows[i][j],rows[i-2][j-2]+1)
+		return rows[a.length()][b.length()]
+
+	func only(d: Dictionary,allowed: Array,where: String):
+		for key in d:
+			if key not in allowed:
+				say('%s: "%s" is not a setting I know.%s' % [where,key,guess(key,allowed)])
+
+	func missing(d: Dictionary,key: String,where: String) -> bool:
+		if d.has(key):
+			return false
+		say('%s: "%s" is missing.' % [where,key])
+		return true
+
+	func wrong(where: String,key: String,wanted: String,value):
+		say('%s: "%s" should be %s, not %s.' % [where,key,wanted,JSON.stringify(value)])
+
+	func text(d: Dictionary,key: String,where: String) -> String:
+		if missing(d,key,where):
+			return ""
+		if not d[key] is String:
+			wrong(where,key,"text in quotes",d[key])
+			return ""
+		return d[key]
+
+	func number(d: Dictionary,key: String,where: String,low:=-1e9,high:=1e9) -> float:
+		if missing(d,key,where):
+			return 0.0
+		var v = d[key]
+		if not (v is float or v is int) or not is_finite(v):
+			wrong(where,key,"a number",v)
+			return 0.0
+		if v<low or v>high:
+			say('%s: "%s" is %s, but should be between %s and %s.' % [where,key,str(v),str(low),str(high)])
+		return v
+
+	func whole(d: Dictionary,key: String,where: String,low:=0) -> int:
+		if missing(d,key,where):
+			return 0
+		var v = d[key]
+		if not (v is float or v is int) or v!=floorf(v) or absf(v)>1e9:
+			wrong(where,key,"a whole number",v)
+			return 0
+		if v<low:
+			say('%s: "%s" should be at least %d.' % [where,key,low])
+		return int(v)
+
+	func group(d: Dictionary,key: String,where: String) -> Dictionary:
+		if missing(d,key,where):
+			return {}
+		if not d[key] is Dictionary:
+			wrong(where,key,"a group in { }",d[key])
+			return {}
+		return d[key]
+
+	# A group whose every value is text.
+	func texts(d: Dictionary,key: String,where: String) -> Dictionary:
+		var g := group(d,key,where)
+		var out := {}
+		for k in g:
+			if g[k] is String:
+				out[k] = g[k]
+			else:
+				wrong(where+" "+key,k,"text in quotes",g[k])
+		return out
+
+	func numbers(d: Dictionary,key: String,count: int,where: String) -> Array:
+		if missing(d,key,where):
+			return []
+		var v = d[key]
+		if not v is Array or v.size()!=count or v.any(func(n): return not (n is float or n is int)):
+			wrong(where,key,"a list of %d numbers like [1, 2%s]" % [count,", 3" if count==3 else ""],v)
+			return []
+		return v
+
+	func point(d: Dictionary,key: String,where: String) -> Vector2:
+		var v := numbers(d,key,2,where)
+		return Vector2(v[0],v[1]) if v.size()==2 else Vector2.ZERO
+
+	func points(d: Dictionary,key: String,where: String,least: int) -> Array:
+		if missing(d,key,where):
+			return []
+		var v = d[key]
+		var out := []
+		if not v is Array:
+			wrong(where,key,"a list of places like [[54.7, 22], [56.6, 23.1]]",v)
+			return out
+		for i in v.size():
+			var p = v[i]
+			if not p is Array or p.size()!=2 or not (p[0] is float or p[0] is int) or not (p[1] is float or p[1] is int):
+				say('%s: place %d in "%s" should be two numbers like [54.7, 22], not %s.' % [where,i+1,key,JSON.stringify(p)])
+				continue
+			out.append(Vector2(p[0],p[1]))
+		if v.size()<least:
+			say('%s: "%s" needs at least %d place.' % [where,key,least])
+		return out
+
+	# Replace {place} with its name. Unknown names are reported.
+	func fill(line: String,places: Dictionary,where: String) -> String:
+		var pattern := RegEx.create_from_string("\\{([^{}]*)\\}")
+		for m in pattern.search_all(line):
+			var id := m.get_string(1)
+			if not places.has(id):
+				say('%s: "{%s}" is not a place in names.json.%s' % [where,id,guess(id,places.keys())])
+			elif "{" in str(places[id]):
+				say('%s: "{%s}" names a place that is itself made from another place. Use the other place directly.' % [where,id])
+		return line.format(places)

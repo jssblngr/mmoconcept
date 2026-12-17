@@ -156,3 +156,36 @@ Initial prototype choices were three slots, two ranks per visit, four ranks of F
 The creator wants to hide partial progress and lifetime ranks. One set of training materials covers several lessons. Show completed and remaining lessons for that set only. Name the exhausted skill and discard overflow and subsequent gains until the player activates another set.
 
 Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine lessons per set. Fitness ends at seven. Fighters who already collected Vanguard retain access. Bristlebacks now teach through 2,400 practice because the old 960 ceiling made seven lessons unreachable. This supports a full Fitness and Vanguard set together. Check the pacing before adding more powerful instructors.
+
+## 17 December · Direction after 0.37
+
+**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in [docs/maps](maps/), especially the area around the main settlement, without making an exact copy.
+
+**Creator idea, not yet a decision.** Set the game in the same world or island chain as Clan Lord, hundreds of years earlier, building on Puddleopedia's lore as a prequel.
+
+**Proposals from the [0.37 review](review-0.37.md), awaiting the creator.** A prequel in spirit with our own names, kept in data so they can change in one edit. The six wardrobe bodies as the development standard. An adjustable departure cost. The town and the walk east as the first region, at about 1.2 km square, built in grey first on a tiled map. Placeholder shapes for new creatures. See the [roadmap](roadmap.md).
+
+### Follow-up, same day
+
+**Creator decisions.**
+- **Our own world.** The game is inspired by Clan Lord and not set in it. No prequel in name. Places, peoples and creatures get original names, kept in data files.
+- **A frog people replaces the Thoom.** No new character work now. The Thoom concept sheets stay as history. The highland and feline peoples still need our own names.
+- **The 12k triangle budget was too conservative.** The creator reports a stable 60 FPS on the M1 Air with everything in the build, including the two trial bodies at 25–30k. Treat 12k as retired. A new budget should come from a crowd test of twenty or more characters on screen, not from one character alone. Not yet measured.
+- **Roadmap condensed** to The New West, Things That Live There, Teachers and a Shared Discovery, Makers and the private alpha. Creatures include recoloured variants of differing strength. Makers begins as a map of the whole profession system. See the [roadmap](roadmap.md).
+
+**Agreed working rule.** Large milestones are split into checkpoints that reach `main` with a Mac route. Dressing the world is ongoing creator work in the workshop, not a milestone.
+
+
+## 0.38a · Stakes and plain-text content
+
+**Creator intent, as given for this checkpoint.** Being raised by a Healer costs nothing. Choosing to depart costs progress toward what you are learning. Completed lessons are never lost. The deficit can go below zero, down to a floor. Residents' words, items, teachers, creatures and all place, people and creature names should be editable as plain text with a check that catches mistakes.
+
+**Implemented, prototype tuning.**
+- **Data files.** [game/data](../game/data) holds names, residents, teachers, items and creatures as JSON. JSON because Godot reads it without add-ons and reports the line of a syntax error. [content.gd](../game/content.gd) reads each file once and returns plain dictionaries; whole numbers stay whole. A mistake stops the world from starting and is named by file and entry ([how to edit](data-files.md)). Internal ids and saves are unchanged. The map, scripted replies and profession curves stay in code.
+- **Departure is a hidden debt.** Departing adds experience owed. Every later gain (own kills, Healer support credit, incoming shares) pays the debt before it counts toward a lesson or saved practice. Paying the debt does not advance practice, the single counter that every creature's teaching limit is measured against, so the cost is time, not a share of what a creature can teach. Completed lessons and Health, Balance and Spirit are untouched. A Healer's raise never adds debt. An exhausted set still pays the debt from gains that would otherwise be wasted.
+- **Amount.** Half the cost of the next lesson in the skill being trained, or in the most advanced skill if nothing is in training. A traveller with nothing trained owes a flat 12 (one fresh rat). The debt is capped at one next lesson (for the untrained, at 12). A departure never lowers an existing debt. All three values live in [teachers.json](../game/data/teachers.json); 0 in the fraction or the cap turns the cost off.
+- **Feedback.** One line on departing and a different one once the debt is paid. No numbers anywhere: teachers, the ledger and the record sent to clients don't carry the debt. It lives only in the solo save and on the server.
+- **Sharing.** Shares are taken from the earner's gross gain, as in 0.36. The earner's own debt is paid only from what they keep, and an incoming share pays the recipient's debt first. A share can't create, remove or move debt, and a companion who has outgrown a creature still can't receive from it.
+- **Versions.** Traveller archive 8, protocol 5, version 0.38.0. Archives 2–7 load with no debt.
+
+**Not decided.** Whether the amounts feel right, whether the untrained flat amount should exist at all (a first lesson would otherwise set it), and whether a Healer's raise should later give something back. Needs a Mac playtest of falling, departing and earning it back.

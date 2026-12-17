@@ -1,0 +1,80 @@
+{
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A new skill name needs a programmer, because the game must be told what it does. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
+	"ledger_slots": 3,
+	"fitness_cap": 7,
+	"departure": {
+		"fraction_of_next_lesson": 0.5,
+		"untrained": 12,
+		"cap_in_lessons": 1,
+		"on_depart": "The font asks a price of your lessons.",
+		"on_cleared": "The font’s price is paid."
+	},
+	"teachers": {
+		"master": {
+			"name": "Bram",
+			"role": "",
+			"lessons": 7,
+			"skills": {
+				"Fitness": "All six physical skills",
+				"Renewal": "Slow passive Health recovery"
+			}
+		},
+		"guard": {
+			"name": "Kest",
+			"role": "Fighter",
+			"lessons": 5,
+			"skills": {
+				"Poise": "Maximum Balance",
+				"Footwork": "Balance recovery",
+				"Dodge": "Evade attacks"
+			}
+		},
+		"captain": {
+			"name": "Orla",
+			"role": "Fighter",
+			"lessons": 6,
+			"skills": {
+				"Aim": "Attack accuracy",
+				"Force": "Attack damage",
+				"Endurance": "Maximum Health",
+				"Vanguard": "All six physical skills"
+			}
+		},
+		"spring": {
+			"name": "Ena",
+			"role": "Healer",
+			"lessons": 8,
+			"skills": {
+				"Spirit": "Maximum Spirit",
+				"Flow": "Spirit recovery",
+				"Endurance": "Maximum Health"
+			}
+		},
+		"hospice": {
+			"name": "Tovin",
+			"role": "Healer",
+			"lessons": 9,
+			"skills": {
+				"Mending": "Heal others faster",
+				"Solace": "Heal yourself faster",
+				"Stewardship": "Spirit, Flow, Mending and Health"
+			}
+		}
+	},
+	"ranks": {
+		"Endurance": {"health": 8},
+		"Poise": {"balance": 6},
+		"Footwork": {"balance_per_second": 0.6},
+		"Aim": {"accuracy": 0.2},
+		"Dodge": {"evasion": 0.05, "evasion_limit": 0.4},
+		"Force": {"extra_damage": 0.1},
+		"Renewal": {"health_per_second": 0.01, "health_per_second_limit": 0.25},
+		"Spirit": {"spirit": 8},
+		"Flow": {"spirit_per_second": 0.25},
+		"Mending": {"heal_others": 0.08, "heal_others_limit": 3},
+		"Solace": {"heal_self": 0.08},
+		"Fitness": {"physical": 1},
+		"Vanguard": {"physical": 1.05},
+		"Stewardship": {"Spirit": 0.35, "Flow": 0.35, "Mending": 0.2, "Endurance": 0.15}
+	}
+}

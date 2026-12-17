@@ -17,8 +17,6 @@ const FINE_SHADER := preload("res://art/character_fine.gdshader")
 const SKINS := {"human":preload("res://art/character/human_skin.png"),"elf":preload("res://art/character/elf_skin.png"),
 	"dwarf_m":preload("res://art/character/dwarf_m_skin.png"),"dwarf_f":preload("res://art/character/dwarf_f_skin.png"),
 	"halfling_m":preload("res://art/character/halfling_m_skin.png"),"halfling_f":preload("res://art/character/halfling_f_skin.png")}
-const NAMES := {"human":"human","human_new":"Human New","elf":"elf","dwarf_m":"male dwarf","dwarf_f":"female dwarf",
-	"halfling_m":"halfling man","halfling_f":"halfling woman","elf_m":"male elf (fine-detail trial)"}
 # Each body is bound to a skeleton, and the body named here carries its clips.
 const RIGS := {"human":"human","human_new":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
 	"halfling_m":"halfling_m","halfling_f":"halfling_m","elf_m":"human"}

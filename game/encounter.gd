@@ -5,25 +5,17 @@ const Motion = preload("res://motion.gd")
 const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
-const RAT := {
-	"name":"granary rat", "health":1, "return_speed":1.6,
-	"radius":.11, "respawn":26.0, "spread":1.15,
-	"xp":12, "limit":180, "drops":{"grain":.09},
-}
-const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
-	Vector2(58.6,23.8), Vector2(59,21.9)]
-const BRISTLEBACK := {
-	"name":"bristleback", "radius":.7, "respawn":45.0, "spread":2.4,
-	"xp":40, "limit":2400, "drops":{"silk":.22},
-	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
-	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 6.0, "patrol_speed": 1.15,
-	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
-	"damage": 16.0, "guard_reduction": 7.0,
-}
+const Content = preload("res://content.gd")
+# Creature definitions and dens live in data/creatures.json, names in
+# data/names.json. Actor order (town dens, rat nests, east dens) is fixed
+# so actor ids stay stable.
+static var CREATURES: Dictionary = Content.data("creatures")
+static var RAT: Dictionary = CREATURES.rat.kind
+static var NESTS: Array = CREATURES.rat.dens
+static var BRISTLEBACK: Dictionary = CREATURES.bristleback.kind
 const CONTACT := 1.25
-const HOMES := [Vector2(53.6,36),Vector2(46.4,45)]
-const EAST_DENS := [Vector2(137,-12),Vector2(159,-10),Vector2(146,-38),
-	Vector2(209,-11),Vector2(229,-4),Vector2(235,-24),Vector2(227,-45)]
+static var HOMES: Array = CREATURES.bristleback.dens
+static var EAST_DENS: Array = CREATURES.bristleback.east_dens
 const NORTH := Vector2(0,1)
 
 class Creature:
@@ -109,7 +101,7 @@ func _init(map_motion: Motion = Motion.new()):
 		actors.append(rat)
 	# Append so all existing actor IDs, including the five rats, stay stable.
 	for den in EAST_DENS:
-		var spider := Creature.new(BRISTLEBACK,den+Vector2(0,Motion.SOUTH))
+		var spider := Creature.new(BRISTLEBACK,den)
 		actors.append(spider)
 		spiders.append(spider)
 

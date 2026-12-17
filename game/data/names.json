@@ -1,0 +1,38 @@
+{
+	"about": "Display names for places, peoples and creatures. Change a name here and it changes everywhere it is shown. The words on the left are internal ids used by the game and saves: leave them as they are. Other files can use a place name by writing its id in curly brackets, for example {kettlewick}.",
+	"places": {
+		"kettlewick": "Kettlewick",
+		"kettlewick_coast": "{kettlewick} coast",
+		"gullcross": "Gullcross",
+		"thornwood": "Thornwood",
+		"salt_head": "Salt Head",
+		"high_road": "High road",
+		"east_farms": "East farms",
+		"east_fields": "East fields",
+		"far_bank": "Far bank",
+		"wind_pump": "Wind pump",
+		"split_willow": "Split willow"
+	},
+	"regions": {
+		"town": "near {kettlewick}",
+		"headland": "on the headland road between {kettlewick} and {gullcross}",
+		"gullcross": "in {gullcross}",
+		"farms": "among the eastern farms",
+		"fields": "out in the eastern fields",
+		"forest": "beyond the eastern river, near {thornwood}"
+	},
+	"peoples": {
+		"human": "human",
+		"human_new": "Human New",
+		"elf": "elf",
+		"dwarf_m": "male dwarf",
+		"dwarf_f": "female dwarf",
+		"halfling_m": "halfling man",
+		"halfling_f": "halfling woman",
+		"elf_m": "male elf (fine-detail trial)"
+	},
+	"creatures": {
+		"rat": "granary rat",
+		"bristleback": "bristleback"
+	}
+}

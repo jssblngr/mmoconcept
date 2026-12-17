@@ -4,6 +4,8 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 
+# Choosing to return to the font. Solo play and the server both come here;
+# a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
@@ -18,6 +20,9 @@ static func depart(book):
 	fight.player.health = 25
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
+	fight.log_event("The font calls you home.")
+	if book.owe()>0:
+		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
 
 static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) -> bool:
 	if not tending:
@@ -54,10 +59,10 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep your training and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
-	elif id=="ash" and key=="What makes that red?":
+	elif id=="ash" and key==Residents.ERRAND_TOPIC:
 		if "root" not in book.visits:
 			book.visits.append("root")
-		result.message = "Madder roots. Tell Vey in Kettlewick. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests."
+		result.message = person.topics[key]
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":

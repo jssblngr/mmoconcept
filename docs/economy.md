@@ -1,6 +1,6 @@
-# Kettlewick and Gullcross tuning · 0.36.3
+# Kettlewick and Gullcross tuning · 0.38a
 
-All numbers are prototype values. See [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [residents](../game/residents.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
+All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
 | Source | Outcome | Purpose |
 | --- | --- | --- |
@@ -19,11 +19,23 @@ A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per 
 
 Practice includes invested and saved experience. Earn ceil(base × max(0, 1 − practice / teaching limit)). Base and limit are 12 and 180 for rats, 40 and 2,400 for spiders. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
 
-See the [teacher list](player-guide.md#training) and [coefficients](../game/training.gd). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Endurance adds 8 Health, Poise adds 6 Balance and Footwork adds 0.6 Balance per second. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
+See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Endurance adds 8 Health, Poise adds 6 Balance and Footwork adds 0.6 Balance per second. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
 The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. One full specialist rank grants 8 Spirit, 0.25 Spirit per second or 8% of base healing speed respectively. Solace independently adds 8% of base self-care speed. Mending tops out at four times base speed to keep concurrent care affordable. Renewal adds 0.01 Health per second per rank up to 0.25 per second while alive.
 
-Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
+Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
+
+## 0.38a · Departure
+
+Prototype tuning. Departing (E while fallen) adds hidden debt. A Healer's raise adds none. Later gains pay the debt before anything reaches a lesson, saved practice or the exhausted-set waste. Paying it does not advance practice, so it never uses up a creature's teaching limit. Completed lessons are never touched.
+
+| Value in [teachers.json](../game/data/teachers.json) `departure` | Now | Meaning |
+| --- | ---: | --- |
+| `fraction_of_next_lesson` | 0.5 | One departure owes this share of the next lesson in the skill in training, or in the most advanced skill. 0 turns the cost off. |
+| `untrained` | 12 | Owed by a traveller with nothing trained and nothing in training. Also their cap. 0 makes it free for them. |
+| `cap_in_lessons` | 1 | The most that can be owed, in next lessons. 0 turns the cost off. |
+
+The next lesson at rank r costs 40 × (r + 1). Examples: training a first Fitness lesson, one departure owes 20 (about two fresh rats) and the cap is 40. At rank 4 it owes 100 (two and a half fresh bristlebacks) and the cap is 200. The amount is rounded to a whole number. A departure never lowers an existing debt. Shares come from the earner's gross gain; an incoming share pays the recipient's debt first. The player sees one line on departing and another once the debt is paid, never a number.
 
 ## 0.32 · Shared ownership
 

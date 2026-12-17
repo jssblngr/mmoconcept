@@ -1,22 +1,14 @@
 extends RefCounted
 
-const BASICS := {"Shirt":"flax","Pants":"slate","Boots":"hide"}
-const ITEMS := {
-	"flax":{"title":"Flax shirt","slot":"Shirt","note":"Sea green, with brass buttons.","color":"31888b"},
-	"white":{"title":"Well linen","slot":"Shirt","note":"White linen reserved for Healers.","color":"fffdf7"},
-	"rust":{"title":"Madder shirt","slot":"Shirt","note":"The red of a harbour sunset.","color":"cf4d32"},
-	"slate":{"title":"Slate pants","slot":"Pants","note":"Soft charcoal twill.","color":"62586e"},
-	"oat":{"title":"Oat pants","slot":"Pants","note":"Stout canvas in harvest gold.","color":"e8ac53"},
-	"hide":{"title":"Hide boots","slot":"Boots","note":"Chestnut leather with buckled cuffs.","color":"a45c32"},
-	"surf":{"title":"Surf boots","slot":"Boots","note":"Dyed blue with salt and woad.","color":"418bbe"},
-	"ember": {"title":"Ember mantle","slot":"Mantle","note":"Road wool with a long copper drape.","color":"ec7231"},
-	"fern": {"title":"Fern mantle","slot":"Mantle","note":"Deep green wool with a saffron selvage.","color":"65a45a"},
-	"dusk": {"title":"Vesper tails","slot":"Mantle","note":"Split indigo silk with a starry border.","color":"9365c8"},
-	"tide": {"title":"Tidekeeper’s cape","slot":"Mantle","note":"A grain porter’s short coat, edged in gold.","color":"39b9b7"},
-	"crown": {"title":"Bristle circlet","slot":"Head","note":"Two lacquered spines in a brass band.","color":"f5a54e"},
-	"grain": {"title":"Sun barley","slot":"","note":"Sweet grain from the ruined malt house.","color":"f6c269"},
-	"silk": {"title":"Dusk silk","slot":"","note":"A fine coil with a faint violet sheen.","color":"cfb2ee"},
-}
+const Content = preload("res://content.gd")
+# Items, starting clothes, shop stock, selling prices and the first wage live
+# in data/items.json.
+static var GOODS: Dictionary = Content.data("items")
+static var BASICS: Dictionary = GOODS.basics
+static var ITEMS: Dictionary = GOODS.items
+static var STOCK: Dictionary = GOODS.stock
+static var PRICES: Dictionary = GOODS.prices
+static var FIRST_PAY: int = GOODS.first_pay
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -28,7 +20,7 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := "human"
-var worn := {"Mantle":"","Head":"","Shirt":"flax","Pants":"slate","Boots":"hide"}
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots}
 var bag := {}
 var practice := 0
 var file := ""
@@ -59,15 +51,16 @@ func change(id: String, remove: bool) -> bool:
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
 
-const STOCK := {"quay":{"rust":1,"oat":1,"surf":1},"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
-const PRICES := {"grain":2,"silk":4}
 const Training = preload("res://training.gd")
 var materials := {}
 var starts := {}
 var reserve := 0
 var exhausted := ""
+# Hidden experience owed after choosing to depart instead of waiting for a
+# Healer. Paid from later gains before any lesson or saved practice. Kept in
+# the save and on the server only: never in public_record, never shown.
+var debt := 0
 const LESSONS := ["Endurance","Poise"]
-const FIRST_PAY := 3
 var glints := 0
 var visits := []
 var rats := 0
@@ -169,7 +162,7 @@ func gain_for(kind: Dictionary) -> int:
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
 # less after diverting part of it to companions.
 func learn(kind: Dictionary,amount:=-1) -> int:
-	if kind.name=="granary rat":
+	if kind.get("id")=="rat":
 		rats += 1
 	var gain := gain_for(kind) if amount<0 else amount
 	return absorb(gain)
@@ -178,7 +171,40 @@ func warn_exhausted():
 	if fight:
 		fight.log_event(exhausted+" training material exhausted.")
 
+# Choosing to depart. A Healer's raise never comes here. The price is part of
+# the next lesson in the skill being trained, or in the most advanced skill,
+# or a small flat amount for a traveller with nothing trained. Completed
+# lessons are untouched. Returns what was added.
+func owe() -> int:
+	var rule: Dictionary = Training.DEPARTURE
+	if rule.fraction<=0 or rule.cap<=0:
+		return 0
+	var skill := focus
+	if not skill:
+		for key in lessons:
+			if level(key)>0 and (not skill or level(key)>level(skill)):
+				skill = key
+	var add: int = rule.untrained
+	var most: int = rule.untrained
+	if skill:
+		var next := Training.threshold(level(skill)+1)-Training.threshold(level(skill))
+		add = roundi(rule.fraction*next)
+		most = roundi(rule.cap*next)
+	var before := debt
+	debt = maxi(debt,mini(debt+add,most))
+	return debt-before
+
 func absorb(gain: int) -> int:
+	if debt>0 and gain>0:
+		# Paying the debt does not advance diminishing returns, so departing
+		# costs time, never a share of a creature's teaching limit.
+		var paid_now := mini(debt,gain)
+		debt -= paid_now
+		gain -= paid_now
+		if debt==0 and fight:
+			fight.log_event(Training.DEPARTURE.on_cleared)
+		if gain==0:
+			return 0
 	if exhausted:
 		if gain>0:
 			warn_exhausted()
@@ -236,10 +262,13 @@ func record() -> Dictionary:
 	var data := public_record()
 	if owner:
 		data.owner = owner
+	# Written only while owed, so a traveler in good standing saves as before.
+	if debt>0:
+		data["debt"] = debt
 	return data
 
 func public_record() -> Dictionary:
-	return {"version":7,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":8,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -278,6 +307,8 @@ func restore_record(data):
 	starts = data.get("starts",{}).duplicate()
 	reserve = int(data.get("reserve",0))
 	exhausted = data.get("exhausted","")
+	# Archives before 8 carry no debt.
+	debt = int(data.get("debt",0))
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

@@ -1,23 +1,59 @@
 # Development order
 
-The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions.
+The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions. Rewritten on 17 December from the [0.37 review](review-0.37.md). The order under "Next" was condensed and agreed with the creator the same day. Contents of each checkpoint remain proposals until built and played.
 
-## Accepted · POC 0.25 technical groundwork
+## Where we are
 
-**Goal.** A future healer or second creature type can reuse the simulation without copying the spider encounter. Players should notice no change.
+Movement, contact combat, contact healing, professions, the training ledger and the online world are built. Character models are paused by the creator's decision. The playable world is a small test area with two creatures and five teachers. The next work goes to the world, creatures, progression and exploration.
 
-1. Run the original route and combat suites. Add regression tests for two nearby targets, seeded outcomes and independence of state across encounters and resets.
-2. Separate current player resources from their tuning. Give the existing bristleback a reusable definition and per-instance state. Keep spawn positions in the encounter. Keep values and random draw order stable.
-3. Make one fixed simulation step callable with a heading, toggle state and elapsed time without a camera, HUD or input device. Preserve collision and combat order. Have rendering consume the resulting state. Keep F3 useful for inspecting changes.
-4. Verify both original suites and new tests. Compare identical seeded input sequences before and after, including position, chosen target, health, Balance and attack timing. Verify R resets both the simulation and displayed state. Document the resulting ownership and any differences.
+**Numbering.** 0.37 is the character work and is closed. New milestones start at 0.38. Patch numbers (0.38.1) are for follow-ups to a milestone, not for new features.
 
-Stop at behavior parity. Avoid new gameplay, general-purpose frameworks, a save schema, network services or a rendering rewrite. If a smaller change suffices, explain why.
+## Next · order agreed with the creator on 17 December
 
-Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e038a6.
+Condensed at the creator's request. Each milestone has checkpoints. A checkpoint goes to `main` and gets a short Mac route, so a milestone can be large without stacking up unreviewed work.
 
-## Accepted and proposed follow-ups
+| Milestone | Checkpoints | Done when |
+| --- | --- | --- |
+| **0.38 — The New West** | **a. Stakes and plain-text content.** Departure costs progress toward the lesson in training, as an adjustable value. Residents' words, items, teachers, creature definitions and all place and people names move into readable data files with a check that catches typos. **b. World workshop.** The creator builds one 64 m tile in the Godot editor without code and walks it. The server loads the same tile as plain data. **c. The west in grey.** A rough walkable town and the walk east at about 1.2 km square: centre, four quarters, dock, farms, east field, river crossings, forest edge. Teachers, the well and shops move in. Kettlewick and Gullcross retire. | The creator has timed the walk from the town centre to the trees on the Mac and can change the layout alone. |
+| **0.39 — Things That Live There** | Six to eight base creatures defined in data, each with a different habit: a pack, a coward that flees, a slow heavy hitter one fighter can't hold alone, a swarm at a den, something that only comes out at dusk. Each base creature has two or three variants with their own colour, size and strength, placed in bands of rising danger away from town. Gains fade according to combat training rather than practice per species. Simple placeholder shapes. | A veteran of the near fields still finds something further out that teaches, and a pair meets something neither can handle alone. |
+| **0.40 — Teachers and a Shared Discovery** | Twelve to fifteen teachers, several hidden in the region. Qualitative progress remarks. Stronger raises for Healers. A first untraining trial. One encounter in the spirit of [The Tidal Gate](art/concepts/README.md), where one player learns something that changes what a companion does. A hidden teacher is a natural reward for it. | Two players find a teacher that neither would have found alone. |
+| **0.41 — Makers** | **a. The profession map.** A design document for the whole gathering and crafting system in this game: every profession, what each needs from the others and from creatures and places, how it stays hidden-number and discovery-led, and what it gives Fighters and Healers. No code. **b. First proof.** The smallest chain from that map that crosses two professions, built and played. | The creator accepts the map, and one made item changes hands between two players. |
+| **0.42 — Private alpha** | Spatial grid and delta snapshots toward 100 players, SQLite, an operational review, then invite a small group. | A small invited group plays for a week. |
 
-The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.33 and 0.34 are playtested. 0.35 is in playtest. 0.36 is implemented and awaits its first online playtest. Later rows are proposals, renumbered because the online work came first.
+**Dressing the west is not a milestone.** Ground, props and light are the creator's ongoing work in the workshop from 0.38b onward, with help on request. Art work with no end point is what stalled the character models. A small ambience sound test can ride along if accepted.
+
+**Variants.** A variant must look different in a way a player can learn, because numbers stay hidden. Colour and size are the tell. Where it's cheap, give the stronger variant a small change of habit too, so it isn't only the same fight with more Health.
+
+0.39 doesn't depend on the workshop. Creature definitions and behaviours are independent of the map. If 0.38b takes longer than hoped, start 0.39 on the current map and move the dens later.
+
+## Parked, with what would bring each back
+
+| Topic | Bring it back when |
+| --- | --- |
+| Character model quality, the two F7 trials | The west is dressed and creatures are in. Decide then between the wardrobe pipeline and painted maps. |
+| Remaining peoples | Same. A frog people replaces the Thoom. The highland and feline peoples need our own names. |
+| Character creator | Before the private alpha. |
+| Modelled creatures | After 0.39 settles which creatures stay. |
+| Advanced classes, sub-jobs, Mystic | After 0.40 shows how deep two professions go with fifteen teachers. |
+| Library study | After the private alpha shows how often people return. |
+| The marsh, northern forests, passes | One region at a time after 0.40. |
+
+## Workshop notes for 0.38b
+
+These amend the accepted direction below.
+
+- **Tiles from the first day.** The map saves as a grid of tiles of about 64 m. The client loads nearby tiles. The server loads a data file per tile with footprints, heights, water, named regions, dens and residents, and builds no visuals.
+- **Plain editor first.** Start with no custom panel. A tile is an ordinary scene. Props are dragged from the file browser and bring their collision footprint. The ground is a painted image. An export step writes the server data. Add panel features only where this proves too slow for the creator.
+- **Names in data.** Every place, people and creature name lives in a data file, so the world can be renamed in one edit.
+- **Exit check.** The creator builds and changes a tile alone. Two clients straddle a tile edge with unchanged steering, speech, healing and pursuit. Server memory is measured against today's roughly 200 MB.
+
+## Geography reference for 0.38c
+
+Follow the [0.35 geography study](0.35-world-geography.md) and the two [saved maps](maps/). Keep the bones: a west-coast town with a west-facing dock, north, south, east and west quarters around a centre, farms on three sides, an east field in northern and southern halves, a river with distinct crossings and dense forest beyond. Every name is our own. The world is inspired by Clan Lord and is not set in it.
+
+## Earlier milestones
+
+0.25 through 0.36 are built. 0.33 and 0.34 are playtested, 0.35 had a first pass, and 0.36 had its first online playtest. 0.36.2 (race online), 0.36.3 (Training Ledger) and 0.37 (characters) followed and await Mac review.
 
 | Milestone | First useful result |
 | --- | --- |
@@ -27,10 +63,8 @@ The creator accepted the 0.26 art foundations, 0.30 hunt and 0.31 settlement. 0.
 | 0.34 — Character Identity | Implemented · permanent profession choice, distinct silhouettes and Balance curves |
 | 0.35 — The First Expedition | Implemented · two crossings, field rescue, a way home and clothing slots |
 | 0.36 — The Online World | Implemented · accounts, encrypted internet play, an always-on server, standalone clients, player list, selection, sharing and rescue messages |
-| 0.37 — Beyond Kettlewick | Extend discovery past a known landmark |
-| 0.38 — A Living Economy | Test a repeatable source and sink with real participants. SQLite becomes worthwhile once players trade. |
-| 0.39 — Community | Make finding and meeting a familiar traveler easier |
-| 0.40 — Scale and Private Alpha | Spatial interest grid and delta snapshots toward 100 players, then invite a small group after an operational review |
+| 0.36.3 — Training Ledger | Implemented · portable lessons, three sets, hidden progress |
+| 0.37 — Characters | Implemented · six wardrobe bodies and two trial bodies. Paused. |
 
 ## Creator tools · accepted direction from the [0.36 review](review-0.36.md)
 
@@ -59,3 +93,17 @@ Shirts, pants and boots are independent. Healers alone receive white linen. Figh
 - [Combined 0.33 and 0.34 implementation prompt](0.33-0.34.md)
 - [0.35 geography, saved maps and player cartography test](0.35-world-geography.md)
 - [Puddleopedia design review and earlier expedition proposal](Kettlewick-research.md)
+
+## Accepted · POC 0.25 technical groundwork
+
+**Goal.** A future healer or second creature type can reuse the simulation without copying the spider encounter. Players should notice no change.
+
+1. Run the original route and combat suites. Add regression tests for two nearby targets, seeded outcomes and independence of state across encounters and resets.
+2. Separate current player resources from their tuning. Give the existing bristleback a reusable definition and per-instance state. Keep spawn positions in the encounter. Keep values and random draw order stable.
+3. Make one fixed simulation step callable with a heading, toggle state and elapsed time without a camera, HUD or input device. Preserve collision and combat order. Have rendering consume the resulting state. Keep F3 useful for inspecting changes.
+4. Verify both original suites and new tests. Compare identical seeded input sequences before and after, including position, chosen target, health, Balance and attack timing. Verify R resets both the simulation and displayed state. Document the resulting ownership and any differences.
+
+Stop at behavior parity. Avoid new gameplay, general-purpose frameworks, a save schema, network services or a rendering rewrite. If a smaller change suffices, explain why.
+
+Automated parity passed on Linux. Creator confirmed unchanged feel on Mac at 8e038a6.
+

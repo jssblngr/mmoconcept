@@ -236,7 +236,6 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		interrupt(g)
 		Services.depart(g.book)
 		make_room(f.motion,g)
-		f.log_event("The font calls you home.")
 		g.last_health = f.player.health
 		sharing.risen(g.who,true)
 	elif verb=="bye":
