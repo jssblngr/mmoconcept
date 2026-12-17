@@ -204,6 +204,12 @@ Pull the branch, press F5. Headphones first, then the laptop speakers.
 
 Tell me which sound to replace first, which to turn up or down, and whether anything should go entirely.
 
+## Merged with 0.38a
+
+origin/main at 9992513 (0.38a parts 1 and 2) was merged into this branch without conflicts. The nine names the soundscape reads from coast.gd are unchanged, and the files behind them (traveler, companion, player, care, satchel, conversation, shared, landscape, motion) were not touched by 0.38a. One change followed: creature display names now come from data/names.json, so the soundscape recognises a rat by comparing with `Encounter.RAT` rather than by the name "granary rat".
+
+On the merged result, Linux, Godot 4.7.2, fresh import: route, combat, traveler, hunt, replay, settlement, respawn, training, care, identity, expedition, delivery, cost, facing, accounts, sharing, select, chat, content and departure exited 0; `sh tools/life.sh` passed; `sh tools/shared.sh` ended `Shared failures 0`; `sh tools/online.sh` ended `Online failures 0`; audio/trace.gd ended `Trace failures 0`; the dev server started listening as 0.38.0. Hunt timings and replay digests were unchanged.
+
 ## For merging with 0.38a
 
 One existing file changes, in a commit of its own: `game/coast.tscn` gains four lines (an `ext_resource` for `res://audio/soundscape.gd` with id `2`, and a `Soundscape` node under the root). No other existing file, protocol, version, save, server or test changes. If 0.38a also edits `coast.tscn`, keep both: the soundscape needs nothing from `coast.gd` beyond the names it already has (`fight`, `hero`, `motion`, `land`, `camera`, `book`, `panel`, `talk`, `net`). Should any of those be renamed, `soundscape.gd` is the only place to follow.

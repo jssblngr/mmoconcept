@@ -12,6 +12,7 @@ extends Node
 # user://client.cfg under [sound]. docs/sound.md explains the palette.
 
 const MANIFEST := "res://audio/sounds.json"
+const Encounter = preload("res://encounter.gd")
 const PREFS := "user://client.cfg"
 const SOUTH := -144.0
 # Places with a settlement bed, as east/north rectangles like Motion.
@@ -305,7 +306,9 @@ func creatures(f):
 		var near: bool = not s.hidden and coast.motion.point.distance_to(s.point)<40
 		if near and not was.hidden and settle<=0:
 			var spot := at(s.point,.3)
-			var rat: bool = s.definition.name=="granary rat"
+			# Compare with the rat definition itself: its display name now lives
+			# in data/names.json and may be renamed.
+			var rat: bool = s.definition==Encounter.RAT
 			if s.flash>was.flash+.05:
 				play("hit",spot)
 				was.struck = frame
