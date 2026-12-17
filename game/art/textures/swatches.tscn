@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://db6p6ja3q0f77"]
+
+[ext_resource type="Script" path="res://art/textures/swatches.gd" id="1_swatches"]
+
+[node name="Swatches" type="Node3D"]
+script = ExtResource("1_swatches")

@@ -1,0 +1,1232 @@
+{
+ "about": "Recipe for game/audio. Every source is CC0 1.0 as shown on its own OpenGameArt page (checked 2026-12-17). Rebuild with: python3 tools/sounds.py. Originals are cached outside the repository.",
+ "fetched": "2026-12-17",
+ "sources": {
+  "park_wind": {
+   "title": "Park ambiences (park_ambience_wind.wav)",
+   "author": "Thimras",
+   "page": "https://opengameart.org/content/park-ambiences",
+   "url": "https://opengameart.org/sites/default/files/park_ambience_wind.wav",
+   "sha256": "5c381856745b4706e7eba55eb9271a61a530e90c05df8126adb2db89ecfa6c5a",
+   "licence": "CC0 1.0",
+   "note": "Field recording, open park field with wind, Adelaide, 48 kHz 24-bit stereo."
+  },
+  "birds": {
+   "title": "Ambient Bird Sounds",
+   "author": "isaiah658",
+   "page": "https://opengameart.org/content/ambient-bird-sounds",
+   "url": "https://opengameart.org/sites/default/files/birds-isaiah658_0.ogg",
+   "sha256": "359e4e3f9da9d75aac64cede511c7e3ef8b461f9d9f8c230f8f80e44c4b3e35f",
+   "licence": "CC0 1.0",
+   "note": "Camera field recording, cleaned by the author; quiet gaps between calls."
+  },
+  "wave1": {
+   "title": "Beach Ocean Waves (wave 1)",
+   "author": "qubodup, extracted from jasinski (freesound 18363, CC0)",
+   "page": "https://opengameart.org/content/beach-ocean-waves",
+   "url": "https://opengameart.org/sites/default/files/wave_01_cc0-18363__jasinski__alkaibeach.flac",
+   "sha256": "fcfca178eca2eac536e8c2a4ed5cf8096e44c921acd587047b3d9f1d7845435c",
+   "licence": "CC0 1.0"
+  },
+  "wave2": {
+   "title": "Beach Ocean Waves (wave 2)",
+   "author": "qubodup, extracted from jasinski (freesound 18363, CC0)",
+   "page": "https://opengameart.org/content/beach-ocean-waves",
+   "url": "https://opengameart.org/sites/default/files/wave_02_cc0-18363__jasinski__alkaibeach.flac",
+   "sha256": "53b5c28c0edc36f049e77e65f2cf8a86135103328c44c1507c416e6469d18096",
+   "licence": "CC0 1.0"
+  },
+  "wave3": {
+   "title": "Beach Ocean Waves (wave 3)",
+   "author": "qubodup, extracted from jasinski (freesound 18363, CC0)",
+   "page": "https://opengameart.org/content/beach-ocean-waves",
+   "url": "https://opengameart.org/sites/default/files/wave_03_cc0-18363__jasinski__alkaibeach.flac",
+   "sha256": "fc795f95f352b354867d69a587daecb8815334e28e3b56a7798c5f3005349054",
+   "licence": "CC0 1.0"
+  },
+  "wave4": {
+   "title": "Beach Ocean Waves (wave 4)",
+   "author": "qubodup, extracted from jasinski (freesound 18363, CC0)",
+   "page": "https://opengameart.org/content/beach-ocean-waves",
+   "url": "https://opengameart.org/sites/default/files/wave_04_cc0-18363__jasinski__alkaibeach.flac",
+   "sha256": "3c490e736365fdd617ce8405470d8878fc6146d9a8dba448d622addb01cfff3b",
+   "licence": "CC0 1.0"
+  },
+  "fantozzi": {
+   "title": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup, sliced from Fantozzi (freesound pack 10338, CC0)",
+   "page": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "url": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+   "sha256": "415d360e0911c1c1c5355ee94023b772e6f4044f59b9b580610e7dbffd1840fd",
+   "licence": "CC0 1.0"
+  },
+  "kenney_rpg": {
+   "title": "50 RPG sound effects (RPG Audio)",
+   "author": "Kenney",
+   "page": "https://opengameart.org/content/50-rpg-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+   "sha256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231",
+   "licence": "CC0 1.0"
+  },
+  "swoshes": {
+   "title": "Swish - bamboo stick weapon swhoshes",
+   "author": "qubodup",
+   "page": "https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes",
+   "url": "https://opengameart.org/sites/default/files/swoshes.7z",
+   "sha256": "2d55b26f918a4d8042e2c97a4db81392757195f5aaac9039f5ec2c557b6f11f2",
+   "licence": "CC0 1.0"
+  },
+  "thwack": {
+   "title": "Thwack Sounds",
+   "author": "AntumDeluge (Jordan Irwin)",
+   "page": "https://opengameart.org/content/thwack-sounds",
+   "url": "https://opengameart.org/sites/default/files/thwack-1.0.zip",
+   "sha256": "8edb002735a01369ef4d6259573be4885f9fe32c9a9efa89dfbbb14067c8c8e5",
+   "licence": "CC0 1.0"
+  },
+  "rat": {
+   "title": "Squeaky Rat",
+   "author": "qubodup, from Zabuhailo and moneykube (freesound, CC0)",
+   "page": "https://opengameart.org/content/squeaky-rat",
+   "url": "https://opengameart.org/sites/default/files/qubodupSqueakyRat.7z",
+   "sha256": "966649ba0e136ec2d473623e15d11710b7fcc8f73a30897758453e8d43bb75a7",
+   "licence": "CC0 1.0"
+  },
+  "creature1": {
+   "title": "80 CC0 creature SFX",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/80-cc0-creature-sfx",
+   "url": "https://opengameart.org/sites/default/files/80-CC0-creature-SFX_0.zip",
+   "sha256": "5d4002eea42f278e76543bb36e8ddd2cb978588a13271984191d8228f5d26768",
+   "licence": "CC0 1.0"
+  },
+  "creature2": {
+   "title": "80 CC0 creture SFX #2",
+   "author": "rubberduck",
+   "page": "https://opengameart.org/content/80-cc0-creture-sfx-2",
+   "url": "https://opengameart.org/sites/default/files/80-CC0-creature-sfx-2.zip",
+   "sha256": "6d251aeaaaa9c2fffed8fc2f64bab3104725ceabf9259a8441994e7a20cfe22f",
+   "licence": "CC0 1.0"
+  },
+  "hammer": {
+   "title": "Blacksmith's Hammer",
+   "author": "VishwaJai",
+   "page": "https://opengameart.org/content/blacksmiths-hammer",
+   "url": "https://opengameart.org/sites/default/files/blacksmithhammer.wav",
+   "sha256": "a26c2e964e468fb7e68c8adf2b1c1d6e6778fe6e5ef4842463ae211e55ec7ae2",
+   "licence": "CC0 1.0"
+  },
+  "bell3": {
+   "title": "Bell dings/chimes (bell_ding3)",
+   "author": "PWL",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "sha256": "99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434",
+   "licence": "CC0 1.0"
+  },
+  "bell4": {
+   "title": "Bell dings/chimes (bell_ding4)",
+   "author": "PWL",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
+   "sha256": "b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876",
+   "licence": "CC0 1.0"
+  },
+  "dings": {
+   "title": "4 Metal Dings/Rings",
+   "author": "StarNinjas",
+   "page": "https://opengameart.org/content/4-metal-dingsrings",
+   "url": "https://opengameart.org/sites/default/files/ding_-_starninjas.zip",
+   "sha256": "2da62025a7eb90c91a62f68b6b25a7c54e632ccb82bca9446f6eda7110a6ebe2",
+   "licence": "CC0 1.0"
+  }
+ },
+ "sounds": [
+  {
+   "id": "bed_country",
+   "kind": "bed",
+   "loop": true,
+   "channels": 2,
+   "volume_db": -12,
+   "pitch": 0,
+   "describe": "Wind over open ground and through the firs. Meadow, forest, high road.",
+   "loudness": "integrated",
+   "target_lufs": -20,
+   "files": [
+    {
+     "type": "loop",
+     "source": "park_wind",
+     "start": 20,
+     "length": 56,
+     "crossfade": 6,
+     "filters": "highpass=f=170:p=2,highpass=f=170:p=2,lowpass=f=7000,equalizer=f=2600:t=q:w=1:g=-2"
+    }
+   ],
+   "changes": "56 s excerpt from 0:20 (the calmest stretch, no gust more than 3 dB above the average), high-passed at 170 Hz (removes microphone wind rumble, 97% of the raw energy), low-passed at 7 kHz and presence cut, 6 s equal-power loop crossfade, loudness normalised."
+  },
+  {
+   "id": "bed_town",
+   "kind": "bed",
+   "loop": true,
+   "channels": 2,
+   "volume_db": -15,
+   "pitch": 0,
+   "describe": "The same wind, sheltered between walls: darker and lower. Kettlewick and Gullcross.",
+   "loudness": "integrated",
+   "target_lufs": -22,
+   "files": [
+    {
+     "type": "loop",
+     "source": "park_wind",
+     "start": 0,
+     "length": 48,
+     "crossfade": 6,
+     "filters": "highpass=f=150:p=2,highpass=f=150:p=2,lowpass=f=2400,lowpass=f=2400"
+    }
+   ],
+   "changes": "48 s excerpt from the start (a calm stretch), high-passed at 150 Hz and low-passed at 2.4 kHz so it reads as wind heard from behind buildings, 6 s loop crossfade, loudness normalised."
+  },
+  {
+   "id": "bed_coast",
+   "kind": "bed",
+   "loop": true,
+   "channels": 2,
+   "volume_db": -12,
+   "pitch": 0,
+   "describe": "Surf on the western shore, built from four single recorded waves.",
+   "loudness": "integrated",
+   "target_lufs": -20,
+   "files": [
+    {
+     "type": "sequence",
+     "length": 40,
+     "stereo": true,
+     "items": [
+      {
+       "source": "wave1",
+       "at": 0.0,
+       "gain_db": -4.1,
+       "pan": -0.28,
+       "filters": "asetrate=44100*0.94,aresample=44100"
+      },
+      {
+       "source": "wave2",
+       "at": 2.37,
+       "gain_db": -2.8,
+       "pan": -0.11,
+       "filters": "asetrate=44100*0.94,aresample=44100"
+      },
+      {
+       "source": "wave3",
+       "at": 5.58,
+       "gain_db": -4.7,
+       "pan": -0.33
+      },
+      {
+       "source": "wave4",
+       "at": 7.95,
+       "gain_db": -5.5,
+       "pan": -0.06,
+       "filters": "asetrate=44100*1.03,aresample=44100"
+      },
+      {
+       "source": "wave2",
+       "at": 10.38,
+       "gain_db": -2.2,
+       "pan": 0.07,
+       "filters": "asetrate=44100*0.94,aresample=44100"
+      },
+      {
+       "source": "wave4",
+       "at": 13.25,
+       "gain_db": -5.7,
+       "pan": -0.22,
+       "filters": "asetrate=44100*1.03,aresample=44100"
+      },
+      {
+       "source": "wave3",
+       "at": 16.41,
+       "gain_db": -3.5,
+       "pan": 0.03,
+       "filters": "asetrate=44100*1.03,aresample=44100"
+      },
+      {
+       "source": "wave2",
+       "at": 19.02,
+       "gain_db": -5.4,
+       "pan": 0.06,
+       "filters": "asetrate=44100*0.97,aresample=44100"
+      },
+      {
+       "source": "wave1",
+       "at": 21.69,
+       "gain_db": -2.6,
+       "pan": 0.1
+      },
+      {
+       "source": "wave4",
+       "at": 24.67,
+       "gain_db": -1.3,
+       "pan": -0.03
+      },
+      {
+       "source": "wave2",
+       "at": 27.33,
+       "gain_db": -1.2,
+       "pan": 0.16,
+       "filters": "asetrate=44100*0.97,aresample=44100"
+      },
+      {
+       "source": "wave3",
+       "at": 29.72,
+       "gain_db": -2.8,
+       "pan": 0.3
+      },
+      {
+       "source": "wave1",
+       "at": 32.3,
+       "gain_db": -5.3,
+       "pan": -0.07
+      },
+      {
+       "source": "wave4",
+       "at": 34.76,
+       "gain_db": -3.5,
+       "pan": 0.37,
+       "filters": "asetrate=44100*0.94,aresample=44100"
+      },
+      {
+       "source": "wave3",
+       "at": 37.82,
+       "gain_db": -4.0,
+       "pan": -0.12
+      },
+      {
+       "source": "wave4",
+       "at": 0.6,
+       "gain_db": -7.4,
+       "pan": 0.43,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 1.99,
+       "gain_db": -8.5,
+       "pan": 0.1,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 3.08,
+       "gain_db": -8.1,
+       "pan": 0.35,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave3",
+       "at": 4.13,
+       "gain_db": -9.6,
+       "pan": 0.05,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 5.58,
+       "gain_db": -8.2,
+       "pan": -0.12,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 6.8,
+       "gain_db": -8.1,
+       "pan": 0.4,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 7.83,
+       "gain_db": -9.4,
+       "pan": -0.31,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 8.85,
+       "gain_db": -9.0,
+       "pan": 0.11,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 9.95,
+       "gain_db": -8.1,
+       "pan": -0.0,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 11.28,
+       "gain_db": -8.0,
+       "pan": -0.11,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 12.55,
+       "gain_db": -7.9,
+       "pan": -0.22,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave3",
+       "at": 13.67,
+       "gain_db": -9.9,
+       "pan": 0.08,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 14.72,
+       "gain_db": -7.5,
+       "pan": -0.14,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 16.2,
+       "gain_db": -9.4,
+       "pan": 0.51,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 17.23,
+       "gain_db": -7.1,
+       "pan": -0.12,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 18.26,
+       "gain_db": -7.7,
+       "pan": -0.28,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave3",
+       "at": 19.31,
+       "gain_db": -10.0,
+       "pan": -0.11,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 20.77,
+       "gain_db": -9.3,
+       "pan": -0.48,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 21.8,
+       "gain_db": -9.5,
+       "pan": 0.07,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 23.02,
+       "gain_db": -7.0,
+       "pan": 0.32,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 24.23,
+       "gain_db": -9.7,
+       "pan": -0.1,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave3",
+       "at": 25.34,
+       "gain_db": -7.4,
+       "pan": 0.57,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 26.63,
+       "gain_db": -9.4,
+       "pan": -0.13,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 28.06,
+       "gain_db": -9.9,
+       "pan": -0.42,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 29.28,
+       "gain_db": -7.7,
+       "pan": -0.21,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 30.43,
+       "gain_db": -9.8,
+       "pan": -0.35,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 31.75,
+       "gain_db": -8.2,
+       "pan": -0.15,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 32.98,
+       "gain_db": -7.5,
+       "pan": -0.44,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 34.17,
+       "gain_db": -9.1,
+       "pan": -0.33,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave2",
+       "at": 35.47,
+       "gain_db": -9.5,
+       "pan": 0.15,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 36.75,
+       "gain_db": -7.4,
+       "pan": 0.12,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave1",
+       "at": 37.96,
+       "gain_db": -9.7,
+       "pan": 0.01,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      },
+      {
+       "source": "wave4",
+       "at": 39.09,
+       "gain_db": -9.2,
+       "pan": 0.39,
+       "filters": "asetrate=44100*0.9,aresample=44100,lowpass=f=900"
+      }
+     ],
+     "filters": "highpass=f=60,lowpass=f=11000"
+    }
+   ],
+   "changes": "48 placements in all of the four recorded waves at irregular 2.3-3.3 s intervals over 40 s (some re-pitched by up to 6%), panned, with a second, quieter and denser layer of the same waves slowed 10% and low-passed at 900 Hz for distant surf, so the wash never drops out; tails wrapped across the loop point so the seam is continuous; loudness normalised. No gulls: no CC0 gull recording with clear provenance was found."
+  },
+  {
+   "id": "bird",
+   "kind": "ambient",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -21,
+   "pitch": 1.5,
+   "describe": "Sparse bird calls placed around the listener away from town and shore.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 0.3,
+     "end": 4.85,
+     "filters": "highpass=f=900"
+    },
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 5.0,
+     "end": 9.3,
+     "filters": "highpass=f=900"
+    },
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 9.3,
+     "end": 14.0,
+     "filters": "highpass=f=900"
+    },
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 14.7,
+     "end": 17.4,
+     "filters": "highpass=f=900"
+    },
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 19.0,
+     "end": 20.8,
+     "filters": "highpass=f=900"
+    },
+    {
+     "type": "clip",
+     "source": "birds",
+     "start": 24.5,
+     "end": 28.0,
+     "filters": "highpass=f=900"
+    }
+   ],
+   "changes": "Six call phrases cut from the recording with 60 ms fades, high-passed at 900 Hz, mono, each normalised."
+  },
+  {
+   "id": "step_grass",
+   "kind": "step",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -24,
+   "pitch": 1.0,
+   "describe": "Footfall on grass and soft ground (the 'sand' takes; the author notes they read as grass).",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandL1.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandR1.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandL2.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandR2.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandL3.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-SandR3.flac",
+     "filters": "lowpass=f=7000"
+    }
+   ],
+   "changes": "Low-passed at 7 kHz, mono, normalised."
+  },
+  {
+   "id": "step_stone",
+   "kind": "step",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -25,
+   "pitch": 1.0,
+   "describe": "Footfall on the paved road and the stone bridge.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneL1.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneR1.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneR2.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneL3.flac",
+     "filters": "lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "fantozzi",
+     "member": "Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac",
+     "filters": "lowpass=f=7000"
+    }
+   ],
+   "changes": "Low-passed at 7 kHz, mono, normalised."
+  },
+  {
+   "id": "step_wood",
+   "kind": "step",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -26,
+   "pitch": 1.0,
+   "describe": "Footfall on wooden bridge planks.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/footstep00.ogg",
+     "filters": "lowpass=f=6000"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/footstep02.ogg",
+     "filters": "lowpass=f=6000"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/footstep04.ogg",
+     "filters": "lowpass=f=6000"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/footstep06.ogg",
+     "filters": "lowpass=f=6000"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/footstep08.ogg",
+     "filters": "lowpass=f=6000"
+    }
+   ],
+   "changes": "Low-passed at 6 kHz, mono, normalised."
+  },
+  {
+   "id": "swing",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -17,
+   "pitch": 1.5,
+   "describe": "The blade's swing when it meets a creature (the hit plays with it).",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-18.flac",
+     "filters": "highpass=f=160:p=2,highpass=f=160:p=2,lowpass=f=8000"
+    },
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-25.flac",
+     "filters": "highpass=f=160:p=2,highpass=f=160:p=2,lowpass=f=8000"
+    },
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-26.flac",
+     "filters": "highpass=f=160:p=2,highpass=f=160:p=2,lowpass=f=8000"
+    },
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-36.flac",
+     "filters": "highpass=f=160:p=2,highpass=f=160:p=2,lowpass=f=8000"
+    }
+   ],
+   "changes": "Four unclipped takes, high-passed at 160 Hz to remove breath on the microphone, low-passed at 8 kHz, normalised."
+  },
+  {
+   "id": "miss",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -18,
+   "pitch": 1.5,
+   "describe": "A swing that meets only air: longer and airier than the swing.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-24.flac",
+     "filters": "highpass=f=200:p=2,highpass=f=200:p=2,lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-33.flac",
+     "filters": "highpass=f=200:p=2,highpass=f=200:p=2,lowpass=f=7000"
+    },
+    {
+     "type": "clip",
+     "source": "swoshes",
+     "member": "swosh-39.flac",
+     "filters": "highpass=f=200:p=2,highpass=f=200:p=2,lowpass=f=7000"
+    }
+   ],
+   "changes": "Three longer unclipped takes, high-passed at 200 Hz, low-passed at 7 kHz, normalised."
+  },
+  {
+   "id": "hit",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -17,
+   "pitch": 1.5,
+   "describe": "A blow that lands, on a creature or on a traveller.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "thwack",
+     "member": "PCM/thwack-02.wav",
+     "filters": "lowpass=f=5000"
+    },
+    {
+     "type": "clip",
+     "source": "thwack",
+     "member": "PCM/thwack-06.wav",
+     "filters": "lowpass=f=5000"
+    },
+    {
+     "type": "clip",
+     "source": "thwack",
+     "member": "PCM/thwack-07.wav",
+     "filters": "lowpass=f=5000"
+    }
+   ],
+   "changes": "Low-passed at 5 kHz to soften the slap, normalised."
+  },
+  {
+   "id": "glance",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -21,
+   "pitch": 1.0,
+   "describe": "A bite that is evaded: a quick scuff of cloth.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/cloth1.ogg",
+     "filters": "highpass=f=120"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/cloth2.ogg",
+     "filters": "highpass=f=120"
+    }
+   ],
+   "changes": "High-passed at 120 Hz, normalised."
+  },
+  {
+   "id": "fall",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -15,
+   "pitch": 0.5,
+   "describe": "A traveller falls.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/dropLeather.ogg",
+     "filters": "asetrate=44100*0.84,aresample=44100,lowpass=f=4000"
+    }
+   ],
+   "changes": "Dropped leather pitched down three semitones and low-passed at 4 kHz so it reads as a body settling, normalised."
+  },
+  {
+   "id": "rat_hurt",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -23,
+   "pitch": 2.0,
+   "describe": "A granary rat is struck.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "rat",
+     "member": "qubodupSqueakyRat/qubodupSqueakyRatPain.flac",
+     "filters": "lowpass=f=9000"
+    }
+   ],
+   "changes": "Low-passed at 9 kHz, normalised."
+  },
+  {
+   "id": "rat_die",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -23,
+   "pitch": 1.5,
+   "describe": "A granary rat falls.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "rat",
+     "member": "qubodupSqueakyRat/qubodupSqueakyRatDeath.flac",
+     "filters": "lowpass=f=9000"
+    }
+   ],
+   "changes": "Low-passed at 9 kHz, normalised."
+  },
+  {
+   "id": "bristle_stir",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -18,
+   "pitch": 1.5,
+   "describe": "A bristleback notices you: a low hiss.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "creature1",
+     "member": "breath.ogg",
+     "filters": "asetrate=44100*0.8,aresample=44100,lowpass=f=6000"
+    }
+   ],
+   "changes": "Pitched down about four semitones, low-passed at 6 kHz, normalised."
+  },
+  {
+   "id": "bristle_bite",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -18,
+   "pitch": 1.5,
+   "describe": "A bristleback lunges to bite.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "creature1",
+     "member": "spit_03.ogg",
+     "filters": "asetrate=44100*0.85,aresample=44100,lowpass=f=6500"
+    }
+   ],
+   "changes": "Pitched down about three semitones, low-passed at 6.5 kHz, normalised."
+  },
+  {
+   "id": "bristle_die",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -19,
+   "pitch": 1.0,
+   "describe": "A bristleback collapses.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "creature2",
+     "member": "die_04.ogg",
+     "filters": "asetrate=44100*0.82,aresample=44100,lowpass=f=5000"
+    }
+   ],
+   "changes": "Pitched down about three and a half semitones, low-passed at 5 kHz, normalised."
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "loop": true,
+   "channels": 1,
+   "volume_db": -19,
+   "pitch": 0,
+   "describe": "Moonstone care in progress: a soft, slow-blooming open fifth that swells while the glow lasts.",
+   "loudness": "integrated",
+   "target_lufs": -20,
+   "files": [
+    {
+     "type": "sequence",
+     "length": 8,
+     "items": [
+      {
+       "source": "bell4",
+       "at": 0.0,
+       "gain_db": 0,
+       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.6"
+      },
+      {
+       "source": "bell4",
+       "at": 1.9,
+       "gain_db": -3,
+       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.5"
+      },
+      {
+       "source": "bell3",
+       "at": 3.3,
+       "gain_db": -5,
+       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.7"
+      },
+      {
+       "source": "bell4",
+       "at": 4.6,
+       "gain_db": -2,
+       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.6"
+      },
+      {
+       "source": "bell4",
+       "at": 6.3,
+       "gain_db": -4,
+       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.5"
+      }
+     ],
+     "filters": "lowpass=f=2200,lowpass=f=2200,aecho=0.8:0.7:120|260:0.35|0.22"
+    }
+   ],
+   "changes": "Two struck bells taken an octave and a fifth down, the strike removed with slow fade-ins so each note blooms rather than rings, five overlapping notes at irregular times over 8 s with tails wrapped across the loop point, a short room echo, low-passed at 2.2 kHz, loudness normalised."
+  },
+  {
+   "id": "raise",
+   "kind": "care",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -15,
+   "pitch": 0,
+   "describe": "A fallen traveller rises by moonstone: a fuller, rising bloom of the same bells.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "sequence",
+     "length": 4.5,
+     "wrap": false,
+     "items": [
+      {
+       "source": "bell3",
+       "at": 0.0,
+       "gain_db": 0,
+       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.25"
+      },
+      {
+       "source": "bell4",
+       "at": 0.22,
+       "gain_db": -2,
+       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.2"
+      },
+      {
+       "source": "bell4",
+       "at": 0.48,
+       "gain_db": -5,
+       "filters": "afade=t=in:d=0.15"
+      }
+     ],
+     "filters": "lowpass=f=3200,aecho=0.8:0.75:140|310:0.4|0.25,afade=t=out:st=3.3:d=1.2"
+    }
+   ],
+   "changes": "The care bells stacked root, fifth and octave a quarter second apart with soft attacks, a room echo, low-passed at 3.2 kHz, 1.2 s fade, normalised."
+  },
+  {
+   "id": "lesson",
+   "kind": "ui",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -22,
+   "pitch": 0,
+   "describe": "A lesson in the Training Ledger is complete: one soft, low ring, no fanfare.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "dings",
+     "member": "ding.2.ogg",
+     "filters": "asetrate=44100*0.667,aresample=44100,afade=t=in:d=0.04,lowpass=f=3500,afade=t=out:st=1.6:d=0.9"
+    }
+   ],
+   "changes": "Pitched down a fifth, strike softened with a 40 ms fade-in, low-passed at 3.5 kHz, faded out, normalised."
+  },
+  {
+   "id": "ui_satchel",
+   "kind": "ui",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -19,
+   "pitch": 1.0,
+   "describe": "The satchel opens or closes: leather and cloth.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/handleSmallLeather.ogg",
+     "filters": "highpass=f=100"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/handleSmallLeather2.ogg",
+     "filters": "highpass=f=100"
+    }
+   ],
+   "changes": "High-passed at 100 Hz, normalised."
+  },
+  {
+   "id": "ui_ledger_open",
+   "kind": "ui",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -19,
+   "pitch": 0.5,
+   "describe": "The Training Ledger opens.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/bookOpen.ogg",
+     "filters": "highpass=f=100"
+    }
+   ],
+   "changes": "High-passed at 100 Hz, normalised."
+  },
+  {
+   "id": "ui_ledger_close",
+   "kind": "ui",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -20,
+   "pitch": 0.5,
+   "describe": "The Training Ledger closes.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/bookClose.ogg",
+     "filters": "highpass=f=100,lowpass=f=6000"
+    }
+   ],
+   "changes": "High-passed at 100 Hz, low-passed at 6 kHz, normalised."
+  },
+  {
+   "id": "ui_page",
+   "kind": "ui",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -19,
+   "pitch": 1.0,
+   "describe": "A conversation begins: one quiet page turn.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/bookFlip2.ogg",
+     "filters": "highpass=f=200,lowpass=f=8000"
+    }
+   ],
+   "changes": "Band-limited to 200 Hz to 8 kHz, normalised."
+  },
+  {
+   "id": "town_hammer",
+   "kind": "spot",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -22,
+   "pitch": 1.0,
+   "describe": "A hammer on an anvil somewhere in town, heard in short bursts.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "hammer",
+     "filters": "lowpass=f=3800,aecho=0.8:0.6:90:0.25"
+    }
+   ],
+   "changes": "Low-passed at 3.8 kHz with a faint 90 ms reflection so it sits at a distance, normalised."
+  },
+  {
+   "id": "town_creak",
+   "kind": "spot",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -25,
+   "pitch": 1.5,
+   "describe": "A hanging sign creaks in the wind.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/creak1.ogg",
+     "filters": "lowpass=f=4500"
+    },
+    {
+     "type": "clip",
+     "source": "kenney_rpg",
+     "member": "OGG/creak2.ogg",
+     "filters": "lowpass=f=4500"
+    }
+   ],
+   "changes": "Low-passed at 4.5 kHz, normalised."
+  }
+ ]
+}
