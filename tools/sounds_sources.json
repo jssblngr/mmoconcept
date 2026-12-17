@@ -149,7 +149,7 @@
    "channels": 2,
    "volume_db": -12,
    "pitch": 0,
-   "describe": "Wind over open ground and through the firs. Meadow, forest, high road.",
+   "describe": "Wind over open ground and through the trees: the farms, the Highsward and Reedsward, the Wend and Gloamholt.",
    "loudness": "integrated",
    "target_lufs": -20,
    "files": [
@@ -171,7 +171,7 @@
    "channels": 2,
    "volume_db": -15,
    "pitch": 0,
-   "describe": "The same wind, sheltered between walls: darker and lower. Kettlewick and Gullcross.",
+   "describe": "The same wind, sheltered between walls: darker and lower. Tallowquay's quarters, and under the surf in the Netting.",
    "loudness": "integrated",
    "target_lufs": -22,
    "files": [
@@ -193,7 +193,7 @@
    "channels": 2,
    "volume_db": -12,
    "pitch": 0,
-   "describe": "Surf on the western shore, built from four single recorded waves.",
+   "describe": "Surf on the north and south shores and in the harbour, built from four single recorded waves.",
    "loudness": "integrated",
    "target_lufs": -20,
    "files": [
@@ -651,7 +651,7 @@
    "channels": 1,
    "volume_db": -25,
    "pitch": 1.0,
-   "describe": "Footfall on the paved road and the stone bridge.",
+   "describe": "Footfall on painted cobbles.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -701,7 +701,7 @@
    "channels": 1,
    "volume_db": -26,
    "pitch": 1.0,
-   "describe": "Footfall on wooden bridge planks.",
+   "describe": "Footfall on decks: bridges, piers, the jetty, logs and stepping stones.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -893,7 +893,7 @@
    "channels": 1,
    "volume_db": -23,
    "pitch": 2.0,
-   "describe": "A granary rat is struck.",
+   "describe": "A rat, hare or stoat is struck.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -913,7 +913,7 @@
    "channels": 1,
    "volume_db": -23,
    "pitch": 1.5,
-   "describe": "A granary rat falls.",
+   "describe": "A rat, hare or stoat falls.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -933,7 +933,7 @@
    "channels": 1,
    "volume_db": -18,
    "pitch": 1.5,
-   "describe": "A bristleback notices you: a low hiss.",
+   "describe": "A strider, bristleback, hound or mossback notices you: a low hiss.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -953,7 +953,7 @@
    "channels": 1,
    "volume_db": -18,
    "pitch": 1.5,
-   "describe": "A bristleback lunges to bite.",
+   "describe": "A strider, bristleback, hound or mossback lunges to bite.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -973,7 +973,7 @@
    "channels": 1,
    "volume_db": -19,
    "pitch": 1.0,
-   "describe": "A bristleback collapses.",
+   "describe": "A strider, bristleback, hound or mossback collapses.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -1190,7 +1190,7 @@
    "channels": 1,
    "volume_db": -22,
    "pitch": 1.0,
-   "describe": "A hammer on an anvil somewhere in town, heard in short bursts.",
+   "describe": "A hammer on an anvil in Kilnside or Threadmarket, heard in short bursts.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -1209,7 +1209,7 @@
    "channels": 1,
    "volume_db": -25,
    "pitch": 1.5,
-   "describe": "A hanging sign creaks in the wind.",
+   "describe": "A hanging sign by the font, or rigging in the Netting, creaks in the wind.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [

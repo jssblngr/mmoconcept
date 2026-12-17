@@ -7,7 +7,7 @@
    "loop": true,
    "volume_db": -12,
    "pitch_semitones": 0,
-   "describe": "Wind over open ground and through the firs. Meadow, forest, high road.",
+   "describe": "Wind over open ground and through the trees: the farms, the Highsward and Reedsward, the Wend and Gloamholt.",
    "files": [
     "res://audio/bed_country.ogg"
    ],
@@ -31,7 +31,7 @@
    "loop": true,
    "volume_db": -15,
    "pitch_semitones": 0,
-   "describe": "The same wind, sheltered between walls: darker and lower. Kettlewick and Gullcross.",
+   "describe": "The same wind, sheltered between walls: darker and lower. Tallowquay's quarters, and under the surf in the Netting.",
    "files": [
     "res://audio/bed_town.ogg"
    ],
@@ -55,7 +55,7 @@
    "loop": true,
    "volume_db": -12,
    "pitch_semitones": 0,
-   "describe": "Surf on the western shore, built from four single recorded waves.",
+   "describe": "Surf on the north and south shores and in the harbour, built from four single recorded waves.",
    "files": [
     "res://audio/bed_coast.ogg"
    ],
@@ -167,7 +167,7 @@
    "loop": false,
    "volume_db": -25,
    "pitch_semitones": 1.0,
-   "describe": "Footfall on the paved road and the stone bridge.",
+   "describe": "Footfall on painted cobbles.",
    "files": [
     "res://audio/step_stone_1.ogg",
     "res://audio/step_stone_2.ogg",
@@ -196,7 +196,7 @@
    "loop": false,
    "volume_db": -26,
    "pitch_semitones": 1.0,
-   "describe": "Footfall on wooden bridge planks.",
+   "describe": "Footfall on decks: bridges, piers, the jetty, logs and stepping stones.",
    "files": [
     "res://audio/step_wood_1.ogg",
     "res://audio/step_wood_2.ogg",
@@ -352,7 +352,7 @@
    "loop": false,
    "volume_db": -23,
    "pitch_semitones": 2.0,
-   "describe": "A granary rat is struck.",
+   "describe": "A rat, hare or stoat is struck.",
    "files": [
     "res://audio/rat_hurt.ogg"
    ],
@@ -376,7 +376,7 @@
    "loop": false,
    "volume_db": -23,
    "pitch_semitones": 1.5,
-   "describe": "A granary rat falls.",
+   "describe": "A rat, hare or stoat falls.",
    "files": [
     "res://audio/rat_die.ogg"
    ],
@@ -400,7 +400,7 @@
    "loop": false,
    "volume_db": -18,
    "pitch_semitones": 1.5,
-   "describe": "A bristleback notices you: a low hiss.",
+   "describe": "A strider, bristleback, hound or mossback notices you: a low hiss.",
    "files": [
     "res://audio/bristle_stir.ogg"
    ],
@@ -424,7 +424,7 @@
    "loop": false,
    "volume_db": -18,
    "pitch_semitones": 1.5,
-   "describe": "A bristleback lunges to bite.",
+   "describe": "A strider, bristleback, hound or mossback lunges to bite.",
    "files": [
     "res://audio/bristle_bite.ogg"
    ],
@@ -448,7 +448,7 @@
    "loop": false,
    "volume_db": -19,
    "pitch_semitones": 1.0,
-   "describe": "A bristleback collapses.",
+   "describe": "A strider, bristleback, hound or mossback collapses.",
    "files": [
     "res://audio/bristle_die.ogg"
    ],
@@ -661,7 +661,7 @@
    "loop": false,
    "volume_db": -22,
    "pitch_semitones": 1.0,
-   "describe": "A hammer on an anvil somewhere in town, heard in short bursts.",
+   "describe": "A hammer on an anvil in Kilnside or Threadmarket, heard in short bursts.",
    "files": [
     "res://audio/town_hammer.ogg"
    ],
@@ -685,7 +685,7 @@
    "loop": false,
    "volume_db": -25,
    "pitch_semitones": 1.5,
-   "describe": "A hanging sign creaks in the wind.",
+   "describe": "A hanging sign by the font, or rigging in the Netting, creaks in the wind.",
    "files": [
     "res://audio/town_creak_1.ogg",
     "res://audio/town_creak_2.ogg"
