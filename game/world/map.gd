@@ -4,10 +4,8 @@ extends RefCounted
 # The authored world: 64 m tiles the creator builds in world/tiles, read
 # from the plain data the bake writes in world/baked. Solo play, clients and
 # the server all read the same files; the server reads nothing else for
-# tiles and builds no visuals for them. Where a tile exists it wins over the
-# old map; elsewhere the old code-built map applies unchanged. Once a tile
-# holds a font marker the tiles are the whole world (tiled()) and the old
-# map's fixed places and rules (legacy.gd) no longer apply.
+# tiles and builds no visuals for them. The tiles are the whole world:
+# nothing lies beyond them. One of them holds the font marker.
 
 const Ground = preload("res://world/ground.gd")
 const TILE := Ground.TILE
@@ -17,7 +15,6 @@ const BODY := .28
 # A shore circle covers one blocked half-metre pixel (half its diagonal).
 const SHORE := .36
 const FORMAT := 1
-const Legacy = preload("res://legacy.gd")
 # Travellers rest at the font within this distance (as at the old well).
 const REST := 2.75
 
@@ -295,26 +292,28 @@ func region_at(p: Vector2) -> String:
 func arrival() -> Variant:
 	return arrivals[0].at if arrivals else null
 
-# The tiles are the whole world once one of them holds the font.
+# A complete world: one of the tiles holds the font (check() says so
+# otherwise, and the game will not start).
 func tiled() -> bool:
 	return not fonts.is_empty()
 
-# Where travellers rest and are healed.
+# Where travellers rest and are healed. Without a font marker (a mistake
+# check() reports) the arrival or the middle of the tiles stands in.
 func font_point() -> Vector2:
-	return fonts[0].at if tiled() else Legacy.FONT
+	if fonts:
+		return fonts[0].at
+	if arrivals:
+		return arrivals[0].at
+	return extent.get_center()
 
 # Where a fresh or departing traveller appears.
 func start_point() -> Vector2:
-	if tiled() and arrivals:
-		return arrivals[0].at
-	return Legacy.START
+	return arrivals[0].at if arrivals else font_point()
 
 # Where the i-th fresh online traveller appears, a step apart so a crowd
 # arriving together does not stand in one spot.
 func guest_point(i: int) -> Vector2:
-	if tiled():
-		return start_point()+Vector2(i%5*1.35-2.7,-1.3)
-	return Legacy.guest(i)
+	return start_point()+Vector2(i%5*1.35-2.7,-1.3)
 
 # Region markers in a stable order (tile, then name), for the development
 # jump. Each is {tile, name, region, at}.
@@ -346,6 +345,7 @@ func region_list() -> Array:
 func check() -> Array[String]:
 	var found: Array[String] = problems.duplicate()
 	if tiles.is_empty():
+		found.append("world/baked holds no tiles, so there is no world to play in. Open the project in the Godot editor and press F5 to bake world/tiles.")
 		return found
 	var Content = load("res://content.gd")
 	var creatures: Dictionary = Content.raw("creatures",{}).get("creatures",{}) if Content.raw("creatures",{}) is Dictionary else {}
@@ -389,7 +389,9 @@ func check() -> Array[String]:
 	for f in fonts:
 		if blocked(f.at):
 			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
-	if tiled():
+	if not tiled():
+		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
+	else:
 		if arrivals.is_empty():
 			found.append('world/tiles: there is a font marker ("%s" in %s) but no arrival marker, so nobody would know where to appear. Put one arrival marker beside the font.' % [fonts[0].name,label(fonts[0].tile)])
 		elif arrivals[0].at.distance_to(fonts[0].at)>REST-.25:

@@ -336,12 +336,9 @@ func restore_record(data):
 	if fight and checkpoint:
 		var c := checkpoint
 		var spot := Vector2(c.x,c.n)
-		# v4 was the only release with the eastern district at this latitude.
-		if data.version==4 and spot.y<3:
-			spot.y += fight.motion.SOUTH
 		# Before 9 every place was on the retired code-built map: wake at the
 		# font of the new world with everything else kept.
-		if data.version<9 and fight.motion.map.tiled():
+		if data.version<9:
 			spot = fight.motion.START
 		fight.motion.point = fight.motion.resume(spot)
 		var p = fight.player

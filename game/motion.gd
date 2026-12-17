@@ -2,11 +2,8 @@ extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
 const PITCH := 34.0
-const Legacy = preload("res://legacy.gd")
-# World north of the original Gullcross district's local origin.
-const SOUTH := Legacy.SOUTH
 # Where a fresh or departing traveller appears: the arrival marker beside the
-# font (world/map.gd), or the old map's start while no tile holds a font.
+# font (world/map.gd).
 static var START: Vector2 = preload("res://world/map.gd").shared().start_point()
 var point := START
 var velocity := Vector2.ZERO
@@ -22,11 +19,8 @@ var brake := 46.0
 const CELL := 12.0
 var circles := {}
 # The authored tile world (world/map.gd). Its edges and painted water hold
-# for every motion; its circles join the cell index in index_map, in cells
-# that never overlap the old map's.
+# for every motion; its circles join the cell index in index_map.
 var map = preload("res://world/map.gd").shared()
-# The old map's fixed rules apply while the tiles are not the whole world.
-var legacy: bool = not map.tiled()
 var fallback: Array = []
 
 func cell_at(p: Vector2) -> Vector2i:
@@ -37,7 +31,6 @@ func index_map():
 	for o in obstacles:
 		index_circle(o)
 	map = preload("res://world/map.gd").shared()
-	legacy = not map.tiled()
 	fallback = []
 	if map.circles:
 		fallback = obstacles+map.circles
@@ -61,7 +54,6 @@ func share_map(other):
 	walls = other.walls
 	circles = other.circles
 	map = other.map
-	legacy = other.legacy
 	fallback = other.fallback
 
 func near(p: Vector2) -> Array:
@@ -104,30 +96,11 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 				next.y = wall.position.y-.001
 			else:
 				next.y = wall.end.y
-	# Keep the old channel solid except on the deck. Slide along the bank or rail.
-	if legacy and Legacy.channel(next):
-		if abs(origin.y-55)>=4.3:
-			next.y = origin.y
-		else:
-			next.x = origin.x
-	if map:
-		next = map.keep(origin,next)
-	return bounds(next)
-
-# Tiles keep their own edges (map.keep). Off the tiles, the old map's bounds
-# apply while it exists; once the tiles are the whole world nothing lies
-# beyond them.
-func bounds(p: Vector2) -> Vector2:
-	if (map and map.covers(p)) or not legacy:
-		return p
-	return Legacy.bounds(p)
+	# Tiles keep their own edges and painted water; nothing lies beyond them.
+	return map.keep(origin,next)
 
 func clear_spot(p: Vector2) -> bool:
-	if p!=bounds(p) or (legacy and Legacy.channel(p)):
-		return false
-	if not legacy and not map.covers(p):
-		return false
-	if map and map.blocked(p):
+	if not map.covers(p) or map.blocked(p):
 		return false
 	for wall in walls:
 		if wall.has_point(p):

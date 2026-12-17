@@ -6,23 +6,17 @@ const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
-const Legacy = preload("res://legacy.gd")
 const Map = preload("res://world/map.gd")
 # Creature definitions live in data/creatures.json, names in data/names.json,
-# dens on the workshop tiles. While the old map is the world its dens come
-# first, from creatures.json, in a fixed order (town dens, rat nests, east
-# dens).
+# dens on the workshop tiles (den markers).
 static var CREATURES: Dictionary = Content.data("creatures")
 static var RAT: Dictionary = CREATURES.rat.kind
-static var NESTS: Array = CREATURES.rat.dens
 static var BRISTLEBACK: Dictionary = CREATURES.bristleback.kind
 const CONTACT := 1.25
-static var HOMES: Array = CREATURES.bristleback.dens
-static var EAST_DENS: Array = CREATURES.bristleback.east_dens
 const NORTH := Vector2(0,1)
 # How far a creature from a wild den roams on patrol.
 const WILD_REACH := 5.4
-# Rats (and the old town's two bristleback dens) keep closer to home.
+# Rats keep closer to home.
 const YARD_REACH := 2.75
 
 class Creature:
@@ -44,11 +38,11 @@ class Creature:
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
-	# Placed by a den marker on a workshop tile (world/map.gd), not by
-	# creatures.json. The old town's spawn rules don't apply to it.
+	# Placed by a den marker on a workshop tile (world/map.gd). Since 0.38c
+	# every creature is.
 	var tile := false
-	# From a wild den (every tile den, and the old map's eastern dens): roams
-	# WILD_REACH on patrol and does not shuffle aside while standing still.
+	# Not a rat: roams WILD_REACH on patrol and does not shuffle aside while
+	# standing still.
 	var wild := false
 	# The same number on every client and the server for as long as its den
 	# exists: from the tile, the den marker's name and its place in the den,
@@ -111,24 +105,8 @@ var message_time := 0.0
 func _init(map_motion: Motion = Motion.new()):
 	motion = map_motion
 	var map = Map.shared()
-	if not map.tiled():
-		for home in HOMES:
-			spiders.append(Creature.new(BRISTLEBACK,home))
-		actors.append_array(spiders)
-		for nest in NESTS:
-			var rat := Creature.new(RAT,nest)
-			rat.clock = nest.x*2.7
-			actors.append(rat)
-		# Append so all existing actor IDs, including the five rats, stay stable.
-		for den in EAST_DENS:
-			var spider := Creature.new(BRISTLEBACK,den)
-			spider.wild = true
-			actors.append(spider)
-			spiders.append(spider)
-		for i in actors.size():
-			actors[i].id = i+1
-	# Then the den markers on workshop tiles, in tile order. Identical on
-	# every client and the server because they read the same baked files.
+	# The den markers on workshop tiles, in tile order. Identical on every
+	# client and the server because they read the same baked files.
 	var used := {}
 	for den in map.dens:
 		if not CREATURES.has(den.creature) or not den.at.is_finite():
@@ -138,8 +116,7 @@ func _init(map_motion: Motion = Motion.new()):
 		for i in count:
 			var creature := Creature.new(kind,den_home(den,kind,i,count))
 			creature.tile = true
-			# Rats keep to their yard and shuffle aside like the old town's;
-			# everything else roams like the old eastern dens.
+			# Rats keep to their yard and shuffle aside; everything else roams.
 			creature.wild = kind!=RAT
 			creature.id = stable_id("%s/%s/%d" % [Map.tile_name(den.tile),den.name,i],used)
 			if kind==RAT:
@@ -180,14 +157,6 @@ func spawn_point(s: Creature) -> Vector2:
 	for attempt in 32:
 		var distance: float = sqrt(spawn_rng.randf())*s.definition.spread
 		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
-		if s.tile:
-			pass
-		elif s.definition==RAT:
-			# Leave room for short foraging runs inside the ruined walls.
-			if not Legacy.YARD.has_point(p):
-				continue
-		elif Legacy.on_road(p):
-			continue
 		if not motion.clear_spot(p):
 			continue
 		var occupied := false

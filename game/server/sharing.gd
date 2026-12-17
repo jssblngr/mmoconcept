@@ -178,6 +178,4 @@ static func region(p: Vector2) -> String:
 	var marked: String = map.region_at(p)
 	if marked and words.has(marked):
 		return words[marked]
-	if not map.tiled():
-		return preload("res://legacy.gd").region(p,words)
 	return ""

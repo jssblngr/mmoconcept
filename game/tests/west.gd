@@ -44,7 +44,7 @@ func run():
 	motion = Motion.new()
 	motion.index_map()
 	check(map.tiled() and map.tiles.size()==361,"the world is the 19 × 19 west region (%d tiles)" % map.tiles.size())
-	check(not motion.legacy and motion.obstacles.is_empty(),"nothing of the old map takes part")
+	check(motion.obstacles.is_empty() and motion.walls.is_empty(),"nothing of the old map takes part")
 	check(map.check().is_empty(),"the region passes the content check")
 	var started := Time.get_ticks_msec()
 	flood()

@@ -23,12 +23,15 @@ func run():
 	world.join("Thorn",3)
 	var a = world.people.Mara
 	var b = world.people.Thorn
+	# Beside Sella in the west region (0.38c), then out on the open green.
+	var sella: Vector2 = preload("res://residents.gd").PEOPLE.care.place+Vector2(1.45,-.7)
+	var open: Vector2 = preload("res://tests/places.gd").OPEN
 	for g in [a,b]:
 		g.book.learn(g.fight.RAT)
-		g.fight.motion.point = Vector2(48,22)
+		g.fight.motion.point = sella
 		world.action(g,1,"meet","care","")
 		world.action(g,2,"answer","care","Healer" if g==a else "Fighter")
-	b.fight.motion.point = Vector2(49.8,23)
+	b.fight.motion.point = sella+Vector2(1.8,1)
 	net.update_record(a.book.record(),[],{},"")
 	net.snapshot(world.snapshot())
 	scene.present(Vector2.ZERO,1./60)
@@ -39,13 +42,13 @@ func run():
 	net.online = false
 	scene.talk.hide()
 	net.online = true
-	b.fight.motion.point = Vector2(48,22)
+	b.fight.motion.point = sella
 	world.action(b,3,"answer","care","pledge Fighter")
 	world.action(a,4,"answer","care","pledge Healer")
 	b.book.add("fern")
 	b.book.change("fern",false)
-	a.fight.motion.point = Vector2(32,21)
-	b.fight.motion.point = Vector2(33.9,21.4)
+	a.fight.motion.point = open
+	b.fight.motion.point = open+Vector2(1.9,.4)
 	b.fight.player.facing = Vector2.LEFT
 	net.update_record(a.book.record(),[],{},"")
 	for i in 150:
@@ -89,11 +92,11 @@ func run():
 	if not scene.hero.halo.visible or net.others.Thorn.halo.visible:
 		quit(1)
 		return
-	# Turn together into a real bite and swing in the northern fields.
+	# Turn together into a real bite and swing out on the east field.
 	scene.zoom = 11
 	scene.age = 40
 	var foe = world.habitat.spiders[3]
-	foe.home = Vector2(159,scene.motion.SOUTH-11)
+	foe.home = Vector2(750,680)
 	foe.point = foe.home
 	b.fight.motion.point = foe.point+Vector2.LEFT*1.25
 	a.fight.motion.point = b.fight.motion.point+Vector2.LEFT*.81

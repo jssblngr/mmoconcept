@@ -159,11 +159,12 @@ func world(folder: String):
 	scene.play_as(body)
 	# 18 is where play starts and 11 its closest; 6 is the size the figures
 	# have in The Tidal Gate, closer than the game lets the camera come today.
-	for place in [["road",35,7],["gullcross",35,-26],["quay",13,-26],["madder",246,-27]]:
+	# West region (0.38c): the square, the quay, North Street and the forest edge.
+	for place in [["square",301.6,604],["quay",186,612],["street",300,640],["forest",1003,642]]:
 		for zoom: float in [18.0,11.0,6.0]:
 			for turn in (["a","b"] if zoom<7 else ["a"]):
 				scene.zoom = zoom
-				scene.motion.point = Vector2(place[1],place[2]+(scene.motion.SOUTH if place[2]<0 else 0))
+				scene.motion.point = Vector2(place[1],place[2])
 				scene.fight.player.facing = Vector2(.55,-.83) if turn=="a" else Vector2(-.7,.7)
 				scene.present(Vector2.ZERO,0)
 				for i in 3:

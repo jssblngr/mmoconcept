@@ -22,7 +22,6 @@ const VIEWS := [0,30,45]
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
-const Legacy = preload("res://legacy.gd")
 const World = preload("res://world.gd")
 var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
@@ -45,8 +44,6 @@ var talk := preload("res://conversation.gd").new()
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
 var stream
-# Where the development jump (F9) left the old map, to return to it.
-var away := Vector2.INF
 # The region marker the development jump last went to.
 var jumped := -1
 
@@ -124,8 +121,6 @@ func _ready():
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
-	if motion.legacy:
-		build_font()
 	fight.defeated.connect(reward)
 	add_child(talk)
 	talk.choose.connect(respond)
@@ -150,7 +145,7 @@ func _ready():
 			if "--"+body in OS.get_cmdline_user_args():
 				play_as.call_deferred(body)
 				break
-		# Development: start solo play at a region marker, -- --at=dock.
+		# Development: start solo play at a region marker, -- --at=netting.
 		for arg in OS.get_cmdline_user_args()+OS.get_cmdline_args():
 			if arg.begins_with("--at="):
 				jump.call_deferred(arg.trim_prefix("--at="))
@@ -320,9 +315,8 @@ func _unhandled_input(event):
 
 # Solo development jump to a region marker, for testing the world. F9 goes
 # to the next named region in turn, Shift+F9 to the previous one; `-- --at=id`
-# starts at the first marker of region id. While the old map is still the
-# world, one more F9 after the last marker returns to it. Like R, it is not
-# part of the game and does nothing online.
+# starts at the first marker of region id. Like R, it is not part of the
+# game and does nothing online.
 func jump(region: String):
 	if net or fight.player.health<=0:
 		return
@@ -341,21 +335,14 @@ func jump(region: String):
 			return
 	else:
 		var step := -1 if region=="-" else 1
-		var count := list.size()+(1 if motion.legacy else 0)
+		var count := list.size()
 		target = posmod(jumped+step,count) if jumped>=0 or step>0 else count-1
 	talk.hide()
 	stop()
-	if not motion.map.covers(motion.point):
-		away = motion.point
 	jumped = target
-	if target>=list.size():
-		jumped = -1
-		motion.point = motion.resume(away if away.is_finite() else motion.START)
-		fight.log_event("Back to the old map.")
-	else:
-		var mark: Dictionary = list[target]
-		motion.point = motion.resume(mark.at)
-		fight.log_event("Development jump · %s · %s (F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+	var mark: Dictionary = list[target]
+	motion.point = motion.resume(mark.at)
+	fight.log_event("Development jump · %s · %s (F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
 	if stream:
@@ -382,8 +369,6 @@ func bearing() -> String:
 	if marked:
 		var words: String = Content.names().regions.get(marked,marked)
 		area = words.left(1).to_upper()+words.substr(1)
-	elif motion.legacy:
-		area = Legacy.bearing(p,Content.names().places)
 	return area+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
@@ -473,23 +458,6 @@ func place_camera(focus: Vector3):
 
 func _process(_dt: float):
 	place_camera(hero.get_global_transform_interpolated().origin)
-
-func build_font():
-	# A low, walkable mosaic beneath a hovering brass eclipse.
-	var p := land.at(World.FONT.x,World.FONT.y)
-	for i in 12:
-		var a := TAU*i/12
-		land.part(land,BoxMesh.new(),p+Vector3(sin(a)*.74,.017,cos(a)*.74),Vector3(.36,.053,.16),"b79a66").rotation.y = a
-	var pool := CylinderMesh.new()
-	land.part(land,pool,p+Vector3.UP*.018,Vector3(1.36,.031,1.36),"278e80")
-	var halo := TorusMesh.new()
-	halo.inner_radius = .315
-	halo.outer_radius = .382
-	halo.rings = 30
-	halo.ring_segments = 8
-	land.part(land,halo,p+Vector3.UP*.79,Vector3.ONE,"e6b146").rotation.x = PI*.5
-	var light = land.part(land,SphereMesh.new(),p+Vector3.UP*.79,Vector3.ONE*.27,"85ffeb")
-	light.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func play_as(body: String):
 	hero.set_body(body)

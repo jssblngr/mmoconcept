@@ -40,9 +40,9 @@ const RANKS := {
 	"Vanguard":["physical"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 }
-const CREATURE := ["health","return_speed","radius","respawn","spread","xp","limit","drops","dens"]
+const CREATURE := ["health","return_speed","radius","respawn","spread","xp","limit","drops"]
 const FIGHTER := ["wake_delay","bite_interval","chase_speed","aggro_radius","patrol_speed",
-	"leash","give_up_distance","wake_leash","damage","guard_reduction","east_dens"]
+	"leash","give_up_distance","wake_leash","damage","guard_reduction"]
 const WHOLE := ["health","xp","limit"]
 
 static var _raw := {}
@@ -368,8 +368,6 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			c.say('%s has no name in names.json under creatures.' % where)
 		var kind := {"name":name,"id":id}
 		for key in keys:
-			if key in ["dens","east_dens"]:
-				continue
 			if key=="drops":
 				var drops := {}
 				var given: Dictionary = c.group(d,"drops",where)
@@ -382,10 +380,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 				kind[key] = c.whole(d,key,where,1 if key!="xp" else 0)
 			else:
 				kind[key] = c.number(d,key,where)
-		var entry := {"kind":kind,"dens":c.points(d,"dens",where,1)}
-		if id!="rat":
-			entry["east_dens"] = c.points(d,"east_dens",where,0)
-		out[id] = entry
+		out[id] = {"kind":kind}
 	if source.get("creatures") is Dictionary:
 		for id in NEEDED.creatures:
 			if not creatures.has(id):
@@ -508,24 +503,6 @@ class Checker:
 	func point(d: Dictionary,key: String,where: String) -> Vector2:
 		var v := numbers(d,key,2,where)
 		return Vector2(v[0],v[1]) if v.size()==2 else Vector2.ZERO
-
-	func points(d: Dictionary,key: String,where: String,least: int) -> Array:
-		if missing(d,key,where):
-			return []
-		var v = d[key]
-		var out := []
-		if not v is Array:
-			wrong(where,key,"a list of places like [[54.7, 22], [56.6, 23.1]]",v)
-			return out
-		for i in v.size():
-			var p = v[i]
-			if not p is Array or p.size()!=2 or not (p[0] is float or p[0] is int) or not (p[1] is float or p[1] is int):
-				say('%s: place %d in "%s" should be two numbers like [54.7, 22], not %s.' % [where,i+1,key,JSON.stringify(p)])
-				continue
-			out.append(Vector2(p[0],p[1]))
-		if v.size()<least:
-			say('%s: "%s" needs at least %d place.' % [where,key,least])
-		return out
 
 	# Replace {place} with its name. Unknown names are reported.
 	func fill(line: String,places: Dictionary,where: String) -> String:

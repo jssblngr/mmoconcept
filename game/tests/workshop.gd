@@ -279,7 +279,6 @@ func blocking():
 	var lone := Motion.new()
 	lone.map = Map.new()
 	lone.map.add(Vector2i(20,20),fixture(Vector2i(20,20),[]).data)
-	lone.legacy = false
 	var corner := Map.origin(Vector2i(20,20))
 	var south := walk(lone,corner+Vector2(28,3),Vector2(0,-1),3.0)
 	check(south.y>=corner.y and lone.map.covers(south),"south edge holds (%s)" % south)
@@ -288,7 +287,7 @@ func blocking():
 	# Crossing between two tiles is free: north up North Street over a seam.
 	var across := walk(m,Vector2(300,634),Vector2(0,1),2.0)
 	check(across.y>644,"walks across a tile edge (%s)" % across)
-	# The old map is untouched: its obstacle list and walls.
+	# Nothing but the tiles: no obstacle list of its own.
 	check(m.obstacles.is_empty() and m.fallback.size()==map.circles.size(),"a plain motion holds only tile circles")
 
 # ------------------------------------------------------------ heights
@@ -436,7 +435,7 @@ func regions():
 		for n in range(2,19*64,8):
 			if m.clear_spot(Vector2(x,n)) and Sharing.region(Vector2(x,n))=="":
 				unnamed += 1
-	check(unnamed==0,"old map regions unchanged")
+	check(unnamed==0,"every walkable point has a region (%d unnamed)" % unnamed)
 
 # ------------------------------------------------------------ the edge test
 

@@ -1,5 +1,5 @@
 {
-	"about": "Creatures. Their display names are in names.json. Times are seconds, distances metres, speeds metres per second. health is how many hits it takes (whole numbers). xp is the experience one kill gives a fresh traveller; limit is the practice at which it stops teaching (both whole numbers). drops: the chance of each item (from items.json) per kill, 0 to 1. dens: where each one lives, east and north as F3 shows it. One creature is made per den. The bristleback's dens near the town come first, then east_dens across the river.",
+	"about": "Creatures. Their display names are in names.json. Times are seconds, distances metres, speeds metres per second. health is how many hits it takes (whole numbers). xp is the experience one kill gives a fresh traveller; limit is the practice at which it stops teaching (both whole numbers). drops: the chance of each item (from items.json) per kill, 0 to 1. Where they live is set by den markers on the world tiles (world/tiles), not here.",
 	"creatures": {
 		"rat": {
 			"health": 1,
@@ -9,8 +9,7 @@
 			"spread": 1.15,
 			"xp": 12,
 			"limit": 180,
-			"drops": {"grain": 0.09},
-			"dens": [[54.7, 22], [56.6, 23.1], [57.3, 20.4], [58.6, 23.8], [59, 21.9]]
+			"drops": {"grain": 0.09}
 		},
 		"bristleback": {
 			"health": 5,
@@ -30,9 +29,7 @@
 			"give_up_distance": 7.0,
 			"wake_leash": 10.0,
 			"damage": 16.0,
-			"guard_reduction": 7.0,
-			"dens": [[53.6, 36], [46.4, 45]],
-			"east_dens": [[137, -156], [159, -154], [146, -182], [209, -155], [229, -148], [235, -168], [227, -189]]
+			"guard_reduction": 7.0
 		}
 	}
 }

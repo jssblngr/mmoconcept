@@ -94,11 +94,13 @@ func _initialize():
 	creatures = raw("creatures")
 	creatures.creatures.bristleback.health = "five"
 	creatures.creatures.bristleback.drops["silks"] = .2
-	creatures.creatures.bristleback.dens.append([1])
+	# Dens live on the tiles since 0.38c (workshop.gd checks den markers);
+	# a leftover list here is reported, not silently used.
+	creatures.creatures.bristleback["dens"] = [[53.6, 36]]
 	creature_problems = Content.problems_in("creatures",creatures)
 	caught(creature_problems,['creature "bristleback"','"health" should be a whole number','"five"'],"text for a number")
 	caught(creature_problems,['drops "silks"','Did you mean "silk"'],"unknown drop")
-	caught(creature_problems,['place 3 in "dens"'],"broken den")
+	caught(creature_problems,['creature "bristleback"','"dens" is not a setting'],"leftover den list")
 
 	# A teacher skill without numbers, and a teacher who is not a resident.
 	var teachers := raw("teachers")
