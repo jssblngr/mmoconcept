@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/tile.gd" id="1_2pk5n"]
+[ext_resource type="PackedScene" path="res://props/trees/pine.tscn" id="2_ippva"]
+[ext_resource type="PackedScene" path="res://props/trees/fir.tscn" id="4_8vgi0"]
+[ext_resource type="PackedScene" path="res://props/rocks/shale_flat.tscn" id="6_a1364"]
+
+[node name="Tile" type="Node3D" unique_id=1535543529]
+script = ExtResource("1_2pk5n")
+
+[node name="Props" type="Node3D" parent="." unique_id=551842677]
+
+[node name="Pine1" type="Node3D" parent="Props" unique_id=1193184120 instance=ExtResource("2_ippva")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 2.565, -52)
+height = 6.9
+seed = 31
+
+[node name="Fir1" type="Node3D" parent="Props" unique_id=1445306540 instance=ExtResource("4_8vgi0")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 10, 2.471, -48)
+
+[node name="Rock1" type="Node3D" parent="Props" unique_id=1857297761 instance=ExtResource("6_a1364")]
+transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, 52, 1.922, -30)
+
+[node name="Markers" type="Node3D" parent="." unique_id=564224732]

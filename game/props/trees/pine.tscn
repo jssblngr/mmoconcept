@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/pine.gd" id="1_lkfyo"]
+[ext_resource type="PackedScene" path="res://world/markers/footprint.tscn" id="2_puru8"]
+
+[node name="Pine" type="Node3D" unique_id=1193184120]
+script = ExtResource("1_lkfyo")
+
+[node name="Footprint" type="Node3D" parent="." unique_id=1142284331 instance=ExtResource("2_puru8")]
+radius = 0.34

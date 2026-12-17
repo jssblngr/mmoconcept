@@ -18,6 +18,10 @@ var brake := 46.0
 # collision order, including neighbors a contact correction could push into.
 const CELL := 12.0
 var circles := {}
+# The authored tile world (world/map.gd), or null for a plain test motion.
+# Its circles share the cell index; its cells never overlap the old map's.
+var map = null
+var fallback: Array = []
 
 func cell_at(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x/CELL),floori(p.y/CELL))
@@ -25,21 +29,32 @@ func cell_at(p: Vector2) -> Vector2i:
 func index_map():
 	circles.clear()
 	for o in obstacles:
-		var center := Vector2(o.x,o.y)
-		var reach := Vector2.ONE*(o.z+3)
-		var lo := cell_at(center-reach)
-		var hi := cell_at(center+reach)
-		for x in range(lo.x,hi.x+1):
-			for n in range(lo.y,hi.y+1):
-				var key := Vector2i(x,n)
-				if not circles.has(key):
-					circles[key] = []
-				circles[key].append(o)
+		index_circle(o)
+	map = preload("res://world/map.gd").shared()
+	fallback = []
+	if map.circles:
+		fallback = obstacles+map.circles
+		for o in map.circles:
+			index_circle(o)
 
-func share_map(map):
-	obstacles = map.obstacles
-	walls = map.walls
-	circles = map.circles
+func index_circle(o: Vector3):
+	var center := Vector2(o.x,o.y)
+	var reach := Vector2.ONE*(o.z+3)
+	var lo := cell_at(center-reach)
+	var hi := cell_at(center+reach)
+	for x in range(lo.x,hi.x+1):
+		for n in range(lo.y,hi.y+1):
+			var key := Vector2i(x,n)
+			if not circles.has(key):
+				circles[key] = []
+			circles[key].append(o)
+
+func share_map(other):
+	obstacles = other.obstacles
+	walls = other.walls
+	circles = other.circles
+	map = other.map
+	fallback = other.fallback
 
 func near(p: Vector2) -> Array:
 	return obstacles if circles.is_empty() else circles.get(cell_at(p),[])
@@ -64,8 +79,9 @@ func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
 			next += diff.normalized()*(o.z-diff.length())
 			# Overlapping border rocks can propagate a correction beyond
 			# the cell padding when starting inside inaccessible terrain.
-			if next.distance_squared_to(start)>9 and not is_same(candidates,obstacles):
-				return resolve_circles(start,obstacles)
+			var everything: Array = obstacles if fallback.is_empty() else fallback
+			if next.distance_squared_to(start)>9 and not is_same(candidates,everything):
+				return resolve_circles(start,everything)
 	return next
 
 func constrain(origin: Vector2, next: Vector2) -> Vector2:
@@ -86,16 +102,23 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 			next.y = origin.y
 		else:
 			next.x = origin.x
+	if map:
+		next = map.keep(origin,next)
 	return bounds(next)
 
 # The new southern district joins the old shelf only at the rock cut.
+# Tiles keep their own edges (map.keep).
 func bounds(p: Vector2) -> Vector2:
+	if map and map.covers(p):
+		return p
 	if p.y>=4:
 		return p.clamp(Vector2(9,4),Vector2(96,96))
 	return p.clamp(Vector2(9,SOUTH-63),Vector2(266,4))
 
 func clear_spot(p: Vector2) -> bool:
 	if p!=bounds(p) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
+		return false
+	if map and map.blocked(p):
 		return false
 	for wall in walls:
 		if wall.has_point(p):

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1_j06gu"]
+[ext_resource type="PackedScene" path="res://art/fir.glb" id="2_gfc1c"]
+[ext_resource type="Material" path="res://props/trees/needles.tres" id="3_needl"]
+
+[node name="Fir" type="Node3D" unique_id=1445306540]
+script = ExtResource("1_j06gu")
+surface = ExtResource("3_needl")
+
+[node name="Model" type="Node3D" parent="." unique_id=1174287177 instance=ExtResource("2_gfc1c")]
+transform = Transform3D(6.5, 0, 0, 0, 6.5, 0, 0, 0, 6.5, 0, 0, 0)

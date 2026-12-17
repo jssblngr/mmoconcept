@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/stone.gdshader" id="1_v8euf"]
+[ext_resource type="Texture2D" path="res://world/grain.tres" id="2_m8t6h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v8euf")
+shader_parameter/grain = ExtResource("2_m8t6h")

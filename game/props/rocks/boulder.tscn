@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1_sw8sh"]
+[ext_resource type="Material" path="res://props/stone.tres" id="2_1hrno"]
+[ext_resource type="PackedScene" path="res://art/shale0.glb" id="3_ih6s2"]
+
+[node name="Boulder" type="Node3D" unique_id=1214306161]
+script = ExtResource("1_sw8sh")
+surface = ExtResource("2_1hrno")
+
+[node name="Model" type="Node3D" parent="." unique_id=1684420282 instance=ExtResource("3_ih6s2")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)

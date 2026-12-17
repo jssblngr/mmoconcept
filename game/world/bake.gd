@@ -1,0 +1,456 @@
+extends RefCounted
+
+# Turns each tile the creator builds (world/tiles/<gx>_<gy>.tscn and its
+# two pictures) into the plain data file the game and the server read
+# (world/baked/<gx>_<gy>.json). Runs by itself when the game starts from the
+# editor (F5) for any tile whose scene, pictures or props changed, and from
+# the command line with `godot --headless -s world/rebake.gd`. Editor builds
+# only: exported games and servers read the baked files as they are.
+#
+# Also keeps props/props.json, the list of placeable props, up to date.
+
+const Map = preload("res://world/map.gd")
+const Ground = preload("res://world/ground.gd")
+const Shape = preload("res://world/shape.gd")
+const Footprint = preload("res://world/footprint.gd")
+const TileScript = preload("res://world/tile.gd")
+const VERSION := 1
+const PROPS := "res://props/"
+const MANIFEST := "res://props/props.json"
+const MARKERS := {
+	"res://world/markers/den.gd":"den",
+	"res://world/markers/resident.gd":"resident",
+	"res://world/markers/region.gd":"region",
+	"res://world/markers/arrival.gd":"arrival",
+}
+const RESIDENT := .24
+const ABOUT := "Written by the game from world/tiles/%s.tscn and its pictures whenever they change. Do not edit: change the tile and press F5."
+
+static func tile_keys() -> Array[Vector2i]:
+	var keys: Array[Vector2i] = []
+	for file in DirAccess.get_files_at(Map.SOURCES):
+		if file.get_extension()!="tscn":
+			continue
+		var key = Map.parse_name(file)
+		if key!=null:
+			keys.append(key)
+	keys.sort_custom(func(a,b): return a.y<b.y or (a.y==b.y and a.x<b.x))
+	return keys
+
+# Tile scenes whose names are not a grid place, so they would be ignored.
+static func strays() -> Array[String]:
+	var found: Array[String] = []
+	for file in DirAccess.get_files_at(Map.SOURCES):
+		if file.get_extension()=="tscn" and Map.parse_name(file)==null:
+			found.append("world/tiles/%s: a tile's name must be its place on the grid, like 8_9.tscn (east, then north). Rename it, or move it out of world/tiles." % file)
+	return found
+
+# Kinds and pixel heights for a tile, with problems for wrong pictures.
+static func source(key: Vector2i,problems: Array[String],folder:=Map.SOURCES) -> Array:
+	var out := TileScript.source_blank()
+	for which in ["ground","height"]:
+		var path: String = folder+Map.tile_name(key)+"_"+which+".png"
+		if not FileAccess.file_exists(path):
+			continue
+		var image := TileScript.read(path)
+		if image==null:
+			problems.append("world/tiles/%s_%s.png could not be opened. Save it again as a PNG." % [Map.tile_name(key),which])
+			continue
+		if image.get_width()!=Ground.PIXELS or image.get_height()!=Ground.PIXELS:
+			problems.append("world/tiles/%s_%s.png is %d × %d pixels. It must be %d × %d (one pixel is half a metre). Start from world/tiles/blank_%s.png." % [Map.tile_name(key),which,image.get_width(),image.get_height(),Ground.PIXELS,Ground.PIXELS,which])
+			continue
+		if which=="ground":
+			out[0] = Ground.classify(image)
+		else:
+			out[1] = Ground.elevations(image)
+	return out
+
+static func sources(keys: Array,problems: Array[String]) -> Dictionary:
+	var out := {}
+	for key in keys:
+		out[key] = source(key,problems)
+	return out
+
+# ------------------------------------------------------------ props list
+
+static func prop_files(folder:=PROPS) -> Array[String]:
+	var found: Array[String] = []
+	for dir in DirAccess.get_directories_at(folder):
+		found.append_array(prop_files(folder+dir+"/"))
+	for file in DirAccess.get_files_at(folder):
+		if file.begins_with("_"):
+			continue
+		if file.get_extension() in ["tscn","glb","gltf"]:
+			found.append(folder+file)
+	found.sort()
+	return found
+
+static func read_manifest() -> Dictionary:
+	var by_path := {}
+	if not FileAccess.file_exists(MANIFEST):
+		return by_path
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(MANIFEST))!=OK:
+		return by_path
+	var entries = parser.data
+	if entries is Dictionary and entries.get("props") is Array:
+		entries = entries.props
+	elif entries is Dictionary:
+		var listed := []
+		for id in entries:
+			if entries[id] is Dictionary:
+				var e: Dictionary = entries[id].duplicate()
+				e["id"] = e.get("id",id)
+				listed.append(e)
+		entries = listed
+	if not entries is Array:
+		return by_path
+	for e in entries:
+		if e is Dictionary and e.get("path") is String:
+			var path: String = e.path
+			if not path.begins_with("res://"):
+				path = "res://"+path.trim_prefix("game/")
+			by_path[path] = e
+	return by_path
+
+static func circles_from_entry(e: Dictionary) -> Array:
+	var out := []
+	var given = e.get("footprint")
+	if given is Array:
+		for c in given:
+			if c is Dictionary:
+				out.append(Vector3(float(c.get("x",0)),float(c.get("z",0)),float(c.get("r",0))))
+	return out
+
+# A library may give its own footprint (footprint_auto false or missing);
+# otherwise it is measured from the model.
+static func keeps_footprint(e: Dictionary) -> bool:
+	return e.get("footprint") is Array and e.get("footprint_auto",false)!=true
+
+static func refresh_manifest(problems: Array[String]) -> Dictionary:
+	var old := read_manifest()
+	var entries := []
+	var by_path := {}
+	for path in prop_files():
+		var e: Dictionary = old.get(path,{}).duplicate()
+		var scene = load(path)
+		if not scene is PackedScene:
+			problems.append("%s could not be opened as a prop." % path.trim_prefix("res://"))
+			continue
+		var node: Node = scene.instantiate()
+		# In the tree for a moment, so props the game builds in code exist.
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree:
+			tree.root.add_child(node)
+		var walk: bool = node.get("walk_through") if node.get("walk_through")!=null else bool(e.get("walk_through",false))
+		var circles: Array
+		if node.has_method("circles"):
+			circles = node.circles()
+		elif keeps_footprint(e):
+			circles = circles_from_entry(e)
+		else:
+			circles = Shape.footprint(node)
+		var listed := []
+		for c in circles:
+			listed.append({"x":snappedf(c.x,.01),"z":snappedf(c.y,.01),"r":snappedf(c.z,.01)})
+		var entry := {
+			"id":e.get("id",path.trim_prefix(PROPS).get_basename()),
+			"path":path.trim_prefix("res://"),
+			"footprint":listed,
+			"footprint_auto":not keeps_footprint(e) or node.has_method("circles"),
+			"walk_through":walk,
+			"triangles":Shape.triangles(node),
+			"source":str(e.get("source","")),
+			"licence":str(e.get("licence",e.get("license",""))),
+		}
+		node.free()
+		for key in e:
+			if not entry.has(key) and key!="license":
+				entry[key] = e[key]
+		if entry.source.strip_edges()=="" or entry.licence.strip_edges()=="":
+			problems.append('props/props.json, prop "%s": write where it came from in "source" and its licence in "licence" (for your own work, for example "made for this game" and "ours").' % entry.id)
+		entries.append(entry)
+		by_path[path] = entry
+	var lines := ["{",
+		'\t"about": "Every placeable prop under props/. The game fills in id, path, footprint (circles in metres: x east, z south, r radius, measured from the base of the model unless footprint_auto is false), walk_through and triangles. Whoever adds a prop writes source and licence.",',
+		'\t"props": [']
+	for k in entries.size():
+		lines.append("\t\t"+JSON.stringify(entries[k],"",false)+("," if k<entries.size()-1 else ""))
+	lines.append("\t]")
+	lines.append("}")
+	write_if_changed(MANIFEST,"\n".join(lines)+"\n")
+	return by_path
+
+static func write_if_changed(path: String,text: String) -> bool:
+	if FileAccess.file_exists(path) and FileAccess.get_file_as_string(path)==text:
+		return false
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
+	var temp := path+".new"
+	var f := FileAccess.open(temp,FileAccess.WRITE)
+	if not f:
+		return false
+	f.store_string(text)
+	f.close()
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(temp),ProjectSettings.globalize_path(path))==OK
+
+# ------------------------------------------------------------ one tile
+
+# The bake of one tile from its node tree. sources holds kinds and heights
+# for this tile and any neighbours (edge heights are shared).
+static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
+	var problems: Array[String] = []
+	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
+	var own: Array = sources.get(key,TileScript.source_blank())
+	data["ground"] = Ground.write_rows(own[0])
+	var all := sources.duplicate()
+	all[key] = own
+	var posts := Ground.posts(key,all)
+	var rows := []
+	for j in Ground.POSTS:
+		var row := []
+		for i in Ground.POSTS:
+			row.append(int(round(posts[j*Ground.POSTS+i]*100)))
+		rows.append(row)
+	data["heights"] = rows
+	var found := {"circles":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"used":[]}
+	walk(key,root,root,manifest,found,problems)
+	for group in ["circles","dens","residents","regions","arrivals"]:
+		data[group] = found[group]
+	return {"data":data,"problems":problems,"used":found.used}
+
+static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found: Dictionary,problems: Array[String]):
+	var corner := Map.origin(key)
+	for child in node.get_children():
+		if String(child.name).begins_with("_"):
+			continue
+		var script = child.get_script()
+		var path: String = script.resource_path if script else ""
+		var t := Shape.relative(child,root)
+		var at := corner+Vector2(t.origin.x,-t.origin.z)
+		var inside := t.origin.x>=0 and t.origin.x<=Map.TILE and t.origin.z<=0 and t.origin.z>=-Map.TILE
+		var name := String(child.name)
+		if MARKERS.has(path):
+			var kind: String = MARKERS[path]
+			if not inside:
+				problems.append('%s, %s marker "%s" is outside the tile. Move it back inside the 64 m square.' % [Map.label(key),kind,name])
+				continue
+			var spot := [snappedf(at.x,.001),snappedf(at.y,.001)]
+			match kind:
+				"den": found.dens.append({"name":name,"creature":str(child.creature),"count":int(child.count),"at":spot})
+				"resident":
+					found.residents.append({"name":name,"resident":str(child.resident),"at":spot})
+					# Solid like the old map's residents (landscape.solid r .24).
+					found.circles.append([spot[0],spot[1],snappedf(RESIDENT+Map.BODY,.001)])
+				"region": found.regions.append({"name":name,"region":str(child.region),"at":spot})
+				"arrival": found.arrivals.append({"name":name,"at":spot})
+			continue
+		if script==Footprint:
+			add_circles(found,corner,t,[Vector3(0,0,child.radius)])
+			continue
+		if child.scene_file_path:
+			prop(key,root,child,t,inside,manifest,found,problems)
+			continue
+		walk(key,root,child,manifest,found,problems)
+
+static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool,manifest: Dictionary,found: Dictionary,problems: Array[String]):
+	var path := node.scene_file_path
+	if not path in found.used:
+		found.used.append(path)
+	if not inside:
+		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 64 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
+		return
+	var entry: Dictionary = manifest.get(path,{})
+	var walk_through = node.get("walk_through")
+	if walk_through==null:
+		walk_through = bool(entry.get("walk_through",false))
+	if walk_through:
+		return
+	var circles := []
+	for f in node.find_children("*","Node3D",true,false):
+		if f.get_script()==Footprint:
+			var ft := Shape.relative(f,node)
+			var s := maxf(absf(ft.basis.get_scale().x),absf(ft.basis.get_scale().z))
+			circles.append(Vector3(ft.origin.x,ft.origin.z,f.radius*s))
+	if circles.is_empty():
+		if node.has_method("circles"):
+			circles = node.circles()
+		elif keeps_footprint(entry):
+			circles = circles_from_entry(entry)
+		else:
+			circles = Shape.cached(path,node)
+	if circles.is_empty():
+		problems.append('%s, prop "%s" has no footprint (its model has no base the game can measure). Add a Footprint circle to it, or tick Walk Through.' % [Map.label(key),node.name])
+	add_circles(found,Map.origin(key),t,circles)
+
+static func add_circles(found: Dictionary,corner: Vector2,t: Transform3D,circles: Array):
+	var s := maxf(absf(t.basis.get_scale().x),absf(t.basis.get_scale().z))
+	for c in circles:
+		var p := t*Vector3(c.x,0,c.y)
+		found.circles.append([snappedf(corner.x+p.x,.001),snappedf(corner.y-p.z,.001),snappedf(c.z*s+Map.BODY,.001)])
+
+# Files whose change means the tile must be baked again.
+static func inputs(key: Vector2i,used: Array,manifest: Dictionary) -> Dictionary:
+	var out := {"bake":VERSION}
+	var files := surroundings(key)
+	for path in used:
+		files.append(path)
+		for dep in ResourceLoader.get_dependencies(path):
+			var file: String = dep.get_slice("::",dep.get_slice_count("::")-1)
+			if file.get_extension() in ["tscn","scn","glb","gltf"]:
+				files.append(file)
+		if manifest.has(path):
+			out["props.json "+manifest[path].id] = JSON.stringify(manifest[path].footprint).md5_text()
+	for file in files:
+		var short: String = file.trim_prefix("res://")
+		if FileAccess.file_exists(file):
+			# Only whether a neighbour exists matters, not its contents.
+			out[short] = "yes" if file.get_extension()=="tscn" and file!=Map.scene_path(key) and file.begins_with(Map.SOURCES) else FileAccess.get_md5(file)
+	return out
+
+# Quick check before baking: the files the last bake used are unchanged and
+# no neighbour appeared or vanished.
+static func unchanged(key: Vector2i,old: Dictionary,manifest: Dictionary) -> bool:
+	if old.is_empty() or old.get("format")!=float(Map.FORMAT) or not old.get("inputs") is Dictionary:
+		return false
+	var given: Dictionary = old.inputs
+	if given.get("bake")!=float(VERSION):
+		return false
+	var ids := {}
+	for path in manifest:
+		ids[manifest[path].id] = manifest[path]
+	for k in given:
+		if k=="bake":
+			continue
+		if k.begins_with("props.json "):
+			var e = ids.get(k.trim_prefix("props.json "))
+			if e==null or JSON.stringify(e.footprint).md5_text()!=given[k]:
+				return false
+			continue
+		var file: String = "res://"+k
+		if not FileAccess.file_exists(file):
+			return false
+		var expect: String = "yes" if file.get_extension()=="tscn" and file!=Map.scene_path(key) and file.begins_with(Map.SOURCES) else FileAccess.get_md5(file)
+		if given[k]!=expect:
+			return false
+	for file in surroundings(key):
+		if FileAccess.file_exists(file) and not given.has(file.trim_prefix("res://")):
+			return false
+	return true
+
+static func surroundings(key: Vector2i) -> Array:
+	var files := [Map.scene_path(key)]
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			for which in ["ground","height"]:
+				files.append(Map.SOURCES+Map.tile_name(key+Vector2i(dx,dy))+"_"+which+".png")
+			if dx!=0 or dy!=0:
+				files.append(Map.scene_path(key+Vector2i(dx,dy)))
+	return files
+
+static func text(key: Vector2i,data: Dictionary,given_inputs: Dictionary) -> String:
+	var lines := ["{"]
+	lines.append('\t"about": %s,' % JSON.stringify(ABOUT % Map.tile_name(key)))
+	lines.append('\t"format": %d,' % Map.FORMAT)
+	lines.append('\t"tile": %s,' % JSON.stringify(data.tile))
+	lines.append('\t"inputs": %s,' % JSON.stringify(given_inputs,"",true))
+	var groups := ["ground","heights","circles","dens","residents","regions","arrivals"]
+	for g in groups.size():
+		var group: String = groups[g]
+		var items: Array = data[group]
+		var end := "," if g<groups.size()-1 else ""
+		if items.is_empty():
+			lines.append('\t"%s": []%s' % [group,end])
+			continue
+		lines.append('\t"%s": [' % group)
+		for k in items.size():
+			lines.append("\t\t"+JSON.stringify(items[k],"",false)+("," if k<items.size()-1 else ""))
+		lines.append("\t]"+end)
+	lines.append("}")
+	return "\n".join(lines)+"\n"
+
+static func baked_path(key: Vector2i) -> String:
+	return Map.BAKED+Map.tile_name(key)+".json"
+
+static func committed(key: Vector2i) -> Dictionary:
+	var path := baked_path(key)
+	if not FileAccess.file_exists(path):
+		return {}
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(path))!=OK or not parser.data is Dictionary:
+		return {}
+	return parser.data
+
+# Bake one tile from its files. Returns {text, data, inputs, problems}.
+static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary) -> Dictionary:
+	var problems: Array[String] = []
+	var scene = ResourceLoader.load(Map.scene_path(key),"",ResourceLoader.CACHE_MODE_REPLACE)
+	if not scene is PackedScene or not scene.can_instantiate():
+		problems.append("%s could not be opened. Open it in the editor to see why." % Map.label(key))
+		return {"problems":problems}
+	var root: Node = scene.instantiate()
+	var result := describe(key,root,all_sources,manifest)
+	root.free()
+	problems.append_array(result.problems)
+	var given := inputs(key,result.used,manifest)
+	return {"text":text(key,result.data,given),"data":result.data,"inputs":given,"problems":problems}
+
+static func same_gameplay(a: Dictionary,b: Dictionary) -> bool:
+	return JSON.stringify(Map.gameplay(a))==JSON.stringify(Map.gameplay(b))
+
+static func parse(text_: String) -> Dictionary:
+	var parser := JSON.new()
+	return parser.data if parser.parse(text_)==OK and parser.data is Dictionary else {}
+
+# Bake every tile that changed (all when forced), remove bakes of deleted
+# tiles and read the world again. Returns problems in plain words.
+static func refresh(force:=false) -> Array[String]:
+	var problems: Array[String] = []
+	# Only in a source checkout: an exported game has project.binary instead.
+	if not FileAccess.file_exists("res://project.godot"):
+		return problems
+	problems.append_array(strays())
+	var manifest := refresh_manifest(problems)
+	var keys := tile_keys()
+	var all_sources := sources(keys,problems)
+	for key in keys:
+		var old := committed(key)
+		if not force and unchanged(key,old,manifest):
+			continue
+		var result := bake(key,manifest,all_sources)
+		problems.append_array(result.problems)
+		if result.problems:
+			continue
+		write_if_changed(baked_path(key),result.text)
+	# A deleted tile's bake goes too (never all of them at once: an empty
+	# list more likely means the folder could not be read).
+	if keys:
+		for key in Map.baked_files(Map.BAKED):
+			if not key in keys and not FileAccess.file_exists(Map.scene_path(key)):
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(baked_path(key)))
+	Map.reread()
+	return problems
+
+# For the workshop suite: every committed bake matches a fresh bake of its
+# tile, and every tile has one. Nothing is written.
+static func stale() -> Array[String]:
+	var found: Array[String] = []
+	var problems: Array[String] = []
+	var manifest := read_manifest()
+	var keys := tile_keys()
+	var all_sources := sources(keys,problems)
+	for key in keys:
+		var old := committed(key)
+		if old.is_empty():
+			found.append("%s has no baked file in world/baked. Press F5 in the editor." % Map.label(key))
+			continue
+		var result := bake(key,manifest,all_sources)
+		found.append_array(result.problems)
+		if result.problems:
+			continue
+		if not same_gameplay(old,parse(result.text)):
+			found.append("world/baked/%s.json is out of date with %s. Press F5 in the editor (or run world/rebake.gd) and commit the result." % [Map.tile_name(key),Map.label(key)])
+	for key in Map.baked_files(Map.BAKED):
+		if not key in keys:
+			found.append("world/baked/%s.json has no tile scene. Delete it, or press F5 in the editor." % Map.tile_name(key))
+	found.append_array(problems)
+	return found

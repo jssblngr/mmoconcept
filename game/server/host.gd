@@ -147,6 +147,8 @@ func start(args):
 		console.start(read_console)
 	started = true
 	log_line("Kettlewick listening %s UDP %d · %s · %s registration · data %s" % [settings.values.bind_address,settings.values.port,Protocol.version(),settings.values.registration,ProjectSettings.globalize_path(vault.root)])
+	var tiles = preload("res://world/map.gd").shared()
+	log_line("World tiles %d · tile check %s" % [tiles.tiles.size(),Protocol.map_digest().left(12)])
 	if not vault.accounts and settings.values.registration=="invite":
 		log_line("No accounts yet. Type invite and press Return to make the first invitation code.")
 	log_line("Type help for commands. Type stop to save and close.")
@@ -304,6 +306,8 @@ func authenticate(peer: int,data: PackedByteArray):
 		if not protocol is float or int(protocol)!=Protocol.PROTOCOL or not version is String or version!=Protocol.version():
 			var theirs: String = version.left(24) if version is String else "unknown"
 			return deny(peer,"version","This game is version %s but the server runs %s. Ask your host for the matching download." % [theirs,Protocol.version()])
+		if msg.get("map")!=Protocol.map_digest():
+			return deny(peer,"map","This game's world tiles differ from the server's, although both are %s. Ask your host for the matching download." % Protocol.version())
 		gate.hello = true
 		reply(peer,{"op":"welcome","name":settings.values.name,"motd":settings.values.motd,"version":Protocol.version(),
 			"registration":settings.values.registration,"certificate":cert_pem,"dev":dev})

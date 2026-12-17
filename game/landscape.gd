@@ -9,7 +9,13 @@ var rng := RandomNumberGenerator.new()
 var stone_material := ShaderMaterial.new()
 var tiles := {}
 
+# Workshop tiles (world/map.gd) carry their own baked heights.
+var map = preload("res://world/map.gd").shared()
+var workshop: Rect2 = map.extent
+
 func ground(x: float,n: float) -> float:
+	if workshop.has_area() and workshop.has_point(Vector2(x,n)) and map.covers(Vector2(x,n)):
+		return map.height(Vector2(x,n))
 	if n<=0:
 		if n>SOUTH:
 			var slope := smoothstep(0,22,-n)*smoothstep(0,20,n-SOUTH)

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1_6jfcc"]
+[ext_resource type="Material" path="res://props/stone.tres" id="2_s33xk"]
+[ext_resource type="PackedScene" path="res://art/shale1.glb" id="3_mq0ht"]
+
+[node name="ShaleFlat" type="Node3D" unique_id=1857297761]
+script = ExtResource("1_6jfcc")
+surface = ExtResource("2_s33xk")
+
+[node name="Model" type="Node3D" parent="." unique_id=1980512970 instance=ExtResource("3_mq0ht")]

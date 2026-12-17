@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/prop.gd" id="1_j4vat"]
+[ext_resource type="Material" path="res://props/stone.tres" id="2_mlqx1"]
+[ext_resource type="PackedScene" path="res://art/old_arch.glb" id="3_8be14"]
+
+[node name="Arch" type="Node3D" unique_id=320739653]
+script = ExtResource("1_j4vat")
+surface = ExtResource("2_mlqx1")
+
+[node name="Model" type="Node3D" parent="." unique_id=737712039 instance=ExtResource("3_8be14")]

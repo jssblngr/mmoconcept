@@ -50,7 +50,7 @@ class Conn:
 
 	func on_authenticating(_id):
 		if greet:
-			auth(hello if hello else {"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()})
+			auth(hello if hello else {"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest()})
 
 	func auth(message: Dictionary):
 		mp.send_auth(1,Protocol.auth_bytes(message))
@@ -177,6 +177,21 @@ func first():
 	await wait(func(): return old.state!="connecting",3)
 	check(old.state!="connected","mismatched client disconnected")
 	old.shut()
+	# Same version, different workshop tiles (0.38.1): refused and explained.
+	var changed: String = ("1" if Protocol.map_digest().begins_with("0") else "0")+Protocol.map_digest().substr(1)
+	for tiles in [changed,""]:
+		var other := Conn.new()
+		other.hello = {"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()}
+		if tiles:
+			other.hello["map"] = tiles
+		serial += 1
+		other.open(self,"c%d" % serial,port,pem)
+		await wait(func(): return other.last_auth("denied") or other.state=="failed")
+		var refusal := other.last_auth("denied")
+		check(refusal.get("code")=="map" and "tiles" in str(refusal.get("text")),"different world tiles refused "+("(changed)" if tiles else "(none sent)"))
+		await wait(func(): return other.state!="connecting",3)
+		check(other.state!="connected","client with other tiles disconnected")
+		other.shut()
 	var rude := Conn.new()
 	rude.greet = false
 	serial += 1
@@ -213,7 +228,7 @@ func first():
 	# afterwards is processed or postpones that.
 	var pest := open()
 	await wait(func(): return pest.last_auth("welcome"))
-	pest.auth({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()})
+	pest.auth({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest()})
 	for i in 6:
 		pest.raw_auth(PackedByteArray([0x7B,0xFF,0xFE,0x7D]))
 	await wait(func(): return pest.state!="connecting",4)

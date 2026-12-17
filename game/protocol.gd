@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 5
+const PROTOCOL := 6
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -29,9 +29,14 @@ const CH_RELIABLE := 0
 const CH_STEER := 1
 const CH_SNAPSHOT := 2
 
+# Client and server must hold the same workshop tiles (world/baked). The
+# hello carries this digest and the server refuses a different one.
+static func map_digest() -> String:
+	return preload("res://world/map.gd").shared().digest
+
 static func version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version",""))
-	return v if v else "0.38.0"
+	return v if v else "0.38.1"
 
 # Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
 static func clean_pem(text: String) -> String:

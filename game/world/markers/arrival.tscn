@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/markers/arrival.gd" id="1_71kx2"]
+
+[node name="Arrival" type="Node3D" unique_id=1438026369]
+script = ExtResource("1_71kx2")

@@ -1,0 +1,5 @@
+{
+	"about": "Every placeable prop under props/. The game fills in id, path, footprint (circles in metres: x east, z south, r radius, measured from the base of the model unless footprint_auto is false), walk_through and triangles. Whoever adds a prop writes source and licence.",
+	"props": [
+	]
+}

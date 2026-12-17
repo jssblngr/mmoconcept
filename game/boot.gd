@@ -8,18 +8,27 @@ extends Node
 const Content = preload("res://content.gd")
 
 func _ready():
+	# Deferred: baking briefly adds props to the tree, which is busy in _ready.
+	start.call_deferred()
+
+func start():
 	var admin := "admin" in OS.get_cmdline_user_args()
 	# The host's admin tool still opens, so backups and accounts stay reachable.
 	var problems: Array[String] = []
 	if not admin:
-		problems = Content.check()
+		# From the editor (or a source checkout), bake workshop tiles that
+		# changed. Exported games and servers use the baked files as shipped
+		# (an export has project.binary instead of project.godot).
+		if OS.has_feature("editor") and FileAccess.file_exists("res://project.godot"):
+			problems = preload("res://world/bake.gd").refresh()
+		problems.append_array(Content.check())
 	if problems:
 		refuse(problems)
 		return
 	get_tree().change_scene_to_file.call_deferred("res://server/admin.tscn" if admin else "res://coast.tscn")
 
 func refuse(problems: Array[String]):
-	var headline := "A data file needs fixing before the world can start:"
+	var headline := "A data file or workshop tile needs fixing before the world can start:"
 	if DisplayServer.get_name()=="headless":
 		printerr(headline)
 		for line in problems:
@@ -37,5 +46,5 @@ func refuse(problems: Array[String]):
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.add_theme_font_size_override("font_size",17)
 	text.add_theme_color_override("font_color",Color("f3e7c9"))
-	text.text = headline+"\n\n"+"\n\n".join(problems)+"\n\nFix the file in a text editor, save it and press F5 again. The files are in the game's data folder."
+	text.text = headline+"\n\n"+"\n\n".join(problems)+"\n\nFix it and press F5 again. Data files are in the game's data folder (any text editor); tiles are in world/tiles (open them in Godot)."
 	page.add_child(text)

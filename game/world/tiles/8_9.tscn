@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/tile.gd" id="1_t0sw7"]
+[ext_resource type="PackedScene" path="res://props/trees/pine.tscn" id="2_33b1g"]
+[ext_resource type="PackedScene" path="res://props/rocks/boulder.tscn" id="4_niqgf"]
+[ext_resource type="PackedScene" path="res://world/markers/region.tscn" id="7_pn3iv"]
+
+[node name="Tile" type="Node3D" unique_id=351334052]
+script = ExtResource("1_t0sw7")
+
+[node name="Props" type="Node3D" parent="." unique_id=1047173721]
+
+[node name="Pine1" type="Node3D" parent="Props" unique_id=1193184120 instance=ExtResource("2_33b1g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.576, -20)
+height = 7.4
+seed = 21
+
+[node name="Pine2" type="Node3D" parent="Props" unique_id=1045596803 instance=ExtResource("2_33b1g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 1.937, -26)
+height = 6.2
+seed = 22
+
+[node name="Pine3" type="Node3D" parent="Props" unique_id=832505163 instance=ExtResource("2_33b1g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.639, -42)
+height = 5.8
+seed = 23
+
+[node name="Rock1" type="Node3D" parent="Props" unique_id=1214306161 instance=ExtResource("4_niqgf")]
+transform = Transform3D(1.1464039, 0, 0.35462427, 0, 1.2, 0, -0.35462427, 0, 1.1464039, 44, 2.949, -46)
+
+[node name="Markers" type="Node3D" parent="." unique_id=2018508727]
+
+[node name="TheRise" type="Node3D" parent="Markers" unique_id=229743259 instance=ExtResource("7_pn3iv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.733, -44)
+region = "hollow_rise"

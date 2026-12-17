@@ -42,6 +42,10 @@ var neighbors := preload("res://neighbors.gd").new()
 var talk := preload("res://conversation.gd").new()
 
 var net
+# Workshop tiles near the traveller (clients and solo; never the server).
+var stream
+# Where F9 left the old map, to return to it.
+var away := Vector2.INF
 
 func _ready():
 	var args := OS.get_cmdline_user_args()
@@ -68,8 +72,14 @@ func _ready():
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
-	neighbors.populate(land)
+	var serving: bool = net!=null and net.name=="Host"
+	neighbors.populate(land,not serving)
 	motion.index_map()
+	if not serving:
+		stream = preload("res://world/stream.gd").new()
+		stream.name = "Workshop"
+		stream.coast = self
+		add_child(stream)
 	if get_tree().current_scene==self:
 		fight.populate()
 	add_child(hero)
@@ -82,6 +92,10 @@ func _ready():
 		glint.rotation.y = a
 		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	for creature in fight.actors:
+		# The server draws nothing for creatures from workshop tiles.
+		if creature.tile and serving:
+			creatures.append(null)
+			continue
 		var model = preload("res://beast.gd").new()
 		add_child(model)
 		model.build(creature.definition == Encounter.RAT)
@@ -132,6 +146,9 @@ func _ready():
 			if "--"+body in OS.get_cmdline_user_args():
 				play_as.call_deferred(body)
 				break
+		# Development: start solo play in the workshop tiles, -- --workshop.
+		if "--workshop" in OS.get_cmdline_user_args() or "--workshop" in OS.get_cmdline_args():
+			workshop.call_deferred(true)
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
@@ -265,6 +282,10 @@ func _unhandled_input(event):
 				else:
 					play_as(next)
 			KEY_B: fight.log_event(bearing())
+			KEY_F9:
+				# Development, solo only: to the workshop tiles and back.
+				if not net:
+					workshop(not motion.map.covers(motion.point))
 			KEY_F6:
 				if net:
 					net.return_to_select()
@@ -292,6 +313,32 @@ func _unhandled_input(event):
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
 
+# Solo development jump between the old map and the workshop tiles' arrival
+# marker. Like R, it is not part of the game and does nothing online.
+func workshop(enter: bool):
+	if net or fight.player.health<=0:
+		return
+	var map = motion.map
+	if enter and (not map or map.arrival()==null):
+		fight.log_event("No workshop tile has an arrival marker yet.")
+		return
+	if enter==map.covers(motion.point):
+		return
+	talk.hide()
+	stop()
+	if enter:
+		away = motion.point
+		motion.point = motion.resume(map.arrival())
+		fight.log_event("The workshop · F9 takes you back.")
+	else:
+		motion.point = motion.resume(away if away.is_finite() else motion.START)
+		fight.log_event("Back from the workshop.")
+	fight.engaged = null
+	if stream:
+		stream.update(motion.point)
+	persist()
+	present(Vector2.ZERO,0.0)
+
 func survey(enabled: bool):
 	surveying = enabled
 	hud.visible = not enabled
@@ -308,7 +355,11 @@ func bearing() -> String:
 	# Place names come from data/names.json.
 	var places: Dictionary = Content.names().places
 	var area: String = places.kettlewick_coast
-	if p.y<3 and p.y>motion.SOUTH+4:
+	var marked: String = motion.map.region_at(p) if motion.map else ""
+	if marked:
+		var words: String = Content.names().regions.get(marked,marked)
+		area = words.left(1).to_upper()+words.substr(1)
+	elif p.y<3 and p.y>motion.SOUTH+4:
 		area = places.salt_head if p.x<35 else places.high_road
 	elif p.y<3:
 		p.y -= motion.SOUTH

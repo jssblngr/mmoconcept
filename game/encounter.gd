@@ -37,6 +37,9 @@ class Creature:
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
+	# Placed by a den marker on a workshop tile (world/map.gd), not by
+	# creatures.json. The old town's spawn rules don't apply to it.
+	var tile := false
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -104,13 +107,29 @@ func _init(map_motion: Motion = Motion.new()):
 		var spider := Creature.new(BRISTLEBACK,den)
 		actors.append(spider)
 		spiders.append(spider)
+	# Then the den markers on workshop tiles, in tile order. Identical on
+	# every client and the server because they read the same baked files.
+	for den in preload("res://world/map.gd").shared().dens:
+		if not CREATURES.has(den.creature) or not den.at.is_finite():
+			continue
+		var kind: Dictionary = CREATURES[den.creature].kind
+		for i in clampi(den.count,1,12):
+			var creature := Creature.new(kind,den.at)
+			creature.tile = true
+			if kind==RAT:
+				creature.clock = den.at.x*2.7+i
+			actors.append(creature)
+			if kind!=RAT:
+				spiders.append(creature)
 
 # Sample around the original habitat, never the last kill or the player.
 func spawn_point(s: Creature) -> Vector2:
 	for attempt in 32:
 		var distance: float = sqrt(spawn_rng.randf())*s.definition.spread
 		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
-		if s.definition==RAT:
+		if s.tile:
+			pass
+		elif s.definition==RAT:
 			# Leave room for short foraging runs inside the ruined walls.
 			if not Rect2(54,20.15,5,4.35).has_point(p):
 				continue

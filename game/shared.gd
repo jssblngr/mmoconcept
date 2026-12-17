@@ -89,7 +89,7 @@ func start(args):
 # A method, not a lambda: a lambda that captured the SceneMultiplayer would
 # keep it alive through its own signal and leak at exit.
 func greet(_id: int):
-	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version()}))
+	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest()}))
 
 func refresh_server():
 	target = profile.server()

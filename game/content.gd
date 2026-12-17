@@ -60,11 +60,16 @@ static func names() -> Dictionary:
 	return data("names")
 
 # Every problem in every file on disk, in plain words. Empty when all is well.
+# Includes the workshop tiles' references to these files (world/map.gd).
 static func check() -> Array[String]:
 	var problems: Array[String] = []
 	for file in FILES:
 		build(file,{},problems)
+	problems.append_array(load("res://world/map.gd").shared().check())
 	return problems
+
+static func placed_on_tile(id: String) -> bool:
+	return load("res://world/map.gd").shared().residents.has(id)
 
 # Check one file's contents without touching the disk copy. Other files
 # come from disk unless given in sources (file name -> parsed contents).
@@ -165,7 +170,9 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		c.only(d,["title","place","cut","size","hello","topics"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
-		person["place"] = c.point(d,"place",where)
+		# A resident marker on a workshop tile can give the place instead.
+		if d.has("place") or not placed_on_tile(id):
+			person["place"] = c.point(d,"place",where)
 		person["cut"] = c.text(d,"cut",where)
 		if d.get("cut") is String and d.cut not in CUTS:
 			c.say('%s: cut "%s" is not a clothing style. Use one of %s.' % [where,d.cut,", ".join(CUTS.slice(1))+" or empty \"\""])

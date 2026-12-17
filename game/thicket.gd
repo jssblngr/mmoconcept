@@ -1,3 +1,4 @@
+@tool
 # Cutout sprays lean toward our fixed camera. Woody limbs are solid tapered meshes.
 extends RefCounted
 

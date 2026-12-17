@@ -1,5 +1,5 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). place is east and north in metres, as F3 shows it. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {kettlewick} or another id from names.json to use a place name.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). place is east and north in metres, as F3 shows it; a resident marker on a workshop tile can set it instead (then leave place out). cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {kettlewick} or another id from names.json to use a place name.",
 	"residents": {
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
@@ -109,6 +109,16 @@
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers."
+			}
+		},
+		"warden": {
+			"title": "Wenna  ·  Hollow warden",
+			"cut": "loom",
+			"size": [0.98, 0.97, 0.98],
+			"hello": "You found {tansy_hollow}. Nothing here is finished yet, so mind the edges.",
+			"topics": {
+				"What is this place?": "A valley still being shaped. Rocks move overnight here, and so do paths.",
+				"Anything to watch for?": "Rats in the old stones, and a bristleback that keeps to the far side of the water."
 			}
 		}
 	}

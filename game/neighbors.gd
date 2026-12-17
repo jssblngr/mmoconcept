@@ -7,10 +7,15 @@ var state = preload("res://player.gd").new()
 var elapsed := 0.0
 var clock := 0.0
 
-func populate(land):
+# visuals is false on the server: residents standing on workshop tiles are
+# then pure data (their solid circle is in the tile's bake).
+func populate(land,visuals:=true):
 	for id in Residents.PEOPLE:
 		var person = Residents.PEOPLE[id]
 		var p: Vector2 = person.place
+		if Residents.ON_TILES.has(id):
+			if not visuals:
+				continue
 		var actor := Traveler.new()
 		add_child(actor)
 		actor.beard = id in ["host","master"]
@@ -20,7 +25,8 @@ func populate(land):
 		actor.scale = person.size
 		actor.time = p.x
 		actors[id] = actor
-		land.solid(p.x,p.y,.24)
+		if not Residents.ON_TILES.has(id):
+			land.solid(p.x,p.y,.24)
 
 func animate(point: Vector2,dt: float):
 	elapsed += dt

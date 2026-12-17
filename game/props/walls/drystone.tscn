@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/wall.gd" id="1_npa6d"]
+
+[node name="Wall" type="Node3D" unique_id=1628173786]
+script = ExtResource("1_npa6d")

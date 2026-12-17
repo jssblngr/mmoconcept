@@ -11,7 +11,8 @@
 		"east_fields": "East fields",
 		"far_bank": "Far bank",
 		"wind_pump": "Wind pump",
-		"split_willow": "Split willow"
+		"split_willow": "Split willow",
+		"tansy_hollow": "Tansy Hollow"
 	},
 	"regions": {
 		"town": "near {kettlewick}",
@@ -19,7 +20,9 @@
 		"gullcross": "in {gullcross}",
 		"farms": "among the eastern farms",
 		"fields": "out in the eastern fields",
-		"forest": "beyond the eastern river, near {thornwood}"
+		"forest": "beyond the eastern river, near {thornwood}",
+		"hollow": "in {tansy_hollow}",
+		"hollow_rise": "on the rise above {tansy_hollow}"
 	},
 	"peoples": {
 		"human": "human",

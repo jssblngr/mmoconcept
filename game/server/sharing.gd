@@ -171,9 +171,13 @@ func divert(earner: String,kind: Dictionary,gain: int) -> int:
 
 # Broad regions only. A future profession could offer something finer.
 # The words come from data/names.json.
+# On a workshop tile the nearest region marker names it (world/map.gd).
 static func region(p: Vector2) -> String:
 	const SOUTH := -144.0
 	var words: Dictionary = preload("res://content.gd").names().regions
+	var marked: String = preload("res://world/map.gd").shared().region_at(p)
+	if marked and words.has(marked):
+		return words[marked]
 	if p.y>=3:
 		return words.town
 	if p.y>SOUTH+4:
