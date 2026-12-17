@@ -1,5 +1,7 @@
 # Review at POC 0.36.3 / 0.37
 
+**Creator response, 17 December.** Decision 1 is settled: our own world, inspired by Clan Lord, with a frog people in place of the Thoom. Decision 2 is settled: no character work for now. The 12k triangle budget in point 5 is retired, because the creator reports a stable 60 FPS on the M1 Air with the heavier bodies. The roadmap was condensed. See [decisions](decisions.md#follow-up-same-day).
+
 Requested by the creator on 17 December, with the original project prompt supplied for comparison. The [roadmap](roadmap.md) was rewritten from this review.
 
 **How to read this.** **Verified** means I read it in the code, the docs or a committed image in this checkout. **Opinion** is my judgement. **Proposal** is a recommendation that still needs your decision or a test. Godot isn't installed in this review environment, so nothing was run or rendered and no gameplay changed. Puddleopedia and the Wayback Machine aren't reachable from here, so lore statements about Clan Lord are unverified.

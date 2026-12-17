@@ -1,6 +1,6 @@
 # Development order
 
-The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions. Rewritten on 17 December from the [0.37 review](review-0.37.md). Everything under "Next" is a proposal until the creator accepts it.
+The [scope](scope.md) describes the larger game. This page orders the next experiments. One row can take multiple sessions. Rewritten on 17 December from the [0.37 review](review-0.37.md). The order under "Next" was condensed and agreed with the creator the same day. Contents of each checkpoint remain proposals until built and played.
 
 ## Where we are
 
@@ -8,35 +8,37 @@ Movement, contact combat, contact healing, professions, the training ledger and 
 
 **Numbering.** 0.37 is the character work and is closed. New milestones start at 0.38. Patch numbers (0.38.1) are for follow-ups to a milestone, not for new features.
 
-## Next · proposed order
+## Next · order agreed with the creator on 17 December
 
-| Milestone | First useful result | Why here |
+Condensed at the creator's request. Each milestone has checkpoints. A checkpoint goes to `main` and gets a short Mac route, so a milestone can be large without stacking up unreviewed work.
+
+| Milestone | Checkpoints | Done when |
 | --- | --- | --- |
-| **0.38 — Stakes and plain-text content** | Departure costs progress toward the lesson in training, as an adjustable value. Residents' words, items, teachers and creature definitions move into readable data files with a check that catches typos. Tool terms for generated assets are recorded. | Small. Gives rescue a reason, and every later milestone adds content faster. |
-| **0.39 — World workshop** | The creator builds one 64 m test tile in the Godot editor without code, presses F5 and walks it. The server loads the same tile as plain data. Sharing regions come from the map. | The world rebuild depends on it. See the notes below. |
-| **0.40 — The new west, in grey** | A rough, walkable town and the walk east at about 1.2 km square: centre, four quarters, dock, farms, east field, river crossings, forest edge. Timed on the Mac. Teachers, the well and shops move in. Kettlewick and Gullcross retire. | Distances and sightlines are cheap to change before dressing. |
-| **0.41 — Things that live there** | Four to six creatures defined in data, each with a different habit: a pack, a coward that flees, a slow heavy hitter one fighter can't hold alone, a swarm at a den, something that only comes out at dusk. Placed in bands of rising danger away from town. Simple placeholder shapes are acceptable. | Ends the hidden level cap. Gives a pair of players something they need each other for. |
-| **0.42 — Teachers worth finding** | Twelve to fifteen teachers, several hidden in the new region. Qualitative progress remarks from teachers. Gains fade according to combat training, not practice per species. Stronger raises for Healers. A first untraining trial. | The prompt's "huge variety of trainers" and discovery through training. |
-| **0.43 — A shared discovery** | One encounter in the spirit of [The Tidal Gate](art/concepts/README.md): one player learns something that changes what a companion does, and both see the result. | The vision's model for cooperative play, untested so far. |
-| **0.44 — Dressing the west** | The grey region gets its ground, props, light and a first pass of ambience sound if accepted. | Looks come after layout is proven. |
-| **0.45 — Makers** | One gathering and one crafting profession open to everyone, with a real source and sink. | The prompt's shared professions, started small. |
-| **0.46 — Private alpha** | Spatial grid and delta snapshots toward 100 players, SQLite, an operational review, then invite a small group. | Only worth doing once there's a world to invite people into. |
+| **0.38 — The New West** | **a. Stakes and plain-text content.** Departure costs progress toward the lesson in training, as an adjustable value. Residents' words, items, teachers, creature definitions and all place and people names move into readable data files with a check that catches typos. **b. World workshop.** The creator builds one 64 m tile in the Godot editor without code and walks it. The server loads the same tile as plain data. **c. The west in grey.** A rough walkable town and the walk east at about 1.2 km square: centre, four quarters, dock, farms, east field, river crossings, forest edge. Teachers, the well and shops move in. Kettlewick and Gullcross retire. | The creator has timed the walk from the town centre to the trees on the Mac and can change the layout alone. |
+| **0.39 — Things That Live There** | Six to eight base creatures defined in data, each with a different habit: a pack, a coward that flees, a slow heavy hitter one fighter can't hold alone, a swarm at a den, something that only comes out at dusk. Each base creature has two or three variants with their own colour, size and strength, placed in bands of rising danger away from town. Gains fade according to combat training rather than practice per species. Simple placeholder shapes. | A veteran of the near fields still finds something further out that teaches, and a pair meets something neither can handle alone. |
+| **0.40 — Teachers and a Shared Discovery** | Twelve to fifteen teachers, several hidden in the region. Qualitative progress remarks. Stronger raises for Healers. A first untraining trial. One encounter in the spirit of [The Tidal Gate](art/concepts/README.md), where one player learns something that changes what a companion does. A hidden teacher is a natural reward for it. | Two players find a teacher that neither would have found alone. |
+| **0.41 — Makers** | **a. The profession map.** A design document for the whole gathering and crafting system in this game: every profession, what each needs from the others and from creatures and places, how it stays hidden-number and discovery-led, and what it gives Fighters and Healers. No code. **b. First proof.** The smallest chain from that map that crosses two professions, built and played. | The creator accepts the map, and one made item changes hands between two players. |
+| **0.42 — Private alpha** | Spatial grid and delta snapshots toward 100 players, SQLite, an operational review, then invite a small group. | A small invited group plays for a week. |
 
-0.41 doesn't depend on the workshop. Creature definitions and behaviours are independent of the map. If the workshop takes longer than hoped, start 0.41 on the current map and move the dens later.
+**Dressing the west is not a milestone.** Ground, props and light are the creator's ongoing work in the workshop from 0.38b onward, with help on request. Art work with no end point is what stalled the character models. A small ambience sound test can ride along if accepted.
+
+**Variants.** A variant must look different in a way a player can learn, because numbers stay hidden. Colour and size are the tell. Where it's cheap, give the stronger variant a small change of habit too, so it isn't only the same fight with more Health.
+
+0.39 doesn't depend on the workshop. Creature definitions and behaviours are independent of the map. If 0.38b takes longer than hoped, start 0.39 on the current map and move the dens later.
 
 ## Parked, with what would bring each back
 
 | Topic | Bring it back when |
 | --- | --- |
 | Character model quality, the two F7 trials | The west is dressed and creatures are in. Decide then between the wardrobe pipeline and painted maps. |
-| Thoom, Ghorak Zo, Fen'Neko bodies | Same. The concept sheets hold the likeness. |
+| Remaining peoples | Same. A frog people replaces the Thoom. The highland and feline peoples need our own names. |
 | Character creator | Before the private alpha. |
-| Modelled creatures | After 0.41 settles which creatures stay. |
-| Advanced classes, sub-jobs, Mystic | After 0.42 shows how deep two professions go with fifteen teachers. |
+| Modelled creatures | After 0.39 settles which creatures stay. |
+| Advanced classes, sub-jobs, Mystic | After 0.40 shows how deep two professions go with fifteen teachers. |
 | Library study | After the private alpha shows how often people return. |
-| The marsh, northern forests, passes | One region at a time after 0.44. |
+| The marsh, northern forests, passes | One region at a time after 0.40. |
 
-## Workshop notes for 0.39
+## Workshop notes for 0.38b
 
 These amend the accepted direction below.
 
@@ -45,9 +47,9 @@ These amend the accepted direction below.
 - **Names in data.** Every place, people and creature name lives in a data file, so the world can be renamed in one edit.
 - **Exit check.** The creator builds and changes a tile alone. Two clients straddle a tile edge with unchanged steering, speech, healing and pursuit. Server memory is measured against today's roughly 200 MB.
 
-## Geography reference for 0.40
+## Geography reference for 0.38c
 
-Follow the [0.35 geography study](0.35-world-geography.md) and the two [saved maps](maps/). Keep the bones: a west-coast town with a west-facing dock, north, south, east and west quarters around a centre, farms on three sides, an east field in northern and southern halves, a river with distinct crossings and dense forest beyond. Whether the names and setting are Clan Lord's or our own is an [open creator decision](review-0.37.md#decisions-for-you).
+Follow the [0.35 geography study](0.35-world-geography.md) and the two [saved maps](maps/). Keep the bones: a west-coast town with a west-facing dock, north, south, east and west quarters around a centre, farms on three sides, an east field in northern and southern halves, a river with distinct crossings and dense forest beyond. Every name is our own. The world is inspired by Clan Lord and is not set in it.
 
 ## Earlier milestones
 

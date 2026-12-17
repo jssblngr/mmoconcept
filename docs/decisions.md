@@ -164,3 +164,14 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 **Creator idea, not yet a decision.** Set the game in the same world or island chain as Clan Lord, hundreds of years earlier, building on Puddleopedia's lore as a prequel.
 
 **Proposals from the [0.37 review](review-0.37.md), awaiting the creator.** A prequel in spirit with our own names, kept in data so they can change in one edit. The six wardrobe bodies as the development standard. An adjustable departure cost. The town and the walk east as the first region, at about 1.2 km square, built in grey first on a tiled map. Placeholder shapes for new creatures. See the [roadmap](roadmap.md).
+
+### Follow-up, same day
+
+**Creator decisions.**
+- **Our own world.** The game is inspired by Clan Lord and not set in it. No prequel in name. Places, peoples and creatures get original names, kept in data files.
+- **A frog people replaces the Thoom.** No new character work now. The Thoom concept sheets stay as history. The highland and feline peoples still need our own names.
+- **The 12k triangle budget was too conservative.** The creator reports a stable 60 FPS on the M1 Air with everything in the build, including the two trial bodies at 25–30k. Treat 12k as retired. A new budget should come from a crowd test of twenty or more characters on screen, not from one character alone. Not yet measured.
+- **Roadmap condensed** to The New West, Things That Live There, Teachers and a Shared Discovery, Makers and the private alpha. Creatures include recoloured variants of differing strength. Makers begins as a map of the whole profession system. See the [roadmap](roadmap.md).
+
+**Agreed working rule.** Large milestones are split into checkpoints that reach `main` with a Mac route. Dressing the world is ongoing creator work in the workshop, not a milestone.
+
