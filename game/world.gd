@@ -279,8 +279,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if verb=="meet":
 			g.speaker = id
 			g.book.reviewing = ""
-			if not id in g.book.visits:
-				g.book.visits.append(id)
+			result = Services.greet(g.book,id)
 		elif g.speaker==id:
 			result = Services.answer(g.book,id,key,g.safe())
 			g.tending = g.tending or result.has("tending")
@@ -475,9 +474,17 @@ func snapshot(viewer: Guest = null) -> Array:
 			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
 		if viewer and g!=viewer and f.motion.point.distance_squared_to(centre)>reach:
 			continue
-		players[who] = [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
+		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body]
+		if viewer and g!=viewer:
+			# Others are seen in shares of their bars, never their maxima,
+			# which follow from their training (0.40, tests/wire.gd).
+			row[3] = 100.0*p.health/p.vitality
+			row[4] = 100.0*p.balance/p.capacity
+			row[14] = 100.0*p.spirit/p.spirit_max
+			row[17] = 100.0
+		players[who] = row
 	var piles := {}
 	for n in drops:
 		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:

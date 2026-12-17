@@ -37,7 +37,8 @@ func run():
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
-	click.position = Vector2(64,175)
+	# 0.40: compact ledger rows (five slots); Train is at the right of a row.
+	click.position = Vector2(260,100)
 	panel._gui_input(click)
 	check(b.focus=="Footwork","ledger click")
 	b.absorb(20)
@@ -67,7 +68,7 @@ func run():
 	check(b.lessons.Footwork==605 and b.materials.Footwork==10,"renew and no stacking")
 	panel.queue_redraw()
 	await process_frame
-	click.position = Vector2(200,175)
+	click.position = Vector2(260,137)
 	panel._gui_input(click)
 	check("Footwork" in b.materials and panel.confirm=="Footwork","confirm before discarding")
 	panel._gui_input(click)

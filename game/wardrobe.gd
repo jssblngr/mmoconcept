@@ -27,6 +27,9 @@ var file := ""
 # Server only. The account that owns this character. Never sent to clients.
 var owner := ""
 var rolls := RandomNumberGenerator.new()
+# Online clients hold only the server's view() of their traveller.
+var viewing := false
+var seen := {}
 
 func change(id: String, remove: bool) -> bool:
 	if id=="hood" and worn.Mantle:
@@ -101,8 +104,16 @@ func completed(skill: String) -> int:
 	return level(skill)-starts[skill]
 
 func apply_training():
-	if fight:
-		Training.apply(fight.player,profession,lessons)
+	if not fight:
+		return
+	if viewing:
+		var p = fight.player
+		var stats: Dictionary = seen.get("stats",{})
+		p.capacity = stats.get("capacity",p.capacity)
+		p.swing_cost = stats.get("swing_cost",p.swing_cost)
+		p.spirit_max = stats.get("spirit_max",p.spirit_max)
+		return
+	Training.apply(fight.player,profession,lessons)
 
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
@@ -134,7 +145,8 @@ func collect(id: String,skill: String) -> String:
 	starts[skill] = rank
 	materials[skill] = limit
 	lessons.get_or_add(skill,0)
-	return "Here are %d lessons in %s. Press L and select Train to begin."%[limit-rank,skill]
+	# Since 0.40 a teacher never says how many lessons a set holds.
+	return "Here are fresh materials in %s. Press L and select Train to begin."%skill
 
 func manage(skill: String,action: String) -> bool:
 	if skill not in materials:
@@ -291,6 +303,78 @@ func record() -> Dictionary:
 		data["debt"] = debt
 	return data
 
+# Words for how far a set of materials has gone, in ledger order (0.40).
+# Since 0.40 the ledger shows these instead of counts of lessons.
+const BANDS := ["Fresh materials","Begun","Well along","Last lesson","Spent"]
+
+# One row per set of materials: [skill, teacher id, band]. Band indexes
+# BANDS; 5 means nothing more to learn in this skill (Fitness mastered).
+# Online clients receive these rows instead of experience and lessons.
+func ledger_rows() -> Array:
+	if viewing:
+		return seen.get("rows",[])
+	var rows := []
+	for skill in materials:
+		var rank := level(skill)
+		var size: int = materials[skill]-starts.get(skill,rank)
+		var left: int = materials[skill]-rank
+		var band := 4
+		if left>0:
+			if rank<=starts.get(skill,rank):
+				band = 0
+			elif left==1:
+				band = 3
+			else:
+				band = 2 if 2*(size-left)>=size else 1
+		elif skill=="Fitness" and rank>=Training.FITNESS_CAP:
+			band = 5
+		rows.append([skill,Training.teacher(profession,skill),band])
+	return rows
+
+# Has this traveller learned anything at all (from creatures or lessons)?
+func learned() -> bool:
+	return seen.get("learned",false) if viewing else practice>0
+
+# Orris's one wage is due.
+func wage_due() -> bool:
+	return seen.get("wage",false) if viewing else rats>=3 and not paid
+
+# What the owner's own client is told (0.40). Only what the interface shows,
+# in the form it shows it: no experience, practice, saved experience, lesson
+# counts, debt, standing or ranks. The three bar maxima are sent because the
+# gauges and movement prediction draw them. tests/wire.gd audits this.
+func view() -> Dictionary:
+	var stats := {}
+	if fight:
+		var p = fight.player
+		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
+	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+		"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"learned":practice>0,"wage":wage_due(),"rows":ledger_rows(),"stats":stats}
+
+# Online clients only. Never used by the server or solo play.
+func restore_view(data: Dictionary):
+	viewing = true
+	seen = data
+	profession = data.get("profession","Traveller")
+	stone = data.get("stone",false)
+	hood = data.get("hood",false)
+	body = data.get("body","human") if data.get("body") in BODIES else "human"
+	worn = data.get("worn",worn).duplicate()
+	bag = data.get("bag",{}).duplicate()
+	for id in bag:
+		bag[id] = int(bag[id])
+	glints = int(data.get("glints",0))
+	visits = data.get("visits",[])
+	focus = data.get("focus","")
+	exhausted = data.get("exhausted","")
+	paid = data.get("paid",false)
+	materials.clear()
+	for row in ledger_rows():
+		materials[row[0]] = 0
+	apply_training()
+
+# The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
 	return {"version":9,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,

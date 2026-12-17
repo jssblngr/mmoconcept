@@ -2,10 +2,13 @@ extends "res://vellum.gd"
 
 signal choose(key: String)
 const Residents = preload("res://residents.gd")
+const Services = preload("res://services.gd")
 var speaker := ""
 var review := ""
 var message := ""
 var choices := {}
+# What the teacher offers, from Services.offers on the server or solo game.
+var offers := []
 var hover := Vector2.ZERO
 var book
 
@@ -21,17 +24,13 @@ func begin(id,profile):
 	book.reviewing = ""
 	review = ""
 	speaker = id
-	message = Residents.PEOPLE[id].hello
-	if id=="care" and book.profession=="Traveller":
-		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
-	if id in Wardrobe.Training.COURSES:
-		var role = Wardrobe.Training.COURSES[id].role
-		if role and role!=book.profession:
-			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
-	if id in book.visits:
-		message = "Welcome back. "+message
-	else:
-		book.visits.append(id)
+	offers = []
+	# Online the server answers the greeting (shared.gd update_record).
+	message = "…"
+	if not book.viewing:
+		var greeting: Dictionary = Services.greet(book,id)
+		message = greeting.message
+		offers = greeting.offers
 	show()
 	queue_redraw()
 
@@ -70,19 +69,9 @@ func _draw():
 		option("later","Stay a Traveller for now",y)
 		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
 		return
-	if speaker in Wardrobe.Training.COURSES:
-		var course = Wardrobe.Training.COURSES[speaker]
-		if course.role in ["",book.profession]:
-			for skill in course.skills:
-				var label: String = course.skills[skill]
-				if skill=="Vanguard" and not Wardrobe.Training.eligible(book.profession,skill,book.lessons):
-					label = "Finish Bram’s Fitness"
-				elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
-					label = "Mastered"
-				elif skill in book.materials:
-					label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
-				option(skill,skill+"  ·  "+label,y)
-				y += 48
+	for offer in offers:
+		option(offer[0],offer[1],y)
+		y += 48
 	if speaker=="care":
 		if book.profession=="Traveller":
 			for role in ["Fighter","Healer"]:
@@ -93,7 +82,7 @@ func _draw():
 			y += 48
 		option("aid","Tend my wounds",y)
 		y += 48
-	if speaker=="host" and not book.paid and book.rats>=3:
+	if speaker=="host" and book.wage_due():
 		option("pay","About those rats…",y)
 		y += 48
 	if speaker=="factor":

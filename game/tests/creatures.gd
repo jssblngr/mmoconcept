@@ -687,7 +687,7 @@ func payloads():
 	g.fight.player.facing = Vector2.RIGHT
 	g.fight.strike("Ash",w.tick)
 	w.award(s,g)
-	var record: PackedByteArray = Protocol.message(Protocol.S_RECORD,[g.book.public_record(),g.fight.events,{},""])
+	var record: PackedByteArray = Protocol.message(Protocol.S_RECORD,[g.book.view(),g.fight.events,{},""])
 	check(record[0]==Protocol.S_RECORD,"a record message")
 	var back = Protocol.read_message(record)
 	var events: Array = back[1]

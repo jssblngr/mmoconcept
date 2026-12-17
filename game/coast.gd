@@ -439,7 +439,7 @@ func present(travel: Vector2, dt: float):
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
-		hint.text = Content.hint("choose_path") if book.practice else Content.hint("first_steps")
+		hint.text = Content.hint("choose_path") if book.learned() else Content.hint("first_steps")
 
 func sync_view():
 	var point: Vector2 = motion.point
@@ -682,6 +682,8 @@ func apply_answer(result):
 		talk.review = result.review
 	if result.has("message"):
 		talk.message = result.message
+	if result.has("offers"):
+		talk.offers = result.offers
 	if result.has("selected"):
 		panel.selected = result.selected
 	if result.has("tending"):

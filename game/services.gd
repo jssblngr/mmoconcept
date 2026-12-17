@@ -38,7 +38,49 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 		fight.log_event("The waters settle. You are well.")
 	return tending
 
+# Opening a conversation. Decided where the traveller's record lives (the
+# server online, the game solo), because hidden teachers and the options a
+# teacher offers depend on things the client is not told.
+static func greet(book,id: String) -> Dictionary:
+	var person = Residents.PEOPLE[id]
+	var message: String = person.hello
+	if id=="care" and book.profession=="Traveller":
+		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
+	if id in Wardrobe.Training.COURSES:
+		var role = Wardrobe.Training.COURSES[id].role
+		if role and role!=book.profession:
+			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
+	if id in book.visits:
+		message = "Welcome back. "+message
+	else:
+		book.visits.append(id)
+	return {"message":message,"offers":offers(book,id),"review":""}
+
+# The lessons a teacher offers this traveller now: [key, label] pairs.
+static func offers(book,id: String) -> Array:
+	var list := []
+	if id not in Wardrobe.Training.COURSES:
+		return list
+	var course = Wardrobe.Training.COURSES[id]
+	if course.role not in ["",book.profession]:
+		return list
+	for skill in course.skills:
+		var label: String = course.skills[skill]
+		if skill=="Vanguard" and not Wardrobe.Training.eligible(book.profession,skill,book.lessons):
+			label = "Finish Bram’s Fitness"
+		elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
+			label = "Mastered"
+		elif skill in book.materials:
+			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
+		list.append([skill,skill+"  ·  "+label])
+	return list
+
 static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
+	var result := reply(book,id,key,safe)
+	result.offers = offers(book,id)
+	return result
+
+static func reply(book,id: String,key: String,safe: bool) -> Dictionary:
 	var result := {}
 	var fight = book.fight
 	var person = Residents.PEOPLE[id]

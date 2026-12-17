@@ -651,7 +651,7 @@ func enter(s: Session,who: String):
 	by_character[who] = s.peer
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd})
-	send(s.peer,Protocol.S_RECORD,[world.people[who].book.public_record(),[],{},""])
+	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	roster_dirty = true
 
 func act(s: Session,g,number: int,verb: String,id: String,key: String):
@@ -728,7 +728,7 @@ func _physics_process(_dt):
 			continue
 		var g = world.people[s.who]
 		if g.changed or g.fight.events:
-			send(s.peer,Protocol.S_RECORD,[g.book.public_record() if g.changed else {},g.fight.events,{},""])
+			send(s.peer,Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
 			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
 	for g in world.people.values():

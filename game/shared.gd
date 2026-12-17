@@ -455,8 +455,8 @@ func hear(name_tag: String,line: String):
 
 func update_record(record: Dictionary,events: Array,result: Dictionary,id: String):
 	if record:
-		record.state = {}
-		coast.book.restore_record(record)
+		# Since 0.40 the server sends a view of the traveller, never the record.
+		coast.book.restore_view(record)
 		coast.refresh()
 		coast.talk.queue_redraw()
 	for event in events:

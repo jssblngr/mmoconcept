@@ -162,7 +162,7 @@ func _draw():
 		title("Lower hood" if book.hood else "Raise hood",236,13,PAPER,252,88)
 	var detail := "Turn left   ·   Turn right"
 	if book.profession=="Traveller":
-		detail = Content.hint("satchel_choose_path") if book.practice else Content.hint("satchel_first_steps")
+		detail = Content.hint("satchel_choose_path") if book.learned() else Content.hint("satchel_first_steps")
 	elif book.profession=="Healer":
 		detail = "Moonstone ready" if book.stone else "Moonstone stowed"
 	title(detail,299,14,MUTED)
@@ -187,31 +187,35 @@ func draw_ledger():
 	title("Training Ledger",39,23,GOLD)
 	title("×",36,24,PAPER,296,46)
 	title("Training materials    ·    %d / %d slots"%[book.materials.size(),book.Training.SLOTS],66,14,MUTED)
-	var y := 84
-	for skill in book.materials:
-		var level: int = book.level(skill)
-		var remaining: int = book.materials[skill]-level
-		var teacher: String = book.Training.teacher(book.profession,skill)
+	# Since 0.40 a set shows how far it has gone in words, not lesson counts,
+	# and rows are compact so a larger ledger fits (wardrobe.gd ledger_rows).
+	var y := 82
+	for row in book.ledger_rows():
+		var skill: String = row[0]
+		var teacher: String = row[1]
+		var band: int = row[2]
 		var active: bool = book.focus==skill
-		frame(Rect2(18,y,312,121),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
-		var name_tag: String = book.Training.COURSES[teacher].name if teacher else "Legacy"
-		title(skill+"   ·   "+name_tag,y+28,17,GOLD)
-		title("Lessons    ·    %d completed    ·    %d left"%[book.completed(skill),remaining],y+55,14,PAPER)
-		var status := "Training"
+		frame(Rect2(18,y,312,76),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
+		var name_tag: String = book.Training.COURSES[teacher].name if teacher in book.Training.COURSES else "Legacy"
+		title(skill,y+27,17,GOLD,24,170)
+		var words: String = book.BANDS[mini(band,4)]
 		if not teacher:
-			status = "Restricted"
-		elif not remaining:
-			status = "Mastered" if skill=="Fitness" and level==book.Training.FITNESS_CAP else "See "+name_tag
+			words = "Restricted"
+		elif band==5:
+			words = "Mastered"
+		elif band==4:
+			words = "Spent · see "+name_tag
+		title(words+("" if band>=4 else "  ·  "+name_tag),y+53,13,PAPER,24,170)
 		if confirm==skill:
-			ledger_button(Rect2(31,y+75,132,32),skill,"cancel","Keep")
-			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove set")
+			ledger_button(Rect2(200,y+5,120,30),skill,"cancel","Keep")
+			ledger_button(Rect2(200,y+40,120,30),skill,"remove","Remove set")
 		else:
-			if remaining and teacher and not active:
-				ledger_button(Rect2(31,y+75,132,32),skill,"train","Train")
-			else:
-				title(status,y+96,14,GOLD,31,132)
-			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove…")
-		y += 131
+			if band<4 and teacher and not active:
+				ledger_button(Rect2(200,y+5,120,30),skill,"train","Train")
+			elif active:
+				title("Training",y+26,14,GOLD,200,120)
+			ledger_button(Rect2(200,y+40,120,30),skill,"remove","Remove…")
+		y += 80
 	if not book.materials:
 		title(Content.hint("ledger_empty"),223,18,GOLD)
 		title(Content.hint("ledger_empty_where"),248,16,PAPER)

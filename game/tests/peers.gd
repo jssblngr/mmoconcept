@@ -65,6 +65,17 @@ func audit() -> bool:
 			return false
 	return true
 
+# Since 0.40 a client is never told its experience (wardrobe.gd view()).
+# The test reads the dev server's save in the shared test storage instead.
+func kept() -> Dictionary:
+	var text := FileAccess.get_file_as_string("user://dev-world/characters/%s.json" % net.who)
+	var data = JSON.parse_string(text) if text else null
+	return data if data is Dictionary else {}
+
+# The client holds the server's view, never exact experience.
+func blind() -> bool:
+	return coast.book.viewing and not coast.book.practice and not coast.book.reserve and coast.book.lessons.values().all(func(v): return v==0)
+
 func kill_line_heard() -> bool:
 	var lines: Dictionary = preload("res://content.gd").data("creatures").kill_lines
 	for key in lines:
@@ -124,9 +135,9 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return coast.book.practice==98 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return kept().get("practice")==98 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -228,7 +239,11 @@ func run():
 	net.play(Vector2.ZERO,1./60)
 	# 0.39: a bristleback teaches these fresh travellers its 40 and the
 	# capped bonus for a creature above them (25%), so 50 each (0.38: 40).
-	await until(func():return coast.book.practice==(86 if lead else 50) and spider.health==0,"shared kill and XP")
+	await until(func():return kept().get("practice")==(86 if lead else 50) and spider.health==0,"shared kill and XP")
+	if not blind():
+		printerr("FAIL the client was told its experience")
+		quit(1)
+		return
 	mark(net.who+"kill")
 	audit()
 	if kill_line_heard():
@@ -280,7 +295,7 @@ func run():
 		return
 	# 0.39: Mara (Renewal, standing near 0) learns 50 again; Thorn, now a
 	# little stronger, 48 (0.38: 114 and 80).
-	await until(func():return coast.book.practice==(136 if lead else 98) and spider.health==0,"support and fighter credit")
+	await until(func():return kept().get("practice")==(136 if lead else 98) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	var water := wend(coast.motion)
 	await until(func():return coast.motion.point.x>water.x-3 and net.others[buddy].point.x>water.x-3,"pump approach")
@@ -320,7 +335,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
