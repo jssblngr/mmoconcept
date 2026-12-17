@@ -2,6 +2,22 @@
 
 Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
 
+## Fern Traveller · solo human playtest
+
+Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare three views.
+
+1. **Concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
+2. **Equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
+3. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+
+Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The rigid grip, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
+
+### Asset notes
+
+The 11,313-triangle Fern Field study was made in Blender for this project. Its eight skinned pieces use the existing human's 16 joint bindings and six clips. The painted body draws in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
+
+The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
+
 ## 0.37 · Human New solo trial
 
 Press **F7** once from the original human, or launch with `-- --human_new`. Open the satchel with **I**. The fixed outfit follows the player and mirror. Clothing choices still apply when switching back. The six human clips and movement rules are unchanged.

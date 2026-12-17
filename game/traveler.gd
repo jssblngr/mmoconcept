@@ -147,6 +147,16 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
+var fern_preview := 0
+
+func preview_fern(mode: int):
+	var again := attire
+	attire = []
+	set_body("human")
+	fern_preview = mode
+	if again:
+		dress.callv(again)
+
 # What the character is wearing, by piece. Tests and the healing glow read this.
 var wearing: Array = []
 var hooded := false
@@ -172,6 +182,7 @@ func set_body(next: String):
 
 func shape(next: String):
 	body = next
+	fern_preview = 0
 	if is_inside_tree():
 		mount()
 
@@ -209,7 +220,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		blade.skin = outfit.skin
 		blade.visible = shirt!="npc"
 		return
-	var mantle: String = CUTS.get(cut,"")
+	var mantle: String = "Fern" if fern_preview==1 else CUTS.get(cut,"")
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
@@ -242,7 +253,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	palette.pants = Tailoring.DYES.get(pants,Color("332723")).to_html(false)
 	palette.boots = Tailoring.DYES.get(boots,Color("30241e")).to_html(false)
 	wearing = names
-	outfit.mesh = Character.build(body,names,palette)
+	if fern_preview:
+		outfit.mesh = preload("res://fern.gd").build(names,palette,shirt,pants,boots,fern_preview==1)
+	else:
+		outfit.mesh = Character.build(body,names,palette)
 	outfit.skin = Character.skin(body)
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:

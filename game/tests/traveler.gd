@@ -16,6 +16,7 @@ func check(ok: bool, label: String):
 		printerr("FAIL ",label)
 
 func run():
+	check_fern()
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
 		check_cut(cut)
@@ -135,4 +136,39 @@ func check_cut(cut: String, body := "human"):
 	check(heel>-.025 and rig.get_bone_global_pose(head).origin.y<.25,"fall and hold")
 	actor.pose(Vector2.ZERO,0,Player.new())
 	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")
+	actor.free()
+
+func check_fern():
+	var actor := Traveler.new()
+	root.add_child(actor)
+	actor.dress("","","flax","slate","hide")
+	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
+	var original := outfit.mesh
+	actor.preview_fern(1)
+	check("Fern" in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
+	check(outfit.mesh.get_surface_count()==2,"Fern and sword")
+	var data := outfit.mesh.surface_get_arrays(0)
+	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+	var joints: PackedInt32Array = data[Mesh.ARRAY_BONES]
+	var used := {}
+	for i in range(0,weights.size(),4):
+		var total := 0.0
+		for j in range(i,i+4):
+			total += weights[j]
+			if weights[j]>0:
+				used[joints[j]] = true
+		check(absf(total-1.0)<.001,"Fern weights")
+	for i in outfit.skin.get_bind_count():
+		check(used.has(i),"Fern joint %d" % i)
+	actor.preview_fern(2)
+	check("Fern" not in actor.wearing,"equipped mantle slot")
+	var plain := outfit.mesh.surface_get_arrays(0)
+	check(plain[Mesh.ARRAY_VERTEX].size()<data[Mesh.ARRAY_VERTEX].size(),"mantle removed")
+	actor.dress("","","rust","oat","surf")
+	check(plain[Mesh.ARRAY_TEX_UV2]!=outfit.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2],"dyes")
+	actor.dress("ember","crown","white","oat","surf",true)
+	check(actor.hooded and "Hair" not in actor.wearing and "Ember" in actor.wearing,"hood")
+	actor.dress("","","flax","slate","hide")
+	actor.preview_fern(0)
+	check(original==outfit.mesh,"original human restored")
 	actor.free()

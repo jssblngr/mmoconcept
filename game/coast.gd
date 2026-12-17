@@ -293,6 +293,13 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_F7:
+				if event.shift_pressed and not net:
+					var mode: int = (hero.fern_preview+1)%3
+					hero.preview_fern(mode)
+					panel.actor.preview_fern(mode)
+					panel.refresh(book)
+					fight.log_event(["Standard human","Fern human • concept mantle","Fern human • equipped gear"][mode])
+					return
 				# Step to the next body. Solo: this session only, not saved.
 				# Online: a request; the server keeps the choice with the
 				# traveller and shows it to everyone once it agrees.
