@@ -11,26 +11,26 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1063732889]
 
 [node name="Reeds1" type="Node3D" parent="Props" unique_id=1384363978 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.235097, 0, 0.971972, 0, 1, 0, -0.971972, 0, -0.235097, 43.12, 1.3, -4.17)
+transform = Transform3D(-0.235097, 0, 0.971972, 0, 1, 0, -0.971972, 0, -0.235097, 43.12, 7.84, -4.17)
 shade = 3
 
 [node name="Reeds2" type="Node3D" parent="Props" unique_id=1581734323 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.919829, 0, 0.392319, 0, 1, 0, -0.392319, 0, -0.919829, 35.3, 1.16, -13.42)
+transform = Transform3D(-0.919829, 0, 0.392319, 0, 1, 0, -0.392319, 0, -0.919829, 35.3, 7.7, -13.42)
 shade = 4
 
 [node name="Reeds3" type="Node3D" parent="Props" unique_id=829552196 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.865555, 0, -0.500815, 0, 1, 0, 0.500815, 0, -0.865555, 23.24, 0.99, -12.68)
+transform = Transform3D(-0.865555, 0, -0.500815, 0, 1, 0, 0.500815, 0, -0.865555, 23.24, 7.53, -12.68)
 shade = 0
 
 [node name="Reeds4" type="Node3D" parent="Props" unique_id=714070105 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.349856, 0, -0.936803, 0, 1, 0, 0.936803, 0, -0.349856, 17.35, 0.96, -5.72)
+transform = Transform3D(-0.349856, 0, -0.936803, 0, 1, 0, 0.936803, 0, -0.349856, 17.35, 7.5, -5.72)
 shade = 2
 
 [node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=1930390945 instance=ExtResource("3_086ec")]
-transform = Transform3D(-0.814861, 0, 0.276146, 0, 0.860381, 0, -0.276146, 0, -0.814861, 31, 1.08, -24.36)
+transform = Transform3D(-0.814861, 0, 0.276146, 0, 0.860381, 0, -0.276146, 0, -0.814861, 31, 7.66, -24.36)
 
 [node name="Markers" type="Node3D" parent="." unique_id=404101760]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=218440834 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.09, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.81, -32)
 region = "reedsward"

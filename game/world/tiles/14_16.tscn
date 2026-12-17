@@ -10,21 +10,21 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1052843339]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=80493389 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.27, 0.82, -22.43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.27, 12.59, -22.43)
 radius = 4.0
 count = 4
 spacing = 3.4
 seed = 2511
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=1579873905 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.03, 0.84, -34.74)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.03, 12.6, -34.74)
 radius = 4.0
 count = 4
 spacing = 3.4
 seed = 4246
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=1166856072 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.99, 1, -52.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.99, 12.77, -52.62)
 radius = 4.00589775275492
 count = 4
 spacing = 3.398558327104353
@@ -33,5 +33,5 @@ seed = 256
 [node name="Markers" type="Node3D" parent="." unique_id=1239408066]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=398425802 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.43, 0.23, -34.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.43, 11.98, -34.03)
 region = "wend"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ciu4ph2lqapod"]
+
+[ext_resource type="Script" uid="uid://duusllsoxh3kd" path="res://world/pieces/stair.gd" id="1_stair"]
+
+[node name="Stair" type="Node3D" unique_id=219588923]
+script = ExtResource("1_stair")

@@ -11,7 +11,7 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=338528447]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=2098852790 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 0.71, -31.49)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 7.51, -31.49)
 kind = "broadleaf"
 radius = 2.5
 count = 3
@@ -19,10 +19,10 @@ spacing = 3.0
 seed = 4987
 
 [node name="ShaleRound1" type="Node3D" parent="Props" unique_id=383223996 instance=ExtResource("3_fe652")]
-transform = Transform3D(0.023991, 0, -0.938937, 0, 0.939244, 0, 0.938937, 0, 0.023991, 23.18, 0.72, -34.74)
+transform = Transform3D(0.023991, 0, -0.938937, 0, 0.939244, 0, 0.938937, 0, 0.023991, 23.18, 7.57, -34.74)
 
 [node name="Markers" type="Node3D" parent="." unique_id=728111391]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=2036936714 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.71, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.55, -32)
 region = "reedsward"

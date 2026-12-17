@@ -52,6 +52,8 @@ var talk := preload("res://conversation.gd").new()
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
 var stream
+# The view from high ground (0.41): camera lift, far land, sky. Not on the server.
+var vista
 # The region marker the development jump last went to.
 var jumped := -1
 
@@ -125,6 +127,11 @@ func _ready():
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	camera.fov = 25.0
 	preload("res://daylight.gd").build(self,camera)
+	if not serving:
+		vista = preload("res://vista.gd").new()
+		vista.name = "Vista"
+		add_child(vista)
+		vista.build(self)
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -389,7 +396,20 @@ func bearing() -> String:
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
 	var heading: Vector2 = motion.steer(offset,height)
-	return heading if view_index==0 else heading.rotated(deg_to_rad(VIEWS[view_index]))
+	if view_index!=0:
+		heading = heading.rotated(deg_to_rad(VIEWS[view_index]))
+	# With the camera lifted the traveller is no longer mid-screen and the
+	# ground is seen at a shallower angle: steer by where the cursor points.
+	if vista and vista.lift>0:
+		var size := get_viewport().get_visible_rect().size
+		var lifted: Vector2 = vista.heading(offset+size*.5,hero.position,height)
+		var blend := smoothstep(0.0,.08,vista.lift)
+		var length := lerpf(heading.length(),lifted.length(),blend)
+		if not heading.is_zero_approx() and not lifted.is_zero_approx():
+			heading = Vector2.from_angle(lerp_angle(heading.angle(),lifted.angle(),blend))*length
+		elif blend>=.5:
+			heading = lifted
+	return heading
 
 func _physics_process(dt: float):
 	var viewport := get_viewport()
@@ -495,7 +515,9 @@ func present(travel: Vector2, dt: float):
 		return
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,zoom,VIEWS[view_index]]
+		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		if vista:
+			info.text += "    Above the land around %.1f m" % vista.prominence
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
@@ -518,9 +540,25 @@ func sync_view():
 	place_camera(hero.position)
 
 func place_camera(focus: Vector3):
-	camera.position = focus + Vector3.UP*.85 + camera.basis.z * (zoom * .5 / tan(deg_to_rad(camera.fov * .5)))
+	var back := zoom * .5 / tan(deg_to_rad(camera.fov * .5))
+	if vista and vista.lift>0:
+		# On high ground the camera sits lower behind the traveller and
+		# looks further up, toward the horizon (vista.gd).
+		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index],0)
+		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]),0))
+		camera.position = focus + Vector3.UP*.85 + boom.z * back * vista.pull()
+	else:
+		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
+	if vista:
+		vista.follow(focus)
 
-func _process(_dt: float):
+func _process(dt: float):
+	if vista:
+		var at: Vector2 = motion.point
+		if net and net.get("prediction"):
+			at += net.prediction.offset
+		vista.update(at,dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
 
 func play_as(body: String):

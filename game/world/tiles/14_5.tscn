@@ -10,35 +10,35 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1413836066]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=993503404 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.54, 1.33, -4.21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.54, 8.87, -4.21)
 radius = 4.096235225229084
 count = 4
 spacing = 3.3764758338328904
 seed = 6806
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=763545288 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.72, 1.33, -16.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.72, 8.74, -16.24)
 radius = 4.075758103652635
 count = 4
 spacing = 3.381481352440467
 seed = 2908
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=142075780 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.83, 1.39, -35.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.83, 8.88, -35.62)
 radius = 4.086589095417274
 count = 4
 spacing = 3.3788337766757772
 seed = 1573
 
 [node name="Grove4" type="Node3D" parent="Props" unique_id=402825012 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.44, 1.31, -44.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.44, 8.48, -44.91)
 radius = 4.034151085692792
 count = 4
 spacing = 3.3916519568306507
 seed = 6324
 
 [node name="Grove5" type="Node3D" parent="Props" unique_id=1261094704 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.14, 1.4, -63.97)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.14, 8.69, -63.97)
 radius = 4.063769894759535
 count = 4
 spacing = 3.384411803503225
@@ -47,5 +47,5 @@ seed = 1109
 [node name="Markers" type="Node3D" parent="." unique_id=1836211928]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=293701881 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.46, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.0, -32)
 region = "wend"

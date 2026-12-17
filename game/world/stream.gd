@@ -19,24 +19,19 @@ var map
 var shown := {}      # Vector2i -> tile node
 var asked := {}      # Vector2i -> scene path being loaded in the background
 var loads := 0       # tiles placed so far, for tests
+# Extra reach in metres while the camera is lifted on high ground
+# (vista.gd): tiles further off are loaded in the background and kept, so
+# their houses and trees stand in the wider view. Tiles that must be there
+# at once (MUST) are unchanged.
+var far := 0.0
 var _clock := 0.0
 
 func _ready():
 	map = Map.shared()
 	if map.tiles.is_empty():
 		return
-	# Plain ground beyond the built tiles, so an outer edge never shows sky.
-	var floor_ := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = map.extent.size+Vector2.ONE*320
-	floor_.mesh = plane
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("3d5a2a")
-	mat.roughness = 1.0
-	floor_.material_override = mat
-	floor_.position = Vector3(map.extent.get_center().x,-.8,-map.extent.get_center().y)
-	floor_.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	add_child(floor_)
+	# What lies beyond the built tiles (so an outer edge never shows sky)
+	# is drawn by vista.gd: the sea and the hills outside the region.
 
 func focus() -> Vector2:
 	var p: Vector2 = coast.motion.point
@@ -61,7 +56,7 @@ func _process(dt: float):
 func update(p: Vector2,quick:=false):
 	var keys := shown.keys()
 	var here := Map.key_at(p)
-	var span := ceili(LOAD/Map.TILE)
+	var span := ceili((LOAD+far)/Map.TILE)
 	for dy in range(-span,span+1):
 		for dx in range(-span,span+1):
 			var k := here+Vector2i(dx,dy)
@@ -70,11 +65,11 @@ func update(p: Vector2,quick:=false):
 	for key in keys:
 		var d := reach(p,key)
 		if shown.has(key):
-			if d>FREE and not quick:
+			if d>FREE+far and not quick:
 				shown[key].queue_free()
 				shown.erase(key)
 			continue
-		if d>LOAD:
+		if d>LOAD+far:
 			continue
 		var path := Map.scene_path(key)
 		if not asked.has(key):

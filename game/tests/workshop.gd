@@ -312,7 +312,7 @@ func heights():
 			var h: float = map.height(Vector2(x,n))
 			lowest = minf(lowest,h)
 			highest = maxf(highest,h)
-	check(lowest>=-Ground.WATER_DIP-.01 and highest<=Ground.HIGHEST+Ground.CLIFF_RISE+.01,"heights in range %.2f..%.2f" % [lowest,highest])
+	check(lowest>=-Ground.WATER_DIP-.01 and highest<=Ground.HIGHEST+Ground.RELIEF_HIGHEST+Ground.CLIFF_RISE+.01,"heights in range %.2f..%.2f" % [lowest,highest])
 
 # ------------------------------------------------------------ removed tile
 

@@ -12,19 +12,19 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1091733383]
 
 [node name="Reeds1" type="Node3D" parent="Props" unique_id=2080647295 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.524197, 0, -0.851597, 0, 1, 0, 0.851597, 0, 0.524197, 18.5, 0.97, -57.92)
+transform = Transform3D(0.524197, 0, -0.851597, 0, 1, 0, 0.851597, 0, 0.524197, 18.5, 7.51, -57.92)
 shade = 4
 
 [node name="Reeds2" type="Node3D" parent="Props" unique_id=185338968 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.991339, 0, -0.131326, 0, 1, 0, 0.131326, 0, 0.991339, 28.23, 1.07, -51.62)
+transform = Transform3D(0.991339, 0, -0.131326, 0, 1, 0, 0.131326, 0, 0.991339, 28.23, 7.61, -51.62)
 shade = 3
 
 [node name="Reeds3" type="Node3D" parent="Props" unique_id=64632980 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.758633, 0, 0.651518, 0, 1, 0, -0.651518, 0, 0.758633, 38.8, 1.25, -54.76)
+transform = Transform3D(0.758633, 0, 0.651518, 0, 1, 0, -0.651518, 0, 0.758633, 38.8, 7.79, -54.76)
 shade = 4
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=1101426725 instance=ExtResource("3_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.04, 1.17, -25.11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.04, 7.93, -25.11)
 kind = "broadleaf"
 radius = 2.5
 count = 3
@@ -32,10 +32,10 @@ spacing = 3.0
 seed = 9593
 
 [node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=826521313 instance=ExtResource("4_086ec")]
-transform = Transform3D(0.754502, 0, 0.11511, 0, 0.763232, 0, -0.11511, 0, 0.754502, 46.24, 1.4, -16.52)
+transform = Transform3D(0.754502, 0, 0.11511, 0, 0.763232, 0, -0.11511, 0, 0.754502, 46.24, 8.47, -16.52)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1479383289]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1585770949 instance=ExtResource("5_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.15, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.78, -32)
 region = "reedsward"

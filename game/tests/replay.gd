@@ -17,10 +17,14 @@ func _initialize():
 	# its first patrol pause starts later. With sleeping switched off the
 	# 0.39 code gives exactly what the 0.39 parity commit (7defe26) gives
 	# with the same recording: legacy and wider are unchanged by sleeping.
+	# 0.41 changed all three on purpose: the land has relief and slopes
+	# change the pace (motion.gd), for travellers and creatures alike, so
+	# the same recording walks a slightly different line. The new values
+	# were the same on two runs.
 	var legacy := replay(scene.motion,3.1)
 	var wider := replay(scene.motion,5.25)
 	var current := replay(scene.motion)
-	if legacy!="44f1c589a9353ca6a13a2871d5e266c3d3c04101acfecb3256a8d227568e12d6" or current!="0e938947de169dd9c870d420a6997c08907c8870ac4fff3bc86799e1a0d4d861" or wider!="f90496a4105c79879053ad67e52d38586c2379f92f1ca0546144ff9ada85a530":
+	if legacy!="f42bb9be2afe96c7fdaac4d99390af2b6c76e7a242db1658bc933b7f32f41291" or current!="4810d280bf27121f2584f7aafad70d2234cd794f8d5ac38efc974301be25a6c1" or wider!="0ed3fdf073ec0e9d685959b57a4b921a7c4a12da69ba4b50073df77116b323d6":
 		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return

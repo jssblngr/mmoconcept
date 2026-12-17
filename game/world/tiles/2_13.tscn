@@ -11,22 +11,22 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=253276711]
 
 [node name="Hedge1" type="Node3D" parent="Props" unique_id=968929131 instance=ExtResource("2_aace1")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 63.25, 0.91, -21.5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 63.25, 0.92, -21.5)
 width = 1.5
 shade = 1
 
 [node name="Hedge2" type="Node3D" parent="Props" unique_id=1977445924 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -17.92)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -17.92)
 width = 7.17
 shade = 4
 
 [node name="Hedge3" type="Node3D" parent="Props" unique_id=220920675 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -10.75)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -10.75)
 width = 7.17
 shade = 3
 
 [node name="Hedge4" type="Node3D" parent="Props" unique_id=296027236 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -3.58)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -3.58)
 width = 7.17
 shade = 2
 

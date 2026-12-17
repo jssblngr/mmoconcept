@@ -343,3 +343,28 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 - **Should creatures ever follow through a concealed way?** Today they never do, which makes ways an escape route.
 - **The lagoon.** Is 40 m between the stones right, and should a set tide last 90 s? Should three or more travellers reveal something more than an easier crossing?
 - **Raising.** Does "too deep" happen too often for a fresh Healer (anything stronger than a hound)? Is 24 m the right "near" for the fallen's message?
+
+## 0.41 · Verticality
+
+**Creator intent, as given.** The game is 3D, so use height, while keeping the fixed perspective. Demonstrate it with stairs wrapping round a tall tower or a hill trail. Being high should make the ground below look more distant, and perhaps show the horizon. Consider ground height across the whole map. Characters walk slower uphill and slightly faster downhill. Land around lakes, rivers and streams is lower than elsewhere. The world shouldn't be flat.
+
+**Everything below is prototype tuning,** chosen by the engineer to make the idea playable. None of it is a creator decision.
+
+- **One relief picture, not 361.** Hills are painted once in `world/relief.png` (4 m a pixel, 0–64 m) and added to each tile's own 0–4 m height picture. The alternative, raising the range of every tile picture, would mean a hill crossing six tiles is painted in six files that must agree at their edges. The cost: a second place to look when a tile's ground isn't where its own picture says.
+- **Layouts kept.** The committed tiles are the truth, so nothing was regenerated: a tool drew the relief from where the water already is and moved every prop, marker and resident up or down with the ground under it. Nothing moved sideways.
+- **Water.** Sea 0 m; ponds level in their lowest surroundings; the Wend falls about 5 m across the region. Ground within 12 m of water is level with it and blends up over about 80 m. This is why bridges and the lagoon needed no rework. A river that falls is drawn as a gently sloping surface: there are no weirs or falls.
+- **Heights.** Square 2.6 m, East Gate 7 m, Lowfold farms 8.6 m, Reedsward 7.7 m, Highsward 22.6 m, Lookout summit 42 m (tower head 54 m), Gloamholt 24 m and rising. Steepest open ground is 85% in a few spots under the north rim; 1.1% of open ground is steeper than 40%.
+- **Pace.** Speed is multiplied by 1/(1 + 2g + 6g²) uphill (g = slope beyond a 3% dead band), never below 0.30; downhill by 1 + 0.6g, never above 1.12; stairs never below 0.60. Measured: the Lookout trail takes 29 s, straight up the hillside 25 s, straight down 15 s; the tower stair 10.5 s up, 7.3 s down. So the trail is the pleasant way, not the fast way. Creatures obey the same rule, which means running uphill from one doesn't lose you ground relative to it, and running downhill gains nothing either.
+- **Stairs** are a workshop prop with a walkable ramp and railings (rows of blocking circles), in the same spirit as bridges. They work in a straight line; a "spiral" is flights and landings round a block.
+- **The view.** The camera lifts by *prominence* (your height above the mean of the land 30–100 m around), not by height above the sea, so a high plateau looks ordinary and a hilltop or tower opens up. At full lift the tilt goes from 34° to 15°, the gaze from 34° to 8.5°, and the camera pulls back 15%. Direction never changes.
+- **The Lookout** stands on previously empty Highsward grass at (800, 800). Its name and the tower are placeholders.
+
+**What was not done.** No falling, jumping or ledges: every slope can be walked. No line-of-sight or height advantage in combat. No slope-dependent creature behaviour beyond pace. No change to the everyday camera.
+
+**Questions for the creator.**
+1. Slopes are almost unreadable from the everyday 34° camera on plain ground. Should they be made visible (terraces and rock bands, slope shading, a lower everyday camera), or is "felt, then seen from high places" enough?
+2. Is the pace change right? It is deliberately noticeable on hillsides and absent in town.
+3. Should the camera lift at all on natural hills (it gives about half the effect on the Lookout summit), or only on built viewpoints?
+4. The fixed camera hides a traveller on the far sides of a tower. Cut the near wall away, keep stairs on visible faces, or accept it?
+5. Should height matter in play later (seeing a den from above, creatures that tire uphill, a teacher only reachable by a climb)? Proposals only; none are built.
+6. Is the Lookout in a good place, or would you rather the first high place be somewhere with more below it (above the town, or on the coast)?

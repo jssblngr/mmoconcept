@@ -9,21 +9,21 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=433440073]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=951712769 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.32, 1.35, -13.69)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.32, 13.74, -13.69)
 radius = 4.29382028578704
 count = 5
 spacing = 3.328177263474279
 seed = 910
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=1622221403 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.22, 1.33, -10.58)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.22, 14.74, -10.58)
 radius = 5.008091176009418
 count = 8
 spacing = 3.153577712531031
 seed = 6528
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=33905394 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1, 3.6, -39.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1, 18.46, -39.06)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -31,7 +31,7 @@ count = 30
 seed = 7816
 
 [node name="Grove4" type="Node3D" parent="Props" unique_id=1469517559 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.81, 3.6, -44.74)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.81, 22.32, -44.74)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -39,7 +39,7 @@ count = 30
 seed = 3394
 
 [node name="Grove5" type="Node3D" parent="Props" unique_id=558013868 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.47, 3.6, -41.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.47, 26.1, -41.16)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -47,7 +47,7 @@ count = 30
 seed = 5600
 
 [node name="Grove6" type="Node3D" parent="Props" unique_id=947892703 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.83, 3.6, -61.33)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.83, 29.49, -61.33)
 walk_through = true
 kind = "pine"
 radius = 10.0

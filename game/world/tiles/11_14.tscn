@@ -11,25 +11,25 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=370196170]
 
 [node name="Boulder1" type="Node3D" parent="Props" unique_id=1869079887 instance=ExtResource("2_a8f65")]
-transform = Transform3D(-1.178839, 0, 0.189211, 0, 1.193927, 0, -0.189211, 0, -1.178839, 1.39, 2.55, -0.33)
+transform = Transform3D(-1.178839, 0, 0.189211, 0, 1.193927, 0, -0.189211, 0, -1.178839, 1.39, 19.04, -0.33)
 
 [node name="Boulder2" type="Node3D" parent="Props" unique_id=890359202 instance=ExtResource("2_a8f65")]
-transform = Transform3D(0.97651, 0, 0.442477, 0, 1.072081, 0, -0.442477, 0, 0.97651, 39.94, 2.8, -42.01)
+transform = Transform3D(0.97651, 0, 0.442477, 0, 1.072081, 0, -0.442477, 0, 0.97651, 39.94, 22.24, -42.01)
 
 [node name="Boulder3" type="Node3D" parent="Props" unique_id=2078323651 instance=ExtResource("2_a8f65")]
-transform = Transform3D(-0.470585, 0, -0.656776, 0, 0.807963, 0, 0.656776, 0, -0.470585, 7.71, 2.71, -36.29)
+transform = Transform3D(-0.470585, 0, -0.656776, 0, 0.807963, 0, 0.656776, 0, -0.470585, 7.71, 19.85, -36.29)
 
 [node name="Boulder4" type="Node3D" parent="Props" unique_id=658503755 instance=ExtResource("2_a8f65")]
-transform = Transform3D(-0.484787, 0, -1.098681, 0, 1.200882, 0, 1.098681, 0, -0.484787, 7.55, 2.73, -46.16)
+transform = Transform3D(-0.484787, 0, -1.098681, 0, 1.200882, 0, 1.098681, 0, -0.484787, 7.55, 19.95, -46.16)
 
 [node name="Markers" type="Node3D" parent="." unique_id=30685377]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1045325176 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.76, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 21.83, -32)
 region = "highsward"
 
 [node name="HighStriders" type="Node3D" parent="Markers" unique_id=550652119 instance=ExtResource("4_den39")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 1.3, -37.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 20.79, -37.5)
 creature = "strider"
 count = 2
 variant = "grey_strider"

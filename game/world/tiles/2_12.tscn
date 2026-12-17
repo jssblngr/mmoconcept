@@ -19,27 +19,27 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -52)
 shade = 1
 
 [node name="Hedge3" type="Node3D" parent="Props" unique_id=1001075676 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -44)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -44)
 shade = 5
 
 [node name="Hedge4" type="Node3D" parent="Props" unique_id=1807754475 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -36)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -36)
 shade = 6
 
 [node name="Hedge5" type="Node3D" parent="Props" unique_id=1808082550 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -28)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -28)
 shade = 5
 
 [node name="Hedge6" type="Node3D" parent="Props" unique_id=312619363 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -20)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -20)
 shade = 7
 
 [node name="Hedge7" type="Node3D" parent="Props" unique_id=1776993084 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.93, -12)
 shade = 7
 
 [node name="Hedge8" type="Node3D" parent="Props" unique_id=1319389730 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.93, -4)
 shade = 5
 
 [node name="Markers" type="Node3D" parent="." unique_id=1779540880]

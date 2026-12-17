@@ -1,4 +1,41 @@
-# The Clearing · POC 0.40 · Teachers and a Shared Discovery
+# The Clearing · POC 0.41 · Verticality
+
+## 0.41 · Verticality (an exploration) · branch `claude/brave-tesla-xky0wy`, ready for your Mac review
+
+Built and tested on Linux; not on `main`. Version 0.41.0, **protocol 11**, same traveller archive 10: the server and every player update together, because the ground and the walking rules changed. Saves are untouched. **Everything here is prototype tuning to try the idea**, with the questions it raises for you in [decisions](decisions.md#041--verticality).
+
+**The world is no longer flat.** One new picture, [`game/world/relief.png`](art/relief.jpg), gives the whole region hills and valleys, from the sea at 0 m to the Lookout at 42 m. The town climbs from the quay (the square about 3 m, the East Gate 7 m), the farms roll at 8–12 m, the Highsward is a plateau at about 22 m, Gloamholt climbs to the east, and the land rises toward the cliffs that close the region. Your layouts are untouched: every tile, prop, den and resident is where it was, only higher or lower.
+
+**Water lies low.** The sea is 0. Each pond lies level in the lowest ground around it. The Wend runs gently downhill, from about 12 m in the north to 6.5 m where it leaves the region, in a valley 10–15 m deep beside the Highsward and Gloamholt; the Reedsward is its flood plain. Ground within 12 m of any water is level with it, so every shore, bridge, pier, ford and the lagoon kept its shape, and the land climbs away from there.
+
+**Slopes change your pace.** Uphill is slower, downhill slightly faster, on the server, in your own client's prediction and for creatures alike. A 10% slope costs about a fifth of your speed, 20% about a third, and nothing ever drops below 30%; downhill gains at most 12%. Gentle ground (under 3%) is treated as flat, so the town and the roads feel as before. Stairs never drop below 60%.
+
+**The Lookout.** A new hill on the Highsward (800 east, 800 north), 18 m above the plateau, with a trail winding up its south and east sides, and on top a 12 m tower with a stair wrapping round it: three flights with railings and landings, a new workshop prop (`props/grey/stair.tscn`) you can place and resize like any other.
+
+**The view from high ground.** The camera keeps its fixed direction and its 34° tilt at ordinary heights. When you stand well above the land around you (more than about 3 m, fully at 22 m) it eases lower and looks out instead of down, until the horizon and sky come into the frame: the distance is drawn coarsely with haze, the sea and far hills beyond the region close the view. Walk down and it eases back. On top of the hill you get about half of the effect; on top of the tower all of it.
+
+![The stair, the tower head looking south-west and north, and Tollboard Bridge in its valley](art/verticality.jpg)
+
+**What I found, honestly.**
+- From the ordinary camera, **slopes are nearly invisible**: looking down at 34° on plain green ground, a 20% hillside looks flat. You feel it (the pace changes) before you see it. This is the main thing to judge on the Mac. Things that would help, none built: contour-following detail (terraces, path edges, rock bands), slope-tinted ground, or a slightly lower everyday camera.
+- **The tower hides you** on its far sides: the camera is fixed, so on the north and west flights the hero is behind the stonework. The south and east flights and the top are in view. A see-through cut-away or keeping stairs on the two visible faces are the usual answers.
+- The far view is cheap to draw but **untested on the M1 Air**. When lifted, tiles out to about 220 m are kept (instead of 70 m), which is the likely cost.
+- Distant houses and trees appear at about 220 m rather than being visible from the start; beyond that the land is paint only.
+
+[Decisions and questions](decisions.md#041--verticality) · [Architecture](technical-architecture.md#041--relief-stairs-pace-and-the-vista) · [Workshop: painting hills, placing stairs](workshop.md#paint-the-ground) · [Tests](playtesting.md#041--verticality)
+
+**Mac route (about 10 minutes).**
+1. In GitHub Desktop switch to `claude/brave-tesla-xky0wy`, open `game/project.godot` in Godot 4.7.2 and press F5 (the first start re-reads the tiles; allow a few seconds).
+2. Press F3. Two new lines: **Height** and **Above the land around**. Walk from the font east through the town to the East Gate and watch the height climb from about 3 m to 7 m. Does the town feel any different? It should barely.
+3. Follow the East Road east. About 110 m before Tollboard Bridge (at 810 east) a new earth path leaves the road northward. Take it: it climbs the edge of the Highsward (your pace drops), crosses the plateau and winds up the Lookout. Try cutting straight up the hillside instead of the trail, then run straight down.
+4. On the summit, find the stair at the tower's north-east corner and climb it: south down the east side, west along the south side, north up the west side (hidden there), onto the top. Watch the camera on the way up.
+5. On top, walk around and steer with the mouse. Is the horizon where you want it? Is the hero too small or too low in the frame? Does steering still feel right?
+6. Come down and walk to Tollboard Bridge, then along the river: does the valley read?
+7. Tell me: (a) is the height feel right, too much or too little; (b) the pace numbers; (c) whether slopes need to be visible from the ordinary camera, and which fix appeals; (d) the tower's hidden sides; (e) frame rate on the Air at the tower top (F3).
+
+**Tested here.** Linux, Godot 4.7.2. Before any change: all 33 headless suites, `tools/life.sh`, `tools/online.sh` and `tools/shared.sh` passed. After: the same 33 plus a new `relief` suite (34), `tools/life.sh`, `tools/online.sh`, `tools/shared.sh` and the headless editor all pass. Four existing suites needed changes because they assumed flat ground or fixed traces; each is listed with its reason in [playtesting](playtesting.md#041--verticality), including new replay digests. Eleven software renders at 1280 × 720, which I looked at.
+
+**Not verified here.** No Mac, Apple GPU, mouse or Windows run: the camera's feel, steering while lifted, the pace numbers and the frame rate are untested by a person. No packaged downloads were built and no internet play. Creature fights on slopes were only checked for pace, not balance.
 
 ## 0.40.1 · The ways can be walked · branch `claude/confident-johnson-1tnunw`
 

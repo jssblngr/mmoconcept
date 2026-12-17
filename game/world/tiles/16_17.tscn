@@ -10,7 +10,7 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=834258976]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=1983366234 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.94, 1.6, -2.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.94, 26.37, -2.42)
 kind = "pine"
 radius = 8.5
 count = 22
@@ -18,7 +18,7 @@ spacing = 2.3
 seed = 8233
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=337455420 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.53, 3.6, -45.63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.53, 31.1, -45.63)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -26,7 +26,7 @@ count = 30
 seed = 7585
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=1774975946 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.16, 3.6, -41.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.16, 32.79, -41.86)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -34,7 +34,7 @@ count = 30
 seed = 336
 
 [node name="Grove4" type="Node3D" parent="Props" unique_id=1500625462 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.41, 3.6, -42.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.41, 35.88, -42.03)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -42,7 +42,7 @@ count = 30
 seed = 7923
 
 [node name="Grove5" type="Node3D" parent="Props" unique_id=1018439253 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.28, 3.6, -61.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.28, 38.8, -61.86)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -52,5 +52,5 @@ seed = 7567
 [node name="Markers" type="Node3D" parent="." unique_id=1595902045]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1749148919 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.57, 2.55, -19.09)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.57, 28.01, -19.09)
 region = "gloamholt"

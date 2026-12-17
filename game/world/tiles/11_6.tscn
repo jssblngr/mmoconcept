@@ -12,19 +12,19 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=2130731026]
 
 [node name="Reeds1" type="Node3D" parent="Props" unique_id=549843696 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.746171, 0, 0.665754, 0, 1, 0, -0.665754, 0, 0.746171, 10.65, 0.89, -60.18)
+transform = Transform3D(0.746171, 0, 0.665754, 0, 1, 0, -0.665754, 0, 0.746171, 10.65, 5.67, -60.18)
 shade = 2
 
 [node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=1632017776 instance=ExtResource("3_086ec")]
-transform = Transform3D(-1.106003, 0, -0.427032, 0, 1.185579, 0, 0.427032, 0, -1.106003, 40.64, 0.74, -13.76)
+transform = Transform3D(-1.106003, 0, -0.427032, 0, 1.185579, 0, 0.427032, 0, -1.106003, 40.64, 6.34, -13.76)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1831339273]
 
 [node name="ReedPond" type="Node3D" parent="Markers" unique_id=1312376402 instance=ExtResource("4_8f220")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.85, -36)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5.64, -36)
 creature = "bristleback"
 variant = "bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1598526343 instance=ExtResource("5_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.8, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 5.76, -32)
 region = "reedsward"

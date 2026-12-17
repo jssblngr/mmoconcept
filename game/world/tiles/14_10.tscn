@@ -12,11 +12,11 @@ script = ExtResource("1_72a0e")
 [node name="Markers" type="Node3D" parent="." unique_id=178459788]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1438116661 instance=ExtResource("2_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.53, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10.11, -32)
 region = "wend"
 
 [node name="WendFord" type="Node3D" parent="Markers" unique_id=1852073626 instance=ExtResource("3_way")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 47, 1, -60)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 47, 10.62, -60)
 rank = 1
 length = 30.0
 width = 2.4

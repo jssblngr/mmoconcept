@@ -10,35 +10,35 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=892394570]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=115192965 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.16, 1.51, -15.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.16, 9.04, -15.08)
 radius = 4.115651215720643
 count = 4
 spacing = 3.371729702823843
 seed = 4272
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=48543088 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.61, 1.46, -31.64)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.61, 8.74, -31.64)
 radius = 4.070405052951289
 count = 4
 spacing = 3.3827898759452406
 seed = 6002
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=1799982316 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.65, 1.32, -39.97)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.65, 8.39, -39.97)
 radius = 4.025555074810372
 count = 4
 spacing = 3.3937532039352423
 seed = 6996
 
 [node name="Grove4" type="Node3D" parent="Props" unique_id=905151153 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.3, 0.86, -54.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.3, 7.62, -54.2)
 radius = 4.0
 count = 4
 spacing = 3.4
 seed = 1649
 
 [node name="Grove5" type="Node3D" parent="Props" unique_id=2063345193 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.1, 1.42, -60.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.1, 8.75, -60.45)
 radius = 4.051550247933178
 count = 4
 spacing = 3.387398828283001
@@ -47,5 +47,5 @@ seed = 1835
 [node name="Markers" type="Node3D" parent="." unique_id=1488227518]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=638769742 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.49, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.07, -32)
 region = "wend"

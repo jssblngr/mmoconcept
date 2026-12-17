@@ -9,7 +9,7 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1673681583]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=1269944827 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.92, 3.6, -1.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.92, 3.63, -1.24)
 walk_through = true
 kind = "pine"
 radius = 10.0

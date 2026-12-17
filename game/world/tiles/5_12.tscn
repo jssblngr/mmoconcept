@@ -11,5 +11,5 @@ script = ExtResource("1_72a0e")
 [node name="Markers" type="Node3D" parent="." unique_id=1245801542]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1854664728 instance=ExtResource("2_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.18, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4.69, -32)
 region = "ryebarrow"

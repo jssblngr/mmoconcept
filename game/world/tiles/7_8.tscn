@@ -10,47 +10,47 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=656325911]
 
 [node name="Fence1" type="Node3D" parent="Props" unique_id=2136071936 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.46, -60.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.37, -60.5)
 width = 7.0
 shade = 1
 
 [node name="Fence2" type="Node3D" parent="Props" unique_id=148763686 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.47, -53.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.46, -53.5)
 width = 7.0
 shade = 4
 
 [node name="Fence3" type="Node3D" parent="Props" unique_id=1345379085 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.49, -46.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.54, -46.5)
 width = 7.0
 shade = 5
 
 [node name="Fence4" type="Node3D" parent="Props" unique_id=58692723 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.49, -39.5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.58, -39.5)
 width = 7.0
 shade = 2
 
 [node name="Fence5" type="Node3D" parent="Props" unique_id=449043241 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.51, -28)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.62, -28)
 width = 8.0
 shade = 5
 
 [node name="Fence6" type="Node3D" parent="Props" unique_id=1799588233 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.51, -20)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.59, -20)
 width = 8.0
 shade = 5
 
 [node name="Fence7" type="Node3D" parent="Props" unique_id=2055477617 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.51, -12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.53, -12)
 width = 8.0
 shade = 5
 
 [node name="Fence8" type="Node3D" parent="Props" unique_id=1133552994 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 1.49, -4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 7.42, -4)
 width = 8.0
 shade = 3
 
 [node name="Markers" type="Node3D" parent="." unique_id=332391876]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=953871168 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.44, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.88, -32)
 region = "lowfold"

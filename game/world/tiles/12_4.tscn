@@ -11,21 +11,21 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=272852558]
 
 [node name="Reeds1" type="Node3D" parent="Props" unique_id=1704831794 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.843933, 0, 0.536449, 0, 1, 0, -0.536449, 0, -0.843933, 26.39, 0.81, -8.77)
+transform = Transform3D(-0.843933, 0, 0.536449, 0, 1, 0, -0.536449, 0, -0.843933, 26.39, 7.47, -8.77)
 shade = 6
 
 [node name="Reeds2" type="Node3D" parent="Props" unique_id=2141048179 instance=ExtResource("2_596a5")]
-transform = Transform3D(-0.950888, 0, -0.309537, 0, 1, 0, 0.309537, 0, -0.950888, 11.58, 0.78, -10.64)
+transform = Transform3D(-0.950888, 0, -0.309537, 0, 1, 0, 0.309537, 0, -0.950888, 11.58, 7.44, -10.64)
 shade = 0
 
 [node name="Markers" type="Node3D" parent="." unique_id=569802021]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1256741530 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.78, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.57, -32)
 region = "reedsward"
 
 [node name="FordStoats" type="Node3D" parent="Markers" unique_id=258301060 instance=ExtResource("4_den39")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.3, -24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 8.02, -24)
 creature = "stoat"
 count = 3
 variant = "reed_stoat: 1, dusk_stoat: 1"

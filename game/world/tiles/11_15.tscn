@@ -10,13 +10,13 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1626207754]
 
 [node name="Boulder1" type="Node3D" parent="Props" unique_id=423908830 instance=ExtResource("2_a8f65")]
-transform = Transform3D(-0.340846, 0, 1.061143, 0, 1.114541, 0, -1.061143, 0, -0.340846, 50.41, 2.9, -32.41)
+transform = Transform3D(-0.340846, 0, 1.061143, 0, 1.114541, 0, -1.061143, 0, -0.340846, 50.41, 23.57, -32.41)
 
 [node name="Boulder2" type="Node3D" parent="Props" unique_id=419121819 instance=ExtResource("2_a8f65")]
-transform = Transform3D(0.940075, 0, 0.107214, 0, 0.946169, 0, -0.107214, 0, 0.940075, 60.79, 2.87, -13.26)
+transform = Transform3D(0.940075, 0, 0.107214, 0, 0.946169, 0, -0.107214, 0, 0.940075, 60.79, 23.46, -13.26)
 
 [node name="Markers" type="Node3D" parent="." unique_id=828103673]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=514401490 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.89, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 23.25, -32)
 region = "highsward"

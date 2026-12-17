@@ -48,6 +48,7 @@ func stamps() -> Dictionary:
 			for which in ["ground","height"]:
 				var path := picture(key+Vector2i(dx,dy),which)
 				out[path] = FileAccess.get_modified_time(path) if FileAccess.file_exists(path) else 0
+	out[Ground.RELIEF] = FileAccess.get_modified_time(Ground.RELIEF) if FileAccess.file_exists(Ground.RELIEF) else 0
 	return out
 
 static func read(path: String) -> Image:

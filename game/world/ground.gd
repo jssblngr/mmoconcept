@@ -12,6 +12,12 @@ extends RefCounted
 # Height is kept on a 1 m grid of posts (65 x 65 per tile). A post on a
 # tile edge is the average of the tiles that share it, so neighbours meet
 # without a step. Water lowers the ground a little and cliff raises it.
+#
+# The lie of the whole land (0.41) is one more picture, world/relief.png:
+# one pixel is 4 m, the bottom-left corner is the south-west corner of tile
+# 0_0, black is 0 m (the sea) and white is 64 m. It is added to every tile's
+# own height, so the tile pictures keep their small detail and a hill or a
+# valley is painted once, in one place. See relief_at below.
 
 const TILE := 64.0
 const PIXELS := 128
@@ -102,6 +108,78 @@ static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: in
 				total += CLIFF_RISE
 	return total*.25
 
+# ------------------------------------------------------------ the lie of the land
+
+const RELIEF := "res://world/relief.png"
+const RELIEF_STEP := 4.0
+const RELIEF_HIGHEST := 64.0
+static var _relief := PackedFloat32Array()
+static var _relief_size := Vector2i.ZERO
+static var _relief_read := false
+
+# Read world/relief.png again (after a tool or the creator changed it).
+static func relief_reset():
+	_relief_read = false
+
+# The picture as heights in metres, row by row from the north edge. Red is
+# the coarse step (a quarter metre) and green divides it by 256, so tools
+# can write smooth slopes; a picture painted in plain grey (red = green)
+# reads as exactly grey/255 of 64 m.
+static func relief_heights(image: Image) -> PackedFloat32Array:
+	var picture := rgba(image)
+	var bytes := picture.get_data()
+	var out := PackedFloat32Array()
+	out.resize(picture.get_width()*picture.get_height())
+	for k in out.size():
+		out[k] = (bytes[k*4]*256+bytes[k*4+1])/65535.0*RELIEF_HIGHEST
+	return out
+
+# The three bytes tools write for a height: blue repeats red, so the
+# picture still looks like a grey relief (with fine bands in green).
+static func relief_bytes(h: float) -> Vector3i:
+	var v := clampi(roundi(h/RELIEF_HIGHEST*65535.0),0,65535)
+	return Vector3i(v>>8,v&0xFF,v>>8)
+
+static func load_relief():
+	_relief_read = true
+	_relief = PackedFloat32Array()
+	_relief_size = Vector2i.ZERO
+	if not FileAccess.file_exists(RELIEF):
+		return
+	var image := Image.new()
+	if image.load(ProjectSettings.globalize_path(RELIEF))!=OK:
+		return
+	_relief_size = image.get_size()
+	_relief = relief_heights(image)
+
+# The relief x metres east and n metres north of the world's south-west
+# corner. Smooth between pixels (a cubic B-spline: no creases every 4 m and
+# never above or below the pixels around it, so ground painted level beside
+# water stays level). Beyond the picture its edge carries on.
+static func relief_at(x: float,n: float) -> float:
+	if not _relief_read:
+		load_relief()
+	if _relief.is_empty():
+		return 0.0
+	var w := _relief_size.x
+	var h := _relief_size.y
+	var fx := x/RELIEF_STEP-.5
+	var fy := (h*RELIEF_STEP-n)/RELIEF_STEP-.5
+	var ix := floori(fx)
+	var iy := floori(fy)
+	var tx := fx-ix
+	var ty := fy-iy
+	var wx := [(1-tx)*(1-tx)*(1-tx)/6.0,(3*tx*tx*tx-6*tx*tx+4)/6.0,(-3*tx*tx*tx+3*tx*tx+3*tx+1)/6.0,tx*tx*tx/6.0]
+	var wy := [(1-ty)*(1-ty)*(1-ty)/6.0,(3*ty*ty*ty-6*ty*ty+4)/6.0,(-3*ty*ty*ty+3*ty*ty+3*ty+1)/6.0,ty*ty*ty/6.0]
+	var total := 0.0
+	for b in 4:
+		var row := clampi(iy-1+b,0,h-1)*w
+		var line := 0.0
+		for a in 4:
+			line += _relief[row+clampi(ix-1+a,0,w-1)]*wx[a]
+		total += line*wy[b]
+	return total
+
 # Posts for one tile. sources maps a tile key to [kinds, heights] for every
 # tile that has pictures, so edge posts can be shared with neighbours.
 static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
@@ -129,7 +207,7 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 					var them: Array = sources[other]
 					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1))
 					count += 1
-			out[j*POSTS+i] = snappedf(total/count,.001)
+			out[j*POSTS+i] = snappedf(total/count+relief_at(key.x*TILE+i,(key.y+1)*TILE-j),.001)
 	return out
 
 # Height inside a tile from its posts. lx east and ln north of the tile's

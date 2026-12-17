@@ -20,12 +20,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.25, 0.88, -9.29)
 shade = 4
 
 [node name="Hedge1" type="Node3D" parent="Props" unique_id=1080786324 instance=ExtResource("3_aace1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.25, 0.91, -56.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.25, 0.94, -56.5)
 width = 1.5
 shade = 0
 
 [node name="Hedge2" type="Node3D" parent="Props" unique_id=1604906819 instance=ExtResource("3_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.91, -60.25)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.94, -60.25)
 width = 7.5
 shade = 3
 

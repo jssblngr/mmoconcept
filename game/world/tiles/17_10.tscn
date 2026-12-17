@@ -10,7 +10,7 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1493754385]
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=53740220 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 1.31, -10.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 27.96, -10.04)
 kind = "pine"
 radius = 8.5
 count = 22
@@ -18,7 +18,7 @@ spacing = 2.3
 seed = 3373
 
 [node name="Grove2" type="Node3D" parent="Props" unique_id=591988949 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.39, 3.6, -5.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.39, 36.84, -5.42)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -26,7 +26,7 @@ count = 30
 seed = 6625
 
 [node name="Grove3" type="Node3D" parent="Props" unique_id=437381024 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.43, 3.6, -5.73)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.43, 40.63, -5.73)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -34,7 +34,7 @@ count = 30
 seed = 942
 
 [node name="Grove4" type="Node3D" parent="Props" unique_id=952073080 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.12, 3.6, -25.33)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.12, 38.08, -25.33)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -42,7 +42,7 @@ count = 30
 seed = 575
 
 [node name="Grove5" type="Node3D" parent="Props" unique_id=1961887880 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.39, 3.6, -27.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.39, 40.42, -27.66)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -50,7 +50,7 @@ count = 30
 seed = 6811
 
 [node name="Grove6" type="Node3D" parent="Props" unique_id=237892148 instance=ExtResource("2_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.97, 3.6, -51.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.97, 38.07, -51.47)
 walk_through = true
 kind = "pine"
 radius = 10.0
@@ -60,5 +60,5 @@ seed = 455
 [node name="Markers" type="Node3D" parent="." unique_id=984151406]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=542899927 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.38, 2.9, -35.11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.38, 33.35, -35.11)
 region = "gloamholt"

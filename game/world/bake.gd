@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 4
+const VERSION := 5
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -250,7 +250,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ways":[],"sites":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"ways":[],"sites":[],"used":[]}
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
 	# Bridges and piers make the water under them walkable deck.
@@ -287,6 +287,20 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 			var entry := [corner.x+t.origin.x,corner.y-t.origin.z,across.normalized().x,across.normalized().y,
 				along.normalized().x,along.normalized().y,deck[1]*across.length(),deck[2]*along.length(),t.origin.y+deck[3]*t.basis.y.length()]
 			data.decks.append(entry.map(func(v): return snappedf(v,.001)))
+	# Stairs and platforms (0.41): where a traveller stands on one, their
+	# feet follow it instead of the ground. [east, north, its width axis
+	# (east, north), its length axis toward the low end (east, north), half
+	# width, half length, height of the low end, rise to the high end].
+	if found.ramps:
+		data["ramps"] = []
+		var corner := Map.origin(key)
+		for ramp in found.ramps:
+			var t: Transform3D = ramp[0]
+			var across := Vector2(t.basis.x.x,-t.basis.x.z)
+			var along := Vector2(t.basis.z.x,-t.basis.z.z)
+			var entry := [corner.x+t.origin.x,corner.y-t.origin.z,across.normalized().x,across.normalized().y,
+				along.normalized().x,along.normalized().y,ramp[1]*across.length(),ramp[2]*along.length(),t.origin.y,ramp[3]*t.basis.y.length()]
+			data.ramps.append(entry.map(func(v): return snappedf(v,.001)))
 	return {"data":data,"problems":problems,"used":found.used}
 
 # Water pixels whose centre lies on a deck become deck. Each deck is
@@ -372,6 +386,16 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
 		else:
 			found.decks.append([t,size.x,size.y,node.deck_top()])
+	if node.has_method("ramp"):
+		var size: Vector3 = node.ramp()
+		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
+		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
+			problems.append('%s, prop "%s" reaches past the edge of the tile. A stair or platform only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
+		else:
+			found.ramps.append([t,size.x,size.y,size.z])
+		# Its rails block; a stair without rails blocks nothing.
+		add_circles(found,Map.origin(key),t,node.circles())
+		return
 	var walk_through = node.get("walk_through")
 	if walk_through==null:
 		walk_through = bool(entry.get("walk_through",false))
@@ -469,7 +493,8 @@ static func write_cache(cache: Dictionary):
 		f.close()
 
 static func surroundings(key: Vector2i) -> Array:
-	var files := [Map.scene_path(key)]
+	# The lie of the whole land is added to every tile's heights.
+	var files := [Map.scene_path(key),Ground.RELIEF]
 	for dy in [-1,0,1]:
 		for dx in [-1,0,1]:
 			for which in ["ground","height"]:
@@ -487,6 +512,8 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 	# Only tiles with a bridge or pier carry decks, so the rest stay as they were.
 	if data.get("decks"):
 		groups.append("decks")
+	if data.get("ramps"):
+		groups.append("ramps")
 	if data.get("ways"):
 		groups.append("ways")
 	if data.get("sites"):

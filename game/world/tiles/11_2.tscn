@@ -11,22 +11,22 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1990150558]
 
 [node name="Reeds1" type="Node3D" parent="Props" unique_id=1697312447 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.465525, 0, -0.885035, 0, 1, 0, 0.885035, 0, 0.465525, 9.94, 1, -61.18)
+transform = Transform3D(0.465525, 0, -0.885035, 0, 1, 0, 0.885035, 0, 0.465525, 9.94, 7.66, -61.18)
 shade = 0
 
 [node name="Reeds2" type="Node3D" parent="Props" unique_id=262755429 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.999771, 0, 0.021415, 0, 1, 0, -0.021415, 0, 0.999771, 21.27, 1.02, -54.5)
+transform = Transform3D(0.999771, 0, 0.021415, 0, 1, 0, -0.021415, 0, 0.999771, 21.27, 7.68, -54.5)
 shade = 1
 
 [node name="Reeds3" type="Node3D" parent="Props" unique_id=431174720 instance=ExtResource("2_596a5")]
-transform = Transform3D(0.781169, 0, 0.62432, 0, 1, 0, -0.62432, 0, 0.781169, 28.8, 1.02, -57.24)
+transform = Transform3D(0.781169, 0, 0.62432, 0, 1, 0, -0.62432, 0, 0.781169, 28.8, 7.68, -57.24)
 shade = 0
 
 [node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=1621553116 instance=ExtResource("3_086ec")]
-transform = Transform3D(0.974925, 0, -0.062802, 0, 0.976946, 0, 0.062802, 0, 0.974925, 53.65, 1, -63.38)
+transform = Transform3D(0.974925, 0, -0.062802, 0, 0.976946, 0, 0.062802, 0, 0.974925, 53.65, 7.75, -63.38)
 
 [node name="Markers" type="Node3D" parent="." unique_id=165172462]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1856216265 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.08, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 7.92, -32)
 region = "reedsward"

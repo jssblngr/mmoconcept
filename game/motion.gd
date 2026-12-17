@@ -90,11 +90,44 @@ func steer(offset: Vector2, height: float) -> Vector2:
 	var heading := Vector2(offset.x, -offset.y/sin(deg_to_rad(PITCH))).normalized()
 	return heading * clampf((distance-0.027)/0.21,0,1)
 
+# Slopes (0.41). Walking uphill is slower and downhill a little faster, by
+# how steep the ground is along the way you are heading: the rise over the
+# next PROBE metres. Gentle ground (under LEVEL) counts as flat, so a kerb
+# or the lip of a bridge does not catch. The same for travellers and
+# creatures, on the server and in each client's prediction. Prototype
+# tuning (docs/decisions.md): a 10% climb is walked at about 0.86 of full
+# speed, 20% at 0.66, 30% at 0.51, 40% at 0.39 and nothing slower than
+# CLIMB; downhill gains up to DESCENT. A built stair (world/pieces/stair.gd)
+# is made for climbing: never slower than STAIR, however steep.
+const PROBE := 1.5
+const LEVEL := .03
+const CLIMB := .3
+const STAIR := .6
+const DESCENT := 1.12
+
+static func pace(grade: float) -> float:
+	var g := maxf(absf(grade)-LEVEL,0.0)
+	if grade>0:
+		return maxf(CLIMB,1.0/(1.0+2.0*g+6.0*g*g))
+	return minf(1.0+.6*g,DESCENT)
+
+# Rise per metre from p toward direction (positive uphill).
+func grade(p: Vector2,direction: Vector2) -> float:
+	if direction.is_zero_approx():
+		return 0.0
+	return (map.height(p+direction.normalized()*PROBE)-map.height(p))/PROBE
+
 func step(heading: Vector2, active: bool, dt: float):
 	var rate := acceleration if active else friction
 	if active and heading.is_zero_approx():
 		rate = brake
-	velocity = velocity.move_toward(heading*max_speed if active else Vector2.ZERO, rate*dt)
+	var goal := Vector2.ZERO
+	if active:
+		var ease := pace(grade(point,heading))
+		if ease<STAIR and map.on_stair(point):
+			ease = STAIR
+		goal = heading*max_speed*ease
+	velocity = velocity.move_toward(goal, rate*dt)
 	point = constrain(point, point + velocity*dt)
 
 # Out of a capsule along its normal: the part of a step along the wall is kept.

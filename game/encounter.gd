@@ -587,6 +587,11 @@ func rally(s: Creature):
 func move_creature(s: Creature,goal: Vector2,step: float):
 	if goal==s.point and not s.definition.underfoot:
 		return
+	# Creatures climb and descend at the same pace as travellers (motion.gd).
+	var ease: float = motion.pace(motion.grade(s.point,goal-s.point))
+	if ease<motion.STAIR and motion.map.on_stair(s.point):
+		ease = motion.STAIR
+	step *= ease
 	var next := s.point.move_toward(goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)

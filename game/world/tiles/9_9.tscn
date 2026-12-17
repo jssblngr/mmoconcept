@@ -11,107 +11,107 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=694970328]
 
 [node name="Fence1" type="Node3D" parent="Props" unique_id=2096404355 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.19, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 9.49, -44)
 width = 5.5
 shade = 6
 
 [node name="Fence2" type="Node3D" parent="Props" unique_id=1225743630 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1.19, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 9.66, -44)
 width = 5.5
 shade = 2
 
 [node name="Fence3" type="Node3D" parent="Props" unique_id=899637251 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 1.19, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 10.0, -44)
 width = 7.8
 shade = 7
 
 [node name="Fence4" type="Node3D" parent="Props" unique_id=1647535073 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 1.21, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 10.26, -44)
 width = 7.8
 shade = 6
 
 [node name="Fence5" type="Node3D" parent="Props" unique_id=1999440463 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 1.21, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 10.5, -44)
 width = 7.8
 shade = 1
 
 [node name="Fence6" type="Node3D" parent="Props" unique_id=1271865413 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 1.22, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 10.76, -44)
 width = 7.8
 shade = 3
 
 [node name="Fence7" type="Node3D" parent="Props" unique_id=751159793 instance=ExtResource("2_bb94f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.1, 1.24, -44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.1, 11.01, -44)
 width = 7.8
 shade = 2
 
 [node name="Fence8" type="Node3D" parent="Props" unique_id=950521535 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.25, -47.33)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 11.19, -47.33)
 width = 6.67
 shade = 4
 
 [node name="Fence9" type="Node3D" parent="Props" unique_id=1743291295 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.27, -54)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 11.3, -54)
 width = 6.67
 shade = 6
 
 [node name="Fence10" type="Node3D" parent="Props" unique_id=1853047407 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.29, -60.67)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 11.39, -60.67)
 width = 6.67
 shade = 5
 
 [node name="Fence11" type="Node3D" parent="Props" unique_id=1683232624 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.2, -3.67)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 10.41, -3.67)
 width = 7.33
 shade = 0
 
 [node name="Fence12" type="Node3D" parent="Props" unique_id=97027561 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.21, -11)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 10.55, -11)
 width = 7.33
 shade = 5
 
 [node name="Fence13" type="Node3D" parent="Props" unique_id=384175504 instance=ExtResource("2_bb94f")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.21, -18.33)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 10.68, -18.33)
 width = 7.33
 shade = 5
 
 [node name="Fence14" type="Node3D" parent="Props" unique_id=1801216870 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 50.14, 1.21, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 50.14, 10.58, -22)
 width = 7.71
 shade = 1
 
 [node name="Fence15" type="Node3D" parent="Props" unique_id=1705343703 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.43, 1.19, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.43, 10.27, -22)
 width = 7.71
 shade = 7
 
 [node name="Fence16" type="Node3D" parent="Props" unique_id=1617445937 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 34.71, 1.16, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 34.71, 9.93, -22)
 width = 7.71
 shade = 6
 
 [node name="Fence17" type="Node3D" parent="Props" unique_id=1839110827 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27, 1.16, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27, 9.65, -22)
 width = 7.71
 shade = 4
 
 [node name="Fence18" type="Node3D" parent="Props" unique_id=1703252411 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.29, 1.15, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.29, 9.37, -22)
 width = 7.71
 shade = 4
 
 [node name="Fence19" type="Node3D" parent="Props" unique_id=1819961890 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.57, 1.15, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.57, 9.11, -22)
 width = 7.71
 shade = 0
 
 [node name="Fence20" type="Node3D" parent="Props" unique_id=1181962707 instance=ExtResource("2_bb94f")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.86, 1.15, -22)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.86, 8.87, -22)
 width = 7.71
 shade = 6
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=1211751257 instance=ExtResource("3_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.42, 1.15, -3.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.42, 9.48, -3.86)
 kind = "broadleaf"
 radius = 2.0
 count = 1
@@ -121,5 +121,5 @@ seed = 2279
 [node name="Markers" type="Node3D" parent="." unique_id=1602782538]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=2133522968 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.18, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10.09, -32)
 region = "lowfold"

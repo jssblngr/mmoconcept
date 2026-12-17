@@ -11,11 +11,11 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=1114249782]
 
 [node name="Bridge1" type="Node3D" parent="Props" unique_id=1850388114 instance=ExtResource("2_4b30d")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.17, 0.29, -32)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.17, 9.68, -32)
 length = 25.5
 
 [node name="Grove1" type="Node3D" parent="Props" unique_id=585063100 instance=ExtResource("3_b8387")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.22, 0.96, -11.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.22, 10.09, -11.7)
 radius = 4.002124926703123
 count = 4
 spacing = 3.39948057347257
@@ -24,5 +24,5 @@ seed = 3069
 [node name="Markers" type="Node3D" parent="." unique_id=1246407620]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1413920331 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.54, 0.45, -34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.54, 9.87, -34)
 region = "wend"

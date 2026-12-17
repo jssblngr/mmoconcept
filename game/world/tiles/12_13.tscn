@@ -10,10 +10,10 @@ script = ExtResource("1_72a0e")
 [node name="Props" type="Node3D" parent="." unique_id=850308035]
 
 [node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=889230655 instance=ExtResource("2_086ec")]
-transform = Transform3D(0.603735, 0, -0.713724, 0, 0.934826, 0, 0.713724, 0, 0.603735, 43.29, 2.62, -41.66)
+transform = Transform3D(0.603735, 0, -0.713724, 0, 0.934826, 0, 0.713724, 0, 0.603735, 43.29, 25.26, -41.66)
 
 [node name="Markers" type="Node3D" parent="." unique_id=2085345117]
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1878471219 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.59, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 27.14, -32)
 region = "highsward"

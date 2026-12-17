@@ -130,7 +130,7 @@ static func load_from(folder: String):
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ways","sites"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","ways","sites"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -496,8 +496,27 @@ func height(p: Vector2) -> float:
 			var offset := p-Vector2(d[0],d[1])
 			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6]+.25 and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]+.25:
 				return d[8]
+	# On a stair or platform (0.41): its steps (bake.gd, "ramps").
+	if tile.data.has("ramps"):
+		for d in tile.data.ramps:
+			var offset := p-Vector2(d[0],d[1])
+			var along: float = offset.dot(Vector2(d[4],d[5]))
+			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6] and absf(along)<=d[7]:
+				return d[8]+d[9]*(d[7]-along)/(2.0*d[7])
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
+
+# Whether p is on a stair or platform (motion.gd: a built stair is climbed
+# faster than bare ground as steep).
+func on_stair(p: Vector2) -> bool:
+	var tile: Tile = tiles.get(key_at(p))
+	if not tile or not tile.data.has("ramps"):
+		return false
+	for d in tile.data.ramps:
+		var offset := p-Vector2(d[0],d[1])
+		if absf(offset.dot(Vector2(d[2],d[3])))<=d[6] and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]:
+			return true
+	return false
 
 # Keep a step that starts on a tile inside the tile world and off blocked
 # ground. Circles have already pushed it off shores, props and residents.

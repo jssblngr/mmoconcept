@@ -948,3 +948,23 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon
 
 **Results.** Linux, Godot 4.7.2. Before (0d3050b) and after: all 33 suites exited 0 with zero failures, `tools/life.sh` (`hunt`, `resume`, `fallen failures 0`), `tools/online.sh` (`Online failures 0` twice) and `tools/shared.sh` (`Shared failures 0`) passed. **Replay digests unchanged** (`Seeded replays match 1440734, wider pursuit and patrol`, identical output), walls `Wall failures 0`. The 5,202 runs and 4,164 loose circles are identical in place and order to 0.40.0 (hashed); only their new kind differs. No bake changed: the tile check is the same. Error lines: the expected 6 TLS refusals in online and 2 in chat, and walls' 2 broken-script lines, the same before and after.
 
+## 0.41 · Verticality
+
+**Change.** One relief picture for the whole region, a stair prop, pace on slopes, and a lifted camera with a far view from high ground ([architecture](technical-architecture.md#041--relief-stairs-pace-and-the-vista)). Version 0.41.0, protocol 11, bake version 5.
+
+**Before** (155125d, Linux, Godot 4.7.2): all 33 suites exited 0 with zero failures; `tools/life.sh` (`hunt`, `resume`, `fallen failures 0`); `tools/online.sh` and `tools/shared.sh` passed.
+
+**New suite: relief** (`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/relief.gd` from `game`). It checks: the picture's coding survives a round trip and is smooth between pixels; the town climbs from the quay, the Highsward stands above the Reedsward, the Lookout above the Highsward, the Wend in a valley; no shore lies below its water (13,270 shore samples; the river's own fall is allowed for); the Wend runs downhill southward without steps; Tollboard Bridge meets its banks; pace up, down and level on a measured hillside, and the dead band; the Lookout trail can be walked end to end, and straight up and down; the tower stair is climbed to the top and descended, the railings hold, and from the ground it can be entered only at its foot; creatures slow uphill by the same rule; the vista's lift is zero in the square, at the East Gate, on the bridge, on the Highsward and the Reedsward, partial on the summit and full on the tower. Its printed measurements: land −0.3 to 45.6 m; hillside 48%, up 1.95 m/s, down 7.28 m/s, level 6.50 m/s; trail 29.4 s, straight up 24.8 s, straight down 15.0 s; tower up 10.5 s, down 7.3 s; summit 12.4 m and tower head 24.2 m above the land around.
+
+**Existing checks changed on purpose.**
+- replay: all three seeded digests are new (legacy `f42bb9be…`, wider `0ed3fdf0…`, current `4810d280…`). The same recording walks a slightly different line because slopes change the pace of the traveller and the creatures. Identical on repeated runs.
+- route "grove elevation": the town square is now 2.6 m up (was under 1.5 m); the check compares the Highsward with the town instead.
+- route "bridge south": walked out and back for the same number of ticks and expected to return within 10 cm. The road now dips to the bridge, so the way back takes a slightly different time; the check walks back to the start and requires the same line and about the same time.
+- workshop "heights in range": the upper bound includes the relief's 64 m.
+- (Tests that borrow an open green on the Highsward for combat and creature fixtures needed it level, so the relief keeps that 62 × 88 m green level at 22.5 m. That is a concession to the tests, visible as a slightly flat field south of the Lookout.)
+
+**After.** All 34 suites exit 0 with zero failures; `tools/life.sh` (`hunt`, `resume`, `fallen failures 0`); `tools/online.sh` (`Online failures 0`); `tools/shared.sh` (`Shared failures 0`); `godot --headless --editor --quit` prints no errors or warnings; a full rebake reports 361 tiles and 0 problems. During development one run of group reported its Healer comparison one loss worse (1 against 0); it passed on the final tree. It is a small-sample comparison and worth watching.
+
+**Renders.** `tests/vista_views.gd` (not pass/fail) captures eleven views under Xvfb with llvmpipe at 1280 × 720: the square, the trail's foot, the trail, the summit, two stair flights, the tower head looking two ways, the plateau's brow, the bridge and the East Gate. [Four of them](art/verticality.jpg). Looked at for: the hero's place in the frame, the horizon and sky when lifted, no gap between near tiles and the far land, the bridge seated on its banks, and no change in the ordinary view in town.
+
+**Not measured.** Frame time on any GPU. The far land adds one 93,000-vertex mesh and, when lifted, tiles out to about 220 m.

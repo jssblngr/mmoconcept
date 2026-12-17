@@ -83,7 +83,9 @@ func _initialize():
 	check(not scene.following and m.velocity.is_zero_approx(),"focus safety")
 	# The Highsward rises above the town; Tollboard Bridge's planks are level
 	# with both banks (the old map tested its grove hill and road bridge).
-	check(scene.land.ground(Places.OPEN.x,Places.OPEN.y)>2.3 and scene.land.ground(300,608)<1.5,"grove elevation")
+	# (Since 0.41 the whole land has relief: the town stands a little above
+	# the quay and the Highsward some 20 m above the town.)
+	check(scene.land.ground(Places.OPEN.x,Places.OPEN.y)>scene.land.ground(300,608)+10.0 and scene.land.ground(300,608)<4.0,"grove elevation")
 	var deck: float = scene.land.ground(932,608)
 	check(absf(deck-scene.land.ground(918,608))<.15 and absf(deck-scene.land.ground(946,608))<.15,"level crossing")
 	check(m.steer(Vector2(3,0),720).is_zero_approx(),"dead zone")
@@ -94,8 +96,15 @@ func _initialize():
 	for speed in [1.0,.4]:
 		walk(Vector2(900,608),Vector2.RIGHT*speed,int(545/speed))
 		check(m.point.x>957,"arch and bridge north")
-		walk(m.point,Vector2.LEFT*speed,int(545/speed))
-		check(abs(m.point.x-900)<.1,"bridge south")
+		# (Since 0.41 the road dips to the bridge, and slopes change the
+		# pace, so the way back is no longer tick for tick the way out: it
+		# must reach the start along the same line in about the same time.)
+		var back := 0
+		m.velocity = Vector2.ZERO
+		while m.point.x>900 and back<int(600/speed):
+			m.step(Vector2.LEFT*speed,true,1.0/60)
+			back += 1
+		check(m.point.x<=900 and absf(m.point.y-608)<.1 and absf(back-int(545/speed))<int(40/speed),"bridge south")
 	# The Wend's bank stops a walk; the bridge's edge is a rail.
 	var bank := 880.0
 	while not m.map.blocked(Vector2(bank,520)): bank += .25
