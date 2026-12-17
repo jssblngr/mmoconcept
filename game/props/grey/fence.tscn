@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://hiigw76o7rcp"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Fence" type="Node3D" unique_id=1042039076]
+script = ExtResource("1_de215")
+style = "fence"
+width = 6.0
+depth = 0.2
+height = 1.1

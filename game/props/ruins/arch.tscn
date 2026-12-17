@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://btako4438e4v7"]
 
-[ext_resource type="Script" path="res://world/prop.gd" id="1_j4vat"]
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_j4vat"]
 [ext_resource type="Material" path="res://props/stone.tres" id="2_mlqx1"]
-[ext_resource type="PackedScene" path="res://art/old_arch.glb" id="3_8be14"]
+[ext_resource type="PackedScene" uid="uid://ba18rn41mn8j2" path="res://art/old_arch.glb" id="3_8be14"]
 
 [node name="Arch" type="Node3D" unique_id=320739653]
 script = ExtResource("1_j4vat")

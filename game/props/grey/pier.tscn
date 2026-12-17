@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bqe17xgsf8i6"]
+
+[ext_resource type="Script" uid="uid://c85sdknpmjett" path="res://world/pieces/deck.gd" id="1_a82c0"]
+
+[node name="Pier" type="Node3D" unique_id=523482870]
+script = ExtResource("1_a82c0")
+style = "pier"
+width = 4.0
+length = 20.0

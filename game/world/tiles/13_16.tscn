@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c81ngqw2m56dc"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://cmqvo0eath5wy" path="res://props/rocks/boulder.tscn" id="2_a8f65"]
+[ext_resource type="PackedScene" uid="uid://ckejujacwi1s6" path="res://props/rocks/shale_flat.tscn" id="3_086ec"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="4_b8387"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_8f220"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="6_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=286333715]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=840140518]
+
+[node name="Boulder1" type="Node3D" parent="Props" unique_id=134044896 instance=ExtResource("2_a8f65")]
+transform = Transform3D(0.908274, 0, 0.235027, 0, 0.938189, 0, -0.235027, 0, 0.908274, 44.85, 2.25, -8.74)
+
+[node name="Boulder2" type="Node3D" parent="Props" unique_id=1642039248 instance=ExtResource("2_a8f65")]
+transform = Transform3D(0.730521, 0, -0.116472, 0, 0.739747, 0, 0.116472, 0, 0.730521, 30.22, 2.53, -0.38)
+
+[node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=2118522382 instance=ExtResource("3_086ec")]
+transform = Transform3D(-0.691197, 0, -0.232116, 0, 0.729131, 0, 0.232116, 0, -0.691197, 2.19, 2.65, -32.02)
+
+[node name="Boulder3" type="Node3D" parent="Props" unique_id=1886134468 instance=ExtResource("2_a8f65")]
+transform = Transform3D(-0.637409, 0, -0.417881, 0, 0.762177, 0, 0.417881, 0, -0.637409, 24.97, 2.59, -50.86)
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=249046990 instance=ExtResource("4_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.59, -26)
+kind = "pine"
+radius = 8.0
+count = 9
+spacing = 3.2
+seed = 8086
+
+[node name="Markers" type="Node3D" parent="." unique_id=1049958502]
+
+[node name="HighNorth" type="Node3D" parent="Markers" unique_id=966421911 instance=ExtResource("5_8f220")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.54, -6)
+creature = "bristleback"
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=876107691 instance=ExtResource("6_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.51, -32)
+region = "highsward"

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cuhdeqa5b4lks"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://cmqvo0eath5wy" path="res://props/rocks/boulder.tscn" id="2_a8f65"]
+[ext_resource type="PackedScene" uid="uid://gg7abdljuc20" path="res://props/grey/standing_stone.tscn" id="3_71992"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=457709553]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=2081874342]
+
+[node name="Boulder1" type="Node3D" parent="Props" unique_id=1755309298 instance=ExtResource("2_a8f65")]
+transform = Transform3D(1.148315, 0, 0.293568, 0, 1.185246, 0, -0.293568, 0, 1.148315, 33.12, 2.68, -11.63)
+
+[node name="StandingStone1" type="Node3D" parent="Props" unique_id=980122811 instance=ExtResource("3_71992")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 3.19, -44)
+height = 1.9000000000000001
+shade = 6
+
+[node name="StandingStone2" type="Node3D" parent="Props" unique_id=1335878675 instance=ExtResource("3_71992")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 28.51, 3.2, -49.46)
+shade = 4
+
+[node name="StandingStone3" type="Node3D" parent="Props" unique_id=2137130498 instance=ExtResource("3_71992")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 23.48, 3.22, -52.37)
+height = 2.1
+shade = 7
+
+[node name="StandingStone4" type="Node3D" parent="Props" unique_id=113463618 instance=ExtResource("3_71992")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 17.75, 3.24, -51.36)
+height = 2.1
+shade = 3
+
+[node name="StandingStone5" type="Node3D" parent="Props" unique_id=178371471 instance=ExtResource("3_71992")]
+transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.939693, 14.01, 3.23, -46.91)
+height = 1.9000000000000001
+shade = 1
+
+[node name="StandingStone6" type="Node3D" parent="Props" unique_id=1218653758 instance=ExtResource("3_71992")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 14.01, 3.22, -41.09)
+height = 2.1
+shade = 0
+
+[node name="StandingStone7" type="Node3D" parent="Props" unique_id=1385969278 instance=ExtResource("3_71992")]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, 17.75, 3.2, -36.64)
+height = 2.1
+shade = 5
+
+[node name="StandingStone8" type="Node3D" parent="Props" unique_id=1480171687 instance=ExtResource("3_71992")]
+transform = Transform3D(0.173648, 0, -0.984808, 0, 1, 0, 0.984808, 0, 0.173648, 23.48, 3.19, -35.63)
+height = 2.5
+shade = 1
+
+[node name="StandingStone9" type="Node3D" parent="Props" unique_id=354204793 instance=ExtResource("3_71992")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 28.51, 3.18, -38.54)
+height = 2.6
+shade = 7
+
+[node name="StandingStone10" type="Node3D" parent="Props" unique_id=296885765 instance=ExtResource("3_71992")]
+transform = Transform3D(0.764842, 0, 0.644218, 0, 1, 0, -0.644218, 0, 0.764842, 23, 3.35, -43)
+width = 2.6
+depth = 1.0
+height = 0.6
+shade = 3
+
+[node name="Markers" type="Node3D" parent="." unique_id=541134196]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=551045500 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 2.91, -30.27)
+region = "highsward"

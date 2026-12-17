@@ -24,6 +24,7 @@ const REST := 2.75
 class Tile:
 	var key: Vector2i
 	var kinds: PackedByteArray
+	var open: PackedInt64Array   # open pixels as bits (Ground.decode)
 	var posts: PackedFloat32Array
 	var data := {}
 
@@ -90,11 +91,14 @@ static func load_from(folder: String):
 	for key in baked_files(folder):
 		var path := folder+tile_name(key)+".json"
 		var parser := JSON.new()
-		if parser.parse(FileAccess.get_file_as_string(path))!=OK or not parser.data is Dictionary:
+		var text := FileAccess.get_file_as_string(path)
+		if parser.parse(text)!=OK or not parser.data is Dictionary:
 			map.problems.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
 			continue
 		hashing.update(tile_name(key).to_utf8_buffer())
-		hashing.update(JSON.stringify(gameplay(parser.data)).to_utf8_buffer())
+		# The file as written (it holds nothing but the bake), with line
+		# endings made alike, as Git may change them on Windows.
+		hashing.update(text.replace("\r\n","\n").to_utf8_buffer())
 		map.add(key,parser.data)
 	map.shores()
 	map.digest = hashing.finish().hex_encode()
@@ -103,7 +107,7 @@ static func load_from(folder: String):
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","dens","residents","regions","arrivals","fonts"]:
+	for key in ["format","tile","ground","heights","circles","dens","residents","regions","arrivals","fonts","decks"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -134,7 +138,9 @@ func add(key: Vector2i,data: Dictionary):
 	for k in data:
 		if not k in ["ground","heights","about","inputs"]:
 			tile.data[k] = data[k]
-	tile.kinds = Ground.read_rows(rows)
+	var decoded := Ground.decode(rows)
+	tile.kinds = decoded[0]
+	tile.open = decoded[1]
 	tile.posts.resize(Ground.POSTS*Ground.POSTS)
 	for j in Ground.POSTS:
 		for i in Ground.POSTS:
@@ -170,27 +176,58 @@ func shores():
 # Blocked pixels next to open ground become circles, like the rocks that
 # line the old coast. Across a tile edge the neighbouring tile's pixel
 # counts; beyond the last tile nothing can be reached, so it counts as
-# blocked. Only shores that can be touched get a circle.
+# blocked. Only shores that can be touched get a circle. Worked on whole
+# rows of bits (Ground.decode), in the same order as pixel by pixel.
 func shore(tile: Tile):
-	var corner := origin(tile.key)
+	var o := tile.open
 	var n := Ground.PIXELS
-	for row in n:
-		for col in n:
-			if not Ground.blocking(tile.kinds[row*n+col]):
+	var corner := origin(tile.key)
+	var full: Array = Ground.FULL
+	var north: Tile = tiles.get(tile.key+Vector2i(0,1))
+	var south: Tile = tiles.get(tile.key+Vector2i(0,-1))
+	var west: Tile = tiles.get(tile.key+Vector2i(-1,0))
+	var east: Tile = tiles.get(tile.key+Vector2i(1,0))
+	var nw: Tile = tiles.get(tile.key+Vector2i(-1,1))
+	var ne: Tile = tiles.get(tile.key+Vector2i(1,1))
+	var sw: Tile = tiles.get(tile.key+Vector2i(-1,-1))
+	var se: Tile = tiles.get(tile.key+Vector2i(1,-1))
+	# Dilated open rows for rows -1 .. 128 (index +1), worked out once.
+	var near := PackedInt64Array()
+	near.resize((n+2)*3)
+	for r in range(-1,n+1):
+		var w0 := 0
+		var w1 := 0
+		var w2 := 0
+		var wb := 0
+		var eb := 0
+		if r==-1:
+			if north: w0 = north.open[(n-1)*3]; w1 = north.open[(n-1)*3+1]; w2 = north.open[(n-1)*3+2]
+			if nw: wb = (nw.open[(n-1)*3+2]>>41)&1
+			if ne: eb = ne.open[(n-1)*3]&1
+		elif r==n:
+			if south: w0 = south.open[0]; w1 = south.open[1]; w2 = south.open[2]
+			if sw: wb = (sw.open[2]>>41)&1
+			if se: eb = se.open[0]&1
+		else:
+			w0 = o[r*3]; w1 = o[r*3+1]; w2 = o[r*3+2]
+			if west: wb = (west.open[r*3+2]>>41)&1
+			if east: eb = east.open[r*3]&1
+		var i := (r+1)*3
+		near[i] = (w0|(w0<<1)|(w0>>1)|((w1&1)<<42)|wb)&full[0]
+		near[i+1] = (w1|(w1<<1)|(w1>>1)|((w0>>42)&1)|((w2&1)<<42))&full[1]
+		near[i+2] = (w2|(w2<<1)|(w2>>1)|((w1>>42)&1)|(eb<<41))&full[2]
+	for r in n:
+		for w in 3:
+			var blocked_bits: int = ~o[r*3+w]&full[w]
+			if blocked_bits==0:
 				continue
-			var edge := false
-			for dy in [-1,0,1]:
-				for dx in [-1,0,1]:
-					if edge or (dx==0 and dy==0):
-						continue
-					var r: int = row+dy
-					var c: int = col+dx
-					if r>=0 and c>=0 and r<n and c<n:
-						edge = not Ground.blocking(tile.kinds[r*n+c])
-					else:
-						edge = open_pixel(tile.key,r,c)
-			if edge:
-				circles.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(row+.5)*Ground.PIXEL,SHORE+BODY))
+			var edge: int = blocked_bits&(near[r*3+w]|near[(r+1)*3+w]|near[(r+2)*3+w])
+			if edge==0:
+				continue
+			for b in (Ground.WORD if w<2 else n-2*Ground.WORD):
+				if (edge>>b)&1:
+					var col := w*Ground.WORD+b
+					circles.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(r+.5)*Ground.PIXEL,SHORE+BODY))
 
 # A pixel given in a tile's rows and columns that may lie in a neighbour.
 func open_pixel(key: Vector2i,row: int,col: int) -> bool:
@@ -220,6 +257,12 @@ func height(p: Vector2) -> float:
 	var tile: Tile = tiles.get(key_at(p))
 	if not tile:
 		return 0.0
+	# On a bridge or pier: its planks (bake.gd, "decks").
+	if tile.data.has("decks") and kind_at(p)==Ground.DECK:
+		for d in tile.data.decks:
+			var offset := p-Vector2(d[0],d[1])
+			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6]+.25 and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]+.25:
+				return d[8]
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
 
@@ -275,9 +318,28 @@ func guest_point(i: int) -> Vector2:
 # Region markers in a stable order (tile, then name), for the development
 # jump. Each is {tile, name, region, at}.
 func region_list() -> Array:
-	var out := regions.duplicate()
-	out.sort_custom(func(a,b): return a.tile.y<b.tile.y or (a.tile.y==b.tile.y and (a.tile.x<b.tile.x or (a.tile.x==b.tile.x and a.name<b.name))))
+	# One stop per named region: its marker nearest the middle of all its
+	# markers, nearest the font first.
+	var groups := {}
+	for r in regions:
+		if not groups.has(r.region):
+			groups[r.region] = []
+		groups[r.region].append(r)
+	var out := []
+	for id in groups:
+		var middle := Vector2.ZERO
+		for r in groups[id]:
+			middle += r.at
+		middle /= groups[id].size()
+		var best: Dictionary = groups[id][0]
+		for r in groups[id]:
+			if r.at.distance_to(middle)<best.at.distance_to(middle):
+				best = r
+		out.append(best)
+	var home := font_point()
+	out.sort_custom(func(a,b): return a.at.distance_to(home)<b.at.distance_to(home) or (a.at.distance_to(home)==b.at.distance_to(home) and a.region<b.region))
 	return out
+
 # References to the data files, checked wherever the world starts (server
 # included). Mistakes name the tile and the marker.
 func check() -> Array[String]:

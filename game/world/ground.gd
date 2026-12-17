@@ -27,6 +27,10 @@ const LETTERS := "gecswxd"
 const NAMES := ["grass","earth","cobbles","sand","water","cliff","deck"]
 const PALETTE := [Color8(90,140,50),Color8(140,95,55),Color8(160,160,160),
 	Color8(230,210,140),Color8(40,80,200),Color8(60,55,50)]
+const GRASS := 0
+const EARTH := 1
+const COBBLES := 2
+const SAND := 3
 const WATER := 4
 const CLIFF := 5
 const DECK := 6
@@ -92,7 +96,7 @@ static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: in
 		for col in [i*2-1,i*2]:
 			var index := clampi(row,0,PIXELS-1)*PIXELS+clampi(col,0,PIXELS-1)
 			total += heights[index]
-			if kinds[index]==WATER:
+			if kinds[index]==WATER or kinds[index]==DECK:
 				total -= WATER_DIP
 			elif kinds[index]==CLIFF:
 				total += CLIFF_RISE
@@ -233,13 +237,53 @@ static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0) -> 
 
 # Baked rows of letters, north row first, back to kinds.
 static func read_rows(rows: Array) -> PackedByteArray:
+	return decode(rows)[0]
+
+# Open pixels as bits, three words per row: columns 0-42, 43-85, 86-127.
+# The shore scan (world/map.gd) works on these instead of single pixels.
+const WORD := 43
+const FULL := [(1<<43)-1,(1<<43)-1,(1<<42)-1]
+static var _uniform := {}
+static var _table := PackedByteArray()
+static var _rows := []
+
+# Kinds and open bits from baked rows. Rows of one kind (sea, cliff, plain
+# grass) are common and taken whole.
+static func decode(rows: Array) -> Array:
+	if _table.is_empty():
+		_table.resize(256)
+		for k in LETTERS.length():
+			_table[LETTERS.unicode_at(k)] = k
+			_uniform[LETTERS[k].repeat(PIXELS)] = k
+			var same := PackedByteArray()
+			same.resize(PIXELS)
+			same.fill(k)
+			_rows.append(same)
 	var kinds := PackedByteArray()
-	kinds.resize(PIXELS*PIXELS)
+	var open := PackedInt64Array()
+	open.resize(PIXELS*3)
 	for row in PIXELS:
 		var line: String = rows[row]
-		for col in PIXELS:
-			kinds[row*PIXELS+col] = maxi(0,LETTERS.find(line[col]))
-	return kinds
+		var u = _uniform.get(line)
+		if u!=null:
+			kinds.append_array(_rows[u])
+			if not blocking(u):
+				open[row*3] = FULL[0]
+				open[row*3+1] = FULL[1]
+				open[row*3+2] = FULL[2]
+			continue
+		var bytes := line.to_ascii_buffer()
+		var words := [0,0,0]
+		for w in 3:
+			var bits := 0
+			for col in range(w*WORD,mini(w*WORD+WORD,PIXELS)):
+				var k := _table[bytes[col]]
+				bytes[col] = k
+				if k!=WATER and k!=CLIFF:
+					bits |= 1<<(col-w*WORD)
+			open[row*3+w] = bits
+		kinds.append_array(bytes)
+	return [kinds,open]
 
 static func write_rows(kinds: PackedByteArray) -> Array:
 	var rows := []

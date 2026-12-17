@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmqvo0eath5wy"]
 
-[ext_resource type="Script" path="res://world/prop.gd" id="1_sw8sh"]
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_sw8sh"]
 [ext_resource type="Material" path="res://props/stone.tres" id="2_1hrno"]
-[ext_resource type="PackedScene" path="res://art/shale0.glb" id="3_ih6s2"]
+[ext_resource type="PackedScene" uid="uid://8cm2x8yilkpt" path="res://art/shale0.glb" id="3_ih6s2"]
 
 [node name="Boulder" type="Node3D" unique_id=1214306161]
 script = ExtResource("1_sw8sh")

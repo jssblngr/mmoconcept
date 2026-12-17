@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://idwon7g3sjwp"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://hiigw76o7rcp" path="res://props/grey/fence.tscn" id="2_bb94f"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="3_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1182864202]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=224915268]
+
+[node name="Fence1" type="Node3D" parent="Props" unique_id=1586903323 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.3, -3.75)
+width = 7.5
+shade = 2
+
+[node name="Fence2" type="Node3D" parent="Props" unique_id=1277057654 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.32, -11.25)
+width = 7.5
+shade = 4
+
+[node name="Fence3" type="Node3D" parent="Props" unique_id=1438067764 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.33, -22.5)
+width = 7.0
+shade = 0
+
+[node name="Fence4" type="Node3D" parent="Props" unique_id=181739960 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.35, -29.5)
+width = 7.0
+shade = 5
+
+[node name="Fence5" type="Node3D" parent="Props" unique_id=1747850805 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.36, -36.5)
+width = 7.0
+shade = 3
+
+[node name="Fence6" type="Node3D" parent="Props" unique_id=1120569371 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.38, -43.5)
+width = 7.0
+shade = 2
+
+[node name="Fence7" type="Node3D" parent="Props" unique_id=1298967509 instance=ExtResource("2_bb94f")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, 1.4, -50.5)
+width = 7.0
+shade = 6
+
+[node name="Fence8" type="Node3D" parent="Props" unique_id=197841602 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 50.14, 1.41, -54)
+width = 7.71
+shade = 2
+
+[node name="Fence9" type="Node3D" parent="Props" unique_id=1332270686 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.43, 1.41, -54)
+width = 7.71
+shade = 1
+
+[node name="Fence10" type="Node3D" parent="Props" unique_id=1705918112 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 34.71, 1.43, -54)
+width = 7.71
+shade = 1
+
+[node name="Fence11" type="Node3D" parent="Props" unique_id=229139292 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27, 1.43, -54)
+width = 7.71
+shade = 2
+
+[node name="Fence12" type="Node3D" parent="Props" unique_id=1811301419 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.29, 1.43, -54)
+width = 7.71
+shade = 7
+
+[node name="Fence13" type="Node3D" parent="Props" unique_id=435590668 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.57, 1.44, -54)
+width = 7.71
+shade = 7
+
+[node name="Fence14" type="Node3D" parent="Props" unique_id=1229777942 instance=ExtResource("2_bb94f")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.86, 1.44, -54)
+width = 7.71
+shade = 4
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=1994169705 instance=ExtResource("3_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.78, 1.33, -24.57)
+kind = "broadleaf"
+radius = 2.0
+count = 2
+spacing = 3.0
+seed = 8600
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=577325093 instance=ExtResource("3_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.83, 1.27, -1.47)
+kind = "broadleaf"
+radius = 2.0
+count = 2
+spacing = 3.0
+seed = 6376
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=776977754 instance=ExtResource("3_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.31, 1.41, -45.48)
+kind = "broadleaf"
+radius = 2.0
+count = 1
+spacing = 3.0
+seed = 1494
+
+[node name="Markers" type="Node3D" parent="." unique_id=1128943810]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1785879492 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.36, -32)
+region = "lowfold"

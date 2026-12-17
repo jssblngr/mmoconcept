@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b0s18wdv4pemj"]
 
-[ext_resource type="Script" path="res://world/prop.gd" id="1_j06gu"]
-[ext_resource type="PackedScene" path="res://art/fir.glb" id="2_gfc1c"]
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_j06gu"]
+[ext_resource type="PackedScene" uid="uid://bi4jvfbjfwcy2" path="res://art/fir.glb" id="2_gfc1c"]
 [ext_resource type="Material" path="res://props/trees/needles.tres" id="3_needl"]
 
 [node name="Fir" type="Node3D" unique_id=1445306540]

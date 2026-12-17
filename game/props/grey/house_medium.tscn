@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dp3ra44e13hci"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="HouseMedium" type="Node3D" unique_id=812623466]
+script = ExtResource("1_de215")
+style = "house"
+width = 8.0
+depth = 6.0
+height = 5.5

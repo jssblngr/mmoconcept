@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://fup1n85pb2q0"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_8f220"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1837421506]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1272534126]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=395097657 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.32, 0.99, -0.67)
+radius = 4.0
+count = 4
+spacing = 3.4
+seed = 1233
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=858866646 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.85, 1.13, -11.02)
+radius = 4.000291476014804
+count = 4
+spacing = 3.399928750307492
+seed = 8380
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=1357116899 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.61, 2.13, -12.83)
+radius = 6.075905499184975
+spacing = 2.8925564335325618
+seed = 2755
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=85305026 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.58, 1.24, -25.9)
+radius = 4.01107773752264
+count = 4
+spacing = 3.3972921086055767
+seed = 7426
+
+[node name="Grove5" type="Node3D" parent="Props" unique_id=711451551 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.26, 1.62, -29.01)
+radius = 4.139963855071005
+count = 4
+spacing = 3.3657866132048655
+seed = 3491
+
+[node name="Grove6" type="Node3D" parent="Props" unique_id=2032966401 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.35, 1.96, -34.44)
+radius = 4.985132692690156
+count = 7
+spacing = 3.159189786231295
+seed = 5283
+
+[node name="Grove7" type="Node3D" parent="Props" unique_id=107681770 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.2, 2.12, -30.13)
+radius = 6.0333712296156845
+spacing = 2.902953699427277
+seed = 6903
+
+[node name="Grove8" type="Node3D" parent="Props" unique_id=841399579 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.61, 1.13, -45.18)
+radius = 4.002796562418129
+count = 4
+spacing = 3.3993163958533463
+seed = 5115
+
+[node name="Grove9" type="Node3D" parent="Props" unique_id=851492133 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.22, 1.73, -40.37)
+radius = 4.309194696212189
+count = 5
+spacing = 3.3244190742592425
+seed = 7759
+
+[node name="Grove10" type="Node3D" parent="Props" unique_id=668007894 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.92, 1.92, -49.38)
+radius = 4.89786566521785
+count = 7
+spacing = 3.180521726280081
+seed = 9449
+
+[node name="Grove11" type="Node3D" parent="Props" unique_id=617087174 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.28, 0.89, -55.46)
+radius = 4.0
+count = 4
+spacing = 3.4
+seed = 2041
+
+[node name="Grove12" type="Node3D" parent="Props" unique_id=1339558633 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.84, 1.56, -59.22)
+radius = 4.140736927921165
+count = 4
+spacing = 3.365597639841493
+seed = 8310
+
+[node name="Markers" type="Node3D" parent="." unique_id=866348278]
+
+[node name="HoltNests" type="Node3D" parent="Markers" unique_id=508227129 instance=ExtResource("3_8f220")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.95, -4)
+count = 2
+creature = "bristleback"
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1313236267 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.82, -32)
+region = "gloamholt"

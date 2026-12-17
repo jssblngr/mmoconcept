@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bfka5xtqefk03"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+
+[node name="Tile" type="Node3D" unique_id=725052711]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1389420497]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=301852296 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 3.6, -40.76)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 6615
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=440263870 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.79, 3.6, -38.38)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 2733
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=39955432 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.01, 3.6, -40.41)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 6445
+
+[node name="Markers" type="Node3D" parent="." unique_id=554771789]

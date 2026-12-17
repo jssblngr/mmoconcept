@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dcdmxnilsnpv1"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Stall" type="Node3D" unique_id=7655068]
+script = ExtResource("1_de215")
+style = "stall"
+width = 3.0
+depth = 2.5
+height = 2.6

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://brmyqhyqrjy4b"]
+
+[ext_resource type="Script" uid="uid://c85sdknpmjett" path="res://world/pieces/deck.gd" id="1_a82c0"]
+
+[node name="Log" type="Node3D" unique_id=2124367614]
+script = ExtResource("1_a82c0")
+style = "log"
+width = 1.6
+length = 10.0

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cxhed03ekpac4"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://ckejujacwi1s6" path="res://props/rocks/shale_flat.tscn" id="2_086ec"]
+[ext_resource type="PackedScene" uid="uid://jd3um8sb2j0b" path="res://props/rocks/shale_round.tscn" id="3_fe652"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=2008772941]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1810268685]
+
+[node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=1309998556 instance=ExtResource("2_086ec")]
+transform = Transform3D(0.193856, 0, -0.968179, 0, 0.987396, 0, 0.968179, 0, 0.193856, 43.69, 2.13, -33.72)
+
+[node name="ShaleRound1" type="Node3D" parent="Props" unique_id=915779157 instance=ExtResource("3_fe652")]
+transform = Transform3D(-0.337826, 0, 1.043535, 0, 1.096856, 0, -1.043535, 0, -0.337826, 33.93, 1.87, -45.02)
+
+[node name="ShaleRound2" type="Node3D" parent="Props" unique_id=1932048004 instance=ExtResource("3_fe652")]
+transform = Transform3D(-0.854839, 0, -0.523008, 0, 1.002142, 0, 0.523008, 0, -0.854839, 37.22, 1.94, -12.47)
+
+[node name="ShaleRound3" type="Node3D" parent="Props" unique_id=1250481300 instance=ExtResource("3_fe652")]
+transform = Transform3D(-0.897889, 0, -0.756326, 0, 1.173982, 0, 0.756326, 0, -0.897889, 38.56, 2, -36.19)
+
+[node name="ShaleFlat2" type="Node3D" parent="Props" unique_id=1972351900 instance=ExtResource("2_086ec")]
+transform = Transform3D(-1.006374, 0, -0.16948, 0, 1.020545, 0, 0.16948, 0, -1.006374, 20.44, 1.55, -53.97)
+
+[node name="ShaleRound4" type="Node3D" parent="Props" unique_id=1854843393 instance=ExtResource("3_fe652")]
+transform = Transform3D(0.143866, 0, 0.808923, 0, 0.821617, 0, -0.808923, 0, 0.143866, 48.2, 2.23, -22.13)
+
+[node name="Markers" type="Node3D" parent="." unique_id=2033993598]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=317962962 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.83, -32)
+region = "highsward"

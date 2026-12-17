@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cuhfr6t3frc8v"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://bipusk427d0l3" path="res://props/grey/hedge.tscn" id="2_aace1"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1927776624]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=700854981]
+
+[node name="Hedge1" type="Node3D" parent="Props" unique_id=1034201682 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.04623, 0, 0.998931, 0, 1, 0, -0.998931, 0, -0.04623, 31.41, 0.56, -22)
+width = 4.0
+depth = 1.6
+height = 2.2
+shade = 2
+
+[node name="Hedge2" type="Node3D" parent="Props" unique_id=1905986967 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.046246, 0, 0.99893, 0, 1, 0, -0.99893, 0, -0.046246, 31.22, 0.57, -26)
+width = 4.0
+depth = 1.6
+height = 2.2
+shade = 4
+
+[node name="Hedge3" type="Node3D" parent="Props" unique_id=613921864 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.051871, 0, 0.998654, 0, 1, 0, -0.998654, 0, -0.051871, 31.02, 0.56, -30)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 3
+
+[node name="Hedge4" type="Node3D" parent="Props" unique_id=2145642152 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.051856, 0, 0.998655, 0, 1, 0, -0.998655, 0, -0.051856, 30.82, 0.56, -34)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 3
+
+[node name="Hedge5" type="Node3D" parent="Props" unique_id=1283274829 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.054059, 0, 0.998538, 0, 1, 0, -0.998538, 0, -0.054059, 30.6, 0.56, -38)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 7
+
+[node name="Hedge6" type="Node3D" parent="Props" unique_id=1587588736 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.054059, 0, 0.998538, 0, 1, 0, -0.998538, 0, -0.054059, 30.39, 0.56, -42)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 2
+
+[node name="Hedge7" type="Node3D" parent="Props" unique_id=1941299569 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.052859, 0, 0.998602, 0, 1, 0, -0.998602, 0, -0.052859, 30.17, 0.57, -46)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 3
+
+[node name="Hedge8" type="Node3D" parent="Props" unique_id=1060075292 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.052844, 0, 0.998603, 0, 1, 0, -0.998603, 0, -0.052844, 29.96, 0.56, -50)
+width = 4.01
+depth = 1.6
+height = 2.2
+shade = 1
+
+[node name="Hedge9" type="Node3D" parent="Props" unique_id=991565062 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.048375, 0, 0.998829, 0, 1, 0, -0.998829, 0, -0.048375, 29.76, 0.56, -54)
+width = 4.0
+depth = 1.6
+height = 2.2
+shade = 2
+
+[node name="Hedge10" type="Node3D" parent="Props" unique_id=128972988 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.04836, 0, 0.99883, 0, 1, 0, -0.99883, 0, -0.04836, 29.57, 0.57, -58)
+width = 4.0
+depth = 1.6
+height = 2.2
+shade = 3
+
+[node name="Hedge11" type="Node3D" parent="Props" unique_id=981723879 instance=ExtResource("2_aace1")]
+transform = Transform3D(-0.040814, 0, 0.999167, 0, 1, 0, -0.999167, 0, -0.040814, 29.39, 0.56, -62)
+width = 4.0
+depth = 1.6
+height = 2.2
+shade = 4
+
+[node name="Markers" type="Node3D" parent="." unique_id=1420630731]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1804183390 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.49, -32)
+region = "wend"

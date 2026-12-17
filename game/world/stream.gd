@@ -56,9 +56,18 @@ func _process(dt: float):
 	if _clock>=.25:
 		_clock = 0
 
-# quick: only check tiles that must appear now.
+# quick: only check tiles that must appear now. Only tiles shown or within
+# loading reach are looked at, however large the world.
 func update(p: Vector2,quick:=false):
-	for key in map.tiles:
+	var keys := shown.keys()
+	var here := Map.key_at(p)
+	var span := ceili(LOAD/Map.TILE)
+	for dy in range(-span,span+1):
+		for dx in range(-span,span+1):
+			var k := here+Vector2i(dx,dy)
+			if map.tiles.has(k) and not shown.has(k):
+				keys.append(k)
+	for key in keys:
 		var d := reach(p,key)
 		if shown.has(key):
 			if d>FREE and not quick:
@@ -84,6 +93,13 @@ func update(p: Vector2,quick:=false):
 		elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			asked.erase(key)
 			push_error("Could not load workshop tile "+path)
+
+# Collect background loads still running, so quitting (or leaving play)
+# does not abandon them half done.
+func _exit_tree():
+	for key in asked:
+		ResourceLoader.load_threaded_get(asked[key])
+	asked.clear()
 
 func place(key: Vector2i,scene):
 	if not scene is PackedScene:

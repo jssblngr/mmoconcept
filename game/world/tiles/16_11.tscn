@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://rdael0jbq67g"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_8f220"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=246679681]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1307020320]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=512285615 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.04, 1.69, -18.3)
+kind = "pine"
+radius = 6.708614705006708
+count = 14
+spacing = 2.7378941832205825
+seed = 8843
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=892675647 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.59, 1.79, -33.74)
+kind = "pine"
+radius = 7.086749835120376
+count = 16
+spacing = 2.6454611514150193
+seed = 5760
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=1096104879 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.36, 1.76, -39.82)
+kind = "pine"
+radius = 8.376213779898045
+count = 21
+spacing = 2.3302588538027003
+seed = 9256
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=651747627 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.42, 1.9, -49.09)
+kind = "pine"
+radius = 7.668709613222029
+count = 18
+spacing = 2.503204316767948
+seed = 9093
+
+[node name="Grove5" type="Node3D" parent="Props" unique_id=319857727 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.96, 1.69, -52.33)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 7133
+
+[node name="Markers" type="Node3D" parent="." unique_id=1483063984]
+
+[node name="HoltEast" type="Node3D" parent="Markers" unique_id=1139962239 instance=ExtResource("3_8f220")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.6, 0)
+creature = "bristleback"
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1575673175 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.79, -32)
+region = "gloamholt"

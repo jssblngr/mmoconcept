@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cemli6nw8c7t5"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://bqe17xgsf8i6" path="res://props/grey/pier.tscn" id="2_8b5e3"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=4746557]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1869930343]
+
+[node name="Pier1" type="Node3D" parent="Props" unique_id=1513781497 instance=ExtResource("2_8b5e3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29, 0.16, -32)
+length = 50.0
+
+[node name="Markers" type="Node3D" parent="." unique_id=2094954657]
+
+[node name="Region1" type="Node3D" parent="Markers" unique_id=1705778064 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0.24, -16)
+region = "netting"
+
+[node name="Region2" type="Node3D" parent="Markers" unique_id=1286384461 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0.24, -48)
+region = "netting"

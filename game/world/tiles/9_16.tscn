@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b727i7j6uc4km"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://btako4438e4v7" path="res://props/ruins/arch.tscn" id="2_bc889"]
+[ext_resource type="PackedScene" uid="uid://evkb3tte1cki" path="res://props/grey/wall.tscn" id="3_cdcb8"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="4_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="5_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=172866148]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=99775813]
+
+[node name="Arch1" type="Node3D" parent="Props" unique_id=1217931207 instance=ExtResource("2_bc889")]
+transform = Transform3D(0.955337, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955337, 2, 1.19, -44)
+
+[node name="Wall1" type="Node3D" parent="Props" unique_id=430446405 instance=ExtResource("3_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.18, -38)
+width = 6.0
+depth = 0.9
+height = 0.9
+shade = 0
+
+[node name="Wall2" type="Node3D" parent="Props" unique_id=1579820297 instance=ExtResource("3_cdcb8")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 1.19, -42)
+depth = 0.9
+height = 0.9
+shade = 7
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=471783814 instance=ExtResource("4_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.31, 1.19, -38.36)
+radius = 4.0
+count = 5
+spacing = 2.6
+seed = 7123
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=137921675 instance=ExtResource("4_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7, 1.15, -25.43)
+radius = 4.0
+count = 5
+spacing = 2.6
+seed = 2221
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=750712265 instance=ExtResource("4_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.15, -25.34)
+radius = 4.0
+count = 5
+spacing = 2.6
+seed = 7197
+
+[node name="Markers" type="Node3D" parent="." unique_id=743701401]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=816969398 instance=ExtResource("5_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.19, -32)
+region = "ryebarrow"

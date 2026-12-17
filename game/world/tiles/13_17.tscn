@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://btlf7wqbiho8d"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1385437529]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1730700972]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=708299729 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.93, 4.07, -61.16)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 5308
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=362420967 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.86, 3.6, -62.02)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 7952
+
+[node name="Markers" type="Node3D" parent="." unique_id=669200396]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1834220084 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.36, -32)
+region = "highsward"

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bvonn258ykkr"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://ckejujacwi1s6" path="res://props/rocks/shale_flat.tscn" id="2_086ec"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_8f220"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1180054538]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1427613116]
+
+[node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=1004896123 instance=ExtResource("2_086ec")]
+transform = Transform3D(0.935812, 0, -0.332797, 0, 0.993226, 0, 0.332797, 0, 0.935812, 11.25, 2.62, -37.04)
+
+[node name="Markers" type="Node3D" parent="." unique_id=302166072]
+
+[node name="HighRing" type="Node3D" parent="Markers" unique_id=1433298369 instance=ExtResource("3_8f220")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.65, -4)
+creature = "bristleback"
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1393373055 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.59, -32)
+region = "highsward"

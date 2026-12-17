@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dw0oufrij60gr"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="2_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=371672378]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1397896059]
+
+[node name="Markers" type="Node3D" parent="." unique_id=1892657826]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=301570998 instance=ExtResource("2_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.78, -32)
+region = "highsward"

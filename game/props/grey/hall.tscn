@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ndwifo504xeh"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Hall" type="Node3D" unique_id=1740733574]
+script = ExtResource("1_de215")
+style = "hall"
+width = 18.0
+depth = 10.0
+height = 9.0

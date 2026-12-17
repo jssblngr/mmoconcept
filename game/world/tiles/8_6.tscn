@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dg6nxmsk1rr2u"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://evkb3tte1cki" path="res://props/grey/wall.tscn" id="2_cdcb8"]
+[ext_resource type="PackedScene" uid="uid://b1o5byo7gf156" path="res://props/grey/crops.tscn" id="3_29883"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1033740402]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1235042586]
+
+[node name="Wall1" type="Node3D" parent="Props" unique_id=1705719641 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.4, -6.5)
+depth = 0.7
+height = 1.3
+shade = 0
+
+[node name="Wall2" type="Node3D" parent="Props" unique_id=1392892508 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.43, -6.5)
+depth = 0.7
+height = 1.3
+shade = 1
+
+[node name="Wall3" type="Node3D" parent="Props" unique_id=686879790 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.45, -6.5)
+depth = 0.7
+height = 1.3
+shade = 3
+
+[node name="Wall4" type="Node3D" parent="Props" unique_id=1800962619 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.47, -6.5)
+depth = 0.7
+height = 1.3
+shade = 6
+
+[node name="Wall5" type="Node3D" parent="Props" unique_id=12585140 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.49, -6.5)
+depth = 0.7
+height = 1.3
+shade = 2
+
+[node name="Wall6" type="Node3D" parent="Props" unique_id=1436625389 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.51, -6.5)
+depth = 0.7
+height = 1.3
+shade = 5
+
+[node name="Wall7" type="Node3D" parent="Props" unique_id=997450306 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1.52, -6.5)
+depth = 0.7
+height = 1.3
+shade = 0
+
+[node name="Wall8" type="Node3D" parent="Props" unique_id=488124095 instance=ExtResource("2_cdcb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.52, -6.5)
+depth = 0.7
+height = 1.3
+shade = 6
+
+[node name="Crops1" type="Node3D" parent="Props" unique_id=1762784743 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 1.43, -14)
+shade = 0
+
+[node name="Crops2" type="Node3D" parent="Props" unique_id=703316177 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 62, 1.51, -14)
+shade = 4
+
+[node name="Crops3" type="Node3D" parent="Props" unique_id=48879941 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 1.38, -28)
+shade = 6
+
+[node name="Crops4" type="Node3D" parent="Props" unique_id=819589186 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 1.43, -28)
+shade = 1
+
+[node name="Crops5" type="Node3D" parent="Props" unique_id=973113415 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 50, 1.46, -28)
+shade = 1
+
+[node name="Crops6" type="Node3D" parent="Props" unique_id=1072460397 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 62, 1.46, -28)
+shade = 4
+
+[node name="Crops7" type="Node3D" parent="Props" unique_id=2032469810 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 1.36, -42)
+shade = 0
+
+[node name="Crops8" type="Node3D" parent="Props" unique_id=171649588 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 38, 1.41, -42)
+shade = 4
+
+[node name="Crops9" type="Node3D" parent="Props" unique_id=547271293 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 62, 1.42, -42)
+shade = 2
+
+[node name="Crops10" type="Node3D" parent="Props" unique_id=637644265 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 1.35, -56)
+shade = 0
+
+[node name="Crops11" type="Node3D" parent="Props" unique_id=2107956907 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26, 1.36, -56)
+shade = 2
+
+[node name="Crops12" type="Node3D" parent="Props" unique_id=203256353 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 38, 1.36, -56)
+shade = 1
+
+[node name="Crops13" type="Node3D" parent="Props" unique_id=1218373814 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 50, 1.36, -56)
+shade = 6
+
+[node name="Crops14" type="Node3D" parent="Props" unique_id=2136579289 instance=ExtResource("3_29883")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 62, 1.36, -56)
+shade = 0
+
+[node name="Markers" type="Node3D" parent="." unique_id=33394060]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1358733893 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.43, -32)
+region = "sorrelmead"

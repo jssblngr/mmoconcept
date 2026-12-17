@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c0yclbsh5mp01"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=367547667]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1734346276]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=1484989910 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.85, 1.51, -4.82)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 3894
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=992363462 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 1.6, -18.32)
+kind = "pine"
+radius = 7.614492954874867
+count = 18
+spacing = 2.5164572776972545
+seed = 7039
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=52636772 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.18, 1.69, -21.12)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 3529
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=1255653824 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.74, 1.58, -21.98)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 9458
+
+[node name="Grove5" type="Node3D" parent="Props" unique_id=1592627802 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.09, 1.77, -36.98)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 4654
+
+[node name="Grove6" type="Node3D" parent="Props" unique_id=1570871409 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.11, 1.8, -44.22)
+kind = "pine"
+radius = 8.187790583794076
+count = 20
+spacing = 2.376317857294781
+seed = 9270
+
+[node name="Grove7" type="Node3D" parent="Props" unique_id=1551110263 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.82, 1.76, -51.98)
+kind = "pine"
+radius = 8.5
+count = 22
+spacing = 2.3
+seed = 8224
+
+[node name="Markers" type="Node3D" parent="." unique_id=1749075537]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1575765110 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.24, 1.77, -34.08)
+region = "gloamholt"

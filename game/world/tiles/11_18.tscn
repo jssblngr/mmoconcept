@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://1of66c3jam21"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+
+[node name="Tile" type="Node3D" unique_id=611788973]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=47995685]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=127274372 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.98, 3.93, -1.65)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 7737
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=1645135378 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 3.88, -22.72)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 5735
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=67975678 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.06, 3.87, -22.9)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 2812
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=1175682762 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.51, 3.86, -23.64)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 2484
+
+[node name="Grove5" type="Node3D" parent="Props" unique_id=2119054060 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 3.85, -45.06)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 358
+
+[node name="Grove6" type="Node3D" parent="Props" unique_id=1177723094 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 3.83, -40.17)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 7826
+
+[node name="Grove7" type="Node3D" parent="Props" unique_id=403665465 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.82, 3.83, -40.09)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 5783
+
+[node name="Markers" type="Node3D" parent="." unique_id=2060797475]

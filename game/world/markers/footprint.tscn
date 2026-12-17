@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bj7omvdke8nfb"]
 
-[ext_resource type="Script" path="res://world/footprint.gd" id="1_khqg2"]
+[ext_resource type="Script" uid="uid://2ocnev4se353" path="res://world/footprint.gd" id="1_khqg2"]
 
 [node name="Footprint" type="Node3D" unique_id=1142284331]
 script = ExtResource("1_khqg2")

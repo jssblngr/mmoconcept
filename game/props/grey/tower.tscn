@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://tw05mmkq1lpf"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Tower" type="Node3D" unique_id=1955676526]
+script = ExtResource("1_de215")
+style = "tower"
+width = 5.0
+depth = 5.0
+height = 14.0

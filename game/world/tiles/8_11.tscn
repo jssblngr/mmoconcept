@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://rf0468lxi744"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://bipusk427d0l3" path="res://props/grey/hedge.tscn" id="2_aace1"]
+[ext_resource type="PackedScene" uid="uid://ndwifo504xeh" path="res://props/grey/hall.tscn" id="3_87c45"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1599804782]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1406544300]
+
+[node name="Hedge1" type="Node3D" parent="Props" unique_id=17561969 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.43, -56.5)
+shade = 3
+
+[node name="Hedge2" type="Node3D" parent="Props" unique_id=1134838817 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.46, -56.5)
+shade = 3
+
+[node name="Hedge3" type="Node3D" parent="Props" unique_id=203030673 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.49, -56.5)
+shade = 1
+
+[node name="Hedge4" type="Node3D" parent="Props" unique_id=2046819951 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.52, -56.5)
+shade = 6
+
+[node name="Hedge5" type="Node3D" parent="Props" unique_id=703204312 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.54, -56.5)
+shade = 7
+
+[node name="Hedge6" type="Node3D" parent="Props" unique_id=873346996 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.55, -56.5)
+shade = 6
+
+[node name="Hedge7" type="Node3D" parent="Props" unique_id=516559978 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1.57, -56.5)
+shade = 6
+
+[node name="Hedge8" type="Node3D" parent="Props" unique_id=1820636499 instance=ExtResource("2_aace1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.58, -56.5)
+shade = 1
+
+[node name="Hall1" type="Node3D" parent="Props" unique_id=181166406 instance=ExtResource("3_87c45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.4, -26)
+width = 16.0
+depth = 9.0
+height = 7.0
+shade = 3
+
+[node name="Markers" type="Node3D" parent="." unique_id=526087243]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=223250885 instance=ExtResource("4_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.51, -32)
+region = "lowfold"

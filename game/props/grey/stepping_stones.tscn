@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bk6p7tl71ot6h"]
+
+[ext_resource type="Script" uid="uid://c85sdknpmjett" path="res://world/pieces/deck.gd" id="1_a82c0"]
+
+[node name="SteppingStones" type="Node3D" unique_id=2008842229]
+script = ExtResource("1_a82c0")
+style = "stones"
+width = 2.6
+length = 10.0

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cyb3di4822j8w"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://ckejujacwi1s6" path="res://props/rocks/shale_flat.tscn" id="3_086ec"]
+[ext_resource type="PackedScene" uid="uid://jd3um8sb2j0b" path="res://props/rocks/shale_round.tscn" id="4_fe652"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="5_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1144888403]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1801353200]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=2042320872 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.39, 0.89, -11.18)
+kind = "broadleaf"
+radius = 2.5
+count = 1
+spacing = 3.0
+seed = 9195
+
+[node name="ShaleFlat1" type="Node3D" parent="Props" unique_id=149397629 instance=ExtResource("3_086ec")]
+transform = Transform3D(-0.075025, 0, 1.156262, 0, 1.158693, 0, -1.156262, 0, -0.075025, 20.27, 0.93, -25.82)
+
+[node name="ShaleRound1" type="Node3D" parent="Props" unique_id=224682228 instance=ExtResource("4_fe652")]
+transform = Transform3D(-1.228537, 0, -0.227936, 0, 1.249503, 0, 0.227936, 0, -1.228537, 2.32, 0.89, -23.36)
+
+[node name="Markers" type="Node3D" parent="." unique_id=702346025]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1886548662 instance=ExtResource("5_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.07, -32)
+region = "reedsward"

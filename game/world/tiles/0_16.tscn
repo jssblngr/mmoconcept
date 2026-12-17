@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyt6m30icomtf"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+
+[node name="Tile" type="Node3D" unique_id=776525474]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=2023932444]
+
+[node name="Markers" type="Node3D" parent="." unique_id=385700674]

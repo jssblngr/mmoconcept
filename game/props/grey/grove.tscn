@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dclbe8dqgriix"]
+
+[ext_resource type="Script" uid="uid://bsm0k6e738jie" path="res://world/pieces/grove.gd" id="1_a618b"]
+
+[node name="Grove" type="Node3D" unique_id=2134260229]
+script = ExtResource("1_a618b")
+kind = "mixed"
+radius = 6.0
+count = 12
+spacing = 2.2
+seed = 1

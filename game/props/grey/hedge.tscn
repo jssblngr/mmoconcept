@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bipusk427d0l3"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Hedge" type="Node3D" unique_id=113742865]
+script = ExtResource("1_de215")
+style = "hedge"
+width = 8.0
+depth = 1.2
+height = 1.6

@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 2
+const VERSION := 3
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -227,6 +227,19 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 	data["heights"] = rows
 	for group in ["circles","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
+	# Where a traveller walks on a deck, they stand on its planks, not on the
+	# water's floor: [east, north, its width axis (east, north), its length
+	# axis (east, north), half width, half length, top height] for each.
+	if found.decks:
+		data["decks"] = []
+		var corner := Map.origin(key)
+		for deck in found.decks:
+			var t: Transform3D = deck[0]
+			var across := Vector2(t.basis.x.x,-t.basis.x.z)
+			var along := Vector2(t.basis.z.x,-t.basis.z.z)
+			var entry := [corner.x+t.origin.x,corner.y-t.origin.z,across.normalized().x,across.normalized().y,
+				along.normalized().x,along.normalized().y,deck[1]*across.length(),deck[2]*along.length(),t.origin.y+deck[3]*t.basis.y.length()]
+			data.decks.append(entry.map(func(v): return snappedf(v,.001)))
 	return {"data":data,"problems":problems,"used":found.used}
 
 # Water pixels whose centre lies on a deck become deck. Each deck is
@@ -297,7 +310,7 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
 			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
 		else:
-			found.decks.append([t,size.x,size.y])
+			found.decks.append([t,size.x,size.y,node.deck_top()])
 	var walk_through = node.get("walk_through")
 	if walk_through==null:
 		walk_through = bool(entry.get("walk_through",false))
@@ -405,6 +418,9 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 	lines.append('\t"format": %d,' % Map.FORMAT)
 	lines.append('\t"tile": %s,' % JSON.stringify(data.tile))
 	var groups := ["ground","heights","circles","dens","residents","regions","arrivals","fonts"]
+	# Only tiles with a bridge or pier carry decks, so the rest stay as they were.
+	if data.get("decks"):
+		groups.append("decks")
 	for g in groups.size():
 		var group: String = groups[g]
 		var items: Array = data[group]

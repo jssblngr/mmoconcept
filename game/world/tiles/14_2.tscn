@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bucsjbmeps1d6"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=1172152143]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1362817329]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=298827185 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.84, 0.84, -10.49)
+radius = 4.0
+count = 4
+spacing = 3.4
+seed = 4221
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=341987577 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.67, 0.96, -24.89)
+radius = 4.0
+count = 4
+spacing = 3.4
+seed = 1533
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=1476961570 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.96, 1.01, -40.93)
+radius = 4.000347161091664
+count = 4
+spacing = 3.399915138399815
+seed = 9666
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=1549145309 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.19, 1.09, -54.41)
+radius = 4.007876603623757
+count = 4
+spacing = 3.3980746080030815
+seed = 6388
+
+[node name="Markers" type="Node3D" parent="." unique_id=1641441150]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1194619776 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0.45, -32)
+region = "wend"

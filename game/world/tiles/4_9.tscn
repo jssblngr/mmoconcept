@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bjno3bixpt2tp"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://bhysdgc4tg3cc" path="res://props/grey/house_large.tscn" id="2_fd8e1"]
+[ext_resource type="PackedScene" uid="uid://d20b532exuksa" path="res://props/grey/house_small.tscn" id="3_8aca1"]
+[ext_resource type="PackedScene" uid="uid://dp3ra44e13hci" path="res://props/grey/house_medium.tscn" id="4_f79a3"]
+[ext_resource type="PackedScene" uid="uid://bchb4wr0ojwj" path="res://world/markers/font.tscn" id="5_ad1ae"]
+[ext_resource type="PackedScene" uid="uid://cq5muxiicdi4d" path="res://world/markers/arrival.tscn" id="6_23415"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="7_42c70"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="8_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=827155577]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=1085141476]
+
+[node name="HouseLarge1" type="Node3D" parent="Props" unique_id=504792021 instance=ExtResource("2_fd8e1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.05, -48.5)
+width = 14.0
+depth = 10.0
+height = 7.5
+shade = 4
+
+[node name="HouseSmall1" type="Node3D" parent="Props" unique_id=2103071921 instance=ExtResource("3_8aca1")]
+transform = Transform3D(0.999538, 0, 0.03038, 0, 1, 0, -0.03038, 0, 0.999538, 0.09, 0.99, -38.78)
+depth = 4.6000000000000005
+height = 5.2
+shade = 3
+
+[node name="HouseSmall2" type="Node3D" parent="Props" unique_id=493518032 instance=ExtResource("3_8aca1")]
+transform = Transform3D(0.995906, 0, -0.0904, 0, 1, 0, 0.0904, 0, 0.995906, 10.32, 1.02, -38.83)
+width = 5.300000000000001
+depth = 4.7
+height = 5.1000000000000005
+shade = 5
+
+[node name="HouseSmall3" type="Node3D" parent="Props" unique_id=61321718 instance=ExtResource("3_8aca1")]
+transform = Transform3D(-0.999164, 0, -0.040885, 0, 1, 0, 0.040885, 0, -0.999164, 10.49, 1.02, -25.04)
+width = 5.7
+depth = 4.9
+height = 4.4
+shade = 6
+
+[node name="HouseSmall4" type="Node3D" parent="Props" unique_id=1839176839 instance=ExtResource("3_8aca1")]
+transform = Transform3D(-0.99929, 0, 0.037675, 0, 1, 0, -0.037675, 0, -0.99929, 19.56, 1.04, -25.25)
+width = 6.800000000000001
+depth = 4.5
+height = 5.2
+shade = 3
+
+[node name="HouseMedium1" type="Node3D" parent="Props" unique_id=304705636 instance=ExtResource("4_f79a3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.7, 1.13, -39.59)
+width = 8.200000000000001
+depth = 5.800000000000001
+height = 5.4
+shade = 0
+
+[node name="HouseMedium2" type="Node3D" parent="Props" unique_id=513848677 instance=ExtResource("4_f79a3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 37.09, 1.07, -52.89)
+width = 9.0
+depth = 5.4
+height = 5.1000000000000005
+shade = 4
+
+[node name="HouseMedium3" type="Node3D" parent="Props" unique_id=1717501586 instance=ExtResource("4_f79a3")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 51.62, 1.11, -51.82)
+width = 7.800000000000001
+depth = 6.800000000000001
+height = 5.0
+shade = 3
+
+[node name="HouseSmall5" type="Node3D" parent="Props" unique_id=1494759939 instance=ExtResource("3_8aca1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50.7, 1.1, -62.55)
+width = 6.800000000000001
+height = 5.1000000000000005
+shade = 4
+
+[node name="HouseMedium4" type="Node3D" parent="Props" unique_id=350658622 instance=ExtResource("4_f79a3")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50.99, 1.11, -12.64)
+width = 8.5
+depth = 5.6000000000000005
+height = 5.800000000000001
+shade = 3
+
+[node name="HouseLarge2" type="Node3D" parent="Props" unique_id=1208738330 instance=ExtResource("2_fd8e1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.43, 1.11, -0.12)
+width = 11.9
+depth = 8.5
+height = 7.4
+shade = 0
+
+[node name="HouseLarge3" type="Node3D" parent="Props" unique_id=756770077 instance=ExtResource("2_fd8e1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 35.31, 1.07, -11.98)
+width = 10.4
+depth = 9.0
+height = 7.800000000000001
+shade = 5
+
+[node name="HouseSmall6" type="Node3D" parent="Props" unique_id=42452033 instance=ExtResource("3_8aca1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.34, 1, -61.56)
+shade = 5
+
+[node name="HouseSmall7" type="Node3D" parent="Props" unique_id=820649073 instance=ExtResource("3_8aca1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.96, 1.02, -61.32)
+shade = 0
+
+[node name="HouseSmall8" type="Node3D" parent="Props" unique_id=1589342558 instance=ExtResource("3_8aca1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.44, 1, -47.88)
+shade = 4
+
+[node name="Markers" type="Node3D" parent="." unique_id=1019544439]
+
+[node name="Font" type="Node3D" parent="Markers" unique_id=1204155070 instance=ExtResource("5_ad1ae")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.09, -32)
+
+[node name="Arrival" type="Node3D" parent="Markers" unique_id=1655148624 instance=ExtResource("6_23415")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.6, 1.1, -32)
+
+[node name="Sella" type="Node3D" parent="Markers" unique_id=1518850038 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.4, 1.08, -33.6)
+resident = "care"
+
+[node name="Bram" type="Node3D" parent="Markers" unique_id=1015083828 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.02, -15)
+resident = "master"
+
+[node name="Kest" type="Node3D" parent="Markers" unique_id=1077038572 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, -4)
+resident = "guard"
+
+[node name="Orla" type="Node3D" parent="Markers" unique_id=1061676323 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1, -4)
+resident = "captain"
+
+[node name="Ena" type="Node3D" parent="Markers" unique_id=1097689914 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 1.02, -4)
+resident = "spring"
+
+[node name="Tovin" type="Node3D" parent="Markers" unique_id=656725193 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.04, -4)
+resident = "hospice"
+
+[node name="Orris" type="Node3D" parent="Markers" unique_id=2081107393 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.05, -40.6)
+resident = "host"
+
+[node name="Nib" type="Node3D" parent="Markers" unique_id=1913659250 instance=ExtResource("7_42c70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.5, 1.13, -26.6)
+resident = "factor"
+
+[node name="Region1" type="Node3D" parent="Markers" unique_id=564327281 instance=ExtResource("8_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.66, 1.05, -21)
+region = "square"
+
+[node name="Region2" type="Node3D" parent="Markers" unique_id=1606944452 instance=ExtResource("8_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.1, -16)
+region = "square"
+
+[node name="Region3" type="Node3D" parent="Markers" unique_id=1781389948 instance=ExtResource("8_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1.02, -48.87)
+region = "bellward"
+
+[node name="Region4" type="Node3D" parent="Markers" unique_id=1136055908 instance=ExtResource("8_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.7, 1.1, -49.93)
+region = "square"
+
+[node name="Square" type="Node3D" parent="Markers" unique_id=1785860839 instance=ExtResource("8_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.09, -26)
+region = "square"

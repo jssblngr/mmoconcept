@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c70eow48gtu10"]
+
+[ext_resource type="Script" uid="uid://bdoqal5ab0qo2" path="res://world/pieces/block.gd" id="1_de215"]
+
+[node name="Shed" type="Node3D" unique_id=107312642]
+script = ExtResource("1_de215")
+style = "shed"
+width = 10.0
+depth = 5.0
+height = 3.5

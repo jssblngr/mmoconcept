@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cf830ssrgyofn"]
+
+[ext_resource type="Script" uid="uid://c85sdknpmjett" path="res://world/pieces/deck.gd" id="1_a82c0"]
+
+[node name="Bridge" type="Node3D" unique_id=1703063709]
+script = ExtResource("1_a82c0")
+style = "bridge"
+width = 5.0
+length = 20.0

@@ -14,7 +14,7 @@ var map = preload("res://world/map.gd").shared()
 var workshop: Rect2 = map.extent
 
 func ground(x: float,n: float) -> float:
-	if workshop.has_area() and workshop.has_point(Vector2(x,n)) and map.covers(Vector2(x,n)):
+	if map.tiled() or (workshop.has_area() and workshop.has_point(Vector2(x,n)) and map.covers(Vector2(x,n))):
 		return map.height(Vector2(x,n))
 	if n<=0:
 		if n>SOUTH:
@@ -160,6 +160,9 @@ func trail(start: Vector2,finish: Vector2,width: int):
 
 func build(world):
 	motion = world
+	# The tiles are the whole world: nothing of the old map is built.
+	if map.tiled():
+		return
 	rng.seed = 91
 	plants.rng.seed = 263
 	var stone := SphereMesh.new()

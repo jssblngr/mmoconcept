@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://lpq3b68mfbe4"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
+[ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+
+[node name="Tile" type="Node3D" unique_id=277330613]
+script = ExtResource("1_72a0e")
+
+[node name="Props" type="Node3D" parent="." unique_id=52686966]
+
+[node name="Grove1" type="Node3D" parent="Props" unique_id=158777442 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.82, 3.6, -20.83)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 9006
+
+[node name="Grove2" type="Node3D" parent="Props" unique_id=119533550 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.68, 3.6, -45.85)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 1925
+
+[node name="Grove3" type="Node3D" parent="Props" unique_id=95733477 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.25, 3.6, -43.87)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 2612
+
+[node name="Grove4" type="Node3D" parent="Props" unique_id=1016866944 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.13, 3.6, -45.2)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 8889
+
+[node name="Grove5" type="Node3D" parent="Props" unique_id=1559809463 instance=ExtResource("2_b8387")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.22, 3.6, -60.77)
+walk_through = true
+kind = "pine"
+radius = 10.0
+count = 30
+seed = 7544
+
+[node name="Markers" type="Node3D" parent="." unique_id=221110010]
+
+[node name="Region" type="Node3D" parent="Markers" unique_id=1174938645 instance=ExtResource("3_acc8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.49, 2.55, -25.96)
+region = "gloamholt"
