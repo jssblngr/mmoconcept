@@ -1,0 +1,621 @@
+{
+ "note": "Built by tools/textures.py from tools/textures_sources.json. All sources CC0.",
+ "textures": [
+  {
+   "id": "meadow-grass",
+   "paths": {
+    "color": "res://art/textures/meadow-grass/color.jpg",
+    "normal": "res://art/textures/meadow-grass/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.51,
+   "source": "Grass Ground",
+   "source_url": "https://polyhaven.com/a/grass_ground",
+   "author": "Charlotte Baglioni",
+   "author_roles": {
+    "Charlotte Baglioni": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.2,
+    "normal": 1.05
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 100%, 50% pulled toward the 'meadow' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px."
+  },
+  {
+   "id": "worn-grass",
+   "paths": {
+    "color": "res://art/textures/worn-grass/color.jpg",
+    "normal": "res://art/textures/worn-grass/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 1.0,
+   "source": "Grass Path 2",
+   "source_url": "https://polyhaven.com/a/grass_path_2",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.16,
+    "normal": 1.03
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 95%, 40% pulled toward the 'meadow' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px."
+  },
+  {
+   "id": "forest-floor",
+   "paths": {
+    "color": "res://art/textures/forest-floor/color.jpg",
+    "normal": "res://art/textures/forest-floor/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Forest Ground 03",
+   "source_url": "https://polyhaven.com/a/forrest_ground_03",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.99,
+    "normal": 0.99
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 95%, 45% pulled toward the 'forest' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px."
+  },
+  {
+   "id": "mossy-stone",
+   "paths": {
+    "color": "res://art/textures/mossy-stone/color.jpg",
+    "normal": "res://art/textures/mossy-stone/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 3.0,
+   "source": "Mossy Rock",
+   "source_url": "https://polyhaven.com/a/mossy_rock",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.02,
+    "normal": 1.09
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 90%, 45% pulled toward the 'moss' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  },
+  {
+   "id": "dirt-path",
+   "paths": {
+    "color": "res://art/textures/dirt-path/color.jpg",
+    "normal": "res://art/textures/dirt-path/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Rocky Trail 02",
+   "source_url": "https://polyhaven.com/a/rocky_trail_02",
+   "author": "Amal Kumar",
+   "author_roles": {
+    "Amal Kumar": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.92,
+    "normal": 1.05
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 90%, 45% pulled toward the 'earth' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px."
+  },
+  {
+   "id": "mud",
+   "paths": {
+    "color": "res://art/textures/mud/color.jpg",
+    "normal": "res://art/textures/mud/normal.png",
+    "roughness": "res://art/textures/mud/roughness.jpg"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ],
+    "roughness": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.35,
+   "source": "Mud Forest",
+   "source_url": "https://polyhaven.com/a/mud_forest",
+   "author": "eye-candy.xyz",
+   "author_roles": {
+    "eye-candy.xyz": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.14,
+    "normal": 1.03,
+    "roughness": 1.21
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 60%, Kuwahara radius 2, saturation 95%, 40% pulled toward the 'mud' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px. Roughness softened and kept at 0.55 or above; 512 px."
+  },
+  {
+   "id": "sand",
+   "paths": {
+    "color": "res://art/textures/sand/color.jpg",
+    "normal": "res://art/textures/sand/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 1.5,
+   "source": "Sand 01",
+   "source_url": "https://polyhaven.com/a/sand_01",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.14,
+    "normal": 1.05
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 55%, Kuwahara radius 2, saturation 85%, 50% pulled toward the 'sand' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 50%; 512 px."
+  },
+  {
+   "id": "shingle",
+   "paths": {
+    "color": "res://art/textures/shingle/color.jpg",
+    "normal": "res://art/textures/shingle/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.16,
+   "source": "Ganges River Pebbles",
+   "source_url": "https://polyhaven.com/a/ganges_river_pebbles",
+   "author": "Amal Kumar",
+   "author_roles": {
+    "Amal Kumar": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.05,
+    "normal": 1.04
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 50%, Kuwahara radius 3, saturation 85%, 40% pulled toward the 'stone' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px."
+  },
+  {
+   "id": "cobblestone",
+   "paths": {
+    "color": "res://art/textures/cobblestone/color.jpg",
+    "normal": "res://art/textures/cobblestone/normal.png",
+    "roughness": "res://art/textures/cobblestone/roughness.jpg"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ],
+    "roughness": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 1.0,
+   "source": "Cobblestone Floor 01",
+   "source_url": "https://polyhaven.com/a/cobblestone_floor_01",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.13,
+    "normal": 0.97,
+    "roughness": 1.01
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 65%, Kuwahara radius 2, saturation 90%, 40% pulled toward the 'stone' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px. Roughness softened and kept at 0.55 or above; 512 px."
+  },
+  {
+   "id": "flagstone",
+   "paths": {
+    "color": "res://art/textures/flagstone/color.jpg",
+    "normal": "res://art/textures/flagstone/normal.png",
+    "roughness": "res://art/textures/flagstone/roughness.jpg"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ],
+    "roughness": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 1.8,
+   "source": "Grey Stone Path",
+   "source_url": "https://polyhaven.com/a/grey_stone_path",
+   "author": "Amal Kumar",
+   "author_roles": {
+    "Amal Kumar": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.91,
+    "normal": 1.08,
+    "roughness": 0.95
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 65%, Kuwahara radius 2, saturation 90%, 40% pulled toward the 'stone' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px. Roughness softened and kept at 0.55 or above; 512 px."
+  },
+  {
+   "id": "stone-wall",
+   "paths": {
+    "color": "res://art/textures/stone-wall/color.jpg",
+    "normal": "res://art/textures/stone-wall/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Stone Wall",
+   "source_url": "https://polyhaven.com/a/stone_wall",
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "author_roles": {
+    "Dario Barresi": "Processing",
+    "Charlotte Baglioni": "Photography"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.88,
+    "normal": 1.05
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 65%, Kuwahara radius 2, saturation 95%, 35% pulled toward the 'stone' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px."
+  },
+  {
+   "id": "daub-plaster",
+   "paths": {
+    "color": "res://art/textures/daub-plaster/color.jpg",
+    "normal": "res://art/textures/daub-plaster/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Clay Plaster",
+   "source_url": "https://polyhaven.com/a/clay_plaster",
+   "author": "Amal Kumar",
+   "author_roles": {
+    "Amal Kumar": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.88,
+    "normal": 0.94
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 60%, Kuwahara radius 2, saturation 85%, 45% pulled toward the 'plaster' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 60%; 512 px."
+  },
+  {
+   "id": "weathered-planks",
+   "paths": {
+    "color": "res://art/textures/weathered-planks/color.jpg",
+    "normal": "res://art/textures/weathered-planks/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Old Planks 02",
+   "source_url": "https://polyhaven.com/a/old_planks_02",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.19,
+    "normal": 1.06
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 65%, Kuwahara radius 1, saturation 95%, 40% pulled toward the 'wood' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  },
+  {
+   "id": "timber-beam",
+   "paths": {
+    "color": "res://art/textures/timber-beam/color.jpg",
+    "normal": "res://art/textures/timber-beam/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 0.5,
+   "source": "Rough Wood",
+   "source_url": "https://polyhaven.com/a/rough_wood",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.04,
+    "normal": 1.03
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 60%, Kuwahara radius 1, saturation 95%, 40% pulled toward the 'wood' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  },
+  {
+   "id": "thatch",
+   "paths": {
+    "color": "res://art/textures/thatch/color.jpg",
+    "normal": "res://art/textures/thatch/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 0.54,
+   "source": "Thatch Roof Angled",
+   "source_url": "https://polyhaven.com/a/thatch_roof_angled",
+   "author": "Rob Tuytel, Dimitrios Savva",
+   "author_roles": {
+    "Rob Tuytel": "Processing",
+    "Dimitrios Savva": "Photography"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.0,
+    "normal": 1.02
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 65%, Kuwahara radius 1, saturation 95%, 50% pulled toward the 'thatch' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  },
+  {
+   "id": "slate-roof",
+   "paths": {
+    "color": "res://art/textures/slate-roof/color.jpg",
+    "normal": "res://art/textures/slate-roof/normal.png",
+    "roughness": "res://art/textures/slate-roof/roughness.jpg"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ],
+    "roughness": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 1.5,
+   "source": "Grey Roof Tiles 02",
+   "source_url": "https://polyhaven.com/a/grey_roof_tiles_02",
+   "author": "Rob Tuytel",
+   "author_roles": {
+    "Rob Tuytel": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.48,
+    "normal": 1.45,
+    "roughness": 1.69
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 70%, Kuwahara radius 1, saturation 95%, 40% pulled toward the 'slate' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px. Roughness softened and kept at 0.55 or above; 512 px."
+  },
+  {
+   "id": "bark",
+   "paths": {
+    "color": "res://art/textures/bark/color.jpg",
+    "normal": "res://art/textures/bark/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Pine Bark",
+   "source_url": "https://polyhaven.com/a/pine_bark",
+   "author": "Dimitrios Savva",
+   "author_roles": {
+    "Dimitrios Savva": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.03,
+    "normal": 1.07
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 50%, Kuwahara radius 2, saturation 95%, 40% pulled toward the 'bark' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 80%; 512 px."
+  },
+  {
+   "id": "tilled-soil",
+   "paths": {
+    "color": "res://art/textures/tilled-soil/color.jpg",
+    "normal": "res://art/textures/tilled-soil/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.0,
+   "source": "Farm Soil",
+   "source_url": "https://polyhaven.com/a/farm_soil",
+   "author": "Amal Kumar",
+   "author_roles": {
+    "Amal Kumar": "All"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 0.99,
+    "normal": 1.03
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 60%, Kuwahara radius 2, saturation 95%, 40% pulled toward the 'earth' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  },
+  {
+   "id": "river-bed",
+   "paths": {
+    "color": "res://art/textures/river-bed/color.jpg",
+    "normal": "res://art/textures/river-bed/normal.png"
+   },
+   "size": {
+    "color": [
+     1024,
+     1024
+    ],
+    "normal": [
+     512,
+     512
+    ]
+   },
+   "tile_m": 2.9,
+   "source": "River Small Rocks",
+   "source_url": "https://polyhaven.com/a/river_small_rocks",
+   "author": "Rob Tuytel, Rico Cilliers",
+   "author_roles": {
+    "Rob Tuytel": "Photography, Processing",
+    "Rico Cilliers": "Minor adjustment"
+   },
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "seam_ratio": {
+    "color": 1.11,
+    "normal": 1.03
+   },
+   "changes": "1K JPG maps downscaled. Colour: fine detail damped to 50%, Kuwahara radius 3, saturation 85%, 50% pulled toward the 'river' palette, cool shade and warm light, exposure 90%; 1024 px. Normal blurred and flattened to 70%; 512 px."
+  }
+ ]
+}
