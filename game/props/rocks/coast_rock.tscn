@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dgelqyvdritil"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_bcgal"]
+[ext_resource type="PackedScene" uid="uid://b2m2buq8ydabu" path="res://art/props/rocks/coast_rock.glb" id="2_xuci0"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_bigkn"]
+
+[node name="CoastRock" type="Node3D" unique_id=234489636]
+script = ExtResource("1_bcgal")
+
+[node name="Model" parent="." unique_id=168966221 instance=ExtResource("2_xuci0")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("3_bigkn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0, -0.06)
+radius = 1.52

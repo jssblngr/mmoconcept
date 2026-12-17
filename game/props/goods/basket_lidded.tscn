@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b5lp54p2cqxt4"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ajybi"]
+[ext_resource type="PackedScene" uid="uid://bmokjlcbtp3bx" path="res://art/props/goods/basket_lidded.glb" id="2_sfmff"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_rytio"]
+
+[node name="BasketLidded" type="Node3D" unique_id=1223018411]
+script = ExtResource("1_ajybi")
+
+[node name="Model" parent="." unique_id=918863863 instance=ExtResource("2_sfmff")]
+
+[node name="Footprint1" parent="." unique_id=1142284331 instance=ExtResource("3_rytio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, -0.01)
+radius = 0.08
+
+[node name="Footprint2" parent="." unique_id=212967279 instance=ExtResource("3_rytio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0, 0.01)
+radius = 0.09

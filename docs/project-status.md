@@ -1,8 +1,8 @@
 # The Clearing · POC 0.41 · Verticality
 
-## 0.41 · Verticality (an exploration) · branch `claude/brave-tesla-xky0wy`, ready for your Mac review
+## 0.41 · Verticality (an exploration) · on `main`, ready for your Mac review
 
-Built and tested on Linux; not on `main`. Version 0.41.0, **protocol 11**, same traveller archive 10: the server and every player update together, because the ground and the walking rules changed. Saves are untouched. **Everything here is prototype tuning to try the idea**, with the questions it raises for you in [decisions](decisions.md#041--verticality).
+Built and tested on Linux; merged to `main` at your request on 17 December, together with the prop, sound, icon and surface libraries already there. Version 0.41.0, **protocol 11**, same traveller archive 10: the server and every player update together, because the ground and the walking rules changed. Saves are untouched. **Everything here is prototype tuning to try the idea**, with the questions it raises for you in [decisions](decisions.md#041--verticality).
 
 **The world is no longer flat.** One new picture, [`game/world/relief.png`](art/relief.jpg), gives the whole region hills and valleys, from the sea at 0 m to the Lookout at 42 m. The town climbs from the quay (the square about 3 m, the East Gate 7 m), the farms roll at 8–12 m, the Highsward is a plateau at about 22 m, Gloamholt climbs to the east, and the land rises toward the cliffs that close the region. Your layouts are untouched: every tile, prop, den and resident is where it was, only higher or lower.
 
@@ -25,7 +25,7 @@ Built and tested on Linux; not on `main`. Version 0.41.0, **protocol 11**, same 
 [Decisions and questions](decisions.md#041--verticality) · [Architecture](technical-architecture.md#041--relief-stairs-pace-and-the-vista) · [Workshop: painting hills, placing stairs](workshop.md#paint-the-ground) · [Tests](playtesting.md#041--verticality)
 
 **Mac route (about 10 minutes).**
-1. In GitHub Desktop switch to `claude/brave-tesla-xky0wy`, open `game/project.godot` in Godot 4.7.2 and press F5 (the first start re-reads the tiles; allow a few seconds).
+1. In GitHub Desktop pull `main`, open `game/project.godot` in Godot 4.7.2 and press F5 (the first start re-reads the tiles; allow a few seconds).
 2. Press F3. Two new lines: **Height** and **Above the land around**. Walk from the font east through the town to the East Gate and watch the height climb from about 3 m to 7 m. Does the town feel any different? It should barely.
 3. Follow the East Road east. About 110 m before Tollboard Bridge (at 810 east) a new earth path leaves the road northward. Take it: it climbs the edge of the Highsward (your pace drops), crosses the plateau and winds up the Lookout. Try cutting straight up the hillside instead of the trail, then run straight down.
 4. On the summit, find the stair at the tower's north-east corner and climb it: south down the east side, west along the south side, north up the west side (hidden there), onto the top. Watch the camera on the way up.
@@ -36,6 +36,27 @@ Built and tested on Linux; not on `main`. Version 0.41.0, **protocol 11**, same 
 **Tested here.** Linux, Godot 4.7.2. Before any change: all 33 headless suites, `tools/life.sh`, `tools/online.sh` and `tools/shared.sh` passed. After: the same 33 plus a new `relief` suite (34), `tools/life.sh`, `tools/online.sh`, `tools/shared.sh` and the headless editor all pass. Four existing suites needed changes because they assumed flat ground or fixed traces; each is listed with its reason in [playtesting](playtesting.md#041--verticality), including new replay digests. Eleven software renders at 1280 × 720, which I looked at.
 
 **Not verified here.** No Mac, Apple GPU, mouse or Windows run: the camera's feel, steering while lifted, the pace numbers and the frame rate are untested by a person. No packaged downloads were built and no internet play. Creature fights on slopes were only checked for pace, not balance.
+
+## 0.40.1 with free assets · branch `claude/assets-on-main`
+
+**What arrived.** The four free libraries you approved, re-fitted to the west region. Nothing about play, saves or the protocol changes: still version 0.40.1, protocol 10, archive 10, and no tile was touched. Third-party assets are CC0 or CC BY only, because the repository is public ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)).
+
+- **36 Poly Haven props you can drag into a tile** like the workshop's own: more `rocks` (mossy rocks, rock faces, coast and shore rocks), new `wood`, `plants` and `goods` folders in `game/props`. They block by their footprints; ferns, grass, flowers and branches are Walk Through. `props/_shelf.tscn` (F6) shows every prop side by side. [Props](props.md)
+- **Sound** that follows the west: the walled wind in Tallowquay, surf on the shores and in the harbour (a murmur at the lagoon), footfalls by painted ground (cobbles, decks, soft ground), a voice for each creature kind, and the care, raise, lesson and interface cues, online too. **F8** mutes, **F1/F2** change volume (F9/F10 stay the jump and helper). Nobody has heard it yet. [Sound](sound.md)
+- **Icons and surface textures**, new files only, not used yet. [Icons and textures](icons-and-textures.md)
+- **Credits** ship in every export. [Assets](assets.md)
+
+![The new props beside the workshop's own on the Highsward at zoom 18](art/props/west-zoom18.jpg)
+
+**Mac route (10 minutes).**
+1. Pull and press F5. The first import takes a minute or two (new models, textures and sounds). Afterwards GitHub Desktop should show no changed files; if it does, tell me which.
+2. **Listen** by the font, then walk east into the Kilnside malt yard (a hammer, squeaking rats, stone underfoot), then west to the Netting quay and out on the pier (surf over the town, wooden steps). F8, F1, F2. The longer [listening route](sound.md#mac-listening-route) covers the shore, the lagoon, the fields, the bridge and Gloamholt.
+3. **Place props:** open a quiet tile such as `world/tiles/11_13.tscn` (the Highsward), drag in `props/rocks/mossy_rock_c.tscn`, `props/goods/barrel_a.tscn` and `props/plants/fern_a.tscn`, press F5 (with `--at=highsward`, or F9) and walk into them: the rock and barrel stop you, the fern does not. Undo it in GitHub Desktop (discard the tile and its bake).
+4. **Browse:** open `props/_shelf.tscn` and press F6. Which pieces would you use first, which never?
+
+**Tested here.** Linux, Godot 4.7.2, on main (155125d) before and on this branch after: all 33 headless suites, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh` passed, with the seeded replay and hunt timings identical; the workshop bake changed no tile. `audio/trace.gd` (98 checks) walks the west region with the sound forced on; `tools/props_check.py` checks every prop. A throwaway tile (not committed) of new and old props, baked and walked into from four sides: blocking props held the traveller at their circles, walk-through plants were crossed. The dedicated server loads, plays no sound and holds the same memory as main (254 MB). An exported Linux client pack holds `CREDITS.md`, the sounds and the new prop scenes and models. [Details](playtesting.md#0401-with-free-assets)
+
+**Not verified here.** Nothing seen or heard on the Mac; no hands-on editor session (dragging, rings and F5 were exercised through files and scripts); no online play with the sound (raise and lesson cues online were emulated); frame rate with many scanned props on the M1 Air.
 
 ## 0.40.1 · The ways can be walked · branch `claude/confident-johnson-1tnunw`
 

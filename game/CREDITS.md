@@ -1,0 +1,124 @@
+# Credits
+
+Credits for the third-party libraries: icons in game/icons, surface textures
+in game/art/textures, props in game/art/props and sounds in game/audio. Only
+the icons require credit (CC BY 3.0); the rest is CC0 and listed as a
+courtesy. Provenance for the project's own art is recorded in docs/art.md and
+docs/traveler.md.
+
+## Icons · game-icons.net
+
+Icons made by Lorc, Delapouite, Caro Asercion, Skoll, Lucas, Sbed, Faithtoken,
+Willdabeast, Carl Olsen and Zeromancer, from https://game-icons.net.
+
+Licensed under Creative Commons Attribution 3.0 (CC BY 3.0),
+https://creativecommons.org/licenses/by/3.0/, except Zeromancer's icon, which is
+CC0. Changes: the black background was removed and each icon recoloured to a
+single white shape so the game can tint it. Source: https://github.com/game-icons/icons
+at commit 82d948812bfe. Per-icon sources are in game/icons/icons.json.
+
+Icon titles below are as published on game-icons.net, where each can be found
+at https://game-icons.net/1x1/<author>/<title>.html.
+
+| Author | Licence | Icons |
+| --- | --- | --- |
+| Icons made by [Delapouite](http://delapouite.com) | CC BY 3.0 | 93: amphora, ancient-ruins, animal-hide, axe-in-log, barn, barrel, basket, bat, body-balance, bone-knife, butter, cabbage, caduceus, camp-cooking-pot, cape, carrot, cave-entrance, character, chat-bubble, check-mark, chicken, chisel, clay-brick, cloth-jar, coal-pile, convergence-target, cow, direction-sign, eel, empty-wood-bucket-handle, fern, fish-smoking, fishing-pole, flatfish, flax, flour, forest, fruit-tree, gold-nuggets, grain, grain-bundle, hand-saw, hatchet, herbs-bundle, hills, house, jewel-crown, lighthouse, log, nest-eggs, old-lantern, old-wagon, oyster-pearl, painted-pottery, pear, pitchfork, planks, plant-seed, plow, potato, rabbit, rake, rat, rolled-cloth, rope-coil, sailboat, seagull, sewing-string, shaking-hands, shears, sheep, sickle, stone-bridge, stone-stack, sunrise, tavern-sign, torch, tree-beehive, trowel, two-coins, vertical-banner, village, watchtower, waterfall, watering-can, well, windmill, wood-beam, wood-canoe, wooden-crate, wooden-pier, wool, yarn |
+| Icons made by [Lorc](http://lorcblog.blogspot.com) | CC BY 3.0 | 78: acorn, anchor, anvil, anvil-impact, archery-target, aura, backup, bandage-roll, bee, beer-stein, bookmark, bridge, broadsword, campfire, cheese-wedge, claw-hammer, clover, cog, compass, conversation, crab, crossed-swords, crystal-ball, daisy, dodging, elderberry, feather, fishing-hook, fishing-net, fist, flying-flag, frog, glowing-hands, heart-tower, honeycomb, honeypot, hood, hourglass, hunting-horn, knapsack, lantern-flame, leather-boot, life-in-the-balance, linked-rings, meat, meditation, metal-bar, mining, muscle-up, mushroom-gills, pine-tree, ringing-bell, rock, root-tip, round-bottom-flask, scales, scarecrow, scroll-unfurled, scythe, semi-closed-eye, sewing-needle, shiny-apple, sliced-bread, snail, spade, spiral-shell, splashy-stream, sprout, stone-block, three-leaves, treasure-map, trousers, walking-boot, wax-seal, wheat, wing-cloak, wolf-howl, wooden-door |
+| Icons made by Caro Asercion | CC BY 3.0 | 9: badger, barn-owl, boar, clothesline, deer, fox, hedgehog, heron, spinning-wheel |
+| Icons made by Skoll | CC BY 3.0 | 6: breaking-chain, footsteps, goat, hearts, pestle-mortar, pig |
+| Icons made by Lucas | CC BY 3.0 | 2: cloak, shirt |
+| Icons made by [Sbed](http://opengameart.org/content/95-game-icons) | CC BY 3.0 | 2: cancel, falling |
+| Icons made by [Faithtoken](http://fungustoken.deviantart.com) | CC BY 3.0 | 2: minerals, ore |
+| Icons made by [Willdabeast](http://wjbstories.blogspot.com) | CC BY 3.0 | 1: round-shield |
+| Icons made by Zeromancer | CC0 1.0 | 1: heart-plus |
+| Icons made by [Carl Olsen](https://twitter.com/unstoppableCarl) | CC BY 3.0 | 1: spider-alt |
+
+## Surface textures · Poly Haven
+
+Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no
+attribution. Downscaled, softened and recoloured by tools/textures.py.
+
+| Surface | Source | Authors |
+| --- | --- | --- |
+| meadow-grass | [Grass Ground](https://polyhaven.com/a/grass_ground) | Charlotte Baglioni |
+| worn-grass | [Grass Path 2](https://polyhaven.com/a/grass_path_2) | Rob Tuytel |
+| forest-floor | [Forest Ground 03](https://polyhaven.com/a/forrest_ground_03) | Rob Tuytel |
+| mossy-stone | [Mossy Rock](https://polyhaven.com/a/mossy_rock) | Rob Tuytel |
+| dirt-path | [Rocky Trail 02](https://polyhaven.com/a/rocky_trail_02) | Amal Kumar |
+| mud | [Mud Forest](https://polyhaven.com/a/mud_forest) | eye-candy.xyz |
+| sand | [Sand 01](https://polyhaven.com/a/sand_01) | Rob Tuytel |
+| shingle | [Ganges River Pebbles](https://polyhaven.com/a/ganges_river_pebbles) | Amal Kumar |
+| cobblestone | [Cobblestone Floor 01](https://polyhaven.com/a/cobblestone_floor_01) | Rob Tuytel |
+| flagstone | [Grey Stone Path](https://polyhaven.com/a/grey_stone_path) | Amal Kumar |
+| stone-wall | [Stone Wall](https://polyhaven.com/a/stone_wall) | Dario Barresi (Processing); Charlotte Baglioni (Photography) |
+| daub-plaster | [Clay Plaster](https://polyhaven.com/a/clay_plaster) | Amal Kumar |
+| weathered-planks | [Old Planks 02](https://polyhaven.com/a/old_planks_02) | Rob Tuytel |
+| timber-beam | [Rough Wood](https://polyhaven.com/a/rough_wood) | Rob Tuytel |
+| thatch | [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) | Rob Tuytel (Processing); Dimitrios Savva (Photography) |
+| slate-roof | [Grey Roof Tiles 02](https://polyhaven.com/a/grey_roof_tiles_02) | Rob Tuytel |
+| bark | [Pine Bark](https://polyhaven.com/a/pine_bark) | Dimitrios Savva |
+| tilled-soil | [Farm Soil](https://polyhaven.com/a/farm_soil) | Amal Kumar |
+| river-bed | [River Small Rocks](https://polyhaven.com/a/river_small_rocks) | Rob Tuytel (Photography, Processing); Rico Cilliers (Minor adjustment) |
+
+## Props · Poly Haven
+
+Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no
+attribution. Reduced, re-textured and recoloured by tools/props.py; every
+change is listed in tools/props_sources.json. Workshop props in game/props.
+
+| Source | Authors | Props |
+| --- | --- | --- |
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen | rocks/mossy_rock_a, rocks/mossy_rock_b, rocks/mossy_rock_c |
+| [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) | Kless Gyzen | rocks/mossy_rock_d, rocks/mossy_rock_e, rocks/mossy_slab |
+| [Boulder 01](https://polyhaven.com/a/boulder_01) | Rico Cilliers | rocks/pitted_boulder |
+| [Rock Face 01](https://polyhaven.com/a/rock_face_01) | Dario Barresi | rocks/rock_face_a |
+| [Rock Face 02](https://polyhaven.com/a/rock_face_02) | Dario Barresi, Rico Cilliers | rocks/rock_face_b |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel | wood/stump_a |
+| [Tree Stump 02](https://polyhaven.com/a/tree_stump_02) | Rob Tuytel | wood/stump_b |
+| [Dead Tree Trunk](https://polyhaven.com/a/dead_tree_trunk) | Rob Tuytel | wood/log_thin |
+| [Dead Tree Trunk 02](https://polyhaven.com/a/dead_tree_trunk_02) | Jenelle van Heerden, Rico Cilliers | wood/log_fallen |
+| [Dry Branches Medium 01](https://polyhaven.com/a/dry_branches_medium_01) | Rico Cilliers | wood/branches |
+| [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | plants/fern_a, plants/fern_b, plants/fern_c |
+| [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | plants/grass_clump_a |
+| [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | plants/shrub_a, plants/shrub_b |
+| [Shrub 03](https://polyhaven.com/a/shrub_03) | Rico Cilliers | plants/seed_spikes |
+| [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | plants/dandelions |
+| [Celandine 01](https://polyhaven.com/a/celandine_01) | Rob Tuytel, Rico Cilliers | plants/celandine |
+| [Coast Rocks 05](https://polyhaven.com/a/coast_rocks_05) | Rob Tuytel | rocks/coast_rock |
+| [Coast Land Rocks 02](https://polyhaven.com/a/coast_land_rocks_02) | Rob Tuytel, Rico Cilliers | rocks/shore_rocks_a |
+| [Coast Land Rocks 03](https://polyhaven.com/a/coast_land_rocks_03) | Rob Tuytel, Rico Cilliers | rocks/shore_rocks_b |
+| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | James Ray Cock | goods/wine_barrel |
+| [Wooden Barrels 01](https://polyhaven.com/a/wooden_barrels_01) | James Ray Cock | goods/barrel_a, goods/barrel_b |
+| [Wooden Crate 01](https://polyhaven.com/a/wooden_crate_01) | James Ray Cock | goods/crate_a |
+| [Wooden Crate 02](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger | goods/crate_b |
+| [Wooden Bucket 01](https://polyhaven.com/a/wooden_bucket_01) | James Ray Cock | goods/bucket_a |
+| [Wooden Bucket 02](https://polyhaven.com/a/wooden_bucket_02) | James Ray Cock | goods/bucket_b |
+| [Wicker Basket 02](https://polyhaven.com/a/wicker_basket_02) | Kuutti Siitonen | goods/basket_lidded |
+| [Wooden Lantern 01](https://polyhaven.com/a/wooden_lantern_01) | James Ray Cock | goods/lantern |
+| [Treasure Chest](https://polyhaven.com/a/treasure_chest) | Rico Cilliers | goods/chest |
+
+## Sounds · OpenGameArt
+
+Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+and need no attribution. Trimmed, filtered, levelled and encoded as Ogg Vorbis
+by tools/sounds.py; per-sound changes are in game/audio/sounds.json.
+
+| Source | Author | Sounds |
+| --- | --- | --- |
+| [Park ambiences (park_ambience_wind.wav)](https://opengameart.org/content/park-ambiences) | Thimras | bed_country, bed_town |
+| [Beach Ocean Waves](https://opengameart.org/content/beach-ocean-waves) | qubodup, extracted from jasinski (freesound 18363, CC0) | bed_coast |
+| [Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) | isaiah658 | bird |
+| [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup, sliced from Fantozzi (freesound pack 10338, CC0) | step_grass, step_stone |
+| [50 RPG sound effects (RPG Audio)](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | fall, glance, step_wood, town_creak, ui_ledger_close, ui_ledger_open, ui_page, ui_satchel |
+| [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | qubodup | miss, swing |
+| [Thwack Sounds](https://opengameart.org/content/thwack-sounds) | AntumDeluge (Jordan Irwin) | hit |
+| [Squeaky Rat](https://opengameart.org/content/squeaky-rat) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | rat_die, rat_hurt |
+| [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | bristle_bite, bristle_stir |
+| [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) | rubberduck | bristle_die |
+| [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) | PWL | care, raise |
+| [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
+| [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
+
+## Engine
+
+Made with Godot Engine (https://godotengine.org/license), MIT licence.

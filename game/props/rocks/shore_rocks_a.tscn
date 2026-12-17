@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c6n0k8glni67r"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_38ie8"]
+[ext_resource type="PackedScene" uid="uid://d220s1pruu84l" path="res://art/props/rocks/shore_rocks_a.glb" id="2_80ca2"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_v33l8"]
+
+[node name="ShoreRocksA" type="Node3D" unique_id=1706251649]
+script = ExtResource("1_38ie8")
+
+[node name="Model" parent="." unique_id=1512226556 instance=ExtResource("2_80ca2")]
+
+[node name="Footprint1" parent="." unique_id=1142284331 instance=ExtResource("3_v33l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 3.68)
+radius = 1.26
+
+[node name="Footprint2" parent="." unique_id=1567743817 instance=ExtResource("3_v33l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 1.91)
+radius = 1.09
+
+[node name="Footprint3" parent="." unique_id=1167336391 instance=ExtResource("3_v33l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.14)
+radius = 1.0
+
+[node name="Footprint4" parent="." unique_id=278890666 instance=ExtResource("3_v33l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0, -1.65)
+radius = 1.34
+
+[node name="Footprint5" parent="." unique_id=563335692 instance=ExtResource("3_v33l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0, -3.44)
+radius = 1.07

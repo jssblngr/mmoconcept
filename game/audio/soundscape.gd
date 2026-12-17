@@ -1,0 +1,611 @@
+extends Node
+
+# Client-only sound for The Clearing. Added once as a child of the Clearing
+# scene (coast.tscn). It reads res://audio/sounds.json, watches what the scene
+# already shows (positions, stride, swings, creature flashes, the care glow,
+# the satchel and ledger, the message log) and plays what it sees. It never
+# writes game state, draws from no game random stream and sends nothing over
+# the network, so gameplay, saves and the protocol do not depend on it. On a
+# dedicated server, in headless runs and with the Dummy audio driver it
+# removes itself.
+#
+# Where you are comes from the west region's own data, as the client already
+# has it (world/map.gd): the region markers (town quarters, the Netting,
+# shores, farms, fields, the Wend, Gloamholt), the painted ground under your
+# feet (cobbles, decks, grass, earth, sand) and the lagoon's site marker.
+#
+# Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
+# development jump and helper). The choice is kept in user://client.cfg
+# under [sound]. docs/sound.md explains the palette.
+
+const MANIFEST := "res://audio/sounds.json"
+const Ground = preload("res://world/ground.gd")
+const PREFS := "user://client.cfg"
+# Region ids (data/names.json) by the bed they belong to. A region not listed
+# here (a new one) counts as open country.
+const TOWN := ["square","bellward","threadmarket","kilnside"]
+const HARBOUR := ["netting"]
+const SHORES := ["netting","north_shore","south_shore"]
+const FOREST := ["gloamholt"]
+# Surf: water belonging to a shore region within this many metres.
+const SURF_NEAR := 16.0
+const SURF_FAR := 48.0
+# The lagoon is sheltered: inside this ring round its centre marker the surf
+# drops to a murmur.
+const LAGOON_RING := 34.0
+# Occasional sounds tied to a place, placed at the middle of a region's
+# markers: a hammer in Kilnside's malt yard and in Threadmarket, a sign
+# creaking by the font and rigging in the Netting. every: seconds between
+# bursts; burst: strikes per burst.
+const SPOTS := [
+	{"id":"town_hammer","region":"kilnside","range":60.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
+	{"id":"town_hammer","region":"threadmarket","range":50.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
+	{"id":"town_creak","region":"square","range":26.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
+	{"id":"town_creak","region":"netting","range":30.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
+]
+# Creature voices by kind (the "kind" of data/creatures.json, whatever the
+# variant or its display name). Small creatures squeal when struck and when
+# they fall; the large ones hiss when they notice you, snarl as they lunge
+# and groan as they fall. Crabs have no voice in the library, only the blows.
+# A kind not listed here is silent but for the blows.
+const VOICES := {
+	"rat":{"hurt":"rat_hurt","die":"rat_die"},
+	"hare":{"hurt":"rat_hurt","die":"rat_die"},
+	"stoat":{"hurt":"rat_hurt","die":"rat_die"},
+	"crab":{},
+	"strider":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"bristleback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"hound":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"mossback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+}
+# Log lines (fight.log_event, solo and from the server) that carry a cue.
+const LESSON_LINE := " lesson completed."
+# Stride phase at which a foot lands (walk and run clips share phase).
+const FOOTFALLS := [0.0, 0.5]
+
+# audio/trace.gd sets this to run headless and record every trigger.
+static var force := false
+
+var coast
+var map
+var library := {}
+var rng := RandomNumberGenerator.new()
+var listener: AudioListener3D
+var voices: Array[AudioStreamPlayer3D] = []
+var flats: Array[AudioStreamPlayer] = []
+var beds := {}
+var care: AudioStreamPlayer3D
+var care_gain := 0.0
+var volume_db := 0.0
+var muted := false
+var trace: Array = []
+var frame := 0
+var settle := 1.5
+var bird_clock := 3.0
+var spot_clocks: Array = []
+var spot_places: Array = []
+var bursts: Array = []
+var last_pick := {}
+var lagoon := Vector2.INF
+var zone_clock := 0.0
+var zone := {"coast":0.0,"town":0.0,"harbour":0.0,"forest":0.0,"lagoon":0.0}
+
+# What was seen last step, to notice changes.
+var fight_id := 0
+var book_id := 0
+var heard: Array = []
+var heard_time := 0.0
+var walkers := {}
+var animals := []
+var swings := []
+var bites := []
+var panel_open := false
+var panel_ledger := false
+var talking := false
+var anchor := Vector2.ZERO
+var was_online := false
+
+static func audible() -> bool:
+	if OS.has_feature("dedicated_server") or OS.has_feature("server_package") or "server" in OS.get_cmdline_user_args():
+		return false
+	if force:
+		return true
+	return DisplayServer.get_name()!="headless" and AudioServer.get_driver_name()!="Dummy"
+
+func _ready():
+	coast = get_parent()
+	set_physics_process(false)
+	set_process(false)
+	if not audible() or not coast or not ("fight" in coast and "hero" in coast):
+		queue_free()
+		return
+	if coast.is_node_ready():
+		start()
+	else:
+		coast.ready.connect(start,CONNECT_ONE_SHOT)
+
+func start():
+	if coast.net and coast.net.name=="Host":
+		queue_free()
+		return
+	library = load_library()
+	if library.is_empty():
+		queue_free()
+		return
+	rng.randomize()
+	map = coast.motion.map
+	for site in map.sites:
+		if site.site=="lagoon" and site.part=="centre":
+			lagoon = site.at
+	listener = AudioListener3D.new()
+	add_child(listener)
+	listener.make_current()
+	for i in 18:
+		var voice := AudioStreamPlayer3D.new()
+		voice.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+		voice.unit_size = 5.0
+		voice.max_distance = 48.0
+		voice.panning_strength = .6
+		voice.doppler_tracking = AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED
+		add_child(voice)
+		voices.append(voice)
+	for i in 6:
+		var flat := AudioStreamPlayer.new()
+		add_child(flat)
+		flats.append(flat)
+	for id in ["bed_country","bed_coast","bed_town"]:
+		if library.has(id):
+			var bed := AudioStreamPlayer.new()
+			bed.stream = library[id].streams[0]
+			bed.volume_db = -80
+			add_child(bed)
+			bed.play(rng.randf()*bed.stream.get_length())
+			beds[id] = {"player":bed,"gain":0.0}
+	if library.has("care"):
+		care = AudioStreamPlayer3D.new()
+		care.stream = library.care.streams[0]
+		care.unit_size = 6.0
+		care.max_distance = 40.0
+		care.panning_strength = .4
+		add_child(care)
+	for spot in SPOTS:
+		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
+		spot_places.append(middle(spot.region))
+	load_prefs()
+	baseline()
+	set_physics_process(true)
+	set_process(true)
+
+static func load_library() -> Dictionary:
+	var found := {}
+	if not ResourceLoader.exists(MANIFEST):
+		return found
+	var manifest = load(MANIFEST)
+	var data = manifest.data if manifest is JSON else null
+	if not data is Dictionary:
+		return found
+	for entry in data.get("sounds",[]):
+		var streams := []
+		for path in entry.files:
+			var stream = load(path)
+			if stream is AudioStreamOggVorbis:
+				stream.loop = bool(entry.loop)
+				streams.append(stream)
+		if streams:
+			found[entry.id] = {"streams":streams,"volume_db":float(entry.volume_db),
+				"pitch":float(entry.pitch_semitones),"kind":entry.kind,"loop":entry.loop,"describe":entry.describe}
+	return found
+
+# ------------------------------------------------------------ playback
+
+func play(id: String, where = null, gain_db := 0.0):
+	trace.append([frame,id,where])
+	if force and OS.is_stdout_verbose():
+		print("sound ",frame," ",id," ",where)
+	var entry = library.get(id)
+	if not entry:
+		return
+	var count: int = entry.streams.size()
+	var pick := rng.randi()%count
+	if count>1 and pick==last_pick.get(id,-1):
+		pick = (pick+1+rng.randi()%(count-1))%count
+	last_pick[id] = pick
+	var player
+	if where==null:
+		player = pick_player(flats)
+	else:
+		player = pick_player(voices)
+		player.global_position = where
+	player.stream = entry.streams[pick]
+	player.volume_db = entry.volume_db+gain_db
+	player.pitch_scale = pow(2.0,rng.randf_range(-entry.pitch,entry.pitch)/12.0)
+	player.play()
+
+func pick_player(pool: Array):
+	var best = pool[0]
+	for p in pool:
+		if not p.playing:
+			return p
+		if p.get_playback_position()>best.get_playback_position():
+			best = p
+	return best
+
+func at(p: Vector2, height := .4) -> Vector3:
+	return coast.land.at(p.x,p.y,height)
+
+# ------------------------------------------------------------ where am I
+
+# The middle of a region's markers, or nowhere if the region has none.
+func middle(region: String) -> Vector2:
+	var sum := Vector2.ZERO
+	var count := 0
+	for r in map.regions:
+		if r.region==region:
+			sum += r.at
+			count += 1
+	return sum/count if count else Vector2.INF
+
+# Footfalls follow the painted ground: cobbles ring as stone, bridges, piers
+# and other decks as wood, everything soft (grass, earth, sand) as grass.
+func surface(p: Vector2) -> String:
+	match map.kind_at(p):
+		Ground.COBBLES: return "stone"
+		Ground.DECK: return "wood"
+	return "grass"
+
+# Metres to the nearest water that belongs to a shore region (the sea, the
+# harbour, the lagoon), up to SURF_FAR. The Wend and the field ponds belong
+# to inland regions and bring no surf.
+func sea_distance(p: Vector2) -> float:
+	var best := INF
+	for k in 12:
+		var dir := Vector2.from_angle(TAU*k/12)
+		var r := 2.0
+		while r<=SURF_FAR and r<best:
+			var q := p+dir*r
+			if map.kind_at(q)==Ground.WATER:
+				if map.region_at(q) in SHORES:
+					best = r
+				break
+			r += 2.0
+	return best
+
+# 0..1 weights for where the listener is. The town, harbour and forest come
+# from the nearest region marker (the bed gains glide, so its edges blur);
+# the surf from shore water nearby; the lagoon from its centre marker.
+func zones(p: Vector2) -> Dictionary:
+	var region: String = map.region_at(p)
+	var sea := 1.0-smoothstep(SURF_NEAR,SURF_FAR,sea_distance(p))
+	var pool := 1.0-smoothstep(LAGOON_RING*.6,LAGOON_RING,p.distance_to(lagoon)) if lagoon.is_finite() else 0.0
+	return {"coast":sea*(1.0-.7*pool),"town":1.0 if region in TOWN else (.6 if region in HARBOUR else 0.0),
+		"harbour":1.0 if region in HARBOUR else 0.0,"forest":1.0 if region in FOREST else 0.0,"lagoon":pool}
+
+static func gains_for(z: Dictionary) -> Dictionary:
+	return {"bed_coast":z.coast,"bed_town":z.town*(1.0-.5*z.coast),
+		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
+
+func bed_gains(p: Vector2) -> Dictionary:
+	return gains_for(zones(p))
+
+# ------------------------------------------------------------ watching
+
+func travellers() -> Array:
+	var list := [[coast.hero,coast.fight.player]]
+	if coast.net and coast.net.get("others"):
+		for actor in coast.net.others.values():
+			if is_instance_valid(actor) and actor.visible:
+				list.append([actor,actor.state])
+	return list
+
+func baseline():
+	var f = coast.fight
+	fight_id = f.get_instance_id()
+	animals.clear()
+	for s in f.actors:
+		animals.append({"flash":s.flash,"lunge":s.lunge,"health":s.health,"alert":s.alert,"hidden":s.hidden})
+	walkers.clear()
+	for pair in travellers():
+		remember(pair[0],pair[1])
+	swings.clear()
+	bites.clear()
+	book_id = coast.book.get_instance_id()
+	heard = f.events.duplicate()
+	heard_time = f.message_time
+	panel_open = coast.panel.visible
+	panel_ledger = coast.panel.ledger
+	talking = coast.talk.visible
+	anchor = coast.motion.point
+
+func remember(actor, state):
+	walkers[actor.get_instance_id()] = {"phase":actor.phase,"cooldown":state.cooldown,"health":state.health,
+		"flash":state.flash,"mending":state.mending,"rise":0}
+
+# Lines added to the message log since the last step. Solo play and the
+# server both report through fight.log_event, which keeps the last three
+# and restarts message_time; a restart with the same three lines still
+# means one new line.
+func new_lines(f) -> Array:
+	var now: Array = f.events
+	var fresh := []
+	if now!=heard:
+		var k: int = mini(heard.size(),now.size())
+		while k>0 and heard.slice(heard.size()-k)!=now.slice(0,k):
+			k -= 1
+		fresh = now.slice(k)
+	elif f.message_time>heard_time+.01 and now:
+		fresh = [now[-1]]
+	heard = now.duplicate()
+	heard_time = f.message_time
+	return fresh
+
+func _physics_process(dt: float):
+	observe(dt)
+
+func _process(_dt: float):
+	place_listener()
+
+func place_listener():
+	if listener and coast.camera:
+		var focus: Vector3 = coast.hero.get_global_transform_interpolated().origin if coast.hero.is_inside_tree() else coast.hero.position
+		listener.global_transform = Transform3D(coast.camera.global_transform.basis,focus+Vector3.UP*1.6)
+
+func observe(dt: float):
+	frame += 1
+	var f = coast.fight
+	var point: Vector2 = coast.motion.point
+	var online: bool = coast.net==null or coast.net.online
+	# A new encounter (solo reset), a new traveller record, signing in or a
+	# long jump (respawn, travel) re-reads everything without playing it.
+	if f.get_instance_id()!=fight_id or coast.book.get_instance_id()!=book_id or online!=was_online or point.distance_to(anchor)>6:
+		baseline()
+		settle = 1.0
+	was_online = online
+	anchor = point
+	settle = maxf(0,settle-dt)
+	zone_clock -= dt
+	if zone_clock<=0:
+		zone_clock = .25
+		zone = zones(point)
+	update_beds(dt)
+	if not online:
+		return
+	log_cues(f)
+	creatures(f)
+	for pair in travellers():
+		traveller(pair[0],pair[1],pair[0]==coast.hero)
+	resolve(f)
+	interface()
+	update_care(dt)
+	birds(point,dt)
+	spots(point,dt)
+
+func update_beds(dt: float):
+	var gains := gains_for(zone)
+	for id in beds:
+		var bed = beds[id]
+		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
+		bed.player.volume_db = library[id].volume_db+linear_to_db(maxf(bed.gain,.0001))
+
+func creatures(f):
+	if animals.size()!=f.actors.size():
+		baseline()
+	for i in f.actors.size():
+		var s = f.actors[i]
+		var was: Dictionary = animals[i]
+		var near: bool = not s.hidden and coast.motion.point.distance_to(s.point)<40
+		if near and not was.hidden and settle<=0:
+			var spot := at(s.point,.3)
+			# By kind, not by name or variant: names live in data/names.json.
+			var voice: Dictionary = VOICES.get(s.definition.get("kind",""),{})
+			if s.flash>was.flash+.05:
+				play("hit",spot)
+				was.struck = frame
+				if s.health>0 and voice.has("hurt"):
+					play(voice.hurt,spot)
+			if s.health<=0 and was.health>0 and voice.has("die"):
+				play(voice.die,spot)
+			if s.alert and not was.alert and voice.has("stir"):
+				play(voice.stir,spot)
+			if s.lunge>was.lunge+.1:
+				if voice.has("bite"):
+					play(voice.bite,spot)
+				# Compare with the hero's flash before this step: in solo play
+				# the bite resolves in the same step as the lunge.
+				var hero: Dictionary = walkers.get(coast.hero.get_instance_id(),{})
+				bites.append({"from":s.point,"until":frame+3,"flash":hero.get("flash",coast.fight.player.flash)})
+		was.flash = s.flash
+		was.lunge = s.lunge
+		was.health = s.health
+		was.alert = s.alert
+		was.hidden = s.hidden or not near
+
+func traveller(actor, state, hero: bool):
+	var key: int = actor.get_instance_id()
+	if not walkers.has(key):
+		remember(actor,state)
+		return
+	var was: Dictionary = walkers[key]
+	var spot: Vector3 = actor.global_position+Vector3.UP*.3
+	if settle<=0:
+		# Footfalls: the stride phase passing a landing point.
+		if state.health>0 and actor.speed>.45:
+			for landing in FOOTFALLS:
+				if crossed(was.phase,actor.phase,landing):
+					var run := clampf((actor.speed-1.4)/4.5,0,1)
+					var where: Vector2 = coast.motion.point if hero else actor.point
+					play("step_"+surface(where),spot,lerpf(-3.0,1.0,run)+(0.0 if hero else -6.0))
+		if state.cooldown>was.cooldown+.3:
+			swings.append({"actor":actor,"at":frame,"until":frame+3})
+		if state.flash>was.flash+.05:
+			play("hit",spot,-2.0)
+		if state.health<=0 and was.health>0:
+			play("fall",spot,0.0 if hero else -3.0)
+		if state.health>0 and was.health<=0:
+			was.rise = frame
+		if was.rise and frame-was.rise<20 and state.mending>0:
+			play("raise",spot,0.0 if hero else -2.0)
+			was.rise = 0
+	was.phase = actor.phase
+	was.cooldown = state.cooldown
+	was.health = state.health
+	was.flash = state.flash
+	was.mending = state.mending
+
+static func crossed(before: float, after: float, landing: float) -> bool:
+	if after>=before:
+		return before<landing and landing<=after
+	return landing>before or landing<=after   # wrapped past 1.0
+
+# A swing becomes "swing" (it met a creature this step or the next three) or
+# "miss" (it met only air). A bite that draws no flash on the hero is evaded.
+func resolve(f):
+	for swing in swings.duplicate():
+		var actor = swing.actor
+		if not is_instance_valid(actor):
+			swings.erase(swing)
+			continue
+		var landed := false
+		for i in f.actors.size():
+			if animals[i].get("struck",-99)>=swing.at-1 and f.actors[i].point.distance_to(position_of(actor))<2.4:
+				landed = true
+		if landed or frame>=swing.until:
+			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,0.0 if actor==coast.hero else -4.0)
+			swings.erase(swing)
+	for bite in bites.duplicate():
+		if f.player.flash>bite.flash+.05:
+			bites.erase(bite)
+		elif frame>=bite.until:
+			if f.player.health>0 and coast.motion.point.distance_to(bite.from)<2.2:
+				play("glance",coast.hero.global_position+Vector3.UP*.8)
+			bites.erase(bite)
+
+func position_of(actor) -> Vector2:
+	return coast.motion.point if actor==coast.hero else actor.point
+
+func interface():
+	var panel = coast.panel
+	if panel.visible!=panel_open:
+		if settle<=0:
+			if panel.visible:
+				play("ui_ledger_open" if panel.ledger else "ui_satchel")
+			else:
+				play("ui_ledger_close" if panel_ledger else "ui_satchel")
+		panel_open = panel.visible
+	panel_ledger = panel.ledger if panel.visible else panel_ledger
+	if coast.talk.visible and not talking and settle<=0:
+		play("ui_page")
+	talking = coast.talk.visible
+
+# A completed lesson (solo or reported by the server: since 0.40 an online
+# client is not told its lesson counts, only the line in the log). Losing
+# lessons to the unteacher plays nothing.
+func log_cues(f):
+	for line in new_lines(f):
+		if String(line).ends_with(LESSON_LINE) and settle<=0:
+			play("lesson")
+
+# Moonstone care: one soft loop that swells while anyone close is glowing.
+func update_care(dt: float):
+	if not care:
+		return
+	var glowing = null
+	if coast.fight.player.mending>0:
+		glowing = coast.hero
+	else:
+		for pair in travellers():
+			if pair[1].mending>0 and coast.motion.point.distance_to(position_of(pair[0]))<14:
+				glowing = pair[0]
+				break
+	if glowing:
+		care.global_position = glowing.global_position+Vector3.UP*1.0
+		if not care.playing:
+			care.play()
+			trace.append([frame,"care",care.global_position])
+	care_gain = move_toward(care_gain,1.0 if glowing else 0.0,dt/(.35 if glowing else .8))
+	care.volume_db = library.care.volume_db+linear_to_db(maxf(care_gain,.0001))
+	if care_gain<=0 and care.playing:
+		care.stop()
+		trace.append([frame,"care_end",null])
+
+func birds(point: Vector2,dt: float):
+	var z := zone
+	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
+	bird_clock -= dt
+	if bird_clock>0:
+		return
+	bird_clock = rng.randf_range(6.0,15.0)/maxf(density,.25)
+	if density<.2 or rng.randf()>density:
+		return
+	var away := Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(9.0,22.0)
+	play("bird",at(point+away,rng.randf_range(3.0,7.0)))
+
+func spots(point: Vector2,dt: float):
+	for i in SPOTS.size():
+		var spot: Dictionary = SPOTS[i]
+		spot_clocks[i] -= dt
+		if spot_clocks[i]>0:
+			continue
+		spot_clocks[i] = rng.randf_range(spot.every[0],spot.every[1])
+		var place: Vector2 = spot_places[i]
+		if not place.is_finite() or point.distance_to(place)>spot.range:
+			continue
+		var t := 0.0
+		for strike in rng.randi_range(spot.burst[0],spot.burst[1]):
+			bursts.append({"id":spot.id,"at":place,"in":t})
+			t += rng.randf_range(spot.gap[0],spot.gap[1])
+	for b in bursts.duplicate():
+		b.in -= dt
+		if b.in<=0:
+			play(b.id,at(b.at,1.6))
+			bursts.erase(b)
+
+# ------------------------------------------------------------ settings
+
+func _unhandled_input(event):
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if coast.net and (not coast.net.online or coast.net.lobby.input.visible):
+		return
+	match event.keycode:
+		KEY_F8:
+			muted = not muted
+			say("Sound off" if muted else "Sound on")
+		KEY_F1:
+			volume_db = maxf(-30.0,volume_db-3.0)
+			muted = false
+			say("Sound quieter")
+		KEY_F2:
+			volume_db = minf(6.0,volume_db+3.0)
+			muted = false
+			say("Sound louder")
+		_:
+			return
+	apply_prefs()
+	save_prefs()
+	get_viewport().set_input_as_handled()
+
+func say(text: String):
+	coast.fight.log_event(text)
+
+func load_prefs():
+	var cfg := ConfigFile.new()
+	cfg.load(PREFS)
+	volume_db = clampf(float(cfg.get_value("sound","volume_db",0.0)),-30.0,6.0)
+	muted = bool(cfg.get_value("sound","muted",false))
+	apply_prefs()
+
+func apply_prefs():
+	AudioServer.set_bus_volume_db(0,volume_db)
+	AudioServer.set_bus_mute(0,muted)
+
+func save_prefs():
+	var cfg := ConfigFile.new()
+	cfg.load(PREFS)
+	cfg.set_value("sound","volume_db",volume_db)
+	cfg.set_value("sound","muted",muted)
+	cfg.save(PREFS)
+	# The client profile keeps its own copy of this file and saves it later;
+	# give it the same values so that save does not undo this one.
+	if coast.net and coast.net.get("profile"):
+		coast.net.profile.cfg.set_value("sound","volume_db",volume_db)
+		coast.net.profile.cfg.set_value("sound","muted",muted)

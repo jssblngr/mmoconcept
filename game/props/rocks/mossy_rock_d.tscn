@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dt3av3220loaj"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_uihw6"]
+[ext_resource type="PackedScene" uid="uid://cmvgj5jkbacwi" path="res://art/props/rocks/mossy_rock_d.glb" id="2_sbwlj"]
+
+[node name="MossyRockD" type="Node3D" unique_id=1104532504]
+script = ExtResource("1_uihw6")
+
+[node name="Model" parent="." unique_id=950228405 instance=ExtResource("2_sbwlj")]

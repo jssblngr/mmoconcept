@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cn8r1p5dypo0j"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_n2myr"]
+[ext_resource type="PackedScene" uid="uid://kodt6aisbgdl" path="res://art/props/plants/fern_a.glb" id="2_coxg1"]
+
+[node name="FernA" type="Node3D" unique_id=1855506182]
+script = ExtResource("1_n2myr")
+walk_through = true
+
+[node name="Model" parent="." unique_id=798267356 instance=ExtResource("2_coxg1")]

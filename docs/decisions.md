@@ -344,6 +344,12 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 - **The lagoon.** Is 40 m between the stones right, and should a set tide last 90 s? Should three or more travellers reveal something more than an easier crossing?
 - **Raising.** Does "too deep" happen too often for a fresh Healer (anything stronger than a hound)? Is 24 m the right "near" for the fallen's message?
 
+## Third-party assets: CC0 or CC BY only
+
+Recorded with the asset libraries' merge into 0.40.1 (the creator approved the merge). **The repository is public, so every third-party file in it is redistributed as-is to anyone who clones it.** Only assets under CC0 or CC BY are accepted: both allow redistribution in source and in builds, commercial use included. No share-alike (it would bind our own work), non-commercial (it would rule out ever selling the game), "free for games" or other custom licences, and nothing whose author or terms are unclear. CC BY assets are credited in `game/CREDITS.md`, which ships in every export preset; CC0 sources are listed there too, as a courtesy. Before adding an asset, record its author, page, licence and changes beside its build script (`tools/*_sources.json`) and pin its download by SHA-256; originals stay out of Git.
+
+**Prototype choices in the same merge, open for you:** the Poly Haven props draw the footprints `tools/props.py` measured where the workshop's automatic one reaches more than 20 cm past the model ([props](props.md#using-them)); the sound's volume keys moved from F9/F10 to F1/F2 because F9 and F10 are now the solo jump and helper; creature voices are shared by kind (rats, hares and stoats squeal; striders, bristlebacks, hounds and mossbacks share the bristleback's voice; crabs are silent) ([sound](sound.md#choices-and-their-reasons)). The lesson ring listens for the ledger's "… lesson completed." line (since 0.40 a client is not told its lesson counts): if that line goes, as one 0.40 question asks, the ring goes with it unless the client is told some other way.
+
 ## 0.41 · Verticality
 
 **Creator intent, as given.** The game is 3D, so use height, while keeping the fixed perspective. Demonstrate it with stairs wrapping round a tall tower or a hill trail. Being high should make the ground below look more distant, and perhaps show the horizon. Consider ground height across the whole map. Characters walk slower uphill and slightly faster downhill. Land around lakes, rivers and streams is lower than elsewhere. The world shouldn't be flat.

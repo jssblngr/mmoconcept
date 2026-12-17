@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://h0ksyryef84g"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_2w5r2"]
+[ext_resource type="PackedScene" uid="uid://darjbl5g12e18" path="res://art/props/plants/seed_spikes.glb" id="2_apqmg"]
+
+[node name="SeedSpikes" type="Node3D" unique_id=12299255]
+script = ExtResource("1_2w5r2")
+walk_through = true
+
+[node name="Model" parent="." unique_id=1492073065 instance=ExtResource("2_apqmg")]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://sqt4qnbqpr0i"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_c3vxe"]
+[ext_resource type="PackedScene" uid="uid://tnyrd6rytfd8" path="res://art/props/wood/stump_b.glb" id="2_12e3a"]
+
+[node name="StumpB" type="Node3D" unique_id=800296996]
+script = ExtResource("1_c3vxe")
+
+[node name="Model" parent="." unique_id=122898218 instance=ExtResource("2_12e3a")]
