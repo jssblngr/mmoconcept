@@ -131,7 +131,7 @@ func run():
 	check(b.bag.get("ember")==1 and b.change("ember",false) and b.change("hood",false),"return only once")
 	check(b.trade("loom","fern"),"carrier access")
 	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
-	check(frame[1].Fighter.slice(21)==["rust","oat","surf",true],"authoritative clothing")
+	check(frame[1].Fighter.slice(21,25)==["rust","oat","surf",true] and frame[1].Fighter[25]=="human","authoritative clothing")
 	check(var_to_bytes(frame).size()<=1392,"equipped pair with drops")
 	var prediction = preload("res://prediction.gd").new()
 	check(prediction.accept(scene.fight,frame,"Fighter"),"packed snapshot")
