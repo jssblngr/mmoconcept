@@ -55,6 +55,7 @@ func add(id: String):
 	bag[id] = bag.get(id,0)+1
 
 const Training = preload("res://training.gd")
+const Care = preload("res://care.gd")
 var materials := {}
 var starts := {}
 var reserve := 0
@@ -63,6 +64,10 @@ var exhausted := ""
 # Healer. Paid from later gains before any lesson or saved practice. Kept in
 # the save and on the server only: never in public_record, never shown.
 var debt := 0
+# Untraining (0.40): how many times this traveller has been unpicked, and
+# the standing they had then, which creatures still judge them by.
+var unlearned := 0
+var seasoned := 0.0
 const LESSONS := ["Endurance","Poise"]
 var glints := 0
 var visits := []
@@ -174,7 +179,46 @@ func manage(skill: String,action: String) -> bool:
 
 # Hidden combat standing (training.gd). Server only; never in the record.
 func standing() -> float:
-	return Training.standing(lessons,reserve)
+	return maxf(Training.standing(lessons,reserve),seasoned)
+
+# The unteacher (0.40, teachers.json untraining): every lesson, finished or
+# begun, returns as unspent experience less a share lost for good, larger
+# each time. Materials are consumed; known teachers, profession, debt and
+# glints beyond the price stay. Creatures go on judging the traveller by
+# the standing they had (seasoned), so unpicking never makes them easier.
+# Returns the line to say; the caller checks the two steps and the place.
+func unlearn() -> String:
+	var u: Dictionary = Training.UNTRAINING
+	var pool := 0
+	for skill in lessons:
+		pool += int(lessons[skill])
+	if pool<=0:
+		return u.nothing
+	if glints<u.price:
+		return u.poor
+	var lost := ceili(pool*lost_share())
+	seasoned = maxf(seasoned,snappedf(standing(),.01))
+	glints -= int(u.price)
+	reserve += pool-lost
+	practice -= lost
+	lessons = {"Endurance":0,"Poise":0}
+	materials.clear()
+	starts.clear()
+	focus = ""
+	exhausted = ""
+	unlearned += 1
+	apply_training()
+	if fight:
+		var p = fight.player
+		p.health = minf(p.health,p.vitality)
+		p.spirit = minf(p.spirit,p.spirit_max)
+		p.balance = minf(p.balance,p.capacity)
+	return u.done
+
+# The share lost the next time this traveller is unpicked.
+func lost_share() -> float:
+	var u: Dictionary = Training.UNTRAINING
+	return minf(u.lost_most,u.lost+u.lost_more*unlearned)
 
 # What one kill of this creature teaches now (before any debt is paid).
 # Since 0.39 it fades with standing instead of stopping at a fixed amount
@@ -293,7 +337,7 @@ func save() -> bool:
 		var point: Vector2 = fight.motion.point
 		# Retain a zero pulse timer for readers of the original v3 format.
 		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
-			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":p.blow,
+			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
 	return archive.write(file,record())
@@ -381,7 +425,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":9,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":10,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -422,6 +466,9 @@ func restore_record(data):
 	exhausted = data.get("exhausted","")
 	# Archives before 8 carry no debt.
 	debt = int(data.get("debt",0))
+	# Archives before 10 were never unpicked.
+	unlearned = int(data.get("unlearned",0))
+	seasoned = float(data.get("seasoned",0.0))
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

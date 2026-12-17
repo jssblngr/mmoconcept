@@ -66,7 +66,7 @@ func animate(coast,dt):
 		show_stone(row[16])
 		var condition := ""
 		if state.health<=0:
-			condition = " · Deep fall" if state.blow>coast.fight.care.LIGHT_BLOW else " · Light fall"
+			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
 		tag.text = name_tag+" · "+row[15]+condition
 		update_health_bar()
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)

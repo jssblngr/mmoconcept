@@ -30,6 +30,13 @@ var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
 var blow := 0.0
+# 0.40 raising: seconds lain since falling; Healers' hands on the fallen
+# (instance id -> [lain when pressed, their reach]); help is the combined
+# reach of the Healers near (server); fall is the band a client is shown.
+var lain := 0.0
+var hands := {}
+var help := 0.0
+var fall := 0
 # 0.40 skills (training.gd apply). Zero until trained.
 var reach := 0.0          # extra metres a Healer's touch carries
 var surge := 0.0          # extra healing speed on a badly hurt companion

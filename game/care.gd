@@ -7,8 +7,11 @@ const SELF_RATE := 3.0
 const SPIRIT_PER_HP := 1.2
 const SELF_SPIRIT_PER_HP := 2.2
 const HEALTH_PER_HP := .1
-const LIGHT_BLOW := 14.0
-const RAISE_COST := 32.0
+const Training = preload("res://training.gd")
+# 0.40: how deep a fall can be raised comes from teachers.json "raising".
+static var RAISING: Dictionary = Training.RAISING
+static var LIGHT_BLOW: float = RAISING.light
+static var RAISE_COST: float = RAISING.cost
 const MIN_SUPPORT := 8.0
 var target := 0
 var held := 0.0
@@ -17,6 +20,7 @@ var self_active := false
 var flowing := false
 var last_amount := 0.0
 var raised := false
+var holding := false
 var practice_patient
 
 func release():
@@ -29,6 +33,7 @@ func end_contact():
 	target = 0
 	held = 0
 	blocked = false
+	holding = false
 	flowing = false
 
 func practice():
@@ -85,7 +90,8 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 	if held<WINDUP or blocked:
 		return null
 	if not transfer(f,patient,dt):
-		blocked = true
+		# A Healer whose hand helps others raise keeps pressing.
+		blocked = not holding
 		return null
 	if not raised:
 		spread(f,patient,patients,last_amount)
@@ -122,10 +128,22 @@ func transfer(f,patient,dt: float) -> bool:
 	var p = f.player
 	var ally = patient.player
 	var raising: bool = ally.health<=0
-	if raising and ally.blow>LIGHT_BLOW:
-		f.log_event("Too deep. Advise E to return.")
-		patient.log_event("Deep fall. Use E to return.")
-		return false
+	var cost_of_raise := RAISE_COST
+	if raising:
+		var verdict := reach_fall(f,ally)
+		if verdict=="":
+			cost_of_raise = raise_cost(depth(ally))
+		else:
+			if verdict=="almost":
+				if not holding:
+					f.log_event(RAISING.almost)
+					patient.log_event(RAISING.wait)
+				holding = true
+			else:
+				holding = false
+				f.log_event(RAISING.beyond)
+				patient.log_event(RAISING.depart)
+			return false
 	var missing: float = ally.vitality-ally.health
 	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
 	var rate: float = ALLY_RATE*p.ally_speed
@@ -138,7 +156,7 @@ func transfer(f,patient,dt: float) -> bool:
 	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
 	if raising:
 		amount = 20
-	var cost := RAISE_COST if raising else amount*per_hp
+	var cost := cost_of_raise if raising else amount*per_hp
 	var toll := 5.0 if raising else amount*HEALTH_PER_HP
 	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
 		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost or p.spirit<1e-9 else "Too weak. Seek Sella.")
@@ -151,6 +169,8 @@ func transfer(f,patient,dt: float) -> bool:
 	p.quiet = 3.0
 	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
 	ally.blow = 0
+	ally.lain = 0
+	ally.hands.clear()
 	p.glow()
 	ally.glow()
 	if raising:
@@ -161,6 +181,53 @@ func transfer(f,patient,dt: float) -> bool:
 		patient.log_event("A healer shares their strength.")
 	flowing = true
 	return true
+
+# Raising (0.40). A fall's depth is the blow that felled them, deepening
+# the longer they lie, up to the deepest.
+static func depth(p) -> float:
+	if p.health>0:
+		return 0.0
+	return minf(RAISING.deepest,p.blow+RAISING.deepen_per_minute*p.lain/60.0)
+
+static func raise_cost(d: float) -> float:
+	return RAISING.cost+RAISING.cost_per_depth*maxf(0,d-RAISING.light)
+
+# Healers together: the strongest reach plus a share of every other's.
+static func combined(reaches: Array) -> float:
+	if reaches.is_empty():
+		return 0.0
+	var sorted := reaches.duplicate()
+	sorted.sort()
+	var total: float = sorted.pop_back()
+	for r in sorted:
+		total += RAISING.helpers*r
+	return total
+
+# What the fallen are told: 0 standing, 1 hands nearby could raise them
+# (help is set by the server from the Healers near), 2 nobody near could.
+static func band(p) -> int:
+	if p.health>0:
+		return 0
+	return 1 if p.help>0 and p.help+1e-9>=depth(p) else 2
+
+# This Healer's hand on a fallen traveller: "" when the hands on them now
+# reach deep enough, "almost" when the Healers near could together, else
+# "beyond". Hands count while pressed within `together` seconds.
+func reach_fall(f,ally) -> String:
+	var d := depth(ally)
+	ally.hands[f.get_instance_id()] = [ally.lain,f.player.raise_depth]
+	var reaches := []
+	for id in ally.hands.keys():
+		var hand: Array = ally.hands[id]
+		if ally.lain-hand[0]<=RAISING.together:
+			reaches.append(hand[1])
+		else:
+			ally.hands.erase(id)
+	if combined(reaches)+1e-9>=d:
+		return ""
+	if maxf(ally.help,combined(reaches))+1e-9>=d:
+		return "almost"
+	return "beyond"
 
 # Circle (0.40): others close beside the patient share part of each
 # moment's healing, for Spirit at the usual price. Never raises the fallen.

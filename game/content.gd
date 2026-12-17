@@ -435,7 +435,7 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 static func build_untraining(c: Checker,source: Dictionary,known: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"untraining","the file")
 	var where := "untraining"
-	var lines := ["ask","warn","confirm","done","poor","nothing"]
+	var lines := ["ask","warn","confirm","decline","done","poor","nothing","kept","home"]
 	c.only(d,["about","resident","lost","lost_more","lost_most","price"]+lines,where)
 	var out := {}
 	out.resident = c.text(d,"resident",where)
@@ -457,7 +457,7 @@ static func build_untraining(c: Checker,source: Dictionary,known: Dictionary) ->
 static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"standing","the file")
 	var where := "standing"
-	c.only(d,["about","weights","unspent","fade_over","above_per_rank","above_most","little_below","share_from","share_to","gentle","gentle_from","gentle_scale"],where)
+	c.only(d,["about","weights","unspent","unspent_split","fade_over","above_per_rank","above_most","little_below","share_from","share_to","gentle","gentle_from","gentle_scale"],where)
 	var out := {}
 	var weights: Dictionary = c.group(d,"weights",where)
 	var w := {}
@@ -472,6 +472,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 				c.say('standing weights: "%s" is missing. Every skill needs a weight, even 0.' % skill)
 	out["weights"] = w
 	out["unspent"] = c.number(d,"unspent",where,0.0,5.0)
+	out["unspent_split"] = c.whole(d,"unspent_split",where,1)
 	out["fade_over"] = c.number(d,"fade_over",where,0.1,100.0)
 	out["above_per_rank"] = c.number(d,"above_per_rank",where,0.0,1.0)
 	out["above_most"] = c.number(d,"above_most",where,0.0,2.0)

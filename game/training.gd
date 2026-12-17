@@ -35,7 +35,11 @@ static func standing(xp: Dictionary,unspent: int) -> float:
 	var scale: float = STANDING.gentle_scale
 	if gentle>knee and scale>0:
 		gentle = knee+scale*log(1+(gentle-knee)/scale)
-	return total+gentle+STANDING.unspent*rank(unspent)
+	# Unspent experience counts as the ranks it would buy spread over
+	# unspent_split skills (0.40), so saving it up never looks weaker than
+	# spending it on a couple of attack skills.
+	var split: int = STANDING.unspent_split
+	return total+gentle+STANDING.unspent*split*rank(floori(float(unspent)/split))
 
 # How much of a creature's xp a kill teaches at this standing: 1 at or
 # below its lesson, a little more well above you (capped), fading smoothly

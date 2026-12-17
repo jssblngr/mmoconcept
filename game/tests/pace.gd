@@ -80,9 +80,9 @@ func first_hour():
 	print("| A fresh traveller, rats then bristlebacks | to 40 | to 120 | to 240 |")
 	print("|---|---|---|---|")
 	print("| 0.38 kills (rats + bristlebacks) | %s |" % " | ".join(old.map(func(r): return "%d (%d + %d)" % [r.rats+r.bristlebacks,r.rats,r.bristlebacks])))
-	print("| 0.39 kills (rats + bristlebacks) | %s |" % " | ".join(now.map(func(r): return "%d (%d + %d)" % [r.rats+r.bristlebacks,r.rats,r.bristlebacks])))
+	print("| Now kills (rats + bristlebacks) | %s |" % " | ".join(now.map(func(r): return "%d (%d + %d)" % [r.rats+r.bristlebacks,r.rats,r.bristlebacks])))
 	print("| 0.38 blows | %s |" % " | ".join(old.map(func(r): return str(r.blows))))
-	print("| 0.39 blows | %s |" % " | ".join(now.map(func(r): return str(r.blows))))
+	print("| Now blows | %s |" % " | ".join(now.map(func(r): return str(r.blows))))
 	var ratio: float = float(now.back().blows)/old.back().blows
 	check(ratio>=.75 and ratio<=1.3,"the first three ranks take close to 0.38's effort (%.2f of its blows)" % ratio)
 	check(now.back().bristlebacks>=1,"a fresh traveller moves on to bristlebacks within the first three ranks")

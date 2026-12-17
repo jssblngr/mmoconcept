@@ -404,7 +404,8 @@ func standing():
 	check(Training.teaching(at,Encounter.FORMS.bristleback.lesson)>.5,"bristlebacks still teach them")
 	check(is_equal_approx(Training.standing({"Renewal":Training.threshold(5)},0),1.0),"a little care counts as before")
 	check(is_equal_approx(Training.standing({"Fitness":Training.threshold(5),"Vanguard":Training.threshold(3)},0),8.0),"fighters as before")
-	check(Training.standing({},Training.threshold(6))==6.0,"unspent experience counts in full")
+	# Saved experience counts as if spread over two skills (0.40 part 3).
+	check(Training.standing({},Training.threshold(6))>=6.0,"unspent experience counts in full")
 
 # The content check explains mistakes in plain words.
 func checks():

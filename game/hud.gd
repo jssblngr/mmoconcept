@@ -45,5 +45,5 @@ func _draw():
 	if fight.player.health<=0:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))
-		text_at(p+Vector2(24,28),"Deep fall · return for care" if fight.player.blow>fight.care.LIGHT_BLOW else "Light fall · a healer can help",GOLD)
+		text_at(p+Vector2(24,28),fight.care.RAISING.wait if fight.player.fall==1 else fight.care.RAISING.alone,GOLD)
 		text_at(p+Vector2(24,53),"E   ·   Return wounded to the font")

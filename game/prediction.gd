@@ -19,7 +19,7 @@ static func pose(p,row):
 	if row.size()>=21:
 		p.spirit = row[14]
 		p.vitality = row[17]
-		p.blow = row[19]
+		p.fall = int(row[19])
 		p.mending = row[20]
 
 func move(f,heading: Vector2,active: bool):

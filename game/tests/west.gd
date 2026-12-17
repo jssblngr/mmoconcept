@@ -485,7 +485,7 @@ func migration():
 	# The same traveller as a version 8 archive standing in old Kettlewick.
 	var file := ProjectSettings.globalize_path(path+"Hollis.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Hollis.json"))
-	check(saved.version==9.0,"archives are version 9")
+	check(saved.version==10.0,"archives are version 10")
 	saved.version = 8.0
 	saved.state.x = 50.0
 	saved.state.n = 22.0
@@ -497,7 +497,7 @@ func migration():
 	var h = again.people.Hollis
 	check(h.fight.motion.point.distance_to(map.start_point())<1.5,"a traveller from the old map wakes at the font (%s)" % h.fight.motion.point)
 	check(h.book.glints==17 and h.book.bag==bag and h.book.worn==worn and h.book.lessons==lessons and h.book.practice==practice and h.book.debt==9,"coins, bag, wardrobe, training and debt kept")
-	# A version 9 save keeps its place.
+	# A current save keeps its place.
 	h.fight.motion.point = map.font_point()+Vector2(40,5)
 	h.dirty = true
 	again.checkpoint(h)

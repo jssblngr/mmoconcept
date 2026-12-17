@@ -611,6 +611,8 @@ func bite(s: Creature, direction: Vector2):
 	player.health = maxf(0,player.health-damage)
 	if player.health<=0:
 		player.blow = damage
+		player.lain = 0
+		player.hands.clear()
 		player.mending = 0
 		care.release()
 	player.flash = .2
@@ -630,6 +632,7 @@ func _move(heading: Vector2, active: bool, dt: float):
 
 func step(heading: Vector2, active: bool, dt: float):
 	if player.health<=0:
+		player.lain += dt
 		for s in actors:
 			if s.health<=0:
 				advance_respawn(s,dt)

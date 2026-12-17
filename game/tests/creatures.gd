@@ -602,7 +602,9 @@ func kill_lines():
 	alone(e,[s])
 	var expect := {"defeat":0.0,"little":s.definition.lesson+Training.STANDING.fade_over*.6,"slaughter":s.definition.lesson+Training.STANDING.fade_over+.5}
 	for key in expect:
-		book.reserve = Training.threshold(ceili(expect[key])) if expect[key]>0 else 0
+		# Since 0.40 saved experience counts in steps of two (unspent_split),
+		# so set the standing with a trained skill instead.
+		book.lessons["Fitness"] = Training.threshold(ceili(expect[key])) if expect[key]>0 else 0
 		var want: String = lines[key].format({"name":s.definition.name})
 		check(book.kill_line(s.definition)==want,"%s at standing %.1f: %s (got %s)" % [key,book.standing(),want,book.kill_line(s.definition)])
 		check(not digits.search(want),"the %s line has no numbers" % key)

@@ -104,6 +104,11 @@ static func remark(book,id: String) -> String:
 # The lessons a teacher offers this traveller now: [key, label] pairs.
 static func offers(book,id: String,context:={}) -> Array:
 	var list := []
+	if id==Training.UNTRAINING.resident:
+		# Two steps (0.40): ask, hear the warning, then confirm or not.
+		if book.reviewing=="unlearn":
+			return [["unlearn confirm",Training.UNTRAINING.confirm],["keep",Training.UNTRAINING.decline]]
+		return [["unlearn",Training.UNTRAINING.ask]]
 	if id not in Wardrobe.Training.COURSES:
 		return list
 	var course = Wardrobe.Training.COURSES[id]
@@ -123,6 +128,39 @@ static func offers(book,id: String,context:={}) -> Array:
 	list.append(["progress",Training.DATA.progress])
 	return list
 
+# The unteacher (0.40). Decided where the record lives: the confirmation
+# counts only straight after the warning, from someone standing at the
+# unteacher (world.gd action checks the place), able to pay. Afterwards the
+# font calls them home without any debt, since the way they came by may no
+# longer open for them.
+static func unpick(book,key: String) -> Dictionary:
+	var u: Dictionary = Training.UNTRAINING
+	var result := {"review":""}
+	var warned: bool = book.reviewing=="unlearn"
+	book.reviewing = ""
+	if key=="unlearn":
+		var pool := 0
+		for skill in book.lessons:
+			pool += int(book.lessons[skill])
+		if pool<=0:
+			result.message = u.nothing
+		else:
+			book.reviewing = "unlearn"
+			result.message = u.warn
+	elif key=="unlearn confirm" and warned:
+		result.message = book.unlearn()
+		if result.message==u.done and book.fight:
+			var motion = book.fight.motion
+			motion.point = motion.START
+			motion.velocity = Vector2.ZERO
+			book.fight.care.release()
+			book.fight.engaged = null
+			book.fight.log_event(u.home)
+			result.close = true
+	else:
+		result.message = u.kept
+	return result
+
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
 	result.offers = offers(book,id,context)
@@ -138,6 +176,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			fight.log_event("You are a "+book.profession+".")
 		result.review = ""
 		return result
+	if id==Training.UNTRAINING.resident:
+		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
 	if id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":

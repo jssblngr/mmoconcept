@@ -6,6 +6,7 @@ const Encounter = preload("res://encounter.gd")
 const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
+const Care = preload("res://care.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -156,7 +157,8 @@ func tell(who: String,line: String,urgent:=false):
 
 func checkpoint(g: Guest):
 	var p = g.fight.player
-	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet]
+	# A fall deepens while lying (0.40); save it a whole point at a time.
+	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet,floori(Care.depth(p))]
 	if not g.dirty and state==g.saved:
 		return
 	var start := Time.get_ticks_usec()
@@ -396,6 +398,7 @@ func step():
 			g.fight.care.release()
 		if g.fight.player.health<=0:
 			g.active = false
+			g.fight.player.lain += DT
 		if g.fight.player.health>0:
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
@@ -428,6 +431,7 @@ func step():
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if hp>f.player.health:
 				g.dirty = true
+	helpers()
 	for g in people.values():
 		if g.peer and g.fight.care.equipped(g.book):
 			offer(g)
@@ -447,6 +451,26 @@ func step():
 		var f = g.fight
 		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
 			checkpoint(g)
+
+# 0.40: how deep the Healers near each fallen traveller could raise them
+# together, and the band the fallen (and those near) are shown.
+const HELP_NEAR := 24.0
+func helpers():
+	for g in people.values():
+		var p = g.fight.player
+		if p.health>0:
+			p.help = 0.0
+			p.fall = 0
+			continue
+		var reaches := []
+		for other in people.values():
+			if other!=g and other.peer and other.fight.care.equipped(other.book) and other.fight.motion.point.distance_to(g.fight.motion.point)<=HELP_NEAR:
+				reaches.append(other.fight.player.raise_depth)
+		p.help = Care.combined(reaches)
+		var band: int = Care.band(p)
+		if band!=p.fall and g.peer:
+			g.fight.log_event(Care.RAISING.wait if band==1 else Care.RAISING.alone)
+		p.fall = band
 
 func offer(g: Guest):
 	var f = g.fight
@@ -508,7 +532,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.blow,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body]
 		if viewer and g!=viewer:
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).
