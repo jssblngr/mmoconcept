@@ -21,12 +21,25 @@ const Footprint = preload("res://world/footprint.gd")
 		surface = value
 		paint()
 
+var _outline_due := false
+var _drawing := false
+
 func _ready():
 	paint()
 	if Engine.is_editor_hint():
 		outline()
-		if not child_order_changed.is_connected(outline):
-			child_order_changed.connect(outline)
+		if not child_order_changed.is_connected(children_changed):
+			child_order_changed.connect(children_changed)
+
+# A Footprint added or removed: redraw once, after the change settles
+# (redrawing adds a child itself, which must not start another redraw).
+func children_changed():
+	if _drawing or _outline_due:
+		return
+	_outline_due = true
+	(func():
+		_outline_due = false
+		outline()).call_deferred()
 
 func paint():
 	if not surface or not is_inside_tree():
@@ -59,12 +72,15 @@ func automatic() -> Array:
 func outline():
 	if not Engine.is_editor_hint() or not is_inside_tree():
 		return
+	# Our own redraw changes the children; that needs no further redraw.
+	_drawing = true
 	var old := get_node_or_null("_Outline")
 	if old:
+		remove_child(old)
 		old.free()
-	if walk_through or own_circles():
-		return
-	var rings := Footprint.rings(automatic(),Color("ff4a3d"))
-	if rings:
-		rings.name = "_Outline"
-		add_child(rings)
+	if not walk_through and not own_circles():
+		var rings := Footprint.rings(automatic(),Color("ff4a3d"))
+		if rings:
+			rings.name = "_Outline"
+			add_child(rings)
+	_drawing = false

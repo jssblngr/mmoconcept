@@ -171,6 +171,9 @@ static func refresh_manifest(problems: Array[String]) -> Dictionary:
 			problems.append('props/props.json, prop "%s": write where it came from in "source" and its licence in "licence" (for your own work, for example "made for this game" and "ours").' % entry.id)
 		entries.append(entry)
 		by_path[path] = entry
+	# Nothing found means the folder could not be read here: keep the list.
+	if entries.is_empty():
+		return by_path
 	var lines := ["{",
 		'\t"about": "Every placeable prop under props/. The game fills in id, path, footprint (circles in metres: x east, z south, r radius, measured from the base of the model unless footprint_auto is false), walk_through and triangles. Whoever adds a prop writes source and licence.",',
 		'\t"props": [']
@@ -405,8 +408,9 @@ static func parse(text_: String) -> Dictionary:
 # tiles and read the world again. Returns problems in plain words.
 static func refresh(force:=false) -> Array[String]:
 	var problems: Array[String] = []
-	# Only in a source checkout: an exported game has project.binary instead.
-	if not FileAccess.file_exists("res://project.godot"):
+	# Only in a source checkout: an exported game has project.binary instead
+	# (and an exported pack run from inside a checkout must not write to it).
+	if not FileAccess.file_exists("res://project.godot") or "--main-pack" in OS.get_cmdline_args():
 		return problems
 	problems.append_array(strays())
 	var manifest := refresh_manifest(problems)
