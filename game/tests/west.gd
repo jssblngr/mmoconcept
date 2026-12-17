@@ -324,8 +324,9 @@ func roads():
 
 func encounter_site():
 	var data: Dictionary = map.tiles[ENCOUNTER_SITE].data
+	var baked = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+Map.tile_name(ENCOUNTER_SITE)+".json"))
 	var markers: int = data.get("dens",[]).size()+data.get("residents",[]).size()+data.get("fonts",[]).size()+data.get("arrivals",[]).size()
-	check(data.get("circles",[]).is_empty() and markers==0,"tile %s is left empty for the first shared encounter" % Map.tile_name(ENCOUNTER_SITE))
+	check(baked is Dictionary and baked.get("circles",[]).is_empty() and markers==0,"tile %s is left empty for the first shared encounter" % Map.tile_name(ENCOUNTER_SITE))
 	var water := 0
 	var sand := 0
 	for k in map.tiles[ENCOUNTER_SITE].kinds:

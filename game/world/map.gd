@@ -134,9 +134,10 @@ func add(key: Vector2i,data: Dictionary):
 		return
 	var tile := Tile.new()
 	tile.key = key
-	# Keep the markers and circles; ground and heights live on in kinds and posts.
+	# Keep the markers; ground and heights live on in kinds and posts, the
+	# prop circles in circles below.
 	for k in data:
-		if not k in ["ground","heights","about","inputs"]:
+		if not k in ["ground","heights","about","inputs","circles"]:
 			tile.data[k] = data[k]
 	var decoded := Ground.decode(rows)
 	tile.kinds = decoded[0]

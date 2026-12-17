@@ -234,7 +234,8 @@ func blocking():
 	var map = m.map
 	check(map.covers(Motion.START) and not map.covers(Vector2(-10,-10)) and not map.covers(Vector2(1220,600)),"tile coverage")
 	# Every prop and resident circle on the font's tile holds the traveller off.
-	var valley: Dictionary = map.tiles[Vector2i(4,9)].data
+	# (Map keeps prop circles in map.circles only; read them from the bake.)
+	var valley: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+"4_9.json"))
 	var tested := 0
 	for c in valley.circles:
 		var centre := Vector2(c[0],c[1])
