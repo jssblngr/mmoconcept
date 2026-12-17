@@ -558,7 +558,9 @@
 		[480.5,448.35,0.63]
 	],
 	"groups": [16,16,16,16,16,16,8,12,12,12,16,16,16,16,16,22,22,22,22,16,16,16],
-	"dens": [],
+	"dens": [
+		{"name":"KilnsideRats","creature":"rat","count":3,"at":[452.0,470.0],"variant":"rat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"lowfold","at":[480.0,480.0]}

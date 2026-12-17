@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://jd3um8sb2j0b" path="res://props/rocks/shale_round.tscn" id="3_fe652"]
 [ext_resource type="PackedScene" uid="uid://5u3y82dnaaua" path="res://props/trees/pine.tscn" id="4_d9c3b"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="5_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="6_den39"]
 
 [node name="Tile" type="Node3D" unique_id=285255854]
 script = ExtResource("1_72a0e")
@@ -39,3 +40,9 @@ seed = 38
 [node name="Region" type="Node3D" parent="Markers" unique_id=542004435 instance=ExtResource("5_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.16, -32)
 region = "reedsward"
+
+[node name="ReedStoats" type="Node3D" parent="Markers" unique_id=731370241 instance=ExtResource("6_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.3, -30)
+creature = "stoat"
+count = 3
+variant = "reed_stoat"

@@ -412,7 +412,9 @@
 		[381.55,190.68,0.68]
 	],
 	"groups": [22,22,22,22,22,22,22,22,2,2,1,1,1,2,1,1,1,1,1,1,1,2,1,1,2,2,2,1,1,1,2,1,2],
-	"dens": [],
+	"dens": [
+		{"name":"SorrelHares","creature":"hare","count":3,"at":[375.5,128.5],"variant":"field_hare: 4, jack_hare: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"sorrelmead","at":[352.0,160.0]}

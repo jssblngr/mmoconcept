@@ -18,6 +18,8 @@ transform = Transform3D(0.935812, 0, -0.332797, 0, 0.993226, 0, 0.332797, 0, 0.9
 [node name="HighRing" type="Node3D" parent="Markers" unique_id=1433298369 instance=ExtResource("3_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.65, -4)
 creature = "bristleback"
+count = 2
+variant = "bristleback: 2, pale_bristleback: 1"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1393373055 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.59, -32)

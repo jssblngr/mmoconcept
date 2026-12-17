@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
 [ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="2_b8387"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="4_den39"]
 
 [node name="Tile" type="Node3D" unique_id=853980778]
 script = ExtResource("1_72a0e")
@@ -38,3 +39,8 @@ seed = 2022
 [node name="Region" type="Node3D" parent="Markers" unique_id=1723759684 instance=ExtResource("3_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.07, 2.2, -33.04)
 region = "gloamholt"
+
+[node name="ElderMossback" type="Node3D" parent="Markers" unique_id=1006618711 instance=ExtResource("4_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.59, 1.3, -33.41)
+creature = "mossback"
+variant = "elder_mossback"

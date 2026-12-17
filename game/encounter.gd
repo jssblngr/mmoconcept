@@ -10,7 +10,9 @@ const Map = preload("res://world/map.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
-static var KINDS: Dictionary = Content.data("creatures")
+static var KINDS: Dictionary = Content.data("creatures").get("kinds",{})
+# What the log says when a creature falls, by how much it taught.
+static var KILL_LINES: Dictionary = Content.data("creatures").get("kill_lines",{})
 # Every variant of every kind by its id (rat, bristleback, ...).
 static var FORMS: Dictionary = forms_by_id()
 const CONTACT := 1.25
@@ -19,6 +21,11 @@ const NORTH := Vector2(0,1)
 # came (over a bridge or a ford) when the straight way home is blocked.
 const CRUMB := 1.5
 const CRUMBS := 160
+# A calm creature farther than this from every traveller sleeps: it keeps
+# its place and its respawn clock runs, but it costs nothing to keep. It
+# lies beyond what any client is sent (world.gd INTEREST, 50 m), so nobody
+# sees one stand still. The same rule on the server and in solo play.
+const SLEEP := 60.0
 
 class Creature:
 	var home: Vector2
@@ -69,6 +76,11 @@ class Creature:
 	var stuck := 0.0
 	# A skittish creature that cannot get away.
 	var pinned := 0.0
+	# Far from every traveller and left alone this tick (SLEEP).
+	var asleep := false
+	# Creatures whose ground overlaps its own, the only ones it can ever
+	# bump into (set once, from the dens, the same on every peer).
+	var near: Array = []
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -89,6 +101,7 @@ class Creature:
 
 	# One fixed-width block per actor in roster order, without Variant
 	# headers per field. Only presentation timers lose double precision.
+	# Health is sent only as standing (1) or fallen (0).
 	# The last is the variant, which anyone can see by looking at it.
 	const WIDTH := 10
 
@@ -97,7 +110,8 @@ class Creature:
 		data[offset+1] = point.y
 		data[offset+2] = facing.x
 		data[offset+3] = facing.y
-		data[offset+4] = health
+		# Only standing or fallen: how many hits are left is hidden (0.39).
+		data[offset+4] = 1.0 if health>0 else 0.0
 		data[offset+5] = float(alert)
 		data[offset+6] = flash
 		data[offset+7] = lunge
@@ -127,6 +141,9 @@ var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
 var message_time := 0.0
+# Set by the traveller's book (wardrobe.gd bind): the line for a kill, which
+# depends on hidden standing the encounter does not know.
+var judge: Callable
 
 static func forms_by_id() -> Dictionary:
 	var out := {}
@@ -170,6 +187,18 @@ func _init(map_motion: Motion = Motion.new()):
 				spiders.append(creature)
 		for creature in pack:
 			creature.mates = pack
+	for s in actors:
+		var mine := ground(s)
+		s.near = actors.filter(func(o): return o!=s and o.habitat.distance_to(s.habitat)<=mine+ground(o)+2.0)
+
+# How far from its den a creature of this kind can ever be: its round, its
+# chase, its forays and where it comes back, whichever variant it is.
+static func ground(s: Creature) -> float:
+	var most := 0.0
+	for f in s.forms if not s.forms.is_empty() else [s.definition]:
+		var d: float = f.get("loop_radius",0.0)+maxf(f.get("leash",0.0),f.get("flee_leash",0.0))+f.get("patrol_reach",0.0)+f.get("forage_reach",0.0)+f.spread+f.radius
+		most = maxf(most,d)
+	return most
 
 # A den's weights for each variant of its kind. Empty text keeps the kind's
 # own weights; one variant id raises only that; "a: 3, b: 1" mixes.
@@ -209,7 +238,11 @@ func choose_form(s: Creature):
 		total += w
 	var pick := 0
 	if s.forms.size()>1 and total>0:
-		var roll := float(("%d:%d" % [s.id,s.generation]).hash() & 0xFFFF)/65536.0*total
+		# The text's hash alone moves little between one return and the
+		# next, so it seeds a generator of its own to spread the rolls.
+		var dice := RandomNumberGenerator.new()
+		dice.seed = ("%d:%d" % [s.id,s.generation]).hash()
+		var roll := dice.randf()*total
 		for i in s.mix.size():
 			if s.mix[i]<=0:
 				continue
@@ -274,6 +307,11 @@ static func index_of_ids(list: Array) -> Dictionary:
 # A den's creatures by the den marker's name (and optionally its tile).
 static func from_den(list: Array,den_name: String,tile:="") -> Array:
 	return list.filter(func(s): return s.origin.get_slice("/",1)==den_name and (tile=="" or s.origin.get_slice("/",0)==tile))
+
+# One creature of a named den, for tests and tools that need a fixed one.
+func at_den(den_name: String,i:=0) -> Creature:
+	var found := from_den(actors,den_name)
+	return found[i] if i<found.size() else null
 
 # Sample around the original habitat, never the last kill or the player.
 func spawn_point(s: Creature) -> Vector2:
@@ -409,6 +447,10 @@ static func keeps(s: Creature,p: Vector2) -> bool:
 		return p.distance_to(s.point)<k.flee_radius
 	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
 
+# Whether a creature this far from the nearest traveller may sleep.
+static func sleeps(s: Creature,nearest: float) -> bool:
+	return nearest>SLEEP and not s.alert and not s.returning
+
 func advance_creature(s: Creature, dt: float):
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
@@ -522,10 +564,11 @@ func go_home(s: Creature,step: float):
 	else:
 		s.stuck = 0
 
-# A pack's den-mates nearby join a chase.
+# A pack's den-mates nearby join a chase, if the quarry is near enough
+# for them to keep after it.
 func rally(s: Creature):
 	for m in s.mates:
-		if m!=s and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius:
+		if m!=s and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius and keeps(m,motion.point):
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
 			m.quarry = s.quarry
@@ -537,9 +580,9 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 	var next := s.point.move_toward(goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)
-	for other in actors:
+	for other in s.near:
 		var spacing: float = s.definition.radius + other.definition.radius
-		if other != s and other.health>0 and next.distance_to(other.point)<spacing:
+		if other.health>0 and next.distance_to(other.point)<spacing:
 			next = other.point + other.point.direction_to(next)*spacing
 	if next != s.point:
 		s.point = motion.constrain(s.point,next)
@@ -609,9 +652,16 @@ func contact(intent: Vector2,dt: float,advance:=false):
 			if advance:
 				advance_respawn(s,dt)
 			continue
-		if advance:
-			advance_creature(s,dt)
+		# The server put it to sleep this tick: beyond anyone's reach.
+		if s.asleep and not advance:
+			continue
 		var direction: Vector2 = s.point-motion.point
+		if advance:
+			s.asleep = sleeps(s,direction.length())
+			if s.asleep:
+				continue
+			advance_creature(s,dt)
+			direction = s.point-motion.point
 		var kind := s.definition
 		# A small creature can slip past a stationary traveler. Keep swing reach
 		# independent of body clearance so pursuing a tiny target is forgiving.
@@ -647,7 +697,9 @@ func strike(who:="",tick:=0):
 			target.flash = .16
 			if target.health==0:
 				engaged = null
-				log_event("The %s falls." % target.definition.name)
+				# defeat, little or slaughter (creatures.json kill_lines), by
+				# what it teaches this traveller; the plain line without a book.
+				log_event(judge.call(target.definition) if judge.is_valid() else "The %s falls." % target.definition.name)
 				defeated.emit(target.definition,target.point)
 			else:
 				log_event("You strike the %s." % target.definition.name)

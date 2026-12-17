@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://hiigw76o7rcp" path="res://props/grey/fence.tscn" id="2_bb94f"]
 [ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="3_b8387"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_den39"]
 
 [node name="Tile" type="Node3D" unique_id=1182864202]
 script = ExtResource("1_72a0e")
@@ -109,3 +110,8 @@ seed = 1494
 [node name="Region" type="Node3D" parent="Markers" unique_id=1785879492 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.36, -32)
 region = "lowfold"
+
+[node name="LowfoldYardRats" type="Node3D" parent="Markers" unique_id=949545956 instance=ExtResource("5_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1.3, -28)
+count = 2
+variant = "barn_rat"

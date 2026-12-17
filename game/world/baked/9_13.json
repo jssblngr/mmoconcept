@@ -451,7 +451,9 @@
 		[629.5,895.4,0.88]
 	],
 	"groups": [11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12],
-	"dens": [],
+	"dens": [
+		{"name":"RyeFieldHares","creature":"hare","count":2,"at":[600.5,860.0],"variant":"field_hare"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"ryebarrow","at":[607.5,863.13]}

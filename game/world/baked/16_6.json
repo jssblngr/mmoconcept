@@ -328,7 +328,7 @@
 	],
 	"groups": [20,22,20,22,19,22],
 	"dens": [
-		{"name":"HoltSouth","creature":"bristleback","count":1,"at":[1046.0,430.0]}
+		{"name":"HoltSouth","creature":"bristleback","count":1,"at":[1046.0,430.0],"variant":"black_bristleback"}
 	],
 	"residents": [],
 	"regions": [

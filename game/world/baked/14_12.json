@@ -275,7 +275,9 @@
 		[922.25,782.6,0.68]
 	],
 	"groups": [4,7,7,4,4,4,4,4,4,4,4,5,5,5,4,4],
-	"dens": [],
+	"dens": [
+		{"name":"HeronGuard","creature":"mossback","count":1,"at":[915.0,800.0],"variant":"lichen_mossback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"wend","at":[928.0,800.0]}

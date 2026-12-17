@@ -147,6 +147,7 @@ shade = 4
 [node name="FarmEdge" type="Node3D" parent="Markers" unique_id=1386285082 instance=ExtResource("6_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.33, -4)
 creature = "bristleback"
+variant = "bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1374941651 instance=ExtResource("7_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.25, -32)

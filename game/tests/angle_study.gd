@@ -31,7 +31,7 @@ func run():
 	scene.hud.hide()
 	scene.bag_button.hide()
 	scene.creatures[2].rotation.y = 1.2
-	scene.motion.point = scene.fight.actors[2].point
+	scene.motion.point = scene.fight.at_den("HoltSouth").point
 	scene.zoom = .95
 	scene.sync_view()
 	scene.camera.position.y -= .76

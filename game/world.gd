@@ -298,19 +298,30 @@ func advance(s):
 	# Each creature attends to one traveller at a time: the one it is already
 	# after while it keeps after them, else the nearest it heeds.
 	var nearest := INF
+	var closest := INF
 	var choice := ""
 	for who in people:
 		var f = people[who].fight
 		if f.player.health<=0:
 			continue
 		var p: Vector2 = f.motion.point
+		var d: float = p.distance_to(s.point)
+		closest = minf(closest,d)
+		# Nothing notices or keeps after anyone this far (content.gd NOTICING).
+		if d>Encounter.SLEEP:
+			continue
 		if who==s.quarry and s.alert and Encounter.keeps(s,p):
 			choice = who
+			closest = 0
 			break
-		var d: float = p.distance_to(s.point)
 		if d<nearest and Encounter.heeds(s,p):
 			nearest = d
 			choice = who
+	# Far from every traveller (or with none in the world): asleep.
+	s.asleep = Encounter.sleeps(s,closest)
+	if s.asleep:
+		s.quarry = ""
+		return
 	s.quarry = choice
 	var owner = habitat if choice=="" else people[choice].fight
 	owner.advance_creature(s,DT)

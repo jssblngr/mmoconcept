@@ -206,7 +206,9 @@
 		[711.61,942.356,2.069]
 	],
 	"groups": [1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"HighStriders","creature":"strider","count":2,"at":[745.5,933.5],"variant":"grey_strider"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"highsward","at":[736.0,928.0]}

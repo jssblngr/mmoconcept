@@ -1,0 +1,104 @@
+# How fast travellers learn from creatures (0.39), worked out from the data
+# alone: the kills-to-rank table in docs/economy.md is this script's output,
+# and the first hour is checked against 0.38's fixed practice limits.
+# XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/pace.gd
+extends SceneTree
+
+const Training = preload("res://training.gd")
+const Encounter = preload("res://encounter.gd")
+const Content = preload("res://content.gd")
+
+# 0.38's numbers, for comparison only: a kill taught its full xp until the
+# traveller's practice reached the kind's limit, then nothing.
+const OLD := {"rat":{"xp":12,"limit":180,"health":1},"bristleback":{"xp":40,"limit":2400,"health":5}}
+
+const BUILDS := [
+	["A fresh traveller","",{},"Fitness"],
+	["Fighter, Fitness 3","",{"Fitness":3},"Fitness"],
+	["Fighter, Fitness 5 and Vanguard 3","",{"Fitness":5,"Vanguard":3},"Vanguard"],
+	["Guard, Fitness 3 and Poise 5","",{"Fitness":3,"Poise":5},"Poise"],
+	["Healer, Fitness 2 and Renewal 5","",{"Fitness":2,"Renewal":5},"Renewal"],
+	["At 0.38's old cap, Fitness 7 and Vanguard 7","",{"Fitness":7,"Vanguard":7},"Vanguard"],
+]
+const PREY := ["rat","field_hare","shingle_crab","reed_stoat","bristleback","pale_bristleback","grey_strider","holt_hound","mossback","gloam_hound","lichen_mossback","elder_mossback"]
+
+var failures := 0
+
+func check(ok,label):
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	var names: Dictionary = Content.names().creatures
+	print("| Build, training for the next rank in | "+" | ".join(PREY.map(func(id): return names[id]))+" |")
+	print("|---|"+"---|".repeat(PREY.size()))
+	for build in BUILDS:
+		var cells := []
+		for id in PREY:
+			var n := kills_to_rank(build[2],build[3],Encounter.FORMS[id])
+			cells.append(str(n) if n>0 else "—")
+		print("| %s → %s %d | %s |" % [build[0],build[3],build[2].get(build[3],0)+1," | ".join(cells)])
+	print("")
+	first_hour()
+	print("Pace failures ",failures)
+	quit(1 if failures else 0)
+
+# Kills of one creature to complete the next rank of one skill, learning as
+# standing rises; 0 when it stops teaching first (or would take over 999).
+func kills_to_rank(ranks: Dictionary,skill: String,form: Dictionary) -> int:
+	var xp := {}
+	for k in ranks:
+		xp[k] = Training.threshold(ranks[k])
+	var goal := Training.threshold(ranks.get(skill,0)+1)
+	xp[skill] = xp.get(skill,0)
+	for n in range(1,1000):
+		var gain := roundi(form.xp*Training.teaching(Training.standing(xp,0),form.lesson))
+		if gain<=0:
+			return 0
+		xp[skill] += gain
+		if xp[skill]>=goal:
+			return n
+	return 0
+
+# A fresh traveller kills rats while they teach at least half their amount,
+# then bristlebacks, saving the experience (it counts toward standing the
+# same as trained ranks). Kills and blows (hits needed) to 40, 120 and 240.
+func first_hour():
+	var marks := [40,120,240]
+	var old := walk(func(kind,practice): return OLD[kind].xp if practice<OLD[kind].limit else 0,
+		func(kind,practice): return OLD[kind].xp if practice<OLD[kind].limit else 0,marks,true)
+	var now := walk(func(kind,practice): return roundi(Encounter.FORMS[kind].xp*Training.teaching(Training.standing({},practice),Encounter.FORMS[kind].lesson)),
+		func(kind,practice): return roundi(Encounter.FORMS[kind].xp*Training.teaching(Training.standing({},practice),Encounter.FORMS[kind].lesson)),marks,false)
+	print("| A fresh traveller, rats then bristlebacks | to 40 | to 120 | to 240 |")
+	print("|---|---|---|---|")
+	print("| 0.38 kills (rats + bristlebacks) | %s |" % " | ".join(old.map(func(r): return "%d (%d + %d)" % [r.rats+r.bristlebacks,r.rats,r.bristlebacks])))
+	print("| 0.39 kills (rats + bristlebacks) | %s |" % " | ".join(now.map(func(r): return "%d (%d + %d)" % [r.rats+r.bristlebacks,r.rats,r.bristlebacks])))
+	print("| 0.38 blows | %s |" % " | ".join(old.map(func(r): return str(r.blows))))
+	print("| 0.39 blows | %s |" % " | ".join(now.map(func(r): return str(r.blows))))
+	var ratio: float = float(now.back().blows)/old.back().blows
+	check(ratio>=.75 and ratio<=1.3,"the first three ranks take close to 0.38's effort (%.2f of its blows)" % ratio)
+	check(now.back().bristlebacks>=1,"a fresh traveller moves on to bristlebacks within the first three ranks")
+
+func walk(rat: Callable,bristle: Callable,marks: Array,old: bool) -> Array:
+	var practice := 0
+	var out := []
+	var r := {"rats":0,"bristlebacks":0,"blows":0}
+	var health := {"rat":1 if old else Encounter.FORMS.rat.health,"bristleback":5 if old else Encounter.FORMS.bristleback.health}
+	for m in marks:
+		while practice<m:
+			var full: int = OLD.rat.xp if old else Encounter.FORMS.rat.xp
+			var g: int = rat.call("rat",practice)
+			if g*2>=full:
+				practice += g
+				r.rats += 1
+				r.blows += health.rat
+			else:
+				practice += bristle.call("bristleback",practice)
+				r.bristlebacks += 1
+				r.blows += health.bristleback
+		out.append(r.duplicate())
+	return out

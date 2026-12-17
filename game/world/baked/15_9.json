@@ -253,7 +253,9 @@
 		[970.01,622.17,0.68]
 	],
 	"groups": [5,7,4,15,5,11,4],
-	"dens": [],
+	"dens": [
+		{"name":"TollboardGuard","creature":"mossback","count":1,"at":[980.0,605.0],"variant":"mossback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"gloamholt","at":[992.0,608.0]}

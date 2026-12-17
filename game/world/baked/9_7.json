@@ -537,7 +537,7 @@
 	],
 	"groups": [14,14,14,15,15,15,15,12,12,12,1,16,16,16,21,21,21,21,21,21,21],
 	"dens": [
-		{"name":"FarmEdge","creature":"bristleback","count":1,"at":[636.0,452.0]}
+		{"name":"FarmEdge","creature":"bristleback","count":1,"at":[636.0,452.0],"variant":"bristleback"}
 	],
 	"residents": [],
 	"regions": [

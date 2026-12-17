@@ -205,7 +205,7 @@
 	],
 	"groups": [1,1],
 	"dens": [
-		{"name":"ReedEast","creature":"bristleback","count":1,"at":[856.0,470.0]}
+		{"name":"ReedEast","creature":"bristleback","count":2,"at":[856.0,470.0],"variant":"bristleback: 1, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [

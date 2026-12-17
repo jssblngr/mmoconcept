@@ -30,7 +30,7 @@ func run():
 	for i in 6:
 		await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("user://gate.png")
-	var spider = world.habitat.spiders[0]
+	var spider = world.habitat.at_den("ReedSouth")
 	for frame in 102:
 		if frame==2:
 			net.hear("Mara","Walk with me to the arch?")

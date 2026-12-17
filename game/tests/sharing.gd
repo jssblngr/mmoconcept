@@ -7,6 +7,8 @@ const World = preload("res://world.gd")
 const Places = preload("res://tests/places.gd")
 const Motion = preload("res://motion.gd")
 const Sharing = preload("res://server/sharing.gd")
+const Training = preload("res://training.gd")
+const Encounter = preload("res://encounter.gd")
 
 var failures := 0
 var w
@@ -50,7 +52,7 @@ func run():
 	w.notices.clear()
 
 	# Diverting conserves experience; fractions carry between kills.
-	var kind: Dictionary = w.habitat.spiders[0].definition
+	var kind: Dictionary = w.habitat.at_den("ReedSouth").definition
 	var thorn = w.people.Thorn.book
 	var before: int = thorn.practice
 	var kept: int = s.divert("Mara",kind,10)
@@ -65,9 +67,20 @@ func run():
 		total_kept += s.divert("Mara",kind,7)
 	check(total_kept+(thorn.practice-given_before)==350,"no experience created or lost")
 	# A companion who has outgrown a creature cannot be fed by it.
-	thorn.practice = int(kind.limit)+10
-	check(s.divert("Mara",kind,10)==10 and thorn.practice==int(kind.limit)+10,"outgrown creatures do not transfer")
-	thorn.practice = before
+	# Since 0.39: standing fade_over (3) ranks beyond its lesson level.
+	var saved: int = thorn.reserve
+	var practised: int = thorn.practice
+	thorn.reserve = Training.threshold(ceili(kind.lesson)+3)
+	check(s.divert("Mara",kind,10)==10 and thorn.practice==practised,"outgrown creatures do not transfer")
+	thorn.reserve = saved
+	# Nor can a strong friend carry a newcomer through creatures far above
+	# them: a fresh companion gets nothing from the strongest in the region.
+	var elder: Dictionary = Encounter.FORMS.elder_mossback
+	check(thorn.standing()+Training.STANDING.share_to<=elder.lesson,"elder far above a fresh companion")
+	check(s.divert("Mara",elder,10)==10 and thorn.practice==practised,"far-above creatures do not transfer")
+	# Something a little above them still shares in full, so a newcomer in
+	# a group learns at the group's pace on ordinary prey.
+	check(is_equal_approx(thorn.share_of(kind),1.0),"near prey shares in full")
 
 	# Several shares each take a slice; at most five.
 	steps(20)
@@ -84,7 +97,7 @@ func run():
 	lone_world.join("Sol",2)
 	lone_world.join("Tam",3)
 	lone_world.sharing.share("Sol","Tam")
-	var spider = lone_world.habitat.spiders[0]
+	var spider = lone_world.habitat.at_den("ReedSouth")
 	var sol = lone_world.people.Sol
 	sol.fight.motion.point = spider.point
 	lone_world.people.Tam.fight.motion.point = Places.OPEN

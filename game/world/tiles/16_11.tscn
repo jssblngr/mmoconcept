@@ -54,7 +54,9 @@ seed = 7133
 
 [node name="HoltEast" type="Node3D" parent="Markers" unique_id=1139962239 instance=ExtResource("3_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.6, 0)
-creature = "bristleback"
+creature = "hound"
+count = 3
+variant = "holt_hound: 3, gloam_hound: 1"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1575673175 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.79, -32)

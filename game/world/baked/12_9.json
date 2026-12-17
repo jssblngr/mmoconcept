@@ -271,7 +271,9 @@
 		[790.29,576.91,0.68]
 	],
 	"groups": [7,4,9,6,6,6,6,6,6,6,6,1],
-	"dens": [],
+	"dens": [
+		{"name":"RoadStoats","creature":"stoat","count":3,"at":[800.0,585.0],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"highsward","at":[800.0,608.0]}

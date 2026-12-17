@@ -9,6 +9,32 @@
 		"on_depart": "The font asks a price of your lessons.",
 		"on_cleared": "The font’s price is paid."
 	},
+	"standing": {
+		"about": "Combat standing is hidden and never shown. It is the sum, over every skill, of the ranks completed times that skill's weight, plus the ranks the experience saved but not yet trained would buy, times unspent. Attack skills count fully, defence and balance partly, healing and other skills little, so builds outgrow creatures at different rates. A kill teaches a creature's full xp while its lesson (creatures.json) is at or above your standing; above you it teaches above_per_rank more for each rank of difference, up to above_most more; below you it fades smoothly to nothing once you are fade_over beyond it. Below little_below of the full amount the log says the creature had little left to teach. Sharing: a companion receives a share of your gain only as far as the creature still teaches them (never more than its full amount), and less and less as the creature stands more than share_from above them, nothing at share_to above them, so a strong friend cannot carry a newcomer through creatures far beyond them.",
+		"weights": {
+			"Fitness": 1.0,
+			"Vanguard": 1.0,
+			"Aim": 1.0,
+			"Force": 1.0,
+			"Poise": 0.6,
+			"Footwork": 0.5,
+			"Dodge": 0.5,
+			"Endurance": 0.5,
+			"Renewal": 0.2,
+			"Spirit": 0.15,
+			"Flow": 0.15,
+			"Mending": 0.15,
+			"Solace": 0.15,
+			"Stewardship": 0.2
+		},
+		"unspent": 1.0,
+		"fade_over": 3.0,
+		"above_per_rank": 0.05,
+		"above_most": 0.25,
+		"little_below": 0.34,
+		"share_from": 6.0,
+		"share_to": 10.0
+	},
 	"teachers": {
 		"master": {
 			"name": "Bram",

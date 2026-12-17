@@ -243,7 +243,9 @@
 		[190.5,761.1,0.88]
 	],
 	"groups": [14,14,1,12],
-	"dens": [],
+	"dens": [
+		{"name":"NettingCrabs","creature":"crab","count":2,"at":[150.0,740.0],"variant":"shingle_crab"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region1","region":"netting","at":[144.0,720.0]},

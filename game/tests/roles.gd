@@ -95,7 +95,7 @@ func run():
 	# Turn together into a real bite and swing out on the east field.
 	scene.zoom = 11
 	scene.age = 40
-	var foe = world.habitat.spiders[3]
+	var foe = world.habitat.at_den("FarmEdge")
 	foe.home = Vector2(750,680)
 	foe.point = foe.home
 	b.fight.motion.point = foe.point+Vector2.LEFT*1.25

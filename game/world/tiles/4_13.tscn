@@ -130,6 +130,7 @@ shade = 2
 [node name="GranaryRats" type="Node3D" parent="Markers" unique_id=1314648897 instance=ExtResource("4_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1.15, -50)
 count = 2
+variant = "rat: 2, barn_rat: 1"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=92980523 instance=ExtResource("5_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.07, -31.13)

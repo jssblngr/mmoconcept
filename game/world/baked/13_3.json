@@ -205,7 +205,9 @@
 		[834.404,215.388,1.43]
 	],
 	"groups": [1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"DuskStoats","creature":"stoat","count":3,"at":[860.0,215.0],"variant":"dusk_stoat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"reedsward","at":[864.0,224.0]}

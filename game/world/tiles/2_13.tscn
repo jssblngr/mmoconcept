@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
 [ext_resource type="PackedScene" uid="uid://bipusk427d0l3" path="res://props/grey/hedge.tscn" id="2_aace1"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="4_den39"]
 
 [node name="Tile" type="Node3D" unique_id=1415218862]
 script = ExtResource("1_72a0e")
@@ -34,3 +35,9 @@ shade = 2
 [node name="Region" type="Node3D" parent="Markers" unique_id=25896954 instance=ExtResource("3_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.64, -32)
 region = "north_shore"
+
+[node name="DuneHaresNorth" type="Node3D" parent="Markers" unique_id=646934139 instance=ExtResource("4_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.3, -28)
+creature = "hare"
+count = 2
+variant = "dune_hare"

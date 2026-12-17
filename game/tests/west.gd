@@ -222,7 +222,8 @@ func crossings():
 	var e := Encounter.new(motion)
 	for s in e.actors:
 		s.health = 0
-	var beast = e.spiders[0]
+	# A plain bristleback, found by its den (0.39).
+	var beast = e.at_den("ReedSouth")
 	beast.health = beast.definition.health
 	# Bridge (Tollboard, on the East Road), ford (Shingle, south) and stones
 	# (Heron Steps, north, through a gap in the thorn bank).
@@ -256,7 +257,7 @@ func crossings():
 		for direction in [1,-1]:
 			var home: Vector2 = a if direction==1 else b
 			var away: Vector2 = b if direction==1 else a
-			var chaser = e.spiders[0]
+			var chaser = e.at_den("ReedSouth")
 			chaser.home = home
 			chaser.den = home
 			chaser.habitat = home
@@ -347,26 +348,103 @@ func encounter_site():
 		elif k==Ground.SAND: sand += 1
 	check(water>1000 and sand>1000,"it holds a lagoon and its beach")
 
-# Rats live near the town; bristlebacks keep out of it and grow thicker
-# further east, most of all beyond the river.
+# Danger rises with distance from the font (0.39). A den's threat is the
+# Health its creatures take per second of biting times how many hits they
+# need, averaged over the variants its mix raises; skittish creatures only
+# bite when cornered and count a third; a pack comes all at once and counts
+# whole, anything else one at a time. These are rough measures for the
+# order of the bands: tests/creatures.gd fights the real thing.
+const BANDS := [["the town's edge",230.0],["the farms and shore",420.0],["the near field",560.0],["the far field",720.0],["the river and the forest",INF]]
+
+func threat(d: Dictionary) -> float:
+	var kind: Dictionary = Encounter.KINDS[d.creature]
+	var mix: Array = Encounter.den_mix(kind,d.get("variant",""))
+	var total := 0.0
+	var weight := 0.0
+	for i in kind.forms.size():
+		var f: Dictionary = kind.forms[i]
+		var bite: float = f.damage/f.bite_interval*f.health*(.33 if f.habit=="skittish" else 1.0)
+		total += mix[i]*bite
+		weight += mix[i]
+	return total/weight*(d.count if kind.habit=="pack" else 1)
+
+func green_distance(r: Rect2,p: Vector2) -> float:
+	return p.distance_to(p.clamp(r.position,r.end))
+
+func band_of(far: float) -> int:
+	for i in BANDS.size():
+		if far<BANDS[i][1]:
+			return i
+	return BANDS.size()-1
+
+func near_road(p: Vector2,within: float) -> bool:
+	for dx in range(-ceili(within),ceili(within)+1):
+		for dy in range(-ceili(within),ceili(within)+1):
+			var q := p+Vector2(dx,dy)
+			if q.distance_to(p)<=within and map.covers(q) and map.kind_at(q) in [Ground.EARTH,Ground.COBBLES]:
+				return true
+	return false
+
 func danger():
 	var font: Vector2 = map.font_point()
-	var bands := [0,0,0]
+	var sums: Array[float] = []
+	var counts: Array[int] = []
+	var strongest: Array[float] = []
+	for b in BANDS:
+		sums.append(0.0)
+		counts.append(0)
+		strongest.append(0.0)
+	var creatures := 0
 	for d in map.dens:
-		if d.creature=="rat":
-			check(d.at.distance_to(font)<320.0,"rats %s live near the town" % d.name)
-			continue
 		var far: float = d.at.distance_to(font)
-		check(far>300.0,"bristlebacks %s keep away from the town" % d.name)
-		bands[0 if far<400.0 else (1 if far<600.0 else 2)] += d.count
-	check(bands[0]<bands[1] and bands[1]<bands[2],"more bristlebacks further from the town (%s within 400 m, 400-600 m, beyond)" % str(bands))
-	var total: int = bands[0]+bands[1]+bands[2]
-	check(total>=9 and total<=13,"bristleback numbers in the old ballpark (%d)" % total)
+		var b := band_of(far)
+		var t := threat(d)
+		sums[b] += t
+		counts[b] += 1
+		strongest[b] = maxf(strongest[b],t)
+		creatures += d.count
+		var kind: Dictionary = Encounter.KINDS[d.creature]
+		var mix: Array = Encounter.den_mix(kind,d.get("variant",""))
+		if b==0:
+			# A new traveller alone is safe at the town's edge: only creatures
+			# that run, or weak ones that bite lightly, live there.
+			for i in kind.forms.size():
+				if mix[i]>0:
+					check(kind.forms[i].damage<=6.0 and kind.forms[i].health<=3,"%s at the town's edge is harmless or weak (%s)" % [d.name,kind.forms[i].id])
+		# Quiet roads near town: nothing that hunts lives beside a road
+		# within 330 m of the font.
+		if far<330.0 and kind.habit!="skittish":
+			check(not near_road(d.at,12.0),"%s keeps away from the roads near town" % d.name)
+	var means := []
+	for b in BANDS.size():
+		check(counts[b]>0,"dens in %s" % BANDS[b][0])
+		means.append(snappedf(sums[b]/maxi(1,counts[b]),.1))
+	for b in range(1,BANDS.size()):
+		check(means[b]>means[b-1],"danger rises from %s to %s (%s)" % [BANDS[b-1][0],BANDS[b][0],str(means)])
+		check(strongest[b]>strongest[b-1],"the strongest den grows from %s to %s (%s)" % [BANDS[b-1][0],BANDS[b][0],str(strongest)])
+	check(creatures>=60 and creatures<=100,"60 to 100 creatures in the region (%d)" % creatures)
+	# At least one road further out is dangerous: a hunting den beside it.
+	var risky := []
+	for d in map.dens:
+		if d.at.distance_to(font)>450.0 and Encounter.KINDS[d.creature].habit in ["pack","territorial","roamer"] and near_road(d.at,6.0):
+			risky.append(d.name)
+	check(not risky.is_empty(),"a road further out is dangerous")
+	# The suites' green on the Highsward (tests/places.gd) stays out of
+	# every creature's reach: no den, patrol or roaming round comes near it.
+	var green: Rect2 = Places.AREA
+	var e := Encounter.new(motion)
+	var closest := INF
+	for s in e.actors:
+		var reach: float = s.definition.get("patrol_reach",0.0)+s.definition.get("aggro_radius",0.0)+s.definition.spread*1.6
+		for p in [s.den]+Array(s.round_points):
+			closest = minf(closest,green_distance(green,p)-reach)
+	check(closest>5.0,"the suites' green is out of every creature's reach (%.1f m to spare)" % closest)
 	var beyond := 0
 	for d in map.dens:
-		if d.creature!="rat" and d.at.x>950.0:
+		if d.at.x>950.0:
 			beyond += 1
 	check(beyond>=3,"dens beyond the river (%d)" % beyond)
+	print("Danger by band %s, strongest %s, risky roads %s, creatures %d" % [str(means),str(strongest),str(risky),creatures])
 
 # ------------------------------------------------------------ old saves
 

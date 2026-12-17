@@ -10,9 +10,18 @@ var base := 1.0
 var coat := Color.WHITE
 var size := 1.0
 # Shadow footprint and how many spheres each shape needs at most.
+# Pace is stride per metre walked. The rodent and weaver are the 0.38
+# models; the rest are placeholders built from the same stretched spheres
+# until creature models resume.
 const SHAPES := {
 	"rodent":{"base":.39,"pace":31.0,"shadow":[1.25,.42],"parts":48},
 	"weaver":{"base":1.0,"pace":5.6,"shadow":[1.7,.55],"parts":112},
+	"hopper":{"base":.8,"pace":7.0,"shadow":[1.1,.45],"parts":20},
+	"crab":{"base":1.0,"pace":9.0,"shadow":[1.5,.5],"parts":28},
+	"stoat":{"base":1.0,"pace":8.0,"shadow":[1.2,.45],"parts":26},
+	"strider":{"base":1.0,"pace":3.2,"shadow":[1.0,.5],"parts":22},
+	"hound":{"base":1.0,"pace":4.2,"shadow":[1.5,.5],"parts":30},
+	"mossback":{"base":1.0,"pace":2.4,"shadow":[2.4,.6],"parts":26},
 }
 var last := Vector2.ZERO
 var stride := 0.0
@@ -21,13 +30,18 @@ var index := 0
 var collapse := 0.0
 var tint := 0.0
 var offset := Vector3.ZERO
+# An ambusher lying in wait sinks and takes on the colour of the ground.
+var hide := 1.0
+var mud := 0.0
+var lunging := 0.0
 
 func build(definition: Dictionary):
 	form = definition.shape if SHAPES.has(definition.shape) else "weaver"
 	var look: Dictionary = SHAPES[form]
 	base = look.base
 	pace = look.pace
-	preload("res://daylight.gd").footing(self,look.shadow[0]*definition.scale,look.shadow[1]*definition.scale)
+	# The footing is a child, so it grows with the variant's scale.
+	preload("res://daylight.gd").footing(self,look.shadow[0],look.shadow[1])
 	if not shape:
 		shape = SphereMesh.new()
 		shape.radial_segments = 10
@@ -50,8 +64,18 @@ func reset_stride():
 
 func oval(p: Vector3, dims: Vector3, color: String, axis := Basis.IDENTITY):
 	multimesh.set_instance_transform(index,Transform3D(axis.scaled_local(dims),p))
-	multimesh.set_instance_color(index,(Color(color)*coat).lerp(Color("ffc082"),tint))
+	multimesh.set_instance_color(index,shade(color))
 	index += 1
+
+# A variant's tint shades the coat toward it, keeping light parts lighter
+# than dark ones; white leaves the coat alone.
+func shade(color: String) -> Color:
+	var c := Color(color)
+	if coat!=Color.WHITE:
+		c = c.lerp(coat*(.55+.9*c.get_luminance()),.6)
+	if mud>0:
+		c = c.lerp(Color("8c7f66"),mud)
+	return c.lerp(Color("ffc082"),tint)
 
 func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
 	oval(a.lerp(b,.5),Vector3(r,a.distance_to(b)*overlap,r),c,Basis(Quaternion(Vector3.UP,a.direction_to(b))))
@@ -80,10 +104,21 @@ func show_state(s,land,dt:=0.0):
 	collapse = smoothstep(.02,.57,s.dead_time)
 	tint = .65*maxf(0,s.flash-s.dead_time)/.16
 	var bite := sin(PI*s.lunge/.28)*(1-collapse)
+	lunging = bite
 	offset = Vector3(0,.011*sin(s.clock*4)+.07*bite-.06*tint,-.32*bite+.15*tint)
+	# Clients know only whether it stands (0.39), not how hurt it is.
+	var lurking: bool = s.definition.habit=="ambusher" and not s.alert and s.flash<=0 and moving<.2
+	hide = move_toward(hide,1.0 if lurking else 0.0,dt*(1.2 if lurking else 6.0))
+	mud = 0.0
 	index = 0
 	match form:
 		"rodent": rodent(s.clock)
+		"hopper": hopper(s.clock)
+		"crab": crab(s.clock)
+		"stoat": stoat(s.clock)
+		"strider": strider(s.clock)
+		"hound": hound(s.clock)
+		"mossback": mossback(s.clock)
 		_: weaver(s.clock)
 	multimesh.visible_instance_count = index
 	scale = Vector3.ONE*base*size*(1-.99*smoothstep(.63,.86,s.dead_time))
@@ -151,3 +186,150 @@ func weaver(t: float):
 		var jaw := body+Vector3(.147*side,-.058,-.381)
 		link(jaw,jaw+Vector3(.048*side,-.053,-.182),.137,"8b3f25")
 		link(jaw+Vector3(.048*side,-.053,-.182),jaw+Vector3(0,-.191,-.201),.064,"ffcb89")
+
+# Low, round and quick: long ears and big hind legs, moving in bounds.
+func hopper(t: float):
+	var bound := absf(sin(stride*.5))*moving
+	var body := offset+Vector3(0,.3+.22*bound-.2*collapse,.05)
+	oval(body+Vector3(0,0,.12),Vector3(.42,.4,.5),"8a6a4c")
+	oval(body+Vector3(0,.04,-.14),Vector3(.32,.34,.42),"94744f")
+	oval(body+Vector3(0,-.1,-.04),Vector3(.26,.16,.4),"d8c6a4")
+	var head := body+Vector3(0,.2+.03*sin(t*5),-.36)
+	oval(head,Vector3(.24,.24,.3),"9a7a55")
+	oval(head+Vector3(0,-.05,-.15),Vector3(.13,.1,.1),"c8b08c")
+	oval(body+Vector3(0,.07,.4),Vector3.ONE*.15,"f4efe6")
+	for side in [-1,1]:
+		oval(head+Vector3(.09*side,.03,-.07),Vector3.ONE*.06,"1a1410")
+		var ear := head+Vector3(.05*side,.1,.05)
+		link(ear,ear+Vector3(.06*side,.33-.12*bound-.2*collapse,.12+.14*bound),.09,"7e5e42")
+		var hip := body+Vector3(.15*side,-.05,.2)
+		var foot := Vector3(.15*side,.04+.1*bound,.2-.22*bound*sin(stride*.5))
+		foot = foot.lerp(hip+Vector3(0,-.12,0),collapse)
+		link(hip,foot,.12,"7a5a3e")
+		oval(foot,Vector3(.09,.06,.24),"6a4c36")
+		var shoulder := body+Vector3(.09*side,-.05,-.22)
+		link(shoulder,Vector3(.09*side,.03,-.27+.12*bound).lerp(shoulder,collapse*.6),.06,"8a6a4c")
+
+# Wide and flat with a pair of claws. Lying in wait it sinks into the
+# ground and takes its colour, eyes just showing.
+func crab(t: float):
+	mud = .6*hide
+	var body := offset+Vector3(0,.22+.02*sin(t*3)*(1-hide)+.03*moving*absf(sin(stride*2))-.15*hide-.14*collapse,0)
+	oval(body,Vector3(.86,.3,.66),"6e5e4e")
+	oval(body+Vector3(0,.07,.02),Vector3(.74,.2,.56),"8a7864")
+	oval(body+Vector3(0,-.07,0),Vector3(.7,.15,.5),"d8c0a0")
+	for side in [-1,1]:
+		for i in 3:
+			var root := body+Vector3(.3*side,-.02,-.12+i*.14)
+			var phase := stride*2+i*1.9+(PI if side>0 else 0.0)
+			var knee := root+Vector3(.26*side,.16+.04*sin(phase)*moving-.1*hide,0)
+			var tip := Vector3(.62*side,.02+.05*maxf(0,sin(phase))*moving,-.16+i*.17+.06*cos(phase)*moving)
+			knee = knee.lerp(root+Vector3(.12*side,.06,0),collapse)
+			tip = tip.lerp(root+Vector3(.2*side,-.05,0),collapse)
+			link(root,knee,.06,"6a5848")
+			link(knee,tip,.045,"5a4a3c")
+		var shoulder := body+Vector3(.26*side,0,-.24)
+		var elbow := shoulder+Vector3(.16*side,.06-.08*hide,-.16-.1*lunging)
+		var claw := elbow+Vector3(-.06*side,.02,-.2-.12*lunging)
+		link(shoulder,elbow,.09,"7a5e4c")
+		oval(claw,Vector3(.2,.14,.26),"9a6650")
+		oval(claw+Vector3(.03*side,.06+.07*lunging,-.1),Vector3(.08,.06,.16),"b07a5e")
+		var stalk := body+Vector3(.08*side,.12,-.26)
+		var eye := stalk+Vector3(0,.15-.06*hide,-.02)
+		link(stalk,eye,.035,"5a4a3c")
+		oval(eye,Vector3.ONE*.065,"141010")
+
+# Long and low, flowing like a ribbon; a black-tipped tail.
+func stoat(t: float):
+	var lift := .17+.03*absf(sin(stride))*moving-.1*collapse
+	var spine: Array[Vector3] = []
+	for i in 5:
+		var p := offset+Vector3(.035*sin(stride+i*.9)*moving,lift+.025*sin(stride*2+i)*moving,.4-i*.2)
+		spine.append(p)
+		oval(p,Vector3(.21,.19,.3),"a8743e")
+		if i>0 and i<4:
+			oval(p+Vector3(0,-.06,0),Vector3(.16,.1,.26),"eadab8")
+	var head := spine[4]+Vector3(.02*sin(t*4),.09+.02*sin(t*5),-.2)
+	link(spine[4],head,.13,"a8743e")
+	oval(head,Vector3(.17,.15,.24),"b07a42")
+	oval(head+Vector3(0,-.03,-.13),Vector3(.1,.08,.1),"eadab8")
+	var tail := spine[0]+Vector3(.06*sin(t*3),.05,.33)
+	link(spine[0],tail,.07,"a8743e")
+	oval(tail+Vector3(0,.01,.09),Vector3(.08,.08,.14),"2a2018")
+	for side in [-1,1]:
+		oval(head+Vector3(.06*side,.04,-.06),Vector3.ONE*.045,"141010")
+		oval(head+Vector3(.07*side,.08,.04),Vector3(.06,.06,.03),"8a5a2e")
+		for j in 2:
+			var root: Vector3 = spine[3 if j==0 else 0]+Vector3(.08*side,-.04,0)
+			var phase: float = stride+PI*j+(PI*.5 if side>0 else 0.0)
+			var paw := Vector3(.09*side,.03+.06*maxf(0,sin(phase))*moving,root.z-offset.z+.08*cos(phase)*moving)
+			paw = paw.lerp(root,collapse*.7)
+			link(root,paw,.055,"8a5a2e")
+
+# Tall and narrow: a small body high on two long legs, a long neck.
+func strider(t: float):
+	var body := offset+Vector3(0,1.25+.05*absf(sin(stride))*moving-.85*collapse,0)
+	oval(body,Vector3(.36,.4,.62),"7e868e")
+	oval(body+Vector3(0,.08,.12),Vector3(.32,.28,.48),"969ca4")
+	oval(body+Vector3(0,.02,.38),Vector3(.2,.14,.3),"5a6068")
+	var head := body+Vector3(.03*sin(t*1.7),.62-.25*collapse+.03*sin(t*2.3),-.44)
+	link(body+Vector3(0,.12,-.2),head,.08,"8a9098")
+	oval(head,Vector3(.16,.16,.22),"8a9098")
+	link(head,head+Vector3(0,-.05,-.34),.05,"c8a040")
+	link(head+Vector3(0,.06,.04),head+Vector3(0,.22,.16),.07,"c8643a")
+	for side in [-1,1]:
+		oval(head+Vector3(.06*side,.03,-.04),Vector3.ONE*.04,"141010")
+		var hip := body+Vector3(.1*side,-.15,.04)
+		var phase: float = stride+(PI if side>0 else 0.0)
+		var foot := Vector3(.14*side,.03+.18*maxf(0,sin(phase))*moving,.25*cos(phase)*moving)
+		foot = foot.lerp(hip+Vector3(.1*side,-.3,0),collapse)
+		var knee := hip.lerp(foot,.5)+Vector3(0,.08,.16)
+		link(hip,knee,.07,"c8a040")
+		link(knee,foot,.045,"c8a040")
+		oval(foot,Vector3(.14,.03,.2),"a8822e")
+
+# A rangy runner on four long legs, ears up.
+func hound(t: float):
+	var body := offset+Vector3(0,.62+.04*sin(stride*2)*moving-.45*collapse,0)
+	oval(body+Vector3(0,0,-.18),Vector3(.38,.44,.5),"8a6e4e")
+	oval(body+Vector3(0,.02,.22),Vector3(.32,.34,.5),"7e6446")
+	oval(body+Vector3(0,.13,0),Vector3(.24,.14,.72),"5e4a36")
+	var head := body+Vector3(.02*sin(t*2),.28+.02*sin(t*3)-.2*collapse,-.54)
+	link(body+Vector3(0,.1,-.34),head,.15,"8a6e4e")
+	oval(head,Vector3(.24,.24,.3),"8a6e4e")
+	var nose := head+Vector3(0,-.07,-.26)
+	link(head,nose,.12,"6a5038")
+	oval(nose,Vector3(.07,.06,.06),"141010")
+	link(body+Vector3(0,.12,.44),body+Vector3(.04*sin(t*3),.32,.74),.05,"5e4a36")
+	for side in [-1,1]:
+		oval(head+Vector3(.08*side,.05,-.1),Vector3.ONE*.05,"e0a040")
+		link(head+Vector3(.08*side,.1,.04),head+Vector3(.11*side,.3-.15*collapse,.08),.06,"5e4a36")
+		for j in 2:
+			var root := body+Vector3(.12*side,-.12,-.3+.56*j)
+			var phase: float = stride+PI*j+(PI*.5 if side>0 else 0.0)
+			var paw := Vector3(.13*side,.04+.12*maxf(0,sin(phase))*moving,root.z-offset.z+.22*cos(phase)*moving)
+			paw = paw.lerp(root+Vector3(0,-.2,0),collapse)
+			var knee := root.lerp(paw,.5)+Vector3(0,0,.06 if j==0 else -.06)
+			link(root,knee,.08,"7e6446")
+			link(knee,paw,.05,"6a5038")
+
+# Broad and heavy under a mossy dome; plants itself and watches.
+func mossback(t: float):
+	var body := offset*.5+Vector3(0,.5+.012*sin(t*1.1)-.3*collapse,0)
+	oval(body+Vector3(0,-.18,0),Vector3(1.72,.26,1.82),"4a4a3a")
+	oval(body,Vector3(1.6,.9,1.7),"5e6a4a")
+	oval(body+Vector3(0,.2,0),Vector3(1.28,.6,1.38),"6e7e52")
+	for i in 6:
+		var a := i*TAU/6+.4
+		oval(body+Vector3(cos(a)*.42,.42-.06*absf(sin(a)),sin(a)*.46),Vector3(.34,.18,.34),"7a9a4a")
+	var head := body+Vector3(0,-.04+.05*sin(t*1.3)+.08*lunging,-.95-.15*lunging)
+	link(body+Vector3(0,-.1,-.6),head,.24,"5a5a44")
+	oval(head,Vector3(.36,.3,.4),"6a6a50")
+	oval(head+Vector3(0,-.06,-.2),Vector3(.2,.12,.14),"3a3a30")
+	oval(body+Vector3(0,-.12,.9),Vector3(.2,.16,.26),"5a5a44")
+	for side in [-1,1]:
+		oval(head+Vector3(.12*side,.05,-.1),Vector3.ONE*.07,"d8c060")
+		for j in 2:
+			var phase: float = stride+PI*j+(PI if side>0 else 0.0)
+			var foot := body+Vector3(.62*side,-.34+.06*maxf(0,sin(phase))*moving+.2*collapse,-.55+1.1*j+.1*cos(phase)*moving)
+			oval(foot,Vector3(.3,.36,.3),"4e4e3e")

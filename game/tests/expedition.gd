@@ -188,13 +188,16 @@ func run():
 	check(b.trade("loom","fern"),"carrier access")
 	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
 	check(frame[1].Fighter.slice(21,25)==["rust","oat","surf",true] and frame[1].Fighter[25]=="human","authoritative clothing")
-	check(var_to_bytes(frame).size()<=1392,"equipped pair with drops")
+	# The packed frame the fighter is sent (protocol.gd, 50 m around them):
+	# the whole-world in-process frame grows with every den since 0.39.
+	var sent: int = preload("res://protocol.gd").encode_snapshot(world.snapshot(fighter),world.habitat.actors).size()
+	check(sent<=1392,"equipped pair with drops (%d bytes)" % sent)
 	var prediction = preload("res://prediction.gd").new()
 	check(prediction.accept(scene.fight,frame,"Fighter"),"packed snapshot")
 	for i in world.habitat.actors.size():
 		var source = world.habitat.actors[i]
 		var copy = scene.fight.actors[i]
-		check(source.point==copy.point and source.facing==copy.facing and source.alert==copy.alert and source.health==copy.health,"creature state")
+		check(source.point==copy.point and source.facing==copy.facing and source.alert==copy.alert and (source.health>0)==(copy.health>0) and copy.health<=1,"creature state (since 0.39 health is sent only as standing or fallen)")
 		check(is_equal_approx(source.flash,copy.flash) and is_equal_approx(source.lunge,copy.lunge) and is_equal_approx(source.dead_time,copy.dead_time),"creature timers")
 	b.save()
 	var saved = Book.new()

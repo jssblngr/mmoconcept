@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhysdgc4tg3cc" path="res://props/grey/house_large.tscn" id="4_fd8e1"]
 [ext_resource type="PackedScene" uid="uid://ndwifo504xeh" path="res://props/grey/hall.tscn" id="5_87c45"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="6_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="7_den39"]
 
 [node name="Tile" type="Node3D" unique_id=881461147]
 script = ExtResource("1_72a0e")
@@ -77,3 +78,8 @@ shade = 2
 [node name="Region" type="Node3D" parent="Markers" unique_id=1058617185 instance=ExtResource("6_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.16, -32)
 region = "ryebarrow"
+
+[node name="RyeBarnRats" type="Node3D" parent="Markers" unique_id=927635725 instance=ExtResource("7_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.3, -15)
+count = 3
+variant = "barn_rat"

@@ -125,7 +125,8 @@ func _initialize():
 	var common: Dictionary = creatures.creatures.bristleback.variants.bristleback
 	common["chase_sped"] = 3.0
 	common.tint = "pale"
-	common.weight = 0
+	for v in creatures.creatures.bristleback.variants.values():
+		v.weight = 0
 	creatures.creatures.bristleback.variants["rat"] = {"weight":0,"tint":"ffffff","scale":1}
 	creatures.creatures.rat.variants["field_rat"] = {"weight":1,"tint":"ffffff","scale":5}
 	creature_problems = Content.problems_in("creatures",creatures)
@@ -136,10 +137,23 @@ func _initialize():
 	caught(creature_problems,['variant "field_rat"','no name in names.json'],"variant without a name")
 	caught(creature_problems,['variant "field_rat"','"scale" is 5'],"scale out of range")
 
+	# 0.39: kill lines name the creature in words, and nothing notices from
+	# beyond what a traveller can see.
+	creatures = raw("creatures")
+	creatures.kill_lines.defeat = "You defeat it."
+	creatures.kill_lines.little = "The {name} taught you 3 things."
+	creatures.kill_lines.erase("slaughter")
+	creatures.creatures.strider.variants.crested_strider["give_up_distance"] = 70.0
+	creature_problems = Content.problems_in("creatures",creatures)
+	caught(creature_problems,['kill_lines','"defeat"','{name}'],"kill line without the creature")
+	caught(creature_problems,['kill_lines','"little"','numbers'],"kill line with a number")
+	caught(creature_problems,['kill_lines','"slaughter" is missing'],"missing kill line")
+	caught(creature_problems,['variant "crested_strider"','"give_up_distance"','under 50 m'],"chase beyond sight")
+
 	# Every variant compiles to a whole definition with its name and look.
 	for f in Encounter.FORMS.values():
 		check(f.name==Content.names().creatures[f.id] and f.tint is Color and f.scale>0 and f.has("habit"),"variant "+f.id+" is complete")
-		for key in ["health","xp","limit"]:
+		for key in ["health","xp"]:
 			check(f[key] is int,f.id+" "+key+" is a whole number")
 		check(f.respawn is float and f.drops.values().all(func(p): return p is float),f.id+" fractions")
 
@@ -152,6 +166,15 @@ func _initialize():
 	caught(teacher_problems,['data/teachers.json','teacher "guard" teaches "Archery"','no numbers'],"skill without coefficient")
 	caught(teacher_problems,['teacher "gaurd"','no resident','Did you mean "guard"'],"teacher without resident")
 	caught(teacher_problems,['rank "Dodge"','"evasion_limit" is missing'],"missing coefficient")
+	# 0.39: combat standing weighs every skill, and the share window is a window.
+	teachers = raw("teachers")
+	teachers.standing.weights.erase("Aim")
+	teachers.standing.weights["Fitnes"] = 1.0
+	teachers.standing.share_to = 2.0
+	teacher_problems = Content.problems_in("teachers",teachers)
+	caught(teacher_problems,['standing weights','"Aim" is missing'],"skill without a standing weight")
+	caught(teacher_problems,['standing weights','"Fitnes" is not a skill','Did you mean "Fitness"'],"misspelt standing weight")
+	caught(teacher_problems,['"share_to" should be more than "share_from"'],"share window")
 
 	# A place name that does not exist, and a missing errand topic.
 	var people := raw("residents")

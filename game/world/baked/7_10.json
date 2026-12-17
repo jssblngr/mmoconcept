@@ -409,7 +409,9 @@
 		[495.9,652.16,0.68]
 	],
 	"groups": [15,15,15,15,15,15,15,14,14,14,14,14,15,15,2],
-	"dens": [],
+	"dens": [
+		{"name":"BellwardHares","creature":"hare","count":2,"at":[470.0,700.0],"variant":"field_hare"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"lowfold","at":[480.0,672.0]}

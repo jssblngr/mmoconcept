@@ -236,7 +236,9 @@
 		[190.5,832.59,0.88]
 	],
 	"groups": [1,11,11,11],
-	"dens": [],
+	"dens": [
+		{"name":"DuneHaresNorth","creature":"hare","count":2,"at":[150.0,860.0],"variant":"dune_hare"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"north_shore","at":[160.0,864.0]}

@@ -201,7 +201,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"FordStoats","creature":"stoat","count":3,"at":[800.0,280.0],"variant":"reed_stoat: 1, dusk_stoat: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"reedsward","at":[800.0,288.0]}

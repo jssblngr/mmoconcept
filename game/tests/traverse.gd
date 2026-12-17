@@ -37,7 +37,7 @@ func run():
 	for i in 16:
 		for tick in 4:
 			var p: Vector2 = scene.motion.point
-			var heading := p.direction_to(scene.fight.spiders[0].point)
+			var heading := p.direction_to(scene.fight.at_den("ReedSouth").point)
 			scene.fight.step(heading,true,1.0/60)
 			scene.present(scene.motion.point-p,1.0/60)
 		await RenderingServer.frame_post_draw

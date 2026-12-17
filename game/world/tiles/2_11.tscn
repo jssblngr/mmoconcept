@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d20b532exuksa" path="res://props/grey/house_small.tscn" id="2_8aca1"]
 [ext_resource type="PackedScene" uid="uid://bipusk427d0l3" path="res://props/grey/hedge.tscn" id="3_aace1"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_den39"]
 
 [node name="Tile" type="Node3D" unique_id=1370324583]
 script = ExtResource("1_72a0e")
@@ -45,3 +46,9 @@ region = "ryebarrow"
 [node name="Region4" type="Node3D" parent="Markers" unique_id=1385813078 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0.89, -48)
 region = "ryebarrow"
+
+[node name="NettingCrabs" type="Node3D" parent="Markers" unique_id=1625555946 instance=ExtResource("5_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.3, -36)
+creature = "crab"
+count = 2
+variant = "shingle_crab"

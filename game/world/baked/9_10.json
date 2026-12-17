@@ -419,7 +419,9 @@
 		[587.6,686.53,0.68]
 	],
 	"groups": [15,15,14,14,14,14,14,16,16,16,16,16,16,16,2,2,1],
-	"dens": [],
+	"dens": [
+		{"name":"LowfoldYardRats","creature":"rat","count":2,"at":[625.0,668.0],"variant":"barn_rat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"lowfold","at":[608.0,672.0]}

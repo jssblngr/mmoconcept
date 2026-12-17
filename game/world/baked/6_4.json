@@ -398,7 +398,9 @@
 		[398.3,318.57,1.48]
 	],
 	"groups": [22,22,22,22,22,22,22,22,20],
-	"dens": [],
+	"dens": [
+		{"name":"SorrelMillRats","creature":"rat","count":3,"at":[405.0,256.0],"variant":"barn_rat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"sorrelmead","at":[416.0,288.0]}

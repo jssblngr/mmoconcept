@@ -161,7 +161,7 @@ func run():
 	q.balance = 100
 	b.fight.rng.seed = 123
 	for i in 10:
-		b.fight.bite(b.fight.spiders[0],Vector2.RIGHT)
+		b.fight.bite(b.fight.at_den("ReedSouth"),Vector2.RIGHT)
 		if q.health==0:
 			break
 	check(q.health==0,"May falls")
@@ -192,7 +192,7 @@ func run():
 	for i in 13:
 		again.step()
 	s.share("Kit","May")
-	var kind: Dictionary = again.habitat.spiders[0].definition
+	var kind: Dictionary = again.habitat.at_den("ReedSouth").definition
 	var may_practice: int = may.practice
 	var kept: int = s.divert("Kit",kind,40)
 	check(kept==36 and may.debt==16 and may.practice==may_practice and kit.debt==7,"share pays recipient debt")

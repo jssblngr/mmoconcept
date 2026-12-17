@@ -44,7 +44,17 @@ func run():
 	var a = w.people.Mara
 	var private_world = World.new(map,true)
 	check(private_world.join("Mara",2)=="" and private_world.people.Mara.book.file!=a.book.file,"friend archive isolated")
-	var scout = private_world.habitat.spiders[-1]
+	var scout = private_world.habitat.at_den("HighNorth")
+	# Since 0.39 a creature far from every traveller sleeps (encounter.gd
+	# SLEEP): it keeps still while Mara is at the font...
+	private_world.people.Mara.fight.motion.point = map.map.font_point()
+	var still: Vector2 = scout.point
+	for i in 60:
+		private_world.advance(scout)
+	check(scout.asleep and scout.point==still,"a creature far from everyone sleeps")
+	# ...and patrols on its own once she is near, though not near enough to
+	# be noticed (30 m; 0.38 patrolled with her anywhere).
+	private_world.people.Mara.fight.motion.point = map.resume(scout.home+Vector2(30,0))
 	var extent := 0.0
 	for i in 600:
 		private_world.advance(scout)
@@ -119,7 +129,7 @@ func run():
 	for i in 60:
 		w.step()
 	check(abs(a.fight.player.health-50)<.01,"care")
-	var spider = w.habitat.spiders[0]
+	var spider = w.habitat.at_den("ReedSouth")
 	spider.point = Places.BEAST
 	spider.home = spider.point
 	m.point = spider.point+Vector2.LEFT*1.25
@@ -133,8 +143,11 @@ func run():
 		w.step()
 		if not spider.health:
 			break
-	check(not spider.health and a.book.practice==40 and b.book.practice==40 and c.book.practice==0,"contributors")
-	check(a.book.lessons.Endurance==40 and a.fight.player.vitality==108,"advancement")
+	# 0.39: what a bristleback teaches a fresh traveller (40, and the capped
+	# bonus for a creature above them: 50).
+	var fresh_gain: int = Wardrobe.new().gain_for(spider.definition)
+	check(not spider.health and a.book.practice==fresh_gain and b.book.practice==fresh_gain and c.book.practice==0,"contributors")
+	check(a.book.lessons.Endurance==fresh_gain and a.fight.player.vitality==108,"advancement")
 	w.leave("Mara")
 	var path = a.book.file
 	var saved = FileAccess.get_file_as_string(path)
@@ -142,10 +155,10 @@ func run():
 	file.store_string("{")
 	file.close()
 	w = World.new(map)
-	check(w.join("Mara",8)=="" and w.people.Mara.book.practice==40 and w.people.Mara.book.paid,"recover after restart")
+	check(w.join("Mara",8)=="" and w.people.Mara.book.practice==fresh_gain and w.people.Mara.book.paid,"recover after restart")
 	a = w.people.Mara
 	# A bristleback at home beside her (the old town's first den was close).
-	var near = w.habitat.spiders[0]
+	var near = w.habitat.at_den("ReedSouth")
 	near.point = a.fight.motion.point+Vector2.RIGHT*1.25
 	near.home = near.point
 	near.den = near.point
@@ -181,7 +194,7 @@ func latency(ms):
 	# On the Highsward green with the first bristleback where the old town's
 	# stood from its well: 3.6 m east and 14 m north.
 	g.fight.motion.point = Places.OPEN
-	var beast = w.habitat.spiders[0]
+	var beast = w.habitat.at_den("ReedSouth")
 	beast.point = Places.OPEN+Vector2(3.6,14)
 	beast.home = beast.point
 	beast.den = beast.point
@@ -205,8 +218,8 @@ func latency(ms):
 			heading = Vector2.DOWN
 		elif t<146:
 			heading = Vector2.ZERO
-		elif f.spiders[0].health:
-			heading = f.motion.point.direction_to(f.spiders[0].point)
+		elif f.at_den("ReedSouth").health:
+			heading = f.motion.point.direction_to(f.at_den("ReedSouth").point)
 		pred.predict(f,heading,true)
 		if ms==0 or rng.randf()>.03:
 			packets.append([t+delay(ms,rng),t+1,heading])
@@ -230,7 +243,7 @@ func latency(ms):
 	errors.sort()
 	distances.sort()
 	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
-	check(w.habitat.spiders[0].health==0 and g.book.practice==40 and distances.back()<2,"latency "+str(ms))
+	check(w.habitat.at_den("ReedSouth").health==0 and g.book.practice==Wardrobe.new().gain_for(w.habitat.at_den("ReedSouth").definition) and distances.back()<2,"latency "+str(ms))
 
 func delay(ms,rng):
 	return maxi(0,roundi(ms*.03+rng.randf_range(-1.2,1.2))) if ms else 0

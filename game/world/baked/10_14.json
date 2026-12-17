@@ -208,7 +208,9 @@
 		[688.198,918.072,1.036]
 	],
 	"groups": [1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"HighHares","creature":"hare","count":2,"at":[678.15,930.77],"variant":"field_hare: 2, jack_hare: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"highsward","at":[672.0,928.0]}

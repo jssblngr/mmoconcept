@@ -203,7 +203,9 @@
 		[849.137,758.139,1.512]
 	],
 	"groups": [1],
-	"dens": [],
+	"dens": [
+		{"name":"RiverStriders","creature":"strider","count":1,"at":[880.0,740.0],"variant":"crested_strider"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"highsward","at":[864.0,736.0]}

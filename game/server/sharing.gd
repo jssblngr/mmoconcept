@@ -147,19 +147,22 @@ func sense(sharer: String,recipient: String) -> String:
 	later(SENSE_DELAY,sharer,recipient,"sense")
 	return "You reach out toward "+recipient+"…"
 
-# Divert part of a fresh gain. Returns what the earner keeps. A companion who
-# has nothing left to learn from this creature cannot receive, so the earner
-# keeps that portion and outgrown creatures cannot be farmed through shares.
+# Divert part of a fresh gain. Returns what the earner keeps. A share reaches
+# a companion only as far as the creature still teaches them, judged by
+# their own hidden standing (Training.reaching): nothing from a creature
+# they have outgrown, and nothing from one far above them, so a veteran
+# cannot carry a newcomer. What does not reach them stays with the earner.
 func divert(earner: String,kind: Dictionary,gain: int) -> int:
 	var kept := gain
 	for recipient in outgoing(earner):
 		if not online(recipient) or kept<=0:
 			continue
 		var g = world.people[recipient]
-		if g.book.gain_for(kind)<=0:
+		var reach: float = g.book.share_of(kind)
+		if reach<=0:
 			continue
 		var link: Dictionary = links[earner][recipient]
-		var owed: float = gain*FRACTION+link.carry
+		var owed: float = gain*FRACTION*reach+link.carry
 		var units := mini(floori(owed),kept)
 		link.carry = owed-units
 		if units>0:

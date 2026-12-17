@@ -7,6 +7,12 @@ var net
 var lead := false
 var buddy := ""
 var root_path := ""
+# 0.39: what the server's records carried into this client's log. Lines
+# about creatures, learning or teaching are words only (keys such as F7
+# and item pickups such as "+ 1  silk" may show digits).
+var subjects := []
+var heard := {}
+var digits := RegEx.create_from_string("[0-9]")
 
 func _initialize():
 	root_path = OS.get_environment("XDG_DATA_HOME")
@@ -29,6 +35,8 @@ func until(test: Callable,label: String):
 	for i in 1050:
 		if net.online:
 			net.play(Vector2.ZERO,1./60)
+		if not net.get("world") and not audit():
+			return
 		if test.call():
 			print("Pass ",label)
 			return
@@ -39,9 +47,30 @@ func until(test: Callable,label: String):
 			printerr("  server ",who," at ",g.fight.motion.point," velocity ",g.fight.motion.velocity," seq ",g.sequence," health ",g.fight.player.health)
 	else:
 		printerr("  client prediction correction ",net.prediction.correction," offset ",net.prediction.offset," history ",net.prediction.history.size()," following ",coast.following)
-	printerr("FAIL ",label," ",coast.motion.point," ",net.get("who")," ",net.others.keys() if net.get("others") is Dictionary else ""," practice ",coast.book.practice," spider ",coast.fight.spiders[0].health if coast.fight.spiders else -1)
+	printerr("FAIL ",label," ",coast.motion.point," ",net.get("who")," ",net.others.keys() if net.get("others") is Dictionary else ""," practice ",coast.book.practice," spider ",coast.fight.at_den("ReedSouth").health if coast.fight.at_den("ReedSouth") else -1)
 	quit(1)
 	await process_frame
+
+# Every log line received so far: no hidden number in words about
+# creatures, learning or teaching.
+func audit() -> bool:
+	if not subjects:
+		subjects = preload("res://content.gd").names().creatures.values()
+		subjects.append_array(["learn","teach"])
+	for line in coast.fight.events:
+		heard[line] = true
+		if not line.begins_with("+ ") and digits.search(line) and subjects.any(func(w): return w in line.to_lower()):
+			printerr("FAIL number in a log line from the server: ",line)
+			quit(1)
+			return false
+	return true
+
+func kill_line_heard() -> bool:
+	var lines: Dictionary = preload("res://content.gd").data("creatures").kill_lines
+	for key in lines:
+		if heard.has(lines[key].format({"name":"bristleback"})):
+			return true
+	return false
 
 # Places in the west region, worked out the same way by the server and both
 # clients (they read the same tiles). The old map's staging used fixed spots
@@ -95,9 +124,9 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==114 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==114 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return coast.book.practice==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return coast.book.practice==80 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return coast.book.practice==98 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -184,17 +213,26 @@ func run():
 		printerr("FAIL distant chat")
 		quit(1)
 		return
-	var spider = coast.fight.spiders[0]
+	var spider = coast.fight.at_den("ReedSouth")
 	for i in 600:
 		coast.following = true
 		net.play(coast.motion.point.direction_to(spider.point),1./60)
 		await physics_frame
+		if spider.health>1:
+			printerr("FAIL creature health beyond standing or fallen in a snapshot")
+			quit(1)
+			return
 		if spider.health==0:
 			break
 	coast.stop()
 	net.play(Vector2.ZERO,1./60)
-	await until(func():return coast.book.practice==(75 if lead else 40) and spider.health==0,"shared kill and XP")
+	# 0.39: a bristleback teaches these fresh travellers its 40 and the
+	# capped bonus for a creature above them (25%), so 50 each (0.38: 40).
+	await until(func():return coast.book.practice==(86 if lead else 50) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
+	audit()
+	if kill_line_heard():
+		mark(net.who+"line")
 	await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<1.5,"back to Sella")
 	var role := "Fighter" if lead else "Healer"
 	coast.converse("care")
@@ -240,7 +278,9 @@ func run():
 		printerr("FAIL self care during contact")
 		quit(1)
 		return
-	await until(func():return coast.book.practice==(114 if lead else 80) and spider.health==0,"support and fighter credit")
+	# 0.39: Mara (Renewal, standing near 0) learns 50 again; Thorn, now a
+	# little stronger, 48 (0.38: 114 and 80).
+	await until(func():return coast.book.practice==(136 if lead else 98) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	var water := wend(coast.motion)
 	await until(func():return coast.motion.point.x>water.x-3 and net.others[buddy].point.x>water.x-3,"pump approach")
@@ -276,10 +316,11 @@ func run():
 	await until(func():return seen(buddy+"rise"),"both saw rescue")
 	if lead:
 		await until(func():return seen("Thornkill"),"both credited")
+		await until(func():return seen("Maraline") or seen("Thornline"),"the finisher's kill line, in words")
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==114 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -342,7 +383,7 @@ func stage_hunt():
 	mark("distant")
 	await until(func():return seen("spoke") and a.fight.player.health==100,"out of range and healed")
 	await settle()
-	var s = w.habitat.spiders[0]
+	var s = w.habitat.at_den("ReedSouth")
 	s.point = Places.BEAST
 	s.home = s.point
 	for who in ["Mara","Thorn"]:

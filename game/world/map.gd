@@ -568,7 +568,7 @@ func check() -> Array[String]:
 		if not creatures.has(d.creature):
 			found.append('%s, %s: creature "%s" is not in data/creatures.json.%s' % [label(d.tile),where,d.creature,guess(Checker,d.creature,creatures.keys())])
 		elif str(d.variant).strip_edges()!="":
-			var kinds: Dictionary = Content.data("creatures")
+			var kinds: Dictionary = Content.data("creatures").get("kinds",{})
 			if kinds.has(d.creature) and load("res://encounter.gd").read_mix(kinds[d.creature],d.variant)==null:
 				var ids: Array = kinds[d.creature].forms.map(func(f): return f.id)
 				var first: String = str(d.variant).split(",")[0].split(":")[0].strip_edges()

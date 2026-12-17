@@ -18,7 +18,7 @@ func run():
 			if frame >= 24:
 				direction = Vector2.DOWN
 			if frame >= 56:
-				direction = p.direction_to(scene.fight.spiders[0].point)
+				direction = p.direction_to(scene.fight.at_den("ReedSouth").point)
 			if frame >= 96:
 				direction = Vector2.LEFT.rotated((frame-96)*.15)*.72
 			if frame >= 120:

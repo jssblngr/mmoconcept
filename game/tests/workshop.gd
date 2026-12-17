@@ -356,13 +356,15 @@ func dens_and_residents():
 	for d in map.dens:
 		expected += d.count
 	var placed: Array = e.actors
-	check(placed.size()==expected and expected>=12 and expected<=24,"den markers add %d creatures" % placed.size())
+	# 0.39 aims for 60 to 100 creatures in the region (0.38c had 17).
+	check(placed.size()==expected and expected>=60 and expected<=100,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")
-	check(e.spiders.size()==placed.filter(func(s): return s.definition!=Encounter.FORMS.rat).size() and e.spiders.size()>0,"the den bristleback hunts like the others")
+	# Every creature of a kind that can bite can threaten and be helped against.
+	check(e.spiders.size()==placed.filter(func(s): return Encounter.KINDS[s.definition.kind].bites).size() and e.spiders.size()>0,"the den bristleback hunts like the others")
 	# Rats forage, bristlebacks wake and chase.
-	var rat = placed.filter(func(s): return s.definition==Encounter.FORMS.rat)[0]
+	var rat = e.at_den("MaltYardRats")
 	var before: Vector2 = rat.point
 	for i in 240:
 		e.advance_creature(rat,DT)
@@ -400,7 +402,8 @@ func identities():
 	var lower := fixture(Vector2i(-2,-2),[marker("den","Early",Vector2(10,10),{"creature":"rat","count":2})])
 	grown.add(Vector2i(-2,-2),lower.data)
 	Map._shared = grown
-	var more := Encounter.new(Motion.new())
+	# Indexed like the first, so a den home beside a prop is placed alike.
+	var more := Encounter.new(tile_motion())
 	Map._shared = saved
 	var after := {}
 	for s in more.actors:
@@ -491,7 +494,7 @@ func scenario(offset: Vector2,label: String) -> Run:
 		record.call()
 	# A bristleback with its den just south of the line wakes, chases June
 	# over the line, bites, then gives up and goes home over it again.
-	var s = w.habitat.spiders[-1]
+	var s = w.habitat.at_den("HighNorth")
 	check(s.tile,"%s: the den bristleback" % label)
 	s.home = offset+Vector2(616,572)
 	s.den = s.home

@@ -25,7 +25,7 @@ func fall(f,guard):
 	p.balance = guard
 	f.rng.seed = 123
 	for i in 10:
-		f.bite(f.spiders[0],Vector2.RIGHT)
+		f.bite(f.at_den("ReedSouth"),Vector2.RIGHT)
 		if p.health==0:
 			return
 
@@ -118,7 +118,7 @@ func _initialize():
 	# diminishing award only by repairing substantial recent damage.
 	w.join("May",5)
 	b = w.people.May
-	var s = w.habitat.spiders[0]
+	var s = w.habitat.at_den("ReedSouth")
 	s.home = Places.BEAST
 	s.point = s.home
 	b.fight.motion.point = s.point+Vector2.LEFT*1.25
@@ -134,15 +134,20 @@ func _initialize():
 	check(not s.contributors.has("June"),"minor aid still pending")
 	press(20)
 	check(s.contributors.has("June") and not s.bites.has("May"),"paid support")
+	# Since 0.39 a kill teaches by lesson level against standing; June is
+	# fresh, so she learns this bristleback's full amount (plus the small
+	# bonus for a creature above her), once.
+	var taught: int = a.book.gain_for(s.definition)
+	check(taught>=s.definition.xp,"fresh healer learns in full")
 	w.award(s,b)
-	check(a.book.practice==40,"learn once")
+	check(a.book.practice==taught,"learn once")
 	f.care.practice()
 	f.motion.point = f.care.practice_patient.motion.point+Vector2.LEFT*.8
 	f.motion.velocity = Vector2.ZERO
 	f.care.release()
 	for i in 82:
 		f.care.press(a.book,Vector2.RIGHT,true,[f.care.practice_patient],w.DT)
-	check(is_equal_approx(f.care.practice_patient.player.health,81) and a.book.practice==40,"solo practice")
+	check(is_equal_approx(f.care.practice_patient.player.health,81) and a.book.practice==taught,"solo practice")
 	check(w.snapshot()[4]>0,"Sella glows during practice")
 	for i in 20:
 		f.care.advance(p,w.DT)
@@ -176,12 +181,13 @@ func formation(fighter_first):
 		guest.book.bind(guest.fight)
 	var lead = world.people.Fighter
 	var rear = world.people.Healer
-	var spider = world.habitat.spiders[0]
+	var spider = world.habitat.at_den("ReedSouth")
 	spider.point = Places.BEAST
 	spider.home = spider.point
 	lead.fight.motion.point = spider.point+Vector2.LEFT*1.25
 	rear.fight.motion.point = lead.fight.motion.point+Vector2.LEFT*.82
 	lead.fight.rng.seed = 123
+	var taught: int = rear.book.gain_for(spider.definition)
 	for i in 420:
 		for g in [lead,rear]:
 			world.steer(g,i+1,Vector2.RIGHT,true)
@@ -189,7 +195,7 @@ func formation(fighter_first):
 		if spider.health==0:
 			break
 	check(lead.fight.motion.point.x<spider.point.x and spider.health==0,"keep the front")
-	check(rear.fight.player.balance==100 and rear.book.practice==40 and rear.fight.player.spirit<100,"support only")
+	check(rear.fight.player.balance==100 and rear.book.practice==taught and taught>=spider.definition.xp and rear.fight.player.spirit<100,"support only")
 
 func simultaneous():
 	var world = World.new(Motion.new())
@@ -205,7 +211,7 @@ func simultaneous():
 		g.book.profession = "Healer"
 		g.book.stone = true
 		g.fight.motion.point = middle.fight.motion.point+Vector2(.82 if g==right else -.82,0)
-	var s = world.habitat.spiders[0]
+	var s = world.habitat.at_den("ReedSouth")
 	s.point = Places.OPEN+Vector2(0,2)
 	s.home = s.point
 	s.alert = true

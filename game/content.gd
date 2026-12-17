@@ -42,7 +42,7 @@ const RANKS := {
 }
 # Creature settings every kind has, and those each habit adds. The habits
 # themselves are code (encounter.gd); creatures.json explains each setting.
-const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","limit","drops","return_speed","variants"]
+const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
 const CREATURE_CHOICES := ["underfoot","errand"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
@@ -56,8 +56,14 @@ static var HABITS := {
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback"]
-const WHOLE := ["health","xp","limit","loop_points"]
+const WHOLE := ["health","xp","loop_points"]
+# What the log says when a creature falls, by how much it taught.
+const KILL_LINES := ["defeat","little","slaughter"]
 const VARIANT := ["weight","tint","scale"]
+# How far a creature can notice or keep after a traveller. Under 50 m: what
+# a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
+# from everyone sleep (encounter.gd SLEEP) without looking for anyone.
+const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius"]
 
 static var _raw := {}
 static var _built := {}
@@ -230,7 +236,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -247,6 +253,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 	for key in ["on_depart","on_cleared"]:
 		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
+	out["standing"] = build_standing(c,source)
 	var ranks: Dictionary = c.group(source,"ranks","the file")
 	var effects := {}
 	for skill in ranks:
@@ -291,6 +298,37 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 				c.say('%s teaches "%s", but ranks has no numbers for it.%s' % [where,skill,c.guess(skill,RANKS.keys())])
 		courses[id] = course
 	out["courses"] = courses
+	return out
+
+# Combat standing and how creatures' teaching fades with it (wardrobe.gd,
+# training.gd teaching()). Every skill needs a weight, so a new skill is
+# never silently left out.
+static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"standing","the file")
+	var where := "standing"
+	c.only(d,["about","weights","unspent","fade_over","above_per_rank","above_most","little_below","share_from","share_to"],where)
+	var out := {}
+	var weights: Dictionary = c.group(d,"weights",where)
+	var w := {}
+	for skill in weights:
+		if skill not in RANKS:
+			c.say('standing weights: "%s" is not a skill.%s' % [skill,c.guess(skill,RANKS.keys())])
+			continue
+		w[skill] = c.number(weights,skill,"standing weights",0.0,5.0)
+	if d.get("weights") is Dictionary:
+		for skill in RANKS:
+			if not weights.has(skill):
+				c.say('standing weights: "%s" is missing. Every skill needs a weight, even 0.' % skill)
+	out["weights"] = w
+	out["unspent"] = c.number(d,"unspent",where,0.0,5.0)
+	out["fade_over"] = c.number(d,"fade_over",where,0.1,100.0)
+	out["above_per_rank"] = c.number(d,"above_per_rank",where,0.0,1.0)
+	out["above_most"] = c.number(d,"above_most",where,0.0,2.0)
+	out["little_below"] = c.number(d,"little_below",where,0.0,1.0)
+	out["share_from"] = c.number(d,"share_from",where,0.0,100.0)
+	out["share_to"] = c.number(d,"share_to",where,0.0,100.0)
+	if out.share_to<=out.share_from and d.has("share_to") and d.has("share_from"):
+		c.say('standing: "share_to" should be more than "share_from".')
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
@@ -361,10 +399,20 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 	return out
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
-	c.only(source,["about","settings","habits","creatures"],"the file")
+	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")
 	var called := section(names,"creatures")
 	var catalogue := section(items,"items")
 	explain_creatures(c,source)
+	var lines: Dictionary = c.texts(source,"kill_lines","the file")
+	c.only(lines,KILL_LINES,"kill_lines")
+	for key in KILL_LINES:
+		if source.get("kill_lines") is Dictionary and not lines.has(key):
+			c.say('kill_lines: "%s" is missing.' % key)
+		elif lines.has(key):
+			if not "{name}" in lines[key]:
+				c.say('kill_lines: "%s" should name the creature with {name}.' % key)
+			if RegEx.create_from_string("[0-9]").search(lines[key]):
+				c.say('kill_lines: "%s" should not show numbers. What a creature teaches stays hidden.' % key)
 	var creatures: Dictionary = c.group(source,"creatures","the file")
 	var out := {}
 	var seen := {}
@@ -432,6 +480,9 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			form["reach"] = maxf(form.hold_off,1.25)+.14
 			form["bites"] = form.get("damage",0.0)>0
 			form["name"] = called.get(v,v)
+			for key in NOTICING:
+				if form.get(key,0.0) is float and form.get(key,0.0)>=50.0:
+					c.say('%s: "%s" is %s; it should be under 50 m. Creatures notice nothing beyond what a traveller can see, and sleep 60 m from everyone.' % [there,key,form[key]])
 			if names is Dictionary and not called.has(v):
 				c.say('%s has no name in names.json under creatures.' % there)
 			forms.append(form)
@@ -440,7 +491,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			c.say('%s: at least one variant needs a weight above 0.' % where)
 		out[id] = {"id":id,"habit":habit,"shape":shape,"forms":forms,"weights":weights,
 			"bites":forms.any(func(f): return f.bites)}
-	return out
+	# Kept apart from the kinds so a kind can never be called kill_lines.
+	return {"kinds":out,"kill_lines":lines}
 
 # The habits and settings the file explains must be the ones the game has.
 static func explain_creatures(c: Checker,source: Dictionary):

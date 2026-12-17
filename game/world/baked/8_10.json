@@ -502,7 +502,9 @@
 		[548.0,640.26,0.54]
 	],
 	"groups": [15,15,14,14,14,14,14,14,14,14,2,14,14,14,14,14,14,14,14,14,15,15],
-	"dens": [],
+	"dens": [
+		{"name":"LowfoldBarnRats","creature":"rat","count":2,"at":[547.0,668.0],"variant":"rat: 1, barn_rat: 2"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"lowfold","at":[544.0,672.0]}

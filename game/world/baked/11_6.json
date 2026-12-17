@@ -204,7 +204,7 @@
 	],
 	"groups": [1],
 	"dens": [
-		{"name":"ReedPond","creature":"bristleback","count":1,"at":[712.0,420.0]}
+		{"name":"ReedPond","creature":"bristleback","count":1,"at":[712.0,420.0],"variant":"bristleback"}
 	],
 	"residents": [],
 	"regions": [

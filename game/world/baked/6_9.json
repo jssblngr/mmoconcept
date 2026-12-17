@@ -605,7 +605,7 @@
 	],
 	"groups": [18,18,18,7,7,7,7,7,7,16,16,18,28,32,20,24,20,28,12,20,28,22,22],
 	"dens": [
-		{"name":"MaltYardRats","creature":"rat","count":4,"at":[394.0,588.0]}
+		{"name":"MaltYardRats","creature":"rat","count":4,"at":[394.0,588.0],"variant":"rat"}
 	],
 	"residents": [],
 	"regions": [

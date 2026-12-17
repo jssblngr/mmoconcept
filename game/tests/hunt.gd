@@ -3,6 +3,7 @@ extends SceneTree
 const Wardrobe = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
 const Places = preload("res://tests/places.gd")
+const Training = preload("res://training.gd")
 const DT := 1.0/60
 var scene
 var failures := 0
@@ -84,8 +85,11 @@ func run():
 	for i in 140:
 		tick(Vector2.ZERO)
 	check(fight.player.health==100 and not rats[0].alert,"start safe")
-	check(rats[0].point!=rats[0].den,"rat forages")
+	# Since 0.39 a creature this far from every traveller sleeps (the yard is
+	# about 96 m from the font): it keeps its place until someone comes near.
+	check(rats[0].asleep and rats[0].point==rats[0].den,"a yard out of sight sleeps")
 	walk(rats[0].home)
+	check(not rats[0].asleep and rats[0].point!=rats[0].den,"rat forages")
 	for rat in rats:
 		hunt(rat)
 	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
@@ -158,11 +162,13 @@ func run():
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.collect()
 	check(not scene.book.bag.has("tide"),"no rat cape")
-	scene.reward({"name":"fixture","xp":1,"limit":960,"drops":{"silk":1.0}},scene.motion.point)
+	scene.reward({"name":"fixture","xp":1,"lesson":99.0,"drops":{"silk":1.0}},scene.motion.point)
 	check(not scene.bundles.is_empty(),"fixture drops silk")
 	scene.update_actions(91)
 	check(scene.bundles.is_empty() and not scene.book.bag.has("silk"),"expired drops")
-	restored.practice=180
+	# Since 0.39 rats stop teaching once standing is fade_over beyond their
+	# lesson level; three ranks of saved experience is enough.
+	restored.reserve = Training.threshold(3)
 	check(restored.learn(Encounter.FORMS.rat)==0 and restored.learn(Encounter.FORMS.bristleback)>0,"outgrow rats")
 	var bad := FileAccess.open(path,FileAccess.WRITE)
 	bad.store_string("{}")

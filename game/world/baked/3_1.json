@@ -201,7 +201,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"CoveCrabs","creature":"crab","count":3,"at":[200.0,98.0],"variant":"cove_crab: 4, great_crab: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"sorrelmead","at":[221.44,102.52]}

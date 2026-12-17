@@ -12,10 +12,12 @@ func check(ok: bool, label: String):
 		failures += 1
 		printerr("FAIL ",label)
 
+# Fixtures by den name (0.39): ReedSouth and ReedPond hold one plain
+# bristleback each, HighNorth a pale one; the malt yard granary rats.
 func reset():
 	fight = Encounter.new(world)
 	fight.rng.seed = 123
-	world.point = fight.spiders[0].home - Vector2.RIGHT*Encounter.CONTACT
+	world.point = fight.at_den("ReedSouth").home - Vector2.RIGHT*Encounter.CONTACT
 	world.velocity = Vector2.ZERO
 
 func tick(heading:=Vector2.ZERO, active:=false):
@@ -24,40 +26,40 @@ func tick(heading:=Vector2.ZERO, active:=false):
 # Open grass three and a half metres west of the first bristleback's den,
 # as the old road was from its den.
 func roadside() -> Vector2:
-	return fight.spiders[0].home+Vector2(-3.6,0)
+	return fight.at_den("ReedSouth").home+Vector2(-3.6,0)
 
 func check_neighbors():
 	reset()
 	world.point = roadside()
 	for i in 2:
-		var spider = fight.spiders[i]
+		var spider = fight.at_den(["ReedSouth","ReedPond"][i])
 		spider.home = world.point + Vector2(1.04,.75 if i==0 else -.75)
 		spider.point = spider.home
 	tick(Vector2.RIGHT.rotated(-.12),true)
-	check(fight.engaged==fight.spiders[1],"better aligned second target")
-	check(fight.spiders[1].health==4 and fight.spiders[0].health==5,"only selected target struck")
+	check(fight.engaged==fight.at_den("ReedPond"),"better aligned second target")
+	check(fight.at_den("ReedPond").health==4 and fight.at_den("ReedSouth").health==5,"only selected target struck")
 	tick(Vector2.RIGHT.rotated(.03),true)
-	check(fight.engaged==fight.spiders[1],"small aim change retains second target")
+	check(fight.engaged==fight.at_den("ReedPond"),"small aim change retains second target")
 	tick(Vector2.RIGHT.rotated(.35),true)
-	check(fight.engaged==fight.spiders[0],"deliberate turn switches target")
+	check(fight.engaged==fight.at_den("ReedSouth"),"deliberate turn switches target")
 
 func check_independence():
 	var first := Encounter.new()
 	var second := Encounter.new()
 	first.rng.seed = 123
 	second.rng.seed = 123
-	first.motion.point = first.spiders[0].home - Vector2.RIGHT*Encounter.CONTACT
+	first.motion.point = first.at_den("ReedSouth").home - Vector2.RIGHT*Encounter.CONTACT
 	first.step(Vector2.RIGHT,true,DT)
 	check(first.player.balance==69 and second.player.balance==100,"independent Balance")
-	check(first.spiders[0].health==4 and second.spiders[0].health==5,"independent creature health")
+	check(first.at_den("ReedSouth").health==4 and second.at_den("ReedSouth").health==5,"independent creature health")
 	check(second.motion.point==Motion.START and second.events.is_empty(),"independent motion and events")
-	second.motion.point = second.spiders[0].home - Vector2.RIGHT*Encounter.CONTACT
+	second.motion.point = second.at_den("ReedSouth").home - Vector2.RIGHT*Encounter.CONTACT
 	second.step(Vector2.RIGHT,true,DT)
 	check(first.rng.state==second.rng.state and first.events==second.events,"independent seeded rolls")
 
 func check_wildlife():
 	reset()
-	var rat = fight.actors.filter(func(s): return s.definition==Encounter.FORMS.rat)[2]
+	var rat = fight.at_den("MaltYardRats",2)
 	var start: Vector2 = rat.den
 	world.point = start
 	var rolls: int = fight.rng.state
@@ -67,7 +69,7 @@ func check_wildlife():
 	check(rat.point!=start and world.point==start,"forage without pushing player")
 	check(fight.player.health==100 and fight.rng.state==rolls and fight.events.is_empty(),"quiet rat yard")
 	reset()
-	var spider = fight.spiders[0]
+	var spider = fight.at_den("ReedSouth")
 	world.point = spider.home + Vector2.LEFT*6.1
 	tick()
 	check(not spider.alert,"outside expanded spider range")
@@ -78,7 +80,7 @@ func check_wildlife():
 	world.point = roadside()
 	for i in 180:
 		tick()
-	check(fight.spiders[0].alert and fight.player.health<100,"lingering on road invites bites")
+	check(fight.at_den("ReedSouth").alert and fight.player.health<100,"lingering on road invites bites")
 
 func _initialize():
 	check_wildlife()
@@ -87,7 +89,7 @@ func _initialize():
 	reset()
 	for i in 100:
 		tick()
-	check(fight.player.balance==100 and fight.spiders[0].health==5,"no idle swings")
+	check(fight.player.balance==100 and fight.at_den("ReedSouth").health==5,"no idle swings")
 	reset()
 	tick(Vector2.RIGHT,true)
 	check(fight.player.balance==69,"initial swing")
@@ -100,9 +102,9 @@ func _initialize():
 	for i in 600:
 		tick(Vector2.RIGHT,true)
 		waited = waited or fight.player.exhausted
-		if fight.spiders[0].health<=0:
+		if fight.at_den("ReedSouth").health<=0:
 			break
-	check(waited and fight.spiders[0].health<=0 and fight.player.health>0,"exhaustion and recovery")
+	check(waited and fight.at_den("ReedSouth").health<=0 and fight.player.health>0,"exhaustion and recovery")
 	check(fight.player.balance>=0,"no debt")
 	reset()
 	world.velocity = Vector2.RIGHT*4
@@ -146,15 +148,15 @@ func _initialize():
 		reset()
 		fight.rng.seed = i
 		tick(Vector2.RIGHT,true)
-		if fight.spiders[0].health==5:
+		if fight.at_den("ReedSouth").health==5:
 			saw_miss = fight.player.balance==69
 			break
 	check(saw_miss,"miss still costs balance")
 	reset()
 	for i in 240:
 		tick(Vector2.LEFT,true)
-	check(not fight.spiders[0].alert,"pursuit ends")
-	var spider = fight.spiders[0]
+	check(not fight.at_den("ReedSouth").alert,"pursuit ends")
+	var spider = fight.at_den("ReedSouth")
 	var returned := false
 	var resumed := false
 	for i in 720:
@@ -165,7 +167,7 @@ func _initialize():
 		if returned and radius>1.5:
 			resumed = true
 	check(returned and resumed,"returns home and resumes patrol")
-	var wild = fight.spiders[-1]
+	var wild = fight.at_den("HighNorth")
 	var farthest := 0.0
 	var rolls = fight.rng.state
 	for i in 1200:

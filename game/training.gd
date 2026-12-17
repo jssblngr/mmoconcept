@@ -9,6 +9,32 @@ static var COURSES: Dictionary = DATA.courses
 static var RANKS: Dictionary = DATA.ranks
 # The price of departing. See wardrobe.gd owe() and docs/economy.md.
 static var DEPARTURE: Dictionary = DATA.departure
+# Combat standing and the fading of what creatures teach (0.39). Hidden:
+# computed and used on the server only, never sent. docs/economy.md.
+static var STANDING: Dictionary = DATA.standing
+
+# Hidden combat standing: completed ranks weighted by skill, plus the ranks
+# saved experience would buy.
+static func standing(xp: Dictionary,unspent: int) -> float:
+	var total := 0.0
+	for skill in xp:
+		total += STANDING.weights.get(skill,0.0)*rank(xp[skill])
+	return total+STANDING.unspent*rank(unspent)
+
+# How much of a creature's xp a kill teaches at this standing: 1 at or
+# below its lesson, a little more well above you (capped), fading smoothly
+# to 0 once you are fade_over beyond it.
+static func teaching(at: float,lesson: float) -> float:
+	var gap := at-lesson
+	if gap<=0:
+		return 1.0+minf(STANDING.above_most,STANDING.above_per_rank*-gap)
+	return 1.0-smoothstep(0.0,STANDING.fade_over,gap)
+
+# How much of a companion's share reaches someone at this standing: as far
+# as the creature still teaches them, never above its full amount, and
+# nothing from creatures far above them.
+static func reaching(at: float,lesson: float) -> float:
+	return minf(1.0,teaching(at,lesson))*(1.0-smoothstep(STANDING.share_from,STANDING.share_to,lesson-at))
 
 static func teacher(role: String,skill: String) -> String:
 	for id in COURSES:

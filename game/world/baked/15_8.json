@@ -282,7 +282,9 @@
 		[1017.79,556.91,0.68]
 	],
 	"groups": [6,6,8,5,8,17,6,8,16],
-	"dens": [],
+	"dens": [
+		{"name":"LichenMossback","creature":"mossback","count":1,"at":[990.0,520.0],"variant":"lichen_mossback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"gloamholt","at":[992.0,544.0]}

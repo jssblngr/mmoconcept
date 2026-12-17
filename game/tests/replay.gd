@@ -10,11 +10,17 @@ func _initialize():
 	# The digests changed once, in 0.38c, because the world itself changed
 	# (docs/playtesting.md): with the old map still present the 0.38c code
 	# gave the old three exactly, e6c1ac2c…7203, 59ac5777…d7ac and
-	# 6abc73e6…3915.
+	# 6abc73e6…3915. In 0.39 they changed again, for two reasons only:
+	# the engaged creature is now recorded by its place in the traced pair
+	# rather than in the whole roster (which grew from 12 to 91), and the
+	# second bristleback sleeps until the traveller comes within 60 m, so
+	# its first patrol pause starts later. With sleeping switched off the
+	# 0.39 code gives exactly what the 0.39 parity commit (7defe26) gives
+	# with the same recording: legacy and wider are unchanged by sleeping.
 	var legacy := replay(scene.motion,3.1)
 	var wider := replay(scene.motion,5.25)
 	var current := replay(scene.motion)
-	if legacy!="18d1c6e19b8e04118dafa3f4f71ecb1e17cb1bada5d1ba5f61ca2cb6f0904c65" or current!="8b0356c196a99b809240b0d66d343eafa9e6c81da5aa9c3f61007c2bdefe1204" or wider!="5770ccb7cfbee147f33eecea607033ee241366deda423c79c9a7e4dbd7173404":
+	if legacy!="44f1c589a9353ca6a13a2871d5e266c3d3c04101acfecb3256a8d227568e12d6" or current!="0e938947de169dd9c870d420a6997c08907c8870ac4fff3bc86799e1a0d4d861" or wider!="f90496a4105c79879053ad67e52d38586c2379f92f1ca0546144ff9ada85a530":
 		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return
@@ -59,7 +65,7 @@ func replay(world,historical_radius:=0.0) -> String:
 		for i in leg[2]:
 			fight.step(leg[0],leg[1],DT)
 			trace.append_array(var_to_bytes([world.point,world.velocity,
-				fight.spiders.find(fight.engaged),fight.player.health,fight.player.balance,
+				pair.find(fight.engaged),fight.player.health,fight.player.balance,
 				fight.player.cooldown,fight.player.exhausted,fight.player.swing_direction,fight.rng.state]))
 			for s in pair:
 				trace.append_array(var_to_bytes([s.point,s.health,s.alert,s.cooldown,s.lunge]))

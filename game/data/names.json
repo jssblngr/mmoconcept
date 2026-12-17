@@ -48,6 +48,24 @@
 	},
 	"creatures": {
 		"rat": "granary rat",
-		"bristleback": "bristleback"
+		"barn_rat": "barn rat",
+		"field_hare": "field hare",
+		"dune_hare": "dune hare",
+		"jack_hare": "old jack hare",
+		"shingle_crab": "shingle crab",
+		"cove_crab": "red cove crab",
+		"great_crab": "great cove crab",
+		"reed_stoat": "reed stoat",
+		"dusk_stoat": "dusk stoat",
+		"grey_strider": "grey strider",
+		"crested_strider": "crested strider",
+		"bristleback": "bristleback",
+		"pale_bristleback": "pale bristleback",
+		"black_bristleback": "black bristleback",
+		"holt_hound": "holt hound",
+		"gloam_hound": "gloam hound",
+		"mossback": "mossback",
+		"lichen_mossback": "lichen mossback",
+		"elder_mossback": "elder mossback"
 	}
 }

@@ -37,6 +37,7 @@ seed = 8086
 [node name="HighNorth" type="Node3D" parent="Markers" unique_id=966421911 instance=ExtResource("5_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.54, -6)
 creature = "bristleback"
+variant = "pale_bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=876107691 instance=ExtResource("6_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.51, -32)

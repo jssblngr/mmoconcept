@@ -459,7 +459,7 @@
 	],
 	"groups": [11,11,11,12,12,12,12,12,11,11,11,11,11,12,12,12,12,12,12,12,12,12],
 	"dens": [
-		{"name":"GranaryRats","creature":"rat","count":2,"at":[318.0,882.0]}
+		{"name":"GranaryRats","creature":"rat","count":2,"at":[318.0,882.0],"variant":"rat: 2, barn_rat: 1"}
 	],
 	"residents": [],
 	"regions": [

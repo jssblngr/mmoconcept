@@ -156,8 +156,30 @@ func manage(skill: String,action: String) -> bool:
 	absorb(0)
 	return true
 
+# Hidden combat standing (training.gd). Server only; never in the record.
+func standing() -> float:
+	return Training.standing(lessons,reserve)
+
+# What one kill of this creature teaches now (before any debt is paid).
+# Since 0.39 it fades with standing instead of stopping at a fixed amount
+# of practice; practice is kept only as a record of all experience earned.
 func gain_for(kind: Dictionary) -> int:
-	return ceili(kind.xp*maxf(0,1.0-float(practice)/kind.limit))
+	return roundi(kind.xp*Training.teaching(standing(),kind.lesson))
+
+# Of a companion's share from this creature, the fraction that reaches me.
+func share_of(kind: Dictionary) -> float:
+	return Training.reaching(standing(),kind.lesson)
+
+# The log line for my kill: defeat, little or slaughter, in words only.
+func kill_line(kind: Dictionary) -> String:
+	var lines: Dictionary = Content.data("creatures").get("kill_lines",{})
+	var key := "defeat"
+	if gain_for(kind)<=0:
+		key = "slaughter"
+	elif Training.teaching(standing(),kind.lesson)<Training.STANDING.little_below:
+		key = "little"
+	var line: String = lines.get(key,"The {name} falls.")
+	return line.format({"name":kind.name})
 
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
 # less after diverting part of it to companions.
@@ -197,8 +219,8 @@ func owe() -> int:
 
 func absorb(gain: int) -> int:
 	if debt>0 and gain>0:
-		# Paying the debt does not advance diminishing returns, so departing
-		# costs time, never a share of a creature's teaching limit.
+		# Paying the debt adds nothing to practice or standing, so departing
+		# costs time, never what creatures still have to teach.
 		var paid_now := mini(debt,gain)
 		debt -= paid_now
 		gain -= paid_now
@@ -217,7 +239,7 @@ func absorb(gain: int) -> int:
 	var prior := level(focus)
 	var room: int = Training.threshold(materials[focus])-lessons[focus]
 	var amount := mini(reserve+gain,room)
-	# Discard overflow without advancing the creature's diminishing returns.
+	# Discard overflow without counting it as practice.
 	var earned := maxi(0,amount-reserve)
 	practice += amount-reserve
 	reserve = 0
@@ -244,6 +266,7 @@ func lesson() -> String:
 
 func bind(encounter):
 	fight = encounter
+	fight.judge = kill_line
 	apply_training()
 
 func save() -> bool:

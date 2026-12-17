@@ -223,7 +223,9 @@
 		[949.63,291.18,0.68]
 	],
 	"groups": [1,1,1,1,1,4,4,4,4],
-	"dens": [],
+	"dens": [
+		{"name":"FordGuard","creature":"mossback","count":1,"at":[901.0,272.0],"variant":"mossback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"wend","at":[928.0,288.0]}

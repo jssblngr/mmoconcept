@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://evkb3tte1cki" path="res://props/grey/wall.tscn" id="2_cdcb8"]
 [ext_resource type="PackedScene" uid="uid://c70eow48gtu10" path="res://props/grey/shed.tscn" id="3_648d3"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_den39"]
 
 [node name="Tile" type="Node3D" unique_id=1139178870]
 script = ExtResource("1_72a0e")
@@ -69,3 +70,8 @@ shade = 0
 [node name="Region" type="Node3D" parent="Markers" unique_id=983952778 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.13, -32)
 region = "sorrelmead"
+
+[node name="SorrelMillRats" type="Node3D" parent="Markers" unique_id=155704287 instance=ExtResource("5_den39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1.3, -0)
+count = 3
+variant = "barn_rat"

@@ -1,5 +1,5 @@
 {
-	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number.",
+	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number. kill_lines: what the log says when a creature falls: defeat while it still teaches, little when it barely does, slaughter when it teaches nothing; {name} is its name.",
 	"settings": {
 		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
 		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound or mossback. A new shape needs a programmer.",
@@ -11,7 +11,7 @@
 		"respawn": "Seconds after it falls before it is back.",
 		"spread": "How far from its den marker it comes back after falling.",
 		"xp": "The experience one kill gives a fresh traveller (a whole number).",
-		"limit": "The practice at which it stops teaching (a whole number).",
+		"lesson": "How much it has to teach, on the same hidden scale as a traveller's combat standing (teachers.json, standing). A kill teaches its full xp while the creature is at or above you, less as you outgrow it, and nothing once you are fade_over beyond it.",
 		"drops": "The chance of each item (from items.json) per kill, 0 to 1.",
 		"return_speed": "How fast it goes home after a chase (for skittish creatures: how fast it forages).",
 		"variants": "Its variants, by id. The first is the usual one. Each has weight (how often a den without its own mix raises it, compared with the others), tint (a hex colour its coat is shaded towards; ffffff leaves it alone) and scale (its size; 1 is the usual size, and radius and hold_off grow with it). A variant may also change any number above or in its habit, and its drops. Its id is also its name id in names.json."
@@ -48,7 +48,7 @@
 			}
 		},
 		"pack": {
-			"about": "Like territorial, but when one of a den wakes or is struck, its den-mates nearby join the chase.",
+			"about": "Like territorial, but when one of a den wakes or is struck, its den-mates within call_radius join the chase, if the traveller is near enough for them to keep after (within their give_up_distance).",
 			"settings": {
 				"aggro_radius": "How close a traveller comes before one wakes.",
 				"wake_leash": "It only wakes for a traveller this close to its home.",
@@ -111,6 +111,11 @@
 			}
 		}
 	},
+	"kill_lines": {
+		"defeat": "You defeat the {name}.",
+		"little": "You defeat the {name}. It had little left to teach you.",
+		"slaughter": "You slaughter the {name}."
+	},
 	"creatures": {
 		"rat": {
 			"habit": "skittish",
@@ -123,7 +128,7 @@
 			"respawn": 26.0,
 			"spread": 1.15,
 			"xp": 12,
-			"limit": 180,
+			"lesson": 0.0,
 			"drops": {"grain": 0.09},
 			"return_speed": 1.6,
 			"forage_beat": 1.8,
@@ -136,7 +141,201 @@
 			"bite_interval": 1.0,
 			"wake_delay": 0.0,
 			"variants": {
-				"rat": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+				"rat": {"weight": 4.0, "tint": "ffffff", "scale": 1.0},
+				"barn_rat": {
+					"weight": 1.0,
+					"tint": "9a6a52",
+					"scale": 1.35,
+					"health": 2,
+					"xp": 16,
+					"lesson": 1.0,
+					"damage": 3.0,
+					"guard_reduction": 2.0,
+					"bite_interval": 1.5,
+					"wake_delay": 0.4,
+					"flee_radius": 2.6,
+					"flee_speed": 2.2,
+					"flee_leash": 2.5,
+					"drops": {"grain": 0.12}
+				}
+			}
+		},
+		"hare": {
+			"habit": "skittish",
+			"shape": "hopper",
+			"underfoot": true,
+			"health": 2,
+			"radius": 0.2,
+			"hold_off": 0.6,
+			"respawn": 35.0,
+			"spread": 2.5,
+			"xp": 16,
+			"lesson": 1.5,
+			"drops": {"hare_pelt": 0.2},
+			"return_speed": 1.4,
+			"forage_beat": 2.6,
+			"forage_reach": 1.6,
+			"flee_radius": 6.0,
+			"flee_speed": 5.2,
+			"flee_leash": 12.0,
+			"damage": 0.0,
+			"guard_reduction": 0.0,
+			"bite_interval": 1.2,
+			"wake_delay": 0.3,
+			"variants": {
+				"field_hare": {"weight": 5.0, "tint": "ffffff", "scale": 1.0},
+				"dune_hare": {"weight": 0.0, "tint": "f2e4c4", "scale": 0.95, "flee_radius": 7.0, "xp": 18, "lesson": 2.0},
+				"jack_hare": {
+					"weight": 1.0,
+					"tint": "5e4a3c",
+					"scale": 1.35,
+					"health": 3,
+					"xp": 26,
+					"lesson": 3.5,
+					"flee_radius": 4.0,
+					"damage": 7.0,
+					"guard_reduction": 3.0,
+					"bite_interval": 1.1,
+					"drops": {"hare_pelt": 0.35}
+				}
+			}
+		},
+		"crab": {
+			"habit": "ambusher",
+			"shape": "crab",
+			"health": 3,
+			"radius": 0.35,
+			"hold_off": 1.0,
+			"respawn": 40.0,
+			"spread": 1.6,
+			"xp": 22,
+			"lesson": 2.5,
+			"drops": {"shell": 0.25},
+			"return_speed": 1.6,
+			"aggro_radius": 2.2,
+			"wake_leash": 6.0,
+			"chase_speed": 3.6,
+			"give_up_distance": 4.5,
+			"leash": 6.0,
+			"damage": 6.0,
+			"guard_reduction": 3.0,
+			"bite_interval": 1.2,
+			"wake_delay": 0.25,
+			"variants": {
+				"shingle_crab": {"weight": 4.0, "tint": "ffffff", "scale": 0.85},
+				"cove_crab": {
+					"weight": 2.0,
+					"tint": "d4502e",
+					"scale": 1.1,
+					"health": 5,
+					"xp": 34,
+					"lesson": 5.0,
+					"damage": 12.0,
+					"guard_reduction": 5.0,
+					"aggro_radius": 2.6,
+					"chase_speed": 4.0
+				},
+				"great_crab": {
+					"weight": 0.0,
+					"tint": "7a2a24",
+					"scale": 1.7,
+					"health": 12,
+					"xp": 80,
+					"lesson": 11.0,
+					"damage": 28.0,
+					"guard_reduction": 10.0,
+					"bite_interval": 1.6,
+					"aggro_radius": 3.4,
+					"chase_speed": 4.2,
+					"give_up_distance": 6.0,
+					"leash": 7.0,
+					"drops": {"shell": 0.6}
+				}
+			}
+		},
+		"stoat": {
+			"habit": "pack",
+			"shape": "stoat",
+			"health": 2,
+			"radius": 0.3,
+			"hold_off": 0.9,
+			"respawn": 40.0,
+			"spread": 2.2,
+			"xp": 20,
+			"lesson": 4.5,
+			"drops": {"stoat_fur": 0.2},
+			"return_speed": 3.2,
+			"aggro_radius": 5.0,
+			"wake_leash": 10.0,
+			"chase_speed": 4.4,
+			"give_up_distance": 12.0,
+			"leash": 14.0,
+			"patrol_speed": 1.6,
+			"patrol_reach": 4.0,
+			"call_radius": 9.0,
+			"damage": 6.0,
+			"guard_reduction": 3.0,
+			"bite_interval": 1.0,
+			"wake_delay": 0.35,
+			"variants": {
+				"reed_stoat": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"dusk_stoat": {
+					"weight": 1.0,
+					"tint": "46404e",
+					"scale": 1.15,
+					"health": 3,
+					"xp": 30,
+					"lesson": 7.0,
+					"damage": 9.0,
+					"guard_reduction": 4.0,
+					"chase_speed": 4.8,
+					"aggro_radius": 6.0,
+					"call_radius": 12.0,
+					"give_up_distance": 14.0,
+					"leash": 18.0
+				}
+			}
+		},
+		"strider": {
+			"habit": "roamer",
+			"shape": "strider",
+			"health": 4,
+			"radius": 0.35,
+			"hold_off": 1.1,
+			"respawn": 60.0,
+			"spread": 2.0,
+			"xp": 30,
+			"lesson": 6.5,
+			"drops": {"quill": 0.25},
+			"return_speed": 2.6,
+			"aggro_radius": 6.5,
+			"wake_leash": 14.0,
+			"chase_speed": 5.0,
+			"give_up_distance": 16.0,
+			"leash": 55.0,
+			"patrol_speed": 1.3,
+			"loop_radius": 70.0,
+			"loop_points": 6,
+			"damage": 11.0,
+			"guard_reduction": 5.0,
+			"bite_interval": 1.4,
+			"wake_delay": 0.5,
+			"variants": {
+				"grey_strider": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"crested_strider": {
+					"weight": 1.0,
+					"tint": "b8643a",
+					"scale": 1.2,
+					"health": 6,
+					"xp": 44,
+					"lesson": 9.5,
+					"damage": 15.0,
+					"guard_reduction": 6.0,
+					"chase_speed": 5.4,
+					"give_up_distance": 20.0,
+					"leash": 80.0,
+					"loop_radius": 90.0
+				}
 			}
 		},
 		"bristleback": {
@@ -148,7 +347,7 @@
 			"respawn": 45.0,
 			"spread": 2.4,
 			"xp": 40,
-			"limit": 2400,
+			"lesson": 5.0,
 			"drops": {"silk": 0.22},
 			"return_speed": 3.0,
 			"wake_delay": 0.6,
@@ -163,7 +362,124 @@
 			"damage": 16.0,
 			"guard_reduction": 7.0,
 			"variants": {
-				"bristleback": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+				"bristleback": {"weight": 6.0, "tint": "ffffff", "scale": 1.0},
+				"pale_bristleback": {
+					"weight": 2.0,
+					"tint": "d8d0c0",
+					"scale": 1.15,
+					"health": 7,
+					"xp": 52,
+					"lesson": 7.5,
+					"damage": 19.0,
+					"guard_reduction": 8.0,
+					"chase_speed": 2.6,
+					"aggro_radius": 6.5
+				},
+				"black_bristleback": {
+					"weight": 0.0,
+					"tint": "34343c",
+					"scale": 1.3,
+					"health": 10,
+					"xp": 75,
+					"lesson": 11.0,
+					"damage": 24.0,
+					"guard_reduction": 9.0,
+					"chase_speed": 2.8,
+					"aggro_radius": 7.0,
+					"bite_interval": 1.3,
+					"leash": 13.0
+				}
+			}
+		},
+		"hound": {
+			"habit": "pack",
+			"shape": "hound",
+			"health": 5,
+			"radius": 0.45,
+			"hold_off": 1.15,
+			"respawn": 55.0,
+			"spread": 2.6,
+			"xp": 55,
+			"lesson": 10.0,
+			"drops": {"hound_hide": 0.25},
+			"return_speed": 3.4,
+			"aggro_radius": 7.0,
+			"wake_leash": 14.0,
+			"chase_speed": 5.2,
+			"give_up_distance": 18.0,
+			"leash": 26.0,
+			"patrol_speed": 1.8,
+			"patrol_reach": 6.0,
+			"call_radius": 14.0,
+			"damage": 12.0,
+			"guard_reduction": 6.0,
+			"bite_interval": 1.2,
+			"wake_delay": 0.4,
+			"variants": {
+				"holt_hound": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"gloam_hound": {
+					"weight": 1.0,
+					"tint": "202434",
+					"scale": 1.3,
+					"health": 7,
+					"xp": 80,
+					"lesson": 13.5,
+					"damage": 17.0,
+					"guard_reduction": 7.0,
+					"chase_speed": 5.6,
+					"give_up_distance": 20.0,
+					"leash": 32.0
+				}
+			}
+		},
+		"mossback": {
+			"habit": "sentinel",
+			"shape": "mossback",
+			"health": 12,
+			"radius": 0.9,
+			"hold_off": 1.6,
+			"respawn": 90.0,
+			"spread": 1.0,
+			"xp": 90,
+			"lesson": 9.0,
+			"drops": {"scute": 0.3},
+			"return_speed": 1.2,
+			"watch_radius": 10.0,
+			"aggro_radius": 3.4,
+			"wake_leash": 6.0,
+			"chase_speed": 1.6,
+			"give_up_distance": 5.0,
+			"leash": 5.0,
+			"damage": 30.0,
+			"guard_reduction": 10.0,
+			"bite_interval": 2.4,
+			"wake_delay": 1.0,
+			"variants": {
+				"mossback": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"lichen_mossback": {
+					"weight": 1.0,
+					"tint": "d0d8a8",
+					"scale": 1.2,
+					"health": 18,
+					"xp": 130,
+					"lesson": 14.0,
+					"damage": 38.0,
+					"guard_reduction": 12.0,
+					"watch_radius": 12.0
+				},
+				"elder_mossback": {
+					"weight": 0.0,
+					"tint": "4c5a40",
+					"scale": 1.6,
+					"health": 34,
+					"xp": 240,
+					"lesson": 20.0,
+					"damage": 60.0,
+					"guard_reduction": 15.0,
+					"bite_interval": 2.8,
+					"aggro_radius": 4.2,
+					"watch_radius": 13.0
+				}
 			}
 		}
 	}

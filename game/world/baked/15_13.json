@@ -273,7 +273,7 @@
 	],
 	"groups": [4,4,12,4,4,7,11,4,5,7,4,4],
 	"dens": [
-		{"name":"HoltNests","creature":"bristleback","count":2,"at":[1000.0,836.0]}
+		{"name":"HoltNests","creature":"bristleback","count":2,"at":[1000.0,836.0],"variant":"bristleback"}
 	],
 	"residents": [],
 	"regions": [

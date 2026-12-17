@@ -18,6 +18,7 @@ transform = Transform3D(1.118506, 0, -0.082384, 0, 1.121536, 0, 0.082384, 0, 1.1
 [node name="ReedSouth" type="Node3D" parent="Markers" unique_id=127931862 instance=ExtResource("3_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.75, -10)
 creature = "bristleback"
+variant = "bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1973278504 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.76, -32)

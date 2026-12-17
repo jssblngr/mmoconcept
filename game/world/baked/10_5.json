@@ -209,7 +209,9 @@
 		[690.0,330.0,0.62]
 	],
 	"groups": [1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"ReedStoats","creature":"stoat","count":3,"at":[700.0,350.0],"variant":"reed_stoat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"reedsward","at":[672.0,352.0]}

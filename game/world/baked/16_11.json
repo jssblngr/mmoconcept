@@ -294,7 +294,7 @@
 	],
 	"groups": [14,16,21,18,22],
 	"dens": [
-		{"name":"HoltEast","creature":"bristleback","count":1,"at":[1064.0,704.0]}
+		{"name":"HoltEast","creature":"hound","count":3,"at":[1064.0,704.0],"variant":"holt_hound: 3, gloam_hound: 1"}
 	],
 	"residents": [],
 	"regions": [

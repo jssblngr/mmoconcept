@@ -97,9 +97,15 @@ func _draw():
 		option("pay","About those rats…",y)
 		y += 48
 	if speaker=="factor":
+		# Since 0.39 Nib buys eight goods; the panel has room for two, so it
+		# offers what you carry, two kinds at a time, in data order.
+		var offered := 0
 		for key in Wardrobe.PRICES:
+			if book.bag.get(key,0)<=0 or offered>=2:
+				continue
 			option(key,"Sell 1 %s  ·  %d glints  ·  Have %d"%[Wardrobe.ITEMS[key].title,Wardrobe.PRICES[key],book.bag.get(key,0)],y,true)
 			y += 80
+			offered += 1
 	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
 		option("root","Iri uses madder roots.",y)
 		y += 48

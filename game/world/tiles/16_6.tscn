@@ -63,6 +63,7 @@ seed = 4969
 [node name="HoltSouth" type="Node3D" parent="Markers" unique_id=2042380939 instance=ExtResource("3_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.16, -46)
 creature = "bristleback"
+variant = "black_bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=2031272464 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.1, -32)

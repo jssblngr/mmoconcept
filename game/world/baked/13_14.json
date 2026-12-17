@@ -204,7 +204,7 @@
 	],
 	"groups": [1],
 	"dens": [
-		{"name":"HighRing","creature":"bristleback","count":1,"at":[836.0,900.0]}
+		{"name":"HighRing","creature":"bristleback","count":2,"at":[836.0,900.0],"variant":"bristleback: 2, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [

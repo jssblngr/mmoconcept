@@ -14,7 +14,13 @@
 		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
 		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e"},
 		"grain": {"title": "Sun barley", "slot": "", "note": "Sweet grain from the ruined malt house.", "color": "f6c269"},
-		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"}
+		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"},
+		"hare_pelt": {"title": "Hare pelt", "slot": "", "note": "Soft and light, still smelling of clover.", "color": "b08a62"},
+		"shell": {"title": "Crab shell", "slot": "", "note": "A ridged plate, salt-white at the edges.", "color": "d8a888"},
+		"stoat_fur": {"title": "Stoat fur", "slot": "", "note": "A sleek strip, tawny on top and cream below.", "color": "c89058"},
+		"quill": {"title": "Strider quill", "slot": "", "note": "A long hollow feather-spine, stiff as a reed.", "color": "a8b0b8"},
+		"hound_hide": {"title": "Hound hide", "slot": "", "note": "Thick, dun and hard-wearing.", "color": "8a6c4c"},
+		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"}
 	},
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 	"shops": {
@@ -23,6 +29,6 @@
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5}
 	},
-	"selling": {"grain": 2, "silk": 4},
+	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4},
 	"first_pay": 3
 }

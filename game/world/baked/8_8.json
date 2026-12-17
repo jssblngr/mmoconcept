@@ -444,7 +444,9 @@
 		[568.0,512.26,0.54]
 	],
 	"groups": [16,16,16,16,14,14,14,14,1,1,14,14,14,14,16,16,16,16],
-	"dens": [],
+	"dens": [
+		{"name":"LowfoldHares","creature":"hare","count":2,"at":[545.0,540.0],"variant":"field_hare"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"lowfold","at":[544.0,544.0]}

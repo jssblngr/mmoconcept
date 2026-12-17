@@ -378,7 +378,9 @@
 		[529.2,1014.36,1.48]
 	],
 	"groups": [13,13,13,13,13,13,13,13,30,42],
-	"dens": [],
+	"dens": [
+		{"name":"RyeBarnRats","creature":"rat","count":3,"at":[548.0,975.0],"variant":"barn_rat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"ryebarrow","at":[544.0,992.0]}

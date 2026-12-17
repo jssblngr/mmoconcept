@@ -2,6 +2,7 @@ extends SceneTree
 
 const Book = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
+const Training = preload("res://training.gd")
 var failures := 0
 
 func check(ok,label):
@@ -83,16 +84,23 @@ func run():
 	b.collect("captain","Vanguard")
 	check(b.manage("Vanguard","train"),"permanent unlock")
 	# The available prey must support both sets without synthetic awards.
+	# Since 0.39 creatures stop teaching as standing grows, so the novice
+	# climbs a ladder: each kill is the weakest creature that still teaches
+	# its full amount (the strongest if none does).
 	var novice := Book.new()
 	novice.profession = "Fighter"
+	var ladder := {}
 	for pair in [["master","Fitness"],["captain","Vanguard"]]:
 		novice.collect(pair[0],pair[1])
 		check(novice.manage(pair[1],"train"),"start "+pair[1])
-		for i in 200:
-			novice.learn(f.FORMS.bristleback)
+		for i in 400:
+			var prey := weakest_teacher(novice,f.FORMS)
+			ladder[prey.kind] = true
+			novice.learn(prey)
 			if not novice.focus:
 				break
-		check(novice.exhausted==pair[1],"reachable on bristlebacks "+pair[1])
+		check(novice.exhausted==pair[1],"reachable on the region's creatures "+pair[1])
+	check(ladder.size()>=4 and ladder.has("rat"),"the ladder climbs through several kinds")
 	var h := Book.new()
 	h.bind(Encounter.new())
 	h.profession = "Healer"
@@ -137,3 +145,14 @@ func run():
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(h.file))
 	print("Training failures ",failures)
 	quit(failures)
+
+func weakest_teacher(book,forms: Dictionary) -> Dictionary:
+	var best := {}
+	var strongest := {}
+	for id in forms:
+		var form: Dictionary = forms[id]
+		if not strongest or form.lesson>strongest.lesson:
+			strongest = form
+		if Training.teaching(book.standing(),form.lesson)>=1.0 and (not best or form.lesson<best.lesson):
+			best = form
+	return best if best else strongest

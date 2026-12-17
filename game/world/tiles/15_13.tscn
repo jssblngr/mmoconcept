@@ -96,8 +96,9 @@ seed = 8310
 
 [node name="HoltNests" type="Node3D" parent="Markers" unique_id=508227129 instance=ExtResource("3_8f220")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.95, -4)
-count = 2
 creature = "bristleback"
+count = 2
+variant = "bristleback"
 
 [node name="Region" type="Node3D" parent="Markers" unique_id=1313236267 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.82, -32)

@@ -201,7 +201,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"DuneHaresSouth","creature":"hare","count":2,"at":[150.0,270.0],"variant":"dune_hare"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"south_shore","at":[160.0,288.0]}

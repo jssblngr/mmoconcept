@@ -306,7 +306,9 @@
 		[190.5,768.6,0.88]
 	],
 	"groups": [13,13,13,13,13,13,13,13],
-	"dens": [],
+	"dens": [
+		{"name":"NorthShoreCrabs","creature":"crab","count":2,"at":[150.0,800.0],"variant":"shingle_crab: 3, cove_crab: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"north_shore","at":[160.0,800.0]}

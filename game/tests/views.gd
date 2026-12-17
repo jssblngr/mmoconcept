@@ -28,7 +28,7 @@ func capture():
 		scene.sync_view()
 		await RenderingServer.frame_post_draw
 		save_frame("arch%s" % north)
-	scene.motion.point = scene.fight.spiders[0].home - Vector2.RIGHT*scene.Encounter.CONTACT
+	scene.motion.point = scene.fight.at_den("ReedSouth").home - Vector2.RIGHT*scene.Encounter.CONTACT
 	scene.fight.rng.seed = 123
 	for i in 10:
 		scene.fight.step(Vector2.RIGHT,true,1.0/60)

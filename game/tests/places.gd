@@ -121,11 +121,8 @@ static func open_line(motion,a: Vector2,b: Vector2) -> bool:
 			return false
 	return true
 
-# The bristleback whose den lies nearest the font: the first one a traveller
-# meets walking out of town, as the old town's first spider was.
+# The bristleback at the farm edge (tile 9_7), the first one a traveller
+# meets walking east out of town, as the old town's first spider was. Since
+# 0.39 its den is pinned to the plain variant and found by name.
 static func first_beast(fight):
-	var best = fight.spiders[0]
-	for s in fight.spiders:
-		if s.habitat.distance_to(fight.motion.START)<best.habitat.distance_to(fight.motion.START):
-			best = s
-	return best
+	return fight.at_den("FarmEdge")

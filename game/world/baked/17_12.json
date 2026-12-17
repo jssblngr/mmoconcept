@@ -201,7 +201,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"ElderMossback","creature":"mossback","count":1,"at":[1108.59,801.41],"variant":"elder_mossback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"Region","region":"gloamholt","at":[1112.07,801.04]}

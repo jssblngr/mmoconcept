@@ -206,7 +206,7 @@
 	],
 	"groups": [1,1,1],
 	"dens": [
-		{"name":"HighSouth","creature":"bristleback","count":1,"at":[724.0,812.0]}
+		{"name":"HighSouth","creature":"bristleback","count":1,"at":[724.0,812.0],"variant":"bristleback"}
 	],
 	"residents": [],
 	"regions": [
