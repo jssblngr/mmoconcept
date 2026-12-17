@@ -30,6 +30,19 @@ var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
 var blow := 0.0
+# 0.40 skills (training.gd apply). Zero until trained.
+var reach := 0.0          # extra metres a Healer's touch carries
+var surge := 0.0          # extra healing speed on a badly hurt companion
+var surge_below := 0.4
+var surge_spirit := 0.0   # extra Spirit per Health while surging
+var circle_radius := 0.0  # others this near the patient share the healing
+var circle_share := 0.0
+var challenge := 0.0      # metres nearer creatures count you when choosing
+var taunt := 0.0          # creatures this near you turn to you
+var fury := 0.0           # extra chance of a double blow when badly hurt
+var fury_below := 0.35
+var lore := {}            # creature kind -> [evasion, extra double-blow chance]
+var raise_depth := 14.0   # the deepest fall this Healer can raise alone
 
 # Long enough to bridge consecutive snapshots and fade on release.
 func glow():

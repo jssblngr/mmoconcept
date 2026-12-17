@@ -87,6 +87,8 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 	if not transfer(f,patient,dt):
 		blocked = true
 		return null
+	if not raised:
+		spread(f,patient,patients,last_amount)
 	if patient.player.health>=patient.player.vitality:
 		if patient==practice_patient:
 			f.log_event("Sella flexes her hand. ‘Good!’")
@@ -101,7 +103,8 @@ func select_patient(f,heading: Vector2,patients: Array):
 			continue
 		var delta: Vector2 = other.motion.point-f.motion.point
 		var score := heading.dot(delta.normalized())
-		if delta.length()<=REACH and score>best:
+		# Reach (0.40) carries a touch a little further.
+		if delta.length()<=REACH+f.player.reach and score>best:
 			var clear := true
 			for i in range(1,8):
 				if other!=practice_patient and not f.motion.clear_spot(f.motion.point+delta*(i/8.0)):
@@ -124,12 +127,18 @@ func transfer(f,patient,dt: float) -> bool:
 		patient.log_event("Deep fall. Use E to return.")
 		return false
 	var missing: float = ally.vitality-ally.health
-	var amount := minf(missing,ALLY_RATE*p.ally_speed*dt)
-	amount = minf(amount,p.spirit/SPIRIT_PER_HP)
+	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
+	var rate: float = ALLY_RATE*p.ally_speed
+	var per_hp := SPIRIT_PER_HP
+	if not raising and p.surge>0 and ally.health<ally.vitality*p.surge_below:
+		rate *= 1+p.surge
+		per_hp *= 1+p.surge_spirit
+	var amount := minf(missing,rate*dt)
+	amount = minf(amount,p.spirit/per_hp)
 	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
 	if raising:
 		amount = 20
-	var cost := RAISE_COST if raising else amount*SPIRIT_PER_HP
+	var cost := RAISE_COST if raising else amount*per_hp
 	var toll := 5.0 if raising else amount*HEALTH_PER_HP
 	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
 		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost or p.spirit<1e-9 else "Too weak. Seek Sella.")
@@ -152,6 +161,29 @@ func transfer(f,patient,dt: float) -> bool:
 		patient.log_event("A healer shares their strength.")
 	flowing = true
 	return true
+
+# Circle (0.40): others close beside the patient share part of each
+# moment's healing, for Spirit at the usual price. Never raises the fallen.
+var spread_amount := 0.0
+func spread(f,patient,patients: Array,amount: float):
+	spread_amount = 0.0
+	var p = f.player
+	if p.circle_radius<=0 or amount<=0:
+		return
+	for other in patients:
+		if other==f or other==patient or other==practice_patient:
+			continue
+		var o = other.player
+		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
+			continue
+		var give := minf(o.vitality-o.health,amount*p.circle_share)
+		give = minf(give,p.spirit/SPIRIT_PER_HP)
+		if give<=1e-9:
+			break
+		p.spirit -= give*SPIRIT_PER_HP
+		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
+		o.glow()
+		spread_amount += give
 
 func mend_self(f,dt: float):
 	var p = f.player

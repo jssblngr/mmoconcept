@@ -1,12 +1,14 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\".",
 	"residents": {
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
 			"cut": "host",
 			"size": [1, 1, 1],
 			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
-			"topics": {}
+			"topics": {
+				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others."
+			}
 		},
 		"ash": {
 			"title": "Iri  ·  Keeper of the drying frames",
@@ -14,7 +16,8 @@
 			"size": [1, 1, 1],
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
-				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests."
+				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests.",
+				"The hounds east of here?": "Leave them be. Deeper in, a woman keeps their company. She won’t speak to anyone who smells only of town."
 			}
 		},
 		"care": {
@@ -23,7 +26,8 @@
 			"size": [0.96, 0.94, 0.96],
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
-				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}."
+				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}.",
+				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Hale drills Fighters down in {threadmarket}. Others keep to themselves."
 			}
 		},
 		"master": {
@@ -40,7 +44,9 @@
 			"cut": "factor",
 			"size": [1, 1, 1],
 			"hello": "Keep your feet under you. Take these materials and press L to start. Come back when you finish.",
-			"topics": {}
+			"topics": {
+				"Is there harder training?": "There’s a man in a hollow out on {reedsward}. He only speaks to fighters who’ve bled for it. I’d leave him be."
+			}
 		},
 		"captain": {
 			"title": "Orla  ·  Fighter captain",
@@ -61,7 +67,9 @@
 			"cut": "care",
 			"size": [1, 1, 1],
 			"hello": "Stewardship favours Spirit and its recovery, with a little Mending and Health. Press L to begin.",
-			"topics": {}
+			"topics": {
+				"Can every fall be mended?": "Not by me. Some fall too far. There’s talk of someone under a broken arch out among the farms who reaches deeper. You’d want steady hands before you go looking."
+			}
 		},
 		"host": {
 			"title": "Orris  ·  The Copper Kettle",
@@ -106,8 +114,81 @@
 			"hello": "North of the dyke is {highsward}, dry and high. South is {reedsward}, wet and low. Nothing out here is finished yet, so mind the edges.",
 			"topics": {
 				"What is this place?": "Open ground between the farms and {wend}. Rocks move overnight here, and so do paths.",
-				"Anything to watch for?": "Bristlebacks. Few near the farms, more the further east you go, and most beyond {wend}."
+				"Anything to watch for?": "Bristlebacks. Few near the farms, more the further east you go, and most beyond {wend}.",
+				"The stones on the sward": "A ring of them, out on {highsward}. Nobody sits in it alone. Says who? Says everyone."
 			}
+		},
+		"bonesetter": {
+			"title": "Maud  ·  Bonesetter",
+			"cut": "care",
+			"size": [1.06, 0.93, 1.06],
+			"look": {"body": "dwarf_f", "wool": "c7b9a0", "hair": "8a8378", "skin": "c98a68"},
+			"hello": "Sit. No, not there, that’s my lunch. I set bones, and I teach Healers to reach a little further than their arms.",
+			"topics": {}
+		},
+		"drillmaster": {
+			"title": "Hale  ·  Drillmaster",
+			"cut": "factor",
+			"size": [1.12, 1.04, 1.12],
+			"look": {"body": "human", "wool": "6d3b2a", "hair": "2a1c14", "skin": "a86a4a"},
+			"hello": "Anyone can swing. I teach you to be the one they swing at, so your friends don’t have to be.",
+			"topics": {}
+		},
+		"pathfinder": {
+			"title": "Wick  ·  Cove walker",
+			"cut": "reed",
+			"size": [0.9, 0.95, 0.9],
+			"look": {"body": "halfling_f", "wool": "5b7d6e", "hair": "d9c49a", "skin": "e0ab8c"},
+			"hello": "You came in by the cut. Most do. There are other ways in and out of places, if your feet know how to ask.",
+			"topics": {}
+		},
+		"raiser": {
+			"title": "Hesk  ·  Under the arch",
+			"cut": "care",
+			"size": [0.98, 1.07, 0.98],
+			"look": {"body": "elf", "wool": "3d3a48", "hair": "e8e4dc", "skin": "d9a98a"},
+			"hello": "You smell of Tovin’s linen. I teach what to do when someone has fallen further than a touch can reach.",
+			"topics": {}
+		},
+		"ringkeeper": {
+			"title": "Oda  ·  Keeper of the ring",
+			"cut": "loom",
+			"size": [0.92, 1.02, 0.92],
+			"look": {"body": "human", "wool": "7f6aa3", "hair": "5a3d2b", "skin": "c98a68"},
+			"hello": "Two of you. Good. The stones listen better to more than one. I teach Healers to let a touch spill over.",
+			"topics": {}
+		},
+		"hollow": {
+			"title": "Varn  ·  Of the hollow",
+			"cut": "reed",
+			"size": [1.16, 1.02, 1.16],
+			"look": {"body": "dwarf_m", "wool": "40302a", "hair": "3a2418", "skin": "b87656"},
+			"hello": "You’ve bled enough to be worth talking to. Pain is a whetstone. Want to strike harder the closer you are to falling?",
+			"topics": {}
+		},
+		"houndwife": {
+			"title": "Grell  ·  Houndwife",
+			"cut": "host",
+			"size": [1.08, 0.98, 1.08],
+			"look": {"body": "human", "wool": "6b5a3e", "hair": "9a9a9a", "skin": "c48a68"},
+			"hello": "That hide. Took it yourself? Then sit. I’ll teach you how a hound thinks, which is mostly about you.",
+			"topics": {}
+		},
+		"tidekeeper": {
+			"title": "Seren  ·  Tidekeeper",
+			"cut": "loom",
+			"size": [0.95, 1.05, 0.95],
+			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
+			"hello": "The water let you through. It does that for those who listen together. I teach the walk of the shallows.",
+			"topics": {}
+		},
+		"unweaver": {
+			"title": "Ommet  ·  Unweaver",
+			"cut": "host",
+			"size": [0.94, 1.1, 0.94],
+			"look": {"body": "halfling_m", "wool": "2b2b30", "hair": "c8c0b0", "skin": "d39a76"},
+			"hello": "Lessons are knots. I can untie them, all of them, but the rope is never quite as long afterwards.",
+			"topics": {}
 		}
 	}
 }

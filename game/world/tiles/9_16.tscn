@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://evkb3tte1cki" path="res://props/grey/wall.tscn" id="3_cdcb8"]
 [ext_resource type="PackedScene" uid="uid://dclbe8dqgriix" path="res://props/grey/grove.tscn" id="4_b8387"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="5_acc8a"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="6_resid"]
 
 [node name="Tile" type="Node3D" unique_id=172866148]
 script = ExtResource("1_72a0e")
@@ -53,3 +54,7 @@ seed = 7197
 [node name="Region" type="Node3D" parent="Markers" unique_id=816969398 instance=ExtResource("5_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.19, -32)
 region = "ryebarrow"
+
+[node name="Hesk" type="Node3D" parent="Markers" unique_id=691549038 instance=ExtResource("6_resid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 1, -40)
+resident = "raiser"

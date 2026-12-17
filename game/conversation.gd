@@ -19,7 +19,7 @@ func _ready():
 	mouse_exited.connect(func(): hover = Vector2.ZERO; queue_redraw())
 	hide()
 
-func begin(id,profile):
+func begin(id,profile,context:={}):
 	book = profile
 	book.reviewing = ""
 	review = ""
@@ -28,7 +28,7 @@ func begin(id,profile):
 	# Online the server answers the greeting (shared.gd update_record).
 	message = "…"
 	if not book.viewing:
-		var greeting: Dictionary = Services.greet(book,id)
+		var greeting: Dictionary = Services.greet(book,id,context)
 		message = greeting.message
 		offers = greeting.offers
 	show()

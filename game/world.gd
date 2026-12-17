@@ -279,9 +279,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if verb=="meet":
 			g.speaker = id
 			g.book.reviewing = ""
-			result = Services.greet(g.book,id)
+			result = Services.greet(g.book,id,context(g))
 		elif g.speaker==id:
-			result = Services.answer(g.book,id,key,g.safe())
+			result = Services.answer(g.book,id,key,g.safe(),context(g))
 			g.tending = g.tending or result.has("tending")
 	else:
 		return {}
@@ -289,6 +289,16 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	g.dirty = true
 	checkpoint(g)
 	return result
+
+# What a resident may consider about who stands near (services.gd allowed):
+# other living, connected travellers within COMPANY metres.
+const COMPANY := 6.0
+func context(g: Guest) -> Dictionary:
+	var near := 0
+	for other in people.values():
+		if other!=g and other.peer and other.fight.player.health>0 and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
+			near += 1
+	return {"company":near}
 
 func advance(s):
 	if s.health<=0:
@@ -313,17 +323,39 @@ func advance(s):
 			choice = who
 			closest = 0
 			break
-		if d<nearest and Encounter.heeds(s,p):
-			nearest = d
+		# Challenge (0.40): a challenger counts as nearer than they are.
+		var seems: float = d-f.player.challenge
+		if seems<nearest and Encounter.heeds(s,p):
+			nearest = seems
 			choice = who
 	# Far from every traveller (or with none in the world): asleep.
 	s.asleep = Encounter.sleeps(s,closest)
 	if s.asleep:
 		s.quarry = ""
 		return
+	var taunter := taunting(s)
+	if taunter:
+		choice = taunter
 	s.quarry = choice
 	var owner = habitat if choice=="" else people[choice].fight
 	owner.advance_creature(s,DT)
+
+# Challenge (0.40): a roused creature turns to the nearest challenger who
+# stands within their taunt, whoever it was after.
+func taunting(s) -> String:
+	if not s.alert or not s.definition.bites:
+		return ""
+	var best := INF
+	var found := ""
+	for who in people:
+		var f = people[who].fight
+		if f.player.health<=0 or f.player.taunt<=0:
+			continue
+		var d: float = f.motion.point.distance_to(s.point)
+		if d<=f.player.taunt and d<best:
+			best = d
+			found = who
+	return found
 
 func award(s,finisher):
 	for who in s.contributors:

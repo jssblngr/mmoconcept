@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
 [ext_resource type="PackedScene" uid="uid://tw05mmkq1lpf" path="res://props/grey/tower.tscn" id="2_37da0"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="4_resid"]
+[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="5_way"]
 
 [node name="Tile" type="Node3D" unique_id=931843006]
 script = ExtResource("1_72a0e")
@@ -21,3 +23,13 @@ shade = 7
 [node name="Region" type="Node3D" parent="Markers" unique_id=259713543 instance=ExtResource("3_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, -0.07, -29.4)
 region = "netting"
+
+[node name="Ommet" type="Node3D" parent="Markers" unique_id=1934333787 instance=ExtResource("4_resid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 38.25, 1, -28.75)
+resident = "unweaver"
+
+[node name="LowTide" type="Node3D" parent="Markers" unique_id=1647004488 instance=ExtResource("5_way")]
+transform = Transform3D(0.987248, 0, 0.159192, 0, 1, 0, -0.159192, 0, 0.987248, 55, 1, -29.5)
+rank = 2
+length = 32.0
+width = 2.4

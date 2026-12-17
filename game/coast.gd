@@ -658,10 +658,14 @@ func converse(id: String):
 	stop()
 	if panel.visible:
 		panel.toggle()
-	talk.begin(id,book)
+	talk.begin(id,book,context())
 	if net:
 		net.send("meet",id)
 	persist()
+
+# Solo play: who stands near, for residents who care (services.gd allowed).
+func context() -> Dictionary:
+	return {"company":0}
 
 func respond(key: String):
 	var id := talk.speaker
@@ -671,7 +675,7 @@ func respond(key: String):
 	if net:
 		net.send("answer",id,key)
 		return
-	var result := Services.answer(book,id,key,safe())
+	var result := Services.answer(book,id,key,safe(),context())
 	apply_answer(result)
 	refresh()
 	persist()

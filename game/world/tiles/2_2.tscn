@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
 [ext_resource type="PackedScene" uid="uid://jd3um8sb2j0b" path="res://props/rocks/shale_round.tscn" id="2_fe652"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="4_resid"]
 
 [node name="Tile" type="Node3D" unique_id=520938473]
 script = ExtResource("1_72a0e")
@@ -20,3 +21,7 @@ transform = Transform3D(0.831091, 0, 0.773012, 0, 1.135015, 0, -0.773012, 0, 0.8
 [node name="Region" type="Node3D" parent="Markers" unique_id=432055844 instance=ExtResource("3_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.42, -32)
 region = "south_shore"
+
+[node name="Wick" type="Node3D" parent="Markers" unique_id=1745491175 instance=ExtResource("4_resid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 62, 1, -39.5)
+resident = "pathfinder"

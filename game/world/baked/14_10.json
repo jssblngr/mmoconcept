@@ -207,5 +207,8 @@
 		{"name":"Region","region":"wend","at":[928.0,672.0]}
 	],
 	"arrivals": [],
-	"fonts": []
+	"fonts": [],
+	"ways": [
+		{"name":"WendFord","rank":1,"a":[928.0,700.0],"b":[958.0,700.0],"r":1.2}
+	]
 }

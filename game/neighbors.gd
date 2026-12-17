@@ -19,6 +19,7 @@ func populate(land,visuals:=true):
 		var actor := Traveler.new()
 		add_child(actor)
 		actor.beard = id in ["host","master"]
+		actor.look = person.get("look",[])
 		actor.dress(person.cut,"")
 		actor.position = land.at(p.x,p.y)
 		actor.rotation.y = PI

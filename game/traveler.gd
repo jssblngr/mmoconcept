@@ -152,6 +152,9 @@ var wearing: Array = []
 var hooded := false
 # Residents may wear a beard; a character creator would set this too.
 var beard := false
+# A resident's own colours and body ([wool, hair, skin, body]), from
+# residents.json look (0.40). Empty: the cut's usual colours.
+var look: Array = []
 
 func outfit_from(book):
 	var w = book.worn
@@ -177,7 +180,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	if attire==next:
 		return
 	attire = next
-	var resident: Array = RESIDENTS.get(cut,[])
+	var resident: Array = look if look and cut!="" else RESIDENTS.get(cut,[])
 	if resident and body!=resident[3]:
 		shape(resident[3])
 	# The trial FBX includes its clothing. Keep the real equipment for the return trip.

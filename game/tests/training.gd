@@ -30,7 +30,13 @@ func run():
 	b.collect("guard","Poise")
 	b.collect("master","Fitness")
 	b.collect("captain","Aim")
-	check(not b.focus and b.materials.size()==3 and "Aim" not in b.materials,"capacity and no auto-study")
+	# 0.40: five sets fit in the ledger (three before).
+	b.collect("captain","Force")
+	b.collect("captain","Endurance")
+	check(not b.focus and b.materials.size()==5 and "Aim" in b.materials and "Endurance" not in b.materials,"capacity and no auto-study")
+	b.manage("Force","remove")
+	b.manage("Aim","remove")
+	check(b.materials.size()==3,"back to the three the rest of this test expects")
 	scene.open_bag(true)
 	var panel = scene.panel
 	await process_frame

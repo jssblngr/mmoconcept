@@ -41,6 +41,13 @@ var prop_circles := 0             # circles[0 .. prop_circles) come from the bak
 var circle_groups := PackedInt32Array()  # how many of those each prop (or marker) gave, in order
 var dens := []           # {tile, name, creature, count, variant, at}
 var residents := {}      # resident id -> {tile, name, at}
+var ways := []           # concealed ways (0.40): {tile, name, rank, a, b, r, site}
+var sites := []          # parts of shared discoveries (0.40): {tile, name, site, part, at}
+# Shared discoveries open now (world/site.gd), shared by every motion on
+# this map: the server's world and each client's own copy of the map.
+var open_sites := {}
+# Discoveries the code has rules for (world/site.gd).
+const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
 var fonts := []          # {tile, name, at}
@@ -117,7 +124,7 @@ static func load_from(folder: String):
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ways","sites"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -191,6 +198,14 @@ func add(key: Vector2i,data: Dictionary):
 		arrivals.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
 	for d in data.get("fonts",[]):
 		fonts.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in data.get("ways",[]):
+		var way := {"tile":key,"name":str(d.get("name","")),"rank":int(d.get("rank",1)),"a":point(d.get("a")),"b":point(d.get("b")),"r":float(d.get("r",1.0)),"site":str(d.get("site",""))}
+		if ways.any(func(w): return w.name==way.name):
+			say(key,'concealed way "%s": another way already has this name. Give each its own.' % way.name)
+			continue
+		ways.append(way)
+	for d in data.get("sites",[]):
+		sites.append({"tile":key,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
 
 # Once every tile is added: the shore circles of all of them.
 func shores():
@@ -605,6 +620,19 @@ func check() -> Array[String]:
 	for f in fonts:
 		if blocked(f.at):
 			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
+	# Concealed and shared ways (0.40): both ends on ground anyone can stand
+	# on, so nobody who walks one ends up where they cannot leave.
+	for w in ways:
+		var where := 'concealed way "%s"' % w.name
+		if blocked(w.a) or blocked(w.b):
+			found.append('%s, %s: both ends should be on open ground. Lengthen it or move it so neither end is in water or cliff.' % [label(w.tile),where])
+		if w.site and w.site not in SITES:
+			found.append('%s, %s: "%s" is not a discovery the game knows (%s).' % [label(w.tile),where,w.site,", ".join(SITES)])
+	for d in sites:
+		if d.site not in SITES:
+			found.append('%s, discovery marker "%s": "%s" is not a discovery the game knows (%s).' % [label(d.tile),d.name,d.site,", ".join(SITES)])
+		elif blocked(d.at):
+			found.append('%s, discovery marker "%s" stands on water or cliff. Move it onto open ground.' % [label(d.tile),d.name])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:

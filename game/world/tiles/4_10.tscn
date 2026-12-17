@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhysdgc4tg3cc" path="res://props/grey/house_large.tscn" id="4_fd8e1"]
 [ext_resource type="PackedScene" uid="uid://dp3ra44e13hci" path="res://props/grey/house_medium.tscn" id="5_f79a3"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="6_acc8a"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="7_resid"]
 
 [node name="Tile" type="Node3D" unique_id=334334891]
 script = ExtResource("1_72a0e")
@@ -177,3 +178,7 @@ region = "bellward"
 [node name="Region3" type="Node3D" parent="Markers" unique_id=1744226192 instance=ExtResource("6_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.7, 1.1, -49.93)
 region = "bellward"
+
+[node name="Maud" type="Node3D" parent="Markers" unique_id=987930327 instance=ExtResource("7_resid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 38, 1, -28)
+resident = "bonesetter"

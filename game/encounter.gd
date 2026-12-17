@@ -596,14 +596,15 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 		if other.health>0 and next.distance_to(other.point)<spacing:
 			next = other.point + other.point.direction_to(next)*spacing
 	if next != s.point:
-		s.point = motion.constrain(s.point,next)
+		s.point = motion.constrain(s.point,next,false)
 
 func bite(s: Creature, direction: Vector2):
 	s.cooldown = s.definition.bite_interval
 	s.lunge = .28
 	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
-	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge:
+	var lore = player.lore.get(s.definition.get("kind",""))
+	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge+(lore[0] if lore else 0.0):
 		log_event("You evade the bite.")
 		return
 	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)
@@ -703,7 +704,7 @@ func strike(who:="",tick:=0):
 				target.contributors[who] = tick
 				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
 					target.quarry = who
-			var damage := 2 if player.bonus_hit>0 and rng.randf()<player.bonus_hit else 1
+			var damage := 2 if rng_double(target) else 1
 			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
@@ -714,6 +715,21 @@ func strike(who:="",tick:=0):
 				defeated.emit(target.definition,target.point)
 			else:
 				log_event("You strike the %s." % target.definition.name)
+
+# A second blow: Force, Vanguard and Fitness always; Fury when badly hurt
+# and a creature study against its kind (0.40). Draws from the generator only
+# when there is a chance, so seeded replays without them are unchanged.
+func rng_double(target: Creature) -> bool:
+	var chance := player.bonus_hit
+	var extra := 0.0
+	if player.fury>0 and player.health<player.vitality*player.fury_below:
+		extra = player.fury
+	var lore = player.lore.get(target.definition.get("kind",""))
+	if lore:
+		extra = 1-(1-extra)*(1-lore[1])
+	if extra>0:
+		chance = 1-(1-chance)*(1-extra)
+	return chance>0 and rng.randf()<chance
 
 func retaliate(who:="",tick:=0):
 	for s in actors:

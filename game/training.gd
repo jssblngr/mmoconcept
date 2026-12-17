@@ -12,14 +12,30 @@ static var DEPARTURE: Dictionary = DATA.departure
 # Combat standing and the fading of what creatures teach (0.39). Hidden:
 # computed and used on the server only, never sent. docs/economy.md.
 static var STANDING: Dictionary = DATA.standing
+# How deep a fall a Healer can raise from (0.40, care.gd). docs/economy.md.
+static var RAISING: Dictionary = DATA.raising
+# The unteacher's price (0.40, wardrobe.gd unlearn).
+static var UNTRAINING: Dictionary = DATA.untraining
 
 # Hidden combat standing: completed ranks weighted by skill, plus the ranks
 # saved experience would buy.
+# Since 0.40 the gentle skills (healing, reserves, Pathfinding) count fully
+# up to gentle_from together and then ever more slowly, so a traveller who
+# spreads across many of them is not starved of creatures to learn from.
 static func standing(xp: Dictionary,unspent: int) -> float:
 	var total := 0.0
+	var gentle := 0.0
 	for skill in xp:
-		total += STANDING.weights.get(skill,0.0)*rank(xp[skill])
-	return total+STANDING.unspent*rank(unspent)
+		var part: float = STANDING.weights.get(skill,0.0)*rank(xp[skill])
+		if skill in STANDING.gentle:
+			gentle += part
+		else:
+			total += part
+	var knee: float = STANDING.gentle_from
+	var scale: float = STANDING.gentle_scale
+	if gentle>knee and scale>0:
+		gentle = knee+scale*log(1+(gentle-knee)/scale)
+	return total+gentle+STANDING.unspent*rank(unspent)
 
 # How much of a creature's xp a kill teaches at this standing: 1 at or
 # below its lesson, a little more well above you (capped), fading smoothly
@@ -35,6 +51,13 @@ static func teaching(at: float,lesson: float) -> float:
 # nothing from creatures far above them.
 static func reaching(at: float,lesson: float) -> float:
 	return minf(1.0,teaching(at,lesson))*(1.0-smoothstep(STANDING.share_from,STANDING.share_to,lesson-at))
+
+# Ranks completed in the skills a teacher teaches (remarks, requires).
+static func ranks_with(xp: Dictionary,id: String) -> int:
+	var total := 0
+	for skill in COURSES.get(id,{}).get("skills",{}):
+		total += rank(xp.get(skill,0))
+	return total
 
 static func teacher(role: String,skill: String) -> String:
 	for id in COURSES:
@@ -54,8 +77,20 @@ static func batch(role: String,skill: String) -> int:
 	# A legacy Traveller may still carry restricted material.
 	return COURSES[id].lessons if id else 2
 
+# The most ranks a skill can ever reach, or 0 for no end (teachers.json caps).
+static func cap(skill: String) -> int:
+	if skill=="Fitness":
+		return FITNESS_CAP
+	for id in COURSES:
+		if COURSES[id].caps.has(skill):
+			return COURSES[id].caps[skill]
+	return 0
+
 static func limit(role: String,skill: String,level: int) -> int:
-	return FITNESS_CAP if skill=="Fitness" else level+batch(role,skill)
+	if skill=="Fitness":
+		return FITNESS_CAP
+	var most := cap(skill)
+	return mini(most,level+batch(role,skill)) if most>0 else level+batch(role,skill)
 
 static func eligible(role: String,skill: String,xp: Dictionary) -> bool:
 	if not teacher(role,skill):
@@ -64,34 +99,94 @@ static func eligible(role: String,skill: String,xp: Dictionary) -> bool:
 	return skill!="Vanguard" or rank(xp.get("Fitness",0))>=(4 if "Vanguard" in xp else FITNESS_CAP)
 
 static func spirit_max(xp: Dictionary) -> float:
-	return 100+RANKS.Spirit.spirit*(rank(xp.get("Spirit",0))+RANKS.Stewardship.Spirit*rank(xp.get("Stewardship",0)))
+	return 100+RANKS.Spirit.spirit*effective(levels(xp)).get("Spirit",0.0)
+
+# The six physical skills Fitness and Vanguard spread over.
+const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
+# Skills that add a share of a rank to other skills (their ranks entry names
+# skills). Since 0.40 any number of them, in data.
+const BLENDS := ["Stewardship","Wellspring","Tidewalking"]
+# A creature study and the kind of creature it is about (creatures.json).
+const LORE := {"Houndlore":"hound"}
+
+static func levels(xp: Dictionary) -> Dictionary:
+	var out := {}
+	for key in xp:
+		out[key] = rank(xp[key])
+	return out
+
+# Ranks as they count for each skill's effect: a skill's own ranks plus the
+# shares Fitness, Vanguard and the blends add to it.
+static func effective(given: Dictionary) -> Dictionary:
+	var e := RANKS
+	var out := {}
+	for key in given:
+		out[key] = float(given[key])
+	var physical: float = (e.Fitness.physical*given.get("Fitness",0)+e.Vanguard.physical*given.get("Vanguard",0))/6.0
+	for skill in PHYSICAL:
+		out[skill] = out.get(skill,0.0)+physical
+	for blend in BLENDS:
+		if given.get(blend,0)>0 and e.has(blend):
+			for skill in e[blend]:
+				out[skill] = out.get(skill,0.0)+e[blend][skill]*given[blend]
+	return out
+
+# How deep a fall this traveller can raise someone from (care.gd, 0.40).
+static func raise_depth(xp: Dictionary) -> float:
+	var r: Dictionary = DATA.raising
+	var at := effective(levels(xp))
+	return r.light+RANKS.Raising.depth*at.get("Raising",0.0)+r.per_mending*at.get("Mending",0.0)
+
+# Which concealed ways (map.gd ways) this traveller's feet know.
+static func passes(xp: Dictionary,ways: Array) -> Dictionary:
+	var known: float = RANKS.Pathfinding.ways*effective(levels(xp)).get("Pathfinding",0.0)
+	var out := {}
+	for way in ways:
+		if not way.get("site","") and known+1e-6>=way.rank:
+			out[way.name] = true
+	return out
 
 static func apply(p,role: String,xp: Dictionary):
-	var levels := {}
+	var held := levels(xp)
 	var total := 0
-	for key in xp:
-		levels[key] = rank(xp[key])
-		total += levels[key]
+	for key in held:
+		total += held[key]
 	var growth := float(total)/(100+total)
 	var e := RANKS
-	# Fitness and Vanguard spread over the six physical skills.
-	var physical: float = (e.Fitness.physical*levels.get("Fitness",0)+e.Vanguard.physical*levels.get("Vanguard",0))/6.0
-	var care: int = levels.get("Stewardship",0)
-	var steward: Dictionary = e.Stewardship
-	p.vitality = 100+e.Endurance.health*(levels.Endurance+physical+steward.Endurance*care)
-	p.capacity = 100+e.Poise.balance*(levels.Poise+physical)
-	p.recovery = p.REGEN+e.Footwork.balance_per_second*(levels.get("Footwork",0)+physical)
+	var at := effective(held)
+	p.vitality = 100+e.Endurance.health*at.Endurance+e.Fury.health*at.get("Fury",0.0)
+	p.capacity = 100+e.Poise.balance*at.Poise
+	p.recovery = p.REGEN+e.Footwork.balance_per_second*at.Footwork
 	p.swing_cost = p.COST
 	if role=="Fighter":
 		p.recovery += 3+4*growth
 		p.swing_cost -= 2
 	elif role=="Healer":
 		p.swing_cost += 1+26*growth
-	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*(levels.get("Aim",0)+physical))
-	p.dodge = e.Dodge.evasion_limit*(1-1/(1+e.Dodge.evasion*(levels.get("Dodge",0)+physical)))
-	p.bonus_hit = 1-1/(1+e.Force.extra_damage*(levels.get("Force",0)+physical))
-	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*levels.get("Renewal",0))
-	p.spirit_max = spirit_max(xp)
-	p.spirit_rate = 4+e.Flow.spirit_per_second*(levels.get("Flow",0)+steward.Flow*care)
-	p.ally_speed = 1+minf(e.Mending.heal_others_limit,e.Mending.heal_others*(levels.get("Mending",0)+steward.Mending*care))
-	p.self_speed = 1+e.Solace.heal_self*levels.get("Solace",0)
+	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
+	p.dodge = e.Dodge.evasion_limit*(1-1/(1+e.Dodge.evasion*at.Dodge))
+	p.bonus_hit = 1-1/(1+e.Force.extra_damage*at.Force)
+	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
+	p.spirit_max = 100+e.Spirit.spirit*at.get("Spirit",0.0)
+	p.spirit_rate = 4+e.Flow.spirit_per_second*at.get("Flow",0.0)
+	p.ally_speed = 1+minf(e.Mending.heal_others_limit,e.Mending.heal_others*at.get("Mending",0.0))
+	p.self_speed = 1+e.Solace.heal_self*at.get("Solace",0.0)
+	# 0.40 skills. Each is 0 until trained.
+	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))
+	p.surge = minf(e.Surge.speed_limit,e.Surge.speed*at.get("Surge",0.0))
+	p.surge_below = e.Surge.below
+	p.surge_spirit = e.Surge.spirit
+	var circle: float = at.get("Circle",0.0)
+	p.circle_radius = minf(e.Circle.radius_limit,e.Circle.radius+e.Circle.radius_per_rank*circle) if circle>0 else 0.0
+	p.circle_share = minf(e.Circle.share_limit,e.Circle.share+e.Circle.share_per_rank*circle) if circle>0 else 0.0
+	var challenge: float = at.get("Challenge",0.0)
+	p.challenge = minf(e.Challenge.pull_limit,e.Challenge.pull*challenge)
+	p.taunt = minf(e.Challenge.taunt_limit,e.Challenge.taunt+e.Challenge.taunt_per_rank*challenge) if challenge>0 else 0.0
+	p.fury = minf(e.Fury.extra_damage_limit,e.Fury.extra_damage*at.get("Fury",0.0))
+	p.fury_below = e.Fury.below
+	p.lore = {}
+	for skill in LORE:
+		var known: float = at.get(skill,0.0)
+		if known>0:
+			p.lore[LORE[skill]] = [minf(e[skill].evasion_limit,e[skill].evasion*known),minf(e[skill].extra_damage_limit,e[skill].extra_damage*known)]
+	p.raise_depth = raise_depth(xp)

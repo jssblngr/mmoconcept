@@ -19,6 +19,7 @@ const DT := 1.0/60
 const CELL := .5
 # The first shared encounter (0.40) is kept for this tile; nothing is built there.
 const ENCOUNTER_SITE := Vector2i(2,15)
+const BEYOND := {"unweaver":"LowTide","tidekeeper":"Causeway"}
 
 var failures := 0
 var map
@@ -162,6 +163,17 @@ func closed():
 func everyone_reachable():
 	for id in map.residents:
 		var at: Vector2 = map.residents[id].at
+		# 0.40: two residents stand beyond ways only some can walk (the
+		# low-tide path needs Pathfinding, the causeway the lagoon's shared
+		# discovery). Its shore end is reachable on foot and they stand by
+		# its far end; tests/ways.gd and tests/lagoon.gd walk them.
+		if BEYOND.has(id):
+			var way: Dictionary = map.ways.filter(func(w): return w.name==BEYOND[id])[0]
+			# Either end may be the shore end of a plain way.
+			var near: Vector2 = way.a if reachable_near(way.a,.5) else way.b
+			var far: Vector2 = way.b if near==way.a else way.a
+			check(reachable_near(near,.5) and at.distance_to(far)<8 and motion.clear_spot(far),"resident %s stands beyond the %s, which starts on foot from the font" % [id,way.name])
+			continue
 		check(reachable_near(at,Residents.REACH-.25),"resident %s can be reached on foot from the font" % id)
 		check(Residents.PEOPLE[id].place==at,"resident %s stands at their marker" % id)
 	for id in Residents.PEOPLE:
@@ -339,8 +351,12 @@ func roads():
 func encounter_site():
 	var data: Dictionary = map.tiles[ENCOUNTER_SITE].data
 	var baked = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+Map.tile_name(ENCOUNTER_SITE)+".json"))
-	var markers: int = data.get("dens",[]).size()+data.get("residents",[]).size()+data.get("fonts",[]).size()+data.get("arrivals",[]).size()
-	check(baked is Dictionary and baked.get("circles",[]).is_empty() and markers==0,"tile %s is left empty for the first shared encounter" % Map.tile_name(ENCOUNTER_SITE))
+	# 0.40: the lagoon now holds its shared discovery: the pool's stones, the
+	# causeway and the teacher on the islet, and nothing else.
+	var markers: int = data.get("dens",[]).size()+data.get("fonts",[]).size()+data.get("arrivals",[]).size()
+	var parts: Array = data.get("sites",[]).map(func(d): return d.part)
+	check(baked is Dictionary and baked.get("circles",[]).size()==1 and markers==0 and data.get("residents",[]).size()==1,"tile %s holds only the shared discovery" % Map.tile_name(ENCOUNTER_SITE))
+	check(parts.count("stone")==2 and parts.count("spring")==1 and parts.count("centre")==1 and data.get("ways",[]).size()==1,"the pool has two stones, a spring, a centre and a causeway")
 	var water := 0
 	var sand := 0
 	for k in map.tiles[ENCOUNTER_SITE].kinds:

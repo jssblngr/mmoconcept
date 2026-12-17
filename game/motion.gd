@@ -120,7 +120,35 @@ func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
 				return resolve_circles(start,everything)
 	return next
 
-func constrain(origin: Vector2, next: Vector2) -> Vector2:
+# Concealed ways (map.gd ways) this walker knows, by name: set from the
+# traveller's Pathfinding by the server (wardrobe.gd apply_training) and
+# told to their own client for prediction. Creatures never pass.
+var passes := {}
+
+# Whether a step from origin to p may use a way: one this walker knows, one
+# a shared discovery holds open, or, on a closed shared way, a step back
+# toward its shore end (so it can never trap anyone).
+func opening(p: Vector2,origin:=Vector2.INF) -> bool:
+	if passes.is_empty() and map.ways.is_empty():
+		return false
+	for way in map.ways:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,way.a,way.b))>way.r:
+			continue
+		if way.site:
+			if map.open_sites.has(way.site) or (origin.is_finite() and p.distance_to(way.a)<origin.distance_to(way.a)-1e-6):
+				return true
+		elif passes.has(way.name):
+			return true
+	return false
+
+# walker is false for creatures: they never take a concealed way.
+func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
+	if walker and opening(next,origin):
+		# Inside a way this walker knows: water, rock and shore do not stop
+		# them there. Walls still do, and nothing lies beyond the tiles.
+		if not lines.is_empty():
+			next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
+		return next if map.covers(next) else origin
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))

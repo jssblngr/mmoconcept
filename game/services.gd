@@ -3,6 +3,7 @@ extends RefCounted
 const Wardrobe = preload("res://wardrobe.gd")
 const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
+const Training = preload("res://training.gd")
 
 # Choosing to return to the font. Solo play and the server both come here;
 # a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
@@ -41,9 +42,11 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 # Opening a conversation. Decided where the traveller's record lives (the
 # server online, the game solo), because hidden teachers and the options a
 # teacher offers depend on things the client is not told.
-static func greet(book,id: String) -> Dictionary:
+static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
+	if not allowed(book,id,context):
+		message = Training.COURSES[id].lines.refuse
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 	if id in Wardrobe.Training.COURSES:
@@ -54,15 +57,57 @@ static func greet(book,id: String) -> Dictionary:
 		message = "Welcome back. "+message
 	else:
 		book.visits.append(id)
-	return {"message":message,"offers":offers(book,id),"review":""}
+	return {"message":message,"offers":offers(book,id,context),"review":""}
+
+# Whether a teacher will teach this traveller now (teachers.json requires).
+# Decided where the record lives; the client is never told the rule.
+# context.company: other travellers standing near (world.gd company()).
+static func allowed(book,id: String,context:={}) -> bool:
+	var course = Training.COURSES.get(id)
+	if not course:
+		return true
+	var r: Dictionary = course.requires
+	if r.has("company") and context.get("company",0)<r.company:
+		return false
+	if r.has("standing") and book.standing()<r.standing:
+		return false
+	if r.has("carrying") and book.bag.get(r.carrying,0)<=0:
+		return false
+	if r.has("trained_with") and Training.ranks_with(book.lessons,r.trained_with)<r.trained_ranks:
+		return false
+	return true
+
+# What a teacher says when asked how you are doing: their remark for the
+# ranks you have completed with them, and whether you need fresh materials
+# or they have nothing more for you. Words only (content.gd checks).
+static func remark(book,id: String) -> String:
+	var course = Training.COURSES[id]
+	var done := Training.ranks_with(book.lessons,id)
+	var line := ""
+	for pair in course.remarks:
+		if done>=pair[0]:
+			line = pair[1]
+	var capped := true
+	var spent := false
+	for skill in course.skills:
+		var top := Training.cap(skill)
+		if top<=0 or book.level(skill)<top:
+			capped = false
+			if skill in book.materials and book.materials[skill]<=book.level(skill):
+				spent = true
+	if capped:
+		line += " "+course.lines.done
+	elif spent:
+		line += " "+course.lines.fresh
+	return line
 
 # The lessons a teacher offers this traveller now: [key, label] pairs.
-static func offers(book,id: String) -> Array:
+static func offers(book,id: String,context:={}) -> Array:
 	var list := []
 	if id not in Wardrobe.Training.COURSES:
 		return list
 	var course = Wardrobe.Training.COURSES[id]
-	if course.role not in ["",book.profession]:
+	if course.role not in ["",book.profession] or not allowed(book,id,context):
 		return list
 	for skill in course.skills:
 		var label: String = course.skills[skill]
@@ -70,17 +115,20 @@ static func offers(book,id: String) -> Array:
 			label = "Finish Bram’s Fitness"
 		elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
 			label = "Mastered"
+		elif Training.cap(skill)>0 and book.level(skill)>=Training.cap(skill):
+			label = "Nothing more"
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
 		list.append([skill,skill+"  ·  "+label])
+	list.append(["progress",Training.DATA.progress])
 	return list
 
-static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
-	var result := reply(book,id,key,safe)
-	result.offers = offers(book,id)
+static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
+	var result := reply(book,id,key,safe,context)
+	result.offers = offers(book,id,context)
 	return result
 
-static func reply(book,id: String,key: String,safe: bool) -> Dictionary:
+static func reply(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := {}
 	var fight = book.fight
 	var person = Residents.PEOPLE[id]
@@ -124,6 +172,10 @@ static func reply(book,id: String,key: String,safe: bool) -> Dictionary:
 			result.close = true
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
+	elif id in Training.COURSES and not allowed(book,id,context):
+		result.message = Training.COURSES[id].lines.refuse
+	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:
+		result.message = remark(book,id)
 	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:
 		result.message = book.collect(id,key)
 	elif id=="host" and key=="pay" and book.wages():

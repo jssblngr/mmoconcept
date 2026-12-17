@@ -27,6 +27,8 @@ const MARKERS := {
 	"res://world/markers/region.gd":"region",
 	"res://world/markers/arrival.gd":"arrival",
 	"res://world/markers/font.gd":"font",
+	"res://world/markers/way.gd":"way",
+	"res://world/markers/site.gd":"site",
 }
 const RESIDENT := .24
 const ABOUT := "Written by the game from world/tiles/%s.tscn and its pictures whenever they change. Do not edit: change the tile and press F5."
@@ -248,7 +250,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ways":[],"sites":[],"used":[]}
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
 	# Bridges and piers make the water under them walkable deck.
@@ -267,6 +269,11 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 	data["heights"] = rows
 	for group in ["circles","groups","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
+	# Concealed ways (0.40): written only on tiles that have one.
+	if found.ways:
+		data["ways"] = found.ways
+	if found.sites:
+		data["sites"] = found.sites
 	# Where a traveller walks on a deck, they stand on its planks, not on the
 	# water's floor: [east, north, its width axis (east, north), its length
 	# axis (east, north), half width, half length, top height] for each.
@@ -333,6 +340,14 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 				"region": found.regions.append({"name":name,"region":str(child.region),"at":spot})
 				"arrival": found.arrivals.append({"name":name,"at":spot})
 				"font": found.fonts.append({"name":name,"at":spot})
+				"way":
+					var along := Vector2(t.basis.x.x,-t.basis.x.z).normalized()*float(child.length)*.5
+					var way := {"name":name,"rank":int(child.rank),"a":[snappedf(at.x-along.x,.001),snappedf(at.y-along.y,.001)],
+						"b":[snappedf(at.x+along.x,.001),snappedf(at.y+along.y,.001)],"r":snappedf(float(child.width)*.5,.001)}
+					if str(child.site)!="":
+						way["site"] = str(child.site)
+					found.ways.append(way)
+				"site": found.sites.append({"name":name,"site":str(child.site),"part":str(child.part),"at":spot})
 			continue
 		if script==Footprint:
 			add_circles(found,corner,t,[Vector3(0,0,child.radius)])
@@ -472,6 +487,10 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 	# Only tiles with a bridge or pier carry decks, so the rest stay as they were.
 	if data.get("decks"):
 		groups.append("decks")
+	if data.get("ways"):
+		groups.append("ways")
+	if data.get("sites"):
+		groups.append("sites")
 	for g in groups.size():
 		var group: String = groups[g]
 		var items: Array = data[group]

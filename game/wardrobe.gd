@@ -112,8 +112,12 @@ func apply_training():
 		p.capacity = stats.get("capacity",p.capacity)
 		p.swing_cost = stats.get("swing_cost",p.swing_cost)
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
+		fight.motion.passes = {}
+		for way in seen.get("ways",[]):
+			fight.motion.passes[way] = true
 		return
 	Training.apply(fight.player,profession,lessons)
+	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
 
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
@@ -137,7 +141,7 @@ func collect(id: String,skill: String) -> String:
 	var rank := level(skill)
 	var limit := Training.limit(profession,skill,rank)
 	if rank>=limit:
-		return "You’ve mastered Fitness."
+		return "You’ve mastered Fitness." if skill=="Fitness" else Training.COURSES[id].lines.done
 	if materials.get(skill,0)>rank:
 		return "You still have material. Press L to train."
 	if skill not in materials and materials.size()>=Training.SLOTS:
@@ -350,7 +354,8 @@ func view() -> Dictionary:
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
 	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
-		"learned":practice>0,"wage":wage_due(),"rows":ledger_rows(),"stats":stats}
+		"learned":practice>0,"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
+		"ways":fight.motion.passes.keys() if fight else []}
 
 # Online clients only. Never used by the server or solo play.
 func restore_view(data: Dictionary):

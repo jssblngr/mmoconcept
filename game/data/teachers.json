@@ -1,7 +1,8 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A new skill name needs a programmer, because the game must be told what it does. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
-	"ledger_slots": 3,
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
+	"ledger_slots": 5,
 	"fitness_cap": 7,
+	"progress": "How am I doing?",
 	"departure": {
 		"fraction_of_next_lesson": 0.5,
 		"untrained": 12,
@@ -10,7 +11,7 @@
 		"on_cleared": "The font’s price is paid."
 	},
 	"standing": {
-		"about": "Combat standing is hidden and never shown. It is the sum, over every skill, of the ranks completed times that skill's weight, plus the ranks the experience saved but not yet trained would buy, times unspent. Attack skills count fully, defence and balance partly, healing and other skills little, so builds outgrow creatures at different rates. A kill teaches a creature's full xp while its lesson (creatures.json) is at or above your standing; above you it teaches above_per_rank more for each rank of difference, up to above_most more; below you it fades smoothly to nothing once you are fade_over beyond it. Below little_below of the full amount the log says the creature had little left to teach. Sharing: a companion receives a share of your gain only as far as the creature still teaches them (never more than its full amount), and less and less as the creature stands more than share_from above them, nothing at share_to above them, so a strong friend cannot carry a newcomer through creatures far beyond them.",
+		"about": "Combat standing is hidden and never shown. It is the sum, over every skill, of the ranks completed times that skill's weight, plus the ranks the experience saved but not yet trained would buy, times unspent. Attack skills count fully, defence and balance partly, healing and other skills little, so builds outgrow creatures at different rates. A kill teaches a creature's full xp while its lesson (creatures.json) is at or above your standing; above you it teaches above_per_rank more for each rank of difference, up to above_most more; below you it fades smoothly to nothing once you are fade_over beyond it. Below little_below of the full amount the log says the creature had little left to teach. Sharing: a companion receives a share of your gain only as far as the creature still teaches them (never more than its full amount), and less and less as the creature stands more than share_from above them, nothing at share_to above them, so a strong friend cannot carry a newcomer through creatures far beyond them. Since 0.40 the gentle skills (healing, reserves and Pathfinding) count fully until together they reach gentle_from, then ever more slowly (gentle_scale sets how slowly), so a traveller who spreads across many of them is not starved of creatures to learn from. Every skill still counts, and unspent experience always counts in full.",
 		"weights": {
 			"Fitness": 1.0,
 			"Vanguard": 1.0,
@@ -25,7 +26,17 @@
 			"Flow": 0.15,
 			"Mending": 0.15,
 			"Solace": 0.15,
-			"Stewardship": 0.2
+			"Stewardship": 0.2,
+			"Reach": 0.15,
+			"Surge": 0.15,
+			"Circle": 0.15,
+			"Raising": 0.15,
+			"Wellspring": 0.2,
+			"Challenge": 0.5,
+			"Fury": 1.0,
+			"Pathfinding": 0.1,
+			"Houndlore": 0.6,
+			"Tidewalking": 0.4
 		},
 		"unspent": 1.0,
 		"fade_over": 3.0,
@@ -33,7 +44,40 @@
 		"above_most": 0.25,
 		"little_below": 0.34,
 		"share_from": 6.0,
-		"share_to": 10.0
+		"share_to": 10.0,
+		"gentle": ["Renewal", "Spirit", "Flow", "Mending", "Solace", "Stewardship", "Reach", "Surge", "Circle", "Raising", "Wellspring", "Pathfinding"],
+		"gentle_from": 2.0,
+		"gentle_scale": 2.5
+	},
+	"raising": {
+		"about": "How deep a fall a Healer can raise someone from. A fall's depth is the blow that felled them, deepening by deepen_per_minute for every minute they lie there, up to deepest. One Healer raises a fall no deeper than light plus their Raising (ranks: depth per rank) plus per_mending for each rank of Mending. Healers pressing the same fallen traveller within together seconds of each other add helpers of each other's reach beyond the strongest. A raise costs cost Spirit plus cost_per_depth for every point of depth beyond light. Lines: beyond (to a Healer who cannot reach), almost (to a Healer who nearly can: another Healer's hand would do it), wait (to the fallen when a Healer nearby could raise them), alone (to the fallen when nobody nearby could), depart (the fallen's reminder that E returns them). No numbers in lines.",
+		"light": 14,
+		"per_mending": 0.5,
+		"deepen_per_minute": 4,
+		"deepest": 60,
+		"helpers": 0.6,
+		"together": 0.6,
+		"cost": 32,
+		"cost_per_depth": 0.5,
+		"beyond": "Too deep for your hands. Advise them to return.",
+		"almost": "Nearly. Another healer’s hand would reach them.",
+		"wait": "A healer nearby could reach you. Wait, or use E to return.",
+		"alone": "No one near could reach you now. Use E to return.",
+		"depart": "Deep fall. Use E to return."
+	},
+	"untraining": {
+		"about": "The unteacher (resident) unpicks every lesson a traveller has completed. Their trained ranks return as unspent experience, less a share that is lost for good: lost the first time, lost_more more for each later time, never more than lost_most. Their ledger is emptied (materials are consumed); the teachers they know stay known; departure debt stays owed. It costs price glints and needs two steps in conversation. Afterwards the font calls them home. Lines: ask (the option), warn (the first step), confirm (the second option), done, poor (not enough glints), nothing (nothing to unpick). No numbers in lines.",
+		"resident": "unweaver",
+		"lost": 0.3,
+		"lost_more": 0.1,
+		"lost_most": 0.6,
+		"price": 15,
+		"ask": "Untie my lessons",
+		"warn": "Every lesson you have finished, I can unpick. The thread comes back to you to knot again however you like, but some of it frays away for good, and more each time you come. Your materials go into the sea. The teachers you know will still know you. Are you certain?",
+		"confirm": "Yes. Untie them all, and lose what frays",
+		"done": "There. Lighter, and a little emptier. Go home and begin again.",
+		"poor": "Untying costs brass, more than you carry.",
+		"nothing": "There are no knots in you to untie."
 	},
 	"teachers": {
 		"master": {
@@ -43,16 +87,34 @@
 			"skills": {
 				"Fitness": "All six physical skills",
 				"Renewal": "Slow passive Health recovery"
+			},
+			"remarks": [
+				[0, "You haven’t sweated for me yet."],
+				[1, "Your legs have stopped arguing with you."],
+				[3, "Better. You turn without wobbling now."],
+				[6, "Solid. I’d stand behind you on a bad road."],
+				[10, "There isn’t much left I can shout at you about."]
+			],
+			"lines": {
+				"fresh": "You’ve worked through what I gave you. Ask me for more.",
+				"done": "That’s all the Fitness I have. Renewal never ends, though."
 			}
 		},
 		"guard": {
 			"name": "Kest",
 			"role": "Fighter",
 			"lessons": 5,
-			"skills": {
-				"Poise": "Maximum Balance",
-				"Footwork": "Balance recovery",
-				"Dodge": "Evade attacks"
+			"skills": {"Poise": "Maximum Balance", "Footwork": "Balance recovery", "Dodge": "Evade attacks"},
+			"remarks": [
+				[0, "Feet first. You haven’t found yours yet."],
+				[2, "You fall over less. I noticed."],
+				[4, "Your weight goes where you send it, mostly."],
+				[9, "Hard to knock down now. Good."],
+				[15, "I watch your feet and learn something. Don’t tell anyone."]
+			],
+			"lines": {
+				"fresh": "Drills done? Come and get the next lot.",
+				"done": "Nothing left in my drills for you. Keep them up."
 			}
 		},
 		"captain": {
@@ -64,16 +126,35 @@
 				"Force": "Attack damage",
 				"Endurance": "Maximum Health",
 				"Vanguard": "All six physical skills"
+			},
+			"remarks": [
+				[0, "You swing like you’re swatting flies."],
+				[1, "That one landed. Don’t look so surprised."],
+				[5, "You hit what you mean to, most days."],
+				[8, "I’d put you at the front of a small line."],
+				[14, "You make other fighters look slow."],
+				[20, "I’m running out of ways to make you better."]
+			],
+			"lines": {
+				"fresh": "Spent? Good. There’s more where that came from.",
+				"done": "I’ve nothing more to give you just now."
 			}
 		},
 		"spring": {
 			"name": "Ena",
 			"role": "Healer",
 			"lessons": 8,
-			"skills": {
-				"Spirit": "Maximum Spirit",
-				"Flow": "Spirit recovery",
-				"Endurance": "Maximum Health"
+			"skills": {"Spirit": "Maximum Spirit", "Flow": "Spirit recovery", "Endurance": "Maximum Health"},
+			"remarks": [
+				[0, "The well’s barely wet. Give it time."],
+				[2, "You’ve a little more to give than you did."],
+				[3, "Your reserves are filling in nicely."],
+				[7, "Deep water now. Don’t waste it."],
+				[12, "You hold more than I ever could."]
+			],
+			"lines": {
+				"fresh": "That set’s run dry. Come back for more.",
+				"done": "Rest. There’s nothing more I can pour into you just now."
 			}
 		},
 		"hospice": {
@@ -84,6 +165,182 @@
 				"Mending": "Heal others faster",
 				"Solace": "Heal yourself faster",
 				"Stewardship": "Spirit, Flow, Mending and Health"
+			},
+			"remarks": [
+				[0, "Your hands are kind but slow."],
+				[1, "Steadier hands. Someone will thank you."],
+				[4, "You’ve mended more people than you’d guess."],
+				[6, "People ask for you by name now, I hear."],
+				[11, "I’d trust you with my own wounds."],
+				[17, "Teach me something, would you?"]
+			],
+			"lines": {
+				"fresh": "Your materials are used up. More here when you’re ready.",
+				"done": "I’ve taught you everything I keep in this room."
+			}
+		},
+		"bonesetter": {
+			"name": "Maud",
+			"role": "Healer",
+			"lessons": 6,
+			"skills": {
+				"Reach": "A touch that carries",
+				"Surge": "Quick hands for the badly hurt"
+			},
+			"remarks": [
+				[0, "Arms like a heron and you still lean in. Hm."],
+				[1, "You’ve stopped leaning. That’s the start."],
+				[3, "Your touch carries. Not far, but it carries."],
+				[5, "When someone’s nearly gone, you’re quick. Good."],
+				[10, "You could set a bone across a table, I think."]
+			],
+			"lines": {
+				"fresh": "Out of materials, are we? Sit, I’ll find more.",
+				"done": "Nothing more I can show you without breaking you first."
+			}
+		},
+		"drillmaster": {
+			"name": "Hale",
+			"role": "Fighter",
+			"lessons": 5,
+			"skills": {
+				"Challenge": "Be the one they bite"
+			},
+			"remarks": [
+				[0, "Nobody’s looked at you twice yet. Give it time."],
+				[2, "The rats are starting to glare at you."],
+				[4, "Teeth turn your way when you shout. Good."],
+				[7, "You stand like a door. Things knock."],
+				[12, "They’d rather bite you than anyone. That’s the job."]
+			],
+			"lines": {
+				"fresh": "Drill’s done. Grab the next set off the rack.",
+				"done": "Not much more I can teach you about being bitten."
+			}
+		},
+		"pathfinder": {
+			"name": "Wick",
+			"role": "",
+			"lessons": 3,
+			"skills": {"Pathfinding": "Ways others miss"},
+			"caps": {"Pathfinding": 6},
+			"remarks": [
+				[0, "Your feet still trust the road."],
+				[1, "You’ve begun to ask the ground before you step."],
+				[2, "Wet sand and dry sand. You know the difference now."],
+				[4, "Fords open to you, if you mean it."],
+				[6, "I’ve nothing left. Go and find the ways I never did."]
+			],
+			"lines": {
+				"fresh": "Walked out your lessons? Come back, I’ll draw more in the sand.",
+				"done": "That’s all of it. The rest you find yourself."
+			}
+		},
+		"raiser": {
+			"name": "Hesk",
+			"role": "Healer",
+			"lessons": 4,
+			"skills": {
+				"Raising": "Reach the deeply fallen"
+			},
+			"caps": {"Raising": 10},
+			"requires": {"trained_with": "hospice", "trained_ranks": 3},
+			"remarks": [
+				[0, "You haven’t reached into the deep yet."],
+				[1, "You can pull a little further down than you could."],
+				[3, "Most falls won’t frighten you now."],
+				[6, "You’d reach someone the font has half claimed."],
+				[10, "Few go deeper than you. I’m one. Now two."]
+			],
+			"lines": {
+				"fresh": "Spent your lessons? Down here again, then.",
+				"done": "Further than this, no one goes alone.",
+				"refuse": "Your hands are too new for this. Go and mend the living a while longer."
+			}
+		},
+		"ringkeeper": {
+			"name": "Oda",
+			"role": "Healer",
+			"lessons": 5,
+			"skills": {
+				"Circle": "Healing that spills to those beside",
+				"Wellspring": "Deeper, quicker Spirit"
+			},
+			"caps": {"Circle": 10},
+			"requires": {"company": 1},
+			"remarks": [
+				[0, "The ring hasn’t heard you yet."],
+				[2, "Your warmth spills over a little. Let it."],
+				[3, "Those beside your friend feel you too."],
+				[6, "You fill a circle without trying."],
+				[9, "The stones hum when you pass."],
+				[14, "There’s little the ring can teach you that you don’t already sing."]
+			],
+			"lines": {
+				"fresh": "Your lessons are spent. Ask again, and bring a friend.",
+				"done": "The ring is quiet for you now.",
+				"refuse": "One voice is only an echo here. Come back when you are not alone."
+			}
+		},
+		"hollow": {
+			"name": "Varn",
+			"role": "Fighter",
+			"lessons": 4,
+			"skills": {
+				"Fury": "Strike harder when nearly done for"
+			},
+			"caps": {"Fury": 8},
+			"requires": {"standing": 6},
+			"remarks": [
+				[0, "You still flinch when you bleed."],
+				[1, "Bleeding makes you angry now. Good."],
+				[2, "Closer to falling, harder you hit. You’ve felt it."],
+				[5, "You’re frightening when you’re nearly done for."],
+				[8, "Nothing left to teach. Try not to die proving it."]
+			],
+			"lines": {
+				"fresh": "Used it all up? Come back with more scars.",
+				"done": "That’s all the hollow holds.",
+				"refuse": "Soft hands. Go and get hurt a while. Come back with scars."
+			}
+		},
+		"houndwife": {
+			"name": "Grell",
+			"role": "",
+			"lessons": 4,
+			"skills": {"Houndlore": "How a hound thinks"},
+			"caps": {"Houndlore": 8},
+			"requires": {"carrying": "hound_hide"},
+			"remarks": [
+				[0, "You still think a hound is a big dog."],
+				[1, "You’ve started watching the second one. Good."],
+				[3, "You know which way they’ll jump, mostly."],
+				[4, "The pack hesitates around you now."],
+				[8, "You think like a hound. Don’t start howling."]
+			],
+			"lines": {
+				"fresh": "Out of lessons? Bring me your nose again.",
+				"done": "I’ve nothing left about hounds you don’t know.",
+				"refuse": "You smell of town. Bring me something of theirs, and we’ll talk."
+			}
+		},
+		"tidekeeper": {
+			"name": "Seren",
+			"role": "",
+			"lessons": 5,
+			"skills": {
+				"Tidewalking": "The walk of the shallows"
+			},
+			"remarks": [
+				[0, "You walk like the ground owes you something."],
+				[2, "Your step is lighter on wet ground."],
+				[5, "You mend as you walk now. The shallows taught you that."],
+				[7, "The tide would let you through on its own, I think."],
+				[12, "You walk like water. There’s nothing more I can show."]
+			],
+			"lines": {
+				"fresh": "Spent? The water will wait for you.",
+				"done": "Nothing more. The sea teaches the rest."
 			}
 		}
 	},
@@ -101,6 +358,23 @@
 		"Solace": {"heal_self": 0.08},
 		"Fitness": {"physical": 1},
 		"Vanguard": {"physical": 1.05},
-		"Stewardship": {"Spirit": 0.35, "Flow": 0.35, "Mending": 0.2, "Endurance": 0.15}
+		"Stewardship": {"Spirit": 0.35, "Flow": 0.35, "Mending": 0.2, "Endurance": 0.15},
+		"Reach": {"reach": 0.1, "reach_limit": 1.2},
+		"Surge": {"speed": 0.15, "speed_limit": 2.0, "below": 0.4, "spirit": 0.6},
+		"Circle": {
+			"radius": 1.6,
+			"radius_per_rank": 0.15,
+			"radius_limit": 3.2,
+			"share": 0.2,
+			"share_per_rank": 0.04,
+			"share_limit": 0.6
+		},
+		"Raising": {"depth": 4},
+		"Wellspring": {"Spirit": 0.5, "Flow": 0.7, "Raising": 0.25},
+		"Challenge": {"pull": 0.6, "pull_limit": 5.0, "taunt": 2.0, "taunt_per_rank": 0.2, "taunt_limit": 4.0},
+		"Fury": {"extra_damage": 0.12, "extra_damage_limit": 0.6, "below": 0.35, "health": -3},
+		"Pathfinding": {"ways": 1},
+		"Houndlore": {"evasion": 0.03, "evasion_limit": 0.25, "extra_damage": 0.1, "extra_damage_limit": 0.8},
+		"Tidewalking": {"Footwork": 0.6, "Renewal": 0.6, "Endurance": 0.3, "Pathfinding": 0.25}
 	}
 }

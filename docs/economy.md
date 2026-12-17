@@ -49,6 +49,9 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 | Guard, Fitness 3 and Poise 5 → Poise 6 | — | — | — | 24 | 8 | 5 | 8 | 4 | 3 | 3 | 2 | 1 |
 | Healer, Fitness 2 and Renewal 5 → Renewal 6 | — | 30 | 12 | 11 | 6 | 4 | 7 | 4 | 3 | 3 | 2 | 1 |
 | At 0.38's old cap, Fitness 7 and Vanguard 7 → Vanguard 8 | — | — | — | — | — | — | — | — | — | 5 | 3 | 2 |
+| Healer, five ranks in each of ten healing skills → Spirit 6 | — | — | 240 | 14 | 6 | 5 | 8 | 4 | 3 | 3 | 2 | 1 |
+| Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2 → Fury 3 | — | — | — | — | — | — | — | 5 | 18 | 2 | 1 | 1 |
+| Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4 → Tidewalking 5 | — | — | 100 | 11 | 5 | 4 | 7 | 3 | 2 | 2 | 2 | 1 |
 
 **The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if 0.39 is more than 30% faster or slower.
 

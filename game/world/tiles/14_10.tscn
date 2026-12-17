@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="2_acc8a"]
+[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="3_way"]
 
 [node name="Tile" type="Node3D" unique_id=1057644037]
 script = ExtResource("1_72a0e")
@@ -13,3 +14,9 @@ script = ExtResource("1_72a0e")
 [node name="Region" type="Node3D" parent="Markers" unique_id=1438116661 instance=ExtResource("2_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.53, -32)
 region = "wend"
+
+[node name="WendFord" type="Node3D" parent="Markers" unique_id=1852073626 instance=ExtResource("3_way")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 47, 1, -60)
+rank = 1
+length = 30.0
+width = 2.4

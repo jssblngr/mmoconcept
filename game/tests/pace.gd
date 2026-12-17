@@ -19,6 +19,10 @@ const BUILDS := [
 	["Guard, Fitness 3 and Poise 5","",{"Fitness":3,"Poise":5},"Poise"],
 	["Healer, Fitness 2 and Renewal 5","",{"Fitness":2,"Renewal":5},"Renewal"],
 	["At 0.38's old cap, Fitness 7 and Vanguard 7","",{"Fitness":7,"Vanguard":7},"Vanguard"],
+	# 0.40: wide builds across the new teachers.
+	["Healer, five ranks in each of ten healing skills","",{"Spirit":5,"Flow":5,"Mending":5,"Solace":5,"Stewardship":5,"Reach":5,"Surge":5,"Circle":5,"Raising":5,"Wellspring":5},"Spirit"],
+	["Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2","",{"Fitness":5,"Vanguard":3,"Challenge":3,"Fury":2},"Fury"],
+	["Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4","",{"Fitness":3,"Pathfinding":4,"Tidewalking":4},"Tidewalking"],
 ]
 const PREY := ["rat","field_hare","shingle_crab","reed_stoat","bristleback","pale_bristleback","grey_strider","holt_hound","mossback","gloam_hound","lichen_mossback","elder_mossback"]
 

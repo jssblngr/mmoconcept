@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cmqvo0eath5wy" path="res://props/rocks/boulder.tscn" id="2_a8f65"]
 [ext_resource type="PackedScene" uid="uid://gg7abdljuc20" path="res://props/grey/standing_stone.tscn" id="3_71992"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="5_resid"]
 
 [node name="Tile" type="Node3D" unique_id=457709553]
 script = ExtResource("1_72a0e")
@@ -69,3 +70,7 @@ shade = 3
 [node name="Region" type="Node3D" parent="Markers" unique_id=551045500 instance=ExtResource("4_acc8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 2.91, -30.27)
 region = "highsward"
+
+[node name="Oda" type="Node3D" parent="Markers" unique_id=130622134 instance=ExtResource("5_resid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 19.5, 1, -46.5)
+resident = "ringkeeper"

@@ -206,13 +206,16 @@
 		[677.139,331.852,1.295],
 		[680.55,321.235,1.187],
 		[700.608,322.714,1.468],
-		[690.0,330.0,0.62]
+		[690.0,330.0,0.62],
+		[684.5,334.0,0.52]
 	],
-	"groups": [1,1,1,1,1,1,1],
+	"groups": [1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"ReedStoats","creature":"stoat","count":3,"at":[700.0,350.0],"variant":"reed_stoat"}
 	],
-	"residents": [],
+	"residents": [
+		{"name":"Varn","resident":"hollow","at":[684.5,334.0]}
+	],
 	"regions": [
 		{"name":"Region","region":"reedsward","at":[672.0,352.0]}
 	],
