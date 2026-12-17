@@ -1,22 +1,14 @@
 extends RefCounted
 
-const BASICS := {"Shirt":"flax","Pants":"slate","Boots":"hide"}
-const ITEMS := {
-	"flax":{"title":"Flax shirt","slot":"Shirt","note":"Sea green, with brass buttons.","color":"31888b"},
-	"white":{"title":"Well linen","slot":"Shirt","note":"White linen reserved for Healers.","color":"fffdf7"},
-	"rust":{"title":"Madder shirt","slot":"Shirt","note":"The red of a harbour sunset.","color":"cf4d32"},
-	"slate":{"title":"Slate pants","slot":"Pants","note":"Soft charcoal twill.","color":"62586e"},
-	"oat":{"title":"Oat pants","slot":"Pants","note":"Stout canvas in harvest gold.","color":"e8ac53"},
-	"hide":{"title":"Hide boots","slot":"Boots","note":"Chestnut leather with buckled cuffs.","color":"a45c32"},
-	"surf":{"title":"Surf boots","slot":"Boots","note":"Dyed blue with salt and woad.","color":"418bbe"},
-	"ember": {"title":"Ember mantle","slot":"Mantle","note":"Road wool with a long copper drape.","color":"ec7231"},
-	"fern": {"title":"Fern mantle","slot":"Mantle","note":"Deep green wool with a saffron selvage.","color":"65a45a"},
-	"dusk": {"title":"Vesper tails","slot":"Mantle","note":"Split indigo silk with a starry border.","color":"9365c8"},
-	"tide": {"title":"Tidekeeper’s cape","slot":"Mantle","note":"A grain porter’s short coat, edged in gold.","color":"39b9b7"},
-	"crown": {"title":"Bristle circlet","slot":"Head","note":"Two lacquered spines in a brass band.","color":"f5a54e"},
-	"grain": {"title":"Sun barley","slot":"","note":"Sweet grain from the ruined malt house.","color":"f6c269"},
-	"silk": {"title":"Dusk silk","slot":"","note":"A fine coil with a faint violet sheen.","color":"cfb2ee"},
-}
+const Content = preload("res://content.gd")
+# Items, starting clothes, shop stock, selling prices and the first wage live
+# in data/items.json.
+static var GOODS: Dictionary = Content.data("items")
+static var BASICS: Dictionary = GOODS.basics
+static var ITEMS: Dictionary = GOODS.items
+static var STOCK: Dictionary = GOODS.stock
+static var PRICES: Dictionary = GOODS.prices
+static var FIRST_PAY: int = GOODS.first_pay
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -28,7 +20,7 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := "human"
-var worn := {"Mantle":"","Head":"","Shirt":"flax","Pants":"slate","Boots":"hide"}
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots}
 var bag := {}
 var practice := 0
 var file := ""
@@ -59,15 +51,12 @@ func change(id: String, remove: bool) -> bool:
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
 
-const STOCK := {"quay":{"rust":1,"oat":1,"surf":1},"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
-const PRICES := {"grain":2,"silk":4}
 const Training = preload("res://training.gd")
 var materials := {}
 var starts := {}
 var reserve := 0
 var exhausted := ""
 const LESSONS := ["Endurance","Poise"]
-const FIRST_PAY := 3
 var glints := 0
 var visits := []
 var rats := 0
@@ -169,7 +158,7 @@ func gain_for(kind: Dictionary) -> int:
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
 # less after diverting part of it to companions.
 func learn(kind: Dictionary,amount:=-1) -> int:
-	if kind.name=="granary rat":
+	if kind.get("id")=="rat":
 		rats += 1
 	var gain := gain_for(kind) if amount<0 else amount
 	return absorb(gain)

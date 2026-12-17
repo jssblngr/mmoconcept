@@ -170,16 +170,18 @@ func divert(earner: String,kind: Dictionary,gain: int) -> int:
 	return kept
 
 # Broad regions only. A future profession could offer something finer.
+# The words come from data/names.json.
 static func region(p: Vector2) -> String:
 	const SOUTH := -144.0
+	var words: Dictionary = preload("res://content.gd").names().regions
 	if p.y>=3:
-		return "near Kettlewick"
+		return words.town
 	if p.y>SOUTH+4:
-		return "on the headland road between Kettlewick and Gullcross"
+		return words.headland
 	if p.x<=70:
-		return "in Gullcross"
+		return words.gullcross
 	if p.x<=120:
-		return "among the eastern farms"
+		return words.farms
 	if p.x<=186:
-		return "out in the eastern fields"
-	return "beyond the eastern river, near Thornwood"
+		return words.fields
+	return words.forest

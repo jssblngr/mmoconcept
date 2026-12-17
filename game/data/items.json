@@ -1,0 +1,28 @@
+{
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats.",
+	"items": {
+		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, with brass buttons.", "color": "31888b"},
+		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7"},
+		"rust": {"title": "Madder shirt", "slot": "Shirt", "note": "The red of a harbour sunset.", "color": "cf4d32"},
+		"slate": {"title": "Slate pants", "slot": "Pants", "note": "Soft charcoal twill.", "color": "62586e"},
+		"oat": {"title": "Oat pants", "slot": "Pants", "note": "Stout canvas in harvest gold.", "color": "e8ac53"},
+		"hide": {"title": "Hide boots", "slot": "Boots", "note": "Chestnut leather with buckled cuffs.", "color": "a45c32"},
+		"surf": {"title": "Surf boots", "slot": "Boots", "note": "Dyed blue with salt and woad.", "color": "418bbe"},
+		"ember": {"title": "Ember mantle", "slot": "Mantle", "note": "Road wool with a long copper drape.", "color": "ec7231"},
+		"fern": {"title": "Fern mantle", "slot": "Mantle", "note": "Deep green wool with a saffron selvage.", "color": "65a45a"},
+		"dusk": {"title": "Vesper tails", "slot": "Mantle", "note": "Split indigo silk with a starry border.", "color": "9365c8"},
+		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
+		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e"},
+		"grain": {"title": "Sun barley", "slot": "", "note": "Sweet grain from the ruined malt house.", "color": "f6c269"},
+		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"}
+	},
+	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
+	"shops": {
+		"quay": {"rust": 1, "oat": 1, "surf": 1},
+		"loom": {"fern": 3, "tide": 6},
+		"reed": {"dusk": 9},
+		"factor": {"crown": 5}
+	},
+	"selling": {"grain": 2, "silk": 4},
+	"first_pay": 3
+}

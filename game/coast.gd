@@ -36,6 +36,7 @@ var stone := Button.new()
 var bag_button := Button.new()
 
 const Services = preload("res://services.gd")
+const Content = preload("res://content.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 var talk := preload("res://conversation.gd").new()
@@ -304,18 +305,20 @@ func survey(enabled: bool):
 
 func bearing() -> String:
 	var p: Vector2 = motion.point
-	var area := "Kettlewick coast"
+	# Place names come from data/names.json.
+	var places: Dictionary = Content.names().places
+	var area: String = places.kettlewick_coast
 	if p.y<3 and p.y>motion.SOUTH+4:
-		area = "Salt Head" if p.x<35 else "High road"
+		area = places.salt_head if p.x<35 else places.high_road
 	elif p.y<3:
 		p.y -= motion.SOUTH
-		area = "Gullcross"
-		if p.x>70: area = "East farms"
-		if p.x>120: area = "East fields"
-		if p.x>186: area = "Far bank"
-		if p.x>199: area = "Thornwood"
-		if p.distance_to(Vector2(179,-11))<11: area = "Wind pump"
-		if p.distance_to(Vector2(179,-45))<11: area = "Split willow"
+		area = places.gullcross
+		if p.x>70: area = places.east_farms
+		if p.x>120: area = places.east_fields
+		if p.x>186: area = places.far_bank
+		if p.x>199: area = places.thornwood
+		if p.distance_to(Vector2(179,-11))<11: area = places.wind_pump
+		if p.distance_to(Vector2(179,-45))<11: area = places.split_willow
 	return area+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
@@ -430,7 +433,7 @@ func play_as(body: String):
 	if body=="human_new":
 		fight.log_event("Human New • fixed outfit. F7 switches models.")
 		return
-	fight.log_event("Playing as the %s. F7 switches%s." % [Character.NAMES[body],"" if net else " (development)"])
+	fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
 
 func refresh():
 	if net and book.body!=hero.body:
