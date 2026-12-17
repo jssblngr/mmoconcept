@@ -1,6 +1,44 @@
-# The Clearing · POC 0.39 · Things That Live There
+# The Clearing · POC 0.40 · Teachers and a Shared Discovery
 
-## 0.39 · Things That Live There · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+## 0.40 · Teachers and a Shared Discovery · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+
+Built and tested on Linux; not yet on `main`. Version 0.40.0, **protocol 9, traveller archive 10**: the server and every player update together. Back up `world-data` before updating a server; old saves open unchanged. Everything new is prototype tuning, listed with the questions it raises for you in [decisions](decisions.md#040--teachers-and-a-shared-discovery).
+
+**Thirteen teachers and an unteacher.** Eight new teachers join Bram, Kest, Orla, Ena and Tovin. Two are in town; the others are off the paths, and four of them teach only someone who meets a condition they never state (they say something in character instead). Ten new skills, each with a real effect: a Healer's touch that carries, quick hands for the badly hurt, healing that spills to those beside, raising from deeper falls, deeper Spirit; for Fighters, drawing creatures to you and hitting harder when nearly done for; for everyone, finding concealed ways, knowing hounds, and walking the shallows. Several teachers improve the same thing in different proportions, so the best path is not obvious. New residents reuse existing bodies in their own colours.
+
+**Words instead of numbers.** Ask any teacher "How am I doing?" and they answer in their own words, in steps of uneven size. The ledger now shows *Fresh materials, Begun, Well along, Last lesson* or *Spent* for the set in use instead of lesson counts. **This changes your 0.36.3 revision** (completed and remaining lessons shown): please look at it. Your client is no longer sent your exact experience, practice, debt or ranks at all, only what the screen shows. The ledger has 5 slots (was 3).
+
+**Concealed ways.** Pathfinding lets a traveller cross where others can't: a gap in the reeds of the Wend, and a low-tide path to an islet. Others just see them walk across the water. Creatures never follow.
+
+**Falls have depth.** How hard you fell (the blow, and how long you have lain) against how deep a Healer can reach. A Healer who can't reach is told so in words; the fallen see whether help nearby could still raise them, so they can wait or go home. Healers pressing together reach deeper than one. Raised still means nothing lost. In a scripted test at the forest edge, two Fighters with a Healer who has trained raising came home whole against the Holt hounds in about 27 of 40 tries, against 13–16 without a Healer ([table](economy.md#040--teachers-raising-and-untraining)).
+
+**Untraining.** One hidden unteacher unpicks every lesson for a price; the experience comes back to spend again, less a share lost for good (30% the first time, more each time after). Two steps, worded so the loss is clear.
+
+**The lagoon.** A shared discovery on the west lagoon that one person can never open. Two stones, a spring and a causeway to an islet with a teacher on it. Nothing explains it; two residents say something oblique.
+
+![The lagoon at rest, one stone, both stirring, open, set, and the islet](art/lagoon-states.jpg)
+
+**Also.** Every login leaked about 90 objects (0.4 MB) on the server since 0.39: creatures held each other in a ring and were never freed. Fixed; 200 logins now grow memory by nothing, and the "objects leaked at exit" warning is gone.
+
+[Teachers, places and numbers (spoilers)](teachers.md) · [Decisions](decisions.md#040--teachers-and-a-shared-discovery) · [Economy](economy.md#040--teachers-raising-and-untraining) · [Data files](data-files.md#teachers-skills-and-remarks) · [Architecture](technical-architecture.md#040--teachers-ways-falls-and-the-lagoon) · [Tests](playtesting.md#040--teachers-and-a-shared-discovery)
+
+**Mac route (about 20 minutes). Spoilers: this route tells you where things are. If you'd rather find them, skip to step 10 and come back.** North is up on the [overview](art/west-overview.png); the font is in Brassring. F9 jumps between named places and Shift+F9 back (solo only).
+1. In GitHub Desktop switch to `claude/confident-johnson-1tnunw`, open `game/project.godot` in Godot 4.7.2 and press F5.
+2. **Words.** Ask Bram "How am I doing?". Open the ledger (L): the set in use should show a word, not a count. Are the words enough to plan by?
+3. **Town teachers.** Ask Sella "Who else teaches?". If your solo traveller is a Healer, find Maud in Bellward (north of the square) and learn Reach; if a Fighter, find Hale in Threadmarket (south) and learn Challenge. Read the one-line descriptions: too little, or right?
+4. **The cove.** Ask Tarn the sailmaker "Anywhere worth seeing?". The cove is far down the south shore (tile 2_2), reached by one way in. Find Wick and learn Pathfinding if you have saved experience.
+5. **A concealed way.** With Pathfinding 1, follow the Wend about 90 m upstream (north) of Tollboard Bridge (tile 14_10) and walk straight across: you should cross where the bank stops everyone else. Without the skill the same spot stops you.
+6. **A hidden teacher who won't teach yet.** Kest mentions a man in a hollow on the Reedsward (Varn, tile 10_5). Visit him: a Fighter without much training gets something gruff instead of lessons (anyone else is told he teaches Fighters). Then the stone ring on the Highsward (Oda, tile 12_14): she won't teach anyone alone.
+7. **The lagoon** (tile 2_15, the west lagoon on the north shore). Ask Ula the salt dyer (on the shore south-west of town, tile 2_7) about "The west lagoon" first. Walk round it: find the two flat stones and the spring. Stand on one stone and watch. Then press **F10** to leave a development helper standing on that stone (solo only), run to the other stone, and watch the water draw back. Walk the causeway to Seren. Step off the stone: the water returns a few seconds later, and you can still walk back to shore. As a Healer, try your moonstone on the spring while it is open. F10 beside the helper sends them away. Take the helper to Oda's ring too: she counts them as company.
+8. **Untraining (only on a traveller you don't mind changing).** With Pathfinding 2, the low-tide path runs from the Netting shore out to the islet with the tower stub (tile 1_9). Ommet asks twice. Saying yes really unpicks your solo traveller.
+9. **Online,** after backing up `world-data`: update the server and two clients together. Fall to the Holt hounds with a Healer friend nearby and read your fallen panel; let the Healer try to raise you, then wait a minute and let them try again. Open the lagoon together, one on each stone.
+10. Tell me which teachers you found without the route, whether the refusals hinted enough, whether words instead of counts feel right, how the lagoon felt to work out, and the questions at the end of [decisions](decisions.md#040--teachers-and-a-shared-discovery).
+
+**Tested here.** All 33 headless suites (the 25 from 0.39 plus eight new: leaks, wire, teachers, ways, raising, untraining, group and lagoon), `tools/life.sh`, `tools/online.sh` twice and `tools/shared.sh` passed on Linux after each part and on the final tree, plus an exported Linux server pack driven by `tools/online.sh` twice, and the headless editor opening without errors. The seeded replays still match 0.39's digests. Software renders at zoom 18 of the lagoon in six states and three hidden teachers' places, which I looked at. Measurements: memory no longer grows with logins; the server tick with four travellers and the idle server are within a few per cent of 0.39 (the lagoon costs about 20 µs a tick); the exported server holds 243–246 MB with nobody in. Several test expectations changed on purpose (archive version, ledger slots, how a test reads experience now that clients aren't told it): every one is listed with its reason in [playtesting](playtesting.md#040--teachers-and-a-shared-discovery).
+
+**Not verified here.** No Mac, Apple GPU or Windows run, so frame rate on the M1 Air at the lagoon is untested. No hands-on editor session: the new way and site markers on tiles were placed by editing the scene files, then baked and checked headless. No packaged downloads built with export templates and no internet play. Nobody has played any of it with a mouse: the teachers' words, the refusals, how readable the lagoon's steps are, whether the causeway and the reed gap can be found, and how raising feels were checked by scripted tests and renders only. The forest-edge numbers come from simple bots, not people. The development helper was tested headless only.
+
+## 0.39 · Things That Live There · on the same branch, superseded by 0.40
 
 Built and tested on Linux; not yet on `main`. Version 0.39.0, protocol 8, traveller archive 9 (unchanged): the server and every player update together. Back up `world-data` before updating a server. Everything new is prototype tuning, listed in [decisions](decisions.md#039--things-that-live-there).
 

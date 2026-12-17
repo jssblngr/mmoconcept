@@ -871,3 +871,71 @@ Idle use is mostly the engine's own loop; creatures asleep make the world's shar
 | Malt yard, busiest place with creatures | 63, 153k | 69, 144k |
 
 The busiest place is dominated by buildings; 40 m around the malt yard holds four creatures.
+
+## 0.40 · Teachers and a Shared Discovery
+
+Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`). Suites as before (`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`, select with `-- client`, chat with `-- client name=Mara`), always under `timeout`.
+
+**Before any change (2ec9917, 0.39).** All 25 suites exited 0 with zero failures (delivery and cost are measurements and print no failure line), `tools/life.sh` passed (`hunt`, `resume`, `fallen failures 0`), `tools/online.sh` ended `Online failures 0` twice in each of two runs, `tools/shared.sh` ended `Shared failures 0`. Replay: `Seeded replays match 1440734, wider pursuit and patrol`.
+
+**Each part** (3d12d29 and 343f094 Part 0, c0a8880 Part 1, 0d6a8d3 Parts 2 and 3, 4b2c414 Part 4) was committed only after every suite, life, online twice and shared passed on a copy of that exact tree. **The replay digests did not change** in any part: no traced den, teacher marker or rule touched the traced pair.
+
+**New suites.**
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/leaks.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/wire.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/teachers.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/ways.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/raising.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/untraining.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/group.gd   # about 2 minutes
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon.gd
+```
+
+| Suite | Covers |
+| --- | --- |
+| leaks | 100 joins and leaves on a server world, 30 presses of Sella's practice hand and 5 resets (R) return to the same object count and memory; a scripted walk round the region with tiles streaming stays bounded and frees tiles behind (`LEAK_MINUTES` lengthens it). |
+| wire | The record a server sends its owner and a snapshot, through the real protocol: no experience, practice, reserve, lessons, debt, standing, rank or count anywhere; progress within a lesson, debt and saved experience are invisible; ledger rows are skill, teacher and a word; the client holds no experience after receiving it; others' bars are shares; offers are words; the old `public_record` is gone. |
+| teachers | Thirteen teachers and the unteacher, each standing on a tile and reachable; at least four hidden; five ledger slots; every teacher's remarks are their own, number-free, start at 0 and change as you grow; each hidden condition refuses in character and then teaches (Oda alone/with company, Hesk before/after three ranks with Tovin, Varn by standing, Grell by hide); role limits; fresh-materials and nothing-more lines; the ledger's five words; every new skill's effect (Reach distance, Surge speed and price and no effect on the lightly hurt, Circle within its radius only, Challenge taunt, Fury cost and blows, Houndlore against hounds only, Wellspring and Stewardship overlapping differently, Tidewalking blend); wide-Healer standing below the raw sum; content-check messages for bad remarks and unknown skills. |
+| ways | Both concealed ways run over water; without Pathfinding the river stops you; rank 1 crosses the Wend both ways but not the low-tide path; rank 2 walks out to the islet and back; the way's sides are still river; creatures cannot take a way even chasing someone who can; on the server the pathfinder crosses and the other is stopped; a save mid-way wakes on the bank; no pulling a companion in. |
+| raising | Depth from the blow and time lain, capped; combined reach; a fresh Healer raises a light fall at the usual price; a deep fall is beyond them, both sides told in words, no Spirit spent; Raising reaches bristleback and mossback falls; two fresh Healers together raise what one cannot ("nearly" line, the completing hand pays); three reach what two cannot; the fallen's band changes as the fall deepens; returning is always open; snapshots carry only the band; depth survives a server restart. |
+| untraining | Ommet is a resident; the share is substantial and grows; saving never looks much weaker than spending; asking unpicks nothing; confirming unpicks with the first share lost, the price paid, debt kept, path kept, home at the font, Health clamped; creatures judge them as before; debt is taken from the next learning; the returned experience can be spent; the share grows to its most; forged answers (confirm without the warning, away from Ommet, without glints, with nothing to unpick, another teacher's id) unpick nothing; archive 10, a version 9 file reads as never unpicked, a damaged count is refused. |
+| group | The forest-edge simulation (table in [economy](economy.md#040--teachers-raising-and-untraining)); fails unless a raising Healer brings more groups home than no Healer, loses no more often, the hounds fall in at least 24 of 40 and Raising raises more than a plain Healer. |
+| lagoon | Two stones about 41 m apart and a spring, each on open ground; one traveller never opens it in eight simulated minutes of random tries and cannot walk out along the shut causeway; two open it, one crosses while the other holds, it closes after the last steps off and the causeway always leads back; three (or a Healer on the spring) set it open with nobody on the stones, closing in time; each partial step is in what a client is sent; a disconnect or a fall mid-way holds nothing; no message opens it; a late joiner's snapshot carries its state; creatures can't step onto the causeway; solo: alone nothing opens, the F10 helper stands where left, is company nearby, opens it with you, F10 sends them away, and never works online. |
+
+`tests/lagoon_views.gd` (renders) and `tests/server_cost.gd` are not suites.
+
+**After (final game tree, 4b2c414).** All 33 suites exited 0: `Route checks, failures = 0`, `Combat checks, failures = 0`, `Traveler checks, failures = 0`, `Hunt checks, failures = 0`, `Seeded replays match 1440734, wider pursuit and patrol`, `Settlement failures 0`, `Respawn failures 0`, `Training failures 0`, `Care failures 0`, `Identity failures 0`, `Expedition failures 0`, delivery and cost exit 0, `Facing and healing feedback failures 0`, `Chat failures 0`, `Account failures 0`, `Sharing failures 0`, `Selection failures 0`, `Content failures 0`, `Departure failures 0`, `Workshop failures 0`, `West failures 0`, `Wall failures 0`, `Creature failures 0`, `Pace failures 0`, `Leak failures 0`, `Wire failures 0`, `Teacher failures 0`, `Way failures 0`, `Raising failures 0`, `Untraining failures 0`, `Group failures 0`, `Lagoon failures 0`. `sh tools/life.sh`: `hunt failures 0`, `resume failures 0`, `fallen failures 0`. `sh tools/online.sh` twice, each `Online failures 0` twice. `sh tools/shared.sh`: `Shared failures 0`. `godot --headless --editor --quit`: exit 0, no errors or warnings, no files changed. The "ObjectDB instances were leaked at exit" warning no longer appears in any suite, life, shared or the server's own log (0.39: in every suite). The adversarial raw-protocol client inside `tools/online.sh` (`tests/online.gd`) still reports 338 and 8 at exit: its `Conn` helpers connect signals to callbacks that hold the helper itself. That is test teardown only and was left alone.
+
+**Exported server.** `--export-pack "Linux server"` with no preset change; run with the 4.7.2 editor binary and `--main-pack`, it prints `World tiles 361 · tile check b3ac2245c1ed`, the same as the source server, and `PACKAGE=… sh tools/online.sh` passed twice (`Online failures 0` twice each).
+
+**Changed expectations.** No test was skipped, deleted or loosened.
+
+| Suite | Before | Now | Why |
+| --- | --- | --- | --- |
+| training | Three ledger sets fit | Five fit; the test removes two to continue as before; ledger clicks at the compact rows' positions | Ledger 5 slots (Part 1) |
+| creatures | Standing set by saved experience (`reserve`) | Set by trained Fitness ranks | Saved experience now counts in steps of two (Part 3); the expected standings are unchanged |
+| departure, settlement | Archive version 9; "a future version" is 10 | Version 10; future is 11 | Archive 10 (Part 3) |
+| west | Tile 2_15 left empty; every resident reachable on foot | 2_15 holds exactly the lagoon (two stones, spring, centre, causeway, Seren); Ommet and Seren stand beyond a way whose shore end is reachable on foot; archive version 10 | Parts 1 and 4 |
+| peers (tools/shared.sh) | Read the client's own experience (`coast.book.practice`); Thorn's support credit 98 | Read the dev server's save (`kept()`), and check the client holds none (`blind()`); Thorn 100 | A client is no longer told its experience (Part 0); Thorn's saved 50 no longer lifts his standing, so he learns 50 rather than 48 (Part 3) |
+| creatures (payloads) | Record built with `public_record()` | Built with `view()` | Part 0 |
+| pace | Rows labelled "0.39" | "Now"; three wide builds added | Part 1 |
+
+**Measurements.** Linux, editor binary, headless; the machine is shared, so small differences are noise.
+
+| | 0.39 (2ec9917) | 0.40 |
+| --- | --- | --- |
+| Memory per server login (join and leave) | about +91 objects and 0.4 MB each; 200 logins grew a process from 194.9 to 255.4 MB | no growth: 100 logins +0 counted objects, under 2 MB in all |
+| Objects leaked at exit (a suite) | 22,937 | warning gone |
+| Server world tick, nobody in (tests/server_cost.gd, three alternating runs) | 61–64 µs median | 66–69 µs median (0.4% of a 60 Hz tick) |
+| Server world tick, four travellers in four places (same) | 600–633 µs median, p95 2.1–2.7 ms | 636–747 µs median (4.0% on average), p95 2.3–2.7 ms |
+| Four travellers walking and fighting at the Reedsward, mean µs per tick (scratch script, two alternating runs of three) | 856–954 | 875–978 |
+| The lagoon's share of a tick | — | about 18 µs |
+| Exported server, resident memory 12 s after listening, no players (three runs) | 240–242 MB | 243–246 MB |
+| Exported server, idle processor use over 30 s | 3.1–3.4% of one core | 3.5–3.7% |
+| Static memory after three throwaway worlds (scratch script) | 50.8 MB, 3,226 objects | 45.4 MB, 1,863 objects |
+
+**Forest-edge simulation** (`tests/group.gd`, 40 seeds per row; full table and setup in [economy](economy.md#040--teachers-raising-and-untraining)). Final run: two Fighters alone won cleanly against the Holt hounds 13 times (7 more with someone departing, 20 lost); with a Healer without Raising 17 (20, 3); with a Healer with Raising 29 (10, 1). Against a plain mossback: 6 (34, 0), 18 (22, 0), 39 (1, 0). Across three full runs the raising Healer's clean wins against the hounds were 25–29.
+
+**Drawing.** Xvfb with Mesa llvmpipe, Compatibility, 1280 × 720, `tests/lagoon_views.gd` at zoom 18. Images: [the lagoon in six states](art/lagoon-states.jpg) (at rest, one stone, both stirring, open, set, the islet), [three hidden teachers' places](art/hidden-teachers.jpg) (Hesk under the arch, Wick in the cove, Ommet by the tower stub). I looked at each. The first version drew the open causeway as a flat slab over the water and read as a pier; it was replaced by a sandbar with stepping stones and a foam ring. The stones' sinking is subtle at zoom 18; the foam and the sandbar read clearly.

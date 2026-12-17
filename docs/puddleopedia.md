@@ -20,6 +20,20 @@ These are design commitments from the creator, separate from the current playabl
 - A novice can raise someone who fell lightly. More serious falls require advanced instruction. Damage determines severity. How to measure that damage remains open.
 - Voluntary departure carries an experience cost. The amount, which progress it can touch and the treatment of further attacks on a fallen character remain open.
 
+## Implemented in 0.40
+
+Prototype tuning that follows the decisions above; details in [decisions](decisions.md#040--teachers-and-a-shared-discovery) and, with spoilers, on the [teachers page](teachers.md).
+
+- **A novice raises a light fall; deeper falls need advanced instruction; damage determines severity.** A fall's depth is the blow that felled the traveller plus time lain. A fresh Healer reaches light falls; Hesk's Raising (hidden, behind three ranks with Tovin) reaches deeper; Healers together reach deeper than one. The fallen see in words whether help near could raise them.
+- **A novice gets useful feedback after an unsuccessful rescue.** Two lines so far ("Too deep for your hands…", "Nearly. Another healer's hand would reach them."), not a graded series like the archive's eleven.
+- **Qualitative progress reports from trainers, original wording, uneven thresholds.** Every teacher has their own four to six remarks.
+- **Many distinct trainers open to Travellers alongside profession instructors.** Wick, Grell, Seren and Bram teach everyone; some teachers are found only by exploring.
+- **The path is permanent through untraining.** Ommet unpicks lessons but never the path.
+
+## Proposals after 0.40
+
+**Exchange teachers (proposal only, not built).** A few rare teachers who trade what you know of one thing for knowledge of another, at a loss: for example, a pilgrim on the north shore who turns ranks of Dodge into Footwork at two for one, or a Healer who turns Mending into Reach. Differences from Ommet: only one skill moves, the rest of the build stays, the rate is worse than untraining's (so it is a convenience, not a cheaper reset), and each teacher offers only certain pairs (finding the right one is part of the game). Open questions: whether the loss should grow with repeated use like untraining's; whether exchanges may cross paths (Fighter skill into Healer skill: probably never); and whether a teacher should refuse an exchange that would make someone weaker than their standing says, to stop the same farming untraining guards against. The smallest experiment: one exchange teacher with one pair, in a place already hard to reach, watched for whether players use it at all.
+
 ## Questions to take to the archive
 
 | Topic to find | Evidence to record | Kettlewick experiment |

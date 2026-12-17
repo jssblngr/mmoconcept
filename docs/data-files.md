@@ -6,7 +6,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | --- | --- |
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
-| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, and (since 0.39) how combat standing is counted and how a kill's teaching fades. |
+| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
 | [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. |
 | [creatures.json](../game/data/creatures.json) | Since 0.39, eight kinds of creature, each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 
@@ -66,7 +66,7 @@ In teachers.json, `standing` holds how much each skill counts toward a traveller
 
 **Add a kind.** Copy a whole kind with the habit and shape you want, give it a new id and its own first variant (the first variant's id is usually the kind's), and name every variant in names.json. New drops need an entry in items.json first (and a price under Nib's `buys` to make it sellable).
 
-**Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-the-font-and-the-arrival-point)).
+**Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-ways-the-font-and-the-arrival-point)).
 
 The check names mistakes in plain words, for example:
 
@@ -74,6 +74,23 @@ The check names mistakes in plain words, for example:
 data/creatures.json, creature "hare": habit "skitish" is not one the game knows (skittish, territorial, pack, ambusher, roamer, sentinel). A new habit needs a programmer. Did you mean "skittish"?
 world/tiles/9_8.tscn, den "Hares": variant "jak_hare" should be one of field_hare, dune_hare, jack_hare, or a mix such as "field_hare: 3, jack_hare: 1". Did you mean "jack_hare"?
 ```
+
+## Teachers, skills and remarks
+
+Since 0.40 teachers.json also holds every teacher's remarks, their condition for teaching, caps, raising and untraining. Spoilers for every teacher are on the creator's [teachers page](teachers.md).
+
+**No code needed:**
+- **A new teacher using existing skills.** Add an entry under `"teachers"` with `name`, `role` (`""` for everyone, `"Fighter"` or `"Healer"`), `lessons` per set, `skills` (each existing skill with a short description in their words), `remarks` and `lines`. Add a resident with the same id in residents.json (title, `cut`, `size`, `hello`, optional `look` with `body`, `wool`, `hair` and `skin` to dress an existing body in new colours) and drop a resident marker for them on a tile.
+- **Remarks.** `remarks` is a list of `[ranks, "words"]`: the remark a traveller hears once they have completed that many ranks with this teacher. Start at 0, use at least four steps that are not all the same size, and never write digits. `lines.fresh` (fresh materials needed) and `lines.done` (nothing more for now) are added after the remark.
+- **Conditions.** `requires` can hold `company` (how many other travellers must stand within 6 m), `standing` (hidden combat standing), `carrying` (an item id that must be in the satchel), or `trained_with` (a teacher id) with `trained_ranks`. A teacher with a condition needs `lines.refuse`: what they say instead of teaching. Don't state the rule in it.
+- **Caps.** `caps` gives a skill's most ranks, for example `{"Pathfinding": 6}`.
+- **Numbers of a skill.** Under `"ranks"`, what one rank adds (and its limit). Under `"standing"`, its weight and whether it is `gentle`.
+- **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen) and `untraining` (who unteaches, the share lost, the price, every line).
+- **The ledger words.** The ledger's words (*Fresh materials, Begun, Well along, Last lesson, Spent, Mastered*) are in [wardrobe.gd](../game/wardrobe.gd) `BANDS`; changing how many there are needs a programmer.
+
+**Needs code:** a new skill name (the game must be told what it does), a new kind of condition, a new kind of rank effect, and a new concealed way's behaviour beyond "passable with Pathfinding rank N" (a way marker on a tile needs no code).
+
+**The check** refuses: a skill the game doesn't know, a remark list that doesn't start at 0, has fewer than four steps, has steps all the same size or contains digits, a missing `fresh`, `done` or (with a condition) `refuse` line, an unknown condition, item or teacher in `requires`, a skill with no standing weight, an `untraining` resident who isn't a resident, a missing untraining or raising line, a cap on a skill the teacher doesn't teach, and two teachers teaching the same skill to the same path (the progress words count ranks per teacher, so overlap goes through blends such as Stewardship, Wellspring and Tidewalking instead). Each message names the teacher and the field.
 
 ## Online
 

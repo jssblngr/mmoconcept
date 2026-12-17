@@ -103,7 +103,7 @@ A bridge only works over painted water and must sit inside one tile. Travellers 
 
 **A new picture.** Copy `blank_ground.png` (all grass) and `blank_height.png` (all flat) and rename them for your tile. A tile without pictures is flat grass.
 
-## 4. Dens, residents, regions, the font and the arrival point
+## 4. Dens, residents, regions, ways, the font and the arrival point
 
 Drag a marker from `game/world/markers` into the tile, then choose in the Inspector. Rename the node in the Scene dock to something you'll recognise: the name appears in messages.
 
@@ -114,6 +114,8 @@ Drag a marker from `game/world/markers` into the tile, then choose in the Inspec
 | `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue, fall and bearing messages. Every point on the tiles takes the nearest region marker, so a large area has several markers with the same region. At least one is needed. F9 visits one marker per region. |
 | `font.tscn` | none | The font: where travellers rest, are healed by Sella and return when they depart. Keep exactly one; it is in 4_9. |
 | `arrival.tscn` (green) | none | Where fresh and returning travellers appear. Keep exactly one, within 2.5 m of the font. |
+| `way.tscn` (violet, since 0.40) | **Site** (blank for a Pathfinding way), **Rank**, **Length**, **Width** | A concealed way: a strip along the marker's red arrow that only a traveller with at least that much Pathfinding can walk, even over water. Everyone else and every creature stops at its edge. Both ends must be on ground anyone can stand on. With a **Site** (such as `lagoon`) it is instead opened for everyone by that shared discovery, and the start of the arrow is the shore end: anyone may always walk back that way. Adding a way needs no code. |
+| `site.tscn` (since 0.40) | **Site**, **Part** | A part of a shared discovery. The lagoon uses `stone` (stand on it to press it; two of them), `spring` and `centre` (where the water's response is drawn). A new kind of discovery needs code. |
 
 A new region needs its words first: add a line under `"regions"` in `game/data/names.json`, for example `"mill": "by the old mill"`, then choose `mill` in the Inspector. A new resident needs an entry in `data/residents.json`; one placed by a marker doesn't need a `place`. [Editing data files](data-files.md).
 
@@ -172,4 +174,4 @@ GitHub Desktop shows the tile, its pictures and its baked file as changed. Commi
 
 ## How it works, briefly
 
-The tile scene is only for you and the game's drawing. The bake turns each tile into plain data: blocking circles from props and residents (in metres, including the traveller's own width), ground kinds, heights every metre, deck heights for bridges and piers, dens, residents, regions, the font and the arrival point. The game, every client and the server read that data and run the same movement, combat, healing, pursuit and leash code the old map used. F5 bakes only tiles whose scene, pictures, props or neighbours changed, and writes a file only if its text changed, so a start with nothing changed takes about a second and Git shows no changes. The client draws tiles within about 70 m and frees them beyond about 135 m, more than the camera can see at its widest zoom. The server never opens the scenes. Players and the server must have the same tiles: a mismatch is refused with a message to get the matching download. More in [technical architecture](technical-architecture.md#038b--the-world-workshop).
+The tile scene is only for you and the game's drawing. The bake turns each tile into plain data: blocking circles from props and residents (in metres, including the traveller's own width), ground kinds, heights every metre, deck heights for bridges and piers, dens, residents, regions, concealed ways and discovery parts (since 0.40), the font and the arrival point. The game, every client and the server read that data and run the same movement, combat, healing, pursuit and leash code the old map used. F5 bakes only tiles whose scene, pictures, props or neighbours changed, and writes a file only if its text changed, so a start with nothing changed takes about a second and Git shows no changes. The client draws tiles within about 70 m and frees them beyond about 135 m, more than the camera can see at its widest zoom. The server never opens the scenes. Players and the server must have the same tiles: a mismatch is refused with a message to get the matching download. More in [technical architecture](technical-architecture.md#038b--the-world-workshop).

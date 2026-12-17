@@ -1,0 +1,125 @@
+# Teachers, ways and the lagoon · creator's spoiler page (0.40)
+
+**Spoilers.** This page is for the creator and whoever tunes the game. It says where every teacher is, what they ask before they teach, what each skill really does and the numbers behind it. Players should find all of this by walking, asking and comparing notes; the [player guide](player-guide.md) stays spoiler-free.
+
+Everything here is prototype tuning from 0.40 unless marked otherwise ([decisions](decisions.md#040--teachers-and-a-shared-discovery)). The numbers live in [teachers.json](../game/data/teachers.json) (`teachers`, `ranks`, `standing`, `raising`, `untraining`) and the residents' words in [residents.json](../game/data/residents.json). Tiles are named by their column and row in the region (`x_z`, 64 m each); positions are region metres.
+
+## The teachers
+
+"For" is who may learn: everyone, or only Fighters or Healers. "Lessons" is how many ranks one set of materials holds before you must return. "Cap" is the most ranks anyone can reach with that skill.
+
+| Teacher | Where | For | Lessons | Skills | Cap | Before they teach |
+|---|---|---|---:|---|---|---|
+| **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7 | nothing |
+| **Kest**, Fighter drills (0.36) | west of Bram | Fighters | 5 | Poise, Footwork, Dodge | — | nothing |
+| **Orla**, Fighter captain (0.36) | west of Bram | Fighters | 6 | Aim, Force, Endurance, Vanguard | — | nothing |
+| **Ena**, Healer reserves (0.36) | east of Bram, by the spring | Healers | 8 | Spirit, Flow, Endurance | — | nothing |
+| **Tovin**, Healer practice (0.36) | east of Bram, the hospice | Healers | 9 | Mending, Solace, Stewardship | — | nothing |
+| **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | — | nothing |
+| **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | — | nothing |
+| **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
+| **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
+| **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
+| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 6 or more (hidden; about Fitness 4 and Vanguard 2) |
+| **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
+| **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
+| **Ommet**, unweaver | the low-tide islet off the Netting, tile 1_9 | everyone | — | unpicks every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
+
+A teacher who will not teach yet says so in character, and never names the rule:
+
+| Teacher | Refusal |
+|---|---|
+| Hesk | "Your hands are too new for this. Go and mend the living a while longer." |
+| Oda | "One voice is only an echo here. Come back when you are not alone." |
+| Varn | "Soft hands. Go and get hurt a while. Come back with scars." |
+| Grell | "You smell of town. Bring me something of theirs, and we'll talk." |
+| Hesk, Oda, Varn to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
+
+**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions a man in a hollow out on the Reedsward who speaks only to fighters who've bled (Varn). Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
+
+## What the new skills do
+
+"Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
+
+| Skill | Teacher | What it does on the server | Numbers |
+|---|---|---|---|
+| **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
+| **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
+| **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
+| **Raising** | Hesk | Reach deeper falls (see raising below). | +4 depth per rank |
+| **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.5 Spirit, 0.7 Flow, 0.25 Raising |
+| **Challenge** | Hale | A hound choosing whom to chase counts you nearer than you are; a roused creature turns to you if you stand close enough, whoever it was after. | seem nearer by 0.6 m per rank (at most 5 m); turn them within 2 m + 0.2 per rank (at most 4 m) |
+| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +12% double-blow chance per rank (at most 60%); −3 Health per rank |
+| **Pathfinding** | Wick (fast), Seren (slowly, via Tidewalking) | Opens concealed ways. | 1 way rank per rank |
+| **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +3% per rank (at most 25%); double blow +10% per rank (at most 80%) |
+| **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.6 Footwork, 0.6 Renewal, 0.3 Endurance, 0.25 Pathfinding |
+
+**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.5 Spirit, 0.7 Flow, 0.25 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+
+**Combat standing weights** (hidden): Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1. The gentle skills (all healing skills, Renewal and Pathfinding) count fully to 2 together, then ever more slowly ([economy](economy.md#040--teachers-raising-and-untraining)).
+
+## How am I doing?
+
+Every teacher answers "How am I doing?" from the ranks you have completed *with that teacher*, in their own words, in bands with uneven steps. Then they add, if it applies, that you need fresh materials, or that they have nothing more for now.
+
+| Teacher | A new remark after this many ranks with them |
+|---|---|
+| Bram | 1, 3, 6, 10 |
+| Kest | 2, 4, 9, 15 |
+| Orla | 1, 5, 8, 14, 20 |
+| Ena | 2, 3, 7, 12 |
+| Tovin | 1, 4, 6, 11, 17 |
+| Maud | 1, 3, 5, 10 |
+| Hale | 2, 4, 7, 12 |
+| Wick | 1, 2, 4, 6 |
+| Hesk | 1, 3, 6, 10 |
+| Oda | 2, 3, 6, 9, 14 |
+| Varn | 1, 2, 5, 8 |
+| Grell | 1, 3, 4, 8 |
+| Seren | 2, 5, 7, 12 |
+
+The ledger shows *Fresh materials, Begun, Well along, Last lesson, Spent* (and *Mastered* for Fitness) for the set in use, never counts.
+
+## Concealed ways
+
+| Way | Where | Needs | Notes |
+|---|---|---|---|
+| **The Wend reed gap** | tile 14_10, north of Tollboard Bridge, about (928, 700) to (958, 700) | Pathfinding 1 | a second crossing of the Wend into Gloamholt |
+| **The low-tide path** | tile 1_9, from the Netting shore out to the tower-stub islet | Pathfinding 2 | leads to Ommet |
+| **The causeway** | tile 2_15, lagoon shore to Seren's islet | the lagoon open (see below) | Pathfinding does not open it |
+
+Inside a way, water and shore don't stop someone who may use it; walls and the region's edge still do. The server decides per traveller; others see them walk across the water. Creatures never enter a way, even chasing. Every way can always be walked back toward its shore end, so nobody is ever stranded on an islet (if you lose the skill by unpicking at Ommet, the font calls you home).
+
+## Raising
+
+A fall's depth is the blow that felled you (bigger from behind, smaller when guarded), plus 4 for every minute you lie, at most 60. One Healer reaches 14 + 4 × Raising + 0.5 × Mending. Two or more Healers pressing the same fallen traveller within 0.6 s add 60% of each other's reach beyond the strongest. A raise costs 32 Spirit plus 0.5 per point of depth beyond 14. A raised traveller loses nothing.
+
+| Felled by | Depth at first | One fresh Healer (14) | Hesk 2 (22) | Hesk 4 + Mending 2 (31) | Two fresh Healers (22) |
+|---|---:|---|---|---|---|
+| holt hound | about 12 | yes, for the first half minute | yes, for about 2½ minutes | yes, for nearly 5 minutes | yes, for about 2½ minutes |
+| bristleback | about 16 | no | yes, for about 1½ minutes | yes, for nearly 4 minutes | yes, for about 1½ minutes |
+| mossback | about 30 | no | no | yes, if quick | no |
+| elder mossback | about 60 | no | no | no | no |
+
+The fallen see "A healer near could still reach you." or "No one near could reach you now." (any equipped Healer within 24 m, alone or together). A Healer who can't reach sees "Too deep for your hands. Advise them to return."; one who could with another's help sees "Nearly. Another healer's hand would reach them."
+
+## Untraining (Ommet)
+
+Ask "Untie my lessons". He warns that some thread frays away for good, more each time, and the materials go to the sea. Choose "Yes. Untie them all, and lose what frays" or "Not today". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
+
+## The lagoon (tile 2_15)
+
+**What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway under water from the beach (162, 963.5) to the islet (162, 986.5).
+
+| Step | What it takes | What you see |
+|---|---|---|
+| One stone held | stand on it (alive, connected) | that stone sinks a little |
+| Both held | both stones at once | foam rings the islet, the water starts drawing back |
+| Open | both held together for 2 s | a sandbar and stepping stones rise; the causeway can be walked |
+| Stays open | anyone still on a stone; closes 3 s after the last steps off | sandbar sinks again |
+| Spring touched | a Healer with the moonstone presses the spring | the spring lights |
+| Set | spring touched while open | open for 90 s with nobody on the stones; spring stays lit |
+
+One traveller can't do it: by the time they have run 41 m to the other stone, the first has let go. Two can: one holds while the other crosses, then they swap, or both cross while it is set. Three can all cross together. Nothing in the interface mentions it. Ula: "Two flat stones on its shore, a long run apart, and the water minds both of them or neither." Ena: "a light hand on [the spring] would hold the sea back a good while, if the sea was already listening."
+
+**Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. The helper holds whatever stone they stand on and counts as company for Oda. It never works online.

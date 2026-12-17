@@ -60,9 +60,9 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into s
 Training
 --------
 
-Find Bram a short walk west of the font, where Sella stands in Brassring, the square of Tallowquay. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger shows lessons completed and remaining in your current materials. When the set runs out, experience goes to waste until you start another set. You can switch to materials you already carry or return to the named teacher for more.
+Find Bram a short walk west of the font, where Sella stands in Brassring, the square of Tallowquay. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When the set runs out, experience goes to waste until you start another set. You can switch to materials you already carry or return to the named teacher for more.
 
-Carry three sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
+Carry up to five sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
 
 | Teacher | Students | Lessons |
 | --- | --- | --- |
@@ -73,6 +73,12 @@ Carry three sets. Switching preserves your unfinished work. To make room, choose
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
 Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+
+These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
+
+The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
+
+It is said that somewhere off the paths someone can unpick everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path.
 
 Creatures
 ---------
@@ -101,13 +107,15 @@ If you fall and nobody is near enough to hear you, you can still share and unsha
 Falling
 -------
 
-When you fall, a Healer can raise you where you lie. That costs you nothing. You can also press **E** to return to the font on your own. That is quicker, but the font asks a price: what you learn next goes to paying it before it counts toward your lessons. Lessons you have finished are never lost. The game tells you when the price is paid.
+When you fall, a Healer can raise you where you lie. That costs you nothing. How hard you fell matters, and so does how long you have lain: a new Healer can raise a light fall, while a deep one needs a Healer with more training, or several Healers working together. While you lie there, the game tells you in words whether anyone near could still raise you, so you can choose to wait or go home. You can also press **E** to return to the font on your own. That is quicker, but the font asks a price: what you learn next goes to paying it before it counts toward your lessons. Lessons you have finished are never lost. The game tells you when the price is paid.
 
 Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
 
 Version 0.38.2 replaced the old village with a new, larger world around the harbour town of Tallowquay. Travelers saved before then wake at the font in the town square with everything they carried, learned and owed. Your host and every player need the 0.38.2 download at the same time.
 
 Version 0.39.0 brought the creatures above. Your traveler keeps everything. Your host and every player need the 0.39.0 download at the same time.
+
+Version 0.40.0 brought more teachers, and words instead of numbers for training. Your traveler keeps everything. Your host and every player need the 0.40.0 download at the same time.
 
 If something goes wrong
 -----------------------
