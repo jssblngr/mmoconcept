@@ -20,7 +20,7 @@ func start():
 		# changed. Exported games and servers use the baked files as shipped
 		# (an export has project.binary instead of project.godot).
 		if OS.has_feature("editor") and FileAccess.file_exists("res://project.godot"):
-			problems = preload("res://world/bake.gd").refresh()
+			problems = load("res://world/bake.gd").refresh()
 		problems.append_array(Content.check())
 	if problems:
 		refuse(problems)

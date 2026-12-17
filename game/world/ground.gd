@@ -200,9 +200,9 @@ static var _material: ShaderMaterial
 static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 	if not _material:
 		_material = ShaderMaterial.new()
-		_material.shader = preload("res://world/ground.gdshader")
-		_material.set_shader_parameter("causeway",preload("res://art/causeway.png"))
-		_material.set_shader_parameter("grain",preload("res://world/grain.tres"))
+		_material.shader = load("res://world/ground.gdshader")
+		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
+		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 	var mat := _material.duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
 	mat.set_shader_parameter("dim",dim)

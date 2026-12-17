@@ -20,7 +20,7 @@ class Tile:
 	var key: Vector2i
 	var kinds: PackedByteArray
 	var posts: PackedFloat32Array
-	var data: Dictionary
+	var data := {}
 
 var tiles := {}          # Vector2i -> Tile
 var circles: Array[Vector3] = []  # east, north, radius including body
@@ -87,9 +87,9 @@ static func load_from(folder: String):
 		if parser.parse(FileAccess.get_file_as_string(path))!=OK or not parser.data is Dictionary:
 			map.problems.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
 			continue
-		map.add(key,parser.data)
 		hashing.update(tile_name(key).to_utf8_buffer())
 		hashing.update(JSON.stringify(gameplay(parser.data)).to_utf8_buffer())
+		map.add(key,parser.data)
 	map.digest = hashing.finish().hex_encode()
 	return map
 
@@ -123,7 +123,10 @@ func add(key: Vector2i,data: Dictionary):
 		return
 	var tile := Tile.new()
 	tile.key = key
-	tile.data = data
+	# Keep the markers and circles; ground and heights live on in kinds and posts.
+	for k in data:
+		if not k in ["ground","heights","about","inputs"]:
+			tile.data[k] = data[k]
 	tile.kinds = Ground.read_rows(rows)
 	tile.posts.resize(Ground.POSTS*Ground.POSTS)
 	for j in Ground.POSTS:
