@@ -203,10 +203,11 @@ def main():
     for p in sources["props"]:
         if p["asset"] not in sources["assets"]:
             fail(f"{p['name']}: asset {p['asset']} is not pinned")
-    # The shelf is a viewer only. No other scene or script may refer to it.
+    # The shelf is a viewer only. No game scene or script may refer to it
+    # (the render script in game/tests may).
     for path in GAME.rglob("*"):
         if path.suffix in (".gd", ".tscn", ".tres", ".godot") and ".godot" not in path.parts \
-                and not path.name.startswith("_shelf."):
+                and "tests" not in path.relative_to(GAME).parts and not path.name.startswith("_shelf."):
             if "props/_shelf" in path.read_text(errors="ignore"):
                 fail(f"{path.relative_to(ROOT)} refers to the prop shelf viewer")
     folder = sum(p.stat().st_size for p in MODELS.rglob("*") if p.is_file())
