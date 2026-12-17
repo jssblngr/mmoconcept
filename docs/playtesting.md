@@ -785,6 +785,6 @@ Single runs varied by up to 50 % on this machine, so compare the shape, not the 
 
 **Renders.** Reviewed at play zoom: the square, the dock, the Netting, Bellward, a farm, both field halves, all three crossings, the forest edge and deep forest. Kept in docs/art: [the square](art/west-town-centre.jpg), [the dock](art/west-dock.jpg) and [Tollboard Bridge](art/west-bridge.jpg).
 
-**Repository size.** The four commits add 1.9 MB to the Git history (zlib-compressed; 15.6 MB uncompressed, mostly the 361 bakes at 13 MB and the tile scenes at 1.5 MB).
+**Repository size.** The 0.38c commits add about 2.9 MB to the Git history (zlib-compressed objects; 16.9 MB uncompressed, mostly the 361 bakes at 13 MB, the tile scenes at 1.5 MB and the overview and three renders at 0.76 MB). Git packs compress the bakes further: they are about 0.5 MB gzipped.
 
 **Not verified here.** No Mac, Apple GPU or Windows run, so frame rate and feel on the M1 Air are untested. No hands-on editor session: dragging grey blocks, resizing them in the Inspector and saving from the editor were not exercised, only opening tiles headless. No packaged downloads built with export templates; no internet play. Distances and navigation were judged from renders, the flood fill and calculations, not by playing with a mouse. Walls and houses are rows of circles; walking into one within about 20° of head-on stops instead of sliding along, unlike the old rectangle walls.
