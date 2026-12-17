@@ -1,4 +1,4 @@
-# Kettlewick and Gullcross tuning · 0.35
+# Kettlewick and Gullcross tuning · 0.36.3
 
 All numbers are prototype values. See [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [residents](../game/residents.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -17,11 +17,13 @@ A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per 
 
 ## Instruction
 
-Practice is lifetime combat experience. Earn ceil(base × max(0, 1 − practice / teaching limit)). Base and limit are 12 and 180 for rats, 40 and 960 for spiders. The ending limits apply to these two teachers in the field, with no global level or rank ceiling. Both lessons contribute to triviality. Future noncombat learning should stay separate.
+Practice includes invested and saved experience. Earn ceil(base × max(0, 1 − practice / teaching limit)). Base and limit are 12 and 180 for rats, 40 and 2,400 for spiders. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
 
-Unassigned gains, including 0.30 practice, go to the first chosen subject. Future gains go straight to the active subject. Changing it at Bram leaves both ledgers intact. Rank r requires cumulative 20 × r × (r + 1) in its own ledger. Thresholds begin at 40, 120 and 240. Each Endurance rank adds eight maximum Health. Each Poise rank adds six maximum Balance. The defensive fraction uses the new maximum. Capacity does not refill on learning. The initial 100/100, 31 swing cost, 12 per second regeneration, 0.85 s interval and 8% miss chance stand. Instructor review describes both subjects. The satchel reports progress through the next interval at 30% and 75%. Field messages announce gains. Revisit pacing once there are hunts beyond the bristlebacks.
+See the [teacher list](player-guide.md#training) and [coefficients](../game/training.gd). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Endurance adds 8 Health, Poise adds 6 Balance and Footwork adds 0.6 Balance per second. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
-Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No passive Health or offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
+The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. One full specialist rank grants 8 Spirit, 0.25 Spirit per second or 8% of base healing speed respectively. Solace independently adds 8% of base self-care speed. Mending tops out at four times base speed to keep concurrent care affordable. Renewal adds 0.01 Health per second per rank up to 0.25 per second while alive.
+
+Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance. No death tax in this trial.
 
 ## 0.32 · Shared ownership
 
@@ -46,4 +48,4 @@ Accumulate actual healing by helper against a recent substantial bite. A bite mu
 
 ## 0.34 · Experimental training curve
 
-Combine Endurance and Poise ranks as r. Set growth to r / (100 + r). A Traveller retains the original 31 Balance cost and 12 per second. Fighter costs 29 and recovers 15 + 4 × growth. Healer costs 32 + 26 × growth and recovers 12. At 100 combined ranks that means a 45 cost, with no breakpoint or cap on ranks. One swing still does one damage on success. Contact, miss chance, movement, guard and swing interval are unchanged. The current animals run out of teaching far earlier, so the long curve is a fixture check only. Existing practice counts toward initiation even before allocating it.
+Count all completed ranks as r. Set growth to r / (100 + r). A Traveller retains the original 31 Balance cost and 12 per second. Fighter costs 29 and recovers 15 + 4 × growth. Healer costs 32 + 26 × growth and recovers 12. At 100 combined ranks that means a 45 cost, with no breakpoint or cap on ranks. These are base values before skill bonuses. The current animals run out of teaching far earlier, so the long curve is a fixture check only. Existing practice counts toward initiation even before allocating it.

@@ -57,9 +57,9 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return coast.book.practice==111 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Endurance==111 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return coast.book.practice==114 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and coast.book.lessons.Renewal==114 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return coast.book.practice==79 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return coast.book.practice==80 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -120,8 +120,10 @@ func run():
 		net.send("wear","hood","on")
 		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
 		coast.converse("master")
-		coast.respond("Endurance")
-		await until(func():return coast.book.focus=="Endurance","study")
+		coast.respond("Renewal")
+		await until(func():return "Renewal" in coast.book.materials,"lesson collected")
+		coast.manage_lesson("Renewal","train")
+		await until(func():return coast.book.focus=="Renewal","study")
 		await until(func():return not coast.bundles.is_empty() and coast.motion.point.x>39,"bundle")
 		coast.interact()
 		await until(func():return coast.book.bag.has("grain"),"gather")
@@ -152,7 +154,7 @@ func run():
 			break
 	coast.stop()
 	net.play(Vector2.ZERO,1./60)
-	await until(func():return coast.book.practice==(74 if lead else 40) and spider.health==0,"shared kill and XP")
+	await until(func():return coast.book.practice==(75 if lead else 40) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
 	await until(func():return coast.motion.point.distance_to(Vector2(48,22))<1.5,"back to Sella")
 	var role := "Fighter" if lead else "Healer"
@@ -199,7 +201,7 @@ func run():
 		printerr("FAIL self care during contact")
 		quit(1)
 		return
-	await until(func():return coast.book.practice==(111 if lead else 79) and spider.health==0,"support and fighter credit")
+	await until(func():return coast.book.practice==(114 if lead else 80) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	await until(func():return coast.motion.point.x>169 and net.others[buddy].point.x>169,"pump approach")
 	await until(func():return net.others[buddy].clothing[2]==("white" if lead else "flax"),"companion shirt")
@@ -237,7 +239,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==111 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==114 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood and coast.hero.body=="elf","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -280,7 +282,7 @@ func stage_hunt():
 	m.point = Vector2(22,21)
 	await until(func():return a.book.worn.Mantle=="fern","dressed")
 	m.point = Vector2(38,20.7)
-	await until(func():return a.book.focus=="Endurance","enrolled")
+	await until(func():return a.book.focus=="Renewal","enrolled")
 	m.point = Vector2(40,21)
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
 	await until(func():return a.book.glints==2,"paid for grain")

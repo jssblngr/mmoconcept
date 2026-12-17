@@ -458,6 +458,7 @@ func update_record(record: Dictionary,events: Array,result: Dictionary,id: Strin
 		record.state = {}
 		coast.book.restore_record(record)
 		coast.refresh()
+		coast.talk.queue_redraw()
 	for event in events:
 		coast.fight.log_event(event)
 	if result and coast.talk.visible and coast.talk.speaker==id:

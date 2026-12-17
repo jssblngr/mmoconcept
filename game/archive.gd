@@ -1,5 +1,47 @@
 extends RefCounted
 
+const Training = preload("res://training.gd")
+
+func valid_ledger(d) -> bool:
+	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
+		return false
+	if not d.lessons.has_all(["Endurance","Poise"]) or not d.lessons.has_all(d.materials.keys()):
+		return false
+	if d.version>=7:
+		if not d.get("starts") is Dictionary or d.starts.size()!=d.materials.size():
+			return false
+		if not d.get("exhausted") is String:
+			return false
+		if d.exhausted and (d.focus or d.exhausted not in d.lessons):
+			return false
+	var total := int(d.reserve)
+	for skill in d.lessons:
+		var xp = d.lessons[skill]
+		if not count(xp) or (skill not in ["Endurance","Poise"] and not Training.teacher(d.profession,skill)):
+			return false
+		total += int(xp)
+		var level := Training.rank(xp)
+		if skill=="Fitness" and level>Training.FITNESS_CAP:
+			return false
+		if skill in d.materials:
+			var end = d.materials[skill]
+			if not count(end) or end<level or end>Training.limit(d.profession,skill,level):
+				return false
+			if d.version>=7:
+				var start = d.starts.get(skill)
+				if not count(start) or start>level or start>=end or end-start>Training.batch(d.profession,skill):
+					return false
+			if end>level:
+				continue
+		if xp!=Training.threshold(level):
+			return false
+	if total!=d.practice:
+		return false
+	if "Vanguard" in d.lessons and not Training.eligible(d.profession,"Vanguard",d.lessons):
+		return false
+	return d.focus=="" or (d.focus in d.materials and not d.reserve and Training.eligible(d.profession,d.focus,d.lessons) and d.materials[d.focus]>Training.rank(d.lessons[d.focus]))
+
+
 # A closed temporary is the newest candidate. Never rotate corrupt data over a good copy.
 var primary_ok := false
 
@@ -13,7 +55,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -35,22 +77,25 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
-	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or d.lessons.size()!=2:
+	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
 	for id in d.visits:
 		if not id is String:
 			return false
-	if d.get("focus")!="" and not d.get("focus") in subjects:
+	if not d.get("focus") is String:
 		return false
-	var total := 0
-	for subject in subjects:
-		if not count(d.lessons.get(subject)):
+	if d.version<6:
+		if d.get("focus")!="" and not d.get("focus") in subjects:
 			return false
-		total += int(d.lessons[subject])
-	if total!=(0 if d.focus=="" else int(d.practice)):
-		return false
+		var total := 0
+		for subject in subjects:
+			if not count(d.lessons.get(subject)):
+				return false
+			total += int(d.lessons[subject])
+		if total!=(0 if d.focus=="" else int(d.practice)):
+			return false
 	var c = d.get("state")
 	if not c is Dictionary or not number(c.get("x"),-10000,10000) or not number(c.get("n"),-10000,10000):
 		return false
@@ -59,7 +104,10 @@ func valid(d,items,subjects) -> bool:
 			return false
 		if d.stone and d.profession!="Healer":
 			return false
-		if not number(c.get("spirit"),0,100) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):
+		if d.version>=6 and not valid_ledger(d):
+			return false
+		var maximum := Training.spirit_max(d.lessons) if d.version>=6 else 100.0
+		if not number(c.get("spirit"),0,maximum) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):
 			return false
 	elif d.has("profession") or d.has("stone"):
 		return false
@@ -79,7 +127,7 @@ func read(path,items,subjects):
 		if parser.parse(FileAccess.get_file_as_string(path+suffix))!=OK:
 			continue
 		var d = parser.data
-		if d is Dictionary and d.get("version",0) is float and d.version>5:
+		if d is Dictionary and d.get("version",0) is float and d.version>7:
 			return null
 		if valid(d,items,subjects):
 			if suffix==".new":

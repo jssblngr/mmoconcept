@@ -1,4 +1,24 @@
-# The Clearing · POC 0.36 · The Online World
+# The Clearing · POC 0.36.3 · Training Ledger
+
+## 0.36.3 · Training Ledger · on branch `claude/zen-turing-kk6aox`, ready for your Mac review
+
+Built by Codex as two local commits (`99b3ff3`, `38956c7` on `work`), recovered from GitHub and merged onto 0.36.2 with the male elf. Renumbered from Codex's 0.37 / 0.37.1 to 0.36.3, because 0.37 already names the character work. Protocol 4, traveller archive 7. Older saves migrate on load.
+
+Collect training materials from a teacher, then train from your own ledger (**L**) anywhere. Carry three sets and switch freely. Each skill keeps its hidden unfinished progress. The ledger shows only lessons completed and remaining in the current set, never experience bars or lifetime ranks. Once a set runs out, a message names the skill and further experience is wasted until you start another set. Teachers give a different number of lessons per set: Kest 5, Orla 6, Bram 7, Ena 8, Tovin 9. [Teachers](player-guide.md#training) · [Tuning](economy.md#instruction) · [Decisions](decisions.md#0363--training-ledger) · [Tests](playtesting.md#0363--training-ledger)
+
+![Training Ledger](art/training-ledger.png)
+
+**Mac route.**
+1. Pull the branch, press F5. Press E at Bram, take Fitness and Renewal, press L and train Fitness.
+2. Hunt rats. Only finished lessons change the counts; there is no bar to watch.
+3. Switch to Renewal and back. Fitness should keep its place even though nothing shows it.
+4. Choose a profession at Sella, then visit the specialists just south of Bram (Fighters west, Healers east). Try a combination lesson.
+5. Run a set out. Check the warning names the skill, then renew at the teacher or switch.
+6. Online: update the server and every client together (protocol 4). Back up `world-data` first.
+
+**Not verified here.** No Mac, Apple GPU or Windows run, and no feel or pacing playtest. Lesson counts and coefficients are prototype tuning.
+
+## 0.36 · The Online World
 
 **Future direction** · [The Tidal Gate, encounter paintings and character sheets](art/concepts/README.md) guide upcoming work. The playable build is described below.
 

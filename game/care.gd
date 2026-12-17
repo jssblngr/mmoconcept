@@ -46,8 +46,10 @@ func advance(p,dt):
 		hand.mending = maxf(0,hand.mending-dt)
 	p.mending = maxf(0,p.mending-dt)
 	p.quiet = maxf(0,p.quiet-dt)
+	if p.health>0 and p.regen>0:
+		p.health = minf(p.vitality,p.health+p.regen*dt)
 	if p.health>0 and p.quiet<=0:
-		p.spirit = minf(100,p.spirit+4*dt)
+		p.spirit = minf(p.spirit_max,p.spirit+p.spirit_rate*dt)
 
 func self_care(book,enabled: bool):
 	var f = book.fight
@@ -122,7 +124,7 @@ func transfer(f,patient,dt: float) -> bool:
 		patient.log_event("Deep fall. Use E to return.")
 		return false
 	var missing: float = ally.vitality-ally.health
-	var amount := minf(missing,ALLY_RATE*dt)
+	var amount := minf(missing,ALLY_RATE*p.ally_speed*dt)
 	amount = minf(amount,p.spirit/SPIRIT_PER_HP)
 	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
 	if raising:
@@ -161,13 +163,15 @@ func mend_self(f,dt: float):
 		return
 	# Double the ally toll only during overlap. A partial last tick can
 	# end either stream early. A raise has its own fixed cost.
-	var overlap := 0.0 if raised else last_amount/ALLY_RATE
-	var extra_rate := ALLY_RATE*HEALTH_PER_HP
-	var seconds := minf(dt,p.spirit/(SELF_RATE*SELF_SPIRIT_PER_HP))
-	seconds = minf(seconds,missing/(SELF_RATE-extra_rate))
-	seconds = minf(seconds,(missing+overlap*extra_rate)/SELF_RATE)
-	p.spirit = maxf(0,p.spirit-seconds*SELF_RATE*SELF_SPIRIT_PER_HP)
-	p.health += seconds*SELF_RATE-minf(seconds,overlap)*extra_rate
+	var ally_rate: float = ALLY_RATE*p.ally_speed
+	var self_rate: float = SELF_RATE*p.self_speed
+	var overlap := 0.0 if raised else last_amount/ally_rate
+	var extra_rate := ally_rate*HEALTH_PER_HP
+	var seconds := minf(dt,p.spirit/(self_rate*SELF_SPIRIT_PER_HP))
+	seconds = minf(seconds,missing/(self_rate-extra_rate))
+	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
+	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
+	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
 	p.quiet = 3.0
 	p.glow()
 	if p.vitality-p.health<1e-9:

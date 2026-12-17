@@ -24,6 +24,10 @@ func begin(id,profile):
 	message = Residents.PEOPLE[id].hello
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else "Try a hunt before you choose. East past the well, steer into a rat at the malt house. Come back when it falls."
+	if id in Wardrobe.Training.COURSES:
+		var role = Wardrobe.Training.COURSES[id].role
+		if role and role!=book.profession:
+			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
 	if id in book.visits:
 		message = "Welcome back. "+message
 	else:
@@ -66,12 +70,19 @@ func _draw():
 		option("later","Stay a Traveller for now",y)
 		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
 		return
-	if speaker=="master":
-		for subject in Wardrobe.LESSONS:
-			option(subject,("Practising  ·  " if subject==book.focus else "Study  ·  ")+subject,y)
-			y += 48
-		option("review","How am I doing?",y)
-		y += 48
+	if speaker in Wardrobe.Training.COURSES:
+		var course = Wardrobe.Training.COURSES[speaker]
+		if course.role in ["",book.profession]:
+			for skill in course.skills:
+				var label: String = course.skills[skill]
+				if skill=="Vanguard" and not Wardrobe.Training.eligible(book.profession,skill,book.lessons):
+					label = "Finish Bram’s Fitness"
+				elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
+					label = "Mastered"
+				elif skill in book.materials:
+					label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
+				option(skill,skill+"  ·  "+label,y)
+				y += 48
 	if speaker=="care":
 		if book.profession=="Traveller":
 			for role in ["Fighter","Healer"]:

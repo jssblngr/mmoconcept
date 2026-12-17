@@ -61,6 +61,11 @@ func add(id: String):
 
 const STOCK := {"quay":{"rust":1,"oat":1,"surf":1},"loom":{"fern":3,"tide":6},"reed":{"dusk":9},"factor":{"crown":5}}
 const PRICES := {"grain":2,"silk":4}
+const Training = preload("res://training.gd")
+var materials := {}
+var starts := {}
+var reserve := 0
+var exhausted := ""
 const LESSONS := ["Endurance","Poise"]
 const FIRST_PAY := 3
 var glints := 0
@@ -96,23 +101,15 @@ func wages() -> bool:
 	glints += FIRST_PAY
 	return true
 
-func rank_for(xp: int) -> int:
-	return floori((sqrt(1.0+xp/5.0)-1)/2)
+func level(skill: String) -> int:
+	return Training.rank(lessons.get(skill,0))
+
+func completed(skill: String) -> int:
+	return level(skill)-starts[skill]
 
 func apply_training():
 	if fight:
-		var training := rank_for(lessons.Endurance)+rank_for(lessons.Poise)
-		var growth := float(training)/(100+training)
-		var p = fight.player
-		p.recovery = p.REGEN
-		p.swing_cost = p.COST
-		if profession=="Fighter":
-			p.recovery += 3+4*growth
-			p.swing_cost -= 2
-		elif profession=="Healer":
-			p.swing_cost += 1+26*growth
-		fight.player.vitality = 100+8*rank_for(lessons.Endurance)
-		fight.player.capacity = 100+6*rank_for(lessons.Poise)
+		Training.apply(fight.player,profession,lessons)
 
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
@@ -126,11 +123,45 @@ func choose(role: String) -> bool:
 	apply_training()
 	return true
 
-func study(subject: String):
-	if subject in LESSONS:
-		focus = subject
-		lessons[focus] += practice-lessons.Endurance-lessons.Poise
-		apply_training()
+func collect(id: String,skill: String) -> String:
+	if id not in Training.COURSES or skill not in Training.COURSES[id].skills:
+		return "I don’t teach that lesson."
+	if Training.teacher(profession,skill)!=id:
+		return "These lessons are for "+Training.COURSES[id].role+"s."
+	if not Training.eligible(profession,skill,lessons):
+		return "Finish Bram’s Fitness training first."
+	var rank := level(skill)
+	var limit := Training.limit(profession,skill,rank)
+	if rank>=limit:
+		return "You’ve mastered Fitness."
+	if materials.get(skill,0)>rank:
+		return "You still have material. Press L to train."
+	if skill not in materials and materials.size()>=Training.SLOTS:
+		return "Ledger full. Press L to remove a set. You keep completed lessons but lose partial progress."
+	starts[skill] = rank
+	materials[skill] = limit
+	lessons.get_or_add(skill,0)
+	return "Here are %d lessons in %s. Press L and select Train to begin."%[limit-rank,skill]
+
+func manage(skill: String,action: String) -> bool:
+	if skill not in materials:
+		return false
+	if action=="remove":
+		var kept := Training.threshold(level(skill))
+		# Lost progress can be earned again before the area's XP ceiling.
+		practice -= lessons[skill]-kept
+		lessons[skill] = kept
+		materials.erase(skill)
+		starts.erase(skill)
+		if focus==skill:
+			focus = ""
+		return true
+	if action!="train" or not Training.eligible(profession,skill,lessons) or materials[skill]<=level(skill):
+		return false
+	focus = skill
+	exhausted = ""
+	absorb(0)
+	return true
 
 func gain_for(kind: Dictionary) -> int:
 	return ceili(kind.xp*maxf(0,1.0-float(practice)/kind.limit))
@@ -141,18 +172,38 @@ func learn(kind: Dictionary,amount:=-1) -> int:
 	if kind.name=="granary rat":
 		rats += 1
 	var gain := gain_for(kind) if amount<0 else amount
-	absorb(gain)
-	return gain
+	return absorb(gain)
 
-func absorb(gain: int):
-	practice += gain
-	if focus!="":
-		var prior := rank_for(lessons[focus])
-		lessons[focus] += gain
-		if prior<rank_for(lessons[focus]):
-			apply_training()
-			if fight:
-				fight.log_event(focus+" deepens.")
+func warn_exhausted():
+	if fight:
+		fight.log_event(exhausted+" training material exhausted.")
+
+func absorb(gain: int) -> int:
+	if exhausted:
+		if gain>0:
+			warn_exhausted()
+		return 0
+	if not focus:
+		practice += gain
+		reserve += gain
+		return gain
+	var prior := level(focus)
+	var room: int = Training.threshold(materials[focus])-lessons[focus]
+	var amount := mini(reserve+gain,room)
+	# Discard overflow without advancing the creature's diminishing returns.
+	var earned := maxi(0,amount-reserve)
+	practice += amount-reserve
+	reserve = 0
+	lessons[focus] += amount
+	if prior<level(focus):
+		apply_training()
+		if level(focus)==materials[focus]:
+			exhausted = focus
+			focus = ""
+			warn_exhausted()
+		elif fight:
+			fight.log_event(focus+" lesson completed.")
+	return earned
 
 func spoils(kind: Dictionary) -> Array[String]:
 	var found: Array[String] = []
@@ -162,13 +213,7 @@ func spoils(kind: Dictionary) -> Array[String]:
 	return found
 
 func lesson() -> String:
-	if focus=="":
-		return "Seek a teacher in the village."
-	var xp: int = lessons[focus]
-	var rank := rank_for(xp)
-	var left := xp-20*rank*(rank+1)
-	var progress := float(left)/(40*(rank+1))
-	return focus+"   ·   "+("Nearly there" if progress>.75 else "Taking hold" if progress>.3 else "Finding your feet")
+	return focus if focus else "Choose training"
 
 func bind(encounter):
 	fight = encounter
@@ -194,7 +239,7 @@ func record() -> Dictionary:
 	return data
 
 func public_record() -> Dictionary:
-	return {"version":5,"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":7,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -229,6 +274,28 @@ func restore_record(data):
 	lessons = data.get("lessons",{"Endurance":0,"Poise":0})
 	for key in lessons:
 		lessons[key] = int(lessons[key])
+	materials = data.get("materials",{}).duplicate()
+	starts = data.get("starts",{}).duplicate()
+	reserve = int(data.get("reserve",0))
+	exhausted = data.get("exhausted","")
+	if data.get("version",1)<6:
+		reserve = practice if not focus else 0
+		for skill in LESSONS:
+			if skill==focus or lessons[skill]>0:
+				starts[skill] = level(skill)
+				materials[skill] = Training.limit(profession,skill,level(skill))
+		if not Training.eligible(profession,focus,lessons):
+			focus = ""
+	for key in materials:
+		materials[key] = int(materials[key])
+		if data.get("version",1)==6:
+			starts[key] = maxi(0,materials[key]-2)
+			if materials[key]>level(key):
+				# Expand a two-lesson set in place, preserving the first lesson.
+				materials[key] = Training.limit(profession,key,starts[key])
+			elif not focus:
+				exhausted = key
+		starts[key] = int(starts[key])
 	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))
 	paid = data.get("paid",false)

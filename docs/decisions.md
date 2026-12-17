@@ -144,3 +144,15 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 **Implemented choices (prototype, open to change).** F7 online sends a request; the server checks the name against Wardrobe.BODIES, stores it as `body` in the traveller's record and sends it to everyone nearby in the snapshot row (one byte). The choice persists across sign-out and server restarts. It is cosmetic only: movement, reach and collision are unchanged. There is no cooldown beyond the normal command rate limit, and a fallen traveller can't change. Records without `body` load as human. Solo F7 is unchanged and still not saved. Protocol 3 and version 0.36.2 change together, so 0.36.1 clients are asked to update.
 
 **Proposed next.** Move the choice to the character screen when a character creator exists, and decide whether a live race change should stay available once it does.
+
+## 0.36.3 · Training Ledger
+
+The creator wants NPC pickup, portable activation, separate progress, limited lessons, profession gates and a capped public path to physical training. A lesson is the material you carry. A rank is a permanent improvement. Only removing the lesson forfeits partial progress.
+
+Initial prototype choices were three slots, two ranks per visit, four ranks of Fitness and grouped instructors. See the revision below. [Combination weights](economy.md#instruction) are original tuning informed by the community calculator. Try one full renewal cycle before deciding whether to add capacity equipment or distant experts. Watch for players banking an entire lesson before their first visit.
+
+### Revision · Lessons and discovery
+
+The creator wants to hide partial progress and lifetime ranks. One set of training materials covers several lessons. Show completed and remaining lessons for that set only. Name the exhausted skill and discard overflow and subsequent gains until the player activates another set.
+
+Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine lessons per set. Fitness ends at seven. Fighters who already collected Vanguard retain access. Bristlebacks now teach through 2,400 practice because the old 960 ceiling made seven lessons unreachable. This supports a full Fitness and Vanguard set together. Check the pacing before adding more powerful instructors.

@@ -14,7 +14,7 @@ const NESTS := [Vector2(54.7,22), Vector2(56.6,23.1), Vector2(57.3,20.4),
 	Vector2(58.6,23.8), Vector2(59,21.9)]
 const BRISTLEBACK := {
 	"name":"bristleback", "radius":.7, "respawn":45.0, "spread":2.4,
-	"xp":40, "limit":960, "drops":{"silk":.22},
+	"xp":40, "limit":2400, "drops":{"silk":.22},
 	"health": 5, "wake_delay": .6, "bite_interval": 1.45,
 	"chase_speed": 2.45, "return_speed": 3.0, "aggro_radius": 6.0, "patrol_speed": 1.15,
 	"leash": 11.0, "give_up_distance": 7.0, "wake_leash": 10.0,
@@ -262,7 +262,7 @@ func bite(s: Creature, direction: Vector2):
 	s.lunge = .28
 	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
-	if rng.randf()<.06+.24*guard*(1-exposure):
+	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge:
 		log_event("You evade the bite.")
 		return
 	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)
@@ -347,14 +347,15 @@ func strike(who:="",tick:=0):
 		player.swing_direction = motion.point.direction_to(target.point)
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
-		if rng.randf()<Player.MISS_CHANCE:
+		if rng.randf()<player.miss:
 			log_event("Your swing misses.")
 		else:
 			if who:
 				target.contributors[who] = tick
 				if target.definition!=RAT and target.point.distance_to(motion.point)<=CONTACT+.14:
 					target.quarry = who
-			target.health -= 1
+			var damage := 2 if player.bonus_hit>0 and rng.randf()<player.bonus_hit else 1
+			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
 				engaged = null

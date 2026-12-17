@@ -32,8 +32,8 @@ func _draw():
 	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
 	draw_rect(Rect2(108+147*fight.player.swing_cost/fight.player.capacity,61,2,15),PAPER)
 	if healer:
-		gauge(88,"Spirit",fight.player.spirit,100,Color("55c5cb"))
-		draw_rect(Rect2(108+147*fight.care.RAISE_COST/100,95,2,15),PAPER)
+		gauge(88,"Spirit",fight.player.spirit,fight.player.spirit_max,Color("55c5cb"))
+		draw_rect(Rect2(108+147*fight.care.RAISE_COST/fight.player.spirit_max,95,2,15),PAPER)
 	if fight.player.exhausted:
 		panel(Rect2(20,174,204,30))
 		text_at(Vector2(32,194),"Recovering balance…",GOLD)

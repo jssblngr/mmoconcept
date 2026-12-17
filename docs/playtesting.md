@@ -571,3 +571,19 @@ After merging main's Human New (089cc75) and again after the face pass and the H
 **Not verified here.** No Mac, Apple GPU or native Windows run, and no play over the internet. The packaged builds were launched on Linux only.
 
 **Male elf merged in.** The male elf trial branch (claude/keen-brahmagupta-b0pd98) is merged, and `elf_m` joins Wardrobe.BODIES, so it works online too. Remote trial bodies keep their own materials and aren't tinted. Linux, Godot 4.7.2, after a fresh import: the seven suites, accounts, sharing and select exited 0, and life, shared and online passed. In a render of eight remote players, the male elf showed in his own outfit. tests/fine.gd is a render tool that needs a display; it wasn't run.
+
+## 0.36.3 · Training Ledger
+
+From game, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/training.gd`. The new suite covers profession and teacher checks, a three-slot ledger, the 50% switch, renewal and overflow, removal confirmation, Fitness and Vanguard, trained care, saved Spirit above 100 and invalid material. The shared hunt now collects Renewal at Bram and activates it separately, then checks persistence after restart.
+
+Linux Godot 4.7.2 passed the seven original suites, care, identity, expedition, accounts, sharing, select, training, life, shared and 48 online checks. The [800 × 450 ledger](art/training-ledger.png) was inspected with Mesa software rendering. No Mac performance or human pacing results yet.
+
+### Revision · Lesson counts
+
+The ledger fixture now checks hidden partial progress, counts for the current set, renewal, exhaustion across a reload, a named warning, old material expansion and completing Fitness plus Vanguard with ordinary bristleback rewards. Sharing checks that an exhausted recipient loses the incoming share and resumes learning only after activation. For a visual check, run training on a display at 800 × 450 and inspect /tmp/ledger.png. The active Footwork lesson is halfway complete internally and should show zero completed lessons and five left.
+
+### Merge onto 0.36.2 and renumber to 0.36.3
+
+Codex's two commits (`99b3ff3`, `38956c7`, built on 83272d0) were merged onto main at 7e96f3d (0.36.2 with the male elf) and renumbered 0.36.3, protocol 4, traveller archive 7. The archive keeps `body`. Shared and peers checks combine both sides: training numbers from the ledger, body checks from 0.36.2.
+
+Linux, Godot 4.7.2, fresh import. Before, on 7e96f3d: route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing and select exited 0, `sh tools/life.sh` passed, `sh tools/shared.sh` ended `Shared failures 0` and `sh tools/online.sh` ended `Online failures 0`. Expedition failed one check on main (`authoritative clothing` still expected the snapshot row to end before 0.36.2's body field); the check now reads the four clothing fields and the body. After: all of the above plus training (`Training failures 0`), care, identity and expedition exited 0, life passed, `Shared failures 0` and `Online failures 0`. The [ledger](art/training-ledger.png) was re-rendered at 800 × 450 with Mesa llvmpipe under Xvfb. No Mac, Apple GPU, Windows or internet run.
