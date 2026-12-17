@@ -552,6 +552,14 @@ With Healer linen, circlet and Fern, the male and female outfits measured 13,044
 
 **Then: residents' hats removed.** The creator asked for the sphere-and-disc hats on Vey, Nib, Ula and Sella to go. neighbors.gd no longer adds them. Linux, Godot 4.7.2: the seven suites, `sh tools/life.sh` and `sh tools/shared.sh` passed before (the merge above) and after. The [residents sheet](art/characters/residents.jpg) was re-rendered and inspected. Not seen on a Mac.
 
+## Trial · male elf with painted maps
+
+Linux Godot 4.7.2, bpy 5.3.1. Before changes on 361ede9 and after: route, combat, traveler, hunt, replay, settlement, respawn and `sh tools/life.sh` passed with zero failures. Route's F7 check cycles all eight bodies, Human New included. A full rebuild of the six wardrobe bodies matched the committed human, elf and halfling GLBs and all six atlases byte for byte; the dwarf GLBs matched a rebuild from 361ede9 with the same Blender. Two builds of the trial gave identical files.
+
+From game on a display, `godot --audio-driver Dummy --resolution 1122x1402 -s tests/fine.gd -- <folder> sheet`. Other modes: close, turn, play, motion, world. Reviewed front and back against the sheet, 24 close-ups, four frames of each clip from two sides, and the real coast at zoom 18, 11 and 6. Software rendering only. No Mac run and no frame rate.
+
+After merging main's Human New (089cc75) and again after the face pass and the Human New smooth-shading fix, the same seven suites and `sh tools/life.sh` passed with zero failures. Human New was rendered through the same script (`... -- <folder> close human_new`) at sheet, close-up and all six clips, before and after the fix. `tools/makehuman.py --record` verified 122 pinned inputs, seven added and none changed. [Results and gaps](traveler.md#trial--a-male-elf-with-painted-maps-branch-only).
+
 ## 0.36.2 · Race on the live server
 
 **Change.** F7 works online (see [decisions](decisions.md#0362--race-on-the-live-server)). wardrobe.gd stores `body` in the record. world.gd accepts the `body` action. protocol.gd adds the body as a 26th row field. companion.gd redraws remote players in their body, with the name tag at their height. Protocol 3, version 0.36.2. tools/package.sh now also builds the Linux client.
@@ -561,3 +569,5 @@ With Healer linen, circlet and Fern, the male and female outfits measured 13,044
 **Results.** Linux, Godot 4.7.2. Before and after the change: route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing and select exited 0, `sh tools/life.sh` passed, `sh tools/shared.sh` ended `Shared failures 0` and `sh tools/online.sh` ended `Online failures 0`. A render with seven remote players set to each body (llvmpipe, 1280 × 720) showed each in its own body and mantle.
 
 **Not verified here.** No Mac, Apple GPU or native Windows run, and no play over the internet. The packaged builds were launched on Linux only.
+
+**Male elf merged in.** The male elf trial branch (claude/keen-brahmagupta-b0pd98) is merged, and `elf_m` joins Wardrobe.BODIES, so it works online too. Remote trial bodies keep their own materials and aren't tinted. Linux, Godot 4.7.2, after a fresh import: the seven suites, accounts, sharing and select exited 0, and life, shared and online passed. In a render of eight remote players, the male elf showed in his own outfit. tests/fine.gd is a render tool that needs a display; it wasn't run.

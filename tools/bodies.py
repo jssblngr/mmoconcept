@@ -57,7 +57,10 @@ SPEC = {"human": {"rig": "human"}, "elf": {"rig": "human", "draw": ELF_SCALE},
         # Dwarves are tailored on the human skeleton and carried onto their own
         # afterwards (tools/dwarves.py). They were made before the finishing steps
         # below reached the human and elf, and keep their first cut for now.
-        "dwarf_m": {"rig": "human", "refined": False}, "dwarf_f": {"rig": "human", "refined": False}}
+        "dwarf_m": {"rig": "human", "refined": False}, "dwarf_f": {"rig": "human", "refined": False},
+        # The fine-detail trial (tools/fine.py). His head is nearer life size,
+        # as on his concept sheet, and he is drawn taller than the elf woman.
+        "elf_m": {"rig": "human", "draw": 1.06, "head": 1.1}}
 
 # MakeHuman's 163 bones collapse onto the 17 game bones. A dict splits weight.
 ARM = {"shoulder01": {"Arm": .78, "Chest": .22}, "upperarm01": "Arm", "upperarm02": "Arm",
@@ -400,12 +403,13 @@ def build(cache, name, joints=None):
         if joints is not None:
             fit(body, joints)
         return body
-    enlarge_head(body)
+    large = SPEC[name].get("head", 1.12)
+    enlarge_head(body, large)
     # The larger head should not make anyone taller: scale back to height.
     skin = sorted({i for f in body.groups["body"] for i in body.faces[f][1]})
     top = body.points[skin, 2].max()
     k = (HEIGHT[name] - SOLE) / (top - SOLE)
-    body.head_scale = 1.12 * k
+    body.head_scale = large * k
     body.points = (body.points - [0, 0, SOLE]) * k + [0, 0, SOLE]
     body.joints = {n: (j - [0, 0, SOLE]) * k + [0, 0, SOLE] for n, j in body.joints.items()}
     if name == "elf":

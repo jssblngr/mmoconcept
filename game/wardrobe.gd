@@ -21,7 +21,7 @@ const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
 # keys of Character.BODIES, which the server need not load to check a name.
-const BODIES := ["human","human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
+const BODIES := ["human","human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m"]
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
 var profession := "Traveller"

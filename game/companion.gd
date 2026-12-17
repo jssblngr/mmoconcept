@@ -72,7 +72,8 @@ func animate(coast,dt):
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
 	if row.size()>=26 and row[25]!=body:
 		set_body(row[25])
-		if body=="human_new":
+		# Fixed-outfit trial bodies carry their own materials; only dye the rest.
+		if not Character.SKINS.has(body):
 			skeleton.get_node("Outfit").material_override = null
 		else:
 			dye(name_tag)

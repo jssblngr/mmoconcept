@@ -22,7 +22,7 @@ func _initialize():
 	switch.keycode = KEY_F7
 	switch.pressed = true
 	var clothes: Array = scene.hero.attire.duplicate()
-	for body in ["human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","human"]:
+	for body in ["human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m","human"]:
 		scene._unhandled_input(switch)
 		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
 		if body=="human_new":

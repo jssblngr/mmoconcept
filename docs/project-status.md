@@ -10,7 +10,7 @@
 
 ## 0.36.2 · Race on the live server · built, release to publish
 
-**F7 now works online.** Press F7 to step through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. The server keeps the choice with your traveller, everyone nearby sees it, and it survives sign-out and restarts. Only the appearance changes. Downloads for Windows (client and server), Mac and Linux come from `sh tools/package.sh` and go on a v0.36.2 GitHub release, published by the Release workflow when the v0.36.2 tag is pushed. Server and clients must all be 0.36.2. [Decision](decisions.md#0362--race-on-the-live-server) · [Tests](playtesting.md#0362--race-on-the-live-server)
+**F7 now works online.** Press F7 to step through human, Human New, elf, male dwarf, female dwarf, halfling man, halfling woman and the male elf trial. The server keeps the choice with your traveller, everyone nearby sees it, and it survives sign-out and restarts. Only the appearance changes. Downloads for Windows (client and server), Mac and Linux come from `sh tools/package.sh` and go on a v0.36.2 GitHub release, published by the Release workflow when the v0.36.2 tag is pushed. Server and clients must all be 0.36.2. [Decision](decisions.md#0362--race-on-the-live-server) · [Tests](playtesting.md#0362--race-on-the-live-server)
 
 **Mac route.** Update the server to 0.36.2 (host guide section 10). Sign in from the Mac and a second client. Press F7 a few times and check that the other window shows the same body. Sign out and back in, and check that it stayed. Not yet run on a Mac, an Apple GPU or Windows.
 
@@ -64,6 +64,22 @@ A halfling man (1.12 m) and a halfling woman (1.07 m), built by the same scripts
 A warmer sun, cooler and deeper shade, calmer colour, sunlit patches across the ground and soft contact shade under characters and creatures. Lamps, windows and the healing glow are unchanged. [Field](art/light/field.jpg) · [Gullcross](art/light/gullcross.jpg) · [Bristlebacks](art/light/contact.jpg) · [Shade](art/light/madder.jpg) · [Glow](art/light/glow.jpg) · [Details and tests](playtesting.md#036-follow-up--lighting-and-colour). Press F5 and walk the common, the eastern fields and Iri's frames. Check F3 against your earlier 60 FPS. All values are in [daylight.gd](../game/daylight.gd).
 
 The [0.36 review](review-0.36.md) and the [creator tools now on the roadmap](roadmap.md#creator-tools--accepted-direction-from-the-036-review) come next.
+
+## Trial · a male elf close to his concept sheet · merged into 0.36.2, was branch `claude/keen-brahmagupta-b0pd98`
+
+![Concept sheet beside the Godot render](art/characters/fine-elf-sheet.jpg)
+
+One character rebuilt with painted colour, bump and baked shadow maps, a painted and feathered hairline, alpha-cut loose hair and a modelled plait. A second pass reworked his face, skin tone and hairline: [face against the sheet, before and after](art/characters/fine-elf-face.jpg). The branch also carries main's Human New with a smooth-shading fix: [both trial bodies](art/characters/trial-bodies.jpg) · [their heads](art/characters/trial-heads.jpg). [Heads, current human against the trial](art/characters/fine-elf-heads.jpg) · [Cloth](art/characters/fine-elf-cloth.jpg) · [Clips](art/characters/fine-elf-motion.jpg) · [In the coast beside The Tidal Gate](art/characters/fine-elf-world.jpg) · [What changed, what is short and what it costs](traveler.md#trial--a-male-elf-with-painted-maps-branch-only)
+
+**Mac route.** Check out the branch in GitHub Desktop, press F5 and wait for the import. Press **F7** seven times until the log reads "male elf (fine-detail trial)"; the first press is Human New, the Krea and AccuRIG character. Zoom fully in, turn with V, walk, run, swing and fall. Compare with the bodies before him in the F7 cycle. Report the FPS from F3 in the common at zoom 11 and 18 beside your usual 60.
+
+**Tested on Linux.** Route, combat, traveler, hunt, replay, settlement, respawn and the three life launches passed before and after the first build, after merging main's Human New, and after the face pass. Route cycles all eight bodies. The human, elf and halfling files rebuilt byte-identical at the first build; the face pass changed only the trial's recipe. Real renders reviewed at portrait, sheet, close-up, play and painting scale, and Human New through the same script.
+
+**Not verified.** No Mac or Apple GPU run, so no frame rate. He costs 24.9k triangles and about 45 MB of video memory, two to three times the budget. Human New is 29.7k triangles.
+
+**Creator feedback, 16 December.** The trial is "getting much closer to what I am hoping to set our standard. The face is still a little off." Human New's quality "looks great also".
+
+**Your call.** (1) Which route should make the faces? Human New's sculpted, painted face is better than the trial's morphed one; the trial's cloth, hairline and maps respond to the game's light and can be dyed and rebuilt. A proposal, not built: generate each people's head from its concept sheet as Human New was made, and fit it to this pipeline's body, clothing and rig. The smallest test is one elf head. (2) Before more generated assets go on public main, the Krea, Tripo and AccuRIG terms need recording. (3) Should the camera come closer than zoom 11, since at today's zooms most of the gain is invisible? (4) Fixed outfits like these, or the wardrobe rebuilt this way one garment at a time?
 
 ## Decisions waiting for you
 
