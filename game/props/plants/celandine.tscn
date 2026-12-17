@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cmccconf271t8"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ekm8d"]
+[ext_resource type="PackedScene" uid="uid://sgkhtvh3la2f" path="res://art/props/plants/celandine.glb" id="2_hxuiy"]
+
+[node name="Celandine" type="Node3D" unique_id=1309551987]
+script = ExtResource("1_ekm8d")
+walk_through = true
+
+[node name="Model" parent="." unique_id=841390553 instance=ExtResource("2_hxuiy")]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://csdhs2y2qltrn"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_vsy71"]
+[ext_resource type="PackedScene" uid="uid://crvn7waridppg" path="res://art/props/goods/lantern.glb" id="2_p77mg"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_obwwb"]
+
+[node name="Lantern" type="Node3D" unique_id=2094292450]
+script = ExtResource("1_vsy71")
+
+[node name="Model" parent="." unique_id=1033585905 instance=ExtResource("2_p77mg")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("3_obwwb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
+radius = 0.13

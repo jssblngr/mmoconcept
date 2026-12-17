@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b4s7jpqja3wib"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_u71lj"]
+[ext_resource type="PackedScene" uid="uid://b3vt8tk11m8lq" path="res://art/props/goods/crate_a.glb" id="2_205rk"]
+
+[node name="CrateA" type="Node3D" unique_id=965986131]
+script = ExtResource("1_u71lj")
+
+[node name="Model" parent="." unique_id=274922295 instance=ExtResource("2_205rk")]

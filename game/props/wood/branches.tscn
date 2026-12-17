@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bhu1b60eglp6"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_l8hry"]
+[ext_resource type="PackedScene" uid="uid://dinly34f5l1a4" path="res://art/props/wood/branches.glb" id="2_jalpq"]
+
+[node name="Branches" type="Node3D" unique_id=610593984]
+script = ExtResource("1_l8hry")
+walk_through = true
+
+[node name="Model" parent="." unique_id=1216320457 instance=ExtResource("2_jalpq")]

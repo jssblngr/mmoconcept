@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://uun8ahif5qka"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_xtio1"]
+[ext_resource type="PackedScene" uid="uid://c330vief86top" path="res://art/props/rocks/pitted_boulder.glb" id="2_ncslq"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_uxtvy"]
+
+[node name="PittedBoulder" type="Node3D" unique_id=1601034727]
+script = ExtResource("1_xtio1")
+
+[node name="Model" parent="." unique_id=956450159 instance=ExtResource("2_ncslq")]
+
+[node name="Footprint1" parent="." unique_id=1142284331 instance=ExtResource("3_uxtvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0, 0.4)
+radius = 0.4
+
+[node name="Footprint2" parent="." unique_id=804230808 instance=ExtResource("3_uxtvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0, -0.12)
+radius = 0.42
+
+[node name="Footprint3" parent="." unique_id=1592902934 instance=ExtResource("3_uxtvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, -0.59)
+radius = 0.48

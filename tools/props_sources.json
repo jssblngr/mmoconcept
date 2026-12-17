@@ -1,5 +1,5 @@
 {
- "note": "Pinned Poly Haven sources for the prop shelf. See docs/props.md.",
+ "note": "Pinned Poly Haven sources for the CC0 workshop props, and what tools/props.py built from each (\"built\": triangles, texture size, bytes, SHA-256 of every output file, the footprint the shelf measured, and every change in words). Models go to game/art/props/<group>/, workshop scenes to game/props/<group>/. See docs/props.md.",
  "assets": {
   "rock_moss_set_01": {
    "name": "Rock Moss Set 01",
@@ -1067,7 +1067,6 @@
  "props": [
   {
    "name": "mossy_rock_a",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_01",
    "tris": 2400,
@@ -1079,11 +1078,51 @@
    "objects": [
     "rock_moss_set_01_rock01"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2400,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 78102,
+    "size": [
+     2.12,
+     0.82,
+     3.35
+    ],
+    "height": 0.82,
+    "shelf_footprint": [
+     {
+      "x": 0.22,
+      "z": 0.76,
+      "r": 1.06
+     },
+     {
+      "x": -0.27,
+      "z": -0.7,
+      "r": 1.03
+     }
+    ],
+    "files": {
+     "mossy_rock_a.glb": "7f8972dbd698bf8728a0ac273cd568e85785dd6b251780dc12e58ff2a20d6053",
+     "mossy_rock_a_base.webp": "dd6481bc85606e4e44439e24f19915589c5a770a09dd16957db572e487f84644"
+    },
+    "modifications": [
+     "kept rock_moss_set_01_rock01 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 11,000 to 2,400 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "mossy_rock_b",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_01",
    "tris": 2400,
@@ -1095,11 +1134,46 @@
    "objects": [
     "rock_moss_set_01_rock04"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2399,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 73382,
+    "size": [
+     2.1,
+     1.04,
+     1.94
+    ],
+    "height": 1.04,
+    "shelf_footprint": [
+     {
+      "x": -0.11,
+      "z": -0.18,
+      "r": 1.13
+     }
+    ],
+    "files": {
+     "mossy_rock_b.glb": "a69317caa9d2f26680a96de1c659291b67cda8fcc2c46c29d6628470f528d9c1",
+     "mossy_rock_b_base.webp": "1cb9270035e347a0f29888762f3161b91e5293127a96c12927beba18be9fb8dd"
+    },
+    "modifications": [
+     "kept rock_moss_set_01_rock04 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 10,589 to 2,399 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "mossy_rock_c",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_01",
    "tris": 2400,
@@ -1111,11 +1185,51 @@
    "objects": [
     "rock_moss_set_01_rock05"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2399,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 73200,
+    "size": [
+     1.82,
+     0.62,
+     2.98
+    ],
+    "height": 0.62,
+    "shelf_footprint": [
+     {
+      "x": -0.23,
+      "z": 0.65,
+      "r": 0.83
+     },
+     {
+      "x": -0.03,
+      "z": -0.71,
+      "r": 0.96
+     }
+    ],
+    "files": {
+     "mossy_rock_c.glb": "db1d0c3456b5616e2c2e63262cfca7f3fd544bef4826d13f3e6b9394755b9645",
+     "mossy_rock_c_base.webp": "335da3e93922c568656372f82dce3ac7efca59c97560250d41da038bdca0660c"
+    },
+    "modifications": [
+     "kept rock_moss_set_01_rock05 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 16,548 to 2,399 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "mossy_rock_d",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_02",
    "tris": 2000,
@@ -1127,11 +1241,45 @@
    "objects": [
     "rock_moss_set_02_rock11"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 1999,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 67014,
+    "size": [
+     1.85,
+     1.02,
+     1.48
+    ],
+    "height": 1.02,
+    "shelf_footprint": [
+     {
+      "x": 0.1,
+      "z": -0.02,
+      "r": 0.81
+     }
+    ],
+    "files": {
+     "mossy_rock_d.glb": "47ffa111424f9f72ebb3503209f3023d110dc030433985c3b0cb54b339af23b7",
+     "mossy_rock_d_base.webp": "865f47ab4fdecae3460e8fb8276b04bd0df9ec1de9cf768b55e321bd41e5dc98"
+    },
+    "modifications": [
+     "kept rock_moss_set_02_rock11 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 8,000 to 1,999 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "mossy_rock_e",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_02",
    "tris": 1600,
@@ -1143,11 +1291,51 @@
    "objects": [
     "rock_moss_set_02_rock08"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 1600,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 56430,
+    "size": [
+     1.26,
+     0.51,
+     1.02
+    ],
+    "height": 0.51,
+    "shelf_footprint": [
+     {
+      "x": 0.27,
+      "z": -0.03,
+      "r": 0.38
+     },
+     {
+      "x": -0.31,
+      "z": -0.03,
+      "r": 0.45
+     }
+    ],
+    "files": {
+     "mossy_rock_e.glb": "f072dc84b7240c9fd8916db19e223d72e2a4cd3fe22d85d141ea5db805ed961b",
+     "mossy_rock_e_base.webp": "d2d542b6d1bfbc7c49b8d88912769cb0d24112ab76ae14e312fe1006586bac7c"
+    },
+    "modifications": [
+     "kept rock_moss_set_02_rock08 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 8,000 to 1,600 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "mossy_slab",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_moss_set_02",
    "tris": 2000,
@@ -1159,11 +1347,46 @@
    "objects": [
     "rock_moss_set_02_rock10"
    ],
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2000,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 64592,
+    "size": [
+     2.24,
+     0.74,
+     1.59
+    ],
+    "height": 0.74,
+    "shelf_footprint": [
+     {
+      "x": -0.08,
+      "z": 0.04,
+      "r": 0.9
+     }
+    ],
+    "files": {
+     "mossy_slab.glb": "f428d50d44bf11759a0ebee658e9f8cf5d1420afc1da973f4f424b025a925181",
+     "mossy_slab_base.webp": "91686b46de5be0485c71c8b457ad9525d65abcafd0367bbb50514f36b2acfe4c"
+    },
+    "modifications": [
+     "kept rock_moss_set_02_rock10 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 8,000 to 2,000 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
-   "name": "boulder",
-   "category": "forest",
+   "name": "pitted_boulder",
    "group": "rocks",
    "asset": "boulder_01",
    "tris": 2800,
@@ -1171,11 +1394,55 @@
    "normal": 0,
    "grade": {
     "preset": "rock"
-   }
+   },
+   "walk_through": false,
+   "built": {
+    "triangles": 2800,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 145832,
+    "size": [
+     1.28,
+     1.0,
+     1.83
+    ],
+    "height": 1.0,
+    "shelf_footprint": [
+     {
+      "x": 0.27,
+      "z": 0.4,
+      "r": 0.4
+     },
+     {
+      "x": 0.29,
+      "z": -0.12,
+      "r": 0.42
+     },
+     {
+      "x": 0.09,
+      "z": -0.59,
+      "r": 0.48
+     }
+    ],
+    "files": {
+     "pitted_boulder.glb": "5c7bc50a525f3800ef45dd72f37cfbca97f6b0db075732623ad59b030b428075",
+     "pitted_boulder_base.webp": "a0c8e466d23f9aa23346619846d19240214abe7a85c6d13e0508bff985709a89"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 66,122 to 2,800 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "rock_face_a",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_face_01",
    "tris": 6500,
@@ -1183,11 +1450,64 @@
    "normal": 0,
    "grade": {
     "preset": "rock"
+   },
+   "walk_through": false,
+   "built": {
+    "triangles": 6499,
+    "texture": {
+     "base": 1024
+    },
+    "bytes": 235392,
+    "size": [
+     4.96,
+     3.57,
+     3.83
+    ],
+    "height": 3.57,
+    "shelf_footprint": [
+     {
+      "x": 1.69,
+      "z": 1.46,
+      "r": 0.37
+     },
+     {
+      "x": 0.94,
+      "z": 1.29,
+      "r": 0.44
+     },
+     {
+      "x": 0.19,
+      "z": 1.07,
+      "r": 0.41
+     },
+     {
+      "x": -0.55,
+      "z": 1.24,
+      "r": 0.45
+     },
+     {
+      "x": -1.29,
+      "z": 1.47,
+      "r": 0.38
+     }
+    ],
+    "files": {
+     "rock_face_a.glb": "4e644ad4f6b2840b4e73e05d1754c9b1fa50422a508ca6c55f6c140aedaa6ad4",
+     "rock_face_a_base.webp": "34443be0e534255e8b47f32425774144b6ccb27e1aa02f2a01485b5e03822aec"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 20,174 to 6,499 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 1024 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
    }
   },
   {
    "name": "rock_face_b",
-   "category": "forest",
    "group": "rocks",
    "asset": "rock_face_02",
    "tris": 4500,
@@ -1195,11 +1515,59 @@
    "normal": 0,
    "grade": {
     "preset": "rock"
+   },
+   "walk_through": false,
+   "built": {
+    "triangles": 4500,
+    "texture": {
+     "base": 1024
+    },
+    "bytes": 180414,
+    "size": [
+     2.72,
+     2.49,
+     2.14
+    ],
+    "height": 2.49,
+    "shelf_footprint": [
+     {
+      "x": 1.06,
+      "z": 0.68,
+      "r": 0.35
+     },
+     {
+      "x": 0.61,
+      "z": 0.88,
+      "r": 0.23
+     },
+     {
+      "x": 0.16,
+      "z": 0.77,
+      "r": 0.28
+     },
+     {
+      "x": -0.29,
+      "z": 0.72,
+      "r": 0.29
+     }
+    ],
+    "files": {
+     "rock_face_b.glb": "37afc8869c2a4aeac9ebd2da325a026ba19dd731225cc8d8d723e0de3610c140",
+     "rock_face_b_base.webp": "cecbeff609e3bf57702744efe6ef36f333e6a351a80e37b7d9df3c8bfb4d0369"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 29,566 to 4,500 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 1024 px",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
    }
   },
   {
    "name": "stump_a",
-   "category": "forest",
    "group": "wood",
    "asset": "tree_stump_01",
    "tris": 2500,
@@ -1208,11 +1576,45 @@
    "grade": {
     "preset": "deadwood"
    },
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2500,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 112526,
+    "size": [
+     1.2,
+     0.38,
+     1.31
+    ],
+    "height": 0.38,
+    "shelf_footprint": [
+     {
+      "x": 0.02,
+      "z": 0.01,
+      "r": 0.66
+     }
+    ],
+    "files": {
+     "stump_a.glb": "7c1aabc835e6827dbbe5afccec84ce619f42601cd0aa2324388051129cea0471",
+     "stump_a_base.webp": "8bcc52ccb4bfe5fe2b54d19ccf9f7d25bdc02b861c3d3f67af1c69683f92582e"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 41,046 to 2,500 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "stump_b",
-   "category": "forest",
    "group": "wood",
    "asset": "tree_stump_02",
    "tris": 2500,
@@ -1221,11 +1623,44 @@
    "grade": {
     "preset": "deadwood"
    },
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2500,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 95086,
+    "size": [
+     1.24,
+     0.29,
+     1.15
+    ],
+    "height": 0.29,
+    "shelf_footprint": [
+     {
+      "x": -0.03,
+      "z": 0.01,
+      "r": 0.57
+     }
+    ],
+    "files": {
+     "stump_b.glb": "d452e6d770bb24f25260d749ca85a5fcd601e7b90412e25378b76986c0c23003",
+     "stump_b_base.webp": "8027eeb2608a560db8864150a1205d461bc8ac857e514e00a6998958bf47722d"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 62,345 to 2,500 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "log_thin",
-   "category": "forest",
    "group": "wood",
    "asset": "dead_tree_trunk",
    "tris": 1500,
@@ -1233,11 +1668,65 @@
    "normal": 0,
    "grade": {
     "preset": "deadwood"
-   }
+   },
+   "walk_through": false,
+   "built": {
+    "triangles": 1500,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 56704,
+    "size": [
+     3.64,
+     0.33,
+     0.32
+    ],
+    "height": 0.33,
+    "shelf_footprint": [
+     {
+      "x": 1.33,
+      "z": 0.01,
+      "r": 0.21
+     },
+     {
+      "x": 0.86,
+      "z": 0.0,
+      "r": 0.22
+     },
+     {
+      "x": 0.4,
+      "z": 0.01,
+      "r": 0.19
+     },
+     {
+      "x": -0.06,
+      "z": 0.01,
+      "r": 0.22
+     },
+     {
+      "x": -0.53,
+      "z": -0.02,
+      "r": 0.23
+     }
+    ],
+    "files": {
+     "log_thin.glb": "32ce9c976c7b5505a2a82bc325e8065b9129c6e3c890b19ec7805422486e5b7c",
+     "log_thin_base.webp": "6c817701d01affad0bba2df3e543034b614b254dbfe9fa7c140e8e906f489d6c"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 101,802 to 1,500 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "log_fallen",
-   "category": "forest",
    "group": "wood",
    "asset": "dead_tree_trunk_02",
    "tris": 3000,
@@ -1246,11 +1735,54 @@
    "grade": {
     "preset": "deadwood"
    },
-   "ground": 0
+   "ground": 0,
+   "walk_through": false,
+   "built": {
+    "triangles": 2999,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 129910,
+    "size": [
+     4.18,
+     0.75,
+     1.04
+    ],
+    "height": 0.75,
+    "shelf_footprint": [
+     {
+      "x": -0.61,
+      "z": -0.12,
+      "r": 0.24
+     },
+     {
+      "x": -0.94,
+      "z": -0.08,
+      "r": 0.3
+     },
+     {
+      "x": -1.27,
+      "z": -0.03,
+      "r": 0.31
+     }
+    ],
+    "files": {
+     "log_fallen.glb": "41d825ae5641f24393a588ee75c9ccdb2de5687c6c361825866d36d79c7f33c8",
+     "log_fallen_base.webp": "d292dfdff9e81e61cf4930fec74a1d40ae66494ca0c872182b695b8c65ecb6e7"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 83,128 to 2,999 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "branches",
-   "category": "forest",
    "group": "wood",
    "asset": "dry_branches_medium_01",
    "tris": 900,
@@ -1262,11 +1794,54 @@
    "objects": [
     "dry_branches_medium_01_a"
    ],
-   "walk_through": true
+   "walk_through": true,
+   "built": {
+    "triangles": 899,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 46676,
+    "size": [
+     0.49,
+     0.52,
+     1.96
+    ],
+    "height": 0.52,
+    "shelf_footprint": [
+     {
+      "x": -0.01,
+      "z": 0.77,
+      "r": 0.19
+     },
+     {
+      "x": -0.01,
+      "z": 0.39,
+      "r": 0.18
+     },
+     {
+      "x": -0.01,
+      "z": -0.78,
+      "r": 0.28
+     }
+    ],
+    "files": {
+     "branches.glb": "cd53dd7bf69681b431191246295d3b89fc6b450e532c6b0410ce006d6b39d7ed",
+     "branches_base.webp": "3649e3d859869973880e6e9f36bf9c8c09acd5891bdff19ac378afa60883a4d5"
+    },
+    "modifications": [
+     "kept dry_branches_medium_01_a from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 5,933 to 899 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "fern_a",
-   "category": "plants",
    "group": "plants",
    "asset": "fern_02",
    "method": "keep",
@@ -1278,11 +1853,41 @@
    },
    "objects": [
     "fern_02_b"
-   ]
+   ],
+   "built": {
+    "triangles": 1800,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 63624,
+    "size": [
+     0.99,
+     0.43,
+     0.89
+    ],
+    "height": 0.43,
+    "shelf_footprint": [
+     {
+      "x": -0.01,
+      "z": 0.01,
+      "r": 0.46
+     }
+    ],
+    "files": {
+     "fern_a.glb": "38e26045cc6dd8209848434cf1622cdf3efef5a1d1f9f99c9728c9aeae36ae9b",
+     "fern_a_base.webp": "a00759932d5ed371ee3516885900efa586c6277472b87e189583a02898bf5c90"
+    },
+    "modifications": [
+     "kept fern_02_b from the set",
+     "decimated 2,384 to 1,800 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "fern_b",
-   "category": "plants",
    "group": "plants",
    "asset": "fern_02",
    "method": "keep",
@@ -1294,11 +1899,41 @@
    },
    "objects": [
     "fern_02_c"
-   ]
+   ],
+   "built": {
+    "triangles": 1800,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 63048,
+    "size": [
+     0.88,
+     0.35,
+     0.76
+    ],
+    "height": 0.35,
+    "shelf_footprint": [
+     {
+      "x": 0.04,
+      "z": 0.08,
+      "r": 0.42
+     }
+    ],
+    "files": {
+     "fern_b.glb": "2019655ddd959816508ee24fae92981fd15ae9205a454db7c6f465133eda462f",
+     "fern_b_base.webp": "a00759932d5ed371ee3516885900efa586c6277472b87e189583a02898bf5c90"
+    },
+    "modifications": [
+     "kept fern_02_c from the set",
+     "decimated 2,248 to 1,800 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "fern_c",
-   "category": "plants",
    "group": "plants",
    "asset": "fern_02",
    "method": "keep",
@@ -1310,11 +1945,46 @@
    },
    "objects": [
     "fern_02_a"
-   ]
+   ],
+   "built": {
+    "triangles": 784,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 33588,
+    "size": [
+     0.55,
+     0.29,
+     0.61
+    ],
+    "height": 0.29,
+    "shelf_footprint": [
+     {
+      "x": 0.13,
+      "z": -0.15,
+      "r": 0.14
+     },
+     {
+      "x": -0.06,
+      "z": 0.01,
+      "r": 0.22
+     }
+    ],
+    "files": {
+     "fern_c.glb": "30e3418d103fd2524eb63b4557e25f0a43a3ead7204c360ecc3b1e17b874bde0",
+     "fern_c_base.webp": "a00759932d5ed371ee3516885900efa586c6277472b87e189583a02898bf5c90"
+    },
+    "modifications": [
+     "kept fern_02_a from the set",
+     "decimated 784 to 784 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "grass_clump_a",
-   "category": "plants",
    "group": "plants",
    "asset": "grass_medium_01",
    "method": "keep",
@@ -1402,11 +2072,41 @@
      120,
      1
     ]
-   ]
+   ],
+   "built": {
+    "triangles": 2999,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 211862,
+    "size": [
+     0.88,
+     0.32,
+     0.97
+    ],
+    "height": 0.32,
+    "shelf_footprint": [
+     {
+      "x": 0.01,
+      "z": 0.0,
+      "r": 0.41
+     }
+    ],
+    "files": {
+     "grass_clump_a.glb": "c2265c652a021f74d3b1ecbf8535e7c11689d7abb6419ba49c39d9e7f3f6edda",
+     "grass_clump_a_base.webp": "0c21d1cd0113d90dfb83f62a5e2a9bf2208c6aa489e4fa8e11df984d2ea93d6e"
+    },
+    "modifications": [
+     "arranged 11 pieces of the set into one patch",
+     "decimated 33,991 to 2,999 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "shrub_a",
-   "category": "plants",
    "group": "plants",
    "asset": "shrub_02",
    "method": "keep",
@@ -1419,11 +2119,51 @@
    "objects": [
     "shrub_02_b"
    ],
-   "ground": 0
+   "ground": 0,
+   "built": {
+    "triangles": 3000,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 104066,
+    "size": [
+     1.11,
+     1.5,
+     1.28
+    ],
+    "height": 1.5,
+    "shelf_footprint": [
+     {
+      "x": 0.13,
+      "z": -0.16,
+      "r": 0.27
+     },
+     {
+      "x": -0.11,
+      "z": -0.01,
+      "r": 0.32
+     },
+     {
+      "x": -0.33,
+      "z": 0.17,
+      "r": 0.2
+     }
+    ],
+    "files": {
+     "shrub_a.glb": "3200c0dc5c09d3a3d59862956a112333461e8230b53e7db12539ec0e37530aae",
+     "shrub_a_base.webp": "6e69b73f0cb6a85440b85416fbc4110af9625e6f4f2d3dbf247bf822d4b6bfbe"
+    },
+    "modifications": [
+     "kept shrub_02_b from the set",
+     "decimated 5,242 to 3,000 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "shrub_b",
-   "category": "plants",
    "group": "plants",
    "asset": "shrub_02",
    "method": "keep",
@@ -1436,11 +2176,41 @@
    "objects": [
     "shrub_02_d"
    ],
-   "ground": 0
+   "ground": 0,
+   "built": {
+    "triangles": 3000,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 102978,
+    "size": [
+     1.08,
+     1.2,
+     1.1
+    ],
+    "height": 1.2,
+    "shelf_footprint": [
+     {
+      "x": 0.01,
+      "z": 0.1,
+      "r": 0.35
+     }
+    ],
+    "files": {
+     "shrub_b.glb": "be905076f66576ec6071526555d65f0290ca2b5072b21a9b59088fed4814b4ff",
+     "shrub_b_base.webp": "6e69b73f0cb6a85440b85416fbc4110af9625e6f4f2d3dbf247bf822d4b6bfbe"
+    },
+    "modifications": [
+     "kept shrub_02_d from the set",
+     "decimated 5,188 to 3,000 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "seed_spikes",
-   "category": "plants",
    "group": "plants",
    "asset": "shrub_03",
    "method": "keep",
@@ -1479,11 +2249,41 @@
      120,
      1
     ]
-   ]
+   ],
+   "built": {
+    "triangles": 1999,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 94544,
+    "size": [
+     0.45,
+     0.4,
+     0.4
+    ],
+    "height": 0.4,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.07,
+      "r": 0.24
+     }
+    ],
+    "files": {
+     "seed_spikes.glb": "2e7521203e2b60cad7b201bfb4b67767f673e21060f4ae1c69c761d8225885b1",
+     "seed_spikes_base.webp": "b8874d33b0dfef56f6d5a79be7511ce94d3fcdd907b07e68765b8fab504cd8e2"
+    },
+    "modifications": [
+     "arranged 4 pieces of the set into one patch",
+     "decimated 8,287 to 1,999 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "dandelions",
-   "category": "plants",
    "group": "plants",
    "asset": "dandelion_01",
    "method": "keep",
@@ -1529,11 +2329,41 @@
      45,
      1
     ]
-   ]
+   ],
+   "built": {
+    "triangles": 2500,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 160584,
+    "size": [
+     0.64,
+     0.16,
+     0.5
+    ],
+    "height": 0.16,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.02,
+      "r": 0.32
+     }
+    ],
+    "files": {
+     "dandelions.glb": "5ea80a8cb41a442ffedf31121d74469ee17e1e56e96d114a600ec4db7a0797a2",
+     "dandelions_base.webp": "0797d07d64ae5be7f3cfd0ebef68aac1dc4ce21460bc71b102f600d1adc9aa51"
+    },
+    "modifications": [
+     "arranged 5 pieces of the set into one patch",
+     "decimated 54,764 to 2,500 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "celandine",
-   "category": "plants",
    "group": "plants",
    "asset": "celandine_01",
    "method": "keep",
@@ -1579,12 +2409,42 @@
      200,
      1
     ]
-   ]
+   ],
+   "built": {
+    "triangles": 2500,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 132784,
+    "size": [
+     0.82,
+     0.19,
+     0.77
+    ],
+    "height": 0.19,
+    "shelf_footprint": [
+     {
+      "x": -0.02,
+      "z": -0.01,
+      "r": 0.33
+     }
+    ],
+    "files": {
+     "celandine.glb": "0839b7b1443cd0d3812d01b33869938859979f775fdf103c98bb1bf99d21a4cb",
+     "celandine_base.webp": "a183b945d1bbdbf2c1951472453adfd26953533f3d23c89ce5069d1891805b0a"
+    },
+    "modifications": [
+     "arranged 5 pieces of the set into one patch",
+     "decimated 8,966 to 2,500 triangles",
+     "kept the source UVs; base colour reduced to 512 px",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "coast_rock",
-   "category": "coast",
-   "group": "coast",
+   "group": "rocks",
    "asset": "coast_rocks_05",
    "tris": 6000,
    "texture": 1024,
@@ -1593,12 +2453,47 @@
     "preset": "coast"
    },
    "ground": 0,
-   "trim": 0.1
+   "trim": 0.1,
+   "walk_through": false,
+   "built": {
+    "triangles": 6000,
+    "texture": {
+     "base": 1024
+    },
+    "bytes": 229386,
+    "size": [
+     3.55,
+     0.94,
+     3.55
+    ],
+    "height": 0.94,
+    "shelf_footprint": [
+     {
+      "x": -0.32,
+      "z": -0.06,
+      "r": 1.52
+     }
+    ],
+    "files": {
+     "coast_rock.glb": "a92279a8cdbd712246409622ae89d8ffb343a7e7b97e68429b0f6bd64ce67d0e",
+     "coast_rock_base.webp": "ad326098babffa54f763067f24efb9c3d847812f124def19413970fbb954d283"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "cut away the scanned soil plate below 0.1 m and sank the rest to the ground",
+     "decimated 771,724 to 6,000 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 1024 px",
+     "softened detail and regraded toward the 'coast' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "shore_rocks_a",
-   "category": "coast",
-   "group": "coast",
+   "group": "rocks",
    "asset": "coast_land_rocks_02",
    "tris": 8000,
    "texture": 1024,
@@ -1607,12 +2502,67 @@
     "preset": "coast"
    },
    "ground": 0,
-   "trim": 0.3
+   "trim": 0.3,
+   "walk_through": false,
+   "built": {
+    "triangles": 8000,
+    "texture": {
+     "base": 1024
+    },
+    "bytes": 310696,
+    "size": [
+     3.38,
+     0.92,
+     10.33
+    ],
+    "height": 0.92,
+    "shelf_footprint": [
+     {
+      "x": 0.03,
+      "z": 3.68,
+      "r": 1.26
+     },
+     {
+      "x": 0.2,
+      "z": 1.91,
+      "r": 1.09
+     },
+     {
+      "x": 0.75,
+      "z": 0.14,
+      "r": 1.0
+     },
+     {
+      "x": 0.51,
+      "z": -1.65,
+      "r": 1.34
+     },
+     {
+      "x": -0.04,
+      "z": -3.44,
+      "r": 1.07
+     }
+    ],
+    "files": {
+     "shore_rocks_a.glb": "ca819f28c9485b12c1f13a38d704819a9079cda23b68ca08ce41e1e877e0d506",
+     "shore_rocks_a_base.webp": "5b26f69515ac801bbf9f4380b04f3f4fb12cf1f5fabd99f670bcc65f66c00a3c"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "cut away the scanned soil plate below 0.3 m and sank the rest to the ground",
+     "decimated 1,291,146 to 8,000 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 1024 px",
+     "softened detail and regraded toward the 'coast' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "shore_rocks_b",
-   "category": "coast",
-   "group": "coast",
+   "group": "rocks",
    "asset": "coast_land_rocks_03",
    "tris": 8000,
    "texture": 1024,
@@ -1621,12 +2571,52 @@
     "preset": "coast"
    },
    "ground": 0,
-   "trim": 0.3
+   "trim": 0.3,
+   "walk_through": false,
+   "built": {
+    "triangles": 8000,
+    "texture": {
+     "base": 1024
+    },
+    "bytes": 288848,
+    "size": [
+     9.0,
+     1.04,
+     5.68
+    ],
+    "height": 1.04,
+    "shelf_footprint": [
+     {
+      "x": 1.93,
+      "z": 0.22,
+      "r": 2.52
+     },
+     {
+      "x": -1.59,
+      "z": -0.35,
+      "r": 2.72
+     }
+    ],
+    "files": {
+     "shore_rocks_b.glb": "daa5bb25fd68f93cf806f77660cd3ba6d50e7eb24f118fabecb314abdffb26e6",
+     "shore_rocks_b_base.webp": "5c657b1ae3f0255a673a4a09ee1e2878e9dbe8fc5b18ed56bf8d0c33d61a40c0"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "cut away the scanned soil plate below 0.3 m and sank the rest to the ground",
+     "decimated 1,096,655 to 8,000 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 1024 px",
+     "softened detail and regraded toward the 'coast' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "wine_barrel",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wine_barrel_01",
    "tris": 1200,
    "texture": 512,
@@ -1634,12 +2624,45 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1200,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 87002,
+    "size": [
+     0.76,
+     0.88,
+     0.77
+    ],
+    "height": 0.88,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.01,
+      "r": 0.33
+     }
+    ],
+    "files": {
+     "wine_barrel.glb": "09f32367bfdaeeb06ba705bf6d5bd8721e84b989e0bb2a5a09c0f4b90173caf1",
+     "wine_barrel_base.webp": "31f90cfce966dba6a94cdb3ad10677e1e7a2d10b9568b193d7c3dbaf82a3bb34"
+    },
+    "modifications": [
+     "decimated 10,820 to 1,200 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "barrel_a",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_barrels_01",
    "tris": 1400,
    "texture": 512,
@@ -1650,12 +2673,45 @@
    "objects": [
     "wooden_barrels_01_barrel01"
    ],
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1400,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 115502,
+    "size": [
+     0.76,
+     0.91,
+     0.76
+    ],
+    "height": 0.91,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.0,
+      "r": 0.34
+     }
+    ],
+    "files": {
+     "barrel_a.glb": "c0d274e272d09db9c99eb431f4b45e1c71aa6378405d551993bc0ccf5b3606ba",
+     "barrel_a_base.webp": "d25c8adfe69a8ce3d8a7145a5a65a50ecaa9753dcf78e598188fadbb5a2675c9"
+    },
+    "modifications": [
+     "kept wooden_barrels_01_barrel01 from the set",
+     "decimated 11,184 to 1,400 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "barrel_b",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_barrels_01",
    "tris": 1400,
    "texture": 512,
@@ -1666,12 +2722,45 @@
    "objects": [
     "wooden_barrels_01_barrel02"
    ],
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1400,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 116560,
+    "size": [
+     0.76,
+     0.92,
+     0.76
+    ],
+    "height": 0.92,
+    "shelf_footprint": [
+     {
+      "x": 0.01,
+      "z": 0.0,
+      "r": 0.36
+     }
+    ],
+    "files": {
+     "barrel_b.glb": "a38ced2e6ada58565f520428f8f782e081e2eac07931f0ac3082d3504f63d839",
+     "barrel_b_base.webp": "2607fb14e46128fcf71956852bd17b788bdbd46f09c6fb2f054722fa76ef20b4"
+    },
+    "modifications": [
+     "kept wooden_barrels_01_barrel02 from the set",
+     "decimated 11,278 to 1,400 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "crate_a",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_crate_01",
    "tris": 1200,
    "texture": 512,
@@ -1679,12 +2768,49 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1200,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 85918,
+    "size": [
+     0.86,
+     0.37,
+     0.43
+    ],
+    "height": 0.37,
+    "shelf_footprint": [
+     {
+      "x": 0.27,
+      "z": -0.01,
+      "r": 0.2
+     },
+     {
+      "x": -0.27,
+      "z": -0.01,
+      "r": 0.2
+     }
+    ],
+    "files": {
+     "crate_a.glb": "f4b73d2c8c68e52fc837cba7ee2751f0f2089e3f0d29b094a8928bf467bacda9",
+     "crate_a_base.webp": "72a62d8938b7c08c8646d4f24bb69617fbab915bb76cdf068a264d6b15793faf"
+    },
+    "modifications": [
+     "decimated 6,576 to 1,200 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   },
   {
    "name": "crate_b",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_crate_02",
    "tris": 1200,
    "texture": 512,
@@ -1692,12 +2818,50 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1200,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 74092,
+    "size": [
+     0.53,
+     0.47,
+     1.15
+    ],
+    "height": 0.47,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": 0.37,
+      "r": 0.3
+     },
+     {
+      "x": -0.0,
+      "z": -0.37,
+      "r": 0.29
+     }
+    ],
+    "files": {
+     "crate_b.glb": "d32980f63458bd68c234f3392c058530366abce749fed0270afa26a1602d7d56",
+     "crate_b_base.webp": "4fd823dfb4e4faee01d2b1a35326dde8fe5e687c4e8a3df5eb594d43ffe63ebc"
+    },
+    "modifications": [
+     "decimated 5,176 to 1,200 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "bucket_a",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_bucket_01",
    "tris": 900,
    "texture": 256,
@@ -1705,12 +2869,45 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 900,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 52944,
+    "size": [
+     0.37,
+     0.54,
+     0.34
+    ],
+    "height": 0.54,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 0.16
+     }
+    ],
+    "files": {
+     "bucket_a.glb": "97c4e94ba431d3e3c927c98e29f24297d1de6052cb6e1bc246a7b6fa4ad9caad",
+     "bucket_a_base.webp": "e4aad4606619f8456cdd2fe7da1c695d8748ee1cbc21cccb843438c263a6a35b"
+    },
+    "modifications": [
+     "decimated 5,116 to 900 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "bucket_b",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_bucket_02",
    "tris": 900,
    "texture": 256,
@@ -1718,12 +2915,45 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 899,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 68496,
+    "size": [
+     0.62,
+     0.36,
+     0.63
+    ],
+    "height": 0.36,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.0,
+      "r": 0.25
+     }
+    ],
+    "files": {
+     "bucket_b.glb": "57f139713a0952c8e2bf0eb6c25d24fb4ada9f242b4a07c16bbc48726bde8474",
+     "bucket_b_base.webp": "fac9efc3787e48e677fb4105365eaff99ab940fe2036571526d574bf10e173ba"
+    },
+    "modifications": [
+     "decimated 7,252 to 899 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "basket_lidded",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wicker_basket_02",
    "tris": 1000,
    "texture": 256,
@@ -1731,12 +2961,50 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1000,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 46636,
+    "size": [
+     0.29,
+     0.17,
+     0.22
+    ],
+    "height": 0.17,
+    "shelf_footprint": [
+     {
+      "x": 0.06,
+      "z": -0.01,
+      "r": 0.08
+     },
+     {
+      "x": -0.06,
+      "z": 0.01,
+      "r": 0.09
+     }
+    ],
+    "files": {
+     "basket_lidded.glb": "534abd83b31a4d2cab4f15c61df67e83bc02fe414634c6bc8eabb5e25c77de21",
+     "basket_lidded_base.webp": "e0324d602bd459d84da07fad299b7fd4b8b861e621ba467a9859c3193e7394d6"
+    },
+    "modifications": [
+     "decimated 17,850 to 1,000 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "lantern",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "wooden_lantern_01",
    "tris": 1200,
    "texture": 256,
@@ -1744,12 +3012,45 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 1200,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 76210,
+    "size": [
+     0.25,
+     0.59,
+     0.26
+    ],
+    "height": 0.59,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.01,
+      "r": 0.13
+     }
+    ],
+    "files": {
+     "lantern.glb": "cf80fdd73abee396ec3cf750dd3b977fd232d1f0e35c4da3b85e697c24a385b9",
+     "lantern_base.webp": "1cb51810c80cfdebe5ec7f35b46bbcbae590ac9f96be0616f86d77dfec964dfd"
+    },
+    "modifications": [
+     "decimated 8,321 to 1,200 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   },
   {
    "name": "chest",
-   "category": "dock",
-   "group": "dock",
+   "group": "goods",
    "asset": "treasure_chest",
    "tris": 2500,
    "texture": 512,
@@ -1757,7 +3058,46 @@
    "grade": {
     "preset": "goods"
    },
-   "cut": null
+   "cut": null,
+   "walk_through": false,
+   "built": {
+    "triangles": 2496,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 138322,
+    "size": [
+     0.94,
+     0.61,
+     0.51
+    ],
+    "height": 0.61,
+    "shelf_footprint": [
+     {
+      "x": 0.22,
+      "z": -0.0,
+      "r": 0.32
+     },
+     {
+      "x": -0.22,
+      "z": -0.0,
+      "r": 0.32
+     }
+    ],
+    "files": {
+     "chest.glb": "4ec326daff56db156fd3faf9cb274d5a724c653dd8c07118aefa47b3d8f716ba",
+     "chest_base.webp": "07b6c9cab2c31409b43bf6abd4d03c4129ad01edc592bcfef9492eb6dbd9752e"
+    },
+    "modifications": [
+     "decimated 103,330 to 2,499 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   },
+   "footprint": "measured"
   }
  ]
 }

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dttvh8lj778y5"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_m0dwn"]
+[ext_resource type="PackedScene" uid="uid://ni0w1gysvus4" path="res://art/props/goods/crate_b.glb" id="2_py0dv"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_nauf4"]
+
+[node name="CrateB" type="Node3D" unique_id=782716208]
+script = ExtResource("1_m0dwn")
+
+[node name="Model" parent="." unique_id=218156032 instance=ExtResource("2_py0dv")]
+
+[node name="Footprint1" parent="." unique_id=1142284331 instance=ExtResource("3_nauf4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.37)
+radius = 0.3
+
+[node name="Footprint2" parent="." unique_id=1633938861 instance=ExtResource("3_nauf4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.37)
+radius = 0.29

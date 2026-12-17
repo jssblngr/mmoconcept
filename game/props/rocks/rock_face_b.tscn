@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4dk144tcgk5n"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_diaud"]
+[ext_resource type="PackedScene" uid="uid://ek5b1mu0xpcb" path="res://art/props/rocks/rock_face_b.glb" id="2_04eug"]
+
+[node name="RockFaceB" type="Node3D" unique_id=1260969985]
+script = ExtResource("1_diaud")
+
+[node name="Model" parent="." unique_id=362023106 instance=ExtResource("2_04eug")]

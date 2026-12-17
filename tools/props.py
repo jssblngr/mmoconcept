@@ -1,4 +1,4 @@
-"""Prop shelf pipeline: Poly Haven scans in, small painterly runtime GLBs out.
+"""Workshop props from Poly Haven scans: small painterly runtime GLBs out.
 
 The pinned list is tools/props_sources.json. Downloads go to a cache outside
 the repository (PROPS_CACHE, default ~/.cache/mmoconcept-props) and are checked
@@ -8,8 +8,15 @@ against the recorded SHA-256 before use. Nothing downloaded enters Git.
   python3 tools/props.py pin <asset id> ...    record a new Poly Haven asset (1k glTF)
   blender -b --factory-startup -P tools/props.py -- build [prop ids]
   python3 tools/props.py build [prop ids]      same, with the PyPI bpy module
+  python3 tools/props.py workshop              register the props with the world workshop
 
-build writes game/props/<category>/<name>.glb and game/props/props.json.
+build writes game/art/props/<group>/<name>.glb with its base-colour texture
+beside it, and records what it built (triangles, texture size, bytes, SHA-256
+of every file, footprint, changes in words) under "built" in
+tools/props_sources.json. workshop then runs tools/props_workshop.gd in
+Godot (godot on PATH, or GODOT=/path/to/godot): it writes a workshop scene
+game/props/<group>/<name>.tscn for any prop that has none, writes source and
+licence into game/props/props.json and lets the game fill in the rest.
 Tested with Blender 4.5.18 (PyPI bpy), Python 3.11, NumPy 2 and Pillow 11+.
 """
 import hashlib
@@ -23,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/props_sources.json"
-OUT = ROOT / "game/props"
+OUT = ROOT / "game/art/props"
 CACHE = Path(os.environ.get("PROPS_CACHE", Path.home() / ".cache/mmoconcept-props"))
 API = "https://api.polyhaven.com"
 AGENT = {"User-Agent": "mmoconcept-prop-shelf"}
@@ -114,7 +121,7 @@ def pin(asset_ids, resolution="1k"):
 
 def fetch(only=None):
     data = load_sources()
-    wanted = {p["asset"] for p in data["props"] if not only or p["id"] in only}
+    wanted = {p["asset"] for p in data["props"] if not only or p["name"] in only}
     for asset_id in sorted(wanted):
         print(asset_id)
         fetch_asset(asset_id, data["assets"][asset_id])
@@ -254,9 +261,6 @@ def build(only):
     data = load_sources()
     build_dir = CACHE / "_build"
     build_dir.mkdir(parents=True, exist_ok=True)
-    manifest_path = OUT / "props.json"
-    old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"props": []}
-    entries = {e["id"]: e for e in old.get("props", [])}
 
     def reset():
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -473,7 +477,7 @@ def build(only):
         obj.data.materials.append(mat)
 
     def build_one(prop, asset):
-        name, category = prop["name"], prop["category"]
+        name, group = prop["name"], prop["group"]
         method = prop.get("method", "bake")
         rng = __import__("random").Random(prop.get("seed", 7))
         reset()
@@ -692,7 +696,7 @@ def build(only):
             low.data.transform(Matrix.Translation((0, 0, -trim * 1.15)))
         mods.append("one material, roughness 1, no metal; origin at ground centre")
 
-        dest = OUT / category / f"{name}.glb"
+        dest = OUT / group / f"{name}.glb"
         dest.parent.mkdir(parents=True, exist_ok=True)
         activate([low], low)
         stage = build_dir / name
@@ -707,47 +711,40 @@ def build(only):
             export_cameras=False, export_lights=False)
         textures = pack_glb(stage / f"{name}.gltf", dest)
         co = verts(low)
-        entry = {
-            "id": name,
-            "path": f"res://props/{category}/{name}.glb",
-            "category": category,
-            "group": prop.get("group", category),
-            "label": prop.get("label", name.replace("_", " ").capitalize()),
-            "footprint": footprint(co, prop.get("walk_through", False)),
-            "walk_through": prop.get("walk_through", False),
-            "height": round(float(co[:, 2].max()), 2),
-            "size": [round(float(np.ptp(co[:, 0])), 2), round(float(co[:, 2].max()), 2), round(float(np.ptp(co[:, 1])), 2)],
+        built = {
             "triangles": tris_of(low),
             "texture": {"base": tex_size, **({"normal": normal_size} if normal_img else {})},
             "bytes": dest.stat().st_size + sum(t.stat().st_size for t in textures),
-            "textures": [f"res://props/{category}/{t.name}" for t in textures],
-            "source": asset["page"],
-            "source_asset": prop["asset"],
-            "authors": asset["authors"],
-            "licence": asset["licence"],
+            "size": [round(float(np.ptp(co[:, 0])), 2), round(float(co[:, 2].max()), 2), round(float(np.ptp(co[:, 1])), 2)],
+            "height": round(float(co[:, 2].max()), 2),
+            "shelf_footprint": footprint(co, prop.get("walk_through", False)),
+            "files": {f.name: sha256(f) for f in [dest, *textures]},
             "modifications": mods,
         }
-        print(f"{name}: {entry['triangles']} tris, {entry['bytes']:,} bytes, footprint {entry['footprint']}")
-        return entry
+        print(f"{name}: {built['triangles']} tris, {built['bytes']:,} bytes, footprint {built['shelf_footprint']}")
+        return built
 
     for prop in data["props"]:
         if only and prop["name"] not in only:
             continue
         fetch_asset(prop["asset"], data["assets"][prop["asset"]])
         started = time.time()
-        entries[prop["name"]] = build_one(prop, data["assets"][prop["asset"]])
+        prop["built"] = build_one(prop, data["assets"][prop["asset"]])
         print(f"  {time.time() - started:.1f} s")
-    names = [p["name"] for p in data["props"]]
-    manifest = {
-        "format": "prop-shelf/1",
-        "note": "Proposed manifest for the 0.38b world workshop. Footprint circles are metres in the prop's "
-                "local Godot space (x right, z toward the viewer) measured at the base of the mesh. See docs/props.md.",
-        "licence_url": LICENCE_URL,
-        "props": [entries[n] for n in names if n in entries],
-    }
-    manifest_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
-    print("wrote", manifest_path, len(manifest["props"]), "props")
+    save_sources(data)
+    print("recorded the build in", SOURCES.relative_to(ROOT))
+    print("next: python3 tools/props.py workshop (or open the project in Godot and press F5)")
 
+
+# ---------------------------------------------------------------- workshop
+
+def workshop():
+    import shutil
+    import subprocess
+    godot = os.environ.get("GODOT") or shutil.which("godot")
+    if not godot:
+        raise SystemExit("Godot 4.7.2 is needed: put godot on PATH or set GODOT=/path/to/godot")
+    subprocess.run([godot, "--headless", "-s", str(ROOT / "tools/props_workshop.gd")], cwd=ROOT / "game", check=True)
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
@@ -758,5 +755,7 @@ if __name__ == "__main__":
         fetch(set(argv[1:]))
     elif command == "build":
         build(set(argv[1:]))
+    elif command == "workshop":
+        workshop()
     else:
         raise SystemExit(__doc__)

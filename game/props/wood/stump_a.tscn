@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cig6b6xf6i2bu"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_yow0x"]
+[ext_resource type="PackedScene" uid="uid://brey6kxe13mh3" path="res://art/props/wood/stump_a.glb" id="2_1v1y4"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_5tpmi"]
+
+[node name="StumpA" type="Node3D" unique_id=1574625054]
+script = ExtResource("1_yow0x")
+
+[node name="Model" parent="." unique_id=1200813740 instance=ExtResource("2_1v1y4")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("3_5tpmi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, 0.01)
+radius = 0.66

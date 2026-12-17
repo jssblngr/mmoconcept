@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ck7aq1h8unoih"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_4w5mt"]
+[ext_resource type="PackedScene" uid="uid://cxyivu22xql36" path="res://art/props/plants/dandelions.glb" id="2_3ondm"]
+
+[node name="Dandelions" type="Node3D" unique_id=493709914]
+script = ExtResource("1_4w5mt")
+walk_through = true
+
+[node name="Model" parent="." unique_id=683158021 instance=ExtResource("2_3ondm")]

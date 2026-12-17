@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cpg4uojs6bubg"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ky3nx"]
+[ext_resource type="PackedScene" uid="uid://cpbeer0wiipee" path="res://art/props/plants/grass_clump_a.glb" id="2_6o4ag"]
+
+[node name="GrassClumpA" type="Node3D" unique_id=670520297]
+script = ExtResource("1_ky3nx")
+walk_through = true
+
+[node name="Model" parent="." unique_id=1998460010 instance=ExtResource("2_6o4ag")]

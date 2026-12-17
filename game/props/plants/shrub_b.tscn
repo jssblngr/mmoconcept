@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dw07xxr6jb582"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_7jbdk"]
+[ext_resource type="PackedScene" uid="uid://dodprqtciyhrl" path="res://art/props/plants/shrub_b.glb" id="2_c80os"]
+
+[node name="ShrubB" type="Node3D" unique_id=865582365]
+script = ExtResource("1_7jbdk")
+
+[node name="Model" parent="." unique_id=2044277202 instance=ExtResource("2_c80os")]

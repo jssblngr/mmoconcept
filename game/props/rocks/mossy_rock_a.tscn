@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bh0h6xhasakpv"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_qhuso"]
+[ext_resource type="PackedScene" uid="uid://cb5cflnnerkuc" path="res://art/props/rocks/mossy_rock_a.glb" id="2_gy61n"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="3_tid3b"]
+
+[node name="MossyRockA" type="Node3D" unique_id=429927486]
+script = ExtResource("1_qhuso")
+
+[node name="Model" parent="." unique_id=814169042 instance=ExtResource("2_gy61n")]
+
+[node name="Footprint1" parent="." unique_id=1142284331 instance=ExtResource("3_tid3b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0, 0.76)
+radius = 1.06
+
+[node name="Footprint2" parent="." unique_id=204397678 instance=ExtResource("3_tid3b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0, -0.7)
+radius = 1.03

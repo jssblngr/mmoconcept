@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cofen1mmfhlbe"]
+
+[ext_resource type="Script" uid="uid://d2p73ofwxsumy" path="res://props/_shelf.gd" id="1_shelf"]
+
+[node name="Shelf" type="Node3D"]
+script = ExtResource("1_shelf")

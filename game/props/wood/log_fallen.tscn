@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d13443fh21d0w"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_onnav"]
+[ext_resource type="PackedScene" uid="uid://bsa5g2qpvssk0" path="res://art/props/wood/log_fallen.glb" id="2_q4qpd"]
+
+[node name="LogFallen" type="Node3D" unique_id=127392568]
+script = ExtResource("1_onnav")
+
+[node name="Model" parent="." unique_id=1608047819 instance=ExtResource("2_q4qpd")]

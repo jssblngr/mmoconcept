@@ -1,11 +1,18 @@
-"""Check the prop shelf: python3 tools/props_check.py
+"""Check the Poly Haven workshop props: python3 tools/props_check.py
 
-Standard library only, so it runs anywhere without Blender or Godot. Verifies
-that game/props/props.json and the files agree, that every GLB holds one
-material and the recorded triangle count, that textures stay within budget,
-that footprints are sane, that provenance is recorded, and that no game scene
-refers to the shelf. Exits non-zero on any failure.
+Standard library only, so it runs anywhere without Blender or Godot. For
+every prop in tools/props_sources.json it checks the model and texture in
+game/art/props/<group>/ (present, imported, the recorded SHA-256, one
+material, the recorded triangle count, within budget, power-of-two
+textures), the workshop scene game/props/<group>/<name>.tscn (a world/prop.gd
+prop holding that model, Walk Through as recorded, measured footprints drawn
+where asked) and its entry in game/props/props.json (filled in by the game,
+with source naming the asset, its authors and Poly Haven page, and licence
+CC0 1.0). It also checks that no stray model sits in game/art/props, that
+every source is pinned and CC0, and that no scene refers to the shelf
+viewer. Exits non-zero on any failure.
 """
+import hashlib
 import json
 import re
 import struct
@@ -13,10 +20,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROPS = ROOT / "game/props"
+GAME = ROOT / "game"
+MODELS = GAME / "art/props"
+SCENES = GAME / "props"
 SOURCES = ROOT / "tools/props_sources.json"
 FOLDER_BUDGET = 25 * 1024 * 1024
-MAX_TRIS = 8000            # trees and large rock faces
+MAX_TRIS = 8000            # large rock faces and coast pieces
 MAX_TRIS_SMALL = 3500      # anything under LARGE metres across
 LARGE = 2.5
 MAX_TEXTURE = 1024
@@ -26,11 +35,6 @@ errors, notes = [], []
 
 def fail(message):
     errors.append(message)
-
-
-def res(path):
-    assert path.startswith("res://")
-    return ROOT / "game" / path[len("res://"):]
 
 
 def read_glb(path):
@@ -75,51 +79,51 @@ def triangles(doc):
     return total
 
 
-def check_entry(entry, seen_files):
-    pid = entry.get("id", "?")
-    for key in ("id", "path", "category", "footprint", "walk_through", "triangles", "texture", "bytes",
-                "source", "authors", "licence", "modifications", "size"):
-        if key not in entry:
-            fail(f"{pid}: manifest entry lacks '{key}'")
-            return
-    glb = res(entry["path"])
+def check_prop(prop, assets, listed, seen_files):
+    name, group = prop["name"], prop["group"]
+    pid = f"{group}/{name}"
+    built = prop.get("built")
+    if not built:
+        fail(f"{pid}: no build is recorded; run tools/props.py build {name}")
+        return None
+    glb = MODELS / group / f"{name}.glb"
     if not glb.exists():
-        fail(f"{pid}: {entry['path']} is missing")
-        return
-    seen_files.add(glb)
-    if glb.parent.name != entry["category"]:
-        fail(f"{pid}: file is not in the '{entry['category']}' folder")
-    if not Path(str(glb) + ".import").exists():
-        fail(f"{pid}: {glb.name}.import is missing (open the project in Godot once and commit it)")
+        fail(f"{pid}: {glb.relative_to(ROOT)} is missing")
+        return None
+    for f, digest in built["files"].items():
+        path = glb.parent / f
+        seen_files.add(path)
+        if not path.exists():
+            fail(f"{pid}: {path.relative_to(ROOT)} is missing")
+            continue
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            fail(f"{pid}: {f} does not match the SHA-256 recorded in tools/props_sources.json")
+        if not Path(str(path) + ".import").exists():
+            fail(f"{pid}: {f}.import is missing (open the project in Godot once and commit it)")
     try:
         doc = read_glb(glb)
     except (ValueError, struct.error) as error:
         fail(f"{pid}: {glb.name}: {error}")
-        return
+        return None
     if len(doc.get("materials", [])) != 1:
         fail(f"{pid}: {len(doc.get('materials', []))} materials, expected one")
     tris = triangles(doc)
-    if tris != entry["triangles"]:
-        fail(f"{pid}: GLB has {tris} triangles, manifest says {entry['triangles']}")
-    largest = max(entry["size"])
+    if tris != built["triangles"]:
+        fail(f"{pid}: GLB has {tris} triangles, tools/props_sources.json says {built['triangles']}")
+    largest = max(built["size"])
     limit = MAX_TRIS if largest >= LARGE else MAX_TRIS_SMALL
     if tris > limit:
         fail(f"{pid}: {tris} triangles is over the {limit} budget for a {largest:.1f} m prop")
     total = glb.stat().st_size
-    listed = {res(t) for t in entry.get("textures", [])}
     for image in doc.get("images", []):
         if "uri" not in image:
             fail(f"{pid}: an embedded image would be extracted again by Godot; keep textures beside the GLB")
             continue
         tex = glb.parent / image["uri"]
+        if image["uri"] not in built["files"]:
+            fail(f"{pid}: texture {image['uri']} is not recorded")
         if not tex.exists():
-            fail(f"{pid}: texture {image['uri']} is missing")
             continue
-        seen_files.add(tex)
-        if tex not in listed:
-            fail(f"{pid}: texture {tex.name} is not listed in the manifest")
-        if not Path(str(tex) + ".import").exists():
-            fail(f"{pid}: {tex.name}.import is missing")
         try:
             w, h = webp_size(tex)
         except ValueError as error:
@@ -128,43 +132,68 @@ def check_entry(entry, seen_files):
         if max(w, h) > MAX_TEXTURE or w & (w - 1) or h & (h - 1):
             fail(f"{pid}: {tex.name} is {w}x{h}; textures must be a power of two up to {MAX_TEXTURE}")
         total += tex.stat().st_size
-    if total != entry["bytes"]:
-        fail(f"{pid}: files total {total} bytes, manifest says {entry['bytes']}")
-    circles = entry["footprint"]
-    if not circles:
-        fail(f"{pid}: empty footprint")
-    half_x, half_z = entry["size"][0] / 2, entry["size"][2] / 2
-    for c in circles:
+    if total != built["bytes"]:
+        fail(f"{pid}: files total {total} bytes, tools/props_sources.json says {built['bytes']}")
+    if not built.get("modifications"):
+        fail(f"{pid}: modifications are not recorded")
+    # The workshop scene.
+    scene = SCENES / group / f"{name}.tscn"
+    if not scene.exists():
+        fail(f"{pid}: {scene.relative_to(ROOT)} is missing; run python3 tools/props.py workshop")
+    else:
+        text = scene.read_text()
+        if 'path="res://world/prop.gd"' not in text:
+            fail(f"{pid}: {scene.name} is not a world/prop.gd prop")
+        if f'path="res://art/props/{group}/{name}.glb"' not in text:
+            fail(f"{pid}: {scene.name} does not hold art/props/{group}/{name}.glb")
+        if ("walk_through = true" in text) != bool(prop.get("walk_through", False)):
+            fail(f"{pid}: Walk Through in {scene.name} differs from tools/props_sources.json")
+        if prop.get("footprint") == "measured" and 'path="res://world/markers/footprint.tscn"' not in text:
+            fail(f"{pid}: {scene.name} should draw the measured footprint")
+    # Its line in the workshop's prop list.
+    entry = listed.get(f"props/{group}/{name}.tscn")
+    if not entry:
+        fail(f"{pid}: not in game/props/props.json; run python3 tools/props.py workshop")
+        return tris
+    asset = assets[prop["asset"]]
+    if entry.get("triangles") != tris:
+        fail(f"{pid}: props.json says {entry.get('triangles')} triangles, the model has {tris}")
+    if entry.get("walk_through") != bool(prop.get("walk_through", False)):
+        fail(f"{pid}: props.json walk_through differs from tools/props_sources.json")
+    if not entry.get("walk_through") and not entry.get("footprint"):
+        fail(f"{pid}: blocks movement but has no footprint")
+    if prop.get("footprint") == "measured":
+        got = [(c["x"], c["z"], c["r"]) for c in entry.get("footprint", [])]
+        want = [(c["x"], c["z"], c["r"]) for c in built["shelf_footprint"]]
+        if got != want:
+            fail(f"{pid}: props.json footprint {got} is not the measured {want}")
+    for c in entry.get("footprint", []):
         if not (.02 <= c["r"] <= 6):
             fail(f"{pid}: footprint radius {c['r']} m is not plausible")
-        if abs(c["x"]) > half_x + .05 or abs(c["z"]) > half_z + .05:
-            fail(f"{pid}: footprint circle at ({c['x']}, {c['z']}) lies outside the prop")
-    if not isinstance(entry["walk_through"], bool):
-        fail(f"{pid}: walk_through must be true or false")
-    if entry["licence"] != "CC0 1.0":
-        fail(f"{pid}: licence is '{entry['licence']}', the shelf takes CC0 1.0 only")
-    if not entry["source"].startswith("https://polyhaven.com/a/") or not entry["authors"]:
-        fail(f"{pid}: source URL or authors missing")
-    if not entry["modifications"]:
-        fail(f"{pid}: modifications are not recorded")
+    source, licence = entry.get("source", ""), entry.get("licence", "")
+    if asset["page"] not in source or not all(a in source for a in asset["authors"]):
+        fail(f"{pid}: props.json source should name {asset['name']}, its authors and {asset['page']}")
+    if "CC0 1.0" not in licence:
+        fail(f"{pid}: props.json licence should say CC0 1.0")
     return tris
 
 
 def main():
-    manifest = json.loads((PROPS / "props.json").read_text())
     sources = json.loads(SOURCES.read_text())
-    entries = manifest["props"]
-    ids = [e.get("id") for e in entries]
-    for dup in {i for i in ids if ids.count(i) > 1}:
-        fail(f"duplicate id {dup}")
-    seen = set()
-    tris = [t for t in (check_entry(e, seen) for e in entries) if t]
-    for path in sorted(PROPS.rglob("*")):
-        if path.suffix in (".glb", ".webp") and path not in seen:
-            fail(f"{path.relative_to(ROOT)} is not in the manifest")
+    manifest = json.loads((SCENES / "props.json").read_text())
+    listed = {e.get("path"): e for e in manifest.get("props", [])}
     names = [p["name"] for p in sources["props"]]
-    if sorted(names) != sorted(ids):
-        fail("tools/props_sources.json and game/props/props.json list different props")
+    for dup in {n for n in names if names.count(n) > 1}:
+        fail(f"duplicate prop name {dup}")
+    seen = set()
+    tris = [t for t in (check_prop(p, sources["assets"], listed, seen) for p in sources["props"]) if t]
+    for path in sorted(MODELS.rglob("*")):
+        if path.suffix in (".glb", ".gltf", ".webp", ".png", ".jpg") and path not in seen:
+            fail(f"{path.relative_to(ROOT)} is not recorded in tools/props_sources.json")
+    for path in sorted(SCENES.rglob("*")):
+        if path.suffix in (".glb", ".gltf"):
+            fail(f"{path.relative_to(ROOT)}: models belong in game/art/props; the workshop lists every model "
+                 "under game/props as a prop of its own")
     for asset_id, asset in sources["assets"].items():
         if asset.get("licence") != "CC0 1.0":
             fail(f"source {asset_id} is not recorded as CC0 1.0")
@@ -174,22 +203,23 @@ def main():
     for p in sources["props"]:
         if p["asset"] not in sources["assets"]:
             fail(f"{p['name']}: asset {p['asset']} is not pinned")
-    # The shelf is a viewer only. No game scene or script may refer to it.
-    for path in (ROOT / "game").rglob("*"):
-        if path.suffix in (".gd", ".tscn", ".tres", ".godot") and PROPS not in path.parents:
-            if "props/shelf" in path.read_text(errors="ignore"):
-                fail(f"{path.relative_to(ROOT)} refers to the prop shelf")
-    folder = sum(p.stat().st_size for p in PROPS.rglob("*") if p.is_file())
+    # The shelf is a viewer only. No other scene or script may refer to it.
+    for path in GAME.rglob("*"):
+        if path.suffix in (".gd", ".tscn", ".tres", ".godot") and ".godot" not in path.parts \
+                and not path.name.startswith("_shelf."):
+            if "props/_shelf" in path.read_text(errors="ignore"):
+                fail(f"{path.relative_to(ROOT)} refers to the prop shelf viewer")
+    folder = sum(p.stat().st_size for p in MODELS.rglob("*") if p.is_file())
     if folder > FOLDER_BUDGET:
-        fail(f"game/props is {folder / 1e6:.1f} MB, over the 25 MB budget")
+        fail(f"game/art/props is {folder / 1e6:.1f} MB, over the 25 MB budget")
     if tris:
-        print(f"{len(entries)} props, {min(tris)} to {max(tris)} triangles, "
-              f"game/props {folder:,} bytes ({folder / 1024 / 1024:.1f} MiB)")
+        print(f"{len(sources['props'])} props, {min(tris)} to {max(tris)} triangles, "
+              f"game/art/props {folder:,} bytes ({folder / 1024 / 1024:.1f} MiB)")
     for e in errors:
         print("FAIL", e)
     if errors:
         sys.exit(1)
-    print("prop shelf OK")
+    print("workshop props OK")
 
 
 if __name__ == "__main__":
