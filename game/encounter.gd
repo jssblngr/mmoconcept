@@ -193,7 +193,8 @@ func patrol(s: Creature,dt: float):
 			s.patrol_goal = s.home
 			s.pause = 1.15
 			return
-		var reach := 5.4 if s.habitat.y<0 else 2.75
+		# Wild dens (south of the old town, and every workshop den) roam wider.
+		var reach := 5.4 if s.habitat.y<0 or s.tile else 2.75
 		for attempt in 6:
 			s.leg += 1
 			var a := s.home.x*1.73+s.home.y*.61+s.leg*2.4

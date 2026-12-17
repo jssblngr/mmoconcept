@@ -18,9 +18,10 @@ var brake := 46.0
 # collision order, including neighbors a contact correction could push into.
 const CELL := 12.0
 var circles := {}
-# The authored tile world (world/map.gd), or null for a plain test motion.
-# Its circles share the cell index; its cells never overlap the old map's.
-var map = null
+# The authored tile world (world/map.gd). Its edges and painted water hold
+# for every motion; its circles join the cell index in index_map, in cells
+# that never overlap the old map's.
+var map = preload("res://world/map.gd").shared()
 var fallback: Array = []
 
 func cell_at(p: Vector2) -> Vector2i:
