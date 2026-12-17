@@ -202,6 +202,7 @@
 	"circles": [
 		[744.773,397.811,1.454]
 	],
+	"groups": [1],
 	"dens": [
 		{"name":"ReedPond","creature":"bristleback","count":1,"at":[712.0,420.0]}
 	],

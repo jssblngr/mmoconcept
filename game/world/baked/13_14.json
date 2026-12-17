@@ -202,6 +202,7 @@
 	"circles": [
 		[843.138,933.08,1.263]
 	],
+	"groups": [1],
 	"dens": [
 		{"name":"HighRing","creature":"bristleback","count":1,"at":[836.0,900.0]}
 	],

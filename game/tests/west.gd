@@ -70,7 +70,8 @@ func centre(c: Vector2i) -> Vector2:
 	return origin+(Vector2(c)+Vector2(.5,.5))*CELL
 
 # Every half-metre cell whose centre a traveller could stand on (the same
-# rule as Motion.clear_spot: open ground, outside every circle), then every
+# rule as Motion.clear_spot: open ground, outside every circle and straight
+# run), then every
 # cell joined to the arrival point by such cells.
 func flood():
 	origin = map.extent.position
@@ -90,6 +91,18 @@ func flood():
 		for j in range(maxi(lo.y,0),mini(hi.y,size-1)+1):
 			for i in range(maxi(lo.x,0),mini(hi.x,size-1)+1):
 				if centre(Vector2i(i,j)).distance_to(Vector2(circle.x,circle.y))<circle.z-.001:
+					open[j*size+i] = 0
+	# Straight runs (0.39): the capsules joining rows of circles.
+	for run in map.segments:
+		var a := Vector2(run.position.x,run.position.y)
+		var b := Vector2(run.size.x,run.size.y)
+		var r: float = run.position.z
+		var lo := cell_of(a.min(b)-Vector2.ONE*r)
+		var hi := cell_of(a.max(b)+Vector2.ONE*r)
+		for j in range(maxi(lo.y,0),mini(hi.y,size-1)+1):
+			for i in range(maxi(lo.x,0),mini(hi.x,size-1)+1):
+				var c := centre(Vector2i(i,j))
+				if c.distance_to(Geometry2D.get_closest_point_to_segment(c,a,b))<r-.001:
 					open[j*size+i] = 0
 	reached.resize(size*size)
 	var start := cell_of(map.start_point())

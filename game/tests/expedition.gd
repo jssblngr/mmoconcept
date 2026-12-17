@@ -73,24 +73,35 @@ func run():
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	var map = scene.motion
-	# The cell index gives the same collisions as testing every circle. The
-	# old map's own obstacles are gone; test the baked circles around the
-	# town against a plain list of them in the same order.
+	# The cell index gives the same collisions as testing every circle and
+	# straight run. The old map's own obstacles are gone; test the baked
+	# circles around the town against a plain list of them in the same order.
+	# Since 0.39 straight rows are pushed against as runs (map.segments) and
+	# only the other circles one by one (map.loose); runs come first.
 	var plain = preload("res://motion.gd").new()
 	var local: Array[Vector3] = []
-	for o in map.map.circles:
+	for o in map.map.loose:
 		if Vector2(o.x,o.y).distance_to(map.START)<170:
 			local.append(o)
+	var runs := []
+	for s in map.map.segments:
+		if Vector2(s.position.x,s.position.y).distance_to(map.START)<250 or Vector2(s.size.x,s.size.y).distance_to(map.START)<250:
+			runs.append(s)
 	plain.obstacles = local
 	plain.walls = map.walls
 	var tested := 0
-	for n in range(0,local.size(),4):
-		var o: Vector3 = local[n]
+	for o in map.map.circles:
+		if Vector2(o.x,o.y).distance_to(map.START)>=170:
+			continue
+		tested += 1
+		if tested%4!=1:
+			continue
 		var p: Vector2 = Vector2(o.x,o.y)+Vector2.RIGHT*o.z
 		if p.distance_to(map.START)>150:
 			continue
-		tested += 1
-		check(map.constrain(p,p-Vector2.RIGHT*.1)==plain.constrain(p,p-Vector2.RIGHT*.1),"indexed collision")
+		var by_hand: Vector2 = plain.constrain(p,plain.resolve_lines(p-Vector2.RIGHT*.1,runs,p))
+		check(map.constrain(p,p-Vector2.RIGHT*.1)==by_hand,"indexed collision")
+	tested /= 4
 	check(tested>200,"indexed collision sample")
 	world = World.new(map)
 	world.habitat.spawn_rng.seed = 351

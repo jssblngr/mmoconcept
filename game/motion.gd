@@ -18,6 +18,9 @@ var brake := 46.0
 # collision order, including neighbors a contact correction could push into.
 const CELL := 12.0
 var circles := {}
+# Straight runs (map.gd segments: capsules) by cell, pushed against before
+# circles, so a wall or the side of a house slides instead of catching.
+var lines := {}
 # The authored tile world (world/map.gd). Its edges and painted water hold
 # for every motion; its circles join the cell index in index_map.
 var map = preload("res://world/map.gd").shared()
@@ -28,14 +31,17 @@ func cell_at(p: Vector2) -> Vector2i:
 
 func index_map():
 	circles.clear()
+	lines.clear()
 	for o in obstacles:
 		index_circle(o)
 	map = preload("res://world/map.gd").shared()
 	fallback = []
 	if map.circles:
-		fallback = obstacles+map.circles
-		for o in map.circles:
+		fallback = obstacles+map.loose
+		for o in map.loose:
 			index_circle(o)
+		for s in map.segments:
+			index_line(s)
 
 func index_circle(o: Vector3):
 	var center := Vector2(o.x,o.y)
@@ -49,10 +55,22 @@ func index_circle(o: Vector3):
 				circles[key] = []
 			circles[key].append(o)
 
+func index_line(s: AABB):
+	var r := s.position.z+3
+	var lo := cell_at(Vector2(minf(s.position.x,s.size.x)-r,minf(s.position.y,s.size.y)-r))
+	var hi := cell_at(Vector2(maxf(s.position.x,s.size.x)+r,maxf(s.position.y,s.size.y)+r))
+	for x in range(lo.x,hi.x+1):
+		for n in range(lo.y,hi.y+1):
+			var key := Vector2i(x,n)
+			if not lines.has(key):
+				lines[key] = []
+			lines[key].append(s)
+
 func share_map(other):
 	obstacles = other.obstacles
 	walls = other.walls
 	circles = other.circles
+	lines = other.lines
 	map = other.map
 	fallback = other.fallback
 
@@ -71,6 +89,24 @@ func step(heading: Vector2, active: bool, dt: float):
 	velocity = velocity.move_toward(heading*max_speed if active else Vector2.ZERO, rate*dt)
 	point = constrain(point, point + velocity*dt)
 
+# Out of a capsule along its normal: the part of a step along the wall is kept.
+static func resolve_lines(next: Vector2,candidates: Array,origin: Vector2) -> Vector2:
+	for s: AABB in candidates:
+		var a := Vector2(s.position.x,s.position.y)
+		var b := Vector2(s.size.x,s.size.y)
+		var r := s.position.z
+		var q := Geometry2D.get_closest_point_to_segment(next,a,b)
+		var diff := next-q
+		var d2 := diff.length_squared()
+		if d2<r*r:
+			if d2<1e-12:
+				# Exactly on the line: back out on the side the step came from.
+				diff = (b-a).orthogonal()
+				if diff.dot(origin-q)<0:
+					diff = -diff
+			next = q+diff.normalized()*r
+	return next
+
 func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
 	var start := next
 	for o: Vector3 in candidates:
@@ -85,6 +121,8 @@ func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
 	return next
 
 func constrain(origin: Vector2, next: Vector2) -> Vector2:
+	if not lines.is_empty():
+		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))
 	for wall in walls:
 		if wall.has_point(next):
@@ -107,6 +145,9 @@ func clear_spot(p: Vector2) -> bool:
 			return false
 	for o: Vector3 in near(p):
 		if p.distance_to(Vector2(o.x,o.y))<o.z-.001:
+			return false
+	for s: AABB in lines.get(cell_at(p),[]):
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,Vector2(s.position.x,s.position.y),Vector2(s.size.x,s.size.y)))<s.position.z-.001:
 			return false
 	return true
 

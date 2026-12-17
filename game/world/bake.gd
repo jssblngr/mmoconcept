@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 3
+const VERSION := 4
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -189,6 +189,46 @@ static func refresh_manifest(problems: Array[String]) -> Dictionary:
 	write_if_changed(MANIFEST,"\n".join(lines)+"\n")
 	return by_path
 
+# ------------------------------------------------------------ scripts
+
+# Scripts that tiles, props and markers run while being baked. One with a
+# mistake (a typo Godot cannot read) loads as an empty script: a bridge then
+# bakes as plain water and a building as nothing at all, without a word. So
+# every such script is checked first, and a broken one stops the bake.
+# Includes the scripts the prop and marker scenes name directly.
+static func script_files() -> Array[String]:
+	var found: Array[String] = []
+	for folder in ["res://world/","res://props/"]:
+		found.append_array(files_under(folder,["gd"]))
+	var scenes: Array[String] = prop_files()
+	scenes.append_array(files_under("res://world/markers/",["tscn"]))
+	for scene in scenes:
+		for dep in ResourceLoader.get_dependencies(scene):
+			var file: String = dep.get_slice("::",dep.get_slice_count("::")-1)
+			if file.get_extension()=="gd" and not file in found:
+				found.append(file)
+	found.sort()
+	return found
+
+static func files_under(folder: String,extensions: Array) -> Array[String]:
+	var found: Array[String] = []
+	for dir in DirAccess.get_directories_at(folder):
+		if not dir.begins_with("."):
+			found.append_array(files_under(folder+dir+"/",extensions))
+	for file in DirAccess.get_files_at(folder):
+		if file.get_extension() in extensions:
+			found.append(folder+file)
+	return found
+
+# Plain-words problems for scripts that cannot be loaded. Empty when all load.
+static func broken_scripts(files: Array[String] = script_files()) -> Array[String]:
+	var found: Array[String] = []
+	for path in files:
+		var script = ResourceLoader.load(path,"",ResourceLoader.CACHE_MODE_REUSE)
+		if not script is Script or not script.can_instantiate():
+			found.append("%s has a mistake and could not be loaded (Godot's Output panel names the line). Tiles, props and markers use it, so nothing was baked: fix it and press F5 again." % path.trim_prefix("res://"))
+	return found
+
 static func write_if_changed(path: String,text: String) -> bool:
 	if FileAccess.file_exists(path) and FileAccess.get_file_as_string(path)==text:
 		return false
@@ -208,7 +248,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"used":[]}
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
 	# Bridges and piers make the water under them walkable deck.
@@ -225,7 +265,7 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 			row.append(int(round(posts[j*Ground.POSTS+i]*100)))
 		rows.append(row)
 	data["heights"] = rows
-	for group in ["circles","dens","residents","regions","arrivals","fonts"]:
+	for group in ["circles","groups","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
 	# Where a traveller walks on a deck, they stand on its planks, not on the
 	# water's floor: [east, north, its width axis (east, north), its length
@@ -284,6 +324,7 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 					found.residents.append({"name":name,"resident":str(child.resident),"at":spot})
 					# Solid like the old map's residents (landscape.solid r .24).
 					found.circles.append([spot[0],spot[1],snappedf(RESIDENT+Map.BODY,.001)])
+					found.groups.append(1)
 				"region": found.regions.append({"name":name,"region":str(child.region),"at":spot})
 				"arrival": found.arrivals.append({"name":name,"at":spot})
 				"font": found.fonts.append({"name":name,"at":spot})
@@ -333,7 +374,12 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		problems.append('%s, prop "%s" has no footprint (its model has no base the game can measure). Add a Footprint circle to it, or tick Walk Through.' % [Map.label(key),node.name])
 	add_circles(found,Map.origin(key),t,circles)
 
+# One group of circles per prop, in order, so the game can tell a house's
+# outline or a wall's row from its neighbour's (map.gd, straight runs).
 static func add_circles(found: Dictionary,corner: Vector2,t: Transform3D,circles: Array):
+	if circles.is_empty():
+		return
+	found.groups.append(circles.size())
 	var s := maxf(absf(t.basis.get_scale().x),absf(t.basis.get_scale().z))
 	for c in circles:
 		var p := t*Vector3(c.x,0,c.y)
@@ -417,7 +463,7 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 	lines.append('\t"about": %s,' % JSON.stringify(ABOUT % Map.tile_name(key)))
 	lines.append('\t"format": %d,' % Map.FORMAT)
 	lines.append('\t"tile": %s,' % JSON.stringify(data.tile))
-	var groups := ["ground","heights","circles","dens","residents","regions","arrivals","fonts"]
+	var groups := ["ground","heights","circles","groups","dens","residents","regions","arrivals","fonts"]
 	# Only tiles with a bridge or pier carry decks, so the rest stay as they were.
 	if data.get("decks"):
 		groups.append("decks")
@@ -427,6 +473,9 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 		var end := "," if g<groups.size()-1 else ""
 		if items.is_empty():
 			lines.append('\t"%s": []%s' % [group,end])
+			continue
+		if group=="groups":
+			lines.append('\t"groups": %s%s' % [JSON.stringify(items),end])
 			continue
 		lines.append('\t"%s": [' % group)
 		for k in items.size():
@@ -478,6 +527,10 @@ static func refresh(force:=false) -> Array[String]:
 	# (and an exported pack run from inside a checkout must not write to it).
 	if not FileAccess.file_exists("res://project.godot") or "--main-pack" in OS.get_cmdline_args():
 		return problems
+	# A broken script would bake wrong data without a word: stop first.
+	problems.append_array(broken_scripts())
+	if problems:
+		return problems
 	problems.append_array(strays())
 	var manifest := refresh_manifest(problems)
 	var keys := tile_keys()
@@ -523,7 +576,9 @@ static func refresh(force:=false) -> Array[String]:
 # For the workshop suite: every committed bake matches a fresh bake of its
 # tile, and every tile has one. Nothing is written.
 static func stale() -> Array[String]:
-	var found: Array[String] = []
+	var found: Array[String] = broken_scripts()
+	if found:
+		return found
 	var problems: Array[String] = []
 	var manifest := read_manifest()
 	var keys := tile_keys()

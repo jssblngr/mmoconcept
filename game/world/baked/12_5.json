@@ -202,6 +202,7 @@
 	"circles": [
 		[810.981,337.545,1.312]
 	],
+	"groups": [1],
 	"dens": [
 		{"name":"ReedSouth","creature":"bristleback","count":1,"at":[800.0,330.0]}
 	],

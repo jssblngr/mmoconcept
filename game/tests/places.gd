@@ -49,6 +49,26 @@ static func route(motion,from: Vector2,to: Vector2,margin := 60.0) -> Array[Vect
 				var k := y*w+x
 				if open[k] and centre.call(k).distance_to(Vector2(o.x,o.y))<o.z-.001:
 					open[k] = 0
+	# Straight runs (0.39): the capsules joining rows of circles.
+	for run: AABB in motion.map.segments:
+		var a := Vector2(run.position.x,run.position.y)
+		var b := Vector2(run.size.x,run.size.y)
+		var r := run.position.z
+		var lo := a.min(b)-Vector2.ONE*r
+		var hi := a.max(b)+Vector2.ONE*r
+		if hi.x<box.position.x or lo.x>box.end.x or hi.y<box.position.y or lo.y>box.end.y:
+			continue
+		var x0 := maxi(int((lo.x-box.position.x)/CELL),0)
+		var x1 := mini(int((hi.x-box.position.x)/CELL),w-1)
+		var y0 := maxi(int((lo.y-box.position.y)/CELL),0)
+		var y1 := mini(int((hi.y-box.position.y)/CELL),h-1)
+		for y in range(y0,y1+1):
+			for x in range(x0,x1+1):
+				var k := y*w+x
+				if open[k]:
+					var c: Vector2 = centre.call(k)
+					if c.distance_to(Geometry2D.get_closest_point_to_segment(c,a,b))<r-.001:
+						open[k] = 0
 	var first: int = int((from.y-box.position.y)/CELL)*w+int((from.x-box.position.x)/CELL)
 	var last: int = int((to.y-box.position.y)/CELL)*w+int((to.x-box.position.x)/CELL)
 	open[first] = 1

@@ -27,6 +27,18 @@ class Tile:
 
 var tiles := {}          # Vector2i -> Tile
 var circles: Array[Vector3] = []  # east, north, radius including body
+# What movement actually pushes against (motion.gd). A straight row of equal
+# circles (the side of a house, a wall, a fence, a straight shore or a pier
+# edge) becomes one segment with that radius, a capsule, so walking into it
+# at any angle short of head-on slides along it as along a real wall instead
+# of catching in the dips between circles. Worked out from the circles when
+# the tiles load, the same on every client and the server, so the tile check
+# already covers it. Each segment is AABB(position (a.x, a.y, radius),
+# size (b.x, b.y, 0)) for its two end points a and b.
+var segments: Array[AABB] = []
+var loose: Array[Vector3] = []    # circles that are not part of a straight run
+var prop_circles := 0             # circles[0 .. prop_circles) come from the bakes
+var circle_groups := PackedInt32Array()  # how many of those each prop (or marker) gave, in order
 var dens := []           # {tile, name, creature, count, at}
 var residents := {}      # resident id -> {tile, name, at}
 var regions := []        # {tile, name, region, at}
@@ -98,13 +110,14 @@ static func load_from(folder: String):
 		hashing.update(text.replace("\r\n","\n").to_utf8_buffer())
 		map.add(key,parser.data)
 	map.shores()
+	map.straighten()
 	map.digest = hashing.finish().hex_encode()
 	return map
 
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","dens","residents","regions","arrivals","fonts","decks"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -147,9 +160,22 @@ func add(key: Vector2i,data: Dictionary):
 	var corner := origin(key)
 	var area := Rect2(corner,Vector2.ONE*TILE)
 	extent = area if tiles.size()==1 else extent.merge(area)
+	var before := circles.size()
 	for c in data.get("circles",[]):
 		if c is Array and c.size()==3:
 			circles.append(Vector3(c[0],c[1],c[2]))
+	# Each prop's circles, in order (bake.gd). A bake without them counts as
+	# one group, so rows are still found, just never closed outlines.
+	var given = data.get("groups")
+	var total := 0
+	if given is Array:
+		for g in given:
+			total += int(g) if (g is float or g is int) else 0
+	if given is Array and total==circles.size()-before:
+		for g in given:
+			circle_groups.append(int(g))
+	elif circles.size()>before:
+		circle_groups.append(circles.size()-before)
 	for d in data.get("dens",[]):
 		dens.append({"tile":key,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"at":point(d.get("at"))})
 	for d in data.get("residents",[]):
@@ -168,6 +194,7 @@ func add(key: Vector2i,data: Dictionary):
 
 # Once every tile is added: the shore circles of all of them.
 func shores():
+	prop_circles = circles.size()
 	for key in tiles:
 		shore(tiles[key])
 
@@ -226,6 +253,189 @@ func shore(tile: Tile):
 				if (edge>>b)&1:
 					var col := w*Ground.WORD+b
 					circles.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(r+.5)*Ground.PIXEL,SHORE+BODY))
+
+# ------------------------------------------------------------ straight runs
+
+# Two circles in a row are neighbours when they have the same radius and lie
+# at most this many radii apart (closer than that, the dip between them is
+# shallow and filling it changes nothing a traveller could squeeze through).
+const RUN := 1.2
+# A straight shore needs at least this many pixels in a line (1 m).
+const SHORE_RUN := 3
+
+func straighten():
+	segments.clear()
+	loose.clear()
+	var covered := PackedByteArray()
+	covered.resize(circles.size())
+	rows(covered)
+	shore_runs(covered)
+	merge_segments()
+	for i in circles.size():
+		if not covered[i]:
+			loose.append(circles[i])
+
+static func linked(a: Vector3,b: Vector3) -> bool:
+	if absf(a.z-b.z)>.011:
+		return false
+	var d := Vector2(a.x,a.y).distance_to(Vector2(b.x,b.y))
+	return d>.02 and d<=a.z*RUN
+
+static func segment(a: Vector2,b: Vector2,r: float) -> AABB:
+	return AABB(Vector3(a.x,a.y,r),Vector3(b.x,b.y,0))
+
+static func flat(c: Vector3) -> Vector2:
+	return Vector2(c.x,c.y)
+
+# c lies further along the line from a in direction dir.
+static func straight(a: Vector2,dir: Vector2,c: Vector2) -> bool:
+	var v := c-a
+	return v.dot(dir)>.01 and absf(dir.cross(v))<.03
+
+# A bake lists each prop's circles together and in order (a house's outline
+# runs side by side, a wall's row end to end), so rows are found among
+# neighbours in each prop's list.
+func rows(covered: PackedByteArray):
+	var start := 0
+	for count in circle_groups:
+		var end := start+count
+		var i := start
+		while i<end:
+			var j := i
+			while j+1<end and linked(circles[j],circles[j+1]):
+				j += 1
+			if j>i:
+				# The whole outline in one chain: it may close on itself.
+				chain(range(i,j+1),covered,i==start and j==end-1)
+			i = j+1
+		start = end
+
+# Circles in a chain, each a neighbour of the next: one segment per straight
+# run. A chain whose last circle is a neighbour of its first is a closed
+# outline, like a house: it is walked from a corner, all the way round.
+func chain(order: Array,covered: PackedByteArray,whole:=false):
+	var n := order.size()
+	if whole and n>=3 and linked(circles[order[n-1]],circles[order[0]]):
+		for k in n:
+			var before := flat(circles[order[(k-1+n)%n]])
+			var here := flat(circles[order[k]])
+			var after := flat(circles[order[(k+1)%n]])
+			if not straight(here,before.direction_to(here),after):
+				order = order.slice(k)+order.slice(0,k)
+				order.append(order[0])
+				break
+	var s := 0
+	while s<order.size()-1:
+		var a := flat(circles[order[s]])
+		var dir := a.direction_to(flat(circles[order[s+1]]))
+		var e := s+1
+		while e+1<order.size() and straight(a,dir,flat(circles[order[e+1]])) and flat(circles[order[e+1]]).distance_to(a)>flat(circles[order[e]]).distance_to(a):
+			e += 1
+		segments.append(segment(a,flat(circles[order[e]]),circles[order[s]].z))
+		for k in range(s,e+1):
+			covered[order[k]] = 1
+		s = e
+
+static func pixel_key(x: int,y: int) -> int:
+	return x+(y<<24)
+
+# Shore circles sit on the half-metre pixel grid: straight lines of them
+# (across, up, and both diagonals) become segments, across tile edges too.
+func shore_runs(covered: PackedByteArray):
+	var at := {}
+	for i in range(prop_circles,circles.size()):
+		var c := circles[i]
+		at[pixel_key(roundi(c.x/Ground.PIXEL-.5),roundi(c.y/Ground.PIXEL-.5))] = i
+	for i in range(prop_circles,circles.size()):
+		var c := circles[i]
+		var gx := roundi(c.x/Ground.PIXEL-.5)
+		var gy := roundi(c.y/Ground.PIXEL-.5)
+		for d: Vector2i in [Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(1,-1)]:
+			if at.has(pixel_key(gx-d.x,gy-d.y)):
+				continue
+			var n := 1
+			while at.has(pixel_key(gx+d.x*n,gy+d.y*n)):
+				n += 1
+			if n<SHORE_RUN:
+				continue
+			var end := circles[at[pixel_key(gx+d.x*(n-1),gy+d.y*(n-1))]]
+			segments.append(segment(flat(c),flat(end),c.z))
+			for m in n:
+				covered[at[pixel_key(gx+d.x*m,gy+d.y*m)]] = 1
+
+# Straight runs that continue one another (wall pieces laid end to end, a
+# fence across a tile edge) become one, so their joints do not catch either.
+# Only runs on (nearly) the same line can join, so they are sorted into
+# buckets by radius, direction and distance of the line from the origin.
+const TURNS := 90   # direction buckets over half a turn (2 degrees each)
+func merge_segments():
+	var merged := true
+	while merged:
+		merged = false
+		var buckets := {}
+		var keys := []
+		for i in segments.size():
+			var k := line_key(segments[i])
+			keys.append(k)
+			if not buckets.has(k):
+				buckets[k] = []
+			buckets[k].append(i)
+		var gone := {}
+		for i in segments.size():
+			if gone.has(i):
+				continue
+			var k: Vector3i = keys[i]
+			for dt in [-1,0,1]:
+				var turn: int = k.y+dt
+				var flip := 1
+				if turn<0 or turn>=TURNS:
+					turn = posmod(turn,TURNS)
+					flip = -1
+				for dr in [-1,0,1]:
+					for j in buckets.get(Vector3i(k.x,turn,(k.z+dr)*flip),[]):
+						if j==i or gone.has(j):
+							continue
+						var joined = join(segments[i],segments[j])
+						if joined!=null:
+							segments[i] = joined
+							gone[j] = true
+							merged = true
+		if merged:
+			var kept: Array[AABB] = []
+			for i in segments.size():
+				if not gone.has(i):
+					kept.append(segments[i])
+			segments = kept
+
+# radius in centimetres, direction bucket, offset of the line in 10 cm.
+static func line_key(s: AABB) -> Vector3i:
+	var a := Vector2(s.position.x,s.position.y)
+	var dir := a.direction_to(Vector2(s.size.x,s.size.y))
+	var angle := fposmod(dir.angle(),PI)
+	var turn := clampi(floori(angle/PI*TURNS),0,TURNS-1)
+	var normal := Vector2.from_angle(angle).orthogonal()
+	return Vector3i(roundi(s.position.z*100),turn,roundi(normal.dot(a)/.1))
+
+# One segment covering both, or null when they are not in one line.
+static func join(s: AABB,t: AABB) -> Variant:
+	var r := s.position.z
+	if absf(r-t.position.z)>.011:
+		return null
+	var a := Vector2(s.position.x,s.position.y)
+	var b := Vector2(s.size.x,s.size.y)
+	var c := Vector2(t.position.x,t.position.y)
+	var d := Vector2(t.size.x,t.size.y)
+	var dir := a.direction_to(b)
+	if dir.is_zero_approx() or c.is_equal_approx(d):
+		return null
+	if absf(dir.cross(c.direction_to(d)))>.035 or absf(dir.cross(c-a))>.05 or absf(dir.cross(d-a))>.05:
+		return null
+	var length := a.distance_to(b)
+	var lo := minf(dir.dot(c-a),dir.dot(d-a))
+	var hi := maxf(dir.dot(c-a),dir.dot(d-a))
+	if lo>length+r*RUN or hi<-r*RUN:
+		return null
+	return segment(a+dir*minf(0,lo),a+dir*maxf(length,hi),r)
 
 # A pixel given in a tile's rows and columns that may lie in a neighbour.
 func open_pixel(key: Vector2i,row: int,col: int) -> bool:

@@ -287,8 +287,10 @@ func blocking():
 	# Crossing between two tiles is free: north up North Street over a seam.
 	var across := walk(m,Vector2(300,634),Vector2(0,1),2.0)
 	check(across.y>644,"walks across a tile edge (%s)" % across)
-	# Nothing but the tiles: no obstacle list of its own.
-	check(m.obstacles.is_empty() and m.fallback.size()==map.circles.size(),"a plain motion holds only tile circles")
+	# Nothing but the tiles: no obstacle list of its own. Since 0.39 straight
+	# rows of circles are pushed against as runs (map.segments), the rest as
+	# circles (map.loose).
+	check(m.obstacles.is_empty() and m.fallback.size()==map.loose.size() and not m.lines.is_empty(),"a plain motion holds only tile circles and runs")
 
 # ------------------------------------------------------------ heights
 
