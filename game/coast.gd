@@ -22,7 +22,8 @@ const VIEWS := [0,30,45]
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
-const FONT_POINT := Vector2(47.8,22)
+const Legacy = preload("res://legacy.gd")
+const World = preload("res://world.gd")
 var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
 var bundles := []
@@ -44,8 +45,10 @@ var talk := preload("res://conversation.gd").new()
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
 var stream
-# Where F9 left the old map, to return to it.
+# Where the development jump (F9) left the old map, to return to it.
 var away := Vector2.INF
+# The region marker the development jump last went to.
+var jumped := -1
 
 func _ready():
 	var args := OS.get_cmdline_user_args()
@@ -121,7 +124,8 @@ func _ready():
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
-	build_font()
+	if motion.legacy:
+		build_font()
 	fight.defeated.connect(reward)
 	add_child(talk)
 	talk.choose.connect(respond)
@@ -146,9 +150,10 @@ func _ready():
 			if "--"+body in OS.get_cmdline_user_args():
 				play_as.call_deferred(body)
 				break
-		# Development: start solo play in the workshop tiles, -- --workshop.
-		if "--workshop" in OS.get_cmdline_user_args() or "--workshop" in OS.get_cmdline_args():
-			workshop.call_deferred(true)
+		# Development: start solo play at a region marker, -- --at=dock.
+		for arg in OS.get_cmdline_user_args()+OS.get_cmdline_args():
+			if arg.begins_with("--at="):
+				jump.call_deferred(arg.trim_prefix("--at="))
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
@@ -283,9 +288,9 @@ func _unhandled_input(event):
 					play_as(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F9:
-				# Development, solo only: to the workshop tiles and back.
+				# Development, solo only: to the next named region.
 				if not net:
-					workshop(not motion.map.covers(motion.point))
+					jump("" if not event.shift_pressed else "-")
 			KEY_F6:
 				if net:
 					net.return_to_select()
@@ -313,27 +318,46 @@ func _unhandled_input(event):
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
 
-# Solo development jump between the old map and the workshop tiles' arrival
-# marker. Like R, it is not part of the game and does nothing online.
-func workshop(enter: bool):
+# Solo development jump to a region marker, for testing the world. F9 goes
+# to the next named region in turn, Shift+F9 to the previous one; `-- --at=id`
+# starts at the first marker of region id. While the old map is still the
+# world, one more F9 after the last marker returns to it. Like R, it is not
+# part of the game and does nothing online.
+func jump(region: String):
 	if net or fight.player.health<=0:
 		return
-	var map = motion.map
-	if enter and (not map or map.arrival()==null):
-		fight.log_event("No workshop tile has an arrival marker yet.")
+	var list: Array = motion.map.region_list()
+	if list.is_empty():
+		fight.log_event("No tile has a region marker yet.")
 		return
-	if enter==map.covers(motion.point):
-		return
+	var target := -1
+	if region and region!="-":
+		for i in list.size():
+			if list[i].region==region:
+				target = i
+				break
+		if target<0:
+			fight.log_event("No region marker for “%s”." % region)
+			return
+	else:
+		var step := -1 if region=="-" else 1
+		var count := list.size()+(1 if motion.legacy else 0)
+		target = posmod(jumped+step,count) if jumped>=0 or step>0 else count-1
 	talk.hide()
 	stop()
-	if enter:
+	if not motion.map.covers(motion.point):
 		away = motion.point
-		motion.point = motion.resume(map.arrival())
-		fight.log_event("The workshop · F9 takes you back.")
-	else:
+	jumped = target
+	if target>=list.size():
+		jumped = -1
 		motion.point = motion.resume(away if away.is_finite() else motion.START)
-		fight.log_event("Back from the workshop.")
+		fight.log_event("Back to the old map.")
+	else:
+		var mark: Dictionary = list[target]
+		motion.point = motion.resume(mark.at)
+		fight.log_event("Development jump · %s · %s (F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
 	fight.engaged = null
+	motion.velocity = Vector2.ZERO
 	if stream:
 		stream.update(motion.point)
 	persist()
@@ -352,24 +376,14 @@ func survey(enabled: bool):
 
 func bearing() -> String:
 	var p: Vector2 = motion.point
-	# Place names come from data/names.json.
-	var places: Dictionary = Content.names().places
-	var area: String = places.kettlewick_coast
+	# Place names come from data/names.json; on the tiles, region markers.
+	var area := ""
 	var marked: String = motion.map.region_at(p) if motion.map else ""
 	if marked:
 		var words: String = Content.names().regions.get(marked,marked)
 		area = words.left(1).to_upper()+words.substr(1)
-	elif p.y<3 and p.y>motion.SOUTH+4:
-		area = places.salt_head if p.x<35 else places.high_road
-	elif p.y<3:
-		p.y -= motion.SOUTH
-		area = places.gullcross
-		if p.x>70: area = places.east_farms
-		if p.x>120: area = places.east_fields
-		if p.x>186: area = places.far_bank
-		if p.x>199: area = places.thornwood
-		if p.distance_to(Vector2(179,-11))<11: area = places.wind_pump
-		if p.distance_to(Vector2(179,-45))<11: area = places.split_willow
+	elif motion.legacy:
+		area = Legacy.bearing(p,Content.names().places)
 	return area+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
@@ -440,7 +454,7 @@ func present(travel: Vector2, dt: float):
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
-		hint.text = "Choose a path at Sella’s blue well   ·   You may stay a Traveller" if book.practice else "Click to steer   ·   Press into a rat east of the blue well, then visit Sella to choose a path"
+		hint.text = Content.hint("choose_path") if book.practice else Content.hint("first_steps")
 
 func sync_view():
 	var point: Vector2 = motion.point
@@ -462,7 +476,7 @@ func _process(_dt: float):
 
 func build_font():
 	# A low, walkable mosaic beneath a hovering brass eclipse.
-	var p := land.at(FONT_POINT.x,FONT_POINT.y)
+	var p := land.at(World.FONT.x,World.FONT.y)
 	for i in 12:
 		var a := TAU*i/12
 		land.part(land,BoxMesh.new(),p+Vector3(sin(a)*.74,.017,cos(a)*.74),Vector3(.36,.053,.16),"b79a66").rotation.y = a
@@ -598,7 +612,7 @@ func collect():
 	persist()
 
 func safe() -> bool:
-	return motion.point.distance_to(FONT_POINT)<=2.75 and not threatened()
+	return motion.point.distance_to(World.FONT)<=World.REST and not threatened()
 
 func interact():
 	if net:

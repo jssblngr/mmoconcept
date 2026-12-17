@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures"]
+const FILES := ["names","residents","teachers","items","creatures","hints"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -21,6 +21,7 @@ const NEEDED := {
 	"regions":["town","headland","gullcross","farms","fields","forest"],
 	"places":["kettlewick","kettlewick_coast","gullcross","thornwood","salt_head","high_road","east_farms","east_fields","far_bank","wind_pump","split_willow"],
 	"creatures":["rat","bristleback"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -126,6 +127,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"teachers": return build_teachers(c,source,raw("residents",sources))
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
+		"hints": return build_hints(c,source,raw("names",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
@@ -155,6 +157,26 @@ static func build_names(c: Checker,source: Dictionary) -> Dictionary:
 			if source.get(group) is Dictionary and not out[group].has(id):
 				c.say('%s: "%s" is missing. The game uses it, so keep the id and change only the words.' % [group,id])
 	return out
+
+# Lines that guide new travellers, keyed by id, with place names filled in.
+static func build_hints(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","hints"],"the file")
+	var places := section(names,"places")
+	var lines: Dictionary = c.texts(source,"hints","the file")
+	var out := {}
+	for id in lines:
+		if id not in NEEDED.hints:
+			c.say('hint "%s" is not one the game shows.%s' % [id,c.guess(id,NEEDED.hints)])
+			continue
+		out[id] = c.fill(lines[id],places,'hint "%s"' % id)
+	if source.get("hints") is Dictionary:
+		for id in NEEDED.hints:
+			if not lines.has(id):
+				c.say('hints: "%s" is missing. The game shows it, so keep the id and change only the words.' % id)
+	return out
+
+static func hint(id: String) -> String:
+	return data("hints").get(id,"")
 
 static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","residents"],"the file")

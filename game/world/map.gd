@@ -5,7 +5,9 @@ extends RefCounted
 # from the plain data the bake writes in world/baked. Solo play, clients and
 # the server all read the same files; the server reads nothing else for
 # tiles and builds no visuals for them. Where a tile exists it wins over the
-# old map; elsewhere the old code-built map applies unchanged.
+# old map; elsewhere the old code-built map applies unchanged. Once a tile
+# holds a font marker the tiles are the whole world (tiled()) and the old
+# map's fixed places and rules (legacy.gd) no longer apply.
 
 const Ground = preload("res://world/ground.gd")
 const TILE := Ground.TILE
@@ -15,6 +17,9 @@ const BODY := .28
 # A shore circle covers one blocked half-metre pixel (half its diagonal).
 const SHORE := .36
 const FORMAT := 1
+const Legacy = preload("res://legacy.gd")
+# Travellers rest at the font within this distance (as at the old well).
+const REST := 2.75
 
 class Tile:
 	var key: Vector2i
@@ -28,6 +33,7 @@ var dens := []           # {tile, name, creature, count, at}
 var residents := {}      # resident id -> {tile, name, at}
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
+var fonts := []          # {tile, name, at}
 var extent := Rect2()
 var digest := ""
 var problems: Array[String] = []
@@ -90,14 +96,15 @@ static func load_from(folder: String):
 		hashing.update(tile_name(key).to_utf8_buffer())
 		hashing.update(JSON.stringify(gameplay(parser.data)).to_utf8_buffer())
 		map.add(key,parser.data)
+	map.shores()
 	map.digest = hashing.finish().hex_encode()
 	return map
 
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","dens","residents","regions","arrivals"]:
-		out[key] = data.get(key)
+	for key in ["format","tile","ground","heights","circles","dens","residents","regions","arrivals","fonts"]:
+		out[key] = data.get(key,[])
 	return out
 
 static func point(v) -> Vector2:
@@ -139,7 +146,6 @@ func add(key: Vector2i,data: Dictionary):
 	for c in data.get("circles",[]):
 		if c is Array and c.size()==3:
 			circles.append(Vector3(c[0],c[1],c[2]))
-	shore(tile)
 	for d in data.get("dens",[]):
 		dens.append({"tile":key,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"at":point(d.get("at"))})
 	for d in data.get("residents",[]):
@@ -153,9 +159,18 @@ func add(key: Vector2i,data: Dictionary):
 		regions.append({"tile":key,"name":str(d.get("name","")),"region":str(d.get("region","")),"at":point(d.get("at"))})
 	for d in data.get("arrivals",[]):
 		arrivals.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in data.get("fonts",[]):
+		fonts.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
 
-# Blocked pixels next to open ground (or on the tile's border) become
-# circles, like the rocks that line the old coast.
+# Once every tile is added: the shore circles of all of them.
+func shores():
+	for key in tiles:
+		shore(tiles[key])
+
+# Blocked pixels next to open ground become circles, like the rocks that
+# line the old coast. Across a tile edge the neighbouring tile's pixel
+# counts; beyond the last tile nothing can be reached, so it counts as
+# blocked. Only shores that can be touched get a circle.
 func shore(tile: Tile):
 	var corner := origin(tile.key)
 	var n := Ground.PIXELS
@@ -163,14 +178,28 @@ func shore(tile: Tile):
 		for col in n:
 			if not Ground.blocking(tile.kinds[row*n+col]):
 				continue
-			var edge := row==0 or col==0 or row==n-1 or col==n-1
-			if not edge:
-				for dy in [-1,0,1]:
-					for dx in [-1,0,1]:
-						if not Ground.blocking(tile.kinds[(row+dy)*n+col+dx]):
-							edge = true
+			var edge := false
+			for dy in [-1,0,1]:
+				for dx in [-1,0,1]:
+					if edge or (dx==0 and dy==0):
+						continue
+					var r: int = row+dy
+					var c: int = col+dx
+					if r>=0 and c>=0 and r<n and c<n:
+						edge = not Ground.blocking(tile.kinds[r*n+c])
+					else:
+						edge = open_pixel(tile.key,r,c)
 			if edge:
 				circles.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(row+.5)*Ground.PIXEL,SHORE+BODY))
+
+# A pixel given in a tile's rows and columns that may lie in a neighbour.
+func open_pixel(key: Vector2i,row: int,col: int) -> bool:
+	var n := Ground.PIXELS
+	var other := key+Vector2i(floori(float(col)/n),-floori(float(row)/n))
+	var tile: Tile = tiles.get(other)
+	if not tile:
+		return false
+	return not Ground.blocking(tile.kinds[posmod(row,n)*n+posmod(col,n)])
 
 func covers(p: Vector2) -> bool:
 	return tiles.has(key_at(p))
@@ -222,6 +251,33 @@ func region_at(p: Vector2) -> String:
 func arrival() -> Variant:
 	return arrivals[0].at if arrivals else null
 
+# The tiles are the whole world once one of them holds the font.
+func tiled() -> bool:
+	return not fonts.is_empty()
+
+# Where travellers rest and are healed.
+func font_point() -> Vector2:
+	return fonts[0].at if tiled() else Legacy.FONT
+
+# Where a fresh or departing traveller appears.
+func start_point() -> Vector2:
+	if tiled() and arrivals:
+		return arrivals[0].at
+	return Legacy.START
+
+# Where the i-th fresh online traveller appears, a step apart so a crowd
+# arriving together does not stand in one spot.
+func guest_point(i: int) -> Vector2:
+	if tiled():
+		return start_point()+Vector2(i%5*1.35-2.7,-1.3)
+	return Legacy.guest(i)
+
+# Region markers in a stable order (tile, then name), for the development
+# jump. Each is {tile, name, region, at}.
+func region_list() -> Array:
+	var out := regions.duplicate()
+	out.sort_custom(func(a,b): return a.tile.y<b.tile.y or (a.tile.y==b.tile.y and (a.tile.x<b.tile.x or (a.tile.x==b.tile.x and a.name<b.name))))
+	return out
 # References to the data files, checked wherever the world starts (server
 # included). Mistakes name the tile and the marker.
 func check() -> Array[String]:
@@ -262,6 +318,19 @@ func check() -> Array[String]:
 	for a in arrivals:
 		if blocked(a.at):
 			found.append('%s, arrival marker "%s" stands on water or cliff. Move it onto open ground.' % [label(a.tile),a.name])
+	if fonts.size()>1:
+		var spots := []
+		for f in fonts:
+			spots.append('"%s" in %s' % [f.name,label(f.tile)])
+		found.append("world/tiles: there are %d font markers (%s). Keep one: it is where everyone rests and returns." % [fonts.size(),", ".join(spots)])
+	for f in fonts:
+		if blocked(f.at):
+			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
+	if tiled():
+		if arrivals.is_empty():
+			found.append('world/tiles: there is a font marker ("%s" in %s) but no arrival marker, so nobody would know where to appear. Put one arrival marker beside the font.' % [fonts[0].name,label(fonts[0].tile)])
+		elif arrivals[0].at.distance_to(fonts[0].at)>REST-.25:
+			found.append('%s, arrival marker "%s" is %.1f m from the font. Travellers who return to the font appear there, so put it within %.1f m of the font marker, where they can rest at once.' % [label(arrivals[0].tile),arrivals[0].name,arrivals[0].at.distance_to(fonts[0].at),REST-.25])
 	return found
 
 static func guess(Checker,word: String,options: Array) -> String:

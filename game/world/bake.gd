@@ -14,7 +14,11 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 1
+const VERSION := 2
+# What each tile's last bake read (file checksums), so F5 rebakes only the
+# tiles that changed. Kept beside the editor's own caches, out of Git, so a
+# committed bake changes only when its gameplay data does.
+const CACHE := "res://.godot/world-bake-inputs.json"
 const PROPS := "res://props/"
 const MANIFEST := "res://props/props.json"
 const MARKERS := {
@@ -22,6 +26,7 @@ const MARKERS := {
 	"res://world/markers/resident.gd":"resident",
 	"res://world/markers/region.gd":"region",
 	"res://world/markers/arrival.gd":"arrival",
+	"res://world/markers/font.gd":"font",
 }
 const RESIDENT := .24
 const ABOUT := "Written by the game from world/tiles/%s.tscn and its pictures whenever they change. Do not edit: change the tile and press F5."
@@ -203,7 +208,12 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
+	var found := {"circles":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"used":[]}
+	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
+	# Bridges and piers make the water under them walkable deck.
+	if found.decks:
+		own = [lay_decks(own[0],found.decks),own[1]]
 	data["ground"] = Ground.write_rows(own[0])
 	var all := sources.duplicate()
 	all[key] = own
@@ -215,11 +225,28 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 			row.append(int(round(posts[j*Ground.POSTS+i]*100)))
 		rows.append(row)
 	data["heights"] = rows
-	var found := {"circles":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"used":[]}
-	walk(key,root,root,manifest,found,problems)
-	for group in ["circles","dens","residents","regions","arrivals"]:
+	for group in ["circles","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
 	return {"data":data,"problems":problems,"used":found.used}
+
+# Water pixels whose centre lies on a deck become deck. Each deck is
+# [transform in tile space, half width east-west, half length north-south]
+# before the prop is turned.
+static func lay_decks(kinds: PackedByteArray,decks: Array) -> PackedByteArray:
+	var out := kinds.duplicate()
+	var n := Ground.PIXELS
+	for deck in decks:
+		var t: Transform3D = deck[0]
+		var inverse := t.affine_inverse()
+		for row in n:
+			for col in n:
+				var k := row*n+col
+				if out[k]!=Ground.WATER:
+					continue
+				var local := inverse*Vector3((col+.5)*Ground.PIXEL,0,-(Ground.TILE-(row+.5)*Ground.PIXEL))
+				if absf(local.x)<=deck[1] and absf(local.z)<=deck[2]:
+					out[k] = Ground.DECK
+	return out
 
 static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found: Dictionary,problems: Array[String]):
 	var corner := Map.origin(key)
@@ -246,6 +273,7 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 					found.circles.append([spot[0],spot[1],snappedf(RESIDENT+Map.BODY,.001)])
 				"region": found.regions.append({"name":name,"region":str(child.region),"at":spot})
 				"arrival": found.arrivals.append({"name":name,"at":spot})
+				"font": found.fonts.append({"name":name,"at":spot})
 			continue
 		if script==Footprint:
 			add_circles(found,corner,t,[Vector3(0,0,child.radius)])
@@ -263,6 +291,13 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 64 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
 		return
 	var entry: Dictionary = manifest.get(path,{})
+	if node.has_method("deck"):
+		var size: Vector2 = node.deck()
+		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
+		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
+			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
+		else:
+			found.decks.append([t,size.x,size.y])
 	var walk_through = node.get("walk_through")
 	if walk_through==null:
 		walk_through = bool(entry.get("walk_through",false))
@@ -292,7 +327,7 @@ static func add_circles(found: Dictionary,corner: Vector2,t: Transform3D,circles
 		found.circles.append([snappedf(corner.x+p.x,.001),snappedf(corner.y-p.z,.001),snappedf(c.z*s+Map.BODY,.001)])
 
 # Files whose change means the tile must be baked again.
-static func inputs(key: Vector2i,used: Array,manifest: Dictionary) -> Dictionary:
+static func inputs(key: Vector2i,used: Array,manifest: Dictionary,sums:={}) -> Dictionary:
 	var out := {"bake":VERSION}
 	var files := surroundings(key)
 	for path in used:
@@ -306,21 +341,25 @@ static func inputs(key: Vector2i,used: Array,manifest: Dictionary) -> Dictionary
 	for file in files:
 		var short: String = file.trim_prefix("res://")
 		if FileAccess.file_exists(file):
-			# Only whether a neighbour exists matters, not its contents.
-			out[short] = "yes" if file.get_extension()=="tscn" and file!=Map.scene_path(key) and file.begins_with(Map.SOURCES) else FileAccess.get_md5(file)
+			out[short] = expected(key,file,sums)
 	return out
 
+# Only whether a neighbour exists matters, not its contents.
+static func expected(key: Vector2i,file: String,sums: Dictionary) -> String:
+	if file.get_extension()=="tscn" and file!=Map.scene_path(key) and file.begins_with(Map.SOURCES):
+		return "yes"
+	if not sums.has(file):
+		sums[file] = FileAccess.get_md5(file)
+	return sums[file]
+
 # Quick check before baking: the files the last bake used are unchanged and
-# no neighbour appeared or vanished.
-static func unchanged(key: Vector2i,old: Dictionary,manifest: Dictionary) -> bool:
-	if old.is_empty() or old.get("format")!=float(Map.FORMAT) or not old.get("inputs") is Dictionary:
+# no neighbour appeared or vanished. given is what the last bake recorded.
+static func unchanged(key: Vector2i,given: Dictionary,manifest: Dictionary,sums:={},ids:={}) -> bool:
+	if given.is_empty() or given.get("bake")!=float(VERSION) or not FileAccess.file_exists(baked_path(key)):
 		return false
-	var given: Dictionary = old.inputs
-	if given.get("bake")!=float(VERSION):
-		return false
-	var ids := {}
-	for path in manifest:
-		ids[manifest[path].id] = manifest[path]
+	if ids.is_empty():
+		for path in manifest:
+			ids[manifest[path].id] = manifest[path]
 	for k in given:
 		if k=="bake":
 			continue
@@ -330,15 +369,25 @@ static func unchanged(key: Vector2i,old: Dictionary,manifest: Dictionary) -> boo
 				return false
 			continue
 		var file: String = "res://"+k
-		if not FileAccess.file_exists(file):
-			return false
-		var expect: String = "yes" if file.get_extension()=="tscn" and file!=Map.scene_path(key) and file.begins_with(Map.SOURCES) else FileAccess.get_md5(file)
-		if given[k]!=expect:
+		if not FileAccess.file_exists(file) or given[k]!=expected(key,file,sums):
 			return false
 	for file in surroundings(key):
-		if FileAccess.file_exists(file) and not given.has(file.trim_prefix("res://")):
+		if not given.has(file.trim_prefix("res://")) and FileAccess.file_exists(file):
 			return false
 	return true
+
+static func read_cache() -> Dictionary:
+	if not FileAccess.file_exists(CACHE):
+		return {}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(CACHE))
+	return parsed if parsed is Dictionary else {}
+
+static func write_cache(cache: Dictionary):
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CACHE.get_base_dir()))
+	var f := FileAccess.open(CACHE,FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(cache))
+		f.close()
 
 static func surroundings(key: Vector2i) -> Array:
 	var files := [Map.scene_path(key)]
@@ -350,13 +399,12 @@ static func surroundings(key: Vector2i) -> Array:
 				files.append(Map.scene_path(key+Vector2i(dx,dy)))
 	return files
 
-static func text(key: Vector2i,data: Dictionary,given_inputs: Dictionary) -> String:
+static func text(key: Vector2i,data: Dictionary) -> String:
 	var lines := ["{"]
 	lines.append('\t"about": %s,' % JSON.stringify(ABOUT % Map.tile_name(key)))
 	lines.append('\t"format": %d,' % Map.FORMAT)
 	lines.append('\t"tile": %s,' % JSON.stringify(data.tile))
-	lines.append('\t"inputs": %s,' % JSON.stringify(given_inputs,"",true))
-	var groups := ["ground","heights","circles","dens","residents","regions","arrivals"]
+	var groups := ["ground","heights","circles","dens","residents","regions","arrivals","fonts"]
 	for g in groups.size():
 		var group: String = groups[g]
 		var items: Array = data[group]
@@ -384,7 +432,7 @@ static func committed(key: Vector2i) -> Dictionary:
 	return parser.data
 
 # Bake one tile from its files. Returns {text, data, inputs, problems}.
-static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary) -> Dictionary:
+static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary,sums:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var scene = ResourceLoader.load(Map.scene_path(key),"",ResourceLoader.CACHE_MODE_REPLACE)
 	if not scene is PackedScene or not scene.can_instantiate():
@@ -394,8 +442,8 @@ static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary) -> 
 	var result := describe(key,root,all_sources,manifest)
 	root.free()
 	problems.append_array(result.problems)
-	var given := inputs(key,result.used,manifest)
-	return {"text":text(key,result.data,given),"data":result.data,"inputs":given,"problems":problems}
+	var given := inputs(key,result.used,manifest,sums)
+	return {"text":text(key,result.data),"data":result.data,"inputs":given,"problems":problems}
 
 static func same_gameplay(a: Dictionary,b: Dictionary) -> bool:
 	return JSON.stringify(Map.gameplay(a))==JSON.stringify(Map.gameplay(b))
@@ -405,7 +453,9 @@ static func parse(text_: String) -> Dictionary:
 	return parser.data if parser.parse(text_)==OK and parser.data is Dictionary else {}
 
 # Bake every tile that changed (all when forced), remove bakes of deleted
-# tiles and read the world again. Returns problems in plain words.
+# tiles and read the world again. Returns problems in plain words. Only the
+# changed tiles and their neighbours' pictures are read, so a start with
+# nothing changed stays quick however large the world grows.
 static func refresh(force:=false) -> Array[String]:
 	var problems: Array[String] = []
 	# Only in a source checkout: an exported game has project.binary instead
@@ -415,22 +465,42 @@ static func refresh(force:=false) -> Array[String]:
 	problems.append_array(strays())
 	var manifest := refresh_manifest(problems)
 	var keys := tile_keys()
-	var all_sources := sources(keys,problems)
+	var cache := read_cache()
+	var sums := {}
+	var ids := {}
+	var todo: Array[Vector2i] = []
 	for key in keys:
-		var old := committed(key)
-		if not force and unchanged(key,old,manifest):
-			continue
-		var result := bake(key,manifest,all_sources)
-		problems.append_array(result.problems)
-		if result.problems:
-			continue
-		write_if_changed(baked_path(key),result.text)
+		var given = cache.get(Map.tile_name(key),{})
+		if force or not given is Dictionary or not unchanged(key,given,manifest,sums,ids):
+			todo.append(key)
+	if todo:
+		var present := {}
+		for key in keys:
+			present[key] = true
+		var needed := []
+		for key in todo:
+			for dy in [-1,0,1]:
+				for dx in [-1,0,1]:
+					var k: Vector2i = key+Vector2i(dx,dy)
+					if present.has(k) and not k in needed:
+						needed.append(k)
+		var all_sources := sources(needed,problems)
+		for key in todo:
+			var result := bake(key,manifest,all_sources,sums)
+			problems.append_array(result.problems)
+			if result.problems:
+				continue
+			write_if_changed(baked_path(key),result.text)
+			cache[Map.tile_name(key)] = result.inputs
 	# A deleted tile's bake goes too (never all of them at once: an empty
 	# list more likely means the folder could not be read).
 	if keys:
 		for key in Map.baked_files(Map.BAKED):
 			if not key in keys and not FileAccess.file_exists(Map.scene_path(key)):
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(baked_path(key)))
+				cache.erase(Map.tile_name(key))
+	if todo:
+		write_cache(cache)
 	Map.reread()
 	return problems
 
@@ -442,12 +512,13 @@ static func stale() -> Array[String]:
 	var manifest := read_manifest()
 	var keys := tile_keys()
 	var all_sources := sources(keys,problems)
+	var sums := {}
 	for key in keys:
 		var old := committed(key)
 		if old.is_empty():
 			found.append("%s has no baked file in world/baked. Press F5 in the editor." % Map.label(key))
 			continue
-		var result := bake(key,manifest,all_sources)
+		var result := bake(key,manifest,all_sources,sums)
 		found.append_array(result.problems)
 		if result.problems:
 			continue

@@ -87,7 +87,7 @@ func run():
 	w.action(a,13,"body","","halfling_f")
 	w.action(a,14,"body","","giant")
 	var row: Array = w.snapshot()[1].Mara
-	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot()),w.habitat.actors.size())
+	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(),w.habitat.actors),w.habitat.actors)
 	check(a.book.body=="halfling_f" and row[25]=="halfling_f" and wire[1].Mara[25]=="halfling_f","body chosen, unknown refused, sent")
 	check(Wardrobe.BODIES==preload("res://character.gd").BODIES.keys(),"server body list matches the models")
 	var copy := Wardrobe.new()
@@ -247,7 +247,7 @@ func load_sample(count):
 		var sizes := []
 		var start := Time.get_ticks_usec()
 		for g in w.people.values():
-			sizes.append(Protocol.encode_snapshot(w.snapshot(g)).size())
+			sizes.append(Protocol.encode_snapshot(w.snapshot(g),w.habitat.actors).size())
 		var round_us := Time.get_ticks_usec()-start
 		sizes.sort()
 		var largest: int = sizes.back()

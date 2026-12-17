@@ -5,6 +5,7 @@ signal ledger_action(skill: String,action: String)
 var ledger := false
 var confirm := ""
 var controls := {}
+const Content = preload("res://content.gd")
 const PAGE := Rect2(21,558,306,36)
 signal changed
 signal dismissed
@@ -161,7 +162,7 @@ func _draw():
 		title("Lower hood" if book.hood else "Raise hood",236,13,PAPER,252,88)
 	var detail := "Turn left   ·   Turn right"
 	if book.profession=="Traveller":
-		detail = "Choose a path at Sella’s well" if book.practice else "Hunt a rat east of the well, then see Sella"
+		detail = Content.hint("satchel_choose_path") if book.practice else Content.hint("satchel_first_steps")
 	elif book.profession=="Healer":
 		detail = "Moonstone ready" if book.stone else "Moonstone stowed"
 	title(detail,299,14,MUTED)
@@ -212,8 +213,8 @@ func draw_ledger():
 			ledger_button(Rect2(173,y+75,144,32),skill,"remove","Remove…")
 		y += 131
 	if not book.materials:
-		title("Visit Bram by the yard",223,18,GOLD)
-		title("west of Sella’s well.",248,16,PAPER)
+		title(Content.hint("ledger_empty"),223,18,GOLD)
+		title(Content.hint("ledger_empty_where"),248,16,PAPER)
 		title("Collect materials, then train here.",284,15,MUTED)
 	if confirm:
 		title("Remove "+confirm+" materials?",503,15,GOLD)

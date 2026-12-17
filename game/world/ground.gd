@@ -20,52 +20,68 @@ const POSTS := 65
 const HIGHEST := 4.0
 const WATER_DIP := .45
 const CLIFF_RISE := 1.4
-# Letters used in baked files, in palette order.
-const LETTERS := "gecswx"
-const NAMES := ["grass","earth","cobbles","sand","water","cliff"]
+# Letters used in baked files, in palette order. Deck is never painted: the
+# bake lays it where a bridge or pier prop spans water, so travellers and
+# creatures can cross. It is drawn as the water beneath.
+const LETTERS := "gecswxd"
+const NAMES := ["grass","earth","cobbles","sand","water","cliff","deck"]
 const PALETTE := [Color8(90,140,50),Color8(140,95,55),Color8(160,160,160),
 	Color8(230,210,140),Color8(40,80,200),Color8(60,55,50)]
 const WATER := 4
 const CLIFF := 5
+const DECK := 6
 
 static func blocking(kind: int) -> bool:
-	return kind>=WATER
+	return kind==WATER or kind==CLIFF
 
 # Nearest palette colour for every pixel, row by row from the north edge.
-# Soft brush edges fall to whichever colour they are closest to.
+# Soft brush edges fall to whichever colour they are closest to. Each
+# distinct colour is worked out once.
 static func classify(image: Image) -> PackedByteArray:
 	var kinds := PackedByteArray()
 	kinds.resize(PIXELS*PIXELS)
+	var picture := rgba(image)
+	var bytes := picture.get_data()
+	var known := {}
+	for row in PIXELS:
+		for col in PIXELS:
+			var at := (row*PIXELS+col)*4
+			var code := bytes.decode_u32(at)
+			if not known.has(code):
+				var c := picture.get_pixel(col,row)
+				var best := 0
+				if c.a>=.5:
+					var nearest := INF
+					for k in PALETTE.size():
+						var p: Color = PALETTE[k]
+						var d := (c.r-p.r)*(c.r-p.r)+(c.g-p.g)*(c.g-p.g)+(c.b-p.b)*(c.b-p.b)
+						if d<nearest:
+							nearest = d
+							best = k
+				known[code] = best
+			kinds[row*PIXELS+col] = known[code]
+	return kinds
+
+static func rgba(image: Image) -> Image:
 	var picture := image.duplicate() as Image
 	if picture.is_compressed():
 		picture.decompress()
 	picture.convert(Image.FORMAT_RGBA8)
-	for row in PIXELS:
-		for col in PIXELS:
-			var c := picture.get_pixel(col,row)
-			var best := 0
-			if c.a>=.5:
-				var nearest := INF
-				for k in PALETTE.size():
-					var p: Color = PALETTE[k]
-					var d := (c.r-p.r)*(c.r-p.r)+(c.g-p.g)*(c.g-p.g)+(c.b-p.b)*(c.b-p.b)
-					if d<nearest:
-						nearest = d
-						best = k
-			kinds[row*PIXELS+col] = best
-	return kinds
+	return picture
 
 static func elevations(image: Image) -> PackedFloat32Array:
 	var heights := PackedFloat32Array()
 	heights.resize(PIXELS*PIXELS)
-	var picture := image.duplicate() as Image
-	if picture.is_compressed():
-		picture.decompress()
-	picture.convert(Image.FORMAT_RGBA8)
+	var picture := rgba(image)
+	var bytes := picture.get_data()
+	var known := {}
 	for row in PIXELS:
 		for col in PIXELS:
-			var c := picture.get_pixel(col,row)
-			heights[row*PIXELS+col] = (c.r+c.g+c.b)/3.0*HIGHEST
+			var code := bytes.decode_u32((row*PIXELS+col)*4) & 0xFFFFFF
+			if not known.has(code):
+				var c := picture.get_pixel(col,row)
+				known[code] = (c.r+c.g+c.b)/3.0*HIGHEST
+			heights[row*PIXELS+col] = known[code]
 	return heights
 
 # The height this tile alone gives a post (i east, j south from the north

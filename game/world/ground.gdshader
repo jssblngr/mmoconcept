@@ -1,7 +1,8 @@
 shader_type spatial;
 render_mode cull_disabled;
 // Ground of one workshop tile. kinds holds one painted pixel per half metre
-// (0 grass, 1 earth, 2 cobbles, 3 sand, 4 water, 5 cliff, stored as 40 × kind).
+// (0 grass, 1 earth, 2 cobbles, 3 sand, 4 water, 5 cliff, 6 deck over water,
+// stored as 40 × kind).
 // Surfaces reuse the meadow's painting so tiles sit beside the old map.
 uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
@@ -37,7 +38,7 @@ vec3 surface(int k, vec2 field) {
 	} else if (k == 3) {
 		float fine = texture(grain, field * .6).r;
 		return mix(vec3(.74, .63, .43), turf, .1) * (.8 + .26 * g + .12 * fine);
-	} else if (k == 4) {
+	} else if (k == 4 || k == 6) {
 		float ripple = texture(grain, field * .05 + vec2(TIME * .012, TIME * .007)).r;
 		return mix(vec3(.07, .27, .30), vec3(.16, .45, .46), ripple);
 	}
@@ -61,7 +62,7 @@ void fragment() {
 	} else {
 		color = mix(mix(surface(a, field), surface(b, field), f.x), mix(surface(c, field), surface(d, field), f.x), f.y);
 	}
-	float wet = float(a == 4) + float(b == 4) + float(c == 4) + float(d == 4);
+	float wet = float(a >= 4 && a != 5) + float(b >= 4 && b != 5) + float(c >= 4 && c != 5) + float(d >= 4 && d != 5);
 	ALBEDO = color * patch_tint(world_xz) * dim;
 	ROUGHNESS = mix(1., .35, wet * .25);
 }

@@ -7,10 +7,12 @@ const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const DT := 1.0/60
-const FONT := Vector2(47.8,22)
+# Where travellers rest: the font marker on the tiles (world/map.gd).
+static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
 const ROOT := "user://shared-v1/"
 const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
+const REST: float = preload("res://world/map.gd").REST
 # Replicate travelers, creatures and bundles only within this distance of a
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
 # and keeps exact positions of distant travelers off other clients.
@@ -68,7 +70,7 @@ class Guest:
 		return false
 
 	func safe() -> bool:
-		return fight.motion.point.distance_to(FONT)<=2.75 and not threatened()
+		return fight.motion.point.distance_to(fight.motion.map.font_point())<=REST and not threatened()
 
 # The second argument is either the legacy friends flag or a directory path.
 func _init(map,place=false):
@@ -98,7 +100,7 @@ func guest() -> Guest:
 	f.actors = habitat.actors
 	f.spiders = habitat.spiders
 	f.motion.share_map(habitat.motion)
-	f.motion.point = f.motion.resume(Vector2(31+people.size()%5*1.35,20.7))
+	f.motion.point = f.motion.resume(f.motion.map.guest_point(people.size()))
 	g.book.bind(f)
 	return g
 

@@ -2,9 +2,12 @@ extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
 const PITCH := 34.0
+const Legacy = preload("res://legacy.gd")
 # World north of the original Gullcross district's local origin.
-const SOUTH := -144.0
-const START := Vector2(50,22)
+const SOUTH := Legacy.SOUTH
+# Where a fresh or departing traveller appears: the arrival marker beside the
+# font (world/map.gd), or the old map's start while no tile holds a font.
+static var START: Vector2 = preload("res://world/map.gd").shared().start_point()
 var point := START
 var velocity := Vector2.ZERO
 var walls: Array[Rect2] = []
@@ -22,6 +25,8 @@ var circles := {}
 # for every motion; its circles join the cell index in index_map, in cells
 # that never overlap the old map's.
 var map = preload("res://world/map.gd").shared()
+# The old map's fixed rules apply while the tiles are not the whole world.
+var legacy: bool = not map.tiled()
 var fallback: Array = []
 
 func cell_at(p: Vector2) -> Vector2i:
@@ -32,6 +37,7 @@ func index_map():
 	for o in obstacles:
 		index_circle(o)
 	map = preload("res://world/map.gd").shared()
+	legacy = not map.tiled()
 	fallback = []
 	if map.circles:
 		fallback = obstacles+map.circles
@@ -55,6 +61,7 @@ func share_map(other):
 	walls = other.walls
 	circles = other.circles
 	map = other.map
+	legacy = other.legacy
 	fallback = other.fallback
 
 func near(p: Vector2) -> Array:
@@ -97,8 +104,8 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 				next.y = wall.position.y-.001
 			else:
 				next.y = wall.end.y
-	# Keep the channel solid except on the deck. Slide along the bank or rail.
-	if abs(next.y-55)<4.3 and abs(next.x-50)>1.23:
+	# Keep the old channel solid except on the deck. Slide along the bank or rail.
+	if legacy and Legacy.channel(next):
 		if abs(origin.y-55)>=4.3:
 			next.y = origin.y
 		else:
@@ -107,17 +114,18 @@ func constrain(origin: Vector2, next: Vector2) -> Vector2:
 		next = map.keep(origin,next)
 	return bounds(next)
 
-# The new southern district joins the old shelf only at the rock cut.
-# Tiles keep their own edges (map.keep).
+# Tiles keep their own edges (map.keep). Off the tiles, the old map's bounds
+# apply while it exists; once the tiles are the whole world nothing lies
+# beyond them.
 func bounds(p: Vector2) -> Vector2:
-	if map and map.covers(p):
+	if (map and map.covers(p)) or not legacy:
 		return p
-	if p.y>=4:
-		return p.clamp(Vector2(9,4),Vector2(96,96))
-	return p.clamp(Vector2(9,SOUTH-63),Vector2(266,4))
+	return Legacy.bounds(p)
 
 func clear_spot(p: Vector2) -> bool:
-	if p!=bounds(p) or (abs(p.y-55)<4.3 and abs(p.x-50)>1.23):
+	if p!=bounds(p) or (legacy and Legacy.channel(p)):
+		return false
+	if not legacy and not map.covers(p):
 		return false
 	if map and map.blocked(p):
 		return false

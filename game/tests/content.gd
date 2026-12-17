@@ -128,5 +128,15 @@ func _initialize():
 	names.regions.town = "near {kettlewik}"
 	caught(Content.problems_in("names",names),['region "town"','"{kettlewik}"'],"unknown place in a region")
 
+	# Hints for new travellers: every one the game shows, place names filled.
+	for id in Content.NEEDED.hints:
+		check(Content.hint(id)!="" and not "{" in Content.hint(id),"hint "+id)
+	var hints := raw("hints")
+	hints.hints.erase("first_steps")
+	hints.hints["frist_steps"] = "Walk to {the_wel}."
+	var hint_problems := Content.problems_in("hints",hints)
+	caught(hint_problems,['data/hints.json','"first_steps" is missing'],"missing hint")
+	caught(hint_problems,['hint "frist_steps"','Did you mean "first_steps"'],"misspelt hint")
+
 	print("Content failures ",failures)
 	quit(failures)

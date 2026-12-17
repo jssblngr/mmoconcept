@@ -295,7 +295,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		return
 	if bytes[0]==Protocol.S_SNAPSHOT:
 		if phase=="world":
-			var frame := Protocol.decode_snapshot(bytes,coast.fight.actors.size())
+			var frame := Protocol.decode_snapshot(bytes,coast.fight.actors)
 			if frame:
 				snapshot(frame)
 		return

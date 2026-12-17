@@ -23,7 +23,7 @@ func begin(id,profile):
 	speaker = id
 	message = Residents.PEOPLE[id].hello
 	if id=="care" and book.profession=="Traveller":
-		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else "Try a hunt before you choose. East past the well, steer into a rat at the malt house. Come back when it falls."
+		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if role and role!=book.profession:

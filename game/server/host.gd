@@ -730,7 +730,7 @@ func _physics_process(_dt):
 		if g.changed or g.fight.events:
 			send(s.peer,Protocol.S_RECORD,[g.book.public_record() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
-			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g)),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
 	for g in world.people.values():
 		g.fight.events.clear()
 		g.changed = false

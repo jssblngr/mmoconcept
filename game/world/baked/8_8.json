@@ -2,7 +2,6 @@
 	"about": "Written by the game from world/tiles/8_8.tscn and its pictures whenever they change. Do not edit: change the tile and press F5.",
 	"format": 1,
 	"tile": [8,8],
-	"inputs": {"art/fir.glb":"211c32c0fc858ac2b53f7c38183d9a6e","art/old_arch.glb":"0bfa0e5e02c247d4641cfbc81ae375c1","art/shale0.glb":"96fbf23e983dea8815e86acafca6d34f","art/shale1.glb":"e6aa8dd0ee3b52e97eba2deb88b90d4b","bake":1,"props.json rocks/boulder":"f6b078c89918ac4038a99cc73379b292","props.json rocks/shale_flat":"1cb4be6d3ea6940afa2307b47964cb2f","props.json rocks/shale_round":"6c678a252fd5c7046adb3759f88c2cac","props.json ruins/arch":"b1220ee2e3182d14f72579dafbc01f09","props.json trees/fir":"af77c7451cd2109edfe6dda79ea1e236","props.json trees/pine":"fb4f9607c40e3377df4e1b4725623870","props.json walls/drystone":"60e7d738f24136cffa4ca98f683254c2","props/rocks/boulder.tscn":"42ede1aaaa7f0df1ecc2513d442e8c95","props/rocks/shale_flat.tscn":"339c456c977c6e09537cce79bf777be8","props/rocks/shale_round.tscn":"28638339edf64a3135f0dd462e824b56","props/ruins/arch.tscn":"51c561331f7036159a406fc201eeb46b","props/trees/fir.tscn":"d724116907d4d561ef5852e9f5d4f925","props/trees/pine.tscn":"11f05896ed6a57de32d872257ddfca41","props/walls/drystone.tscn":"342d220614972938ca5ac8b0826e7872","world/markers/footprint.tscn":"751f49f9467e3ad57cb53f3f8483d77b","world/tiles/8_8.tscn":"aa6d39479ccbb610062c6deb9c50e333","world/tiles/8_8_ground.png":"1b2e7287abc4b77324413e03b2c23db1","world/tiles/8_8_height.png":"b0f1b6a106906fceb516e38c54cf7094","world/tiles/8_9.tscn":"yes","world/tiles/8_9_ground.png":"f27b5d14f1a258afd669cec5ebb52e79","world/tiles/8_9_height.png":"61defbe96be8d9a1446c9c105867a444","world/tiles/9_8.tscn":"yes","world/tiles/9_8_ground.png":"65072c86ad510ee5cd3d901a86761699","world/tiles/9_8_height.png":"5b344c904b30d62ebacca40718e20a0a","world/tiles/9_9.tscn":"yes","world/tiles/9_9_ground.png":"3e73cde8b76e97b205e708dceb92c7ec","world/tiles/9_9_height.png":"f2e42dec8597b0afb9889dad2ab18187"},
 	"ground": [
 		"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggeeccccceegggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
 		"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggeeccccceggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -267,5 +266,6 @@
 	],
 	"arrivals": [
 		{"name":"Arrival","at":[537.5,525.0]}
-	]
+	],
+	"fonts": []
 }

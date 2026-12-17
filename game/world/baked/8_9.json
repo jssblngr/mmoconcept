@@ -2,7 +2,6 @@
 	"about": "Written by the game from world/tiles/8_9.tscn and its pictures whenever they change. Do not edit: change the tile and press F5.",
 	"format": 1,
 	"tile": [8,9],
-	"inputs": {"art/shale0.glb":"96fbf23e983dea8815e86acafca6d34f","bake":1,"props.json rocks/boulder":"f6b078c89918ac4038a99cc73379b292","props.json trees/pine":"fb4f9607c40e3377df4e1b4725623870","props/rocks/boulder.tscn":"42ede1aaaa7f0df1ecc2513d442e8c95","props/trees/pine.tscn":"11f05896ed6a57de32d872257ddfca41","world/markers/footprint.tscn":"751f49f9467e3ad57cb53f3f8483d77b","world/tiles/8_8.tscn":"yes","world/tiles/8_8_ground.png":"1b2e7287abc4b77324413e03b2c23db1","world/tiles/8_8_height.png":"b0f1b6a106906fceb516e38c54cf7094","world/tiles/8_9.tscn":"524948c12429a9e34967acc263c8937e","world/tiles/8_9_ground.png":"f27b5d14f1a258afd669cec5ebb52e79","world/tiles/8_9_height.png":"61defbe96be8d9a1446c9c105867a444","world/tiles/9_8.tscn":"yes","world/tiles/9_8_ground.png":"65072c86ad510ee5cd3d901a86761699","world/tiles/9_8_height.png":"5b344c904b30d62ebacca40718e20a0a","world/tiles/9_9.tscn":"yes","world/tiles/9_9_ground.png":"3e73cde8b76e97b205e708dceb92c7ec","world/tiles/9_9_height.png":"f2e42dec8597b0afb9889dad2ab18187"},
 	"ground": [
 		"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
 		"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -211,5 +210,6 @@
 	"regions": [
 		{"name":"TheRise","region":"hollow_rise","at":[546.0,620.0]}
 	],
-	"arrivals": []
+	"arrivals": [],
+	"fonts": []
 }

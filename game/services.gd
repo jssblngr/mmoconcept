@@ -52,7 +52,7 @@ static func answer(book,id: String,key: String,safe: bool) -> Dictionary:
 	result.review = ""
 	if id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
 		if book.practice<=0:
-			result.message = "First, head east past the well to the malt house. Steer into a rat until it falls. Then come back to me."
+			result.message = preload("res://content.gd").hint("sella_before_path")
 		else:
 			book.reviewing = key
 			result.review = key

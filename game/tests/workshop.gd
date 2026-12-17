@@ -40,6 +40,7 @@ func run():
 	dens_and_residents()
 	regions()
 	edge()
+	identities()
 	await streaming()
 	await scenes()
 	print("Workshop failures %d" % failures)
@@ -122,6 +123,22 @@ func mistakes():
 	check(mentions(found,[here,'region marker "Lane"','"town_squar"',"data/names.json",'Did you mean "town_square"']) or mentions(found,[here,'region marker "Lane"','"town_squar"',"data/names.json"]),"unknown region")
 	check(mentions(found,["2 arrival markers",'"Gate"','"Door"',"Keep one"]),"two arrivals")
 	check(not mentions(found,['"Square"']),"a correct marker is not reported")
+	# The font: one only, on open ground, with the arrival beside it.
+	var fonts := fixture(key,[marker("font","Well",Vector2(10,10)),marker("font","Spring",Vector2(40,40)),
+		marker("arrival","Step",Vector2(20,10)),marker("region","Yard",Vector2(30,30),{"region":"hollow"})])
+	var welled = Map.new()
+	welled.add(key,fonts.data)
+	var said: Array[String] = welled.check()
+	check(mentions(said,["2 font markers",'"Well"','"Spring"',"Keep one"]),"two fonts")
+	check(mentions(said,[here,'arrival marker "Step"',"10.0 m from the font","within 2.5 m"]),"arrival far from the font")
+	var lone = Map.new()
+	lone.add(key,fixture(key,[marker("font","Well",Vector2(10,10)),marker("region","Yard",Vector2(30,30),{"region":"hollow"})]).data)
+	check(mentions(lone.check(),["font marker",'"Well"',"no arrival marker"]),"font without an arrival")
+	var wet_font := fixture(key,[marker("font","Well",Vector2(10,10)),marker("arrival","Step",Vector2(11,10)),marker("region","Mere",Vector2(30,30),{"region":"hollow"})],{key:flood()})
+	var sunk = Map.new()
+	sunk.add(key,wet_font.data)
+	check(mentions(sunk.check(),[here,'font marker "Well"',"water or cliff"]),"font on water")
+	check(sunk.tiled() and sunk.font_point()==Map.origin(key)+Vector2(10,10) and sunk.start_point()==Map.origin(key)+Vector2(11,10),"a font makes the tiles the world")
 	# Count outside 1..12.
 	var many := fixture(key,[marker("den","Crowd",Vector2(10,10),{"creature":"rat","count":12})])
 	many.data.dens[0].count = 30
@@ -179,6 +196,12 @@ func mistakes():
 	var broken = Map.new()
 	broken.add(Vector2i(22,20),{"format":Map.FORMAT,"ground":["g"]})
 	check(mentions(broken.check(),["world/baked/22_20.json","damaged","F5"]),"damaged bake")
+
+func flood() -> Array:
+	var wet: Array = load("res://world/tile.gd").source_blank()
+	for i in wet[0].size():
+		wet[0][i] = Ground.WATER
+	return wet
 
 # ------------------------------------------------------------ blocking
 
@@ -323,6 +346,48 @@ func dens_and_residents():
 	w.action(g,2,"answer","warden","What is this place?")
 	check(g.speaker=="warden","the warden answers")
 	check(w.habitat.motion.clear_spot(warden.place)==false,"the warden is solid on the server")
+
+# ------------------------------------------------------------ creature ids
+
+# Creatures are addressed by ids from their tile and den, so a den added in
+# one tile leaves every other creature's id alone, and a snapshot read with
+# a roster in another order still reaches the right creature.
+func identities():
+	var e := Encounter.new(tile_motion())
+	var seen := {}
+	for s in e.actors:
+		check(s.id>0 and not seen.has(s.id),"creature id %d is set and unique" % s.id)
+		seen[s.id] = true
+	var tiles: Array = e.actors.filter(func(s): return s.tile)
+	var before := tiles.map(func(s): return s.id)
+	var saved = Map._shared
+	var grown = Map.load_from(Map.BAKED)
+	var extra := fixture(Vector2i(20,20),[marker("den","Newcomers",Vector2(10,10),{"creature":"rat","count":3})])
+	grown.add(Vector2i(20,20),extra.data)
+	var lower := fixture(Vector2i(0,0),[marker("den","Early",Vector2(10,10),{"creature":"rat","count":2})])
+	grown.add(Vector2i(0,0),lower.data)
+	Map._shared = grown
+	var more := Encounter.new(Motion.new())
+	Map._shared = saved
+	var after := {}
+	for s in more.actors:
+		after[s.id] = s.habitat
+	check(more.actors.size()==e.actors.size()+5,"five more creatures")
+	for s in tiles:
+		check(after.get(s.id)==s.habitat,"id %d still names the same den" % s.id)
+	var w = World.new(tile_motion(),"user://workshop-ids/")
+	w.join("Ness",2)
+	var frame: Array = w.snapshot()
+	var mixed: Array = w.habitat.actors.duplicate()
+	mixed.reverse()
+	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(frame,w.habitat.actors),mixed)
+	var n: int = mixed.size()
+	var ok := true
+	for i in n:
+		var j := n-1-i
+		for k in 9:
+			ok = ok and wire[2][j*9+k]==frame[2][i*9+k]
+	check(ok and wire[5].size()==n,"snapshot reaches each creature by id in any roster order")
 
 # ------------------------------------------------------------ regions
 
