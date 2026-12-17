@@ -10,7 +10,7 @@
 
 ## 0.36.2 · Race on the live server · built, release to publish
 
-**F7 now works online.** Press F7 to step through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. The server keeps the choice with your traveller, everyone nearby sees it, and it survives sign-out and restarts. Only the appearance changes. Downloads for Windows (client and server), Mac and Linux come from `sh tools/package.sh` and go on a v0.36.2 GitHub release, which the creator publishes from the GitHub website (this session may not create releases). Server and clients must all be 0.36.2. [Decision](decisions.md#0362--race-on-the-live-server) · [Tests](playtesting.md#0362--race-on-the-live-server)
+**F7 now works online.** Press F7 to step through human, Human New, elf, male dwarf, female dwarf, halfling man and halfling woman. The server keeps the choice with your traveller, everyone nearby sees it, and it survives sign-out and restarts. Only the appearance changes. Downloads for Windows (client and server), Mac and Linux come from `sh tools/package.sh` and go on a v0.36.2 GitHub release, published by the Release workflow when the v0.36.2 tag is pushed. Server and clients must all be 0.36.2. [Decision](decisions.md#0362--race-on-the-live-server) · [Tests](playtesting.md#0362--race-on-the-live-server)
 
 **Mac route.** Update the server to 0.36.2 (host guide section 10). Sign in from the Mac and a second client. Press F7 a few times and check that the other window shows the same body. Sign out and back in, and check that it stayed. Not yet run on a Mac, an Apple GPU or Windows.
 

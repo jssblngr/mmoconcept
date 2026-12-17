@@ -1,0 +1,49 @@
+# Push a tag vX.Y.Z (matching config/version in game/project.godot) to build
+# every download with tools/package.sh and publish them as a GitHub release.
+# The notes come from docs/releases/X.Y.Z.md. Packages carry no connect.cfg.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GODOT_VERSION: 4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the game version
+        run: |
+          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match config/version $version"; exit 1
+          fi
+          test -f "docs/releases/$version.md"
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+      - name: Install Godot and its export templates
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable"
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -sSfL -o "$RUNNER_TEMP/godot.zip" "$base/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          curl -sSfL -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
+          t="$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$t"
+          unzip -qj "$RUNNER_TEMP/templates.tpz" templates/version.txt templates/macos.zip \
+            templates/linux_release.x86_64 templates/linux_release.arm64 \
+            templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe -d "$t"
+          rm "$RUNNER_TEMP/templates.tpz"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v$GODOT_VERSION-stable_linux.x86_64" >>"$GITHUB_ENV"
+      - name: Package
+        run: sh tools/package.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "dist/$VERSION"
+          sha256sum *.zip >SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" *.zip SHA256SUMS.txt --verify-tag \
+            --title "The Clearing $VERSION" --notes-file "$GITHUB_WORKSPACE/docs/releases/$VERSION.md"

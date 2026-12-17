@@ -295,6 +295,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
+To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
 1. Pull the new main and package as in step 3.
 2. Copy the new Linux package to the VPS, unzip it and run `sh install-linux.sh` again from its folder. The installer stops the server, which saves and backs up first. It replaces the program and starts it again, and world-data stays untouched.
 3. Send friends the new client ZIP.
