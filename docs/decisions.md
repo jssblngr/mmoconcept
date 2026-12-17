@@ -175,3 +175,17 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 
 **Agreed working rule.** Large milestones are split into checkpoints that reach `main` with a Mac route. Dressing the world is ongoing creator work in the workshop, not a milestone.
 
+
+## 0.38a · Stakes and plain-text content
+
+**Creator intent, as given for this checkpoint.** Being raised by a Healer costs nothing. Choosing to depart costs progress toward what you are learning. Completed lessons are never lost. The deficit can go below zero, down to a floor. Residents' words, items, teachers, creatures and all place, people and creature names should be editable as plain text with a check that catches mistakes.
+
+**Implemented, prototype tuning.**
+- **Data files.** [game/data](../game/data) holds names, residents, teachers, items and creatures as JSON. JSON because Godot reads it without add-ons and reports the line of a syntax error. [content.gd](../game/content.gd) reads each file once and returns plain dictionaries; whole numbers stay whole. A mistake stops the world from starting and is named by file and entry ([how to edit](data-files.md)). Internal ids and saves are unchanged. The map, scripted replies and profession curves stay in code.
+- **Departure is a hidden debt.** Departing adds experience owed. Every later gain (own kills, Healer support credit, incoming shares) pays the debt before it counts toward a lesson or saved practice. Paying the debt does not advance practice, the single counter that every creature's teaching limit is measured against, so the cost is time, not a share of what a creature can teach. Completed lessons and Health, Balance and Spirit are untouched. A Healer's raise never adds debt. An exhausted set still pays the debt from gains that would otherwise be wasted.
+- **Amount.** Half the cost of the next lesson in the skill being trained, or in the most advanced skill if nothing is in training. A traveller with nothing trained owes a flat 12 (one fresh rat). The debt is capped at one next lesson (for the untrained, at 12). A departure never lowers an existing debt. All three values live in [teachers.json](../game/data/teachers.json); 0 in the fraction or the cap turns the cost off.
+- **Feedback.** One line on departing and a different one once the debt is paid. No numbers anywhere: teachers, the ledger and the record sent to clients don't carry the debt. It lives only in the solo save and on the server.
+- **Sharing.** Shares are taken from the earner's gross gain, as in 0.36. The earner's own debt is paid only from what they keep, and an incoming share pays the recipient's debt first. A share can't create, remove or move debt, and a companion who has outgrown a creature still can't receive from it.
+- **Versions.** Traveller archive 8, protocol 5, version 0.38.0. Archives 2–7 load with no debt.
+
+**Not decided.** Whether the amounts feel right, whether the untrained flat amount should exist at all (a first lesson would otherwise set it), and whether a Healer's raise should later give something back. Needs a Mac playtest of falling, departing and earning it back.

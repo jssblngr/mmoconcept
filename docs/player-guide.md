@@ -82,6 +82,11 @@ After you have spent a few minutes in the world together, you will also learn ro
 
 If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
 
+Falling
+-------
+
+When you fall, a Healer can raise you where you lie. That costs you nothing. You can also press **E** to return to the font on your own. That is quicker, but the font asks a price: what you learn next goes to paying it before it counts toward your lessons. Lessons you have finished are never lost. The game tells you when the price is paid.
+
 Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
 
 If something goes wrong

@@ -571,7 +571,6 @@ func interact():
 		persist()
 		fight.engaged = null
 		present(Vector2.ZERO,0)
-		fight.log_event("The font calls you home.")
 	elif bundles.any(nearby):
 		stop()
 		collect()

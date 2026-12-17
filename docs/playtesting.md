@@ -587,3 +587,29 @@ The ledger fixture now checks hidden partial progress, counts for the current se
 Codex's two commits (`99b3ff3`, `38956c7`, built on 83272d0) were merged onto main at 7e96f3d (0.36.2 with the male elf) and renumbered 0.36.3, protocol 4, traveller archive 7. The archive keeps `body`. Shared and peers checks combine both sides: training numbers from the ledger, body checks from 0.36.2.
 
 Linux, Godot 4.7.2, fresh import. Before, on 7e96f3d: route, combat, traveler, hunt, replay, settlement, respawn, accounts, sharing and select exited 0, `sh tools/life.sh` passed, `sh tools/shared.sh` ended `Shared failures 0` and `sh tools/online.sh` ended `Online failures 0`. Expedition failed one check on main (`authoritative clothing` still expected the snapshot row to end before 0.36.2's body field); the check now reads the four clothing fields and the body. After: all of the above plus training (`Training failures 0`), care, identity and expedition exited 0, life passed, `Shared failures 0` and `Online failures 0`. The [ledger](art/training-ledger.png) was re-rendered at 800 × 450 with Mesa llvmpipe under Xvfb. No Mac, Apple GPU, Windows or internet run.
+
+## 0.38a · Stakes and plain-text content
+
+Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`, SHA-512 checked against the release), fresh `--import`. Suites with storage use `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`; chat runs with `-- client name=Mara`.
+
+**New suites.**
+
+```sh
+godot --headless -s tests/content.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/departure.gd
+```
+
+| Suite | Covers |
+| --- | --- |
+| content | Every file in game/data is valid. Whole numbers stay whole, places become positions, place names are filled in, resident cuts and F7 bodies exist in code, every export preset carries data/*.json. Fixtures prove these are reported with the file, the entry and a suggestion: a missing comma (with its line), a shop selling an unknown item, a fractional price, goods in a shop, a misspelt and a missing creature setting, text where a number belongs, an unknown drop, a broken den, a teacher skill with no rank numbers, a teacher who isn't a resident, a missing coefficient, an unknown `{place}`, Iri's errand topic removed, a resident without a place. A renamed place reaches residents' words. |
+| departure | Flat amount and cap for an untrained traveller; debt paid before saved practice and before lesson progress; paying debt leaves diminishing returns unchanged; completed lesson, Health maximum and rank untouched; half a lesson per departure, capped at one; most advanced skill when nothing is in training; exhausted sets still pay; fraction 0 and cap 0 turn it off; numbers refused in the lines; solo depart lines, save and private record; archive 8 valid, 7 migrates to none, bad debt refused, 9 refused; on the server a Healer's raise adds nothing and `return` adds debt, which is saved and survives a restart; an incoming share pays the recipient's debt and the sharer pays only from what they keep. |
+
+**Before any change (03b8e17).** route, combat, traveler, hunt, replay, settlement, respawn, training, care, identity, expedition, delivery, cost, facing, chat, accounts, sharing and select exited 0. `sh tools/life.sh` passed, `sh tools/online.sh` ended `Online failures 0` and `sh tools/shared.sh` ended `Shared failures 0`. Seeded replay: legacy `e6c1ac2c…7203`, wider `6abc73e6…3915`, current `59ac5777…d7ac`, matching the references in tests/replay.gd. The only error lines were the expected TLS refusals in online and chat.
+
+**After part 1, data files (05a7bcf).** Every suite above plus content passed, with the same replay digests and the same error lines. A temporary parity script (not committed) compared every old constant with the loaded data including value types and key order, `Training.apply` bit for bit over 400 random ledgers in each of the three professions, the order and state of every creature, and the sharing regions on a 3 m grid. The only difference was Iri's answer "The roots.", which was never shown because services.gd always replaced it; the file now holds that replacement line.
+
+**After part 2, departure.** Every suite above plus departure passed, replay digests unchanged, same error lines. One expectation changed legitimately: settlement's "unknown future save" now writes version 9, because 8 is the current archive.
+
+**Also run.** A copy of the project with two typos started as a headless server: it printed the three problems and exited 1. The same copy rendered under Xvfb with Mesa llvmpipe showed the problem page instead of the world. An exported server pack (`--export-pack "Linux server"`) contained all five data files and started listening from the pack. Godot already packs .json files; the include filter is there to make it explicit. A solo render after falling, departing and earning showed the three log lines inside the message panel.
+
+**Not verified here.** No Mac, Apple GPU or native Windows run, no exported client or packaged server built with templates (`tools/package.sh` not run), no NETEM runs, no internet play. Editing a file in the Godot editor and pressing F5 was simulated by the headless check and the rendered copy, not done in the editor. The departure values have not been felt in play.

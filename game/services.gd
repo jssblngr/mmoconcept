@@ -4,6 +4,8 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 
+# Choosing to return to the font. Solo play and the server both come here;
+# a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
@@ -18,6 +20,9 @@ static func depart(book):
 	fight.player.health = 25
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
+	fight.log_event("The font calls you home.")
+	if book.owe()>0:
+		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
 
 static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) -> bool:
 	if not tending:

@@ -297,7 +297,11 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The Training Ledger build (0.36.3) uses protocol 4 and traveler archive 7. Back up the world before upgrading. The server migrates older travelers when they play. Rolling back requires the matching pre-upgrade backup.
+The 0.38.0 build uses protocol 5 and traveler archive 8, so the server and every player must update together. It adds the hidden cost of departing; older travelers load owing nothing. Back up the world before upgrading. Rolling back requires the matching pre-upgrade backup, because 0.36.3 refuses archive 8.
+
+Since 0.38.0 residents, teachers, items, creatures and names come from the text files in `game/data` ([how to edit them](data-files.md)). The packaged server and clients carry their own copy, built in when you run `sh tools/package.sh`. To change them on a live world, edit the files on the Mac, package again and update the server and players together. A server with a broken data file prints what is wrong and doesn't start; the previous version keeps running until you replace it.
+
+The Training Ledger build (0.36.3) uses protocol 4 and traveler archive 7. The server migrates older travelers when they play.
 
 1. Pull the new main and package as in step 3.
 2. Copy the new Linux package to the VPS, unzip it and run `sh install-linux.sh` again from its folder. The installer stops the server, which saves and backs up first. It replaces the program and starts it again, and world-data stays untouched.

@@ -187,11 +187,23 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
 	out["fitness_cap"] = c.whole(source,"fitness_cap","the file",1)
+	var leaving: Dictionary = c.group(source,"departure","the file")
+	c.only(leaving,["fraction_of_next_lesson","untrained","cap_in_lessons","on_depart","on_cleared"],"departure")
+	out["departure"] = {
+		"fraction":c.number(leaving,"fraction_of_next_lesson","departure",0.0,10.0),
+		"untrained":c.whole(leaving,"untrained","departure",0),
+		"cap":c.number(leaving,"cap_in_lessons","departure",0.0,100.0),
+		"on_depart":c.text(leaving,"on_depart","departure"),
+		"on_cleared":c.text(leaving,"on_cleared","departure"),
+	}
+	for key in ["on_depart","on_cleared"]:
+		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
+			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	var ranks: Dictionary = c.group(source,"ranks","the file")
 	var effects := {}
 	for skill in ranks:
@@ -418,7 +430,7 @@ class Checker:
 		if missing(d,key,where):
 			return 0.0
 		var v = d[key]
-		if not v is float or not is_finite(v):
+		if not (v is float or v is int) or not is_finite(v):
 			wrong(where,key,"a number",v)
 			return 0.0
 		if v<low or v>high:
@@ -429,7 +441,7 @@ class Checker:
 		if missing(d,key,where):
 			return 0
 		var v = d[key]
-		if not v is float or v!=floorf(v) or absf(v)>1e9:
+		if not (v is float or v is int) or v!=floorf(v) or absf(v)>1e9:
 			wrong(where,key,"a whole number",v)
 			return 0
 		if v<low:
@@ -459,7 +471,7 @@ class Checker:
 		if missing(d,key,where):
 			return []
 		var v = d[key]
-		if not v is Array or v.size()!=count or v.any(func(n): return not n is float):
+		if not v is Array or v.size()!=count or v.any(func(n): return not (n is float or n is int)):
 			wrong(where,key,"a list of %d numbers like [1, 2%s]" % [count,", 3" if count==3 else ""],v)
 			return []
 		return v
@@ -478,7 +490,7 @@ class Checker:
 			return out
 		for i in v.size():
 			var p = v[i]
-			if not p is Array or p.size()!=2 or not p[0] is float or not p[1] is float:
+			if not p is Array or p.size()!=2 or not (p[0] is float or p[0] is int) or not (p[1] is float or p[1] is int):
 				say('%s: place %d in "%s" should be two numbers like [54.7, 22], not %s.' % [where,i+1,key,JSON.stringify(p)])
 				continue
 			out.append(Vector2(p[0],p[1]))

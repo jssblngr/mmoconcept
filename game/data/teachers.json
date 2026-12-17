@@ -1,7 +1,14 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A new skill name needs a programmer, because the game must be told what it does.",
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A new skill name needs a programmer, because the game must be told what it does. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
 	"ledger_slots": 3,
 	"fitness_cap": 7,
+	"departure": {
+		"fraction_of_next_lesson": 0.5,
+		"untrained": 12,
+		"cap_in_lessons": 1,
+		"on_depart": "The font asks a price of your lessons.",
+		"on_cleared": "The font’s price is paid."
+	},
 	"teachers": {
 		"master": {
 			"name": "Bram",

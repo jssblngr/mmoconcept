@@ -7,6 +7,8 @@ static var SLOTS: int = DATA.slots
 static var FITNESS_CAP: int = DATA.fitness_cap
 static var COURSES: Dictionary = DATA.courses
 static var RANKS: Dictionary = DATA.ranks
+# The price of departing. See wardrobe.gd owe() and docs/economy.md.
+static var DEPARTURE: Dictionary = DATA.departure
 
 static func teacher(role: String,skill: String) -> String:
 	for id in COURSES:

@@ -6,7 +6,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | --- | --- |
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, where they stand, their clothing style and size. |
-| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap and what one rank of each skill adds. |
+| [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, and the price of departing with its two log lines. |
 | [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods, and Orris's first wage. |
 | [creatures.json](../game/data/creatures.json) | The rat and the bristleback: health, speed, reach, experience, teaching limit, drops and dens. |
 
