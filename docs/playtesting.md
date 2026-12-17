@@ -677,3 +677,114 @@ The tiles are much emptier than Kettlewick, so this shows the floor cost, not a 
 **Solo cost on the old map.** tests/cost.gd: the median step plus pose rose by about 70–90 µs at every sample point (for example 441 → 537 µs at the eastern dens). Removing the four workshop creatures brought it back to within about 20 µs of 0.38a: every creature is simulated everywhere in solo play, about 15 µs each on this machine.
 
 **Not verified here.** No interactive editor session: dragging props, gizmos, Inspector dropdowns, Page Down, the 1-second picture refresh and editor saves were not exercised; the generator that built the example tiles was a script, not the editor. No Mac, Apple GPU or Windows run, no packaged build with export templates, no internet play. The look of the tiles was judged in software renders only.
+
+## 0.38c · The west in grey
+
+Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`), fresh `--import`. Suites with storage use `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`; select runs with `-- client`, chat with `-- client name=Mara`. After a fresh clone run `godot --headless --import` once before headless suites, so the tile and prop scenes' uid lines are registered (otherwise Godot prints "invalid UID … using text path" warnings).
+
+**New suite.**
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/west.gd
+```
+
+| Area | Covers |
+| --- | --- |
+| The world | 361 tiles (19 × 19), nothing of the old map (no obstacle list, no walls), the content check clean. |
+| Closed edge | A flood fill on a 0.5 m grid from the font over every walkable cell (circles included) never reaches the region's outer edge and never comes within 40 m of it: the sea, cliffs and forest close it. Reachable on foot: 0.70 km² of 1.48 km². |
+| Reachable | Every resident can be reached within talking distance from the font on foot and stands at their marker; every den and the font can be reached. |
+| Markers | Dens, the font and the arrival stand on open ground; no resident or region marker on water or cliff; every creature starts near its den. |
+| Crossings | Tollboard Bridge, Shingle Ford and Heron Steps: both banks open; a traveller walks across each east and back west at full speed without getting wet; a creature walks across each both ways; 40 m north of each the river blocks; a bristleback chasing a traveller follows more than 6 m onto each crossing in both directions and never into the water. |
+| Roads | Cobbles and earth continue across every tile edge (no cuts), and the East Road is unbroken from the square to the river. |
+| Encounter site | Tile 2_15 has no props or markers and holds both water and sand (a lagoon and its beach). |
+| Danger bands | Rats live within 320 m of the font; bristlebacks more than 300 m out; more bristlebacks in each band further out (within 400 m, 400–600 m, beyond); 9–13 bristlebacks in all, as before; at least 3 dens beyond the river. |
+| The borrowed green | The open grass on the Highsward that several suites use for staging (tests/places.gd, `OPEN`, tile 11_10) is clear, level (rise under 0.5 m) and has no den within 60 m. |
+| Migration | A version 8 traveller standing in old Kettlewick opens on the server at the new font with coins, bag, wardrobe, lessons, practice and debt intact and is saved as version 9; a version 9 save keeps its place; a version 8 solo save wakes at the font with its coins and debt. |
+
+`tests/places.gd` is a shared helper, not a suite: the open staging spot and a grid route finder that suites use to walk between places around buildings.
+
+**Before any change (0859740, 0.38b).** route, combat, traveler, hunt, replay, settlement, respawn, training, care, identity, expedition, delivery, cost, facing, chat, accounts, sharing, select, content, departure and workshop exited 0 with zero failures. `sh tools/life.sh` passed (`fallen failures 0`), `sh tools/online.sh` ended `Online failures 0` twice and `sh tools/shared.sh` ended `Shared failures 0`. Replay matched `e6c1ac2c…7203`, `6abc73e6…3915`, `59ac5777…d7ac`. Error lines: the expected TLS refusals only (6 in online, 2 in chat).
+
+**Part 1 (111d462), old map still present.** Every fixed place became a marker or data, creature ids became stable and the protocol moved to 7, with all 21 suites, life, online and shared passing and **the three old replay digests unchanged**: the motion and combat code did not change, only where the world comes from.
+
+**After (part 4, d89f990).** All 22 suites exited 0 with zero failures and no script errors: `Route checks, failures = 0`, `Combat checks, failures = 0`, `Traveler checks, failures = 0`, `Hunt checks, failures = 0`, `Seeded replays match 1440734, wider pursuit and patrol`, `Settlement failures 0`, `Respawn failures 0`, `Training failures 0`, `Care failures 0`, `Identity failures 0`, `Expedition failures 0`, delivery and cost exit 0, `Facing and healing feedback failures 0`, `Chat failures 0`, `Account failures 0`, `Sharing failures 0`, `Selection failures 0`, `Content failures 0`, `Departure failures 0`, `Workshop failures 0`, `West failures 0`. `sh tools/life.sh`: `hunt failures 0`, `resume failures 0`, `fallen failures 0`. `sh tools/online.sh` twice, each `Online failures 0` twice. `sh tools/shared.sh`: `Shared failures 0` (twice in a row before part 4, once after). Error lines: the same 6 and 2 expected TLS refusals and no others.
+
+**New replay digests.** The world changed, so the traces changed: legacy `18d1c6e1…4c65`, current `8b0356c1…1204`, wider `5770ccb7…3404` (full values in tests/replay.gd). The traced pair is now the two Gloamholt bristlebacks of the den "HoltNests", the second moved 8.5 m so the wider trace includes a pursuit, as the old pair did.
+
+**Changed expectations.** Mechanic tests keep their assertions; only coordinates and fixtures moved, listed here. Tests of the old map itself were replaced by the west suite above.
+
+| Suite | Before | Now |
+| --- | --- | --- |
+| combat | Roadside spot (50, 36); independence from (50, 22); third rat by list position; full-speed road crossing north from (50, 22) to y > 65 | First bristleback's home minus 3.6 m east; `Motion.START`; third rat of the rat list; full-speed crossing east over Tollboard Bridge from (910, 608) for 460 ticks, past the bridge by 43 m |
+| care, facing, departure | (30, 20), (53.6, 36), (31, 21) | `Places.OPEN` (750, 680) on the Highsward, `BEAST` = OPEN + (23.6, 16), OPEN + (1, 1) |
+| departure | archive 8 valid, 7 migrates, 9 refused; server save version 8 | archive 9 valid, 8 migrates, 10 refused; server save version 9 |
+| settlement | drowned spot (31, 30), distant spot, bridge and channel on the old river; the host needed a special approach; unknown future version 9 | drowned (932, 640) in the Wend, distant (10, 600) in the sea, bridge deck (932, 608), solid river (932, 616); the same approach works for every resident; future version 10 |
+| identity | beside Sella at the old well; v2 migration kept the old position | care's place + (1.45, −0.7); v2 migration wakes at `START` (then the test walks back beside Sella) |
+| sharing | Tam and Thorn at old spots; "out in the eastern fields"; six old regions | Tam and Thorn at `OPEN`; "out on the Highsward"; six new regions tested at START, (186, 612), (305, 880), OPEN, (800, 330), (1070, 560) |
+| hunt | scripted straight walks; yard of 5 rats; 881 obstacles and 54 walls | walks follow routes around buildings with a time budget; the 4 rats of the den nearest the font; no obstacle list, no walls, more than 1,000 map circles |
+| expedition | old routes, Gullcross bridge, old v4 migration spot | routes through the town and over the bridge, the Wend at 420, 520 and 700 north for the water check, the return by Heron Steps; v4 migration wakes at `START` |
+| route | camera spots at the arch and a pine; grove elevation; level crossing on the old deck; old bank, rail, slide and overlook | in front of the inn and the bell tower; Highsward higher than the square; the deck within 0.15 m of both banks; bridge walk east and back; the Wend bank at 520 north; the rail; sliding along the town wall; the pier end as overlook |
+| replay | old pair and digests | new pair and digests (above) |
+| content | old place ids; a broken creatures.json den list | `{tallowquay}`, `{netting}` and new region words; a leftover den list in creatures.json is reported as an unknown setting (dens are markers now) |
+| workshop | the 4 valley tiles, old map unchanged around them, F9 to the valley | 361 tiles; coverage, props, pond, cliff and seams in the region; the edge test on a lone fixture tile; every creature from a den marker (12–24 of them, the sum of den counts); every walkable point named |
+| cost | old town, road, headland, Gullcross and eastern dens | font, Vey, the malt yard, the granary farm, the bridge, Iri's clearing and the Gloamholt nests |
+| life, peers (shared.sh), shared | old town spots and the Gullcross bridge | the same scripted errands at the new residents and dens; Thorn waits within 50 m (the interest radius) while Mara runs errands; the fourth malt-yard rat is parked so "three rats" stays deterministic; the bridge checks use Tollboard Bridge |
+
+**Removed tests.** `tests/east_views.gd`, `headland_views.gd`, `light_views.gd` and `village_views.gd`: review-render scripts that only toured old places (not suites). `tests/workshop_views.gd` now renders the west region instead.
+
+**Exports.** `--export-pack "Linux server"` contains the 361 bakes, 722 tile pictures, the tile, prop and marker scenes, `props/grey`, props.json and the data files. Run with the 4.7.2 editor binary and `--main-pack`, it starts listening with `World tiles 361 · tile check 896616440f00`, the same check as the source build, and `PACKAGE=… sh tools/online.sh` passed against it twice (`Online failures 0` twice each). No preset needed a change.
+
+**Editor.** `godot --headless --editor --quit` and opening tiles 0_0, 2_8, 2_15, 4_9, 14_9, 14_12 and 16_10, the grey house and bridge and coast.tscn in the headless editor printed no errors and changed no files.
+
+**Bakes.** A forced bake of all 361 tiles takes 11–13 s. A start from source with nothing changed checks every bake in about 1.2 s and writes nothing; a source server is listening about 2.9 s after launch. Rebaking after the uid lines were added left every bake byte-identical.
+
+**Server memory.** As in 0.38b: the exported pack started as a server with no players, resident memory 12 s after "listening", 5 runs.
+
+| Build | Resident memory | Start to listening |
+| --- | --- | --- |
+| 0.38b, old map plus 4 tiles | 321–323 MB | |
+| 0.38b with the old scenery skipped (measured then) | 242 MB | |
+| 0.38c, 361 tiles, old map code removed | 235–236 MB, every run | 2.5–3.4 s |
+
+The map data is about 19 MB of that (49,000 blocking circles, ground kinds and heights for 361 tiles). Keeping prop circles once instead of twice saved 6 MB. The editor binary was used; a template build will be smaller.
+
+**Drawing.** Xvfb with Mesa llvmpipe, Compatibility, 1280 × 720, `tests/workshop_views.gd`.
+
+| View | Zoom 18: draw calls, primitives | Zoom 22: draw calls, primitives |
+| --- | --- | --- |
+| Town centre (the font) | 84, 170,628 | 87, 152,459 |
+| Dock | 34, 99,708 | 36, 99,772 |
+| The Netting | 45, 90,468 | 51, 99,316 |
+| Bellward | 57, 82,220 | 62, 99,688 |
+| Ryebarrow farm | 41, 81,612 | 40, 98,948 |
+| Highsward (stone ring) | 35, 73,036 | 38, 72,864 |
+| Reedsward | 31, 99,072 | 31, 99,072 |
+| Tollboard Bridge | 27, 73,292 | 26, 73,268 |
+| Shingle Ford | 25, 98,784 | 23, 81,376 |
+| Heron Steps | 51, 82,188 | 51, 90,868 |
+| Forest edge | 33, 82,388 | 41, 92,340 |
+| Deep forest | 45, 100,236 | 47, 117,644 |
+
+Every view is under a quarter of the 840k primitives the old town drew at 60 fps on the M1 Air. 17 tiles are placed at once at most.
+
+**Streaming.** The worst-case farthest visible ground at zoom 22 is 62.5 m (21:9, standing 4.45 m above the lowest ground), under the 72 m at which a tile is placed at once. Loading starts at 104 m in the background: 32 m, about 4.9 s at 6.5 m/s, before a tile would have to be loaded on the spot.
+
+**Solo cost.** `tests/cost.gd`, median µs per step and pose, three interleaved runs of each build on the same (noisy, shared) machine, median of the three.
+
+| 0.38b (0859740) | µs | 0.38c | µs |
+| --- | --- | --- | --- |
+| Old well (50, 22) | 901 | Font (301.6, 608) | 333 |
+| Common (31, 21) | 959 | Vey (226, 604) | 369 |
+| North road (50, 74) | 490 | Malt yard rats (394, 602) | 506 |
+| Headland (21, −72) | 335 | Granary farm (305, 880) | 399 |
+| Gullcross (35, −170) | 351 | Tollboard Bridge (932, 608) | 378 |
+| Gullcross bridge (179, −155) | 582 | Iri's clearing (1003, 642) | 319 |
+| Eastern dens (217, −176) | 648 | Gloamholt nests (994, 836) | 513 |
+
+Single runs varied by up to 50 % on this machine, so compare the shape, not the digits: the new world costs no more than the old one, with 17 creatures instead of 18 and far fewer residents' models nearby at the font.
+
+**Renders.** Reviewed at play zoom: the square, the dock, the Netting, Bellward, a farm, both field halves, all three crossings, the forest edge and deep forest. Kept in docs/art: [the square](art/west-town-centre.jpg), [the dock](art/west-dock.jpg) and [Tollboard Bridge](art/west-bridge.jpg).
+
+**Repository size.** The four commits add 1.9 MB to the Git history (zlib-compressed; 15.6 MB uncompressed, mostly the 361 bakes at 13 MB and the tile scenes at 1.5 MB).
+
+**Not verified here.** No Mac, Apple GPU or Windows run, so frame rate and feel on the M1 Air are untested. No hands-on editor session: dragging grey blocks, resizing them in the Inspector and saving from the editor were not exercised, only opening tiles headless. No packaged downloads built with export templates; no internet play. Distances and navigation were judged from renders, the flood fill and calculations, not by playing with a mouse. Walls and houses are rows of circles; walking into one within about 20° of head-on stops instead of sliding along, unlike the old rectangle walls.

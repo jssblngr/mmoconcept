@@ -1,30 +1,52 @@
 # The world workshop · building tiles in Godot
 
-Since 0.38b, part of the world is built in the Godot editor without code. This page walks through opening a tile, placing props, painting ground, placing dens, residents, regions and the arrival point, adding a tile and playing it. The old Kettlewick map is still code and keeps working while you build.
+Since 0.38c the whole world is built in the Godot editor without code: the west region, 19 × 19 tiles of grey box around the coastal town of Tallowquay. This page walks through finding a tile, opening it, placing props and the grey building blocks, painting ground, placing dens, residents, regions, the font and the arrival point, adding a tile at the edge and playing it. The old code-built Kettlewick map is gone.
 
-![The test valley at the arrival marker, widest zoom](art/workshop-arrival.jpg)
+![The west region with its tile grid, tile names and named regions](art/west-overview.png)
 
-*The test valley (tile 8_8) as the game draws it: cobbled path, Wenna the warden, the pond and the arch beyond. Linux software render, 1280 × 720.*
+*The overview: every tile's name in yellow, named regions in white, residents blue, dens red, the font cyan. North is up. Redraw it after big changes with `sh tools/west.sh --overview` (see [below](#the-overview-picture)).*
 
 ## How the world is cut up
 
-The workshop world is a grid of **tiles**, each 64 × 64 m. A tile's name is its place on the grid: `8_8.tscn` is the 8th tile east and the 8th tile north. The examples are 8_8 (the test valley), 9_8 (east of it), 8_9 (north of it) and 9_9 (north-east). Their corner is at 512 m east and 512 m north, well away from the old map.
+The world is a grid of **tiles**, each 64 × 64 m. A tile's name is its place on the grid: `4_9.tscn` is the tile 4 east and 9 north of the south-west corner. The region runs from `0_0` (south-west, open sea) to `18_18` (north-east, cliff and forest), so it is 1,216 m square. In metres, the tile `x_y` starts `x × 64` east and `y × 64` north: F3 in the game shows the same numbers, so divide by 64 and round down to find the tile you are standing on. Key tiles:
+
+| Tile | What is there |
+| --- | --- |
+| 4_9 | Brassring, the town square, with the font at 300 east, 608 north, Sella beside it and most teachers |
+| 3_9, 2_9, 2_8 | The Netting: Tallowquay harbour, the quay, the pier and the jetty |
+| 4_10, 5_10 | Bellward: temple yard, bell tower, a grid of lanes |
+| 4_8, 5_8 | Threadmarket: the market place and drill yard |
+| 6_9 | Kilnside: the malt yard (rats), the town wall and the East Gate |
+| about 3_11 to 9_16 | Ryebarrow farms (north), granary rats in 4_13 |
+| about 7_7 to 9_10 | Lowfold paddocks (east) |
+| about 3_1 to 9_6 | Sorrelmead walled fields (south) |
+| about 10_10 to 13_16 | The Highsward, the dry northern half of the east field |
+| about 10_2 to 13_8 | The Reedsward, the wet southern half |
+| 14_9 | Tollboard Bridge over the Wend, on the East Road |
+| 14_4 | Shingle Ford |
+| 14_12 | Heron Steps, stepping stones behind a thorn bank |
+| 15 to 17 east | Gloamholt forest; Iri's clearing in 15_10 |
+| 2_15 | The north-shore lagoon, kept empty for the first shared encounter (0.40) |
 
 Each tile is three files in `game/world/tiles`:
 
 | File | What it holds | Edit it with |
 | --- | --- | --- |
-| `8_8.tscn` | Props (rocks, trees, walls, the arch) and markers (dens, residents, regions, arrival) | Godot |
-| `8_8_ground.png` | What the ground is: grass, earth, cobbles, sand, water, cliff | Any paint app |
-| `8_8_height.png` | How high the ground is: black is low, white is 4 m higher | Any paint app |
+| `4_9.tscn` | Props (buildings, rocks, trees, walls, bridges) and markers (dens, residents, regions, the font, arrival) | Godot |
+| `4_9_ground.png` | What the ground is: grass, earth, cobbles, sand, water, cliff | Any paint app |
+| `4_9_height.png` | How high the ground is: black is low, white is 4 m higher | Any paint app |
 
-When you press F5, the game writes a fourth file, `game/world/baked/8_8.json`. That is what the server reads. Don't edit it; commit it with the tile.
+When you press F5, the game writes a fourth file, `game/world/baked/4_9.json`. That is what the server reads. Don't edit it; commit it with the tile.
+
+### The overview picture
+
+[docs/art/west-overview.png](art/west-overview.png) is how you find which tile to open: look up the place, read the yellow name in its square, open that file. It is drawn from the committed tiles and bakes, not by hand. After moving many things, redraw it from the repository folder with `sh tools/west.sh --overview` (it runs `tools/west/overview.gd` headless and takes a few seconds).
 
 ## 1. Open a tile
 
-1. In Godot's **FileSystem** dock (bottom left), open `world` › `tiles` and double-click `8_8.tscn`.
+1. In Godot's **FileSystem** dock (bottom left), open `world` › `tiles` and double-click `4_9.tscn` (the town square).
 2. The 3D view shows the tile's ground, its neighbours dimmed, and a yellow frame with the tile's name. North is up when you look from above (**Top view**: press 7 on the number pad, or the **Perspective** menu at the top left of the view › Top View).
-3. Coloured posts are markers: red for dens, blue for residents, yellow for regions, green for the arrival point. Red rings on the ground show where a prop blocks walking. Orange rings are footprints you drew yourself.
+3. Coloured posts are markers: red for dens, blue for residents, yellow for regions, green for the arrival point, and the font's own mosaic. Red rings on the ground show where a prop blocks walking. Orange rings are footprints you drew yourself.
 
 ## 2. Move and add props
 
@@ -36,11 +58,30 @@ When you press F5, the game writes a fourth file, `game/world/baked/8_8.json`. T
 - **Your own footprint.** If the red rings are wrong, drag `world/markers/footprint.tscn` onto the prop in the **Scene** dock so it becomes the prop's child, move it and set its **Radius**. Once a prop has its own footprints, the red rings go away and only yours count. A footprint on its own, not under a prop, is an invisible blocker.
 - **Keep props inside the 64 m square.** A prop past the edge is reported when you press F5. Put it in the neighbouring tile instead.
 
-The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `walls`. Every prop is listed in `game/props/props.json` with its footprint, triangle count, source and licence. The game fills that file in; if you add a new prop yourself, write where it came from in `source` and its licence in `licence`. [Prop list format](data-files.md#props).
+The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `walls` and `grey`. Every prop is listed in `game/props/props.json` with its footprint, triangle count, source and licence. The game fills that file in; if you add a new prop yourself, write where it came from in `source` and its licence in `licence`. [Prop list format](data-files.md#props).
+
+### The grey building blocks
+
+`game/props/grey` holds the plain blocks the west region is built from. They are drawn by the game (no model files), so they cost almost nothing and you can resize them freely in the Inspector: **Width** along the red arrow, **Depth** along the blue arrow, **Height** up, and **Shade** for a slightly different grey so a street of identical houses still reads as separate buildings. The footprint follows the size.
+
+| Block | Default size (m) | Blocks walking |
+| --- | --- | --- |
+| `house_small`, `house_medium`, `house_large` | 6 × 5, 8 × 6, 11 × 8 | yes, the whole outline |
+| `hall` | 18 × 10 | yes |
+| `tower` | 5 × 5, 14 high | yes |
+| `shed` | 10 × 5 | yes |
+| `wall`, `hedge`, `fence` | a row; set **Width** for the length | yes, a row of circles |
+| `stall` | a market stall | yes, one circle |
+| `standing_stone` | a single stone | yes |
+| `crops`, `reeds` | a strip of field or reeds | no, walk through |
+| `grove` | a clump of a dozen trees | yes, each trunk |
+| `bridge`, `pier`, `log`, `stepping_stones` | a deck over water; set **Length** and **Width** | no: the water under the deck becomes walkable, the water either side still blocks, so the edges act as rails |
+
+A bridge only works over painted water and must sit inside one tile. Travellers and creatures stand on its planks (the bake records the deck's height). Walls and hedges are rows of circles: walking into one nearly head-on stops you, at a glancing angle you slide along it.
 
 ## 3. Paint the ground
 
-1. Open `game/world/tiles/8_8_ground.png` in a paint app that saves PNG without changing its size: Pinta and GIMP are free on the Mac. Zoom in a lot; the picture is 128 × 128 pixels.
+1. Open `game/world/tiles/4_9_ground.png` in a paint app that saves PNG without changing its size: Pinta and GIMP are free on the Mac. Zoom in a lot; the picture is 128 × 128 pixels.
 2. Pick colours from `game/world/ground-colours.png` with the eyedropper:
 
 | Colour | Ground | Walk? |
@@ -56,13 +97,13 @@ The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `
 4. Close colours count as the nearest one, so a soft brush is fine. Transparent pixels count as grass.
 5. Save. Godot's view updates within a second.
 
-**Height.** `8_8_height.png` works the same way in grey: black is the lowest ground, white is 4 m higher. Keep it gentle: a slope from black to white over 20 pixels (10 m) is already steep. Height is shown and used for drawing; walking speed doesn't change on slopes. Where tiles meet, the game averages the edge so there is never a step.
+**Height.** `4_9_height.png` works the same way in grey: black is the lowest ground, white is 4 m higher. Keep it gentle: a slope from black to white over 20 pixels (10 m) is already steep. Height is shown and used for drawing; walking speed doesn't change on slopes. Where tiles meet, the game averages the edge so there is never a step.
 
 **Why half a metre.** A traveller is about half a metre wide, so a pixel is the smallest thing that matters for walking. A whole tile fits on screen at a comfortable zoom in any paint app, and the files stay tiny (about 1 KB). Finer ground would mean four times the painting for edges nobody can see from the game's camera.
 
 **A new picture.** Copy `blank_ground.png` (all grass) and `blank_height.png` (all flat) and rename them for your tile. A tile without pictures is flat grass.
 
-## 4. Dens, residents, regions and the arrival point
+## 4. Dens, residents, regions, the font and the arrival point
 
 Drag a marker from `game/world/markers` into the tile, then choose in the Inspector. Rename the node in the Scene dock to something you'll recognise: the name appears in messages.
 
@@ -70,40 +111,49 @@ Drag a marker from `game/world/markers` into the tile, then choose in the Inspec
 | --- | --- | --- |
 | `den.tscn` (red) | **Creature** from `data/creatures.json`, **Count** 1–12 | That many creatures live, roam and come back here, by the same rules as the old dens. |
 | `resident.tscn` (blue) | **Resident** from `data/residents.json` | That resident stands here instead of their old place and can be talked to. A resident stands in one place only. |
-| `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue and fall messages. Every point on the tiles takes the nearest region marker. At least one is needed. |
-| `arrival.tscn` (green) | none | Where F9 takes you. Keep exactly one across all tiles. |
+| `region.tscn` (yellow) | **Region** from `data/names.json` | Names the area for rescue, fall and bearing messages. Every point on the tiles takes the nearest region marker, so a large area has several markers with the same region. At least one is needed. F9 visits one marker per region. |
+| `font.tscn` | none | The font: where travellers rest, are healed by Sella and return when they depart. Keep exactly one; it is in 4_9. |
+| `arrival.tscn` (green) | none | Where fresh and returning travellers appear. Keep exactly one, within 2.5 m of the font. |
 
 A new region needs its words first: add a line under `"regions"` in `game/data/names.json`, for example `"mill": "by the old mill"`, then choose `mill` in the Inspector. A new resident needs an entry in `data/residents.json`; one placed by a marker doesn't need a `place`. [Editing data files](data-files.md).
 
 ## 5. Play it
 
 1. Press **F5**. Godot saves your tiles, the game bakes the ones that changed (under a second) and starts.
-2. Press **F9** to jump to the arrival marker. Press F9 again to go back to where you were on the old map. F9 works in solo play only.
-3. Walk into the rock you moved: it should stop you. Walk round the pond. Find your den: its creatures appear near it within a moment and behave like the old ones.
-4. Your solo save remembers where you were, so the next F5 starts in the workshop if you left it there.
+2. You start where your solo save left you, or at the font. **F9** is a development jump to the next named region (one marker per region, nearest the font first); **Shift+F9** goes back one. It works in solo play only, is not part of the game and is never sent to a server.
+3. Walk into the building you moved: it should stop you. Find your den: its creatures appear near it within a moment.
 
-To start straight in the workshop, add `--workshop` to **Project › Project Settings › Editor › Run › Main Run Args** (tick **Advanced Settings** to see it). Remove it to start in Kettlewick again.
+To start straight at a region, add `--at=netting` (or any region id from `data/names.json`, such as `wend` or `gloamholt`) to **Project › Project Settings › Editor › Run › Main Run Args** (tick **Advanced Settings** to see it). Remove it to start at your save again.
 
-![The ruin with rats, the arch and the cobbled path](art/workshop-ruin.jpg)
+![Brassring, the square, with the font, Sella and Orris](art/west-town-centre.jpg)
 
-## 6. Add a tile
+## 6. Add a tile at the edge
 
-1. In FileSystem, right-click `9_9.tscn` › **Duplicate…** and name it for its place, for example `10_8.tscn` for the tile east of 9_8. Tiles only join up when they touch along an edge.
-2. Open it, select the props you don't want in the Scene dock and press Delete.
-3. Copy `blank_ground.png` and `blank_height.png` to `10_8_ground.png` and `10_8_height.png` and paint them (or leave them out for flat grass).
-4. Press F5. The yellow frame shows the new tile's name and its neighbours' ground.
+The region's edge is closed by sea in the west, cliffs in the north and south and a cliff band under the forest in the east. To grow it, for example a 20th column east of the forest:
 
-To remove a tile, delete its three files. The game deletes its baked file on the next F5. A traveller saved on a removed tile starts at the old map's spawn.
+1. In FileSystem, right-click `18_9.tscn` › **Duplicate…** and name it `19_9.tscn`. Do the same for its two pictures (`19_9_ground.png`, `19_9_height.png`). Tiles only join up when they touch along an edge.
+2. Open `19_9.tscn`, delete the props you don't want.
+3. Open the ground pictures of **both** `18_9` and `19_9` and paint an opening through the cliff band where they meet, or players will never reach the new tile. Keep cliff or water along the new outer edge: past the last tile there is nothing, and the edge would otherwise stop players like an invisible wall in open grass.
+4. Press F5. The yellow frame shows the new tile's name and its neighbours' ground. Walk in.
+5. Redraw the overview (`sh tools/west.sh --overview`) and commit the tiles, pictures, bakes and overview together.
+
+Negative numbers work too (`-1_9.tscn` is west of `0_9`), but the west is sea.
+
+To remove a tile, delete its three files. The game deletes its baked file on the next F5. A traveller saved on a removed tile wakes at the font.
+
+### How the region was first drawn
+
+The first version of every tile was drawn by a script, `tools/west/generate.gd`, from a written plan (the roads, quarters, river course and field shapes are described at its top). It is kept so the plan can be read; it is not how the world is edited. It **never overwrites a tile that exists** unless run with `--force`, so it cannot destroy your edits by accident: `sh tools/west.sh` redraws only missing tiles. The committed tiles are the source of truth.
 
 ## When something is wrong
 
 The world won't start while a tile has a mistake. Instead you see a page listing each problem, with the tile file and the marker or prop by name, for example:
 
-- `world/tiles/8_8.tscn, den "RatsInTheRuin": creature "ratt" is not in data/creatures.json. Did you mean "rat"?`
+- `world/tiles/4_13.tscn, den "GranaryRats": creature "ratt" is not in data/creatures.json. Did you mean "rat"?`
 - `world/tiles/9_8.tscn, prop "Rock2" is outside the tile (66.0 m east, 20.0 m north of its south-west corner). Move it back inside the 64 m square, or cut it and paste it into the neighbouring tile.`
-- `world/tiles/8_8_ground.png is 256 × 256 pixels. It must be 128 × 128 (one pixel is half a metre). Start from world/tiles/blank_ground.png.`
-- `world/tiles/8_9.tscn, den "Frogs" stands on water or cliff. Move it onto open ground.`
-- `world/tiles: there are 2 arrival markers ("Arrival" in world/tiles/8_8.tscn, "Arrival" in world/tiles/9_9.tscn). Keep one.`
+- `world/tiles/4_9_ground.png is 256 × 256 pixels. It must be 128 × 128 (one pixel is half a metre). Start from world/tiles/blank_ground.png.`
+- `world/tiles/11_6.tscn, den "Frogs" stands on water or cliff. Move it onto open ground.`
+- `world/tiles: there are 2 arrival markers ("Arrival" in world/tiles/4_9.tscn, "Arrival" in world/tiles/9_9.tscn). Keep one.`
 
 Fix it, save and press F5 again. Godot's **Debugger** panel (Errors tab) at the bottom shows the same lines.
 
@@ -122,4 +172,4 @@ GitHub Desktop shows the tile, its pictures and its baked file as changed. Commi
 
 ## How it works, briefly
 
-The tile scene is only for you and the game's drawing. The bake turns each tile into plain data: blocking circles from props and residents (in metres, including the traveller's own width), ground kinds, heights every metre, dens, residents, regions and the arrival point. The game, every client and the server read that data and run the same movement, combat, healing, pursuit and leash code as on the old map. The client draws tiles within about 70 m and frees them beyond about 135 m, more than the camera can see at its widest zoom. The server never opens the scenes. Players and the server must have the same tiles: a mismatch is refused with a message to get the matching download. More in [technical architecture](technical-architecture.md#038b--the-world-workshop).
+The tile scene is only for you and the game's drawing. The bake turns each tile into plain data: blocking circles from props and residents (in metres, including the traveller's own width), ground kinds, heights every metre, deck heights for bridges and piers, dens, residents, regions, the font and the arrival point. The game, every client and the server read that data and run the same movement, combat, healing, pursuit and leash code the old map used. F5 bakes only tiles whose scene, pictures, props or neighbours changed, and writes a file only if its text changed, so a start with nothing changed takes about a second and Git shows no changes. The client draws tiles within about 70 m and frees them beyond about 135 m, more than the camera can see at its widest zoom. The server never opens the scenes. Players and the server must have the same tiles: a mismatch is refused with a message to get the matching download. More in [technical architecture](technical-architecture.md#038b--the-world-workshop).

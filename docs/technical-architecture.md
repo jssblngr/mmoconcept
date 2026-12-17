@@ -1,4 +1,4 @@
-# Architecture at POC 0.36
+# Architecture at POC 0.38c
 
 The standard Godot project lives under [game](../game). The main scene is [boot.tscn](../game/boot.tscn). It opens the host's admin tool or [coast.tscn](../game/coast.tscn), which serves, joins or plays solo. Most objects are created at runtime, so the editor scene tree alone shows little.
 
@@ -79,6 +79,8 @@ Motion checks bounds, channel, circles and expanded wall rectangles. Try 24 dire
 
 ## Kettlewick and authority
 
+*Historical. Since 0.38c the world is the workshop tiles of the west region ([below](#038c--the-west-region)). Hamlet, East, Headland, most of Landscape and the fixed places of the old map were removed; the sections from here to "Headland extension" describe the retired code-built map and are kept for its history.*
+
 [Hamlet](../game/hamlet.gd) defines the buildings, collision footprints and occupations. The inn has a permanently open south bay, with no load, camera change or roof switching. [Residents](../game/residents.gd) owns stable IDs, positions, character styling and dialogue topics. [Neighbors](../game/neighbors.gd) presents nearby actors on a 50 ms update budget. [Conversation](../game/conversation.gd) shares [Vellum](../game/vellum.gd) with the satchel. Coast validates range, threat and condition again on response. See [economy](economy.md) for rule ownership and values.
 
 [Services](../game/services.gd) shares conversation answers, care and return between solo and the authority. [World](../game/world.gd) owns the shared timeline and admits numbered commands. [Shared](../game/shared.gd) bridges Godot RPC and presentation. Creature indices are stable within the fixed roster. Drop serials last one server run. Lesson keys still use display text.
@@ -126,3 +128,17 @@ Bristlebacks choose successive radial walks from their randomized den, sampling 
 **Online.** The hello carries `Protocol.map_digest()`; the host refuses another digest with code `map`. Clients reach the tiles only through the solo F9 key in this checkpoint.
 
 **Exports.** Every preset includes `world/baked/*.json`, `world/tiles/*.png`, `world/*.png` and `props/props.json` besides `data/*.json`; scenes and scripts go in as resources.
+
+## 0.38c · The west region
+
+The world is 361 workshop tiles (19 × 19, `0_0` to `18_18`) and nothing else. [map.gd](../game/world/map.gd) is the only source of places: the font (`font_point`), the arrival (`start_point`, `Motion.START`), guest spawn rows (`guest_point`), regions (`region_at`, `region_list`), dens and residents all come from markers. The old map's builders (east.gd, hamlet.gd, headland.gd, legacy.gd) are deleted; [landscape.gd](../game/landscape.gd) keeps only `ground`, `at`, `part` and `solid`. Motion has no bounds of its own: `Map.keep` holds every step inside the tiles and off painted water and cliff; `clear_spot` rejects anything off the tiles. `Map.check` refuses a world with no tiles or no font marker.
+
+**Decks.** Bridge, pier, log and stepping-stone props ([deck.gd](../game/world/pieces/deck.gd)) turn the painted water under their deck into a seventh ground kind, DECK, at bake time. DECK pixels are walkable and draw like water; the bake's `decks` group records each deck's centre, axes, half-size and top height, and `Map.height` returns that top on a DECK pixel, so travellers and creatures stand on the planks. The water either side still blocks, so the edges work as rails.
+
+**Bakes.** Bake version 3. Shores are worked out from bit rows (three 64-bit words per pixel row) instead of pixel by pixel; the result is the same circles in the same order. The input cache (`.godot/world-bake-inputs.json`, never committed) means F5 rebakes only tiles whose scene, pictures, props or neighbours changed and rewrites a file only when its text changed, so an unchanged world gives byte-identical bakes and Git shows nothing. The committed bake holds no timestamps or input hashes. Every tile and prop scene carries a `uid=` line so the editor's first save does not add 360 of them; after a fresh clone, `godot --headless --import` registers the uids for headless runs.
+
+**Creatures.** Every creature comes from a den marker, in tile order. Its id is a 31-bit hash of tile, den name and place in the den, never 0 or 1–64, collisions resolved in roster order; snapshots and client commands address creatures by id, so a den added in one tile does not renumber the rest (protocol 7). A den with several creatures spreads them on a ring of 1.6 × the kind's spread around the marker (falling back to the marker on blocked ground). Rats keep a 2.75 m patrol and shuffle aside; everything else is wild (5.4 m patrol). The server builds no creature or resident visuals.
+
+**Saves.** Archive and wardrobe records are version 9. On load, a checkpoint from any earlier version is moved to `Motion.START` (beside the font) before collisions are resolved; everything else migrates as before. The server's legacy import accepts archives up to 9.
+
+**Memory and time** (Linux, Godot 4.7.2 editor binary, Xvfb/Mesa where drawn; details in [playtesting](playtesting.md#038c--the-west-in-grey)). The exported server pack starts listening in about 3 s and holds 275 MB resident with no players (0.38b: 321–323 MB with the old map's scenery; 242 MB with the scenery skipped and 4 tiles). The map itself is about 19 MB for 361 tiles (49,000 blocking circles, ground kinds, posts). A forced bake of all tiles takes 11–13 s; an F5 start from source with nothing changed spends about 1.2 s checking the bakes. At the town centre a client draws 84 draw calls and 171k primitives at zoom 18, everywhere else under 120k: well under the 840k the old town drew on the M1 Air at 60 fps.

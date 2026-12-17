@@ -1,6 +1,34 @@
-# The Clearing · POC 0.38b · World workshop
+# The Clearing · POC 0.38c · The west in grey
 
-## 0.38b · World workshop · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+## 0.38c · The west in grey · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+
+The third checkpoint of The New West. Built and tested on Linux; not yet on `main`. Version 0.38.2, protocol 7, traveller archive 9: the server and every player update together. Back up `world-data` before updating a server.
+
+**One grey world, built from tiles.** Kettlewick, the coast road, Gullcross, the east farms and fields and the test valley are gone. The world is now a single region of 19 × 19 workshop tiles (about 1.2 km square), the same for solo and online play. On the west coast is the town of **Tallowquay**: the square **Brassring** with the font, Sella and most teachers; **the Netting** (harbour, quay, pier) west; **Bellward** (temple yard, bell tower, a grid of lanes) north; **Threadmarket** (market place, drill yard) south; **Kilnside** (malt yard with rats, the town wall, the East Gate) east. Farms on three sides: hedged strips of **Ryebarrow** (granary rats) north, the paddocks of **Lowfold** east, the walled fields of **Sorrelmead** south. Beyond them the east field: the dry, open **Highsward** north of the East Road and the wet **Reedsward** south of it, where most bristlebacks live. Then the river **Wend** with three crossings (**Tollboard Bridge** on the road, **Shingle Ford** in the south, the half-hidden **Heron Steps** in the north) and **Gloamholt** forest with Iri's clearing. A handful of small unnamed things wait off the paths, and the north-shore lagoon (tile 2_15) is kept empty for the first shared encounter. Everything is grey box: painted ground, gentle height, plain blocks. Every name is one line in `game/data/names.json`. [Overview](art/west-overview.png) · [Guide](workshop.md) · [Decisions](decisions.md#038c--the-west-in-grey) · [Architecture](technical-architecture.md#038c--the-west-region) · [Tests](playtesting.md#038c--the-west-in-grey)
+
+![Brassring, the square of Tallowquay, with the font](art/west-town-centre.jpg)
+
+**Old travellers.** Anyone saved before 0.38.2 was standing on the old map: they wake at the new font with everything they carried, learned and owed.
+
+**Mac route (10–15 minutes).**
+1. In GitHub Desktop switch to `claude/confident-johnson-1tnunw` (or pull `main` once it is merged). Open `game/project.godot` in Godot 4.7.2; the first import takes a minute or two. Press F5. Your solo traveller wakes at the font.
+2. Walk west down to the harbour and out along the pier (about 170 m). Look back: can you see where the square is?
+3. Walk north through Bellward and out to the Ryebarrow farms, then east along the farm tracks to the East Road. Note roughly how long it took.
+4. Follow the East Road east past Wenna across the field to **Tollboard Bridge** and cross it. Time the run from the font to the trees (about two minutes at full speed). Is that the right distance?
+5. Go south along the river to **Shingle Ford** and cross back; then north to find **Heron Steps** without the map. Try not to look at the [overview](art/west-overview.png) first.
+6. Wander off the paths. Did you find anything nobody told you about?
+7. F9 jumps between named regions (solo only), Shift+F9 back, if you get lost.
+8. Edit: open `docs/art/west-overview.png`, find the tile of the square (`4_9`), open `game/world/tiles/4_9.tscn` in Godot, drag one house a few metres, press F5 and walk into it. Undo it.
+9. Online: update the server (after a backup) and one client together. Log in with an old traveller: they should appear at the font with their satchel and ledger intact. Walk to the bridge with a friend.
+10. Tell me which places felt right and which felt empty, too far or too close, and what you would rename.
+
+**Tested here.** All 22 headless suites (the 21 from 0.38b plus the new west suite), `tools/life.sh`, `tools/online.sh` twice and `tools/shared.sh` passed on Linux, plus an exported Linux server pack driven by `tools/online.sh`, the headless editor opening sample tiles and props without errors, and software renders at play zoom of the square, the dock, a farm, both field halves, all three crossings and the forest edge. Details and every changed test expectation are in [playtesting](playtesting.md#038c--the-west-in-grey).
+
+**Not verified here.** No Mac, Apple GPU or Windows run, so frame rate on the M1 Air is untested (the busiest view draws 171k primitives, a fifth of the old town's 840k). No hands-on editor session: dragging, the Inspector and editor saves were not exercised, only opening tiles headless. No packaged downloads built with export templates and no internet play. Distances, navigation and how the quarters read were judged from renders and calculations, not by walking them with a mouse. Walls and houses block with rows of circles: walking into one almost head-on stops you rather than sliding, which may feel different from the old rectangle walls.
+
+## 0.38b · World workshop · on the same branch, superseded by 0.38c
+
+*The test valley (tiles 8_8 to 9_9) in the route below was replaced by the west region in 0.38c; use the 0.38c route above. The workshop itself works the same way.*
 
 The second checkpoint of The New West. Built and tested on Linux; not yet on `main`. Version 0.38.1, protocol 6: the server and every player update together. Traveller archive 8 is unchanged.
 

@@ -4,8 +4,7 @@ extends SceneTree
 # baked tiles, with the tile grid, every tile's name and the named regions.
 # This is how to find which tile to open in the editor.
 #
-#   sh tools/west.sh is not needed; from the repository root run
-#   cd game && godot --headless -s "$PWD/../tools/west/overview.gd"
+#   sh tools/west.sh --overview      (from the repository root)
 #
 # One pixel is one metre. North is up.
 

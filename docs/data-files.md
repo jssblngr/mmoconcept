@@ -5,10 +5,10 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | File | What it holds |
 | --- | --- |
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
-| [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, where they stand, their clothing style and size. |
+| [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, and the price of departing with its two log lines. |
 | [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods, and Orris's first wage. |
-| [creatures.json](../game/data/creatures.json) | The rat and the bristleback: health, speed, reach, experience, teaching limit, drops and dens. |
+| [creatures.json](../game/data/creatures.json) | The rat and the bristleback: health, speed, reach, experience, teaching limit and drops. Where they live is set by den markers on the world tiles (since 0.38c). |
 
 Each file starts with an `about` line that explains its fields.
 
@@ -16,8 +16,8 @@ Each file starts with an `about` line that explains its fields.
 
 - The word on the left of each entry (`"quay"`, `"rust"`, `"rat"`) is an internal id. Saves and the server use it. Change the words on the right, never the id.
 - Text goes in straight double quotes. Entries are separated by commas, and the last entry in a group has no comma.
-- Positions are east and north in metres, as F3 shows them: `[39, -166]`.
-- To use a place name in someone's words, write its id from names.json in curly brackets: `Welcome to {gullcross}.`
+- Positions are east and north in metres, as F3 shows them: `[300, 608]` is the font.
+- To use a place name in someone's words, write its id from names.json in curly brackets: `Welcome to {tallowquay}.`
 - Iri's topic "What makes that red?" starts the madder-root errand. Keep the question; change the answer freely.
 - New skills, new creatures and new clothing styles need a programmer, because the game must be told what they do. The check says so if you try.
 
@@ -45,12 +45,13 @@ The server and every client read their own copy of these files. Change them on b
 
 ## Workshop tiles, regions and residents on tiles
 
-Since 0.38b part of the world is built in Godot instead ([the world workshop](workshop.md)). Two things in these files connect to it:
+Since 0.38c the whole world is built in Godot ([the world workshop](workshop.md)): the west region around Tallowquay. Three things in these files connect to it:
 
-- **Regions.** A region marker on a tile chooses one entry under `"regions"` in names.json, for example `"hollow": "in {tansy_hollow}"`. Add a new one there first, then pick it in the marker's Inspector. Every point on the tiles takes the nearest region marker.
-- **Residents.** A resident marker sets where that resident stands. An entry in residents.json that is placed by a marker needs no `place` (Wenna, `"warden"`, has none).
+- **Regions.** A region marker on a tile chooses one entry under `"regions"` in names.json, for example `"kilnside": "in {kilnside}, east in {tallowquay}"`. Add a new one there first, then pick it in the marker's Inspector. Every point on the tiles takes the nearest region marker.
+- **Places.** Every place name in the region (the town, its quarters, the farms, the field halves, the river and its crossings, the forest) is one line under `"places"` in names.json. Rename one there and the regions, residents' words and bearings follow.
+- **Residents and dens.** A resident marker sets where that resident stands; residents.json entries need no `place` (a `place` is still allowed for someone without a marker). Den markers set where creatures live and how many.
 
-The check also covers the tiles: an unknown creature, resident or region in a marker is reported with the tile file and the marker's name.
+The check also covers the tiles: an unknown creature, resident or region in a marker, a missing font or arrival, and a marker on water are reported with the tile file and the marker's name.
 
 ## Props
 
@@ -71,4 +72,4 @@ The world won't start while a prop has an empty `source` or `licence`. A model d
 
 ## What is still in code
 
-The old map (buildings, fences, roads), the scripted replies that change something (choosing a profession, the madder root, Orris's wage, buying and selling), teacher messages from the ledger, and the profession curves for Fighters and Healers. New ground is built in the [world workshop](workshop.md); the old map retires in 0.38c.
+The scripted replies that change something (choosing a profession, the madder root, Orris's wage, buying and selling), teacher messages from the ledger, and the profession curves for Fighters and Healers. The world itself is built in the [world workshop](workshop.md); the old code-built map was retired in 0.38c.
