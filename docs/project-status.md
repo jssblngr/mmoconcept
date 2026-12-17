@@ -1,6 +1,6 @@
 # The Clearing · POC 0.36.3 · Training Ledger
 
-## 0.36.3 · Training Ledger · on branch `claude/zen-turing-kk6aox`, ready for your Mac review
+## 0.36.3 · Training Ledger · on main, ready for your Mac review
 
 Built by Codex as two local commits (`99b3ff3`, `38956c7` on `work`), recovered from GitHub and merged onto 0.36.2 with the male elf. Renumbered from Codex's 0.37 / 0.37.1 to 0.36.3, because 0.37 already names the character work. Protocol 4, traveller archive 7. Older saves migrate on load.
 
@@ -9,7 +9,7 @@ Collect training materials from a teacher, then train from your own ledger (**L*
 ![Training Ledger](art/training-ledger.png)
 
 **Mac route.**
-1. Pull the branch, press F5. Press E at Bram, take Fitness and Renewal, press L and train Fitness.
+1. Pull `main` in GitHub Desktop, press F5. Press E at Bram, take Fitness and Renewal, press L and train Fitness.
 2. Hunt rats. Only finished lessons change the counts; there is no bar to watch.
 3. Switch to Renewal and back. Fitness should keep its place even though nothing shows it.
 4. Choose a profession at Sella, then visit the specialists just south of Bram (Fighters west, Healers east). Try a combination lesson.
