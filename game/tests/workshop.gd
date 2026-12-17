@@ -1,4 +1,5 @@
-# The world workshop (0.38b): committed bakes match their tiles, the content
+# The world workshop (0.38b, the west region from 0.38c): committed bakes
+# match their tiles, the content
 # check names mistakes in plain words, props and painted ground block
 # movement, saved positions survive a removed tile, dens and residents work,
 # regions come from markers, the client streams tiles, and two travellers
@@ -16,6 +17,7 @@ const Map = preload("res://world/map.gd")
 const Bake = preload("res://world/bake.gd")
 const Ground = preload("res://world/ground.gd")
 const Stream = preload("res://world/stream.gd")
+const Places = preload("res://tests/places.gd")
 const DT := 1.0/60
 
 var failures := 0
@@ -50,9 +52,11 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tiles.size()>=4,"at least the 2 × 2 example block")
-	for key in [Vector2i(8,8),Vector2i(9,8),Vector2i(8,9),Vector2i(9,9)]:
-		check(map.tiles.has(key),"example tile %s" % key)
+	check(map.tiles.size()==361,"the 19 × 19 west region (%d tiles)" % map.tiles.size())
+	for x in 19:
+		for y in 19:
+			if not map.tiles.has(Vector2i(x,y)):
+				check(false,"region tile %d_%d" % [x,y])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
 		printerr("  ",line)
@@ -60,7 +64,7 @@ func committed():
 	var problems: Array[String] = map.check()
 	for line in problems:
 		printerr("  ",line)
-	check(problems.is_empty(),"example tiles pass the content check")
+	check(problems.is_empty(),"region tiles pass the content check")
 	check(Bake.strays().is_empty(),"no misnamed tile scenes")
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"handshake digest")
 	var manifest: Dictionary = Bake.read_manifest()
@@ -71,11 +75,16 @@ func committed():
 			continue
 		check(str(e.get("source","")).length()>0 and str(e.get("licence","")).length()>0,"provenance for "+path)
 		check(e.get("walk_through",false) or not Bake.circles_from_entry(e).is_empty(),"footprint for "+path)
-	# Same files, same bytes.
-	var a: Dictionary = Bake.bake(Vector2i(8,8),manifest,Bake.sources(Bake.tile_keys(),[] as Array[String]))
-	var b: Dictionary = Bake.bake(Vector2i(8,8),manifest,Bake.sources(Bake.tile_keys(),[] as Array[String]))
-	check(a.text==b.text,"bakes are repeatable")
-	check(a.text==FileAccess.get_file_as_string(Bake.baked_path(Vector2i(8,8))),"committed valley bake is byte-identical")
+	# Same files, same bytes: the font's tile and the bridge's tile.
+	for key in [Vector2i(4,9),Vector2i(14,9)]:
+		var near: Array[Vector2i] = []
+		for dx in [-1,0,1]:
+			for dy in [-1,0,1]:
+				near.append(key+Vector2i(dx,dy))
+		var a: Dictionary = Bake.bake(key,manifest,Bake.sources(near,[] as Array[String]))
+		var b: Dictionary = Bake.bake(key,manifest,Bake.sources(near,[] as Array[String]))
+		check(a.text==b.text,"bakes are repeatable")
+		check(a.text==FileAccess.get_file_as_string(Bake.baked_path(key)),"committed bake of %s is byte-identical" % Map.tile_name(key))
 
 # ------------------------------------------------------------ plain-language mistakes
 
@@ -104,7 +113,7 @@ func mentions(lines: Array,parts: Array) -> bool:
 func mistakes():
 	var key := Vector2i(20,20)
 	var here := "world/tiles/20_20.tscn"
-	var region := marker("region","Square",Vector2(30,30),{"region":"hollow"})
+	var region := marker("region","Square",Vector2(30,30),{"region":"square"})
 	var result := fixture(key,[
 		marker("den","Burrow",Vector2(10,10),{"creature":"bristelback","count":2}),
 		marker("resident","Keeper",Vector2(20,10),{"resident":"nobody"}),
@@ -125,16 +134,16 @@ func mistakes():
 	check(not mentions(found,['"Square"']),"a correct marker is not reported")
 	# The font: one only, on open ground, with the arrival beside it.
 	var fonts := fixture(key,[marker("font","Well",Vector2(10,10)),marker("font","Spring",Vector2(40,40)),
-		marker("arrival","Step",Vector2(20,10)),marker("region","Yard",Vector2(30,30),{"region":"hollow"})])
+		marker("arrival","Step",Vector2(20,10)),marker("region","Yard",Vector2(30,30),{"region":"square"})])
 	var welled = Map.new()
 	welled.add(key,fonts.data)
 	var said: Array[String] = welled.check()
 	check(mentions(said,["2 font markers",'"Well"','"Spring"',"Keep one"]),"two fonts")
 	check(mentions(said,[here,'arrival marker "Step"',"10.0 m from the font","within 2.5 m"]),"arrival far from the font")
 	var lone = Map.new()
-	lone.add(key,fixture(key,[marker("font","Well",Vector2(10,10)),marker("region","Yard",Vector2(30,30),{"region":"hollow"})]).data)
+	lone.add(key,fixture(key,[marker("font","Well",Vector2(10,10)),marker("region","Yard",Vector2(30,30),{"region":"square"})]).data)
 	check(mentions(lone.check(),["font marker",'"Well"',"no arrival marker"]),"font without an arrival")
-	var wet_font := fixture(key,[marker("font","Well",Vector2(10,10)),marker("arrival","Step",Vector2(11,10)),marker("region","Mere",Vector2(30,30),{"region":"hollow"})],{key:flood()})
+	var wet_font := fixture(key,[marker("font","Well",Vector2(10,10)),marker("arrival","Step",Vector2(11,10)),marker("region","Mere",Vector2(30,30),{"region":"square"})],{key:flood()})
 	var sunk = Map.new()
 	sunk.add(key,wet_font.data)
 	check(mentions(sunk.check(),[here,'font marker "Well"',"water or cliff"]),"font on water")
@@ -153,7 +162,7 @@ func mistakes():
 	var wet: Array = load("res://world/tile.gd").source_blank()
 	for i in wet[0].size():
 		wet[0][i] = Ground.WATER
-	var flooded := fixture(key,[marker("den","Pond",Vector2(10,10),{"creature":"rat"}),marker("region","Mere",Vector2(30,30),{"region":"hollow"})],{key:wet})
+	var flooded := fixture(key,[marker("den","Pond",Vector2(10,10),{"creature":"rat"}),marker("region","Mere",Vector2(30,30),{"region":"square"})],{key:wet})
 	var soaked = Map.new()
 	soaked.add(key,flooded.data)
 	check(mentions(soaked.check(),[here,'den "Pond"',"water or cliff"]),"den on water")
@@ -223,9 +232,9 @@ func tile_motion() -> Motion:
 func blocking():
 	var m := tile_motion()
 	var map = m.map
-	check(map.covers(Vector2(540,530)) and not map.covers(Vector2(200,0)),"tile coverage")
-	# Every prop and resident circle in the valley holds the traveller off.
-	var valley: Dictionary = map.tiles[Vector2i(8,8)].data
+	check(map.covers(Motion.START) and not map.covers(Vector2(-10,-10)) and not map.covers(Vector2(1220,600)),"tile coverage")
+	# Every prop and resident circle on the font's tile holds the traveller off.
+	var valley: Dictionary = map.tiles[Vector2i(4,9)].data
 	var tested := 0
 	for c in valley.circles:
 		var centre := Vector2(c[0],c[1])
@@ -240,28 +249,44 @@ func blocking():
 		check(closest[0]>=r-.02,"prop circle at %s holds (closest %.2f, radius %.2f)" % [centre,closest[0],r])
 		tested += 1
 	check(tested>=8,"tested enough props (%d)" % tested)
-	# The pond: walk into it from the south and from the west.
-	var pond := Vector2(553,552)
+	# A Reedsward pond: walk into it from the south, west and east.
+	var pond := Vector2(705,455)
 	check(map.blocked(pond) and map.kind_at(pond)==Ground.WATER,"pond is painted water")
 	for side in [Vector2(0,-1),Vector2(-1,0),Vector2(1,0)]:
-		var start: Vector2 = pond+side*9.0
+		var start: Vector2 = pond+side*16.0
 		var wet := [false]
 		walk(m,start,-side,4.0,func(p): wet[0] = wet[0] or map.blocked(p))
 		check(not wet[0],"water blocks from %s" % side)
-	# The cliff ridge.
-	var ridge := Vector2(565,529)
-	check(map.kind_at(ridge)==Ground.CLIFF,"ridge is painted cliff")
+	# A cliff with open ground nine metres west of it (the first found going
+	# north up the region from the south coast).
+	var ridge := Vector2.INF
+	for n in range(100,1200,4):
+		for x in range(40,1180,2):
+			var p := Vector2(x,n)
+			if map.kind_at(p)==Ground.CLIFF and m.clear_spot(p+Vector2(-9,0)) and range(1,9).all(func(d): return not map.blocked(p+Vector2(-d,0))):
+				ridge = p
+				break
+		if ridge.is_finite():
+			break
+	check(ridge.is_finite() and map.kind_at(ridge)==Ground.CLIFF,"ridge is painted cliff")
 	var climbed := [false]
 	walk(m,ridge+Vector2(-9,0),Vector2(1,0),4.0,func(p): climbed[0] = climbed[0] or map.blocked(p))
 	check(not climbed[0],"cliff blocks")
-	# The outer edge of the tile world holds like a wall.
-	var south := walk(m,Vector2(540,515),Vector2(0,-1),3.0)
-	check(south.y>=512 and map.covers(south),"south edge holds (%s)" % south)
-	var east := walk(m,Vector2(636,600),Vector2(1,0),3.0)
-	check(east.x<640 and map.covers(east),"east edge holds (%s)" % east)
-	# Crossing between two tiles is free.
-	var across := walk(m,Vector2(610,570),Vector2(0,1),2.0)
-	check(across.y>580,"walks across a tile edge (%s)" % across)
+	# The outer edge of the tile world holds like a wall. The west region is
+	# closed by sea, cliff and forest before its edge, so test a lone open
+	# tile of grass.
+	var lone := Motion.new()
+	lone.map = Map.new()
+	lone.map.add(Vector2i(20,20),fixture(Vector2i(20,20),[]).data)
+	lone.legacy = false
+	var corner := Map.origin(Vector2i(20,20))
+	var south := walk(lone,corner+Vector2(28,3),Vector2(0,-1),3.0)
+	check(south.y>=corner.y and lone.map.covers(south),"south edge holds (%s)" % south)
+	var east := walk(lone,corner+Vector2(60,30),Vector2(1,0),3.0)
+	check(east.x<corner.x+64 and lone.map.covers(east),"east edge holds (%s)" % east)
+	# Crossing between two tiles is free: north up North Street over a seam.
+	var across := walk(m,Vector2(300,634),Vector2(0,1),2.0)
+	check(across.y>644,"walks across a tile edge (%s)" % across)
 	# The old map is untouched: its obstacle list and walls.
 	check(m.obstacles.is_empty() and m.fallback.size()==map.circles.size(),"a plain motion holds only tile circles")
 
@@ -270,15 +295,18 @@ func blocking():
 func heights():
 	var map = Map.shared()
 	var worst := 0.0
-	for t in range(0,129):
-		var along := 512+t
-		for p in [[Vector2(575.999,along),Vector2(576,along)],[Vector2(along,575.999),Vector2(along,576)]]:
-			worst = maxf(worst,absf(map.height(p[0])-map.height(p[1])))
+	var size := 19*64
+	for seam in range(64,size,64):
+		for t in range(0,size+1):
+			for p in [[Vector2(seam-.001,t),Vector2(seam,t)],[Vector2(t,seam-.001),Vector2(t,seam)]]:
+				# Bridges and piers stand above the water: not ground.
+				if map.kind_at(p[0])!=Ground.DECK and map.kind_at(p[1])!=Ground.DECK:
+					worst = maxf(worst,absf(map.height(p[0])-map.height(p[1])))
 	check(worst<.01,"ground height is continuous across tile edges (worst step %.4f m)" % worst)
 	var lowest := INF
 	var highest := -INF
-	for x in range(512,640,2):
-		for n in range(512,640,2):
+	for x in range(0,size,4):
+		for n in range(0,size,4):
 			var h: float = map.height(Vector2(x,n))
 			lowest = minf(lowest,h)
 			highest = maxf(highest,h)
@@ -291,43 +319,46 @@ func removed_tile():
 	var w = World.new(tile_motion(),path)
 	w.join("Hollis",2)
 	var g = w.people.Hollis
-	g.fight.motion.point = Vector2(538,533)
+	g.fight.motion.point = Places.OPEN
 	w.checkpoint(g)
 	var again = World.new(tile_motion(),path)
 	again.join("Hollis",3)
-	check(again.people.Hollis.fight.motion.point.distance_to(Vector2(538,533))<.01,"a saved workshop position loads")
+	check(again.people.Hollis.fight.motion.point.distance_to(Places.OPEN)<.01,"a saved workshop position loads")
 	# The same save on a build without that tile.
+	var cut := Map.key_at(Places.OPEN)
+	var less = Map.new()
+	for key in Map.baked_files(Map.BAKED):
+		if key!=cut:
+			less.add(key,JSON.parse_string(FileAccess.get_file_as_string(Bake.baked_path(key))))
+	less.shores()
 	var bare := Motion.new()
+	bare.map = less
+	bare.obstacles = []
 	bare.index_map()
-	bare.map = Map.new()
-	bare.fallback = []
+	bare.map = less
 	var gone = World.new(bare,path)
 	gone.join("Hollis",4)
 	var p: Vector2 = gone.people.Hollis.fight.motion.point
-	check(p.x<100 and p.y<100 and bare.clear_spot(p),"a save on a removed tile falls back to a safe spawn (%s)" % p)
-	check(bare.resume(Vector2(600,600))==Motion.START,"resume far outside goes to the start")
+	check(not less.covers(Places.OPEN) and p.distance_to(Motion.START)<.01 and bare.clear_spot(p),"a save on a removed tile falls back to a safe spawn (%s)" % p)
+	check(bare.resume(Vector2(1500,1500))==Motion.START,"resume far outside goes to the start")
 
 # ------------------------------------------------------------ dens and residents
 
 func dens_and_residents():
 	var e := Encounter.new(tile_motion())
 	e.populate()
-	var homes: Array = []
-	homes.append_array(Encounter.HOMES)
-	homes.append_array(Encounter.NESTS)
-	homes.append_array(Encounter.EAST_DENS)
-	for i in homes.size():
-		check(e.actors[i].habitat==homes[i] and not e.actors[i].tile,"old actor %d unchanged" % i)
+	# The old map's creatures are gone: every creature comes from a den marker.
+	check(e.actors.all(func(s): return s.tile),"every creature comes from a den marker")
 	var map = e.motion.map
 	var expected := 0
 	for d in map.dens:
 		expected += d.count
-	var placed: Array = e.actors.slice(homes.size())
-	check(placed.size()==expected and expected==4,"den markers add %d creatures" % placed.size())
+	var placed: Array = e.actors
+	check(placed.size()==expected and expected>=12 and expected<=24,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")
-	check(e.spiders.size()==Encounter.HOMES.size()+Encounter.EAST_DENS.size()+1,"the den bristleback hunts like the others")
+	check(e.spiders.size()==placed.filter(func(s): return s.definition!=Encounter.RAT).size() and e.spiders.size()>0,"the den bristleback hunts like the others")
 	# Rats forage, bristlebacks wake and chase.
 	var rat = placed.filter(func(s): return s.definition==Encounter.RAT)[0]
 	var before: Vector2 = rat.point
@@ -364,8 +395,8 @@ func identities():
 	var grown = Map.load_from(Map.BAKED)
 	var extra := fixture(Vector2i(20,20),[marker("den","Newcomers",Vector2(10,10),{"creature":"rat","count":3})])
 	grown.add(Vector2i(20,20),extra.data)
-	var lower := fixture(Vector2i(0,0),[marker("den","Early",Vector2(10,10),{"creature":"rat","count":2})])
-	grown.add(Vector2i(0,0),lower.data)
+	var lower := fixture(Vector2i(-2,-2),[marker("den","Early",Vector2(10,10),{"creature":"rat","count":2})])
+	grown.add(Vector2i(-2,-2),lower.data)
 	Map._shared = grown
 	var more := Encounter.new(Motion.new())
 	Map._shared = saved
@@ -393,20 +424,18 @@ func identities():
 
 func regions():
 	var words: Dictionary = preload("res://content.gd").names().regions
-	check(Sharing.region(Vector2(544,542))==words.hollow,"valley region")
-	check(Sharing.region(Vector2(546,620))==words.hollow_rise,"rise region")
-	check(Sharing.region(Vector2(630,520))==words.hollow,"nearest marker names the far corner")
-	var tiled := []
-	for x in range(0,280,6):
-		for n in range(-210,100,6):
-			tiled.append(Sharing.region(Vector2(x,n)))
-	Map._shared = Map.new()
-	var plain := []
-	for x in range(0,280,6):
-		for n in range(-210,100,6):
-			plain.append(Sharing.region(Vector2(x,n)))
-	Map.reread()
-	check(tiled==plain,"old map regions unchanged")
+	check(Sharing.region(Motion.START)==words.square,"valley region")
+	check(Sharing.region(Places.OPEN)==words.highsward,"rise region")
+	check(Sharing.region(Vector2(800,330))==words.reedsward and Sharing.region(Vector2(1070,560))==words.gloamholt,"nearest marker names the far corner")
+	# Wherever a traveller can stand, the region has a name (the old map's
+	# hand-drawn areas are gone).
+	var m := tile_motion()
+	var unnamed := 0
+	for x in range(2,19*64,8):
+		for n in range(2,19*64,8):
+			if m.clear_spot(Vector2(x,n)) and Sharing.region(Vector2(x,n))=="":
+				unnamed += 1
+	check(unnamed==0,"old map regions unchanged")
 
 # ------------------------------------------------------------ the edge test
 
@@ -417,7 +446,12 @@ class Run:
 	var health := []
 	var beast := []
 
+# The open green the generator keeps in the Highsward: the old valley's edge
+# test moved by this much, so the pair straddles the seam at north 704.
+const SHIFT := Vector2(150,128)
+
 func scenario(offset: Vector2,label: String) -> Run:
+	offset += SHIFT
 	var out := Run.new()
 	var w = World.new(tile_motion(),"user://workshop-edge-%s/" % label)
 	w.join("June",2)
@@ -486,7 +520,7 @@ func largest(x: Array,y: Array) -> float:
 func edge():
 	var m := tile_motion()
 	# Both runs must be on open, unobstructed ground for the comparison to mean anything.
-	for offset in [Vector2.ZERO,Vector2(0,-20)]:
+	for offset in [SHIFT,SHIFT+Vector2(0,-20)]:
 		for x in range(590,632):
 			for n in range(552,600):
 				var p: Vector2 = offset+Vector2(x,n)
@@ -495,8 +529,8 @@ func edge():
 			check(not Rect2(offset+Vector2(596,550),Vector2(30,50)).has_point(Vector2(c.x,c.y)),"no prop near the edge test at %s" % Vector2(c.x,c.y))
 	var line := scenario(Vector2.ZERO,"line")
 	var inside := scenario(Vector2(0,-20),"inside")
-	check(Map.key_at(Vector2(610,575.5))!=Map.key_at(Vector2(610,576.32)),"the pair straddles a tile edge")
-	check(Map.key_at(Vector2(610,555.5))==Map.key_at(Vector2(610,556.32)),"the reference pair shares a tile")
+	check(Map.key_at(SHIFT+Vector2(610,575.5))!=Map.key_at(SHIFT+Vector2(610,576.32)),"the pair straddles a tile edge")
+	check(Map.key_at(SHIFT+Vector2(610,555.5))==Map.key_at(SHIFT+Vector2(610,556.32)),"the reference pair shares a tile")
 	var steering := maxf(largest(line.june,inside.june),largest(line.may,inside.may))
 	check(steering<1e-3,"steering matches across the edge (largest difference %.6f m)" % steering)
 	check(line.hears==inside.hears and line.hears.has(true) and line.hears.has(false),"speech range matches across the edge")
@@ -560,9 +594,9 @@ func streaming():
 		if d<Stream.MUST:
 			check(stream.shown.has(key),"tile %s placed at once (%.0f m)" % [key,d])
 	await process_frame
-	var tile: Node3D = stream.shown[Vector2i(8,8)]
-	check(tile.position==Vector3(512,0,-512) and tile.get_node_or_null("Ground"),"valley placed at its corner with ground")
-	var far := Vector2(300,300)
+	var tile: Node3D = stream.shown[Vector2i(4,9)]
+	check(tile.position==Vector3(256,0,-576) and tile.get_node_or_null("Ground"),"valley placed at its corner with ground")
+	var far := Vector2(-400,-400)
 	fake.motion.point = far
 	stream.update(far)
 	await process_frame
@@ -580,7 +614,7 @@ func scenes():
 	var files: Array[String] = Bake.prop_files()
 	for key in Bake.tile_keys():
 		files.append(Map.scene_path(key))
-	for kind in ["den","resident","region","arrival","footprint"]:
+	for kind in ["den","resident","region","arrival","font","footprint"]:
 		files.append("res://world/markers/%s.tscn" % kind)
 	files.append("res://props/_template.tscn")
 	for path in files:

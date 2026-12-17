@@ -1,6 +1,7 @@
 # Run via tools/life.sh only. Exercise the actual entry scene over three processes.
 extends SceneTree
 
+const Places = preload("res://tests/places.gd")
 var scene
 var failures := 0
 const DT := 1./60
@@ -22,14 +23,35 @@ func step(direction):
 	scene.recover(DT)
 	scene.update_actions(DT)
 
+# The old town's walks were short straight lines; in the west region they
+# follow the streets (tests/places.gd route), each leg with the old 8 s
+# allowance or twice its time at top speed, whichever is longer.
 func walk(target: Vector2):
-	for i in 480:
-		var point: Vector2 = scene.motion.point
-		if point.distance_to(target)<.15:
-			scene.stop()
-			return
-		step(point.direction_to(target))
-	check(false,"walk to %s ended %s"%[target,scene.motion.point])
+	var legs := Places.route(scene.motion,scene.motion.point,target)
+	for n in legs.size():
+		var leg: Vector2 = legs[n]
+		var near := .15 if n==legs.size()-1 else .5
+		var budget := maxi(480,int(scene.motion.point.distance_to(leg)/6.5*60*2))
+		for i in budget:
+			var point: Vector2 = scene.motion.point
+			if point.distance_to(leg)<near:
+				break
+			step(point.direction_to(leg))
+	if legs.is_empty() or scene.motion.point.distance_to(target)>=.15:
+		check(false,"walk to %s ended %s"%[target,scene.motion.point])
+		return
+	scene.stop()
+
+# Where to stand to talk to a resident: just in front of them on open ground.
+# For Sella, inside the font's ring where her care works, as (48, 22) was.
+func beside(id: String) -> Vector2:
+	var place: Vector2 = scene.Residents.PEOPLE[id].place
+	if id=="care":
+		return place+Vector2(1.45,-.7)
+	for offset in [Vector2(0,1.25),Vector2(0,-1.25),Vector2(1.25,0),Vector2(-1.25,0)]:
+		if scene.motion.clear_spot(place+offset):
+			return place+offset
+	return scene.motion.resume(place+Vector2(0,1.25))
 
 func speak(id,key):
 	scene.interact()
@@ -53,75 +75,80 @@ func run():
 		scene.fight.populate()
 		scene.fight.rng.seed = 123
 		book.rolls.seed = 23
-		walk(Vector2(38,20.7))
 		book.profession = "Fighter"
-		walk(Vector2(37,16.25))
+		walk(beside("captain"))
 		speak("captain","Endurance")
 		scene.manage_lesson("Endurance","train")
-		walk(Vector2(38,20.7))
-		walk(Vector2(50,22))
-		for i in range(2,7):
-			var enemy = scene.fight.actors[i]
-			for tick in 500:
-				step(m.point.direction_to(enemy.point))
-				if enemy.health==0:
-					if scene.bundles.any(scene.nearby):
-						scene.collect()
+		# The malt yard's rats, as the old town's five: five kills, waiting
+		# for the four to return when needed.
+		var rats: Array = scene.fight.actors.filter(func(s): return s.definition==scene.fight.RAT)
+		rats.sort_custom(func(a,b): return a.habitat.distance_to(m.START)<b.habitat.distance_to(m.START))
+		rats = rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
+		walk(m.resume(rats[0].habitat))
+		for round in 4:
+			for enemy in rats:
+				if book.rats==5 or enemy.health==0:
+					continue
+				for tick in 500:
+					step(m.point.direction_to(enemy.point))
+					if enemy.health==0:
+						if scene.bundles.any(scene.nearby):
+							scene.collect()
+						break
+			for tick in 1800:
+				if book.rats==5 or rats.any(func(s): return s.health>0):
 					break
+				step(Vector2.ZERO)
 		check(book.rats==5 and p.vitality==108 and p.health==100,"passive hunt and improve")
-		walk(Vector2(48,22))
+		walk(beside("care"))
 		speak("care","aid")
 		for i in 700:
 			step(Vector2.ZERO)
 		check(p.health==108,"resident healing")
-		walk(Vector2(38,20.7))
-		walk(Vector2(33,16.25))
+		walk(beside("guard"))
 		speak("guard","Poise")
 		scene.manage_lesson("Poise","train")
 		check(book.lessons.Endurance>40 and book.focus=="Poise","retain investment")
-		walk(Vector2(29.55,21))
-		walk(Vector2(29.55,24.15))
+		walk(beside("host"))
 		speak("host","pay")
 		speak("host","pay")
 		check(book.glints==3,"wages once")
-		walk(Vector2(29.55,21))
-		walk(Vector2(22,21))
+		walk(beside("loom"))
 		book.visits.append("pattern")
 		speak("loom","fern")
 		check(book.change("fern",false),"equip purchase")
 		scene.equip()
 		check(not book.trade("loom","fern"),"cannot buy worn")
-		walk(Vector2(40,21))
+		walk(beside("factor"))
 		book.add("grain")
 		var supply: int = book.bag.grain
 		for i in supply+1:
 			speak("factor","grain")
 		check(book.glints==2*supply and not book.bag.has("grain"),"sell only owned")
 		check(not book.trade("master","tide"),"foreign stock")
-		walk(Vector2(50,22))
-		walk(Vector2(50,36))
-		var spider = scene.fight.spiders[0]
+		var spider = Places.first_beast(scene.fight)
+		walk(m.resume(spider.home+Vector2(-3.6,0)))
 		for i in 900:
 			step(m.point.direction_to(spider.point))
 			if spider.health==0:
 				break
 		check(spider.health==0 and book.lessons.Poise>0,"second hunt")
-		walk(Vector2(50,36))
-		walk(Vector2(50,31))
-		m.point = Vector2(50,31)
+		walk(m.resume(spider.home+Vector2(-3.6,0)))
+		# Rest a little way off on the Highsward green and save there.
+		m.point = Places.OPEN
 		p.health = 39.25
 		p.balance = 18.5
 		p.facing = Vector2.LEFT
 		p.cooldown = .65
 	elif phase=="resume":
-		check(m.point==Vector2(50,31) and p.facing==Vector2.LEFT,"exact position and facing")
+		check(m.point==Places.OPEN and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
 		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
 		check(book.visits.size()==7 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
 		p.health = 0
 		scene._physics_process(DT)
 	elif phase=="fallen":
-		check(p.health==0 and m.point==Vector2(50,31),"still fallen")
+		check(p.health==0 and m.point==Places.OPEN,"still fallen")
 		scene.interact()
 		check(scene.fight.player.health==25 and m.point==m.START,"explicit wounded return")
 		scene.reset(true)

@@ -4,8 +4,23 @@ const Prediction = preload("res://prediction.gd")
 const Protocol = preload("res://protocol.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Motion = preload("res://motion.gd")
+const Places = preload("res://tests/places.gd")
+const Residents = preload("res://residents.gd")
 var failures := 0
 var map = Motion.new()
+# The middle of Tollboard Bridge's deck (the old map used its road bridge).
+const DECK := Vector2(932,608)
+
+# Where to stand to talk to a resident; for Sella, inside the font's ring,
+# as the old (48, 22) was.
+func beside(id: String) -> Vector2:
+	var place: Vector2 = Residents.PEOPLE[id].place
+	if id=="care":
+		return place+Vector2(1.45,-.7)
+	for offset in [Vector2(0,1.25),Vector2(0,-1.25),Vector2(1.25,0),Vector2(-1.25,0)]:
+		if map.clear_spot(place+offset):
+			return place+offset
+	return map.resume(place+Vector2(0,1.25))
 
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
@@ -40,32 +55,32 @@ func run():
 	var c = w.people.Finn
 	var m = a.fight.motion
 	var n = b.fight.motion
-	m.point = Vector2(50,54)
-	n.point = Vector2(50,55)
+	m.point = DECK
+	n.point = DECK+Vector2(1,0)
 	for i in 45:
-		w.steer(a,i+1,Vector2.DOWN,true)
+		w.steer(a,i+1,Vector2.RIGHT,true)
 		w.step()
-	check(m.point.y<54.23 and m.point.y>54,"block on bridge")
+	check(m.point.x<DECK.x+.23 and m.point.x>DECK.x,"block on bridge")
 	var start: Vector2 = m.point
 	w.pull(a)
-	check(m.point.y==55 and n.point==start,"swap")
+	check(m.point.x==DECK.x+1 and n.point==start,"swap")
 	w.pull(b)
 	check(n.point==start,"swap cooldown")
 	a.pulled = -200
 	b.pulled = -200
-	m.walls.append(Rect2(49,54.5,2,.1))
+	m.walls.append(Rect2(DECK.x+.5,DECK.y-1,.1,2))
 	w.pull(a)
 	check(n.point==start,"no swap across obstruction")
 	m.walls.pop_back()
 	a.book.profession = "Fighter"
-	m.point = Vector2(37,16.25)
+	m.point = beside("captain")
 	w.action(a,1,"meet","captain","")
 	w.action(a,2,"answer","captain","Endurance")
 	check(not a.book.focus,"pickup does not activate")
 	w.action(a,3,"ledger","Endurance","train")
 	check(a.book.focus=="Endurance","instruction")
-	m.point = Vector2(40,21)
-	n.point = Vector2(41,21)
+	m.point = beside("factor")
+	n.point = map.resume(m.point+Vector2(1,0))
 	w.drops[90] = {"point":m.point,"items":["grain","grain"],"until":999}
 	w.action(a,4,"gather","","")
 	w.action(b,1,"gather","","")
@@ -75,11 +90,11 @@ func run():
 	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag.is_empty(),"atomic pickup and retry")
 	a.book.rats = 3
 	a.book.visits.append("pattern")
-	m.point = Vector2(29.55,24.15)
+	m.point = beside("host")
 	w.action(a,7,"meet","host","")
 	w.action(a,8,"answer","host","pay")
 	w.action(a,9,"answer","host","pay")
-	m.point = Vector2(22,21)
+	m.point = beside("loom")
 	w.action(a,10,"meet","loom","")
 	w.action(a,11,"answer","loom","fern")
 	w.action(a,12,"wear","fern","on")
@@ -98,14 +113,14 @@ func run():
 	copy.restore_record(legacy)
 	check(copy.body=="human","older records are human")
 	w.action(a,15,"body","","human")
-	m.point = Vector2(48,22)
+	m.point = beside("care")
 	a.fight.player.health = 40
 	w.action(a,16,"rest","","")
 	for i in 60:
 		w.step()
 	check(abs(a.fight.player.health-50)<.01,"care")
 	var spider = w.habitat.spiders[0]
-	spider.point = Vector2(53.6,36)
+	spider.point = Places.BEAST
 	spider.home = spider.point
 	m.point = spider.point+Vector2.LEFT*1.25
 	n.point = spider.point+Vector2.RIGHT*1.25
@@ -129,7 +144,12 @@ func run():
 	w = World.new(map)
 	check(w.join("Mara",8)=="" and w.people.Mara.book.practice==40 and w.people.Mara.book.paid,"recover after restart")
 	a = w.people.Mara
-	w.habitat.spiders[0].point = a.fight.motion.point+Vector2.RIGHT*1.25
+	# A bristleback at home beside her (the old town's first den was close).
+	var near = w.habitat.spiders[0]
+	near.point = a.fight.motion.point+Vector2.RIGHT*1.25
+	near.home = near.point
+	near.den = near.point
+	near.habitat = near.point
 	w.step()
 	w.leave("Mara")
 	check(w.people.has("Mara") and not a.peer,"danger grace")
@@ -158,7 +178,15 @@ func latency(ms):
 	var g = w.people.Trial
 	g.book.file = ""
 	g.fight.rng.seed = 123
-	g.fight.motion.point = Vector2(50,22)
+	# On the Highsward green with the first bristleback where the old town's
+	# stood from its well: 3.6 m east and 14 m north.
+	g.fight.motion.point = Places.OPEN
+	var beast = w.habitat.spiders[0]
+	beast.point = Places.OPEN+Vector2(3.6,14)
+	beast.home = beast.point
+	beast.den = beast.point
+	beast.habitat = beast.point
+	beast.reset_patrol()
 	var f = preload("res://encounter.gd").new()
 	f.motion.share_map(map)
 	var pred = Prediction.new()
@@ -212,7 +240,7 @@ func load_sample(count):
 	for i in count:
 		var g = World.Guest.new()
 		g.fight.motion.share_map(map)
-		g.fight.motion.point = Vector2(24+i%10*2,15+floori(i/10.)*2)
+		g.fight.motion.point = Places.OPEN+Vector2(i%10*2,floori(i/10.)*2)
 		g.fight.actors = w.habitat.actors
 		g.fight.spiders = w.habitat.spiders
 		g.book.bind(g.fight)
@@ -242,7 +270,7 @@ func load_sample(count):
 		if layout=="spread":
 			var k := 0
 			for g in w.people.values():
-				g.fight.motion.point = Vector2(20+(k*37)%200,22-(k*53)%190)
+				g.fight.motion.point = Vector2(250+(k*37)%200,700-(k*53)%190)
 				k += 1
 		var sizes := []
 		var start := Time.get_ticks_usec()

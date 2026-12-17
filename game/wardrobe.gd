@@ -268,7 +268,7 @@ func record() -> Dictionary:
 	return data
 
 func public_record() -> Dictionary:
-	return {"version":8,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":9,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -339,6 +339,10 @@ func restore_record(data):
 		# v4 was the only release with the eastern district at this latitude.
 		if data.version==4 and spot.y<3:
 			spot.y += fight.motion.SOUTH
+		# Before 9 every place was on the retired code-built map: wake at the
+		# font of the new world with everything else kept.
+		if data.version<9 and fight.motion.map.tiled():
+			spot = fight.motion.START
 		fight.motion.point = fight.motion.resume(spot)
 		var p = fight.player
 		p.health = minf(c.hp,p.vitality)

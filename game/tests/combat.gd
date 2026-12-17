@@ -21,9 +21,14 @@ func reset():
 func tick(heading:=Vector2.ZERO, active:=false):
 	fight.step(heading,active,DT)
 
+# Open grass three and a half metres west of the first bristleback's den,
+# as the old road was from its den.
+func roadside() -> Vector2:
+	return fight.spiders[0].home+Vector2(-3.6,0)
+
 func check_neighbors():
 	reset()
-	world.point = Vector2(50,36)
+	world.point = roadside()
 	for i in 2:
 		var spider = fight.spiders[i]
 		spider.home = world.point + Vector2(1.04,.75 if i==0 else -.75)
@@ -45,14 +50,14 @@ func check_independence():
 	first.step(Vector2.RIGHT,true,DT)
 	check(first.player.balance==69 and second.player.balance==100,"independent Balance")
 	check(first.spiders[0].health==4 and second.spiders[0].health==5,"independent creature health")
-	check(second.motion.point==Vector2(50,22) and second.events.is_empty(),"independent motion and events")
+	check(second.motion.point==Motion.START and second.events.is_empty(),"independent motion and events")
 	second.motion.point = second.spiders[0].home - Vector2.RIGHT*Encounter.CONTACT
 	second.step(Vector2.RIGHT,true,DT)
 	check(first.rng.state==second.rng.state and first.events==second.events,"independent seeded rolls")
 
 func check_wildlife():
 	reset()
-	var rat = fight.actors[2]
+	var rat = fight.actors.filter(func(s): return s.definition==Encounter.RAT)[2]
 	var start: Vector2 = rat.den
 	world.point = start
 	var rolls: int = fight.rng.state
@@ -70,7 +75,7 @@ func check_wildlife():
 	tick()
 	check(spider.alert and spider.point!=spider.home,"spider pursues from just under six metres")
 	reset()
-	world.point = Vector2(50,36)
+	world.point = roadside()
 	for i in 180:
 		tick()
 	check(fight.spiders[0].alert and fight.player.health<100,"lingering on road invites bites")
@@ -171,10 +176,12 @@ func _initialize():
 	for i in 1800:
 		tick()
 	check(fight.player.health==0,"fall without retaliation")
+	# Over Tollboard Bridge on the East Road, as once over the old road bridge.
 	reset()
-	world.point = Vector2(50,22)
+	var bridge := Vector2(910,608)
+	world.point = bridge
 	for i in 460:
-		tick(Encounter.NORTH,true)
-	check(world.point.y>65 and fight.player.health==100 and fight.player.balance==100,"full speed road crossing")
+		tick(Vector2.RIGHT,true)
+	check(world.point.x>bridge.x+43 and fight.player.health==100 and fight.player.balance==100,"full speed road crossing")
 	print("Combat checks, failures = ", failures)
 	quit(failures)

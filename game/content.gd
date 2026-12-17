@@ -18,8 +18,8 @@ const ERRAND_TOPIC := "What makes that red?"
 # Ids the code refers to by name, so they cannot be removed in data alone.
 const NEEDED := {
 	"residents":["care","master","host","factor","loom","ash"],
-	"regions":["town","headland","gullcross","farms","fields","forest"],
-	"places":["kettlewick","kettlewick_coast","gullcross","thornwood","salt_head","high_road","east_farms","east_fields","far_bank","wind_pump","split_willow"],
+	"regions":[],
+	"places":["tallowquay"],
 	"creatures":["rat","bristleback"],
 	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path"],
 }

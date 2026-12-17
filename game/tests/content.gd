@@ -44,8 +44,9 @@ func _initialize():
 	for id in Training.COURSES:
 		check(Training.COURSES[id].lessons is int,"lesson counts are whole")
 	check(Residents.PEOPLE.care.place is Vector2 and Residents.PEOPLE.care.size is Vector3,"places and sizes")
-	check(Residents.PEOPLE.quay.place==Vector2(39,-166),"southern place")
-	check("Gullcross" in Residents.PEOPLE.quay.hello and not "{" in Residents.PEOPLE.quay.hello,"place names filled in")
+	# Tarn stands where his marker on the harbour tile puts him.
+	check(Residents.PEOPLE.quay.place==preload("res://world/map.gd").shared().residents.quay.at,"southern place")
+	check(Content.names().places.netting in Residents.PEOPLE.quay.hello and not "{" in Residents.PEOPLE.quay.hello,"place names filled in")
 
 	# Data agrees with what the code can draw and wear.
 	var Traveler = load("res://traveler.gd")
@@ -111,22 +112,25 @@ func _initialize():
 
 	# A place name that does not exist, and a missing errand topic.
 	var people := raw("residents")
-	people.residents.quay.hello = "Welcome to {gulcross}."
+	people.residents.quay.hello = "Welcome to {netings}."
 	people.residents.ash.topics = {"Why red?":"Roots."}
-	people.residents.care.erase("place")
+	# Everyone in the west region stands on a marker; one without a marker
+	# needs a place.
+	people.residents.newcomer = people.residents.care.duplicate(true)
+	people.residents.newcomer.erase("place")
 	var resident_problems := Content.problems_in("residents",people)
-	caught(resident_problems,['data/residents.json','resident "quay"','"{gulcross}"','Did you mean "gullcross"'],"unknown place")
+	caught(resident_problems,['data/residents.json','resident "quay"','"{netings}"','Did you mean "netting"'],"unknown place")
 	caught(resident_problems,['resident "ash"',Content.ERRAND_TOPIC],"errand topic")
-	caught(resident_problems,['resident "care"','"place" is missing'],"missing place")
+	caught(resident_problems,['resident "newcomer"','"place" is missing'],"missing place")
 
 	# Renaming a place reaches residents' words through one edit.
 	var names := raw("names")
-	names.places.gullcross = "Frogmere"
+	names.places.netting = "Frogmere"
 	check(Content.problems_in("names",names).is_empty(),"renamed place is valid")
 	var built := Content.build("residents",{"names":names},[] as Array[String])
 	check("Welcome to Frogmere." in built.quay.hello,"rename reaches residents")
-	names.regions.town = "near {kettlewik}"
-	caught(Content.problems_in("names",names),['region "town"','"{kettlewik}"'],"unknown place in a region")
+	names.regions.square = "near {tallowqay}"
+	caught(Content.problems_in("names",names),['region "square"','"{tallowqay}"'],"unknown place in a region")
 
 	# Hints for new travellers: every one the game shows, place names filled.
 	for id in Content.NEEDED.hints:

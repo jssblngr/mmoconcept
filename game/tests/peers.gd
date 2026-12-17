@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Places = preload("res://tests/places.gd")
+const Residents = preload("res://residents.gd")
 var coast
 var net
 var lead := false
@@ -40,6 +42,42 @@ func until(test: Callable,label: String):
 	printerr("FAIL ",label," ",coast.motion.point," ",net.get("who")," ",net.others.keys() if net.get("others") is Dictionary else ""," practice ",coast.book.practice," spider ",coast.fight.spiders[0].health if coast.fight.spiders else -1)
 	quit(1)
 	await process_frame
+
+# Places in the west region, worked out the same way by the server and both
+# clients (they read the same tiles). The old map's staging used fixed spots
+# in Kettlewick and at the Gullcross pump bridge.
+# The three rats of the malt yard nearest the font.
+func yard(fight) -> Array:
+	var rats: Array = fight.actors.filter(func(s): return s.definition.id=="rat")
+	rats.sort_custom(func(a,b): return a.habitat.distance_to(fight.motion.START)<b.habitat.distance_to(fight.motion.START))
+	rats = rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
+	return rats.slice(0,3)
+
+# Where to stand to talk to a resident. For Sella, inside the font's ring
+# where her care works, as the old (48, 22) was.
+func beside(motion,id: String) -> Vector2:
+	var place: Vector2 = Residents.PEOPLE[id].place
+	if id=="care":
+		return place+Vector2(1.45,-.7)
+	for offset in [Vector2(0,1.25),Vector2(0,-1.25),Vector2(1.25,0),Vector2(-1.25,0)]:
+		if motion.clear_spot(place+offset):
+			return place+offset
+	return motion.resume(place+Vector2(0,1.25))
+
+# The Wend's open water beside Tollboard Bridge: [west edge, east edge].
+func wend(motion) -> Vector2:
+	var west := 880.0
+	while not motion.map.blocked(Vector2(west,602)) and west<990: west += .25
+	var east := west
+	while motion.map.blocked(Vector2(east,602)): east += .25
+	return Vector2(west,east)
+
+# Where Thorn waits while Mara does her errands: within sight (50 m) of
+# every shop, 30 m from Sella and so out of earshot there, as the old yard was.
+const WAIT := Vector2(270,608)
+
+# A doorway-like spot on the Highsward green for the pull test.
+const DOOR := Places.OPEN+Vector2(0,10)
 
 func run():
 	change_scene_to_file("res://coast.tscn")
@@ -92,9 +130,10 @@ func run():
 	coast.stop()
 	await until(func():return coast.motion.point.distance_to(start)>1,"movement")
 	mark(net.who)
-	await until(func():return coast.motion.point.x>50,"malt house")
-	for i in range(2,5):
-		var rat = coast.fight.actors[i]
+	var rats := yard(coast.fight)
+	await until(func():return coast.motion.point.distance_to(rats[0].habitat)<4,"malt house")
+	for i in 3:
+		var rat = rats[i]
 		if lead:
 			for j in 250:
 				if not rat.health:
@@ -106,11 +145,11 @@ func run():
 		await until(func():return rat.health==0,"shared rat "+str(i))
 	mark(net.who+"rats")
 	if lead:
-		await until(func():return coast.motion.point.distance_to(Vector2(29.55,24.15))<.3,"inn")
+		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"host"))<.3,"inn")
 		coast.interact()
 		coast.respond("pay")
 		await until(func():return coast.book.glints==3,"inn wages")
-		await until(func():return coast.motion.point.x<23,"shop")
+		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"loom"))<.3,"shop")
 		coast.converse("loom")
 		sent = Time.get_ticks_usec()
 		coast.respond("fern")
@@ -118,19 +157,19 @@ func run():
 		print("Purchase to ledger us ",Time.get_ticks_usec()-sent)
 		net.send("wear","fern","on")
 		net.send("wear","hood","on")
-		await until(func():return coast.motion.point.distance_to(Vector2(38,20.7))<.3,"fence")
+		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"master"))<.3,"fence")
 		coast.converse("master")
 		coast.respond("Renewal")
 		await until(func():return "Renewal" in coast.book.materials,"lesson collected")
 		coast.manage_lesson("Renewal","train")
 		await until(func():return coast.book.focus=="Renewal","study")
-		await until(func():return not coast.bundles.is_empty() and coast.motion.point.x>39,"bundle")
+		await until(func():return not coast.bundles.is_empty() and coast.motion.point.distance_to(beside(coast.motion,"factor"))<.3,"bundle")
 		coast.interact()
 		await until(func():return coast.book.bag.has("grain"),"gather")
 		coast.converse("factor")
 		coast.respond("grain")
 		await until(func():return coast.book.glints==2,"sale")
-		await until(func():return coast.motion.point.x>47,"well")
+		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<.3,"well")
 		coast.converse("care")
 		coast.respond("aid")
 		await until(func():return coast.fight.player.health>=100,"care")
@@ -140,7 +179,7 @@ func run():
 		net.send("say","","Out of earshot")
 		await until(func():return spoken().size()==3,"speaker echo")
 		mark("spoke")
-	await until(func():return coast.motion.point.x>49,"staged at hunt")
+	await until(func():return coast.motion.point.distance_to(Places.BEAST)<3,"staged at hunt")
 	if lead and spoken().size()!=2:
 		printerr("FAIL distant chat")
 		quit(1)
@@ -156,19 +195,19 @@ func run():
 	net.play(Vector2.ZERO,1./60)
 	await until(func():return coast.book.practice==(75 if lead else 40) and spider.health==0,"shared kill and XP")
 	mark(net.who+"kill")
-	await until(func():return coast.motion.point.distance_to(Vector2(48,22))<1.5,"back to Sella")
+	await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<1.5,"back to Sella")
 	var role := "Fighter" if lead else "Healer"
 	coast.converse("care")
 	coast.respond(role)
 	await until(func():return coast.talk.review==role,"informed review")
 	coast.respond("pledge "+role)
 	await until(func():return coast.book.profession==role,"chose "+role)
-	await until(func():return coast.motion.point.x<32 and coast.motion.point.y>23,"doorway")
+	await until(func():return coast.motion.point.distance_to(DOOR+Vector2(0 if lead else .9,0))<.3,"doorway")
 	if lead:
 		net.send("pull")
-	await until(func():return absf(coast.motion.point.x-(31.9 if lead else 31.0))<.05,"doorway swap")
+	await until(func():return absf(coast.motion.point.x-(DOOR.x+.9 if lead else DOOR.x))<.05,"doorway swap")
 	mark(net.who+"door")
-	await until(func():return coast.motion.point.y>35,"paired hunt")
+	await until(func():return coast.motion.point.distance_to(Places.BEAST)<3,"paired hunt")
 	var started := false
 	var confirmed := false
 	var saw_pair := false
@@ -203,7 +242,8 @@ func run():
 		return
 	await until(func():return coast.book.practice==(114 if lead else 80) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
-	await until(func():return coast.motion.point.x>169 and net.others[buddy].point.x>169,"pump approach")
+	var water := wend(coast.motion)
+	await until(func():return coast.motion.point.x>water.x-3 and net.others[buddy].point.x>water.x-3,"pump approach")
 	await until(func():return net.others[buddy].clothing[2]==("white" if lead else "flax"),"companion shirt")
 	for i in 215:
 		coast.following = true
@@ -214,10 +254,10 @@ func run():
 		if i==65:
 			net.send("say","","Crossing at the pump")
 		await physics_frame
-		if coast.motion.point.x>=188:
+		if coast.motion.point.x>=water.y+2:
 			break
 	coast.stop()
-	await until(func():return coast.motion.point.x>185 and net.others[buddy].point.x>185,"far bank")
+	await until(func():return coast.motion.point.x>water.y+1 and net.others[buddy].point.x>water.y+1,"far bank")
 	await until(func():return spoken().any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
 	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
 	mark(net.who+"cross")
@@ -239,7 +279,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==114 and coast.book.profession=="Fighter" and coast.motion.point.x>185 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and coast.book.practice==114 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -264,9 +304,16 @@ func stage_hunt():
 	a.fight.rng.seed = 123
 	a.book.rolls.seed = 23
 	a.halt()
-	m.point = Vector2(53,22)
+	var rats := yard(w.habitat)
+	# The old yard had room between its nests; here the fourth rat of the
+	# malt yard sits out the test so a swing never takes it by chance.
+	for s in w.habitat.actors:
+		if s.definition.id=="rat" and not s in rats and s.habitat.distance_to(rats[0].habitat)<6:
+			s.health = 0
+			s.dead_time = -3600.0
+	m.point = m.resume(rats[0].habitat+Vector2(-1.7,0))
 	w.people.Thorn.halt()
-	w.people.Thorn.fight.motion.point = Vector2(52,21)
+	w.people.Thorn.fight.motion.point = m.resume(rats[0].habitat+Vector2(-2.7,-1))
 	var t = w.people.Thorn
 	await until(func():return seen("Mararats") and seen("Thornrats") and a.book.rats+t.book.rats==3,"three rats")
 	await settle()
@@ -276,25 +323,27 @@ func stage_hunt():
 	w.drops.clear()
 	# Supply one drop and cut the walks between services.
 	a.halt()
-	m.point = Vector2(29.55,24.15)
+	w.people.Thorn.halt()
+	w.people.Thorn.fight.motion.point = m.resume(WAIT)
+	m.point = beside(m,"host")
 	await until(func():return a.book.paid,"paid")
 	a.book.visits.append("pattern")
-	m.point = Vector2(22,21)
+	m.point = beside(m,"loom")
 	await until(func():return a.book.worn.Mantle=="fern","dressed")
-	m.point = Vector2(38,20.7)
+	m.point = beside(m,"master")
 	await until(func():return a.book.focus=="Renewal","enrolled")
-	m.point = Vector2(40,21)
+	m.point = beside(m,"factor")
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
 	await until(func():return a.book.glints==2,"paid for grain")
-	m.point = Vector2(48,22)
+	m.point = beside(m,"care")
 	a.fight.player.health = 93
-	w.people.Thorn.fight.motion.point = Vector2(22,21)
+	w.people.Thorn.fight.motion.point = m.resume(WAIT)
 	await create_timer(.75).timeout
 	mark("distant")
 	await until(func():return seen("spoke") and a.fight.player.health==100,"out of range and healed")
 	await settle()
 	var s = w.habitat.spiders[0]
-	s.point = Vector2(53.6,36)
+	s.point = Places.BEAST
 	s.home = s.point
 	for who in ["Mara","Thorn"]:
 		var g = w.people[who]
@@ -306,11 +355,11 @@ func stage_hunt():
 	var b = w.people.Thorn
 	a.halt()
 	b.halt()
-	m.point = Vector2(48,22)
-	b.fight.motion.point = Vector2(47,21.3)
+	m.point = beside(m,"care")
+	b.fight.motion.point = m.resume(m.point+Vector2(-1,-.7))
 	await until(func():return a.book.profession=="Fighter" and b.book.stone,"both initiated")
-	m.point = Vector2(31,23.5)
-	b.fight.motion.point = Vector2(31.9,23.5)
+	m.point = DOOR
+	b.fight.motion.point = DOOR+Vector2(.9,0)
 	await until(func():return seen("Maradoor") and seen("Thorndoor"),"pulled at inn")
 	await settle()
 	s.point = s.home
@@ -334,8 +383,9 @@ func stage_hunt():
 		return
 	a.halt()
 	b.halt()
-	m.point = Vector2(171,m.SOUTH-10.4)
-	b.fight.motion.point = Vector2(171,m.SOUTH-11.6)
+	var water := wend(m)
+	m.point = Vector2(water.x-2,608.6)
+	b.fight.motion.point = Vector2(water.x-2,607.4)
 	await until(func():return seen("Maracross") and seen("Thorncross"),"both crossed")
 	await settle()
 	a.halt()

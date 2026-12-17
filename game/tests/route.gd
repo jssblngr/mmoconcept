@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Places = preload("res://tests/places.gd")
 var failures := 0
 var m
 func check(ok: bool, description: String):
@@ -51,8 +52,9 @@ func _initialize():
 			var cursor = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85+Vector3(aim.x,0,-aim.y))
 			check((cursor-center).normalized().dot(offset.normalized())>.999,"steering at %d degrees"%angle)
 	check(scene.motion.point==scene.motion.START and scene.fight.player.facing==Vector2.DOWN,"view leaves character unchanged")
-	# Stand north of the arch and a pine on the southern road.
-	for spot in [Vector2(50,34),Vector2(42,23)]:
+	# Stand in front of the inn and beside the temple's bell tower (the old
+	# map used its arch and a pine on the southern road).
+	for spot in [Vector2(281,618),Vector2(281,702)]:
 		m.point = spot
 		for distance in [11.0,22.0]:
 			scene.zoom = distance
@@ -79,28 +81,37 @@ func _initialize():
 	m.velocity = Vector2.RIGHT
 	scene._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	check(not scene.following and m.velocity.is_zero_approx(),"focus safety")
-	check(scene.land.ground(50,80)>2.9,"grove elevation")
-	check(scene.land.ground(50,55)==0,"level crossing")
+	# The Highsward rises above the town; Tollboard Bridge's planks are level
+	# with both banks (the old map tested its grove hill and road bridge).
+	check(scene.land.ground(Places.OPEN.x,Places.OPEN.y)>2.3 and scene.land.ground(300,608)<1.5,"grove elevation")
+	var deck: float = scene.land.ground(932,608)
+	check(absf(deck-scene.land.ground(918,608))<.15 and absf(deck-scene.land.ground(946,608))<.15,"level crossing")
 	check(m.steer(Vector2(3,0),720).is_zero_approx(),"dead zone")
 	check(m.steer(Vector2(80,0),720).length()<1,"walk")
 	check(m.steer(Vector2(0,-200),720)==Vector2.UP*-1,"north")
+	# East over Tollboard Bridge and back along the same line, at full and
+	# slow speed (the old map crossed its arch and road bridge northward).
 	for speed in [1.0,.4]:
-		walk(Vector2(50,19),Vector2.DOWN*speed,int(545/speed))
-		check(m.point.y>76,"arch and bridge north")
-		walk(m.point,Vector2.UP*speed,int(545/speed))
-		check(abs(m.point.y-19)<.1,"bridge south")
-	walk(Vector2(40,45),Vector2.DOWN,140)
-	check(m.point.y<51,"bank")
-	walk(Vector2(50,55),Vector2.RIGHT,90)
-	check(m.point.x<51.3,"rail")
-	walk(Vector2(50,38),Vector2(.98,.2),110)
-	check(m.point.x<57 and m.point.y>39,"slide")
-	walk(Vector2(50,77),Vector2(-1,-.2).normalized(),195)
-	walk(m.point,Vector2.LEFT,178)
-	check(m.point.x<12,"overlook")
+		walk(Vector2(900,608),Vector2.RIGHT*speed,int(545/speed))
+		check(m.point.x>957,"arch and bridge north")
+		walk(m.point,Vector2.LEFT*speed,int(545/speed))
+		check(abs(m.point.x-900)<.1,"bridge south")
+	# The Wend's bank stops a walk; the bridge's edge is a rail.
+	var bank := 880.0
+	while not m.map.blocked(Vector2(bank,520)): bank += .25
+	walk(Vector2(bank-10,520),Vector2.RIGHT,140)
+	check(m.point.x<bank,"bank")
+	walk(Vector2(932,608),Vector2.DOWN,90)
+	check(m.point.y<610.5,"rail")
+	# Glancing off the town wall slides along it.
+	walk(Vector2(440,680),Vector2(.98,.2),110)
+	check(m.point.x<446 and m.point.y>681,"slide")
+	# Out to the end of the pier, the harbour's overlook of the sea.
+	walk(Vector2(190,608),Vector2.LEFT,600)
+	check(m.point.x<134 and not m.map.blocked(m.point),"overlook")
 	var coast := 0.0
 	for active in [false,true]:
-		walk(Vector2(50,15),Vector2.DOWN,60)
+		walk(Places.OPEN,Vector2.DOWN,60)
 		var start: float = m.point.y
 		for i in 60:
 			m.step(Vector2.ZERO,active,1.0/60)
@@ -120,7 +131,7 @@ func _initialize():
 	var rig = scene.hero.skeleton
 	var head = rig.find_bone("Head")
 	check(rig.get_bone_global_pose(head).origin.y < .4,"head lowered after fall")
-	check(not scene.creatures[0].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
+	check(not scene.creatures[old.actors.find(old.spiders[0])].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
@@ -128,17 +139,21 @@ func _initialize():
 	reset_key.keycode = KEY_R
 	reset_key.pressed = true
 	scene._unhandled_input(reset_key)
-	check(scene.fight.player.health==100 and scene.hud.fight==scene.fight and m.point==Vector2(50,22),"reset after falling")
+	check(scene.fight.player.health==100 and scene.hud.fight==scene.fight and m.point==m.START,"reset after falling")
 	check(scene.fight.player.balance==100 and scene.fight.events.is_empty(),"resources and messages reset")
 	check(old.player.balance==3 and old.spiders[0].health==0,"reset leaves old actors independent")
 	check(not scene.following and m.velocity.is_zero_approx(),"reset stops steering and motion")
 	check(not scene.streak.visible and scene.hero.rotation.is_zero_approx(),"standing without swing")
 	check(rig.get_bone_global_pose(head).origin.y > 1.4,"head restored after reset")
-	check(scene.hero.position.is_equal_approx(scene.land.at(50,22)),"traveler back at spawn")
+	check(scene.hero.position.is_equal_approx(scene.land.at(m.START.x,m.START.y)),"traveler back at spawn")
 	for i in 2:
 		var spider = scene.fight.spiders[i]
-		var model = scene.creatures[i]
-		check(spider.health==5 and not spider.alert and spider.point==scene.fight.HOMES[i],"fresh spider")
+		var model = scene.creatures[scene.fight.actors.find(spider)]
+		# Den homes vary within the den's spread (the old town's two were fixed).
+		check(spider.health==5 and not spider.alert and spider.point==spider.home and spider.home.distance_to(spider.habitat)<=spider.definition.spread+.0001,"fresh spider")
+		# Models are posed only within 42 m: stand beside the den to look.
+		m.point = m.resume(spider.home+Vector2(-3.6,0))
+		scene.present(Vector2.ZERO,1.0/60)
 		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
 	print("Route checks, failures = ",failures)
 	quit(failures)

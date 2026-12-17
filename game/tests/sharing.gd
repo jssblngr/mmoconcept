@@ -4,6 +4,7 @@
 extends SceneTree
 
 const World = preload("res://world.gd")
+const Places = preload("res://tests/places.gd")
 const Motion = preload("res://motion.gd")
 const Sharing = preload("res://server/sharing.gd")
 
@@ -86,7 +87,7 @@ func run():
 	var spider = lone_world.habitat.spiders[0]
 	var sol = lone_world.people.Sol
 	sol.fight.motion.point = spider.point
-	lone_world.people.Tam.fight.motion.point = Vector2(40,20)
+	lone_world.people.Tam.fight.motion.point = Places.OPEN
 	var gain: int = sol.book.gain_for(spider.definition)
 	var sum_before: int = sol.book.practice+lone_world.people.Tam.book.practice
 	spider.contributors = {"Sol":lone_world.tick}
@@ -163,7 +164,7 @@ func run():
 	w.notices.clear()
 	s.advance(Sharing.MATURE_SECONDS)
 	check(s.mature("Mara","Thorn") and not s.mature("Thorn","Mara"),"maturity follows the share direction")
-	tf.motion.point = Vector2(150,-160)
+	tf.motion.point = Places.OPEN
 	tf.player.health = 0
 	steps(2)
 	check(heard("Mara")==[Sharing.MARK+"Thorn has fallen."],"fall first, region later")
@@ -186,12 +187,14 @@ func run():
 	steps(int(Sharing.SENSE_DELAY*60)-5)
 	check(heard("Mara").is_empty(),"sense is not instant")
 	steps(70)
-	check(heard("Mara")==[Sharing.MARK+"You sense Thorn is out in the eastern fields."],"sense gives a broad region")
+	check(heard("Mara")==[Sharing.MARK+"You sense Thorn is out on the Highsward."],"sense gives a broad region")
 	check(s.sense("Finn","Thorn").begins_with("Share with Thorn first"),"sense requires sharing")
 
 	# Regions are coarse and never numeric.
 	var places := {}
-	for p in [Vector2(50,22),Vector2(40,-60),Vector2(40,-142),Vector2(90,-150),Vector2(150,-160),Vector2(200,-170)]:
+	# The font's square, the harbour, the northern farms, the Highsward, the
+	# Reedsward and the far forest.
+	for p in [Motion.START,Vector2(186,612),Vector2(305,880),Places.OPEN,Vector2(800,330),Vector2(1070,560)]:
 		places[Sharing.region(p)] = true
 	check(places.size()==6 and no_numbers(places.keys()),"six broad regions")
 

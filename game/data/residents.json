@@ -1,37 +1,33 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). place is east and north in metres, as F3 shows it; a resident marker on a workshop tile can set it instead (then leave place out). cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {kettlewick} or another id from names.json to use a place name.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name.",
 	"residents": {
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
-			"place": [39, -166],
 			"cut": "host",
 			"size": [1, 1, 1],
-			"hello": "Welcome to {gullcross}. Four roads, three good shirts between us. The carriers are out east again. Some take the pump, some the willow.",
+			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
 			"topics": {}
 		},
 		"ash": {
 			"title": "Iri  ·  Keeper of the drying frames",
-			"place": [247, -170],
 			"cut": "reed",
 			"size": [1, 1, 1],
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
-				"What makes that red?": "Madder roots. Tell Vey in {kettlewick}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests."
+				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests."
 			}
 		},
 		"care": {
 			"title": "Sella  ·  Well tender",
-			"place": [46.55, 22.7],
 			"cut": "care",
 			"size": [0.96, 0.94, 0.96],
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
-				"Who lives here?": "West for {kettlewick} and work at the inn. Bram teaches by the yard. Go south past him for {gullcross} and the tide clock."
+				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}."
 			}
 		},
 		"master": {
 			"title": "Bram  ·  Road guard",
-			"place": [37.7, 18.65],
 			"cut": "",
 			"size": [1.19, 1.08, 1.19],
 			"hello": "I’ll give you seven lessons. That’s all I can teach you in Fitness. Renewal slowly heals you. Press L to start.",
@@ -41,7 +37,6 @@
 		},
 		"guard": {
 			"title": "Kest  ·  Fighter drills",
-			"place": [33, 15],
 			"cut": "factor",
 			"size": [1, 1, 1],
 			"hello": "Keep your feet under you. Take these materials and press L to start. Come back when you finish.",
@@ -49,7 +44,6 @@
 		},
 		"captain": {
 			"title": "Orla  ·  Fighter captain",
-			"place": [37, 15],
 			"cut": "reed",
 			"size": [1, 1, 1],
 			"hello": "Vanguard trains Balance, recovery, aim, damage, dodge and Health together. Finish Bram’s Fitness first. Press L to train.",
@@ -57,7 +51,6 @@
 		},
 		"spring": {
 			"title": "Ena  ·  Healer reserves",
-			"place": [42, 15],
 			"cut": "loom",
 			"size": [1, 1, 1],
 			"hello": "Deepen your reserves or learn to fill them faster. Press L to train. Come back when you finish.",
@@ -65,7 +58,6 @@
 		},
 		"hospice": {
 			"title": "Tovin  ·  Healer practice",
-			"place": [46, 15],
 			"cut": "care",
 			"size": [1, 1, 1],
 			"hello": "Stewardship favours Spirit and its recovery, with a little Mending and Health. Press L to begin.",
@@ -73,19 +65,17 @@
 		},
 		"host": {
 			"title": "Orris  ·  The Copper Kettle",
-			"place": [29.5, 26.0],
 			"cut": "host",
 			"size": [1.29, 0.97, 1.24],
 			"hello": "Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 			"topics": {
-				"Any work?": "Three fewer rats in the malt house and I’ll pay three glints, once. East past the well. Nib buys any sound barley.",
+				"Any work?": "Three fewer rats in the malt house and I’ll pay three glints, once. East past the font. Nib buys any sound barley.",
 				"Why the empty malt house?": "When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",
 				"Who stitched that hem?": "Someone who likes the sound of the surf more than the sound of my customers. Look for purple thread."
 			}
 		},
 		"factor": {
 			"title": "Nib  ·  Malt factor",
-			"place": [40.3, 23.2],
 			"cut": "factor",
 			"size": [1.13, 0.89, 1.13],
 			"hello": "Barley for the kettle. Silk for the sieve. If you fancy a little brasswork, I make that too.",
@@ -93,17 +83,15 @@
 		},
 		"loom": {
 			"title": "Vey  ·  Clothier",
-			"place": [22.75, 22.55],
 			"cut": "loom",
 			"size": [0.94, 1.05, 0.94],
-			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond the eastern river. The road south past Bram leads to {gullcross}.",
+			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. The East Road leads out through {east_gate} to {tollboard}.",
 			"topics": {
-				"What’s a glint?": "A brass flake stamped with the well ring. Orris pays in them. So does Nib, if you have barley or silk."
+				"What’s a glint?": "A brass flake stamped with the font’s ring. Orris pays in them. So does Nib, if you have barley or silk."
 			}
 		},
 		"reed": {
 			"title": "Ula  ·  Salt dyer",
-			"place": [12.8, 12.5],
 			"cut": "reed",
 			"size": [0.96, 1.1, 0.96],
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
@@ -112,13 +100,13 @@
 			}
 		},
 		"warden": {
-			"title": "Wenna  ·  Hollow warden",
+			"title": "Wenna  ·  Field warden",
 			"cut": "loom",
 			"size": [0.98, 0.97, 0.98],
-			"hello": "You found {tansy_hollow}. Nothing here is finished yet, so mind the edges.",
+			"hello": "North of the dyke is {highsward}, dry and high. South is {reedsward}, wet and low. Nothing out here is finished yet, so mind the edges.",
 			"topics": {
-				"What is this place?": "A valley still being shaped. Rocks move overnight here, and so do paths.",
-				"Anything to watch for?": "Rats in the old stones, and a bristleback that keeps to the far side of the water."
+				"What is this place?": "Open ground between the farms and {wend}. Rocks move overnight here, and so do paths.",
+				"Anything to watch for?": "Bristlebacks. Few near the farms, more the further east you go, and most beyond {wend}."
 			}
 		}
 	}

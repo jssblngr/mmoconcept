@@ -2,6 +2,7 @@ extends SceneTree
 
 const World = preload("res://world.gd")
 const Motion = preload("res://motion.gd")
+const Places = preload("res://tests/places.gd")
 var failures := 0
 var w
 var a
@@ -40,8 +41,8 @@ func _initialize():
 	var f = a.fight
 	var p = f.player
 	var q = b.fight.player
-	f.motion.point = Vector2(30,20)
-	b.fight.motion.point = Vector2(30.82,20)
+	f.motion.point = Places.OPEN
+	b.fight.motion.point = Places.OPEN+Vector2(.82,0)
 	q.health = 80
 	press(40)
 	check(q.health==80,"unqualified")
@@ -55,8 +56,8 @@ func _initialize():
 	press(12)
 	b.fight.motion.point.x += 5
 	press(3)
-	f.motion.point = Vector2(30,20)
-	b.fight.motion.point = Vector2(30.82,20)
+	f.motion.point = Places.OPEN
+	b.fight.motion.point = Places.OPEN+Vector2(.82,0)
 	press(14)
 	check(q.health==80,"break contact")
 	press(8)
@@ -118,7 +119,7 @@ func _initialize():
 	w.join("May",5)
 	b = w.people.May
 	var s = w.habitat.spiders[0]
-	s.home = Vector2(53.6,36)
+	s.home = Places.BEAST
 	s.point = s.home
 	b.fight.motion.point = s.point+Vector2.LEFT*1.25
 	f.motion.point = b.fight.motion.point+Vector2.LEFT*.82
@@ -176,7 +177,7 @@ func formation(fighter_first):
 	var lead = world.people.Fighter
 	var rear = world.people.Healer
 	var spider = world.habitat.spiders[0]
-	spider.point = Vector2(53.6,36)
+	spider.point = Places.BEAST
 	spider.home = spider.point
 	lead.fight.motion.point = spider.point+Vector2.LEFT*1.25
 	rear.fight.motion.point = lead.fight.motion.point+Vector2.LEFT*.82
@@ -198,14 +199,14 @@ func simultaneous():
 	var left = world.people.Sage
 	var right = world.people.Rush
 	var middle = world.people.Reed
-	middle.fight.motion.point = Vector2(30,20)
+	middle.fight.motion.point = Places.OPEN
 	middle.fight.player.health = 97
 	for g in [left,right]:
 		g.book.profession = "Healer"
 		g.book.stone = true
 		g.fight.motion.point = middle.fight.motion.point+Vector2(.82 if g==right else -.82,0)
 	var s = world.habitat.spiders[0]
-	s.point = Vector2(30,22)
+	s.point = Places.OPEN+Vector2(0,2)
 	s.home = s.point
 	s.alert = true
 	s.quarry = middle.who
@@ -237,8 +238,8 @@ func combined():
 	b = w.people.Ash
 	a.book.profession = "Healer"
 	a.book.stone = true
-	a.fight.motion.point = Vector2(30,20)
-	b.fight.motion.point = Vector2(30.82,20)
+	a.fight.motion.point = Places.OPEN
+	b.fight.motion.point = Places.OPEN+Vector2(.82,0)
 	var p = a.fight.player
 	var q = b.fight.player
 	p.health = 60

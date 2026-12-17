@@ -4,6 +4,7 @@
 extends SceneTree
 
 const World = preload("res://world.gd")
+const Places = preload("res://tests/places.gd")
 const Motion = preload("res://motion.gd")
 const Book = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
@@ -106,7 +107,7 @@ func run():
 	check(book.fight.player.health==25 and book.debt==12,"solo depart adds debt")
 	check(book.fight.events.slice(-2)==["The font calls you home.",rule.on_depart],"depart lines")
 	check(not book.public_record().has("debt") and book.record().debt==12,"debt is private")
-	check(book.record().version==8,"archive version 8")
+	check(book.record().version==9,"archive version 9")
 	book.file = "user://solo.json"
 	check(book.save(),"solo save")
 
@@ -137,7 +138,7 @@ func run():
 		record.debt = bad
 		check(not book.archive.valid(record,Book.ITEMS,Book.LESSONS),"bad debt refused "+str(bad))
 	record.debt = 0.0
-	record.version = 9.0
+	record.version = 10.0
 	var future := "user://future.json"
 	var file := FileAccess.open(future,FileAccess.WRITE)
 	file.store_string(JSON.stringify(record))
@@ -151,8 +152,8 @@ func run():
 	b = w.people.May
 	var f = a.fight
 	var q = b.fight.player
-	f.motion.point = Vector2(30,20)
-	b.fight.motion.point = Vector2(30.82,20)
+	f.motion.point = Places.OPEN
+	b.fight.motion.point = Places.OPEN+Vector2(.82,0)
 	a.book.profession = "Healer"
 	w.action(a,1,"stone","","on")
 	q.health = 3
@@ -174,7 +175,7 @@ func run():
 	check(b.fight.player.health==25 and b.book.debt==20,"server depart adds debt")
 	check(b.fight.events.has(rule.on_depart),"server price line")
 	var saved_file = JSON.parse_string(FileAccess.get_file_as_string(b.book.file))
-	check(saved_file.debt==20.0 and saved_file.version==8.0,"server stores debt")
+	check(saved_file.debt==20.0 and saved_file.version==9.0,"server stores debt")
 	# Debt survives the server restarting.
 	w.leave("May")
 	w.leave("June")

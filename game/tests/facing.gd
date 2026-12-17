@@ -2,6 +2,7 @@
 extends SceneTree
 
 const World = preload("res://world.gd")
+const Places = preload("res://tests/places.gd")
 const Prediction = preload("res://prediction.gd")
 const DT := World.DT
 var failures := 0
@@ -35,8 +36,8 @@ func run():
 	a.book.stone = true
 	var p = a.fight.player
 	b.fight.player.health = 40
-	a.fight.motion.point = Vector2(31,21)
-	b.fight.motion.point = Vector2(31.81,21)
+	a.fight.motion.point = Places.OPEN+Vector2(1,1)
+	b.fight.motion.point = Places.OPEN+Vector2(1.81,1)
 	var prediction = Prediction.new()
 	var frame = world.snapshot()
 	observer.setup("Mara",frame[1].Mara)

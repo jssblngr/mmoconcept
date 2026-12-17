@@ -8,7 +8,11 @@ func run():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
-	for p in [Vector2(50,22),Vector2(31,21),Vector2(50,74),Vector2(21,-72),Vector2(35,scene.motion.SOUTH-26),Vector2(179,scene.motion.SOUTH-11),Vector2(217,scene.motion.SOUTH-32)]:
+	# The font, Vey's door, the malt yard's street (rats), the granary farm
+	# (rats), Tollboard Bridge, Iri's forest clearing and the Gloamholt nests.
+	# Before 0.38c: the old town's well, Vey, the north road, the headland,
+	# Gullcross, its bridge and the eastern dens.
+	for p in [scene.motion.START,Vector2(226,604),Vector2(394,602),Vector2(305,880),Vector2(932,608),Vector2(1003,642),Vector2(994,836)]:
 		scene.motion.point = p
 		measure(scene)
 	quit()

@@ -316,7 +316,7 @@ func show_characters(data: Dictionary,message:="",warn:=false):
 	if characters:
 		stack.add_child(button("Enter the world as "+chosen,func(): net.enter_character(chosen),true))
 	if characters.size()<limit:
-		stack.add_child(label("A new traveler starts in %s as a Traveller." % preload("res://content.gd").names().places.kettlewick if characters else "Name your first traveler. Others will know you by it.",MUTED,13))
+		stack.add_child(label("A new traveler starts in %s as a Traveller." % preload("res://content.gd").names().places.tallowquay if characters else "Name your first traveler. Others will know you by it.",MUTED,13))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation",8)
 		var edit := LineEdit.new()

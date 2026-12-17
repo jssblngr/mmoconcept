@@ -176,7 +176,7 @@ static func reserved(who: String) -> bool:
 		var title: String = preload("res://residents.gd").PEOPLE[id].title
 		if title.split(" ")[0].to_lower()==who.to_lower():
 			return true
-	return who.to_lower() in ["admin","server","host","system","moderator","kettlewick","gullcross"]
+	return who.to_lower() in ["admin","server","host","system","moderator","kettlewick","gullcross","tallowquay"]
 
 func name_taken(who: String) -> bool:
 	for existing in owners:
@@ -407,7 +407,7 @@ func import_character(source: String,account_name: String,rename:="") -> String:
 	if not FileAccess.file_exists(source) or parser.parse(FileAccess.get_file_as_string(source))!=OK:
 		return "Could not read "+source+"."
 	var data = parser.data
-	if not Archive.new().valid(data,Wardrobe.ITEMS,Wardrobe.LESSONS) or data.get("version",0)>8:
+	if not Archive.new().valid(data,Wardrobe.ITEMS,Wardrobe.LESSONS) or data.get("version",0)>9:
 		return "Could not read a valid traveler from "+source+"."
 	if data.get("owner") is String and data.owner and data.owner!=account.id:
 		return "That archive already belongs to another account."

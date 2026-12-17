@@ -20,9 +20,10 @@ const CONTACT := 1.25
 static var HOMES: Array = CREATURES.bristleback.dens
 static var EAST_DENS: Array = CREATURES.bristleback.east_dens
 const NORTH := Vector2(0,1)
-# How far a bristleback from a wild den roams on patrol (the old town's two
-# dens kept closer, Legacy.TOWN_REACH).
+# How far a creature from a wild den roams on patrol.
 const WILD_REACH := 5.4
+# Rats (and the old town's two bristleback dens) keep closer to home.
+const YARD_REACH := 2.75
 
 class Creature:
 	var home: Vector2
@@ -133,16 +134,30 @@ func _init(map_motion: Motion = Motion.new()):
 		if not CREATURES.has(den.creature) or not den.at.is_finite():
 			continue
 		var kind: Dictionary = CREATURES[den.creature].kind
-		for i in clampi(den.count,1,12):
-			var creature := Creature.new(kind,den.at)
+		var count := clampi(den.count,1,12)
+		for i in count:
+			var creature := Creature.new(kind,den_home(den,kind,i,count))
 			creature.tile = true
-			creature.wild = true
+			# Rats keep to their yard and shuffle aside like the old town's;
+			# everything else roams like the old eastern dens.
+			creature.wild = kind!=RAT
 			creature.id = stable_id("%s/%s/%d" % [Map.tile_name(den.tile),den.name,i],used)
 			if kind==RAT:
 				creature.clock = den.at.x*2.7+i
 			actors.append(creature)
 			if kind!=RAT:
 				spiders.append(creature)
+
+# Several creatures from one den don't share one spot: they live on a small
+# ring around the marker (rats about 1.8 m out, bristlebacks about 3.8 m),
+# as the old rat yard's five nests did. A ring spot on blocked ground falls
+# back to the marker itself.
+func den_home(den: Dictionary,kind: Dictionary,i: int,count: int) -> Vector2:
+	if count==1:
+		return den.at
+	var turn: float = (str(den.name).hash() & 1023)/1024.0
+	var p: Vector2 = den.at+Vector2.from_angle((turn+float(i)/count)*TAU)*kind.spread*1.6
+	return p if motion.clear_spot(p) else den.at
 
 # A positive 31-bit number from a den's name. Two dens hashing alike (very
 # rare) are told apart in roster order, which every peer shares.
@@ -232,7 +247,7 @@ func patrol(s: Creature,dt: float):
 			s.pause = 1.15
 			return
 		# Wild dens (every workshop den, and the old map's eastern dens) roam wider.
-		var reach := WILD_REACH if s.wild else Legacy.TOWN_REACH
+		var reach := WILD_REACH if s.wild else YARD_REACH
 		for attempt in 6:
 			s.leg += 1
 			var a := s.home.x*1.73+s.home.y*.61+s.leg*2.4

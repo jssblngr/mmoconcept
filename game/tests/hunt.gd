@@ -2,6 +2,7 @@ extends SceneTree
 
 const Wardrobe = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
+const Places = preload("res://tests/places.gd")
 const DT := 1.0/60
 var scene
 var failures := 0
@@ -22,13 +23,36 @@ func tick(direction: Vector2):
 	scene.present(scene.motion.point-p,DT)
 	elapsed += 1
 
+# The old town's walks were a few metres in a straight line. In the west
+# region the same walks follow the streets (tests/places.gd route), each
+# straight leg with the old five-second allowance or the time it needs at
+# top speed with half again to spare, whichever is longer.
 func walk(goal: Vector2):
-	for i in 300:
-		if scene.motion.point.distance_to(goal)<.27:
-			scene.stop()
-			return
-		tick(scene.motion.point.direction_to(goal))
-	check(false,"reach "+str(goal)+" from "+str(scene.motion.point))
+	var legs := Places.route(scene.motion,scene.motion.point,goal)
+	if legs.is_empty():
+		check(false,"route to "+str(goal)+" from "+str(scene.motion.point))
+		return
+	for leg in legs:
+		var budget := maxi(300,int(scene.motion.point.distance_to(leg)/6.5*60*1.5))
+		for i in budget+1:
+			if scene.motion.point.distance_to(leg)<.27:
+				break
+			if i==budget:
+				check(false,"reach "+str(goal)+" from "+str(scene.motion.point))
+				return
+			tick(scene.motion.point.direction_to(leg))
+	scene.stop()
+
+# The rats of the yard nearest the font, as the old town's five were.
+func yard(fight) -> Array:
+	var rats: Array = fight.actors.filter(func(s): return s.definition==Encounter.RAT)
+	rats.sort_custom(func(a,b): return a.habitat.distance_to(scene.motion.START)<b.habitat.distance_to(scene.motion.START))
+	return rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
+
+# Open ground beside the den of the bristleback nearest the font, as (50,36)
+# was beside the old town's first spider.
+func roadside(fight) -> Vector2:
+	return scene.motion.resume(Places.first_beast(fight).home+Vector2(-3.6,0))
 
 func hunt(s):
 	for i in 800:
@@ -49,17 +73,21 @@ func run():
 	book.file = path
 	fight.rng.seed = 123
 	book.rolls.seed = 23
-	check(scene.motion.obstacles.size()==881 and scene.motion.walls.size()==54,"terrain collision count")
+	# The old map's 881 code-built obstacles and 54 walls are gone: every solid
+	# thing now comes from the baked tiles.
+	check(scene.motion.obstacles.is_empty() and scene.motion.walls.is_empty() and scene.motion.map.circles.size()>1000,"terrain collision count")
+	var rats := yard(fight)
 	var outfit = scene.hero.skeleton.get_node("Outfit")
 	var original = outfit.mesh
 	check(not book.change("tide",false),"cannot equip an absent cape")
 	check(not book.change("grain",true),"cannot wear food")
 	for i in 140:
 		tick(Vector2.ZERO)
-	check(fight.player.health==100 and not fight.actors[2].alert,"start safe")
-	check(fight.actors[2].point!=fight.actors[2].den,"rat forages")
-	for i in range(2,7):
-		hunt(fight.actors[i])
+	check(fight.player.health==100 and not rats[0].alert,"start safe")
+	check(rats[0].point!=rats[0].den,"rat forages")
+	walk(rats[0].home)
+	for rat in rats:
+		hunt(rat)
 	print("Yard cleared at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.bag.get("grain",0)<5 and not book.bag.has("tide"),"scarce forage")
 	book.glints = 11
@@ -72,7 +100,7 @@ func run():
 	fight.player.health = 87 # Exercise field and font recovery independently.
 	for i in 60:
 		tick(Vector2.ZERO)
-	check(not scene.creatures[6].visible,"death completes")
+	check(not scene.creatures[fight.actors.find(rats[-1])].visible,"death completes")
 	scene.open_bag()
 	check(scene.panel.position.x>0 and scene.panel.position.y>0,"satchel inside viewport")
 	check(scene.action.position.y>0,"context prompt inside viewport")
@@ -102,22 +130,22 @@ func run():
 	for i in 1600:
 		tick(Vector2.ZERO)
 	check(fight.player.health==100 and fight.player.balance==100,"recover at font")
-	for rat in fight.actors.slice(2,7):
+	for rat in rats:
 		check(rat.health==1 and not rat.alert,"rat repopulation")
-	walk(Vector2(50,36))
-	hunt(fight.spiders[0])
+	walk(roadside(fight))
+	hunt(Places.first_beast(fight))
 	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.trade("factor","crown") and book.change("crown",false),"buy circlet")
 	scene.equip()
 	check("Circlet" in scene.hero.wearing,"attachment")
 	var restored := Wardrobe.new()
 	check(restored.restore(path) and restored.worn==book.worn and restored.bag==book.bag and restored.practice==book.practice,"save round trip")
-	walk(Vector2(50,36))
+	walk(roadside(fight))
 	walk(scene.motion.START)
 	scene.interact()
 	for i in 2800:
 		tick(Vector2.ZERO)
-	check(fight.spiders[0].health==5 and fight.player.health==100,"return and repeat")
+	check(Places.first_beast(fight).health==5 and fight.player.health==100,"return and repeat")
 	fight.player.health=0
 	scene.interact()
 	check(fight.player.health==25 and scene.motion.point==scene.motion.START,"wounded return")

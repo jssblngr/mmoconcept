@@ -1,6 +1,7 @@
 extends SceneTree
 
 const World = preload("res://world.gd")
+const Places = preload("res://tests/places.gd")
 var failures := 0
 
 func check(ok,label):
@@ -16,6 +17,8 @@ func _initialize():
 
 func run():
 	var scene = load("res://coast.tscn").instantiate()
+	# Beside Sella, as (48,22) was on the old map.
+	var beside: Vector2 = scene.Residents.PEOPLE.care.place+Vector2(1.45,-.7)
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	var w = World.new(scene.motion)
@@ -24,7 +27,7 @@ func run():
 		var g = w.people[role]
 		var b = g.book
 		var f = g.fight
-		f.motion.point = Vector2(48,22)
+		f.motion.point = beside
 		w.action(g,1,"meet","care","")
 		w.action(g,2,"answer","care",role)
 		w.action(g,3,"answer","care","pledge "+role)
@@ -39,9 +42,9 @@ func run():
 		w.action(g,7,"answer","care","pledge "+role)
 		check(b.profession=="Traveller","postpone")
 		w.action(g,8,"answer","care",role)
-		f.motion.point = Vector2(30,20)
+		f.motion.point = Places.OPEN
 		w.step()
-		f.motion.point = Vector2(48,22)
+		f.motion.point = beside
 		w.action(g,9,"answer","care","pledge "+role)
 		check(b.profession=="Traveller","stale review")
 		w.action(g,10,"meet","care","")
@@ -74,7 +77,7 @@ func run():
 	b.collect("guard","Poise")
 	b.manage("Poise","train")
 	b.learn(f.RAT)
-	f.motion.point = Vector2(48,22)
+	f.motion.point = beside
 	f.player.health = 41
 	b.save()
 	var d = b.record()
@@ -89,7 +92,10 @@ func run():
 	scene.book = scene.Wardrobe.new()
 	b = scene.book
 	b.bind(f)
-	check(b.restore("user://legacy.json") and b.profession=="Traveller" and b.visits==["master"] and b.glints==9 and b.bag.fern==1 and b.lessons.Poise==12 and f.player.health==41 and f.motion.point==Vector2(48,22),"migrate v2")
+	check(b.restore("user://legacy.json") and b.profession=="Traveller" and b.visits==["master"] and b.glints==9 and b.bag.fern==1 and b.lessons.Poise==12 and f.player.health==41 and f.motion.point==scene.motion.START,"migrate v2")
+	# The old position belonged to the retired map, so the traveller woke at
+	# the font; walk back to Sella's side for the practice that follows.
+	f.motion.point = beside
 	scene.converse("care")
 	scene.respond("Healer")
 	scene.respond("pledge Healer")
