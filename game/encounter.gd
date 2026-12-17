@@ -64,8 +64,11 @@ class Creature:
 	var mix: Array = []
 	# Times it has been placed, so each return rolls its variant afresh.
 	var generation := 0
-	# Den-mates, for a pack.
-	var mates: Array = []
+	# Den-mates, for a pack, by place in the roster (actors). Places, not the
+	# creatures themselves: creatures holding each other would keep each
+	# other alive for ever (a reference cycle), and every encounter built for
+	# a joining traveller would leak its whole roster.
+	var mates := PackedInt32Array()
 	# A roamer's round, walked out and back.
 	var round_points := PackedVector2Array()
 	var stop := 0
@@ -79,8 +82,9 @@ class Creature:
 	# Far from every traveller and left alone this tick (SLEEP).
 	var asleep := false
 	# Creatures whose ground overlaps its own, the only ones it can ever
-	# bump into (set once, from the dens, the same on every peer).
-	var near: Array = []
+	# bump into (set once, from the dens, the same on every peer), by place
+	# in the roster, like mates.
+	var near := PackedInt32Array()
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -166,7 +170,7 @@ func _init(map_motion: Motion = Motion.new()):
 			continue
 		var mix := den_mix(kind,str(den.get("variant","")))
 		var count := clampi(den.count,1,12)
-		var pack: Array = []
+		var pack := PackedInt32Array()
 		for i in count:
 			var creature := Creature.new(kind.forms[0],den_home(den,kind.forms[0],i,count))
 			creature.tile = true
@@ -181,15 +185,20 @@ func _init(map_motion: Motion = Motion.new()):
 				creature.clock = den.at.x*2.7+i
 			if kind.habit=="roamer":
 				plan_round(creature)
+			pack.append(actors.size())
 			actors.append(creature)
-			pack.append(creature)
 			if kind.bites:
 				spiders.append(creature)
-		for creature in pack:
-			creature.mates = pack
+		for i in pack:
+			actors[i].mates = pack
+	var reach := PackedFloat32Array()
 	for s in actors:
-		var mine := ground(s)
-		s.near = actors.filter(func(o): return o!=s and o.habitat.distance_to(s.habitat)<=mine+ground(o)+2.0)
+		reach.append(ground(s))
+	for i in actors.size():
+		var s := actors[i]
+		for j in actors.size():
+			if j!=i and actors[j].habitat.distance_to(s.habitat)<=reach[i]+reach[j]+2.0:
+				s.near.append(j)
 
 # How far from its den a creature of this kind can ever be: its round, its
 # chase, its forays and where it comes back, whichever variant it is.
@@ -567,7 +576,8 @@ func go_home(s: Creature,step: float):
 # A pack's den-mates nearby join a chase, if the quarry is near enough
 # for them to keep after it.
 func rally(s: Creature):
-	for m in s.mates:
+	for i in s.mates:
+		var m := actors[i]
 		if m!=s and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius and keeps(m,motion.point):
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
@@ -580,7 +590,8 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 	var next := s.point.move_toward(goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)
-	for other in s.near:
+	for i in s.near:
+		var other := actors[i]
 		var spacing: float = s.definition.radius + other.definition.radius
 		if other.health>0 and next.distance_to(other.point)<spacing:
 			next = other.point + other.point.direction_to(next)*spacing
