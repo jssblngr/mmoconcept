@@ -1,6 +1,26 @@
-# The Clearing · POC 0.38a · Stakes and plain-text content
+# The Clearing · POC 0.38b · World workshop
 
-## 0.38a · Stakes and plain-text content · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+## 0.38b · World workshop · branch `claude/confident-johnson-1tnunw`, ready for your Mac review
+
+The second checkpoint of The New West. Built and tested on Linux; not yet on `main`. Version 0.38.1, protocol 6: the server and every player update together. Traveller archive 8 is unchanged.
+
+**Build part of the world in Godot without code.** A tile is an ordinary 64 m scene in `game/world/tiles`. Drag rocks, trees, walls and the arch in from `game/props`: each blocks walking by itself, from the shape of its base. Paint the ground (grass, earth, cobbles, sand, water, cliff) and gentle height as two small pictures in any paint app. Drop markers for a den, a resident, a named region and the arrival point and choose from the Inspector. Press F5: changed tiles are baked into plain data and the game starts. **F9** jumps to the arrival point and back (solo only). The example is a 2 × 2 block at 512 m east and north, well away from Kettlewick: a test valley with a ruin, rats, a bristleback across a pond, Wenna the hollow warden and a cobbled path, and three simpler neighbours. The server reads only the baked data, and a player whose tiles differ from the server's is refused with a plain message. [Guide](workshop.md) · [Decisions](decisions.md#038b--world-workshop) · [Architecture](technical-architecture.md#038b--the-world-workshop) · [Tests](playtesting.md#038b--world-workshop)
+
+![The test valley](art/workshop-ruin.jpg)
+
+**Mac route (about 10 minutes).**
+1. In GitHub Desktop switch to `claude/confident-johnson-1tnunw`. Open `game/project.godot` in Godot 4.7.2. The first import takes a minute.
+2. In the FileSystem dock open `world/tiles/8_8.tscn`. Switch to the Top view (number pad 7, or the Perspective menu › Top View). North is up.
+3. Click `Rock1` beside the pond and drag it a few metres. Drag `props/trees/pine.tscn` into the view near the arrival post (green). Drag `world/markers/den.tscn` onto open grass, set Creature to `rat` and Count to 3 in the Inspector, and rename it `MyDen` in the Scene dock.
+4. Open `world/tiles/8_8_ground.png` in Pinta or GIMP. With the grey from `world/ground-colours.png` paint a path four pixels wide somewhere. Save.
+5. Press F5, then F9. Walk into the rock and the pine: both should stop you. Walk to MyDen: three rats should be there. Walk your new path. Press F9 to return.
+6. Add a tile: in FileSystem duplicate `9_9.tscn` as `10_8.tscn`, open it, delete its props, press F5 and walk east from 9_8 into it.
+7. Break something on purpose: paint the ground under MyDen blue (water), save and press F5. Read the page, then undo it.
+8. Commit the tile, the pictures and `world/baked` together. Tell me what was slow or confusing and how long each step took.
+
+**Not verified here.** No hands-on editor session: I cannot click or drag in the Godot editor, so dragging props, gizmos, the Inspector dropdowns, Page Down snapping, the picture refresh in the view and saving from the editor were not exercised. Every tile, prop and marker scene opened in the editor headless with no errors; the bake, the F5 start, the error page text and play were run headless and in a Linux software render. No Mac, Apple GPU or native Windows run; no packaged downloads built with export templates; no internet play. Online players cannot reach the tiles yet (F9 is solo only); 0.38c connects them. Performance on the M1 Air and the look of the tiles at play zoom need your eyes.
+
+## 0.38a · Stakes and plain-text content · on the same branch, ready for your Mac review
 
 The first checkpoint of The New West. Built and tested on Linux; not yet on `main`. Version 0.38.0, protocol 5, traveller archive 8: the server and every player update together, and older travellers migrate on load.
 

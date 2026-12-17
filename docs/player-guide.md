@@ -51,6 +51,7 @@ Playing together
 | V | Change the camera angle |
 | B | Ask yourself which way you are facing |
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
+| F9 | Solo play only: jump to the world workshop's test tiles and back (for building, see [the workshop guide](workshop.md)) |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
 

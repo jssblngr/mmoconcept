@@ -613,3 +613,67 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/depart
 **Also run.** A copy of the project with two typos started as a headless server: it printed the three problems and exited 1. The same copy rendered under Xvfb with Mesa llvmpipe showed the problem page instead of the world. An exported server pack (`--export-pack "Linux server"`) contained all five data files and started listening from the pack. Godot already packs .json files; the include filter is there to make it explicit. A solo render after falling, departing and earning showed the three log lines inside the message panel.
 
 **Not verified here.** No Mac, Apple GPU or native Windows run, no exported client or packaged server built with templates (`tools/package.sh` not run), no NETEM runs, no internet play. Editing a file in the Godot editor and pressing F5 was simulated by the headless check and the rendered copy, not done in the editor. The departure values have not been felt in play.
+
+## 0.38b · World workshop
+
+Linux, official Godot 4.7.2 (`4.7.2.stable.official.ed1daf0bf`), fresh `--import`. Suites with storage use `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX)`; select runs with `-- client`, chat with `-- client name=Mara`.
+
+**New suite.**
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/workshop.gd
+```
+
+| Area | Covers |
+| --- | --- |
+| Committed data | The 2 × 2 example block exists; every committed bake equals a fresh bake of its tile, byte for byte for the valley (fails with "out of date … press F5" otherwise); the content check is clean; no misnamed tile scenes; the handshake digest; every prop file is in props.json with source, licence and a footprint. |
+| Mistakes in plain words | Fixtures built from the real marker and prop scenes: a misspelt creature with "Did you mean", an unknown resident and region, two arrivals, a den count of 30, no region marker at all, a den on painted water, one resident placed on two tiles, a prop and a marker outside the tile, a 100 × 100 picture, a damaged bake. Each message names the tile file and the marker or prop. |
+| Blocking | A dropped boulder blocks with no other step; Walk Through removes it; a loose Footprint blocks. Walking at each of the valley's larger prop circles (radius 0.8 m or more, 8 or more of them) never gets inside it; water (from three sides), cliff, the south and east edges of the tile world hold; crossing between tiles is free. |
+| Ground | Height is continuous across both internal edges (worst step under 1 cm) and within range. |
+| Saves | A saved workshop position loads in place; the same save on a build without that tile starts on open ground on the old map. |
+| Dens and residents | The first 14 actors are unchanged; the valley's two dens add 3 rats and 1 bristleback near their dens on open ground; a tile rat forages; the warden stands at her marker, talks and answers, and is solid on the server. |
+| Regions | Markers name the valley and the rise; the nearest marker wins; `Sharing.region` on a 6 m grid over the whole old map is identical with and without tiles. |
+| Tile edge | Two server travellers straddling the 9_8 / 9_9 edge compared with the same layout 20 m south inside 9_8: Healer contact healing for 150 ticks, both walking for 150 ticks, and a bristleback that wakes, chases across the edge, bites, gives up and goes home across it again for 300 ticks. Positions, speech range (the host's 16 m rule), healing and creature positions, alert state and the bitten traveller's Health match exactly (largest difference 0.000000 m). The bristleback crosses the edge twice with no step over 0.05 m. |
+| Streaming | The camera's farthest visible ground at maximum zoom, worked out from the camera (25° field of view, 34° pitch, zoom 22) for 16:9, 16:10 and 21:9 windows while standing 4.45 m above the lowest ground, is under the 72 m placement distance; tiles in range are placed at once at the arrival, the valley sits at its corner with its ground, all are freed far away and come back. |
+| Scenes | Every prop, tile and marker scene instantiates and runs a frame without errors. |
+
+Mutation checks, not committed: making `Map.keep` refuse every step across a tile edge fails four checks (walking across, steering, pursuit, the bristleback's crossings); moving a rock in 9_9.tscn without baking fails "committed bakes match their tiles".
+
+**Before any change (9992513).** route, combat, traveler, hunt, replay, settlement, respawn, training, care, identity, expedition, delivery, cost, facing, accounts, sharing, content, departure, select and chat exited 0. `sh tools/life.sh` passed (`fallen failures 0`), `sh tools/online.sh` ended `Online failures 0` twice and `sh tools/shared.sh` ended `Shared failures 0`. Seeded replay matched the legacy, wider and current references (`e6c1ac2c…7203`, `6abc73e6…3915`, `59ac5777…d7ac`). Error lines: 6 expected TLS refusals in online, 2 in chat.
+
+**After (b04ccfe).** The same 20 suites plus workshop exited 0 with the same summaries; replay digests unchanged; hunt still counts 881 obstacles and 54 walls; life, online (twice `Online failures 0`) and shared passed; the same 6 and 2 expected TLS error lines and no others. Two suites needed no change in their expectations but did need code fixes on the way: combat's "bounded roaming" and shared's "authority patrols" take the last bristleback, which is now the valley's; it patrols like the east dens (5.4 m) and every Motion knows the tile map.
+
+**Editor.** `godot --headless --editor --quit` and opening each of the 4 tiles, 7 props, the prop template and 5 marker scenes in the headless editor printed no errors after one fix (the drystone wall's outline redrew itself until the stack overflowed). One run of shale_flat printed an engine-internal `slot >= slot_max` error at exit; three reruns were clean.
+
+**F5 bake.** Moving a rock in 9_9.tscn and starting the game from source rewrote `world/baked/9_9.json`; undoing it and starting again restored the original bytes. A bake of the four tiles takes about 0.2 s, a start with nothing changed about 0.4 s (first run, including loading the props).
+
+**Exports.** All six presets include `data/*.json,world/baked/*.json,world/tiles/*.png,world/*.png,props/props.json`. `--export-pack "Linux server"` contains the four bakes, the pictures, props.json, the tile, prop and marker scenes and scripts. That pack, run with the 4.7.2 editor binary and `--main-pack`, started listening with `World tiles 4 · tile check a1cf426a51a9`, the same check as the source build, and `PACKAGE=… sh tools/online.sh` passed against it (`Online failures 0` twice). The first such run found a real fault: the pack, started from inside the checkout, baked into the source folder and emptied props.json. Baking now never runs from a pack.
+
+**Server memory.** Linux, the pack above started as a server with no players, resident memory 12 s after "listening", 5 runs each. Runs fall into two groups about 28 MB apart (seen for the 0.38a build too), so the upper group is compared.
+
+| Build | Resident memory |
+| --- | --- |
+| 0.38a (9992513) | 319 MB (lower group 292 MB) |
+| 0.38b, 4 tiles | 321–323 MB |
+| 0.38b plus 64 copies of a baked tile (68 tiles) | 322.5–324.5 MB |
+| 0.38b with the old map's scenery not built on the server | 241.8 MB, every run |
+
+Measured inside the process, Map code costs 0.26 MB and each tile 37 kB (68 tiles 2.4 MB). A 1.2 km region is about 360 tiles, about 13 MB. The old map's scenery accounts for about 80 MB of the server's memory (50 MB against the lower group); that is what the server saves once 0.38c stops building it. These numbers come from the editor binary; a template build is smaller, so compare against the roadmap's 200 MB only after measuring a packaged server.
+
+**Drawing.** Xvfb with Mesa llvmpipe, Compatibility, 1280 × 720, `tests/workshop_views.gd`.
+
+| View | Draw calls | Primitives | Objects |
+| --- | --- | --- | --- |
+| Old map spawn, zoom 18 | 281 | 843,624 | 445 |
+| Old map spawn, zoom 22 | 293 | 840,308 | 457 |
+| Valley arrival, zoom 18 | 72 | 100,960 | 236 |
+| Valley arrival, zoom 22 | 69 | 95,800 | 233 |
+| Valley ruin and arch, zoom 18 | 105 | 126,456 | 269 |
+| Valley pond, zoom 18 | 61 | 111,621 | 225 |
+| Corner of all four tiles, zoom 18 | 74 | 140,614 | 98 |
+
+The tiles are much emptier than Kettlewick, so this shows the floor cost, not a finished region's. Each tile's ground is 8,192 triangles plus a skirt in one draw.
+
+**Solo cost on the old map.** tests/cost.gd: the median step plus pose rose by about 70–90 µs at every sample point (for example 441 → 537 µs at the eastern dens). Removing the four workshop creatures brought it back to within about 20 µs of 0.38a: every creature is simulated everywhere in solo play, about 15 µs each on this machine.
+
+**Not verified here.** No interactive editor session: dragging props, gizmos, Inspector dropdowns, Page Down, the 1-second picture refresh and editor saves were not exercised; the generator that built the example tiles was a script, not the editor. No Mac, Apple GPU or Windows run, no packaged build with export templates, no internet play. The look of the tiles was judged in software renders only.
