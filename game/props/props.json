@@ -1,0 +1,1746 @@
+{
+ "format": "prop-shelf/1",
+ "note": "Proposed manifest for the 0.38b world workshop. Footprint circles are metres in the prop's local Godot space (x right, z toward the viewer) measured at the base of the mesh. See docs/props.md.",
+ "licence_url": "https://polyhaven.com/license",
+ "props": [
+  {
+   "id": "mossy_rock_a",
+   "path": "res://props/forest/mossy_rock_a.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy rock a",
+   "footprint": [
+    {
+     "x": 0.22,
+     "z": 0.76,
+     "r": 1.06
+    },
+    {
+     "x": -0.27,
+     "z": -0.7,
+     "r": 1.03
+    }
+   ],
+   "walk_through": false,
+   "height": 0.82,
+   "size": [
+    2.12,
+    0.82,
+    3.35
+   ],
+   "triangles": 2400,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 78102,
+   "textures": [
+    "res://props/forest/mossy_rock_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "source_asset": "rock_moss_set_01",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_01_rock01 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 11,000 to 2,400 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "mossy_rock_b",
+   "path": "res://props/forest/mossy_rock_b.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy rock b",
+   "footprint": [
+    {
+     "x": -0.11,
+     "z": -0.18,
+     "r": 1.13
+    }
+   ],
+   "walk_through": false,
+   "height": 1.04,
+   "size": [
+    2.1,
+    1.04,
+    1.94
+   ],
+   "triangles": 2399,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 73382,
+   "textures": [
+    "res://props/forest/mossy_rock_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "source_asset": "rock_moss_set_01",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_01_rock04 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 10,589 to 2,399 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "mossy_rock_c",
+   "path": "res://props/forest/mossy_rock_c.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy rock c",
+   "footprint": [
+    {
+     "x": -0.23,
+     "z": 0.65,
+     "r": 0.83
+    },
+    {
+     "x": -0.03,
+     "z": -0.71,
+     "r": 0.96
+    }
+   ],
+   "walk_through": false,
+   "height": 0.62,
+   "size": [
+    1.82,
+    0.62,
+    2.98
+   ],
+   "triangles": 2399,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 73200,
+   "textures": [
+    "res://props/forest/mossy_rock_c_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "source_asset": "rock_moss_set_01",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_01_rock05 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 16,548 to 2,399 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "mossy_rock_d",
+   "path": "res://props/forest/mossy_rock_d.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy rock d",
+   "footprint": [
+    {
+     "x": 0.1,
+     "z": -0.02,
+     "r": 0.81
+    }
+   ],
+   "walk_through": false,
+   "height": 1.02,
+   "size": [
+    1.85,
+    1.02,
+    1.48
+   ],
+   "triangles": 1999,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 67014,
+   "textures": [
+    "res://props/forest/mossy_rock_d_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_02",
+   "source_asset": "rock_moss_set_02",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_02_rock11 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 8,000 to 1,999 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "mossy_rock_e",
+   "path": "res://props/forest/mossy_rock_e.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy rock e",
+   "footprint": [
+    {
+     "x": 0.27,
+     "z": -0.03,
+     "r": 0.38
+    },
+    {
+     "x": -0.31,
+     "z": -0.03,
+     "r": 0.45
+    }
+   ],
+   "walk_through": false,
+   "height": 0.51,
+   "size": [
+    1.26,
+    0.51,
+    1.02
+   ],
+   "triangles": 1600,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 56430,
+   "textures": [
+    "res://props/forest/mossy_rock_e_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_02",
+   "source_asset": "rock_moss_set_02",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_02_rock08 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 8,000 to 1,600 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "mossy_slab",
+   "path": "res://props/forest/mossy_slab.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Mossy slab",
+   "footprint": [
+    {
+     "x": -0.08,
+     "z": 0.04,
+     "r": 0.9
+    }
+   ],
+   "walk_through": false,
+   "height": 0.74,
+   "size": [
+    2.24,
+    0.74,
+    1.59
+   ],
+   "triangles": 2000,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 64592,
+   "textures": [
+    "res://props/forest/mossy_slab_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_moss_set_02",
+   "source_asset": "rock_moss_set_02",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept rock_moss_set_02_rock10 from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 8,000 to 2,000 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "boulder",
+   "path": "res://props/forest/boulder.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Boulder",
+   "footprint": [
+    {
+     "x": 0.27,
+     "z": 0.4,
+     "r": 0.4
+    },
+    {
+     "x": 0.29,
+     "z": -0.12,
+     "r": 0.42
+    },
+    {
+     "x": 0.09,
+     "z": -0.59,
+     "r": 0.48
+    }
+   ],
+   "walk_through": false,
+   "height": 1.0,
+   "size": [
+    1.28,
+    1.0,
+    1.83
+   ],
+   "triangles": 2800,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 145804,
+   "textures": [
+    "res://props/forest/boulder_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/boulder_01",
+   "source_asset": "boulder_01",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 66,122 to 2,800 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "rock_face_a",
+   "path": "res://props/forest/rock_face_a.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Rock face a",
+   "footprint": [
+    {
+     "x": 1.69,
+     "z": 1.46,
+     "r": 0.37
+    },
+    {
+     "x": 0.94,
+     "z": 1.29,
+     "r": 0.44
+    },
+    {
+     "x": 0.19,
+     "z": 1.07,
+     "r": 0.41
+    },
+    {
+     "x": -0.55,
+     "z": 1.24,
+     "r": 0.45
+    },
+    {
+     "x": -1.29,
+     "z": 1.47,
+     "r": 0.38
+    }
+   ],
+   "walk_through": false,
+   "height": 3.57,
+   "size": [
+    4.96,
+    3.57,
+    3.83
+   ],
+   "triangles": 6499,
+   "texture": {
+    "base": 1024
+   },
+   "bytes": 235392,
+   "textures": [
+    "res://props/forest/rock_face_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_face_01",
+   "source_asset": "rock_face_01",
+   "authors": [
+    "Dario Barresi"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 20,174 to 6,499 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 1024 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "rock_face_b",
+   "path": "res://props/forest/rock_face_b.glb",
+   "category": "forest",
+   "group": "rocks",
+   "label": "Rock face b",
+   "footprint": [
+    {
+     "x": 1.06,
+     "z": 0.68,
+     "r": 0.35
+    },
+    {
+     "x": 0.61,
+     "z": 0.88,
+     "r": 0.23
+    },
+    {
+     "x": 0.16,
+     "z": 0.77,
+     "r": 0.28
+    },
+    {
+     "x": -0.29,
+     "z": 0.72,
+     "r": 0.29
+    }
+   ],
+   "walk_through": false,
+   "height": 2.49,
+   "size": [
+    2.72,
+    2.49,
+    2.14
+   ],
+   "triangles": 4500,
+   "texture": {
+    "base": 1024
+   },
+   "bytes": 180414,
+   "textures": [
+    "res://props/forest/rock_face_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/rock_face_02",
+   "source_asset": "rock_face_02",
+   "authors": [
+    "Dario Barresi",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 29,566 to 4,500 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 1024 px",
+    "softened detail and regraded toward the 'rock' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "stump_a",
+   "path": "res://props/forest/stump_a.glb",
+   "category": "forest",
+   "group": "wood",
+   "label": "Stump a",
+   "footprint": [
+    {
+     "x": 0.02,
+     "z": 0.01,
+     "r": 0.66
+    }
+   ],
+   "walk_through": false,
+   "height": 0.38,
+   "size": [
+    1.2,
+    0.38,
+    1.31
+   ],
+   "triangles": 2500,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 112526,
+   "textures": [
+    "res://props/forest/stump_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/tree_stump_01",
+   "source_asset": "tree_stump_01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 41,046 to 2,500 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'deadwood' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "stump_b",
+   "path": "res://props/forest/stump_b.glb",
+   "category": "forest",
+   "group": "wood",
+   "label": "Stump b",
+   "footprint": [
+    {
+     "x": -0.03,
+     "z": 0.01,
+     "r": 0.57
+    }
+   ],
+   "walk_through": false,
+   "height": 0.29,
+   "size": [
+    1.24,
+    0.29,
+    1.15
+   ],
+   "triangles": 2500,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 95086,
+   "textures": [
+    "res://props/forest/stump_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/tree_stump_02",
+   "source_asset": "tree_stump_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 62,345 to 2,500 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'deadwood' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "log_thin",
+   "path": "res://props/forest/log_thin.glb",
+   "category": "forest",
+   "group": "wood",
+   "label": "Log thin",
+   "footprint": [
+    {
+     "x": 1.33,
+     "z": 0.01,
+     "r": 0.21
+    },
+    {
+     "x": 0.86,
+     "z": 0.0,
+     "r": 0.22
+    },
+    {
+     "x": 0.4,
+     "z": 0.01,
+     "r": 0.19
+    },
+    {
+     "x": -0.06,
+     "z": 0.01,
+     "r": 0.22
+    },
+    {
+     "x": -0.53,
+     "z": -0.02,
+     "r": 0.23
+    }
+   ],
+   "walk_through": false,
+   "height": 0.33,
+   "size": [
+    3.64,
+    0.33,
+    0.32
+   ],
+   "triangles": 1500,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 56704,
+   "textures": [
+    "res://props/forest/log_thin_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/dead_tree_trunk",
+   "source_asset": "dead_tree_trunk",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 101,802 to 1,500 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'deadwood' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "log_fallen",
+   "path": "res://props/forest/log_fallen.glb",
+   "category": "forest",
+   "group": "wood",
+   "label": "Log fallen",
+   "footprint": [
+    {
+     "x": -0.61,
+     "z": -0.12,
+     "r": 0.24
+    },
+    {
+     "x": -0.94,
+     "z": -0.08,
+     "r": 0.3
+    },
+    {
+     "x": -1.27,
+     "z": -0.03,
+     "r": 0.31
+    }
+   ],
+   "walk_through": false,
+   "height": 0.75,
+   "size": [
+    4.18,
+    0.75,
+    1.04
+   ],
+   "triangles": 2999,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 129910,
+   "textures": [
+    "res://props/forest/log_fallen_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/dead_tree_trunk_02",
+   "source_asset": "dead_tree_trunk_02",
+   "authors": [
+    "Jenelle van Heerden",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "decimated 83,128 to 2,999 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'deadwood' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "branches",
+   "path": "res://props/forest/branches.glb",
+   "category": "forest",
+   "group": "wood",
+   "label": "Branches",
+   "footprint": [
+    {
+     "x": -0.01,
+     "z": 0.77,
+     "r": 0.19
+    },
+    {
+     "x": -0.01,
+     "z": 0.39,
+     "r": 0.18
+    },
+    {
+     "x": -0.01,
+     "z": -0.78,
+     "r": 0.28
+    }
+   ],
+   "walk_through": true,
+   "height": 0.52,
+   "size": [
+    0.49,
+    0.52,
+    1.96
+   ],
+   "triangles": 899,
+   "texture": {
+    "base": 256
+   },
+   "bytes": 46676,
+   "textures": [
+    "res://props/forest/branches_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/dry_branches_medium_01",
+   "source_asset": "dry_branches_medium_01",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept dry_branches_medium_01_a from the set",
+    "removed geometry more than 0.05 m below ground",
+    "decimated 5,933 to 899 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 256 px",
+    "softened detail and regraded toward the 'deadwood' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "fern_a",
+   "path": "res://props/plants/fern_a.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Fern a",
+   "footprint": [
+    {
+     "x": -0.01,
+     "z": 0.01,
+     "r": 0.46
+    }
+   ],
+   "walk_through": true,
+   "height": 0.43,
+   "size": [
+    0.99,
+    0.43,
+    0.89
+   ],
+   "triangles": 1800,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 63624,
+   "textures": [
+    "res://props/plants/fern_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/fern_02",
+   "source_asset": "fern_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept fern_02_b from the set",
+    "decimated 2,384 to 1,800 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "fern_b",
+   "path": "res://props/plants/fern_b.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Fern b",
+   "footprint": [
+    {
+     "x": 0.04,
+     "z": 0.08,
+     "r": 0.42
+    }
+   ],
+   "walk_through": true,
+   "height": 0.35,
+   "size": [
+    0.88,
+    0.35,
+    0.76
+   ],
+   "triangles": 1800,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 63048,
+   "textures": [
+    "res://props/plants/fern_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/fern_02",
+   "source_asset": "fern_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept fern_02_c from the set",
+    "decimated 2,248 to 1,800 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "fern_c",
+   "path": "res://props/plants/fern_c.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Fern c",
+   "footprint": [
+    {
+     "x": 0.13,
+     "z": -0.15,
+     "r": 0.14
+    },
+    {
+     "x": -0.06,
+     "z": 0.01,
+     "r": 0.22
+    }
+   ],
+   "walk_through": true,
+   "height": 0.29,
+   "size": [
+    0.55,
+    0.29,
+    0.61
+   ],
+   "triangles": 784,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 33588,
+   "textures": [
+    "res://props/plants/fern_c_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/fern_02",
+   "source_asset": "fern_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept fern_02_a from the set",
+    "decimated 784 to 784 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "grass_clump_a",
+   "path": "res://props/plants/grass_clump_a.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Grass clump a",
+   "footprint": [
+    {
+     "x": 0.01,
+     "z": 0.0,
+     "r": 0.41
+    }
+   ],
+   "walk_through": true,
+   "height": 0.32,
+   "size": [
+    0.88,
+    0.32,
+    0.97
+   ],
+   "triangles": 2999,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 211862,
+   "textures": [
+    "res://props/plants/grass_clump_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/grass_medium_01",
+   "source_asset": "grass_medium_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "arranged 11 pieces of the set into one patch",
+    "decimated 33,991 to 2,999 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "shrub_a",
+   "path": "res://props/plants/shrub_a.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Shrub a",
+   "footprint": [
+    {
+     "x": 0.13,
+     "z": -0.16,
+     "r": 0.27
+    },
+    {
+     "x": -0.11,
+     "z": -0.01,
+     "r": 0.32
+    },
+    {
+     "x": -0.33,
+     "z": 0.17,
+     "r": 0.2
+    }
+   ],
+   "walk_through": false,
+   "height": 1.5,
+   "size": [
+    1.11,
+    1.5,
+    1.28
+   ],
+   "triangles": 3000,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 104066,
+   "textures": [
+    "res://props/plants/shrub_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/shrub_02",
+   "source_asset": "shrub_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept shrub_02_b from the set",
+    "decimated 5,242 to 3,000 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "shrub_b",
+   "path": "res://props/plants/shrub_b.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Shrub b",
+   "footprint": [
+    {
+     "x": 0.01,
+     "z": 0.1,
+     "r": 0.35
+    }
+   ],
+   "walk_through": false,
+   "height": 1.2,
+   "size": [
+    1.08,
+    1.2,
+    1.1
+   ],
+   "triangles": 3000,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 102978,
+   "textures": [
+    "res://props/plants/shrub_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/shrub_02",
+   "source_asset": "shrub_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept shrub_02_d from the set",
+    "decimated 5,188 to 3,000 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "seed_spikes",
+   "path": "res://props/plants/seed_spikes.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Seed spikes",
+   "footprint": [
+    {
+     "x": -0.0,
+     "z": -0.07,
+     "r": 0.24
+    }
+   ],
+   "walk_through": true,
+   "height": 0.4,
+   "size": [
+    0.45,
+    0.4,
+    0.4
+   ],
+   "triangles": 1999,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 94544,
+   "textures": [
+    "res://props/plants/seed_spikes_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/shrub_03",
+   "source_asset": "shrub_03",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "arranged 4 pieces of the set into one patch",
+    "decimated 8,287 to 1,999 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "dandelions",
+   "path": "res://props/plants/dandelions.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Dandelions",
+   "footprint": [
+    {
+     "x": 0.0,
+     "z": -0.02,
+     "r": 0.32
+    }
+   ],
+   "walk_through": true,
+   "height": 0.16,
+   "size": [
+    0.64,
+    0.16,
+    0.5
+   ],
+   "triangles": 2500,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 160584,
+   "textures": [
+    "res://props/plants/dandelions_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/dandelion_01",
+   "source_asset": "dandelion_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "arranged 5 pieces of the set into one patch",
+    "decimated 54,764 to 2,500 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "celandine",
+   "path": "res://props/plants/celandine.glb",
+   "category": "plants",
+   "group": "plants",
+   "label": "Celandine",
+   "footprint": [
+    {
+     "x": -0.02,
+     "z": -0.01,
+     "r": 0.33
+    }
+   ],
+   "walk_through": true,
+   "height": 0.19,
+   "size": [
+    0.82,
+    0.19,
+    0.77
+   ],
+   "triangles": 2500,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 132784,
+   "textures": [
+    "res://props/plants/celandine_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/celandine_01",
+   "source_asset": "celandine_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "arranged 5 pieces of the set into one patch",
+    "decimated 8,966 to 2,500 triangles",
+    "kept the source UVs; base colour reduced to 512 px",
+    "softened detail and regraded toward the 'foliage' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "coast_rock",
+   "path": "res://props/coast/coast_rock.glb",
+   "category": "coast",
+   "group": "coast",
+   "label": "Coast rock",
+   "footprint": [
+    {
+     "x": -0.32,
+     "z": -0.06,
+     "r": 1.52
+    }
+   ],
+   "walk_through": false,
+   "height": 0.94,
+   "size": [
+    3.55,
+    0.94,
+    3.55
+   ],
+   "triangles": 6000,
+   "texture": {
+    "base": 1024
+   },
+   "bytes": 229386,
+   "textures": [
+    "res://props/coast/coast_rock_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/coast_rocks_05",
+   "source_asset": "coast_rocks_05",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "cut away the scanned soil plate below 0.1 m and sank the rest to the ground",
+    "decimated 771,724 to 6,000 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 1024 px",
+    "softened detail and regraded toward the 'coast' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "shore_rocks_a",
+   "path": "res://props/coast/shore_rocks_a.glb",
+   "category": "coast",
+   "group": "coast",
+   "label": "Shore rocks a",
+   "footprint": [
+    {
+     "x": 0.03,
+     "z": 3.68,
+     "r": 1.26
+    },
+    {
+     "x": 0.2,
+     "z": 1.91,
+     "r": 1.09
+    },
+    {
+     "x": 0.75,
+     "z": 0.14,
+     "r": 1.0
+    },
+    {
+     "x": 0.51,
+     "z": -1.65,
+     "r": 1.34
+    },
+    {
+     "x": -0.04,
+     "z": -3.44,
+     "r": 1.07
+    }
+   ],
+   "walk_through": false,
+   "height": 0.92,
+   "size": [
+    3.38,
+    0.92,
+    10.33
+   ],
+   "triangles": 8000,
+   "texture": {
+    "base": 1024
+   },
+   "bytes": 310696,
+   "textures": [
+    "res://props/coast/shore_rocks_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/coast_land_rocks_02",
+   "source_asset": "coast_land_rocks_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "cut away the scanned soil plate below 0.3 m and sank the rest to the ground",
+    "decimated 1,291,146 to 8,000 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 1024 px",
+    "softened detail and regraded toward the 'coast' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "shore_rocks_b",
+   "path": "res://props/coast/shore_rocks_b.glb",
+   "category": "coast",
+   "group": "coast",
+   "label": "Shore rocks b",
+   "footprint": [
+    {
+     "x": 1.93,
+     "z": 0.22,
+     "r": 2.52
+    },
+    {
+     "x": -1.59,
+     "z": -0.35,
+     "r": 2.72
+    }
+   ],
+   "walk_through": false,
+   "height": 1.04,
+   "size": [
+    9.0,
+    1.04,
+    5.68
+   ],
+   "triangles": 8000,
+   "texture": {
+    "base": 1024
+   },
+   "bytes": 288848,
+   "textures": [
+    "res://props/coast/shore_rocks_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/coast_land_rocks_03",
+   "source_asset": "coast_land_rocks_03",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "removed geometry more than 0.05 m below ground",
+    "cut away the scanned soil plate below 0.3 m and sank the rest to the ground",
+    "decimated 1,096,655 to 8,000 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 1024 px",
+    "softened detail and regraded toward the 'coast' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "wine_barrel",
+   "path": "res://props/dock/wine_barrel.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Wine barrel",
+   "footprint": [
+    {
+     "x": 0.0,
+     "z": -0.01,
+     "r": 0.33
+    }
+   ],
+   "walk_through": false,
+   "height": 0.88,
+   "size": [
+    0.76,
+    0.88,
+    0.77
+   ],
+   "triangles": 1200,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 87002,
+   "textures": [
+    "res://props/dock/wine_barrel_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wine_barrel_01",
+   "source_asset": "wine_barrel_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 10,820 to 1,200 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "barrel_a",
+   "path": "res://props/dock/barrel_a.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Barrel a",
+   "footprint": [
+    {
+     "x": 0.0,
+     "z": 0.0,
+     "r": 0.34
+    }
+   ],
+   "walk_through": false,
+   "height": 0.91,
+   "size": [
+    0.76,
+    0.91,
+    0.76
+   ],
+   "triangles": 1400,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 115502,
+   "textures": [
+    "res://props/dock/barrel_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_barrels_01",
+   "source_asset": "wooden_barrels_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept wooden_barrels_01_barrel01 from the set",
+    "decimated 11,184 to 1,400 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "barrel_b",
+   "path": "res://props/dock/barrel_b.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Barrel b",
+   "footprint": [
+    {
+     "x": 0.01,
+     "z": 0.0,
+     "r": 0.36
+    }
+   ],
+   "walk_through": false,
+   "height": 0.92,
+   "size": [
+    0.76,
+    0.92,
+    0.76
+   ],
+   "triangles": 1400,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 116560,
+   "textures": [
+    "res://props/dock/barrel_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_barrels_01",
+   "source_asset": "wooden_barrels_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "kept wooden_barrels_01_barrel02 from the set",
+    "decimated 11,278 to 1,400 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "crate_a",
+   "path": "res://props/dock/crate_a.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Crate a",
+   "footprint": [
+    {
+     "x": 0.27,
+     "z": -0.01,
+     "r": 0.2
+    },
+    {
+     "x": -0.27,
+     "z": -0.01,
+     "r": 0.2
+    }
+   ],
+   "walk_through": false,
+   "height": 0.37,
+   "size": [
+    0.86,
+    0.37,
+    0.43
+   ],
+   "triangles": 1200,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 85918,
+   "textures": [
+    "res://props/dock/crate_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_crate_01",
+   "source_asset": "wooden_crate_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 6,576 to 1,200 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "crate_b",
+   "path": "res://props/dock/crate_b.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Crate b",
+   "footprint": [
+    {
+     "x": -0.0,
+     "z": 0.37,
+     "r": 0.3
+    },
+    {
+     "x": -0.0,
+     "z": -0.37,
+     "r": 0.29
+    }
+   ],
+   "walk_through": false,
+   "height": 0.47,
+   "size": [
+    0.53,
+    0.47,
+    1.15
+   ],
+   "triangles": 1200,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 74092,
+   "textures": [
+    "res://props/dock/crate_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_crate_02",
+   "source_asset": "wooden_crate_02",
+   "authors": [
+    "James Ray Cock",
+    "Jurita Burger"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 5,176 to 1,200 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "bucket_a",
+   "path": "res://props/dock/bucket_a.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Bucket a",
+   "footprint": [
+    {
+     "x": 0.0,
+     "z": -0.0,
+     "r": 0.16
+    }
+   ],
+   "walk_through": false,
+   "height": 0.54,
+   "size": [
+    0.37,
+    0.54,
+    0.34
+   ],
+   "triangles": 900,
+   "texture": {
+    "base": 256
+   },
+   "bytes": 52944,
+   "textures": [
+    "res://props/dock/bucket_a_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_bucket_01",
+   "source_asset": "wooden_bucket_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 5,116 to 900 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 256 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "bucket_b",
+   "path": "res://props/dock/bucket_b.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Bucket b",
+   "footprint": [
+    {
+     "x": 0.0,
+     "z": 0.0,
+     "r": 0.25
+    }
+   ],
+   "walk_through": false,
+   "height": 0.36,
+   "size": [
+    0.62,
+    0.36,
+    0.63
+   ],
+   "triangles": 899,
+   "texture": {
+    "base": 256
+   },
+   "bytes": 68496,
+   "textures": [
+    "res://props/dock/bucket_b_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_bucket_02",
+   "source_asset": "wooden_bucket_02",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 7,252 to 899 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 256 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "basket_lidded",
+   "path": "res://props/dock/basket_lidded.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Basket lidded",
+   "footprint": [
+    {
+     "x": 0.06,
+     "z": -0.01,
+     "r": 0.08
+    },
+    {
+     "x": -0.06,
+     "z": 0.01,
+     "r": 0.09
+    }
+   ],
+   "walk_through": false,
+   "height": 0.17,
+   "size": [
+    0.29,
+    0.17,
+    0.22
+   ],
+   "triangles": 1000,
+   "texture": {
+    "base": 256
+   },
+   "bytes": 46636,
+   "textures": [
+    "res://props/dock/basket_lidded_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wicker_basket_02",
+   "source_asset": "wicker_basket_02",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 17,850 to 1,000 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 256 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "lantern",
+   "path": "res://props/dock/lantern.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Lantern",
+   "footprint": [
+    {
+     "x": -0.0,
+     "z": -0.01,
+     "r": 0.13
+    }
+   ],
+   "walk_through": false,
+   "height": 0.59,
+   "size": [
+    0.25,
+    0.59,
+    0.26
+   ],
+   "triangles": 1200,
+   "texture": {
+    "base": 256
+   },
+   "bytes": 76210,
+   "textures": [
+    "res://props/dock/lantern_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/wooden_lantern_01",
+   "source_asset": "wooden_lantern_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 8,321 to 1,200 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 256 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  },
+  {
+   "id": "chest",
+   "path": "res://props/dock/chest.glb",
+   "category": "dock",
+   "group": "dock",
+   "label": "Chest",
+   "footprint": [
+    {
+     "x": 0.22,
+     "z": -0.0,
+     "r": 0.32
+    },
+    {
+     "x": -0.22,
+     "z": -0.0,
+     "r": 0.32
+    }
+   ],
+   "walk_through": false,
+   "height": 0.61,
+   "size": [
+    0.94,
+    0.61,
+    0.51
+   ],
+   "triangles": 2496,
+   "texture": {
+    "base": 512
+   },
+   "bytes": 138322,
+   "textures": [
+    "res://props/dock/chest_base.webp"
+   ],
+   "source": "https://polyhaven.com/a/treasure_chest",
+   "source_asset": "treasure_chest",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "modifications": [
+    "decimated 103,330 to 2,499 triangles",
+    "filled unbaked texels and the gaps between UV islands from their neighbours",
+    "smoothed the reduced mesh (2 volume-preserving passes)",
+    "re-unwrapped and baked base colour from the full scan at 512 px",
+    "softened detail and regraded toward the 'goods' palette",
+    "one material, roughness 1, no metal; origin at ground centre"
+   ]
+  }
+ ]
+}
