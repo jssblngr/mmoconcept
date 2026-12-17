@@ -57,7 +57,7 @@ func run():
 	check(b.archive.valid_ledger(saved),"exhausted material is valid")
 	var resumed := Book.new()
 	resumed.restore_record(saved)
-	check(resumed.learn(f.BRISTLEBACK)==0 and resumed.absorb(10)==0 and resumed.practice==640 and not resumed.reserve,"no gains after restore")
+	check(resumed.learn(f.FORMS.bristleback)==0 and resumed.absorb(10)==0 and resumed.practice==640 and not resumed.reserve,"no gains after restore")
 	b.collect("guard","Footwork")
 	check(b.completed("Footwork")==0 and not b.absorb(20),"renewal resets set only and requires activation")
 	b.manage("Footwork","train")
@@ -89,7 +89,7 @@ func run():
 		novice.collect(pair[0],pair[1])
 		check(novice.manage(pair[1],"train"),"start "+pair[1])
 		for i in 200:
-			novice.learn(f.BRISTLEBACK)
+			novice.learn(f.FORMS.bristleback)
 			if not novice.focus:
 				break
 		check(novice.exhausted==pair[1],"reachable on bristlebacks "+pair[1])

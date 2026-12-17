@@ -32,7 +32,7 @@ func run():
 		w.action(g,2,"answer","care",role)
 		w.action(g,3,"answer","care","pledge "+role)
 		check(b.profession=="Traveller" and not b.stone,"early refusal")
-		b.learn(f.RAT)
+		b.learn(f.FORMS.rat)
 		b.collect("master","Renewal")
 		b.manage("Renewal","train")
 		w.action(g,4,"answer","care","pledge "+role)
@@ -76,7 +76,7 @@ func run():
 	b.profession = "Fighter"
 	b.collect("guard","Poise")
 	b.manage("Poise","train")
-	b.learn(f.RAT)
+	b.learn(f.FORMS.rat)
 	f.motion.point = beside
 	f.player.health = 41
 	b.save()

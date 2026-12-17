@@ -110,7 +110,7 @@ func run():
 		world.join(role,world.people.size()+2)
 		var g = world.people[role]
 		g.fight.rng.seed = 123
-		g.book.learn(g.fight.RAT)
+		g.book.learn(g.fight.FORMS.rat)
 		g.book.reviewing = role
 		g.book.choose(role)
 		g.fight.motion.point = map.START+Vector2(3,-1 if role=="Fighter" else 0)

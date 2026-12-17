@@ -319,7 +319,12 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 				continue
 			var spot := [snappedf(at.x,.001),snappedf(at.y,.001)]
 			match kind:
-				"den": found.dens.append({"name":name,"creature":str(child.creature),"count":int(child.count),"at":spot})
+				"den":
+					var den := {"name":name,"creature":str(child.creature),"count":int(child.count),"at":spot}
+					# Written only when set, so a den without one bakes as before.
+					if str(child.variant).strip_edges()!="":
+						den["variant"] = str(child.variant)
+					found.dens.append(den)
 				"resident":
 					found.residents.append({"name":name,"resident":str(child.resident),"at":spot})
 					# Solid like the old map's residents (landscape.solid r .24).

@@ -39,7 +39,7 @@ var segments: Array[AABB] = []
 var loose: Array[Vector3] = []    # circles that are not part of a straight run
 var prop_circles := 0             # circles[0 .. prop_circles) come from the bakes
 var circle_groups := PackedInt32Array()  # how many of those each prop (or marker) gave, in order
-var dens := []           # {tile, name, creature, count, at}
+var dens := []           # {tile, name, creature, count, variant, at}
 var residents := {}      # resident id -> {tile, name, at}
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -177,7 +177,7 @@ func add(key: Vector2i,data: Dictionary):
 	elif circles.size()>before:
 		circle_groups.append(circles.size()-before)
 	for d in data.get("dens",[]):
-		dens.append({"tile":key,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"at":point(d.get("at"))})
+		dens.append({"tile":key,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"variant":str(d.get("variant","")),"at":point(d.get("at"))})
 	for d in data.get("residents",[]):
 		var id := str(d.get("resident",""))
 		var entry := {"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))}
@@ -567,6 +567,12 @@ func check() -> Array[String]:
 		var where := 'den "%s"' % d.name
 		if not creatures.has(d.creature):
 			found.append('%s, %s: creature "%s" is not in data/creatures.json.%s' % [label(d.tile),where,d.creature,guess(Checker,d.creature,creatures.keys())])
+		elif str(d.variant).strip_edges()!="":
+			var kinds: Dictionary = Content.data("creatures")
+			if kinds.has(d.creature) and load("res://encounter.gd").read_mix(kinds[d.creature],d.variant)==null:
+				var ids: Array = kinds[d.creature].forms.map(func(f): return f.id)
+				var first: String = str(d.variant).split(",")[0].split(":")[0].strip_edges()
+				found.append('%s, %s: variant "%s" should be one of %s, or a mix such as "%s: 3, %s: 1".%s' % [label(d.tile),where,d.variant,", ".join(ids),ids[0],ids[-1],guess(Checker,first,ids)])
 		if d.count<1 or d.count>12:
 			found.append('%s, %s: count should be 1 to 12, not %d.' % [label(d.tile),where,d.count])
 		if blocked(d.at):

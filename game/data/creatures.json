@@ -1,35 +1,170 @@
 {
-	"about": "Creatures. Their display names are in names.json. Times are seconds, distances metres, speeds metres per second. health is how many hits it takes (whole numbers). xp is the experience one kill gives a fresh traveller; limit is the practice at which it stops teaching (both whole numbers). drops: the chance of each item (from items.json) per kill, 0 to 1. Where they live is set by den markers on the world tiles (world/tiles), not here.",
+	"about": "Creatures. Each kind has a habit (how it behaves, from the list under habits), a shape (how it is drawn), the settings below and one or more variants. Display names are in names.json under creatures, one per variant id. Times are seconds, distances metres, speeds metres per second. Where they live is set by den markers on the world tiles (world/tiles), not here. Nothing here is ever shown to players as a number.",
+	"settings": {
+		"habit": "How it behaves: one of the habits below. A new habit needs a programmer.",
+		"shape": "How it is drawn: rodent, weaver, hopper, crab, stoat, strider, hound or mossback. A new shape needs a programmer.",
+		"health": "How many hits it takes (a whole number).",
+		"radius": "Its body, for spacing from other creatures.",
+		"hold_off": "How close a traveller can come to its centre. Swings reach a little beyond this, and so do its bites.",
+		"underfoot": "Optional, true or false. Small enough to slip past a traveller standing still (it only holds you off while you press into it) and to be jostled aside by its den-mates.",
+		"errand": "Optional, true or false. Counts toward the host's first-wage errand.",
+		"respawn": "Seconds after it falls before it is back.",
+		"spread": "How far from its den marker it comes back after falling.",
+		"xp": "The experience one kill gives a fresh traveller (a whole number).",
+		"limit": "The practice at which it stops teaching (a whole number).",
+		"drops": "The chance of each item (from items.json) per kill, 0 to 1.",
+		"return_speed": "How fast it goes home after a chase (for skittish creatures: how fast it forages).",
+		"variants": "Its variants, by id. The first is the usual one. Each has weight (how often a den without its own mix raises it, compared with the others), tint (a hex colour its coat is shaded towards; ffffff leaves it alone) and scale (its size; 1 is the usual size, and radius and hold_off grow with it). A variant may also change any number above or in its habit, and its drops. Its id is also its name id in names.json."
+	},
+	"habits": {
+		"skittish": {
+			"about": "Keeps to its den and forages in short dashes. Runs from a traveller who comes near, but never further than its den allows. Cornered, with a traveller on top of it, it turns and bites if it has any damage; with damage 0 it only cowers.",
+			"settings": {
+				"forage_beat": "Seconds between foraging dashes.",
+				"forage_reach": "How far from its den each dash goes.",
+				"flee_radius": "How close a traveller comes before it runs (0: it never runs).",
+				"flee_speed": "How fast it runs.",
+				"flee_leash": "How far from its den it will run.",
+				"damage": "Health one bite takes from a traveller who is not guarding (0: it never bites).",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between turning on a traveller and the first bite."
+			}
+		},
+		"territorial": {
+			"about": "Walks short forays around its den. Wakes when a traveller comes near, chases, gives up when they get far enough away or it strays too far from home, and walks back.",
+			"settings": {
+				"aggro_radius": "How close a traveller comes before it wakes.",
+				"wake_leash": "It only wakes for a traveller this close to its home.",
+				"chase_speed": "How fast it chases.",
+				"give_up_distance": "It gives up once its quarry is this far ahead.",
+				"leash": "It gives up once its quarry is this far from its home.",
+				"patrol_speed": "How fast it walks its forays.",
+				"patrol_reach": "How far each foray goes.",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between waking and the first bite."
+			}
+		},
+		"pack": {
+			"about": "Like territorial, but when one of a den wakes or is struck, its den-mates nearby join the chase.",
+			"settings": {
+				"aggro_radius": "How close a traveller comes before one wakes.",
+				"wake_leash": "It only wakes for a traveller this close to its home.",
+				"chase_speed": "How fast it chases.",
+				"give_up_distance": "It gives up once its quarry is this far ahead.",
+				"leash": "It gives up once its quarry is this far from its home.",
+				"patrol_speed": "How fast it walks its forays.",
+				"patrol_reach": "How far each foray goes.",
+				"call_radius": "Den-mates this close to a chasing one join in.",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between waking and the first bite."
+			}
+		},
+		"ambusher": {
+			"about": "Lies still and half hidden at its den until a traveller comes close, then rushes out in a short, fierce chase and goes back to hiding.",
+			"settings": {
+				"aggro_radius": "How close a traveller comes before it rushes out.",
+				"wake_leash": "It only rushes out for a traveller this close to its home.",
+				"chase_speed": "How fast it rushes.",
+				"give_up_distance": "It gives up once its quarry is this far ahead.",
+				"leash": "It gives up once its quarry is this far from its home.",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between rushing out and the first bite."
+			}
+		},
+		"roamer": {
+			"about": "Wanders a long round from its den, back and forth along a line of open ground, often across several tiles. Chases a long way from wherever it noticed you, then goes back the way it came and carries on.",
+			"settings": {
+				"aggro_radius": "How close a traveller comes before it gives chase.",
+				"wake_leash": "It only gives chase for a traveller this close to where it is.",
+				"chase_speed": "How fast it chases.",
+				"give_up_distance": "It gives up once its quarry is this far ahead.",
+				"leash": "It gives up once its quarry is this far from where the chase began.",
+				"patrol_speed": "How fast it wanders.",
+				"loop_radius": "How far from its den its round goes.",
+				"loop_points": "How many stops its round has (a whole number, 2 to 12).",
+				"damage": "Health one bite takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
+				"bite_interval": "Seconds between bites.",
+				"wake_delay": "Seconds between giving chase and the first bite."
+			}
+		},
+		"sentinel": {
+			"about": "Stands its ground. Turns to watch a traveller who comes near, attacks one who comes closer, and never follows far.",
+			"settings": {
+				"watch_radius": "How close a traveller comes before it turns to watch.",
+				"aggro_radius": "How close a traveller comes before it attacks.",
+				"wake_leash": "It only attacks a traveller this close to its post.",
+				"chase_speed": "How fast it closes in.",
+				"give_up_distance": "It stops once its quarry is this far away.",
+				"leash": "It stops once its quarry is this far from its post.",
+				"damage": "Health one blow takes from a traveller who is not guarding.",
+				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
+				"bite_interval": "Seconds between blows.",
+				"wake_delay": "Seconds between noticing and the first blow."
+			}
+		}
+	},
 	"creatures": {
 		"rat": {
+			"habit": "skittish",
+			"shape": "rodent",
+			"underfoot": true,
+			"errand": true,
 			"health": 1,
-			"return_speed": 1.6,
 			"radius": 0.11,
+			"hold_off": 0.55,
 			"respawn": 26.0,
 			"spread": 1.15,
 			"xp": 12,
 			"limit": 180,
-			"drops": {"grain": 0.09}
+			"drops": {"grain": 0.09},
+			"return_speed": 1.6,
+			"forage_beat": 1.8,
+			"forage_reach": 0.72,
+			"flee_radius": 0.0,
+			"flee_speed": 0.0,
+			"flee_leash": 0.0,
+			"damage": 0.0,
+			"guard_reduction": 0.0,
+			"bite_interval": 1.0,
+			"wake_delay": 0.0,
+			"variants": {
+				"rat": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
 		},
 		"bristleback": {
+			"habit": "territorial",
+			"shape": "weaver",
 			"health": 5,
 			"radius": 0.7,
+			"hold_off": 1.25,
 			"respawn": 45.0,
 			"spread": 2.4,
 			"xp": 40,
 			"limit": 2400,
 			"drops": {"silk": 0.22},
+			"return_speed": 3.0,
 			"wake_delay": 0.6,
 			"bite_interval": 1.45,
 			"chase_speed": 2.45,
-			"return_speed": 3.0,
 			"aggro_radius": 6.0,
 			"patrol_speed": 1.15,
+			"patrol_reach": 5.4,
 			"leash": 11.0,
 			"give_up_distance": 7.0,
 			"wake_leash": 10.0,
 			"damage": 16.0,
-			"guard_reduction": 7.0
+			"guard_reduction": 7.0,
+			"variants": {
+				"bristleback": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
+			}
 		}
 	}
 }

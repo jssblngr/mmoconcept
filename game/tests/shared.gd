@@ -260,8 +260,13 @@ func load_sample(count):
 			start = Time.get_ticks_usec()
 			bytes = var_to_bytes(w.snapshot()).size()
 			wire.append(Time.get_ticks_usec()-start)
+	# Since 0.36 a viewer is sent only what lies within 50 m, packed by
+	# protocol.gd, so the budget applies to that. The in-process frame above
+	# keeps a slot for every creature in the world, grows with the number of
+	# dens (0.39) and is only timed.
 	if count==2:
-		check(bytes<=1300,"two-player snapshot budget")
+		var viewed := Protocol.encode_snapshot(w.snapshot(w.people.values()[0]),w.habitat.actors).size()
+		check(viewed<=1300,"two-player snapshot budget (%d bytes sent to one viewer)" % viewed)
 	samples.sort()
 	wire.sort()
 	print("Synthetic ",count," tick median/p95 us ",samples[45],"/",samples[85]," snapshot median us ",wire[15]," bytes ",bytes)

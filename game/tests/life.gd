@@ -81,7 +81,7 @@ func run():
 		scene.manage_lesson("Endurance","train")
 		# The malt yard's rats, as the old town's five: five kills, waiting
 		# for the four to return when needed.
-		var rats: Array = scene.fight.actors.filter(func(s): return s.definition==scene.fight.RAT)
+		var rats: Array = scene.fight.actors.filter(func(s): return s.definition==scene.fight.FORMS.rat)
 		rats.sort_custom(func(a,b): return a.habitat.distance_to(m.START)<b.habitat.distance_to(m.START))
 		rats = rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
 		walk(m.resume(rats[0].habitat))

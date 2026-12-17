@@ -57,7 +57,7 @@ func check_independence():
 
 func check_wildlife():
 	reset()
-	var rat = fight.actors.filter(func(s): return s.definition==Encounter.RAT)[2]
+	var rat = fight.actors.filter(func(s): return s.definition==Encounter.FORMS.rat)[2]
 	var start: Vector2 = rat.den
 	world.point = start
 	var rolls: int = fight.rng.state

@@ -69,11 +69,11 @@ func run():
 		check(not scene.talk.visible and b.glints==16,"out of range")
 	check(scene.Residents.nearest(scene.Residents.PEOPLE.master.place+Vector2(.8,1.95))=="master","closest speaker")
 	b.rolls.seed = 527
-	for kind in [Encounter.RAT,Encounter.BRISTLEBACK]:
+	for kind in [Encounter.FORMS.rat,Encounter.FORMS.bristleback]:
 		var drops := 0
 		for i in 2000:
 			for item in b.spoils(kind):
-				check(item==("grain" if kind==Encounter.RAT else "silk"),"appropriate material")
+				check(item==("grain" if kind==Encounter.FORMS.rat else "silk"),"appropriate material")
 				drops += 1
 		print(kind.name," drops per 2000 ",drops)
 		check(drops>0 and drops<600,"most give nothing")

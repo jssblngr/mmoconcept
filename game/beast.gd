@@ -2,7 +2,18 @@ extends MultiMeshInstance3D
 
 # A single batch per animal. All dimensions below are local metres, nose toward -Z.
 static var shape: SphereMesh
-var rat := false
+# The kind's shape (creatures.json), and the size it is drawn at before a
+# variant's scale: the rat model is built large and drawn at .39.
+var form := "weaver"
+var pace := 5.6
+var base := 1.0
+var coat := Color.WHITE
+var size := 1.0
+# Shadow footprint and how many spheres each shape needs at most.
+const SHAPES := {
+	"rodent":{"base":.39,"pace":31.0,"shadow":[1.25,.42],"parts":48},
+	"weaver":{"base":1.0,"pace":5.6,"shadow":[1.7,.55],"parts":112},
+}
 var last := Vector2.ZERO
 var stride := 0.0
 var moving := 0.0
@@ -11,22 +22,25 @@ var collapse := 0.0
 var tint := 0.0
 var offset := Vector3.ZERO
 
-func build(small: bool):
-	rat = small
-	preload("res://daylight.gd").footing(self,1.25 if small else 1.7,.42 if small else .55)  # rats draw at .39 scale
+func build(definition: Dictionary):
+	form = definition.shape if SHAPES.has(definition.shape) else "weaver"
+	var look: Dictionary = SHAPES[form]
+	base = look.base
+	pace = look.pace
+	preload("res://daylight.gd").footing(self,look.shadow[0]*definition.scale,look.shadow[1]*definition.scale)
 	if not shape:
 		shape = SphereMesh.new()
 		shape.radial_segments = 10
 		shape.rings = 5
-		var coat := StandardMaterial3D.new()
-		coat.vertex_color_use_as_albedo = true
-		coat.roughness = .78
-		shape.material = coat
+		var skin := StandardMaterial3D.new()
+		skin.vertex_color_use_as_albedo = true
+		skin.roughness = .78
+		shape.material = skin
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
 	multimesh.mesh = shape
-	multimesh.instance_count = 48 if rat else 112
+	multimesh.instance_count = look.parts
 
 func reset_stride():
 	last = Vector2.ZERO
@@ -36,7 +50,7 @@ func reset_stride():
 
 func oval(p: Vector3, dims: Vector3, color: String, axis := Basis.IDENTITY):
 	multimesh.set_instance_transform(index,Transform3D(axis.scaled_local(dims),p))
-	multimesh.set_instance_color(index,Color(color).lerp(Color("ffc082"),tint))
+	multimesh.set_instance_color(index,(Color(color)*coat).lerp(Color("ffc082"),tint))
 	index += 1
 
 func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
@@ -44,6 +58,8 @@ func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
 
 func show_state(s,land,dt:=0.0):
 	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
+	coat = s.definition.tint
+	size = s.definition.scale
 	if not visible:
 		reset_stride()
 		return
@@ -52,7 +68,7 @@ func show_state(s,land,dt:=0.0):
 		last = s.point
 		rotation.y = yaw
 	var travel := last.distance_to(s.point)
-	stride += travel*(31 if rat else 5.6)
+	stride += travel*pace
 	moving = move_toward(moving,1 if travel>.001 else 0,dt*9)
 	last = s.point
 	var spot: Vector3 = land.at(s.point.x,s.point.y)
@@ -66,12 +82,11 @@ func show_state(s,land,dt:=0.0):
 	var bite := sin(PI*s.lunge/.28)*(1-collapse)
 	offset = Vector3(0,.011*sin(s.clock*4)+.07*bite-.06*tint,-.32*bite+.15*tint)
 	index = 0
-	if rat:
-		rodent(s.clock)
-	else:
-		weaver(s.clock)
+	match form:
+		"rodent": rodent(s.clock)
+		_: weaver(s.clock)
 	multimesh.visible_instance_count = index
-	scale = Vector3.ONE*(.39 if rat else 1.0)*(1-.99*smoothstep(.63,.86,s.dead_time))
+	scale = Vector3.ONE*base*size*(1-.99*smoothstep(.63,.86,s.dead_time))
 
 func rodent(t: float):
 	# A sloping back, heavy haunches and a low wedge of a muzzle.

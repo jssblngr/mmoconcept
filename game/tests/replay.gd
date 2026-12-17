@@ -25,13 +25,10 @@ func replay(world,historical_radius:=0.0) -> String:
 	world.point = world.START
 	world.velocity = Vector2.ZERO
 	var fight := Encounter.new(world)
-	# The traced pair: the first two bristlebacks sharing a den (in the west
-	# region, the Gloamholt nests), as the old town's two spiders were.
-	var pair := []
-	for a in fight.spiders:
-		for b in fight.spiders:
-			if pair.is_empty() and a!=b and a.habitat.distance_to(b.habitat)<10:
-				pair = [a,b]
+	# The traced pair: the two bristlebacks of the Gloamholt nests den (tile
+	# 15_13), as the old town's two spiders were. Found by the den's name so
+	# that other dens can come and go.
+	var pair: Array = Encounter.from_den(fight.spiders,"HoltNests","15_13")
 	# The second stands 8.5 m north-west of the first, so the withdrawal
 	# passes it between the historical and the wider radius: the wider trace
 	# includes a pursuit, as the old town's did.

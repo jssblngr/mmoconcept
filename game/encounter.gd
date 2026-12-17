@@ -7,17 +7,18 @@ signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
 const Map = preload("res://world/map.gd")
-# Creature definitions live in data/creatures.json, names in data/names.json,
-# dens on the workshop tiles (den markers).
-static var CREATURES: Dictionary = Content.data("creatures")
-static var RAT: Dictionary = CREATURES.rat.kind
-static var BRISTLEBACK: Dictionary = CREATURES.bristleback.kind
+# Creature kinds live in data/creatures.json, names in data/names.json, dens
+# on the workshop tiles (den markers). A kind is numbers plus a habit; every
+# habit is implemented below and nothing here names a particular kind.
+static var KINDS: Dictionary = Content.data("creatures")
+# Every variant of every kind by its id (rat, bristleback, ...).
+static var FORMS: Dictionary = forms_by_id()
 const CONTACT := 1.25
 const NORTH := Vector2(0,1)
-# How far a creature from a wild den roams on patrol.
-const WILD_REACH := 5.4
-# Rats keep closer to home.
-const YARD_REACH := 2.75
+# A chase leaves a crumb this often, so a creature can walk back the way it
+# came (over a bridge or a ford) when the straight way home is blocked.
+const CRUMB := 1.5
+const CRUMBS := 160
 
 class Creature:
 	var home: Vector2
@@ -41,14 +42,33 @@ class Creature:
 	# Placed by a den marker on a workshop tile (world/map.gd). Since 0.38c
 	# every creature is.
 	var tile := false
-	# Not a rat: roams WILD_REACH on patrol and does not shuffle aside while
-	# standing still.
-	var wild := false
 	# The same number on every client and the server for as long as its den
 	# exists: from the tile, the den marker's name and its place in the den,
 	# so a den added in one tile does not renumber the rest. Snapshots
 	# address creatures by it. Never 0.
 	var id := 0
+	# "tile/den name/place in den", the text the id is made from. Tests and
+	# tools find a den's creatures by it.
+	var origin := ""
+	# Every variant of its kind, in data order, and which one it is now.
+	var forms: Array = []
+	var form := 0
+	# How often its den raises each variant; one per form.
+	var mix: Array = []
+	# Times it has been placed, so each return rolls its variant afresh.
+	var generation := 0
+	# Den-mates, for a pack.
+	var mates: Array = []
+	# A roamer's round, walked out and back.
+	var round_points := PackedVector2Array()
+	var stop := 0
+	var stop_step := 1
+	# Where a chase went, to walk back along when the way home is blocked.
+	var trail := PackedVector2Array()
+	var retracing := false
+	var stuck := 0.0
+	# A skittish creature that cannot get away.
+	var pinned := 0.0
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -69,7 +89,8 @@ class Creature:
 
 	# One fixed-width block per actor in roster order, without Variant
 	# headers per field. Only presentation timers lose double precision.
-	const WIDTH := 9
+	# The last is the variant, which anyone can see by looking at it.
+	const WIDTH := 10
 
 	func pack_into(data: PackedFloat32Array, offset: int):
 		data[offset] = point.x
@@ -81,6 +102,7 @@ class Creature:
 		data[offset+6] = flash
 		data[offset+7] = lunge
 		data[offset+8] = dead_time
+		data[offset+9] = form
 
 	func read_from(data: PackedFloat32Array, offset: int):
 		point = Vector2(data[offset],data[offset+1])
@@ -90,6 +112,10 @@ class Creature:
 		flash = data[offset+6]
 		lunge = data[offset+7]
 		dead_time = data[offset+8]
+		var f := int(data[offset+9])
+		if f!=form and f>=0 and f<forms.size():
+			form = f
+			definition = forms[f]
 
 var spiders: Array[Creature] = []
 var actors: Array[Creature] = []
@@ -102,6 +128,13 @@ var engaged: Creature
 var events: Array[String] = []
 var message_time := 0.0
 
+static func forms_by_id() -> Dictionary:
+	var out := {}
+	for kind in KINDS.values():
+		for f in kind.forms:
+			out[f.id] = f
+	return out
+
 func _init(map_motion: Motion = Motion.new()):
 	motion = map_motion
 	var map = Map.shared()
@@ -109,21 +142,83 @@ func _init(map_motion: Motion = Motion.new()):
 	# client and the server because they read the same baked files.
 	var used := {}
 	for den in map.dens:
-		if not CREATURES.has(den.creature) or not den.at.is_finite():
+		if not KINDS.has(den.creature) or not den.at.is_finite():
 			continue
-		var kind: Dictionary = CREATURES[den.creature].kind
+		var kind: Dictionary = KINDS[den.creature]
+		if kind.forms.is_empty():
+			continue
+		var mix := den_mix(kind,str(den.get("variant","")))
 		var count := clampi(den.count,1,12)
+		var pack: Array = []
 		for i in count:
-			var creature := Creature.new(kind,den_home(den,kind,i,count))
+			var creature := Creature.new(kind.forms[0],den_home(den,kind.forms[0],i,count))
 			creature.tile = true
-			# Rats keep to their yard and shuffle aside; everything else roams.
-			creature.wild = kind!=RAT
-			creature.id = stable_id("%s/%s/%d" % [Map.tile_name(den.tile),den.name,i],used)
-			if kind==RAT:
+			creature.origin = "%s/%s/%d" % [Map.tile_name(den.tile),den.name,i]
+			creature.id = stable_id(creature.origin,used)
+			creature.forms = kind.forms
+			creature.mix = mix
+			choose_form(creature)
+			creature.health = creature.definition.health
+			creature.cooldown = creature.definition.wake_delay
+			if kind.habit=="skittish":
 				creature.clock = den.at.x*2.7+i
+			if kind.habit=="roamer":
+				plan_round(creature)
 			actors.append(creature)
-			if kind!=RAT:
+			pack.append(creature)
+			if kind.bites:
 				spiders.append(creature)
+		for creature in pack:
+			creature.mates = pack
+
+# A den's weights for each variant of its kind. Empty text keeps the kind's
+# own weights; one variant id raises only that; "a: 3, b: 1" mixes.
+# world/map.gd reports a mix it cannot read; here it falls back.
+static func den_mix(kind: Dictionary,text: String) -> Array:
+	var parsed = read_mix(kind,text)
+	return parsed if parsed is Array else kind.weights.duplicate()
+
+# Null when the text names a variant the kind does not have, or a weight
+# that is not a number. Shared with world/map.gd's check.
+static func read_mix(kind: Dictionary,text: String):
+	if text.strip_edges()=="":
+		return kind.weights.duplicate()
+	var ids: Array = kind.forms.map(func(f): return f.id)
+	var weights := []
+	weights.resize(ids.size())
+	weights.fill(0.0)
+	for part in text.split(",",false):
+		var pair := part.split(":")
+		var v := pair[0].strip_edges()
+		if not v in ids or pair.size()>2:
+			return null
+		var w := 1.0
+		if pair.size()==2:
+			if not pair[1].strip_edges().is_valid_float():
+				return null
+			w = pair[1].strip_edges().to_float()
+		weights[ids.find(v)] += maxf(0,w)
+	return weights if weights.any(func(w): return w>0) else null
+
+# Which variant a creature is this time it is placed: a roll on its id and
+# how many times it has been placed, so every peer and every replay agrees
+# without touching the spawn or combat dice.
+func choose_form(s: Creature):
+	var total := 0.0
+	for w in s.mix:
+		total += w
+	var pick := 0
+	if s.forms.size()>1 and total>0:
+		var roll := float(("%d:%d" % [s.id,s.generation]).hash() & 0xFFFF)/65536.0*total
+		for i in s.mix.size():
+			if s.mix[i]<=0:
+				continue
+			pick = i
+			roll -= s.mix[i]
+			if roll<0:
+				break
+	s.form = pick
+	s.definition = s.forms[pick]
 
 # Several creatures from one den don't share one spot: they live on a small
 # ring around the marker (rats about 1.8 m out, bristlebacks about 3.8 m),
@@ -135,6 +230,30 @@ func den_home(den: Dictionary,kind: Dictionary,i: int,count: int) -> Vector2:
 	var turn: float = (str(den.name).hash() & 1023)/1024.0
 	var p: Vector2 = den.at+Vector2.from_angle((turn+float(i)/count)*TAU)*kind.spread*1.6
 	return p if motion.clear_spot(p) else den.at
+
+# A roamer's round: stops around its den, each reachable in a straight line
+# from the one before over open ground, walked out and back. The same on
+# every peer because it only reads the map.
+func plan_round(s: Creature):
+	var k := s.definition
+	var points := PackedVector2Array([s.den])
+	var turn: float = (s.origin.hash() & 1023)/1024.0*TAU
+	for n in int(k.loop_points):
+		var a: float = turn+n*TAU/k.loop_points
+		for attempt in 6:
+			var r: float = k.loop_radius*(.85-.13*attempt)*(.85+.15*sin(n*1.7+turn))
+			var p: Vector2 = s.den+Vector2.from_angle(a)*r
+			if open_line(points[points.size()-1],p):
+				points.append(p)
+				break
+	s.round_points = points
+
+func open_line(a: Vector2,b: Vector2) -> bool:
+	var steps := maxi(1,ceili(a.distance_to(b)/.5))
+	for i in range(1,steps+1):
+		if not motion.clear_spot(a.lerp(b,float(i)/steps)):
+			return false
+	return true
 
 # A positive 31-bit number from a den's name. Two dens hashing alike (very
 # rare) are told apart in roster order, which every peer shares.
@@ -151,6 +270,10 @@ static func index_of_ids(list: Array) -> Dictionary:
 	for i in list.size():
 		out[list[i].id] = i
 	return out
+
+# A den's creatures by the den marker's name (and optionally its tile).
+static func from_den(list: Array,den_name: String,tile:="") -> Array:
+	return list.filter(func(s): return s.origin.get_slice("/",1)==den_name and (tile=="" or s.origin.get_slice("/",0)==tile))
 
 # Sample around the original habitat, never the last kill or the player.
 func spawn_point(s: Creature) -> Vector2:
@@ -170,6 +293,9 @@ func spawn_point(s: Creature) -> Vector2:
 	return motion.resume(s.habitat)
 
 func place_creature(s: Creature):
+	if not s.forms.is_empty():
+		choose_form(s)
+	s.generation += 1
 	s.bites.clear()
 	s.contributors.clear()
 	s.quarry = ""
@@ -177,6 +303,12 @@ func place_creature(s: Creature):
 	s.home = s.den
 	s.reset_patrol()
 	s.returning = false
+	s.retracing = false
+	s.trail.clear()
+	s.stuck = 0
+	s.pinned = 0
+	s.stop = 0
+	s.stop_step = 1
 	s.point = s.den
 	s.health = s.definition.health
 	s.alert = false
@@ -204,7 +336,7 @@ func log_event(message: String):
 	message_time = 4
 
 # Patrol by short out-and-back forays. Sample an open segment before
-# committing, so a spider never plans to walk through a hedge or river.
+# committing, so a creature never plans to walk through a hedge or river.
 # Den coordinates vary at spawn. No patrol consumes combat or spawn rolls.
 func patrol(s: Creature,dt: float):
 	if s.pause>0:
@@ -215,8 +347,7 @@ func patrol(s: Creature,dt: float):
 			s.patrol_goal = s.home
 			s.pause = 1.15
 			return
-		# Wild dens (every workshop den, and the old map's eastern dens) roam wider.
-		var reach := WILD_REACH if s.wild else YARD_REACH
+		var reach: float = s.definition.patrol_reach
 		for attempt in 6:
 			s.leg += 1
 			var a := s.home.x*1.73+s.home.y*.61+s.leg*2.4
@@ -240,20 +371,95 @@ func patrol(s: Creature,dt: float):
 	elif s.patrol_goal==s.home and s.point.distance_squared_to(s.home)<.003:
 		s.pause = 1.5
 
+# A roamer walks its round out and back, pausing at each stop. Where it is
+# is its home for the moment, so a chase is measured from where it began.
+func roam(s: Creature,dt: float):
+	if s.pause>0:
+		s.pause -= dt
+		return
+	if s.round_points.size()<2:
+		return
+	var goal: Vector2 = s.round_points[s.stop]
+	var before := s.point
+	move_creature(s,goal,s.definition.patrol_speed*dt)
+	s.home = s.point
+	var blocked: bool = before.distance_to(s.point)<s.definition.patrol_speed*dt*.25
+	s.stuck = s.stuck+dt if blocked else 0.0
+	if s.point.distance_to(goal)<.4 or s.stuck>2:
+		s.stuck = 0
+		if s.stop+s.stop_step<0 or s.stop+s.stop_step>=s.round_points.size():
+			s.stop_step = -s.stop_step
+		s.stop += s.stop_step
+		s.pause = 1.2+fposmod(goal.x*.37+goal.y*.53,1.6)
+
+# Who a creature pays attention to, from any traveller's point. The server
+# offers each creature the nearest such traveller (world.gd).
+static func heeds(s: Creature,p: Vector2) -> bool:
+	var k := s.definition
+	var d := p.distance_to(s.point)
+	match k.habit:
+		"skittish": return d<k.flee_radius
+		"sentinel": return d<maxf(k.watch_radius,k.aggro_radius) and p.distance_to(s.home)<k.wake_leash
+	return d<k.aggro_radius and p.distance_to(s.home)<k.wake_leash
+
+# Whether a creature already after this traveller keeps after them.
+static func keeps(s: Creature,p: Vector2) -> bool:
+	var k := s.definition
+	if k.habit=="skittish":
+		return p.distance_to(s.point)<k.flee_radius
+	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
+
 func advance_creature(s: Creature, dt: float):
-	var kind := s.definition
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
 	s.clock += dt
-	if kind == RAT:
-		# Short foraging dashes between pauses. Never consume combat rolls.
-		var beat := floorf(s.clock/1.8)
-		s.home = s.den + Vector2.from_angle(beat*2.4)*.72
-		# Foraging has no threat state, pursuit or bite roll.
-		move_creature(s,s.home,kind.return_speed*dt)
-		return
+	if s.definition.habit=="skittish":
+		skitter(s,dt)
+	else:
+		hunt(s,dt)
+
+# Forage in short dashes; run from a traveller who comes near; turn on one
+# who has it cornered. Foraging never consumes combat rolls.
+func skitter(s: Creature,dt: float):
+	var kind := s.definition
 	var distance := s.point.distance_to(motion.point)
-	if s.alert and (motion.point.distance_to(s.home)>kind.leash or distance>kind.give_up_distance):
+	if distance<kind.flee_radius:
+		if s.alert:
+			s.cooldown = maxf(0,s.cooldown-dt)
+			s.facing = s.point.direction_to(motion.point)
+			# Given room, it bolts again.
+			if distance>kind.hold_off+.9:
+				s.alert = false
+			return
+		var away := motion.point.direction_to(s.point)
+		if away.is_zero_approx():
+			away = s.facing
+		var goal := s.point+away*maxf(1,kind.flee_speed)
+		if goal.distance_to(s.den)>kind.flee_leash:
+			goal = s.den+(goal-s.den).limit_length(kind.flee_leash)
+		var before := s.point
+		move_creature(s,goal,kind.flee_speed*dt)
+		s.facing = away
+		var cornered: bool = before.distance_to(s.point)<kind.flee_speed*dt*.35
+		s.pinned = s.pinned+dt if cornered else maxf(0,s.pinned-dt)
+		if s.pinned>.45 and distance<kind.hold_off+.6 and kind.bites:
+			s.alert = true
+			s.pinned = 0
+			s.cooldown = kind.wake_delay
+			log_event("The %s turns on you." % kind.name)
+		return
+	s.alert = false
+	s.pinned = 0
+	var beat := floorf(s.clock/kind.forage_beat)
+	s.home = s.den + Vector2.from_angle(beat*2.4)*kind.forage_reach
+	move_creature(s,s.home,kind.return_speed*dt)
+
+# Wake, chase, give up and go home: territorial, pack, ambusher, roamer and
+# sentinel, each with its own way of passing the time.
+func hunt(s: Creature,dt: float):
+	var kind := s.definition
+	var distance := s.point.distance_to(motion.point)
+	if s.alert and not keeps(s,motion.point):
 		s.alert = false
 		s.reset_patrol()
 		s.returning = true
@@ -261,25 +467,72 @@ func advance_creature(s: Creature, dt: float):
 	elif not s.alert and distance<kind.aggro_radius and motion.point.distance_to(s.home)<kind.wake_leash:
 		s.alert = true
 		s.cooldown = kind.wake_delay
+		s.trail.clear()
 		log_event("A %s stirs." % kind.name)
-	if not s.alert and kind.has("patrol_speed") and s.health==kind.health and not s.returning:
-		patrol(s,dt)
-		return
+	if s.alert and kind.habit=="pack":
+		rally(s)
+	if not s.alert and not s.returning and s.health==kind.health:
+		if kind.habit=="roamer":
+			roam(s,dt)
+			return
+		if kind.get("patrol_speed",0.0)>0 and kind.habit!="roamer":
+			patrol(s,dt)
+			return
+		if kind.habit=="sentinel" and distance<kind.watch_radius:
+			s.facing = s.point.direction_to(motion.point)
 	var goal: Vector2 = motion.point if s.alert else s.home
 	if s.alert:
 		s.cooldown = maxf(0,s.cooldown-dt)
 		s.facing = s.point.direction_to(goal)
-	if not s.alert or distance>CONTACT:
-		var step: float = minf(kind.chase_speed*dt,maxf(0,distance-CONTACT)) if s.alert else kind.return_speed*dt
-		move_creature(s,goal,step)
+		if s.trail.is_empty() or s.trail[s.trail.size()-1].distance_to(s.point)>CRUMB:
+			s.trail.append(s.point)
+			if s.trail.size()>CRUMBS:
+				s.trail.remove_at(0)
+	if not s.alert or distance>kind.hold_off:
+		if s.alert:
+			move_creature(s,goal,minf(kind.chase_speed*dt,maxf(0,distance-kind.hold_off)))
+		else:
+			go_home(s,kind.return_speed*dt)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
 		s.returning = false
+		s.retracing = false
+		s.trail.clear()
 		s.bites.clear()
 		s.contributors.clear()
 
+# Straight home, unless that way is blocked (a river between, a bridge or
+# ford behind): then back along the chase's own trail.
+func go_home(s: Creature,step: float):
+	var goal := s.home
+	if s.retracing and not s.trail.is_empty():
+		goal = s.trail[s.trail.size()-1]
+	var before := s.point.distance_to(goal)
+	move_creature(s,goal,step)
+	if s.retracing and not s.trail.is_empty() and s.point.distance_to(goal)<.6:
+		s.trail.remove_at(s.trail.size()-1)
+		if s.trail.is_empty():
+			s.retracing = false
+	var progress := before-s.point.distance_to(goal)
+	if step>0 and before>.1 and progress<step*.25:
+		s.stuck += 1.0/60
+		if s.stuck>.35 and not s.trail.is_empty():
+			s.retracing = true
+			s.stuck = 0
+	else:
+		s.stuck = 0
+
+# A pack's den-mates nearby join a chase.
+func rally(s: Creature):
+	for m in s.mates:
+		if m!=s and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius:
+			m.alert = true
+			m.cooldown = m.definition.wake_delay
+			m.quarry = s.quarry
+			m.trail.clear()
+
 func move_creature(s: Creature,goal: Vector2,step: float):
-	if goal==s.point and s.wild:
+	if goal==s.point and not s.definition.underfoot:
 		return
 	var next := s.point.move_toward(goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
@@ -314,7 +567,7 @@ func _move(heading: Vector2, active: bool, dt: float):
 	if active and engaged and engaged.health>0 and not heading.is_zero_approx():
 		var axis: Vector2 = motion.point.direction_to(engaged.point)
 		var alignment := axis.dot(heading.normalized())
-		if alignment>.8 and motion.point.distance_to(engaged.point)<=CONTACT+.14:
+		if alignment>.8 and motion.point.distance_to(engaged.point)<=engaged.definition.reach:
 			var grip := smoothstep(.8,.965,alignment)
 			heading = heading.lerp(axis*heading.length(),grip)
 			motion.velocity -= motion.velocity.slide(axis)*grip
@@ -359,17 +612,18 @@ func contact(intent: Vector2,dt: float,advance:=false):
 		if advance:
 			advance_creature(s,dt)
 		var direction: Vector2 = s.point-motion.point
-		# A small rat can slip past a stationary traveler. Keep swing reach
+		var kind := s.definition
+		# A small creature can slip past a stationary traveler. Keep swing reach
 		# independent of body clearance so pursuing a tiny target is forgiving.
-		if s.definition==RAT:
-			if direction.length()<.55 and intent.dot(direction)>0:
-				motion.point = motion.constrain(motion.point,s.point-direction.normalized()*.55)
-		elif direction.length()<CONTACT:
-			motion.point = motion.constrain(motion.point,s.point-direction.normalized()*CONTACT)
+		if kind.underfoot:
+			if direction.length()<kind.hold_off and intent.dot(direction)>0:
+				motion.point = motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off)
+		elif direction.length()<kind.hold_off:
+			motion.point = motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off)
 		var score := player.facing.dot(direction.normalized())
 		if s == engaged:
 			score += .09
-		if direction.length()<=CONTACT+.14 and score>best and not intent.is_zero_approx():
+		if direction.length()<=kind.reach and score>best and not intent.is_zero_approx():
 			target = s
 			best = score
 	engaged = target
@@ -386,7 +640,7 @@ func strike(who:="",tick:=0):
 		else:
 			if who:
 				target.contributors[who] = tick
-				if target.definition!=RAT and target.point.distance_to(motion.point)<=CONTACT+.14:
+				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
 					target.quarry = who
 			var damage := 2 if player.bonus_hit>0 and rng.randf()<player.bonus_hit else 1
 			target.health = maxi(0,target.health-damage)
@@ -400,7 +654,7 @@ func strike(who:="",tick:=0):
 
 func retaliate(who:="",tick:=0):
 	for s in actors:
-		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<CONTACT+.12:
+		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<s.definition.hold_off+.12:
 			var before := player.health
 			bite(s,motion.point.direction_to(s.point))
 			if who and before-player.health>=care.MIN_SUPPORT:

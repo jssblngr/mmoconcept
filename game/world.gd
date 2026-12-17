@@ -295,21 +295,20 @@ func advance(s):
 	if s.health<=0:
 		habitat.advance_respawn(s,DT)
 		return
-	if s.definition==Encounter.RAT:
-		habitat.advance_creature(s,DT)
-		return
+	# Each creature attends to one traveller at a time: the one it is already
+	# after while it keeps after them, else the nearest it heeds.
 	var nearest := INF
 	var choice := ""
 	for who in people:
 		var f = people[who].fight
 		if f.player.health<=0:
 			continue
-		var d: float = f.motion.point.distance_to(s.point)
-		var home: float = f.motion.point.distance_to(s.home)
-		if who==s.quarry and s.alert and d<=s.definition.give_up_distance and home<=s.definition.leash:
+		var p: Vector2 = f.motion.point
+		if who==s.quarry and s.alert and Encounter.keeps(s,p):
 			choice = who
 			break
-		if d<nearest and d<s.definition.aggro_radius and home<s.definition.wake_leash:
+		var d: float = p.distance_to(s.point)
+		if d<nearest and Encounter.heeds(s,p):
 			nearest = d
 			choice = who
 	s.quarry = choice

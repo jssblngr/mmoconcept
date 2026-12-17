@@ -162,7 +162,8 @@ func gain_for(kind: Dictionary) -> int:
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
 # less after diverting part of it to companions.
 func learn(kind: Dictionary,amount:=-1) -> int:
-	if kind.get("id")=="rat":
+	# Kinds marked errand in creatures.json count toward the host's wage.
+	if kind.get("errand",false):
 		rats += 1
 	var gain := gain_for(kind) if amount<0 else amount
 	return absorb(gain)

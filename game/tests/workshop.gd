@@ -360,9 +360,9 @@ func dens_and_residents():
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")
-	check(e.spiders.size()==placed.filter(func(s): return s.definition!=Encounter.RAT).size() and e.spiders.size()>0,"the den bristleback hunts like the others")
+	check(e.spiders.size()==placed.filter(func(s): return s.definition!=Encounter.FORMS.rat).size() and e.spiders.size()>0,"the den bristleback hunts like the others")
 	# Rats forage, bristlebacks wake and chase.
-	var rat = placed.filter(func(s): return s.definition==Encounter.RAT)[0]
+	var rat = placed.filter(func(s): return s.definition==Encounter.FORMS.rat)[0]
 	var before: Vector2 = rat.point
 	for i in 240:
 		e.advance_creature(rat,DT)
@@ -418,8 +418,9 @@ func identities():
 	var ok := true
 	for i in n:
 		var j := n-1-i
-		for k in 9:
-			ok = ok and wire[2][j*9+k]==frame[2][i*9+k]
+		var width: int = Encounter.Creature.WIDTH
+		for k in width:
+			ok = ok and wire[2][j*width+k]==frame[2][i*width+k]
 	check(ok and wire[5].size()==n,"snapshot reaches each creature by id in any roster order")
 
 # ------------------------------------------------------------ regions
@@ -546,7 +547,7 @@ func edge():
 	# The creature crosses the line without a jump and comes back.
 	var crossed := 0
 	var biggest := 0.0
-	var speed: float = Encounter.BRISTLEBACK.chase_speed
+	var speed: float = Encounter.FORMS.bristleback.chase_speed
 	for i in range(1,line.beast.size()):
 		var p: Vector2 = line.beast[i][0]
 		var before: Vector2 = line.beast[i-1][0]
@@ -555,7 +556,7 @@ func edge():
 			crossed += 1
 	check(line.beast.any(func(b): return b[1]),"the bristleback gives chase")
 	check(crossed>=1,"the bristleback crosses the tile edge (%d crossings)" % crossed)
-	check(biggest<=maxf(speed,Encounter.BRISTLEBACK.return_speed)*DT*1.5+.01,"no jump at the edge (largest step %.3f m)" % biggest)
+	check(biggest<=maxf(speed,Encounter.FORMS.bristleback.return_speed)*DT*1.5+.01,"no jump at the edge (largest step %.3f m)" % biggest)
 	print("Edge: steering %.6f m, pursuit %.6f m, %d crossings, largest step %.3f m, healed to %.1f" % [steering,chase,crossed,biggest,line.health[149]])
 
 # ------------------------------------------------------------ client streaming

@@ -32,11 +32,7 @@ func _initialize():
 	var Wardrobe = load("res://wardrobe.gd")
 	var Training = load("res://training.gd")
 	var Residents = load("res://residents.gd")
-	for kind in [Encounter.RAT,Encounter.BRISTLEBACK]:
-		for key in ["health","xp","limit"]:
-			check(kind[key] is int,kind.name+" "+key+" is a whole number")
-		check(kind.respawn is float and kind.drops.values().all(func(p): return p is float),kind.name+" fractions")
-	check(Encounter.RAT.name==Content.names().creatures.rat and Encounter.RAT.id=="rat","creature name from names.json")
+	check(Encounter.FORMS.rat.name==Content.names().creatures.rat and Encounter.FORMS.rat.id=="rat","creature name from names.json")
 	check(Wardrobe.PRICES.values().all(func(n): return n is int) and Wardrobe.FIRST_PAY is int,"prices are whole")
 	for who in Wardrobe.STOCK:
 		check(Wardrobe.STOCK[who].values().all(func(n): return n is int),"stock prices are whole")
@@ -101,6 +97,51 @@ func _initialize():
 	caught(creature_problems,['creature "bristleback"','"health" should be a whole number','"five"'],"text for a number")
 	caught(creature_problems,['drops "silks"','Did you mean "silk"'],"unknown drop")
 	caught(creature_problems,['creature "bristleback"','"dens" is not a setting'],"leftover den list")
+
+	# Habits and shapes are code: a misspelt one is named with a suggestion,
+	# and a setting that belongs to another habit is refused.
+	creatures = raw("creatures")
+	creatures.creatures.bristleback.habit = "teritorial"
+	creatures.creatures.rat.shape = "rodnet"
+	creatures.creatures.rat["chase_speed"] = 2.0
+	creature_problems = Content.problems_in("creatures",creatures)
+	caught(creature_problems,['creature "bristleback"','habit "teritorial"','needs a programmer','Did you mean "territorial"'],"unknown habit")
+	caught(creature_problems,['creature "rat"','shape "rodnet"','Did you mean "rodent"'],"unknown shape")
+	caught(creature_problems,['creature "rat" (skittish)','"chase_speed" is not a setting'],"setting of another habit")
+
+	# A habit setting missing, a habit the file does not explain, and an
+	# explanation of a habit the game does not have.
+	creatures = raw("creatures")
+	creatures.creatures.bristleback.erase("leash")
+	creatures.habits.erase("sentinel")
+	creatures.habits["sentinal"] = {"about":"x","settings":{}}
+	creature_problems = Content.problems_in("creatures",creatures)
+	caught(creature_problems,['creature "bristleback"','"leash" is missing'],"missing habit setting")
+	caught(creature_problems,['habits','"sentinel" is not explained'],"unexplained habit")
+	caught(creature_problems,['habit "sentinal"','Did you mean "sentinel"'],"unknown explained habit")
+
+	# Variants: a misspelt override, a bad tint, a shared id, no names, no weight.
+	creatures = raw("creatures")
+	var common: Dictionary = creatures.creatures.bristleback.variants.bristleback
+	common["chase_sped"] = 3.0
+	common.tint = "pale"
+	common.weight = 0
+	creatures.creatures.bristleback.variants["rat"] = {"weight":0,"tint":"ffffff","scale":1}
+	creatures.creatures.rat.variants["field_rat"] = {"weight":1,"tint":"ffffff","scale":5}
+	creature_problems = Content.problems_in("creatures",creatures)
+	caught(creature_problems,['variant "bristleback"','"chase_sped" is not a setting','Did you mean "chase_speed"'],"misspelt variant setting")
+	caught(creature_problems,['variant "bristleback"','tint "pale"','hex colour'],"bad tint")
+	caught(creature_problems,['creature "bristleback"','at least one variant needs a weight'],"no weight")
+	caught(creature_problems,['creature "bristleback" variant "rat"','already used'],"shared variant id")
+	caught(creature_problems,['variant "field_rat"','no name in names.json'],"variant without a name")
+	caught(creature_problems,['variant "field_rat"','"scale" is 5'],"scale out of range")
+
+	# Every variant compiles to a whole definition with its name and look.
+	for f in Encounter.FORMS.values():
+		check(f.name==Content.names().creatures[f.id] and f.tint is Color and f.scale>0 and f.has("habit"),"variant "+f.id+" is complete")
+		for key in ["health","xp","limit"]:
+			check(f[key] is int,f.id+" "+key+" is a whole number")
+		check(f.respawn is float and f.drops.values().all(func(p): return p is float),f.id+" fractions")
 
 	# A teacher skill without numbers, and a teacher who is not a resident.
 	var teachers := raw("teachers")

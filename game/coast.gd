@@ -98,7 +98,7 @@ func _ready():
 			continue
 		var model = preload("res://beast.gd").new()
 		add_child(model)
-		model.build(creature.definition == Encounter.RAT)
+		model.build(creature.definition)
 		model.show_state(creature,land)
 		creatures.append(model)
 	add_child(hud)

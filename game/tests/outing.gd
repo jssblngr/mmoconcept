@@ -15,7 +15,7 @@ func run():
 		scene.motion.point = Vector2(p[0],p[1])
 		scene.zoom = p[2]
 		if place=="pack":
-			scene.reward(scene.Encounter.RAT,scene.motion.point)
+			scene.reward(scene.Encounter.FORMS.rat,scene.motion.point)
 			scene.collect()
 			scene.book.add("tide")
 			scene.book.change("tide",false)
@@ -24,7 +24,7 @@ func run():
 			print("Panel ",scene.panel.position," Action ",scene.action.position)
 		if place=="den":
 			scene.open_bag()
-			scene.reward(scene.Encounter.BRISTLEBACK,scene.motion.point)
+			scene.reward(scene.Encounter.FORMS.bristleback,scene.motion.point)
 			scene.collect()
 			scene.book.add("crown")
 			scene.book.change("crown",false)

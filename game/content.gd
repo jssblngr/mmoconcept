@@ -20,7 +20,7 @@ const NEEDED := {
 	"residents":["care","master","host","factor","loom","ash"],
 	"regions":[],
 	"places":["tallowquay"],
-	"creatures":["rat","bristleback"],
+	"creatures":[],
 	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
@@ -40,10 +40,24 @@ const RANKS := {
 	"Vanguard":["physical"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 }
-const CREATURE := ["health","return_speed","radius","respawn","spread","xp","limit","drops"]
-const FIGHTER := ["wake_delay","bite_interval","chase_speed","aggro_radius","patrol_speed",
-	"leash","give_up_distance","wake_leash","damage","guard_reduction"]
-const WHOLE := ["health","xp","limit"]
+# Creature settings every kind has, and those each habit adds. The habits
+# themselves are code (encounter.gd); creatures.json explains each setting.
+const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","limit","drops","return_speed","variants"]
+const CREATURE_CHOICES := ["underfoot","errand"]
+const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
+const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
+static var HABITS := {
+	"skittish":["forage_beat","forage_reach","flee_radius","flee_speed","flee_leash"]+BITES,
+	"territorial":CHASES+["patrol_speed","patrol_reach"]+BITES,
+	"pack":CHASES+["patrol_speed","patrol_reach","call_radius"]+BITES,
+	"ambusher":CHASES+BITES,
+	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
+	"sentinel":["watch_radius"]+CHASES+BITES,
+}
+# How each kind is drawn (beast.gd).
+const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback"]
+const WHOLE := ["health","xp","limit","loop_points"]
+const VARIANT := ["weight","tint","scale"]
 
 static var _raw := {}
 static var _built := {}
@@ -347,45 +361,128 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 	return out
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
-	c.only(source,["about","creatures"],"the file")
+	c.only(source,["about","settings","habits","creatures"],"the file")
 	var called := section(names,"creatures")
 	var catalogue := section(items,"items")
+	explain_creatures(c,source)
 	var creatures: Dictionary = c.group(source,"creatures","the file")
 	var out := {}
+	var seen := {}
 	for id in creatures:
 		var where := 'creature "%s"' % id
-		if id not in NEEDED.creatures:
-			c.say('%s: the game only knows %s so far. A new creature needs a programmer.%s' % [where," and ".join(NEEDED.creatures),c.guess(id,NEEDED.creatures)])
-			continue
 		var d = creatures[id]
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		var keys: Array = CREATURE+(FIGHTER if id!="rat" else [])
-		c.only(d,keys,where)
-		var name: String = called.get(id,id)
-		if names is Dictionary and not called.has(id):
-			c.say('%s has no name in names.json under creatures.' % where)
-		var kind := {"name":name,"id":id}
-		for key in keys:
-			if key=="drops":
-				var drops := {}
-				var given: Dictionary = c.group(d,"drops",where)
-				for item in given:
-					drops[item] = c.number(given,item,where+" drops",0.0,1.0)
-					if items is Dictionary and not catalogue.has(item):
-						c.say('%s drops "%s", but there is no item with that id.%s' % [where,item,c.guess(item,catalogue.keys())])
-				kind["drops"] = drops
-			elif key in WHOLE:
-				kind[key] = c.whole(d,key,where,1 if key!="xp" else 0)
-			else:
-				kind[key] = c.number(d,key,where)
-		out[id] = {"kind":kind}
-	if source.get("creatures") is Dictionary:
-		for id in NEEDED.creatures:
-			if not creatures.has(id):
-				c.say('creature "%s" is missing. The game refers to it by this id.' % id)
+		var habit: String = c.text(d,"habit",where)
+		if d.get("habit") is String and not HABITS.has(habit):
+			c.say('%s: habit "%s" is not one the game knows (%s). A new habit needs a programmer.%s' % [where,habit,", ".join(HABITS.keys()),c.guess(habit,HABITS.keys())])
+		var shape: String = c.text(d,"shape",where)
+		if d.get("shape") is String and shape not in SHAPES:
+			c.say('%s: shape "%s" is not one the game can draw (%s). A new shape needs a programmer.%s' % [where,shape,", ".join(SHAPES),c.guess(shape,SHAPES)])
+		var settings: Array = HABITS.get(habit,[])
+		var numbers: Array = CREATURE.filter(func(k): return k not in ["habit","shape","drops","variants"])+settings
+		c.only(d,CREATURE+CREATURE_CHOICES+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
+		var base := {"habit":habit,"shape":shape,"kind":id}
+		for key in CREATURE_CHOICES:
+			base[key] = false
+			if d.has(key):
+				if d[key] is bool:
+					base[key] = d[key]
+				else:
+					c.wrong(where,key,"true or false",d[key])
+		for key in numbers:
+			base[key] = creature_number(c,d,key,where)
+		base["drops"] = creature_drops(c,d,where,items,catalogue)
+		if settings.has("loop_points") and d.get("loop_points") is float and (d.loop_points<2 or d.loop_points>12):
+			c.say('%s: "loop_points" should be 2 to 12.' % where)
+		var variants: Dictionary = c.group(d,"variants",where)
+		if d.get("variants") is Dictionary and variants.is_empty():
+			c.say('%s: "variants" needs at least one variant.' % where)
+		var forms := []
+		var weights := []
+		for v in variants:
+			var there := '%s variant "%s"' % [where,v]
+			if seen.has(v):
+				c.say('%s: the id "%s" is already used by creature "%s". Every variant needs its own id.' % [there,v,seen[v]])
+				continue
+			seen[v] = id
+			var e = variants[v]
+			if not e is Dictionary:
+				c.say('%s should be a group in { }.' % there)
+				continue
+			c.only(e,VARIANT+numbers+["drops"],there)
+			var form := base.duplicate(true)
+			for key in numbers:
+				if e.has(key):
+					form[key] = creature_number(c,e,key,there)
+			if e.has("drops"):
+				form["drops"] = creature_drops(c,e,there,items,catalogue)
+			var weight: float = c.number(e,"weight",there,0.0,1000.0)
+			var tint: String = c.text(e,"tint",there)
+			if e.get("tint") is String and not Color.html_is_valid(tint):
+				c.say('%s: tint "%s" is not a hex colour such as "c8a070".' % [there,tint])
+			var scale: float = c.number(e,"scale",there,0.3,3.0)
+			form["id"] = v
+			form["index"] = forms.size()
+			form["tint"] = Color(tint) if Color.html_is_valid(tint) else Color.WHITE
+			form["scale"] = scale
+			form["radius"] = form.radius*scale
+			form["hold_off"] = form.hold_off*scale
+			form["reach"] = maxf(form.hold_off,1.25)+.14
+			form["bites"] = form.get("damage",0.0)>0
+			form["name"] = called.get(v,v)
+			if names is Dictionary and not called.has(v):
+				c.say('%s has no name in names.json under creatures.' % there)
+			forms.append(form)
+			weights.append(weight)
+		if not weights.is_empty() and weights.reduce(func(a,b): return a+b)<=0:
+			c.say('%s: at least one variant needs a weight above 0.' % where)
+		out[id] = {"id":id,"habit":habit,"shape":shape,"forms":forms,"weights":weights,
+			"bites":forms.any(func(f): return f.bites)}
 	return out
+
+# The habits and settings the file explains must be the ones the game has.
+static func explain_creatures(c: Checker,source: Dictionary):
+	var settings: Dictionary = c.texts(source,"settings","the file")
+	c.only(settings,CREATURE+CREATURE_CHOICES,"settings")
+	for key in CREATURE+CREATURE_CHOICES:
+		if source.get("settings") is Dictionary and not settings.has(key):
+			c.say('settings: "%s" is not explained.' % key)
+	var habits: Dictionary = c.group(source,"habits","the file")
+	for habit in habits:
+		var where := 'habit "%s"' % habit
+		if not HABITS.has(habit):
+			c.say('%s is not one the game knows. A new habit needs a programmer.%s' % [where,c.guess(habit,HABITS.keys())])
+			continue
+		var h = habits[habit]
+		if not h is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(h,["about","settings"],where)
+		c.text(h,"about",where)
+		var told: Dictionary = c.texts(h,"settings",where)
+		c.only(told,HABITS[habit],where+" settings")
+		for key in HABITS[habit]:
+			if h.get("settings") is Dictionary and not told.has(key):
+				c.say('%s settings: "%s" is not explained.' % [where,key])
+	for habit in HABITS:
+		if source.get("habits") is Dictionary and not habits.has(habit):
+			c.say('habits: "%s" is not explained.' % habit)
+
+static func creature_number(c: Checker,d: Dictionary,key: String,where: String):
+	if key in WHOLE:
+		return c.whole(d,key,where,1 if key!="xp" else 0)
+	return c.number(d,key,where,0.0)
+
+static func creature_drops(c: Checker,d: Dictionary,where: String,items,catalogue: Dictionary) -> Dictionary:
+	var drops := {}
+	var given: Dictionary = c.group(d,"drops",where)
+	for item in given:
+		drops[item] = c.number(given,item,where+" drops",0.0,1.0)
+		if items is Dictionary and not catalogue.has(item):
+			c.say('%s drops "%s", but there is no item with that id.%s' % [where,item,c.guess(item,catalogue.keys())])
+	return drops
 
 # Reads values and records problems in plain words.
 class Checker:

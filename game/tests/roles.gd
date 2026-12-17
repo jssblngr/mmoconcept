@@ -27,7 +27,7 @@ func run():
 	var sella: Vector2 = preload("res://residents.gd").PEOPLE.care.place+Vector2(1.45,-.7)
 	var open: Vector2 = preload("res://tests/places.gd").OPEN
 	for g in [a,b]:
-		g.book.learn(g.fight.RAT)
+		g.book.learn(g.fight.FORMS.rat)
 		g.fight.motion.point = sella
 		world.action(g,1,"meet","care","")
 		world.action(g,2,"answer","care","Healer" if g==a else "Fighter")

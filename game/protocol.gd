@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 7
+const PROTOCOL := 8
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -36,7 +36,7 @@ static func map_digest() -> String:
 
 static func version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version",""))
-	return v if v else "0.38.2"
+	return v if v else "0.39.0"
 
 # Godot's PEM export ends in a NUL byte. Keep pins and comparisons clean.
 static func clean_pem(text: String) -> String:
@@ -154,11 +154,14 @@ static func token(code: String) -> int:
 
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
-# u16 creatures { u32 creature id, 9 × f32 }, u8 piles { u32 serial, 2 × f32 }.
+# u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 }.
 # A row keeps the 26-field array contract used by Prediction and Companion.
 # The last field, the body, is one u8 index into Wardrobe.BODIES. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
+# Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
+const BEAST := 10
+
 static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
 	s.put_u8(S_SNAPSHOT)
@@ -172,7 +175,7 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		put_row(s,frame[1][who],roster)
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	var beasts: PackedFloat32Array = frame[2]
-	var count := beasts.size()/9
+	var count := beasts.size()/BEAST
 	var shown := []
 	for i in count:
 		if present.is_empty() or present[i]:
@@ -180,8 +183,8 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	s.put_u16(shown.size())
 	for i in shown:
 		s.put_u32(roster[i].id)
-		for k in 9:
-			s.put_float(beasts[i*9+k])
+		for k in BEAST:
+			s.put_float(beasts[i*BEAST+k])
 	s.put_u8(frame[3].size())
 	for n in frame[3]:
 		s.put_u32(n)
@@ -205,15 +208,15 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var who := s.get_data(s.get_u8())[1].get_string_from_utf8() as String
 		players[who] = get_row(s,places)
 	var beasts := PackedFloat32Array()
-	beasts.resize(count*9)
+	beasts.resize(count*BEAST)
 	var present := PackedByteArray()
 	present.resize(count)
 	for i in s.get_u16():
 		var index: int = places.get(s.get_u32(),-1)
-		for k in 9:
+		for k in BEAST:
 			var value := s.get_float()
 			if index>=0:
-				beasts[index*9+k] = value
+				beasts[index*BEAST+k] = value
 		if index>=0:
 			present[index] = 1
 	var piles := {}

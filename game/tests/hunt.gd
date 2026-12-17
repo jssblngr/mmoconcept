@@ -45,7 +45,7 @@ func walk(goal: Vector2):
 
 # The rats of the yard nearest the font, as the old town's five were.
 func yard(fight) -> Array:
-	var rats: Array = fight.actors.filter(func(s): return s.definition==Encounter.RAT)
+	var rats: Array = fight.actors.filter(func(s): return s.definition==Encounter.FORMS.rat)
 	rats.sort_custom(func(a,b): return a.habitat.distance_to(scene.motion.START)<b.habitat.distance_to(scene.motion.START))
 	return rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
 
@@ -149,13 +149,13 @@ func run():
 	fight.player.health=0
 	scene.interact()
 	check(fight.player.health==25 and scene.motion.point==scene.motion.START,"wounded return")
-	scene.reward(Encounter.RAT,scene.motion.point)
+	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.reset(false)
 	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")
 	scene.reset(true)
 	check(restored.restore(path) and restored.practice==0 and restored.bag.is_empty() and restored.worn.Mantle=="","full reset")
-	scene.reward(Encounter.RAT,scene.motion.point)
-	scene.reward(Encounter.RAT,scene.motion.point)
+	scene.reward(Encounter.FORMS.rat,scene.motion.point)
+	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.collect()
 	check(not scene.book.bag.has("tide"),"no rat cape")
 	scene.reward({"name":"fixture","xp":1,"limit":960,"drops":{"silk":1.0}},scene.motion.point)
@@ -163,7 +163,7 @@ func run():
 	scene.update_actions(91)
 	check(scene.bundles.is_empty() and not scene.book.bag.has("silk"),"expired drops")
 	restored.practice=180
-	check(restored.learn(Encounter.RAT)==0 and restored.learn(Encounter.BRISTLEBACK)>0,"outgrow rats")
+	check(restored.learn(Encounter.FORMS.rat)==0 and restored.learn(Encounter.FORMS.bristleback)>0,"outgrow rats")
 	var bad := FileAccess.open(path,FileAccess.WRITE)
 	bad.store_string("{}")
 	bad.close()
