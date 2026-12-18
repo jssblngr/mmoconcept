@@ -92,7 +92,7 @@ static func prepare():
 	paint.set_shader_parameter("cloth",load("res://art/character/fern_cloth.png"))
 	paint.set_shader_parameter("face",load("res://art/character/fern_face.png"))
 
-# Tide shares Fern's bind order, sword, raised hood and grip measurements.
+# Tide shares Fern's bind order, sword and grip measurements.
 static var tide_parts := {}
 static var tide_paint: ShaderMaterial
 
@@ -104,7 +104,7 @@ static func prepare_tide():
 		if child is MeshInstance3D:
 			tide_parts[String(child.name)] = child.mesh.surface_get_arrays(0)
 	model.free()
-	for piece in ["Sword","Hood","Cowl"]:
+	for piece in ["Sword","Cowl"]:
 		tide_parts[piece] = parts[piece]
 	tide_paint = paint.duplicate()
 	tide_paint.set_shader_parameter("cloth",load("res://art/character/tide_cloth.png"))
@@ -123,7 +123,12 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 			pieces.append(piece)
 		elif piece in ["Circlet","Beard","Fern","Ember","Dusk","Tide"]:
 			extra.append(piece)
-	if mantle not in pieces and ("Hood" in pieces or (tide and palette.has("mantle"))):
+	# The raised hood includes its own shoulder folds. Swap out the folded
+	# collar on the matching mantle, leaving the equipment slot untouched.
+	var matching := mantle in pieces
+	if "Hood" in pieces and matching:
+		pieces[pieces.find(mantle)] = "RaisedMantle"
+	elif "Hood" not in pieces and not matching and tide and palette.has("mantle"):
 		pieces.append("Cowl")
 	# UV2.y carries surface polish plus a dye ID in increments of two.
 	var dyes := {}
@@ -149,11 +154,13 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 				Mesh.ARRAY_COLOR,Mesh.ARRAY_BONES,Mesh.ARRAY_WEIGHTS]:
 			if piece in ["Hood","Cowl"] and slot==Mesh.ARRAY_COLOR:
 				var wool := Color(palette.mantle).srgb_to_linear()
-				if mantle in pieces:
+				if matching:
 					wool = Color("343f43" if tide else "434932").srgb_to_linear()
 				var braid := Color(palette.mantle_trim).srgb_to_linear()
+				# Hood highlights are stored at half intensity to fit glTF colours.
+				var scale := 2.0 if piece=="Hood" else 1.0
 				for c in a[slot]:
-					merged[slot].append((wool if c.r==c.g else braid)*c.r)
+					merged[slot].append((wool if c.r==c.g else braid)*c.r*scale)
 			elif slot==Mesh.ARRAY_TEX_UV2 and dyes.has(piece):
 				for uv in a[slot]:
 					merged[slot].append(uv+Vector2(0,2*dyes[piece]))
@@ -167,6 +174,22 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	mesh.surface_set_material(0,tide_paint if tide else paint)
 	if extra:
 		var accessories := Character.build("human",extra,palette)
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,accessories.surface_get_arrays(0))
+		var arrays := accessories.surface_get_arrays(0)
+		if "Hood" in pieces and not matching:
+			# Tuck standard mantle necklines under the gathered wool. Only
+			# change this outfit's vertex copy, never the cached equipment.
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for i in points.size():
+				var pt := points[i]
+				var front := smoothstep(0.0,-.10,pt.z)
+				var tuck := front*smoothstep(1.32,1.47,pt.y)*smoothstep(.155 if tide else .116,.045,absf(pt.x))
+				pt.x *= 1.0-.10*tuck
+				pt.z *= 1.0-(.42 if tide else .34)*tuck
+				pt.y -= .009*tuck
+				if not tide:
+					pt.y += .019*smoothstep(1.34,1.45,pt.y)*smoothstep(.08,.14,absf(pt.x))
+				points[i] = pt
+			arrays[Mesh.ARRAY_VERTEX] = points
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		mesh.surface_set_material(1,accessories.surface_get_material(0))
 	return mesh

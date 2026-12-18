@@ -2,7 +2,7 @@
 
 ## Human character direction · 18 December
 
-The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). In solo play, press **Shift+F7** once for Fern and three times for Tide, the rigged female human. The next press after each concept outfit shows equipped gear. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The default body, shared body list and save format are unchanged.
+The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). In solo play, press **Shift+F7** once for Fern and three times for Tide, the rigged female human. The next press after each concept outfit shows equipped gear. With the mantle slot empty, press **H** in either concept outfit to try the fitted hood. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The default body, shared body list and save format are unchanged.
 
 Linux checks passed for the seven gameplay suites, life and shared play. Blender checked 89 sampled grip poses. The creator’s Mac review still needs to cover frame pacing and clothing clearance in motion.
 

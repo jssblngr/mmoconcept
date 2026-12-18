@@ -216,6 +216,19 @@ func check_fern(tide: bool):
 		check(rotation.angle_to(closed[joint])>.01,"opens "+joint)
 	actor.preview_hood(true)
 	check(actor.hooded and "Hair" not in actor.wearing and "Sword" not in actor.wearing,"hood without sword")
+	var library := Traveler.Fern.tide_parts if tide else Traveler.Fern.parts
+	var hooded_mesh := outfit.mesh.surface_get_arrays(0)
+	var expected: int = data[Mesh.ARRAY_INDEX].size()
+	for removed in ["Hair","Sword",mantle]:
+		expected -= library[removed][Mesh.ARRAY_INDEX].size()
+	for added in ["Hood","RaisedMantle"]:
+		expected += library[added][Mesh.ARRAY_INDEX].size()
+	check(hooded_mesh[Mesh.ARRAY_INDEX].size()==expected,"replace folded collar on "+mantle)
+	var crown := outfit.mesh.get_aabb().end.y
+	check(absf(crown-(1.739 if tide else 1.754))<.002,"fitted crown on "+mantle)
+	actor.preview_hood(false)
+	check("Hair" in actor.wearing and not actor.hooded,"lower hood on "+mantle)
+	actor.preview_hood(true)
 	actor.dress("fern","","flax","slate","hide",false)
 	check(not actor.hooded,"equipped mantle takes over from preview hood")
 	actor.dress("","","flax","slate","hide")
