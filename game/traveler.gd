@@ -147,13 +147,76 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
+const Fern = preload("res://fern.gd")
 var fern_preview := 0
+var blade_stowed := false
+var trial_hood := false
+var drawing_blade := false
+var grip := {"L":0.0,"R":0.0}
+var finger_motion := {}
+
+func set_grip(side: String, holding: bool, immediate:=false):
+	if not fern_preview:
+		return
+	var amount := 1.0 if holding else .12
+	if finger_motion.has(side):
+		finger_motion[side].kill()
+		finger_motion.erase(side)
+	if immediate:
+		curl_hand(amount,side)
+	elif grip[side]!=amount:
+		var motion := create_tween().set_trans(Tween.TRANS_SINE)
+		finger_motion[side] = motion
+		motion.tween_method(curl_hand.bind(side),grip[side],amount,.19)
+		motion.finished.connect(func(): finger_motion.erase(side))
+
+func curl_hand(amount: float, side: String):
+	grip[side] = amount
+	Fern.curl(skeleton,side,amount)
+	# Reveal each prop only once the fingers clear its resting position.
+	if side=="L" and stone_hand:
+		stone_hand.get_child(0).visible = amount>=.45
+	if side=="R" and drawing_blade and amount>=.88:
+		drawing_blade = false
+		redress_preview()
+
+func preview_hood(raised: bool):
+	if fern_preview==1 and trial_hood!=raised:
+		trial_hood = raised
+		redress_preview()
+
+func preview_blade(stowed: bool):
+	if not fern_preview or stowed==blade_stowed:
+		return
+	blade_stowed = stowed
+	drawing_blade = not stowed and grip.R<.88
+	set_grip("R",not stowed)
+	if not drawing_blade:
+		redress_preview()
+
+func redress_preview():
+	var again := attire
+	attire = []
+	if again:
+		dress.callv(again)
+
+func clear_grip():
+	for motion in finger_motion.values():
+		motion.kill()
+	finger_motion.clear()
+	blade_stowed = false
+	drawing_blade = false
+	trial_hood = false
 
 func preview_fern(mode: int):
 	var again := attire
 	attire = []
 	set_body("human")
+	clear_grip()
 	fern_preview = mode
+	if mode:
+		Fern.bind_fingers(skeleton)
+		set_grip("L",stone_hand!=null and stone_hand.visible,true)
 	fit_stone()
 	if again:
 		dress.callv(again)
@@ -183,6 +246,7 @@ func set_body(next: String):
 
 func shape(next: String):
 	body = next
+	clear_grip()
 	fern_preview = 0
 	fit_stone()
 	if is_inside_tree():
@@ -242,11 +306,11 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			top = Color(resident[0])
 		palette.hair = resident[1]
 		palette.skin = resident[2]
-	hooded = hood and mantle!=""
+	hooded = (hood or (trial_hood and cut=="")) and mantle!=""
 	names.append("Hood" if hooded else "Hair")
 	if (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc":
+	if shirt!="npc" and not blade_stowed and not drawing_blade:
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -256,10 +320,12 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	palette.boots = Tailoring.DYES.get(boots,Color("30241e")).to_html(false)
 	wearing = names
 	if fern_preview:
-		outfit.mesh = preload("res://fern.gd").build(names,palette,shirt,pants,boots,fern_preview==1)
+		if not finger_motion.has("R"):
+			set_grip("R","Sword" in names,true)
+		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,fern_preview==1)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
-	outfit.skin = Character.skin(body)
+	outfit.skin = Fern.skin if fern_preview else Character.skin(body)
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:
 	var jewel := MeshInstance3D.new()
@@ -299,11 +365,24 @@ func fit_stone():
 	var size: float = Character.HAND[rig]
 	palm.position = Vector3(-.045,-.065,-.042)*size
 	if fern_preview:
-		palm.position = Vector3(.026,-.073,-.038)
-		size *= .66
+		palm.position = Vector3(.033,-.059,-.042)
+		size *= .50
 	palm.scale = Vector3.ONE*size
+	palm.visible = not fern_preview or grip.L>=.45
+	var mount_ring: MeshInstance3D = palm.get_child(0)
+	mount_ring.rotation.x = .42 if fern_preview else 1.05
+	mount_ring.mesh.inner_radius = .044 if fern_preview else .049
+	mount_ring.mesh.outer_radius = .052 if fern_preview else .063
+	var gem: MeshInstance3D = palm.get_child(1)
+	gem.scale = Vector3.ONE*(.095 if fern_preview else .09)
+	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if fern_preview else BaseMaterial3D.SHADING_MODE_UNSHADED
+	gem.material_override.emission_enabled = fern_preview
+	gem.material_override.emission = Color("227e88")
+	gem.material_override.roughness = .23
 
 func show_stone(equipped: bool):
+	if equipped!=(stone_hand!=null and stone_hand.visible):
+		set_grip("L",equipped)
 	if stone_hand:
 		stone_hand.visible = equipped
 		return
@@ -315,15 +394,14 @@ func show_stone(equipped: bool):
 	# The stone is sized to the hand that holds it.
 	var palm := Node3D.new()
 	stone_hand.add_child(palm)
-	fit_stone()
 	var ring := TorusMesh.new()
 	ring.inner_radius = .049
 	ring.outer_radius = .063
 	ring.rings = 20
 	ring.ring_segments = 6
 	ornament(ring,Vector3.ZERO,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
-	var gem := ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
-	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
+	fit_stone()
 
 # Allocate only on first care. The shaders share the renderer clock, so
 # both ends of a transfer breathe together without an extra light pass.

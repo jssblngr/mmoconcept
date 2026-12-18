@@ -292,13 +292,24 @@ func _unhandled_input(event):
 				sync_view()
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
+			KEY_H:
+				if not net and hero.fern_preview==1 and not book.worn.Mantle:
+					var raised: bool = not hero.trial_hood
+					hero.preview_hood(raised)
+					panel.actor.preview_hood(raised)
+			KEY_G:
+				if not net and hero.fern_preview:
+					var stow: bool = not hero.blade_stowed
+					hero.preview_blade(stow)
+					panel.actor.preview_blade(stow)
+					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var mode: int = (hero.fern_preview+1)%3
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)
 					panel.refresh(book)
-					fight.log_event(["Standard human","Fern human • concept mantle","Fern human • equipped gear"][mode])
+					fight.log_event(["Standard human","Fern human • G sword • H hood with empty mantle slot","Fern human • equipped gear"][mode])
 					return
 				# Step to the next body. Solo: this session only, not saved.
 				# Online: a request; the server keeps the choice with the

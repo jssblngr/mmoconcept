@@ -6,7 +6,14 @@ uniform sampler2D face : source_color, filter_linear_mipmap_anisotropic, repeat_
 
 void fragment() {
 	vec3 base = pow(max(COLOR.rgb, vec3(0.0)), vec3(0.455));
-	if (UV2.x > 1.5) {
+	if (UV2.x > 2.5) {
+		// A fine twill aligned with the hood. Fade threads out at play distance.
+		vec2 yarn = UV * 1200.0;
+		float near_view = 1.0 - smoothstep(1.4, 4.0, length(fwidth(yarn)));
+		float weave = sin(yarn.x * 1.8 + yarn.y) * cos(yarn.y * 1.4);
+		base *= 0.88 + 0.14 * weave * near_view;
+		if (!FRONT_FACING) base *= 0.33;
+	} else if (UV2.x > 1.5) {
 		base *= texture(face, UV).rgb;
 	} else if (UV2.x > 0.5) {
 		base *= texture(cloth, UV).rgb;

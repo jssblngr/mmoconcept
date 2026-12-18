@@ -149,7 +149,7 @@ func check_fern():
 	var standard := palm.transform
 	actor.preview_fern(1)
 	check("Fern" in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
-	check(outfit.mesh.get_surface_count()==2,"Fern and sword")
+	check(outfit.mesh.get_surface_count()==1,"Fern and sword merged")
 	var data := outfit.mesh.surface_get_arrays(0)
 	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
 	var joints: PackedInt32Array = data[Mesh.ARRAY_BONES]
@@ -163,15 +163,57 @@ func check_fern():
 		check(absf(total-1.0)<.001,"Fern weights")
 	for i in outfit.skin.get_bind_count():
 		check(used.has(i),"Fern joint %d" % i)
-	# The blade and the gripping fingers must follow the same wrist.
-	var right := actor.skeleton.find_bone("HandR")
-	var grip := actor.skeleton.get_bone_global_rest(right)*Vector3(0,-.086,-.029)
+	# Measure the posed hand. The imported vertices are now open at rest.
+	var rig := actor.skeleton
+	var transforms := []
+	for i in outfit.skin.get_bind_count():
+		var bone := rig.find_bone(outfit.skin.get_bind_name(i))
+		transforms.append(rig.get_bone_global_pose(bone)*outfit.skin.get_bind_pose(i))
+	var grip := rig.get_bone_global_pose(rig.find_bone("HandR"))*Vector3(0,-.082,-.029)
 	var contacts := 0
 	for i in data[Mesh.ARRAY_VERTEX].size():
 		var point: Vector3 = data[Mesh.ARRAY_VERTEX][i]
-		if point.distance_to(grip)<.035 and outfit.skin.get_bind_name(joints[4*i])=="HandR":
+		if point.x<.19 or point.y>.9:
+			continue
+		var posed := Vector3.ZERO
+		for j in range(4*i,4*i+4):
+			posed += (transforms[joints[j]]*point)*weights[j]
+		if posed.distance_to(grip)<.035:
 			contacts += 1
-	check(contacts>20,"fingers around sword grip")
+	check(contacts>20,"posed fingers around sword grip")
+	check(outfit.skin.get_bind_count()==46,"30 finger joints on the human rig")
+	# Both thumbs oppose the fingers across the centre of their palms.
+	for side in ["L","R"]:
+		var wrist := rig.get_bone_global_pose(rig.find_bone("Hand"+side))
+		var tip := rig.get_bone_global_pose(rig.find_bone("Thumb3"+side))
+		var local := wrist.affine_inverse()*tip.origin
+		check((local.x if side=="L" else -local.x)>.018,"thumb wraps "+side)
+	var closed := {}
+	for joint in Traveler.Fern.GRIP:
+		closed[joint] = rig.get_bone_pose_rotation(rig.find_bone(joint))
+	actor.preview_blade(true)
+	check("Sword" not in actor.wearing,"sword hidden")
+	actor.finger_motion.R.custom_step(.095)
+	check(actor.grip.R>.12 and actor.grip.R<1.0 and actor.grip.L==1.0,"independent partial grip")
+	actor.show_stone(false)
+	for tween in actor.finger_motion.values():
+		tween.custom_step(.25)
+	for joint in closed:
+		var rotation := rig.get_bone_pose_rotation(rig.find_bone(joint))
+		check(rotation.angle_to(closed[joint])>.01,"opens "+joint)
+	actor.preview_hood(true)
+	check(actor.hooded and "Hair" not in actor.wearing and "Sword" not in actor.wearing,"hood without sword")
+	actor.dress("fern","","flax","slate","hide",false)
+	check(not actor.hooded,"equipped mantle takes over from preview hood")
+	actor.dress("","","flax","slate","hide")
+	actor.preview_blade(false)
+	actor.show_stone(true)
+	check("Sword" not in actor.wearing and not palm.visible,"clearance while drawing")
+	for tween in actor.finger_motion.values():
+		tween.custom_step(.25)
+	check("Sword" in actor.wearing and palm.visible,"both items drawn")
+	for joint in closed:
+		check(rig.get_bone_pose_rotation(rig.find_bone(joint)).is_equal_approx(closed[joint]),"closes "+joint)
 	var fitted := palm.transform
 	check(actor.stone_hand.bone_name=="HandL" and palm.position.x>0 and palm.scale.x<1,"stone inside palm")
 	actor.preview_fern(2)
