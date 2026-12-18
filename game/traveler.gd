@@ -148,7 +148,12 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 const Fern = preload("res://fern.gd")
-var fern_preview := 0
+enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR }
+var fern_preview := STANDARD
+
+func concept_preview() -> bool:
+	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT]
+
 var blade_stowed := false
 var trial_hood := false
 var drawing_blade := false
@@ -183,7 +188,7 @@ func curl_hand(amount: float, item: String):
 		redress_preview()
 
 func preview_hood(raised: bool):
-	if fern_preview==1 and trial_hood!=raised:
+	if concept_preview() and trial_hood!=raised:
 		trial_hood = raised
 		redress_preview()
 
@@ -288,7 +293,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		blade.skin = outfit.skin
 		blade.visible = shirt!="npc"
 		return
-	var mantle: String = "Fern" if fern_preview==1 else CUTS.get(cut,"")
+	var tide := fern_preview in [TIDE_CONCEPT,TIDE_GEAR]
+	var mantle: String = CUTS.get(cut,"")
+	if concept_preview():
+		mantle = "Tide" if tide else "Fern"
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
@@ -324,7 +332,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	if fern_preview:
 		if not finger_motion.has("R"):
 			set_grip("Sword","Sword" in names,true)
-		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,fern_preview==1)
+		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview(),tide)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
 	outfit.skin = Fern.skin if fern_preview else Character.skin(body)

@@ -4,7 +4,7 @@ Use the [14 front and rear character sheets](art/concepts/README.md#character-sh
 
 ## Human character standard
 
-The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Follow the [female human sheet](art/concepts/characters/human-female.png) for her likeness. Her mockup is under review and has no playable body yet. Fern remains a solo preview while the original human is the default in play.
+The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.
 
 ### How to review a new model
 
@@ -16,13 +16,15 @@ The creator chose the human models as the reference for future playable characte
 
 ## Fern Traveller · solo human playtest
 
-Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare three views.
+Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare five views.
 
-1. **Concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
-2. **Equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
-3. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+1. **Fern concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
+2. **Fern equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
+3. **Tide concept mantle** shows the female human with her embroidered mantle, tied curls and natural linen.
+4. **Tide equipped gear** uses the same inventory as Fern. Try removing the mantle, then fitting a circlet and switching between Tide and another mantle.
+5. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
 
-In either Fern view, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In the first view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
+In any Fern or Tide view, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In either concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
 
@@ -39,6 +41,10 @@ blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py
 Commit the resulting `fern_contacts.json` with the updated inputs. Blender measures the skinned surfaces at 89 steps and checks the combined pose for hand intersections, sword overlap and moonstone clearance. Godot uses the measurements to stop each digit separately and show the prop once the hand clears it. A different grip axis or an irregular object needs its own measurements and validation. Always inspect the transition from the game camera and in the satchel. Sampling cannot rule out contact between steps.
 
 ### Asset notes
+
+Tide’s field mesh has 19,110 triangles with curls and the Tide mantle, or 19,822 with the sword, drawn in one surface. Other mantle cuts add a second surface. Her Blender study was simplified for play, especially the curls. The fitted circlet replaces the standard circlet mesh. The hair follows the head and hides under the raised hood. Check the hem during long strides and the collar when swapping mantles. The cloth uses joint weights with no cloth simulation.
+
+Tide uses the creator’s female concept sheet for the outfit and a generated portrait texture based on that sheet. Both maps are project art for this playtest. Her hands share Fern’s CC0-derived geometry, weights and contact measurements with a different skin tone. Both models use the same 46 bindings, original six clips and fitted props. Keep their hand geometry and bind order in sync when rebaking grips.
 
 The Fern Field study was made in Blender for this project. The hair and Fern mantle combination has 11,909 triangles before the 712-triangle sword, or 12,621 equipped. Its eight base pieces use the existing human's 16 joint bindings and six clips plus 30 finger joints. The hood replaces the hair. The other mantles use an extra folded collar, while Fern keeps its embroidered collar. The painted body and fitted sword draw in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
 

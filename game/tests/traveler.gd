@@ -16,7 +16,8 @@ func check(ok: bool, label: String):
 		printerr("FAIL ",label)
 
 func run():
-	check_fern()
+	check_fern(false)
+	check_fern(true)
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
 		check_cut(cut)
@@ -138,7 +139,10 @@ func check_cut(cut: String, body := "human"):
 	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")
 	actor.free()
 
-func check_fern():
+func check_fern(tide: bool):
+	var concept := Traveler.TIDE_CONCEPT if tide else Traveler.FERN_CONCEPT
+	var gear := Traveler.TIDE_GEAR if tide else Traveler.FERN_GEAR
+	var mantle := "Tide" if tide else "Fern"
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.dress("","","flax","slate","hide")
@@ -147,8 +151,8 @@ func check_fern():
 	actor.show_stone(true)
 	var palm: Node3D = actor.stone_hand.get_child(0)
 	var standard := palm.transform
-	actor.preview_fern(1)
-	check("Fern" in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
+	actor.preview_fern(concept)
+	check(mantle in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
 	check(outfit.mesh.get_surface_count()==1,"Fern and sword merged")
 	var data := outfit.mesh.surface_get_arrays(0)
 	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
@@ -225,8 +229,8 @@ func check_fern():
 		check(rig.get_bone_pose_rotation(rig.find_bone(joint)).is_equal_approx(closed[joint]),"closes "+joint)
 	var fitted := palm.transform
 	check(actor.stone_hand.bone_name=="HandL" and palm.position.x>0 and palm.scale.x<1,"stone inside palm")
-	actor.preview_fern(2)
-	check("Fern" not in actor.wearing,"equipped mantle slot")
+	actor.preview_fern(gear)
+	check(mantle not in actor.wearing,"equipped mantle slot")
 	var plain := outfit.mesh.surface_get_arrays(0)
 	check(plain[Mesh.ARRAY_VERTEX].size()<data[Mesh.ARRAY_VERTEX].size(),"mantle removed")
 	actor.show_stone(false)
@@ -239,7 +243,7 @@ func check_fern():
 	actor.dress("","","flax","slate","hide")
 	actor.preview_fern(0)
 	check(palm.transform.is_equal_approx(standard),"standard stone restored")
-	actor.preview_fern(1)
+	actor.preview_fern(concept)
 	actor.set_body("elf")
 	check(palm.transform.is_equal_approx(standard),"plain F7 restores stone")
 	actor.set_body("human")

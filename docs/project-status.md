@@ -1,8 +1,8 @@
 # The Clearing · POC 0.41 · Verticality
 
-## Human character direction · 17 December
+## Human character direction · 18 December
 
-The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). The approved male model is available in solo play with **Shift+F7**. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The female human is still at visual review. The default body, shared body list and save format are unchanged.
+The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). In solo play, press **Shift+F7** once for Fern and three times for Tide, the rigged female human. The next press after each concept outfit shows equipped gear. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The default body, shared body list and save format are unchanged.
 
 Linux checks passed for the seven gameplay suites, life and shared play. Blender checked 89 sampled grip poses. The creator’s Mac review still needs to cover frame pacing and clothing clearance in motion.
 

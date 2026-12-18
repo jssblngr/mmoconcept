@@ -92,16 +92,38 @@ static func prepare():
 	paint.set_shader_parameter("cloth",load("res://art/character/fern_cloth.png"))
 	paint.set_shader_parameter("face",load("res://art/character/fern_face.png"))
 
-static func build(names: Array, palette: Dictionary, shirt: String, pants: String, boots: String, concept: bool) -> ArrayMesh:
+# Tide shares Fern's bind order, sword, raised hood and grip measurements.
+static var tide_parts := {}
+static var tide_paint: ShaderMaterial
+
+static func prepare_tide():
+	if tide_paint:
+		return
+	var model = load("res://art/character/tide.glb").instantiate()
+	for child in model.get_node("Traveler/Skeleton3D").get_children():
+		if child is MeshInstance3D:
+			tide_parts[String(child.name)] = child.mesh.surface_get_arrays(0)
+	model.free()
+	for piece in ["Sword","Hood","Cowl"]:
+		tide_parts[piece] = parts[piece]
+	tide_paint = paint.duplicate()
+	tide_paint.set_shader_parameter("cloth",load("res://art/character/tide_cloth.png"))
+	tide_paint.set_shader_parameter("face",load("res://art/character/tide_face.png"))
+
+static func build(names: Array, palette: Dictionary, shirt: String, pants: String, boots: String, concept: bool, tide: bool) -> ArrayMesh:
 	prepare()
+	if tide:
+		prepare_tide()
+	var library := tide_parts if tide else parts
+	var mantle := "Tide" if tide else "Fern"
 	var pieces := ["Face","Hands","Belt","Tunic","Breeches","Boots"]
 	var extra := []
 	for piece in names:
-		if piece in ["Hair","Fern","Hood","Sword"]:
+		if piece in ["Hair",mantle,"Hood","Sword"] or (tide and piece=="Circlet"):
 			pieces.append(piece)
-		elif piece in ["Circlet","Beard","Ember","Dusk","Tide"]:
+		elif piece in ["Circlet","Beard","Fern","Ember","Dusk","Tide"]:
 			extra.append(piece)
-	if "Hood" in pieces and "Fern" not in pieces:
+	if mantle not in pieces and ("Hood" in pieces or (tide and palette.has("mantle"))):
 		pieces.append("Cowl")
 	# UV2.y carries surface polish plus a dye ID in increments of two.
 	var dyes := {}
@@ -119,16 +141,16 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 		dyes.Boots = 6
 	elif boots=="hide" and not concept:
 		dyes.Boots = 7
-	var merged: Array = parts.Face.duplicate(true)
+	var merged: Array = library.Face.duplicate(true)
 	for piece in pieces.slice(1):
-		var a: Array = parts[piece]
+		var a: Array = library[piece]
 		var offset: int = merged[Mesh.ARRAY_VERTEX].size()
 		for slot in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_NORMAL,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2,
 				Mesh.ARRAY_COLOR,Mesh.ARRAY_BONES,Mesh.ARRAY_WEIGHTS]:
 			if piece in ["Hood","Cowl"] and slot==Mesh.ARRAY_COLOR:
 				var wool := Color(palette.mantle).srgb_to_linear()
-				if "Fern" in pieces:
-					wool = Color("434932").srgb_to_linear()
+				if mantle in pieces:
+					wool = Color("343f43" if tide else "434932").srgb_to_linear()
 				var braid := Color(palette.mantle_trim).srgb_to_linear()
 				for c in a[slot]:
 					merged[slot].append((wool if c.r==c.g else braid)*c.r)
@@ -142,7 +164,7 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	merged[Mesh.ARRAY_TANGENT] = null
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,merged)
-	mesh.surface_set_material(0,paint)
+	mesh.surface_set_material(0,tide_paint if tide else paint)
 	if extra:
 		var accessories := Character.build("human",extra,palette)
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,accessories.surface_get_arrays(0))
