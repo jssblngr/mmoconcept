@@ -14,7 +14,9 @@ Please check the sword grip in a swing, the hem and purse when running, and hood
 
 ### Asset notes
 
-The 11,313-triangle Fern Field study was made in Blender for this project. Its eight skinned pieces use the existing human's 16 joint bindings and six clips. The painted body draws in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
+The 11,816-triangle Fern Field study was made in Blender for this project. Its eight skinned pieces use the existing human's 16 joint bindings and six clips. The painted body draws in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
+
+The hands and forearms come from the same CC0 MakeHuman source as the original human. In Blender 5.3.1 the hand pass used the project's human sword grip, a deeper left finger curl and extended forearms under the cuffs. The fingers keep their pose when the moonstone is stowed. Fern draws the moonstone at 66% of its standard size in the left palm. Switch previews with it equipped to check both the player and satchel mirror. The sword, reach, swing timing and item effects stay the same.
 
 The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
 

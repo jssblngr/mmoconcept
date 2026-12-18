@@ -144,6 +144,9 @@ func check_fern():
 	actor.dress("","","flax","slate","hide")
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	var original := outfit.mesh
+	actor.show_stone(true)
+	var palm: Node3D = actor.stone_hand.get_child(0)
+	var standard := palm.transform
 	actor.preview_fern(1)
 	check("Fern" in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
 	check(outfit.mesh.get_surface_count()==2,"Fern and sword")
@@ -160,15 +163,34 @@ func check_fern():
 		check(absf(total-1.0)<.001,"Fern weights")
 	for i in outfit.skin.get_bind_count():
 		check(used.has(i),"Fern joint %d" % i)
+	# The blade and the gripping fingers must follow the same wrist.
+	var right := actor.skeleton.find_bone("HandR")
+	var grip := actor.skeleton.get_bone_global_rest(right)*Vector3(0,-.086,-.029)
+	var contacts := 0
+	for i in data[Mesh.ARRAY_VERTEX].size():
+		var point: Vector3 = data[Mesh.ARRAY_VERTEX][i]
+		if point.distance_to(grip)<.035 and outfit.skin.get_bind_name(joints[4*i])=="HandR":
+			contacts += 1
+	check(contacts>20,"fingers around sword grip")
+	var fitted := palm.transform
+	check(actor.stone_hand.bone_name=="HandL" and palm.position.x>0 and palm.scale.x<1,"stone inside palm")
 	actor.preview_fern(2)
 	check("Fern" not in actor.wearing,"equipped mantle slot")
 	var plain := outfit.mesh.surface_get_arrays(0)
 	check(plain[Mesh.ARRAY_VERTEX].size()<data[Mesh.ARRAY_VERTEX].size(),"mantle removed")
+	actor.show_stone(false)
 	actor.dress("","","rust","oat","surf")
+	actor.show_stone(true)
+	check(palm.transform.is_equal_approx(fitted),"stone survives wardrobe changes")
 	check(plain[Mesh.ARRAY_TEX_UV2]!=outfit.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2],"dyes")
 	actor.dress("ember","crown","white","oat","surf",true)
 	check(actor.hooded and "Hair" not in actor.wearing and "Ember" in actor.wearing,"hood")
 	actor.dress("","","flax","slate","hide")
 	actor.preview_fern(0)
+	check(palm.transform.is_equal_approx(standard),"standard stone restored")
+	actor.preview_fern(1)
+	actor.set_body("elf")
+	check(palm.transform.is_equal_approx(standard),"plain F7 restores stone")
+	actor.set_body("human")
 	check(original==outfit.mesh,"original human restored")
 	actor.free()

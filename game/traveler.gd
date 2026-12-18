@@ -154,6 +154,7 @@ func preview_fern(mode: int):
 	attire = []
 	set_body("human")
 	fern_preview = mode
+	fit_stone()
 	if again:
 		dress.callv(again)
 
@@ -183,6 +184,7 @@ func set_body(next: String):
 func shape(next: String):
 	body = next
 	fern_preview = 0
+	fit_stone()
 	if is_inside_tree():
 		mount()
 
@@ -289,6 +291,18 @@ func show_arc(streak,state):
 # Keep the tool attached across changes of clothing.
 var stone_hand: BoneAttachment3D
 
+func fit_stone():
+	if not stone_hand:
+		return
+	# The Fern palm cups inward. Keep the gem and mounting together.
+	var palm := stone_hand.get_child(0) as Node3D
+	var size: float = Character.HAND[rig]
+	palm.position = Vector3(-.045,-.065,-.042)*size
+	if fern_preview:
+		palm.position = Vector3(.026,-.073,-.038)
+		size *= .66
+	palm.scale = Vector3.ONE*size
+
 func show_stone(equipped: bool):
 	if stone_hand:
 		stone_hand.visible = equipped
@@ -301,15 +315,14 @@ func show_stone(equipped: bool):
 	# The stone is sized to the hand that holds it.
 	var palm := Node3D.new()
 	stone_hand.add_child(palm)
-	palm.scale = Vector3.ONE*Character.HAND[rig]
-	var center := Vector3(-.045,-.065,-.042)
+	fit_stone()
 	var ring := TorusMesh.new()
 	ring.inner_radius = .049
 	ring.outer_radius = .063
 	ring.rings = 20
 	ring.ring_segments = 6
-	ornament(ring,center,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
-	var gem := ornament(SphereMesh.new(),center,Vector3.ONE*.09,"73fff3",palm)
+	ornament(ring,Vector3.ZERO,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
+	var gem := ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
 	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 # Allocate only on first care. The shaders share the renderer clock, so
