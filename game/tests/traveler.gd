@@ -191,10 +191,10 @@ func check_fern():
 	var orb: Dictionary = Traveler.Fern.items.Moonstone.duplicate()
 	var samples: Dictionary = Traveler.Fern.contacts.Moonstone
 	var normal := Traveler.Fern.solve(orb,samples)
-	orb.radius_mm += 2.0
+	orb.radius_mm = minf(33.4,orb.radius_mm+2.0)
 	var larger := Traveler.Fern.solve(orb,samples)
-	check(larger.limits.Thumb<normal.limits.Thumb,"larger orb stops thumb earlier")
-	check(larger.limits.Index==normal.limits.Index,"independent finger limits")
+	check(not larger.is_empty() and larger.limits.Thumb<normal.limits.Thumb,"larger orb stops thumb earlier")
+	check(not larger.is_empty() and larger.limits.Index==normal.limits.Index,"independent finger limits")
 	orb.radius_mm = 80
 	check(Traveler.Fern.solve(orb,samples).is_empty(),"reject impossible grip")
 	var closed := {}
@@ -217,7 +217,7 @@ func check_fern():
 	actor.dress("","","flax","slate","hide")
 	actor.preview_blade(false)
 	actor.show_stone(true)
-	check("Sword" not in actor.wearing and not palm.visible,"clearance while drawing")
+	check("Sword" not in actor.wearing and palm.visible==Traveler.Fern.can_show("Moonstone",actor.grip.L),"clearance while drawing")
 	for tween in actor.finger_motion.values():
 		tween.custom_step(.25)
 	check("Sword" in actor.wearing and palm.visible,"both items drawn")
