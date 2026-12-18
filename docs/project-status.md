@@ -1,5 +1,11 @@
 # The Clearing · POC 0.41 · Verticality
 
+## Human character direction · 17 December
+
+The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). The approved male model is available in solo play with **Shift+F7**. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The female human is still at visual review. The default body, shared body list and save format are unchanged.
+
+Linux checks passed for the seven gameplay suites, life and shared play. Blender checked 89 sampled grip poses. The creator’s Mac review still needs to cover frame pacing and clothing clearance in motion.
+
 ## 0.41 · Verticality (an exploration) · on `main`, ready for your Mac review
 
 Built and tested on Linux; merged to `main` at your request on 17 December, together with the prop, sound, icon and surface libraries already there. Version 0.41.0, **protocol 11**, same traveller archive 10: the server and every player update together, because the ground and the walking rules changed. Saves are untouched. **Everything here is prototype tuning to try the idea**, with the questions it raises for you in [decisions](decisions.md#041--verticality).

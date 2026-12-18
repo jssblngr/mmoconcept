@@ -2,6 +2,18 @@
 
 Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
 
+## Human character standard
+
+The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Follow the [female human sheet](art/concepts/characters/human-female.png) for her likeness. Her mockup is under review and has no playable body yet. Fern remains a solo preview while the original human is the default in play.
+
+### How to review a new model
+
+1. **Start with the character sheet.** Match the front and back silhouette, stance, complexion, hair and clothing layers. Show a close-up and a capture from The Clearing’s camera before changing an established design. Get the creator’s visual approval before integrating a new human.
+2. **Check the play view first.** Capture the same location and viewport at the default zoom of 18 and closest zoom of 11. Turn the character around. The player should be able to pick out the head, mantle, hands and direction of travel against the path and nearby residents. Use the satchel mirror to check likeness, cloth seams, hair, fastenings and hand contact.
+3. **Keep equipment interchangeable.** A character keeps their identity across clothing changes. Test the basic layers, dyes, a different mantle, hood up and down, and gear removal. Ensure the mirror matches the player. Fit the hood around the brow, hair and mantle collar. Preserve empty slots and saved choices when previewing gear.
+4. **Fit the hands to the items.** Use independently weighted digits and a relaxed empty hand. Give each held item a wrist-relative grip and a contact shape. Follow [Fitting held items](#fitting-held-items) to check the thumb, fingers and palm through the transition. Inspect the other side of the hand during a swing.
+5. **Preserve movement and scale.** Check idle, walk, run, hit, swing and fall. Look for foot sliding, cloth intersections, drifting attachments and changes to weapon reach. Record the equipped triangle count and draw surfaces with the outfit named. Use Fern’s [measurements](#asset-notes) for comparison and check frame pacing on the M1 Air.
+
 ## Fern Traveller · solo human playtest
 
 Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare three views.
@@ -28,9 +40,9 @@ Commit the resulting `fern_contacts.json` with the updated inputs. Blender measu
 
 ### Asset notes
 
-The Fern Field study was made in Blender for this project. The hair and Fern mantle combination has 11,909 triangles before the 712-triangle sword. Its eight base pieces use the existing human's 16 joint bindings and six clips plus 30 finger joints. The hood replaces the hair. The other mantles use an extra folded collar, while Fern keeps its embroidered collar. The painted body and fitted sword draw in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
+The Fern Field study was made in Blender for this project. The hair and Fern mantle combination has 11,909 triangles before the 712-triangle sword, or 12,621 equipped. Its eight base pieces use the existing human's 16 joint bindings and six clips plus 30 finger joints. The hood replaces the hair. The other mantles use an extra folded collar, while Fern keeps its embroidered collar. The painted body and fitted sword draw in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
 
-The hands and forearms come from the same CC0 MakeHuman source as the original human. In Blender 5.3.1 the hand pass used the project's human sword grip, a deeper left finger curl and extended forearms under the cuffs. Each digit has three weighted joints. The open hand is the bind pose. The local rotations in fern.gd close the fingers over 0.19 seconds, with a slight bend left in an empty hand. Changes reverse from the current curl. Fern uses a smaller luminous moonstone with a narrow band. The fitted sword has a rounded grip, swept guard and a tip aligned with the original combat arc. Items appear as the fingers close to avoid passing through the open hand. Switch previews with it equipped to check both the player and satchel mirror. Reach, swing timing and item effects stay the same.
+The hands and forearms come from the same CC0 MakeHuman source as the original human. In Blender 5.3.1 the hand pass used the project's human sword grip, a deeper left finger curl and extended forearms under the cuffs. Each digit has three weighted joints. The open hand is the bind pose. The local rotations in `fern_grips.json` close the fingers over 0.19 seconds, with a slight bend left in an empty hand. Changes reverse from the current curl. Fern uses a smaller luminous moonstone with a narrow band. The fitted sword has a rounded grip, swept guard and a tip aligned with the original combat arc. Items appear as the fingers close to avoid passing through the open hand. Switch previews with it equipped to check both the player and satchel mirror. Reach, swing timing and item effects stay the same.
 
 The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
 

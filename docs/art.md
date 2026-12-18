@@ -2,6 +2,8 @@
 
 **Confirmed direction.** Painterly realism with grounded proportions, hand-shaped silhouettes and occasional eccentric architecture. Use the warmth of the coastal study, the woodland's directional light and the cave's contrast between cool shadows and amber landmarks. Keep the walking surface quieter than the edges. Test readability at gameplay scale before adding texture detail.
 
+Follow the [human character standard](traveler.md#human-character-standard) for new models. Fern Traveller sets the reference for silhouette, close-up detail, interchangeable gear and fitted grips.
+
 Start visual reviews with [The Tidal Gate](art/concepts/README.md). Follow the line from the dial to the doors at play zoom. Keep the route visible between characters, reserve bright accents for changes players need to notice and leave the centre free of interface panels.
 
 ## The Clearing
