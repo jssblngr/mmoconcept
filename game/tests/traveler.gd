@@ -188,8 +188,17 @@ func check_fern():
 		var tip := rig.get_bone_global_pose(rig.find_bone("Thumb3"+side))
 		var local := wrist.affine_inverse()*tip.origin
 		check((local.x if side=="L" else -local.x)>.018,"thumb wraps "+side)
+	var orb: Dictionary = Traveler.Fern.items.Moonstone.duplicate()
+	var samples: Dictionary = Traveler.Fern.contacts.Moonstone
+	var normal := Traveler.Fern.solve(orb,samples)
+	orb.radius_mm += 2.0
+	var larger := Traveler.Fern.solve(orb,samples)
+	check(larger.limits.Thumb<normal.limits.Thumb,"larger orb stops thumb earlier")
+	check(larger.limits.Index==normal.limits.Index,"independent finger limits")
+	orb.radius_mm = 80
+	check(Traveler.Fern.solve(orb,samples).is_empty(),"reject impossible grip")
 	var closed := {}
-	for joint in Traveler.Fern.GRIP:
+	for joint in Traveler.Fern.rotations:
 		closed[joint] = rig.get_bone_pose_rotation(rig.find_bone(joint))
 	actor.preview_blade(true)
 	check("Sword" not in actor.wearing,"sword hidden")

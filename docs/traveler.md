@@ -14,9 +14,21 @@ In either Fern view, press **G** to hide or draw the sword. This is a visual tes
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
 
+### Fitting held items
+
+Each held item needs a grip location relative to the wrist and a shape that describes the part touching the hand. The [grip profiles](../game/art/character/fern_grips.json) use millimetres. The sword profile describes its handle along local Z, between the guard and pommel. The moonstone profile describes both the sphere and its tilted band. The two hands have separate starting rotations. The current grips cover these two items only.
+
+When changing a prop, update the mesh and matching dimensions. After changing the hand, rotations or profile, run this from the repository root with Blender 5.3.1.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py
+```
+
+Commit the resulting `fern_contacts.json` with the updated inputs. Blender measures the skinned surfaces at 89 steps and checks the combined pose for hand intersections, sword overlap and moonstone clearance. Godot uses the measurements to stop each digit separately and show the prop once the hand clears it. A different grip axis or an irregular object needs its own measurements and validation. Always inspect the transition from the game camera and in the satchel. Sampling cannot rule out contact between steps.
+
 ### Asset notes
 
-The Fern Field study was made in Blender for this project. The hair and Fern mantle combination has 11,902 triangles before the sword. Its eight base pieces use the existing human's 16 joint bindings and six clips plus 30 finger joints. The hood replaces the hair. The other mantles use an extra folded collar, while Fern keeps its embroidered collar. The painted body and fitted sword draw in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
+The Fern Field study was made in Blender for this project. The hair and Fern mantle combination has 11,904 triangles before the sword. Its eight base pieces use the existing human's 16 joint bindings and six clips plus 30 finger joints. The hood replaces the hair. The other mantles use an extra folded collar, while Fern keeps its embroidered collar. The painted body and fitted sword draw in one surface, with a second for standard accessories. The existing human, Human New and NPC models are unchanged. The GLB contains the rig and weights. The animation player comes from the original human at runtime.
 
 The hands and forearms come from the same CC0 MakeHuman source as the original human. In Blender 5.3.1 the hand pass used the project's human sword grip, a deeper left finger curl and extended forearms under the cuffs. Each digit has three weighted joints. The open hand is the bind pose. The local rotations in fern.gd close the fingers over 0.19 seconds, with a slight bend left in an empty hand. Changes reverse from the current curl. Fern uses a smaller luminous moonstone with a narrow band. The fitted sword has a rounded grip, swept guard and a tip aligned with the original combat arc. Items appear as the fingers close to avoid passing through the open hand. Switch previews with it equipped to check both the player and satchel mirror. Reach, swing timing and item effects stay the same.
 

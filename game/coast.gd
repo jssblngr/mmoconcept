@@ -309,7 +309,7 @@ func _unhandled_input(event):
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)
 					panel.refresh(book)
-					fight.log_event(["Standard human","Fern human • G sword • H hood with empty mantle slot","Fern human • equipped gear"][mode])
+					fight.log_event(["Standard human","Fern • G sword • H hood","Fern human • equipped gear"][mode])
 					return
 				# Step to the next body. Solo: this session only, not saved.
 				# Online: a request; the server keeps the choice with the

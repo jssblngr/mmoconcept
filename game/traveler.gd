@@ -155,28 +155,30 @@ var drawing_blade := false
 var grip := {"L":0.0,"R":0.0}
 var finger_motion := {}
 
-func set_grip(side: String, holding: bool, immediate:=false):
+func set_grip(item: String, holding: bool, immediate:=false):
 	if not fern_preview:
 		return
-	var amount := 1.0 if holding else .12
+	var side: String = Fern.items[item].side
+	var amount := 1.0 if holding and not Fern.fits[item].is_empty() else .12
 	if finger_motion.has(side):
 		finger_motion[side].kill()
 		finger_motion.erase(side)
 	if immediate:
-		curl_hand(amount,side)
+		curl_hand(amount,item)
 	elif grip[side]!=amount:
 		var motion := create_tween().set_trans(Tween.TRANS_SINE)
 		finger_motion[side] = motion
-		motion.tween_method(curl_hand.bind(side),grip[side],amount,.19)
+		motion.tween_method(curl_hand.bind(item),grip[side],amount,.19)
 		motion.finished.connect(func(): finger_motion.erase(side))
 
-func curl_hand(amount: float, side: String):
+func curl_hand(amount: float, item: String):
+	var side: String = Fern.items[item].side
 	grip[side] = amount
-	Fern.curl(skeleton,side,amount)
+	Fern.curl(skeleton,item,amount)
 	# Reveal each prop only once the fingers clear its resting position.
-	if side=="L" and stone_hand:
-		stone_hand.get_child(0).visible = amount>=.45
-	if side=="R" and drawing_blade and amount>=.88:
+	if item=="Moonstone" and stone_hand:
+		stone_hand.get_child(0).visible = Fern.can_show("Moonstone",amount)
+	if item=="Sword" and drawing_blade and Fern.can_show("Sword",amount):
 		drawing_blade = false
 		redress_preview()
 
@@ -189,8 +191,8 @@ func preview_blade(stowed: bool):
 	if not fern_preview or stowed==blade_stowed:
 		return
 	blade_stowed = stowed
-	drawing_blade = not stowed and grip.R<.88
-	set_grip("R",not stowed)
+	drawing_blade = not stowed and not Fern.can_show("Sword",grip.R)
+	set_grip("Sword",not stowed)
 	if not drawing_blade:
 		redress_preview()
 
@@ -216,7 +218,7 @@ func preview_fern(mode: int):
 	fern_preview = mode
 	if mode:
 		Fern.bind_fingers(skeleton)
-		set_grip("L",stone_hand!=null and stone_hand.visible,true)
+		set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
 	fit_stone()
 	if again:
 		dress.callv(again)
@@ -310,7 +312,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	names.append("Hood" if hooded else "Hair")
 	if (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc" and not blade_stowed and not drawing_blade:
+	if shirt!="npc" and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -321,7 +323,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	wearing = names
 	if fern_preview:
 		if not finger_motion.has("R"):
-			set_grip("R","Sword" in names,true)
+			set_grip("Sword","Sword" in names,true)
 		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,fern_preview==1)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
@@ -364,17 +366,19 @@ func fit_stone():
 	var palm := stone_hand.get_child(0) as Node3D
 	var size: float = Character.HAND[rig]
 	palm.position = Vector3(-.045,-.065,-.042)*size
+	var item: Dictionary = Fern.items.Moonstone if fern_preview else {}
 	if fern_preview:
-		palm.position = Vector3(.033,-.059,-.042)
+		var centre: Array = item.centre_mm
+		palm.position = Vector3(centre[0],centre[1],centre[2])*.001
 		size *= .50
 	palm.scale = Vector3.ONE*size
-	palm.visible = not fern_preview or grip.L>=.45
+	palm.visible = not fern_preview or Fern.can_show("Moonstone",grip.L)
 	var mount_ring: MeshInstance3D = palm.get_child(0)
-	mount_ring.rotation.x = .42 if fern_preview else 1.05
-	mount_ring.mesh.inner_radius = .044 if fern_preview else .049
-	mount_ring.mesh.outer_radius = .052 if fern_preview else .063
+	mount_ring.rotation.x = item.tilt if fern_preview else 1.05
+	mount_ring.mesh.inner_radius = (item.band_mm-item.wire_mm)*.002 if fern_preview else .049
+	mount_ring.mesh.outer_radius = (item.band_mm+item.wire_mm)*.002 if fern_preview else .063
 	var gem: MeshInstance3D = palm.get_child(1)
-	gem.scale = Vector3.ONE*(.095 if fern_preview else .09)
+	gem.scale = Vector3.ONE*(item.radius_mm*.004 if fern_preview else .09)
 	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if fern_preview else BaseMaterial3D.SHADING_MODE_UNSHADED
 	gem.material_override.emission_enabled = fern_preview
 	gem.material_override.emission = Color("227e88")
@@ -382,7 +386,7 @@ func fit_stone():
 
 func show_stone(equipped: bool):
 	if equipped!=(stone_hand!=null and stone_hand.visible):
-		set_grip("L",equipped)
+		set_grip("Moonstone",equipped)
 	if stone_hand:
 		stone_hand.visible = equipped
 		return
