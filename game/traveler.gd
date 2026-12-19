@@ -107,7 +107,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	var gait: Array = Character.GAIT[body]
 	var run := smoothstep(gait[2],gait[3],speed)
 	var moving := minf(speed/.9,1)
-	phase = fposmod(phase + distance/(lerpf(gait[0],gait[1],run)*maxf(.22,moving)),1)
+	phase = fposmod(phase + distance/(lerpf(gait[0],gait[1],run)*preview_scale()*maxf(.22,moving)),1)
 	if state.flash > previous_flash:
 		reaction = 0
 	previous_flash = state.flash
@@ -124,6 +124,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.set("parameters/Attack/blend_amount",smoothstep(0,.05,elapsed)*(1-smoothstep(.31,.43,elapsed)))
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
+	# The clips write human translations on every sample. Keep their rotations.
+	fit_arms()
 
 # Visual only. The arc follows the baked motion even as the actor turns.
 func arc_anchor() -> Vector3:
@@ -134,7 +136,8 @@ func arc_anchor() -> Vector3:
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
 	"host": "", "factor": "", "care": "Fern", "loom": "Tide", "reed": "Dusk"}
 # Mantle wool and trim. A hood is cut from the same cloth.
-const MANTLES = {"Ember": ["df6326","fbb543"], "Fern": ["365034","e8b357"],
+const MANTLES = {"Zo": ["503923","ce9e50"], "Thoom": ["293244","c5975a"],
+	"Ember": ["df6326","fbb543"], "Fern": ["365034","e8b357"],
 	"Dusk": ["59387c","f9d390"], "Tide": ["247f8b","e3ad50"]}
 # The Healer's white is unbleached well linen: pale, never paper white.
 const LINEN := "eee7d6"
@@ -148,11 +151,24 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 const Fern = preload("res://fern.gd")
-enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR }
+enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR, ZO_CONCEPT, ZO_GEAR, THOOM_CONCEPT, THOOM_GEAR }
+const STYLES := ["","Fern","Fern","Tide","Tide","Zo","Zo","Thoom","Thoom"]
+var arm_offsets := {}
+
+func fit_arms():
+	for index in arm_offsets:
+		skeleton.set_bone_pose_position(index,arm_offsets[index])
+
+func preview_scale() -> float:
+	match fern_preview:
+		ZO_CONCEPT, ZO_GEAR: return 1.2
+		THOOM_CONCEPT, THOOM_GEAR: return .8
+	return 1.0
+
 var fern_preview := STANDARD
 
 func concept_preview() -> bool:
-	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT]
+	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT,ZO_CONCEPT,THOOM_CONCEPT]
 
 var blade_stowed := false
 var trial_hood := false
@@ -208,6 +224,9 @@ func redress_preview():
 		dress.callv(again)
 
 func clear_grip():
+	for index in arm_offsets:
+		skeleton.set_bone_pose_position(index,skeleton.get_bone_rest(index).origin)
+	arm_offsets.clear()
 	for motion in finger_motion.values():
 		motion.kill()
 	finger_motion.clear()
@@ -221,8 +240,14 @@ func preview_fern(mode: int):
 	set_body("human")
 	clear_grip()
 	fern_preview = mode
+	model.scale = Vector3.ONE*preview_scale()
+	shade.scale = Vector3.ONE*lerpf(1.0,preview_scale(),.6)
 	if mode:
 		Fern.bind_fingers(skeleton)
+		var fit := Fern.variant(STYLES[mode])
+		for bone in fit.arms:
+			arm_offsets[skeleton.find_bone(bone)] = fit.arms[bone]
+		fit_arms()
 		set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
 	fit_stone()
 	if again:
@@ -293,10 +318,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		blade.skin = outfit.skin
 		blade.visible = shirt!="npc"
 		return
-	var tide := fern_preview in [TIDE_CONCEPT,TIDE_GEAR]
+	var style: String = STYLES[fern_preview]
 	var mantle: String = CUTS.get(cut,"")
 	if concept_preview():
-		mantle = "Tide" if tide else "Fern"
+		mantle = style
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
@@ -332,10 +357,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	if fern_preview:
 		if not finger_motion.has("R"):
 			set_grip("Sword","Sword" in names,true)
-		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview(),tide)
+		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview(),style)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
-	outfit.skin = Fern.skin if fern_preview else Character.skin(body)
+	outfit.skin = Fern.variant(style).skin if fern_preview else Character.skin(body)
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:
 	var jewel := MeshInstance3D.new()

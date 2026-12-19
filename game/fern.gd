@@ -1,4 +1,4 @@
-# Solo human trial. Load the painted maps only when the trial is requested.
+# Solo character trial. Load the painted maps only when the trial is requested.
 extends RefCounted
 
 const Character = preload("res://character.gd")
@@ -92,41 +92,58 @@ static func prepare():
 	paint.set_shader_parameter("cloth",load("res://art/character/fern_cloth.png"))
 	paint.set_shader_parameter("face",load("res://art/character/fern_face.png"))
 
-# Tide shares Fern's bind order, sword and grip measurements.
-static var tide_parts := {}
-static var tide_paint: ShaderMaterial
+# All variants share the finger rotations. Longer or wider arms also
+# need their own inverse binds and local offsets for the six arm bones.
+static var variants := {}
 
-static func prepare_tide():
-	if tide_paint:
-		return
-	var model = load("res://art/character/tide.glb").instantiate()
-	for child in model.get_node("Traveler/Skeleton3D").get_children():
-		if child is MeshInstance3D:
-			tide_parts[String(child.name)] = child.mesh.surface_get_arrays(0)
-	model.free()
-	for piece in ["Sword","Cowl"]:
-		tide_parts[piece] = parts[piece]
-	tide_paint = paint.duplicate()
-	tide_paint.set_shader_parameter("cloth",load("res://art/character/tide_cloth.png"))
-	tide_paint.set_shader_parameter("face",load("res://art/character/tide_face.png"))
-
-static func build(names: Array, palette: Dictionary, shirt: String, pants: String, boots: String, concept: bool, tide: bool) -> ArrayMesh:
+static func variant(style: String) -> Dictionary:
 	prepare()
-	if tide:
-		prepare_tide()
-	var library := tide_parts if tide else parts
-	var mantle := "Tide" if tide else "Fern"
+	if variants.has(style):
+		return variants[style]
+	var result := {"parts":parts,"material":paint,"skin":skin,"arms":{}}
+	if style!="Fern":
+		var path := "res://art/character/"+style.to_lower()
+		var model = load(path+".glb").instantiate()
+		var rig: Skeleton3D = model.get_node("Traveler/Skeleton3D")
+		var library := {}
+		for child in rig.get_children():
+			if child is MeshInstance3D:
+				library[String(child.name)] = child.mesh.surface_get_arrays(0)
+		var material := paint.duplicate()
+		material.set_shader_parameter("cloth",load(path+"_cloth.png"))
+		if style=="Tide":
+			for piece in ["Sword","Cowl"]:
+				library[piece] = parts[piece]
+			material.set_shader_parameter("face",load(path+"_face.png"))
+		else:
+			result.skin = rig.get_node("Hands").skin
+			for bone in ["ArmL","ArmR","ElbowL","ElbowR","HandL","HandR"]:
+				result.arms[bone] = rig.get_bone_rest(rig.find_bone(bone)).origin
+		result.parts = library
+		result.material = material
+		model.free()
+	variants[style] = result
+	return result
+
+static func build(names: Array, palette: Dictionary, shirt: String, pants: String, boots: String, concept: bool, mantle: String) -> ArrayMesh:
+	var fit := variant(mantle)
+	var library: Dictionary = fit.parts
+	var tide := mantle=="Tide"
 	var pieces := ["Face","Hands","Belt","Tunic","Breeches","Boots"]
+	if library.has("Feet"):
+		pieces.append("Feet")
 	var extra := []
 	for piece in names:
-		if piece in ["Hair",mantle,"Hood","Sword"] or (tide and piece=="Circlet"):
+		if piece=="Hair" and not library.has("Hair"):
+			continue
+		if piece in ["Hair",mantle,"Hood","Sword"] or (library.has("Circlet") and piece=="Circlet"):
 			pieces.append(piece)
 		elif piece in ["Circlet","Beard","Fern","Ember","Dusk","Tide"]:
 			extra.append(piece)
 	# The raised hood includes its own shoulder folds. Swap out the folded
 	# collar on the matching mantle, leaving the equipment slot untouched.
 	var matching := mantle in pieces
-	if "Hood" in pieces and matching:
+	if "Hood" in pieces and matching and library.has("RaisedMantle"):
 		pieces[pieces.find(mantle)] = "RaisedMantle"
 	elif "Hood" not in pieces and not matching and tide and palette.has("mantle"):
 		pieces.append("Cowl")
@@ -155,7 +172,7 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 			if piece in ["Hood","Cowl"] and slot==Mesh.ARRAY_COLOR:
 				var wool := Color(palette.mantle).srgb_to_linear()
 				if matching:
-					wool = Color("343f43" if tide else "434932").srgb_to_linear()
+					wool = Color({"Fern":"434932","Tide":"343f43","Zo":"503923","Thoom":"293244"}[mantle]).srgb_to_linear()
 				var braid := Color(palette.mantle_trim).srgb_to_linear()
 				# Hood highlights are stored at half intensity to fit glTF colours.
 				var scale := 2.0 if piece=="Hood" else 1.0
@@ -171,7 +188,7 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	merged[Mesh.ARRAY_TANGENT] = null
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,merged)
-	mesh.surface_set_material(0,tide_paint if tide else paint)
+	mesh.surface_set_material(0,fit.material)
 	if extra:
 		var accessories := Character.build("human",extra,palette)
 		var arrays := accessories.surface_get_arrays(0)
@@ -190,6 +207,21 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 					pt.y += .019*smoothstep(1.34,1.45,pt.y)*smoothstep(.08,.14,absf(pt.x))
 				points[i] = pt
 			arrays[Mesh.ARRAY_VERTEX] = points
+		if mantle in ["Zo","Thoom"]:
+			var pts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for i in pts.size():
+				var pt := pts[i]
+				pt.x *= 1.31 if mantle=="Thoom" else 1.22
+				pt.z *= 1.29
+				pt.y += (.103 if mantle=="Zo" else -.044)*smoothstep(.8,1.4,pt.y)
+				if "Hood" in pieces:
+					# Leave the shoulder panels over the shirt. Only the inner
+					# neckline needs to sit behind the rolled edge.
+					var seam := smoothstep(.19,.095,absf(pt.x))*smoothstep(1.22,1.42,pt.y)
+					pt.z *= 1.0-.19*seam
+					pt.y -= .031*seam
+				pts[i] = pt
+			arrays[Mesh.ARRAY_VERTEX] = pts
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		mesh.surface_set_material(1,accessories.surface_get_material(0))
 	return mesh

@@ -1,5 +1,9 @@
 # The Clearing · POC 0.41 · Verticality
 
+## Zo and Thoom · solo preview
+
+From a fresh solo game press **Shift+F7** five times for Zo or seven times for Thoom. The following press shows the equipped gear on each. See [the rig and wardrobe notes](traveler.md#zo-and-thoom). Check both hood openings, mantle fit, the sword and moonstone in motion, and frame pacing on the M1 Air. These are session-only visual previews.
+
 ## Human character direction · 18 December
 
 The creator selected [Fern Traveller as the standard for future character work](traveler.md#human-character-standard). In solo play, press **Shift+F7** once for Fern and three times for Tide, the rigged female human. The next press after each concept outfit shows equipped gear. With the mantle slot empty, press **H** in either concept outfit to try the fitted hood. Press **I** to inspect the satchel mirror. The [playtest notes](traveler.md#fern-traveller--solo-human-playtest) cover the hood, grips and equipped gear. The default body, shared body list and save format are unchanged.

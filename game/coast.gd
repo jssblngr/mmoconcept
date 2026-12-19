@@ -306,7 +306,9 @@ func _unhandled_input(event):
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",
-							"Tide • G sword • H hood","Tide human • equipped gear"]
+							"Tide • G sword • H hood","Tide human • equipped gear",
+							"Zo • G sword • H hood","Zo • equipped gear",
+							"Thoom • G sword • H hood","Thoom • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)

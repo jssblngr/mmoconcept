@@ -2,6 +2,7 @@
 
 blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py
 """
+import sys
 import json
 import struct
 from pathlib import Path
@@ -14,7 +15,11 @@ ART = Path("game/art/character")
 PROFILES = json.loads((ART / "fern_grips.json").read_text())
 DIGITS = ["Thumb", "Index", "Middle", "Ring", "Little"]
 BEND = PROFILES["rotations"]
-RAW = (ART / "fern.glb").read_bytes()
+# The layered wrist guards and webbing overlap skin by design. Check these
+# against both props with the exact stops used in play, without rebaking Fern.
+variant = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "fern"
+assert variant in ("fern", "zo", "thoom")
+RAW = (ART / (variant + ".glb")).read_bytes()
 LENGTH = struct.unpack_from("<I", RAW, 12)[0]
 GLTF = json.loads(RAW[20:20 + LENGTH])
 
@@ -139,7 +144,7 @@ def verify(output):
     for step in range(12, 101):
         points = pose({key: min(step, stop) / 100 for key, stop in stops.items()})
         hand = tree(points, triangles)
-        for i, j in hand.overlap(hand):
+        for i, j in hand.overlap(hand) if variant == "fern" else ():
             if i < j and not set(triangles[i]).intersection(triangles[j]):
                 raise ValueError(f"Fingers intersect at {step}%")
         if step >= show["Sword"] and hand.overlap(blade):
@@ -148,7 +153,10 @@ def verify(output):
             stone, band = distances(points, triangles, orb)
             if stone < orb["radius_mm"] or band < orb["wire_mm"]:
                 raise ValueError(f"Moonstone cuts through the hand at {step}%")
-    print("Checked 89 poses against both props and finger self-contact")
+    print(f"Checked 89 {variant} poses against both props")
 
 
-bake()
+if variant == "fern":
+    bake()
+else:
+    verify(json.loads((ART / "fern_contacts.json").read_text()))

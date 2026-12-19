@@ -16,15 +16,19 @@ The creator chose the human models as the reference for future playable characte
 
 ## Fern Traveller · solo human playtest
 
-Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare five views.
+Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare nine views.
 
 1. **Fern concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
 2. **Fern equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
 3. **Tide concept mantle** shows the female human with her embroidered mantle, tied curls and natural linen.
 4. **Tide equipped gear** uses the same inventory as Fern. Try removing the mantle, then fitting a circlet and switching between Tide and another mantle.
-5. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+5. **Zo concept** wears the plaid and brooch at 120% of human height.
+6. **Zo equipped gear** uses the real mantle, hood, circlet and dyed clothing slots.
+7. **Thoom concept** wears the sailor collar at 80% of human height. Check both side-facing eyes with the hood raised.
+8. **Thoom equipped gear** keeps the webbed toes visible. The boot dye changes his ankle wraps. Try swapping all four mantles and opening both hands.
+9. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
 
-In any Fern or Tide view, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In either concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
+In any of the eight preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
 
@@ -39,6 +43,19 @@ blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py
 ```
 
 Commit the resulting `fern_contacts.json` with the updated inputs. Blender measures the skinned surfaces at 89 steps and checks the combined pose for hand intersections, sword overlap and moonstone clearance. Godot uses the measurements to stop each digit separately and show the prop once the hand clears it. A different grip axis or an irregular object needs its own measurements and validation. Always inspect the transition from the game camera and in the satchel. Sampling cannot rule out contact between steps.
+
+### Zo and Thoom
+
+The rigged outfits use the project’s [Zo](art/concepts/characters/ghorak-zo-male.png) and [Thoom](art/concepts/characters/thoom-male.png) sheets as cloth maps, original Blender meshes and the project's existing animation clips. The models share Fern’s finger rotations and grip profiles. Each has its own arm lengths, wrist placement, inverse binds and fitted hood. Thoom's three membranes on each hand blend between adjacent finger joints. His thumb remains free to oppose the fingers. Scale changes the visible model, held items and stride cadence. Combat, collision, save data and shared body choices stay the same.
+
+With the concept outfit, hood down and sword drawn, Zo has 27,372 triangles and Thoom has 35,573. Each draws in one merged surface before any moonstone. Inventory mantles add a second surface. Test the shoulder seams while turning, especially on the broader cuts. Check the side view of the hood and the long toes on steps.
+
+Run these checks after changing either mesh or the shared grip profiles. They test the sword mesh, orb and band against the hands through 89 sampled poses using the existing stops. The wrist guards and membranes overlap the skin by design, so these two checks skip hand self-contact.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- zo
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- thoom
+```
 
 ### Asset notes
 

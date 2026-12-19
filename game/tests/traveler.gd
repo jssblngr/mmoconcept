@@ -16,8 +16,8 @@ func check(ok: bool, label: String):
 		printerr("FAIL ",label)
 
 func run():
-	check_fern(false)
-	check_fern(true)
+	for mode in [Traveler.FERN_CONCEPT,Traveler.TIDE_CONCEPT,Traveler.ZO_CONCEPT,Traveler.THOOM_CONCEPT]:
+		check_fern(mode)
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
 		check_cut(cut)
@@ -139,10 +139,9 @@ func check_cut(cut: String, body := "human"):
 	check(rig.get_bone_global_pose(head).is_equal_approx(rest),"reset pose")
 	actor.free()
 
-func check_fern(tide: bool):
-	var concept := Traveler.TIDE_CONCEPT if tide else Traveler.FERN_CONCEPT
-	var gear := Traveler.TIDE_GEAR if tide else Traveler.FERN_GEAR
-	var mantle := "Tide" if tide else "Fern"
+func check_fern(concept: int):
+	var gear := concept+1
+	var mantle: String = Traveler.STYLES[concept]
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.dress("","","flax","slate","hide")
@@ -216,16 +215,20 @@ func check_fern(tide: bool):
 		check(rotation.angle_to(closed[joint])>.01,"opens "+joint)
 	actor.preview_hood(true)
 	check(actor.hooded and "Hair" not in actor.wearing and "Sword" not in actor.wearing,"hood without sword")
-	var library := Traveler.Fern.tide_parts if tide else Traveler.Fern.parts
+	var library: Dictionary = Traveler.Fern.variant(mantle).parts
 	var hooded_mesh := outfit.mesh.surface_get_arrays(0)
 	var expected: int = data[Mesh.ARRAY_INDEX].size()
 	for removed in ["Hair","Sword",mantle]:
+		if not library.has(removed) or (removed==mantle and not library.has("RaisedMantle")):
+			continue
 		expected -= library[removed][Mesh.ARRAY_INDEX].size()
 	for added in ["Hood","RaisedMantle"]:
+		if not library.has(added):
+			continue
 		expected += library[added][Mesh.ARRAY_INDEX].size()
 	check(hooded_mesh[Mesh.ARRAY_INDEX].size()==expected,"replace folded collar on "+mantle)
 	var crown := outfit.mesh.get_aabb().end.y
-	check(absf(crown-(1.739 if tide else 1.754))<.002,"fitted crown on "+mantle)
+	check(absf(crown-{"Fern":1.754,"Tide":1.739,"Zo":1.793,"Thoom":1.795}[mantle])<.002,"fitted crown on "+mantle)
 	actor.preview_hood(false)
 	check("Hair" in actor.wearing and not actor.hooded,"lower hood on "+mantle)
 	actor.preview_hood(true)
@@ -251,10 +254,33 @@ func check_fern(tide: bool):
 	actor.show_stone(true)
 	check(palm.transform.is_equal_approx(fitted),"stone survives wardrobe changes")
 	check(plain[Mesh.ARRAY_TEX_UV2]!=outfit.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2],"dyes")
+	for cut in ["ember","fern","dusk","tide"]:
+		actor.dress(cut,"crown","white","oat","surf")
+		check("Circlet" in actor.wearing and Traveler.CUTS[cut] in actor.wearing,"swap "+cut+" on "+mantle)
+		check(outfit.mesh.get_surface_count() in [1,2],"merged outfit with "+cut)
 	actor.dress("ember","crown","white","oat","surf",true)
 	check(actor.hooded and "Hair" not in actor.wearing and "Ember" in actor.wearing,"hood")
 	actor.dress("","","flax","slate","hide")
+	var state := Player.new()
+	var scale_factor: float = {"Zo":1.2,"Thoom":.8}.get(mantle,1.0)
+	check(is_equal_approx(actor.model.scale.x,scale_factor),"preview height "+mantle)
+	for speed in [0.0,1.4,6.5]:
+		for frame in 12:
+			actor.pose(Vector2.UP*speed*DT,DT,state)
+	state.cooldown = state.INTERVAL-.2
+	actor.pose(Vector2.ZERO,DT,state)
+	check(actor.arc_anchor().is_finite(),"swing "+mantle)
+	state.cooldown = 0
+	state.flash = .2
+	actor.pose(Vector2.ZERO,DT,state)
+	state.health = 0
+	for frame in 75:
+		actor.pose(Vector2.ZERO,DT,state)
+	check(rig.get_bone_global_pose(rig.find_bone("Head")).origin.y<.25,"fall "+mantle)
+	for index in actor.arm_offsets:
+		check(rig.get_bone_pose_position(index).is_equal_approx(actor.arm_offsets[index]),"arm proportions "+mantle)
 	actor.preview_fern(0)
+	check(actor.model.scale.is_equal_approx(Vector3.ONE) and actor.arm_offsets.is_empty(),"standard proportions restored")
 	check(palm.transform.is_equal_approx(standard),"standard stone restored")
 	actor.preview_fern(concept)
 	actor.set_body("elf")
