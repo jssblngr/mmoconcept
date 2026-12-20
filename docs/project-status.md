@@ -1,5 +1,9 @@
 # The Clearing · POC 0.41 · Verticality
 
+## Character studio · local art review
+
+Open [the studio scene](../game/character_studio.tscn) and press **F6** to inspect the available body choices, swap clothes, zoom, pause and step through poses. [Controls and review notes](traveler.md#character-studio). F5 still starts the game.
+
 ## Elves · solo preview
 
 From a fresh solo game press **Shift+F7** nine times for the male Elf or eleven times for the female Elf. One more press shows each with equipped gear. **C** swaps [cloak styles](traveler.md#elf-cloaks). Check the sword and moonstone through turns, the hem at a sprint and frame pacing on the M1 Air. The previews last for this session only.

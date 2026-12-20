@@ -193,6 +193,9 @@ var arm_offsets := {}
 var elf_motion
 var elf_cut := 0
 
+func cloak_pair() -> Array:
+	return ["Stars","Rust"]
+
 func elf_preview() -> bool:
 	return fern_preview in [STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR]
 
@@ -206,6 +209,16 @@ func cycle_elf_cut():
 			elf_cut = (elf_cut+1)%4
 		redress_preview()
 
+
+# Studio picks one of the two cuts directly before rebuilding the outfit.
+func alternate_cloak() -> String:
+	if not elf_preview():
+		return ""
+	var pair := cloak_pair()
+	return pair[1] if STYLES[fern_preview]==pair[0] else pair[0]
+
+func select_alternate_cloak(alternate: bool):
+	elf_cut = cloak_pair().find(alternate_cloak())+1 if alternate else 0
 
 func fit_arms():
 	for index in arm_offsets:
@@ -340,8 +353,8 @@ func shape(next: String):
 	if is_inside_tree():
 		mount()
 
-func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false):
-	var next := [cut,head,shirt,pants,boots,hood]
+func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false):
+	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes]
 	if attire==next:
 		return
 	attire = next
@@ -422,7 +435,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	if fern_preview:
 		if not finger_motion.has("R"):
 			set_grip("Sword","Sword" in names,true)
-		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview(),style)
+		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview() and not explicit_dyes,style)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
 	outfit.skin = Fern.variant(style).skin if fern_preview else Character.skin(body)

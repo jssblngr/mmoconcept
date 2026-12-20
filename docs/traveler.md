@@ -2,6 +2,18 @@
 
 Use the [14 front and rear character sheets](art/concepts/README.md#character-sheets) for silhouette, tailoring and motion reviews across all seven peoples. The build notes below cover the bodies currently implemented.
 
+## Character studio
+
+Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and press **F6** (Fn+F6 on a Mac with media keys). From a checkout with Godot on PATH, run `sh tools/character-studio.sh`. Use **F5** for the normal game. It is a separate scene with its own traveller and no world, account or inventory writes.
+
+- Choose one of the updated studies or eight original body options. Previous and Next keep compatible gear, the viewing angle and a paused pose. Full shows the bodies at a common scale. Game 18 and Game 11 use the coast camera's 34° pitch, 25° field of view and zoom distances on the studio background.
+- Drag to orbit, right-drag or Shift-drag to pan, scroll or pinch to zoom. Face, Shoulders and each hand follow the selected joint. Double-click or press Home to reset. Turntable rotates the camera independently of playback.
+- Try each satchel garment and dye, including Healer linen. Concept and Alternate are preview cloaks. Lower the hood to see a circlet. Base layer uses the model's own clothing. Human New and the original Elf M have fixed clothing. Their held items can still be toggled.
+- Pick Idle, Walk, Run, Swing, Hit or Fall. Space toggles playback. Scrub the timeline or press the arrow keys to step at 60 samples per second. Stride, Strike and Fallen pause on example frames. Speed ranges from quarter to double.
+- **Copy notes** copies the model, clothes, view and frame. **Save PNG** saves the entire window under the Godot user data directory and copies the file path to the clipboard. Paste the notes first if you want to keep both.
+
+For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
+
 ## Human character standard
 
 The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.
