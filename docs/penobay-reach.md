@@ -68,7 +68,7 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 
 ## 3. Guilds & Crafting *(Direction & Proposals)*
 
-- **Open crafting guilds:** Every Traveller can join and train crafting guilds (*Cooking, Blacksmithing, Mining/Stonecraft, Tailoring, Leatherworking, Lumberjack/Woodworking [combined], Alchemy*).
+- **Open crafting guilds:** Every Traveller can join and train crafting guilds (*Cooking, Blacksmithing, Mining/Stonecraft, Tailoring, Leatherworking, Lumberjack/Woodworking [combined], Alchemy*). See the full **[Crafting Profession Map & Horizontal Equipment](crafting-and-equipment.md)** for the 7-guild dependency map, forever-worn horizontal weapons/armour, and gentle maintenance rules.
 - **Encouraging specialization *(Proposal)*:** Fighters and Healers advance their first **2 crafting guilds** at full pace (dabbling allowed in others at reduced pace), while **uncommitted Travellers** have **no crafting penalty**. Non-crafting obscure arts (*Music/Instruments*, *Water Fording*, *Pathfinding*) do not consume a crafting focus slot.
 - **Secretive Scholar Guild:** Located in an unknown hidden place; members are deeply secretive. Inspired by the mystery and lore depth of *Clan Lord*'s Mystics, but **world-gated via a per-character seeded trail** (no player gatekeepers) and accessible only to uncommitted **Travellers**.
 
