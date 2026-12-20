@@ -81,7 +81,7 @@ The full 18-node class web, **24 granular core attributes**, **Active Discipline
 - **Uncommitted Traveller & Hidden Scholar:** Travellers who stay uncommitted cap out around Wayfarer-tier combat, can train **all crafting and obscure skills without penalty**, and are the sole gateway to the ultra-rare, world-gated **Scholar** class.
 - **Fighter Wing (11 Disciplines):** 6 Pure (**Anchor, Fencer, Strider, Mauler, Lancer, Ranger**), 2 diametrically opposed Moonstone Shard branches (**Paladin ↔ Blightblade**), and 3 Scholar/Craft-crossed supports (**Herald** via Music, **Warden** via Skinning/Leatherworking, **Viper** via Alchemy).
 - **Healer Wing (5 Disciplines):** 3 Pure (**Lifecaller** [strictly close-range deep raising], **Beacon** [far-reach/group mending], **Wayfarer** [wilderness hybrid]) and 2 Scholar/Craft-crossed supports (**Conduit** via Water-Fording + Alchemy, **Geomancer** [stone aspect of moonstone] via Mining/Lumberjacking).
-- **Long-Curve Progression:** **100–300+ ranks/skill** (no hard cap), **~200+ ranks** for emergent subclass unlocks, **Redjaw Hive** tuned as the first newbie-friendly group dungeon (**~100–500 total ranks**), and **variable lesson-book sizes** (25–40 starter → 12–18 frontier → 4–10 hidden).
+- **Long-Curve Progression:** **100–300+ ranks/skill** (no hard cap), **~1,000–1,500 ranks** as base Fighter or Healer (months to a year of play) before emergent disciplines open up, **Redjaw Hive** tuned as the first newbie-friendly group dungeon (**~100–500 total ranks**), and **variable lesson-book sizes** (25–40 starter → 12–18 frontier → 4–10 hidden).
 
 ---
 

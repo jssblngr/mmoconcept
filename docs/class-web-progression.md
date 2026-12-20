@@ -15,7 +15,7 @@
 - **Earned Mastery vs. Active Discipline (Protecting Hybrids like "Viper Tank"):**
   - The character screen displays your **Active Discipline** (e.g. `Fighter · Viper`, or `Fighter · Viper (Anchor)` with a Secondary Study).
   - **Training in another direction never strips your current discipline automatically.** A 400-rank Viper who trains 300 ranks of *Max Health*, *Armour Mitigation*, *Poise*, and *Challenge* with Anchor trainers keeps 100% of their Viper skills *and* full value from those general combat attributes.
-  - **Explicit Switching:** Once you pass ~200+ ranks in another discipline's prerequisites, its master offers in character to switch your Active Discipline. Accepting **sets your previous discipline's exclusive signature skills dormant** (never deleted; they can be restored later by re-attuning).
+  - **Explicit Switching:** Once you pass ~1,000–1,500 ranks in another discipline's prerequisites, its master offers in character to switch your Active Discipline. Accepting **sets your previous discipline's exclusive signature skills dormant** (never deleted; they can be restored later by re-attuning).
   - **Real Drawback of Spreading Thin:** **Dormant skills and training still count toward your overall experience / combat standing ("slaughter rate").** Training several advanced disciplines raises your standing without letting you use all of their signature skills at once—creating a meaningful, honest trade-off.
   - **Discipline-Gated Advanced Lessons:** Certain advanced lessons in any area are available only while your Active Discipline matches that style/attribute focus.
 - **Half-Depth Secondary Study *(FFXI Subjob Feel)*:** Characters may attune **one Secondary Study** from another unlocked discipline at **half depth** (without its signature capstone).
@@ -34,12 +34,12 @@
 
 | Category | Class | Role & Playstyle | Unlock / Key Notes |
 | --- | --- | --- | --- |
-| **Pure Fighter** | **Anchor** | Line-Holder Tank — holds ground via *Max Health*, *Poise*, body-blocking, subtle `Challenge`; shields allies behind them | ~200+ ranks in line-holding fundamentals · Fort Rostock |
-| **Pure Fighter** | **Fencer** | Evasion & Counter Tank — holds attention via *Dodge*, parries, and rapid counters; excels vs. fast multi-hit packs, fragile vs. heavy sentinels | ~200+ ranks in evasion & poise · Fort Rostock |
-| **Pure Fighter** | **Strider** | Flanker & Terrain-Master — unlocks on hills/slopes/rough ground; bonus flank/rear damage, nimble scouting | ~200+ ranks in footing, evasion & flank · Cedarhearth |
-| **Pure Fighter** | **Mauler** | Heavy Physical Debuffer — hard blows that sunder armour/carapace, stagger Balance, and slow sentinel swings | ~200+ ranks in might & fortitude · Tamarak |
-| **Pure Fighter** | **Lancer** | Polearm Reach & Momentum — fights from behind tanks across bridges and Redjaw tunnels; **damage, aim, and attack speed drop if an enemy gets too close** | ~200+ ranks in reach, poise & precision · Fort Rostock |
-| **Pure Fighter** | **Ranger** | Long-Range Precision Archer — FFXI-style **distance sweet-spot**, movement slow while drawing, consumes crafted arrows | ~200+ ranks in accuracy & bow craft · Cedarhearth |
+| **Pure Fighter** | **Anchor** | Line-Holder Tank — holds ground via *Max Health*, *Poise*, body-blocking, subtle `Challenge`; shields allies behind them | ~1,000–1,500 ranks in line-holding fundamentals · Fort Rostock |
+| **Pure Fighter** | **Fencer** | Evasion & Counter Tank — holds attention via *Dodge*, parries, and rapid counters; excels vs. fast multi-hit packs, fragile vs. heavy sentinels | ~1,000–1,500 ranks in evasion & poise · Fort Rostock |
+| **Pure Fighter** | **Strider** | Flanker & Terrain-Master — unlocks on hills/slopes/rough ground; bonus flank/rear damage, nimble scouting | ~1,000–1,500 ranks in footing, evasion & flank · Cedarhearth |
+| **Pure Fighter** | **Mauler** | Heavy Physical Debuffer — hard blows that sunder armour/carapace, stagger Balance, and slow sentinel swings | ~1,000–1,500 ranks in might & fortitude · Tamarak |
+| **Pure Fighter** | **Lancer** | Polearm Reach & Momentum — fights from behind tanks across bridges and Redjaw tunnels; **damage, aim, and attack speed drop if an enemy gets too close** | ~1,000–1,500 ranks in reach, poise & precision · Fort Rostock |
+| **Pure Fighter** | **Ranger** | Long-Range Precision Archer — FFXI-style **distance sweet-spot**, movement slow while drawing, consumes crafted arrows | ~1,000–1,500 ranks in accuracy & bow craft · Cedarhearth |
 | **Moonstone Shard *(Attuned)*** | **Paladin** | Heavy-Plate Moonstone Protector — heaviest forged plate + attuned moonstone shard (self-mend, Balance steadying, wards); diametrically opposed to **Blightblade** | Moonstone shard + heavy armour/defence · Fort Rostock |
 | **Moonstone Shard *(Corrupted)*** | **Blightblade** | Low-Health Corrupted Striker — corrupted moonstone shard; **must operate at low Health** for heavy damage & vicious debuffs; diametrically opposed to **Paladin** | Corrupted moonstone shard + obscure lore · Hidden Wilds |
 | **Fighter × Scholar** | **Herald** | Frontline Rhythm Support — fights beside the line, restores nearby allies' *Balance* and tempo via instruments/cadences | Unlocks via **Music / Instruments** → hidden trainer · Fort Rostock |
@@ -50,9 +50,9 @@
 
 | Category | Class | Role & Playstyle | Unlock / Key Notes |
 | --- | --- | --- | --- |
-| **Pure Healer** | **Lifecaller** | Close-Range Deep Rescuer — **must kneel up close over the fallen** for deep raising and crisis triage (`Surge`); strictly separate from far-reach healing | ~200+ ranks in mending & triage · Fort Rostock |
-| **Pure Healer** | **Beacon** | Far-Reach & Group Mender — `Reach`, `Circle`, and sustained Spirit flow from safer ground; no deep-raising power | ~200+ ranks in spirit, flow & reach · Moonpool Basin |
-| **Pure Healer** | **Wayfarer** | Wilderness / Situational Healer — self-sufficient explorer-healer with specialized tricks, **limited combat ability**, and **limited defensive CC/peel** to escape wildlife | ~200+ ranks in renewal, solace & survival · Tamarak |
+| **Pure Healer** | **Lifecaller** | Close-Range Deep Rescuer — **must kneel up close over the fallen** for deep raising and crisis triage (`Surge`); strictly separate from far-reach healing | ~1,000–1,500 ranks in mending & triage · Fort Rostock |
+| **Pure Healer** | **Beacon** | Far-Reach & Group Mender — `Reach`, `Circle`, and sustained Spirit flow from safer ground; no deep-raising power | ~1,000–1,500 ranks in spirit, flow & reach · Moonpool Basin |
+| **Pure Healer** | **Wayfarer** | Wilderness / Situational Healer — self-sufficient explorer-healer with specialized tricks, **limited combat ability**, and **limited defensive CC/peel** to escape wildlife | ~1,000–1,500 ranks in renewal, solace & survival · Tamarak |
 | **Healer × Scholar** | **Conduit** | Spirit Share & Enfeebling Support — channels Spirit to other Healers (*Refresh*), eases Balance drain, lays subtle enfeebling wards | Unlocks via **Water-Fording + Alchemy** → hidden hermit |
 | **Healer × Scholar** | **Geomancer** | Stone Aspect of Moonstone — places physical moonstone cairns/wards on terrain so hills, bridges, and choke points bolster allies or sap monsters | Unlocks via **Mining / Lumberjacking** → Cedarhearth Stone Ring |
 
@@ -110,7 +110,7 @@ Numbers remain hidden in ordinary play; players feel every attribute through mov
 ## 4. Long-Curve Progression, Lesson Books & Dungeon Pace
 
 - **Hundreds of Ranks per Skill:** Core skills scale across **100–300+ meaningful ranks** (no hard cap), with smaller per-rank increments that make balancing easier and keep every session rewarding (~12–25 ranks/session for newcomers; ~2–5 hard-won ranks/session for veterans).
-- **Emergent Subclass Unlock:** Roughly **~200+ combined ranks** trained in a branch's direction before its master recognizes your habits and offers initiation.
+- **Emergent Discipline Unlock (~1,000–1,500 Ranks):** Players stay in their base class (**Fighter** only or **Healer** only) for roughly **1,000–1,500 total ranks**—allowing **months to a year of play** (or more for casual players) before disciplines begin opening up organically as emergent progression matching how they naturally built their character.
 - **Redjaw Hive (First Group Dungeon):** Designed as a **newbie-friendly group dungeon** accessible to parties with **~100–500 total ranks** working together (North Farms sinkholes → deeper tunnels → eventually Queen's Hive under Cedarhearth for stronger groups, plus the South Farms Pathfinder back exit).
 - **Variable Lesson-Book Tiers:**
   - **Tier 1 — Pebblewick Fundamentals:** **25–40 lessons/book** (thick field manuals for long early hunting sessions).
