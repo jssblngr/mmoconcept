@@ -19,6 +19,10 @@ var time := 0.0
 var fallen := 0.0
 var reaction := 1.0
 var previous_flash := 0.0
+var drape := preload("res://mantle_motion.gd").new()
+var cape_bone := -1
+var cape_amount := 0.0
+var cape_yaw := 0.0
 
 func _ready():
 	shade = preload("res://daylight.gd").footing(self,.95)
@@ -44,6 +48,7 @@ func mount():
 	add_child(model)
 	player = model.get_node("AnimationPlayer")
 	skeleton = model.get_node("Traveler/Skeleton3D")
+	cape_bone = skeleton.find_bone("Cape")
 	# The imported pieces are a library. One merged, dyed mesh is what draws.
 	for child in skeleton.get_children():
 		child.free()
@@ -126,6 +131,36 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.advance(0)
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
+	if cape_amount>0 and cape_bone>=0:
+		pose_mantle(travel,dt)
+	if elf_motion:
+		var layer := (1.-float(tree.get("parameters/Attack/blend_amount")))*(1.-smoothstep(0,.12,fallen))
+		elf_motion.apply(self,moving,run,layer)
+		if elf_motion.cut:
+			elf_motion.follow(self,dt)
+
+# Apply residual motion to the animated Cape bone. The clip already lifts the
+# cloth on each stride. Limit additional pitch so the hem stays behind the legs.
+func pose_mantle(travel: Vector2, dt: float):
+	var turn := angle_difference(cape_yaw,rotation.y)
+	cape_yaw = rotation.y
+	if dt<=0 or fallen>0:
+		drape.reset()
+		return
+	var velocity := basis.inverse()*Vector3(travel.x,0,-travel.y)/dt
+	drape.advance(velocity,turn/dt,dt)
+	var offset := drape.swing*cape_amount
+	if offset==Vector3.ZERO:
+		return
+	var extra := Vector3(-maxf(0,offset.z)*.46,-offset.y,offset.x)
+	var baked := skeleton.get_bone_pose_rotation(cape_bone)
+	skeleton.set_bone_pose_rotation(cape_bone,Quaternion.from_euler(extra)*baked)
+
+func fit_mantle(amount: float):
+	if cape_amount!=amount:
+		cape_amount = amount
+		cape_yaw = rotation.y
+		drape.reset()
 
 # Visual only. The arc follows the baked motion even as the actor turns.
 func arc_anchor() -> Vector3:
@@ -136,7 +171,8 @@ func arc_anchor() -> Vector3:
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
 	"host": "", "factor": "", "care": "Fern", "loom": "Tide", "reed": "Dusk"}
 # Mantle wool and trim. A hood is cut from the same cloth.
-const MANTLES = {"Zo": ["503923","ce9e50"], "Thoom": ["293244","c5975a"],
+const MANTLES = {"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
+	"Zo": ["503923","ce9e50"], "Thoom": ["293244","c5975a"],
 	"Ember": ["df6326","fbb543"], "Fern": ["365034","e8b357"],
 	"Dusk": ["59387c","f9d390"], "Tide": ["247f8b","e3ad50"]}
 # The Healer's white is unbleached well linen: pale, never paper white.
@@ -151,9 +187,25 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 const Fern = preload("res://fern.gd")
-enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR, ZO_CONCEPT, ZO_GEAR, THOOM_CONCEPT, THOOM_GEAR }
-const STYLES := ["","Fern","Fern","Tide","Tide","Zo","Zo","Thoom","Thoom"]
+enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR, ZO_CONCEPT, ZO_GEAR, THOOM_CONCEPT, THOOM_GEAR, STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR }
+const STYLES := ["","Fern","Fern","Tide","Tide","Zo","Zo","Thoom","Thoom","Stars","Stars","Rust","Rust"]
 var arm_offsets := {}
+var elf_motion
+var elf_cut := 0
+
+func elf_preview() -> bool:
+	return fern_preview in [STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR]
+
+func cycle_elf_cut():
+	if elf_preview():
+		# Concept outfits already include their own cut.
+		if concept_preview():
+			var other := 2 if fern_preview==STARS_CONCEPT else 1
+			elf_cut = other if elf_cut==0 else (3 if elf_cut==other else 0)
+		else:
+			elf_cut = (elf_cut+1)%4
+		redress_preview()
+
 
 func fit_arms():
 	for index in arm_offsets:
@@ -168,7 +220,7 @@ func preview_scale() -> float:
 var fern_preview := STANDARD
 
 func concept_preview() -> bool:
-	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT,ZO_CONCEPT,THOOM_CONCEPT]
+	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT,ZO_CONCEPT,THOOM_CONCEPT,STARS_CONCEPT,RUST_CONCEPT]
 
 var blade_stowed := false
 var trial_hood := false
@@ -224,6 +276,8 @@ func redress_preview():
 		dress.callv(again)
 
 func clear_grip():
+	elf_motion = null
+	elf_cut = 0
 	for index in arm_offsets:
 		skeleton.set_bone_pose_position(index,skeleton.get_bone_rest(index).origin)
 	arm_offsets.clear()
@@ -245,6 +299,8 @@ func preview_fern(mode: int):
 	if mode:
 		Fern.bind_fingers(skeleton)
 		var fit := Fern.variant(STYLES[mode])
+		if elf_preview():
+			elf_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
 		for bone in fit.arms:
 			arm_offsets[skeleton.find_bone(bone)] = fit.arms[bone]
 		fit_arms()
@@ -298,12 +354,14 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		skeleton.get_node("Blade").free()
 	if body=="human_new":
 		hooded = false
+		fit_mantle(0)
 		wearing = ["HumanNew", "Sword"]
 		outfit.mesh = Character.fixed_human()
 		outfit.skin = Character.skin("human")
 		return
 	if Character.FINE.has(body):
 		# A fine-detail trial body is one fixed outfit; only the sword comes and goes.
+		fit_mantle(1)
 		wearing = ["Outfit"]
 		hooded = false
 		outfit.mesh = Character.fine(body)
@@ -322,6 +380,13 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	var mantle: String = CUTS.get(cut,"")
 	if concept_preview():
 		mantle = style
+	if elf_motion:
+		# Local visual override only. Zero follows the concept or owned outfit.
+		if elf_cut:
+			mantle = ["","Stars","Rust",""][elf_cut]
+		elf_motion.set_cut(mantle if mantle in ["Stars","Rust"] else "")
+	# Ember and Dusk reach past the knee. Short shoulder cuts carry less swing.
+	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust"] else .38 if mantle else 0.0)
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))

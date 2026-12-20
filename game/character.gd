@@ -132,6 +132,7 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 		var face: bool = hooded and name in ["Skin","Eyes","Lashes","Brows"]
 		var fine: bool = name=="Linen"
 		var blade: bool = name=="Sword"
+		var mantle: bool = name in ["Ember","Dusk","Fern","Tide"]
 		vertex.append_array(points)
 		normal.append_array(a[Mesh.ARRAY_NORMAL])
 		bones.append_array(a[Mesh.ARRAY_BONES])
@@ -140,6 +141,17 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 			var slot := clampi(int(shade[i].x),0,colors.size()-1)
 			var c: Color = colors[slot]
 			var v: float = shade[i].y
+			if mantle:
+				# Shape and shade folds once, on the outfit copy. The rolled
+				# collar stays pinned. The same weights carry cloth and trim.
+				var p := points[i]/float(STATURE[body])
+				var back := smoothstep(.04,.15,p.z)*smoothstep(1.48,1.29,p.y)
+				var gathered := smoothstep(.86,1.28,p.y)
+				var drop := p.y-1.65*p.x*p.x+.028*p.x
+				var pleat := cos(atan2(p.x,p.z)*10.0+1.2*p.y)
+				var fold := lerpf(pleat,cos(36.*drop),gathered)
+				vertex[base+i].z += back*(.010+.009*fold)*STATURE[body]
+				v *= 1.+back*(.155*fold-.035)
 			if face:
 				v *= hood_shade(points[i],brow)
 			color.append(Color(c.r*v,c.g*v,c.b*v))
@@ -153,7 +165,7 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 				uv2.append(Vector2(0,kind))
 			else:
 				# Bind-pose position: the shader's weave and grain stay put.
-				var p := points[i]
+				var p := vertex[base+i]
 				uv.append(Vector2(p.x,p.y))
 				uv2.append(Vector2(p.z,kind))
 		for i in a[Mesh.ARRAY_INDEX]:

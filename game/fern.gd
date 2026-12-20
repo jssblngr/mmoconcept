@@ -132,12 +132,15 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	var pieces := ["Face","Hands","Belt","Tunic","Breeches","Boots"]
 	if library.has("Feet"):
 		pieces.append("Feet")
+	var borrowed := ""
 	var extra := []
 	for piece in names:
 		if piece=="Hair" and not library.has("Hair"):
 			continue
 		if piece in ["Hair",mantle,"Hood","Sword"] or (library.has("Circlet") and piece=="Circlet"):
 			pieces.append(piece)
+		elif piece in ["Stars","Rust"]:
+			borrowed = piece
 		elif piece in ["Circlet","Beard","Fern","Ember","Dusk","Tide"]:
 			extra.append(piece)
 	# The raised hood includes its own shoulder folds. Swap out the folded
@@ -171,7 +174,7 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 				Mesh.ARRAY_COLOR,Mesh.ARRAY_BONES,Mesh.ARRAY_WEIGHTS]:
 			if piece in ["Hood","Cowl"] and slot==Mesh.ARRAY_COLOR:
 				var wool := Color(palette.mantle).srgb_to_linear()
-				if matching:
+				if matching and mantle not in ["Stars","Rust"]:
 					wool = Color({"Fern":"434932","Tide":"343f43","Zo":"503923","Thoom":"293244"}[mantle]).srgb_to_linear()
 				var braid := Color(palette.mantle_trim).srgb_to_linear()
 				# Hood highlights are stored at half intensity to fit glTF colours.
@@ -189,9 +192,31 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,merged)
 	mesh.surface_set_material(0,fit.material)
+	# The two Elf cuts share a bind order. Keep the other cut's painted sheet.
+	if borrowed:
+		var other := variant(borrowed)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,other.parts[borrowed])
+		mesh.surface_set_material(1,other.material)
 	if extra:
 		var accessories := Character.build("human",extra,palette)
 		var arrays := accessories.surface_get_arrays(0)
+		if not matching and palette.has("mantle") and not tide:
+			# The painted tunics rise higher at the nape than the original
+			# shirt. Ease the back of the borrowed mantle over that seam.
+			var back: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var surface: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+			for i in back.size():
+				if roundi(surface[i].y)!=Character.KINDS.mantle:
+					continue
+				var p := back[i]
+				var shoulder := smoothstep(1.13,1.40,p.y)*smoothstep(.25,.10,absf(p.x))
+				var collar := smoothstep(.0,.078,p.z)*shoulder
+				p.z += .044*collar
+				p.y += .026*collar
+				if mantle in ["Fern","Stars","Rust"]:
+					p.y += .061*shoulder*smoothstep(-.075,.036,p.z)
+				back[i] = p
+			arrays[Mesh.ARRAY_VERTEX] = back
 		if "Hood" in pieces and not matching:
 			# Tuck standard mantle necklines under the gathered wool. Only
 			# change this outfit's vertex copy, never the cached equipment.
@@ -223,5 +248,5 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 				pts[i] = pt
 			arrays[Mesh.ARRAY_VERTEX] = pts
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-		mesh.surface_set_material(1,accessories.surface_get_material(0))
+		mesh.surface_set_material(mesh.get_surface_count()-1,accessories.surface_get_material(0))
 	return mesh

@@ -297,6 +297,11 @@ func _unhandled_input(event):
 					var raised: bool = not hero.trial_hood
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
+			KEY_C:
+				if not net and hero.elf_preview():
+					hero.cycle_elf_cut()
+					panel.actor.cycle_elf_cut()
+					fight.log_event(["Outfit cloak","Stars cloak","Rust cloak","No cloak"][hero.elf_cut])
 			KEY_G:
 				if not net and hero.fern_preview:
 					var stow: bool = not hero.blade_stowed
@@ -308,7 +313,9 @@ func _unhandled_input(event):
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",
 							"Tide • G sword • H hood","Tide human • equipped gear",
 							"Zo • G sword • H hood","Zo • equipped gear",
-							"Thoom • G sword • H hood","Thoom • equipped gear"]
+							"Thoom • G sword • H hood","Thoom • equipped gear",
+							"Male Elf • C cloak • G sword • H hood","Male Elf • equipped gear • C cloak",
+							"Female Elf • C cloak • G sword • H hood","Female Elf • equipped gear • C cloak"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)

@@ -1,5 +1,9 @@
 # The Clearing · POC 0.41 · Verticality
 
+## Elves · solo preview
+
+From a fresh solo game press **Shift+F7** nine times for the male Elf or eleven times for the female Elf. One more press shows each with equipped gear. **C** swaps [cloak styles](traveler.md#elf-cloaks). Check the sword and moonstone through turns, the hem at a sprint and frame pacing on the M1 Air. The previews last for this session only.
+
 ## Zo and Thoom · solo preview
 
 From a fresh solo game press **Shift+F7** five times for Zo or seven times for Thoom. The following press shows the equipped gear on each. See [the rig and wardrobe notes](traveler.md#zo-and-thoom). Check both hood openings, mantle fit, the sword and moonstone in motion, and frame pacing on the M1 Air. These are session-only visual previews.

@@ -16,7 +16,9 @@ func check(ok: bool, label: String):
 		printerr("FAIL ",label)
 
 func run():
-	for mode in [Traveler.FERN_CONCEPT,Traveler.TIDE_CONCEPT,Traveler.ZO_CONCEPT,Traveler.THOOM_CONCEPT]:
+	check_mantle_motion()
+	for mode in [Traveler.FERN_CONCEPT,Traveler.TIDE_CONCEPT,Traveler.ZO_CONCEPT,Traveler.THOOM_CONCEPT,
+			Traveler.STARS_CONCEPT,Traveler.RUST_CONCEPT]:
 		check_fern(mode)
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
@@ -184,7 +186,7 @@ func check_fern(concept: int):
 		if posed.distance_to(grip)<.035:
 			contacts += 1
 	check(contacts>20,"posed fingers around sword grip")
-	check(outfit.skin.get_bind_count()==46,"30 finger joints on the human rig")
+	check(outfit.skin.get_bind_count()==(48 if actor.elf_preview() else 46),"finger and garment joints on "+mantle)
 	# Both thumbs oppose the fingers across the centre of their palms.
 	for side in ["L","R"]:
 		var wrist := rig.get_bone_global_pose(rig.find_bone("Hand"+side))
@@ -228,7 +230,7 @@ func check_fern(concept: int):
 		expected += library[added][Mesh.ARRAY_INDEX].size()
 	check(hooded_mesh[Mesh.ARRAY_INDEX].size()==expected,"replace folded collar on "+mantle)
 	var crown := outfit.mesh.get_aabb().end.y
-	check(absf(crown-{"Fern":1.754,"Tide":1.739,"Zo":1.793,"Thoom":1.795}[mantle])<.002,"fitted crown on "+mantle)
+	check(absf(crown-{"Fern":1.754,"Tide":1.739,"Zo":1.793,"Thoom":1.795,"Stars":1.866,"Rust":1.866}[mantle])<.002,"fitted crown on "+mantle)
 	actor.preview_hood(false)
 	check("Hair" in actor.wearing and not actor.hooded,"lower hood on "+mantle)
 	actor.preview_hood(true)
@@ -245,6 +247,19 @@ func check_fern(concept: int):
 		check(rig.get_bone_pose_rotation(rig.find_bone(joint)).is_equal_approx(closed[joint]),"closes "+joint)
 	var fitted := palm.transform
 	check(actor.stone_hand.bone_name=="HandL" and palm.position.x>0 and palm.scale.x<1,"stone inside palm")
+	if actor.elf_preview():
+		var other := "Rust" if mantle=="Stars" else "Stars"
+		var runner := Player.new()
+		for cut in [other,"",mantle]:
+			actor.cycle_elf_cut()
+			check(actor.elf_motion.cut==cut and (not cut or cut in actor.wearing),"Elf cloak "+cut)
+			for frame in 30:
+				actor.pose(Vector2.UP*4.4*DT,DT,runner)
+			check(actor.arc_anchor().is_finite() and palm.visible and "Sword" in actor.wearing,"armed Elf run")
+			for side in ["L","R"]:
+				var panel := rig.find_bone("Panel"+side)
+				check(panel>=0 and rig.get_bone_parent(panel)==rig.find_bone("Cape"),"cloak attachment")
+				check(rig.get_bone_global_pose(panel).is_finite(),"cloak pose")
 	actor.preview_fern(gear)
 	check(mantle not in actor.wearing,"equipped mantle slot")
 	var plain := outfit.mesh.surface_get_arrays(0)
@@ -288,3 +303,51 @@ func check_fern(concept: int):
 	actor.set_body("human")
 	check(original==outfit.mesh,"original human restored")
 	actor.free()
+
+# Sample identical baked clips with and without the secondary motion.
+func check_mantle_motion():
+	var actor := Traveler.new()
+	var reference := Traveler.new()
+	root.add_child(actor)
+	root.add_child(reference)
+	var state := Player.new()
+	var bone := actor.skeleton.find_bone("Cape")
+	var peak := {}
+	for cut in ["ember","dusk","fern","tide"]:
+		for person in [actor,reference]:
+			person.dress(cut,"")
+			person.pose(Vector2.ZERO,0,state,false)
+		reference.fit_mantle(0)
+		for tick in 90:
+			for person in [actor,reference]:
+				person.rotation.y = tick*.02
+				var step: Vector3 = person.basis*Vector3.FORWARD*4.0*DT
+				person.pose(Vector2(step.x,-step.z),DT,state,false)
+		var a := actor.skeleton.get_bone_pose_rotation(bone)
+		var b := reference.skeleton.get_bone_pose_rotation(bone)
+		peak[cut] = a.angle_to(b)
+		check(peak[cut]>.02 and peak[cut]<.21,"bounded mantle movement "+cut)
+		check(actor.arc_anchor().is_equal_approx(reference.arc_anchor()),"unchanged weapon reach "+cut)
+		for tick in 120:
+			actor.pose(Vector2.ZERO,DT,state,false)
+			reference.pose(Vector2.ZERO,DT,state,false)
+			if tick==0:
+				check(actor.drape.swing.length()>.04,"inertia on stopping "+cut)
+		check(actor.drape.swing==Vector3.ZERO,"mantle settles "+cut)
+		check(actor.skeleton.get_bone_pose_rotation(bone).is_equal_approx(
+			reference.skeleton.get_bone_pose_rotation(bone)),"returns to clip "+cut)
+	check(peak.ember>peak.fern and peak.dusk>peak.tide,"short cuts swing less")
+	actor.pose(Vector2.UP*.06,DT,state,false)
+	actor.dress("","")
+	check(actor.drape.swing==Vector3.ZERO and actor.cape_amount==0,"unequip clears motion")
+	actor.free()
+	reference.free()
+	var spring := preload("res://mantle_motion.gd").new()
+	for hz in [30,60,120]:
+		for tick in hz:
+			spring.advance(Vector3.FORWARD*4,3,1.0/hz)
+		check(spring.swing.distance_to(Vector3(-.036,.087,.222))<.002,"stable at %d Hz"%hz)
+		spring.advance(Vector3.ZERO,0,.25)
+		check(spring.swing==Vector3.ZERO and spring.rate==Vector3.ZERO,"reset after a pause")
+	spring.advance(Vector3.FORWARD*100,0,DT)
+	check(spring.swing==Vector3.ZERO,"ignore position corrections")

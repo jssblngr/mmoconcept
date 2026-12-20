@@ -14,9 +14,15 @@ The creator chose the human models as the reference for future playable characte
 4. **Fit the hands to the items.** Use independently weighted digits and a relaxed empty hand. Give each held item a wrist-relative grip and a contact shape. Follow [Fitting held items](#fitting-held-items) to check the thumb, fingers and palm through the transition. Inspect the other side of the hand during a swing.
 5. **Preserve movement and scale.** Check idle, walk, run, hit, swing and fall. Look for foot sliding, cloth intersections, drifting attachments and changes to weapon reach. Record the equipped triangle count and draw surfaces with the outfit named. Use Fern’s [measurements](#asset-notes) for comparison and check frame pacing on the M1 Air.
 
+### Mantle movement
+
+Keep the shoulder folds, clasp and hood seated on the chest and arms. Weight the loose rear panel and its edging together to the existing **Cape** bone. The walk, run and attack clips supply the main lift. [Mantle motion](../game/mantle_motion.gd) adds a damped response to movement and turns after the clip is sampled. Ember and Dusk use full motion. The shorter cuts use 38% as a starting point. The standard cuts gain their extra folds when the outfit is assembled, with no extra draw surface.
+
+This is a local visual effect. It has no collision solver. Check the nape, elbows and heels in a tight turn and a sudden stop. Repeat with the hood raised, then switch to the other length and remove it. Test frame pacing on the M1 Air at zoom 11 and 18.
+
 ## Fern Traveller · solo human playtest
 
-Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare nine views.
+Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare thirteen views.
 
 1. **Fern concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
 2. **Fern equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
@@ -26,11 +32,23 @@ Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media 
 6. **Zo equipped gear** uses the real mantle, hood, circlet and dyed clothing slots.
 7. **Thoom concept** wears the sailor collar at 80% of human height. Check both side-facing eyes with the hood raised.
 8. **Thoom equipped gear** keeps the webbed toes visible. The boot dye changes his ankle wraps. Try swapping all four mantles and opening both hands.
-9. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+9. **Male Elf concept** wears Stars, the split cloak.
+10. **Male Elf equipped gear** uses the satchel slots and dyes.
+11. **Female Elf concept** wears Rust, the orange cloak.
+12. **Female Elf equipped gear** uses the same inventory.
+13. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
 
-In any of the eight preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
+In any of the twelve preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
+
+### Elf cloaks
+
+Press **C** in either Elf concept view to try the other cloak, remove it, then restore the original. In equipped view the cycle goes from the inventory slot to Stars, Rust, no cloak and back to the inventory slot. Switch views to clear the override. These previews grant no items. The satchel mirror follows the same controls.
+
+The [male](art/concepts/characters/elf-male.png) and [female](art/concepts/characters/elf-female.png) project sheets provide the painted maps for the original Blender meshes. The hands, sword, fitted hood and circlet reuse project geometry. The assets remain under the project's existing terms. No external asset pack was used.
+
+Both Elves use Fern’s 46 joints plus two lower cloak joints parented to Cape. Keep the same bind order on both exports so either cloak can use the other skeleton. The shoulders follow the torso while a damped spring bends the hem through strides and turns. This is an approximation without cloth collision. Check the backs of the boots at full stride, turns and falls. Each native concept outfit uses one merged surface before the moonstone. Borrowing the other cloak adds a second surface for its painted map.
 
 ### Fitting held items
 
