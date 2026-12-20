@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bqsxd614n5ise"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_jos0q"]
+[ext_resource type="PackedScene" uid="uid://bvqyufd85xkt1" path="res://art/props/coastal/pier_planks.glb" id="2_p3muc"]
+
+[node name="PierPlanks" type="Node3D" unique_id=1897178427]
+script = ExtResource("1_jos0q")
+walk_through = true
+
+[node name="Model" parent="." unique_id=199161408 instance=ExtResource("2_p3muc")]

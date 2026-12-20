@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgmj705eqdwuf"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ceyli"]
+[ext_resource type="PackedScene" uid="uid://dpp3o4onksdyo" path="res://art/props/wood/axe_b.glb" id="2_vxxm3"]
+
+[node name="AxeB" type="Node3D" unique_id=1017440348]
+script = ExtResource("1_ceyli")
+walk_through = true
+
+[node name="Model" parent="." unique_id=958349200 instance=ExtResource("2_vxxm3")]

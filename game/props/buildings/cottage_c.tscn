@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bjxap8hb6ac5o"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ryslk"]
+[ext_resource type="PackedScene" uid="uid://dg6yma7hog23j" path="res://art/props/buildings/cottage_c.glb" id="2_3y01f"]
+
+[node name="CottageC" type="Node3D" unique_id=1651345893]
+script = ExtResource("1_ryslk")
+
+[node name="Model" parent="." unique_id=1418318859 instance=ExtResource("2_3y01f")]

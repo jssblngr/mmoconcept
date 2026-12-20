@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bc714p6ssyiwv"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_bpjjh"]
+[ext_resource type="PackedScene" uid="uid://b7dqbjo4r16ki" path="res://art/props/village/cart.glb" id="2_3tf0l"]
+
+[node name="Cart" type="Node3D" unique_id=1847703451]
+script = ExtResource("1_bpjjh")
+
+[node name="Model" parent="." unique_id=1722818410 instance=ExtResource("2_3tf0l")]

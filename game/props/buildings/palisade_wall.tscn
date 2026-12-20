@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dc77fmx5skaon"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_klx8p"]
+[ext_resource type="PackedScene" uid="uid://c0ei2jlm0bfw4" path="res://art/props/buildings/palisade_wall.glb" id="2_2svnj"]
+
+[node name="PalisadeWall" type="Node3D" unique_id=959709896]
+script = ExtResource("1_klx8p")
+
+[node name="Model" parent="." unique_id=1554234513 instance=ExtResource("2_2svnj")]

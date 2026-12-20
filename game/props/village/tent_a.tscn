@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://btkx55mj4kyhh"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_skpj3"]
+[ext_resource type="PackedScene" uid="uid://dv0kk7duxrbhh" path="res://art/props/village/tent_a.glb" id="2_jlhaj"]
+
+[node name="TentA" type="Node3D" unique_id=1725050480]
+script = ExtResource("1_skpj3")
+
+[node name="Model" parent="." unique_id=1142896517 instance=ExtResource("2_jlhaj")]

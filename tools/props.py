@@ -82,13 +82,22 @@ def asset_dir(asset_id):
     return CACHE / asset_id
 
 
+def resolve_kenney_url(slug):
+    dl_id = f"assets/{slug}".encode().hex()
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": f"https://kenney.nl/assets/{slug}"}
+    req = urllib.request.Request(f"https://kenney.nl/download-link/{dl_id}", headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["url"]
+
+
 def fetch_asset(asset_id, asset):
     """Download every file of one asset into the cache and verify it."""
     for rel, entry in asset["files"].items():
         dest = asset_dir(asset_id) / rel
         if not dest.exists() or sha256(dest) != entry["sha256"]:
             print("  get", rel)
-            download(entry["url"], dest)
+            url = resolve_kenney_url(asset["kenney_slug"]) if asset.get("kenney_slug") else entry["url"]
+            download(url, dest)
         digest = sha256(dest)
         if digest != entry["sha256"]:
             raise SystemExit(f"{asset_id}/{rel}: SHA-256 {digest} does not match the pinned {entry['sha256']}")
@@ -154,6 +163,10 @@ PRESETS = {
                 "keep": .25, "detail": .6, "blur": .6, "contrast": 1.0, "green_from": -.06},
     "goods": {"ramp": ["1b140e", "4d3827", "826a51"], "green": ["20220f", "45471c", "716931"],
               "keep": .55, "detail": .7, "blur": .6, "contrast": 1.0},
+    "building": {"ramp": ["211912", "5a4836", "948369"], "green": ["202510", "454c1e", "747236"],
+                 "keep": .65, "detail": .75, "blur": .4, "contrast": 1.0, "value": .92},
+    "marsh": {"ramp": ["1f1c14", "4e4631", "807452"], "green": ["1a220e", "3e491b", "6e7232"],
+              "keep": .35, "detail": .65, "blur": .5, "contrast": 1.0, "green_from": -.05},
 }
 
 
@@ -476,12 +489,60 @@ def build(only):
         obj.data.materials.clear()
         obj.data.materials.append(mat)
 
+    def bake_self(obj, kind, size, colorspace):
+        """Bake DIFFUSE color or AO directly on obj (preserving all its materials)."""
+        img = bpy.data.images.new(f"bake_self_{kind}", size, size, alpha=False)
+        img.colorspace_settings.name = colorspace
+        added = []
+        for mat in obj.data.materials:
+            if mat and mat.use_nodes:
+                node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+                node.image = img
+                mat.node_tree.nodes.active = node
+                added.append((mat, node))
+        activate([obj], obj)
+        kwargs = dict(use_selected_to_active=False, margin=6, target="IMAGE_TEXTURES", use_clear=True)
+        if kind == "base":
+            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, **kwargs)
+        else:
+            old_samples = bpy.context.scene.cycles.samples
+            bpy.context.scene.cycles.samples = 16
+            bpy.ops.object.bake(type="AO", **kwargs)
+            bpy.context.scene.cycles.samples = old_samples
+        for mat, node in added:
+            mat.node_tree.nodes.remove(node)
+        return pixels(img).copy()
+
+    def resolve_source_gltf(prop, asset):
+        adir = asset_dir(prop["asset"])
+        if prop.get("zip_member"):
+            import zipfile
+            zfile = next(adir.glob("*.zip"))
+            member = prop["zip_member"]
+            parent_dir = str(Path(member).parent)
+            out_dir = build_dir / "_unzip" / prop["asset"]
+            out_dir.mkdir(parents=True, exist_ok=True)
+            extracted = out_dir / Path(member).name
+            with zipfile.ZipFile(zfile) as z:
+                extracted.write_bytes(z.read(member))
+                tex_prefix = f"{parent_dir}/Textures/"
+                for name_in_zip in z.namelist():
+                    if name_in_zip.startswith(tex_prefix) and not name_in_zip.endswith("/"):
+                        tex_out = out_dir / "Textures" / Path(name_in_zip).name
+                        tex_out.parent.mkdir(parents=True, exist_ok=True)
+                        if not tex_out.exists():
+                            tex_out.write_bytes(z.read(name_in_zip))
+            return extracted
+        if prop.get("source_file"):
+            return adir / prop["source_file"]
+        return next(adir.glob("*.gltf"))
+
     def build_one(prop, asset):
         name, group = prop["name"], prop["group"]
         method = prop.get("method", "bake")
         rng = __import__("random").Random(prop.get("seed", 7))
         reset()
-        gltf = next(asset_dir(prop["asset"]).glob("*.gltf"))
+        gltf = resolve_source_gltf(prop, asset)
         bpy.ops.import_scene.gltf(filepath=str(gltf))
         meshes = [o for o in bpy.data.objects if o.type == "MESH"]
         source_tris = 0
@@ -524,16 +585,19 @@ def build(only):
         high.name = name + "_high"
         if prop.get("turn"):
             high.data.transform(Matrix.Rotation(math.radians(prop["turn"]), 4, "Z"))
+        if prop.get("scale"):
+            high.data.transform(Matrix.Scale(float(prop["scale"]), 4))
         co = verts(high)
         ground = prop.get("ground", float(co[:, 2].min()))
         cx, cy = (co[:, 0].min() + co[:, 0].max()) / 2, (co[:, 1].min() + co[:, 1].max()) / 2
         high.data.transform(Matrix.Translation((-cx, -cy, -ground)))
         # Merge the seam-split glTF vertices so decimation does not crack the surface.
-        bm = bmesh.new()
-        bm.from_mesh(high.data)
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-        bm.to_mesh(high.data)
-        bm.free()
+        if method != "stylized":
+            bm = bmesh.new()
+            bm.from_mesh(high.data)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+            bm.to_mesh(high.data)
+            bm.free()
 
         low = high.copy()
         low.data = high.data.copy()
@@ -559,7 +623,18 @@ def build(only):
             bm.free()
         if prop.get("thin"):
             thin(low, prop["thin"], rng)
-        decimate(low, prop["tris"])
+        if method == "stylized":
+            if tris_of(low) > prop["tris"]:
+                decimate(low, prop["tris"])
+            else:
+                mod = low.modifiers.new("tri", "TRIANGULATE")
+                activate([low], low)
+                bpy.ops.object.modifier_apply(modifier=mod.name)
+            if prop.get("flat", True):
+                for p in low.data.polygons:
+                    p.use_smooth = False
+        else:
+            decimate(low, prop["tris"])
         if method == "bake":
             # Collapse can flip a few triangles; culled, they read as holes. Match
             # each face to the nearest face of the scan (a global recalculation
@@ -590,13 +665,18 @@ def build(only):
             mods.append("kept " + ", ".join(prop["objects"]) + " from the set")
         if prop.get("layout"):
             mods.append(f"arranged {len(layout)} pieces of the set into one patch")
+        if prop.get("scale"):
+            mods.append(f"scaled {prop['scale']}x to world metres")
         if prop.get("thin"):
             mods.append(f"kept {int(prop['thin']['keep'] * 100)}% of the needle sprigs and enlarged them {prop['thin']['grow']}x")
         if cut is not None:
             mods.append(f"removed geometry more than {cut} m below ground")
         if trim:
             mods.append(f"cut away the scanned soil plate below {trim} m and sank the rest to the ground")
-        mods.append(f"decimated {source_tris:,} to {tris_of(low):,} triangles")
+        if source_tris != tris_of(low):
+            mods.append(f"decimated {source_tris:,} to {tris_of(low):,} triangles")
+        else:
+            mods.append(f"kept {tris_of(low):,} triangles")
 
         if method == "bake":
             ao_used = [bake_ao_into_base(m, prop.get("ao", .6)) for m in high.data.materials]
@@ -634,6 +714,49 @@ def build(only):
                         f" at {tex_size} px{f' / {normal_size} px' if normal_size and normal_size != tex_size else ''}")
             if any(ao_used):
                 mods.append("folded the scan's ambient occlusion into the base colour")
+        elif method == "stylized":
+            # Stylized low-poly props: bake materials + gentle AO onto one clean atlas.
+            # Keep original UVs as active_render so textured models sample correctly while
+            # baking onto the new active BakeUV layer.
+            for m in low.data.materials:
+                if not m:
+                    continue
+                if not m.use_nodes:
+                    m.use_nodes = True
+                bsdf = principled(m)
+                if bsdf:
+                    for link in list(bsdf.inputs["Metallic"].links):
+                        m.node_tree.links.remove(link)
+                    bsdf.inputs["Metallic"].default_value = 0.0
+            orig_uv_names = [u.name for u in low.data.uv_layers]
+            if orig_uv_names:
+                low.data.uv_layers[orig_uv_names[0]].active_render = True
+            bake_uv = low.data.uv_layers.new(name="BakeUV")
+            low.data.uv_layers.active = bake_uv
+            activate([low], low)
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.008,
+                                     area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+            bpy.ops.uv.pack_islands(rotate=True, margin=.006)
+            bpy.ops.object.mode_set(mode="OBJECT")
+            baked = bake_self(low, "base", tex_size, "sRGB")
+            base, mask = baked[..., :3], baked[..., 3]
+            ao_strength = prop.get("ao", .38)
+            if ao_strength > 0:
+                ao = bake_self(low, "ao", tex_size, "Non-Color")[..., :1]
+                base = base * (1 - ao_strength + ao_strength * ao)
+                mods.append(f"baked {len(low.data.materials)} material(s) and {int(ao_strength * 100)}% ambient occlusion onto one {tex_size} px atlas")
+            else:
+                mods.append(f"baked {len(low.data.materials)} material(s) onto one {tex_size} px atlas")
+            for uname in orig_uv_names:
+                if uname in low.data.uv_layers:
+                    low.data.uv_layers.remove(low.data.uv_layers[uname])
+            bake_uv = low.data.uv_layers["BakeUV"]
+            bake_uv.name = "UVMap"
+            bake_uv.active = True
+            bake_uv.active_render = True
+            normal = None
         else:
             # Foliage keeps the source UVs. Several materials are first transferred to one atlas.
             mats = list(low.data.materials)
@@ -691,7 +814,7 @@ def build(only):
             low.data.uv_layers.remove(low.data.uv_layers[1])
         for attr in list(low.data.color_attributes):
             low.data.color_attributes.remove(attr)
-        final_material(low, base_img, normal_img, method != "bake")
+        final_material(low, base_img, normal_img, prop.get("double_sided", method == "keep"))
         if trim:
             low.data.transform(Matrix.Translation((0, 0, -trim * 1.15)))
         mods.append("one material, roughness 1, no metal; origin at ground centre")

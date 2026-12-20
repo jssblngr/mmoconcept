@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4k3a33q65y8q"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_s2oyd"]
+[ext_resource type="PackedScene" uid="uid://b3uqk87lhq6ua" path="res://art/props/village/archery_range.glb" id="2_js0a3"]
+
+[node name="ArcheryRange" type="Node3D" unique_id=1662723885]
+script = ExtResource("1_s2oyd")
+
+[node name="Model" parent="." unique_id=1068990208 instance=ExtResource("2_js0a3")]

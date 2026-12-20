@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://s522jtasj3"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_k6iit"]
+[ext_resource type="PackedScene" uid="uid://bwjo1mvppg5we" path="res://art/props/village/market_stall.glb" id="2_038g0"]
+
+[node name="MarketStall" type="Node3D" unique_id=1374762610]
+script = ExtResource("1_k6iit")
+
+[node name="Model" parent="." unique_id=1412675745 instance=ExtResource("2_038g0")]

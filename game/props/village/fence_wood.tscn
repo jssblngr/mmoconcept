@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dbep1t2fnhqtg"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_anb46"]
+[ext_resource type="PackedScene" uid="uid://c86ev2jm8lh4q" path="res://art/props/village/fence_wood.glb" id="2_1bx77"]
+
+[node name="FenceWood" type="Node3D" unique_id=347785027]
+script = ExtResource("1_anb46")
+
+[node name="Model" parent="." unique_id=1856794425 instance=ExtResource("2_1bx77")]

@@ -12,7 +12,7 @@ extends Node3D
 # Footprints are the ones the bake uses: orange blocks, blue is Walk Through.
 
 const MANIFEST := "res://props/props.json"
-const ORDER := ["rocks", "wood", "plants", "goods", "trees", "ruins", "walls", "grey"]
+const ORDER := ["buildings", "coastal", "village", "rocks", "wood", "plants", "goods", "trees", "ruins", "walls", "grey"]
 const GAP := 1.0
 const ROW_GAP := 2.6
 

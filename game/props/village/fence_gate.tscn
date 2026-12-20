@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://co7koxtqtlbdk"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_6dv01"]
+[ext_resource type="PackedScene" uid="uid://ceptyoatm53x4" path="res://art/props/village/fence_gate.glb" id="2_th0wt"]
+
+[node name="FenceGate" type="Node3D" unique_id=304463934]
+script = ExtResource("1_6dv01")
+
+[node name="Model" parent="." unique_id=929466523 instance=ExtResource("2_th0wt")]

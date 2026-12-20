@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dmsf74eqsv4xv"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_32wsj"]
+[ext_resource type="PackedScene" uid="uid://dbkfitt8hqo6e" path="res://art/props/coastal/pier_section.glb" id="2_m5ktk"]
+
+[node name="PierSection" type="Node3D" unique_id=1036318245]
+script = ExtResource("1_32wsj")
+walk_through = true
+
+[node name="Model" parent="." unique_id=252256541 instance=ExtResource("2_m5ktk")]

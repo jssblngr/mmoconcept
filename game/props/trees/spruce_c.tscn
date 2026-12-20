@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1lggvhn1affk"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_uk0et"]
+[ext_resource type="PackedScene" uid="uid://jsu2vobvugrp" path="res://art/props/trees/spruce_c.glb" id="2_106kj"]
+
+[node name="SpruceC" type="Node3D" unique_id=931977807]
+script = ExtResource("1_uk0et")
+
+[node name="Model" parent="." unique_id=2049823023 instance=ExtResource("2_106kj")]

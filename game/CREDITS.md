@@ -96,6 +96,39 @@ change is listed in tools/props_sources.json. Workshop props in game/props.
 | [Wicker Basket 02](https://polyhaven.com/a/wicker_basket_02) | Kuutti Siitonen | goods/basket_lidded |
 | [Wooden Lantern 01](https://polyhaven.com/a/wooden_lantern_01) | James Ray Cock | goods/lantern |
 | [Treasure Chest](https://polyhaven.com/a/treasure_chest) | Rico Cilliers | goods/chest |
+| [Modular Wooden Pier](https://polyhaven.com/a/modular_wooden_pier) | Rico Cilliers | coastal/pier_section, coastal/pier_planks |
+| [Wooden Picnic Table](https://polyhaven.com/a/wooden_picnic_table) | Ulan Cabanilla | village/picnic_table |
+| [Painted Wooden Bench](https://polyhaven.com/a/painted_wooden_bench) | Kirill Sannikov | village/bench |
+| [Wooden Stool 01](https://polyhaven.com/a/wooden_stool_01) | Kuutti Siitonen | village/stool |
+| [Wooden Axe 02](https://polyhaven.com/a/wooden_axe_02) | Ulan Cabanilla | wood/axe_a |
+| [Wooden Axe 03](https://polyhaven.com/a/wooden_axe_03) | Ulan Cabanilla | wood/axe_b |
+| [Cross Pein Hammer](https://polyhaven.com/a/cross_pein_hammer) | Tics | wood/hammer |
+
+## Props · Kenney
+
+Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+and need no attribution. Scaled, baked to a single material with ambient occlusion
+and recoloured by tools/props.py; every change is listed in tools/props_sources.json.
+
+| Source | Author | Props |
+| --- | --- | --- |
+| [Fantasy Town Kit 2.0](https://kenney.nl/assets/fantasy-town-kit) | Kenney | village/fountain |
+| [Survival Kit 2.0](https://kenney.nl/assets/survival-kit) | Kenney | coastal/fish_rack, village/tent_a, village/signpost, village/anvil_bench, village/grindstone |
+| [Nature Kit 2.1](https://kenney.nl/assets/nature-kit) | Kenney | coastal/bridge_wood, coastal/bridge_stone, village/tent_b, village/campfire, village/fence_wood, village/fence_gate, wood/log_stack, wood/stump_tall, plants/marsh_reeds, plants/lily_pad, rocks/standing_stone_a, rocks/standing_stone_b, rocks/burrow_mound |
+| [Pirate Kit 2.1](https://kenney.nl/assets/pirate-kit) | Kenney | coastal/rowboat_a |
+
+## Props · Quaternius
+
+Courtesy credit; these packs are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+and need no attribution. Scaled, baked to a single material with ambient occlusion
+and recoloured by tools/props.py; every change is listed in tools/props_sources.json.
+
+| Source | Author | Props |
+| --- | --- | --- |
+| [Medieval Village Pack](https://quaternius.com/packs/medievalvillage.html) | Quaternius | buildings/cottage_a, buildings/cottage_b, buildings/cottage_c, buildings/tavern, buildings/smithy, buildings/shrine_gazebo, buildings/sawmill, village/well, village/cart, village/market_stall, village/cauldron |
+| [Ultimate Fantasy RTS Pack](https://quaternius.com/packs/ultimatefantasyrts.html) | Quaternius | buildings/cabin_log, buildings/stilt_hut, buildings/watchtower, buildings/palisade_wall, buildings/palisade_gate, buildings/palisade_tower, village/archery_range |
+| [Ultimate Nature Pack](https://quaternius.com/packs/ultimatenature.html) | Quaternius | trees/spruce_a, trees/spruce_b, trees/spruce_c, trees/birch_a |
+| [Ships Pack](https://quaternius.com/packs/ships.html) | Quaternius | coastal/rowboat_b |
 
 ## Sounds · OpenGameArt
 

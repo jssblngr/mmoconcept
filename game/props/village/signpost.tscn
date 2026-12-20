@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kwm6po0gmgpa"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_fwtxl"]
+[ext_resource type="PackedScene" uid="uid://di2v2e40efckc" path="res://art/props/village/signpost.glb" id="2_phjpm"]
+
+[node name="Signpost" type="Node3D" unique_id=229160874]
+script = ExtResource("1_fwtxl")
+
+[node name="Model" parent="." unique_id=425544725 instance=ExtResource("2_phjpm")]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bldqxeywyywt"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_d3u0l"]
+[ext_resource type="PackedScene" uid="uid://dturabrtcnjxl" path="res://art/props/village/bench.glb" id="2_qrjm0"]
+
+[node name="Bench" type="Node3D" unique_id=698569759]
+script = ExtResource("1_d3u0l")
+
+[node name="Model" parent="." unique_id=1713532733 instance=ExtResource("2_qrjm0")]

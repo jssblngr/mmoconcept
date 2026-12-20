@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://e72f0k52l0ud"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_dmcr7"]
+[ext_resource type="PackedScene" uid="uid://csmnxei2dw5wq" path="res://art/props/coastal/rowboat_b.glb" id="2_3id7r"]
+
+[node name="RowboatB" type="Node3D" unique_id=212263048]
+script = ExtResource("1_dmcr7")
+
+[node name="Model" parent="." unique_id=1070715732 instance=ExtResource("2_3id7r")]
