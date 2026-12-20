@@ -1,5 +1,9 @@
 # The Clearing · POC 0.41 · Verticality
 
+## Penobay Reach world & class direction · 20 December
+
+Worldbuilding, concept maps and class-web direction for the upcoming world redesign are recorded in [The Penobay Reach](penobay-reach.md), with the [regional map](art/concepts/maps/penobay-reach.png) and [Pebblewick village map](art/concepts/maps/pebblewick.jpg). Documentation and concept art only; the playable build remains 0.41 below.
+
 ## Elves · solo preview
 
 From a fresh solo game press **Shift+F7** nine times for the male Elf or eleven times for the female Elf. One more press shows each with equipped gear. **C** swaps [cloak styles](traveler.md#elf-cloaks). Check the sword and moonstone through turns, the hem at a sprint and frame pacing on the M1 Air. The previews last for this session only.
