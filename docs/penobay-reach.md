@@ -101,9 +101,23 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 
 ---
 
-## 5. Staged Build Order *(Proposal)*
+## 5. World Scale & Architecture *(Creator Direction)*
+
+- **10–15 minute inter-settlement travel:** A clean, unobstructed run from **Pebblewick** to **Cedarhearth**, **Fort Rostock**, or **Tamarak** should take **10–15 minutes** (at current 6.5 m/s top speed, ~3.9–5.8 km between settlements; inspired by *Final Fantasy XI*'s vast wilderness journeys). Even with a small 20–100 player community, the world is intentionally meant to feel huge, making forward outposts and rescues genuinely meaningful.
+- **Landmark cadence:** The wilds between settlements should offer something interesting—or a clear navigational cue (mileposts, trail forks, ruins, clearings, roadside camps, creature signs)—every few minutes so travellers stay oriented without quest markers.
+- **Two-Layer World Construction:**
+  1. **Macro Painted Wilderness:** Paint height/relief, biomes, roads, rivers, and forest/clearcut density at regional scale, with deterministic / AI-assisted set-piece and scatter placement filling the wilderness miles.
+  2. **Hand-Crafted POIs:** Hand-build key settlements (**Pebblewick, Cedarhearth, Tamarak, Fort Rostock**), river crossings, **Moonpool Basin**, **Smuggler's Rest**, **North/South Farms**, and notable roadside landmarks.
+- **3× Authoring Tiles (~192 m × 192 m):** Scaling authoring tiles up from 64 m to ~192 m (9× the area per tile) keeps the sense of vast scale manageable while building (~20 tiles for a 10-minute run instead of ~61). Client draw/LOD distances stay decoupled from authoring tile size to protect 60 FPS on the M1 Air.
+- **On-Demand Server Chunking:** Server simulation wakes only chunks near active players so memory and tick cost stay flat as the landmass grows.
+- **Free Asset Pass:** Run another pass for CC0 / CC BY props and natural assets matching the project's style before dressing the redesigned settlements and wilderness ([assets policy](decisions.md#third-party-assets-cc0-or-cc-by-only)).
+
+---
+
+## 6. Staged Build Order *(Proposal)*
 
 1. **Trainer, Skill & Progression Sheet (Next Design Step):** Map out specific trainers, skills, lesson-book sizes, and rank curves across Pebblewick, Cedarhearth, Tamarak, Fort Rostock, and hidden spots.
-2. **Stage 1 — Surface Redesign (West Region):** Replace Tallowquay's dense city blocks on the existing 64 m tile workshop with Pebblewick, North/South Farms (with stubbed Redjaw Hive entrances), Cedarhearth (clearcut + eastern logging camp), Tamarak, Fort Rostock, Aroo's River's three crossings, and The Blackspruce edge.
-3. **Stage 2 — Shared Sub-Region Layer:** Build the underground **Redjaw Hive** (North Farms → under Aroo's River → Queen's Hive under Cedarhearth, plus the South Farms Pathfinder exit) as the first multi-layer zone transition.
-4. **Stage 3 — Outer Regions (Post-Alpha):** Expand north to the **5-Lake Chain** (*Talon Bend → Keg Lake → Crosswind → Mudpool → Longreach*) and south into the **Southern Forest**.
+2. **Free Asset Pass & Macro World Pipeline:** Gather matching CC0 / CC BY wilderness/frontier props, and establish the ~192 m authoring tile + macro painted terrain + on-demand server chunking pipeline.
+3. **Stage 1 — Surface Redesign (West Frontier):** Build Pebblewick, North/South Farms (with stubbed Redjaw Hive entrances), Cedarhearth (clearcut + eastern logging camp), Tamarak, Fort Rostock, Aroo's River's three crossings, The Blackspruce edge, and the 10–15 minute wilderness routes linking them.
+4. **Stage 2 — Shared Sub-Region Layer:** Build the underground **Redjaw Hive** (North Farms → under Aroo's River → Queen's Hive under Cedarhearth, plus the South Farms Pathfinder exit) as the first multi-layer zone transition.
+5. **Stage 3 — Outer Regions (Post-Alpha):** Expand north to the **5-Lake Chain** (*Talon Bend → Keg Lake → Crosswind → Mudpool → Longreach*) and south into the **Southern Forest**.
