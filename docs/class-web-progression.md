@@ -117,7 +117,7 @@ Numbers remain hidden in ordinary play; players feel every attribute through mov
   - **Tier 2 — Frontier Outposts (Fort Rostock, Cedarhearth, Tamarak):** **12–18 lessons/book**.
   - **Tier 3 — Hidden / Eccentric Masters (Wilds):** **4–10 lessons/book** (thin, detailed folios).
 - **Qualitative Teacher Remarks:** **8–10 uneven milestone bands** (e.g. ranks `1, 5, 15, 30, 55, 90, 140, 210, 300+`) so teachers reflect your growth in words for months without exposing raw numbers.
-- **Crafting Focus Rule *(Proposal)*:** Fighters and Healers advance their first **2 crafting guilds** at full pace (dabbling allowed in others at reduced pace), while **uncommitted Travellers** have **no crafting penalty**. Non-crafting obscure arts (*Music/Instruments*, *Water Fording*, *Pathfinding*) do not consume a crafting focus slot.
+- **Crafting Focus Rule & Traveller Transition:** Fighters and Healers advance their first **2 crafting guilds** at full pace (dabbling allowed in others at reduced pace), while **uncommitted Travellers** have **no crafting penalty**. If a Traveller later commits to Fighter or Healer, they choose **2 Active Focus Crafts** while any other trained crafts go dormant (capped at dabbler output, not deleted), and the Scholar path closes. Swapping an Active Focus Craft later requires **re-indenturing at a guildhall for a steep glint/material fee with a long real-time cooldown (e.g. 2–4 weeks)** so players can pivot careers over time without craft-hopping on demand. Non-crafting obscure arts (*Music/Instruments*, *Water Fording*, *Pathfinding*) stay 100% intact and do not consume a crafting focus slot.
 
 ---
 
