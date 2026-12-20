@@ -68,36 +68,20 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 
 ## 3. Guilds & Crafting *(Direction & Proposals)*
 
-- **Open crafting guilds:** Every Traveller can join and train crafting guilds (*Cooking, Blacksmithing, Tailoring, Leatherworking, Lumberjack/Woodworking [combined], Alchemy*).
-- **Encouraging specialization *(Proposal)*:** To keep a 20–100 player community interdependent without breaking a crafter's combat standing ("slaughter rate"), test a **Guild Focus rule**: a player's first **2 crafting guilds** advance at full pace and can reach Master/hidden-artisan tiers, while a **3rd+ craft** remains open for dabbling at reduced pace or apprentice depth.
-- **Secretive Scholar Guild *(Open Design)*:** Located in an unknown hidden place; members are deeply secretive. Inspired by the mystery and lore depth of *Clan Lord*'s Mystics, but gated by **world discovery, puzzles, and lore** rather than player gatekeepers. Exact structure (third base class vs. cross-class order unlocking support/utility) remains open for further design.
+- **Open crafting guilds:** Every Traveller can join and train crafting guilds (*Cooking, Blacksmithing, Mining/Stonecraft, Tailoring, Leatherworking, Lumberjack/Woodworking [combined], Alchemy*).
+- **Encouraging specialization *(Proposal)*:** Fighters and Healers advance their first **2 crafting guilds** at full pace (dabbling allowed in others at reduced pace), while **uncommitted Travellers** have **no crafting penalty**. Non-crafting obscure arts (*Music/Instruments*, *Water Fording*, *Pathfinding*) do not consume a crafting focus slot.
+- **Secretive Scholar Guild:** Located in an unknown hidden place; members are deeply secretive. Inspired by the mystery and lore depth of *Clan Lord*'s Mystics, but **world-gated via a per-character seeded trail** (no player gatekeepers) and accessible only to uncommitted **Travellers**.
 
 ---
 
-## 4. Fighter & Healer Class Web *(Proposed Builds — Working Names Subject to Rework)*
+## 4. Class Web, Attributes & Progression *(Summary)*
 
-- **Permanent Core Guild:** Choosing **Fighter** or **Healer** remains permanent through untraining ([puddleopedia.md](puddleopedia.md)).
-- **Additive, Horizontal Web (Every Step Viable):** Training in a specific direction unlocks formal subclass branches. Because progression has no level cap, **remaining in an earlier node** (Core Fighter, Core Healer, Wayfarer, etc.) remains viable for high-end content.
-- **Active Discipline & Half-Depth Secondary Study *(Proposal)*:** Players who unlock multiple branches can re-attune their active discipline at a guildhall/shrine, and may equip **one Secondary Study** at half depth (capturing the *FFXI* subjob feel without blurring core Fighter/Healer silhouettes).
-- **AI-Readability Guardrail:** Crowd-control and movement-altering abilities must be designed carefully so reading and reacting to creature movement and AI stays a core player skill.
+The full 18-node class web, **24 granular core attributes**, **Active Discipline vs. Earned Mastery** rules, **Traveller & Scholar** architecture, and settlement trainer sheet now live in **[Class Web, Attributes & Progression](class-web-progression.md)** ([visual diagram](art/concepts/maps/class-web.png)).
 
-### Fighter Builds *(Working Names)*
-1. **Anchor** *(Defender / Line-Holder):* Holds ground via Endurance, Poise, body-blocking, and subtle threat presence (`Challenge`) without cheap hard-taunt AI overrides; protects allies behind them.
-2. **Strider** *(Flanker / Terrain-Master):* Unlocks while mastering hills, slopes, and rough ground; deals bonus damage from flanks and rear, excels at mobility and scouting.
-3. **Breaker** *(Heavy / Debuffer):* Heavy blows inflict physical debuffs (cracking hides/armour, staggering Balance, slowing heavy swings) to create openings for the group.
-4. **Skald** *(Support — FFXI Bard/Dancer feel):* Frontline rhythm/cadence support who fights beside the line and restores nearby allies' Balance, tempo, or poise through positioning.
-5. **Outrider** *(Support — FFXI Corsair/Blue Mage feel):* Studies island fauna, calls out weak flanks for the whole party, sets light physical snares that slow without breaking AI, and learns creature-family tricks.
-
-### Healer Builds *(Working Names)*
-1. **Lifecaller** *(Close-Range Rescuer):* Deep raising and crisis triage—**must be up close** over the fallen. Strictly separate from far-reach healing.
-2. **Tether** *(Far-Reach & Group Mender):* Uses Reach, Circle, and sustained Flow to keep a formation standing from safer distance, without deep-raising power.
-3. **Wayfarer** *(Wilderness / Situational Healer):* Self-sufficient explorer-healer with specialized tricks, **limited combat ability**, and **limited self-protection CC** to peel wildlife and escape while exploring.
-4. **Conduit** *(Support — FFXI Red Mage feel):* Channels moonstone energy to restore other Healers' Spirit (*Refresh*), eases allies' Balance drain, and applies subtle enfeebling touches with backup mending.
-5. **Ley-Keeper** *(Support — FFXI Geomancer/Scholar feel):* Places physical moonstone cairns/wards on terrain so hills, bridges, and choke points bolster allies or sap encroaching monsters.
-
-### Long-Curve Progression & Lesson Books *(Creator Direction)*
-- **Hundreds of ranks per skill:** Shrink per-rank jumps and flatten the curve so meaningful mastery spans dozens to hundreds of lessons—easier to balance and rewarding every session (many ranks/day for newcomers, a few hard-won ranks/day for veterans).
-- **Variable lesson book sizes:** Early foundational skills come in **large lesson books** (so newcomers aren't constantly running back to town); advanced, detailed high-level skills come in **smaller lesson books** with fewer lessons per set.
+- **Uncommitted Traveller & Hidden Scholar:** Travellers who stay uncommitted cap out around Wayfarer-tier combat, can train **all crafting and obscure skills without penalty**, and are the sole gateway to the ultra-rare, world-gated **Scholar** class.
+- **Fighter Wing (11 Disciplines):** 6 Pure (**Anchor, Fencer, Strider, Mauler, Lancer, Ranger**), 2 diametrically opposed Moonstone Shard branches (**Paladin ↔ Blightblade**), and 3 Scholar/Craft-crossed supports (**Herald** via Music, **Warden** via Skinning/Leatherworking, **Viper** via Alchemy).
+- **Healer Wing (5 Disciplines):** 3 Pure (**Lifecaller** [strictly close-range deep raising], **Beacon** [far-reach/group mending], **Wayfarer** [wilderness hybrid]) and 2 Scholar/Craft-crossed supports (**Conduit** via Water-Fording + Alchemy, **Geomancer** [stone aspect of moonstone] via Mining/Lumberjacking).
+- **Long-Curve Progression:** **100–300+ ranks/skill** (no hard cap), **~200+ ranks** for emergent subclass unlocks, **Redjaw Hive** tuned as the first newbie-friendly group dungeon (**~100–500 total ranks**), and **variable lesson-book sizes** (25–40 starter → 12–18 frontier → 4–10 hidden).
 
 ---
 

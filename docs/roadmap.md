@@ -34,7 +34,8 @@ Condensed at the creator's request. Each milestone has checkpoints. A checkpoint
 | Remaining peoples | Same. A frog people replaces the Thoom. The highland and feline peoples need our own names. |
 | Character creator | Before the private alpha. |
 | Modelled creatures | After 0.39 settles which creatures stay. |
-| Advanced classes, sub-jobs, Mystic | After 0.40 shows how deep two professions go with fifteen teachers. |
+| Advanced classes, sub-jobs, Scholar | Designed in [The Penobay Reach Class Web](class-web-progression.md); stage after 0.40/Makers and the surface redesign. |
+| Music system (instruments & melodies) | Creator to provide specifications; start small (few CC0 instruments + simple melody playback) for tavern roleplay and the hidden Herald path. |
 | Library study | After the private alpha shows how often people return. |
 | The marsh, northern forests, passes | One region at a time after 0.40. |
 
