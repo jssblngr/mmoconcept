@@ -60,10 +60,21 @@ Playing together
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into speech.
 
+In Pebblewick
+-------------
+
+Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently. Other buildings are still closed.
+
+Use the page arrow in a full satchel to reach the rest of your gear. At Nib, **More goods** shows the next things you can sell. You can keep a hide for a teacher while selling something else.
+
 Training
 --------
 
-Find Bram a short walk west of the font, where Sella stands in Brassring, the square of Tallowquay. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When the set runs out, experience goes to waste until you start another set. You can switch to materials you already carry or return to the named teacher for more.
+After your first successful hunt, ask Sella at the font about either path. Try a moonstone on her hand or talk through how to guard a friend. You can still stay a Traveller. Only the pledge is permanent.
+
+Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
+
+Bram also lends a heavy hilt. A hit with nearly full Balance lands a double blow. Every swing costs more Balance, even a miss. Return the fitting to Bram for your usual grip. Your clothes are up to you.
 
 Carry up to five sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
 
@@ -81,12 +92,16 @@ These five are not the only teachers. Others teach elsewhere in town, and some l
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
-It is said that somewhere off the paths someone can unpick everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path.
+It is said that somewhere off the paths someone can unpick everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
 
 Creatures
 ---------
 
-Many kinds of creature live around Tallowquay, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
+Many kinds of creature live around Pebblewick, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
+
+Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
+
+In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
 
 When a creature falls, the log tells you how much it taught you:
 

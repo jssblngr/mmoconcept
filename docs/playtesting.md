@@ -1051,3 +1051,24 @@ Run `godot --headless --path game -s tests/landscape.gd` to sample collision and
 Estimates sample the centre line every 0.5 m or less with the game's grade multiplier at 6.5 m/s. They exclude acceleration, pauses, detours and encounters. A separate connectivity check on the 1 m baked ground with prop circles found mainland approaches to all dens and residents except the two island residents, Ommet and Seren. Ways and lagoon exercised the special crossings. The original three replay digests remain unchanged.
 
 Passed route, combat, traveler, hunt, replay, settlement, respawn, chunking, landscape, workshop, ways, lagoon, care, teachers, group, untraining, departure, raising, life and shared. The shared test used isolated local clients. The render script accepts optional shot names after `--`. Survey shots load extra tiles and disable distance culling. At play zoom the two farmyards measured 108 and 110 draw calls on Mesa llvmpipe at 1280 × 720. The Mac review still needs frame pacing as farm tiles stream, steering through crops, and whether the fork to the stones is easy to follow without a map.
+
+## 0.42.1 · Leaving Pebblewick
+
+**Creator report.** Five to eight minutes from Pebblewick to Moonpool with zero encounters. More risk wanted farther out. Maintain a continuous world when entering buildings.
+
+**Linux reproduction.** On `bb60502` the surveyed north beach route triggered zero hostile dens across seeds 7, 41 and 97. Its 2,359 m centre line takes an estimated 6.17 minutes at full pace. The new map has 339 creatures in 176 dens across the region, up from 67 in 27. Counts include peaceful animals. The survey below counts distinct dens whose creatures became aggressive on each run.
+
+| Route | Dens inside 600 m per km | Dens beyond 600 m per km | Longest gap in three runs | Cumulative damage range |
+| --- | ---: | ---: | ---: | ---: |
+| Moonpool | 3.5 | 6.2 | 360 m | 69–123 |
+| Smuggler’s Rest | 1.7 | 7.4 | 389 m | 101–128 |
+| North Farms | 1.8 | 7.2 | 393 m | 27–60 |
+| South Farms | 1.8 | 5.8–6.7 | 389 m | 57–74 |
+
+`tests/danger.gd` uses actual pursuit and bites on the same routes as `tests/landscape.gd`. The runner faces forward with full Balance, follows the line at grade-adjusted speed, ignores body blocking and never swings. Restoring Health after each bite measures exposure even past a lethal amount. These figures cannot predict survival. Each run needs at least four distant dens, a distant rate at least 1.5 times the nearby rate, no quiet stretch over 500 m and at least ten damage. The first Moonpool measurement includes the quiet approach from town.
+
+**Verification.** Linux, Godot 4.7.2, isolated saves. Route, combat, traveler, hunt, replay, settlement, respawn, life, accounts, sharing, select, shared and online passed before and after. The initial baseline online start timed out under load and passed in isolation. The online client reported the same ObjectDB exit warnings before and after. Additional passes covered training, untraining, teachers, care, raising, group, identity, departure, pace, ways, content, wire, chunking, landscape, danger, workshop and tavern. The forced bake reported zero problems across 236 tiles. In one `server_cost.gd` run with four separated travellers, world ticks measured 0.59 ms median and 1.98 ms p95 without networking. Mac frame rates remain unmeasured.
+
+**Reproduce.** From `game/`, use `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/danger.gd`. Run each other suite the same way in fresh storage. Use `tests/group.gd -- formation` for the positioning and hilt comparison in [economy](economy.md). For a render with an active display, run `godot --rendering-driver opengl3 -s tests/penobay_views.gd -- tavern_porch tavern_room` with isolated storage. The shared-world tavern check steers across both thresholds both ways and reloads an interior save. The software render covered the street, porch, room at three camera angles and the rear exit. Separate renders checked Bram, Sella, Nib and the satchel with all twenty possessions.
+
+**Still to play on Mac.** With K off, approach the tavern at a shallow angle and turn back halfway through the porch. Watch for a flicker, a hidden traveller or a step that catches. Have a companion wait outside while you walk through. Run the north beach once directly and once taking detours. Note the first bite, the longest quiet spell, whether packs can be spotted in time and any hitches when a new tile or creature appears.
