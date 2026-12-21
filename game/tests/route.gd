@@ -161,5 +161,34 @@ func _initialize():
 		m.point = m.resume(spider.home+Vector2(-3.6,0))
 		scene.present(Vector2.ZERO,1.0/60)
 		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
+	check_invincibility(scene)
 	print("Route checks, failures = ",failures)
 	quit(failures)
+
+func check_invincibility(scene):
+	var key := InputEventKey.new()
+	key.keycode = KEY_K
+	key.pressed = true
+	var fight = scene.fight
+	var beast = fight.at_den("FarmEdge")
+	check(not fight.invincible,"ordinary damage by default")
+	scene.net = {"online":true,"lobby":{"input":{"visible":false}}}
+	scene._unhandled_input(key)
+	scene.net = null
+	check(not fight.invincible,"shared play ignores K")
+	scene._unhandled_input(key)
+	key.echo = true
+	scene._unhandled_input(key)
+	key.echo = false
+	check(fight.invincible,"K toggles once per press")
+	fight.player.health = 1
+	fight.player.dodge = -1
+	fight.bite(beast,Vector2.RIGHT)
+	check(fight.player.health==1 and beast.lunge>0 and beast.cooldown>0,"protected bite still animates and cools down")
+	scene._unhandled_input(key)
+	fight.bite(beast,Vector2.RIGHT)
+	check(not fight.invincible and fight.player.health==0,"second press restores lethal damage")
+	fight.player.health = fight.player.vitality
+	scene._unhandled_input(key)
+	scene.reset(false)
+	check(not scene.fight.invincible,"solo reset clears protection")

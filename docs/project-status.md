@@ -2,6 +2,8 @@
 
 ## Stage 1 landscape review
 
+Press **K** in solo play to explore without taking damage from creatures. The gold **Invincible** bar shows when protection is on. Press **K** again to resume normal combat. Resetting or relaunching clears the switch. Shared play has no such control.
+
 [Western coast alongside the painting](art/penobay-west.jpg) · [Full region alongside the painting](art/penobay-comparison.jpg) · [Playtest results](playtesting.md#stage-1-landscape-review)
 
 The gold line marks the 236 authored tiles. Dark areas beyond it show distant terrain, including the connected headwaters. The three frontier roads remain closed. Keep the host and players on map `13bd71634d67` together. Protocol 12 and archive 11 are unchanged. A traveller saved on ground that has become water or solid scenery may reappear on nearby open ground or at the Font.

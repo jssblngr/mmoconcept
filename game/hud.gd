@@ -28,7 +28,8 @@ func gauge(y: float, title: String, amount: float, maximum: float, color: Color)
 func _draw():
 	if not fight:
 		return
-	gauge(20,"Health",fight.player.health,fight.player.vitality,Color("c85342"))
+	gauge(20,"Invincible" if fight.invincible else "Health",fight.player.health,
+		fight.player.vitality,GOLD if fight.invincible else Color("c85342"))
 	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
 	draw_rect(Rect2(108+147*fight.player.swing_cost/fight.player.capacity,61,2,15),PAPER)
 	if healer:

@@ -141,6 +141,8 @@ var spawn_rng := RandomNumberGenerator.new()
 var rng := RandomNumberGenerator.new()
 var care = preload("res://care.gd").new()
 var player := Player.new()
+# Solo playtest switch. Lives only for this encounter, outside player saves.
+var invincible := false
 var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
@@ -606,6 +608,8 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 func bite(s: Creature, direction: Vector2):
 	s.cooldown = s.definition.bite_interval
 	s.lunge = .28
+	if invincible:
+		return
 	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
 	var lore = player.lore.get(s.definition.get("kind",""))
