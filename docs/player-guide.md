@@ -70,7 +70,18 @@ Use the page arrow in a full satchel to reach the rest of your gear. At Nib, **M
 Training
 --------
 
-After your first successful hunt, ask Sella at the font about either path. Try a moonstone on her hand or talk through how to guard a friend. You can still stay a Traveller. Only the pledge is permanent.
+Ask Sella at the font about either path. Try a borrowed moonstone on her hand or talk through how to guard a friend. You can pledge as a Fighter after your first successful hunt. You can also keep training as a Traveller. Only the pledge is permanent.
+
+### Becoming a Healer
+
+1. Bring two other players up the north beach to Moonpool in shared play. Any path can help.
+2. Stand at the spring while your companions stand on separate shore stones. Hold all three places together for two seconds. Wait for the spring to sing. If the bridge was already open, you still need to do this together.
+3. Cross the stepping stones. Follow the lanterns uphill past Seren. Speak to Pip beside the little pool and choose **Lift a moonstone from the pool**. Only the person who stood at the spring can claim that stone. Swap places for another candidate.
+4. Return to Sella in Pebblewick, ask about the Healer and confirm your pledge. Your stone becomes usable then. The satchel remembers your next step if you sign out along the way.
+
+You can always walk back to the mainland, even if the water rises. Solo practice and an earlier hunt cannot complete this trial. Existing Healers keep their stones.
+
+### Lessons
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
 
@@ -83,7 +94,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
-| Ena | Healers | Spirit, Flow for Spirit recovery and Endurance for Health |
+| Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
 Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
@@ -98,6 +109,8 @@ Creatures
 ---------
 
 Many kinds of creature live around Pebblewick, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
+
+Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
 Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
 

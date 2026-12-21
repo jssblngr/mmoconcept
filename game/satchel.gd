@@ -176,7 +176,7 @@ func _draw():
 		title("Lower hood" if book.hood else "Raise hood",236,13,PAPER,252,88)
 	var detail := "Turn left   ·   Turn right"
 	if book.profession=="Traveller":
-		detail = Content.hint("satchel_choose_path") if book.learned() else Content.hint("satchel_first_steps")
+		detail = book.quest_hint() if book.quest_hint() else (Content.hint("satchel_choose_path") if book.learned() else Content.hint("satchel_first_steps"))
 	elif book.profession=="Healer":
 		detail = "Moonstone ready" if book.stone else "Moonstone stowed"
 	title(detail,299,14,MUTED)

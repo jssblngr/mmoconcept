@@ -58,6 +58,7 @@ class Guest:
 	var pulled := -120
 	var last_health := 1.0
 	var idle_tick := 0
+	var spring_ticks := 0
 
 	func halt():
 		fight.care.release()
@@ -193,6 +194,7 @@ func leave(who: String):
 	sharing.leave(who)
 	interrupt(g)
 	g.peer = 0
+	g.spring_ticks = 0
 	g.tending = false
 	g.expires = tick+480
 	checkpoint(g)
@@ -534,6 +536,24 @@ func tide():
 			continue
 		near.append([f.motion.point,Lagoon.touching(f.care.equipped(g.book),g.active,f.motion.point,g.direction,lagoon.spring)])
 	lagoon.advance(DT,near)
+	# The two shore stones and spring are disjoint. Only living, connected
+	# people count. A solo helper or a previously opened bridge cannot sign
+	# for a candidate. A new trio may also demonstrate while the tide is set.
+	for g in people.values():
+		var b = g.book
+		var candidate: bool = (g.peer and g.fight.player.health>0 and b.profession=="Traveller"
+			and Wardrobe.CALLED not in b.visits and Wardrobe.RAW_STONE not in b.visits)
+		if not candidate or (lagoon.held & 3)!=3 or g.fight.motion.point.distance_to(lagoon.spring)>Lagoon.TOUCH:
+			g.spring_ticks = 0
+			continue
+		g.spring_ticks += 1
+		if lagoon.open and g.spring_ticks>=roundi(Lagoon.TOGETHER/DT):
+			b.visits.append(Wardrobe.CALLED)
+			g.changed = true
+			g.dirty = true
+			lagoon.set_left = Lagoon.SET_FOR
+			g.fight.log_event("The spring sings. Cross and find Pip on the hill.")
+			checkpoint(g)
 	var sites: Dictionary = habitat.motion.map.open_sites
 	if lagoon.open:
 		sites[Lagoon.SITE] = true

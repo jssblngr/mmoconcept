@@ -14,7 +14,6 @@ const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
 const Book = preload("res://wardrobe.gd")
 const Protocol = preload("res://protocol.gd")
-const Ground = preload("res://world/ground.gd")
 const DT := 1.0/60
 
 var failures := 0
@@ -42,7 +41,7 @@ func run():
 	ambusher()
 	roamer()
 	long_chase()
-	over_the_bridge()
+	along_the_pier()
 	sentinel()
 	danger()
 	variants()
@@ -159,8 +158,8 @@ func territorial():
 
 func pack():
 	var e := Encounter.new(motion)
-	var stoats: Array = Encounter.from_den(e.actors,"ReedStoats")
-	check(stoats.size()==3 and stoats.all(func(x): return x.definition.habit=="pack"),"ReedStoats is a pack of three")
+	var stoats: Array = Encounter.from_den(e.actors,"SouthFarmStoats")
+	check(stoats.size()==3 and stoats.all(func(x): return x.definition.habit=="pack"),"SouthFarmStoats is a pack of three")
 	alone(e,stoats)
 	var centre := Vector2.ZERO
 	for x in stoats:
@@ -174,11 +173,11 @@ func pack():
 	check(stoats.all(func(x): return x.alert),"its den-mates join the chase")
 	# A territorial den does not.
 	var e2 := Encounter.new(motion)
-	var pair: Array = Encounter.from_den(e2.actors,"HighRing")
+	var pair: Array = Encounter.from_den(e2.actors,"EastMillRats")
 	alone(e2,pair)
 	var mid: Vector2 = (pair[0].point+pair[1].point)/2
-	var q: Vector2 = pair[0].point+mid.direction_to(pair[0].point)*2.0
-	check(pair[1].point.distance_to(q)>pair[1].definition.aggro_radius,"the second bristleback is out of noticing range")
+	var q: Vector2 = pair[0].point+mid.direction_to(pair[0].point)*(pair[0].definition.aggro_radius-.2)
+	check(pair[1].point.distance_to(q)>pair[1].definition.aggro_radius,"the second mill rat is out of noticing range")
 	for i in 60:
 		tick(e2,q)
 	check(pair[0].alert and not pair[1].alert,"territorial den-mates leave each other to it")
@@ -270,51 +269,40 @@ func long_chase():
 			break
 	check(reach<=b.definition.leash+1 and reach<farthest/2,"a bristleback gives up far sooner (%.0f m)" % reach)
 
-# A hound from the west bank chases a traveller over Tollboard Bridge and
-# finds its way home again, back over the bridge, never through the water.
-func over_the_bridge():
+# The original Tollboard Bridge has gone. Use the West Pier to test the
+# pursuit and return along a narrow deck, with water on both sides.
+func along_the_pier():
 	var e := Encounter.new(motion)
-	var y := 608.0
-	var west := 900.0
-	while not map.blocked(Vector2(west,y-6)) and west<990: west += .25
-	var east := west
-	while map.blocked(Vector2(east,y-6)) or map.kind_at(Vector2(east,y-6))==Ground.DECK: east += .25
 	var h = e.at_den("HoltEast")
 	check(h.definition.habit=="pack","HoltEast raises hounds")
 	alone(e,[h])
-	# Home on the west bank, a little north of the road.
-	var home := Vector2(west-14,y+10)
-	if not motion.clear_spot(home):
-		home = Vector2(west-14,y)
-	check(motion.clear_spot(home),"an open spot on the west bank")
+	var home := Vector2(1332,3928)
+	check(motion.clear_spot(home),"open pier approach")
 	h.home = home
 	h.den = home
 	h.habitat = home
 	h.point = home
 	h.reset_patrol()
-	var route := [Vector2(west-14,y),Vector2(west-6,y),Vector2(east+30,y)]
-	var p: Vector2 = home+Vector2(0,-3)
+	var p: Vector2 = home+Vector2.LEFT*3
 	tick(e,p)
 	check(h.alert,"the hound notices")
-	var leg := 0
-	var furthest_east := -INF
+	var offshore := false
 	var wet := false
-	for i in 60*30:
-		if leg<route.size():
-			p = p.move_toward(route[leg],4.4*DT)
-			if p.distance_to(route[leg])<.1:
-				leg += 1
+	for i in 60*12:
+		p = p.move_toward(Vector2(1295,3928),4.4*DT)
 		tick(e,p)
-		furthest_east = maxf(furthest_east,h.point.x)
+		offshore = offshore or h.point.x<1318
 		wet = wet or map.blocked(h.point)
-		if not h.alert and leg>=route.size():
+		if not h.alert:
 			break
-	check(furthest_east>west+2,"the hound follows onto the bridge (%.1f m past the west bank)" % (furthest_east-west))
-	var home_again := settles(e,h,p,90.0)
-	for i in 10:
+	check(offshore,"the hound follows onto the pier")
+	for i in 60*90:
+		tick(e,p)
 		wet = wet or map.blocked(h.point)
+		if not h.alert and not h.returning and h.point.distance_to(home)<.5:
+			break
 	check(not wet,"it never walks through the water")
-	check(home_again,"and finds its way home (%s, home %s)" % [h.point,home])
+	check(h.point.distance_to(home)<.5,"and finds its way home (%s, home %s)" % [h.point,home])
 
 func sentinel():
 	var e := Encounter.new(motion)
@@ -398,7 +386,7 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()>=6 and raw.creatures.size()<=8,"six to eight kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==9,"nine kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
@@ -433,7 +421,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total>=16 and total<=22,"16 to 22 distinct creatures (%d)" % total)
+	check(total==23,"23 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)
@@ -451,10 +439,11 @@ func mixes():
 		only = only and pale.definition.id=="pale_bristleback"
 	check(only,"HighNorth raises only pale bristlebacks")
 	# A weighted den raises its mix in proportion: rat 2, barn rat 1.
-	var granary: Array = Encounter.from_den(a.actors,"GranaryRats")
+	var granary: Array = Encounter.from_den(a.actors,"MaltYardRats")
 	var barn := 0
 	var n := 0
 	for s in granary:
+		s.mix = Encounter.den_mix(Encounter.KINDS.rat,"rat: 2, barn_rat: 1")
 		for i in 1000:
 			a.place_creature(s)
 			n += 1

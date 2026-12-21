@@ -441,6 +441,18 @@ def populate_world(builders, land):
     marker("den", 1510.0, 3985.0, "MaltYardRats", 0, {"creature": "rat", "count": 4, "variant": "rat"})
     marker("den", 1530.0, 3890.0, "SouthYardRats", 0, {"creature": "rat", "count": 3, "variant": "rat"})
 
+    # Two abandoned grain sheds beyond the harmless malt-yard foragers.
+    # The open bays face south. Keep the more aggressive rats at the back.
+    for yard, x, n in [("EastMill",1519,3995),("UpperMill",1544,4000)]:
+        prop("res://props/buildings/cabin_log.tscn", x-5, n+5, -12, 1.35, yard+"Store")
+        prop("res://props/village/market_stall.tscn", x+2, n+4, 8, 1.4, yard+"Bay")
+        prop("res://props/goods/crate_b.tscn", x-4, n+1, 20, 1.35, yard+"Crate")
+        prop("res://props/goods/basket_lidded.tscn", x-5, n+1, 0, 1.4, yard+"Basket")
+        prop("res://props/goods/barrel_a.tscn", x+4, n+4, -27, 1.3, yard+"Barrel")
+        prop("res://props/wood/log_fallen.tscn", x+5, n+6, -50, 1.15, yard+"Timber")
+        marker("den", x, n, yard+"Rats", 0, {"creature":"mill_rat","count":3,"variant":"mill_rat"})
+        marker("den", x+8, n+3, yard+"Burrow", 0, {"creature":"mill_rat","count":1,"variant":"vicious_rat"})
+
     # Framing birch & spruce trees around Pebblewick
     peb_trees = [
         ("birch_a", 1378, 3985), ("spruce_a", 1388, 4008), ("birch_a", 1452, 4012),
@@ -547,6 +559,13 @@ def populate_world(builders, land):
     prop("res://props/rocks/coast_rock.tscn",       1478.0, 6007.0, -15)
 
     # ------------------------------------------------------------------
+    # A second resident uphill from Seren. Follow the lamps from the causeway.
+    marker("resident", 1444, 6124, "Pip", 0, {"resident":"moonwright"})
+    for i, (x,n) in enumerate([(1442,6057),(1441,6074),(1444,6092),(1442,6109),(1441,6123)]):
+        prop("res://props/goods/lantern.tscn", x, n, 15, 1.7, f"MoonLamp{i}")
+    prop("res://props/goods/bucket_b.tscn", 1443, 6126, 0, 1.5, "PipBucket")
+    prop("res://props/village/stool.tscn", 1442, 6125, 15, 1.5, "PipStool")
+
     # 5. SOUTH BEACH -> SMUGGLER'S REST (SW, ~5.8 min) & EBBROCK
     # ------------------------------------------------------------------
     prop("res://props/coastal/rowboat_b.tscn",   1103.0, 3490.0, 35, 1.6, y=-0.3)

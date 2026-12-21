@@ -45,6 +45,10 @@ static func standing(xp: Dictionary,unspent: int) -> float:
 # below its lesson, a little more well above you (capped), fading smoothly
 # to 0 once you are fade_over beyond it.
 static func teaching(at: float,lesson: float) -> float:
+	# Beyond the farm roads, let veterans keep learning from dangerous
+	# prey after outgrowing the mills. Keep the original early fade.
+	if at>10 and lesson>=10:
+		at = 10+3*log(1+(at-10)/3)
 	var gap := at-lesson
 	if gap<=0:
 		return 1.0+minf(STANDING.above_most,STANDING.above_per_rank*-gap)
@@ -64,6 +68,9 @@ static func ranks_with(xp: Dictionary,id: String) -> int:
 	return total
 
 static func teacher(role: String,skill: String) -> String:
+	# Before the pledge, Ena teaches the one skill both paths share.
+	if role=="Traveller" and skill=="Endurance":
+		return "spring"
 	for id in COURSES:
 		var course = COURSES[id]
 		if skill in course.skills and course.role in ["",role]:
@@ -78,6 +85,9 @@ static func threshold(level: int) -> int:
 
 static func batch(role: String,skill: String) -> int:
 	var id := teacher(role,skill)
+	if role=="Traveller" and skill=="Endurance":
+		# A set in progress must remain valid on either path.
+		return mini(batch("Fighter",skill),batch("Healer",skill))
 	# A legacy Traveller may still carry restricted material.
 	return COURSES[id].lessons if id else 2
 

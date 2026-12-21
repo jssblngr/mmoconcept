@@ -49,9 +49,20 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = Training.COURSES[id].lines.refuse
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
+		if Wardrobe.RAW_STONE in book.visits:
+			message = "A moonstone from Pip! Ask me about becoming a Healer when you’re ready to bind it."
+		elif Wardrobe.CALLED in book.visits:
+			message = "The spring knows your name. Find Pip’s pool atop the island, then bring your moonstone here."
+	if id=="moonwright" and book.profession=="Traveller":
+		if Wardrobe.RAW_STONE in book.visits:
+			message = "It’s humming in your pocket. Sella can bind it at the font in Pebblewick."
+		elif Wardrobe.CALLED not in book.visits:
+			message = "I can’t hear your note. Stand at the spring while two friends hold the shore stones together. Then come back up."
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
-		if role and role!=book.profession:
+		if id=="spring" and book.profession=="Traveller":
+			message = "You can work on Endurance before you choose a path. It’ll help you survive the journey north."
+		elif role and role!=book.profession:
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
 	if id in book.visits:
 		message = "Welcome back. "+message
@@ -103,6 +114,8 @@ static func remark(book,id: String) -> String:
 # The lessons a teacher offers this traveller now: [key, label] pairs.
 static func offers(book,id: String,context:={}) -> Array:
 	var list := []
+	if id=="moonwright" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
+		return [["harvest","Lift a moonstone from the pool"]]
 	if id==Training.UNTRAINING.resident:
 		# Two steps (0.40): ask, hear the warning, then confirm or not.
 		if book.reviewing=="unlearn":
@@ -111,9 +124,11 @@ static func offers(book,id: String,context:={}) -> Array:
 	if id not in Wardrobe.Training.COURSES:
 		return list
 	var course = Wardrobe.Training.COURSES[id]
-	if course.role not in ["",book.profession] or not allowed(book,id,context):
+	if not allowed(book,id,context):
 		return list
 	for skill in course.skills:
+		if Training.teacher(book.profession,skill)!=id:
+			continue
 		var label: String = course.skills[skill]
 		if skill=="Vanguard" and not Wardrobe.Training.eligible(book.profession,skill,book.lessons):
 			label = "Finish Bram’s Fitness"
@@ -126,7 +141,8 @@ static func offers(book,id: String,context:={}) -> Array:
 		list.append([skill,skill+"  ·  "+label])
 	if id=="master":
 		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
-	list.append(["progress",Training.DATA.progress])
+	if list and course.role in ["",book.profession]:
+		list.append(["progress",Training.DATA.progress])
 	return list
 
 # The unteacher (0.40). Decided where the record lives: the confirmation
@@ -183,8 +199,18 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
-	if id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
-		if book.practice<=0:
+	if id=="moonwright" and key=="harvest" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
+		book.visits.erase(Wardrobe.CALLED)
+		book.visits.append(Wardrobe.RAW_STONE)
+		result.message = "That one chose you. Carry it back to Sella in Pebblewick. Don’t let it hear any more of my singing."
+		fight.log_event("Moonstone gathered. Return to Sella.")
+	elif id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
+		if key=="Healer" and Wardrobe.RAW_STONE not in book.visits:
+			result.review = "trial"
+			result.message = "Take two friends up the north beach to Moonpool. Stand at the spring as they hold one shore stone each. Cross and bring back a moonstone from Pip’s hilltop pool."
+			if Wardrobe.CALLED in book.visits:
+				result.message = "You’ve answered the spring. Find Pip at the top of the island and bring a moonstone here."
+		elif key=="Fighter" and book.practice<=0:
 			result.message = preload("res://content.gd").hint("sella_before_path")
 		else:
 			book.reviewing = key
@@ -209,7 +235,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.drill = true
 	elif id=="care" and key in ["cover","rush"] and book.profession=="Traveller":
 		result.message = "Stand close. A trained Challenge draws the bite. Face the hound and let Balance recover to soften it." if key=="cover" else "One more swing leaves you exposed. A trained Fighter can draw the hound close with Challenge and save Balance for the bite."
-	elif id=="care" and key=="practice" and (fight.care.equipped(book) or (book.profession=="Traveller" and book.practice>0)):
+	elif id=="care" and key=="practice" and (fight.care.equipped(book) or book.profession=="Traveller"):
 		fight.care.practice()
 		fight.log_event("Press toward Sella to mend.")
 		result.close = true

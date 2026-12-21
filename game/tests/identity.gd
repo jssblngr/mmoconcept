@@ -41,6 +41,10 @@ func run():
 		w.action(g,6,"answer","care","later")
 		w.action(g,7,"answer","care","pledge "+role)
 		check(b.profession=="Traveller","postpone")
+		if role=="Healer":
+			# Test the pledge step with a harvested stone. The cooperative
+			# route and pickup are exercised end to end by moonstone.gd.
+			b.visits.append(b.RAW_STONE)
 		w.action(g,8,"answer","care",role)
 		f.motion.point = Places.OPEN
 		w.step()
@@ -97,6 +101,10 @@ func run():
 	# the font; walk back to Sella's side for the practice that follows.
 	f.motion.point = beside
 	scene.converse("care")
+	scene.respond("Healer")
+	scene.respond("pledge Healer")
+	check(b.profession=="Traveller" and not b.stone,"cannot skip the expedition")
+	b.visits.append(b.RAW_STONE)
 	scene.respond("Healer")
 	scene.respond("pledge Healer")
 	scene.respond("practice")

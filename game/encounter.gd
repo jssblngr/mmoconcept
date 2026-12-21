@@ -633,7 +633,7 @@ func bite(s: Creature, direction: Vector2):
 	var guard := player.balance/player.capacity
 	var exposure := (1-player.facing.dot(direction))*.5
 	var lore = player.lore.get(s.definition.get("kind",""))
-	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge+(lore[0] if lore else 0.0):
+	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge+(lore[0] if lore else 0.0)-s.definition.get("accuracy",0.0):
 		log_event("You evade the bite.")
 		return
 	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)

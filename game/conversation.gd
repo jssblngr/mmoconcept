@@ -74,10 +74,12 @@ func _draw():
 	var y := 176
 	if review:
 		option("later","Stay a Traveller for now",y)
-		if review=="Healer":
+		if review in ["Healer","trial"]:
 			option("practice","Try a moonstone on Sella’s hand",y+48)
 		else:
 			option("drill","Practise guarding a friend",y+48)
+		if review=="trial":
+			return
 		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
 		return
 	for offer in offers:

@@ -61,6 +61,8 @@
 	"creatures": {
 		"rat": "granary rat",
 		"barn_rat": "barn rat",
+		"mill_rat": "mill rat",
+		"vicious_rat": "vicious rat",
 		"field_hare": "field hare",
 		"dune_hare": "dune hare",
 		"jack_hare": "old jack hare",

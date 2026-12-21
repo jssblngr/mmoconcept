@@ -17,7 +17,7 @@ const CUTS := ["","host","factor","care","loom","reed"]
 const ERRAND_TOPIC := "What makes that red?"
 # Ids the code refers to by name, so they cannot be removed in data alone.
 const NEEDED := {
-	"residents":["care","master","host","factor","loom","ash"],
+	"residents":["care","master","host","factor","loom","ash","moonwright"],
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
@@ -75,6 +75,7 @@ const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
 const VARIANT := ["weight","tint","scale"]
+const VARIANT_BONUSES := ["evade","accuracy","training_ranks"]
 # How far a creature can notice or keep after a traveller. Under 50 m: what
 # a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
 # from everyone sleep (encounter.gd SLEEP) without looking for anyone.
@@ -618,7 +619,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			if not e is Dictionary:
 				c.say('%s should be a group in { }.' % there)
 				continue
-			c.only(e,VARIANT+numbers+["drops","evade"],there)
+			c.only(e,VARIANT+numbers+["drops"]+VARIANT_BONUSES,there)
 			var form := base.duplicate(true)
 			for key in numbers:
 				if e.has(key):
@@ -630,6 +631,10 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			if e.get("tint") is String and not Color.html_is_valid(tint):
 				c.say('%s: tint "%s" is not a hex colour such as "c8a070".' % [there,tint])
 			var scale: float = c.number(e,"scale",there,0.3,3.0)
+			if e.has("accuracy"):
+				form.accuracy = c.number(e,"accuracy",there,0.0,.3)
+			if e.has("training_ranks"):
+				form.training_ranks = c.number(e,"training_ranks",there,1,1000)
 			if e.has("evade"):
 				form.evade = c.number(e,"evade",there,0.0,.5)
 			form["id"] = v
@@ -658,7 +663,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 # The habits and settings the file explains must be the ones the game has.
 static func explain_creatures(c: Checker,source: Dictionary):
 	var settings: Dictionary = c.texts(source,"settings","the file")
-	c.only(settings,CREATURE+CREATURE_CHOICES,"settings")
+	c.only(settings,CREATURE+CREATURE_CHOICES+VARIANT_BONUSES,"settings")
 	for key in CREATURE+CREATURE_CHOICES:
 		if source.get("settings") is Dictionary and not settings.has(key):
 			c.say('settings: "%s" is not explained.' % key)

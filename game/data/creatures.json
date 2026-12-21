@@ -14,6 +14,8 @@
 		"lesson": "How much it has to teach, on the same hidden scale as a traveller's combat standing (teachers.json, standing). A kill teaches its full xp while the creature is at or above you, less as you outgrow it, and nothing once you are fade_over beyond it.",
 		"drops": "The chance of each item (from items.json) per kill, 0 to 1.",
 		"return_speed": "How fast it goes home after a chase (for skittish creatures: how fast it forages).",
+		"accuracy": "Optional variant bonus subtracted from the chance to evade its bite.",
+		"training_ranks": "Optional variant limit in total ranks. The final five ranks taper off. Replaces the usual standing curve.",
 		"variants": "Its variants, by id. The first is the usual one. Each has weight (how often a den without its own mix raises it, compared with the others), tint (a hex colour its coat is shaded towards; ffffff leaves it alone) and scale (its size; 1 is the usual size, and radius and hold_off grow with it). A variant may also change any number above or in its habit, and its drops. Its id is also its name id in names.json."
 	},
 	"habits": {
@@ -157,6 +159,56 @@
 					"flee_speed": 2.2,
 					"flee_leash": 2.5,
 					"drops": {"grain": 0.12}
+				}
+			}
+		},
+		"mill_rat": {
+			"habit": "territorial",
+			"shape": "rodent",
+			"errand": true,
+			"health": 2,
+			"radius": 0.21,
+			"hold_off": 1.0,
+			"respawn": 19.0,
+			"spread": 1.15,
+			"xp": 40,
+			"lesson": 2.0,
+			"drops": {
+				"grain": 0.12
+			},
+			"return_speed": 2.2,
+			"aggro_radius": 1.85,
+			"wake_leash": 4.0,
+			"chase_speed": 3.4,
+			"give_up_distance": 5.0,
+			"leash": 5.5,
+			"patrol_speed": 0.75,
+			"patrol_reach": 0.8,
+			"damage": 20.0,
+			"guard_reduction": 5.0,
+			"bite_interval": 0.64,
+			"wake_delay": 0.15,
+			"variants": {
+				"mill_rat": {
+					"weight": 1.0,
+					"tint": "b7b6b8",
+					"scale": 1.55,
+					"training_ranks": 60
+				},
+				"vicious_rat": {
+					"weight": 0.0,
+					"tint": "ae5829",
+					"scale": 1.55,
+					"health": 3,
+					"xp": 60,
+					"lesson": 3.0,
+					"training_ranks": 80,
+					"accuracy": 0.055,
+					"bite_interval": 1.1,
+					"aggro_radius": 6.2,
+					"wake_leash": 7.2,
+					"give_up_distance": 8.5,
+					"leash": 9.0
 				}
 			}
 		},

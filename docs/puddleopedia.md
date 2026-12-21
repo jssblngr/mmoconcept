@@ -14,7 +14,7 @@ Puddleopedia is a research lead for the social experience of Clan Lord. The cale
 
 These are design commitments from the creator, separate from the current playable build and from anything an archive may describe.
 
-- Everyone starts as a **Traveller**. After early experience or a task, a Traveller may choose Fighter or Healer. Helping someone is a possible initiation. The exact requirement remains open.
+- Everyone starts as a **Traveller**. The creator chose a cooperative initiation for Healers. Bring two other people to open Moonpool’s bridge, collect a moonstone from the grower’s hilltop pool on the island and return to Pebblewick. Depending on others begins with the first stone.
 - That choice is permanent through untraining. Only a full reset to zero restores Traveller status. Provide many distinct trainers open to Travellers alongside profession-specific instructors.
 - A **moonstone** enables contact healing. Healers can heal themselves. Their relative weakness in combat should become noticeable around the first hundred ranks. That is a tuning direction, not a hard cap.
 - A novice can raise someone who fell lightly. More serious falls require advanced instruction. Damage determines severity. How to measure that damage remains open.

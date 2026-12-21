@@ -1,10 +1,18 @@
-# The Clearing · POC 0.42.1 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
+
+## 0.42.2 · The grain sheds and the Healer trial
+
+**Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.
+
+**Playtest.** Host and players need 0.42.2 together (protocol 14, map `eb60fdb656b2`, archive 11). The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
+
+**First walk.** Go northeast from the font through the malt yard to the [two grain sheds](art/penobay/grain_sheds.jpg). Try one grey rat and one brown rat separately. Stop at Bram and Ena before setting out. With two friends, follow the north beach to Moonpool. Have them take separate shore stones while you stand at the spring. Cross and follow the lanterns to [Pip’s pool](art/penobay/growing_pool.jpg). Take a moonstone back to Sella. [Measurements and checks](playtesting.md#0422--the-grain-sheds-and-the-healer-trial).
 
 ## 0.42.1 · Leaving Pebblewick
 
 **Creator feedback.** The walk from town to Moonpool took five to eight minutes without an encounter. Exploring should become markedly riskier with distance. Keep the world continuous when entering buildings.
 
-**Implemented for playtest.** Host and players need 0.42.1 together (protocol 13, map `4dc137b17621`, archive 11). Existing saves keep completed lessons. The Reach has 339 creatures in 176 dens, including a quick surf hound. Home locations and the mix of creatures determine risk. A newcomer and a veteran meet the same animals.
+**Implemented for playtest.** The first danger pass had 339 creatures in 176 dens, including a quick surf hound. Home locations and the mix of creatures determine risk. A newcomer and a veteran meet the same animals.
 
 **First walk.** With invincibility off, walk northeast from the font past Orris. Walk straight up to the [tavern porch](art/penobay/tavern_porch.jpg), through the [room](art/penobay/tavern_room.jpg) and out the opposite side. Try the other direction with a companion on the street. This building alone opens in this pass. [How it works](workshop.md#walk-in-buildings).
 

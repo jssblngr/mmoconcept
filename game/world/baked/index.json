@@ -1163,6 +1163,62 @@
 		},
 		{
 			"at": [
+				1519.0,
+				3995.0
+			],
+			"count": 3.0,
+			"creature": "mill_rat",
+			"name": "EastMillRats",
+			"tile": [
+				7,
+				20
+			],
+			"variant": "mill_rat"
+		},
+		{
+			"at": [
+				1527.0,
+				3998.0
+			],
+			"count": 1.0,
+			"creature": "mill_rat",
+			"name": "EastMillBurrow",
+			"tile": [
+				7,
+				20
+			],
+			"variant": "vicious_rat"
+		},
+		{
+			"at": [
+				1544.0,
+				4000.0
+			],
+			"count": 3.0,
+			"creature": "mill_rat",
+			"name": "UpperMillRats",
+			"tile": [
+				8,
+				20
+			],
+			"variant": "mill_rat"
+		},
+		{
+			"at": [
+				1552.0,
+				4003.0
+			],
+			"count": 1.0,
+			"creature": "mill_rat",
+			"name": "UpperMillBurrow",
+			"tile": [
+				8,
+				20
+			],
+			"variant": "vicious_rat"
+		},
+		{
+			"at": [
 				1780.0,
 				3860.0
 			],
@@ -2478,7 +2534,7 @@
 			"variant": "surf_hound"
 		}
 	],
-	"digest": "4dc137b17621c1d02caf1a249debfde25098c95d8ae4354c04657c138accb5df",
+	"digest": "eb60fdb656b207924667787d936624f1cc7b75d8ae43d8ed595a28e11d7954bf",
 	"extent": [
 		384.0,
 		1728.0,
@@ -2953,6 +3009,18 @@
 			],
 			"name": "Seren",
 			"resident": "tidekeeper",
+			"tile": [
+				7,
+				31
+			]
+		},
+		{
+			"at": [
+				1444.0,
+				6124.0
+			],
+			"name": "Pip",
+			"resident": "moonwright",
 			"tile": [
 				7,
 				31

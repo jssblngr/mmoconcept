@@ -68,6 +68,7 @@ var debt := 0
 # the standing they had then, which creatures still judge them by.
 var unlearned := 0
 var seasoned := 0.0
+var former_ranks := 0
 const LESSONS := ["Endurance","Poise"]
 var glints := 0
 var visits := []
@@ -127,9 +128,25 @@ func apply_training():
 		fight.player.swing_cost += 6.0
 	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
 
+# These personal milestones travel with the existing resident/errand flags.
+# A raw stone never equips or enables care. Sella binds it at the pledge.
+const CALLED := "moonpool_call"
+const RAW_STONE := "unbound_moonstone"
+
+func quest_hint() -> String:
+	if RAW_STONE in visits:
+		return "Take your moonstone to Sella at the font"
+	if CALLED in visits:
+		return "Find Pip on the Moonpool hill"
+	return ""
+
 func choose(role: String) -> bool:
-	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
+	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing:
 		return false
+	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and practice<=0):
+		return false
+	visits.erase(CALLED)
+	visits.erase(RAW_STONE)
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
@@ -227,6 +244,7 @@ func unlearn() -> String:
 	if glints<u.price:
 		return u.poor
 	var lost := ceili(pool*lost_share())
+	former_ranks = yard_ranks()
 	seasoned = maxf(seasoned,snappedf(standing(),.01))
 	glints -= int(u.price)
 	reserve += pool-lost
@@ -250,23 +268,39 @@ func lost_share() -> float:
 	var u: Dictionary = Training.UNTRAINING
 	return minf(u.lost_most,u.lost+u.lost_more*unlearned)
 
+# Mill rats teach the first few dozen actual ranks, irrespective of class.
+# Include what the reserve could buy and keep the pre-untraining floor.
+func yard_ranks() -> int:
+	var total := Training.rank(reserve)
+	for skill in lessons:
+		total += level(skill)
+	return maxi(former_ranks,total)
+
+func yard_share(kind: Dictionary) -> float:
+	return clampf((kind.training_ranks-yard_ranks())/5.0,0.0,1.0)
+
 # What one kill of this creature teaches now (before any debt is paid).
 # Since 0.39 it fades with standing instead of stopping at a fixed amount
 # of practice; practice is kept only as a record of all experience earned.
 func gain_for(kind: Dictionary) -> int:
+	if kind.has("training_ranks"):
+		return roundi(kind.xp*yard_share(kind))
 	return roundi(kind.xp*Training.teaching(standing(),kind.lesson))
 
 # Of a companion's share from this creature, the fraction that reaches me.
 func share_of(kind: Dictionary) -> float:
+	if kind.has("training_ranks"):
+		return yard_share(kind)
 	return Training.reaching(standing(),kind.lesson)
 
 # The log line for my kill: defeat, little or slaughter, in words only.
 func kill_line(kind: Dictionary) -> String:
 	var lines: Dictionary = Content.data("creatures").get("kill_lines",{})
 	var key := "defeat"
-	if gain_for(kind)<=0:
+	var gain := gain_for(kind)
+	if gain<=0:
 		key = "slaughter"
-	elif Training.teaching(standing(),kind.lesson)<Training.STANDING.little_below:
+	elif gain<kind.xp*Training.STANDING.little_below:
 		key = "little"
 	var line: String = lines.get(key,"The {name} falls.")
 	return line.format({"name":kind.name})
@@ -381,6 +415,8 @@ func save() -> bool:
 
 func record() -> Dictionary:
 	var data := public_record()
+	if former_ranks:
+		data.former_ranks = former_ranks
 	if owner:
 		data.owner = owner
 	# Written only while owed, so a traveler in good standing saves as before.
@@ -507,6 +543,7 @@ func restore_record(data):
 	# Archives before 10 were never unpicked.
 	unlearned = int(data.get("unlearned",0))
 	seasoned = float(data.get("seasoned",0.0))
+	former_ranks = int(data.get("former_ranks",0))
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

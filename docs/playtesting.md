@@ -1072,3 +1072,28 @@ Passed route, combat, traveler, hunt, replay, settlement, respawn, chunking, lan
 **Reproduce.** From `game/`, use `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/danger.gd`. Run each other suite the same way in fresh storage. Use `tests/group.gd -- formation` for the positioning and hilt comparison in [economy](economy.md). For a render with an active display, run `godot --rendering-driver opengl3 -s tests/penobay_views.gd -- tavern_porch tavern_room` with isolated storage. The shared-world tavern check steers across both thresholds both ways and reloads an interior save. The software render covered the street, porch, room at three camera angles and the rear exit. Separate renders checked Bram, Sella, Nib and the satchel with all twenty possessions.
 
 **Still to play on Mac.** With K off, approach the tavern at a shallow angle and turn back halfway through the porch. Watch for a flicker, a hidden traveller or a step that catches. Have a companion wait outside while you walk through. Run the north beach once directly and once taking detours. Note the first bite, the longest quiet spell, whether packs can be spotted in time and any hitches when a new tile or creature appears.
+
+## 0.42.2 · The grain sheds and the Healer trial
+
+**Creator target.** Give a fresh Traveller a short fight that costs about a third of their Health, a nearby place to practise for the first 50–100 ranks and a reason to bring two companions to Moonpool before becoming a Healer.
+
+**Linux, Godot 4.7.2.** Rebuilt 236 tiles without errors. Inspected the sheds, grey and brown rats, Sella’s directions and [Pip’s dialogue](art/penobay/pip_trial.jpg) at 1280 × 720 in the software renderer. The north beach survey now drew 13–14 hostile dens in three seeds, 3.5 per kilometre near town and 6.2–6.7 farther out. See the survey limits above.
+
+| Fresh Traveller, 256 seeds each | Successful hits to kill | Mean swings | Mean Health lost | Hurt | Fell |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Grey mill rat | 2 | 2.18 | 26.7 | 244 | 0 |
+| Brown vicious rat | 3 | 3.26 | 33.3 | 249 | 1 |
+
+Each duel starts 5.5 m away on open grass. Keep pressing toward one target with the standard sword. No training, invincibility, healing or friends. Several simultaneous bites can be much worse.
+
+A separate ledger simulation repeated three grey rats then one brown until rank 60 and brown alone thereafter. Training Fitness to 7, Renewal to 25 and Endurance to 48, renewing materials as soon as they ran out, reached 50 total ranks in 468 kills, 60 in 733 and 80 in 1,449. This counts rewards only. It excludes travel, rest, losses, debt and waiting for respawns. Judge whether the later stretch feels worthwhile or people prefer to leave earlier.
+
+The trial test uses three sessions in one authoritative world. It checks an unearned pledge, a bystander at an open bridge, two people on one stone, a disconnect, a fallen helper, a distant pickup and a duplicate pickup. It walks the real crossing and hill in both directions, expires the session before reloading the stone and again after pledging. It places the party at the shore and the candidate back in town for the conversations. The separate shared client test stages a returning candidate.
+
+```sh
+godot --path game --headless -s tests/granary.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s tests/moonstone.gd
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s tests/creatures.gd
+```
+
+**Mac playtest.** Start fresh with K off. Try drawing one rat from each yard and judge whether the brown coat gives enough warning. In shared play have three people make the whole trip together. Check that the spring answer is clear, that all three can cross, and that only the candidate can lift a stone. Try trading places before going home. Check frame pacing at the sheds and the island summit on the M1 Air.

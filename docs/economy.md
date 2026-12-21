@@ -1,10 +1,11 @@
-# The Clearing · Economy and training · 0.42.1
+# The Clearing · Economy and training · 0.42.2
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
 | Source | Outcome | Purpose |
 | --- | --- | --- |
 | Granary rat | 9% one sun barley, otherwise empty | Nib pays two brass glints for grain for the kettle |
+| Mill rat or vicious rat | 12% one sun barley | Both count toward Orris’s first wage |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
@@ -25,6 +26,14 @@ See the [teacher list](player-guide.md#training) and [coefficients](../game/data
 The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. One full specialist rank grants 8 Spirit, 0.25 Spirit per second or 8% of base healing speed respectively. Solace independently adds 8% of base self-care speed. Mending tops out at four times base speed to keep concurrent care affordable. Renewal adds 0.01 Health per second per rank up to 0.25 per second while alive.
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
+
+## 0.42.2 · Training near home
+
+The two sheds each have three grey rats and one brown rat. Both reuse the rodent mesh. Grey rats notice you inside 1.85 m. Brown rats charge from 6.2 m and lower the chance of evading a bite by 5.5 percentage points. The brown rat has one extra Health. A longer pause between its bites gives a new player time for the third swing.
+
+Grey and brown rats teach 40 and 60 practice respectively, fading over the last five ranks before 60 and 80 total ranks. This applies to direct and shared practice. Count completed ranks plus the ranks saved practice would buy in one skill. Keep that total as a floor when untraining. The player sees the usual kill messages. These limits are tuning for the sheds only. Bram’s Fitness and Renewal top out at 32 ranks together. Ena offers Endurance to Travellers in sets that fit either profession.
+
+Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
 
 ## 0.42.1 · Practice and group play
 

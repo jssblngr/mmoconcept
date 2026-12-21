@@ -12,6 +12,8 @@ const SHOTS := [
 	["pebblewick_lane",   Vector2(1469.0, 3964.0), 21.0],
 	["tavern_porch",      Vector2(1471.15,3967.38), 18.0],
 	["tavern_room",       Vector2(1474,3978), 18.0],
+	["grain_sheds",      Vector2(1521,3994), 18.0],
+	["growing_pool",     Vector2(1445,6122), 18.0],
 	["north_farms",       Vector2(1514.0, 4362.0), 21.0],
 	["south_farms",       Vector2(1517.0, 3441.0), 22.0],
 	["north_fields",     Vector2(1494.0, 4334.0), 21.0],

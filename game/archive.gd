@@ -97,6 +97,8 @@ func valid(d,items,subjects) -> bool:
 	# Untraining, from version 10: times unpicked and the standing kept.
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false
+	if d.has("former_ranks") and not count(d.former_ranks):
+		return false
 	if not d.get("focus") is String:
 		return false
 	if d.version<6:
