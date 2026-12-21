@@ -418,6 +418,7 @@
 			"variants": {
 				"holt_hound": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
 				"surf_hound": {
+					"evade": 0.35,
 					"weight": 0.0,
 					"tint": "d2b585",
 					"scale": 1.05,

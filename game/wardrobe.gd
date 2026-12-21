@@ -122,12 +122,17 @@ func apply_training():
 			fight.motion.passes[way] = true
 		return
 	Training.apply(fight.player,profession,lessons)
+	fight.player.heavy = "weighted_hilt" in visits
+	if fight.player.heavy:
+		fight.player.swing_cost += 6.0
 	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
 
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing or practice<=0:
 		return false
 	profession = role
+	if fight:
+		fight.care.practice_patient = null
 	stone = role=="Healer"
 	if stone:
 		add("white")

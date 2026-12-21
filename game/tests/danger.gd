@@ -28,6 +28,8 @@ func run(m: Motion,route: String,roll: int):
 	var damage := 0.0
 	var near := 0
 	var far := 0
+	var near_metres := 0.0
+	var far_metres := 0.0
 	var worst_gap := 0.0
 	var gap := 0.0
 	for i in range(1,path.size()):
@@ -43,6 +45,11 @@ func run(m: Motion,route: String,roll: int):
 			var step := m.max_speed*DT*Motion.pace(m.grade(m.point,direction))
 			walked += step
 			gap += step
+			var close := m.point.distance_to(m.START)<600
+			if close:
+				near_metres += step
+			else:
+				far_metres += step
 			for s in local:
 				if Encounter.sleeps(s,m.point.distance_to(s.point)):
 					continue
@@ -52,7 +59,7 @@ func run(m: Motion,route: String,roll: int):
 				var den: String = s.origin.get_slice("/",1)
 				if not dens.has(den):
 					dens[den] = true
-					if m.point.distance_to(m.START)<600:
+					if close:
 						near += 1
 					else:
 						far += 1
@@ -63,7 +70,9 @@ func run(m: Motion,route: String,roll: int):
 					damage += f.player.vitality-f.player.health
 					f.player.health = f.player.vitality
 	worst_gap = maxf(gap,worst_gap)
-	print("%s seed %d: %d dens near, %d farther, longest quiet stretch %.0fm, damage %.1f" % [route,roll,near,far,worst_gap,damage])
-	if far<=near or worst_gap>600 or far<4 or damage<10:
+	var nearby_rate := 1000*near/near_metres
+	var distant_rate := 1000*far/far_metres
+	print("%s seed %d: %d near, %d farther (%.1f vs %.1f dens/km), longest gap %.0fm, damage %.1f" % [route,roll,near,far,nearby_rate,distant_rate,worst_gap,damage])
+	if distant_rate<nearby_rate*1.5 or worst_gap>500 or far<4 or damage<10:
 		printerr("FAIL ",route," ",roll," ",dens.keys())
 		failures += 1

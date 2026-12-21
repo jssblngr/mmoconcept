@@ -74,12 +74,16 @@ func _draw():
 	var y := 176
 	if review:
 		option("later","Stay a Traveller for now",y)
+		if review=="Healer":
+			option("practice","Try a moonstone on Sella’s hand",y+48)
+		else:
+			option("drill","Practise guarding a friend",y+48)
 		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
 		return
 	for offer in offers:
 		option(offer[0],offer[1],y)
 		y += 48
-	if speaker=="care":
+	if speaker=="care" and offers.is_empty():
 		if book.profession=="Traveller":
 			for role in ["Fighter","Healer"]:
 				option(role,"Tell me about the "+role,y)

@@ -159,7 +159,7 @@ func _draw():
 	if ledger:
 		draw_ledger()
 		return
-	title(book.profession,38,23,GOLD)
+	title(book.profession+("  ·  Heavy hilt" if "weighted_hilt" in book.visits else ""),38,23,GOLD)
 	title("×",36,24,PAPER,296,46)
 	for i in 6:
 		draw_circle(Vector2(174,170),110-i*13,Color("e9ad4610"))

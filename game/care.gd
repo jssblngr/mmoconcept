@@ -63,12 +63,17 @@ func self_care(book,enabled: bool):
 		f.log_event("Mending with Spirit.")
 
 func press(book,heading: Vector2,active: bool,patients: Array,dt: float):
+	shared_care.clear()
+	last_amount = 0
+	raised = false
+	# Sella's loan can only reach her own practice hand. It cannot
+	# restore a travelling companion, raise someone or enable self care.
+	if practice_patient and book.profession=="Traveller" and book.fight.player.health>0:
+		return contact(book.fight,heading,active,[practice_patient],dt)
 	if not equipped(book):
 		release()
 		return null
 	var f = book.fight
-	last_amount = 0
-	raised = false
 	var patient = contact(f,heading,active,patients,dt)
 	# Give the companion first claim on the remaining Spirit.
 	if self_active:
@@ -232,6 +237,7 @@ func reach_fall(f,ally) -> String:
 # Circle (0.40): others close beside the patient share part of each
 # moment's healing, for Spirit at the usual price. Never raises the fallen.
 var spread_amount := 0.0
+var shared_care := {}
 func spread(f,patient,patients: Array,amount: float):
 	spread_amount = 0.0
 	var p = f.player
@@ -251,6 +257,7 @@ func spread(f,patient,patients: Array,amount: float):
 		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
 		o.glow()
 		spread_amount += give
+		shared_care[other.get_instance_id()] = give
 
 func mend_self(f,dt: float):
 	var p = f.player

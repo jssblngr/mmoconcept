@@ -42,6 +42,8 @@ class Creature:
 	var pause := 0.0
 	var leg := 0
 	var quarry := ""
+	var intercept := ""
+	var intercept_until := 0
 	var contributors := {}
 	var bites := {}
 	var alert := false
@@ -362,6 +364,7 @@ func place_creature(s: Creature):
 	s.generation += 1
 	s.bites.clear()
 	s.contributors.clear()
+	s.intercept = ""
 	s.quarry = ""
 	s.den = spawn_point(s)
 	s.home = s.den
@@ -720,20 +723,28 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=ac
 	engaged = target
 	player.exhausted = target!=null and player.balance<player.swing_cost
 
+# An evasive animal sidesteps just after its bite. Aim reads that turn.
+func miss_chance(target: Creature) -> float:
+	var kind := target.definition
+	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
+		return player.miss+kind.evade/(1.0+player.precision)
+	return player.miss
+
 func strike(who:="",tick:=0):
 	var target := engaged
 	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
+		var opening := player.heavy and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
-		if rng.randf()<player.miss:
+		if rng.randf()<miss_chance(target):
 			log_event("Your swing misses.")
 		else:
 			if who:
 				target.contributors[who] = tick
 				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
 					target.quarry = who
-			var damage := 2 if rng_double(target) else 1
+			var damage := 2 if opening or rng_double(target) else 1
 			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
@@ -765,6 +776,10 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<s.definition.hold_off+.12:
 			var before := player.health
 			bite(s,motion.point.direction_to(s.point))
+			# Challenge earns credit only when the redirected attack arrives.
+			if who and s.intercept==who and tick<=s.intercept_until:
+				s.contributors[who] = tick
+			s.intercept = ""
 			if who and before-player.health>=care.MIN_SUPPORT:
 				# Further bites may land before the first eight Health flow back.
 				if not s.bites.has(who) or tick-s.bites[who].tick>600:

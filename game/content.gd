@@ -618,7 +618,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			if not e is Dictionary:
 				c.say('%s should be a group in { }.' % there)
 				continue
-			c.only(e,VARIANT+numbers+["drops"],there)
+			c.only(e,VARIANT+numbers+["drops","evade"],there)
 			var form := base.duplicate(true)
 			for key in numbers:
 				if e.has(key):
@@ -630,6 +630,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			if e.get("tint") is String and not Color.html_is_valid(tint):
 				c.say('%s: tint "%s" is not a hex colour such as "c8a070".' % [there,tint])
 			var scale: float = c.number(e,"scale",there,0.3,3.0)
+			if e.has("evade"):
+				form.evade = c.number(e,"evade",there,0.0,.5)
 			form["id"] = v
 			form["index"] = forms.size()
 			form["tint"] = Color(tint) if Color.html_is_valid(tint) else Color.WHITE

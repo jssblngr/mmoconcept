@@ -177,6 +177,7 @@ static func apply(p,role: String,xp: Dictionary):
 		p.swing_cost -= 2
 	elif role=="Healer":
 		p.swing_cost += 1+26*growth
+	p.precision = at.Aim
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.dodge = e.Dodge.evasion_limit*(1-1/(1+e.Dodge.evasion*at.Dodge))
 	p.bonus_hit = 1-1/(1+e.Force.extra_damage*at.Force)

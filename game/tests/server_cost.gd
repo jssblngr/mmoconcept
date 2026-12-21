@@ -14,8 +14,8 @@ func _initialize():
 	var w := World.new(motion)
 	print("Creatures ",w.habitat.actors.size())
 	print("Idle world, median/p95 us per tick: ",sample(w,[]))
-	# The font, the malt yard street, the Highsward green and the Gloamholt.
-	var spots := [Motion.START,Vector2(394,602),Vector2(745,700),Vector2(994,836)]
+	# The font, the north beach, the south farm road and the bluff.
+	var spots := [Motion.START,Vector2(1026,4720),Vector2(1680,3220),Vector2(1009,5210)]
 	var guests := []
 	for i in spots.size():
 		var who: String = ["Ash","Bryn","Cole","Dara"][i]

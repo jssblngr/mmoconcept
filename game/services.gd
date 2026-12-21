@@ -124,6 +124,8 @@ static func offers(book,id: String,context:={}) -> Array:
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
 		list.append([skill,skill+"  ·  "+label])
+	if id=="master":
+		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
 	list.append(["progress",Training.DATA.progress])
 	return list
 
@@ -163,6 +165,8 @@ static func unpick(book,key: String) -> Dictionary:
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
 	result.offers = offers(book,id,context)
+	if result.erase("drill"):
+		result.offers = [["cover","Stand close and hold my swing"],["rush","Spend my last Balance attacking"]]
 	return result
 
 static func reply(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
@@ -200,7 +204,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.selected = "ember"
 	elif person.topics.has(key):
 		result.message = person.topics[key]
-	elif id=="care" and key=="practice" and fight.care.equipped(book):
+	elif id=="care" and key=="drill" and book.profession=="Traveller" and book.practice>0:
+		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
+		result.drill = true
+	elif id=="care" and key in ["cover","rush"] and book.profession=="Traveller":
+		result.message = "Stand close. A trained Challenge draws the bite. Face the hound and let Balance recover to soften it." if key=="cover" else "One more swing leaves you exposed. A trained Fighter can draw the hound close with Challenge and save Balance for the bite."
+	elif id=="care" and key=="practice" and (fight.care.equipped(book) or (book.profession=="Traveller" and book.practice>0)):
 		fight.care.practice()
 		fight.log_event("Press toward Sella to mend.")
 		result.close = true
@@ -217,6 +226,14 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.message = remark(book,id)
 	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:
 		result.message = book.collect(id,key)
+	elif id=="master" and key=="hilt":
+		if "weighted_hilt" in book.visits:
+			book.visits.erase("weighted_hilt")
+			result.message = "Back to your usual grip. Lighter on your Balance."
+		else:
+			book.visits.append("weighted_hilt")
+			result.message = "Hit at almost full Balance for a heavy opening blow. Every swing costs more, even a miss. Bring it back whenever you like."
+		book.apply_training()
 	elif id=="host" and key=="pay" and book.wages():
 		result.message = "Three glints. And if anyone asks, those were very large rats."
 	elif Wardrobe.ITEMS.has(key):

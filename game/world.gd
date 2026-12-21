@@ -346,7 +346,12 @@ func advance(s):
 		s.quarry = ""
 		return
 	var taunter := taunting(s)
+	if not s.alert or s.quarry!=choice or tick>s.intercept_until:
+		s.intercept = ""
 	if taunter:
+		if choice and choice==s.quarry and taunter!=choice and people[choice].peer:
+			s.intercept = taunter
+			s.intercept_until = tick+180
 		choice = taunter
 	s.quarry = choice
 	var owner = habitat if choice=="" else people[choice].fight
@@ -497,7 +502,7 @@ func step():
 				g.dirty = true
 	helpers()
 	for g in people.values():
-		if g.peer and g.fight.care.equipped(g.book):
+		if g.peer and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
 			offer(g)
 	for g in people.values():
 		var hp: float = g.fight.player.health
@@ -571,21 +576,39 @@ func offer(g: Guest):
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
 	for other in people.values():
-		if other.fight!=patient:
+		if other.fight==patient:
+			other.dirty = other.dirty or raised
+			credit_aid(g,other,f.care.last_amount)
+		else:
+			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
+			if amount>0:
+				credit_aid(g,other,amount)
+
+# Spend each point restored once. Close a substantial wound after eight
+# effective Health, crediting each helper who supplied at least half.
+func credit_aid(helper: Guest,patient: Guest,amount: float):
+	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
+	for s in helper.fight.spiders:
+		var wound = s.bites.get(patient.who)
+		if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
 			continue
-		other.dirty = other.dirty or raised
-		for s in f.spiders:
-			var wound = s.bites.get(other.who)
-			if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
-				continue
-			var total: float = wound.aid.get(g.who,0.0)+f.care.last_amount
-			wound.aid[g.who] = total
-			if total+1e-9>=f.care.MIN_SUPPORT:
-				s.contributors[g.who] = tick
-				s.bites.erase(other.who)
-			elif patient.player.health>=patient.player.vitality:
-				s.bites.erase(other.who)
-		break
+		var total := 0.0
+		for hp in wound.aid.values():
+			total += hp
+		var given := minf(amount,Care.MIN_SUPPORT-total)
+		if given>0:
+			wound.aid[helper.who] = wound.aid.get(helper.who,0.0)+given
+			amount -= given
+			total += given
+		if total+1e-9>=Care.MIN_SUPPORT:
+			for who in wound.aid:
+				if wound.aid[who]+1e-9>=Care.MIN_SUPPORT*.5:
+					s.contributors[who] = tick
+			s.bites.erase(patient.who)
+		elif full:
+			s.bites.erase(patient.who)
+		if amount<=0 and not full:
+			break
 
 # Without a viewer, everything is included for in-process fixtures. With one,
 # only nearby travelers, creatures and bundles are sent. frame[5] marks which

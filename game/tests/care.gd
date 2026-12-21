@@ -163,6 +163,8 @@ func _initialize():
 	for leading in [true,false]:
 		formation(leading)
 	simultaneous()
+	try_roles()
+	split_wound()
 	combined()
 	print("Care failures ",failures)
 	quit(failures)
@@ -271,3 +273,56 @@ func combined():
 	press(2)
 	check(is_zero_approx(p.spirit) and is_equal_approx(q.health,80+5./60),"partial last tick")
 	check(is_equal_approx(p.health,50-.5/60+2.5/120),"partial overlap")
+
+func try_roles():
+	var services = preload("res://services.gd")
+	var novice := preload("res://wardrobe.gd").new()
+	var scene := preload("res://encounter.gd").new()
+	novice.bind(scene)
+	novice.absorb(5)
+	services.answer(novice,"care","Fighter",true)
+	var drill: Dictionary = services.answer(novice,"care","drill",true)
+	check(drill.offers.size()==2 and not novice.choose("Fighter"),"drill cancels pledge")
+	services.answer(novice,"care","Healer",true)
+	services.answer(novice,"care","practice",true)
+	var hand = scene.care.practice_patient
+	scene.motion.point = hand.motion.point+Vector2.LEFT*.8
+	var hurt := preload("res://encounter.gd").new()
+	hurt.motion.point = hand.motion.point
+	hurt.player.health = 40
+	for i in 80:
+		scene.care.press(novice,Vector2.RIGHT,true,[hurt,hand],w.DT)
+	check(hand.player.health>76 and hurt.player.health==40,"only Sella can be helped before pledging")
+	check(novice.practice==5 and not novice.stone and not novice.choose("Healer"),"no reward or pledge after trial")
+
+func split_wound():
+	var world := World.new(Motion.new(),"user://wounds")
+	world.join("Sage",2)
+	world.join("Rush",3)
+	world.join("Reed",4)
+	var left = world.people.Sage
+	var right = world.people.Rush
+	var middle = world.people.Reed
+	middle.fight.player.health = 80
+	var first = world.habitat.spiders[0]
+	var second = world.habitat.spiders[1]
+	for s in [first,second]:
+		s.alert = true
+		s.bites[middle.who] = {"tick":world.tick,"aid":{}}
+	world.credit_aid(left,middle,4)
+	world.credit_aid(right,middle,4)
+	check(first.contributors.has_all(["Sage","Rush"]),"split support")
+	check(second.bites[middle.who].aid.is_empty(),"same aid not counted again")
+	left.book.profession = "Healer"
+	left.book.stone = true
+	left.fight.player.circle_radius = 2
+	left.fight.player.circle_share = .5
+	left.fight.motion.point = Places.OPEN
+	right.fight.motion.point = Places.OPEN+Vector2(.82,0)
+	right.fight.player.health = 60
+	middle.fight.motion.point = Places.OPEN+Vector2(.82,.9)
+	left.direction = Vector2.RIGHT
+	left.active = true
+	for i in 230:
+		world.offer(left)
+	check(second.contributors.has("Sage"),"Circle counted for its secondary patient")

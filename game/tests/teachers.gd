@@ -62,6 +62,7 @@ func run():
 	remarks()
 	healing()
 	fighting()
+	fittings()
 	lore()
 	blends()
 	standing()
@@ -309,6 +310,15 @@ func fighting():
 	check(f.fight.player.taunt>=2.5,"Challenge taunts within a few metres")
 	arena.advance(s)
 	check(s.quarry=="Fen","a challenger close by turns it")
+	check(not s.contributors.has("Fen"),"drawing attention alone earns nothing")
+	f.fight.motion.point = s.point+Vector2.RIGHT*s.definition.hold_off
+	s.cooldown = 0
+	f.fight.retaliate("Fen",arena.tick)
+	check(s.contributors.has("Fen") and not s.intercept,"taking the redirected attack counts")
+	s.contributors.clear()
+	s.cooldown = 0
+	f.fight.retaliate("Fen",arena.tick+1)
+	check(s.contributors.is_empty(),"no repeat credit")
 	f.fight.motion.point = s.point+Vector2(8.0,0)
 	s.quarry = "Hal"
 	arena.advance(s)
@@ -434,3 +444,34 @@ func checks():
 	broken.teachers.drillmaster.skills["Poise"] = "Also balance"
 	check("\n".join(Content.problems_in("teachers",broken)).contains("both teach Poise"),"one teacher per skill and role")
 	check(Content.problems_in("teachers",raw).is_empty(),"the real file is clean")
+
+func fittings():
+	var b := fresh()
+	var f = b.fight
+	var p = f.player
+	var cost: float = p.swing_cost
+	Services.answer(b,"master","hilt",true)
+	check(p.heavy and p.swing_cost==cost+6,"borrow heavy hilt")
+	b.file = "user://fitting.json"
+	var copy := fresh()
+	check(b.save() and copy.restore(b.file) and copy.fight.player.heavy,"return with hilt")
+	var hound := Encounter.Creature.new(Encounter.FORMS.surf_hound,Places.BEAST)
+	f.engaged = hound
+	p.miss = 0
+	hound.cooldown = 0
+	f.strike()
+	check(hound.health==hound.definition.health-2 and p.balance==100-cost-6,"heavy opening")
+	p.cooldown = 0
+	f.strike()
+	check(hound.health==hound.definition.health-3,"ordinary follow-up")
+	Services.answer(b,"master","hilt",true)
+	check(not p.heavy and p.swing_cost==cost,"return heavy hilt")
+	var aim := trained("Fighter",{"Aim":3})
+	var force := trained("Fighter",{"Force":3})
+	hound.cooldown = hound.definition.bite_interval
+	var aimed: float = 1-aim.fight.miss_chance(hound)
+	var strong: float = (1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit)
+	check(aimed>strong,"precision favoured just after a surf hound bites")
+	hound.cooldown = 0
+	check(force.fight.miss_chance(hound)==force.fight.player.miss,"normal odds after recovery")
+	check(1-aim.fight.miss_chance(hound)<(1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit),"force favoured against a steady target")

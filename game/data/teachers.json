@@ -127,7 +127,7 @@
 			"role": "Fighter",
 			"lessons": 6,
 			"skills": {
-				"Aim": "Attack accuracy",
+				"Aim": "Accuracy against elusive prey",
 				"Force": "Attack damage",
 				"Endurance": "Maximum Health",
 				"Vanguard": "All six physical skills"
