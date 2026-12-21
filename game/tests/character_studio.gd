@@ -21,6 +21,42 @@ func run():
 		studio.reset_outfit()
 		var actor = studio.actor
 		print(studio.model.text)
+		if actor.zo_preview():
+			var rig: Skeleton3D = actor.skeleton
+			for side in ["R","L"]:
+				var item: CheckBox = studio.sword if side=="R" else studio.stone
+				studio.set_playing(true)
+				item.button_pressed = false
+				actor.finger_motion[side].custom_step(.26)
+				studio.sample_pose(0.)
+				var arm := rig.find_bone("Arm"+side)
+				var elbow := rig.find_bone("Elbow"+side)
+				var upper := rig.get_bone_pose_rotation(arm)
+				var lower := rig.get_bone_pose_rotation(elbow)
+				item.button_pressed = true
+				actor.finger_motion[side].custom_step(.12)
+				studio.sample_pose(0.)
+				var rolled := lower.angle_to(rig.get_bone_pose_rotation(elbow))
+				check(upper.angle_to(rig.get_bone_pose_rotation(arm))>.03,"upper arm follows draw "+side)
+				check(rolled>.2 and rolled<.6,"partial forearm roll "+side)
+				if side=="R":
+					check("Sword" not in actor.wearing,"blade waits for grip")
+				else:
+					check(actor.stone_hand.get_child(0).visible and actor.grip.R==1.,"stone follows palm independently")
+				studio.set_playing(false)
+				check("Sword" in actor.wearing and actor.grip[side]==1.,"pause completes draw "+side)
+				check(lower.angle_to(rig.get_bone_pose_rotation(elbow))>rolled+.2,"forearm finishes draw "+side)
+			studio.choose_clip(studio.ACTIONS.find("Swing"))
+			for frame in 28:
+				studio.seek(frame)
+				var elbow := rig.get_bone_global_pose(rig.find_bone("ElbowR")).origin
+				var hand := rig.get_bone_global_pose(rig.find_bone("HandR")).origin
+				var knuckle := rig.get_bone_global_pose(rig.find_bone("Middle1R")).origin
+				check((hand-elbow).angle_to(knuckle-hand)<deg_to_rad(30.),"Zo sword wrist frame %d"%frame)
+				if frame==6:
+					check(actor.arc_anchor().x>.7,"Zo wind-up")
+				if frame==16:
+					check(actor.arc_anchor().x<-.7,"Zo follow-through")
 		for slot in studio.slots:
 			var field: OptionButton = studio.slots[slot]
 			if field.disabled:
@@ -48,6 +84,13 @@ func run():
 			check(actor.arc_anchor().is_finite(),"posed hand")
 		for title in ["Full","Face","Shoulders","Sword hand","Stone hand","Back","Game 18","Game 11"]:
 			studio.view(title)
+			if title.begins_with("Game"):
+				check(studio.camera.near>=.5,"depth precision "+title)
+				studio.zoom(.001)
+				check(studio.camera.near<.01,"near plane follows zoom")
+				studio.view(title)
+			else:
+				check(studio.camera.near<.01,"orthographic close-up")
 			studio.zoom(.08)
 			check(studio.camera.transform.is_finite(),"camera "+title)
 	studio.view("Shoulders")

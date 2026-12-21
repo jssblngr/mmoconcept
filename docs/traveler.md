@@ -30,17 +30,25 @@ The creator chose the human models as the reference for future playable characte
 
 Keep the shoulder folds, clasp and hood seated on the chest and arms. Weight the loose rear panel and its edging together to the existing **Cape** bone. The walk, run and attack clips supply the main lift. [Mantle motion](../game/mantle_motion.gd) adds a damped response to movement and turns after the clip is sampled. Ember and Dusk use full motion. The shorter cuts use 38% as a starting point. The standard cuts gain their extra folds when the outfit is assembled, with no extra draw surface.
 
+The outer shoulders have independent damped springs driven by arm swing and turns. A slower spring follows the back of the cape. Both garment shaders use [the same offsets](../game/art/mantle_motion.gdshaderinc). Vertex alpha stores the region and strength on mantle pieces. Keep it at 1 on rigid parts and the hood. The attachment at the neck and the gameplay bones stay on the original animation.
+
 This is a local visual effect. It has no collision solver. Check the nape, elbows and heels in a tight turn and a sudden stop. Repeat with the hood raised, then switch to the other length and remove it. Test frame pacing on the M1 Air at zoom 11 and 18.
+
+### Raised hoods
+
+[Hood motion](../game/hood_motion.gd) fits each raised hood once in bind space. For a new playable body provide a separate Hood mesh with four weights per vertex, named Head and Chest binds, and a Face (original bodies use Skin) whose highest point is the bare scalp. Keep hair and accessories separate. The original hoods have a raised seam, so their outer peak gets 15 mm of extra clearance. Bracken and Aster share a narrower opening and a lower shoulder roll for their oversized donor hood.
+
+The crown follows Head directly. Two damped springs drive four child joints in the loose side folds, with gravity, acceleration, drag and turn response. Only a raised hood runs the solver. Lowering it or scrubbing resets the motion. No physics state is saved or sent over the network. The bind fit assumes a human-like head and an authored collar. Check unusual eyes, ears and crests separately in Studio. Thoom’s side openings turn back behind his eyes. With a hood up, fold the Elf ears back under a rounded patch bound to Head. Lowering the hood restores their full span. Review the brow in profile and the collar from behind through a full turn, stop and attack. The solver limits travel without simulating cloth collision.
 
 ## Fern Traveller · solo human playtest
 
-Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare thirteen views.
+Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media keys). Open **I** for the satchel mirror. Repeat Shift+F7 to compare twenty-one views.
 
 1. **Fern concept mantle** shows the male human sheet's short green mantle even with an empty mantle slot. The basic outfit keeps its natural colours. No item is granted.
 2. **Fern equipped gear** shows the real mantle slot and clothing dyes. Try taking off the mantle, swapping shirts and raising a hood. Shirts, pants and boots use colour variants on the same geometry. Removing them returns to base layers.
 3. **Tide concept mantle** shows the female human with her embroidered mantle, tied curls and natural linen.
 4. **Tide equipped gear** uses the same inventory as Fern. Try removing the mantle, then fitting a circlet and switching between Tide and another mantle.
-5. **Zo concept** wears the plaid and brooch at 120% of human height.
+5. **Zo concept** wears the plaid and brooch at 120% of human height. In Character Studio select **Zo M / Zo** and toggle **Cuffs** to inspect the bare wrists. Reset outfit restores the bands. During playback, toggle Sword and Moonstone separately to check the shoulder and forearm turn on both sides. Pause to see the settled grip. Inspect the crown from above and watch the tunic below the belt at Game 11 and Game 18 for flicker.
 6. **Zo equipped gear** uses the real mantle, hood, circlet and dyed clothing slots.
 7. **Thoom concept** wears the sailor collar at 80% of human height. Check both side-facing eyes with the hood raised.
 8. **Thoom equipped gear** keeps the webbed toes visible. The boot dye changes his ankle wraps. Try swapping all four mantles and opening both hands.
@@ -48,9 +56,17 @@ Launch solo in Godot 4.7.2. Press **Shift+F7** (add **Fn** on a Mac using media 
 10. **Male Elf equipped gear** uses the satchel slots and dyes.
 11. **Female Elf concept** wears Rust, the orange cloak.
 12. **Female Elf equipped gear** uses the same inventory.
-13. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
+13. **Male Dwarf concept** wears Bracken, the short fern-embroidered mantle.
+14. **Male Dwarf equipped gear** uses the actual mantle slot and clothing dyes.
+15. **Female Dwarf concept** wears Aster, the long split cloak with embroidered stars.
+16. **Female Dwarf equipped gear** uses the same satchel.
+17. **Female Zo concept** shows Cairn’s checked shoulder wrap, braids and pleated kilt at 120% scale. In Character Studio select **Zo F / Cairn**. Toggle **Cuffs** for the bare wrists, then **Sword** and **Moonstone** while playing.
+18. **Female Zo equipped gear** keeps her wrist guards and uses the satchel mantle.
+19. **Female Thoom concept** shows Ripple’s coral crest and star chart at 80% scale. Raising the hood tucks the crest away.
+20. **Female Thoom equipped gear** dyes her ankle wraps and keeps her webbed feet visible.
+21. **Standard human** restores the normal model. Plain F7 still steps through the existing bodies. The preview stays out of saves and shared play.
 
-In any of the twelve preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
+In any of the twenty preview views, press **G** to hide or draw the sword. This is a visual test only and leaves combat unchanged. Healers can use **Stow stone** and **Equip moonstone** with the satchel closed. Test each hand independently. In any concept view with an empty mantle slot, press **H** to raise or lower the concept hood. With a mantle equipped, use the satchel hood button.
 
 Please check the sword grip in a swing, the hem and purse when running, and hood clearance in the mirror. The fitted grips, painted shadows and weighted cloth are approximations. Watch for intersections, especially in falls. Check frame pacing on the M1 Air.
 
@@ -61,6 +77,16 @@ Press **C** in either Elf concept view to try the other cloak, remove it, then r
 The [male](art/concepts/characters/elf-male.png) and [female](art/concepts/characters/elf-female.png) project sheets provide the painted maps for the original Blender meshes. The hands, sword, fitted hood and circlet reuse project geometry. The assets remain under the project's existing terms. No external asset pack was used.
 
 Both Elves use Fern’s 46 joints plus two lower cloak joints parented to Cape. Keep the same bind order on both exports so either cloak can use the other skeleton. The shoulders follow the torso while a damped spring bends the hem through strides and turns. This is an approximation without cloth collision. Check the backs of the boots at full stride, turns and falls. Each native concept outfit uses one merged surface before the moonstone. Borrowing the other cloak adds a second surface for its painted map.
+
+### Dwarf cloaks
+
+In either concept view, **C** tries the other Dwarf cloak, removes it and restores the original. In equipped view it cycles from your inventory mantle through Bracken, Aster, no cloak and back. This visual override resets on switching views. Use **I** to inspect the mirror. Compare a high step and a tight turn with both cloaks, then try the hood and circlet separately. The beard stays visible under the hood.
+
+On the male Dwarf, Ember uses Bracken’s fitted shoulder folds and a longer back panel. On the female Dwarf, Ember follows Aster’s crossed shawl, gold piping and split train. Fern reaches the elbows with saffron edging. Tidekeeper’s cape is shorter and squarer. Vesper tails have a split indigo train and pale stars. All four inventory mantles use the fitted shoulders and existing cloak joints on both Dwarves. Shader dye IDs 8–11 tint Aster’s painted folds and 12 adds the stars on Bracken’s Vesper hem. Check that the male Dwarf’s braids sit outside the collar with the hood up and down.
+
+The original Blender studies and the project’s [male](art/concepts/characters/dwarf-male.png) and [female](art/concepts/characters/dwarf-female.png) Dwarf sheets supply the geometry and painted maps. The generated hair, wool and leather colours are baked into the meshes. The articulated hands, grips, sword, fitted hood and circlet derive from existing project assets under the same terms. No outside assets were added.
+
+These solo studies use the 48-joint preview rig at 0.8 scale with wider arm offsets and matching inverse binds. The shoulders follow the arms while the long cloak blends thigh and cape motion along its side folds. The two cloak panels share the existing damped motion. There is no cloth collision simulation. Test the purse, beard and hem during fast turns and falls. The original F7 bodies still use their own animation rig.
 
 ### Fitting held items
 
@@ -74,17 +100,35 @@ blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py
 
 Commit the resulting `fern_contacts.json` with the updated inputs. Blender measures the skinned surfaces at 89 steps and checks the combined pose for hand intersections, sword overlap and moonstone clearance. Godot uses the measurements to stop each digit separately and show the prop once the hand clears it. A different grip axis or an irregular object needs its own measurements and validation. Always inspect the transition from the game camera and in the satchel. Sampling cannot rule out contact between steps.
 
+### Arm review for each race
+
+Use both Zo rigs as references for motion. Fit each body to its own limb lengths and grip axes. The angles and timing below are Zo tuning.
+
+1. In Character Studio, play Idle and toggle each hand separately. Watch the shoulder, inside elbow and cuff from the front and side. Spread the turn along the upper arm and forearm using the fitted bone positions. Let the wrist finish the motion. Check that the opposite grip stays put, including when reversing the toggle.
+2. Pause to settle the hands. The moonstone follows the palm as soon as its clearance check passes. The sword appears later. Keep those contact thresholds independent of the arm animation.
+3. Step through Swing at 60 Hz, especially the wind-up, crossing and follow-through at 0.10, 0.20 and 0.27 seconds. Measure the angle from elbow to wrist to the base of the middle finger, with zero meaning straight. Both Zo rigs stay below 30° in the standing swing. Check for a soft elbow and a continuous blade path from both sides. Check again with cuffs hidden and with the inventory mantle.
+4. Inspect the swing at Game 11 and Game 18. Keep adjustments on the visual rig. Combat timing and hit tests remain independent of the sword tip.
+
 ### Zo and Thoom
+
+On both Zo rigs, each arm and hand is a continuous skin mesh from shoulder to fingers. Both wrist bands are in the separate Cuffs piece. Studio can hide them independently of the sword and moonstone. Solo play includes them by default. The empty hands use a relaxed wrist angle and progressively curled fingers. Each hand returns to its sampled grip as its item appears. The 2048×2048 male Zo atlas keeps the original sheet alongside separate swatches for skin, plaid, trousers and leather. Check the collar and the areas above the boots and below the tunic at full zoom for streaks.
 
 The rigged outfits use the project’s [Zo](art/concepts/characters/ghorak-zo-male.png) and [Thoom](art/concepts/characters/thoom-male.png) sheets as cloth maps, original Blender meshes and the project's existing animation clips. The models share Fern’s finger rotations and grip profiles. Each has its own arm lengths, wrist placement, inverse binds and fitted hood. Thoom's three membranes on each hand blend between adjacent finger joints. His thumb remains free to oppose the fingers. Scale changes the visible model, held items and stride cadence. Combat, collision, save data and shared body choices stay the same.
 
-With the concept outfit, hood down and sword drawn, Zo has 27,372 triangles and Thoom has 35,573. Each draws in one merged surface before any moonstone. Inventory mantles add a second surface. Test the shoulder seams while turning, especially on the broader cuts. Check the side view of the hood and the long toes on steps.
+With the concept outfit, hood down and sword drawn, Zo has 45,082 triangles with cuffs and Thoom has 35,573. Each draws in one merged surface before any moonstone. Inventory mantles on those two models add a second surface. Test the shoulder seams while turning, especially on the broader cuts. Check the side view of the hood and the long toes on steps.
 
-Run these checks after changing either mesh or the shared grip profiles. They test the sword mesh, orb and band against the hands through 89 sampled poses using the existing stops. The wrist guards and membranes overlap the skin by design, so these two checks skip hand self-contact.
+Cairn and Ripple use the project’s [female Zo](art/concepts/characters/ghorak-zo-female.png) and [female Thoom](art/concepts/characters/thoom-female.png) artwork and the existing hand and hood assets. Cairn shares Zo’s wrist and finger bind positions, with her own arm contours. Her 2048×2048 atlas uses the project’s leatherwork and skin swatches, linen, woven checks and the brooch from her concept. The braids follow the head, chest and hips. With the hood down, the front braids sit over the wrap and brooch (DrapedPlaits) or rest on the tunic (LoosePlaits) when the mantle is removed. The kilt blends across both thighs. Her concept outfit with braids, cuffs and sword uses 52,850 triangles in one surface before the moonstone. Check both braids at full stride and test frame pacing on the M1 Air. Ripple has three moving webs per hand and a free thumb. In both models, the fitted shoulder piece (Yoke) takes the wool dye. Ember and Dusk also add a pleated Train weighted to Chest and Cape. All four mantles merge into the outfit. Review in Character Studio with the Run clip paused at the highest knee lift.
+
+Fern and Tide share a shorter forearm fit. Their wrist offsets come from Fern’s imported rest pose so the weapon and stone follow the hand through each clip. Test Tide with Fern’s sword.
+
+Run these checks after changing a mesh or the shared grip profiles. They test the sword mesh, orb and band against the hands through 89 sampled poses using the existing stops. The wrist guards and membranes overlap the skin by design, so the non-Fern checks skip hand self-contact.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- zo
 blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- thoom
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- cairn
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- ripple
+blender -b --factory-startup --python-exit-code 1 -P tools/fern_contacts.py -- tide
 ```
 
 ### Asset notes
@@ -240,7 +284,7 @@ The 0.26–0.36 traveller is replaced by a new human and a new elf. Both are bui
 
 **Bodies.** The human is 1.76 m and about seven heads tall. The elf is slimmer and drawn at 1.035 scale, about 1.82 m. She has a defined waist and hips, a modest bust and long leaf ears that point sideways, as the creator asked, so they read at play zoom. Heads are 12% larger than life for a little MMO stylisation, then each body is scaled back to its height. Faces, hands, hair and skin are separate pieces. The human has short tousled hair. The elf has silver hair swept back and tied with leather. A short beard is a separate piece, so far worn only by Orris and Bram.
 
-**Clothing.** Shirts, breeches and boots are cut from each body's own fitted MakeHuman helper meshes, so the same item follows his straighter frame and her waist and hips. Shirts have a scooped neckline with a short laced opening on the upper chest, cuffs and a hem band in a darker trim, a belt with a brass buckle, and riding slits front and back so each half follows its leg. The Healer's white is a separate, longer **Linen** cut in pale unbleached linen. Mantles are shaped around the posed body with a rolled collar, a brass brooch at the right shoulder, folds that deepen toward the hem and a sharp trim band. Ember keeps its long copper drape behind. Fern falls to the elbow with a saffron selvage. Vesper tails have two swallow tails and a pale starred border. Tidekeeper's cape is short and boxy with a gold border. The hood is a deep wool cowl with a short shoulder cape. It closes over the forehead with a centre seam, and its brim sits on the eyebrow line and stands about 3 cm forward, so the eyes are in its shade. It hides the hair and the elf's ears pass through it. The circlet is a thin brass band with a lacquered stone and two swept pins. The traveller carries a plain arming sword through the right fist, blade forward as before, so the swing arc keeps its anchor.
+**Clothing.** Shirts, breeches and boots are cut from each body's own fitted MakeHuman helper meshes, so the same item follows his straighter frame and her waist and hips. Shirts have a scooped neckline with a short laced opening on the upper chest, cuffs and a hem band in a darker trim, a belt with a brass buckle, and riding slits front and back so each half follows its leg. The Healer's white is a separate, longer **Linen** cut in pale unbleached linen. Mantles are shaped around the posed body with a rolled collar, a brass brooch at the right shoulder, folds that deepen toward the hem and a sharp trim band. Ember keeps its long copper drape behind. Fern falls to the elbow with a saffron selvage. Vesper tails have two swallow tails and a pale starred border. Tidekeeper's cape is short and boxy with a gold border. The hood is a deep wool cowl with a short shoulder cape. It closes over the forehead with a centre seam, and its brim sits on the eyebrow line and stands about 3 cm forward, so the eyes are in its shade. It covers the hair and the folded Elf ears. The circlet is a thin brass band with a lacquered stone and two swept pins. The traveller carries a plain arming sword through the right fist, blade forward as before, so the swing arc keeps its anchor.
 
 **Motion and clearance.** Weights carry the clothes: shirts and breeches keep the helper's own weights, skirts move from the hips at the waist to their own leg at the hem, and mantles use Chest at the collar, the Cape bone for the drape and the arms for the side panels. The long drapes hang between the arms, so swinging arms pass beside them. There is no cloth simulation. Boots are cut level at the top, with a slightly flared cuff that is part of the boot itself, so it follows the leg all the way round. Under every skirt and inside the boots the breeches are drawn in and the skirt follows its own leg more closely, so a raised thigh no longer pushes through the white linen in the run or the swing. Remaining compromises: sleeves fold at a full elbow bend, and the run's front thigh can still touch the tunic hem in one frame.
 
@@ -248,7 +292,7 @@ The 0.26–0.36 traveller is replaced by a new human and a new elf. Both are bui
 
 One skinned mesh and one material per character. [character.gd](../game/character.gd) merges the chosen pieces from human.glb or elf.glb into a single surface and paints every vertex from its colour slot: skin, hair, eyes, shirt, shirt trim, pants, boots, mantle, mantle trim, metal, leather, dark and accent. Each vertex stores its slot and a fold shade in UV2. A 1024 px painted atlas per body holds the faces, hands, eyes and lips. Built meshes are cached by body, pieces and palette.
 
-**Surfaces.** The material is [character.gdshader](../game/art/character.gdshader). For each vertex character.gd also writes a surface kind (in UV2.y) chosen by slot and piece: painted skin, glossy eyes and gems, wool for mantles and the hood, homespun for the flax and madder shirts, finer linen for the Healer's white, twill for the breeches, leather for boots, belts and straps, brass and steel for metal, and hair. For the cloth kinds the bind-pose position goes in UV and UV2.x, so the weave is projected onto the cloth at rest and never slides when it moves. [fabric.py](../tools/fabric.py) writes one 256 px tiling detail texture, [fabric.png](../game/art/character/fabric.png): a wool twill, a linen weave, pebbled leather grain and a soft wear layer. Cloth is fully matte with a faint fuzzy sheen at grazing light; leather has a soft polish that is brighter where it rubs and dull in the creases; metal is metallic. The weave and grain also bend the lighting. Threads finer than about half a pixel fade to their average colour, so at play zoom cloth reads through its colour, wear and dullness rather than shimmering threads. The inside of hoods and cloaks is darkened as a lining in shadow. When the hood is up, character.gd darkens the face from the brow down to the mouth: up to 58% at the eyes, fading out by the chin. The elf's ears stay lit.
+**Surfaces.** The material is [character.gdshader](../game/art/character.gdshader). For each vertex character.gd also writes a surface kind (in UV2.y) chosen by slot and piece: painted skin, glossy eyes and gems, wool for mantles and the hood, homespun for the flax and madder shirts, finer linen for the Healer's white, twill for the breeches, leather for boots, belts and straps, brass and steel for metal, and hair. For the cloth kinds the bind-pose position goes in UV and UV2.x, so the weave is projected onto the cloth at rest and never slides when it moves. [fabric.py](../tools/fabric.py) writes one 256 px tiling detail texture, [fabric.png](../game/art/character/fabric.png): a wool twill, a linen weave, pebbled leather grain and a soft wear layer. Cloth is fully matte with a faint fuzzy sheen at grazing light; leather has a soft polish that is brighter where it rubs and dull in the creases; metal is metallic. The weave and grain also bend the lighting. Threads finer than about half a pixel fade to their average colour, so at play zoom cloth reads through its colour, wear and dullness rather than shimmering threads. The inside of hoods and cloaks is darkened as a lining in shadow. When the hood is up, character.gd darkens the face from the brow down to the mouth: up to 58% at the eyes, fading out by the chin. The Elf ears stay covered while the hood is raised.
 
 [traveler.gd](../game/traveler.gd) keeps its old interface: `dress(cut, head, shirt, pants, boots, hood)`, `outfit_from(book)`, the healing overlay, `dye`, `show_stone` and `arc_anchor`. It adds `set_body("elf")`, `beard`, `hooded` and `wearing`, the list of pieces worn. Item ids, the Healer-only white shirt, Ember ownership and the hood option are unchanged, so saves need nothing new.
 

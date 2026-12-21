@@ -7,7 +7,8 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Player = preload("res://player.gd")
 const Motion = preload("res://motion.gd")
 const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Elf M","Rust":"Elf F",
-	"Bracken":"Dwarf M","Aster":"Dwarf F"}
+	"Bracken":"Dwarf M","Aster":"Dwarf F","Zo":"Zo M","Thoom":"Thoom M",
+	"Cairn":"Zo F","Ripple":"Thoom F"}
 var studies := []
 const ORIGINAL := ["Human","Human New","Elf","Dwarf M","Dwarf F","Halfling M","Halfling F","Elf M"]
 const ACTIONS := ["Idle","Walk","Run","Swing","Hit","Fall"]
@@ -23,6 +24,7 @@ var camera := Camera3D.new()
 var model := OptionButton.new()
 var slots := {}
 var hood := CheckBox.new()
+var cuffs := CheckBox.new()
 var sword := CheckBox.new()
 var stone := CheckBox.new()
 var spin := CheckBox.new()
@@ -68,7 +70,6 @@ func setup_stage():
 	viewport.own_world_3d = true
 	viewport.msaa_3d = Viewport.MSAA_4X
 	viewport.add_child(camera)
-	camera.near = .001
 	camera.far = 300
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -125,7 +126,15 @@ func toggle(row: Control, node: CheckBox, title: String, enabled := false):
 	node.text = title
 	node.button_pressed = enabled
 	row.add_child(node)
-	node.toggled.connect(func(_on): dress())
+	node.toggled.connect(func(on):
+		if playing and node in [sword,stone] and actor.zo_preview():
+			if node==sword:
+				actor.preview_blade(not on)
+			else:
+				actor.show_stone(on)
+		else:
+			dress()
+	)
 
 func layout_controls():
 	theme = Theme.new()
@@ -165,6 +174,7 @@ func layout_controls():
 		options(line,field,[],func(_i): dress())
 	var head := box(left)
 	toggle(head,hood,"Hood")
+	toggle(head,cuffs,"Cuffs",true)
 	button(head,"Reset outfit",reset_outfit).size_flags_horizontal = SIZE_EXPAND_FILL
 	var items := box(left)
 	toggle(items,sword,"Sword",true)
@@ -282,11 +292,16 @@ func reset_outfit():
 	for field in slots.values():
 		field.select(0)
 	hood.set_pressed_no_signal(false)
+	cuffs.set_pressed_no_signal(true)
 	sword.set_pressed_no_signal(true)
 	stone.set_pressed_no_signal(true)
 	dress()
 
 func dress():
+	# A wardrobe change or paused inspection must settle a pending draw.
+	if actor.drawing_blade or actor.finger_motion.has("R"):
+		actor.drawing_blade = false
+		actor.set_grip("Sword",sword.button_pressed,true)
 	var cut := choice("Mantle")
 	var concept := cut in ["concept","other"]
 	if study:
@@ -294,6 +309,8 @@ func dress():
 		if actor.fern_preview!=mode:
 			actor.preview_fern(mode)
 		actor.select_alternate_cloak(cut=="other")
+	cuffs.visible = actor.zo_preview()
+	actor.preview_cuffs = cuffs.button_pressed
 	hood.disabled = fixed or cut==""
 	var raised := hood.button_pressed and not hood.disabled
 	slots.Head.disabled = fixed or raised
@@ -320,6 +337,8 @@ func dress():
 
 func set_playing(on: bool):
 	playing = on
+	if not on and actor and not actor.finger_motion.is_empty():
+		dress()
 	play.text = "Pause" if on else "Play"
 
 func toggle_play():
@@ -440,6 +459,9 @@ func update_camera():
 	var offset := Vector3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch))
 	camera.size = span
 	var distance := span*.5/tan(deg_to_rad(camera.fov*.5)) if camera.projection==Camera3D.PROJECTION_PERSPECTIVE else 6.0
+	# Keep perspective depth precision on overlapping clothes at Game 11/18.
+	# Move the near plane back toward the eye on extreme close-ups.
+	camera.near = clampf(distance*.05,.001,1.0) if camera.projection==Camera3D.PROJECTION_PERSPECTIVE else .001
 	camera.position = target+offset*distance
 	camera.look_at(target)
 	status.text = "%s    ·    %s    ·    %.1f° orbit    ·    %.1f° elevation    ·    %.3f m in view" % [model.text,clip.text,wrapf(rad_to_deg(yaw),-180,180),rad_to_deg(pitch),span]
@@ -502,7 +524,9 @@ func copy_notes():
 	var lines := PackedStringArray([status.text,current_view+" view","Frame "+counter.text,"Focus "+tracking+"   Pan "+str(pan)])
 	for slot in slots:
 		lines.append(slot+"  "+("Fixed" if fixed else slots[slot].text))
-	for item in [hood,sword,stone]:
+	for item in [hood,sword,stone,cuffs]:
+		if not item.visible:
+			continue
 		lines.append(item.text+"  "+("on" if item.button_pressed and not item.disabled else "off"))
 	DisplayServer.clipboard_set("\n".join(lines))
 	note.text = "Review notes copied."

@@ -1,4 +1,4 @@
-# Solo Elves share Fern’s hand rig. Item-specific curls take precedence.
+# Solo Elves and Dwarves share Fern’s hand rig. Item-specific curls take precedence.
 extends RefCounted
 const DIGITS = {"Thumb":1.,"Index":.64,"Middle":.71,"Ring":.75,"Little":.79}
 const Fern = preload("res://fern.gd")

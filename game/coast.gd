@@ -298,10 +298,11 @@ func _unhandled_input(event):
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
 			KEY_C:
-				if not net and hero.elf_preview():
-					hero.cycle_elf_cut()
-					panel.actor.cycle_elf_cut()
-					fight.log_event(["Outfit cloak","Stars cloak","Rust cloak","No cloak"][hero.elf_cut])
+				if not net and hero.paired_preview():
+					hero.cycle_cloak_cut()
+					panel.actor.cycle_cloak_cut()
+					var pair: Array = hero.cloak_pair()
+					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
 				if not net and hero.fern_preview:
 					var stow: bool = not hero.blade_stowed
@@ -315,7 +316,11 @@ func _unhandled_input(event):
 							"Zo • G sword • H hood","Zo • equipped gear",
 							"Thoom • G sword • H hood","Thoom • equipped gear",
 							"Male Elf • C cloak • G sword • H hood","Male Elf • equipped gear • C cloak",
-							"Female Elf • C cloak • G sword • H hood","Female Elf • equipped gear • C cloak"]
+							"Female Elf • C cloak • G sword • H hood","Female Elf • equipped gear • C cloak",
+							"Male Dwarf • C cloak • G sword • H hood","Male Dwarf • equipped gear • C cloak",
+							"Female Dwarf • C cloak • G sword • H hood","Female Dwarf • equipped gear • C cloak",
+							"Female Zo • G sword • H hood","Female Zo • equipped gear",
+							"Female Thoom • G sword • H hood","Female Thoom • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)

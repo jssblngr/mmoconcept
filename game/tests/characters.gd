@@ -41,7 +41,10 @@ func figure(body: String, names: Array, palette := {}) -> Node3D:
 	outfit.name = "Outfit"
 	skeleton.add_child(outfit)
 	outfit.skeleton = NodePath("..")
-	outfit.skin = Character.skin(body)
+	var raised := "Hood" in names and Character.pieces(body).has("@hood_skin")
+	if raised:
+		preload("res://hood_motion.gd").new(skeleton)
+	outfit.skin = Character.skin(body,raised)
 	outfit.mesh = Character.build(body,names.filter(func(n): return Character.has_piece(body,n)),palette)
 	model.scale = Vector3.ONE*Character.DRAW[body]
 	var player: AnimationPlayer = model.get_node_or_null("AnimationPlayer")

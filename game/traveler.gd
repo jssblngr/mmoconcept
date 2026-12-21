@@ -133,11 +133,55 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	fit_arms()
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
-	if elf_motion:
+		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
+	if zo_preview():
+		var attack := float(tree.get("parameters/Attack/blend_amount"))
+		var ease := 1.-moving*.74
+		if grip.R<.94:
+			roll_arm("R",1.10*(1.-smoothstep(0.,.94,grip.R))*ease)
+		if grip.L<.94:
+			roll_arm("L",-1.32*(1.-smoothstep(0.,.94,grip.L))*ease)
+		if attack>0. and fallen<=0.:
+			align_strike(attack)
+	if outfit_motion:
 		var layer := (1.-float(tree.get("parameters/Attack/blend_amount")))*(1.-smoothstep(0,.12,fallen))
-		elf_motion.apply(self,moving,run,layer)
-		if elf_motion.cut:
-			elf_motion.follow(self,dt)
+		outfit_motion.apply(self,moving,run,layer)
+		if outfit_motion.cut:
+			outfit_motion.follow(self,dt)
+	if hood_motion and hooded:
+		hood_motion.advance(skeleton,travel,rotation.y,dt)
+
+# Use the fitted arm axes so the elbow stays in place through a swing.
+# Preserve the intended palm orientation relative to the upper arm's parent.
+func roll_arm(side: String, turn: float):
+	var hand := skeleton.find_bone("Hand"+side)
+	var elbow := skeleton.get_bone_parent(hand)
+	var arm := skeleton.get_bone_parent(elbow)
+	var upper := skeleton.get_bone_pose_rotation(arm)
+	var lower := skeleton.get_bone_pose_rotation(elbow)
+	var palm := upper*lower*skeleton.get_bone_pose_rotation(hand)*Quaternion(Vector3.UP,turn)
+	upper *= Quaternion(-skeleton.get_bone_pose_position(elbow).normalized(),turn*(.22 if side=="L" else .12))
+	lower *= Quaternion(-skeleton.get_bone_pose_position(hand).normalized(),turn*(.56 if side=="L" else .68))
+	skeleton.set_bone_pose_rotation(arm,upper)
+	skeleton.set_bone_pose_rotation(elbow,lower)
+	skeleton.set_bone_pose_rotation(hand,(upper*lower).inverse()*palm)
+
+# Measure the fitted forearm and middle knuckle in elbow space. Ease the
+# excess bend out of the wrist and carry part of the cut through the elbow.
+func align_strike(attack: float):
+	var hand := skeleton.find_bone("HandR")
+	var elbow := skeleton.get_bone_parent(hand)
+	var wrist := skeleton.get_bone_pose_rotation(hand)
+	var forearm := skeleton.get_bone_pose_position(hand).normalized()
+	var palm := wrist*skeleton.get_bone_pose_position(skeleton.find_bone("Middle1R")).normalized()
+	var bend := palm.angle_to(forearm)
+	var excess := (bend-deg_to_rad(16.))*.86
+	if excess<=0.:
+		return
+	var straighten := Quaternion.IDENTITY.slerp(Quaternion(palm,forearm),excess*attack/bend)
+	skeleton.set_bone_pose_rotation(hand,straighten*wrist)
+	var carry := Quaternion.IDENTITY.slerp(straighten.inverse(),.46)
+	skeleton.set_bone_pose_rotation(elbow,skeleton.get_bone_pose_rotation(elbow)*carry)
 
 # Apply residual motion to the animated Cape bone. The clip already lifts the
 # cloth on each stride. Limit additional pitch so the hem stays behind the legs.
@@ -158,6 +202,7 @@ func pose_mantle(travel: Vector2, dt: float):
 
 func fit_mantle(amount: float):
 	if cape_amount!=amount:
+		drape.apply(skeleton.get_node("Outfit"),skeleton,0.,0.)
 		cape_amount = amount
 		cape_yaw = rotation.y
 		drape.reset()
@@ -171,7 +216,9 @@ func arc_anchor() -> Vector3:
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
 	"host": "", "factor": "", "care": "Fern", "loom": "Tide", "reed": "Dusk"}
 # Mantle wool and trim. A hood is cut from the same cloth.
-const MANTLES = {"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
+const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
+	"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
+	"Cairn": ["57302a","ce9e50"], "Ripple": ["293244","c5975a"],
 	"Zo": ["503923","ce9e50"], "Thoom": ["293244","c5975a"],
 	"Ember": ["df6326","fbb543"], "Fern": ["365034","e8b357"],
 	"Dusk": ["59387c","f9d390"], "Tide": ["247f8b","e3ad50"]}
@@ -187,38 +234,42 @@ const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98
 const Tailoring = preload("res://tailoring.gd")
 var attire := []
 const Fern = preload("res://fern.gd")
-enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR, ZO_CONCEPT, ZO_GEAR, THOOM_CONCEPT, THOOM_GEAR, STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR }
-const STYLES := ["","Fern","Fern","Tide","Tide","Zo","Zo","Thoom","Thoom","Stars","Stars","Rust","Rust"]
+enum { STANDARD, FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR, ZO_CONCEPT, ZO_GEAR, THOOM_CONCEPT, THOOM_GEAR, STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR, BRACKEN_CONCEPT, BRACKEN_GEAR, ASTER_CONCEPT, ASTER_GEAR, CAIRN_CONCEPT, CAIRN_GEAR, RIPPLE_CONCEPT, RIPPLE_GEAR }
+const STYLES := ["","Fern","Fern","Tide","Tide","Zo","Zo","Thoom","Thoom","Stars","Stars","Rust","Rust","Bracken","Bracken","Aster","Aster","Cairn","Cairn","Ripple","Ripple"]
 var arm_offsets := {}
-var elf_motion
-var elf_cut := 0
+var outfit_motion
+var hood_motion
+var cloak_cut := 0
+
+func dwarf_preview() -> bool:
+	return fern_preview in [BRACKEN_CONCEPT,BRACKEN_GEAR,ASTER_CONCEPT,ASTER_GEAR]
 
 func cloak_pair() -> Array:
-	return ["Stars","Rust"]
+	return ["Bracken","Aster"] if dwarf_preview() else ["Stars","Rust"]
 
-func elf_preview() -> bool:
-	return fern_preview in [STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR]
+func paired_preview() -> bool:
+	return dwarf_preview() or fern_preview in [STARS_CONCEPT, STARS_GEAR, RUST_CONCEPT, RUST_GEAR]
 
-func cycle_elf_cut():
-	if elf_preview():
+func cycle_cloak_cut():
+	if paired_preview():
 		# Concept outfits already include their own cut.
 		if concept_preview():
-			var other := 2 if fern_preview==STARS_CONCEPT else 1
-			elf_cut = other if elf_cut==0 else (3 if elf_cut==other else 0)
+			var other := 2 if fern_preview in [STARS_CONCEPT,BRACKEN_CONCEPT] else 1
+			cloak_cut = other if cloak_cut==0 else (3 if cloak_cut==other else 0)
 		else:
-			elf_cut = (elf_cut+1)%4
+			cloak_cut = (cloak_cut+1)%4
 		redress_preview()
 
 
 # Studio picks one of the two cuts directly before rebuilding the outfit.
 func alternate_cloak() -> String:
-	if not elf_preview():
+	if not paired_preview():
 		return ""
 	var pair := cloak_pair()
 	return pair[1] if STYLES[fern_preview]==pair[0] else pair[0]
 
 func select_alternate_cloak(alternate: bool):
-	elf_cut = cloak_pair().find(alternate_cloak())+1 if alternate else 0
+	cloak_cut = cloak_pair().find(alternate_cloak())+1 if alternate else 0
 
 func fit_arms():
 	for index in arm_offsets:
@@ -226,17 +277,21 @@ func fit_arms():
 
 func preview_scale() -> float:
 	match fern_preview:
-		ZO_CONCEPT, ZO_GEAR: return 1.2
-		THOOM_CONCEPT, THOOM_GEAR: return .8
+		ZO_CONCEPT, ZO_GEAR, CAIRN_CONCEPT, CAIRN_GEAR: return 1.2
+		THOOM_CONCEPT, THOOM_GEAR, RIPPLE_CONCEPT, RIPPLE_GEAR, BRACKEN_CONCEPT, BRACKEN_GEAR, ASTER_CONCEPT, ASTER_GEAR: return .8
 	return 1.0
 
 var fern_preview := STANDARD
 
+func zo_preview() -> bool:
+	return fern_preview in [ZO_CONCEPT,ZO_GEAR,CAIRN_CONCEPT,CAIRN_GEAR]
+
 func concept_preview() -> bool:
-	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT,ZO_CONCEPT,THOOM_CONCEPT,STARS_CONCEPT,RUST_CONCEPT]
+	return fern_preview in [FERN_CONCEPT,TIDE_CONCEPT,ZO_CONCEPT,THOOM_CONCEPT,STARS_CONCEPT,RUST_CONCEPT,BRACKEN_CONCEPT,ASTER_CONCEPT,CAIRN_CONCEPT,RIPPLE_CONCEPT]
 
 var blade_stowed := false
 var trial_hood := false
+var preview_cuffs := true
 var drawing_blade := false
 var grip := {"L":0.0,"R":0.0}
 var finger_motion := {}
@@ -245,7 +300,8 @@ func set_grip(item: String, holding: bool, immediate:=false):
 	if not fern_preview:
 		return
 	var side: String = Fern.items[item].side
-	var amount := 1.0 if holding and not Fern.fits[item].is_empty() else .12
+	var empty := 0.0 if zo_preview() else .12
+	var amount := 1.0 if holding and not Fern.fits[item].is_empty() else empty
 	if finger_motion.has(side):
 		finger_motion[side].kill()
 		finger_motion.erase(side)
@@ -254,13 +310,14 @@ func set_grip(item: String, holding: bool, immediate:=false):
 	elif grip[side]!=amount:
 		var motion := create_tween().set_trans(Tween.TRANS_SINE)
 		finger_motion[side] = motion
-		motion.tween_method(curl_hand.bind(item),grip[side],amount,.19)
+		var duration := .24 if zo_preview() else .19
+		motion.tween_method(curl_hand.bind(item),grip[side],amount,duration)
 		motion.finished.connect(func(): finger_motion.erase(side))
 
 func curl_hand(amount: float, item: String):
 	var side: String = Fern.items[item].side
 	grip[side] = amount
-	Fern.curl(skeleton,item,amount)
+	Fern.curl(skeleton,item,amount,zo_preview())
 	# Reveal each prop only once the fingers clear its resting position.
 	if item=="Moonstone" and stone_hand:
 		stone_hand.get_child(0).visible = Fern.can_show("Moonstone",amount)
@@ -289,8 +346,9 @@ func redress_preview():
 		dress.callv(again)
 
 func clear_grip():
-	elf_motion = null
-	elf_cut = 0
+	hood_motion = null
+	outfit_motion = null
+	cloak_cut = 0
 	for index in arm_offsets:
 		skeleton.set_bone_pose_position(index,skeleton.get_bone_rest(index).origin)
 	arm_offsets.clear()
@@ -312,8 +370,8 @@ func preview_fern(mode: int):
 	if mode:
 		Fern.bind_fingers(skeleton)
 		var fit := Fern.variant(STYLES[mode])
-		if elf_preview():
-			elf_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
+		if paired_preview():
+			outfit_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
 		for bone in fit.arms:
 			arm_offsets[skeleton.find_bone(bone)] = fit.arms[bone]
 		fit_arms()
@@ -393,13 +451,14 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	var mantle: String = CUTS.get(cut,"")
 	if concept_preview():
 		mantle = style
-	if elf_motion:
+	if outfit_motion:
 		# Local visual override only. Zero follows the concept or owned outfit.
-		if elf_cut:
-			mantle = ["","Stars","Rust",""][elf_cut]
-		elf_motion.set_cut(mantle if mantle in ["Stars","Rust"] else "")
+		if cloak_cut:
+			mantle = cloak_pair()[cloak_cut-1] if cloak_cut<3 else ""
+		var fitted := mantle in cloak_pair() or (style in ["Bracken","Aster"] and mantle in ["Ember","Dusk","Fern","Tide"])
+		outfit_motion.set_cut(mantle if fitted else "")
 	# Ember and Dusk reach past the knee. Short shoulder cuts carry less swing.
-	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust"] else .38 if mantle else 0.0)
+	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust","Aster"] else .38 if mantle else 0.0)
 	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
@@ -420,8 +479,12 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		palette.hair = resident[1]
 		palette.skin = resident[2]
 	hooded = (hood or (trial_hood and cut=="")) and mantle!=""
+	if hood_motion and not hooded:
+		hood_motion.active=false
 	names.append("Hood" if hooded else "Hair")
-	if (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
+	if style in ["Zo","Cairn"] and preview_cuffs:
+		names.append("Cuffs")
+	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
 	if shirt!="npc" and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
@@ -438,7 +501,14 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview() and not explicit_dyes,style)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
-	outfit.skin = Fern.variant(style).skin if fern_preview else Character.skin(body)
+	var fit := Fern.variant(style) if fern_preview else {}
+	var dynamic_hood := hooded and (fit.has("hood_skin") if fern_preview else Character.pieces(body).has("@hood_skin"))
+	if dynamic_hood and not hood_motion:
+		hood_motion = preload("res://hood_motion.gd").new(skeleton)
+	if fern_preview:
+		outfit.skin = fit.hood_skin if dynamic_hood else fit.skin
+	else:
+		outfit.skin = Character.skin(body,dynamic_hood)
 
 func ornament(shape: Mesh, offset: Vector3, dims: Vector3, tint: String, parent: Node = null) -> MeshInstance3D:
 	var jewel := MeshInstance3D.new()

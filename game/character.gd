@@ -58,6 +58,14 @@ static func pieces(body: String) -> Dictionary:
 			if child is MeshInstance3D:
 				found[String(child.name)] = child.mesh.surface_get_arrays(0)
 				found["@skin"] = child.skin
+		if found.has("Skin") and found.has("Hood"):
+			var fit := {"skin":found["@skin"],"parts":{"Face":found.Skin,"Hood":found.Hood}}
+			preload("res://hood_motion.gd").prepare(fit,false,.015,body)
+			if fit.has("hood_skin"):
+				found.Hood = fit.parts.Hood
+				if fit.has("tucked"):
+					found["@tucked"] = fit.tucked
+				found["@hood_skin"] = fit.hood_skin
 		parts[body] = found
 		scene.free()
 	return parts[body]
@@ -65,8 +73,9 @@ static func pieces(body: String) -> Dictionary:
 static func has_piece(body: String, piece: String) -> bool:
 	return pieces(body).has(piece)
 
-static func skin(body: String) -> Skin:
-	return pieces(body)["@skin"]
+static func skin(body: String, raised := false) -> Skin:
+	var library := pieces(body)
+	return library.get("@hood_skin",library["@skin"]) if raised else library["@skin"]
 
 static func material(body: String) -> ShaderMaterial:
 	if not materials.has(body):
@@ -128,6 +137,8 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 		var base := vertex.size()
 		var shade: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 		var points: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		if hooded and name=="Skin" and source.has("@tucked"):
+			points = source["@tucked"]
 		var atlas: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
 		var face: bool = hooded and name in ["Skin","Eyes","Lashes","Brows"]
 		var fine: bool = name=="Linen"
@@ -154,7 +165,8 @@ static func build(body: String, names: Array, palette: Dictionary) -> ArrayMesh:
 				v *= 1.+back*(.155*fold-.035)
 			if face:
 				v *= hood_shade(points[i],brow)
-			color.append(Color(c.r*v,c.g*v,c.b*v))
+			var mask := preload("res://mantle_motion.gd").mask(vertex[base+i]/float(STATURE[body])) if mantle else 1.0
+			color.append(Color(c.r*v,c.g*v,c.b*v,mask))
 			var kind: int = kinds[slot]
 			if fine and kind==2:
 				kind = 7

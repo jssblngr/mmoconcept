@@ -26,7 +26,10 @@ varying vec3 rest;
 varying vec3 rest_normal;
 varying float kind;
 
+#include "res://art/mantle_motion.gdshaderinc"
+
 void vertex() {
+	VERTEX += cloth_offset(COLOR.a);
 	kind = UV2.y;
 	rest = vec3(UV.x, UV.y, UV2.x);
 	rest_normal = NORMAL;

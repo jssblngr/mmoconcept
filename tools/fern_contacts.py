@@ -18,21 +18,21 @@ BEND = PROFILES["rotations"]
 # The layered wrist guards and webbing overlap skin by design. Check these
 # against both props with the exact stops used in play, without rebaking Fern.
 variant = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "fern"
-assert variant in ("fern", "zo", "thoom")
+assert variant in ("fern", "tide", "zo", "thoom", "cairn", "ripple")
 RAW = (ART / (variant + ".glb")).read_bytes()
 LENGTH = struct.unpack_from("<I", RAW, 12)[0]
 GLTF = json.loads(RAW[20:20 + LENGTH])
 
 
-def array(index):
+def array(index, source=GLTF, raw=RAW, length=LENGTH):
     """Read the tightly packed accessors in Fern's export."""
-    a = GLTF["accessors"][index]
-    view = GLTF["bufferViews"][a["bufferView"]]
+    a = source["accessors"][index]
+    view = source["bufferViews"][a["bufferView"]]
     assert "byteStride" not in view
-    start = 28 + LENGTH + view.get("byteOffset", 0) + a.get("byteOffset", 0)
+    start = 28 + length + view.get("byteOffset", 0) + a.get("byteOffset", 0)
     dtype = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}[a["componentType"]]
     size = {"VEC3": 3, "VEC4": 4, "MAT4": 16, "SCALAR": 1}[a["type"]]
-    return np.frombuffer(RAW, dtype, a["count"] * size, start).reshape(-1, size)
+    return np.frombuffer(raw, dtype, a["count"] * size, start).reshape(-1, size)
 
 
 def mesh(name):
@@ -137,9 +137,20 @@ def verify(output):
             show[name] = max(show[name], start)
             stops[digit + spec["side"]] = end
         print(f"{name} appears at {show[name]}% curl")
-    sword = mesh("Sword")
-    blade = tree(array(sword["attributes"]["POSITION"]) * 1000,
-                 array(sword["indices"]).reshape(-1, 3))
+    # Tide uses Fern’s sword and skeleton in the wardrobe.
+    if variant == "tide":
+        # The two human hand meshes must coincide in the same wrist frames.
+        raw = (ART / "fern.glb").read_bytes()
+        length = struct.unpack_from("<I", raw, 12)[0]
+        source = json.loads(raw[20:20 + length])
+        assert np.allclose(array(skin["inverseBindMatrices"]),
+                           array(source["skins"][0]["inverseBindMatrices"], source, raw, length))
+        sword = next(m for m in source["meshes"] if m["name"] == "Sword")["primitives"][0]
+    else:
+        raw, length, source = RAW, LENGTH, GLTF
+        sword = mesh("Sword")
+    blade = tree(array(sword["attributes"]["POSITION"], source, raw, length) * 1000,
+                 array(sword["indices"], source, raw, length).reshape(-1, 3))
     orb = PROFILES["items"]["Moonstone"]
     for step in range(12, 101):
         points = pose({key: min(step, stop) / 100 for key, stop in stops.items()})
