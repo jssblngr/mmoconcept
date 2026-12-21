@@ -1,5 +1,11 @@
 # The Clearing · POC 0.42 · The Penobay Reach (Stage 1)
 
+## Pebblewick village review
+
+Compare the [painted plan](art/concepts/maps/pebblewick.jpg) with the [north-up Godot view](art/penobay/pebblewick_plan.jpg). The green has a smaller loop, the east road skirts the training fence and a separate lane leads into the yard. The healing radius, arrival point, regional destinations and save format are unchanged. Both sides of a shared game need the new map (digest prefix `94895583e6e9`).
+
+From the [Font](art/penobay/pebblewick_green.jpg), walk west to [Tarn’s pier](art/penobay/pebblewick_pier.jpg). On the way back follow the ring clockwise to the [tavern](art/penobay/pebblewick_lane.jpg), take the lower fork to the [yard](art/penobay/pebblewick_yard.jpg), then head southwest to [Bram’s camp](art/penobay/pebblewick_camp.jpg). Try the circuit in both camera directions and check frame pacing by the trees on the M1 Air. [Review and checks](playtesting.md#pebblewick-village-review)
+
 ## 0.42 · The Penobay Reach (Stage 1) · 20 December
 
 Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake version 6**). Existing 0.41 saves (`archive < 11`) migrate automatically to Pebblewick's Font (`(1438.5, 3934.5)`) with all training, clothes, glints, and progress preserved. Client and server update together.
@@ -30,7 +36,7 @@ Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake v
 - Full rebake: `Baked 236 tiles · problems 0`.
 - All 7 core gameplay suites (`route`, `combat`, `traveler`, `hunt`, `replay`, `settlement`, `care`), `workshop` (including 0.000000 m parity across the 192 m tile seam), `chunking` (lazy boot, chunk wake/eviction, geography, v10→v11 migration), `teachers`, `ways`, `lagoon`, `group`, `untraining`, `departure`, `raising`, `accounts`, `sharing`, `select` — all 0 failures.
 - Multi-process & isolated storage scripts: `sh tools/life.sh`, `sh tools/shared.sh` (`Shared failures 0`), and `sh tools/online.sh` (`Online failures 0` twice) all passed.
-- Seven 1280 × 720 Linux software renders (`docs/art/penobay/*.jpg`, Mesa llvmpipe via `tests/penobay_views.gd`) inspected at play zoom: 36–82 draw calls, 265k–391k primitives across Pebblewick Green, West Pier, Fighter's Yard, North Farms, Moonpool Basin, Smuggler's Rest, and the East Frontier Gate.
+- Seven original Stage 1 software renders at 1280 × 720 (since replaced in the village review) inspected at play zoom: 36–82 draw calls, 265k–391k primitives across Pebblewick Green, West Pier, Fighter's Yard, North Farms, Moonpool Basin, Smuggler's Rest, and the East Frontier Gate.
 
 **Still needs Mac playtesting.** M1 Air 60 FPS frame pacing, prop LOD fade-out feel, mouse steering on the new coastal slopes, soundscape transitions across Penobay Reach, and visual polish/scale impressions in live play.
 

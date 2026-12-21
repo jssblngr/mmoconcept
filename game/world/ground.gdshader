@@ -31,10 +31,14 @@ vec3 surface(int k, vec2 field) {
 	vec3 cobble = texture(causeway, setts / 48. + .5).rgb;
 	float g = texture(grain, field * .09).r;
 	if (k == 0) {
-		return turf * (.92 + .2 * g);
+		// Break up the mirrored meadow pattern with a second, oblique cut.
+		vec2 crossfield = vec2(.67 * field.x + .42 * field.y, .67 * field.y - .42 * field.x);
+		vec2 verge = abs(mod(crossfield, vec2(17., 44.)) - vec2(8.5, 22.)) + vec2(12., 0.);
+		vec3 blades = texture(causeway, verge / 48. + .5).rgb;
+		return mix(mix(turf, blades, .46), vec3(.34, .43, .19), .35) * (.92 + .2 * g);
 	} else if (k == 1) {
 		float clods = texture(grain, field * .37).r;
-		return mix(vec3(.40, .28, .17), turf, .18) * (.72 + .34 * g + .22 * clods);
+		return mix(vec3(.52, .39, .245), turf, .18) * (.72 + .34 * g + .22 * clods);
 	} else if (k == 2) {
 		return cobble * vec3(.82, .73, .64);
 	} else if (k == 3) {

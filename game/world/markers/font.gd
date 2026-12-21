@@ -7,6 +7,9 @@ extends "res://world/marker.gd"
 ## Unlike other markers it is drawn in play: a low mosaic, a pool and a
 ## hovering brass ring.
 
+## Fit the water and brass inlay to the stone basin at Pebblewick.
+@export var raised_basin := false
+
 func _init():
 	tint = Color("4fe0d0")
 
@@ -22,12 +25,21 @@ func build():
 		return
 	var holder := Node3D.new()
 	holder.name = "_Font"
-	for i in 12:
-		var a := TAU*i/12
-		part(holder,BoxMesh.new(),Vector3(sin(a)*.74,.017,cos(a)*.74),Vector3(.36,.053,.16),"b79a66").rotation.y = a
+	var radius := 1.37 if raised_basin else .74
+	var segments := 20 if raised_basin else 12
+	if raised_basin:
+		holder.position.y = .56
+	for i in segments:
+		var a := TAU*i/segments
+		part(holder,BoxMesh.new(),Vector3(sin(a)*radius,.017,cos(a)*radius),Vector3(.36,.053,.16),"b79a66").rotation.y = a
 	var pool := CylinderMesh.new()
 	pool.height = 1
-	part(holder,pool,Vector3.UP*.018,Vector3(1.36,.031,1.36),"278e80")
+	var width := 2.35 if raised_basin else 1.36
+	var water := part(holder,pool,Vector3.UP*.018,Vector3(width,.031,width),"278e80")
+	if raised_basin:
+		water.material_override.emission_enabled = true
+		water.material_override.emission = Color("26cbbc")
+		water.material_override.emission_energy_multiplier = .7
 	var halo := TorusMesh.new()
 	halo.inner_radius = .315
 	halo.outer_radius = .382

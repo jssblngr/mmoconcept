@@ -392,7 +392,7 @@
 			"variant": "shingle_crab"
 		}
 	],
-	"digest": "19ea7c19d40df1c08ced508bdcd5f07b3302dcfd8f36cecbe0cd3783c2a35166",
+	"digest": "94895583e6e9f7e36e255e007f88e34558c53121bc65695c2e3a016524cc3483",
 	"extent": [
 		384.0,
 		1728.0,
@@ -659,7 +659,7 @@
 		{
 			"at": [
 				1333.0,
-				3928.0
+				3930.0
 			],
 			"name": "Tarn",
 			"resident": "quay",
@@ -778,8 +778,8 @@
 		},
 		{
 			"at": [
-				1470.5,
-				3899.5
+				1468.0,
+				3901.0
 			],
 			"name": "Bram",
 			"resident": "master",

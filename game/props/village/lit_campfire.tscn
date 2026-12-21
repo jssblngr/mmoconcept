@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dvvlrah556m1m"]
+
+[ext_resource type="PackedScene" uid="uid://bpu3rbckemy40" path="res://props/village/campfire.tscn" id="1_fire"]
+
+[sub_resource type="Shader" id="Flame"]
+code = "shader_type spatial;
+render_mode unshaded;
+varying float rise;
+void vertex() {
+    rise = 1.0 - UV.y;
+    float t = TIME * 7.0 + MODEL_MATRIX[3].x * 13.0;
+    VERTEX.x += rise * rise * .08 * sin(t);
+    VERTEX.y += rise * .09 * sin(1.7 * t);
+}
+void fragment() {
+    ALBEDO = mix(vec3(1., .92, .35), vec3(1., .22, .04), rise);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Embers"]
+shader = SubResource("Flame")
+
+[sub_resource type="CylinderMesh" id="Tongue"]
+material = SubResource("Embers")
+top_radius = 0.016
+bottom_radius = 0.19
+height = 0.68
+radial_segments = 7
+rings = 3
+
+[node name="LitCampfire" instance=ExtResource("1_fire")]
+
+[node name="_Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.41, 0)
+mesh = SubResource("Tongue")
+cast_shadow = 0
+visibility_range_end = 75.0
+
+[node name="_Spark" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.28, 0.08)
+scale = Vector3(0.72, 0.61, 0.72)
+mesh = SubResource("Tongue")
+cast_shadow = 0
+visibility_range_end = 75.0
+
+[node name="_Flicker" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0.31, 0.12)
+scale = Vector3(0.69, 0.71, 0.69)
+mesh = SubResource("Tongue")
+cast_shadow = 0
+visibility_range_end = 75.0

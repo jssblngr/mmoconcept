@@ -176,7 +176,7 @@ ROAD_NORTH = [
     (3600, 5650), (3780, 6250), (3860, 6720),  # Cedarhearth
 ]
 ROAD_EAST = [
-    (1476, 3936), (1580, 3936), (1760, 3930), (2000, 3915),
+    (1498, 3952), (1523, 3949), (1580, 3936), (1760, 3930), (2000, 3915),
     (2240, 3905), (2420, 3900),                # East Gate @ 12_20
     (3100, 3880), (3900, 3860), (4750, 3840),  # Chum's Toll
     (5280, 3840),                              # Fort Rostock
@@ -200,7 +200,25 @@ ROAD_NORTH_FARM_SPUR = [
 ROAD_SOUTH_FARM_SPUR = [
     (1560, 3480), (1820, 3420), (1920, 3140), (1850, 2940),
 ]
+# The smaller lanes meet the ring at radius 20. Keep the cart road north
+# of the fenced yard, with a separate footpath into its west opening.
+VILLAGE_LANES = [
+    ([(1441, 3956), (1443, 3963), ROAD_NORTH[0]], 3),
+    ([(1457, 3947), (1467, 3953), (1483, 3955), ROAD_EAST[0]], 3),
+    ([(1444, 3916), (1445, 3909), ROAD_SOUTH[0]], 3),
+    ([(1320, 3928), (1370, 3928), (1396, 3933), (1420, 3935)], 3),
+    ([(1425, 3949), TRAIL_NORTH_BEACH[0]], 2),
+    ([(1423, 3925), TRAIL_SOUTH_BEACH[0]], 2),
+    ([(1460, 3934), (1472, 3930), (1482, 3928)], 2),
+    ([(1454, 3922), (1464, 3911), (1474, 3894)], 2),
+    ([(1467, 3953), (1471, 3966)], 2),
+    ([(1433, 3955), (1424, 3966), (1424, 3972)], 2),
+    ([(1431, 3918), (1425, 3909), (1416, 3904)], 2),
+    ([(1396, 3933), (1396, 3946)], 1.5),
+    ([(1396, 3933), (1394, 3920)], 1.5),
+]
 ALL_ROADS = [
+    *VILLAGE_LANES,
     (ROAD_NORTH, 4.5),
     (ROAD_EAST, 5.0),
     (ROAD_SOUTH, 4.5),
@@ -420,12 +438,10 @@ def ground_kind_at(e, n, in_stage1=False):
 
     # Pebblewick Village Green & ring road (faithful to pebblewick.jpg)
     d_font = dist((e, n), FONT_POS)
-    if d_font < 7.5:
+    if d_font < 5.5:
         return COL_COBBLES  # Stone paving around the fountain
-    if 24.0 <= d_font <= 31.0:
+    if 17.5 <= d_font <= 22.5:
         return COL_EARTH    # Village green ring road
-    if abs(n - 3928.0) < 3.5 and 1320.0 <= e <= 1416.0:
-        return COL_EARTH    # West path from green down to pier
     if dist((e, n), (1492.0, 3928.0)) < 14.0:
         return COL_EARTH    # Fighter's drill yard sand/earth circle
 
@@ -624,27 +640,54 @@ def populate_world(builders):
     # 1. PEBBLEWICK (faithful to docs/art/concepts/maps/pebblewick.jpg)
     # ------------------------------------------------------------------
     # Village Green & Font (7_20 centre: 1440, 3936)
-    marker("font",    1440.0, 3936.0, "PebblewickFont")
+    marker("font",    1440.0, 3936.0, "PebblewickFont", extras={"raised_basin": True})
     marker("arrival", 1438.5, 3934.5, "PebblewickArrival")
     prop("res://props/village/fountain.tscn", 1440.0, 3936.0, 0, 1.0, "VillageFountain", extras={"walk_through": True})
     marker("resident", 1439.5, 3938.2, "Sella", 0, {"resident": "care"})
 
     # Healer's Moonstone Shrine (NE edge of Village Green)
-    prop("res://props/buildings/shrine_gazebo.tscn", 1451.0, 3944.0, -30, 1.15, "MoonstoneShrine")
+    prop("res://props/buildings/shrine_gazebo.tscn", 1451.0, 3944.0, -30, 1.45, "MoonstoneShrine")
     marker("resident", 1448.0, 3941.5, "Ena",   0, {"resident": "spring"})
     marker("resident", 1454.5, 3942.0, "Tovin", 0, {"resident": "hospice"})
     marker("resident", 1451.5, 3949.5, "Maud",  0, {"resident": "bonesetter"})
 
-    # Village Green benches & greenery
-    prop("res://props/village/bench.tscn", 1426.0, 3946.0, 45)
-    prop("res://props/village/bench.tscn", 1456.0, 3922.0, -45)
-    prop("res://props/plants/shrub_a.tscn", 1424.0, 3938.0, 20)
-    prop("res://props/plants/shrub_b.tscn", 1427.0, 3925.0, 80)
-    prop("res://props/plants/fern_a.tscn",  1432.0, 3949.0, 10)
-    prop("res://props/plants/fern_b.tscn",  1448.0, 3922.0, 55)
+    # Two planted crescents frame the Font, leaving the cardinal paths
+    # and the diagonal sightline to the moonstone clear.
+    def grove(e, n, tree, scale):
+        prop(f"res://props/trees/{tree}.tscn", e, n, (e * 17) % 360, scale)
+        for i, (dx, dn, plant, size) in enumerate([
+            (-1.2, 0.6, "shrub_a", 1.25), (1.1, 0.1, "shrub_b", 1.6),
+            (0.3, -0.9, "fern_c", 1.7), (-1.1, -1, "celandine", 1.8),
+            (1.9, -0.7, "dandelions", 1.9),
+        ]):
+            prop(f"res://props/plants/{plant}.tscn", e + dx, n + dn,
+                 i * 73, size, extras={"walk_through": True})
+
+    for x, z, yaw in [(1434, 3941, 45), (1446, 3931, -135), (1448, 3934, -110)]:
+        prop("res://props/village/bench.tscn", x, z, yaw, 1.55)
+    grove(1432, 3944, "birch_a", 1.22)
+    grove(1429, 3942, "spruce_c", 0.78)
+    grove(1449, 3929, "birch_a", 0.88)
+    grove(1426, 3929, "spruce_b", 0.9)
+    grove(1458, 3956, "spruce_a", 1.18)
+    grove(1462, 3959, "birch_a", 1.05)
+    grove(1479, 3900, "spruce_c", 1.08)
+    grove(1464, 3890, "birch_a", 0.92)
+    grove(1390, 3947, "birch_a", 0.92)
+    grove(1391, 3963, "spruce_c", 1.1)
+    grove(1384, 3909, "birch_a", 1.12)
+    grove(1416, 3882, "spruce_a", 1.15)
+    grove(1436, 3985, "birch_a", 0.8)
+    grove(1491, 3968, "spruce_b", 1.22)
+    grove(1489, 3901, "birch_a", 1.34)
+    grove(1370, 3936, "birch_a", 1.24)
+    grove(1381, 3921, "spruce_b", 1.1)
+    for x, z, yaw in [(1436, 3952, 20), (1456, 3941, 90), (1424, 3938, -70),
+                      (1440, 3920, 160), (1478, 3949, 35)]:
+        prop("res://props/village/signpost.tscn", x, z, yaw, 1.35)
 
     # The Salt and Lantern Tavern (NE of Village Green)
-    prop("res://props/buildings/tavern.tscn", 1474.0, 3978.0, -15, 1.0, "SaltAndLantern")
+    prop("res://props/buildings/tavern.tscn", 1474.0, 3978.0, -15, 1.65, "SaltAndLantern")
     prop("res://props/village/picnic_table.tscn", 1485.0, 3967.0, -15)
     prop("res://props/goods/wine_barrel.tscn", 1466.0, 3972.0, 0)
     prop("res://props/goods/barrel_a.tscn",    1467.5, 3971.0, 20)
@@ -652,11 +695,27 @@ def populate_world(builders):
     marker("resident", 1471.0, 3966.0, "Orris", 0, {"resident": "host"})
 
     # Unofficial Mayor's House (NW of Village Green) + Notice Board + Fenced Garden
-    prop("res://props/buildings/cottage_b.tscn", 1424.0, 3982.0, 12, 1.0, "MayorsHouse")
+    prop("res://props/buildings/cottage_b.tscn", 1424.0, 3982.0, 12, 1.5, "MayorsHouse")
     prop("res://props/village/signpost.tscn",    1420.0, 3968.0, 20, 1.0, "NoticeBoard")
-    for i in range(4):
-        prop("res://props/village/fence_wood.tscn", 1408.0 + i * 3.0, 3994.0, 12)
-    prop("res://props/village/fence_gate.tscn",  1415.0, 3974.0, 12)
+    def fence(x, z, yaw, count):
+        angle = math.radians(yaw)
+        for i in range(count):
+            prop("res://props/village/fence_wood.tscn",
+                 x + i * 3 * math.cos(angle), z + i * 3 * math.sin(angle), yaw, 1.12)
+
+    fence(1387, 3946, 90, 7)
+    fence(1387, 3919, 90, 2)
+    fence(1387, 3904, 90, 5)
+    fence(1409, 3994, 0, 9)
+    fence(1408, 3976, 90, 6)
+    fence(1410, 3975, 0, 3)
+    fence(1400, 3881, -10, 14)
+    fence(1399, 3882, 90, 5)
+    fence(1441, 3875, 90, 5)
+    for x, z in [(1412, 3982), (1412, 3985), (1412, 3988), (1420, 3888), (1420, 3891)]:
+        for i in range(4):
+            prop("res://props/plants/fern_a.tscn", x + 1.4 * i, z, i * 30, 1.5,
+                 extras={"walk_through": True})
 
     # Starter Fighter's Yard (E of Village Green)
     prop("res://props/village/archery_range.tscn", 1495.0, 3934.0, -90, 1.0, "FightersArchery")
@@ -667,28 +726,28 @@ def populate_world(builders):
         rad = math.radians(deg)
         fx = 1492.0 + math.cos(rad) * 14.5
         fy = 3928.0 + math.sin(rad) * 14.5
-        prop("res://props/village/fence_wood.tscn", fx, fy, -deg + 90)
+        prop("res://props/village/fence_wood.tscn", fx, fy, deg + 90, 1.13)
     marker("resident", 1484.0, 3931.0, "Kest", 0, {"resident": "guard"})
     marker("resident", 1484.0, 3926.0, "Orla", 0, {"resident": "captain"})
     marker("resident", 1491.0, 3921.0, "Hale", 0, {"resident": "drillmaster"})
 
     # Adventurer Tents & Campfire (SE of Village Green)
-    prop("res://props/village/campfire.tscn", 1474.0, 3894.0, 0, 1.1, "AdventurerCampfire")
-    prop("res://props/village/tent_a.tscn",   1465.0, 3898.0, -40)
-    prop("res://props/village/tent_b.tscn",   1482.0, 3901.0, 35)
-    prop("res://props/village/tent_a.tscn",   1468.0, 3885.0, -135)
-    prop("res://props/village/tent_b.tscn",   1483.0, 3887.0, 130)
+    prop("res://props/village/lit_campfire.tscn", 1474.0, 3894.0, 0, 1.5, "AdventurerCampfire")
+    prop("res://props/village/tent_a.tscn",   1467.0, 3897.0, -40, 1.65)
+    prop("res://props/village/tent_b.tscn",   1481.0, 3897.0, 35, 1.65)
+    prop("res://props/village/tent_a.tscn",   1469.0, 3888.0, -135, 1.65)
+    prop("res://props/village/tent_b.tscn",   1479.0, 3888.0, 130, 1.65)
     prop("res://props/village/stool.tscn",    1471.8, 3894.5, 0)
     prop("res://props/village/stool.tscn",    1476.2, 3892.5, 30)
     prop("res://props/goods/crate_a.tscn",    1479.0, 3896.0, 15)
     prop("res://props/wood/log_stack.tscn",   1486.0, 3893.0, 20)
-    marker("resident", 1470.5, 3899.5, "Bram", 0, {"resident": "master"})
+    marker("resident", 1468.0, 3901.0, "Bram", 0, {"resident": "master"})
 
     # Fisher & Town Cottages (W & S of Village Green)
-    prop("res://props/buildings/cottage_a.tscn", 1396.0, 3955.0, 75, 1.0, "WestCottageNorth")
-    prop("res://props/buildings/cottage_c.tscn", 1394.0, 3912.0, 100, 1.0, "WestCottageSouth")
-    prop("res://props/buildings/cottage_a.tscn", 1408.0, 3888.0, 65, 1.0, "SouthCottageWest")
-    prop("res://props/buildings/cottage_c.tscn", 1432.0, 3884.0, 10, 1.0, "SouthCottageEast")
+    prop("res://props/buildings/cottage_a.tscn", 1396.0, 3955.0, 75, 1.65, "WestCottageNorth")
+    prop("res://props/buildings/cottage_c.tscn", 1394.0, 3912.0, 100, 1.65, "WestCottageSouth")
+    prop("res://props/buildings/cottage_a.tscn", 1408.0, 3888.0, 65, 1.65, "SouthCottageWest")
+    prop("res://props/buildings/cottage_c.tscn", 1432.0, 3884.0, 10, 1.65, "SouthCottageEast")
     prop("res://props/village/well.tscn",         1416.0, 3902.0, 0)
     prop("res://props/village/market_stall.tscn", 1412.0, 3922.0, 90)
     prop("res://props/village/cart.tscn",         1405.0, 3926.0, 25)
@@ -702,16 +761,19 @@ def populate_world(builders):
     prop("res://props/grey/pier.tscn", 1308.0, 3928.0, 90, 1.0, "WestPierDeck", y=0.25, extras={"length": 34.0, "width": 4.2})
     for px in range(1293, 1324, 3):
         prop("res://props/coastal/pier_planks.tscn", float(px), 3928.0, 90, 1.35, y=0.56)
-    prop("res://props/coastal/rowboat_a.tscn", 1302.0, 3934.0, 82, 1.0, y=-0.35)
-    prop("res://props/coastal/rowboat_b.tscn", 1306.0, 3922.0, 96, 1.0, y=-0.35)
-    prop("res://props/coastal/fish_rack.tscn", 1334.0, 3935.0, 75)
-    prop("res://props/coastal/fish_rack.tscn", 1336.0, 3939.0, 80)
+    prop("res://props/coastal/rowboat_a.tscn", 1302.0, 3934.0, 82, 1.65, y=-0.35)
+    prop("res://props/coastal/rowboat_b.tscn", 1306.0, 3922.0, 96, 1.65, y=-0.35)
+    prop("res://props/coastal/fish_rack.tscn", 1331.0, 3934.0, 75, 1.65)
+    prop("res://props/coastal/fish_rack.tscn", 1333.0, 3937.0, 80, 1.65)
     prop("res://props/goods/barrel_a.tscn",    1331.0, 3923.0, 0)
     prop("res://props/goods/crate_a.tscn",     1333.0, 3921.5, 25)
     prop("res://props/goods/bucket_a.tscn",    1335.0, 3932.0, 0)
     prop("res://props/rocks/shore_rocks_a.tscn", 1318.0, 3962.0, 15)
     prop("res://props/rocks/coast_rock.tscn",    1314.0, 3892.0, -20)
-    marker("resident", 1333.0, 3928.0, "Tarn", 0, {"resident": "quay"})
+    prop("res://props/goods/crate_b.tscn",   1328.0, 3933.0, 15, 1.4)
+    prop("res://props/goods/barrel_b.tscn",  1329.5, 3933.5, 50, 1.3)
+    prop("res://props/village/cart.tscn",    1337.0, 3922.0, 65, 1.35)
+    marker("resident", 1333.0, 3930.0, "Tarn", 0, {"resident": "quay"})
     marker("resident", 1338.0, 3855.0, "Ula",  0, {"resident": "reed"})
 
     # Starter granary rats just NE of Pebblewick (immediate starter hunt; MaltYardRats for tests)
@@ -1042,11 +1104,15 @@ def paint_ground_region(ox, oy, w_m, h_m, step, in_stage1=False):
 
     # 3. Pebblewick Village Green & ring road
     if ox <= 1520 and ox + w_m >= 1310 and oy <= 4020 and oy + h_m >= 3850:
-        circle(FONT_POS[0], FONT_POS[1], 31.0, COL_EARTH)
-        circle(FONT_POS[0], FONT_POS[1], 24.0, COL_GRASS)
-        circle(FONT_POS[0], FONT_POS[1], 7.5,  COL_COBBLES)
-        p0, p1 = pt(1320.0, 3931.5), pt(1416.0, 3924.5)
-        draw.rectangle([p0[0], p0[1], p1[0], p1[1]], fill=COL_EARTH)
+        circle(*FONT_POS, 22.5, COL_EARTH)
+        circle(*FONT_POS, 17.5, COL_GRASS)
+        circle(*FONT_POS, 5.5, COL_COBBLES)
+        # Worn thresholds and clearings for the shrine, camp and tavern.
+        poly_stroke([FONT_POS, (1446, 3940), (1451, 3944)], 1.5, COL_COBBLES)
+        circle(1451, 3944, 3.5, COL_COBBLES)
+        circle(1474, 3894, 6, COL_EARTH)
+        circle(1471, 3966, 5, COL_EARTH)
+        circle(1416, 3903, 3, COL_COBBLES)
         circle(1492.0, 3928.0, 14.0, COL_EARTH)
 
     # 4. Roads & coastal trails

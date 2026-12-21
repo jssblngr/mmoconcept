@@ -1017,3 +1017,13 @@ xvfb-run -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 -s tests/pr
 
 **Not verified here.** M1 Air GPU frame pacing (60 FPS target), mouse steering on coastal slopes, soundscape transitions in live play, and Mac/Windows exports.
 
+
+## Pebblewick village review
+
+The regional build at `33ed034` preserves the main destinations. The painted coast has deep inlets around Pebblewick and Moonpool, while the generated shore is much straighter. Long beach walks still need a separate navigation test. The village pass keeps those travel distances and focuses on the first few minutes.
+
+The original pier road ended in a straight strip, the east road crossed the corral and several approaches pinched off at the ring. The new `tests/chunking.gd` check samples the complete 20 m radius circuit and six approaches against baked earth and traveller collision. Tarn and Bram stand beside their paths so players can pass without steering around them. The test covers the centre of each path. Try passing another player and approaching the trainers from either side on the Mac.
+
+Run `godot --path game --audio-driver Dummy --rendering-driver opengl3 -s tests/penobay_views.gd` on a display. The last image uses an orthographic camera with distance culling disabled for inspection. The other nine use the play camera. The green measured 152 draw calls and 331k primitives at 1280 × 720 on Mesa llvmpipe, up from 82 draw calls in the initial report. Check the M1 Air at arrival and on a second lap through the green. Software rendering does not predict Mac FPS.
+
+**Linux results** with Godot 4.7.2 and map digest `94895583e6e9`. All 236 tiles validated. Every generated scene and ground image matched the authored files. Route, combat, traveler, hunt, replay, settlement, respawn, chunking, care, workshop, life and shared passed. The shared test used isolated storage and local loopback. No save migration or protocol change was needed.

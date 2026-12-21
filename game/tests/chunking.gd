@@ -28,6 +28,7 @@ func run():
 	lazy_boot()
 	server_chunk_lifecycle()
 	geography_and_travel_times()
+	pebblewick_roads()
 	migration_v10_to_v11()
 	print("Chunking failures %d" % failures)
 	quit(1 if failures else 0)
@@ -75,6 +76,28 @@ func server_chunk_lifecycle():
 	w.sync_chunks()
 	check(m.indexed_chunks.has(home_key) and m.map.tiles.has(home_key),"Pebblewick chunk 7_20 reloads on return")
 	w.leave("Rory")
+
+# Check the baked surface and collision along the routes a player sees.
+func pebblewick_roads():
+	var m := Motion.new()
+	m.index_map()
+	for i in 180:
+		var point: Vector2 = m.map.font_point() + Vector2.RIGHT.rotated(i * TAU / 180) * 20
+		check(m.map.kind_at(point) == Ground.EARTH and m.clear_spot(point), "green circuit %s" % point)
+	for route in [
+		[Vector2(1441,3956), Vector2(1443,3963), Vector2(1440,3972)],
+		[Vector2(1444,3916), Vector2(1445,3909), Vector2(1440,3900)],
+		[Vector2(1457,3947), Vector2(1467,3953), Vector2(1483,3955), Vector2(1498,3952), Vector2(1523,3949)],
+		[Vector2(1460,3934), Vector2(1472,3930), Vector2(1482,3928)],
+		[Vector2(1420,3935), Vector2(1396,3933), Vector2(1370,3928), Vector2(1333,3928)],
+		[Vector2(1454,3922), Vector2(1464,3911), Vector2(1472,3897)],
+	]:
+		for i in range(1, route.size()):
+			var start: Vector2 = route[i-1]
+			var steps := ceili(start.distance_to(route[i]) * 2)
+			for j in steps + 1:
+				var point := start.lerp(route[i], float(j)/steps)
+				check(m.map.kind_at(point) == Ground.EARTH and m.clear_spot(point), "open lane %s" % point)
 
 func geography_and_travel_times():
 	var map = Map.shared()
