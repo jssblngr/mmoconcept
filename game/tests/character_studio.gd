@@ -14,7 +14,7 @@ func run():
 	var studio = preload("res://character_studio.tscn").instantiate()
 	root.add_child(studio)
 	await process_frame
-	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size(),"model list")
+	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1,"model list")
 	var groups := []
 	for index in studio.model.item_count:
 		studio.model.select(index)
@@ -26,12 +26,15 @@ func run():
 			check(race not in groups,"contiguous race group "+race)
 			groups.append(race)
 		if studio.study:
-			check(studio.model.text.ends_with(studio.Traveler.STYLES[studio.study]),"study matches label")
+			var style: String = studio.Traveler.STYLES[studio.study]
+			check(studio.model.text.ends_with({"Zo":"Flint","Thoom":"Reed"}.get(style,style)),"study matches label")
 		else:
-			var original: int = studio.Wardrobe.BODIES.find(actor.body)
-			check(original>=0 and studio.model.text==studio.ORIGINAL[original]+"  /  Original","original matches label")
+			check(actor.body!="human_new","retired human hidden")
+			if actor.body=="elf":
+				check(studio.model.text=="Elf F  /  Original","female elf label")
+			check(studio.model.text==studio.ORIGINAL.get(actor.body,"")+"  /  Original","original matches label")
 		print(studio.model.text)
-		if actor.zo_preview():
+		if actor.articulated_grip():
 			var rig: Skeleton3D = actor.skeleton
 			for side in ["R","L"]:
 				var item: CheckBox = studio.sword if side=="R" else studio.stone
@@ -62,11 +65,23 @@ func run():
 				var elbow := rig.get_bone_global_pose(rig.find_bone("ElbowR")).origin
 				var hand := rig.get_bone_global_pose(rig.find_bone("HandR")).origin
 				var knuckle := rig.get_bone_global_pose(rig.find_bone("Middle1R")).origin
-				check((hand-elbow).angle_to(knuckle-hand)<deg_to_rad(30.),"Zo sword wrist frame %d"%frame)
+				check((hand-elbow).angle_to(knuckle-hand)<deg_to_rad(30.),"Sword wrist frame %d"%frame)
 				if frame==6:
-					check(actor.arc_anchor().x>.7,"Zo wind-up")
+					check(actor.arc_anchor().x>.7,"Sword wind-up")
 				if frame==16:
-					check(actor.arc_anchor().x<-.7,"Zo follow-through")
+					check(actor.arc_anchor().x<-.7,"Sword follow-through")
+		if studio.study==studio.Traveler.FERN_CONCEPT:
+			studio.pose_at(2,.4)
+			check(actor.lock_offset.length()>.00001 and actor.lock_offset.length()<.012,"Fern hair follows stride")
+			studio.hood.button_pressed = true
+			check(actor.last_crown==Vector3.ZERO,"hood resets hair")
+			studio.hood.button_pressed = false
+		if studio.study==studio.Traveler.TIDE_CONCEPT:
+			studio.pose_at(2,.4)
+			check(actor.braids != null and actor.braids.tracking,"Tide curls follow stride")
+			studio.hood.button_pressed = true
+			check(not actor.braids.tracking,"Tide hood resets curls")
+			studio.hood.button_pressed = false
 		for slot in studio.slots:
 			var field: OptionButton = studio.slots[slot]
 			if field.disabled:
@@ -108,7 +123,21 @@ func run():
 	studio.yaw = .6
 	studio.zoom(.4)
 	var span: float = studio.span
+	check(studio.scenery==null,"town loaded only on demand")
+	var shot: Transform3D = studio.camera.transform
+	var paused: int = studio.frame
+	var outfit: Array = studio.actor.wearing.duplicate()
+	studio.town.button_pressed = true
+	check(studio.scenery.visible and not studio.studio_lights.visible,"town visible under daylight")
+	check(studio.camera.environment==studio.town_env and studio.town_env!=studio.studio_env,"daylight environment")
+	check(studio.camera.transform==shot and studio.frame==paused and studio.actor.wearing==outfit,"town keeps shot and outfit")
+	var tile = studio.scenery
 	studio.step_model(1)
+	check(tile.visible and studio.town.button_pressed,"town retained across models")
+	studio.town.button_pressed = false
+	check(not tile.visible and studio.studio_lights.visible and studio.camera.environment==studio.studio_env,"studio restored")
+	studio.town.button_pressed = true
+	check(studio.scenery==tile and tile.visible,"reuse one town tile")
 	check(is_equal_approx(studio.yaw,.6) and is_equal_approx(studio.span,span),"camera retained")
 	check(not studio.playing and studio.frame>0,"pose retained")
 	print("Studio failures ",failures)

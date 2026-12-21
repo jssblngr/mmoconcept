@@ -29,7 +29,10 @@ vec3 plait(float t, vec3 a, vec3 b, vec3 c, vec3 d) {
 }
 
 void vertex() {
-	if (UV2.x < -1.5) {
+	if (UV2.x < -2.5) {
+		// Fern's short locks share the nape slot with the mutually exclusive plaits.
+		VERTEX += nape * UV.y * UV.y;
+	} else if (UV2.x < -1.5) {
 		VERTEX += cloth_back * UV.y;
 		VERTEX += UV.x > 4.0 ? mix(back_tie,back_tip,UV.x-4.0)
 			: plait(UV.x,nape,back_collar,back_plait,back_tie);
@@ -48,14 +51,74 @@ void fragment() {
 		float weave = sin(yarn.x * 1.8 + yarn.y) * cos(yarn.y * 1.4);
 		base *= 0.88 + 0.14 * weave * near_view;
 		if (!FRONT_FACING) base *= 0.33;
+	} else if (UV2.x > 2.05) {
+		// Fern's second projection spans the portrait, jaw and neck islands.
+		// UV2 stores depth and height. Blue tracks distance across the face.
+		float z = (UV2.x - 2.25) / 1.64;
+		float y = 1.75 - UV2.y / 3.25;
+		float x = (COLOR.b - 0.5) / 4.4;
+		float front = 1.0 - smoothstep(-0.07, -0.018, z);
+		float under = 1.0 - smoothstep(1.545, 1.597, y);
+		vec2 side_uv = vec2(0.287 + z * 1.17, 0.826 - (y - 1.55) * 0.89);
+		vec2 neck_uv = vec2(0.5 - x * 3.4, 0.786 - (y - 1.56) * 1.38);
+		vec3 skin = texture(face, side_uv, 1.0).rgb;
+		skin = mix(skin, texture(face, neck_uv).rgb, under * front);
+		float shade = 1.0 - 0.28 * under * smoothstep(1.48, 1.555, y);
+		skin *= shade * vec3(0.90, 0.84, 0.80);
+		float ear = smoothstep(0.056, 0.069, abs(x)) * smoothstep(1.607, 1.635, y);
+		vec2 ear_uv = vec2(0.073 - z * 1.7, 0.486 - (y - 1.634) * 3.55);
+		skin = mix(skin, texture(face, ear_uv).rgb, ear);
+		base = base.ggg * mix(texture(face, UV).rgb, skin, smoothstep(0.0, 0.97, COLOR.r));
+	} else if (UV2.x > 1.56 && UV2.x < 1.94) {
+		// Tide's portrait and neck share a continuous side projection.
+		float z = (UV2.x - 1.77) / 1.6;
+		float y = 1.74 - UV2.y / 2.9;
+		float x = (COLOR.b - 0.5) * 0.25;
+		vec2 side = vec2(0.343 + 0.89 * z, 0.55 - (y - 1.55) * 0.63);
+		vec3 skin = texture(face, side, 0.8).rgb;
+		float neck = (1.0 - smoothstep(1.53, 1.568, y)) * (1.0 - smoothstep(-0.05, 0.0, z));
+		skin = mix(skin, texture(face, vec2(0.50 - x * 1.3, 0.867 - (y - 1.50) * 0.97)).rgb, neck);
+		skin *= 1.0 - 0.22 * smoothstep(1.465, 1.536, y) * (1.0 - smoothstep(1.54, 1.581, y));
+		base = mix(texture(face, UV).rgb, skin, smoothstep(0.0, 0.96, COLOR.r));
 	} else if (UV2.x > 1.5) {
 		base *= texture(face, UV).rgb;
+	} else if (abs(UV2.x - 1.38) < 0.02) {
+		// Tide's collar and shoulder share a continuous wool projection.
+		vec2 fold = abs(fract(COLOR.rg * vec2(1.53, 1.21) + vec2(0.49, 0.21)) - 0.5);
+		vec3 wool = texture(cloth, vec2(0.68, 0.216) + fold * vec2(0.085, 0.10)).rgb;
+		float clasp = length((UV - vec2(0.191, 0.1755)) * vec2(1.0, 1.25));
+		float blend = max(smoothstep(0.0, 0.95, COLOR.b), 1.0 - smoothstep(0.023, 0.035, clasp));
+		base = mix(texture(cloth, UV).rgb, wool, blend);
 	} else if (UV2.x > 0.5) {
 		base *= texture(cloth, UV).rgb;
 	}
 	int dye = int(floor((UV2.y + 0.01) * 0.5));
-	float polish = UV2.y - float(dye) * 2.0;
-	if (UV2.x < -0.5) {
+	float polish = UV2.x > 1.5 && UV2.x < 2.5 ? 0.0 : UV2.y - float(dye) * 2.0;
+	float embroidery = 0.0;
+	if (abs(UV2.x - 1.25) < 0.02) {
+		// Fern's front panels store distance from the hem. Filter stitches into
+		// a single band at game zoom and lift the gold fern on the back.
+		// Wrap a common wool sample around the shoulder, feathering into
+		// the front hem and the embroidered back on their original islands.
+		vec2 fold = abs(fract(COLOR.rg * vec2(1.53, 1.21) + vec2(0.49, 0.21)) - 0.5);
+		vec2 wool_uv = vec2(0.644, 0.215) + fold * vec2(0.092, 0.155);
+		vec3 wool = texture(cloth, wool_uv).rgb;
+		float weave = 1.0 - smoothstep(0.6, 2.0, length(fwidth(COLOR.rg * 540.0)));
+		wool *= 1.0 + weave * 0.09 * sin(COLOR.r * 1670.0) * cos(COLOR.g * 2030.0);
+		base = vec3(0.87, 0.99, 0.86) * mix(texture(cloth, UV).rgb, wool, smoothstep(0.0, 0.95, COLOR.b));
+		float edge = UV2.y;
+		float aa = clamp(fwidth(edge), 0.006, 0.18);
+		float braid = 0.5 + 0.5 * sin(UV.x * 1390.0) * (1.0 - smoothstep(1.0, 3.0, fwidth(UV.x) * 1390.0));
+		float band = 1.0 - smoothstep(0.037 - aa, 0.037 + aa, abs(edge - 0.104));
+		float gold = smoothstep(0.065, 0.24, base.r) * smoothstep(1.2, 2.0, base.r / max(base.g, 0.001));
+		embroidery = gold * 0.33 + band * 0.25;
+		base *= vec3(1.0, 1.07, 1.02) + gold * vec3(0.6, 0.55, 0.36);
+		base = mix(base, vec3(0.59, 0.268, 0.047), band * (0.28 + 0.56 * braid));
+		polish = 0.0;
+	} else if (UV2.x < -2.5) {
+		float grain = UV.x * 5.0 + UV.y * 2.0;
+		base *= 1.0 + 0.13 * cos(grain) * (1.0 - smoothstep(0.6, 3.0, fwidth(grain)));
+	} else if (UV2.x < -0.5) {
 		// Strand coordinates follow the weaving locks. Filter fine grain at distance.
 		float fiber = UV2.y * 41.0;
 		float detail = 1.0 - smoothstep(1.0, 3.0, fwidth(fiber));
@@ -94,5 +157,5 @@ void fragment() {
 	ALBEDO = pow(base, vec3(0.92));
 	ROUGHNESS = 0.86 - polish * 0.5;
 	SPECULAR = 0.17 + polish * 0.2;
-	EMISSION = ALBEDO * (vec3(0.18, 0.15, 0.12) + rim * vec3(0.10, 0.07, 0.024));
+	EMISSION = ALBEDO * (vec3(0.18, 0.15, 0.12) + embroidery + rim * vec3(0.10, 0.07, 0.024));
 }

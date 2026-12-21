@@ -277,14 +277,14 @@ func check_fern(concept: int):
 	for joint in closed:
 		var rotation := rig.get_bone_pose_rotation(rig.find_bone(joint))
 		check(rotation.angle_to(closed[joint])>.01,"opens "+joint)
-	if actor.zo_preview():
+	if actor.articulated_grip():
 		var idle_state := Player.new()
 		actor.pose(Vector2.ZERO,0,idle_state)
 		for side in ["R","L"]:
 			var hand := rig.find_bone("Hand"+side)
 			var resting := rig.get_bone_pose_rotation(hand)
 			actor.pose(Vector2.ZERO,0,idle_state)
-			check(resting.is_equal_approx(rig.get_bone_pose_rotation(hand)),"Zo resting wrist stays stable "+side)
+			check(resting.is_equal_approx(rig.get_bone_pose_rotation(hand)),"Resting wrist stays stable "+side)
 	actor.preview_hood(true)
 	check(actor.hooded and "Hair" not in actor.wearing and "Sword" not in actor.wearing,"hood without sword")
 	if actor.dwarf_preview():

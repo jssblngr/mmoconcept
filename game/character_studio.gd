@@ -5,12 +5,15 @@ const Traveler = preload("res://traveler.gd")
 const Character = preload("res://character.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Player = preload("res://player.gd")
+const Map = preload("res://world/map.gd")
 const Motion = preload("res://motion.gd")
 const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Elf M","Rust":"Elf F",
 	"Bracken":"Dwarf M","Aster":"Dwarf F","Zo":"Zo M","Thoom":"Thoom M",
 	"Cairn":"Zo F","Ripple":"Thoom F"}
+const NAMES := {"Zo":"Flint","Thoom":"Reed"}
 var studies := []
-const ORIGINAL := ["Human","Human New","Elf","Dwarf M","Dwarf F","Halfling M","Halfling F","Elf M"]
+const ORIGINAL := {"human":"Human","elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
+	"halfling_m":"Halfling M","halfling_f":"Halfling F","elf_m":"Elf M"}
 const ACTIONS := ["Idle","Walk","Run","Swing","Hit","Fall"]
 const DT := 1.0/60.0
 const GOLD := Color("efc584")
@@ -27,6 +30,11 @@ var hood := CheckBox.new()
 var cuffs := CheckBox.new()
 var sword := CheckBox.new()
 var stone := CheckBox.new()
+var town := CheckBox.new()
+var scenery: Node3D
+var town_env: Environment
+var studio_env: Environment
+var studio_lights := Node3D.new()
 var spin := CheckBox.new()
 var clip := OptionButton.new()
 var rate := OptionButton.new()
@@ -53,7 +61,7 @@ var fixed := false
 func _ready():
 	for i in range(1,Traveler.STYLES.size(),2):
 		var key: String = Traveler.STYLES[i]
-		studies.append(LABELS[key]+"  /  "+key if LABELS.has(key) else key)
+		studies.append(LABELS[key]+"  /  "+NAMES.get(key,key) if LABELS.has(key) else key)
 	setup_stage()
 	layout_controls()
 	model.select(model.get_item_index(studies.find("Dwarf M  /  Bracken")))
@@ -77,13 +85,38 @@ func setup_stage():
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("d9e5ef")
 	env.ambient_light_energy = .62
+	studio_env = env
 	camera.environment = env
+	viewport.add_child(studio_lights)
 	for spec in [[Vector3(-38,144,0),.88,"ffe5c3"],[Vector3(-13,-135,0),.5,"cde1ff"],[Vector3(-29,40,0),.8,"ffd59d"]]:
 		var lamp := DirectionalLight3D.new()
-		viewport.add_child(lamp)
+		studio_lights.add_child(lamp)
 		lamp.rotation_degrees = spec[0]
 		lamp.light_energy = spec[1]
 		lamp.light_color = Color(spec[2])
+
+func toggle_town(on: bool):
+	if on and not scenery:
+		# Keep the rig near the origin for precise hand and face inspection.
+		# Leave space for a swing and a clear view beside the Font.
+		var point := Motion.START + Vector2(-3,-3)
+		var key := Map.key_at(point)
+		var scene := load(Map.scene_path(key)) as PackedScene
+		if not scene:
+			town.set_pressed_no_signal(false)
+			note.text = "Town scenery unavailable."
+			return
+		var corner := Map.origin(key)
+		scenery = scene.instantiate()
+		scenery.position = Vector3(corner.x-point.x,-Map.shared().height(point),point.y-corner.y)
+		viewport.add_child(scenery)
+		preload("res://daylight.gd").build(scenery,camera)
+		town_env = camera.environment
+	if scenery:
+		scenery.visible = on
+		scenery.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	studio_lights.visible = not on
+	camera.environment = town_env if on else studio_env
 
 func style(color: Color, radius := 5) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
@@ -127,7 +160,7 @@ func toggle(row: Control, node: CheckBox, title: String, enabled := false):
 	node.button_pressed = enabled
 	row.add_child(node)
 	node.toggled.connect(func(on):
-		if playing and node in [sword,stone] and actor.zo_preview():
+		if playing and node in [sword,stone] and actor.articulated_grip():
 			if node==sword:
 				actor.preview_blade(not on)
 			else:
@@ -159,11 +192,13 @@ func layout_controls():
 	label(left,"Character studio",26,PALE)
 	options(left,model,[],choose_model)
 	# Keep the original item IDs when interleaving the two model catalogs.
-	var titles := studies.duplicate()
-	for title in ORIGINAL:
-		titles.append(title+"  /  Original")
+	var titles := {}
+	for id in studies.size():
+		titles[id] = studies[id]
+	for body in ORIGINAL:
+		titles[studies.size()+Wardrobe.BODIES.find(body)] = ORIGINAL[body]+"  /  Original"
 	var races := {}
-	for id in titles.size():
+	for id in titles:
 		var race: String = titles[id].get_slice(" ",0)
 		if not races.has(race):
 			races[race] = []
@@ -219,6 +254,10 @@ func layout_controls():
 	right.add_child(stage)
 	var tools := box(right)
 	label(tools,"Drag to orbit    ·    Right drag to pan    ·    Scroll to zoom",14,DIM).size_flags_horizontal = SIZE_EXPAND_FILL
+	town.text = "Town"
+	town.tooltip_text = "Show Pebblewick with in-game daylight and shadows"
+	tools.add_child(town)
+	town.toggled.connect(toggle_town)
 	spin.text = "Turntable"
 	tools.add_child(spin)
 	button(tools,"−",zoom.bind(1.25))
@@ -270,13 +309,13 @@ func choose_model(index: int):
 		actor.preview_fern(study)
 	else:
 		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
-	fixed = actor.body=="human_new" or Character.FINE.has(actor.body)
+	fixed = Character.FINE.has(actor.body)
 	for slot in slots:
 		var field: OptionButton = slots[slot]
 		var selected := choice(slot) if field.item_count else "concept"
 		field.clear()
 		if slot=="Mantle" and study:
-			add_choice(field,Traveler.STYLES[study]+"  /  Concept","concept",selected)
+			add_choice(field,NAMES.get(Traveler.STYLES[study],Traveler.STYLES[study])+"  /  Concept","concept",selected)
 			var other := actor.alternate_cloak()
 			if other:
 				add_choice(field,other+"  /  Alternate","other",selected)
@@ -329,15 +368,7 @@ func dress():
 	actor.blade_stowed = not sword.button_pressed
 	actor.attire = []  # The cloak override and sword are outside the clothing cache key.
 	actor.dress("" if concept else cut,choice("Head"),choice("Shirt"),choice("Pants"),choice("Boots"),raised,true)
-	if actor.body=="human_new" and actor.blade_stowed:
-		# The fixed human stores the blade on its own surface. Leave the cache intact.
-		var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
-		var copy := outfit.mesh.duplicate() as ArrayMesh
-		copy.clear_surfaces()
-		copy.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,outfit.mesh.surface_get_arrays(0))
-		copy.surface_set_material(0,outfit.mesh.surface_get_material(0))
-		outfit.mesh = copy
-	elif Character.FINE.has(actor.body):
+	if Character.FINE.has(actor.body):
 		actor.skeleton.get_node("Blade").visible = sword.button_pressed
 	actor.show_stone(stone.button_pressed)
 	if study:
@@ -536,7 +567,7 @@ func copy_notes():
 	var lines := PackedStringArray([status.text,current_view+" view","Frame "+counter.text,"Focus "+tracking+"   Pan "+str(pan)])
 	for slot in slots:
 		lines.append(slot+"  "+("Fixed" if fixed else slots[slot].text))
-	for item in [hood,sword,stone,cuffs]:
+	for item in [town,hood,sword,stone,cuffs]:
 		if not item.visible:
 			continue
 		lines.append(item.text+"  "+("on" if item.button_pressed and not item.disabled else "off"))

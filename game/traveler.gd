@@ -136,7 +136,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
 		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
-	if zo_preview():
+	if articulated_grip():
 		var attack := float(tree.get("parameters/Attack/blend_amount"))
 		var ease := 1.-moving*.74
 		if grip.R<.94:
@@ -150,10 +150,33 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		outfit_motion.apply(self,moving,run,layer)
 		if outfit_motion.cut:
 			outfit_motion.follow(self,dt)
+	if fern_preview in [FERN_CONCEPT, FERN_GEAR] and not hooded:
+		sway_locks(dt if fallen<=0 else 0.)
 	if braids and not hooded:
 		braids.advance(skeleton.get_node("Outfit"),skeleton,travel,rotation.y,dt if fallen<=0 else 0.)
 	if hood_motion and hooded:
 		hood_motion.advance(skeleton,travel,rotation.y,dt)
+
+# One spring for the free tips. Follow head motion relative to the body,
+# including the bob of each stride. The shader pins each lock at the scalp.
+var last_crown := Vector3.ZERO
+var lock_offset := Vector3.ZERO
+var lock_speed := Vector3.ZERO
+
+func sway_locks(dt: float):
+	var crown := skeleton.get_bone_global_pose(skeleton.find_bone("Head")) * Vector3(0,.21,-.05)
+	if dt<=0. or dt>.16 or last_crown==Vector3.ZERO:
+		lock_offset = Vector3.ZERO
+		lock_speed = Vector3.ZERO
+	else:
+		var target := ((last_crown-crown)*(.012/dt)).limit_length(.009)
+		var steps := ceili(dt*120.)
+		var h := dt/steps
+		for i in steps:
+			lock_speed += ((target-lock_offset)*440.-lock_speed*29.)*h
+			lock_offset += lock_speed*h
+	last_crown = crown
+	skeleton.get_node("Outfit").set_instance_shader_parameter(&"nape",lock_offset)
 
 # Use the fitted arm axes so the elbow stays in place through a swing.
 # Preserve the intended palm orientation relative to the upper arm's parent.
@@ -287,6 +310,9 @@ func preview_scale() -> float:
 
 var fern_preview := STANDARD
 
+func articulated_grip() -> bool:
+	return zo_preview() or fern_preview in [FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR]
+
 func zo_preview() -> bool:
 	return fern_preview in [ZO_CONCEPT,ZO_GEAR,CAIRN_CONCEPT,CAIRN_GEAR]
 
@@ -304,7 +330,7 @@ func set_grip(item: String, holding: bool, immediate:=false):
 	if not fern_preview:
 		return
 	var side: String = Fern.items[item].side
-	var empty := 0.0 if zo_preview() else .12
+	var empty := 0.0 if articulated_grip() else .12
 	var amount := 1.0 if holding and not Fern.fits[item].is_empty() else empty
 	if finger_motion.has(side):
 		finger_motion[side].kill()
@@ -314,14 +340,14 @@ func set_grip(item: String, holding: bool, immediate:=false):
 	elif grip[side]!=amount:
 		var motion := create_tween().set_trans(Tween.TRANS_SINE)
 		finger_motion[side] = motion
-		var duration := .24 if zo_preview() else .19
+		var duration := .24 if articulated_grip() else .19
 		motion.tween_method(curl_hand.bind(item),grip[side],amount,duration)
 		motion.finished.connect(func(): finger_motion.erase(side))
 
 func curl_hand(amount: float, item: String):
 	var side: String = Fern.items[item].side
 	grip[side] = amount
-	Fern.curl(skeleton,item,amount,zo_preview())
+	Fern.curl(skeleton,item,amount,articulated_grip())
 	# Reveal each prop only once the fingers clear its resting position.
 	if item=="Moonstone" and stone_hand:
 		stone_hand.get_child(0).visible = Fern.can_show("Moonstone",amount)
@@ -350,6 +376,7 @@ func redress_preview():
 		dress.callv(again)
 
 func clear_grip():
+	last_crown = Vector3.ZERO
 	braids = null
 	hood_motion = null
 	outfit_motion = null
@@ -375,7 +402,8 @@ func preview_fern(mode: int):
 	if mode:
 		Fern.bind_fingers(skeleton)
 		var fit := Fern.variant(STYLES[mode])
-		if fit.parts.has("DrapedPlaits"):
+		# Tide's loose curls and ribbon use shorter sections of the same spring chains.
+		if fit.parts.has("DrapedPlaits") or mode in [TIDE_CONCEPT,TIDE_GEAR]:
 			braids = BraidMotion.new(skeleton)
 		if paired_preview():
 			outfit_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
@@ -509,6 +537,9 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	else:
 		outfit.mesh = Character.build(body,names,palette)
 	var fit := Fern.variant(style) if fern_preview else {}
+	if hooded and style=="Fern":
+		last_crown = Vector3.ZERO
+		outfit.set_instance_shader_parameter(&"nape",Vector3.ZERO)
 	if braids and hooded:
 		braids.reset(outfit)
 	var dynamic_hood := hooded and (fit.has("hood_skin") if fern_preview else Character.pieces(body).has("@hood_skin"))
