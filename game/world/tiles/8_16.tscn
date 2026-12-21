@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
 
 [node name="Tile" type="Node3D" unique_id=1305337449]
 script = ExtResource("1_r1")
@@ -124,3 +125,9 @@ walk_through = true
 [node name="RegSouthFarms" type="Node3D" parent="Markers" unique_id=1499067324 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 144.00, 6.93, -188.00)
 region = "south_farms"
+
+[node name="SouthLane765" type="Node3D" parent="Markers" unique_id=1944708326 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 164.50, 7.31, -115.50)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 3

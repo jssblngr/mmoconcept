@@ -15,7 +15,7 @@ const Map = preload("res://world/map.gd")
 
 # Every key the owner's client may receive, and the numbers allowed in it.
 const ALLOWED := ["body","hood","profession","stone","worn","bag","glints","visits","focus","exhausted","paid","learned","wage","rows","stats","ways"]
-const HIDDEN := ["practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","lain"]
+const HIDDEN := ["practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain"]
 
 var failures := 0
 var digits := RegEx.create_from_string("[0-9]")

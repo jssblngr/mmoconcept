@@ -264,3 +264,21 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 112.
 creature = "stoat"
 count = 3
 variant = "reed_stoat"
+
+[node name="NorthLane765" type="Node3D" parent="Markers" unique_id=191532969 instance=ExtResource("20_r20")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.50, 11.01, -58.50)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 3
+
+[node name="NorthLane920" type="Node3D" parent="Markers" unique_id=932956322 instance=ExtResource("20_r20")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 121.50, 13.09, -172.50)
+creature = "bristleback"
+variant = "pale_bristleback"
+count = 2
+
+[node name="NorthOrchard575" type="Node3D" parent="Markers" unique_id=480133366 instance=ExtResource("20_r20")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 15.22, -60.50)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 3

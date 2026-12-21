@@ -412,7 +412,10 @@
 		[1894.555,3166.958,0.698]
 	],
 	"groups": [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,2,1,14,1,1,1,14,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,2],
-	"dens": [],
+	"dens": [
+		{"name":"SouthOrchard561","creature":"hound","count":2,"at":[1919.5,3143.5],"variant":"holt_hound"},
+		{"name":"Wild9_16","creature":"strider","count":1,"at":[1817.0,3226.0],"variant":"grey_strider"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

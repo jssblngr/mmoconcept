@@ -23,6 +23,7 @@ func run():
 	world.join("Thorn",3)
 	var a = world.people.Mara
 	var b = world.people.Thorn
+	a.book.visits.append(a.book.RAW_STONE)
 	# Beside Sella in the west region (0.38c), then out on the open green.
 	var sella: Vector2 = preload("res://residents.gd").PEOPLE.care.place+Vector2(1.45,-.7)
 	var open: Vector2 = preload("res://tests/places.gd").OPEN

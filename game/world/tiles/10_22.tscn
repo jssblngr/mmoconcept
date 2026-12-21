@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="9_r9"]
 
 [node name="Tile" type="Node3D" unique_id=146960624]
 script = ExtResource("1_r1")
@@ -550,3 +551,11 @@ transform = Transform3D(-0.94659, 0, 0.36336, 0, 1.01394, 0, -0.36336, 0, -0.946
 
 [node name="BirchA34" type="Node3D" parent="Props" unique_id=912830898 instance=ExtResource("7_r7")]
 transform = Transform3D(1.39529, 0, -0.40009, 0, 1.45152, 0, 0.40009, 0, 1.39529, 130.43, 16.09, -86.96)
+
+[node name="Markers" type="Node3D" parent="." unique_id=95711360]
+
+[node name="Wild10_22" type="Node3D" parent="Markers" unique_id=1114026069 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 62.00, 14.78, -78.00)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 3

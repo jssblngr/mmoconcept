@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="7_r7"]
 
 [node name="Tile" type="Node3D" unique_id=912576755]
 script = ExtResource("1_r1")
@@ -459,3 +460,11 @@ transform = Transform3D(1.02209, 0, 0.25484, 0, 1.05338, 0, -0.25484, 0, 1.02209
 
 [node name="SpruceB37" type="Node3D" parent="Props" unique_id=312605536 instance=ExtResource("3_r3")]
 transform = Transform3D(0.92935, 0, 0.86663, 0, 1.27072, 0, -0.86663, 0, 0.92935, 173.79, 21.38, -131.95)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1006638598]
+
+[node name="Wild7_11" type="Node3D" parent="Markers" unique_id=91197080 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 137.00, 23.39, -145.00)
+creature = "hound"
+variant = "gloam_hound"
+count = 2

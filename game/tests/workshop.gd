@@ -351,8 +351,8 @@ func dens_and_residents():
 	for d in map.dens:
 		expected += d.count
 	var placed: Array = e.actors
-	# 0.39 aims for 60 to 100 creatures in the region (0.38c had 17).
-	check(placed.size()==expected and expected>=60 and expected<=100,"den markers add %d creatures" % placed.size())
+	# The Reach has enough dens for field and coastal routes.
+	check(placed.size()==expected and expected>=300 and expected<=400,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")

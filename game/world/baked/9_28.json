@@ -354,7 +354,10 @@
 		[1913.502,5527.151,1.141]
 	],
 	"groups": [1,1,3,3,3,2,1,1,1,1,1,1,2,3,1,1,1,3,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"River465","creature":"hound","count":1,"at":[1784.5,5558.5],"variant":"surf_hound"},
+		{"name":"Wild9_28","creature":"mossback","count":1,"at":[1896.0,5432.0],"variant":"lichen_mossback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

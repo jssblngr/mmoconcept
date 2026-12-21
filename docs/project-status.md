@@ -1,4 +1,22 @@
-# The Clearing · POC 0.42 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
+
+## 0.42.2 · The grain sheds and the Healer trial
+
+**Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.
+
+**Playtest.** Host and players need 0.42.2 together (protocol 14, map `eb60fdb656b2`, archive 11). The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
+
+**First walk.** Go northeast from the font through the malt yard to the [two grain sheds](art/penobay/grain_sheds.jpg). Try one grey rat and one brown rat separately. Stop at Bram and Ena before setting out. With two friends, follow the north beach to Moonpool. Have them take separate shore stones while you stand at the spring. Cross and follow the lanterns to [Pip’s pool](art/penobay/growing_pool.jpg). Take a moonstone back to Sella. [Measurements and checks](playtesting.md#0422--the-grain-sheds-and-the-healer-trial).
+
+## 0.42.1 · Leaving Pebblewick
+
+**Creator feedback.** The walk from town to Moonpool took five to eight minutes without an encounter. Exploring should become markedly riskier with distance. Keep the world continuous when entering buildings.
+
+**Implemented for playtest.** The first danger pass had 339 creatures in 176 dens, including a quick surf hound. Home locations and the mix of creatures determine risk. A newcomer and a veteran meet the same animals.
+
+**First walk.** With invincibility off, walk northeast from the font past Orris. Walk straight up to the [tavern porch](art/penobay/tavern_porch.jpg), through the [room](art/penobay/tavern_room.jpg) and out the opposite side. Try the other direction with a companion on the street. This building alone opens in this pass. [How it works](workshop.md#walk-in-buildings).
+
+After the first hunt try both previews at Sella before pledging. Bram lends a heavy sword hilt. Try one short fight with it and one without. Follow the north beach toward Moonpool, then try a wide detour around a pack. Check how long you have to see trouble and turn back. [Linux measurements and Mac checks](playtesting.md#0421--leaving-pebblewick).
 
 ## Stage 1 landscape review
 
@@ -6,7 +24,7 @@ Press **K** in solo play to explore without taking damage from creatures. The go
 
 [Western coast alongside the painting](art/penobay-west.jpg) · [Full region alongside the painting](art/penobay-comparison.jpg) · [Playtest results](playtesting.md#stage-1-landscape-review)
 
-The gold line marks the 236 authored tiles. Dark areas beyond it show distant terrain, including the connected headwaters. The three frontier roads remain closed. Keep the host and players on map `13bd71634d67` together. Protocol 12 and archive 11 are unchanged. A traveller saved on ground that has become water or solid scenery may reappear on nearby open ground or at the Font.
+The gold line marks the 236 authored tiles. Dark areas beyond it show distant terrain, including the connected headwaters. The three frontier roads remain closed. A traveller saved on ground that has become water or solid scenery may reappear on nearby open ground or at the Font.
 
 For a quick solo review, press **F9** to visit regions and **Shift+F9** to go back. Check the grain and farm lanes at play zoom, then walk the north beach fork up to the stone circle. The bluff rises to 37.4 m. Continue northeast toward the river bend or follow the coast to the stones. The mouth of Aroo’s River now meets the playable basin. WendFord crosses a separate arm of the southern wetlands. Its 40 m crossing still needs Pathfinding 1. The 30 m route to Ebbrock still needs Pathfinding 2.
 

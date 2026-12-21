@@ -114,8 +114,7 @@ func _ready():
 			continue
 		var model = preload("res://beast.gd").new()
 		add_child(model)
-		model.build(creature.definition)
-		model.show_state(creature,land)
+		model.visible = false
 		creatures.append(model)
 	add_child(hud)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -537,8 +536,9 @@ func present(travel: Vector2, dt: float):
 		var animal = fight.actors[i]
 		# Beyond the farthest corner at max zoom, keep simulating without posing.
 		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42:
-			creatures[i].visible = false
-			creatures[i].reset_stride()
+			if creatures[i].visible:
+				creatures[i].visible = false
+				creatures[i].reset_stride()
 		else:
 			creatures[i].show_state(animal,land,dt)
 	hud.queue_redraw()
@@ -563,7 +563,7 @@ func present(travel: Vector2, dt: float):
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
-		hint.text = Content.hint("choose_path") if book.learned() else Content.hint("first_steps")
+		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
 
 func sync_view():
 	var point: Vector2 = motion.point

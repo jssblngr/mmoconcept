@@ -407,6 +407,9 @@ func stage_hunt():
 	await until(func():return seen("Marakill") and seen("Thornkill"),"first hunt")
 	await settle()
 	var b = w.people.Thorn
+	# Stage the return from Pip. The three-person crossing runs in moonstone.gd.
+	b.book.visits.append(b.book.RAW_STONE)
+	b.changed = true
 	a.halt()
 	b.halt()
 	m.point = beside(m,"care")

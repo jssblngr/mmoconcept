@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="7_r7"]
 
 [node name="Tile" type="Node3D" unique_id=1548287553]
 script = ExtResource("1_r1")
@@ -32,3 +33,9 @@ transform = Transform3D(-0.20399, 0, 0.95969, 0, 0.98113, 0, -0.95969, 0, -0.203
 [node name="RegNEFrontier" type="Node3D" parent="Markers" unique_id=1407296072 instance=ExtResource("6_r6")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.00, 10.35, -28.00)
 region = "frontier_ne"
+
+[node name="NorthLane1360" type="Node3D" parent="Markers" unique_id=364850912 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 109.50, 10.40, -22.50)
+creature = "bristleback"
+variant = "black_bristleback"
+count = 2

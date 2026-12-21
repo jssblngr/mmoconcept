@@ -319,7 +319,10 @@
 		[2266.545,2775.269,0.88]
 	],
 	"groups": [2,1,1,1,1,1,1,1,1,1,1,2,2,2,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"SouthLane1395","creature":"bristleback","count":2,"at":[2158.5,2773.5],"variant":"black_bristleback"},
+		{"name":"SouthLane1515","creature":"hound","count":2,"at":[2267.5,2722.5],"variant":"surf_hound"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegSEFrontier","region":"frontier_se","at":[2280.0,2700.0]}

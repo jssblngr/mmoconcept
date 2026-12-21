@@ -321,7 +321,9 @@
 		[1875.53,5255.975,0.916]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3],
-	"dens": [],
+	"dens": [
+		{"name":"Wild9_27","creature":"strider","count":1,"at":[1840.0,5292.0],"variant":"crested_strider"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

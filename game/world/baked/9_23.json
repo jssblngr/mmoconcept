@@ -320,7 +320,9 @@
 		[1903.757,4591.531,1.369]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,2,1],
-	"dens": [],
+	"dens": [
+		{"name":"NorthOrchard356","creature":"bristleback","count":1,"at":[1858.5,4470.5],"variant":"bristleback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

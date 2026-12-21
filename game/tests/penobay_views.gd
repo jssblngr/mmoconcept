@@ -10,6 +10,10 @@ const SHOTS := [
 	["pebblewick_camp",   Vector2(1473.0, 3894.0), 20.0],
 	["pebblewick_yard",   Vector2(1490.0, 3928.0), 20.0],
 	["pebblewick_lane",   Vector2(1469.0, 3964.0), 21.0],
+	["tavern_porch",      Vector2(1471.15,3967.38), 18.0],
+	["tavern_room",       Vector2(1474,3978), 18.0],
+	["grain_sheds",      Vector2(1521,3994), 18.0],
+	["growing_pool",     Vector2(1445,6122), 18.0],
 	["north_farms",       Vector2(1514.0, 4362.0), 21.0],
 	["south_farms",       Vector2(1517.0, 3441.0), 22.0],
 	["north_fields",     Vector2(1494.0, 4334.0), 21.0],
@@ -83,6 +87,8 @@ func run():
 			scene.zoom = zoom
 			# Settle the lift at this location before capturing the view.
 			scene.vista.update(at,10.0)
+		if name_.begins_with("tavern_"):
+			await create_timer(.3).timeout
 		for _f in 3:
 			await process_frame
 		var img: Image = root.get_viewport().get_texture().get_image()

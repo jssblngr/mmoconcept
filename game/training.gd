@@ -45,6 +45,10 @@ static func standing(xp: Dictionary,unspent: int) -> float:
 # below its lesson, a little more well above you (capped), fading smoothly
 # to 0 once you are fade_over beyond it.
 static func teaching(at: float,lesson: float) -> float:
+	# Beyond the farm roads, let veterans keep learning from dangerous
+	# prey after outgrowing the mills. Keep the original early fade.
+	if at>10 and lesson>=10:
+		at = 10+3*log(1+(at-10)/3)
 	var gap := at-lesson
 	if gap<=0:
 		return 1.0+minf(STANDING.above_most,STANDING.above_per_rank*-gap)
@@ -64,6 +68,9 @@ static func ranks_with(xp: Dictionary,id: String) -> int:
 	return total
 
 static func teacher(role: String,skill: String) -> String:
+	# Before the pledge, Ena teaches the one skill both paths share.
+	if role=="Traveller" and skill=="Endurance":
+		return "spring"
 	for id in COURSES:
 		var course = COURSES[id]
 		if skill in course.skills and course.role in ["",role]:
@@ -78,6 +85,9 @@ static func threshold(level: int) -> int:
 
 static func batch(role: String,skill: String) -> int:
 	var id := teacher(role,skill)
+	if role=="Traveller" and skill=="Endurance":
+		# A set in progress must remain valid on either path.
+		return mini(batch("Fighter",skill),batch("Healer",skill))
 	# A legacy Traveller may still carry restricted material.
 	return COURSES[id].lessons if id else 2
 
@@ -89,6 +99,15 @@ static func cap(skill: String) -> int:
 		if COURSES[id].caps.has(skill):
 			return COURSES[id].caps[skill]
 	return 0
+
+# A blended lesson can finish a local speciality before its direct cap.
+# Round up so the final fractional benefit can still be earned.
+static func remaining(skill: String,xp: Dictionary) -> int:
+	var top := cap(skill)
+	if not top:
+		return -1
+	var held := effective(levels(xp)) if skill in ["Renewal","Pathfinding"] else levels(xp)
+	return maxi(0,ceili(top-held.get(skill,0.0)-1e-6))
 
 static func limit(role: String,skill: String,level: int) -> int:
 	if skill=="Fitness":
@@ -158,7 +177,8 @@ static func apply(p,role: String,xp: Dictionary):
 	var growth := float(total)/(100+total)
 	var e := RANKS
 	var at := effective(held)
-	p.vitality = 100+e.Endurance.health*at.Endurance+e.Fury.health*at.get("Fury",0.0)
+	p.vitality = 100+e.Endurance.health*at.Endurance+e.Fury.health*minf(at.get("Fury",0.0),cap("Fury"))
+	p.health = minf(p.health,p.vitality)
 	p.capacity = 100+e.Poise.balance*at.Poise
 	p.recovery = p.REGEN+e.Footwork.balance_per_second*at.Footwork
 	p.swing_cost = p.COST
@@ -167,6 +187,7 @@ static func apply(p,role: String,xp: Dictionary):
 		p.swing_cost -= 2
 	elif role=="Healer":
 		p.swing_cost += 1+26*growth
+	p.precision = at.Aim
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.dodge = e.Dodge.evasion_limit*(1-1/(1+e.Dodge.evasion*at.Dodge))
 	p.bonus_hit = 1-1/(1+e.Force.extra_damage*at.Force)

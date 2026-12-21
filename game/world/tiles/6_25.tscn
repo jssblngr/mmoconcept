@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
 
 [node name="Tile" type="Node3D" unique_id=1235210928]
 script = ExtResource("1_r1")
@@ -121,3 +122,11 @@ transform = Transform3D(0.62333, 0, -0.89021, 0, 1.08674, 0, 0.89021, 0, 0.62333
 
 [node name="SpruceA5" type="Node3D" parent="Props" unique_id=1452776799 instance=ExtResource("4_r4")]
 transform = Transform3D(-0.71976, 0, 1.35367, 0, 1.53313, 0, -1.35367, 0, -0.71976, 75.36, 22.33, -78.62)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1622315394]
+
+[node name="Wild6_25" type="Node3D" parent="Markers" unique_id=1536414347 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 112.00, 21.80, -22.00)
+creature = "strider"
+variant = "grey_strider"
+count = 1

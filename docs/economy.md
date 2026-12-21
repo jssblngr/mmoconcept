@@ -1,10 +1,11 @@
-# Kettlewick and Gullcross tuning · 0.40
+# The Clearing · Economy and training · 0.42.2
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
 | Source | Outcome | Purpose |
 | --- | --- | --- |
 | Granary rat | 9% one sun barley, otherwise empty | Nib pays two brass glints for grain for the kettle |
+| Mill rat or vicious rat | 12% one sun barley | Both count toward Orris’s first wage |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
@@ -25,6 +26,44 @@ See the [teacher list](player-guide.md#training) and [coefficients](../game/data
 The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. One full specialist rank grants 8 Spirit, 0.25 Spirit per second or 8% of base healing speed respectively. Solace independently adds 8% of base self-care speed. Mending tops out at four times base speed to keep concurrent care affordable. Renewal adds 0.01 Health per second per rank up to 0.25 per second while alive.
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
+
+## 0.42.2 · Training near home
+
+The two sheds each have three grey rats and one brown rat. Both reuse the rodent mesh. Grey rats notice you inside 1.85 m. Brown rats charge from 6.2 m and lower the chance of evading a bite by 5.5 percentage points. The brown rat has one extra Health. A longer pause between its bites gives a new player time for the third swing.
+
+Grey and brown rats teach 40 and 60 practice respectively, fading over the last five ranks before 60 and 80 total ranks. This applies to direct and shared practice. Count completed ranks plus the ranks saved practice would buy in one skill. Keep that total as a floor when untraining. The player sees the usual kill messages. These limits are tuning for the sheds only. Bram’s Fitness and Renewal top out at 32 ranks together. Ena offers Endurance to Travellers in sets that fit either profession.
+
+Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
+
+## 0.42.1 · Practice and group play
+
+Ommet’s first untraining of 2,080 invested practice leaves 1,456. The first Poise set takes 600. The other 856 survive saving and can pay for another set. Only new gains can overflow. A partial rank made redundant by a blend or earlier curriculum returns to the reserve. Varn checks completed training. Creature rewards still account for saved practice and the standing preserved by untraining.
+
+Current local limits are Pathfinding 2, Fury 5, Challenge 10, Reach 12, Surge 14 and Renewal 25. Tidewalking contributes to the effective limits for Pathfinding and Renewal. Previously finished ranks remain on record. Fury stops charging Health at the same point its benefit ends.
+
+**Helping.** Challenge must redirect an active pursuit away from a connected companion and take the attack within three seconds. A dodge counts. A substantial bite opens a claim on eight Health of effective care. Each point can be assigned once, in creature roster order. When the eight are restored, helpers who supplied at least four each qualify. Circle uses what actually reached each secondary patient. The existing ten-second and nine-metre limits at the kill still apply.
+
+**Current group experiment.** Each Fighter has Fitness 6. Both Healers have Fitness 2, Renewal 3, Spirit 2, Reach 2 and Mending 3. The specialist adds Raising 4. This measures the value of adding those lessons, with a larger total investment. The test isolates two dens and sets spawn seeds before choosing the approach. Each row uses 40 server simulations with the same starting lines and a 150-second limit. Compare within this table. The older results below used different builds and starting points.
+
+| Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
+|---|---|---:|---:|---:|---:|---:|
+| Two Fighters | the Holt hounds | 0 | 37 | 3 | 0 | 0 |
+| Two Fighters | a plain mossback | 7 | 33 | 0 | 0 | 0 |
+| Two Fighters and a Healer without Raising | the Holt hounds | 2 | 37 | 1 | 2 | 2 |
+| Two Fighters and a Healer without Raising | a plain mossback | 17 | 23 | 0 | 0 | 0 |
+| Two Fighters and a Healer with Raising | the Holt hounds | 40 | 0 | 0 | 46 | 39 |
+| Two Fighters and a Healer with Raising | a plain mossback | 40 | 0 | 0 | 8 | 8 |
+
+**Position and equipment.** In the optional formation experiment both Fighters approached the nearest enemy directly or aimed 1.45 m to opposite sides before closing in. All runs with a raising Healer ended cleanly. These are mean seconds until the party finished, including time spent raising fallen companions.
+
+| Encounter | Direct | Direct with heavy hilts | Flanking | Flanking with heavy hilts |
+| --- | ---: | ---: | ---: | ---: |
+| Holt hounds | 15.9 | 16.7 | 7.3 | 8.7 |
+| Plain mossback | 16.8 | 19.9 | 6.1 | 6.6 |
+
+Against the mossback, both Fighters learned in 8/40 direct runs and 40/40 when flanking with ordinary grips. With heavy hilts the counts were 13/40 and 40/40. Try changing approach first when a companion struggles to reach the creature.
+
+Bram’s loan is free and reversible. At 95% Balance or higher a landed swing deals two damage, capped at the normal double blow. Every swing costs six additional Balance. This saves a swing against a two-Health stoat, but the longer group fights above took more time. Watch whether players find the opening worth the cost before adding further fittings. The surf hound also gets a 1.1-second evasion window after biting. Aim reduces that extra chance to evade from 35% to 8.75% at three effective ranks.
 
 ## 0.40 · Teachers, raising and untraining
 

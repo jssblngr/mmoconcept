@@ -1,13 +1,13 @@
 {
 	"about": "Guidance for new travellers: the hint at the bottom of the screen, the satchel's reminders and Sella's directions. The words on the left are internal ids: leave them as they are. Write {id} with an id from names.json to use a place name. If you move the font, the rats or Bram, keep the directions here true.",
 	"hints": {
-		"first_steps": "Click to steer   ·   Press into a rat at the malt yard east of {font}, then visit Sella to choose a path",
+		"first_steps": "Click to steer   ·   Press into a rat at the malt yard northeast of {font}, then visit Sella to choose a path",
 		"choose_path": "Choose a path with Sella at {font}   ·   You may stay a Traveller",
-		"satchel_first_steps": "Hunt a rat at the malt yard east of {font}, then see Sella",
+		"satchel_first_steps": "Hunt a rat at the malt yard northeast of {font}, then see Sella",
 		"satchel_choose_path": "Choose a path with Sella at {font}",
 		"ledger_empty": "Visit Bram by the yard",
-		"ledger_empty_where": "south-west of {font}, by the drill yard.",
-		"sella_first_hunt": "Try a hunt before you choose. East along the street from {font}, steer into a rat in the malt yard. Come back when it falls.",
-		"sella_before_path": "First, head east along the street to the malt yard. Steer into a rat until it falls. Then come back to me."
+		"ledger_empty_where": "south-east of {font}, by the drill yard.",
+		"sella_first_hunt": "Try the malt yard northeast of {font} before pledging as a Fighter. The old sheds beyond have teeth. For healing, ask me about Moonpool.",
+		"sella_before_path": "First, head northeast to the malt yard. Steer into a rat until it falls. Then come back to me."
 	}
 }

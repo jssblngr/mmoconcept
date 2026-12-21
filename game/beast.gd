@@ -81,6 +81,8 @@ func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
 	oval(a.lerp(b,.5),Vector3(r,a.distance_to(b)*overlap,r),c,Basis(Quaternion(Vector3.UP,a.direction_to(b))))
 
 func show_state(s,land,dt:=0.0):
+	if not multimesh:
+		build(s.definition)
 	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
 	coat = s.definition.tint
 	size = s.definition.scale

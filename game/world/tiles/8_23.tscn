@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
 
 [node name="Tile" type="Node3D" unique_id=1920763378]
 script = ExtResource("1_r1")
@@ -181,3 +182,9 @@ transform = Transform3D(0.48311, 0, 0.64111, 0, 0.80276, 0, -0.64111, 0, 0.48311
 [node name="RegNorthFarms" type="Node3D" parent="Markers" unique_id=1491294606 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 12.12, -144.00)
 region = "north_farms"
+
+[node name="NorthLane590" type="Node3D" parent="Markers" unique_id=222146330 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 121.50, 12.44, -98.50)
+creature = "bristleback"
+variant = "bristleback"
+count = 1

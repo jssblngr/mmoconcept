@@ -34,7 +34,7 @@
 			"title": "Bram  ·  Road guard",
 			"cut": "",
 			"size": [1.19, 1.08, 1.19],
-			"hello": "I’ll give you seven lessons. That’s all I can teach you in Fitness. Renewal slowly heals you. Press L to start.",
+			"hello": "I teach Fitness and Renewal. Press L to train. Try the old grain sheds northeast of here. Ena teaches Endurance even before you choose a path.",
 			"topics": {
 				"Where are the specialists?": "South of me. Kest and Orla train Fighters to the west. Ena and Tovin teach Healers to the east."
 			}
@@ -79,7 +79,7 @@
 			"size": [1.29, 0.97, 1.24],
 			"hello": "Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 			"topics": {
-				"Any work?": "Three fewer rats in the malt house and I’ll pay three glints, once. East past the font. Nib buys any sound barley.",
+				"Any work?": "Three rats for three glints, once. East of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
 				"Why the empty malt house?": "When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",
 				"Who stitched that hem?": "Someone who likes the sound of the surf more than the sound of my customers. Look for purple thread."
 			}
@@ -177,12 +177,31 @@
 			"hello": "That hide. Took it yourself? Then sit. I’ll teach you how a hound thinks, which is mostly about you.",
 			"topics": {}
 		},
+		"moonwright": {
+			"title": "Pip  ·  Moonstone grower",
+			"cut": "loom",
+			"size": [
+				1.09,
+				1.05,
+				1.09
+			],
+			"look": {
+				"body": "halfling_f",
+				"wool": "6447a4",
+				"skin": "ba785e",
+				"hair": "9de5d5"
+			},
+			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
+			"topics": {
+				"How do you grow a stone?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep."
+			}
+		},
 		"tidekeeper": {
 			"title": "Seren  ·  Tidekeeper",
 			"cut": "loom",
 			"size": [0.95, 1.05, 0.95],
 			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
-			"hello": "The water let you through. It does that for those who listen together. I teach the walk of the shallows.",
+			"hello": "I teach the walk of the shallows. Looking for a moonstone? Follow the lanterns north to Pip’s pool on the hill.",
 			"topics": {}
 		},
 		"unweaver": {

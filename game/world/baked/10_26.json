@@ -312,7 +312,9 @@
 		[1989.326,5040.205,0.737]
 	],
 	"groups": [3,1,1,1,1,1,2,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Wild10_26","creature":"hound","count":2,"at":[1953.0,5049.0],"variant":"holt_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

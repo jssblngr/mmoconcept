@@ -15,6 +15,118 @@
 	"dens": [
 		{
 			"at": [
+				983.5,
+				2097.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "SouthTide2100",
+			"tile": [
+				5,
+				10
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1127.0,
+				2056.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild5_10",
+			"tile": [
+				5,
+				10
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				1280.0,
+				2079.0
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Wild6_10",
+			"tile": [
+				6,
+				10
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1105.5,
+				2294.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "SouthTide1850",
+			"tile": [
+				5,
+				11
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1072.5,
+				2173.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "SouthTide1980",
+			"tile": [
+				5,
+				11
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1481.0,
+				2257.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild7_11",
+			"tile": [
+				7,
+				11
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				1601.0,
+				2230.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_11",
+			"tile": [
+				8,
+				11
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1758.0,
+				2283.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild9_11",
+			"tile": [
+				9,
+				11
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
 				1012.0,
 				2380.0
 			],
@@ -26,6 +138,342 @@
 				12
 			],
 			"variant": "cove_crab: 3, great_crab: 1"
+		},
+		{
+			"at": [
+				1055.5,
+				2419.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "SouthTide1715",
+			"tile": [
+				5,
+				12
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1283.0,
+				2405.0
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Wild6_12",
+			"tile": [
+				6,
+				12
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1477.0,
+				2404.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild7_12",
+			"tile": [
+				7,
+				12
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1614.0,
+				2398.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_12",
+			"tile": [
+				8,
+				12
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1836.0,
+				2436.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild9_12",
+			"tile": [
+				9,
+				12
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				934.5,
+				2675.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "SouthTide1430",
+			"tile": [
+				4,
+				13
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				980.5,
+				2542.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "SouthTide1570",
+			"tile": [
+				5,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1079.0,
+				2637.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild5_13",
+			"tile": [
+				5,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1293.0,
+				2551.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild6_13",
+			"tile": [
+				6,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1381.0,
+				2610.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild7_13",
+			"tile": [
+				7,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1613.0,
+				2629.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild8_13",
+			"tile": [
+				8,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1874.0,
+				2655.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild9_13",
+			"tile": [
+				9,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1964.0,
+				2653.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild10_13",
+			"tile": [
+				10,
+				13
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				2155.0,
+				2661.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild11_13",
+			"tile": [
+				11,
+				13
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				999.5,
+				2801.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "SouthTide1275",
+			"tile": [
+				5,
+				14
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1098.0,
+				2742.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild5_14",
+			"tile": [
+				5,
+				14
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1246.0,
+				2738.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild6_14",
+			"tile": [
+				6,
+				14
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				1423.0,
+				2830.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild7_14",
+			"tile": [
+				7,
+				14
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				1559.0,
+				2846.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_14",
+			"tile": [
+				8,
+				14
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1799.0,
+				2733.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild9_14",
+			"tile": [
+				9,
+				14
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2028.5,
+				2847.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "SouthLane1245",
+			"tile": [
+				10,
+				14
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1976.0,
+				2753.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild10_14",
+			"tile": [
+				10,
+				14
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2158.5,
+				2773.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "SouthLane1395",
+			"tile": [
+				11,
+				14
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				2267.5,
+				2722.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "SouthLane1515",
+			"tile": [
+				11,
+				14
+			],
+			"variant": "surf_hound"
 		},
 		{
 			"at": [
@@ -43,6 +491,62 @@
 		},
 		{
 			"at": [
+				992.5,
+				2932.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "SouthTide1120",
+			"tile": [
+				5,
+				15
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1111.0,
+				2942.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild5_15",
+			"tile": [
+				5,
+				15
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1207.0,
+				3012.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild6_15",
+			"tile": [
+				6,
+				15
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1491.0,
+				3010.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild7_15",
+			"tile": [
+				7,
+				15
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
 				1680.0,
 				2910.0
 			],
@@ -54,6 +558,174 @@
 				15
 			],
 			"variant": "bristleback: 3, pale_bristleback: 1"
+		},
+		{
+			"at": [
+				1797.5,
+				3047.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "SouthLane935",
+			"tile": [
+				9,
+				15
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1902.5,
+				2937.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "SouthLane1090",
+			"tile": [
+				9,
+				15
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2027.0,
+				3005.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild10_15",
+			"tile": [
+				10,
+				15
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1049.5,
+				3235.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "SouthTide780",
+			"tile": [
+				5,
+				16
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				962.5,
+				3085.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "SouthTide955",
+			"tile": [
+				5,
+				16
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1214.0,
+				3236.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild6_16",
+			"tile": [
+				6,
+				16
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1408.0,
+				3192.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild7_16",
+			"tile": [
+				7,
+				16
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1700.5,
+				3187.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "SouthLane765",
+			"tile": [
+				8,
+				16
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1919.5,
+				3143.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "SouthOrchard561",
+			"tile": [
+				9,
+				16
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1817.0,
+				3226.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild9_16",
+			"tile": [
+				9,
+				16
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				2017.0,
+				3225.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild10_16",
+			"tile": [
+				10,
+				16
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2277.0,
+				3173.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild11_16",
+			"tile": [
+				11,
+				16
+			],
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -71,6 +743,76 @@
 		},
 		{
 			"at": [
+				1162.5,
+				3375.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "SouthTide600",
+			"tile": [
+				6,
+				17
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1284.0,
+				3306.0
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "Wild6_17",
+			"tile": [
+				6,
+				17
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1513.0,
+				3330.0
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "Wild7_17",
+			"tile": [
+				7,
+				17
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1622.5,
+				3349.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "SouthLane585",
+			"tile": [
+				8,
+				17
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1704.5,
+				3445.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "SouthOrchard148",
+			"tile": [
+				8,
+				17
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
 				1790.0,
 				3330.0
 			],
@@ -85,12 +827,110 @@
 		},
 		{
 			"at": [
+				1846.5,
+				3352.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "SouthOrchard340",
+			"tile": [
+				9,
+				17
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2066.0,
+				3350.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild10_17",
+			"tile": [
+				10,
+				17
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				2179.0,
+				3285.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild11_17",
+			"tile": [
+				11,
+				17
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1236.5,
+				3567.5
+			],
+			"count": 3.0,
+			"creature": "crab",
+			"name": "SouthTide390",
+			"tile": [
+				6,
+				18
+			],
+			"variant": "shingle_crab"
+		},
+		{
+			"at": [
+				1318.0,
+				3618.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild6_18",
+			"tile": [
+				6,
+				18
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
 				1570.0,
 				3560.0
 			],
 			"count": 4.0,
 			"creature": "hare",
 			"name": "SouthFarmHares",
+			"tile": [
+				8,
+				18
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1539.5,
+				3525.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "SouthLane390",
+			"tile": [
+				8,
+				18
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1686.0,
+				3609.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild8_18",
 			"tile": [
 				8,
 				18
@@ -127,6 +967,20 @@
 		},
 		{
 			"at": [
+				2032.0,
+				3517.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild10_18",
+			"tile": [
+				10,
+				18
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
 				2220.0,
 				3620.0
 			],
@@ -141,6 +995,76 @@
 		},
 		{
 			"at": [
+				2255.0,
+				3521.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild11_18",
+			"tile": [
+				11,
+				18
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1307.5,
+				3738.5
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "SouthTide205",
+			"tile": [
+				6,
+				19
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1192.0,
+				3669.0
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "Wild6_19",
+			"tile": [
+				6,
+				19
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1460.5,
+				3718.5
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "SouthLane182",
+			"tile": [
+				7,
+				19
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1844.0,
+				3713.0
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "Wild9_19",
+			"tile": [
+				9,
+				19
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
 				2080.0,
 				3710.0
 			],
@@ -152,6 +1076,20 @@
 				19
 			],
 			"variant": "mossback"
+		},
+		{
+			"at": [
+				1947.0,
+				3729.0
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "Wild10_19",
+			"tile": [
+				10,
+				19
+			],
+			"variant": "reed_stoat"
 		},
 		{
 			"at": [
@@ -225,6 +1163,62 @@
 		},
 		{
 			"at": [
+				1519.0,
+				3995.0
+			],
+			"count": 3.0,
+			"creature": "mill_rat",
+			"name": "EastMillRats",
+			"tile": [
+				7,
+				20
+			],
+			"variant": "mill_rat"
+		},
+		{
+			"at": [
+				1527.0,
+				3998.0
+			],
+			"count": 1.0,
+			"creature": "mill_rat",
+			"name": "EastMillBurrow",
+			"tile": [
+				7,
+				20
+			],
+			"variant": "vicious_rat"
+		},
+		{
+			"at": [
+				1544.0,
+				4000.0
+			],
+			"count": 3.0,
+			"creature": "mill_rat",
+			"name": "UpperMillRats",
+			"tile": [
+				8,
+				20
+			],
+			"variant": "mill_rat"
+		},
+		{
+			"at": [
+				1552.0,
+				4003.0
+			],
+			"count": 1.0,
+			"creature": "mill_rat",
+			"name": "UpperMillBurrow",
+			"tile": [
+				8,
+				20
+			],
+			"variant": "vicious_rat"
+		},
+		{
+			"at": [
 				1780.0,
 				3860.0
 			],
@@ -236,6 +1230,48 @@
 				20
 			],
 			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1808.5,
+				3924.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "EastLane312",
+			"tile": [
+				9,
+				20
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1981.5,
+				3918.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "EastLane485",
+			"tile": [
+				10,
+				20
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1939.0,
+				4005.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild10_20",
+			"tile": [
+				10,
+				20
+			],
+			"variant": "field_hare"
 		},
 		{
 			"at": [
@@ -253,6 +1289,104 @@
 		},
 		{
 			"at": [
+				2121.5,
+				3909.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "EastLane625",
+			"tile": [
+				11,
+				20
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2311.5,
+				3904.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "EastLane815",
+			"tile": [
+				12,
+				20
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1310.5,
+				4116.5
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "NorthTide188",
+			"tile": [
+				6,
+				21
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1474.5,
+				4164.5
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "NorthLane195",
+			"tile": [
+				7,
+				21
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1703.0,
+				4174.0
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "Wild8_21",
+			"tile": [
+				8,
+				21
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1896.0,
+				4203.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild9_21",
+			"tile": [
+				9,
+				21
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1950.0,
+				4111.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild10_21",
+			"tile": [
+				10,
+				21
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
 				2150.0,
 				4040.0
 			],
@@ -264,6 +1398,62 @@
 				21
 			],
 			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				2212.0,
+				4204.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild11_21",
+			"tile": [
+				11,
+				21
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1022.0,
+				4325.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild5_22",
+			"tile": [
+				5,
+				22
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1229.5,
+				4265.5
+			],
+			"count": 3.0,
+			"creature": "crab",
+			"name": "NorthTide360",
+			"tile": [
+				6,
+				22
+			],
+			"variant": "shingle_crab"
+		},
+		{
+			"at": [
+				1371.0,
+				4306.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild7_22",
+			"tile": [
+				7,
+				22
+			],
+			"variant": "field_hare"
 		},
 		{
 			"at": [
@@ -281,6 +1471,48 @@
 		},
 		{
 			"at": [
+				1560.5,
+				4344.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "NorthLane395",
+			"tile": [
+				8,
+				22
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1694.5,
+				4354.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "NorthOrchard135",
+			"tile": [
+				8,
+				22
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1642.0,
+				4244.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild8_22",
+			"tile": [
+				8,
+				22
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
 				1760.0,
 				4350.0
 			],
@@ -295,6 +1527,34 @@
 		},
 		{
 			"at": [
+				1982.0,
+				4302.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild10_22",
+			"tile": [
+				10,
+				22
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2241.0,
+				4305.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild11_22",
+			"tile": [
+				11,
+				22
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
 				1042.0,
 				4440.0
 			],
@@ -306,6 +1566,174 @@
 				23
 			],
 			"variant": "shingle_crab"
+		},
+		{
+			"at": [
+				1100.5,
+				4597.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "NorthTide720",
+			"tile": [
+				5,
+				23
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1162.5,
+				4425.5
+			],
+			"count": 2.0,
+			"creature": "stoat",
+			"name": "NorthTide535",
+			"tile": [
+				6,
+				23
+			],
+			"variant": "reed_stoat"
+		},
+		{
+			"at": [
+				1214.0,
+				4574.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild6_23",
+			"tile": [
+				6,
+				23
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1438.0,
+				4502.0
+			],
+			"count": 2.0,
+			"creature": "hare",
+			"name": "Wild7_23",
+			"tile": [
+				7,
+				23
+			],
+			"variant": "field_hare"
+		},
+		{
+			"at": [
+				1657.5,
+				4514.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "NorthLane590",
+			"tile": [
+				8,
+				23
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1858.5,
+				4470.5
+			],
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "NorthOrchard356",
+			"tile": [
+				9,
+				23
+			],
+			"variant": "bristleback"
+		},
+		{
+			"at": [
+				1976.0,
+				4565.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild10_23",
+			"tile": [
+				10,
+				23
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				2141.0,
+				4522.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild11_23",
+			"tile": [
+				11,
+				23
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1017.5,
+				4750.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "NorthTide895",
+			"tile": [
+				5,
+				24
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1114.0,
+				4717.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild5_24",
+			"tile": [
+				5,
+				24
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1207.0,
+				4664.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild6_24",
+			"tile": [
+				6,
+				24
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1371.0,
+				4755.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild7_24",
+			"tile": [
+				7,
+				24
+			],
+			"variant": "pale_bristleback"
 		},
 		{
 			"at": [
@@ -337,6 +1765,76 @@
 		},
 		{
 			"at": [
+				1743.5,
+				4666.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "NorthLane765",
+			"tile": [
+				9,
+				24
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1849.5,
+				4780.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "NorthLane920",
+			"tile": [
+				9,
+				24
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1898.5,
+				4668.5
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "NorthOrchard575",
+			"tile": [
+				9,
+				24
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2042.0,
+				4764.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild10_24",
+			"tile": [
+				10,
+				24
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				2269.0,
+				4631.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild11_24",
+			"tile": [
+				11,
+				24
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
 				904.0,
 				4910.0
 			],
@@ -348,6 +1846,76 @@
 				25
 			],
 			"variant": "shingle_crab: 4, cove_crab: 1"
+		},
+		{
+			"at": [
+				960.5,
+				4904.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "NorthTide1060",
+			"tile": [
+				5,
+				25
+			],
+			"variant": "pale_bristleback"
+		},
+		{
+			"at": [
+				1116.0,
+				4933.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild5_25",
+			"tile": [
+				5,
+				25
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1264.0,
+				4822.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild6_25",
+			"tile": [
+				6,
+				25
+			],
+			"variant": "grey_strider"
+		},
+		{
+			"at": [
+				1466.0,
+				4959.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild7_25",
+			"tile": [
+				7,
+				25
+			],
+			"variant": "dusk_stoat"
+		},
+		{
+			"at": [
+				1581.0,
+				4878.0
+			],
+			"count": 3.0,
+			"creature": "stoat",
+			"name": "Wild8_25",
+			"tile": [
+				8,
+				25
+			],
+			"variant": "dusk_stoat"
 		},
 		{
 			"at": [
@@ -365,6 +1933,356 @@
 		},
 		{
 			"at": [
+				1838.5,
+				4891.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "NorthOrchard815",
+			"tile": [
+				9,
+				25
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1986.5,
+				4872.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "NorthLane1085",
+			"tile": [
+				10,
+				25
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2026.0,
+				4970.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild10_25",
+			"tile": [
+				10,
+				25
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2115.5,
+				4957.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "NorthLane1240",
+			"tile": [
+				11,
+				25
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				2206.0,
+				4819.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild11_25",
+			"tile": [
+				11,
+				25
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				963.5,
+				5065.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "NorthTide1225",
+			"tile": [
+				5,
+				26
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1082.0,
+				5055.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild5_26",
+			"tile": [
+				5,
+				26
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1174.0,
+				5111.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild6_26",
+			"tile": [
+				6,
+				26
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				1429.0,
+				5095.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild7_26",
+			"tile": [
+				7,
+				26
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1601.5,
+				5041.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "Bluff145",
+			"tile": [
+				8,
+				26
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1654.0,
+				5149.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_26",
+			"tile": [
+				8,
+				26
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1857.0,
+				5139.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild9_26",
+			"tile": [
+				9,
+				26
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1953.0,
+				5049.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild10_26",
+			"tile": [
+				10,
+				26
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				2221.5,
+				5014.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "NorthLane1360",
+			"tile": [
+				11,
+				26
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1012.5,
+				5213.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "NorthTide1380",
+			"tile": [
+				5,
+				27
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				996.5,
+				5342.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "NorthTide1510",
+			"tile": [
+				5,
+				27
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1323.5,
+				5290.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Bluff535",
+			"tile": [
+				6,
+				27
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1175.5,
+				5334.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "Bluff690",
+			"tile": [
+				6,
+				27
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1233.0,
+				5232.0
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Wild6_27",
+			"tile": [
+				6,
+				27
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1495.5,
+				5185.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Bluff324",
+			"tile": [
+				7,
+				27
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1407.0,
+				5338.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild7_27",
+			"tile": [
+				7,
+				27
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				1551.5,
+				5346.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "River140",
+			"tile": [
+				8,
+				27
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1682.0,
+				5348.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_27",
+			"tile": [
+				8,
+				27
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1840.0,
+				5292.0
+			],
+			"count": 1.0,
+			"creature": "strider",
+			"name": "Wild9_27",
+			"tile": [
+				9,
+				27
+			],
+			"variant": "crested_strider"
+		},
+		{
+			"at": [
+				1967.0,
+				5343.0
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Wild10_27",
+			"tile": [
+				10,
+				27
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
 				1140.0,
 				5480.0
 			],
@@ -379,6 +2297,132 @@
 		},
 		{
 			"at": [
+				1029.5,
+				5478.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "NorthTide1650",
+			"tile": [
+				5,
+				28
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1323.0,
+				5422.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild6_28",
+			"tile": [
+				6,
+				28
+			],
+			"variant": "holt_hound"
+		},
+		{
+			"at": [
+				1463.0,
+				5477.0
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Wild7_28",
+			"tile": [
+				7,
+				28
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1663.5,
+				5460.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "River300",
+			"tile": [
+				8,
+				28
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1566.0,
+				5545.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_28",
+			"tile": [
+				8,
+				28
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				1784.5,
+				5558.5
+			],
+			"count": 1.0,
+			"creature": "hound",
+			"name": "River465",
+			"tile": [
+				9,
+				28
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1896.0,
+				5432.0
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "Wild9_28",
+			"tile": [
+				9,
+				28
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1109.5,
+				5572.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "NorthTide1780",
+			"tile": [
+				5,
+				29
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				1047.0,
+				5741.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild5_29",
+			"tile": [
+				5,
+				29
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
 				1240.0,
 				5720.0
 			],
@@ -390,9 +2434,107 @@
 				29
 			],
 			"variant": "shingle_crab"
+		},
+		{
+			"at": [
+				1208.5,
+				5639.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "NorthTide1900",
+			"tile": [
+				6,
+				29
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1325.5,
+				5697.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "NorthTide2030",
+			"tile": [
+				6,
+				29
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				1477.0,
+				5715.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild7_29",
+			"tile": [
+				7,
+				29
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				1628.0,
+				5638.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild8_29",
+			"tile": [
+				8,
+				29
+			],
+			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				1393.5,
+				5807.5
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "NorthTide2165",
+			"tile": [
+				7,
+				30
+			],
+			"variant": "surf_hound"
+		},
+		{
+			"at": [
+				1426.5,
+				5901.5
+			],
+			"count": 1.0,
+			"creature": "mossback",
+			"name": "NorthTide2265",
+			"tile": [
+				7,
+				30
+			],
+			"variant": "lichen_mossback"
+		},
+		{
+			"at": [
+				2015.0,
+				5820.0
+			],
+			"count": 2.0,
+			"creature": "hound",
+			"name": "Wild10_30",
+			"tile": [
+				10,
+				30
+			],
+			"variant": "surf_hound"
 		}
 	],
-	"digest": "13bd71634d67717e6d55af0e93948d6f54cded2b595f4c7635ab764b129e9783",
+	"digest": "eb60fdb656b207924667787d936624f1cc7b75d8ae43d8ed595a28e11d7954bf",
 	"extent": [
 		384.0,
 		1728.0,
@@ -867,6 +3009,18 @@
 			],
 			"name": "Seren",
 			"resident": "tidekeeper",
+			"tile": [
+				7,
+				31
+			]
+		},
+		{
+			"at": [
+				1444.0,
+				6124.0
+			],
+			"name": "Pip",
+			"resident": "moonwright",
 			"tile": [
 				7,
 				31

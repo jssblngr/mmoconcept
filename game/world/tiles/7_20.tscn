@@ -38,12 +38,15 @@
 [ext_resource type="PackedScene" uid="uid://bc714p6ssyiwv" path="res://props/village/cart.tscn" id="36_r36"]
 [ext_resource type="PackedScene" uid="uid://5gx76nxst1dd" path="res://props/goods/barrel_b.tscn" id="37_r37"]
 [ext_resource type="PackedScene" uid="uid://dttvh8lj778y5" path="res://props/goods/crate_b.tscn" id="38_r38"]
-[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="39_r39"]
-[ext_resource type="PackedScene" uid="uid://bchb4wr0ojwj" path="res://world/markers/font.tscn" id="40_r40"]
-[ext_resource type="PackedScene" uid="uid://cq5muxiicdi4d" path="res://world/markers/arrival.tscn" id="41_r41"]
-[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="42_r42"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="43_r43"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="44_r44"]
+[ext_resource type="PackedScene" uid="uid://d0un8ksi43dch" path="res://props/buildings/cabin_log.tscn" id="39_r39"]
+[ext_resource type="PackedScene" uid="uid://b5lp54p2cqxt4" path="res://props/goods/basket_lidded.tscn" id="40_r40"]
+[ext_resource type="PackedScene" uid="uid://d13443fh21d0w" path="res://props/wood/log_fallen.tscn" id="41_r41"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="42_r42"]
+[ext_resource type="PackedScene" uid="uid://bchb4wr0ojwj" path="res://world/markers/font.tscn" id="43_r43"]
+[ext_resource type="PackedScene" uid="uid://cq5muxiicdi4d" path="res://world/markers/arrival.tscn" id="44_r44"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="45_r45"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="46_r46"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="47_r47"]
 
 [node name="Tile" type="Node3D" unique_id=1090396558]
 script = ExtResource("1_r1")
@@ -473,7 +476,7 @@ transform = Transform3D(-1.26859, 0, 0.46173, 0, 1.35000, 0, -0.46173, 0, -1.268
 transform = Transform3D(1.10586, 0, 0.77433, 0, 1.35000, 0, -0.77433, 0, 1.10586, 134.00, 4.57, -109.00)
 
 [node name="SaltAndLantern" type="Node3D" parent="Props" unique_id=1958976022 instance=ExtResource("15_r15")]
-transform = Transform3D(1.59378, 0, -0.42705, 0, 1.65000, 0, 0.42705, 0, 1.59378, 130.00, 4.66, -138.00)
+transform = Transform3D(1.59378, 0, -0.42705, 0, 1.65000, 0, 0.42705, 0, 1.59378, 130.00, 4.95, -138.00)
 
 [node name="PicnicTable1" type="Node3D" parent="Props" unique_id=1780388459 instance=ExtResource("16_r16")]
 transform = Transform3D(0.96593, 0, -0.25882, 0, 1.00000, 0, 0.25882, 0, 0.96593, 141.00, 4.81, -127.00)
@@ -876,6 +879,24 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 [node name="CrateB1" type="Node3D" parent="Props" unique_id=109184719 instance=ExtResource("38_r38")]
 transform = Transform3D(0.96593, 0, 0.25882, 0, 1.00000, 0, -0.25882, 0, 0.96593, 70.00, 3.61, -85.00)
 
+[node name="EastMillStore" type="Node3D" parent="Props" unique_id=1952174853 instance=ExtResource("39_r39")]
+transform = Transform3D(1.32050, 0, -0.28068, 0, 1.35000, 0, 0.28068, 0, 1.32050, 170.00, 7.88, -160.00)
+
+[node name="EastMillBay" type="Node3D" parent="Props" unique_id=84020521 instance=ExtResource("35_r35")]
+transform = Transform3D(1.38638, 0, 0.19484, 0, 1.40000, 0, -0.19484, 0, 1.38638, 177.00, 8.15, -159.00)
+
+[node name="EastMillCrate" type="Node3D" parent="Props" unique_id=72717784 instance=ExtResource("38_r38")]
+transform = Transform3D(1.26859, 0, 0.46173, 0, 1.35000, 0, -0.46173, 0, 1.26859, 171.00, 7.68, -156.00)
+
+[node name="EastMillBasket" type="Node3D" parent="Props" unique_id=1096566695 instance=ExtResource("40_r40")]
+transform = Transform3D(1.40000, 0, 0.00000, 0, 1.40000, 0, -0.00000, 0, 1.40000, 170.00, 7.62, -156.00)
+
+[node name="EastMillBarrel" type="Node3D" parent="Props" unique_id=809816344 instance=ExtResource("18_r18")]
+transform = Transform3D(1.15831, 0, -0.59019, 0, 1.30000, 0, 0.59019, 0, 1.15831, 179.00, 8.24, -159.00)
+
+[node name="EastMillTimber" type="Node3D" parent="Props" unique_id=120694051 instance=ExtResource("41_r41")]
+transform = Transform3D(0.73921, 0, -0.88095, 0, 1.15000, 0, 0.88095, 0, 0.73921, 180.00, 8.39, -161.00)
+
 [node name="BirchA10" type="Node3D" parent="Props" unique_id=1814141668 instance=ExtResource("5_r5")]
 transform = Transform3D(0.06976, 0, -0.99756, 0, 1.00000, 0, 0.99756, 0, 0.06976, 34.00, 2.94, -145.00)
 
@@ -906,74 +927,86 @@ transform = Transform3D(0.99027, 0, -0.13917, 0, 1.00000, 0, 0.13917, 0, 0.99027
 [node name="BirchA14" type="Node3D" parent="Props" unique_id=996901201 instance=ExtResource("5_r5")]
 transform = Transform3D(0.95795, 0, 0.03345, 0, 0.95854, 0, -0.03345, 0, 0.95795, 6.93, 0.38, -45.07)
 
-[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=959910721 instance=ExtResource("39_r39")]
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=959910721 instance=ExtResource("42_r42")]
 transform = Transform3D(-0.15565, 0, -1.26770, 0, 1.27722, 0, 1.26770, 0, -0.15565, 168.93, 4.79, -14.61)
 
 [node name="Markers" type="Node3D" parent="." unique_id=302013290]
 
-[node name="PebblewickFont" type="Node3D" parent="Markers" unique_id=839071266 instance=ExtResource("40_r40")]
+[node name="PebblewickFont" type="Node3D" parent="Markers" unique_id=839071266 instance=ExtResource("43_r43")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 4.00, -96.00)
 raised_basin = true
 
-[node name="PebblewickArrival" type="Node3D" parent="Markers" unique_id=699220577 instance=ExtResource("41_r41")]
+[node name="PebblewickArrival" type="Node3D" parent="Markers" unique_id=699220577 instance=ExtResource("44_r44")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 94.50, 3.98, -94.50)
 
-[node name="Sella" type="Node3D" parent="Markers" unique_id=994603611 instance=ExtResource("42_r42")]
+[node name="Sella" type="Node3D" parent="Markers" unique_id=994603611 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 95.50, 3.99, -98.20)
 resident = "care"
 
-[node name="Ena" type="Node3D" parent="Markers" unique_id=86378809 instance=ExtResource("42_r42")]
+[node name="Ena" type="Node3D" parent="Markers" unique_id=86378809 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 104.00, 4.12, -101.50)
 resident = "spring"
 
-[node name="Tovin" type="Node3D" parent="Markers" unique_id=1049057112 instance=ExtResource("42_r42")]
+[node name="Tovin" type="Node3D" parent="Markers" unique_id=1049057112 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 110.50, 4.22, -102.00)
 resident = "hospice"
 
-[node name="Maud" type="Node3D" parent="Markers" unique_id=1315501248 instance=ExtResource("42_r42")]
+[node name="Maud" type="Node3D" parent="Markers" unique_id=1315501248 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 107.50, 4.17, -109.50)
 resident = "bonesetter"
 
-[node name="Orris" type="Node3D" parent="Markers" unique_id=474846333 instance=ExtResource("42_r42")]
+[node name="Orris" type="Node3D" parent="Markers" unique_id=474846333 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 127.00, 4.47, -126.00)
 resident = "host"
 
-[node name="Kest" type="Node3D" parent="Markers" unique_id=789679957 instance=ExtResource("42_r42")]
+[node name="Kest" type="Node3D" parent="Markers" unique_id=789679957 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 140.00, 4.67, -91.00)
 resident = "guard"
 
-[node name="Orla" type="Node3D" parent="Markers" unique_id=189839533 instance=ExtResource("42_r42")]
+[node name="Orla" type="Node3D" parent="Markers" unique_id=189839533 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 140.00, 4.67, -86.00)
 resident = "captain"
 
-[node name="Hale" type="Node3D" parent="Markers" unique_id=1337024006 instance=ExtResource("42_r42")]
+[node name="Hale" type="Node3D" parent="Markers" unique_id=1337024006 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 147.00, 4.80, -81.00)
 resident = "drillmaster"
 
-[node name="Bram" type="Node3D" parent="Markers" unique_id=395159101 instance=ExtResource("42_r42")]
+[node name="Bram" type="Node3D" parent="Markers" unique_id=395159101 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 4.42, -61.00)
 resident = "master"
 
-[node name="Nib" type="Node3D" parent="Markers" unique_id=111194763 instance=ExtResource("42_r42")]
+[node name="Nib" type="Node3D" parent="Markers" unique_id=111194763 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 71.50, 3.63, -82.00)
 resident = "factor"
 
-[node name="Vey" type="Node3D" parent="Markers" unique_id=447226877 instance=ExtResource("42_r42")]
+[node name="Vey" type="Node3D" parent="Markers" unique_id=447226877 instance=ExtResource("45_r45")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 84.00, 3.81, -52.00)
 resident = "loom"
 
-[node name="MaltYardRats" type="Node3D" parent="Markers" unique_id=1881278743 instance=ExtResource("43_r43")]
+[node name="MaltYardRats" type="Node3D" parent="Markers" unique_id=1881278743 instance=ExtResource("46_r46")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 166.00, 6.74, -145.00)
 creature = "rat"
 count = 4
 variant = "rat"
 
-[node name="SouthYardRats" type="Node3D" parent="Markers" unique_id=1819187654 instance=ExtResource("43_r43")]
+[node name="SouthYardRats" type="Node3D" parent="Markers" unique_id=1819187654 instance=ExtResource("46_r46")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 186.00, 5.56, -50.00)
 creature = "rat"
 count = 3
 variant = "rat"
 
-[node name="RegPebblewickGreen" type="Node3D" parent="Markers" unique_id=1544418177 instance=ExtResource("44_r44")]
+[node name="EastMillRats" type="Node3D" parent="Markers" unique_id=33067699 instance=ExtResource("46_r46")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 175.00, 7.82, -155.00)
+creature = "mill_rat"
+count = 3
+variant = "mill_rat"
+
+[node name="EastMillBurrow" type="Node3D" parent="Markers" unique_id=180762674 instance=ExtResource("46_r46")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 183.00, 8.34, -158.00)
+creature = "mill_rat"
+count = 1
+variant = "vicious_rat"
+
+[node name="RegPebblewickGreen" type="Node3D" parent="Markers" unique_id=1544418177 instance=ExtResource("47_r47")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 4.00, -96.00)
 region = "square"

@@ -361,7 +361,8 @@
 	],
 	"groups": [1,5,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"HoltSouth","creature":"bristleback","count":1,"at":[2220.0,3620.0],"variant":"black_bristleback"}
+		{"name":"HoltSouth","creature":"bristleback","count":1,"at":[2220.0,3620.0],"variant":"black_bristleback"},
+		{"name":"Wild11_18","creature":"stoat","count":3,"at":[2255.0,3521.0],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

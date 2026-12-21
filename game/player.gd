@@ -7,6 +7,8 @@ const COST := 31.0
 const REGEN := 12.0
 const MISS_CHANCE := .08
 
+var heavy := false
+var precision := 0.0
 var swing_cost := COST
 var recovery := REGEN
 var health := MAX_HEALTH

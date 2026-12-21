@@ -60,3 +60,15 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 88.0
 creature = "crab"
 count = 3
 variant = "shingle_crab"
+
+[node name="NorthTide1900" type="Node3D" parent="Markers" unique_id=576258510 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 56.50, 7.93, -71.50)
+creature = "hound"
+variant = "surf_hound"
+count = 2
+
+[node name="NorthTide2030" type="Node3D" parent="Markers" unique_id=1906164143 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 173.50, 5.14, -129.50)
+creature = "bristleback"
+variant = "black_bristleback"
+count = 2

@@ -14,14 +14,16 @@ const Care = preload("res://care.gd")
 const DT := 1.0/60
 
 const SEEDS := 40
-const FIGHTER := {"Fitness":4,"Vanguard":2}
-const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":2}
-const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2}
+const FIGHTER := {"Fitness":6}
+const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":3}
+const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Mending":3}
 const FIGHTS := [["the Holt hounds","HoltEast"],["a plain mossback","TollboardGuard"]]
 
 var failures := 0
 var motion := Motion.new()
 var request := 0
+var flank := false
+var heavy := false
 
 func check(ok,label):
 	if not ok:
@@ -33,18 +35,26 @@ func _initialize():
 		quit(2)
 		return
 	motion.index_map()
+	# Isolate these duels from unrelated spawns and their random draws.
+	motion.map.dens = motion.map.dens.filter(func(d): return d.name in ["HoltEast","TollboardGuard"])
+	if "formation" in OS.get_cmdline_user_args():
+		compare_approaches()
+		quit(0)
+		return
 	var results := {}
-	print("| Group (%d seeds each) | against | won, nobody departed | won, someone departed | lost | raises |" % SEEDS)
-	print("|---|---|---:|---:|---:|---:|")
+	print("| Group (%d seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |" % SEEDS)
+	print("|---|---|---:|---:|---:|---:|---:|")
 	for healer in ["none","plain","raiser"]:
 		for fight in FIGHTS:
-			var tally := {"clean":0,"costly":0,"lost":0,"raises":0}
+			var tally := {"clean":0,"costly":0,"lost":0,"raises":0,"both":0}
 			for seed in SEEDS:
 				var r := run(seed,healer,fight[1])
 				tally[r.outcome] += 1
 				tally.raises += r.raises
+				if r.outcome=="clean" and r.both:
+					tally.both += 1
 			results[[healer,fight[1]]] = tally
-			print("| %s | %s | %d | %d | %d | %d |" % [{"none":"Two Fighters","plain":"Two Fighters and a Healer without Raising","raiser":"Two Fighters and a Healer with Raising"}[healer],fight[0],tally.clean,tally.costly,tally.lost,tally.raises])
+			print("| %s | %s | %d | %d | %d | %d | %d |" % [{"none":"Two Fighters","plain":"Two Fighters and a Healer without Raising","raiser":"Two Fighters and a Healer with Raising"}[healer],fight[0],tally.clean,tally.costly,tally.lost,tally.raises,tally.both])
 	for fight in FIGHTS:
 		var none: Dictionary = results[["none",fight[1]]]
 		var raiser: Dictionary = results[["raiser",fight[1]]]
@@ -57,10 +67,32 @@ func _initialize():
 	print("Group failures ",failures)
 	quit(1 if failures else 0)
 
+# Optional equipment and positioning experiment on the same two encounters.
+func compare_approaches():
+	for fight in FIGHTS:
+		for use_hilt in [false,true]:
+			for pair in [false,true]:
+				flank = pair
+				heavy = use_hilt
+				var clean := 0
+				var both := 0
+				var duration := 0.0
+				for i in SEEDS:
+					var r := run(i,"raiser",fight[1])
+					if r.outcome=="clean":
+						clean += 1
+						both += int(r.both)
+						duration += r.seconds
+				print("%s heavy=%s flank=%s clean=%d both=%d mean=%.1fs" % [fight[0],heavy,flank,clean,both,duration/maxi(clean,1)])
+
 func run(seed: int,healer: String,den: String) -> Dictionary:
 	seed(seed)
-	var w := World.new(motion,"user://group-%s-%s-%d" % [healer,den,seed])
+	var w := World.new(motion,"user://group-%s-%s-%d-%s-%s" % [healer,den,seed,heavy,flank])
 	var foes: Array = Encounter.from_den(w.habitat.actors,den)
+	# Pick the starting line from the seeded home, too.
+	w.habitat.rng.seed = seed
+	w.habitat.spawn_rng.seed = seed
+	w.habitat.populate()
 	for s in w.habitat.actors:
 		if not s in foes:
 			s.health = 0
@@ -76,6 +108,10 @@ func run(seed: int,healer: String,den: String) -> Dictionary:
 		g.book.stone = i==2
 		for skill in skills:
 			g.book.lessons[skill] = Training.threshold(skills[skill])
+			g.book.practice += g.book.lessons[skill]
+		g.set_meta("initial",g.book.practice)
+		if heavy and i<2:
+			g.book.visits.append("weighted_hilt")
 		g.book.apply_training()
 		var p = g.fight.player
 		p.health = p.vitality
@@ -83,14 +119,6 @@ func run(seed: int,healer: String,den: String) -> Dictionary:
 		g.fight.rng.seed = seed*31+i
 		g.fight.motion.point = motion.resume(start+Vector2(-1.5*(i/2),1.2*(i%2)-.6))
 		party.append(g)
-	# Same creatures, places and chances for the same seed.
-	w.habitat.rng.seed = seed
-	w.habitat.spawn_rng.seed = seed
-	w.habitat.populate()
-	for s in w.habitat.actors:
-		if not s in foes:
-			s.health = 0
-			s.dead_time = -1e9
 	var departed := false
 	var raises := 0
 	for t in 60*150:
@@ -99,7 +127,8 @@ func run(seed: int,healer: String,den: String) -> Dictionary:
 			var lying := party.filter(func(g): return not g.has_meta("gone") and g.fight.player.health<=0)
 			var healing := party.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0 and g.book.profession=="Healer")
 			if lying.is_empty() or healing.is_empty() or t>=60*150-1:
-				return {"outcome":"costly" if departed or not lying.is_empty() else "clean","raises":raises}
+				var both := party.slice(0,2).all(func(g): return g.book.practice>g.get_meta("initial"))
+				return {"outcome":"costly" if departed or not lying.is_empty() else "clean","raises":raises,"both":both,"seconds":t*DT}
 		var standing := party.filter(func(g): return g.fight.player.health>0 and not g.has_meta("gone"))
 		if standing.is_empty():
 			return {"outcome":"lost","raises":raises}
@@ -178,7 +207,10 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 		if s.health>0 and (target==null or s.point.distance_to(f.motion.point)<target.point.distance_to(f.motion.point)):
 			target = s
 	if target:
-		w.steer(g,g.sequence+1,f.motion.point.direction_to(target.point),true)
+		var goal: Vector2 = target.point
+		if flank and absf(f.motion.point.x-goal.x)>1.3:
+			goal.y += -1.45 if g==party[0] else 1.45
+		w.steer(g,g.sequence+1,f.motion.point.direction_to(goal),true)
 	return true
 
 # A free spot at touching distance beside the patient, nearest the Healer.

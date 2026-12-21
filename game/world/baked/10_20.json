@@ -321,7 +321,10 @@
 		[1962.534,3990.033,1.19]
 	],
 	"groups": [1,3,1,1,1,2,1,1,1,1,1,1,1,1,1,2,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"EastLane485","creature":"bristleback","count":1,"at":[1981.5,3918.5],"variant":"bristleback"},
+		{"name":"Wild10_20","creature":"hare","count":2,"at":[1939.0,4005.0],"variant":"field_hare"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

@@ -34,7 +34,7 @@ var writes := 0
 var write_usec := 0
 
 class Guest:
-	var fight = Encounter.new()
+	var fight = Encounter.new(preload("res://motion.gd").new(),false)
 	var book = preload("res://wardrobe.gd").new()
 	var who := ""
 	var peer := 0
@@ -58,6 +58,7 @@ class Guest:
 	var pulled := -120
 	var last_health := 1.0
 	var idle_tick := 0
+	var spring_ticks := 0
 
 	func halt():
 		fight.care.release()
@@ -83,6 +84,12 @@ func _init(map,place=false):
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
+	# Sampling spawn positions reads distant collision tiles. Drop the
+	# temporary index and let the normal idle timer retire cached bakes.
+	if map.map.lazy:
+		for k in map.map.tiles:
+			active_chunks[k] = tick
+		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
@@ -187,6 +194,7 @@ func leave(who: String):
 	sharing.leave(who)
 	interrupt(g)
 	g.peer = 0
+	g.spring_ticks = 0
 	g.tending = false
 	g.expires = tick+480
 	checkpoint(g)
@@ -340,7 +348,12 @@ func advance(s):
 		s.quarry = ""
 		return
 	var taunter := taunting(s)
+	if not s.alert or s.quarry!=choice or tick>s.intercept_until:
+		s.intercept = ""
 	if taunter:
+		if choice and choice==s.quarry and taunter!=choice and people[choice].peer:
+			s.intercept = taunter
+			s.intercept_until = tick+180
 		choice = taunter
 	s.quarry = choice
 	var owner = habitat if choice=="" else people[choice].fight
@@ -450,15 +463,30 @@ func step():
 				g.step_origin = origin
 				g.moved_tick = tick
 	tide()
+	# Skip distant idle creatures without comparing every den to every
+	# player. Keep the precise distance check in advance and the roster order.
+	var occupied := {}
+	for g in people.values():
+		var cell := Vector2i((g.fight.motion.point/Encounter.SLEEP).floor())
+		for x in range(-1,2):
+			for y in range(-1,2):
+				occupied[cell+Vector2i(x,y)] = true
+	var awake: Array[Encounter.Creature] = []
 	for s in habitat.actors:
+		if s.health>0 and not s.alert and not s.returning and not occupied.has(Vector2i((s.point/Encounter.SLEEP).floor())):
+			s.asleep = true
+			s.quarry = ""
+			continue
 		advance(s)
+		if not s.asleep and s.health>0:
+			awake.append(s)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
 		if f.player.health<=0:
 			continue
 		var origin: Vector2 = f.motion.point
-		f.contact(g.intent,DT)
+		f.contact(g.intent,DT,false,awake)
 		if origin!=f.motion.point:
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
@@ -470,13 +498,13 @@ func step():
 		var f = g.fight
 		var hp: float = f.player.health
 		if hp>0:
-			f.retaliate(who,tick)
+			f.retaliate(who,tick,awake)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if hp>f.player.health:
 				g.dirty = true
 	helpers()
 	for g in people.values():
-		if g.peer and g.fight.care.equipped(g.book):
+		if g.peer and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
 			offer(g)
 	for g in people.values():
 		var hp: float = g.fight.player.health
@@ -508,6 +536,24 @@ func tide():
 			continue
 		near.append([f.motion.point,Lagoon.touching(f.care.equipped(g.book),g.active,f.motion.point,g.direction,lagoon.spring)])
 	lagoon.advance(DT,near)
+	# The two shore stones and spring are disjoint. Only living, connected
+	# people count. A solo helper or a previously opened bridge cannot sign
+	# for a candidate. A new trio may also demonstrate while the tide is set.
+	for g in people.values():
+		var b = g.book
+		var candidate: bool = (g.peer and g.fight.player.health>0 and b.profession=="Traveller"
+			and Wardrobe.CALLED not in b.visits and Wardrobe.RAW_STONE not in b.visits)
+		if not candidate or (lagoon.held & 3)!=3 or g.fight.motion.point.distance_to(lagoon.spring)>Lagoon.TOUCH:
+			g.spring_ticks = 0
+			continue
+		g.spring_ticks += 1
+		if lagoon.open and g.spring_ticks>=roundi(Lagoon.TOGETHER/DT):
+			b.visits.append(Wardrobe.CALLED)
+			g.changed = true
+			g.dirty = true
+			lagoon.set_left = Lagoon.SET_FOR
+			g.fight.log_event("The spring sings. Cross and find Pip on the hill.")
+			checkpoint(g)
 	var sites: Dictionary = habitat.motion.map.open_sites
 	if lagoon.open:
 		sites[Lagoon.SITE] = true
@@ -550,21 +596,39 @@ func offer(g: Guest):
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
 	for other in people.values():
-		if other.fight!=patient:
+		if other.fight==patient:
+			other.dirty = other.dirty or raised
+			credit_aid(g,other,f.care.last_amount)
+		else:
+			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
+			if amount>0:
+				credit_aid(g,other,amount)
+
+# Spend each point restored once. Close a substantial wound after eight
+# effective Health, crediting each helper who supplied at least half.
+func credit_aid(helper: Guest,patient: Guest,amount: float):
+	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
+	for s in helper.fight.spiders:
+		var wound = s.bites.get(patient.who)
+		if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
 			continue
-		other.dirty = other.dirty or raised
-		for s in f.spiders:
-			var wound = s.bites.get(other.who)
-			if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
-				continue
-			var total: float = wound.aid.get(g.who,0.0)+f.care.last_amount
-			wound.aid[g.who] = total
-			if total+1e-9>=f.care.MIN_SUPPORT:
-				s.contributors[g.who] = tick
-				s.bites.erase(other.who)
-			elif patient.player.health>=patient.player.vitality:
-				s.bites.erase(other.who)
-		break
+		var total := 0.0
+		for hp in wound.aid.values():
+			total += hp
+		var given := minf(amount,Care.MIN_SUPPORT-total)
+		if given>0:
+			wound.aid[helper.who] = wound.aid.get(helper.who,0.0)+given
+			amount -= given
+			total += given
+		if total+1e-9>=Care.MIN_SUPPORT:
+			for who in wound.aid:
+				if wound.aid[who]+1e-9>=Care.MIN_SUPPORT*.5:
+					s.contributors[who] = tick
+			s.bites.erase(patient.who)
+		elif full:
+			s.bites.erase(patient.who)
+		if amount<=0 and not full:
+			break
 
 # Without a viewer, everything is included for in-process fixtures. With one,
 # only nearby travelers, creatures and bundles are sent. frame[5] marks which

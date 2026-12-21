@@ -367,7 +367,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"TollboardGuard","creature":"mossback","count":1,"at":[2160.0,3890.0],"variant":"mossback"}
+		{"name":"TollboardGuard","creature":"mossback","count":1,"at":[2160.0,3890.0],"variant":"mossback"},
+		{"name":"EastLane625","creature":"stoat","count":3,"at":[2121.5,3909.5],"variant":"dusk_stoat"}
 	],
 	"residents": [
 		{"name":"Wenna","resident":"warden","at":[2260.0,3912.0]}

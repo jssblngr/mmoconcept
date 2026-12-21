@@ -36,3 +36,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 82.0
 creature = "crab"
 count = 3
 variant = "shingle_crab"
+
+[node name="NorthTide720" type="Node3D" parent="Markers" unique_id=1743308419 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 140.50, 3.29, -181.50)
+creature = "bristleback"
+variant = "bristleback"
+count = 1

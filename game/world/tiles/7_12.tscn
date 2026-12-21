@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
 
 [node name="Tile" type="Node3D" unique_id=1059435784]
 script = ExtResource("1_r1")
@@ -530,3 +531,11 @@ transform = Transform3D(-1.10037, 0, -0.21389, 0, 1.12096, 0, 0.21389, 0, -1.100
 [node name="ShrubB32" type="Node3D" parent="Props" unique_id=1552677801 instance=ExtResource("4_r4")]
 transform = Transform3D(-1.79973, 0, -0.03141, 0, 1.80000, 0, 0.03141, 0, -1.79973, 129.12, 25.82, -187.20)
 walk_through = true
+
+[node name="Markers" type="Node3D" parent="." unique_id=1012864101]
+
+[node name="Wild7_12" type="Node3D" parent="Markers" unique_id=634064856 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 133.00, 29.93, -100.00)
+creature = "hound"
+variant = "surf_hound"
+count = 2
