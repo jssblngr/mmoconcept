@@ -5,9 +5,8 @@
 # training failure.
 extends RefCounted
 
-# Open, level grass where two travellers can stand and work. The old map's
-# suites used (30,20) in Kettlewick; offsets from it are kept the same.
-const OPEN := Vector2(750,680)
+# Open, level grass in tile 8_20 (east of Pebblewick) where two travellers can stand and work.
+const OPEN := Vector2(1650,3936)
 # The spot the old suites placed a bristleback at, (53.6,36), moved by the
 # same offset so every distance in the suites is unchanged.
 const BEAST := OPEN+Vector2(23.6,16)
@@ -28,6 +27,26 @@ static func route(motion,from: Vector2,to: Vector2,margin := 60.0) -> Array[Vect
 	var h := int(ceil(box.size.y/CELL))
 	var centre := func(k: int) -> Vector2:
 		return box.position+(Vector2(k%w,k/w)+Vector2(.5,.5))*CELL
+	# Ensure chunks covering the search box are loaded and indexed.
+	var solid: Array = motion.obstacles.duplicate()
+	var segs: Array = []
+	if motion.map.lazy:
+		var t0 := Vector2i(floori(box.position.x/motion.map.TILE),floori(box.position.y/motion.map.TILE))
+		var t1 := Vector2i(floori(box.end.x/motion.map.TILE),floori(box.end.y/motion.map.TILE))
+		for ty in range(t0.y,t1.y+1):
+			for tx in range(t0.x,t1.x+1):
+				var key := Vector2i(tx,ty)
+				if not motion.map.has_chunk(key):
+					continue
+				motion.index_chunk(key)
+				var tile = motion.map.tiles.get(key)
+				if tile:
+					solid.append_array(tile.prop_circles)
+					solid.append_array(tile.shore_circles)
+					segs.append_array(tile.segments)
+	else:
+		solid.append_array(motion.map.circles)
+		segs = motion.map.segments
 	# Open cells: ground a foot may stand on, then every solid circle cut out
 	# (Motion.clear_spot, done for the whole box at once).
 	var open := PackedByteArray()
@@ -36,7 +55,6 @@ static func route(motion,from: Vector2,to: Vector2,margin := 60.0) -> Array[Vect
 		var c: Vector2 = centre.call(k)
 		if motion.map.covers(c) and not motion.map.blocked(c):
 			open[k] = 1
-	var solid: Array = motion.obstacles+motion.map.circles
 	for o: Vector3 in solid:
 		if o.x+o.z<box.position.x or o.x-o.z>box.end.x or o.y+o.z<box.position.y or o.y-o.z>box.end.y:
 			continue
@@ -50,7 +68,7 @@ static func route(motion,from: Vector2,to: Vector2,margin := 60.0) -> Array[Vect
 				if open[k] and centre.call(k).distance_to(Vector2(o.x,o.y))<o.z-.001:
 					open[k] = 0
 	# Straight runs (0.39): the capsules joining rows of circles.
-	for run: AABB in motion.map.segments:
+	for run: AABB in segs:
 		var a := Vector2(run.position.x,run.position.y)
 		var b := Vector2(run.size.x,run.size.y)
 		var r := run.position.z

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://drx57jl7wtkfl"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_xbvqr"]
+[ext_resource type="PackedScene" uid="uid://ep71o2comday" path="res://art/props/coastal/bridge_wood.glb" id="2_15sjl"]
+
+[node name="BridgeWood" type="Node3D" unique_id=282624611]
+script = ExtResource("1_xbvqr")
+walk_through = true
+
+[node name="Model" parent="." unique_id=388227452 instance=ExtResource("2_15sjl")]

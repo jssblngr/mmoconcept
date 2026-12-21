@@ -1,0 +1,811 @@
+#!/usr/bin/env python3
+"""
+Stage 1 world generator for The Penobay Reach (0.42).
+
+Requires Pillow, NumPy and SciPy. Generates:
+  - game/world/crops.png         (1 m/px planting mask for the farms)
+  - game/world/macro_ground.png  (1728 x 2112 px, 4 m/px, full 36 x 44 tile canvas)
+  - game/world/relief.png        (864 x 1056 px, 8 m/px, 16-bit RG-encoded heights)
+  - game/world/tiles/blank_ground.png & blank_height.png (192 x 192 px)
+  - Stage 1 authored 192 m tiles (<gx>_<gy>.tscn, _ground.png, _height.png)
+    covering Pebblewick, North/South Farms, North Beach -> Moonpool Basin,
+    South Beach -> Smuggler's Rest, Ebbrock, and the three blocked frontier gates.
+  - docs/art/penobay-overview.png (auto-drawn map overview of Stage 1)
+
+Committed tiles remain the source of truth for editor edits; re-run with --force
+only when intentionally regenerating Stage 1 from the written plan.
+"""
+
+import hashlib
+import math
+import random
+import re
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+if __package__:
+    from .landscape import Landscape, PALETTE, GRASS, SAND, FIELDS
+else:
+    from landscape import Landscape, PALETTE, GRASS, SAND, FIELDS
+
+ROOT = Path(__file__).resolve().parents[2]
+GAME = ROOT / "game"
+WORLD = GAME / "world"
+TILES = WORLD / "tiles"
+BAKED = WORLD / "baked"
+
+# Regional grid: 36 x 44 tiles @ 192 m = 6,912 m E x 8,448 m N
+TILE = 192
+GRID_W = 36
+GRID_H = 44
+WORLD_W = GRID_W * TILE  # 6912 m
+WORLD_H = GRID_H * TILE  # 8448 m
+
+FONT_POS = (1440.0, 3936.0)
+
+# Regional road network (matching penobay-reach.png)
+ROAD_NORTH = [
+    (1440, 3972), (1460, 4120), (1560, 4340), (1680, 4560), (1712,4618), (1748,4669),
+    (1850, 4780), (2080, 4940), (2320, 5060),  # NE Gate @ 11_26
+    (2750, 5140), (3260, 5180),                # Saint Jonn's Bridge
+    (3600, 5650), (3780, 6250), (3860, 6720),  # Cedarhearth
+]
+ROAD_EAST = [
+    (1498, 3952), (1523, 3949), (1580, 3936), (1760, 3930), (2000, 3915),
+    (2240, 3905), (2420, 3900),                # East Gate @ 12_20
+    (3100, 3880), (3900, 3860), (4750, 3840),  # Chum's Toll
+    (5280, 3840),                              # Fort Rostock
+]
+ROAD_SOUTH = [
+    (1440, 3900), (1465, 3720), (1560, 3480), (1680, 3220),
+    (1840, 2980), (2100, 2800), (2350, 2680),  # SE Gate @ 12_13
+    (2950, 2380), (3650, 2060), (4380, 1760),  # Tamarak
+]
+TRAIL_NORTH_BEACH = [
+    (1408,3955),(1345,4050),(1250,4200),(1209,4342),(1130,4475),
+    (1101,4598),(1026,4720),(972,4845),(945,5008),(1009,5210),
+    (997,5380),(1040,5520),(1215,5645),(1340,5700),(1412,5844),(1440,5994),
+]
+TRAIL_SOUTH_BEACH = [
+    (1408,3915),(1310,3760),(1236,3560),(1200,3420),(1070,3270),
+    (980,3135),(947,3020),(1036,2845),(922,2700),(977,2550),
+    (1036,2460),(1110,2290),(1088,2195),(1050,2140),(983,2100),(955,2074),(934,2051),(930,2039),(914,2038),
+]
+ROAD_NORTH_FARM_SPUR = [
+    (1560, 4340), (1780, 4360), (1920, 4560), (1860, 4880), (1720, 4950),
+]
+ROAD_SOUTH_FARM_SPUR = [
+    (1560, 3480), (1820, 3420), (1920, 3140), (1874, 2970), (1856, 2939),
+]
+# The smaller lanes meet the ring at radius 20. Keep the cart road north
+# of the fenced yard, with a separate footpath into its west opening.
+VILLAGE_LANES = [
+    ([(1441, 3956), (1443, 3963), ROAD_NORTH[0]], 3),
+    ([(1457, 3947), (1467, 3953), (1483, 3955), ROAD_EAST[0]], 3),
+    ([(1444, 3916), (1445, 3909), ROAD_SOUTH[0]], 3),
+    ([(1320, 3928), (1370, 3928), (1396, 3933), (1420, 3935)], 3),
+    ([(1425, 3949), TRAIL_NORTH_BEACH[0]], 2),
+    ([(1423, 3925), TRAIL_SOUTH_BEACH[0]], 2),
+    ([(1460, 3934), (1472, 3930), (1482, 3928)], 2),
+    ([(1454, 3922), (1464, 3911), (1474, 3894)], 2),
+    ([(1467, 3953), (1471, 3966)], 2),
+    ([(1433, 3955), (1424, 3966), (1424, 3972)], 2),
+    ([(1431, 3918), (1425, 3909), (1416, 3904)], 2),
+    ([(1396, 3933), (1396, 3946)], 1.5),
+    ([(1396, 3933), (1394, 3920)], 1.5),
+]
+ALL_ROADS = [
+    *VILLAGE_LANES,
+    ([(1560,4340),(1525,4358),(1511,4364)],2.6),
+    ([(1550,4320),(1480,4346),(1420,4416),(1350,4460),(1130,4475)],2.2),
+    ([(1712,4618),(1742,4610),(1830,4590),(1910,4599)],2.4),
+    ([(1560,3480),(1531,3459),(1510,3459),(1400,3400),(1200,3420)],2.4),
+    ([(1680,3220),(1729,3210),(1750,3200),(1899,3200)],2.4),
+    ([(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)],2.1),
+    ([(2000,3915),(1960,3840),(1972,3760),(2013,3720)],2.1),
+    ([(2066,3720),(2130,3770),(2240,3905)],2.1),
+    ([(1830,4790),(1752,4880),(1720,4920),(1640,4936)],2.2),
+    ([(1460,5240),(1590,5390),(1770,5565),(1880,5510)],2.1),
+    (ROAD_NORTH, 4.5),
+    (ROAD_EAST, 5.0),
+    (ROAD_SOUTH, 4.5),
+    (TRAIL_NORTH_BEACH, 3.8),
+    (TRAIL_SOUTH_BEACH, 3.8),
+    (ROAD_NORTH_FARM_SPUR, 3.5),
+    (ROAD_SOUTH_FARM_SPUR, 3.5),
+]
+
+# Stage 1 playable tile set (x, y) — 236 tiles covering all Stage 1 POIs + 1-tile closure border
+def stage1_tiles():
+    keys = set()
+    # South Beach, Smuggler's Rest (4_10), Ebbrock (3_10 and 4_10), SE Gate (12_13)
+    for y in range(9, 14):
+        for x in range(2, 14):
+            keys.add((x, y))
+    # South Farms (7_14..10_17) & South Beach
+    for y in range(14, 19):
+        for x in range(4, 14):
+            keys.add((x, y))
+    # Pebblewick (6_20..7_20), Open Meadow (8_20), East Gate (12_20)
+    for y in range(19, 22):
+        for x in range(5, 14):
+            keys.add((x, y))
+    # North Farms (7_22..10_25), Redjaw burrows (8_25..9_25), NE Gate (11_26)
+    for y in range(22, 27):
+        for x in range(4, 14):
+            keys.add((x, y))
+    # North Beach & Moonpool Basin (7_31)
+    for y in range(27, 34):
+        for x in range(4, 11):
+            keys.add((x, y))
+    return sorted(keys, key=lambda k: (k[1], k[0]))
+
+STAGE1_SET = set(stage1_tiles())
+
+# Godot .tscn Writer Helpers
+# ---------------------------------------------------------------------------
+
+UID_CACHE = {}
+
+def read_uid(res_path):
+    if res_path in UID_CACHE:
+        return UID_CACHE[res_path]
+    rel = res_path.replace("res://", "")
+    full = GAME / rel
+    uid = ""
+    if full.exists():
+        # Check .uid file first (for scripts)
+        uid_file = Path(str(full) + ".uid")
+        if uid_file.exists():
+            uid = uid_file.read_text().strip()
+        else:
+            head = full.read_text(errors="ignore")[:300]
+            m = re.search(r'uid="(uid://[^"]+)"', head)
+            if m:
+                uid = m.group(1)
+    UID_CACHE[res_path] = uid
+    return uid
+
+def stable_uid(seed_str):
+    h = hashlib.sha256(seed_str.encode()).hexdigest()
+    chars = "0123456789abcdefghijklmnopqrstuvwxyz"
+    val = int(h[:16], 16)
+    out = []
+    for _ in range(13):
+        out.append(chars[val % 36])
+        val //= 36
+    return "uid://" + "".join(out)
+
+def stable_node_id(seed_str):
+    h = hashlib.md5(seed_str.encode()).hexdigest()
+    return (int(h[:8], 16) % 2000000000) + 1000
+
+class TileBuilder:
+    def __init__(self, gx, gy, land):
+        self.land = land
+        self.gx = gx
+        self.gy = gy
+        self.ox = gx * TILE
+        self.oy = gy * TILE
+        self.props = []    # (name, res_path, lx, y, ln, yaw_deg, scale, extras_dict)
+        self.markers = []  # (name, res_path, lx, y, ln, yaw_deg, extras_dict)
+        self._counts = {}
+
+    def _uniq(self, prefix):
+        self._counts[prefix] = self._counts.get(prefix, 0) + 1
+        return f"{prefix}{self._counts[prefix]}"
+
+    def add_prop(self, res_path, e, n, yaw_deg=0.0, scale=1.0, name=None, y_override=None, extras=None):
+        lx = e - self.ox
+        ln = n - self.oy
+        if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
+            return
+        y = self.land.elevation(e, n) if y_override is None else y_override
+        stem = Path(res_path).stem.title().replace("_", "")
+        nm = name if name else self._uniq(stem)
+        self.props.append((nm, res_path, lx, y, ln, yaw_deg, scale, extras or {}))
+
+    def add_marker(self, kind, e, n, name, yaw_deg=0.0, extras=None):
+        lx = e - self.ox
+        ln = n - self.oy
+        if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
+            return
+        y = self.land.elevation(e, n)
+        res_path = f"res://world/markers/{kind}.tscn"
+        self.markers.append((name, res_path, lx, y, ln, yaw_deg, extras or {}))
+
+    def write_tscn(self, path):
+        res_paths = ["res://world/tile.gd"]
+        for _, rp, *_ in self.props:
+            if rp not in res_paths:
+                res_paths.append(rp)
+        for _, rp, *_ in self.markers:
+            if rp not in res_paths:
+                res_paths.append(rp)
+
+        ext_ids = {}
+        lines = [f'[gd_scene format=3 uid="{stable_uid(f"tile:{self.gx}_{self.gy}")}"]', ""]
+        for idx, rp in enumerate(res_paths, start=1):
+            eid = f"{idx}_r{idx}"
+            ext_ids[rp] = eid
+            rtype = "Script" if rp.endswith(".gd") else "PackedScene"
+            uid = read_uid(rp)
+            uid_attr = f' uid="{uid}"' if uid else ""
+            lines.append(f'[ext_resource type="{rtype}"{uid_attr} path="{rp}" id="{eid}"]')
+
+        lines.append("")
+        tid = stable_node_id(f"root:{self.gx}_{self.gy}")
+        lines.append(f'[node name="Tile" type="Node3D" unique_id={tid}]')
+        lines.append(f'script = ExtResource("{ext_ids["res://world/tile.gd"]}")')
+        lines.append("")
+        lines.append(f'[node name="Props" type="Node3D" parent="." unique_id={stable_node_id(f"props:{self.gx}_{self.gy}")}]')
+
+        for nm, rp, lx, y, ln, yaw, sc, extras in self.props:
+            rad = math.radians(yaw)
+            c, s = math.cos(rad) * sc, math.sin(rad) * sc
+            nid = stable_node_id(f"p:{self.gx}_{self.gy}:{nm}")
+            lines.append("")
+            lines.append(f'[node name="{nm}" type="Node3D" parent="Props" unique_id={nid} instance=ExtResource("{ext_ids[rp]}")]')
+            lines.append(f"transform = Transform3D({c:.5f}, 0, {s:.5f}, 0, {sc:.5f}, 0, {-s:.5f}, 0, {c:.5f}, {lx:.2f}, {y:.2f}, {-ln:.2f})")
+            for k, v in extras.items():
+                if isinstance(v, str):
+                    lines.append(f'{k} = "{v}"')
+                elif isinstance(v, bool):
+                    lines.append(f'{k} = {"true" if v else "false"}')
+                else:
+                    lines.append(f"{k} = {v}")
+
+        if self.markers:
+            lines.append("")
+            lines.append(f'[node name="Markers" type="Node3D" parent="." unique_id={stable_node_id(f"markers:{self.gx}_{self.gy}")}]')
+            for nm, rp, lx, y, ln, yaw, extras in self.markers:
+                rad = math.radians(yaw)
+                c, s = math.cos(rad), math.sin(rad)
+                nid = stable_node_id(f"m:{self.gx}_{self.gy}:{nm}")
+                lines.append("")
+                lines.append(f'[node name="{nm}" type="Node3D" parent="Markers" unique_id={nid} instance=ExtResource("{ext_ids[rp]}")]')
+                lines.append(f"transform = Transform3D({c:.5f}, 0, {s:.5f}, 0, 1, 0, {-s:.5f}, 0, {c:.5f}, {lx:.2f}, {y:.2f}, {-ln:.2f})")
+                for k, v in extras.items():
+                    if isinstance(v, str):
+                        lines.append(f'{k} = "{v}"')
+                    elif isinstance(v, bool):
+                        lines.append(f'{k} = {"true" if v else "false"}')
+                    else:
+                        lines.append(f"{k} = {v}")
+
+        path.write_text("\n".join(lines) + "\n")
+
+
+# ---------------------------------------------------------------------------
+# POI Placement (Pebblewick, Farms, Beaches, Moonpool, Smuggler's Rest, Ebbrock, Gates)
+# ---------------------------------------------------------------------------
+
+def populate_world(builders, land):
+    def get_b(e, n):
+        return builders.get((int(e // TILE), int(n // TILE)))
+
+    def prop(rp, e, n, yaw=0.0, sc=1.0, name=None, y=None, extras=None):
+        b = get_b(e, n)
+        if b:
+            b.add_prop(rp, e, n, yaw, sc, name, y, extras)
+
+    def marker(kind, e, n, name, yaw=0.0, extras=None):
+        b = get_b(e, n)
+        if b:
+            b.add_marker(kind, e, n, name, yaw, extras)
+
+    # ------------------------------------------------------------------
+    # 1. PEBBLEWICK (faithful to docs/art/concepts/maps/pebblewick.jpg)
+    # ------------------------------------------------------------------
+    # Village Green & Font (7_20 centre: 1440, 3936)
+    marker("font",    1440.0, 3936.0, "PebblewickFont", extras={"raised_basin": True})
+    marker("arrival", 1438.5, 3934.5, "PebblewickArrival")
+    prop("res://props/village/fountain.tscn", 1440.0, 3936.0, 0, 1.0, "VillageFountain", extras={"walk_through": True})
+    marker("resident", 1439.5, 3938.2, "Sella", 0, {"resident": "care"})
+
+    # Healer's Moonstone Shrine (NE edge of Village Green)
+    prop("res://props/buildings/shrine_gazebo.tscn", 1451.0, 3944.0, -30, 1.45, "MoonstoneShrine")
+    marker("resident", 1448.0, 3941.5, "Ena",   0, {"resident": "spring"})
+    marker("resident", 1454.5, 3942.0, "Tovin", 0, {"resident": "hospice"})
+    marker("resident", 1451.5, 3949.5, "Maud",  0, {"resident": "bonesetter"})
+
+    # Two planted crescents frame the Font, leaving the cardinal paths
+    # and the diagonal sightline to the moonstone clear.
+    def grove(e, n, tree, scale):
+        prop(f"res://props/trees/{tree}.tscn", e, n, (e * 17) % 360, scale)
+        for i, (dx, dn, plant, size) in enumerate([
+            (-1.2, 0.6, "shrub_a", 1.25), (1.1, 0.1, "shrub_b", 1.6),
+            (0.3, -0.9, "fern_c", 1.7), (-1.1, -1, "celandine", 1.8),
+            (1.9, -0.7, "dandelions", 1.9),
+        ]):
+            prop(f"res://props/plants/{plant}.tscn", e + dx, n + dn,
+                 i * 73, size, extras={"walk_through": True})
+
+    for x, z, yaw in [(1434, 3941, 45), (1446, 3931, -135), (1448, 3934, -110)]:
+        prop("res://props/village/bench.tscn", x, z, yaw, 1.55)
+    grove(1432, 3944, "birch_a", 1.22)
+    grove(1429, 3942, "spruce_c", 0.78)
+    grove(1449, 3929, "birch_a", 0.88)
+    grove(1426, 3929, "spruce_b", 0.9)
+    grove(1458, 3956, "spruce_a", 1.18)
+    grove(1462, 3959, "birch_a", 1.05)
+    grove(1479, 3900, "spruce_c", 1.08)
+    grove(1464, 3890, "birch_a", 0.92)
+    grove(1390, 3947, "birch_a", 0.92)
+    grove(1391, 3963, "spruce_c", 1.1)
+    grove(1384, 3909, "birch_a", 1.12)
+    grove(1416, 3882, "spruce_a", 1.15)
+    grove(1436, 3985, "birch_a", 0.8)
+    grove(1491, 3968, "spruce_b", 1.22)
+    grove(1489, 3901, "birch_a", 1.34)
+    grove(1370, 3936, "birch_a", 1.24)
+    grove(1381, 3921, "spruce_b", 1.1)
+    for x, z, yaw in [(1436, 3952, 20), (1456, 3941, 90), (1424, 3938, -70),
+                      (1440, 3920, 160), (1478, 3949, 35)]:
+        prop("res://props/village/signpost.tscn", x, z, yaw, 1.35)
+
+    # The Salt and Lantern Tavern (NE of Village Green)
+    prop("res://props/buildings/tavern.tscn", 1474.0, 3978.0, -15, 1.65, "SaltAndLantern")
+    prop("res://props/village/picnic_table.tscn", 1485.0, 3967.0, -15)
+    prop("res://props/goods/wine_barrel.tscn", 1466.0, 3972.0, 0)
+    prop("res://props/goods/barrel_a.tscn",    1467.5, 3971.0, 20)
+    prop("res://props/goods/lantern.tscn",     1470.0, 3969.5, 0)
+    marker("resident", 1471.0, 3966.0, "Orris", 0, {"resident": "host"})
+
+    # Unofficial Mayor's House (NW of Village Green) + Notice Board + Fenced Garden
+    prop("res://props/buildings/cottage_b.tscn", 1424.0, 3982.0, 12, 1.5, "MayorsHouse")
+    prop("res://props/village/signpost.tscn",    1420.0, 3968.0, 20, 1.0, "NoticeBoard")
+    def fence(x, z, yaw, count):
+        angle = math.radians(yaw)
+        for i in range(count):
+            prop("res://props/village/fence_wood.tscn",
+                 x + i * 3 * math.cos(angle), z + i * 3 * math.sin(angle), yaw, 1.12)
+
+    fence(1387, 3946, 90, 7)
+    fence(1387, 3919, 90, 2)
+    fence(1387, 3904, 90, 5)
+    fence(1409, 3994, 0, 9)
+    fence(1408, 3976, 90, 6)
+    fence(1410, 3975, 0, 3)
+    fence(1400, 3881, -10, 14)
+    fence(1399, 3882, 90, 5)
+    fence(1441, 3875, 90, 5)
+    for x, z in [(1412, 3982), (1412, 3985), (1412, 3988), (1420, 3888), (1420, 3891)]:
+        for i in range(4):
+            prop("res://props/plants/fern_a.tscn", x + 1.4 * i, z, i * 30, 1.5,
+                 extras={"walk_through": True})
+
+    # Starter Fighter's Yard (E of Village Green)
+    prop("res://props/village/archery_range.tscn", 1495.0, 3934.0, -90, 1.0, "FightersArchery")
+    prop("res://props/village/anvil_bench.tscn",   1485.0, 3922.0, 15)
+    prop("res://props/village/grindstone.tscn",    1488.0, 3920.0, 30)
+    # Continuous curved fence ring around Fighter's Yard (opening W toward green)
+    for deg in range(-140, 145, 12):
+        rad = math.radians(deg)
+        fx = 1492.0 + math.cos(rad) * 14.5
+        fy = 3928.0 + math.sin(rad) * 14.5
+        prop("res://props/village/fence_wood.tscn", fx, fy, deg + 90, 1.13)
+    marker("resident", 1484.0, 3931.0, "Kest", 0, {"resident": "guard"})
+    marker("resident", 1484.0, 3926.0, "Orla", 0, {"resident": "captain"})
+    marker("resident", 1491.0, 3921.0, "Hale", 0, {"resident": "drillmaster"})
+
+    # Adventurer Tents & Campfire (SE of Village Green)
+    prop("res://props/village/lit_campfire.tscn", 1474.0, 3894.0, 0, 1.5, "AdventurerCampfire")
+    prop("res://props/village/tent_a.tscn",   1467.0, 3897.0, -40, 1.65)
+    prop("res://props/village/tent_b.tscn",   1481.0, 3897.0, 35, 1.65)
+    prop("res://props/village/tent_a.tscn",   1469.0, 3888.0, -135, 1.65)
+    prop("res://props/village/tent_b.tscn",   1479.0, 3888.0, 130, 1.65)
+    prop("res://props/village/stool.tscn",    1471.8, 3894.5, 0)
+    prop("res://props/village/stool.tscn",    1476.2, 3892.5, 30)
+    prop("res://props/goods/crate_a.tscn",    1479.0, 3896.0, 15)
+    prop("res://props/wood/log_stack.tscn",   1486.0, 3893.0, 20)
+    marker("resident", 1468.0, 3901.0, "Bram", 0, {"resident": "master"})
+
+    # Fisher & Town Cottages (W & S of Village Green)
+    prop("res://props/buildings/cottage_a.tscn", 1396.0, 3955.0, 75, 1.65, "WestCottageNorth")
+    prop("res://props/buildings/cottage_c.tscn", 1394.0, 3912.0, 100, 1.65, "WestCottageSouth")
+    prop("res://props/buildings/cottage_a.tscn", 1408.0, 3888.0, 65, 1.65, "SouthCottageWest")
+    prop("res://props/buildings/cottage_c.tscn", 1432.0, 3884.0, 10, 1.65, "SouthCottageEast")
+    prop("res://props/village/well.tscn",         1416.0, 3902.0, 0)
+    prop("res://props/village/market_stall.tscn", 1412.0, 3922.0, 90)
+    prop("res://props/village/cart.tscn",         1405.0, 3926.0, 25)
+    prop("res://props/goods/barrel_b.tscn",       1411.0, 3919.0, 0)
+    prop("res://props/goods/crate_b.tscn",        1414.0, 3925.0, 15)
+    marker("resident", 1415.5, 3922.0, "Nib", 0, {"resident": "factor"})
+    marker("resident", 1428.0, 3892.0, "Vey", 0, {"resident": "loom"})
+
+    # West Pier & Shore (Tile 6_20: 1152..1344)
+    # Walkable pier deck over water dressed with flush wooden planks
+    prop("res://props/grey/pier.tscn", 1308.0, 3928.0, 90, 1.0, "WestPierDeck", y=0.25, extras={"length": 34.0, "width": 4.2})
+    for px in range(1293, 1324, 3):
+        prop("res://props/coastal/pier_planks.tscn", float(px), 3928.0, 90, 1.35, y=0.56)
+    prop("res://props/coastal/rowboat_a.tscn", 1302.0, 3934.0, 82, 1.65, y=-0.35)
+    prop("res://props/coastal/rowboat_b.tscn", 1306.0, 3922.0, 96, 1.65, y=-0.35)
+    prop("res://props/coastal/fish_rack.tscn", 1331.0, 3934.0, 75, 1.65)
+    prop("res://props/coastal/fish_rack.tscn", 1333.0, 3937.0, 80, 1.65)
+    prop("res://props/goods/barrel_a.tscn",    1331.0, 3923.0, 0)
+    prop("res://props/goods/crate_a.tscn",     1333.0, 3921.5, 25)
+    prop("res://props/goods/bucket_a.tscn",    1335.0, 3932.0, 0)
+    prop("res://props/rocks/shore_rocks_a.tscn", 1318.0, 3962.0, 15)
+    prop("res://props/rocks/coast_rock.tscn",    1314.0, 3892.0, -20)
+    prop("res://props/goods/crate_b.tscn",   1328.0, 3933.0, 15, 1.4)
+    prop("res://props/goods/barrel_b.tscn",  1329.5, 3933.5, 50, 1.3)
+    prop("res://props/village/cart.tscn",    1337.0, 3922.0, 65, 1.35)
+    marker("resident", 1333.0, 3930.0, "Tarn", 0, {"resident": "quay"})
+    marker("resident", 1338.0, 3855.0, "Ula",  0, {"resident": "reed"})
+
+    # Starter granary rats just NE of Pebblewick (immediate starter hunt; MaltYardRats for tests)
+    marker("den", 1510.0, 3985.0, "MaltYardRats", 0, {"creature": "rat", "count": 4, "variant": "rat"})
+    marker("den", 1530.0, 3890.0, "SouthYardRats", 0, {"creature": "rat", "count": 3, "variant": "rat"})
+
+    # Framing birch & spruce trees around Pebblewick
+    peb_trees = [
+        ("birch_a", 1378, 3985), ("spruce_a", 1388, 4008), ("birch_a", 1452, 4012),
+        ("spruce_b", 1506, 3992), ("spruce_a", 1518, 3955), ("birch_a", 1516, 3902),
+        ("spruce_c", 1495, 3868), ("birch_a", 1436, 3856), ("spruce_a", 1384, 3872),
+    ]
+    for kind, tx, ty in peb_trees:
+        prop(f"res://props/trees/{kind}.tscn", tx, ty, (tx * 13) % 360)
+
+    # ------------------------------------------------------------------
+    # 2. NORTH FARMS (7_22..10_25) + REDJAW HIVE BURROW MOUNDS
+    # ------------------------------------------------------------------
+    prop("res://props/buildings/cottage_a.tscn", 1510.0, 4370.0, 15, 1.55, "NorthFarmhouse1")
+    prop("res://props/buildings/cottage_c.tscn", 1740.0, 4620.0, -25, 1.55, "NorthFarmhouse2")
+    prop("res://props/village/well.tscn",        1522.0, 4366.0, 0)
+    prop("res://props/village/cart.tscn",        1725.0, 4615.0, 40)
+    prop("res://props/village/signpost.tscn",    1568.0, 4348.0, 0)
+    marker("den", 1545.0, 4290.0, "RyeBarnRats",     0, {"creature": "rat",  "count": 4, "variant": "barn_rat"})
+    marker("den", 1760.0, 4350.0, "NorthFarmHares",  0, {"creature": "hare", "count": 4, "variant": "field_hare: 5, jack_hare: 1"})
+    marker("den", 1620.0, 4690.0, "UpperFarmHares",  0, {"creature": "hare", "count": 3, "variant": "field_hare: 3, jack_hare: 1"})
+    marker("den", 1840.0, 4740.0, "NorthEdgeStoats", 0, {"creature": "stoat","count": 3, "variant": "reed_stoat"})
+
+    # Four working yards, with open entries on the cart tracks.
+    for x,y,angle in [(1510,4370,15),(1740,4620,-25),(1520,3450,160),(1750,3210,-140)]:
+        north = 1 if y>4000 else -1
+        fence(x-13,y+12*north,0,9)
+        fence(x-14,y+10*north,-90*north,6)
+        prop("res://props/buildings/cabin_log.tscn",x-9,y+6*north,angle,1.28)
+        prop("res://props/wood/log_stack.tscn",x-8,y-2*north,angle,1.4)
+        prop("res://props/goods/basket_lidded.tscn",x+4,y-4*north,12,1.4)
+        prop("res://props/goods/barrel_a.tscn",x+5,y-3*north,55,1.5)
+        prop("res://props/village/cart.tscn",x-6,y-7*north,angle+65,1.45)
+        grove(x+11,y+7*north,"birch_a",1.2)
+        grove(x+8,y+10*north,"spruce_c",1.05)
+
+    # Stubbed surface Redjaw Hive burrow entrances (north edge of North Farms, 8_25..9_25)
+    burrows = [
+        (1640.0, 4945.0, 1.3), (1652.0, 4952.0, 1.0), (1665.0, 4938.0, 1.15),
+        (1810.0, 4960.0, 1.4), (1825.0, 4950.0, 1.05), (1838.0, 4966.0, 1.2),
+    ]
+    for idx, (bx, by, bsc) in enumerate(burrows, start=1):
+        prop("res://props/rocks/redjaw.tscn", bx, by, idx * 53, bsc, f"RedjawBurrow{idx}")
+        prop("res://props/rocks/mossy_rock_b.tscn", bx + 3.5, by - 1.5, idx * 37, 0.9)
+    prop("res://props/village/signpost.tscn", 1720.0, 4920.0, 15, 1.0, "RedjawWarningSign")
+    marker("den", 1730.0, 4950.0, "HighNorth", 0, {"creature": "bristleback", "count": 2, "variant": "pale_bristleback"})
+
+    # ------------------------------------------------------------------
+    # 3. SOUTH FARMS (7_14..10_17) + HIDDEN REDJAW ROCKY CRACK
+    # ------------------------------------------------------------------
+    prop("res://props/buildings/cottage_c.tscn", 1520.0, 3450.0, 160, 1.55, "SouthFarmhouse1")
+    prop("res://props/buildings/cottage_a.tscn", 1750.0, 3210.0, -140, 1.55, "SouthFarmhouse2")
+    prop("res://props/village/well.tscn",        1534.0, 3446.0, 0)
+    prop("res://props/village/cart.tscn",        1738.0, 3200.0, -30)
+    # Hidden narrow rocky crack between two fields in South Farms (9_15)
+    prop("res://props/rocks/rock_face_a.tscn",  1843.0, 2948.0, 20, 1.1, "HiddenCrackRockW")
+    prop("res://props/rocks/rock_face_a.tscn",  1849.0, 2944.0, -155, 1.1, "HiddenCrackRockE")
+    prop("res://props/rocks/redjaw.tscn", 1846.0, 2946.0, 45, 0.51, "SouthFarmsCrack")
+    prop("res://props/plants/shrub_a.tscn",     1844.0, 2944.0, 10, 1.85)
+    prop("res://props/plants/fern_a.tscn",      1846.0, 2943.5, 70, 2.0)
+
+    # South Farms & East Crossroads dens (keep stable den ids FarmEdge, ReedSouth, ReedPond)
+    marker("den", 1780.0, 3860.0, "FarmEdge",        0, {"creature": "bristleback", "count": 1, "variant": "bristleback"})
+    marker("den", 1780.0, 3560.0, "ReedSouth",       0, {"creature": "bristleback", "count": 1, "variant": "bristleback"})
+    marker("den", 1815.0, 3545.0, "ReedPond",        0, {"creature": "bristleback", "count": 1, "variant": "bristleback"})
+    marker("den", 1570.0, 3560.0, "SouthFarmHares",  0, {"creature": "hare",  "count": 4, "variant": "field_hare"})
+    marker("den", 1790.0, 3330.0, "SouthFarmStoats", 0, {"creature": "stoat", "count": 3, "variant": "reed_stoat: 4, dusk_stoat: 1"})
+    marker("den", 1680.0, 2910.0, "SouthEdgeBeasts", 0, {"creature": "bristleback", "count": 2, "variant": "bristleback: 3, pale_bristleback: 1"})
+
+    # ------------------------------------------------------------------
+    # 4. NORTH BEACH -> MOONPOOL BASIN (NW, ~6.2 min coastal walk)
+    # ------------------------------------------------------------------
+    prop("res://props/wood/log_fallen.tscn",     1222.0, 4340.0, 35)
+    prop("res://props/village/campfire.tscn",    1228.0, 4344.0, 0)
+    prop("res://props/village/tent_a.tscn",      1234.0, 4348.0, -45)
+    prop("res://props/village/signpost.tscn",    1236.0, 4334.0, 10)
+    marker("den", 1042.0, 4440.0, "ShingleCrabs", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab"})
+
+    prop("res://props/rocks/shore_rocks_a.tscn", 1105.0, 4840.0, 20)
+    prop("res://props/rocks/coast_rock.tscn",    1118.0, 4862.0, -40)
+    prop("res://props/village/signpost.tscn",    1132.0, 4850.0, 0)
+    marker("den", 904.0, 4910.0, "NorthBeachCrabs2", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab: 4, cove_crab: 1"})
+
+    prop("res://props/rocks/standing_stone_b.tscn", 1158.0, 5360.0, 15)
+    prop("res://props/trees/birch_a.tscn",          1172.0, 5372.0, 40)
+    prop("res://props/trees/birch_a.tscn",          1176.0, 5348.0, 120)
+    prop("res://props/village/signpost.tscn",       1152.0, 5352.0, -10)
+    marker("den", 1140.0, 5480.0, "NorthBeachHares", 0, {"creature": "hare", "count": 3, "variant": "dune_hare"})
+
+    prop("res://props/rocks/shore_rocks_b.tscn", 1245.0, 5750.0, 30)
+    prop("res://props/village/signpost.tscn",    1272.0, 5740.0, -25)
+    marker("den", 1240.0, 5720.0, "MoonpoolCrabs", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab"})
+
+    # Moonpool Basin (7_31, centre 1440, 6048) — 0.40 Cooperative Two-Stone Lagoon
+    # Causeway runs south-to-north (yaw=90: way.a on south shore at 6000 N, way.b on islet at 6040 N).
+    marker("site", 1440.0, 6048.0, "LagoonCentre", 0, {"site": "lagoon", "part": "centre"})
+    marker("site", 1412.0, 6008.0, "WestStone",    0, {"site": "lagoon", "part": "stone"})
+    marker("site", 1468.0, 6008.0, "EastStone",    0, {"site": "lagoon", "part": "stone"})
+    marker("site", 1440.0, 5994.0, "LagoonSpring", 0, {"site": "lagoon", "part": "spring"})
+    marker("way",  1440.0, 6020.0, "Causeway", 90, {"site": "lagoon", "rank": 1, "length": 40.0, "width": 4.2})
+    marker("resident", 1440.0, 6045.0, "Seren", 0, {"resident": "tidekeeper"})
+    prop("res://props/rocks/standing_stone_a.tscn", 1434.0, 6053.0, 20)
+    prop("res://props/rocks/standing_stone_b.tscn", 1446.0, 6053.0, -35)
+    prop("res://props/rocks/coast_rock.tscn",       1500.0, 6116.0, 45)
+    prop("res://props/rocks/coast_rock.tscn",       1478.0, 6007.0, -15)
+
+    # ------------------------------------------------------------------
+    # 5. SOUTH BEACH -> SMUGGLER'S REST (SW, ~5.8 min) & EBBROCK
+    # ------------------------------------------------------------------
+    prop("res://props/coastal/rowboat_b.tscn",   1103.0, 3490.0, 35, 1.6, y=-0.3)
+    prop("res://props/rocks/shore_rocks_a.tscn", 1192.0, 3475.0, -10)
+    prop("res://props/village/signpost.tscn",    1224.0, 3500.0, 15)
+    marker("den", 1188.0, 3420.0, "SouthBeachCrabs1", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab"})
+
+    prop("res://props/wood/log_fallen.tscn",     1128.0, 2980.0, -40)
+    prop("res://props/village/signpost.tscn",    1136.0, 2990.0, 5)
+    prop("res://props/rocks/coast_rock.tscn",    1102.0, 2965.0, 60)
+    marker("den", 1010.0, 2890.0, "SouthBeachCrabs2", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab: 3, cove_crab: 1"})
+
+    prop("res://props/village/campfire.tscn",    1017.0, 2480.0, 0)
+    prop("res://props/wood/stump_a.tscn",        1019.0, 2477.0, 20)
+    prop("res://props/village/signpost.tscn",    1028.0, 2486.0, -15)
+    marker("den", 1012.0, 2380.0, "CoveCrabs", 0, {"creature": "crab", "count": 3, "variant": "cove_crab: 3, great_crab: 1"})
+
+    # Smuggler's Rest (4_10, 912, 2038)
+    marker("resident", 912.0, 2038.0, "Wick", 0, {"resident": "pathfinder"})
+    prop("res://props/village/tent_b.tscn",   922.0, 2046.0, -45)
+    prop("res://props/village/lit_campfire.tscn", 916.0, 2042.0, 0)
+    prop("res://props/goods/chest.tscn",      920.0, 2032.0, 30)
+    prop("res://props/goods/barrel_b.tscn",   924.0, 2036.0, 0)
+    prop("res://props/goods/crate_b.tscn",    926.0, 2034.0, -20)
+    prop("res://props/coastal/rowboat_a.tscn", 883.0, 2028.0, 85, 1.5, y=-0.3)
+
+    # Ebbrock (4_10, 835, 2038) — offshore W of Smuggler's Rest via LowTide (Pathfinding 2)
+    marker("way",      872.0, 2038.0, "LowTide", 0, {"rank": 2, "length": 30.0, "width": 4.5})
+    marker("resident", 835.0, 2038.0, "Ommet", 0, {"resident": "unweaver"})
+    prop("res://props/rocks/standing_stone_a.tscn", 827.0, 2044.0, 15)
+    prop("res://props/rocks/coast_rock.tscn",       822.0, 2030.0, -30)
+    prop("res://props/goods/lantern.tscn",          839.0, 2040.0, 0)
+
+    # ------------------------------------------------------------------
+    # 6. WENDFORD CONCEALED WAY (Pathfinding 1) & 3 BLOCKED FRONTIER GATES
+    # ------------------------------------------------------------------
+    marker("way", 2039.0, 3720.0, "WendFord", 0, {"rank": 1, "length": 40.0, "width": 4.2})
+    for ry in (3710, 3714, 3726, 3730):
+        prop("res://props/plants/marsh_reeds.tscn", 2018.0, ry, ry * 7)
+        prop("res://props/plants/marsh_reeds.tscn", 2061.0, ry, ry * 11)
+
+    # East Road Gate (12_20, ~2406 E, 3900 N) — toward Chum's Toll & Fort Rostock
+    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3900.0, 90, 1.0, "EastFrontierGate")
+    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3910.0, 90, 1.0)
+    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3890.0, 90, 1.0)
+    prop("res://props/village/signpost.tscn",        2396.0, 3906.0, -90, 1.0, "EastRoadSign")
+    prop("res://props/wood/log_fallen.tscn",         2398.0, 3892.0, 15)
+    marker("resident", 2260.0, 3912.0, "Wenna", 0, {"resident": "warden"})
+    # Temporary Stage 1 pocket for Grell (houndwife) & frontier dens
+    marker("resident", 2320.0, 3820.0, "Grell", 0, {"resident": "houndwife"})
+    prop("res://props/village/campfire.tscn", 2316.0, 3816.0, 0)
+    marker("den", 2240.0, 3760.0, "GloamHounds",    0, {"creature": "hound", "count": 3, "variant": "holt_hound"})
+    marker("den", 2300.0, 3700.0, "HoltEast",       0, {"creature": "hound", "count": 2, "variant": "gloam_hound"})
+    marker("den", 2220.0, 3620.0, "HoltSouth",      0, {"creature": "bristleback", "count": 1, "variant": "black_bristleback"})
+    marker("den", 2150.0, 4040.0, "HighStriders",   0, {"creature": "strider", "count": 2, "variant": "grey_strider"})
+    marker("den", 2080.0, 3710.0, "FordGuard",      0, {"creature": "mossback", "count": 1, "variant": "mossback"})
+    marker("den", 2160.0, 3890.0, "TollboardGuard", 0, {"creature": "mossback", "count": 1, "variant": "mossback"})
+    marker("den", 2340.0, 3660.0, "ElderMossback",  0, {"creature": "mossback", "count": 1, "variant": "elder_mossback"})
+
+    # NE Road Gate (11_26, ~2290 E, 5055 N) — toward Saint Jonn's Bridge & Cedarhearth
+    prop("res://props/wood/log_fallen.tscn",         2295.0, 5055.0, -25, 1.2, "NEFrontierBarricade")
+    prop("res://props/buildings/palisade_wall.tscn", 2305.0, 5060.0, -30, 1.0)
+    prop("res://props/village/signpost.tscn",        2280.0, 5046.0, -45, 1.0, "NERoadSign")
+    # Temporary Stage 1 pockets for Iri (ash) & Hesk (raiser)
+    marker("resident", 2180.0, 4960.0, "Iri", 0, {"resident": "ash"})
+    prop("res://props/village/tent_a.tscn", 2174.0, 4966.0, 30)
+    prop("res://props/ruins/arch.tscn",     1960.0, 4428.0, 15, 1.0, "BrokenArch")
+    marker("resident", 1960.0, 4422.0, "Hesk", 0, {"resident": "raiser"})
+
+    # SE Road Gate (12_13, ~2340 E, 2675 N) — toward Cattail Shallows & Tamarak
+    prop("res://props/coastal/pier_planks.tscn",     2345.0, 2672.0, 25, 1.2, "BrokenBoardwalk")
+    prop("res://props/buildings/palisade_wall.tscn", 2358.0, 2668.0, 25, 1.0)
+    prop("res://props/village/signpost.tscn",        2330.0, 2684.0, 45, 1.0, "SERoadSign")
+    for k in range(6):
+        prop("res://props/plants/marsh_reeds.tscn", 2338.0 + k * 4.0, 2660.0 + (k % 2) * 5.0, k * 40)
+    # Temporary Stage 1 pockets for Varn (hollow) & Oda (ringkeeper)
+    marker("resident", 1980.0, 2860.0, "Varn", 0, {"resident": "hollow"})
+    prop("res://props/rocks/mossy_rock_a.tscn", 1972.0, 2866.0, 25)
+    # Oda's standing stone ring on the North Beach upland bluff (7_27: 1460, 5260)
+    for k in range(6):
+        ang = k * math.tau / 6.0
+        sx = 1460.0 + math.cos(ang) * 9.0
+        sy = 5260.0 + math.sin(ang) * 9.0
+        prop("res://props/rocks/standing_stone_a.tscn" if k % 2 == 0 else "res://props/rocks/standing_stone_b.tscn", sx, sy, math.degrees(ang))
+    marker("resident", 1460.0, 5260.0, "Oda", 0, {"resident": "ringkeeper"})
+
+    # ------------------------------------------------------------------
+    # 7. REGION MARKERS (for rescue/fall bearings, F9 jump & soundscape)
+    # ------------------------------------------------------------------
+    region_pts = [
+        ("square",      1440, 3936, "RegPebblewickGreen"),
+        ("netting",     1330, 3928, "RegPebblewickPier"),
+        ("north_farms", 1660, 4560, "RegNorthFarms"),
+        ("north_farms", 1740, 4920, "RegNorthFarmsBurrows"),
+        ("south_farms", 1680, 3260, "RegSouthFarms"),
+        ("south_farms", 1840, 2950, "RegSouthFarmsCrack"),
+        ("north_shore", 1180, 4580, "RegNorthBeachS"),
+        ("north_shore", 1150, 5350, "RegNorthBeachN"),
+        ("moonpool",    1440, 5992, "RegMoonpoolBasin"),
+        ("south_shore", 1160, 3220, "RegSouthBeachN"),
+        ("south_shore", 1020, 2480, "RegSouthBeachS"),
+        ("smugglers",   912,  2038, "RegSmugglersRest"),
+        ("ebbrock",     835,  2038, "RegEbbrock"),
+        ("frontier_e",  2260, 3910, "RegEastFrontier"),
+        ("frontier_ne", 2240, 5020, "RegNEFrontier"),
+        ("frontier_se", 2280, 2700, "RegSEFrontier"),
+    ]
+    for rid, rx, ry, rname in region_pts:
+        marker("region", rx, ry, rname, 0, {"region": rid})
+
+    # ------------------------------------------------------------------
+    # Low headlands break the view into Wick's camp from the beach.
+    for x,y,yaw in [(890,2007,33),(899,2003,65),(910,2000,20),(927,2003,155),
+                    (938,2008,95),(947,2017,62),(950,2030,83),(954,2040,115),
+                    (903,2072,35),(914,2076,42),(924,2078,163),(935,2073,25),
+                    (753,2053,22),(760,2057,48),(776,2061,12),(789,2059,62)]:
+        prop("res://props/rocks/rock_face_a.tscn",x,y,yaw,1.6)
+    for x,y in [(946,2053),(930,2025),(916,2058),(1517,6090),(1410,6148),
+                (1438,6164),(1461,6150),(1492,6127),(1400,6100),(1394,5980),
+                (1480,5978),(2010,3740),(2067,3701)]:
+        grove(x,y,"spruce_a" if x%2 else "birch_a",1.22)
+
+    # Boulder spits and tree groups frame the river banks and the stone ring.
+    for x,n in [(1797,5590),(1776,5606),(1759,5606),(1901,5528),(1839,5542),
+                (1996,3734),(2073,3735),(1467,5274),(1446,5268),(1436,5254),
+                (799,2028),(827,2054),(928,2058),(1858,2960),(1637,4960)]:
+        grove(x,n,"spruce_b" if x%2 else "birch_a",1.3)
+    for x,n in [(1788,5603),(1792,5604),(1806,5595),(1817,5589),(2023,3738),
+                (2058,3710),(2063,3744),(1398,6009),(1487,6008),(1481,6016),
+                (1457,5251),(1469,5271),(1853,2947),(1839,2948),(842,2049),
+                (841,2053),(831,2026),(829,2022),(794,2050),(805,2042)]:
+        prop("res://props/rocks/coast_rock.tscn", x, n, x%180, 1.4)
+        prop("res://props/rocks/mossy_rock_b.tscn", x+2, n-1.6, n%180, 1.3)
+    for x,n in [(2015,3730),(2018,3710),(2064,3730),(2063,3712),
+                (1799,5598),(1783,5604),(1809,5588),(1830,5573)]:
+        for i in range(8):
+            prop("res://props/plants/marsh_reeds.tscn",x+2*math.cos(i),n+3*math.sin(i),
+                 i*41,1.6,extras={"walk_through":True})
+    scatter(builders, land)
+
+
+def scatter(builders, land):
+    """Group trees into actual woods. Reserve lanes, farm plots, encounters
+    and marker approaches before placing anything with a footprint."""
+    clear = Image.new("L",land.ground.size)
+    draw = ImageDraw.Draw(clear)
+    for line,r in ALL_ROADS:
+        draw.line(line,fill=1,width=int(2*r+12),joint="curve")
+    for pts in FIELDS:
+        draw.polygon(pts,fill=1)
+    for x,n,r in [(1440,3936,100),(1655,3995,113),(1780,3860,45),
+                  (1440,6020,65),(2039,3720,45),(874,2038,39),
+                  (1680,2910,65),(1308,3928,52),(1460,5260,25)]:
+        draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
+    for b in builders.values():
+        for _,rp,lx,_,ln,*_ in b.props+b.markers:
+            x,n = b.ox+lx,b.oy+ln
+            r = 21 if "/markers/" in rp else 8 if "buildings/" in rp else 4
+            draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
+
+    # Width and depth of each stand. Deciduous shelter belts dominate by
+    # South Farms, with denser spruce across the southern and eastern ridges.
+    woods = [(1250,3270,188,191),(1360,3380,139,143),(1550,2730,260,176),
+             (1280,2160,264,243),(1660,2090,288,241),(1500,2460,198,190),
+             (2065,4280,163,216),(2290,3740,139,231),(1870,5660,135,138),
+             (1190,5170,165,120),(1370,4500,125,203),(1790,4140,92,120),
+             (1100,4220,117,117),(1920,3330,76,147),(1720,4750,85,97)]
+    # Broken hedgerows echo the slanted plot edges, leaving gaps to turn in.
+    for j,pts in enumerate(FIELDS):
+        for a,b in zip(pts,pts[1:]):
+            if math.dist(a,b)<65:
+                continue
+            for i in range(7):
+                f = .27+(.4 if j%2 else 0)+i*1.6/math.dist(a,b)
+                x,n = a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f
+                if land.ground.getpixel((int(x),int(n)))!=GRASS:
+                    continue
+                tile = builders[int(x//TILE),int(n//TILE)]
+                tile.add_prop("res://props/plants/shrub_b.tscn",x,n,41*i,1.3+.23*(i%3),
+                              extras={"walk_through":True})
+    for (gx,gy),b in builders.items():
+        rng = random.Random(101*gy+gx)
+        def place(kind,x,n,scale,soft=False):
+            if not (b.ox+3<x<b.ox+189 and b.oy+3<n<b.oy+189):
+                return
+            pt = int(x),int(n)
+            if clear.getpixel(pt) or land.ground.getpixel(pt) not in (GRASS,SAND):
+                return
+            b.add_prop(f"res://props/{kind}.tscn",x,n,rng.randrange(360),scale,
+                       extras={"walk_through":True} if soft else None)
+            r = 1.2 if soft else 4.3
+            draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
+
+        for i in range(59):
+            x,n = b.ox+rng.uniform(4,188),b.oy+rng.uniform(4,188)
+            if land.ground.getpixel((int(x),int(n))) == SAND:
+                if rng.random()<.55:
+                    place("rocks/shore_rocks_a",x,n,rng.uniform(.6,1.5))
+                continue
+            forest = max(math.exp(-((x-e)/w)**2-((n-y)/h)**2) for e,y,w,h in woods)
+            if rng.random()<.062+.9*forest:
+                for _ in range(rng.randint(3,6)):
+                    tree = "birch_a" if rng.random()<(.62 if 2750<n<3800 else .23) else rng.choice(["spruce_a","spruce_b","spruce_c"])
+                    place("trees/"+tree,x+rng.uniform(-13,13),n+rng.uniform(-13,13),rng.uniform(.86,1.62))
+                place("plants/shrub_b",x,n,1.8,True)
+            elif rng.random()<.18:
+                place("rocks/"+rng.choice(["pitted_boulder","mossy_rock_e","mossy_rock_b"]),x,n,rng.uniform(.8,1.65))
+        # Reed beds on the backwaters and gravel bars, clear of the ford.
+        if 10<=gx<=12 and 14<=gy<=19:
+            for i in range(460):
+                x,n = b.ox+rng.uniform(4,188),b.oy+rng.uniform(4,188)
+                if land.ground.getpixel((int(x),int(n)))==SAND:
+                    for j in range(4):
+                        place("plants/marsh_reeds",x+rng.uniform(-4,4),n+rng.uniform(-4,4),rng.uniform(1,2),True)
+
+
+def main():
+    if "--force" not in sys.argv:
+        sys.exit("Pass --force to regenerate the 236 authored tiles, replacing manual edits.")
+    print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
+
+    TILES.mkdir(parents=True, exist_ok=True)
+    BAKED.mkdir(parents=True, exist_ok=True)
+
+    # Blank 192x192 tile templates
+    Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
+    Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
+
+    land = Landscape(ALL_ROADS, STAGE1_SET)
+    macro_img = land.save(WORLD)
+
+    # Stage 1 authored tiles (192x192 ground/height PNG + .tscn)
+    keys = stage1_tiles()
+    print(f"Authoring {len(keys)} Stage 1 tiles (192m each)...", flush=True)
+    builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
+    populate_world(builders, land)
+
+    blank_h = Image.new("RGB", (TILE, TILE), (0, 0, 0))
+    for (gx, gy) in keys:
+        stem = f"{gx}_{gy}"
+        g_path = TILES / f"{stem}_ground.png"
+        h_path = TILES / f"{stem}_height.png"
+        s_path = TILES / f"{stem}.tscn"
+
+        g_img = land.tile(gx, gy)
+        g_img.save(g_path)
+        blank_h.save(h_path)
+        builders[(gx, gy)].write_tscn(s_path)
+
+    # Save overview image in docs/art/penobay-overview.png
+    ov = macro_img.resize((864, 1056), Image.Resampling.NEAREST)
+    draw = ImageDraw.Draw(ov)
+    for (gx, gy) in keys:
+        x0 = gx * (TILE // 8)
+        y0 = 1056 - (gy + 1) * (TILE // 8)
+        draw.rectangle([x0, y0, x0 + 23, y0 + 23], outline=(255, 220, 80))
+    fx = int(FONT_POS[0] / 8)
+    fy = 1056 - int(FONT_POS[1] / 8)
+    draw.ellipse([fx - 5, fy - 5, fx + 5, fy + 5], fill=(0, 240, 255))
+    ov.save(ROOT / "docs" / "art" / "penobay-overview.png")
+    print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)
+
+if __name__ == "__main__":
+    main()

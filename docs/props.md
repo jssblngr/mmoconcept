@@ -1,23 +1,29 @@
-# Poly Haven props in the world workshop
+# Third-party props in the world workshop
 
-36 third-party props and nature pieces, all CC0, that you drag into a tile exactly like the workshop's own rocks and trees. They are in the prop list (`game/props/props.json`) with their footprints, triangle counts, source and licence. **No tile uses them yet**: dressing the west region is your work.
+87 third-party props, buildings, trees and nature pieces, all **CC0 1.0** (36 from the first Poly Haven pass + 51 from the Penobay Reach pass across Poly Haven, Kenney and Quaternius), that you drag into a tile exactly like the workshop's own rocks and trees. They are in the prop list (`game/props/props.json`) with their footprints, triangle counts, source and licence. **No tile uses them yet**: dressing the region is your work.
 
-![The new props beside the workshop's own boulder, shale, pine, fir and drystone wall on the Highsward, at play zoom 18](art/props/west-zoom18.jpg)
+![Penobay Reach pass props beside existing Poly Haven props on the Highsward at zoom 24](art/props/penobay-zoom24.jpg)
+
+![The first-pass Poly Haven props beside the workshop's own boulder, shale, pine, fir and drystone wall on the Highsward, at play zoom 18](art/props/west-zoom18.jpg)
 
 *On the Highsward at zoom 18, added to a running copy of the world only (`game/tests/props_views.gd`). At the back, the workshop's own boulder, pine, shale, fir and drystone wall; in front, from the left, the mossy rocks, a rock face and the pitted boulder, a stump and the fallen log, ferns, grass, dandelions and a shrub, and the goods. [The same at the closest zoom, 11](art/props/west-zoom11.jpg).*
 
-Status: **library merged into 0.40.1, not yet seen on the Mac.**
+Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props/`); not yet seen on the Mac.**
 
 ## Where they are
 
 | Folder in `game/props` | Props |
 |---|---|
-| `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b` |
-| `wood/` | `stump_a`, `stump_b`, `log_thin`, `log_fallen`, `branches` |
-| `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `shrub_b`, `seed_spikes`, `dandelions`, `celandine` |
+| `buildings/` | `cottage_a`–`c`, `tavern`, `smithy`, `shrine_gazebo`, `sawmill`, `cabin_log`, `stilt_hut`, `watchtower`, `palisade_wall`, `palisade_gate`, `palisade_tower` |
+| `coastal/` | `pier_section`, `pier_planks`, `rowboat_a`, `rowboat_b`, `fish_rack`, `bridge_wood`, `bridge_stone` |
+| `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
+| `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound` |
+| `wood/` | `stump_a`, `stump_b`, `stump_tall`, `log_thin`, `log_fallen`, `log_stack`, `branches`, `axe_a`, `axe_b`, `hammer` |
+| `trees/` (beside `pine`, `fir`) | `spruce_a`, `spruce_b`, `spruce_c`, `birch_a` |
+| `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `shrub_b`, `seed_spikes`, `dandelions`, `celandine`, `marsh_reeds`, `lily_pad` |
 | `goods/` | `wine_barrel`, `barrel_a`, `barrel_b`, `crate_a`, `crate_b`, `bucket_a`, `bucket_b`, `basket_lidded`, `lantern`, `chest` |
 
-Each prop is a workshop scene, `game/props/<group>/<name>.tscn`: a `world/prop.gd` node (the same script as `rocks/boulder.tscn`) holding the model from `game/art/props/<group>/<name>.glb`. The model and its one base-colour texture (`<name>_base.webp`) live under `game/art` because the workshop lists every model it finds under `game/props` as a prop of its own. Units are metres at real scale, +Y up, the origin at ground level in the middle of the prop. Every model has one material: roughness 1, no metal, no normal map; plants are double-sided.
+Each prop is a workshop scene, `game/props/<group>/<name>.tscn`: a `world/prop.gd` node (the same script as `rocks/boulder.tscn`) holding the model from `game/art/props/<group>/<name>.glb`. The model and its one base-colour texture (`<name>_base.webp`) live under `game/art` because the workshop lists every model it finds under `game/props` as a prop of its own. Units are metres at real scale, +Y up, the origin at ground level in the middle of the prop. Every model has one material: roughness 1, no metal, no normal map; plants and trees are double-sided.
 
 The shelf's `boulder` is now `rocks/pitted_boulder`, because the workshop already has a `rocks/boulder`. The coast pieces joined `rocks/`, the shelf's dock pieces are `goods/`.
 

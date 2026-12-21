@@ -1,23 +1,8 @@
-[gd_scene format=3 uid="uid://bjp3qxaswk5cd"]
+[gd_scene format=3 uid="uid://fngjrim9p3k12"]
 
-[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
-[ext_resource type="PackedScene" uid="uid://jd3um8sb2j0b" path="res://props/rocks/shale_round.tscn" id="2_fe652"]
-[ext_resource type="PackedScene" uid="uid://cmqvo0eath5wy" path="res://props/rocks/boulder.tscn" id="3_a8f65"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_acc8a"]
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 
-[node name="Tile" type="Node3D" unique_id=1531392785]
-script = ExtResource("1_72a0e")
+[node name="Tile" type="Node3D" unique_id=1902636296]
+script = ExtResource("1_r1")
 
-[node name="Props" type="Node3D" parent="." unique_id=226165702]
-
-[node name="ShaleRound1" type="Node3D" parent="Props" unique_id=2068717495 instance=ExtResource("2_fe652")]
-transform = Transform3D(0.299222, 0, 1.009468, 0, 1.052881, 0, -1.009468, 0, 0.299222, 2.94, 21.97, -50.63)
-
-[node name="Boulder1" type="Node3D" parent="Props" unique_id=1324901710 instance=ExtResource("3_a8f65")]
-transform = Transform3D(0.0285, 0, 1.032384, 0, 1.032777, 0, -1.032384, 0, 0.0285, 13.2, 23.81, -12.02)
-
-[node name="Markers" type="Node3D" parent="." unique_id=1745047577]
-
-[node name="Region" type="Node3D" parent="Markers" unique_id=1690998942 instance=ExtResource("4_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.27, 24.9, -33)
-region = "highsward"
+[node name="Props" type="Node3D" parent="." unique_id=468308133]

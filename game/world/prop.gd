@@ -30,6 +30,26 @@ func _ready():
 		outline()
 		if not child_order_changed.is_connected(children_changed):
 			child_order_changed.connect(children_changed)
+	else:
+		apply_lod()
+
+# Decoupled client LOD (0.42): cull small clutter closer than buildings/trees
+# so 192 m authoring tiles keep draw calls low on the M1 Air.
+func apply_lod():
+	var path := scene_file_path
+	var far := 130.0
+	if "/plants/" in path or "/goods/" in path:
+		far = 75.0
+	elif "/buildings/" in path or "/trees/" in path or "/coastal/" in path:
+		far = 260.0
+	elif "/rocks/rock_face" in path or "/rocks/shore_rocks" in path or "/rocks/coast_rock" in path or "/rocks/standing_stone" in path or "/rocks/burrow_mound" in path:
+		far = 220.0
+	elif "/village/archery_range" in path or "/village/fountain" in path or "/village/well" in path or "/village/tent_" in path:
+		far = 200.0
+	for m in find_children("*","MeshInstance3D",true,false):
+		if not String(m.name).begins_with("_"):
+			m.visibility_range_end = far
+			m.visibility_range_end_margin = 10.0
 
 # A Footprint added or removed: redraw once, after the change settles
 # (redrawing adds a child itself, which must not start another redraw).

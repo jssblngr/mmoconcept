@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://vmg2q3s1eiq31"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="6_r6"]
+
+[node name="Tile" type="Node3D" unique_id=1603153595]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1055108751]
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=417890274 instance=ExtResource("2_r2")]
+transform = Transform3D(1.03246, 0, 0.45968, 0, 1.13016, 0, -0.45968, 0, 1.03246, 17.19, 0.00, -87.77)
+
+[node name="BirchA1" type="Node3D" parent="Props" unique_id=1197624362 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.42335, 0, 0.99735, 0, 1.08348, 0, -0.99735, 0, -0.42335, 75.70, 0.14, -39.96)
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=1866427349 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.60196, 0, -1.08596, 0, 1.24164, 0, 1.08596, 0, -0.60196, 61.76, 0.62, -36.54)
+
+[node name="SpruceC1" type="Node3D" parent="Props" unique_id=171646700 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.68790, 0, 0.57721, 0, 0.89798, 0, -0.57721, 0, -0.68790, 64.11, 0.49, -24.96)
+
+[node name="ShrubB1" type="Node3D" parent="Props" unique_id=843353097 instance=ExtResource("6_r6")]
+transform = Transform3D(0.95385, 0, -1.52649, 0, 1.80000, 0, 1.52649, 0, 0.95385, 71.43, 0.23, -29.00)
+walk_through = true
+
+[node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=1821888839 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.53796, 0, -0.82839, 0, 0.98774, 0, 0.82839, 0, -0.53796, 47.16, 0.00, -112.57)

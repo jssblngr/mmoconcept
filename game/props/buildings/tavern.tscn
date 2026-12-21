@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c14xmi0tb8jhy"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_02mkf"]
+[ext_resource type="PackedScene" uid="uid://deyf6jfs4hqi2" path="res://art/props/buildings/tavern.glb" id="2_kcqfo"]
+
+[node name="Tavern" type="Node3D" unique_id=805400318]
+script = ExtResource("1_02mkf")
+
+[node name="Model" parent="." unique_id=388767933 instance=ExtResource("2_kcqfo")]

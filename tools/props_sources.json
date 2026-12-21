@@ -1062,6 +1062,523 @@
      "sha256": "6e8fd5b5c641c3535bf26767fc7b0e7295c314d43613726da9679ee8cffecb03"
     }
    }
+  },
+  "modular_wooden_pier": {
+   "name": "Modular Wooden Pier",
+   "page": "https://polyhaven.com/a/modular_wooden_pier",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "modular_wooden_pier_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_wooden_pier/modular_wooden_pier_1k.gltf",
+     "size": 21127,
+     "sha256": "eeea9853deb63e43510f8d9d6af21963c88adab77e17ccac9f9b8d3a7d34a923"
+    },
+    "textures/modular_wooden_pier_poles_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_poles_arm_1k.jpg",
+     "size": 813524,
+     "sha256": "dacaff86f936bef10220aa60843efadae53039f064ad1a6fad735b912f1ba285"
+    },
+    "modular_wooden_pier.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_wooden_pier/modular_wooden_pier.bin",
+     "size": 2651092,
+     "sha256": "6ec10b84aaaa02800b095850fc92cf850632e5becd76698dc6609f40f05e1b60"
+    },
+    "textures/modular_wooden_pier_planks_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_planks_arm_1k.jpg",
+     "size": 722511,
+     "sha256": "4c03bcee7d0fb9708be5e5ebc4dd5fd73789f4eb24b6391dff6167f11c3ce95d"
+    },
+    "textures/modular_wooden_pier_planks_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_planks_diff_1k.jpg",
+     "size": 764066,
+     "sha256": "2670a7eae2a3104e8537e61d90a8d8b169c7eb0f69b51622bec10e9472dc4573"
+    },
+    "textures/modular_wooden_pier_poles_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_poles_diff_1k.jpg",
+     "size": 836152,
+     "sha256": "da9e017b41e052d5e47558bb98e61b577f66e9d44eb2d26dc9b085e317bede9e"
+    },
+    "textures/modular_wooden_pier_poles_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_poles_nor_gl_1k.jpg",
+     "size": 978238,
+     "sha256": "9b2d7ca04642e249428969fa32189f36fcea8577a282dbccca1ac15d59dce18e"
+    },
+    "textures/modular_wooden_pier_planks_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_wooden_pier/modular_wooden_pier_planks_nor_gl_1k.jpg",
+     "size": 1055218,
+     "sha256": "b23d7b0c23c9a41d50b7e1691e183902765aa4c21ac6ca6da678e874c4ddfb04"
+    }
+   }
+  },
+  "wooden_picnic_table": {
+   "name": "Wooden Picnic Table",
+   "page": "https://polyhaven.com/a/wooden_picnic_table",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "wooden_picnic_table_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_picnic_table/wooden_picnic_table_1k.gltf",
+     "size": 5099,
+     "sha256": "6b0dd9916fd87dba2e5baad06e20c0badf68bc68a5761a13854fa9a215c6bd50"
+    },
+    "textures/wooden_picnic_table_top_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_top_arm_1k.jpg",
+     "size": 747432,
+     "sha256": "50d2b7a0b15c56bf82bc0c918e6eaa5f590a6fd61d32311c8da85c414ace297d"
+    },
+    "textures/wooden_picnic_table_top_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_top_nor_gl_1k.jpg",
+     "size": 625681,
+     "sha256": "1e65787457f9edfdd04f1ee3f777ac2d2a9d43bfbbd3cb40c1e086f939bba419"
+    },
+    "wooden_picnic_table.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_picnic_table/wooden_picnic_table.bin",
+     "size": 279116,
+     "sha256": "1efd51c292843194fbd709452d56d06c9ddc770f43a013db57ca79bfc2731b01"
+    },
+    "textures/wooden_picnic_table_bottom_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_bottom_arm_1k.jpg",
+     "size": 699984,
+     "sha256": "555226136c1d754d4aa5da42385a9152a146c5175382c77cced611a6880efd35"
+    },
+    "textures/wooden_picnic_table_top_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_top_diff_1k.jpg",
+     "size": 722582,
+     "sha256": "4aefdef35bf343410dbebd8577dfc968f1d6420ccddc601b19912e84b2accc0a"
+    },
+    "textures/wooden_picnic_table_bottom_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_bottom_nor_gl_1k.jpg",
+     "size": 548315,
+     "sha256": "c5d6eb388eceb6d98e92ff31d3f3346d411b1bbcb15c05dc9da71e4a7e398539"
+    },
+    "textures/wooden_picnic_table_bottom_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_picnic_table/wooden_picnic_table_bottom_diff_1k.jpg",
+     "size": 680087,
+     "sha256": "887b9a57213f87196fb090419e14d00095af8fa56c93ca6cd7d0d70ef4e5fd27"
+    }
+   }
+  },
+  "painted_wooden_bench": {
+   "name": "Painted Wooden Bench",
+   "page": "https://polyhaven.com/a/painted_wooden_bench",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "painted_wooden_bench_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+     "size": 2835,
+     "sha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507"
+    },
+    "textures/painted_wooden_bench_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+     "size": 545216,
+     "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c"
+    },
+    "textures/painted_wooden_bench_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+     "size": 830104,
+     "sha256": "a0f53740d77fc61aac01de0b7e1ae6109445d1756839f739ae31fdf10c9911f2"
+    },
+    "textures/painted_wooden_bench_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg",
+     "size": 586040,
+     "sha256": "878785565eeff706b8f1e4db7e3d794a544e9cf0e56cee424d9a271ab4ead47e"
+    },
+    "painted_wooden_bench.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+     "size": 25444,
+     "sha256": "5799bcb20924105cccd6424de8cdb8e67eb57fddc19c395befeac634a7b2e013"
+    }
+   }
+  },
+  "wooden_stool_01": {
+   "name": "Wooden Stool 01",
+   "page": "https://polyhaven.com/a/wooden_stool_01",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "wooden_stool_01_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_stool_01/wooden_stool_01_1k.gltf",
+     "size": 2715,
+     "sha256": "f28566454af27175839c10645a37a2a16b373e4be8aecddd0d8a3d704cfc0330"
+    },
+    "textures/wooden_stool_01_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_01/wooden_stool_01_diff_1k.jpg",
+     "size": 233863,
+     "sha256": "cb5c7ec2e27f5ad2ced7791da5e2cc9f1d03ab2c6ffbb63df8256dc271869206"
+    },
+    "textures/wooden_stool_01_rough_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_01/wooden_stool_01_rough_1k.jpg",
+     "size": 203406,
+     "sha256": "23b43e05961731de864e4902a14c614b33d804fd91821c284fa90a8d2ca23fe1"
+    },
+    "wooden_stool_01.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_stool_01/wooden_stool_01.bin",
+     "size": 290924,
+     "sha256": "a9b21b8c75719057db549dfee5b8c1cc76edc2727367790fb9fc49963e34ae7a"
+    },
+    "textures/wooden_stool_01_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_stool_01/wooden_stool_01_nor_gl_1k.jpg",
+     "size": 230812,
+     "sha256": "10b587d76b74e752f15d03d2c4725cddb439b174dcddae2444e1534de61d77dc"
+    }
+   }
+  },
+  "wooden_axe_02": {
+   "name": "Wooden Axe 02",
+   "page": "https://polyhaven.com/a/wooden_axe_02",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "wooden_axe_02_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_axe_02/wooden_axe_02_1k.gltf",
+     "size": 2774,
+     "sha256": "c89b229b673b10e3e6af575f20478f0071a2a5e0b72d0f75ebac5a7d1f552ebd"
+    },
+    "textures/wooden_axe_02_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_02/wooden_axe_02_nor_gl_1k.jpg",
+     "size": 530311,
+     "sha256": "dcdffc034434dd640b620b5ef7a9e44992e62b46fd94beb476d32e1b27016ce2"
+    },
+    "wooden_axe_02.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_axe_02/wooden_axe_02.bin",
+     "size": 59196,
+     "sha256": "8af8b62e3e36b986cdb510b6e7b3fbcfffe3b030c408d89261351041ab69565f"
+    },
+    "textures/wooden_axe_02_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_02/wooden_axe_02_diff_1k.jpg",
+     "size": 748938,
+     "sha256": "3e31ee8bd5deb7c059ada8c2943c84af44a03dbf470ec0b02e317d04d6bced40"
+    },
+    "textures/wooden_axe_02_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_02/wooden_axe_02_arm_1k.jpg",
+     "size": 821376,
+     "sha256": "135ba6e4d3fa8e0672f78ccea8f740a59e2eee4a6418296bd066dab3d11fce92"
+    }
+   }
+  },
+  "wooden_axe_03": {
+   "name": "Wooden Axe 03",
+   "page": "https://polyhaven.com/a/wooden_axe_03",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "wooden_axe_03_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_axe_03/wooden_axe_03_1k.gltf",
+     "size": 2766,
+     "sha256": "50f920315e42dfa49160e0dd84b1857743ce166389ce52472ff67e05d6f35b9a"
+    },
+    "textures/wooden_axe_03_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_03/wooden_axe_03_nor_gl_1k.jpg",
+     "size": 744661,
+     "sha256": "2b3caac37429b41b0c3c06675ec1eede95eebe44c03f1b7b134f18cdd07ba3a0"
+    },
+    "textures/wooden_axe_03_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_03/wooden_axe_03_diff_1k.jpg",
+     "size": 634878,
+     "sha256": "0e6ec0dffe6657326c50a6a3dee8cc69ef6f148e0c0bc196d3704a2c07216f46"
+    },
+    "textures/wooden_axe_03_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_axe_03/wooden_axe_03_arm_1k.jpg",
+     "size": 778593,
+     "sha256": "8b4e7a704f446048e6cd98ba933fc90f2678e66661a5d5d1e3793e3f2c44ee91"
+    },
+    "wooden_axe_03.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_axe_03/wooden_axe_03.bin",
+     "size": 106900,
+     "sha256": "99ced67c826fc2f649ab3401f6f6d1d18c0525dc844216e9ae781a194f951a83"
+    }
+   }
+  },
+  "cross_pein_hammer": {
+   "name": "Cross Pein Hammer",
+   "page": "https://polyhaven.com/a/cross_pein_hammer",
+   "authors": [
+    "Tics"
+   ],
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "files": {
+    "cross_pein_hammer_1k.gltf": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cross_pein_hammer/cross_pein_hammer_1k.gltf",
+     "size": 2819,
+     "sha256": "c198c0d9213a7ee9d6872f8c1edd7e2c0cad3814d173d31127ff2812c8895a6c"
+    },
+    "textures/cross_pein_hammer_nor_gl_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cross_pein_hammer/cross_pein_hammer_nor_gl_1k.jpg",
+     "size": 467255,
+     "sha256": "cab11318330482b997c51be786b7ca9f627634478408aaa08ac745bed704b2cc"
+    },
+    "textures/cross_pein_hammer_diff_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cross_pein_hammer/cross_pein_hammer_diff_1k.jpg",
+     "size": 444806,
+     "sha256": "911025292459eacbcaa0a0b07265e96c6562152339fc0c727369dfe9ef45d9b1"
+    },
+    "textures/cross_pein_hammer_arm_1k.jpg": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cross_pein_hammer/cross_pein_hammer_arm_1k.jpg",
+     "size": 535251,
+     "sha256": "0c99266770bc95bb7df76db7fd65dde581ffcb3ad6434869dde4954f152257a7"
+    },
+    "cross_pein_hammer.bin": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/cross_pein_hammer/cross_pein_hammer.bin",
+     "size": 58568,
+     "sha256": "dbf5c3691425c75ae60cbba13455125daddc51b05ebe7dad93e4a05875394c9c"
+    }
+   }
+  },
+  "kenney_fantasy-town-kit": {
+   "name": "Fantasy Town Kit 2.0",
+   "provider": "Kenney",
+   "page": "https://kenney.nl/assets/fantasy-town-kit",
+   "authors": [
+    "Kenney"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kenney_slug": "fantasy-town-kit",
+   "files": {
+    "kenney_fantasy-town-kit.zip": {
+     "url": "https://kenney.nl/assets/fantasy-town-kit",
+     "size": 3854691,
+     "sha256": "1a7530c09f4d2fa2cdee259876f089334f8b1f27fa86a0c4f54ef86cdd8676ef"
+    }
+   }
+  },
+  "kenney_survival-kit": {
+   "name": "Survival Kit 2.0",
+   "provider": "Kenney",
+   "page": "https://kenney.nl/assets/survival-kit",
+   "authors": [
+    "Kenney"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kenney_slug": "survival-kit",
+   "files": {
+    "kenney_survival-kit.zip": {
+     "url": "https://kenney.nl/assets/survival-kit",
+     "size": 1948174,
+     "sha256": "c3586341b5932c87eb43d75d915434f47daed168b17ed36a03e8ca9977c7443e"
+    }
+   }
+  },
+  "kenney_nature-kit": {
+   "name": "Nature Kit 2.1",
+   "provider": "Kenney",
+   "page": "https://kenney.nl/assets/nature-kit",
+   "authors": [
+    "Kenney"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kenney_slug": "nature-kit",
+   "files": {
+    "kenney_nature-kit.zip": {
+     "url": "https://kenney.nl/assets/nature-kit",
+     "size": 10537521,
+     "sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d"
+    }
+   }
+  },
+  "kenney_pirate-kit": {
+   "name": "Pirate Kit 2.1",
+   "provider": "Kenney",
+   "page": "https://kenney.nl/assets/pirate-kit",
+   "authors": [
+    "Kenney"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kenney_slug": "pirate-kit",
+   "files": {
+    "kenney_pirate-kit.zip": {
+     "url": "https://kenney.nl/assets/pirate-kit",
+     "size": 3154665,
+     "sha256": "667ed2caf92954ddb98f7b7cede831fe99ab75063c26b25e23d32715bee9c943"
+    }
+   }
+  },
+  "quaternius_medieval_village_pack": {
+   "name": "Medieval Village Pack",
+   "provider": "Quaternius",
+   "page": "https://quaternius.com/packs/medievalvillage.html",
+   "authors": [
+    "Quaternius"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "files": {
+    "House_1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/House_1.glb",
+     "size": 410268,
+     "sha256": "74d4c91022414875ec61ab80835705a9c0e9415aa0dd413fc8e83cbfd861a5c9"
+    },
+    "House_2.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/House_2.glb",
+     "size": 509876,
+     "sha256": "39b9d7d4c85e170f64d066a3f762ab88689a614c270e95c52927908fb52fa36a"
+    },
+    "House_3.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/House_3.glb",
+     "size": 258580,
+     "sha256": "cfa287a38da4c661457c2bb16cb2af3d65158361d7d9490f7c743eaf86e24d58"
+    },
+    "Inn.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Inn.glb",
+     "size": 468600,
+     "sha256": "106ac5aef624710d5a8e14ce076d73b4fd85312688cc80cebb6bd45cf61daefe"
+    },
+    "Blacksmith.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Blacksmith.glb",
+     "size": 670832,
+     "sha256": "264fc6abe5be8c091a1c6f293dce9e8ae79b96b50ccec45f0a7fb12201db1d7c"
+    },
+    "Gazebo.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Gazebo.glb",
+     "size": 51956,
+     "sha256": "2b60d9b6c9483ccb2d8db0f608aff1e4782ad2a37995c11e1ba59a7e316493c0"
+    },
+    "Sawmill.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Sawmill.glb",
+     "size": 309568,
+     "sha256": "45b86787f29746003eb6b3eb889555b5d4cd99983f77011cb7d0d461cd6e547e"
+    },
+    "Well.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Well.glb",
+     "size": 110340,
+     "sha256": "8e5158984421cfd8ec5040a318a2627911a6dcd7e4b43172bdd7d36f367ad3db"
+    },
+    "Cart.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Cart.glb",
+     "size": 108660,
+     "sha256": "c98eee1d2a91a1a894bbbe5b54f0b262bfcfc268d4eab17fbbde5b0a40885f53"
+    },
+    "MarketStand_1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/MarketStand_1.glb",
+     "size": 84992,
+     "sha256": "19b9b99c84d41c0b1124fe286ac3b99668d2f2d489d44affa559188881448d75"
+    },
+    "Cauldron.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/medieval_village_pack/Cauldron.glb",
+     "size": 46712,
+     "sha256": "3166371d72e4a35ca8dcb004f7eb858bf31f855657e75c1fcf425628fc65caf2"
+    }
+   }
+  },
+  "quaternius_real_time_strategy_pack": {
+   "name": "Ultimate Fantasy RTS Pack",
+   "provider": "Quaternius",
+   "page": "https://quaternius.com/packs/ultimatefantasyrts.html",
+   "authors": [
+    "Quaternius"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "files": {
+    "Houses_FirstAge_1_Level1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/Houses_FirstAge_1_Level1.glb",
+     "size": 24012,
+     "sha256": "5391cbe7350623167d9bd3550ff0c920c6eb3f02909a8e920f20a0a0282391eb"
+    },
+    "Houses_FirstAge_2_Level1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/Houses_FirstAge_2_Level1.glb",
+     "size": 44508,
+     "sha256": "7224cd7cebdf01749449034290a41d3a64fdfba51d3d6c0abfef0a32938ed72f"
+    },
+    "WatchTower_FirstAge_Level1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/WatchTower_FirstAge_Level1.glb",
+     "size": 38744,
+     "sha256": "697dbc949daa279858e3e4ebed1b3039137bfb9e5be97d783be323a7786dd27f"
+    },
+    "Wall_FirstAge.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/Wall_FirstAge.glb",
+     "size": 18624,
+     "sha256": "02412e8f784f197ff8b0693f28d322d8fd9b3543fea25390d0002dfe123b578f"
+    },
+    "WallTowers_Door_FirstAge.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/WallTowers_Door_FirstAge.glb",
+     "size": 83412,
+     "sha256": "5042123e2dbd05a1b0afb6506adfbf80a77a2c7ca5d77fab9ad562a57f479215"
+    },
+    "WallTowers_FirstAge.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/WallTowers_FirstAge.glb",
+     "size": 61744,
+     "sha256": "446ec4fa7005b9da077d1f522b4872258706f3c81ee60096bc88efcc73efe9f7"
+    },
+    "Archery_FirstAge_Level1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/real_time_strategy_pack/Archery_FirstAge_Level1.glb",
+     "size": 251348,
+     "sha256": "19c16547d4918a3a38e70ef2712db1c44878ea45334c9b1489eee539e84c6ff0"
+    }
+   }
+  },
+  "quaternius_nature_pack": {
+   "name": "Ultimate Nature Pack",
+   "provider": "Quaternius",
+   "page": "https://quaternius.com/packs/ultimatenature.html",
+   "authors": [
+    "Quaternius"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "files": {
+    "PineTree_1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/nature_pack/PineTree_1.glb",
+     "size": 106060,
+     "sha256": "82c2e4f9737c7b97358974b684b64b791efd4f342653c37aeee725158b7aad44"
+    },
+    "PineTree_2.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/nature_pack/PineTree_2.glb",
+     "size": 93688,
+     "sha256": "de378bdc2d1faf7e6b76f96ec4566231e39049753aa680397649900c74d0b0bb"
+    },
+    "PineTree_4.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/nature_pack/PineTree_4.glb",
+     "size": 94396,
+     "sha256": "77155cfd490340577bd15b0b7798567f922259138a9b5fed33527dd78133cedb"
+    },
+    "BirchTree_1.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/nature_pack/BirchTree_1.glb",
+     "size": 98204,
+     "sha256": "d96160192eca609b88890040e9e98e0d196a06e30189747f391ed639fff641c8"
+    }
+   }
+  },
+  "quaternius_ships_pack": {
+   "name": "Ships Pack",
+   "provider": "Quaternius",
+   "page": "https://quaternius.com/packs/ships.html",
+   "authors": [
+    "Quaternius"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "files": {
+    "Boat.glb": {
+     "url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/ships_pack/Boat.glb",
+     "size": 11828,
+     "sha256": "971239c4d24de2a30385acd94c09d9f76ea825488db135c88d7b3bc8c0cd5d05"
+    }
+   }
   }
  },
  "props": [
@@ -3098,6 +3615,2395 @@
     ]
    },
    "footprint": "measured"
+  },
+  {
+   "name": "cottage_a",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "House_1.glb",
+   "method": "stylized",
+   "scale": 2.4,
+   "tris": 6000,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 5758,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 447764,
+    "size": [
+     5.15,
+     8.14,
+     6.38
+    ],
+    "height": 8.14,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": 0.14,
+      "r": 2.43
+     }
+    ],
+    "files": {
+     "cottage_a.glb": "e8f181df2864c5fc1a9b384ea8f1787c3c978fc3c5ec47c7af91f4185c8e624a",
+     "cottage_a_base.webp": "b254c344e76605b7b432b6bf7fbe355cdc118a8b6907716d01a74d6c6d57fafa"
+    },
+    "modifications": [
+     "scaled 2.4x to world metres",
+     "kept 5,758 triangles",
+     "baked 9 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "cottage_b",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "House_2.glb",
+   "method": "stylized",
+   "scale": 2.4,
+   "tris": 7500,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 7162,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 554552,
+    "size": [
+     5.33,
+     7.8,
+     8.21
+    ],
+    "height": 7.8,
+    "shelf_footprint": [
+     {
+      "x": 0.03,
+      "z": 0.79,
+      "r": 2.55
+     }
+    ],
+    "files": {
+     "cottage_b.glb": "c414801e7880e6c12947ea1091235a20bf90d1dbb89983cebd285f57402230f7",
+     "cottage_b_base.webp": "5c74f349b5ef6a8b0f4f638517cc45168326ef3428cdcaa9e2956596ec45a21c"
+    },
+    "modifications": [
+     "scaled 2.4x to world metres",
+     "kept 7,162 triangles",
+     "baked 9 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "cottage_c",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "House_3.glb",
+   "method": "stylized",
+   "scale": 2.6,
+   "tris": 5000,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 4668,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 351064,
+    "size": [
+     5.04,
+     5.43,
+     5.52
+    ],
+    "height": 5.43,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.11,
+      "r": 2.63
+     }
+    ],
+    "files": {
+     "cottage_c.glb": "c52f8df624a5272af7b753f6de6ab74a4f99b8ed4f61ccd3875ed5a73b1a4032",
+     "cottage_c_base.webp": "77768f14eb020be445b165d4d1088e3619fa46f06bee1c003a93d58f81410b76"
+    },
+    "modifications": [
+     "scaled 2.6x to world metres",
+     "kept 4,668 triangles",
+     "baked 6 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "tavern",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Inn.glb",
+   "method": "stylized",
+   "scale": 2.3,
+   "tris": 7900,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 7756,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 626216,
+    "size": [
+     9.27,
+     8.03,
+     9.25
+    ],
+    "height": 8.03,
+    "shelf_footprint": [
+     {
+      "x": -0.02,
+      "z": -0.0,
+      "r": 4.11
+     }
+    ],
+    "files": {
+     "tavern.glb": "74190715ed6f0da5415b1111a952017000537b0dd306060f4aeb1e09968b84d6",
+     "tavern_base.webp": "75d5836147230a4be3c40622383df8ebd0bcb1136b08f0ce06a322c6896c795c"
+    },
+    "modifications": [
+     "scaled 2.3x to world metres",
+     "kept 7,756 triangles",
+     "baked 7 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "smithy",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Blacksmith.glb",
+   "method": "stylized",
+   "scale": 2.2,
+   "tris": 7800,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 7659,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 612560,
+    "size": [
+     8.56,
+     6.61,
+     7.22
+    ],
+    "height": 6.61,
+    "shelf_footprint": [
+     {
+      "x": 0.24,
+      "z": 1.05,
+      "r": 3.39
+     }
+    ],
+    "files": {
+     "smithy.glb": "7a79461bf132a8592dee0c8a58e0bf6982302983bf381e3a77ecef5037b31484",
+     "smithy_base.webp": "192a07d3840f96919375078aafbdc2d655ec083c0f4498cacbff79efb8f13290"
+    },
+    "modifications": [
+     "scaled 2.2x to world metres",
+     "kept 7,659 triangles",
+     "baked 8 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "shrine_gazebo",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Gazebo.glb",
+   "method": "stylized",
+   "scale": 2.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 698,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 63572,
+    "size": [
+     2.9,
+     3.77,
+     3.53
+    ],
+    "height": 3.77,
+    "shelf_footprint": [
+     {
+      "x": 0.01,
+      "z": -0.02,
+      "r": 1.95
+     }
+    ],
+    "files": {
+     "shrine_gazebo.glb": "406122dee4acc73da2991794dd81024c9f6d2a4d4c5d64dac8b24c72cf97d457",
+     "shrine_gazebo_base.webp": "71fa3e0c9818b14d9c0521cccbcbdf7d2b89ac87898d097cfd8e55aa15b4afa6"
+    },
+    "modifications": [
+     "scaled 2.8x to world metres",
+     "kept 698 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "sawmill",
+   "group": "buildings",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Sawmill.glb",
+   "method": "stylized",
+   "scale": 2.1,
+   "tris": 5000,
+   "texture": 512,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 4335,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 355500,
+    "size": [
+     9.24,
+     6.01,
+     6.9
+    ],
+    "height": 6.01,
+    "shelf_footprint": [
+     {
+      "x": 0.92,
+      "z": 0.05,
+      "r": 2.75
+     },
+     {
+      "x": -1.15,
+      "z": 2.26,
+      "r": 1.5
+     }
+    ],
+    "files": {
+     "sawmill.glb": "b47a9f1d63f208e878a6486847f9f72ac79f68815faf9745cffc58f73bb77d82",
+     "sawmill_base.webp": "3ef7844b1c1f7c43ee98f2e2f15512d95886492344f0b3a03b23bcee30602a71"
+    },
+    "modifications": [
+     "scaled 2.1x to world metres",
+     "kept 4,335 triangles",
+     "baked 10 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "cabin_log",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "Houses_FirstAge_1_Level1.glb",
+   "method": "stylized",
+   "scale": 6.2,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 404,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 36270,
+    "size": [
+     5.39,
+     4.74,
+     4.72
+    ],
+    "height": 4.74,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.01,
+      "r": 2.49
+     }
+    ],
+    "files": {
+     "cabin_log.glb": "3ad61ab494172a70b836d47df619da63fade641ce13edf6c757d4417ba4dd3df",
+     "cabin_log_base.webp": "b7fcb0da24ffa311a9e00ef8d78590d4962c1c7ee406572abf69c9ef172618d2"
+    },
+    "modifications": [
+     "scaled 6.2x to world metres",
+     "kept 404 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "stilt_hut",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "Houses_FirstAge_2_Level1.glb",
+   "method": "stylized",
+   "scale": 5.5,
+   "tris": 1200,
+   "texture": 256,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 804,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 67100,
+    "size": [
+     5.01,
+     4.23,
+     6.46
+    ],
+    "height": 4.23,
+    "shelf_footprint": [
+     {
+      "x": 0.29,
+      "z": 0.01,
+      "r": 3.29
+     }
+    ],
+    "files": {
+     "stilt_hut.glb": "76bf0050f9d76ee57b9de57c8a936bb04bbcfc4ed53cbd86960ba4ea6c39b131",
+     "stilt_hut_base.webp": "a1f6f9195dbcc6598c9e08c1fd2c3cb15a40fc1e7ad4977ba08ec0eb8e91d1d7"
+    },
+    "modifications": [
+     "scaled 5.5x to world metres",
+     "kept 804 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "watchtower",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "WatchTower_FirstAge_Level1.glb",
+   "method": "stylized",
+   "scale": 7.5,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 588,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 55700,
+    "size": [
+     3.55,
+     6.28,
+     3.89
+    ],
+    "height": 6.28,
+    "shelf_footprint": [
+     {
+      "x": 0.02,
+      "z": -0.11,
+      "r": 2.17
+     }
+    ],
+    "files": {
+     "watchtower.glb": "4db77201a7e6efe54a34059b9d7b90e2a7a811e9473d51a8fcddffa7c3ccd439",
+     "watchtower_base.webp": "4a831e3553080edfef895547e3d1f2bd3dff2c7256b3412d5d9215dfca32a121"
+    },
+    "modifications": [
+     "scaled 7.5x to world metres",
+     "kept 588 triangles",
+     "baked 3 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "palisade_wall",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "Wall_FirstAge.glb",
+   "method": "stylized",
+   "scale": 6.0,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 404,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 40178,
+    "size": [
+     8.11,
+     3.16,
+     0.35
+    ],
+    "height": 3.16,
+    "shelf_footprint": [
+     {
+      "x": 3.24,
+      "z": 0.0,
+      "r": 0.82
+     },
+     {
+      "x": 1.62,
+      "z": 0.0,
+      "r": 0.71
+     },
+     {
+      "x": 0.0,
+      "z": 0.0,
+      "r": 0.24
+     },
+     {
+      "x": -1.62,
+      "z": 0.0,
+      "r": 0.71
+     },
+     {
+      "x": -3.24,
+      "z": 0.0,
+      "r": 0.82
+     }
+    ],
+    "files": {
+     "palisade_wall.glb": "1d0988257d235058e5970c17b99b61e5d9b2bee6190acd7212fdc22451feea88",
+     "palisade_wall_base.webp": "213de83c17e565a0f9d128d0d50a308218262f76ea7e3c05122c979b3a617a50"
+    },
+    "modifications": [
+     "scaled 6.0x to world metres",
+     "kept 404 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "palisade_gate",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "WallTowers_Door_FirstAge.glb",
+   "method": "stylized",
+   "scale": 6.0,
+   "tris": 1800,
+   "texture": 512,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 1420,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 139860,
+    "size": [
+     11.65,
+     4.04,
+     1.88
+    ],
+    "height": 4.04,
+    "shelf_footprint": [
+     {
+      "x": 4.42,
+      "z": -0.0,
+      "r": 1.24
+     },
+     {
+      "x": 2.21,
+      "z": 0.12,
+      "r": 0.33
+     },
+     {
+      "x": 0.0,
+      "z": 0.09,
+      "r": 1.09
+     },
+     {
+      "x": -2.21,
+      "z": 0.12,
+      "r": 0.33
+     },
+     {
+      "x": -4.42,
+      "z": -0.0,
+      "r": 1.24
+     }
+    ],
+    "files": {
+     "palisade_gate.glb": "fd1cc124adc9050cc0dfee7987e2de9c4d6120e7a8e4982d45aa3e93fe28c4cb",
+     "palisade_gate_base.webp": "e530123eddd6afd66124164ee541c006536ef10e7b37fa7c761872058142420b"
+    },
+    "modifications": [
+     "scaled 6.0x to world metres",
+     "kept 1,420 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "palisade_tower",
+   "group": "buildings",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "WallTowers_FirstAge.glb",
+   "method": "stylized",
+   "scale": 6.0,
+   "tris": 1800,
+   "texture": 512,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 1380,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 135746,
+    "size": [
+     11.65,
+     4.04,
+     1.88
+    ],
+    "height": 4.04,
+    "shelf_footprint": [
+     {
+      "x": 4.42,
+      "z": -0.0,
+      "r": 1.24
+     },
+     {
+      "x": 2.21,
+      "z": 0.12,
+      "r": 0.33
+     },
+     {
+      "x": 0.0,
+      "z": 0.12,
+      "r": 0.24
+     },
+     {
+      "x": -2.21,
+      "z": 0.12,
+      "r": 0.33
+     },
+     {
+      "x": -4.42,
+      "z": -0.0,
+      "r": 1.24
+     }
+    ],
+    "files": {
+     "palisade_tower.glb": "a67c87c16a9394a506c9c612eea8c1cb730497d0bc40a7da6865b6d8447adb23",
+     "palisade_tower_base.webp": "14614a7a5841167d76987538cb0d39816f462ca2e1000c9b35c5e1a5cb9a9cd7"
+    },
+    "modifications": [
+     "scaled 6.0x to world metres",
+     "kept 1,380 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "pier_section",
+   "group": "coastal",
+   "asset": "modular_wooden_pier",
+   "objects": [
+    "modular_wooden_pier_section_02"
+   ],
+   "tris": 2800,
+   "texture": 512,
+   "walk_through": true,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 2800,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 123078,
+    "size": [
+     2.6,
+     4.0,
+     3.54
+    ],
+    "height": 4.0,
+    "shelf_footprint": [
+     {
+      "x": 1.02,
+      "z": -1.42,
+      "r": 0.14
+     }
+    ],
+    "files": {
+     "pier_section.glb": "1aec46289ed2702869487dd734cd72911737499fd93a6d79cd4863794edf3993",
+     "pier_section_base.webp": "8779e1ff5bc267453189af8c06b8f9c79585bd546a2742341c4f23dbf0f012e5"
+    },
+    "modifications": [
+     "kept modular_wooden_pier_section_02 from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 11,758 to 2,800 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "pier_planks",
+   "group": "coastal",
+   "asset": "modular_wooden_pier",
+   "objects": [
+    "modular_wooden_pier_planks"
+   ],
+   "tris": 1200,
+   "texture": 512,
+   "walk_through": true,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 1200,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 56066,
+    "size": [
+     2.58,
+     0.08,
+     2.25
+    ],
+    "height": 0.08,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.06,
+      "r": 1.6
+     }
+    ],
+    "files": {
+     "pier_planks.glb": "3937c56ee6e760bb9be7e3f5d9ae51faef3a30f97623ada4d5ab02c08eceea71",
+     "pier_planks_base.webp": "6ce669b68a8107c0c39c1b21be40b002fee8ad8faddb8a58dd80912f7e7f9551"
+    },
+    "modifications": [
+     "kept modular_wooden_pier_planks from the set",
+     "removed geometry more than 0.05 m below ground",
+     "decimated 5,512 to 1,200 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "rowboat_a",
+   "group": "coastal",
+   "asset": "kenney_pirate-kit",
+   "zip_member": "Models/GLB format/boat-row-large.glb",
+   "method": "stylized",
+   "scale": 1.0,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 174,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 15366,
+    "size": [
+     2.75,
+     0.85,
+     2.85
+    ],
+    "height": 0.85,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.18,
+      "r": 1.32
+     }
+    ],
+    "files": {
+     "rowboat_a.glb": "a39f69a2ad02d83c1e60ac5a243e87d9f2edbb4d0d2c3a80a8745dc92e815703",
+     "rowboat_a_base.webp": "b95cac54eac1df3924ebe69898800e00115fe70e576d34b465eb45ff01b81ec5"
+    },
+    "modifications": [
+     "scaled 1.0x to world metres",
+     "kept 174 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "rowboat_b",
+   "group": "coastal",
+   "asset": "quaternius_ships_pack",
+   "source_file": "Boat.glb",
+   "method": "stylized",
+   "scale": 5.0,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 172,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 17472,
+    "size": [
+     1.82,
+     0.78,
+     3.34
+    ],
+    "height": 0.78,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.68,
+      "r": 0.69
+     },
+     {
+      "x": 0.0,
+      "z": -0.68,
+      "r": 0.94
+     }
+    ],
+    "files": {
+     "rowboat_b.glb": "04c39bd9583284d74468a49ce8d67b2fe996dc576bd4a4d4312d9e433b3684d0",
+     "rowboat_b_base.webp": "b816020365e76a5179922fc444ce6284a9cc89ecd0eae1a32e551952b4afc750"
+    },
+    "modifications": [
+     "scaled 5.0x to world metres",
+     "kept 172 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "fish_rack",
+   "group": "coastal",
+   "asset": "kenney_survival-kit",
+   "zip_member": "Models/GLB format/campfire-fishing-stand.glb",
+   "method": "stylized",
+   "scale": 4.2,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 100,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 10496,
+    "size": [
+     1.66,
+     1.16,
+     1.06
+    ],
+    "height": 1.16,
+    "shelf_footprint": [
+     {
+      "x": 0.02,
+      "z": -0.0,
+      "r": 0.88
+     }
+    ],
+    "files": {
+     "fish_rack.glb": "e2b94f3a2c4f35816ad9e0e62a34dfcc97f1f8101bf94b13622866291e98eb02",
+     "fish_rack_base.webp": "c998ff79abc9dbbc37a1cbbcb71485161d0957a2285810009aa07a240cadda81"
+    },
+    "modifications": [
+     "scaled 4.2x to world metres",
+     "kept 100 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "bridge_wood",
+   "group": "coastal",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/bridge_wood.glb",
+   "method": "stylized",
+   "scale": 4.0,
+   "tris": 1000,
+   "texture": 256,
+   "walk_through": true,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 220,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 15164,
+    "size": [
+     4.16,
+     1.6,
+     4.16
+    ],
+    "height": 1.6,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 2.83
+     }
+    ],
+    "files": {
+     "bridge_wood.glb": "9023245991acb12c099ad0cafdd99d23138a7892c284f6745f780a849f5f4347",
+     "bridge_wood_base.webp": "536819b4a4a2e39137bbcf19e34b50f3ba73fc5a86891b0d3ec5f95e6791bda4"
+    },
+    "modifications": [
+     "scaled 4.0x to world metres",
+     "kept 220 triangles",
+     "baked 3 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "bridge_stone",
+   "group": "coastal",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/bridge_stone.glb",
+   "method": "stylized",
+   "scale": 4.0,
+   "tris": 1000,
+   "texture": 256,
+   "walk_through": true,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 252,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 17214,
+    "size": [
+     4.16,
+     1.6,
+     4.16
+    ],
+    "height": 1.6,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 2.83
+     }
+    ],
+    "files": {
+     "bridge_stone.glb": "5f898a2a0ff20b39be203d045154eb41132e932a8f92ed66a2466d3daa87cd79",
+     "bridge_stone_base.webp": "f02f4d264e1f175b1cb55f90967cd019742b5b11ac16673776aec112b3c6bac4"
+    },
+    "modifications": [
+     "scaled 4.0x to world metres",
+     "kept 252 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "well",
+   "group": "village",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Well.glb",
+   "method": "stylized",
+   "scale": 2.0,
+   "tris": 2000,
+   "texture": 256,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 1870,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 136788,
+    "size": [
+     1.33,
+     2.5,
+     2.01
+    ],
+    "height": 2.5,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.18,
+      "r": 0.66
+     }
+    ],
+    "files": {
+     "well.glb": "e559de4da23ae8c2a4951a3e3061c016d9681f20b4118127b9b66cfa4f56f139",
+     "well_base.webp": "ac095e8410a352418509bffa6ef7097c113cd0988fa4c91f2e941bd22c124f63"
+    },
+    "modifications": [
+     "scaled 2.0x to world metres",
+     "kept 1,870 triangles",
+     "baked 5 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "fountain",
+   "group": "village",
+   "asset": "kenney_fantasy-town-kit",
+   "zip_member": "Models/GLB format/fountain-round-detail.glb",
+   "method": "stylized",
+   "scale": 1.6,
+   "tris": 2000,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 1628,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 127764,
+    "size": [
+     3.2,
+     0.77,
+     3.2
+    ],
+    "height": 0.77,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 1.6
+     }
+    ],
+    "files": {
+     "fountain.glb": "b49c8f04e25fb6d609f739d73e30ac4a318a5b37f2cc72384d82d68a5baedeef",
+     "fountain_base.webp": "f45e8fe5bc58c28f49d98403428387c9aaba9c4b8187659d33ccd64025945fc7"
+    },
+    "modifications": [
+     "scaled 1.6x to world metres",
+     "kept 1,628 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "tent_a",
+   "group": "village",
+   "asset": "kenney_survival-kit",
+   "zip_member": "Models/GLB format/tent-canvas.glb",
+   "method": "stylized",
+   "scale": 4.2,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 148,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 15216,
+    "size": [
+     2.36,
+     2.06,
+     2.36
+    ],
+    "height": 2.06,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.02,
+      "r": 1.58
+     }
+    ],
+    "files": {
+     "tent_a.glb": "a1f03105578152700a157b65b694e8c61c7d2ce0dcb648d6054c76db9857c05a",
+     "tent_a_base.webp": "5c28ffa96a20abadee0863d347e6efe875e85c7633b87d37f8450561b54d0a03"
+    },
+    "modifications": [
+     "scaled 4.2x to world metres",
+     "kept 148 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "tent_b",
+   "group": "village",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/tent_detailedOpen.glb",
+   "method": "stylized",
+   "scale": 3.4,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 232,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 15552,
+    "size": [
+     2.97,
+     1.91,
+     2.27
+    ],
+    "height": 1.91,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": 0.05,
+      "r": 1.78
+     }
+    ],
+    "files": {
+     "tent_b.glb": "ac0e064a5cec8563335fd6cfab3f84e613f0f4c5ad8e525dc6e1d37954cc2c0c",
+     "tent_b_base.webp": "17d7baece7bd36431c9f36daea6d4509c6960c2f6b41a2f2a81e37c45b3bdf5d"
+    },
+    "modifications": [
+     "scaled 3.4x to world metres",
+     "kept 232 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "campfire",
+   "group": "village",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/campfire_stones.glb",
+   "method": "stylized",
+   "scale": 2.6,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 264,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 18412,
+    "size": [
+     1.41,
+     0.2,
+     1.34
+    ],
+    "height": 0.2,
+    "shelf_footprint": [
+     {
+      "x": 0.01,
+      "z": -0.0,
+      "r": 0.69
+     }
+    ],
+    "files": {
+     "campfire.glb": "ece171820fc4038aa40317d2ccbc9e71389802f1e1135fa6d6ed7ab7efe1d942",
+     "campfire_base.webp": "e1e2fd5f041d68bf2e43725773a25f0e1bca24e0a479262de3163b3d4548db8c"
+    },
+    "modifications": [
+     "scaled 2.6x to world metres",
+     "kept 264 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "picnic_table",
+   "group": "village",
+   "asset": "wooden_picnic_table",
+   "tris": 1800,
+   "texture": 512,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 1799,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 106270,
+    "size": [
+     2.5,
+     0.83,
+     3.38
+    ],
+    "height": 0.83,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.01,
+      "r": 1.97
+     }
+    ],
+    "files": {
+     "picnic_table.glb": "46188ac6fd976eede7fb247571f76fc715bd34c76f494e7f5f1839020c51438c",
+     "picnic_table_base.webp": "f4d4f8c586d6ce439ce47527e30d061b0b02752875f68cdcb758bd1fbe983ccc"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 10,210 to 1,799 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "bench",
+   "group": "village",
+   "asset": "painted_wooden_bench",
+   "tris": 1200,
+   "texture": 512,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 630,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 34946,
+    "size": [
+     1.16,
+     0.89,
+     0.5
+    ],
+    "height": 0.89,
+    "shelf_footprint": [
+     {
+      "x": 0.39,
+      "z": 0.04,
+      "r": 0.28
+     },
+     {
+      "x": -0.39,
+      "z": 0.01,
+      "r": 0.3
+     }
+    ],
+    "files": {
+     "bench.glb": "70a576316eb2193e6e3c00c805936fba4f03dfee4d9c3fa0143fb2b6e9cd0758",
+     "bench_base.webp": "da168b9c74e7b51a936ab2b57dd2e460a92e42905d08ffd781bb4db17eca09d6"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "kept 630 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 512 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "stool",
+   "group": "village",
+   "asset": "wooden_stool_01",
+   "tris": 900,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 900,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 47444,
+    "size": [
+     0.48,
+     0.49,
+     0.47
+    ],
+    "height": 0.49,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 0.3
+     }
+    ],
+    "files": {
+     "stool.glb": "f884c569377f01f253b7b0496ff2043cbbdb564a38941fc9d9215ba3a9246195",
+     "stool_base.webp": "fca7162f6c28c5ee5dec153b0c5060a59efdb7397206654eeb59708c7df28c91"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 10,946 to 900 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "fence_wood",
+   "group": "village",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/fence_planks.glb",
+   "method": "stylized",
+   "scale": 2.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 96,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 8464,
+    "size": [
+     2.8,
+     0.97,
+     0.27
+    ],
+    "height": 0.97,
+    "shelf_footprint": [
+     {
+      "x": -1.12,
+      "z": -0.0,
+      "r": 0.31
+     },
+     {
+      "x": 1.12,
+      "z": -0.0,
+      "r": 0.31
+     }
+    ],
+    "files": {
+     "fence_wood.glb": "7b398a555f323be10afcca8ad48d53c4843eb3f20de68ce0f54abed2bac29863",
+     "fence_wood_base.webp": "a23bebf169c163fb66cc46be0ece9fd37d8b953ea4fe4a551346654a9ac79400"
+    },
+    "modifications": [
+     "scaled 2.8x to world metres",
+     "kept 96 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "fence_gate",
+   "group": "village",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/fence_gate.glb",
+   "method": "stylized",
+   "scale": 2.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 524,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 31092,
+    "size": [
+     2.8,
+     0.97,
+     0.2
+    ],
+    "height": 0.97,
+    "shelf_footprint": [
+     {
+      "x": 0.49,
+      "z": 0.0,
+      "r": 0.15
+     },
+     {
+      "x": 0.25,
+      "z": 0.0,
+      "r": 0.14
+     },
+     {
+      "x": -0.25,
+      "z": -0.0,
+      "r": 0.14
+     },
+     {
+      "x": -0.49,
+      "z": -0.0,
+      "r": 0.15
+     }
+    ],
+    "files": {
+     "fence_gate.glb": "30e3c0bbfe1f4214c24ba004648fd0cfd8256a2c16a8555e4dd417065c8d647e",
+     "fence_gate_base.webp": "7b0a74039bc54aa5451a8b28a35eb1a8973bad9ef66e66ad88e6795c682a4984"
+    },
+    "modifications": [
+     "scaled 2.8x to world metres",
+     "kept 524 triangles",
+     "baked 3 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "signpost",
+   "group": "village",
+   "asset": "kenney_survival-kit",
+   "zip_member": "Models/GLB format/signpost.glb",
+   "method": "stylized",
+   "scale": 4.2,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "wood"
+   },
+   "built": {
+    "triangles": 44,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 5564,
+    "size": [
+     0.9,
+     1.93,
+     0.18
+    ],
+    "height": 1.93,
+    "shelf_footprint": [
+     {
+      "x": 0.02,
+      "z": -0.01,
+      "r": 0.11
+     }
+    ],
+    "files": {
+     "signpost.glb": "2bf7758d08df079345aae3b57f4c5a1959fe64583fad7b94ebc139803fcd07f3",
+     "signpost_base.webp": "a986ebae098c54514b979e11f52ca51fc00c20656f323abcdc8004f29b32353c"
+    },
+    "modifications": [
+     "scaled 4.2x to world metres",
+     "kept 44 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'wood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "cart",
+   "group": "village",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Cart.glb",
+   "method": "stylized",
+   "scale": 2.2,
+   "tris": 2800,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 2659,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 188176,
+    "size": [
+     1.02,
+     1.75,
+     2.04
+    ],
+    "height": 1.75,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.45,
+      "r": 0.68
+     }
+    ],
+    "files": {
+     "cart.glb": "ffc45d77fd381a5d9b2d0c8334adb15e02788b6e8a1dc5ffab819366cbff8789",
+     "cart_base.webp": "888b54b7dcc580514e859216b4effc6bdd2b3d946af867cc1b8b96251f011f5f"
+    },
+    "modifications": [
+     "scaled 2.2x to world metres",
+     "kept 2,659 triangles",
+     "baked 5 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "market_stall",
+   "group": "village",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "MarketStand_1.glb",
+   "method": "stylized",
+   "scale": 2.4,
+   "tris": 1800,
+   "texture": 256,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 1548,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 116484,
+    "size": [
+     2.28,
+     2.52,
+     2.86
+    ],
+    "height": 2.52,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": 0.7,
+      "r": 1.23
+     },
+     {
+      "x": 0.0,
+      "z": -0.69,
+      "r": 1.23
+     }
+    ],
+    "files": {
+     "market_stall.glb": "6ebf29d1f58020d0776f694e94d09476fe5373d497f5df62a9dd75c0b8242588",
+     "market_stall_base.webp": "85f2434ae2a7c2ca21daa14f236088c6e492088b2342e6f5d60321e1c71808dd"
+    },
+    "modifications": [
+     "scaled 2.4x to world metres",
+     "kept 1,548 triangles",
+     "baked 4 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "anvil_bench",
+   "group": "village",
+   "asset": "kenney_survival-kit",
+   "zip_member": "Models/GLB format/workbench-anvil.glb",
+   "method": "stylized",
+   "scale": 3.6,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 298,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 25634,
+    "size": [
+     1.16,
+     1.21,
+     1.06
+    ],
+    "height": 1.21,
+    "shelf_footprint": [
+     {
+      "x": -0.04,
+      "z": 0.02,
+      "r": 0.67
+     }
+    ],
+    "files": {
+     "anvil_bench.glb": "e37f0e60b13731920faac712e0f24c81144325d93677bac6e4a031eb1818038f",
+     "anvil_bench_base.webp": "9faff587b787dbf5b1b45b80b11fdbecc569d8b31f57e96aa49573ad187d2611"
+    },
+    "modifications": [
+     "scaled 3.6x to world metres",
+     "kept 298 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "grindstone",
+   "group": "village",
+   "asset": "kenney_survival-kit",
+   "zip_member": "Models/GLB format/workbench-grind.glb",
+   "method": "stylized",
+   "scale": 3.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 232,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 22330,
+    "size": [
+     0.99,
+     1.07,
+     1.25
+    ],
+    "height": 1.07,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 0.7
+     }
+    ],
+    "files": {
+     "grindstone.glb": "f13ae2944351c7f05a313f5d8f6bf717b4d2ad33cb01901b798fc58df073303b",
+     "grindstone_base.webp": "f293a05bfa649d191709a286db93bb4fc59d9ae5a358d27b2502ab185c5339fa"
+    },
+    "modifications": [
+     "scaled 3.8x to world metres",
+     "kept 232 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "cauldron",
+   "group": "village",
+   "asset": "quaternius_medieval_village_pack",
+   "source_file": "Cauldron.glb",
+   "method": "stylized",
+   "scale": 2.4,
+   "tris": 1400,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 1238,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 89804,
+    "size": [
+     0.87,
+     0.6,
+     0.72
+    ],
+    "height": 0.6,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": 0.0,
+      "r": 0.39
+     }
+    ],
+    "files": {
+     "cauldron.glb": "ee728c3115d0f3718dccd2397e4c4a72ce6efb72fb621ecb7590b3f583868ac8",
+     "cauldron_base.webp": "faeed446b25cc0f110b7c5884a33f98ab79a6a9ab8e52d6568e62b5ded5b434d"
+    },
+    "modifications": [
+     "scaled 2.4x to world metres",
+     "kept 1,238 triangles",
+     "baked 4 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "archery_range",
+   "group": "village",
+   "asset": "quaternius_real_time_strategy_pack",
+   "source_file": "Archery_FirstAge_Level1.glb",
+   "method": "stylized",
+   "scale": 5.5,
+   "tris": 4000,
+   "texture": 512,
+   "grade": {
+    "preset": "building"
+   },
+   "built": {
+    "triangles": 3740,
+    "texture": {
+     "base": 512
+    },
+    "bytes": 308890,
+    "size": [
+     6.74,
+     6.29,
+     5.5
+    ],
+    "height": 6.29,
+    "shelf_footprint": [
+     {
+      "x": 2.12,
+      "z": -1.12,
+      "r": 1.01
+     },
+     {
+      "x": 0.1,
+      "z": -1.12,
+      "r": 1.6
+     },
+     {
+      "x": -1.86,
+      "z": -0.89,
+      "r": 1.82
+     }
+    ],
+    "files": {
+     "archery_range.glb": "fe5a6633a8d56f150dd89d4b2e043d96984dfe536816db921f4049f506f51def",
+     "archery_range_base.webp": "ec2fb0056a436ad3f7e85ba0643a4f8ed1e5f02cd479696cf2313dd3534809bd"
+    },
+    "modifications": [
+     "scaled 5.5x to world metres",
+     "kept 3,740 triangles",
+     "baked 5 material(s) and 38% ambient occlusion onto one 512 px atlas",
+     "softened detail and regraded toward the 'building' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "log_stack",
+   "group": "wood",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/log_stackLarge.glb",
+   "method": "stylized",
+   "scale": 3.0,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "deadwood"
+   },
+   "built": {
+    "triangles": 310,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 19510,
+    "size": [
+     1.9,
+     1.04,
+     2.13
+    ],
+    "height": 1.04,
+    "shelf_footprint": [
+     {
+      "x": 0.07,
+      "z": 0.0,
+      "r": 1.32
+     }
+    ],
+    "files": {
+     "log_stack.glb": "d29aa59155adf17a426b1f98c985122b1dc1d08dbfe23a3aa1b1206d3718a29d",
+     "log_stack_base.webp": "f42def7d0a8085df41466c9cc2af5ebbe3405aa45581aa7e71d02423bf666d65"
+    },
+    "modifications": [
+     "scaled 3.0x to world metres",
+     "kept 310 triangles",
+     "baked 3 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "stump_tall",
+   "group": "wood",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/stump_oldTall.glb",
+   "method": "stylized",
+   "scale": 1.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "deadwood"
+   },
+   "built": {
+    "triangles": 120,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 10584,
+    "size": [
+     0.64,
+     1.2,
+     0.67
+    ],
+    "height": 1.2,
+    "shelf_footprint": [
+     {
+      "x": 0.03,
+      "z": 0.0,
+      "r": 0.3
+     }
+    ],
+    "files": {
+     "stump_tall.glb": "295fea90f65cf6b095796984400f624f6696b4a7cc9172b3dd0fdcdd3cd6844d",
+     "stump_tall_base.webp": "6c591888856131006b36f2d83728b7cbde3b4dec6ff5514f8c3e287bed34652f"
+    },
+    "modifications": [
+     "scaled 1.8x to world metres",
+     "kept 120 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'deadwood' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "axe_a",
+   "group": "wood",
+   "asset": "wooden_axe_02",
+   "tris": 900,
+   "texture": 256,
+   "walk_through": true,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 900,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 32382,
+    "size": [
+     0.05,
+     0.75,
+     0.24
+    ],
+    "height": 0.75,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.06,
+      "r": 0.03
+     },
+     {
+      "x": 0.0,
+      "z": -0.1,
+      "r": 0.03
+     }
+    ],
+    "files": {
+     "axe_a.glb": "2e9435d827f51815a82b44be55be9077cf91ebbd9eb79f712743119fd1cb6e40",
+     "axe_a_base.webp": "de241981640a6fbd5a6e3e363387fe2960bbf40b19c126b34cfe922d56d47adf"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 2,218 to 900 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "axe_b",
+   "group": "wood",
+   "asset": "wooden_axe_03",
+   "tris": 900,
+   "texture": 256,
+   "walk_through": true,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 900,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 39552,
+    "size": [
+     0.05,
+     0.68,
+     0.17
+    ],
+    "height": 0.68,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.04,
+      "r": 0.03
+     },
+     {
+      "x": 0.0,
+      "z": -0.06,
+      "r": 0.03
+     }
+    ],
+    "files": {
+     "axe_b.glb": "193366c427caa218f2da812d79ee3685ee036c087559d94e8911e56ae8a8ec21",
+     "axe_b_base.webp": "238fee75671ebc35bc9f2dc2f4923475d8533e710ad9973fe1708b1d2be203c3"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 3,886 to 900 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "hammer",
+   "group": "wood",
+   "asset": "cross_pein_hammer",
+   "tris": 800,
+   "texture": 256,
+   "walk_through": true,
+   "grade": {
+    "preset": "goods"
+   },
+   "built": {
+    "triangles": 800,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 27386,
+    "size": [
+     0.1,
+     0.3,
+     0.02
+    ],
+    "height": 0.3,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": -0.0,
+      "r": 0.03
+     }
+    ],
+    "files": {
+     "hammer.glb": "a4252c3a6949dd663aea7a2f6ab93eb5aa71c2d5dc2c5e0164df7f1dfd91de14",
+     "hammer_base.webp": "4a731b36ec8d0ebd1a9a83f4580de4b808deced4da9387200ce6e3a54f776a3c"
+    },
+    "modifications": [
+     "removed geometry more than 0.05 m below ground",
+     "decimated 2,124 to 800 triangles",
+     "filled unbaked texels and the gaps between UV islands from their neighbours",
+     "smoothed the reduced mesh (2 volume-preserving passes)",
+     "re-unwrapped and baked base colour from the full scan at 256 px",
+     "softened detail and regraded toward the 'goods' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "spruce_a",
+   "group": "trees",
+   "asset": "quaternius_nature_pack",
+   "source_file": "PineTree_1.glb",
+   "method": "stylized",
+   "scale": 3.0,
+   "tris": 2200,
+   "texture": 256,
+   "double_sided": true,
+   "grade": {
+    "preset": "conifer"
+   },
+   "built": {
+    "triangles": 1911,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 198056,
+    "size": [
+     5.87,
+     8.1,
+     5.45
+    ],
+    "height": 8.1,
+    "shelf_footprint": [
+     {
+      "x": -0.17,
+      "z": -0.29,
+      "r": 0.69
+     }
+    ],
+    "files": {
+     "spruce_a.glb": "c488502b4c21305512ab415c58ba6f1f321f050e1fa459ff14809526fbdb1696",
+     "spruce_a_base.webp": "81287564902588d4c4457c8c2b370bb7f054bcd8f2252e2880d7832581433953"
+    },
+    "modifications": [
+     "scaled 3.0x to world metres",
+     "kept 1,911 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'conifer' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "spruce_b",
+   "group": "trees",
+   "asset": "quaternius_nature_pack",
+   "source_file": "PineTree_2.glb",
+   "method": "stylized",
+   "scale": 2.7,
+   "tris": 2000,
+   "texture": 256,
+   "double_sided": true,
+   "grade": {
+    "preset": "conifer"
+   },
+   "built": {
+    "triangles": 1681,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 175028,
+    "size": [
+     4.85,
+     9.62,
+     5.29
+    ],
+    "height": 9.62,
+    "shelf_footprint": [
+     {
+      "x": 0.3,
+      "z": 0.05,
+      "r": 0.62
+     }
+    ],
+    "files": {
+     "spruce_b.glb": "7333daaa4d86fe95abf9d9645ad746f332464bb949b9c897503d37fa5414fdb3",
+     "spruce_b_base.webp": "2a7c40093556845fbf9c16b8131755283365650734c60a1371c020e09bef9e4b"
+    },
+    "modifications": [
+     "scaled 2.7x to world metres",
+     "kept 1,681 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'conifer' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "spruce_c",
+   "group": "trees",
+   "asset": "quaternius_nature_pack",
+   "source_file": "PineTree_4.glb",
+   "method": "stylized",
+   "scale": 2.9,
+   "tris": 2000,
+   "texture": 256,
+   "double_sided": true,
+   "grade": {
+    "preset": "conifer"
+   },
+   "built": {
+    "triangles": 1695,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 177494,
+    "size": [
+     3.64,
+     9.69,
+     4.04
+    ],
+    "height": 9.69,
+    "shelf_footprint": [
+     {
+      "x": 0.37,
+      "z": 0.76,
+      "r": 0.68
+     }
+    ],
+    "files": {
+     "spruce_c.glb": "c91e844505df730fae848384a779b24d9a7c819727b5ba7c036e2ade0391330d",
+     "spruce_c_base.webp": "95ae800deea64828b22c2707a4a9c867d72705d47828ba89589c72c77128fa19"
+    },
+    "modifications": [
+     "scaled 2.9x to world metres",
+     "kept 1,695 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'conifer' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "birch_a",
+   "group": "trees",
+   "asset": "quaternius_nature_pack",
+   "source_file": "BirchTree_1.glb",
+   "method": "stylized",
+   "scale": 2.6,
+   "tris": 2000,
+   "texture": 256,
+   "double_sided": true,
+   "grade": {
+    "preset": "foliage"
+   },
+   "built": {
+    "triangles": 1704,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 177802,
+    "size": [
+     4.42,
+     9.29,
+     6.45
+    ],
+    "height": 9.29,
+    "shelf_footprint": [
+     {
+      "x": 0.24,
+      "z": 1.82,
+      "r": 0.29
+     }
+    ],
+    "files": {
+     "birch_a.glb": "9993e8076be9fc32081f8bd42efef5212cfa0d7b175b9295cb4cc209d2890b93",
+     "birch_a_base.webp": "f5a65d1c659ffd57f4735387813555e4cc5171f6f92c9d50608f3d69f595fc29"
+    },
+    "modifications": [
+     "scaled 2.6x to world metres",
+     "kept 1,704 triangles",
+     "baked 4 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'foliage' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "marsh_reeds",
+   "group": "plants",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/plant_flatTall.glb",
+   "method": "stylized",
+   "scale": 3.5,
+   "tris": 500,
+   "texture": 256,
+   "walk_through": true,
+   "double_sided": true,
+   "grade": {
+    "preset": "marsh"
+   },
+   "built": {
+    "triangles": 32,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 5512,
+    "size": [
+     0.95,
+     1.0,
+     0.95
+    ],
+    "height": 1.0,
+    "shelf_footprint": [
+     {
+      "x": -0.0,
+      "z": 0.0,
+      "r": 0.27
+     }
+    ],
+    "files": {
+     "marsh_reeds.glb": "4c200370de2660c6bcde076d2c05822a450a9a0b10ca832c4a774f018dd6afb7",
+     "marsh_reeds_base.webp": "62c03a21ad688890e8af764c38a005c22a31602a5b5ddfe1e2a16d66250e17e8"
+    },
+    "modifications": [
+     "scaled 3.5x to world metres",
+     "kept 32 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'marsh' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "lily_pad",
+   "group": "plants",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/lily_large.glb",
+   "method": "stylized",
+   "scale": 2.5,
+   "tris": 500,
+   "texture": 256,
+   "walk_through": true,
+   "double_sided": true,
+   "grade": {
+    "preset": "marsh"
+   },
+   "built": {
+    "triangles": 86,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 9366,
+    "size": [
+     0.68,
+     0.24,
+     0.78
+    ],
+    "height": 0.24,
+    "shelf_footprint": [
+     {
+      "x": 0.0,
+      "z": -0.0,
+      "r": 0.36
+     }
+    ],
+    "files": {
+     "lily_pad.glb": "19f2166cf41558cd85034bab09cbe3e3d5fec68c373072da233eaa8eaad64d10",
+     "lily_pad_base.webp": "024b2f30d368e57b1f2229693537114763596c1b67af993bb7f89c8feb8b3845"
+    },
+    "modifications": [
+     "scaled 2.5x to world metres",
+     "kept 86 triangles",
+     "baked 3 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'marsh' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "standing_stone_a",
+   "group": "rocks",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/stone_tallA.glb",
+   "method": "stylized",
+   "scale": 2.6,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 136,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 12872,
+    "size": [
+     2.56,
+     2.59,
+     1.78
+    ],
+    "height": 2.59,
+    "shelf_footprint": [
+     {
+      "x": 0.63,
+      "z": 0.01,
+      "r": 0.83
+     },
+     {
+      "x": -0.4,
+      "z": 0.1,
+      "r": 0.86
+     }
+    ],
+    "files": {
+     "standing_stone_a.glb": "92a87af401a6d7080834fa7422d7ae45005604fc9e5484917109f6c671a4a45c",
+     "standing_stone_a_base.webp": "9e9677fb6ffd6623bbe6d6909a431f9e0691480ee0c68ad741fa83138c04876c"
+    },
+    "modifications": [
+     "scaled 2.6x to world metres",
+     "kept 136 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "standing_stone_b",
+   "group": "rocks",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/stone_tallD.glb",
+   "method": "stylized",
+   "scale": 2.8,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 38,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 5796,
+    "size": [
+     1.24,
+     2.16,
+     1.29
+    ],
+    "height": 2.16,
+    "shelf_footprint": [
+     {
+      "x": -0.04,
+      "z": 0.01,
+      "r": 0.75
+     }
+    ],
+    "files": {
+     "standing_stone_b.glb": "90eda01fb6930a43cdbb3974e67a4894c63d532cba123952eab27864cd345f93",
+     "standing_stone_b_base.webp": "15f540511295df43f7863067326865e170ed61be5087d09c642a84bdef7451e1"
+    },
+    "modifications": [
+     "scaled 2.8x to world metres",
+     "kept 38 triangles",
+     "baked 2 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
+  },
+  {
+   "name": "burrow_mound",
+   "group": "rocks",
+   "asset": "kenney_nature-kit",
+   "zip_member": "Models/GLTF format/cliff_cave_rock.glb",
+   "method": "stylized",
+   "scale": 3.5,
+   "tris": 1000,
+   "texture": 256,
+   "grade": {
+    "preset": "rock"
+   },
+   "built": {
+    "triangles": 64,
+    "texture": {
+     "base": 256
+    },
+    "bytes": 6462,
+    "size": [
+     3.5,
+     3.5,
+     0.59
+    ],
+    "height": 3.5,
+    "shelf_footprint": [
+     {
+      "x": -1.4,
+      "z": -0.0,
+      "r": 0.46
+     },
+     {
+      "x": 1.4,
+      "z": -0.0,
+      "r": 0.46
+     }
+    ],
+    "files": {
+     "burrow_mound.glb": "a6025cb190bf8535042cbfa0cbdae7b86d9be3d35fe9fe61014156e5c0f69849",
+     "burrow_mound_base.webp": "27f630159c4b80fc7cfb67f431b889db15780a4abc7591404d469da06c2a57bc"
+    },
+    "modifications": [
+     "scaled 3.5x to world metres",
+     "kept 64 triangles",
+     "baked 1 material(s) and 38% ambient occlusion onto one 256 px atlas",
+     "softened detail and regraded toward the 'rock' palette",
+     "one material, roughness 1, no metal; origin at ground centre"
+    ]
+   }
   }
  ]
 }

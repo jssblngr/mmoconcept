@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d16bamhro8sat"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_3th4p"]
+[ext_resource type="PackedScene" uid="uid://bc06haelehy0x" path="res://art/props/village/anvil_bench.glb" id="2_0xa3u"]
+
+[node name="AnvilBench" type="Node3D" unique_id=835711093]
+script = ExtResource("1_3th4p")
+
+[node name="Model" parent="." unique_id=700966096 instance=ExtResource("2_0xa3u")]

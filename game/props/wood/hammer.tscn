@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgtj18guu5yrq"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_nsvih"]
+[ext_resource type="PackedScene" uid="uid://ba74cpte75ros" path="res://art/props/wood/hammer.glb" id="2_a4kp0"]
+
+[node name="Hammer" type="Node3D" unique_id=750121201]
+script = ExtResource("1_nsvih")
+walk_through = true
+
+[node name="Model" parent="." unique_id=371906451 instance=ExtResource("2_a4kp0")]

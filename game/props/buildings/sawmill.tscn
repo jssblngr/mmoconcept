@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ceik2jggss5fi"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_s0m7j"]
+[ext_resource type="PackedScene" uid="uid://bhgtjsmf1ar0j" path="res://art/props/buildings/sawmill.glb" id="2_ddrjf"]
+
+[node name="Sawmill" type="Node3D" unique_id=133438563]
+script = ExtResource("1_s0m7j")
+
+[node name="Model" parent="." unique_id=307863526 instance=ExtResource("2_ddrjf")]

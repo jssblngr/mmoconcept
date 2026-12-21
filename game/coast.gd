@@ -339,6 +339,10 @@ func _unhandled_input(event):
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				place_helper()
+			KEY_K:
+				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
+					fight.invincible = not fight.invincible
+					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
 			KEY_F9:
 				# Development, solo only: to the next named region.
 				if not net:
@@ -584,8 +588,6 @@ func place_camera(focus: Vector3):
 	else:
 		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
-	if vista:
-		vista.follow(focus)
 
 func _process(dt: float):
 	if vista:

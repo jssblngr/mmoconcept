@@ -25,8 +25,8 @@ const PREFS := "user://client.cfg"
 # here (a new one) counts as open country.
 const TOWN := ["square","bellward","threadmarket","kilnside"]
 const HARBOUR := ["netting"]
-const SHORES := ["netting","north_shore","south_shore"]
-const FOREST := ["gloamholt"]
+const SHORES := ["netting","north_shore","south_shore","moonpool","smugglers","ebbrock"]
+const FOREST := ["gloamholt","frontier_e","frontier_ne","frontier_se"]
 # Surf: water belonging to a shore region within this many metres.
 const SURF_NEAR := 16.0
 const SURF_FAR := 48.0

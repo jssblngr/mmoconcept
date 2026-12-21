@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b8le8vwx0aqgq"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_8sj5f"]
+[ext_resource type="PackedScene" uid="uid://bchlakje0fhee" path="res://art/props/wood/log_stack.glb" id="2_2n4ki"]
+
+[node name="LogStack" type="Node3D" unique_id=591894002]
+script = ExtResource("1_8sj5f")
+
+[node name="Model" parent="." unique_id=537090829 instance=ExtResource("2_2n4ki")]

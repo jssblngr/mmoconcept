@@ -200,14 +200,14 @@ func run():
 	steps(int(Sharing.SENSE_DELAY*60)-5)
 	check(heard("Mara").is_empty(),"sense is not instant")
 	steps(70)
-	check(heard("Mara")==[Sharing.MARK+"You sense Thorn is out on the Highsward."],"sense gives a broad region")
+	check(heard("Mara")==[Sharing.MARK+"You sense Thorn is "+Sharing.region(tf.motion.point)+"."],"sense gives a broad region")
 	check(s.sense("Finn","Thorn").begins_with("Share with Thorn first"),"sense requires sharing")
 
 	# Regions are coarse and never numeric.
 	var places := {}
-	# The font's square, the harbour, the northern farms, the Highsward, the
-	# Reedsward and the far forest.
-	for p in [Motion.START,Vector2(186,612),Vector2(305,880),Places.OPEN,Vector2(800,330),Vector2(1070,560)]:
+	# Pebblewick green, West Pier, North Farms, South Farms, Moonpool Basin,
+	# and Smuggler's Rest.
+	for p in [Motion.START,Vector2(1330,3928),Vector2(1660,4560),Vector2(1680,3260),Vector2(1486,6048),Vector2(912,2038)]:
 		places[Sharing.region(p)] = true
 	check(places.size()==6 and no_numbers(places.keys()),"six broad regions")
 

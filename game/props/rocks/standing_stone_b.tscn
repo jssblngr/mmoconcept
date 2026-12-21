@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvuenin7v82jc"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_1yuxh"]
+[ext_resource type="PackedScene" uid="uid://dv0kk4pamgj3k" path="res://art/props/rocks/standing_stone_b.glb" id="2_bay8j"]
+
+[node name="StandingStoneB" type="Node3D" unique_id=1189434037]
+script = ExtResource("1_1yuxh")
+
+[node name="Model" parent="." unique_id=381267175 instance=ExtResource("2_bay8j")]

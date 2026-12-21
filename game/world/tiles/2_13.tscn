@@ -1,43 +1,8 @@
-[gd_scene format=3 uid="uid://bqy2u1g5iui5a"]
+[gd_scene format=3 uid="uid://l1ob38ofx3553"]
 
-[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_72a0e"]
-[ext_resource type="PackedScene" uid="uid://bipusk427d0l3" path="res://props/grey/hedge.tscn" id="2_aace1"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="3_acc8a"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="4_den39"]
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 
-[node name="Tile" type="Node3D" unique_id=1415218862]
-script = ExtResource("1_72a0e")
+[node name="Tile" type="Node3D" unique_id=1393332308]
+script = ExtResource("1_r1")
 
-[node name="Props" type="Node3D" parent="." unique_id=253276711]
-
-[node name="Hedge1" type="Node3D" parent="Props" unique_id=968929131 instance=ExtResource("2_aace1")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 63.25, 0.92, -21.5)
-width = 1.5
-shade = 1
-
-[node name="Hedge2" type="Node3D" parent="Props" unique_id=1977445924 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -17.92)
-width = 7.17
-shade = 4
-
-[node name="Hedge3" type="Node3D" parent="Props" unique_id=220920675 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -10.75)
-width = 7.17
-shade = 3
-
-[node name="Hedge4" type="Node3D" parent="Props" unique_id=296027236 instance=ExtResource("2_aace1")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 62.5, 0.92, -3.58)
-width = 7.17
-shade = 2
-
-[node name="Markers" type="Node3D" parent="." unique_id=1076771675]
-
-[node name="Region" type="Node3D" parent="Markers" unique_id=25896954 instance=ExtResource("3_acc8a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.64, -32)
-region = "north_shore"
-
-[node name="DuneHaresNorth" type="Node3D" parent="Markers" unique_id=646934139 instance=ExtResource("4_den39")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.3, -28)
-creature = "hare"
-count = 2
-variant = "dune_hare"
+[node name="Props" type="Node3D" parent="." unique_id=806687]

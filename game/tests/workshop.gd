@@ -52,11 +52,8 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tiles.size()==361,"the 19 × 19 west region (%d tiles)" % map.tiles.size())
-	for x in 19:
-		for y in 19:
-			if not map.tiles.has(Vector2i(x,y)):
-				check(false,"region tile %d_%d" % [x,y])
+	check(map.tile_keys.size()==236,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
+	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
 		printerr("  ",line)
@@ -75,8 +72,8 @@ func committed():
 			continue
 		check(str(e.get("source","")).length()>0 and str(e.get("licence","")).length()>0,"provenance for "+path)
 		check(e.get("walk_through",false) or not Bake.circles_from_entry(e).is_empty(),"footprint for "+path)
-	# Same files, same bytes: the font's tile and the bridge's tile.
-	for key in [Vector2i(4,9),Vector2i(14,9)]:
+	# Same files, same bytes: Pebblewick green (7_20) and West Pier (6_20).
+	for key in [Vector2i(7,20),Vector2i(6,20)]:
 		var near: Array[Vector2i] = []
 		for dx in [-1,0,1]:
 			for dy in [-1,0,1]:
@@ -121,7 +118,7 @@ func mistakes():
 		region,
 		marker("arrival","Gate",Vector2(5,5)),
 		marker("arrival","Door",Vector2(6,5)),
-		marker("den","Lost",Vector2(70,10)),
+		marker("den","Lost",Vector2(200,10)),
 	])
 	check(mentions(result.problems,[here,'den marker "Lost"',"outside the tile"]),"marker outside the tile")
 	var map = Map.new()
@@ -177,7 +174,7 @@ func mistakes():
 	boulder.position = Vector3(12,0,-20)
 	var stray: Node3D = load("res://props/rocks/shale_round.tscn").instantiate()
 	stray.name = "Pebble"
-	stray.position = Vector3(66,0,-20)
+	stray.position = Vector3(196,0,-20)
 	var dropped := fixture(key,[boulder,stray])
 	check(mentions(dropped.problems,[here,'prop "Pebble"',"outside the tile"]),"prop outside the tile")
 	var corner := Map.origin(key)
@@ -199,7 +196,7 @@ func mistakes():
 	Image.create(100,100,false,Image.FORMAT_RGB8).save_png(folder+"20_20_ground.png")
 	var picture: Array[String] = []
 	Bake.source(key,picture,folder)
-	check(mentions(picture,["world/tiles/20_20_ground.png","100 × 100","128 × 128","blank_ground.png"]),"wrong picture size")
+	check(mentions(picture,["world/tiles/20_20_ground.png","100 × 100","192 × 192","blank_ground.png"]),"wrong picture size")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(folder+"20_20_ground.png"))
 	# A damaged bake.
 	var broken = Map.new()
@@ -232,10 +229,9 @@ func tile_motion() -> Motion:
 func blocking():
 	var m := tile_motion()
 	var map = m.map
-	check(map.covers(Motion.START) and not map.covers(Vector2(-10,-10)) and not map.covers(Vector2(1220,600)),"tile coverage")
-	# Every prop and resident circle on the font's tile holds the traveller off.
-	# (Map keeps prop circles in map.circles only; read them from the bake.)
-	var valley: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+"4_9.json"))
+	check(map.covers(Motion.START) and not map.covers(Vector2(-10,-10)) and not map.covers(Vector2(6800,600)),"tile coverage")
+	# Every prop and resident circle on Pebblewick's green tile holds the traveller off.
+	var valley: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+"7_20.json"))
 	var tested := 0
 	for c in valley.circles:
 		var centre := Vector2(c[0],c[1])
@@ -250,19 +246,18 @@ func blocking():
 		check(closest[0]>=r-.02,"prop circle at %s holds (closest %.2f, radius %.2f)" % [centre,closest[0],r])
 		tested += 1
 	check(tested>=8,"tested enough props (%d)" % tested)
-	# A Reedsward pond: walk into it from the south, west and east.
-	var pond := Vector2(705,455)
-	check(map.blocked(pond) and map.kind_at(pond)==Ground.WATER,"pond is painted water")
-	for side in [Vector2(0,-1),Vector2(-1,0),Vector2(1,0)]:
-		var start: Vector2 = pond+side*16.0
+	# Coastal creek water (10_19): walk into it from the west and east.
+	var pond := Vector2(2039,3720)
+	check(map.blocked(pond) and map.kind_at(pond)==Ground.WATER,"creek is painted water")
+	for side in [Vector2(-1,0),Vector2(1,0)]:
+		var start: Vector2 = pond+side*25.0
 		var wet := [false]
 		walk(m,start,-side,4.0,func(p): wet[0] = wet[0] or map.blocked(p))
 		check(not wet[0],"water blocks from %s" % side)
-	# A cliff with open ground nine metres west of it (the first found going
-	# north up the region from the south coast).
+	# A cliff with open ground nine metres west of it (East Frontier cliff).
 	var ridge := Vector2.INF
-	for n in range(100,1200,4):
-		for x in range(40,1180,2):
+	for n in range(3840,4000,4):
+		for x in range(2390,2450,2):
 			var p := Vector2(x,n)
 			if map.kind_at(p)==Ground.CLIFF and m.clear_spot(p+Vector2(-9,0)) and range(1,9).all(func(d): return not map.blocked(p+Vector2(-d,0))):
 				ridge = p
@@ -282,11 +277,11 @@ func blocking():
 	var corner := Map.origin(Vector2i(20,20))
 	var south := walk(lone,corner+Vector2(28,3),Vector2(0,-1),3.0)
 	check(south.y>=corner.y and lone.map.covers(south),"south edge holds (%s)" % south)
-	var east := walk(lone,corner+Vector2(60,30),Vector2(1,0),3.0)
-	check(east.x<corner.x+64 and lone.map.covers(east),"east edge holds (%s)" % east)
-	# Crossing between two tiles is free: north up North Street over a seam.
-	var across := walk(m,Vector2(300,634),Vector2(0,1),2.0)
-	check(across.y>644,"walks across a tile edge (%s)" % across)
+	var east := walk(lone,corner+Vector2(188,30),Vector2(1,0),3.0)
+	check(east.x<corner.x+192 and lone.map.covers(east),"east edge holds (%s)" % east)
+	# Crossing between two tiles is free: north over the 192 m seam east of Pebblewick.
+	var across := walk(m,Vector2(1650,4026),Vector2(0,1),2.0)
+	check(across.y>4034,"walks across a tile edge (%s)" % across)
 	# Nothing but the tiles: no obstacle list of its own. Since 0.39 straight
 	# rows of circles are pushed against as runs (map.segments), the rest as
 	# circles (map.loose).
@@ -430,15 +425,15 @@ func identities():
 
 func regions():
 	var words: Dictionary = preload("res://content.gd").names().regions
-	check(Sharing.region(Motion.START)==words.square,"valley region")
-	check(Sharing.region(Places.OPEN)==words.highsward,"rise region")
-	check(Sharing.region(Vector2(800,330))==words.reedsward and Sharing.region(Vector2(1070,560))==words.gloamholt,"nearest marker names the far corner")
+	check(Sharing.region(Motion.START)==words.square,"pebblewick region")
+	check(Sharing.region(Places.OPEN)==words.square,"open meadow region")
+	check(Sharing.region(Vector2(1486,6048))==words.moonpool and Sharing.region(Vector2(912,2038))==words.smugglers,"nearest marker names distant regions")
 	# Wherever a traveller can stand, the region has a name (the old map's
 	# hand-drawn areas are gone).
 	var m := tile_motion()
 	var unnamed := 0
-	for x in range(2,19*64,8):
-		for n in range(2,19*64,8):
+	for x in range(1200,2400,24):
+		for n in range(2000,6100,48):
 			if m.clear_spot(Vector2(x,n)) and Sharing.region(Vector2(x,n))=="":
 				unnamed += 1
 	check(unnamed==0,"every walkable point has a region (%d unnamed)" % unnamed)
@@ -452,9 +447,9 @@ class Run:
 	var health := []
 	var beast := []
 
-# The open green the generator keeps in the Highsward: the old valley's edge
-# test moved by this much, so the pair straddles the seam at north 704.
-const SHIFT := Vector2(150,128)
+# The open meadow east of Pebblewick: the edge test moved so the pair straddles
+# the 192 m tile seam at north 4032 (21 * 192).
+const SHIFT := Vector2(1040,3456)
 
 func scenario(offset: Vector2,label: String) -> Run:
 	offset += SHIFT
@@ -600,8 +595,8 @@ func streaming():
 		if d<Stream.MUST:
 			check(stream.shown.has(key),"tile %s placed at once (%.0f m)" % [key,d])
 	await process_frame
-	var tile: Node3D = stream.shown[Vector2i(4,9)]
-	check(tile.position==Vector3(256,0,-576) and tile.get_node_or_null("Ground"),"valley placed at its corner with ground")
+	var tile: Node3D = stream.shown[Vector2i(7,20)]
+	check(tile.position==Vector3(1344,0,-3840) and tile.get_node_or_null("Ground"),"Pebblewick placed at its corner with ground")
 	var far := Vector2(-400,-400)
 	fake.motion.point = far
 	stream.update(far)

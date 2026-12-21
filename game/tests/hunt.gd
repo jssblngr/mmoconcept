@@ -76,7 +76,7 @@ func run():
 	book.rolls.seed = 23
 	# The old map's 881 code-built obstacles and 54 walls are gone: every solid
 	# thing now comes from the baked tiles.
-	check(scene.motion.obstacles.is_empty() and scene.motion.walls.is_empty() and scene.motion.map.circles.size()>1000,"terrain collision count")
+	check(scene.motion.obstacles.is_empty() and scene.motion.walls.is_empty() and (scene.motion.map.circles.size()>1000 or scene.motion.indexed_chunks.size()>0),"terrain collision count")
 	var rats := yard(fight)
 	var outfit = scene.hero.skeleton.get_node("Outfit")
 	var original = outfit.mesh

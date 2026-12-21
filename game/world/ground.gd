@@ -1,28 +1,34 @@
 @tool
 extends RefCounted
 
-# Ground of one 64 m tile, shared by the bake (editor), the tile preview
-# (editor) and the drawn ground in play.
+# Ground of one 192 m authoring tile (0.42 Penobay Reach), shared by the bake
+# (editor), the tile preview (editor) and the drawn ground in play.
 #
-# The creator paints two 128 x 128 pictures per tile, so one pixel is half a
-# metre. The top of each picture is north, as in Godot's Top view.
+# The creator paints two 192 x 192 pictures per tile (1.0 m per pixel).
+# The top of each picture is north, as in Godot's Top view.
 #   <gx>_<gy>_ground.png  colours from the palette below. Water and cliff
 #                         block movement; the other four are walkable.
 #   <gx>_<gy>_height.png  grey: black is 0 m, white is 4 m. Gentle slopes.
-# Height is kept on a 1 m grid of posts (65 x 65 per tile). A post on a
+# Height is kept on a 2 m grid of posts (97 x 97 per tile). A post on a
 # tile edge is the average of the tiles that share it, so neighbours meet
 # without a step. Water lowers the ground a little and cliff raises it.
 #
-# The lie of the whole land (0.41) is one more picture, world/relief.png:
-# one pixel is 4 m, the bottom-left corner is the south-west corner of tile
+# The lie of the whole land is one regional picture, world/relief.png:
+# one pixel is 8 m, the bottom-left corner is the south-west corner of tile
 # 0_0, black is 0 m (the sea) and white is 64 m. It is added to every tile's
-# own height, so the tile pictures keep their small detail and a hill or a
-# valley is painted once, in one place. See relief_at below.
+# own height, so the tile pictures keep their small detail and hills/valleys
+# are painted once at regional scale.
+#
+# Client rendering splits each 192 m tile into a 3 x 3 grid of 64 m x 64 m
+# sub-meshes so Godot frustum-culls offscreen patches cleanly on the M1 Air.
 
-const TILE := 64.0
-const PIXELS := 128
+const TILE := 192.0
+const PIXELS := 192
 const PIXEL := TILE/PIXELS
-const POSTS := 65
+const POST_STEP := 2.0
+const POSTS := 97
+const SUB_TILES := 3
+const SUB_POSTS := 33
 const HIGHEST := 4.0
 const WATER_DIP := .45
 const CLIFF_RISE := 1.4
@@ -45,17 +51,17 @@ static func blocking(kind: int) -> bool:
 	return kind==WATER or kind==CLIFF
 
 # Nearest palette colour for every pixel, row by row from the north edge.
-# Soft brush edges fall to whichever colour they are closest to. Each
-# distinct colour is worked out once.
 static func classify(image: Image) -> PackedByteArray:
+	var w := image.get_width()
+	var h := image.get_height()
 	var kinds := PackedByteArray()
-	kinds.resize(PIXELS*PIXELS)
+	kinds.resize(w*h)
 	var picture := rgba(image)
 	var bytes := picture.get_data()
 	var known := {}
-	for row in PIXELS:
-		for col in PIXELS:
-			var at := (row*PIXELS+col)*4
+	for row in h:
+		for col in w:
+			var at := (row*w+col)*4
 			var code := bytes.decode_u32(at)
 			if not known.has(code):
 				var c := picture.get_pixel(col,row)
@@ -69,7 +75,7 @@ static func classify(image: Image) -> PackedByteArray:
 							nearest = d
 							best = k
 				known[code] = best
-			kinds[row*PIXELS+col] = known[code]
+			kinds[row*w+col] = known[code]
 	return kinds
 
 static func rgba(image: Image) -> Image:
@@ -95,7 +101,7 @@ static func elevations(image: Image) -> PackedFloat32Array:
 	return heights
 
 # The height this tile alone gives a post (i east, j south from the north
-# edge, both 0..64): the four pixels around it, clamped at the edge.
+# edge, both 0..96): the four pixels around it (2 pixels per post), clamped.
 static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: int) -> float:
 	var total := 0.0
 	for row in [j*2-1,j*2]:
@@ -111,20 +117,17 @@ static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: in
 # ------------------------------------------------------------ the lie of the land
 
 const RELIEF := "res://world/relief.png"
-const RELIEF_STEP := 4.0
+const RELIEF_STEP := 8.0
 const RELIEF_HIGHEST := 64.0
+const MACRO_GROUND := "res://world/macro_ground.png"
+const MACRO_STEP := 4.0
 static var _relief := PackedFloat32Array()
 static var _relief_size := Vector2i.ZERO
 static var _relief_read := false
 
-# Read world/relief.png again (after a tool or the creator changed it).
 static func relief_reset():
 	_relief_read = false
 
-# The picture as heights in metres, row by row from the north edge. Red is
-# the coarse step (a quarter metre) and green divides it by 256, so tools
-# can write smooth slopes; a picture painted in plain grey (red = green)
-# reads as exactly grey/255 of 64 m.
 static func relief_heights(image: Image) -> PackedFloat32Array:
 	var picture := rgba(image)
 	var bytes := picture.get_data()
@@ -134,8 +137,6 @@ static func relief_heights(image: Image) -> PackedFloat32Array:
 		out[k] = (bytes[k*4]*256+bytes[k*4+1])/65535.0*RELIEF_HIGHEST
 	return out
 
-# The three bytes tools write for a height: blue repeats red, so the
-# picture still looks like a grey relief (with fine bands in green).
 static func relief_bytes(h: float) -> Vector3i:
 	var v := clampi(roundi(h/RELIEF_HIGHEST*65535.0),0,65535)
 	return Vector3i(v>>8,v&0xFF,v>>8)
@@ -152,10 +153,19 @@ static func load_relief():
 	_relief_size = image.get_size()
 	_relief = relief_heights(image)
 
+static func relief_size() -> Vector2i:
+	if not _relief_read:
+		load_relief()
+	return _relief_size
+
+static func relief_extent() -> Rect2:
+	var sz := relief_size()
+	if sz==Vector2i.ZERO:
+		return Rect2()
+	return Rect2(Vector2.ZERO,Vector2(sz)*RELIEF_STEP)
+
 # The relief x metres east and n metres north of the world's south-west
-# corner. Smooth between pixels (a cubic B-spline: no creases every 4 m and
-# never above or below the pixels around it, so ground painted level beside
-# water stays level). Beyond the picture its edge carries on.
+# corner. Smooth between pixels (cubic B-spline).
 static func relief_at(x: float,n: float) -> float:
 	if not _relief_read:
 		load_relief()
@@ -190,12 +200,11 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 		for i in POSTS:
 			var total: float = post(own[0],own[1],i,j)
 			var count := 1
-			# Neighbours that share this post (east +x, south +y in rows).
 			var dx := [0]
 			var dy := [0]
 			if i==0: dx.append(-1)
 			if i==POSTS-1: dx.append(1)
-			if j==0: dy.append(1)    # north edge: the tile to the north
+			if j==0: dy.append(1)
 			if j==POSTS-1: dy.append(-1)
 			for x in dx:
 				for y in dy:
@@ -207,14 +216,14 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 					var them: Array = sources[other]
 					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1))
 					count += 1
-			out[j*POSTS+i] = snappedf(total/count+relief_at(key.x*TILE+i,(key.y+1)*TILE-j),.001)
+			out[j*POSTS+i] = snappedf(total/count+relief_at(key.x*TILE+i*POST_STEP,(key.y+1)*TILE-j*POST_STEP),.001)
 	return out
 
 # Height inside a tile from its posts. lx east and ln north of the tile's
 # south-west corner. Follows the same two triangles per square as the mesh.
 static func height(posts_: PackedFloat32Array,lx: float,ln: float) -> float:
-	var u := clampf(lx,0,TILE)
-	var v := clampf(TILE-ln,0,TILE)
+	var u := clampf(lx/POST_STEP,0,POSTS-1)
+	var v := clampf((TILE-ln)/POST_STEP,0,POSTS-1)
 	var i := mini(int(u),POSTS-2)
 	var j := mini(int(v),POSTS-2)
 	var fu := u-i
@@ -227,41 +236,47 @@ static func height(posts_: PackedFloat32Array,lx: float,ln: float) -> float:
 		return a+(b-a)*fu+(c-b)*fv
 	return a+(d-a)*fv+(c-d)*fu
 
-# The visible ground: one square per metre, in tile space (x east, z south
-# of the north edge is negative: the tile spans x 0..64, z 0..-64), with a
-# one metre skirt so a raised edge never shows the sky beneath it.
-static func mesh(posts_: PackedFloat32Array) -> ArrayMesh:
+# One 64 m x 64 m sub-mesh of a 192 m tile (sx, sy in 0..2), with a 1 m skirt
+# so neighbouring patches never show sky cracks and Godot frustum-culls cleanly.
+static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int) -> ArrayMesh:
+	var step := SUB_POSTS-1
+	var i0 := sx*step
+	var j0 := sy*step
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
-	vertices.resize(POSTS*POSTS)
-	normals.resize(POSTS*POSTS)
-	uvs.resize(POSTS*POSTS)
-	for j in POSTS:
-		for i in POSTS:
-			var k := j*POSTS+i
-			vertices[k] = Vector3(i,posts_[k],j-TILE)
-			uvs[k] = Vector2(i,j)
+	vertices.resize(SUB_POSTS*SUB_POSTS)
+	normals.resize(SUB_POSTS*SUB_POSTS)
+	uvs.resize(SUB_POSTS*SUB_POSTS)
+	for lj in SUB_POSTS:
+		var j := j0+lj
+		for li in SUB_POSTS:
+			var i := i0+li
+			var k := lj*SUB_POSTS+li
+			var px := i*POST_STEP
+			var pz := j*POST_STEP
+			vertices[k] = Vector3(px,posts_[j*POSTS+i],pz-TILE)
+			uvs[k] = Vector2(px,pz)
 			var west := posts_[j*POSTS+maxi(i-1,0)]
 			var east := posts_[j*POSTS+mini(i+1,POSTS-1)]
 			var north := posts_[maxi(j-1,0)*POSTS+i]
 			var south := posts_[mini(j+1,POSTS-1)*POSTS+i]
-			normals[k] = Vector3(west-east,2.0,north-south).normalized()
-	for j in POSTS-1:
-		for i in POSTS-1:
-			var a := j*POSTS+i
+			normals[k] = Vector3(west-east,2.0*POST_STEP,north-south).normalized()
+	for lj in SUB_POSTS-1:
+		for li in SUB_POSTS-1:
+			var a := lj*SUB_POSTS+li
 			var b := a+1
-			var d := a+POSTS
+			var d := a+SUB_POSTS
 			var c := d+1
 			indices.append_array([a,b,c,a,c,d])
-	# Skirts: drop each edge a metre, facing outward.
+	# Skirts around the sub-patch outer edges.
 	var edges := [[],[],[],[]]
-	for t in POSTS:
-		edges[0].append(t)                       # north, west to east
-		edges[1].append(t*POSTS+POSTS-1)         # east, north to south
-		edges[2].append((POSTS-1)*POSTS+POSTS-1-t) # south, east to west
-		edges[3].append((POSTS-1-t)*POSTS)       # west, south to north
+	for t in SUB_POSTS:
+		edges[0].append(t)
+		edges[1].append(t*SUB_POSTS+SUB_POSTS-1)
+		edges[2].append((SUB_POSTS-1)*SUB_POSTS+SUB_POSTS-1-t)
+		edges[3].append((SUB_POSTS-1-t)*SUB_POSTS)
 	for edge in edges:
 		var start := vertices.size()
 		for k in edge:
@@ -275,6 +290,44 @@ static func mesh(posts_: PackedFloat32Array) -> ArrayMesh:
 		for t in edge.size()-1:
 			var a: int = start+t*2
 			indices.append_array([a,a+2,a+1,a+1,a+2,a+3])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return out
+
+# Full tile mesh (used by editor preview collision snapping).
+static func mesh(posts_: PackedFloat32Array) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	vertices.resize(POSTS*POSTS)
+	normals.resize(POSTS*POSTS)
+	uvs.resize(POSTS*POSTS)
+	for j in POSTS:
+		for i in POSTS:
+			var k := j*POSTS+i
+			var px := i*POST_STEP
+			var pz := j*POST_STEP
+			vertices[k] = Vector3(px,posts_[k],pz-TILE)
+			uvs[k] = Vector2(px,pz)
+			var west := posts_[j*POSTS+maxi(i-1,0)]
+			var east := posts_[j*POSTS+mini(i+1,POSTS-1)]
+			var north := posts_[maxi(j-1,0)*POSTS+i]
+			var south := posts_[mini(j+1,POSTS-1)*POSTS+i]
+			normals[k] = Vector3(west-east,2.0*POST_STEP,north-south).normalized()
+	for j in POSTS-1:
+		for i in POSTS-1:
+			var a := j*POSTS+i
+			var b := a+1
+			var d := a+POSTS
+			var c := d+1
+			indices.append_array([a,b,c,a,c,d])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -304,70 +357,180 @@ static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 	var mat := _material.duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
 	mat.set_shader_parameter("dim",dim)
+	mat.set_shader_parameter("pixel_size",PIXEL)
 	return mat
 
-static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0) -> MeshInstance3D:
-	var land := MeshInstance3D.new()
-	land.name = "Ground"
-	land.mesh = mesh(posts_)
-	land.material_override = material(kinds,dim)
-	return land
+# Returns a Node3D holding a 3 x 3 grid of 64 m x 64 m ground sub-meshes.
+static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "Ground"
+	var mat := material(kinds,dim)
+	for sy in SUB_TILES:
+		for sx in SUB_TILES:
+			var patch := MeshInstance3D.new()
+			patch.name = "Patch_%d_%d" % [sx,sy]
+			patch.mesh = sub_mesh(posts_,sx,sy)
+			patch.material_override = mat
+			holder.add_child(patch)
+	return holder
 
 # Baked rows of letters, north row first, back to kinds.
 static func read_rows(rows: Array) -> PackedByteArray:
 	return decode(rows)[0]
 
-# Open pixels as bits, three words per row: columns 0-42, 43-85, 86-127.
-# The shore scan (world/map.gd) works on these instead of single pixels.
-const WORD := 43
-const FULL := [(1<<43)-1,(1<<43)-1,(1<<42)-1]
+# Open pixels as bits, four words of 48 bits per row (4 * 48 = 192 exact).
+const WORDS := 4
+const WORD := 48
+const FULL := [(1<<48)-1,(1<<48)-1,(1<<48)-1,(1<<48)-1]
 static var _uniform := {}
 static var _table := PackedByteArray()
 static var _rows := []
 
-# Kinds and open bits from baked rows. Rows of one kind (sea, cliff, plain
-# grass) are common and taken whole.
+static func _init_tables():
+	if not _table.is_empty():
+		return
+	_table.resize(256)
+	for k in LETTERS.length():
+		_table[LETTERS.unicode_at(k)] = k
+		_uniform[LETTERS[k].repeat(PIXELS)] = k
+		_uniform["%d%s" % [PIXELS,LETTERS[k]]] = k
+		var same := PackedByteArray()
+		same.resize(PIXELS)
+		same.fill(k)
+		_rows.append(same)
+
+# Expand one RLE ground row (e.g. "40w12s140g") or raw 192-char row into bytes.
+static func _expand_row(line: String) -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(PIXELS)
+	if line.length()==PIXELS and not (line.unicode_at(0)>=48 and line.unicode_at(0)<=57):
+		var raw := line.to_ascii_buffer()
+		for c in PIXELS:
+			out[c] = _table[raw[c]]
+		return out
+	var pos := 0
+	var col := 0
+	var n := line.length()
+	while pos<n and col<PIXELS:
+		var count := 0
+		while pos<n:
+			var ch := line.unicode_at(pos)
+			if ch>=48 and ch<=57:
+				count = count*10+(ch-48)
+				pos += 1
+			else:
+				break
+		if pos>=n:
+			break
+		if count==0:
+			count = 1
+		var k := _table[line.unicode_at(pos)]
+		pos += 1
+		var limit := mini(col+count,PIXELS)
+		for c in range(col,limit):
+			out[c] = k
+		col = limit
+	return out
+
+# Kinds and open bits from baked rows (supports both RLE and raw strings).
 static func decode(rows: Array) -> Array:
-	if _table.is_empty():
-		_table.resize(256)
-		for k in LETTERS.length():
-			_table[LETTERS.unicode_at(k)] = k
-			_uniform[LETTERS[k].repeat(PIXELS)] = k
-			var same := PackedByteArray()
-			same.resize(PIXELS)
-			same.fill(k)
-			_rows.append(same)
+	_init_tables()
 	var kinds := PackedByteArray()
 	var open := PackedInt64Array()
-	open.resize(PIXELS*3)
+	open.resize(PIXELS*WORDS)
 	for row in PIXELS:
 		var line: String = rows[row]
 		var u = _uniform.get(line)
 		if u!=null:
 			kinds.append_array(_rows[u])
 			if not blocking(u):
-				open[row*3] = FULL[0]
-				open[row*3+1] = FULL[1]
-				open[row*3+2] = FULL[2]
+				for w in WORDS:
+					open[row*WORDS+w] = FULL[w]
 			continue
-		var bytes := line.to_ascii_buffer()
-		var words := [0,0,0]
-		for w in 3:
+		var bytes := _expand_row(line)
+		for w in WORDS:
 			var bits := 0
-			for col in range(w*WORD,mini(w*WORD+WORD,PIXELS)):
-				var k := _table[bytes[col]]
-				bytes[col] = k
+			var base := w*WORD
+			for b in WORD:
+				var k := bytes[base+b]
 				if k!=WATER and k!=CLIFF:
-					bits |= 1<<(col-w*WORD)
-			open[row*3+w] = bits
+					bits |= 1<<b
+			open[row*WORDS+w] = bits
 		kinds.append_array(bytes)
 	return [kinds,open]
 
+# Compact deterministic RLE ground rows: e.g. "192g" or "40w12s140g".
 static func write_rows(kinds: PackedByteArray) -> Array:
 	var rows := []
 	for row in PIXELS:
-		var line := ""
-		for col in PIXELS:
-			line += LETTERS[kinds[row*PIXELS+col]]
-		rows.append(line)
+		var parts := PackedStringArray()
+		var base := row*PIXELS
+		var col := 0
+		while col<PIXELS:
+			var k := kinds[base+col]
+			var run := 1
+			while col+run<PIXELS and kinds[base+col+run]==k:
+				run += 1
+			parts.append(("%d%s" % [run,LETTERS[k]]) if run>1 else LETTERS[k])
+			col += run
+		rows.append("".join(parts))
 	return rows
+
+# Compact deterministic delta + RLE heights (centimetres): "400,0*96".
+static func write_heights(posts_: PackedFloat32Array) -> Array:
+	var rows := []
+	for j in POSTS:
+		var base := j*POSTS
+		var prev := int(round(posts_[base]*100.0))
+		var parts := PackedStringArray([str(prev)])
+		var i := 1
+		while i<POSTS:
+			var cur := int(round(posts_[base+i]*100.0))
+			var d := cur-prev
+			prev = cur
+			var run := 1
+			while i+run<POSTS:
+				var nxt := int(round(posts_[base+i+run]*100.0))
+				if nxt-prev!=d:
+					break
+				prev = nxt
+				run += 1
+			parts.append(("%d*%d" % [d,run]) if run>1 else str(d))
+			i += run
+		rows.append(",".join(parts))
+	return rows
+
+# Decode either compact delta+RLE strings or legacy int arrays into posts.
+static func decode_heights(rows: Array) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(POSTS*POSTS)
+	for j in POSTS:
+		var base := j*POSTS
+		var r = rows[j]
+		if r is Array:
+			for i in POSTS:
+				out[base+i] = float(r[i])/100.0
+			continue
+		var parts := String(r).split(",")
+		var val := int(parts[0])
+		out[base] = float(val)/100.0
+		var i := 1
+		for p in range(1,parts.size()):
+			var tok: String = parts[p]
+			var star := tok.find("*")
+			if star>=0:
+				var d := int(tok.substr(0,star))
+				var run := int(tok.substr(star+1))
+				for _k in run:
+					if i>=POSTS:
+						break
+					val += d
+					out[base+i] = float(val)/100.0
+					i += 1
+			else:
+				if i>=POSTS:
+					break
+				val += int(tok)
+				out[base+i] = float(val)/100.0
+				i += 1
+	return out

@@ -46,10 +46,12 @@ func run():
 				return
 			made += 1
 		var asset: Dictionary = data.assets[prop.asset]
+		var provider: String = asset.get("provider", "Poly Haven")
+		var lic_url: String = asset.get("licence_url", "https://polyhaven.com/license")
 		lines[scene_path] = {
-			"source":"Poly Haven, %s by %s: %s. Reduced and regraded for this game by tools/props.py into art/props/%s/%s.glb (changes listed in tools/props_sources.json)." % [
-				asset.name,", ".join(asset.authors),asset.page,prop.group,prop.name],
-			"licence":"%s (public domain dedication, https://polyhaven.com/license). No credit required; credited in CREDITS.md as a courtesy." % asset.licence,
+			"source":"%s, %s by %s: %s. Reduced and regraded for this game by tools/props.py into art/props/%s/%s.glb (changes listed in tools/props_sources.json)." % [
+				provider,asset.name,", ".join(asset.authors),asset.page,prop.group,prop.name],
+			"licence":"%s (public domain dedication, %s). No credit required; credited in CREDITS.md as a courtesy." % [asset.licence,lic_url],
 		}
 	# Source and licence are the lines a person writes; the bake keeps them
 	# and fills in the rest.

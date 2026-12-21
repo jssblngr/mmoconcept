@@ -1,9 +1,9 @@
 @tool
 extends Node3D
 
-## One 64 m square of the world. The file name is its place on the grid:
-## tile 8_9 starts 512 m east and 576 m north. The tile spans 64 m to the
-## right (east) and 64 m up (north) in the Top view, from this node's origin.
+## One 192 m square of the world. The file name is its place on the grid:
+## tile 8_9 starts 1536 m east and 1728 m north. The tile spans 192 m to the
+## right (east) and 192 m up (north) in the Top view, from this node's origin.
 ## Its ground comes from two pictures beside it, 8_9_ground.png and
 ## 8_9_height.png. Drop props and markers anywhere inside the square.
 
@@ -22,9 +22,11 @@ func _ready():
 		preview()
 		return
 	set_process(false)
-	var tile = Map.shared().tiles.get(key)
+	var map = Map.shared()
+	var tile = map.ensure_chunk(key)
 	if tile:
 		add_child(Ground.node(tile.posts,tile.kinds))
+		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
 # Editor: redraw when a picture changes on disk, for example after painting
 # it in another app and coming back.
@@ -106,7 +108,7 @@ func preview():
 				# So dropped props land on the ground and Page Down snaps to it.
 				var body := StaticBody3D.new()
 				var shape := CollisionShape3D.new()
-				shape.shape = land.mesh.create_trimesh_shape()
+				shape.shape = Ground.mesh(posts).create_trimesh_shape()
 				body.add_child(shape)
 				land.add_child(body)
 	holder.add_child(frame())
@@ -127,8 +129,9 @@ func frame() -> Node3D:
 	mat.albedo_color = Color("ffd35a")
 	mat.no_depth_test = true
 	var mesh := ImmediateMesh.new()
+	var s := Ground.TILE
 	mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
-	for p in [Vector3(0,.1,0),Vector3(64,.1,0),Vector3(64,.1,-64),Vector3(0,.1,-64),Vector3(0,.1,0)]:
+	for p in [Vector3(0,.1,0),Vector3(s,.1,0),Vector3(s,.1,-s),Vector3(0,.1,-s),Vector3(0,.1,0)]:
 		mesh.surface_add_vertex(p)
 	mesh.surface_end()
 	var line := MeshInstance3D.new()
@@ -136,13 +139,13 @@ func frame() -> Node3D:
 	line.material_override = mat
 	border.add_child(line)
 	var text := Label3D.new()
-	text.text = "Tile %s · %d m east, %d m north" % [Map.tile_name(key),key.x*64,key.y*64]
+	text.text = "Tile %s · %d m east, %d m north" % [Map.tile_name(key),key.x*int(s),key.y*int(s)]
 	text.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	text.fixed_size = true
 	text.pixel_size = .0015
 	text.font_size = 26
 	text.outline_size = 8
 	text.no_depth_test = true
-	text.position = Vector3(32,8,-66)
+	text.position = Vector3(s*.5,12,-s-4)
 	border.add_child(text)
 	return border

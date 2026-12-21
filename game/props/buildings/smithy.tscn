@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://df2pud2l5rhht"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_nn058"]
+[ext_resource type="PackedScene" uid="uid://bmyh8cmrofx3x" path="res://art/props/buildings/smithy.glb" id="2_ugwhk"]
+
+[node name="Smithy" type="Node3D" unique_id=1357334660]
+script = ExtResource("1_nn058")
+
+[node name="Model" parent="." unique_id=855536486 instance=ExtResource("2_ugwhk")]

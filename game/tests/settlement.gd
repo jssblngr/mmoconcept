@@ -32,20 +32,18 @@ func run():
 	b.collect("captain","Endurance")
 	b.manage("Endurance","train")
 	check(b.lessons.Poise==93 and scene.fight.player.capacity==106 and b.lessons.Endurance==0,"allocate practice once")
-	# A spot that is now under the Wend's water, a metre and a half from the
-	# west bank: the saved place is blocked and the nearest clear ground is close.
-	var drowned := Vector2(932,640)
+	# A spot under the coastal creek's water, a metre and a half from the west bank.
+	var drowned := Vector2(2024,3720)
 	m.point = drowned
 	scene.fight.player.health = 17
 	check(b.save(),"save inside changed map")
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 	write(".new","{")
-	check(b.restore(path) and m.clear_spot(m.point) and m.point.distance_to(drowned)<3 and scene.fight.player.health==17,"truncated temp and local relocation")
-	# Open sea far beyond the shore, the middle of Tollboard Bridge, and the
-	# river beside it (the old map used a channel and its bridge).
+	check(b.restore(path) and m.clear_spot(m.point) and m.point.distance_to(drowned)<5 and scene.fight.player.health==17,"truncated temp and local relocation")
+	# Open sea far beyond the shore, the middle of West Pier, and sea beside it.
 	check(m.resume(Vector2(10,600))==m.START,"distant invalid spot")
-	check(m.resume(Vector2(932,608))==Vector2(932,608),"bridge")
-	check(m.clear_spot(m.resume(Vector2(932,616))),"solid channel")
+	check(m.resume(Vector2(1308,3928))==Vector2(1308,3928),"bridge")
+	check(m.clear_spot(m.resume(Vector2(1308,3936))),"solid channel")
 	d.glints = 21
 	write(".new",JSON.stringify(d))
 	check(b.restore(path) and b.glints==21,"complete pending transaction")
@@ -64,7 +62,7 @@ func run():
 		check(m.clear_spot(m.point),"walkable approach "+id)
 		scene.converse(id)
 		check(scene.talk.visible and scene.talk.speaker==id,"meet "+id)
-		m.point = m.START
+		m.point = m.START+Vector2(12,0)
 		scene.respond("fern")
 		check(not scene.talk.visible and b.glints==16,"out of range")
 	check(scene.Residents.nearest(scene.Residents.PEOPLE.master.place+Vector2(.8,1.95))=="master","closest speaker")
@@ -86,7 +84,7 @@ func run():
 		write("",JSON.stringify(d))
 		check(not fresh.restore(path) and fresh.file=="","reject bad currency")
 	d.glints = 16
-	d.version = 11
+	d.version = 12
 	write("",JSON.stringify(d))
 	check(not fresh.restore(path),"unknown future save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

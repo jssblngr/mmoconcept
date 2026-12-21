@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://zom40bigjms83"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://bedlfjhjtylih" path="res://props/rocks/shore_rocks_b.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
+
+[node name="Tile" type="Node3D" unique_id=1661379462]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=245322380]
+
+[node name="ShoreRocksB1" type="Node3D" parent="Props" unique_id=1979037259 instance=ExtResource("2_r2")]
+transform = Transform3D(0.86603, 0, 0.50000, 0, 1.00000, 0, -0.50000, 0, 0.86603, 93.00, 0.29, -182.00)
+
+[node name="Signpost1" type="Node3D" parent="Props" unique_id=1895887471 instance=ExtResource("3_r3")]
+transform = Transform3D(0.90631, 0, -0.42262, 0, 1.00000, 0, 0.42262, 0, 0.90631, 120.00, 1.03, -172.00)
+
+[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=390423160 instance=ExtResource("4_r4")]
+transform = Transform3D(0.68419, 0, 0.73370, 0, 1.00321, 0, -0.73370, 0, 0.68419, 96.38, 8.09, -41.91)
+
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=389126053 instance=ExtResource("5_r5")]
+transform = Transform3D(1.22213, 0, 0.70560, 0, 1.41120, 0, -0.70560, 0, 1.22213, 126.44, 1.36, -167.23)
+
+[node name="MossyRockB2" type="Node3D" parent="Props" unique_id=106461571 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.28217, 0, 1.45162, 0, 1.47879, 0, -1.45162, 0, -0.28217, 96.72, 8.80, -9.87)
+
+[node name="SpruceB1" type="Node3D" parent="Props" unique_id=1987494447 instance=ExtResource("6_r6")]
+transform = Transform3D(1.21961, 0, -0.56871, 0, 1.34569, 0, 0.56871, 0, 1.21961, 94.89, 6.68, -78.82)
+
+[node name="SpruceB2" type="Node3D" parent="Props" unique_id=1902079050 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.17948, 0, -1.46176, 0, 1.47274, 0, 1.46176, 0, -0.17948, 83.28, 7.26, -71.79)
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=1804624575 instance=ExtResource("7_r7")]
+transform = Transform3D(-0.65091, 0, 1.46196, 0, 1.60031, 0, -1.46196, 0, -0.65091, 167.79, 7.72, -19.05)
+
+[node name="PittedBoulder2" type="Node3D" parent="Props" unique_id=591044182 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.65378, 0, 1.17944, 0, 1.34852, 0, -1.17944, 0, -0.65378, 94.02, 4.34, -115.00)
+
+[node name="MossyRockB3" type="Node3D" parent="Props" unique_id=1424539493 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.60848, 0, 0.28362, 0, 1.63330, 0, -0.28362, 0, -1.60848, 110.71, 8.14, -23.84)
+
+[node name="PittedBoulder3" type="Node3D" parent="Props" unique_id=1891834147 instance=ExtResource("4_r4")]
+transform = Transform3D(-1.09669, 0, 1.21799, 0, 1.63897, 0, -1.21799, 0, -1.09669, 172.32, 7.41, -31.52)
+
+[node name="MossyRockB4" type="Node3D" parent="Props" unique_id=1509735802 instance=ExtResource("5_r5")]
+transform = Transform3D(0.26944, 0, 1.00556, 0, 1.04103, 0, -1.00556, 0, 0.26944, 21.67, 5.26, -116.78)
+
+[node name="MossyRockE2" type="Node3D" parent="Props" unique_id=1448913412 instance=ExtResource("7_r7")]
+transform = Transform3D(1.15205, 0, 0.12109, 0, 1.15839, 0, -0.12109, 0, 1.15205, 102.96, 3.47, -128.49)
+
+[node name="Markers" type="Node3D" parent="." unique_id=41553849]
+
+[node name="MoonpoolCrabs" type="Node3D" parent="Markers" unique_id=1895839408 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 88.00, 1.69, -152.00)
+creature = "crab"
+count = 3
+variant = "shingle_crab"

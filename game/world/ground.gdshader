@@ -8,6 +8,7 @@ uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform float dim = 1.0;
+uniform float pixel_size = 1.0;
 varying vec2 local;
 varying vec2 world_xz;
 #include "res://art/patches.gdshaderinc"
@@ -18,7 +19,8 @@ void vertex() {
 }
 
 int kind_at(ivec2 p) {
-	p = clamp(p, ivec2(0), ivec2(127));
+	ivec2 sz = textureSize(kinds, 0) - ivec2(1);
+	p = clamp(p, ivec2(0), sz);
 	return int(texelFetch(kinds, p, 0).r * 255.0 / 40.0 + 0.5);
 }
 
@@ -29,10 +31,14 @@ vec3 surface(int k, vec2 field) {
 	vec3 cobble = texture(causeway, setts / 48. + .5).rgb;
 	float g = texture(grain, field * .09).r;
 	if (k == 0) {
-		return turf * (.92 + .2 * g);
+		// Break up the mirrored meadow pattern with a second, oblique cut.
+		vec2 crossfield = vec2(.67 * field.x + .42 * field.y, .67 * field.y - .42 * field.x);
+		vec2 verge = abs(mod(crossfield, vec2(17., 44.)) - vec2(8.5, 22.)) + vec2(12., 0.);
+		vec3 blades = texture(causeway, verge / 48. + .5).rgb;
+		return mix(mix(turf, blades, .46), vec3(.34, .43, .19), .35) * (.92 + .2 * g);
 	} else if (k == 1) {
 		float clods = texture(grain, field * .37).r;
-		return mix(vec3(.40, .28, .17), turf, .18) * (.72 + .34 * g + .22 * clods);
+		return mix(vec3(.52, .39, .245), turf, .18) * (.72 + .34 * g + .22 * clods);
 	} else if (k == 2) {
 		return cobble * vec3(.82, .73, .64);
 	} else if (k == 3) {
@@ -48,8 +54,8 @@ vec3 surface(int k, vec2 field) {
 
 void fragment() {
 	vec2 field = world_xz * vec2(1., -1.);
-	// Blend the four nearest painted pixels, so edges are soft at half a metre.
-	vec2 t = local * 2. - .5;
+	// Blend the four nearest painted pixels, so edges are soft at pixel_size.
+	vec2 t = local / pixel_size - .5;
 	ivec2 i = ivec2(floor(t));
 	vec2 f = fract(t);
 	int a = kind_at(i);

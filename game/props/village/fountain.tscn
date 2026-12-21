@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bqx14uaq447dc"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_vf6yi"]
+[ext_resource type="PackedScene" uid="uid://cspm4xcgabnf1" path="res://art/props/village/fountain.glb" id="2_j8fmi"]
+
+[node name="Fountain" type="Node3D" unique_id=1880106806]
+script = ExtResource("1_vf6yi")
+
+[node name="Model" parent="." unique_id=1266983028 instance=ExtResource("2_j8fmi")]

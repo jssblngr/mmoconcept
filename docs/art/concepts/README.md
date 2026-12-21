@@ -44,6 +44,14 @@ Each link opens a full-resolution front and rear study. Compare both directions 
 
 For camera, interface and healing behaviour follow the [art direction](../../art.md). Compare actual play captures at the same viewport size. Check whether a player can still see the route, the group and the immediate consequence of an action. The illustrations use artistic licence with zoom and effects.
 
+## World and village maps
+
+| Reference | What it guides |
+| --- | --- |
+| [The Penobay Reach (labeled)](maps/penobay-reach.png) · [unlabeled base](maps/penobay-reach-unlabeled.jpg) | Regional world redesign: western frontier coast, Pebblewick, North/South Farms, Cedarhearth clearcut, Fort Rostock ringed by The Blackspruce, Tamarak marsh, Southern Forest, and the future 5-lake northern chain. See [world & class direction](../../penobay-reach.md). |
+| [Pebblewick local village map](maps/pebblewick.jpg) | Small ~10–12 structure fishing village layout replacing Tallowquay's dense placeholder city blocks: pier, green with Spring & Font, Salt and Lantern inn, unofficial mayor's house, adventurer tents, and starter Fighter/Healer yards. |
+| [Penobay Reach Class Web](maps/class-web.png) | Visual map of all 18 nodes (11 Fighter, 5 Healer, uncommitted Traveller, hidden Scholar), opposed Moonstone Shard branches, and Scholar/craft unlocks. See [class web & progression](../../class-web-progression.md). |
+
 ## Source and earlier studies
 
 These are AI-generated concept paintings made with the creator's direction and visual references for this project. They describe goals for future work. The [project status](../../project-status.md) records what runs in Godot. Keep the originals here outside the game import tree.

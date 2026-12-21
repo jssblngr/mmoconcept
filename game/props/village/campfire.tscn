@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bpu3rbckemy40"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_v8lom"]
+[ext_resource type="PackedScene" uid="uid://xhtfs414phtp" path="res://art/props/village/campfire.glb" id="2_l4jj5"]
+
+[node name="Campfire" type="Node3D" unique_id=1759354212]
+script = ExtResource("1_v8lom")
+
+[node name="Model" parent="." unique_id=262106976 instance=ExtResource("2_l4jj5")]

@@ -1,21 +1,21 @@
 @tool
 extends RefCounted
 
-# The authored world: 64 m tiles the creator builds in world/tiles, read
-# from the plain data the bake writes in world/baked. Solo play, clients and
-# the server all read the same files; the server reads nothing else for
-# tiles and builds no visuals for them. The tiles are the whole world:
-# nothing lies beyond them. One of them holds the font marker.
+# The authored world: 192 m tiles (0.42 Penobay Reach) built in world/tiles,
+# read from the compact bakes in world/baked. Supports on-demand chunking:
+# when world/baked/index.json exists, the server and clients boot from the
+# lightweight index and load/evict individual 192 m chunks as travellers move.
 
 const Ground = preload("res://world/ground.gd")
 const TILE := Ground.TILE
 const BAKED := "res://world/baked/"
 const SOURCES := "res://world/tiles/"
+const INDEX := "index.json"
 const BODY := .28
-# A shore circle covers one blocked half-metre pixel (half its diagonal).
-const SHORE := .36
-const FORMAT := 1
-# Travellers rest at the font within this distance (as at the old well).
+# A shore circle covers one blocked 1.0 m pixel (half its diagonal = 0.707 m).
+const SHORE := .71
+const FORMAT := 2
+# Travellers rest at the font within this distance.
 const REST := 2.75
 
 class Tile:
@@ -24,35 +24,32 @@ class Tile:
 	var open: PackedInt64Array   # open pixels as bits (Ground.decode)
 	var posts: PackedFloat32Array
 	var data := {}
+	# Per-chunk collision geometry for on-demand server chunking.
+	var prop_circles: Array[Vector3] = []
+	var prop_groups := PackedInt32Array()
+	var shore_circles: Array[Vector3] = []
+	var segments: Array[AABB] = []
+	var loose: Array[Vector3] = []
+	var loose_props: Array[Vector3] = []
+	var collision_ready := false
 
-var tiles := {}          # Vector2i -> Tile
-var circles: Array[Vector3] = []  # east, north, radius including body
-# What movement actually pushes against (motion.gd). A straight row of equal
-# circles (the side of a house, a wall, a fence, a straight shore or a pier
-# edge) becomes one segment with that radius, a capsule, so walking into it
-# at any angle short of head-on slides along it as along a real wall instead
-# of catching in the dips between circles. Worked out from the circles when
-# the tiles load, the same on every client and the server, so the tile check
-# already covers it. Each segment is AABB(position (a.x, a.y, radius),
-# size (b.x, b.y, kind)) for its two end points a and b; kind is PROP (0, a
-# row of a prop's circles) or EDGE (1, a straight run of the shore circles
-# that line painted water and cliff). A way (0.40) is walked over the ground
-# edge, so inside one only PROP runs and prop circles hold (motion.gd).
+var folder := BAKED
+var lazy := false
+var tile_keys := {}      # Vector2i -> true (all authored tiles)
+var tiles := {}          # Vector2i -> Tile (currently loaded chunks)
+var circles: Array[Vector3] = []  # east, north, radius including body (eager/all mode)
 var segments: Array[AABB] = []
 const PROP := 0.0
 const EDGE := 1.0
-var loose: Array[Vector3] = []    # circles that are not part of a straight run
-var loose_props: Array[Vector3] = []  # those of them that come from props (not shore)
-var prop_circles := 0             # circles[0 .. prop_circles) come from the bakes
-var circle_groups := PackedInt32Array()  # how many of those each prop (or marker) gave, in order
+var loose: Array[Vector3] = []
+var loose_props: Array[Vector3] = []
+var prop_circles := 0
+var circle_groups := PackedInt32Array()
 var dens := []           # {tile, name, creature, count, variant, at}
 var residents := {}      # resident id -> {tile, name, at}
-var ways := []           # concealed ways (0.40): {tile, name, rank, a, b, r, site}
-var sites := []          # parts of shared discoveries (0.40): {tile, name, site, part, at}
-# Shared discoveries open now (world/site.gd), shared by every motion on
-# this map: the server's world and each client's own copy of the map.
+var ways := []           # concealed ways: {tile, name, rank, a, b, r, site}
+var sites := []          # parts of shared discoveries: {tile, name, site, part, at}
 var open_sites := {}
-# Discoveries the code has rules for (world/site.gd).
 const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -65,10 +62,9 @@ static var _shared
 
 static func shared():
 	if _shared==null:
-		_shared = load_from(BAKED)
+		_shared = load_from(BAKED,true)
 	return _shared
 
-# After a bake rewrites the files, read them again.
 static func reread():
 	_shared = null
 	return shared()
@@ -95,10 +91,10 @@ static func parse_name(file: String) -> Variant:
 		return null
 	return Vector2i(int(parts[0]),int(parts[1]))
 
-static func baked_files(folder: String) -> Array[Vector2i]:
+static func baked_files(dir_path: String) -> Array[Vector2i]:
 	var keys: Array[Vector2i] = []
-	for file in DirAccess.get_files_at(folder):
-		if file.get_extension()!="json":
+	for file in DirAccess.get_files_at(dir_path):
+		if file.get_extension()!="json" or file==INDEX:
 			continue
 		var key = parse_name(file)
 		if key!=null:
@@ -106,26 +102,131 @@ static func baked_files(folder: String) -> Array[Vector2i]:
 	keys.sort_custom(func(a,b): return a.y<b.y or (a.y==b.y and a.x<b.x))
 	return keys
 
-static func load_from(folder: String):
+static func load_from(dir_path: String,use_lazy:=false):
 	var map = new()
+	map.folder = dir_path if dir_path.ends_with("/") else dir_path+"/"
+	var index_path: String = map.folder+INDEX
+	if use_lazy and FileAccess.file_exists(index_path):
+		if map._load_index(index_path):
+			map.lazy = true
+			return map
+	map.lazy = false
 	var hashing := HashingContext.new()
 	hashing.start(HashingContext.HASH_SHA256)
-	for key in baked_files(folder):
-		var path := folder+tile_name(key)+".json"
+	for key in baked_files(map.folder):
+		var path: String = map.folder+tile_name(key)+".json"
 		var parser := JSON.new()
 		var text := FileAccess.get_file_as_string(path)
 		if parser.parse(text)!=OK or not parser.data is Dictionary:
 			map.problems.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
 			continue
 		hashing.update(tile_name(key).to_utf8_buffer())
-		# The file as written (it holds nothing but the bake), with line
-		# endings made alike, as Git may change them on Windows.
 		hashing.update(text.replace("\r\n","\n").to_utf8_buffer())
+		map.tile_keys[key] = true
 		map.add(key,parser.data)
 	map.shores()
 	map.straighten()
 	map.digest = hashing.finish().hex_encode()
 	return map
+
+func _load_index(path: String) -> bool:
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(path))!=OK or not parser.data is Dictionary:
+		return false
+	var idx: Dictionary = parser.data
+	if int(idx.get("format",0))!=FORMAT:
+		return false
+	digest = str(idx.get("digest",""))
+	var ext = idx.get("extent",[])
+	if ext is Array and ext.size()==4:
+		extent = Rect2(float(ext[0]),float(ext[1]),float(ext[2]),float(ext[3]))
+	for t in idx.get("tiles",[]):
+		if t is Array and t.size()==2:
+			tile_keys[Vector2i(int(t[0]),int(t[1]))] = true
+	for d in idx.get("dens",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		dens.append({"tile":k,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"variant":str(d.get("variant","")),"at":point(d.get("at"))})
+	for d in idx.get("residents",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		var id := str(d.get("resident",""))
+		var entry := {"tile":k,"name":str(d.get("name","")),"at":point(d.get("at"))}
+		if residents.has(id):
+			say(k,'resident marker "%s": %s is already placed by "%s" in %s. A resident can stand in one place only.' % [entry.name,id,residents[id].name,label(residents[id].tile)])
+			continue
+		residents[id] = entry
+	for d in idx.get("regions",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		regions.append({"tile":k,"name":str(d.get("name","")),"region":str(d.get("region","")),"at":point(d.get("at"))})
+	for d in idx.get("arrivals",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		arrivals.append({"tile":k,"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in idx.get("fonts",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		fonts.append({"tile":k,"name":str(d.get("name","")),"at":point(d.get("at"))})
+	for d in idx.get("ways",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		var way := {"tile":k,"name":str(d.get("name","")),"rank":int(d.get("rank",1)),"a":point(d.get("a")),"b":point(d.get("b")),"r":float(d.get("r",1.0)),"site":str(d.get("site",""))}
+		if ways.any(func(w): return w.name==way.name):
+			say(k,'concealed way "%s": another way already has this name. Give each its own.' % way.name)
+			continue
+		ways.append(way)
+	for d in idx.get("sites",[]):
+		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
+		sites.append({"tile":k,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
+	return true
+
+func has_chunk(key: Vector2i) -> bool:
+	return tile_keys.has(key) or tiles.has(key)
+
+func has_any_chunks() -> bool:
+	return not tile_keys.is_empty() or not tiles.is_empty()
+
+# Load one 192 m chunk on demand (server chunking & client streaming).
+func ensure_chunk(key: Vector2i) -> Tile:
+	var existing: Tile = tiles.get(key)
+	if existing:
+		if not existing.collision_ready:
+			_build_tile_collision(existing)
+		return existing
+	if not tile_keys.has(key):
+		return null
+	var path: String = folder+tile_name(key)+".json"
+	if not FileAccess.file_exists(path):
+		return null
+	var parser := JSON.new()
+	var text := FileAccess.get_file_as_string(path)
+	if parser.parse(text)!=OK or not parser.data is Dictionary:
+		problems.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
+		return null
+	var tile := _parse_tile(key,parser.data)
+	if tile==null:
+		return null
+	tiles[key] = tile
+	_build_tile_collision(tile)
+	return tile
+
+# Evict an idle 192 m chunk from memory (server chunking).
+func evict_chunk(key: Vector2i):
+	tiles.erase(key)
+
+# Load every authored chunk (used by check() and full-world tests).
+func ensure_all():
+	for key in tile_keys:
+		ensure_chunk(key)
+	if lazy and circles.is_empty():
+		_rebuild_global_collision()
+
+func _rebuild_global_collision():
+	circles.clear()
+	circle_groups.clear()
+	for key in tiles:
+		var t: Tile = tiles[key]
+		for c in t.prop_circles:
+			circles.append(c)
+		for g in t.prop_groups:
+			circle_groups.append(g)
+	shores()
+	straighten()
 
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
@@ -142,53 +243,55 @@ static func point(v) -> Vector2:
 func say(key: Vector2i,line: String):
 	problems.append("%s, %s" % [label(key),line])
 
-func add(key: Vector2i,data: Dictionary):
+func _parse_tile(key: Vector2i,data: Dictionary) -> Tile:
 	var where := "world/baked/%s.json" % tile_name(key)
-	if data.get("format")!=float(FORMAT) and data.get("format")!=FORMAT:
+	if int(data.get("format",0))!=FORMAT:
 		problems.append("%s was written by a different version of the game. Press F5 in the editor to bake it again." % where)
-		return
+		return null
 	var rows = data.get("ground")
 	var heights = data.get("heights")
-	if not rows is Array or rows.size()!=Ground.PIXELS or rows.any(func(r): return not r is String or r.length()!=Ground.PIXELS):
+	if not rows is Array or rows.size()!=Ground.PIXELS or rows.any(func(r): return not r is String or r.is_empty()):
 		problems.append("%s: the ground rows are damaged. Press F5 in the editor to bake it again." % where)
-		return
-	if not heights is Array or heights.size()!=Ground.POSTS or heights.any(func(r): return not r is Array or r.size()!=Ground.POSTS):
+		return null
+	if not heights is Array or heights.size()!=Ground.POSTS:
 		problems.append("%s: the heights are damaged. Press F5 in the editor to bake it again." % where)
-		return
+		return null
 	var tile := Tile.new()
 	tile.key = key
-	# Keep the markers; ground and heights live on in kinds and posts, the
-	# prop circles in circles below.
 	for k in data:
 		if not k in ["ground","heights","about","inputs","circles"]:
 			tile.data[k] = data[k]
 	var decoded := Ground.decode(rows)
 	tile.kinds = decoded[0]
 	tile.open = decoded[1]
-	tile.posts.resize(Ground.POSTS*Ground.POSTS)
-	for j in Ground.POSTS:
-		for i in Ground.POSTS:
-			tile.posts[j*Ground.POSTS+i] = float(heights[j][i])/100.0
-	tiles[key] = tile
-	var corner := origin(key)
-	var area := Rect2(corner,Vector2.ONE*TILE)
-	extent = area if tiles.size()==1 else extent.merge(area)
-	var before := circles.size()
+	tile.posts = Ground.decode_heights(heights)
 	for c in data.get("circles",[]):
 		if c is Array and c.size()==3:
-			circles.append(Vector3(c[0],c[1],c[2]))
-	# Each prop's circles, in order (bake.gd). A bake without them counts as
-	# one group, so rows are still found, just never closed outlines.
+			tile.prop_circles.append(Vector3(c[0],c[1],c[2]))
 	var given = data.get("groups")
 	var total := 0
 	if given is Array:
 		for g in given:
 			total += int(g) if (g is float or g is int) else 0
-	if given is Array and total==circles.size()-before:
+	if given is Array and total==tile.prop_circles.size():
 		for g in given:
-			circle_groups.append(int(g))
-	elif circles.size()>before:
-		circle_groups.append(circles.size()-before)
+			tile.prop_groups.append(int(g))
+	elif tile.prop_circles.size()>0:
+		tile.prop_groups.append(tile.prop_circles.size())
+	return tile
+
+func add(key: Vector2i,data: Dictionary):
+	var tile := _parse_tile(key,data)
+	if tile==null:
+		return
+	tiles[key] = tile
+	var corner := origin(key)
+	var area := Rect2(corner,Vector2.ONE*TILE)
+	extent = area if tiles.size()==1 else extent.merge(area)
+	for c in tile.prop_circles:
+		circles.append(c)
+	for g in tile.prop_groups:
+		circle_groups.append(g)
 	for d in data.get("dens",[]):
 		dens.append({"tile":key,"name":str(d.get("name","")),"creature":str(d.get("creature","")),"count":int(d.get("count",1)),"variant":str(d.get("variant","")),"at":point(d.get("at"))})
 	for d in data.get("residents",[]):
@@ -213,20 +316,40 @@ func add(key: Vector2i,data: Dictionary):
 	for d in data.get("sites",[]):
 		sites.append({"tile":key,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
 
-# Once every tile is added: the shore circles of all of them.
+# Build per-tile shore circles and straight segments for on-demand chunking.
+func _build_tile_collision(tile: Tile):
+	tile.shore_circles.clear()
+	tile.segments.clear()
+	tile.loose.clear()
+	tile.loose_props.clear()
+	_shore_into(tile,tile.shore_circles)
+	var all_c: Array[Vector3] = []
+	all_c.append_array(tile.prop_circles)
+	var pcount := all_c.size()
+	all_c.append_array(tile.shore_circles)
+	var covered := PackedByteArray()
+	covered.resize(all_c.size())
+	_rows_for(all_c,tile.prop_groups,covered,tile.segments)
+	_shore_runs_for(all_c,pcount,covered,tile.segments)
+	tile.segments = _merge_segments_list(tile.segments)
+	for i in all_c.size():
+		if not covered[i]:
+			tile.loose.append(all_c[i])
+			if i<pcount:
+				tile.loose_props.append(all_c[i])
+	tile.collision_ready = true
+
+# Once every tile is added (eager mode): the shore circles of all of them.
 func shores():
 	prop_circles = circles.size()
 	for key in tiles:
-		shore(tiles[key])
+		_shore_into(tiles[key],circles)
 
-# Blocked pixels next to open ground become circles, like the rocks that
-# line the old coast. Across a tile edge the neighbouring tile's pixel
-# counts; beyond the last tile nothing can be reached, so it counts as
-# blocked. Only shores that can be touched get a circle. Worked on whole
-# rows of bits (Ground.decode), in the same order as pixel by pixel.
-func shore(tile: Tile):
+# Blocked pixels next to open ground become circles (4 words of 48 bits per row).
+func _shore_into(tile: Tile,out: Array[Vector3]):
 	var o := tile.open
 	var n := Ground.PIXELS
+	var W := Ground.WORDS
 	var corner := origin(tile.key)
 	var full: Array = Ground.FULL
 	var north: Tile = tiles.get(tile.key+Vector2i(0,1))
@@ -237,51 +360,48 @@ func shore(tile: Tile):
 	var ne: Tile = tiles.get(tile.key+Vector2i(1,1))
 	var sw: Tile = tiles.get(tile.key+Vector2i(-1,-1))
 	var se: Tile = tiles.get(tile.key+Vector2i(1,-1))
-	# Dilated open rows for rows -1 .. 128 (index +1), worked out once.
 	var near := PackedInt64Array()
-	near.resize((n+2)*3)
+	near.resize((n+2)*W)
+	var rw := [0,0,0,0]
 	for r in range(-1,n+1):
-		var w0 := 0
-		var w1 := 0
-		var w2 := 0
+		rw[0] = 0; rw[1] = 0; rw[2] = 0; rw[3] = 0
 		var wb := 0
 		var eb := 0
 		if r==-1:
-			if north: w0 = north.open[(n-1)*3]; w1 = north.open[(n-1)*3+1]; w2 = north.open[(n-1)*3+2]
-			if nw: wb = (nw.open[(n-1)*3+2]>>41)&1
-			if ne: eb = ne.open[(n-1)*3]&1
+			if north:
+				for w in W: rw[w] = north.open[(n-1)*W+w]
+			if nw: wb = (nw.open[(n-1)*W+W-1]>>(Ground.WORD-1))&1
+			if ne: eb = ne.open[(n-1)*W]&1
 		elif r==n:
-			if south: w0 = south.open[0]; w1 = south.open[1]; w2 = south.open[2]
-			if sw: wb = (sw.open[2]>>41)&1
+			if south:
+				for w in W: rw[w] = south.open[w]
+			if sw: wb = (sw.open[W-1]>>(Ground.WORD-1))&1
 			if se: eb = se.open[0]&1
 		else:
-			w0 = o[r*3]; w1 = o[r*3+1]; w2 = o[r*3+2]
-			if west: wb = (west.open[r*3+2]>>41)&1
-			if east: eb = east.open[r*3]&1
-		var i := (r+1)*3
-		near[i] = (w0|(w0<<1)|(w0>>1)|((w1&1)<<42)|wb)&full[0]
-		near[i+1] = (w1|(w1<<1)|(w1>>1)|((w0>>42)&1)|((w2&1)<<42))&full[1]
-		near[i+2] = (w2|(w2<<1)|(w2>>1)|((w1>>42)&1)|(eb<<41))&full[2]
+			for w in W: rw[w] = o[r*W+w]
+			if west: wb = (west.open[r*W+W-1]>>(Ground.WORD-1))&1
+			if east: eb = east.open[r*W]&1
+		var base := (r+1)*W
+		for w in W:
+			var left_bit: int = wb if w==0 else ((rw[w-1]>>(Ground.WORD-1))&1)
+			var right_bit: int = eb if w==W-1 else (rw[w+1]&1)
+			near[base+w] = (rw[w]|(rw[w]<<1)|(rw[w]>>1)|left_bit|(right_bit<<(Ground.WORD-1)))&full[w]
 	for r in n:
-		for w in 3:
-			var blocked_bits: int = ~o[r*3+w]&full[w]
+		for w in W:
+			var blocked_bits: int = ~o[r*W+w]&full[w]
 			if blocked_bits==0:
 				continue
-			var edge: int = blocked_bits&(near[r*3+w]|near[(r+1)*3+w]|near[(r+2)*3+w])
+			var edge: int = blocked_bits&(near[r*W+w]|near[(r+1)*W+w]|near[(r+2)*W+w])
 			if edge==0:
 				continue
-			for b in (Ground.WORD if w<2 else n-2*Ground.WORD):
+			for b in Ground.WORD:
 				if (edge>>b)&1:
 					var col := w*Ground.WORD+b
-					circles.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(r+.5)*Ground.PIXEL,SHORE+BODY))
+					out.append(Vector3(corner.x+(col+.5)*Ground.PIXEL,corner.y+TILE-(r+.5)*Ground.PIXEL,SHORE+BODY))
 
 # ------------------------------------------------------------ straight runs
 
-# Two circles in a row are neighbours when they have the same radius and lie
-# at most this many radii apart (closer than that, the dip between them is
-# shallow and filling it changes nothing a traveller could squeeze through).
 const RUN := 1.2
-# A straight shore needs at least this many pixels in a line (1 m).
 const SHORE_RUN := 3
 
 func straighten():
@@ -290,9 +410,9 @@ func straighten():
 	loose_props.clear()
 	var covered := PackedByteArray()
 	covered.resize(circles.size())
-	rows(covered)
-	shore_runs(covered)
-	merge_segments()
+	_rows_for(circles,circle_groups,covered,segments)
+	_shore_runs_for(circles,prop_circles,covered,segments)
+	segments = _merge_segments_list(segments)
 	for i in circles.size():
 		if not covered[i]:
 			loose.append(circles[i])
@@ -311,51 +431,43 @@ static func segment(a: Vector2,b: Vector2,r: float,kind:=PROP) -> AABB:
 static func flat(c: Vector3) -> Vector2:
 	return Vector2(c.x,c.y)
 
-# c lies further along the line from a in direction dir.
 static func straight(a: Vector2,dir: Vector2,c: Vector2) -> bool:
 	var v := c-a
 	return v.dot(dir)>.01 and absf(dir.cross(v))<.03
 
-# A bake lists each prop's circles together and in order (a house's outline
-# runs side by side, a wall's row end to end), so rows are found among
-# neighbours in each prop's list.
-func rows(covered: PackedByteArray):
+static func _rows_for(clist: Array[Vector3],groups: PackedInt32Array,covered: PackedByteArray,out_segs: Array[AABB]):
 	var start := 0
-	for count in circle_groups:
+	for count in groups:
 		var end := start+count
 		var i := start
 		while i<end:
 			var j := i
-			while j+1<end and linked(circles[j],circles[j+1]):
+			while j+1<end and linked(clist[j],clist[j+1]):
 				j += 1
 			if j>i:
-				# The whole outline in one chain: it may close on itself.
-				chain(range(i,j+1),covered,i==start and j==end-1)
+				_chain_for(clist,range(i,j+1),covered,out_segs,i==start and j==end-1)
 			i = j+1
 		start = end
 
-# Circles in a chain, each a neighbour of the next: one segment per straight
-# run. A chain whose last circle is a neighbour of its first is a closed
-# outline, like a house: it is walked from a corner, all the way round.
-func chain(order: Array,covered: PackedByteArray,whole:=false):
+static func _chain_for(clist: Array[Vector3],order: Array,covered: PackedByteArray,out_segs: Array[AABB],whole:=false):
 	var n := order.size()
-	if whole and n>=3 and linked(circles[order[n-1]],circles[order[0]]):
+	if whole and n>=3 and linked(clist[order[n-1]],clist[order[0]]):
 		for k in n:
-			var before := flat(circles[order[(k-1+n)%n]])
-			var here := flat(circles[order[k]])
-			var after := flat(circles[order[(k+1)%n]])
+			var before := flat(clist[order[(k-1+n)%n]])
+			var here := flat(clist[order[k]])
+			var after := flat(clist[order[(k+1)%n]])
 			if not straight(here,before.direction_to(here),after):
 				order = order.slice(k)+order.slice(0,k)
 				order.append(order[0])
 				break
 	var s := 0
 	while s<order.size()-1:
-		var a := flat(circles[order[s]])
-		var dir := a.direction_to(flat(circles[order[s+1]]))
+		var a := flat(clist[order[s]])
+		var dir := a.direction_to(flat(clist[order[s+1]]))
 		var e := s+1
-		while e+1<order.size() and straight(a,dir,flat(circles[order[e+1]])) and flat(circles[order[e+1]]).distance_to(a)>flat(circles[order[e]]).distance_to(a):
+		while e+1<order.size() and straight(a,dir,flat(clist[order[e+1]])) and flat(clist[order[e+1]]).distance_to(a)>flat(clist[order[e]]).distance_to(a):
 			e += 1
-		segments.append(segment(a,flat(circles[order[e]]),circles[order[s]].z))
+		out_segs.append(segment(a,flat(clist[order[e]]),clist[order[s]].z))
 		for k in range(s,e+1):
 			covered[order[k]] = 1
 		s = e
@@ -363,15 +475,13 @@ func chain(order: Array,covered: PackedByteArray,whole:=false):
 static func pixel_key(x: int,y: int) -> int:
 	return x+(y<<24)
 
-# Shore circles sit on the half-metre pixel grid: straight lines of them
-# (across, up, and both diagonals) become segments, across tile edges too.
-func shore_runs(covered: PackedByteArray):
+static func _shore_runs_for(clist: Array[Vector3],start_idx: int,covered: PackedByteArray,out_segs: Array[AABB]):
 	var at := {}
-	for i in range(prop_circles,circles.size()):
-		var c := circles[i]
+	for i in range(start_idx,clist.size()):
+		var c := clist[i]
 		at[pixel_key(roundi(c.x/Ground.PIXEL-.5),roundi(c.y/Ground.PIXEL-.5))] = i
-	for i in range(prop_circles,circles.size()):
-		var c := circles[i]
+	for i in range(start_idx,clist.size()):
+		var c := clist[i]
 		var gx := roundi(c.x/Ground.PIXEL-.5)
 		var gy := roundi(c.y/Ground.PIXEL-.5)
 		for d: Vector2i in [Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(1,-1)]:
@@ -382,30 +492,26 @@ func shore_runs(covered: PackedByteArray):
 				n += 1
 			if n<SHORE_RUN:
 				continue
-			var end := circles[at[pixel_key(gx+d.x*(n-1),gy+d.y*(n-1))]]
-			segments.append(segment(flat(c),flat(end),c.z,EDGE))
+			var end := clist[at[pixel_key(gx+d.x*(n-1),gy+d.y*(n-1))]]
+			out_segs.append(segment(flat(c),flat(end),c.z,EDGE))
 			for m in n:
 				covered[at[pixel_key(gx+d.x*m,gy+d.y*m)]] = 1
 
-# Straight runs that continue one another (wall pieces laid end to end, a
-# fence across a tile edge) become one, so their joints do not catch either.
-# Only runs on (nearly) the same line can join, so they are sorted into
-# buckets by radius, direction and distance of the line from the origin.
-const TURNS := 90   # direction buckets over half a turn (2 degrees each)
-func merge_segments():
+const TURNS := 90
+static func _merge_segments_list(segs: Array[AABB]) -> Array[AABB]:
 	var merged := true
 	while merged:
 		merged = false
 		var buckets := {}
 		var keys := []
-		for i in segments.size():
-			var k := line_key(segments[i])
+		for i in segs.size():
+			var k := line_key(segs[i])
 			keys.append(k)
 			if not buckets.has(k):
 				buckets[k] = []
 			buckets[k].append(i)
 		var gone := {}
-		for i in segments.size():
+		for i in segs.size():
 			if gone.has(i):
 				continue
 			var k: Vector3i = keys[i]
@@ -419,19 +525,19 @@ func merge_segments():
 					for j in buckets.get(Vector3i(k.x,turn,(k.z+dr)*flip),[]):
 						if j==i or gone.has(j):
 							continue
-						var joined = join(segments[i],segments[j])
+						var joined = join(segs[i],segs[j])
 						if joined!=null:
-							segments[i] = joined
+							segs[i] = joined
 							gone[j] = true
 							merged = true
 		if merged:
 			var kept: Array[AABB] = []
-			for i in segments.size():
+			for i in segs.size():
 				if not gone.has(i):
-					kept.append(segments[i])
-			segments = kept
+					kept.append(segs[i])
+			segs = kept
+	return segs
 
-# radius in centimetres, direction bucket, offset of the line in 10 cm.
 static func line_key(s: AABB) -> Vector3i:
 	var a := Vector2(s.position.x,s.position.y)
 	var dir := a.direction_to(Vector2(s.size.x,s.size.y))
@@ -440,8 +546,6 @@ static func line_key(s: AABB) -> Vector3i:
 	var normal := Vector2.from_angle(angle).orthogonal()
 	return Vector3i(roundi(s.position.z*100),turn,roundi(normal.dot(a)/.1))
 
-# One segment covering both, or null when they are not in one line. A prop's
-# run and a ground edge never join: a way passes one and not the other.
 static func join(s: AABB,t: AABB) -> Variant:
 	var r := s.position.z
 	if absf(r-t.position.z)>.011 or s.size.z!=t.size.z:
@@ -462,20 +566,19 @@ static func join(s: AABB,t: AABB) -> Variant:
 		return null
 	return segment(a+dir*minf(0,lo),a+dir*maxf(length,hi),r,s.size.z)
 
-# A pixel given in a tile's rows and columns that may lie in a neighbour.
 func open_pixel(key: Vector2i,row: int,col: int) -> bool:
 	var n := Ground.PIXELS
 	var other := key+Vector2i(floori(float(col)/n),-floori(float(row)/n))
-	var tile: Tile = tiles.get(other)
+	var tile: Tile = ensure_chunk(other)
 	if not tile:
 		return false
 	return not Ground.blocking(tile.kinds[posmod(row,n)*n+posmod(col,n)])
 
 func covers(p: Vector2) -> bool:
-	return tiles.has(key_at(p))
+	return has_chunk(key_at(p))
 
 func kind_at(p: Vector2) -> int:
-	var tile: Tile = tiles.get(key_at(p))
+	var tile: Tile = ensure_chunk(key_at(p))
 	if not tile:
 		return -1
 	var corner := origin(tile.key)
@@ -487,16 +590,14 @@ func blocked(p: Vector2) -> bool:
 	return Ground.blocking(kind_at(p)) if covers(p) else false
 
 func height(p: Vector2) -> float:
-	var tile: Tile = tiles.get(key_at(p))
+	var tile: Tile = ensure_chunk(key_at(p))
 	if not tile:
-		return 0.0
-	# On a bridge or pier: its planks (bake.gd, "decks").
+		return Ground.relief_at(p.x,p.y)
 	if tile.data.has("decks") and kind_at(p)==Ground.DECK:
 		for d in tile.data.decks:
 			var offset := p-Vector2(d[0],d[1])
 			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6]+.25 and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]+.25:
 				return d[8]
-	# On a stair or platform (0.41): its steps (bake.gd, "ramps").
 	if tile.data.has("ramps"):
 		for d in tile.data.ramps:
 			var offset := p-Vector2(d[0],d[1])
@@ -506,10 +607,8 @@ func height(p: Vector2) -> float:
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
 
-# Whether p is on a stair or platform (motion.gd: a built stair is climbed
-# faster than bare ground as steep).
 func on_stair(p: Vector2) -> bool:
-	var tile: Tile = tiles.get(key_at(p))
+	var tile: Tile = ensure_chunk(key_at(p))
 	if not tile or not tile.data.has("ramps"):
 		return false
 	for d in tile.data.ramps:
@@ -518,8 +617,6 @@ func on_stair(p: Vector2) -> bool:
 			return true
 	return false
 
-# Keep a step that starts on a tile inside the tile world and off blocked
-# ground. Circles have already pushed it off shores, props and residents.
 func keep(origin_point: Vector2,next: Vector2) -> Vector2:
 	if not covers(origin_point):
 		return next
@@ -530,7 +627,6 @@ func keep(origin_point: Vector2,next: Vector2) -> Vector2:
 		return origin_point
 	return next
 
-# The sharing region for a point on a tile: the nearest region marker.
 func region_at(p: Vector2) -> String:
 	if not covers(p) or regions.is_empty():
 		return ""
@@ -546,13 +642,9 @@ func region_at(p: Vector2) -> String:
 func arrival() -> Variant:
 	return arrivals[0].at if arrivals else null
 
-# A complete world: one of the tiles holds the font (check() says so
-# otherwise, and the game will not start).
 func tiled() -> bool:
 	return not fonts.is_empty()
 
-# Where travellers rest and are healed. Without a font marker (a mistake
-# check() reports) the arrival or the middle of the tiles stands in.
 func font_point() -> Vector2:
 	if fonts:
 		return fonts[0].at
@@ -560,20 +652,13 @@ func font_point() -> Vector2:
 		return arrivals[0].at
 	return extent.get_center()
 
-# Where a fresh or departing traveller appears.
 func start_point() -> Vector2:
 	return arrivals[0].at if arrivals else font_point()
 
-# Where the i-th fresh online traveller appears, a step apart so a crowd
-# arriving together does not stand in one spot.
 func guest_point(i: int) -> Vector2:
 	return start_point()+Vector2(i%5*1.35-2.7,-1.3)
 
-# Region markers in a stable order (tile, then name), for the development
-# jump. Each is {tile, name, region, at}.
 func region_list() -> Array:
-	# One stop per named region: its marker nearest the middle of all its
-	# markers, nearest the font first.
 	var groups := {}
 	for r in regions:
 		if not groups.has(r.region):
@@ -594,11 +679,9 @@ func region_list() -> Array:
 	out.sort_custom(func(a,b): return a.at.distance_to(home)<b.at.distance_to(home) or (a.at.distance_to(home)==b.at.distance_to(home) and a.region<b.region))
 	return out
 
-# References to the data files, checked wherever the world starts (server
-# included). Mistakes name the tile and the marker.
 func check() -> Array[String]:
 	var found: Array[String] = problems.duplicate()
-	if tiles.is_empty():
+	if not has_any_chunks():
 		found.append("world/baked holds no tiles, so there is no world to play in. Open the project in the Godot editor and press F5 to bake world/tiles.")
 		return found
 	var Content = load("res://content.gd")
@@ -649,8 +732,6 @@ func check() -> Array[String]:
 	for f in fonts:
 		if blocked(f.at):
 			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
-	# Concealed and shared ways (0.40): both ends on ground anyone can stand
-	# on, so nobody who walks one ends up where they cannot leave.
 	for w in ways:
 		var where := 'concealed way "%s"' % w.name
 		if blocked(w.a) or blocked(w.b):

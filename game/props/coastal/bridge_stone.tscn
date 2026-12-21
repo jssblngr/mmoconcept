@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfnrs1q5wgc5d"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_5aapy"]
+[ext_resource type="PackedScene" uid="uid://cpaq4x2lexqt4" path="res://art/props/coastal/bridge_stone.glb" id="2_ybabw"]
+
+[node name="BridgeStone" type="Node3D" unique_id=814394778]
+script = ExtResource("1_5aapy")
+walk_through = true
+
+[node name="Model" parent="." unique_id=886937144 instance=ExtResource("2_ybabw")]

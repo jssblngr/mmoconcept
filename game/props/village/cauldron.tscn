@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dvlu73kj7ckif"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_affbw"]
+[ext_resource type="PackedScene" uid="uid://kqrn0v6kurtu" path="res://art/props/village/cauldron.glb" id="2_y52nr"]
+
+[node name="Cauldron" type="Node3D" unique_id=740860676]
+script = ExtResource("1_affbw")
+
+[node name="Model" parent="." unique_id=1415782871 instance=ExtResource("2_y52nr")]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d1etbuhottyhb"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_q3mj7"]
+[ext_resource type="PackedScene" uid="uid://bo7njduqxplad" path="res://art/props/village/picnic_table.glb" id="2_rc4pf"]
+
+[node name="PicnicTable" type="Node3D" unique_id=771467328]
+script = ExtResource("1_q3mj7")
+
+[node name="Model" parent="." unique_id=127650874 instance=ExtResource("2_rc4pf")]

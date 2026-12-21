@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://f4043kxip4vd"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_kau16"]
+[ext_resource type="PackedScene" uid="uid://dq4k6flerqfvg" path="res://art/props/coastal/fish_rack.glb" id="2_sumvq"]
+
+[node name="FishRack" type="Node3D" unique_id=20307138]
+script = ExtResource("1_kau16")
+
+[node name="Model" parent="." unique_id=1035712045 instance=ExtResource("2_sumvq")]

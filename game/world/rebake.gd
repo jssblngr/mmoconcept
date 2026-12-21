@@ -12,5 +12,5 @@ func run():
 	problems.append_array(preload("res://world/map.gd").shared().check())
 	for line in problems:
 		printerr(line)
-	print("Baked %d tiles · problems %d" % [preload("res://world/map.gd").shared().tiles.size(),problems.size()])
+	print("Baked %d tiles · problems %d" % [preload("res://world/map.gd").shared().tile_keys.size(),problems.size()])
 	quit(1 if problems else 0)

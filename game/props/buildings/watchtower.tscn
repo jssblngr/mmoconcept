@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ssc1jbs5nihh"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_fmxhg"]
+[ext_resource type="PackedScene" uid="uid://vu4sqky2t2wk" path="res://art/props/buildings/watchtower.glb" id="2_rq1g5"]
+
+[node name="Watchtower" type="Node3D" unique_id=1536471796]
+script = ExtResource("1_fmxhg")
+
+[node name="Model" parent="." unique_id=679525021 instance=ExtResource("2_rq1g5")]

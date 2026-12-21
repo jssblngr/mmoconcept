@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cco4e4j74uk3l"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_vbfy3"]
+[ext_resource type="PackedScene" uid="uid://brhatwt4tb4dh" path="res://art/props/village/grindstone.glb" id="2_1o8eo"]
+
+[node name="Grindstone" type="Node3D" unique_id=913497496]
+script = ExtResource("1_vbfy3")
+
+[node name="Model" parent="." unique_id=1449796653 instance=ExtResource("2_1o8eo")]

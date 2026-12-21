@@ -152,6 +152,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.idle_tick = tick
 	g.last_health = g.fight.player.health
 	g.halt()
+	wake_around(g.fight.motion.point)
 	return ""
 
 # urgent news (a fall, a sensed region) also reaches the event log.
@@ -381,8 +382,46 @@ func award(s,finisher):
 		drops[serial] = {"point":s.point,"items":items,"until":tick+5400}
 	s.contributors.clear()
 
+# On-demand server chunking (0.42): wake 3x3 192 m chunks around active
+# travellers and evict chunks idle for CHUNK_TTL ticks (30 s) with no alert
+# creatures or uncollected drops.
+const CHUNK_TTL := 1800
+var active_chunks := {}   # Vector2i -> last active tick
+
+func wake_around(p: Vector2):
+	var m = habitat.motion
+	if not m.map.lazy:
+		return
+	var center: Vector2i = m.map.key_at(p)
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var k := center+Vector2i(dx,dy)
+			if m.map.has_chunk(k):
+				m.index_chunk(k)
+				active_chunks[k] = tick
+
+func sync_chunks():
+	var m = habitat.motion
+	if not m.map.lazy:
+		return
+	for g in people.values():
+		wake_around(g.fight.motion.point)
+	var keep := {}
+	for d in drops.values():
+		keep[m.map.key_at(d.point)] = true
+	for s in habitat.actors:
+		if not s.asleep and s.health>0:
+			keep[m.map.key_at(s.point)] = true
+	for k in active_chunks.keys():
+		if tick-active_chunks[k]>=CHUNK_TTL and not keep.has(k):
+			m.evict_chunk(k)
+			m.map.evict_chunk(k)
+			active_chunks.erase(k)
+
 func step():
 	tick += 1
+	if tick%30==0:
+		sync_chunks()
 	for n in drops.keys():
 		if tick>=drops[n].until:
 			drops.erase(n)

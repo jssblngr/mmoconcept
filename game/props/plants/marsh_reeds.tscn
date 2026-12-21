@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://odlmylftcedh"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_oeybk"]
+[ext_resource type="PackedScene" uid="uid://bj1in3482gs1l" path="res://art/props/plants/marsh_reeds.glb" id="2_ehp0q"]
+
+[node name="MarshReeds" type="Node3D" unique_id=1533821406]
+script = ExtResource("1_oeybk")
+walk_through = true
+
+[node name="Model" parent="." unique_id=1378907613 instance=ExtResource("2_ehp0q")]
