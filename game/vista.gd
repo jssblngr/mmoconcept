@@ -12,8 +12,8 @@ extends Node3D
 # climbing and goes as you come down, with no key and no switch.
 #
 # Tiles are only drawn near the traveller (world/stream.gd), so beyond them
-# this draws the whole region once, coarsely (a post every 4 m, a painted
-# pixel every 2 m), the sea and the hills outside it, a sky, and haze that
+# this draws the whole region once, coarsely (a post every 48 m, a painted
+# pixel every 16 m), the sea and the hills outside it, a sky, and haze that
 # begins beyond the ordinary view. All of it is prototype tuning.
 
 const Ground = preload("res://world/ground.gd")
@@ -28,9 +28,6 @@ const BOOM := 15.0
 const GAZE := 8.5
 const PULL := 1.15          # how much further back at full lift
 const EASE := 1.4           # per second
-# The coarse land is not drawn nearer than this: tiles are always placed
-# by world/stream.gd MUST (72 m), and it lies a little under them.
-const NEAR := 66.0
 const SINK := 1.0
 const STEP := 48.0
 const HAZE := Color("c3d3da")
@@ -44,7 +41,9 @@ var prominence := 0.0
 var lift := 0.0
 var far_land: MeshInstance3D
 var _clock := 1.0
-var _material: ShaderMaterial
+var _coverage: Image
+var _mask: ImageTexture
+var _edges: MeshInstance3D
 var _vista_extent := Rect2()
 
 func build(owner_):
@@ -55,17 +54,29 @@ func build(owner_):
 		return
 	var rel_ext: Rect2 = Ground.relief_extent()
 	_vista_extent = rel_ext if rel_ext.size.x>0 and rel_ext.size.y>0 else map.extent
-	_material = ShaderMaterial.new()
-	_material.shader = preload("res://art/vista.gdshader")
-	_material.set_shader_parameter("paint",paint())
-	_material.set_shader_parameter("near_edge",NEAR)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://art/vista.gdshader")
+	material.set_shader_parameter("paint",paint())
+	_coverage = Image.create_empty(ceili(_vista_extent.size.x/Map.TILE),ceili(_vista_extent.size.y/Map.TILE),false,Image.FORMAT_R8)
+	_mask = ImageTexture.create_from_image(_coverage)
+	material.set_shader_parameter("coverage",_mask)
 	far_land = MeshInstance3D.new()
 	far_land.name = "FarLand"
 	far_land.mesh = land_mesh()
-	far_land.material_override = _material
+	far_land.material_override = material
 	far_land.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	far_land.position = Vector3(_vista_extent.position.x,-SINK,-_vista_extent.position.y)
 	add_child(far_land)
+	_edges = MeshInstance3D.new()
+	_edges.name = "TerrainEdges"
+	var edge_material := material.duplicate() as ShaderMaterial
+	edge_material.set_shader_parameter("seam",true)
+	_edges.material_override = edge_material
+	_edges.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_edges)
+	if coast.stream:
+		coast.stream.coverage_changed.connect(sync_ground)
+		sync_ground()
 	var outside := MeshInstance3D.new()
 	outside.name = "Beyond"
 	outside.mesh = beyond_mesh()
@@ -144,9 +155,55 @@ func pull() -> float:
 func eased() -> float:
 	return lift*lift*(3.0-2.0*lift)
 
-func follow(focus: Vector3):
-	if _material:
-		_material.set_shader_parameter("focus",focus)
+# Refresh only on placement or eviction. A pending load must still show
+# distant ground. The mask uses the same north-at-top UVs as the paint.
+func sync_ground():
+	_coverage.fill(Color.BLACK)
+	var edges := SurfaceTool.new()
+	edges.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var shown: Dictionary = coast.stream.shown
+	var count := 0
+	for key in shown:
+		var tile = map.tiles.get(key)
+		if not tile:
+			continue
+		var corner := Map.origin(key)
+		var cell := Vector2i((corner-_vista_extent.position)/Map.TILE)
+		_coverage.set_pixel(cell.x,_coverage.get_height()-1-cell.y,Color.WHITE)
+		for side in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			if not shown.has(key+side):
+				join_edge(edges,tile.posts,corner,side,count)
+				count += 2*Ground.POSTS
+	_mask.update(_coverage)
+	_edges.mesh = edges.commit() if count>0 else null
+
+# Close the vertical gap at the perimeter. Each coarse edge spans 24
+# detailed segments. Interpolate its actual endpoints, since the relief
+# between them may be several metres above or below the straight line.
+func join_edge(edges: SurfaceTool,posts: PackedFloat32Array,corner: Vector2,side: Vector2i,base: int):
+	var start := Vector2(maxi(side.x,0),maxi(side.y,0))*Map.TILE
+	var along := Vector2(abs(side.y),abs(side.x))
+	var low := 0.0
+	var high := 0.0
+	var stride := int(STEP/Ground.POST_STEP)
+	for i in Ground.POSTS:
+		var local := start+along*i*Ground.POST_STEP
+		var p := corner+local
+		if i%stride==0:
+			low = Ground.relief_at(p.x,p.y)-SINK
+			var next := p+along*STEP
+			high = Ground.relief_at(next.x,next.y)-SINK
+		var coarse := lerpf(low,high,float(i%stride)/stride)
+		var detail := Ground.height(posts,local.x,local.y)
+		var uv := (p-_vista_extent.position)/_vista_extent.size
+		edges.set_uv(Vector2(uv.x,1.0-uv.y))
+		edges.set_normal(Vector3.UP)
+		var index := base+2*i
+		edges.add_vertex(Vector3(p.x,minf(detail,coarse),-p.y))
+		edges.add_vertex(Vector3(p.x,maxf(detail,coarse),-p.y))
+		if i>0:
+			for offset in [-2,-1,0,0,-1,1]:
+				edges.add_index(index+offset)
 
 func heading(cursor: Vector2,feet: Vector3,view_height: float) -> Vector2:
 	var camera: Camera3D = coast.camera
@@ -219,7 +276,7 @@ static func mean(image: Image,part: Rect2) -> Color:
 			count += 1
 	return total/maxf(count,1)
 
-# Coarse macro terrain mesh sampled from relief.png at STEP (24 m/post: ~102k verts).
+# Coarse macro terrain mesh sampled from relief.png at STEP (48 m/post).
 func land_mesh() -> ArrayMesh:
 	var cols := int(_vista_extent.size.x/STEP)+1
 	var rows := int(_vista_extent.size.y/STEP)+1

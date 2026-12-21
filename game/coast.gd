@@ -583,8 +583,6 @@ func place_camera(focus: Vector3):
 	else:
 		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
-	if vista:
-		vista.follow(focus)
 
 func _process(dt: float):
 	if vista:

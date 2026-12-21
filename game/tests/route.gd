@@ -162,6 +162,7 @@ func _initialize():
 		scene.present(Vector2.ZERO,1.0/60)
 		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
 	check_invincibility(scene)
+	check_hill_view(scene)
 	print("Route checks, failures = ",failures)
 	quit(failures)
 
@@ -192,3 +193,16 @@ func check_invincibility(scene):
 	scene._unhandled_input(key)
 	scene.reset(false)
 	check(not scene.fight.invincible,"solo reset clears protection")
+
+func check_hill_view(scene):
+	var hill := Vector2(1039.5,4213.4)
+	var beach := Vector2(990,4270)
+	var mask: Image = scene.vista._coverage
+	var key := preload("res://world/map.gd").key_at(beach)
+	var row := mask.get_height()-1-key.y
+	scene.stream.update(hill)
+	check(hill.distance_to(beach)>66 and scene.stream.shown.has(key),"beach beyond the old cut-off is loaded")
+	check(mask.get_pixel(key.x,row).r==1,"detailed beach hides distant terrain")
+	check(scene.vista._edges.mesh!=null,"streamed perimeter meets distant ground")
+	scene.stream.update(Vector2(1440,3936))
+	check(not scene.stream.shown.has(key) and mask.get_pixel(key.x,row).r==0,"evicted beach returns to distant terrain")

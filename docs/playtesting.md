@@ -4,6 +4,7 @@
 
 | Revision | Observation and response |
 | --- | --- |
+| 8658549 | A broad, flat strip crossed the beach below the western hill at East 1039.5, North 4213.4. |
 | c238d9c | The first screenshot felt too overhead. Lowered the camera and recalibrated steering. Movement felt good in play. |
 | 643bd2e | Disappearing scenery was distracting. Keep the scene intact even when the traveler is hidden. |
 | 3982c10 | Balance felt good. The player wanted a little more contact persistence and clearer swing feedback. |
@@ -1027,6 +1028,12 @@ The original pier road ended in a straight strip, the east road crossed the corr
 Run `godot --path game --audio-driver Dummy --rendering-driver opengl3 -s tests/penobay_views.gd` on a display. The last image uses an orthographic camera with distance culling disabled for inspection. The other nine use the play camera. The green measured 152 draw calls and 331k primitives at 1280 × 720 on Mesa llvmpipe, up from 82 draw calls in the initial report. Check the M1 Air at arrival and on a second lap through the green. Software rendering does not predict Mac FPS.
 
 **Linux results** with Godot 4.7.2 and map digest `94895583e6e9`. All 236 tiles validated. Every generated scene and ground image matched the authored files. Route, combat, traveler, hunt, replay, settlement, respawn, chunking, care, workshop, life and shared passed. The shared test used isolated storage and local loopback. No save migration or protocol change was needed.
+
+## Western hill view
+
+[Before and after at zoom 18](art/penobay/hill-view.jpg). The distant mesh used to appear beyond 66 m even when detailed tiles were visible. The client now masks those tiles and joins the two surfaces along their outer edges. Loading distances stay the same.
+
+Godot 4.7.2 on Linux, Compatibility renderer. With F3 on, stand at East 1039.5, North 4213.4 facing 30°. Check that the beach stays continuous at zoom 18 and 22. Both views and two nearby slopes rendered cleanly. Run `tests/penobay_views.gd -- coast_hill` on a graphical display to repeat the default view. The route suite checks the mask on arrival and after the beach unloads. Check moving views and frame pacing on Mac.
 
 ## Stage 1 landscape review
 

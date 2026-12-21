@@ -5,14 +5,16 @@ extends Node3D
 # 44 m from the traveller on flat ground; standing 4.45 m above the lowest
 # ground with an ultra-wide 21:9 window it is about 63 m (tests/workshop.gd
 # works this out from the camera). So a tile starts loading in the
-# background at 104 m, is placed by 72 m at the latest (loading at once if
-# the background load is late) and is freed past 136 m. The server never
+# background at 120 m, is placed by 80 m at the latest (loading at once if
+# the background load is late) and is freed past 180 m. The server never
 # loads tile scenes; it reads world/baked only.
 
 const Map = preload("res://world/map.gd")
 const LOAD := 120.0
 const MUST := 80.0
 const FREE := 180.0
+
+signal coverage_changed
 
 var coast
 var map
@@ -54,7 +56,9 @@ func _process(dt: float):
 # quick: only check tiles that must appear now. Only tiles shown or within
 # loading reach are looked at, however large the world.
 func update(p: Vector2,quick:=false):
+	var previous_loads := loads
 	var keys := shown.keys()
+	var previous_size := keys.size()
 	var here := Map.key_at(p)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for dy in range(-span,span+1):
@@ -88,6 +92,9 @@ func update(p: Vector2,quick:=false):
 		elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			asked.erase(key)
 			push_error("Could not load workshop tile "+path)
+
+	if loads!=previous_loads or shown.size()!=previous_size:
+		coverage_changed.emit()
 
 # Collect background loads still running, so quitting (or leaving play)
 # does not abandon them half done.

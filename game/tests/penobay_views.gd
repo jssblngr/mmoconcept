@@ -23,6 +23,7 @@ const SHOTS := [
 	["moonpool_basin",    Vector2(1440.0, 5998.0), 22.0],
 	["smugglers_rest",    Vector2(916.0,  2037.0), 20.0],
 	["east_frontier",     Vector2(2390.0, 3902.0), 20.0],
+	["coast_hill",        Vector2(1039.5, 4213.4), 18.0],
 	["pebblewick_plan",   Vector2(1410.0, 3936.0), 138.0],
 	["north_plan",        Vector2(1550, 4375), 175.0],
 	["south_plan",        Vector2(1580, 3440), 175.0],
@@ -80,6 +81,8 @@ func run():
 				mesh.visibility_range_end = 0
 		else:
 			scene.zoom = zoom
+			# Settle the lift at this location before capturing the view.
+			scene.vista.update(at,10.0)
 		for _f in 3:
 			await process_frame
 		var img: Image = root.get_viewport().get_texture().get_image()
