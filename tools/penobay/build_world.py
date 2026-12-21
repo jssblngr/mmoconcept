@@ -348,7 +348,7 @@ def populate_world(builders, land):
         prop("res://props/village/signpost.tscn", x, z, yaw, 1.35)
 
     # The Salt and Lantern Tavern (NE of Village Green)
-    prop("res://props/buildings/tavern.tscn", 1474.0, 3978.0, -15, 1.65, "SaltAndLantern")
+    prop("res://props/buildings/tavern.tscn", 1474.0, 3978.0, -15, 1.65, "SaltAndLantern", y=4.95)
     prop("res://props/village/picnic_table.tscn", 1485.0, 3967.0, -15)
     prop("res://props/goods/wine_barrel.tscn", 1466.0, 3972.0, 0)
     prop("res://props/goods/barrel_a.tscn",    1467.5, 3971.0, 20)
