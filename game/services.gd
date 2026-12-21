@@ -69,7 +69,7 @@ static func allowed(book,id: String,context:={}) -> bool:
 	var r: Dictionary = course.requires
 	if r.has("company") and context.get("company",0)<r.company:
 		return false
-	if r.has("standing") and book.standing()<r.standing:
+	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
 		return false
 	if r.has("carrying") and book.bag.get(r.carrying,0)<=0:
 		return false
@@ -90,8 +90,7 @@ static func remark(book,id: String) -> String:
 	var capped := true
 	var spent := false
 	for skill in course.skills:
-		var top := Training.cap(skill)
-		if top<=0 or book.level(skill)<top:
+		if Training.remaining(skill,book.lessons)!=0:
 			capped = false
 			if skill in book.materials and book.materials[skill]<=book.level(skill):
 				spent = true
@@ -120,7 +119,7 @@ static func offers(book,id: String,context:={}) -> Array:
 			label = "Finish Bram’s Fitness"
 		elif skill=="Fitness" and book.level(skill)>=Wardrobe.Training.FITNESS_CAP:
 			label = "Mastered"
-		elif Training.cap(skill)>0 and book.level(skill)>=Training.cap(skill):
+		elif Training.remaining(skill,book.lessons)==0:
 			label = "Nothing more"
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"

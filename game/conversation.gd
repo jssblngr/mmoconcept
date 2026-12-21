@@ -7,6 +7,7 @@ var speaker := ""
 var review := ""
 var message := ""
 var choices := {}
+var sale_page := 0
 # What the teacher offers, from Services.offers on the server or solo game.
 var offers := []
 var hover := Vector2.ZERO
@@ -24,6 +25,7 @@ func begin(id,profile,context:={}):
 	book.reviewing = ""
 	review = ""
 	speaker = id
+	sale_page = 0
 	offers = []
 	# Online the server answers the greeting (shared.gd update_record).
 	message = "…"
@@ -41,7 +43,12 @@ func _gui_input(event):
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 		for rect in choices:
 			if rect.has_point(event.position):
-				choose.emit(choices[rect])
+				if choices[rect]=="next_goods":
+					sale_page += 1
+					choices.clear()
+					queue_redraw()
+				else:
+					choose.emit(choices[rect])
 				break
 
 func option(key,label,y,goods:=false):
@@ -86,15 +93,15 @@ func _draw():
 		option("pay","About those rats…",y)
 		y += 48
 	if speaker=="factor":
-		# Since 0.39 Nib buys eight goods; the panel has room for two, so it
-		# offers what you carry, two kinds at a time, in data order.
-		var offered := 0
-		for key in Wardrobe.PRICES:
-			if book.bag.get(key,0)<=0 or offered>=2:
-				continue
-			option(key,"Sell 1 %s  ·  %d glints  ·  Have %d"%[Wardrobe.ITEMS[key].title,Wardrobe.PRICES[key],book.bag.get(key,0)],y,true)
-			y += 80
-			offered += 1
+		var goods := Wardrobe.PRICES.keys().filter(func(id): return book.bag.get(id,0)>0)
+		var pages := maxi(1,ceili(goods.size()/2.0))
+		sale_page %= pages
+		for key in goods.slice(sale_page*2,sale_page*2+2):
+			option(key,"Sell 1 %s  ·  %d glints  ·  Have %d"%[Wardrobe.ITEMS[key].title,Wardrobe.PRICES[key],book.bag[key]],y,pages==1)
+			y += 80 if pages==1 else 48
+		if pages>1:
+			option("next_goods","More goods    %d / %d  ›"%[sale_page+1,pages],y)
+			y += 48
 	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
 		option("root","Iri uses madder roots.",y)
 		y += 48

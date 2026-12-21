@@ -11,7 +11,7 @@
 		"on_cleared": "The font’s price is paid."
 	},
 	"standing": {
-		"about": "Combat standing is hidden and never shown. It is the sum, over every skill, of the ranks completed times that skill's weight, plus the ranks the experience saved but not yet trained would buy if spread over unspent_split skills, times unspent. Attack skills count fully, defence and balance partly, healing and other skills little, so builds outgrow creatures at different rates. A kill teaches a creature's full xp while its lesson (creatures.json) is at or above your standing; above you it teaches above_per_rank more for each rank of difference, up to above_most more; below you it fades smoothly to nothing once you are fade_over beyond it. Below little_below of the full amount the log says the creature had little left to teach. Sharing: a companion receives a share of your gain only as far as the creature still teaches them (never more than its full amount), and less and less as the creature stands more than share_from above them, nothing at share_to above them, so a strong friend cannot carry a newcomer through creatures far beyond them. Since 0.40 the gentle skills (healing, reserves and Pathfinding) count fully until together they reach gentle_from, then ever more slowly (gentle_scale sets how slowly), so a traveller who spreads across many of them is not starved of creatures to learn from. Every skill still counts, and unspent experience always counts in full.",
+		"about": "Combat standing is hidden and never shown. It is the sum, over every skill, of the ranks completed times that skill's weight, plus the ranks the experience saved but not yet trained would buy if spread over unspent_split skills, times unspent. Attack skills count fully, defence and balance partly, healing and other skills little, so builds outgrow creatures at different rates. A kill teaches a creature's full xp while its lesson (creatures.json) is at or above your standing; above you it teaches above_per_rank more for each rank of difference, up to above_most more; below you it fades smoothly to nothing once you are fade_over beyond it. Below little_below of the full amount the log says the creature had little left to teach. Sharing: a companion receives a share of your gain only as far as the creature still teaches them (never more than its full amount), and less and less as the creature stands more than share_from above them, nothing at share_to above them, so a strong friend cannot carry a newcomer through creatures far beyond them. Since 0.40 the gentle skills (healing, reserves and Pathfinding) count fully until together they reach gentle_from, then ever more slowly (gentle_scale sets how slowly), so a traveller who spreads across many of them is not starved of creatures to learn from. Every skill still counts, and unspent experience counts for creature rewards. Teacher access uses completed training only.",
 		"weights": {
 			"Fitness": 1.0,
 			"Vanguard": 1.0,
@@ -74,7 +74,7 @@
 		"lost_most": 0.6,
 		"price": 15,
 		"ask": "Untie my lessons",
-		"warn": "I can unpick every lesson in you. The thread comes back to knot again as you like, but some frays away for good, more each time you come, and your materials go to the sea. Certain?",
+		"warn": "Fifteen glints. All lessons come undone. Some practice is lost forever, more each time. Materials go too. Old prey still knows you. Your path stays. Certain?",
 		"confirm": "Yes. Untie them all, and lose what frays",
 		"done": "There. Lighter, and a little emptier. Go home and begin again.",
 		"poor": "Untying costs brass, more than you carry.",
@@ -88,6 +88,7 @@
 			"name": "Bram",
 			"role": "",
 			"lessons": 7,
+			"caps": {"Renewal": 25},
 			"skills": {
 				"Fitness": "All six physical skills",
 				"Renewal": "Slow passive Health recovery"
@@ -101,7 +102,7 @@
 			],
 			"lines": {
 				"fresh": "You’ve worked through what I gave you. Ask me for more.",
-				"done": "That’s all the Fitness I have. Renewal never ends, though."
+				"done": "You’ve learned all the drills I know."
 			}
 		},
 		"guard": {
@@ -187,9 +188,10 @@
 			"name": "Maud",
 			"role": "Healer",
 			"lessons": 6,
+			"caps": {"Reach": 12, "Surge": 14},
 			"skills": {
 				"Reach": "A touch that carries",
-				"Surge": "Quick hands for the badly hurt"
+				"Surge": "Faster rescue, higher Spirit cost"
 			},
 			"remarks": [
 				[0, "Arms like a heron and you still lean in. Hm."],
@@ -207,6 +209,7 @@
 			"name": "Hale",
 			"role": "Fighter",
 			"lessons": 5,
+			"caps": {"Challenge": 10},
 			"skills": {
 				"Challenge": "Be the one they bite"
 			},
@@ -227,7 +230,7 @@
 			"role": "",
 			"lessons": 3,
 			"skills": {"Pathfinding": "Ways others miss"},
-			"caps": {"Pathfinding": 6},
+			"caps": {"Pathfinding": 2},
 			"remarks": [
 				[0, "Your feet still trust the road."],
 				[1, "You’ve begun to ask the ground before you step."],
@@ -291,9 +294,9 @@
 			"role": "Fighter",
 			"lessons": 4,
 			"skills": {
-				"Fury": "Strike harder when nearly done for"
+				"Fury": "Harder blows when hurt, less Health"
 			},
-			"caps": {"Fury": 8},
+			"caps": {"Fury": 5},
 			"requires": {"standing": 6},
 			"remarks": [
 				[0, "You still flinch when you bleed."],

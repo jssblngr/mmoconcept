@@ -136,6 +136,26 @@ func choose(role: String) -> bool:
 	apply_training()
 	return true
 
+# Keep the original set in the archive, including old sets longer than the
+# current curriculum. Recheck the useful part whenever a blend changes.
+func lesson_end(skill: String) -> int:
+	var left := Training.remaining(skill,lessons)
+	return materials[skill] if left<0 else mini(materials[skill],level(skill)+left)
+
+func reconcile_lessons():
+	# A blend or earlier save can leave a partial lesson that no longer has
+	# a benefit. Return that fraction once, preserving all completed ranks.
+	if focus and lesson_end(focus)<=level(focus):
+		exhausted = focus
+		focus = ""
+	for skill in materials:
+		if Training.remaining(skill,lessons)==0:
+			var kept := Training.threshold(level(skill))
+			reserve += lessons[skill]-kept
+			lessons[skill] = kept
+	if focus and reserve>0:
+		absorb(0)
+
 func collect(id: String,skill: String) -> String:
 	if id not in Training.COURSES or skill not in Training.COURSES[id].skills:
 		return "I don’t teach that lesson."
@@ -145,8 +165,13 @@ func collect(id: String,skill: String) -> String:
 		return "Finish Bram’s Fitness training first."
 	var rank := level(skill)
 	var limit := Training.limit(profession,skill,rank)
-	if rank>=limit:
-		return "You’ve mastered Fitness." if skill=="Fitness" else Training.COURSES[id].lines.done
+	var left := Training.remaining(skill,lessons)
+	if left==0:
+		if skill=="Fitness":
+			return "You’ve mastered Fitness."
+		return Training.COURSES[id].lines.done if Training.COURSES[id].skills.size()==1 else "You’ve mastered "+skill+"."
+	if left>0:
+		limit = mini(limit,rank+left)
 	if materials.get(skill,0)>rank:
 		return "You still have material. Press L to train."
 	if skill not in materials and materials.size()>=Training.SLOTS:
@@ -170,7 +195,7 @@ func manage(skill: String,action: String) -> bool:
 		if focus==skill:
 			focus = ""
 		return true
-	if action!="train" or not Training.eligible(profession,skill,lessons) or materials[skill]<=level(skill):
+	if action!="train" or not Training.eligible(profession,skill,lessons) or lesson_end(skill)<=level(skill):
 		return false
 	focus = skill
 	exhausted = ""
@@ -297,21 +322,28 @@ func absorb(gain: int) -> int:
 		reserve += gain
 		return gain
 	var prior := level(focus)
-	var room: int = Training.threshold(materials[focus])-lessons[focus]
-	var amount := mini(reserve+gain,room)
-	# Discard overflow without counting it as practice.
-	var earned := maxi(0,amount-reserve)
-	practice += amount-reserve
-	reserve = 0
-	lessons[focus] += amount
+	var end := lesson_end(focus)
+	var room := maxi(0,Training.threshold(end)-lessons[focus])
+	# Saved practice already belongs to the traveller. Only fresh earnings
+	# can overflow. A full set leaves the surplus for the next selection.
+	var draw := mini(reserve,room)
+	var earned := mini(gain,room-draw)
+	practice += earned
+	reserve -= draw
+	lessons[focus] += draw+earned
+	var studied := focus
 	if prior<level(focus):
 		apply_training()
-		if level(focus)==materials[focus]:
+		if level(focus)==end:
 			exhausted = focus
 			focus = ""
 			warn_exhausted()
+			if reserve>0 and fight:
+				fight.log_event("Saved practice remains. Choose another lesson.")
 		elif fight:
 			fight.log_event(focus+" lesson completed.")
+		if studied in Training.BLENDS:
+			reconcile_lessons()
 	return earned
 
 func spoils(kind: Dictionary) -> Array[String]:
@@ -356,7 +388,7 @@ func record() -> Dictionary:
 const BANDS := ["Fresh materials","Begun","Well along","Last lesson","Spent"]
 
 # One row per set of materials: [skill, teacher id, band]. Band indexes
-# BANDS; 5 means nothing more to learn in this skill (Fitness mastered).
+# BANDS; 5 means nothing more to learn in this skill.
 # Online clients receive these rows instead of experience and lessons.
 func ledger_rows() -> Array:
 	if viewing:
@@ -364,8 +396,9 @@ func ledger_rows() -> Array:
 	var rows := []
 	for skill in materials:
 		var rank := level(skill)
-		var size: int = materials[skill]-starts.get(skill,rank)
-		var left: int = materials[skill]-rank
+		var end := lesson_end(skill)
+		var size: int = end-starts.get(skill,rank)
+		var left: int = end-rank
 		var band := 4
 		if left>0:
 			if rank<=starts.get(skill,rank):
@@ -374,7 +407,7 @@ func ledger_rows() -> Array:
 				band = 3
 			else:
 				band = 2 if 2*(size-left)>=size else 1
-		elif skill=="Fitness" and rank>=Training.FITNESS_CAP:
+		elif Training.remaining(skill,lessons)==0:
 			band = 5
 		rows.append([skill,Training.teacher(profession,skill),band])
 	return rows
@@ -487,6 +520,7 @@ func restore_record(data):
 			elif not focus:
 				exhausted = key
 		starts[key] = int(starts[key])
+	reconcile_lessons()
 	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))
 	paid = data.get("paid",false)

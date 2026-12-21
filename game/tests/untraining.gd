@@ -32,6 +32,7 @@ func _initialize():
 	words()
 	hoarding()
 	unpick()
+	refund()
 	again()
 	refused()
 	archive()
@@ -206,3 +207,21 @@ func archive():
 	var bad := Book.new()
 	bad.bind(Encounter.new())
 	check(not bad.restore(path),"a damaged count is refused")
+
+func refund():
+	var b := Book.new()
+	b.bind(Encounter.new())
+	b.file = "user://refund.json"
+	b.profession = "Fighter"
+	b.glints = 15
+	b.lessons = {"Endurance":0,"Poise":0,"Fitness":1120,"Force":840,"Pathfinding":120}
+	b.practice = 2080
+	check(b.unlearn()==U.done and b.reserve==1456,"first loss paid once")
+	b.collect("guard","Poise")
+	check(b.manage("Poise","train") and b.lessons.Poise==600,"set filled")
+	check(b.practice==1456 and b.reserve==856 and b.absorb(50)==0,"only fresh gains overflow")
+	var copy := Book.new()
+	copy.bind(Encounter.new())
+	check(b.save() and copy.restore(b.file) and copy.reserve==856,"surplus survives a return")
+	copy.collect("guard","Footwork")
+	check(copy.manage("Footwork","train") and copy.reserve==256 and copy.practice==1456,"spend on another set")

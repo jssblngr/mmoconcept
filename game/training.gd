@@ -90,6 +90,15 @@ static func cap(skill: String) -> int:
 			return COURSES[id].caps[skill]
 	return 0
 
+# A blended lesson can finish a local speciality before its direct cap.
+# Round up so the final fractional benefit can still be earned.
+static func remaining(skill: String,xp: Dictionary) -> int:
+	var top := cap(skill)
+	if not top:
+		return -1
+	var held := effective(levels(xp)) if skill in ["Renewal","Pathfinding"] else levels(xp)
+	return maxi(0,ceili(top-held.get(skill,0.0)-1e-6))
+
 static func limit(role: String,skill: String,level: int) -> int:
 	if skill=="Fitness":
 		return FITNESS_CAP
@@ -158,7 +167,8 @@ static func apply(p,role: String,xp: Dictionary):
 	var growth := float(total)/(100+total)
 	var e := RANKS
 	var at := effective(held)
-	p.vitality = 100+e.Endurance.health*at.Endurance+e.Fury.health*at.get("Fury",0.0)
+	p.vitality = 100+e.Endurance.health*at.Endurance+e.Fury.health*minf(at.get("Fury",0.0),cap("Fury"))
+	p.health = minf(p.health,p.vitality)
 	p.capacity = 100+e.Poise.balance*at.Poise
 	p.recovery = p.REGEN+e.Footwork.balance_per_second*at.Footwork
 	p.swing_cost = p.COST

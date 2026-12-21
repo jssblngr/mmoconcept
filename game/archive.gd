@@ -25,7 +25,14 @@ func valid_ledger(d) -> bool:
 			return false
 		if skill in d.materials:
 			var end = d.materials[skill]
-			if not count(end) or end<level or end>Training.limit(d.profession,skill,level):
+			# Accept previously issued sets. The ledger enforces effective
+			# limits even for earlier archives with longer courses.
+			var limit := Training.limit(d.profession,skill,level)
+			if skill in ["Renewal","Reach","Surge","Challenge","Pathfinding","Fury"]:
+				limit = level+Training.batch(d.profession,skill)
+				if skill=="Pathfinding" or skill=="Fury":
+					limit = mini(limit,6 if skill=="Pathfinding" else 8)
+			if not count(end) or end<level or end>limit:
 				return false
 			if d.version>=7:
 				var start = d.starts.get(skill)

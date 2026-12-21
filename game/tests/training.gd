@@ -150,6 +150,50 @@ func run():
 	d.materials.Renewal = 99.0
 	check(not h.archive.valid(d,h.ITEMS,h.LESSONS),"reject counterfeit material")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(h.file))
+	for skill in ["Reach","Surge","Challenge","Pathfinding","Fury","Renewal"]:
+		var end := Training.cap(skill)
+		check(Training.remaining(skill,{skill:Training.threshold(end)})==0,"master "+skill)
+	check(Training.remaining("Renewal",{"Renewal":Training.threshold(24),"Tidewalking":120})==0,"blended ceiling")
+	var legacy := Book.new()
+	legacy.bind(Encounter.new())
+	legacy.file = "user://old-way.json"
+	legacy.lessons.Pathfinding = 133
+	legacy.practice = 133
+	legacy.materials.Pathfinding = 4
+	legacy.starts.Pathfinding = 2
+	legacy.focus = "Pathfinding"
+	var newer := Book.new()
+	newer.bind(Encounter.new())
+	check(legacy.save() and newer.restore(legacy.file) and newer.reserve==13 and not newer.focus and newer.save(),"old unfinished set refunded once")
+	for slot in b.worn:
+		b.worn[slot] = ""
+	for item in Book.ITEMS:
+		b.bag[item] = 1
+	panel.ledger = false
+	panel.show()
+	panel.selected = b.bag.keys()[0]
+	panel.refresh(b)
+	var seen := {}
+	for page in panel.page_count():
+		await process_frame
+		for slot in panel.slots.values():
+			if slot[0]:
+				seen[slot[0]] = true
+		click.position = panel.TURN.get_center()
+		panel._gui_input(click)
+	check(seen.has_all(Book.ITEMS.keys()),"all possessions selectable")
+	panel.hide()
+	scene.talk.begin("factor",b)
+	seen.clear()
+	for page in 4:
+		await process_frame
+		for rect in scene.talk.choices:
+			var key = scene.talk.choices[rect]
+			seen[key] = true
+			if key=="next_goods":
+				click.position = rect.get_center()
+		scene.talk._gui_input(click)
+	check(seen.has_all(Book.PRICES.keys()) and b.bag.size()==Book.ITEMS.size(),"browse every sale without selling")
 	print("Training failures ",failures)
 	quit(failures)
 

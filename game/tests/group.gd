@@ -33,6 +33,8 @@ func _initialize():
 		quit(2)
 		return
 	motion.index_map()
+	# Isolate these duels from unrelated spawns and their random draws.
+	motion.map.dens = motion.map.dens.filter(func(d): return d.name in ["HoltEast","TollboardGuard"])
 	var results := {}
 	print("| Group (%d seeds each) | against | won, nobody departed | won, someone departed | lost | raises |" % SEEDS)
 	print("|---|---|---:|---:|---:|---:|")

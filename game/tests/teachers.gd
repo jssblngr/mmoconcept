@@ -133,6 +133,11 @@ func hidden():
 	b.fight.motion.point = beside(b.fight.motion,"hollow")
 	met = act(b,"meet","hollow")
 	check(met.offers.is_empty() and met.message.contains("Soft hands"),"Varn refuses the unhurt")
+	b.book.reserve = 480
+	check(not Services.allowed(b.book,"hollow"),"saved practice alone cannot unlock Varn")
+	b.book.reserve = 0
+	b.book.lessons.Fitness = 480
+	check(not Services.allowed(b.book,"hollow"),"investing the savings keeps access consistent")
 	b.book.lessons.Fitness = Training.threshold(6)
 	check(b.book.standing()>=6,"standing six")
 	met = act(b,"meet","hollow")

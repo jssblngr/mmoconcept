@@ -12,6 +12,9 @@ signal dismissed
 const ACTION := Rect2(21,513,306,37)
 var book
 const HOOD := Rect2(252,212,88,38)
+const PER_PAGE := 14
+const TURN := Rect2(249,313,87,28)
+var bag_page := 0
 var selected := "flax"
 var worn := true
 var mirror := SubViewport.new()
@@ -58,7 +61,13 @@ func refresh(profile):
 	if not book.bag.has(selected) and not book.worn.values().has(selected):
 		selected = "flax"
 	worn = book.worn.values().has(selected)
+	if not worn:
+		bag_page = maxi(0,book.bag.keys().find(selected))/PER_PAGE
+	bag_page = mini(bag_page,page_count()-1)
 	queue_redraw()
+
+func page_count() -> int:
+	return maxi(1,ceili(float(book.bag.size())/PER_PAGE))
 
 func toggle(training:=false):
 	visible = not visible
@@ -103,6 +112,11 @@ func _gui_input(event):
 					break
 		elif p.y>=268 and p.y<=313:
 			actor.rotation.y += .85 if p.x<174 else -.85
+		elif TURN.has_point(p) and page_count()>1:
+			bag_page = (bag_page+1)%page_count()
+			selected = book.bag.keys()[bag_page*PER_PAGE]
+			worn = false
+			slots.clear()
 		elif HOOD.has_point(p) and book.worn.Mantle:
 			if request_change.has_connections():
 				request_change.emit("hood",book.hood)
@@ -166,10 +180,15 @@ func _draw():
 	elif book.profession=="Healer":
 		detail = "Moonstone ready" if book.stone else "Moonstone stowed"
 	title(detail,299,14,MUTED)
-	title("S A T C H E L    ·    %d glints"%book.glints,336,14,GOLD)
+	var pages := page_count()
+	title("Satchel    ·    %d glints"%book.glints,334,15,GOLD,10,228 if pages>1 else 328)
+	if pages>1:
+		frame(TURN,DARK,PAPER if TURN.has_point(hover) else GOLD)
+		title("%d / %d  ›"%[bag_page+1,pages],333,15,GOLD,249,87)
 	var ids: Array = book.bag.keys()
-	for i in 14:
-		socket(13+46*(i%7),344+50*int(i/7),ids[i] if i<ids.size() else "",false)
+	for i in PER_PAGE:
+		var at := bag_page*PER_PAGE+i
+		socket(13+46*(i%7),344+50*int(i/7),ids[at] if at<ids.size() else "",false)
 	var item = Wardrobe.ITEMS[selected]
 	title(item.title,463,17)
 	title(item.note,483,13,MUTED)
