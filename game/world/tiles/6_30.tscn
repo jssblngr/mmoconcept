@@ -1,51 +1,18 @@
 [gd_scene format=3 uid="uid://epsk5z8yh56n0"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="2_r2"]
-[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="5_r5"]
-[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="6_r6"]
-[ext_resource type="PackedScene" uid="uid://bdegx1vl5n2dg" path="res://props/plants/shrub_a.tscn" id="7_r7"]
-[ext_resource type="PackedScene" uid="uid://cn8r1p5dypo0j" path="res://props/plants/fern_a.tscn" id="8_r8"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
 
 [node name="Tile" type="Node3D" unique_id=1233558407]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1231903092]
 
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=292535262 instance=ExtResource("2_r2")]
-transform = Transform3D(0.90631, 0, -0.42262, 0, 1.00000, 0, 0.42262, 0, 0.90631, 120.00, 1.77, -15.00)
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=544177997 instance=ExtResource("2_r2")]
+transform = Transform3D(-1.04753, 0, -0.44465, 0, 1.13800, 0, 0.44465, 0, -1.04753, 186.38, 0.00, -91.97)
 
-[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=1801154125 instance=ExtResource("3_r3")]
-transform = Transform3D(-0.14631, 0, -1.14204, 0, 1.15137, 0, 1.14204, 0, -0.14631, 166.10, 3.95, -17.94)
+[node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=134463756 instance=ExtResource("2_r2")]
+transform = Transform3D(-1.43420, 0, 0.12548, 0, 1.43967, 0, -0.12548, 0, -1.43420, 176.25, 0.10, -47.39)
 
-[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=1990076010 instance=ExtResource("4_r4")]
-transform = Transform3D(0.59480, 0, -0.58458, 0, 0.83398, 0, 0.58458, 0, 0.59480, 65.30, 0.04, -28.36)
-
-[node name="SpruceC1" type="Node3D" parent="Props" unique_id=1733189958 instance=ExtResource("5_r5")]
-transform = Transform3D(-0.29046, 0, -0.93137, 0, 0.97561, 0, 0.93137, 0, -0.29046, 134.44, 0.09, -167.25)
-
-[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=1533834347 instance=ExtResource("6_r6")]
-transform = Transform3D(-1.00889, 0, 0.62663, 0, 1.18765, 0, -0.62663, 0, -1.00889, 133.88, 0.98, -67.01)
-
-[node name="ShrubA1" type="Node3D" parent="Props" unique_id=40022452 instance=ExtResource("7_r7")]
-transform = Transform3D(0.95680, 0, 0.22345, 0, 0.98254, 0, -0.22345, 0, 0.95680, 139.85, 0.57, -103.06)
-
-[node name="FernA1" type="Node3D" parent="Props" unique_id=42929417 instance=ExtResource("8_r8")]
-transform = Transform3D(-0.42092, 0, -0.90610, 0, 0.99909, 0, 0.90610, 0, -0.42092, 118.21, 1.47, -22.75)
-
-[node name="ShrubA2" type="Node3D" parent="Props" unique_id=120771704 instance=ExtResource("7_r7")]
-transform = Transform3D(1.15188, 0, -0.01902, 0, 1.15204, 0, 0.01902, 0, 1.15188, 117.24, 0.73, -51.88)
-
-[node name="FernA2" type="Node3D" parent="Props" unique_id=1129476868 instance=ExtResource("8_r8")]
-transform = Transform3D(-0.60343, 0, -0.72873, 0, 0.94614, 0, 0.72873, 0, -0.60343, 122.03, 0.71, -60.89)
-
-[node name="Markers" type="Node3D" parent="." unique_id=669872132]
-
-[node name="MoonpoolCrabs" type="Node3D" parent="Markers" unique_id=188776880 instance=ExtResource("9_r9")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 108.00, 0.23, -70.00)
-creature = "crab"
-count = 3
-variant = "shingle_crab"
+[node name="ShoreRocksA3" type="Node3D" parent="Props" unique_id=1840720407 instance=ExtResource("2_r2")]
+transform = Transform3D(0.08190, 0, 0.93613, 0, 0.93970, 0, -0.93613, 0, 0.08190, 44.11, 0.00, -16.12)

@@ -2,17 +2,33 @@
 # Usage: xvfb-run -a -s "-screen 0 1280x720x24" godot --path game --rendering-driver opengl3 -s tests/penobay_views.gd
 extends SceneTree
 
+const Map = preload("res://world/map.gd")
+
 const SHOTS := [
 	["pebblewick_green",  Vector2(1438.5, 3934.5), 20.0],
 	["pebblewick_pier",   Vector2(1312.0, 3928.0), 18.0],
 	["pebblewick_camp",   Vector2(1473.0, 3894.0), 20.0],
 	["pebblewick_yard",   Vector2(1490.0, 3928.0), 20.0],
 	["pebblewick_lane",   Vector2(1469.0, 3964.0), 21.0],
-	["north_farms",       Vector2(1660.0, 4935.0), 20.0],
+	["north_farms",       Vector2(1514.0, 4362.0), 21.0],
+	["south_farms",       Vector2(1517.0, 3441.0), 22.0],
+	["north_fields",     Vector2(1494.0, 4334.0), 21.0],
+	["south_fields",     Vector2(1560.0, 3320.0), 22.0],
+	["north_hive",        Vector2(1654.0, 4944.0), 20.0],
+	["south_crack",       Vector2(1840.0, 2944.0), 20.0],
+	["wendford",          Vector2(2017.0, 3720.0), 22.0],
+	["aroo_bank",         Vector2(1805.0, 5593.0), 22.0],
+	["stone_circle",      Vector2(1460.0, 5260.0), 22.0],
+	["ebbrock",           Vector2(838.0, 2034.0), 22.0],
 	["moonpool_basin",    Vector2(1440.0, 5998.0), 22.0],
-	["smugglers_rest",    Vector2(912.0,  2038.0), 20.0],
+	["smugglers_rest",    Vector2(916.0,  2037.0), 20.0],
 	["east_frontier",     Vector2(2390.0, 3902.0), 20.0],
 	["pebblewick_plan",   Vector2(1410.0, 3936.0), 138.0],
+	["north_plan",        Vector2(1550, 4375), 175.0],
+	["south_plan",        Vector2(1580, 3440), 175.0],
+	["aroo_plan",         Vector2(1815, 5670), 287.0],
+	["cove_plan",         Vector2(848, 2040), 166.0],
+	["basin_plan",        Vector2(1434, 6074), 216.0],
 ]
 
 func _initialize():
@@ -29,26 +45,38 @@ func run():
 		await process_frame
 	for shot in SHOTS:
 		var name_: String = shot[0]
+		if OS.get_cmdline_user_args() and not name_ in OS.get_cmdline_user_args():
+			continue
 		var at: Vector2 = shot[1]
 		var zoom: float = shot[2]
 		scene.motion.point = at
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)
 		scene.stream.update(at,false)
-		if name_ == "pebblewick_plan":
+		if name_.ends_with("_plan"):
 			# North-up inspection view for comparison with the painted map.
 			var plan := Camera3D.new()
 			scene.add_child(plan)
 			plan.projection = Camera3D.PROJECTION_ORTHOGONAL
 			plan.size = zoom
-			plan.position = Vector3(at.x, 94, -at.y + 44)
+			plan.position = Vector3(at.x, zoom*1.35, -at.y + zoom*.658)
 			plan.rotation_degrees.x = -64
 			plan.make_current()
 			scene.survey(true)
 			scene.vista.hide()
 			await process_frame
+			# Keep the survey footprint resident even beyond the play camera.
+			scene.stream.set_process(false)
 			scene.stream.update(at,false)
-			for mesh in scene.stream.find_children("*", "MeshInstance3D", true, false):
+			var area := Rect2(at-Vector2(zoom*.9,zoom*.6),Vector2(zoom*1.8,zoom*1.2))
+			for key in scene.motion.map.tile_keys:
+				if not area.intersects(Rect2(Map.origin(key),Vector2.ONE*Map.TILE)):
+					continue
+				if not scene.stream.shown.has(key):
+					var tile_path := Map.scene_path(key)
+					var tile = ResourceLoader.load_threaded_get(tile_path) if scene.stream.asked.erase(key) else load(tile_path)
+					scene.stream.place(key,tile)
+			for mesh in scene.stream.find_children("*", "GeometryInstance3D", true, false):
 				mesh.visibility_range_end = 0
 		else:
 			scene.zoom = zoom
@@ -56,7 +84,7 @@ func run():
 			await process_frame
 		var img: Image = root.get_viewport().get_texture().get_image()
 		var path := out_dir + name_ + ".jpg"
-		img.save_jpg(path, 0.88)
+		img.save_jpg(path, 0.93 if name_.ends_with("_plan") else 0.88)
 		var dc := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 		var prims := Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
 		print("Rendered %-18s at %s  draw_calls=%d  prims=%d" % [name_, at, dc, prims])

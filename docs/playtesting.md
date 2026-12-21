@@ -1027,3 +1027,20 @@ The original pier road ended in a straight strip, the east road crossed the corr
 Run `godot --path game --audio-driver Dummy --rendering-driver opengl3 -s tests/penobay_views.gd` on a display. The last image uses an orthographic camera with distance culling disabled for inspection. The other nine use the play camera. The green measured 152 draw calls and 331k primitives at 1280 × 720 on Mesa llvmpipe, up from 82 draw calls in the initial report. Check the M1 Air at arrival and on a second lap through the green. Software rendering does not predict Mac FPS.
 
 **Linux results** with Godot 4.7.2 and map digest `94895583e6e9`. All 236 tiles validated. Every generated scene and ground image matched the authored files. Route, combat, traveler, hunt, replay, settlement, respawn, chunking, care, workshop, life and shared passed. The shared test used isolated storage and local loopback. No save migration or protocol change was needed.
+
+## Stage 1 landscape review
+
+Godot 4.7.2 on Linux, map `13bd71634d67`. The previous village revision passed route, combat, traveler, hunt, replay, settlement, respawn, workshop, chunking and life before this pass. Regenerating in a scratch directory matched all 714 generator outputs byte for byte. The world bake validated 236 tiles with zero problems.
+
+Run `godot --headless --path game -s tests/landscape.gd` to sample collision and slope along the two beach trails and both farm roads. The test also checks water spans, island landings and bluff height. Aroo’s River measures at least 200 m east to west at northing 5570. The narrower WendFord test now starts walkers on dry land 25 m either side of its centre. The Ebbrock distance check reads the actual region marker, 1,992 m from the Font. The old fixture measured to an offshore point.
+
+| Route from the village approach | Length | Estimated run |
+| --- | ---: | ---: |
+| North beach to the Moonpool spring | 2,359 m | 6.17 min |
+| South beach to Wick’s camp | 2,196 m | 5.78 min |
+| North road through the farms to the NE approach | 1,402 m | 3.63 min |
+| South road through the farms to the SE approach | 1,608 m | 4.13 min |
+
+Estimates sample the centre line every 0.5 m or less with the game's grade multiplier at 6.5 m/s. They exclude acceleration, pauses, detours and encounters. A separate connectivity check on the 1 m baked ground with prop circles found mainland approaches to all dens and residents except the two island residents, Ommet and Seren. Ways and lagoon exercised the special crossings. The original three replay digests remain unchanged.
+
+Passed route, combat, traveler, hunt, replay, settlement, respawn, chunking, landscape, workshop, ways, lagoon, care, teachers, group, untraining, departure, raising, life and shared. The shared test used isolated local clients. The render script accepts optional shot names after `--`. Survey shots load extra tiles and disable distance culling. At play zoom the two farmyards measured 108 and 110 draw calls on Mesa llvmpipe at 1280 × 720. The Mac review still needs frame pacing as farm tiles stream, steering through crops, and whether the fork to the stones is easy to follow without a map.

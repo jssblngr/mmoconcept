@@ -56,7 +56,7 @@ func server_chunk_lifecycle():
 
 	# Move Rory north to Moonpool Basin (7_31) and step 30 ticks to wake it.
 	var g = w.people.Rory
-	var moon_pos := Vector2(1486,6048)
+	var moon_pos := Vector2(1440,5994)
 	var moon_key := Vector2i(7,31)
 	g.fight.motion.point = moon_pos
 	for _i in 35:
@@ -106,15 +106,18 @@ func geography_and_travel_times():
 	# Check key travel distances (at 6.5 m/s = 390 m/min)
 	var moon_d := font.distance_to(Vector2(1440,6048))
 	var smug_d := font.distance_to(Vector2(912,2038))
-	var ebb_d := font.distance_to(Vector2(668,2040))
-	check(moon_d>=1950.0 and moon_d<=2600.0,"Moonpool Basin straight-line %.0f m (coastal ~6.3 min)" % moon_d)
-	check(smug_d>=1850.0 and smug_d<=2500.0,"Smuggler's Rest straight-line %.0f m (coastal ~5.9 min)" % smug_d)
-	check(ebb_d>=2000.0 and ebb_d<=2800.0,"Ebbrock straight-line %.0f m (~6.8 min)" % ebb_d)
+	var ebb_d := INF
+	for region in map.regions:
+		if region.region=="ebbrock":
+			ebb_d = font.distance_to(region.at)
+	check(moon_d>=1950.0 and moon_d<=2600.0,"Moonpool Basin straight-line %.0f m (coastal ~6.2 min)" % moon_d)
+	check(smug_d>=1850.0 and smug_d<=2500.0,"Smuggler's Rest straight-line %.0f m (coastal ~5.8 min)" % smug_d)
+	check(absf(ebb_d-1992.0)<1.0,"Ebbrock landing straight-line %.0f m" % ebb_d)
 	# Verify frontier gates are blocked (cliff)
 	check(map.blocked(Vector2(2430,3900)),"East frontier roadblock is closed")
 	check(map.blocked(Vector2(2320,5100)),"NE frontier roadblock is closed")
 	check(map.blocked(Vector2(2380,2600)),"SE frontier roadblock is closed")
-	# Verify relief altitude gradient (sea ~0 m < Pebblewick ~4 m < North Bluff ~14 m)
+	# Verify relief altitude gradient (sea ~0 m < Pebblewick ~4 m < North Bluff ~37 m)
 	check(map.height(Vector2(1260,3928))<0.1,"sea lies at/below 0 m")
 	var peb_h: float = map.height(font)
 	var bluff_h: float = map.height(Vector2(1460,5260))

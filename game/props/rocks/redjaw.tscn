@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://o8n4fvibfnjx"]
+
+[ext_resource type="Script" path="res://world/pieces/redjaw.gd" id="1_redjaw"]
+
+[node name="Redjaw" type="Node3D"]
+script = ExtResource("1_redjaw")

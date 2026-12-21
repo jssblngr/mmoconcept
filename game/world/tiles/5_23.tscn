@@ -1,8 +1,38 @@
 [gd_scene format=3 uid="uid://2oobjk1w0k0a1"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
 
 [node name="Tile" type="Node3D" unique_id=1146011306]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=71408780]
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=1850947425 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.46367, 0, 0.46367, 0, 0.65573, 0, -0.46367, 0, -0.46367, 91.42, 0.00, -70.73)
+
+[node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=131534319 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.89965, 0, -0.41951, 0, 0.99265, 0, 0.41951, 0, -0.89965, 111.95, 0.72, -63.02)
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=282335542 instance=ExtResource("3_r3")]
+transform = Transform3D(-1.02257, 0, 0.12556, 0, 1.03025, 0, -0.12556, 0, -1.02257, 172.21, 14.82, -17.46)
+
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=1882980315 instance=ExtResource("4_r4")]
+transform = Transform3D(1.31381, 0, -0.27926, 0, 1.34316, 0, 0.27926, 0, 1.31381, 125.29, 2.27, -57.89)
+
+[node name="MossyRockB2" type="Node3D" parent="Props" unique_id=1958115005 instance=ExtResource("4_r4")]
+transform = Transform3D(-1.49466, 0, -0.10452, 0, 1.49831, 0, 0.10452, 0, -1.49466, 120.83, 1.24, -161.25)
+
+[node name="ShoreRocksA3" type="Node3D" parent="Props" unique_id=425513660 instance=ExtResource("2_r2")]
+transform = Transform3D(0.94042, 0, 0.63432, 0, 1.13435, 0, -0.63432, 0, 0.94042, 84.71, 0.04, -53.87)
+
+[node name="Markers" type="Node3D" parent="." unique_id=346164558]
+
+[node name="ShingleCrabs" type="Node3D" parent="Markers" unique_id=1259447142 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 82.00, 0.24, -24.00)
+creature = "crab"
+count = 3
+variant = "shingle_crab"

@@ -1,8 +1,25 @@
 [gd_scene format=3 uid="uid://zqfer2oz3vst0"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="3_r3"]
 
 [node name="Tile" type="Node3D" unique_id=360692254]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=424474005]
+
+[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=1372599899 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.69304, 0, 0.95389, 0, 1.17907, 0, -0.95389, 0, -0.69304, 141.26, 5.04, -20.24)
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=1834058299 instance=ExtResource("3_r3")]
+transform = Transform3D(0.92371, 0, 0.26487, 0, 0.96094, 0, -0.26487, 0, 0.92371, 165.16, 0.00, -91.11)
+
+[node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=1272835995 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.46909, 0, 0.78070, 0, 0.91079, 0, -0.78070, 0, -0.46909, 155.85, 0.03, -67.55)
+
+[node name="ShoreRocksA3" type="Node3D" parent="Props" unique_id=234109911 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.57416, 0, -0.99447, 0, 1.14832, 0, 0.99447, 0, -0.57416, 145.26, 0.11, -53.29)
+
+[node name="ShoreRocksA4" type="Node3D" parent="Props" unique_id=1696388110 instance=ExtResource("3_r3")]
+transform = Transform3D(0.76713, 0, 0.34155, 0, 0.83973, 0, -0.34155, 0, 0.76713, 183.70, 0.00, -171.29)

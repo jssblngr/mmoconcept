@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://ri31a6y01vh41"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
-[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="2_r2"]
 
 [node name="Tile" type="Node3D" unique_id=1205289266]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=610723574]
-
-[node name="SpruceA1" type="Node3D" parent="Props" unique_id=1824422796 instance=ExtResource("2_r2")]
-transform = Transform3D(1.13584, 0, 0.19921, 0, 1.15318, 0, -0.19921, 0, 1.13584, 143.00, 0.06, -50.46)

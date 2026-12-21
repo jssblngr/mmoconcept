@@ -1,8 +1,24 @@
 # The Clearing · POC 0.42 · The Penobay Reach (Stage 1)
 
+## Stage 1 landscape review
+
+[Western coast alongside the painting](art/penobay-west.jpg) · [Full region alongside the painting](art/penobay-comparison.jpg) · [Playtest results](playtesting.md#stage-1-landscape-review)
+
+The gold line marks the 236 authored tiles. Dark areas beyond it show distant terrain, including the connected headwaters. The three frontier roads remain closed. Keep the host and players on map `13bd71634d67` together. Protocol 12 and archive 11 are unchanged. A traveller saved on ground that has become water or solid scenery may reappear on nearby open ground or at the Font.
+
+For a quick solo review, press **F9** to visit regions and **Shift+F9** to go back. Check the grain and farm lanes at play zoom, then walk the north beach fork up to the stone circle. The bluff rises to 37.4 m. Continue northeast toward the river bend or follow the coast to the stones. The mouth of Aroo’s River now meets the playable basin. WendFord crosses a separate arm of the southern wetlands. Its 40 m crossing still needs Pathfinding 1. The 30 m route to Ebbrock still needs Pathfinding 2.
+
+| Area | Godot survey | Play camera |
+| --- | --- | --- |
+| North Farms | [Farm tracks](art/penobay/north_plan.jpg) | [Grain](art/penobay/north_fields.jpg) · [Redjaw](art/penobay/north_hive.jpg) |
+| South Farms | [Plots](art/penobay/south_plan.jpg) | [Farmyard](art/penobay/south_farms.jpg) · [WendFord](art/penobay/wendford.jpg) |
+| Aroo’s River | [Lower bend near Moonpool](art/penobay/aroo_plan.jpg) | [Bank](art/penobay/aroo_bank.jpg) |
+| Moonpool | [Island](art/penobay/basin_plan.jpg) | [Beach](art/penobay/moonpool_basin.jpg) |
+| Smuggler’s Rest | [Cove and Ebbrock](art/penobay/cove_plan.jpg) | [Wick’s camp](art/penobay/smugglers_rest.jpg) |
+
 ## Pebblewick village review
 
-Compare the [painted plan](art/concepts/maps/pebblewick.jpg) with the [north-up Godot view](art/penobay/pebblewick_plan.jpg). The green has a smaller loop, the east road skirts the training fence and a separate lane leads into the yard. The healing radius, arrival point, regional destinations and save format are unchanged. Both sides of a shared game need the new map (digest prefix `94895583e6e9`).
+Compare the [painted plan](art/concepts/maps/pebblewick.jpg) with the [north-up Godot view](art/penobay/pebblewick_plan.jpg). The green has a smaller loop, the east road skirts the training fence and a separate lane leads into the yard. The healing radius, arrival point, regional destinations and save format are unchanged. The regional revision above includes this village.
 
 From the [Font](art/penobay/pebblewick_green.jpg), walk west to [Tarn’s pier](art/penobay/pebblewick_pier.jpg). On the way back follow the ring clockwise to the [tavern](art/penobay/pebblewick_lane.jpg), take the lower fork to the [yard](art/penobay/pebblewick_yard.jpg), then head southwest to [Bram’s camp](art/penobay/pebblewick_camp.jpg). Try the circuit in both camera directions and check frame pacing by the trees on the M1 Air. [Review and checks](playtesting.md#pebblewick-village-review)
 
@@ -11,15 +27,15 @@ From the [Font](art/penobay/pebblewick_green.jpg), walk west to [Tarn’s pier](
 Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake version 6**). Existing 0.41 saves (`archive < 11`) migrate automatically to Pebblewick's Font (`(1438.5, 3934.5)`) with all training, clothes, glints, and progress preserved. Client and server update together.
 
 **Two-layer world & 192 m pipeline.**
-- **Regional canvas:** 36 × 44 grid of **192 m × 192 m** tiles (`6,912 × 8,448 m`), with gross regional relief (`game/world/relief.png`, 864 × 1056) and macro ground (`game/world/macro_ground.png`, 1728 × 2112) faithfully following the coastline, Aroo's River, Saint Jonn's River, uplands, and southern marsh of the [regional map](art/concepts/maps/penobay-reach.png). See [generated overview](art/penobay-overview.png).
-- **On-demand server chunking:** The server boots from `world/baked/index.json` (16 KB) and wakes only 3 × 3 chunks around active players (evicting idle chunks after 30 s). Baked world size for all 236 Stage 1 tiles is 3.9 MB (compact RLE ground + delta-RLE heights).
+- **Regional canvas:** 36 × 44 grid of **192 m × 192 m** tiles (`6,912 × 8,448 m`), with gross regional relief (`game/world/relief.png`, 864 × 1056) and macro ground (`game/world/macro_ground.png`, 1728 × 2112) based on the coastline, Aroo's River, Saint Jonn's River, uplands, and southern marsh of the [regional map](art/concepts/maps/penobay-reach.png). See [generated overview](art/penobay-overview.png).
+- **On-demand server chunking:** The server boots from `world/baked/index.json` (16 KB) and wakes only 3 × 3 chunks around active players (evicting idle chunks after 30 s). Baked world size for all 236 Stage 1 tiles is 4.45 MB (compact RLE ground + delta-RLE heights).
 - **Client streaming & LOD:** Each 192 m tile renders as a 3 × 3 grid of 64 m sub-meshes for frustum culling, and props apply runtime `visibility_range_end` (75 m plants/goods, 130 m medium, 200–260 m buildings/trees/coastal). The distant horizon mesh (`vista.gd`) uses a 48 m step (~25k vertices) for fast startup.
 
 **Stage 1 playable areas (using the 87 CC0 workshop props).**
 - **Pebblewick** (`7_20` / `6_20`, matching [pebblewick.jpg](art/concepts/maps/pebblewick.jpg)): West Pier with flush planks, rowboats, fish rack and Tarn; Village Green with Fountain/Font and Sella; *The Salt and Lantern* tavern; Unofficial Mayor's House + notice board; Healer's Moonstone Shrine gazebo (Ena); Starter Fighter's Yard corral (Kest, Orla, Hale); Adventurer Tents & campfire (Bram); fisher cottages and clear dirt roads north, east, and south.
-- **North Farms & South Farms** (`7–9`, `15–25`, ~1.6–2.0 min from Pebblewick): Cultivated fields, wooden fences, barns/cottages, farm tracks, starter dens, and stubbed surface **Redjaw Hive** entrances (`burrow_mound` at the north edge of North Farms + hidden rocky crack in South Farms).
-- **North Beach → Moonpool Basin (NW, ~2.45 km, ~6.3 min):** Coastal route with landmarks every ~1.2–1.5 min leading to the circular two-stone tidal lagoon (`7_31`, south-to-north rising causeway and Seren).
-- **South Beach → Smuggler's Rest (SW, ~2.30 km, ~5.9 min) & Ebbrock (offshore W):** Coastal route to Wick's hidden sea cove and the `LowTide` (Pathfinding 2) path out to Ommet on Ebbrock (`4_10`).
+- **North Farms & South Farms** (`7–9`, `15–25`, ~1.6–2.0 min from Pebblewick): Cultivated fields, wooden fences, barns/cottages, farm tracks, starter dens, and stubbed surface **Redjaw Hive** entrances (red clay mound at the north edge of North Farms + hidden rocky crack in South Farms).
+- **North Beach → Moonpool Basin (NW, ~2.36 km, ~6.2 min):** Coastal route with landmarks every ~1.2–1.5 min leading to the two-stone tidal lagoon (`7_31`, south-to-north rising causeway and Seren).
+- **South Beach → Smuggler's Rest (SW, ~2.20 km, ~5.8 min) & Ebbrock (offshore W):** Coastal route to Wick's hidden sea cove and the `LowTide` (Pathfinding 2) path out to Ommet on Ebbrock (`4_10`).
 - **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Varn, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
 
 **Explicitly skipped in Stage 1:** No new creature or character models, no 18-node Class Web / new skills / crafting / underground Redjaw Hive layer, and no hand-dressing of Cedarhearth, Fort Rostock, Tamarak, or the 5-lake chain.
@@ -29,7 +45,7 @@ Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake v
 **Mac playtest route (10–15 minutes).**
 1. In GitHub Desktop pull `main`, open `game/project.godot` in Godot 4.7.2 and press **F5**. Confirm fast startup and that existing saves relocate cleanly to Pebblewick's Font.
 2. Press **F3** and tour **Pebblewick**: walk west down to the West Pier (check flush planks, boats, surf), back across the Village Green past *The Salt and Lantern* and the Moonstone Shrine, and east to the Fighter's Yard and Bram's tents. Note FPS on the M1 Air (target 60 FPS) and prop pop-in distances.
-3. Head north into **North Farms** (find the northern `burrow_mound` stub), then cut west to **North Beach** and follow the coastal landmarks north to **Moonpool Basin** (~6 min) — check landmark pacing, coastline readability, and the distant vista horizon.
+3. Head north into **North Farms** (find the northern red clay mound stub), then cut west to **North Beach** and follow the coastal landmarks north to **Moonpool Basin** (~6 min) — check landmark pacing, coastline readability, and the distant vista horizon.
 4. Or head south through **South Farms** (find the rocky crack stub) and **South Beach** to **Smuggler's Rest** and **Ebbrock** (~6 min), and check the blocked **East Frontier Gate** toward Fort Rostock.
 
 **Tested here (Linux, Godot 4.7.2).**

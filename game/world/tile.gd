@@ -1,9 +1,9 @@
 @tool
 extends Node3D
 
-## One 64 m square of the world. The file name is its place on the grid:
-## tile 8_9 starts 512 m east and 576 m north. The tile spans 64 m to the
-## right (east) and 64 m up (north) in the Top view, from this node's origin.
+## One 192 m square of the world. The file name is its place on the grid:
+## tile 8_9 starts 1536 m east and 1728 m north. The tile spans 192 m to the
+## right (east) and 192 m up (north) in the Top view, from this node's origin.
 ## Its ground comes from two pictures beside it, 8_9_ground.png and
 ## 8_9_height.png. Drop props and markers anywhere inside the square.
 
@@ -26,6 +26,7 @@ func _ready():
 	var tile = map.ensure_chunk(key)
 	if tile:
 		add_child(Ground.node(tile.posts,tile.kinds))
+		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
 # Editor: redraw when a picture changes on disk, for example after painting
 # it in another app and coming back.

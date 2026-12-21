@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://whlexh8jt4cn1"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
 
 [node name="Tile" type="Node3D" unique_id=1059458035]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1702777734]
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=1986929714 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.27316, 0, 0.89348, 0, 0.93430, 0, -0.89348, 0, -0.27316, 72.52, 0.00, -58.54)

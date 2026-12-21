@@ -1,8 +1,30 @@
 [gd_scene format=3 uid="uid://19n1mzsbod1i2"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://dn4hrju7r4ghb" path="res://props/rocks/rock_face_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="5_r5"]
 
 [node name="Tile" type="Node3D" unique_id=307181430]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=97132506]
+
+[node name="RockFaceA1" type="Node3D" parent="Props" unique_id=1542766350 instance=ExtResource("2_r2")]
+transform = Transform3D(1.48349, 0, 0.59937, 0, 1.60000, 0, -0.59937, 0, 1.48349, 177.00, 5.13, -133.00)
+
+[node name="RockFaceA2" type="Node3D" parent="Props" unique_id=1369530385 instance=ExtResource("2_r2")]
+transform = Transform3D(1.07061, 0, 1.18903, 0, 1.60000, 0, -1.18903, 0, 1.07061, 184.00, 5.30, -137.00)
+
+[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=566501834 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.75409, 0, 0.83751, 0, 1.12698, 0, -0.83751, 0, -0.75409, 157.35, 2.41, -132.36)
+
+[node name="SpruceC1" type="Node3D" parent="Props" unique_id=1929356267 instance=ExtResource("4_r4")]
+transform = Transform3D(1.40652, 0, -0.32472, 0, 1.44352, 0, 0.32472, 0, 1.40652, 100.38, 0.00, -150.78)
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=524511165 instance=ExtResource("5_r5")]
+transform = Transform3D(0.70481, 0, -1.17301, 0, 1.36847, 0, 1.17301, 0, 0.70481, 126.10, 0.00, -146.75)
+
+[node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=594979485 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.90471, 0, -0.93686, 0, 1.30238, 0, 0.93686, 0, -0.90471, 172.79, 0.28, -76.70)

@@ -247,10 +247,10 @@ func blocking():
 		tested += 1
 	check(tested>=8,"tested enough props (%d)" % tested)
 	# Coastal creek water (10_19): walk into it from the west and east.
-	var pond := Vector2(2030,3720)
+	var pond := Vector2(2039,3720)
 	check(map.blocked(pond) and map.kind_at(pond)==Ground.WATER,"creek is painted water")
 	for side in [Vector2(-1,0),Vector2(1,0)]:
-		var start: Vector2 = pond+side*14.0
+		var start: Vector2 = pond+side*25.0
 		var wet := [false]
 		walk(m,start,-side,4.0,func(p): wet[0] = wet[0] or map.blocked(p))
 		check(not wet[0],"water blocks from %s" % side)
