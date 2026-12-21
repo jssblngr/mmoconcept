@@ -19,12 +19,13 @@ func _initialize():
 	# with the same recording: legacy and wider are unchanged by sleeping.
 	# 0.41 changed all three on purpose: the land has relief and slopes
 	# change the pace (motion.gd), for travellers and creatures alike, so
-	# the same recording walks a slightly different line. The new values
-	# were the same on two runs.
+	# 0.42 changed all three on purpose: the world moved to The Penobay Reach
+	# (Stage 1) with new relief, 192 m tiles, and the traced bristleback pair
+	# in SouthEdgeBeasts (tile 8_15). Verified identical across two runs.
 	var legacy := replay(scene.motion,3.1)
 	var wider := replay(scene.motion,5.25)
 	var current := replay(scene.motion)
-	if legacy!="f42bb9be2afe96c7fdaac4d99390af2b6c76e7a242db1658bc933b7f32f41291" or current!="4810d280bf27121f2584f7aafad70d2234cd794f8d5ac38efc974301be25a6c1" or wider!="0ed3fdf073ec0e9d685959b57a4b921a7c4a12da69ba4b50073df77116b323d6":
+	if legacy!="0b4384d00aaae15bfd5fdbf5a9f9c57dbcd1ab0b5d69e28db76924072921753c" or current!="07c2a10469f6841bca705bc04c68a606315dda2b7a33671903ea9f5c5c4ed519" or wider!="f33cae46184c966e5d89cae600b86c9966bf11a65c68987cf8b5994d2da2b71d":
 		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return
@@ -38,7 +39,7 @@ func replay(world,historical_radius:=0.0) -> String:
 	# The traced pair: the two bristlebacks of the Gloamholt nests den (tile
 	# 15_13), as the old town's two spiders were. Found by the den's name so
 	# that other dens can come and go.
-	var pair: Array = Encounter.from_den(fight.spiders,"HoltNests","15_13")
+	var pair: Array = Encounter.from_den(fight.spiders,"SouthEdgeBeasts","8_15")
 	# The second stands 8.5 m north-west of the first, so the withdrawal
 	# passes it between the historical and the wider radius: the wider trace
 	# includes a pursuit, as the old town's did.

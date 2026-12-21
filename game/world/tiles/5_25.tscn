@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cz4a752itfep1"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://dgelqyvdritil" path="res://props/rocks/coast_rock.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
+
+[node name="Tile" type="Node3D" unique_id=636832347]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=127492009]
+
+[node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=1928690542 instance=ExtResource("2_r2")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969, 145.00, 0.00, -40.00)
+
+[node name="CoastRock1" type="Node3D" parent="Props" unique_id=961959605 instance=ExtResource("3_r3")]
+transform = Transform3D(0.76604, 0, -0.64279, 0, 1.00000, 0, 0.64279, 0, 0.76604, 158.00, 0.00, -62.00)
+
+[node name="Signpost1" type="Node3D" parent="Props" unique_id=1700587059 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 172.00, 0.00, -50.00)
+
+[node name="Markers" type="Node3D" parent="." unique_id=631330063]
+
+[node name="NorthBeachCrabs2" type="Node3D" parent="Markers" unique_id=1113762703 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 162.00, 0.00, -110.00)
+creature = "crab"
+count = 3
+variant = "shingle_crab: 4, cove_crab: 1"

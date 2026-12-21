@@ -32,7 +32,7 @@ const EASE := 1.4           # per second
 # by world/stream.gd MUST (72 m), and it lies a little under them.
 const NEAR := 66.0
 const SINK := 1.0
-const STEP := 4.0
+const STEP := 48.0
 const HAZE := Color("c3d3da")
 const ZENITH := Color("6f9bc6")
 # Tiles (with their houses and trees) are kept this much further when lifted.
@@ -45,13 +45,16 @@ var lift := 0.0
 var far_land: MeshInstance3D
 var _clock := 1.0
 var _material: ShaderMaterial
+var _vista_extent := Rect2()
 
 func build(owner_):
 	coast = owner_
 	map = Map.shared()
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	if map.tiles.is_empty():
+	if not map.has_any_chunks():
 		return
+	var rel_ext: Rect2 = Ground.relief_extent()
+	_vista_extent = rel_ext if rel_ext.size.x>0 and rel_ext.size.y>0 else map.extent
 	_material = ShaderMaterial.new()
 	_material.shader = preload("res://art/vista.gdshader")
 	_material.set_shader_parameter("paint",paint())
@@ -61,7 +64,7 @@ func build(owner_):
 	far_land.mesh = land_mesh()
 	far_land.material_override = _material
 	far_land.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	far_land.position = Vector3(map.extent.position.x,-SINK,-map.extent.position.y)
+	far_land.position = Vector3(_vista_extent.position.x,-SINK,-_vista_extent.position.y)
 	add_child(far_land)
 	var outside := MeshInstance3D.new()
 	outside.name = "Beyond"
@@ -76,8 +79,8 @@ func build(owner_):
 	var sky := MeshInstance3D.new()
 	sky.name = "Sky"
 	var dome := SphereMesh.new()
-	dome.radius = 3000
-	dome.height = 6000
+	dome.radius = 5000
+	dome.height = 10000
 	dome.radial_segments = 24
 	dome.rings = 12
 	sky.mesh = dome
@@ -87,13 +90,11 @@ func build(owner_):
 	air.set_shader_parameter("zenith",ZENITH)
 	sky.material_override = air
 	sky.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sky.extra_cull_margin = 16000
+	sky.extra_cull_margin = 20000
 	coast.camera.add_child(sky)
 	sky.top_level = false
 	var env: Environment = coast.camera.environment
 	if env:
-		# Haze only beyond what the ordinary view shows (about 110 m from
-		# the camera at the widest zoom), so nothing near changes colour.
 		env.fog_enabled = true
 		env.fog_mode = Environment.FOG_MODE_DEPTH
 		env.fog_light_color = HAZE
@@ -101,14 +102,12 @@ func build(owner_):
 		env.fog_sun_scatter = 0.0
 		env.fog_density = 1.0
 		env.fog_depth_begin = 140.0
-		env.fog_depth_end = 3000.0
+		env.fog_depth_end = 3600.0
 		env.fog_depth_curve = 1.0
 		env.fog_sky_affect = 0.0
 
 # ------------------------------------------------------------ the camera
 
-# How high p stands above the land around it: against the mean of the
-# ground on rings 30, 60 and 100 m away.
 func measure(p: Vector2) -> float:
 	var here: float = map.height(p)
 	var total := 0.0
@@ -123,7 +122,7 @@ func measure(p: Vector2) -> float:
 	return here-total/count if count else 0.0
 
 func update(p: Vector2,dt: float):
-	if not map or map.tiles.is_empty():
+	if not map or not map.has_any_chunks():
 		return
 	_clock += dt
 	if _clock>=.1:
@@ -136,8 +135,6 @@ func update(p: Vector2,dt: float):
 	if coast.stream:
 		coast.stream.far = REACH*lift
 
-# Degrees below level: where the camera sits behind the traveller, and
-# where it looks.
 func boom() -> float:
 	return lerpf(REST,BOOM,eased())
 func gaze() -> float:
@@ -151,9 +148,6 @@ func follow(focus: Vector3):
 	if _material:
 		_material.set_shader_parameter("focus",focus)
 
-# The heading in map coordinates for a cursor, by where it points on the
-# level ground the traveller stands on. Used only while lifted: at rest the
-# old rule (motion.gd steer) holds exactly.
 func heading(cursor: Vector2,feet: Vector3,view_height: float) -> Vector2:
 	var camera: Camera3D = coast.camera
 	var from := camera.project_ray_origin(cursor)
@@ -168,9 +162,8 @@ func heading(cursor: Vector2,feet: Vector3,view_height: float) -> Vector2:
 
 # ------------------------------------------------------------ the far land
 
-# A pixel every 2 m in the colours the tiles' ground is drawn in.
+# Paint texture for the full regional macro canvas (macro_ground.png, 4 m/px).
 func paint() -> ImageTexture:
-	# The turf as it looks from above in daylight (matched by eye to renders).
 	var turf := Color(.40,.41,.16)
 	var sett := Color(.55,.52,.47)
 	var source: Texture2D = load("res://art/causeway.png")
@@ -182,38 +175,38 @@ func paint() -> ImageTexture:
 	var tint := Color(.91,.92,.80)
 	var colours := [turf*1.02,Color(.40,.28,.17).lerp(turf,.18),sett*Color(.82,.73,.64),
 		Color(.74,.63,.43).lerp(turf,.1),Color(.115,.36,.38),Color(.42,.40,.36).lerp(turf,.5),Color(.115,.36,.38)]
-	# (From afar the rim's broad cliffs read as bare upland, so they are
-	# drawn half way to the turf.)
-	var cols := int(map.extent.size.x/2.0)
-	var rows := int(map.extent.size.y/2.0)
-	var bytes := PackedByteArray()
-	bytes.resize(cols*rows*3)
 	var rgb := []
 	for c in colours:
 		var shown: Color = c*tint
 		rgb.append([clampi(int(shown.r*255),0,255),clampi(int(shown.g*255),0,255),clampi(int(shown.b*255),0,255)])
-	# Beyond any tile: the sea.
+	if FileAccess.file_exists(Ground.MACRO_GROUND):
+		var macro := Image.new()
+		if macro.load(ProjectSettings.globalize_path(Ground.MACRO_GROUND))==OK:
+			if macro.get_width()>512 or macro.get_height()>512:
+				macro.resize(maxi(2,macro.get_width()/4),maxi(2,macro.get_height()/4),Image.INTERPOLATE_NEAREST)
+			var cols := macro.get_width()
+			var rows := macro.get_height()
+			var kinds := Ground.classify(macro)
+			var bytes := PackedByteArray()
+			bytes.resize(cols*rows*3)
+			for k in cols*rows:
+				var paint_: Array = rgb[kinds[k]]
+				bytes[k*3] = paint_[0]
+				bytes[k*3+1] = paint_[1]
+				bytes[k*3+2] = paint_[2]
+			var out_img := Image.create_from_data(cols,rows,false,Image.FORMAT_RGB8,bytes)
+			out_img.generate_mipmaps()
+			return ImageTexture.create_from_image(out_img)
+	# Fallback when no macro_ground.png exists (e.g. small test worlds).
+	var cols := maxi(2,int(_vista_extent.size.x/8.0))
+	var rows := maxi(2,int(_vista_extent.size.y/8.0))
+	var bytes := PackedByteArray()
+	bytes.resize(cols*rows*3)
 	for k in cols*rows:
-		bytes[k*3] = rgb[4][0]
-		bytes[k*3+1] = rgb[4][1]
-		bytes[k*3+2] = rgb[4][2]
-	var first := Map.key_at(map.extent.position+Vector2.ONE)
-	for key in map.tiles:
-		var tile = map.tiles[key]
-		var c0: int = (key.x-first.x)*32
-		var r0: int = rows-(key.y-first.y+1)*32
-		for r in 32:
-			var o := ((r0+r)*cols+c0)*3
-			var line := (r*4+1)*Ground.PIXELS+1
-			for c in 32:
-				var paint_: Array = rgb[tile.kinds[line+c*4]]
-				bytes[o] = paint_[0]
-				bytes[o+1] = paint_[1]
-				bytes[o+2] = paint_[2]
-				o += 3
-	var image := Image.create_from_data(cols,rows,false,Image.FORMAT_RGB8,bytes)
-	image.generate_mipmaps()
-	return ImageTexture.create_from_image(image)
+		bytes[k*3] = rgb[4][0]; bytes[k*3+1] = rgb[4][1]; bytes[k*3+2] = rgb[4][2]
+	var out_img := Image.create_from_data(cols,rows,false,Image.FORMAT_RGB8,bytes)
+	out_img.generate_mipmaps()
+	return ImageTexture.create_from_image(out_img)
 
 static func mean(image: Image,part: Rect2) -> Color:
 	var w := image.get_width()
@@ -226,22 +219,17 @@ static func mean(image: Image,part: Rect2) -> Color:
 			count += 1
 	return total/maxf(count,1)
 
-# The tiles' own posts, every fourth one.
+# Coarse macro terrain mesh sampled from relief.png at STEP (24 m/post: ~102k verts).
 func land_mesh() -> ArrayMesh:
-	var cols := int(map.extent.size.x/STEP)+1
-	var rows := int(map.extent.size.y/STEP)+1
+	var cols := int(_vista_extent.size.x/STEP)+1
+	var rows := int(_vista_extent.size.y/STEP)+1
 	var high := PackedFloat32Array()
 	high.resize(cols*rows)
-	high.fill(-Ground.WATER_DIP)
-	var first := Map.key_at(map.extent.position+Vector2.ONE)
-	var per := int(Ground.TILE/STEP)
-	for key in map.tiles:
-		var tile = map.tiles[key]
-		var c0: int = (key.x-first.x)*per
-		var r0: int = (key.y-first.y)*per       # rows count north from the south edge
-		for j in per+1:
-			for i in per+1:
-				high[(r0+j)*cols+c0+i] = tile.posts[(Ground.POSTS-1-j*int(STEP))*Ground.POSTS+i*int(STEP)]
+	for j in rows:
+		var n := _vista_extent.position.y+j*STEP
+		for i in cols:
+			var e := _vista_extent.position.x+i*STEP
+			high[j*cols+i] = Ground.relief_at(e,n)
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var uvs := PackedVector2Array()
@@ -280,17 +268,16 @@ func land_mesh() -> ArrayMesh:
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	return out
 
-# What lies outside the tiles, to the horizon: the sea where the edge is
-# water, rising ground elsewhere. Nobody can go there; it only closes the
-# view. A vertex every 64 m.
-const CELL := 64.0
-const OUT := 40
+# What lies outside the macro canvas, to the horizon: sea to the west, rising
+# hills elsewhere. A vertex every 192 m.
+const CELL := 192.0
+const OUT := 18
 func beyond_mesh() -> ArrayMesh:
-	var cols := int(map.extent.size.x/CELL)+1+OUT*2
-	var rows := int(map.extent.size.y/CELL)+1+OUT*2
+	var cols := int(_vista_extent.size.x/CELL)+1+OUT*2
+	var rows := int(_vista_extent.size.y/CELL)+1+OUT*2
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var area: Rect2 = map.extent
+	var area: Rect2 = _vista_extent
 	var inner := area.grow(-1.0)
 	var sea := Color(.105,.33,.305)
 	for j in rows:
@@ -301,13 +288,13 @@ func beyond_mesh() -> ArrayMesh:
 			var h := -8.0
 			var colour := sea
 			if d>.5 or not area.grow(-2.0).has_point(p):
-				var wet: bool = map.kind_at(q)==Ground.WATER
+				var wet: bool = p.x<area.position.x+.5
 				if wet:
 					h = -Ground.WATER_DIP
 				else:
-					var edge: float = map.height(q)
+					var edge: float = Ground.relief_at(q.x,q.y)
 					var swell := smoothstep(0.0,400.0,d)
-					h = edge-.5+26.0*(1.0-exp(-d/520.0))+swell*(11.0*sin(p.x/310.0+1.0)*sin(p.y/270.0)+6.0*sin(p.x/131.0)*sin(p.y/157.0+2.0))
+					h = edge-.5+32.0*(1.0-exp(-d/620.0))+swell*(14.0*sin(p.x/310.0+1.0)*sin(p.y/270.0)+7.0*sin(p.x/131.0)*sin(p.y/157.0+2.0))
 					colour = Color(.25,.33,.19).lerp(Color(.36,.37,.31),clampf((h-30.0)/40.0,0,1))
 			st.set_color(colour)
 			st.set_normal(Vector3.UP)

@@ -24,8 +24,10 @@ var lines := {}
 # Prop circles alone (not the shore circles that line painted water and
 # cliff), by cell: what still holds inside a way (constrain).
 var props := {}
+# Chunks (192 m tiles) currently indexed into circles/props/lines (0.42).
+var indexed_chunks := {}
 # The authored tile world (world/map.gd). Its edges and painted water hold
-# for every motion; its circles join the cell index in index_map.
+# for every motion; its circles join the cell index in index_map or index_chunk.
 var map = preload("res://world/map.gd").shared()
 var fallback: Array = []
 
@@ -36,12 +38,21 @@ func index_map():
 	circles.clear()
 	lines.clear()
 	props.clear()
+	indexed_chunks.clear()
 	for o in obstacles:
 		index_circle(o)
 		index_circle(o,props)
 	map = preload("res://world/map.gd").shared()
 	fallback = []
-	if map.circles:
+	if map.lazy:
+		# Boot fast: index only the 3x3 chunk neighbourhood around start_point.
+		var home: Vector2i = map.key_at(map.start_point())
+		for dy in [-1,0,1]:
+			for dx in [-1,0,1]:
+				var k := home+Vector2i(dx,dy)
+				if map.has_chunk(k):
+					index_chunk(k)
+	elif map.circles:
 		fallback = obstacles+map.loose
 		for o in map.loose:
 			index_circle(o)
@@ -49,6 +60,66 @@ func index_map():
 			index_circle(o,props)
 		for s in map.segments:
 			index_line(s)
+
+func index_chunk(key: Vector2i):
+	if indexed_chunks.has(key) or not map.has_chunk(key):
+		return
+	var tile = map.ensure_chunk(key)
+	if tile==null:
+		return
+	indexed_chunks[key] = tile
+	for o in tile.loose:
+		index_circle(o)
+	for o in tile.loose_props:
+		index_circle(o,props)
+	for s in tile.segments:
+		index_line(s)
+
+func evict_chunk(key: Vector2i):
+	var tile = indexed_chunks.get(key)
+	if tile==null:
+		return
+	indexed_chunks.erase(key)
+	for o in tile.loose:
+		_unindex_circle(o,circles)
+	for o in tile.loose_props:
+		_unindex_circle(o,props)
+	for s in tile.segments:
+		_unindex_line(s)
+
+func ensure_at(p: Vector2):
+	if not map.lazy:
+		return
+	var k: Vector2i = map.key_at(p)
+	if map.has_chunk(k) and not indexed_chunks.has(k):
+		index_chunk(k)
+
+func _unindex_circle(o: Vector3,from: Dictionary):
+	var center := Vector2(o.x,o.y)
+	var reach := Vector2.ONE*(o.z+3)
+	var lo := cell_at(center-reach)
+	var hi := cell_at(center+reach)
+	for x in range(lo.x,hi.x+1):
+		for n in range(lo.y,hi.y+1):
+			var key := Vector2i(x,n)
+			var arr = from.get(key)
+			if arr:
+				arr.erase(o)
+				if arr.is_empty():
+					from.erase(key)
+
+func _unindex_line(s: AABB):
+	var r := s.position.z+3
+	var lo := cell_at(Vector2(minf(s.position.x,s.size.x)-r,minf(s.position.y,s.size.y)-r))
+	var hi := cell_at(Vector2(maxf(s.position.x,s.size.x)+r,maxf(s.position.y,s.size.y)+r))
+	for x in range(lo.x,hi.x+1):
+		for n in range(lo.y,hi.y+1):
+			var key := Vector2i(x,n)
+			var arr = lines.get(key)
+			if arr:
+				arr.erase(s)
+				if arr.is_empty():
+					lines.erase(key)
 
 func index_circle(o: Vector3,into:=circles):
 	var center := Vector2(o.x,o.y)
@@ -79,11 +150,13 @@ func share_map(other):
 	circles = other.circles
 	lines = other.lines
 	props = other.props
+	indexed_chunks = other.indexed_chunks
 	map = other.map
 	fallback = other.fallback
 
 func near(p: Vector2) -> Array:
-	return obstacles if circles.is_empty() else circles.get(cell_at(p),[])
+	ensure_at(p)
+	return obstacles if (circles.is_empty() and not map.lazy) else circles.get(cell_at(p),[])
 
 func steer(offset: Vector2, height: float) -> Vector2:
 	var distance := offset.length()/height
@@ -205,9 +278,10 @@ func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
 # circles and runs) do not stop them there. Props (walls, houses, rocks set
 # down as props) and residents still do, and nothing lies beyond the tiles.
 func along_way(origin: Vector2,next: Vector2) -> Vector2:
+	ensure_at(next)
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin,false)
-	for o: Vector3 in (obstacles if circles.is_empty() else props.get(cell_at(next),[])):
+	for o: Vector3 in (obstacles if (circles.is_empty() and not map.lazy) else props.get(cell_at(next),[])):
 		var diff := next-Vector2(o.x,o.y)
 		if diff.length_squared()<o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
@@ -228,6 +302,7 @@ func ways_at(p: Vector2) -> Array:
 
 # Everything but a way: runs, circles, old walls, the tiles' edges and ground.
 func ground(origin: Vector2, next: Vector2) -> Vector2:
+	ensure_at(next)
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))
@@ -247,6 +322,7 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 func clear_spot(p: Vector2) -> bool:
 	if not map.covers(p) or map.blocked(p):
 		return false
+	ensure_at(p)
 	for wall in walls:
 		if wall.has_point(p):
 			return false

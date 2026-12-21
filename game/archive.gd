@@ -55,7 +55,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -77,7 +77,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -103,7 +103,7 @@ func valid(d,items,subjects) -> bool:
 		if total!=(0 if d.focus=="" else int(d.practice)):
 			return false
 	var c = d.get("state")
-	if not c is Dictionary or not number(c.get("x"),-10000,10000) or not number(c.get("n"),-10000,10000):
+	if not c is Dictionary or not number(c.get("x"),-50000,50000) or not number(c.get("n"),-50000,50000):
 		return false
 	if d.version>=3:
 		if d.get("profession") not in ["Traveller","Fighter","Healer"] or not d.get("stone") is bool:
@@ -133,7 +133,7 @@ func read(path,items,subjects):
 		if parser.parse(FileAccess.get_file_as_string(path+suffix))!=OK:
 			continue
 		var d = parser.data
-		if d is Dictionary and d.get("version",0) is float and d.version>10:
+		if d is Dictionary and d.get("version",0) is float and d.version>11:
 			return null
 		if valid(d,items,subjects):
 			if suffix==".new":

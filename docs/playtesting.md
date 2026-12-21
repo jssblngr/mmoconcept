@@ -995,3 +995,25 @@ xvfb-run -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 -s tests/pr
 **Not measured.** Frame time on any GPU. The far land adds one 93,000-vertex mesh and, when lifted, tiles out to about 220 m.
 
 **Merged with main (17 December).** Main had gained the prop, sound, icon and surface libraries since this work began. After merging them in (two doc pages conflicted; both sides kept): all 34 suites exit 0 with zero failures, `tools/life.sh`, `tools/online.sh` (`Online failures 0`), `tools/shared.sh` (`Shared failures 0`), `python3 tools/props_check.py` (`workshop props OK`), `audio/trace.gd` (`Trace failures 0`), a rebake (361 tiles, 0 problems, no bake changed) and the headless editor (no errors or warnings). The sound has not been heard on hills by anyone.
+
+## 0.42 · The Penobay Reach (Stage 1)
+
+**Change.** Scaled workshop tiles to 192 m × 192 m (`6,912 × 8,448 m` regional canvas), added compact RLE baking + `world/baked/index.json`, on-demand server chunking (3 × 3 active ring, 30 s idle eviction), client 64 m sub-meshes + prop `visibility_range_end`, and authored 236 Stage 1 tiles for Pebblewick, North/South Farms, North Beach → Moonpool Basin, South Beach → Smuggler's Rest & Ebbrock, and blocked frontier gates. Version 0.42.0, protocol 12, archive 11, bake version 6.
+
+**New suite: chunking** (`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/chunking.gd` from `game`). Covers lazy index-only boot (`tiles.size() == 0` with `tile_keys.size() == 236`), chunk wake/eviction around moving players, Stage 1 travel-time/geography checks, and v10→v11 archive migration to Pebblewick's Font.
+
+**Existing checks updated for 192 m Penobay Reach:**
+- `tests/places.gd`: `Places.OPEN` moved to the flat meadow east of Pebblewick `(1650, 3936)`; `Places.route()` loads overlapping chunks in lazy mode.
+- `tests/replay.gd`: traced bristleback pair moved to `SouthEdgeBeasts` (tile `8_15`); deterministic 0.42 digests verified identical across repeated runs (legacy `0b4384d0…`, wider `f33cae46…`, current `07c2a104…`).
+- `tests/workshop.gd`: updated out-of-tile coordinates (`200`, `196`), ground PNG size (`192 × 192`), creek/seam test (`n = 4032`, 0.000000 m parity across the 192 m tile edge), regions, and streaming tile key `(7, 20)`.
+- `tests/sharing.gd`, `tests/peers.gd`, `tests/shared.gd`: updated hardcoded Tallowquay region/deck/wait coordinates to Pebblewick and the West Pier deck.
+
+**Results (Linux, Godot 4.7.2).**
+- Baseline before edits: all 7 core suites, `workshop`, and `tools/life.sh` passed with 0 failures.
+- After Stage 1 build & rebake (`Baked 236 tiles · problems 0`, tile check `19ea7c19d40d`): `route`, `combat`, `traveler`, `hunt`, `replay`, `settlement`, `care`, `workshop`, `chunking`, `teachers`, `ways`, `lagoon`, `group`, `untraining`, `departure`, `raising`, `accounts`, `sharing`, and `select` all exited 0 with 0 failures.
+- Multi-process & isolated storage: `sh tools/life.sh` (`hunt`, `resume`, `fallen failures 0`), `sh tools/shared.sh` (`Shared failures 0`, two live UDP/DTLS clients + restart + resume), and `sh tools/online.sh` (`Online failures 0` twice) all passed.
+
+**Renders (`tests/penobay_views.gd`).** Seven 1280 × 720 Linux software renders (Mesa llvmpipe) inspected at play zoom (`docs/art/penobay/*.jpg`): Pebblewick Green (82 dc / 391k prims), West Pier (65 dc / 320k prims), Fighter's Yard & Bram's Camp (78 dc / 357k prims), North Farms (48 dc / 285k prims), Moonpool Basin (59 dc / 288k prims), Smuggler's Rest (39 dc / 289k prims), and East Frontier Gate (36 dc / 265k prims). Also verified `docs/art/penobay-overview.png` against `docs/art/concepts/maps/penobay-reach.png`.
+
+**Not verified here.** M1 Air GPU frame pacing (60 FPS target), mouse steering on coastal slopes, soundscape transitions in live play, and Mac/Windows exports.
+

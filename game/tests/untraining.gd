@@ -185,7 +185,7 @@ func archive():
 	b.file = path
 	check(b.save(),"saved")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(data.version==10 and data.unlearned==2 and data.seasoned==7.5,"archive version 10")
+	check(data.version==11 and data.unlearned==2 and data.seasoned==7.5,"archive version 11")
 	data.erase("unlearned")
 	data.erase("seasoned")
 	data.version = 9
@@ -195,8 +195,8 @@ func archive():
 	var old := Book.new()
 	old.bind(Encounter.new())
 	check(old.restore(path) and old.unlearned==0 and old.seasoned==0.0,"a version 9 file reads as never unpicked")
-	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==10.0,"and saves as version 10")
-	data.version = 10
+	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==11.0,"and saves as version 11")
+	data.version = 11
 	data.unlearned = -1
 	data.seasoned = 0.0
 	path = "user://untraining-damaged.json"

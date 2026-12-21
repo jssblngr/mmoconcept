@@ -8,6 +8,7 @@ uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform float dim = 1.0;
+uniform float pixel_size = 1.0;
 varying vec2 local;
 varying vec2 world_xz;
 #include "res://art/patches.gdshaderinc"
@@ -18,7 +19,8 @@ void vertex() {
 }
 
 int kind_at(ivec2 p) {
-	p = clamp(p, ivec2(0), ivec2(127));
+	ivec2 sz = textureSize(kinds, 0) - ivec2(1);
+	p = clamp(p, ivec2(0), sz);
 	return int(texelFetch(kinds, p, 0).r * 255.0 / 40.0 + 0.5);
 }
 
@@ -48,8 +50,8 @@ vec3 surface(int k, vec2 field) {
 
 void fragment() {
 	vec2 field = world_xz * vec2(1., -1.);
-	// Blend the four nearest painted pixels, so edges are soft at half a metre.
-	vec2 t = local * 2. - .5;
+	// Blend the four nearest painted pixels, so edges are soft at pixel_size.
+	vec2 t = local / pixel_size - .5;
 	ivec2 i = ivec2(floor(t));
 	vec2 f = fract(t);
 	int a = kind_at(i);

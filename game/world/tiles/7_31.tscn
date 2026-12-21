@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://wenkw5doixif0"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://jx0yahhnghrv" path="res://props/rocks/standing_stone_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://cvuenin7v82jc" path="res://props/rocks/standing_stone_b.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://dgelqyvdritil" path="res://props/rocks/coast_rock.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://bh0h6xhasakpv" path="res://props/rocks/mossy_rock_a.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="9_r9"]
+[ext_resource type="PackedScene" path="res://world/markers/site.tscn" id="10_r10"]
+[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="12_r12"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="13_r13"]
+
+[node name="Tile" type="Node3D" unique_id=621953767]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=589089140]
+
+[node name="StandingStoneA1" type="Node3D" parent="Props" unique_id=766073556 instance=ExtResource("2_r2")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969, 90.00, 0.00, -101.00)
+
+[node name="StandingStoneB1" type="Node3D" parent="Props" unique_id=151675013 instance=ExtResource("3_r3")]
+transform = Transform3D(0.81915, 0, -0.57358, 0, 1.00000, 0, 0.57358, 0, 0.81915, 102.00, 0.00, -101.00)
+
+[node name="CoastRock1" type="Node3D" parent="Props" unique_id=790734787 instance=ExtResource("4_r4")]
+transform = Transform3D(0.70711, 0, 0.70711, 0, 1.00000, 0, -0.70711, 0, 0.70711, 154.00, 0.00, -124.00)
+
+[node name="CoastRock2" type="Node3D" parent="Props" unique_id=1085121381 instance=ExtResource("4_r4")]
+transform = Transform3D(0.96593, 0, -0.25882, 0, 1.00000, 0, 0.25882, 0, 0.96593, 154.00, 0.00, -68.00)
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=10299842 instance=ExtResource("5_r5")]
+transform = Transform3D(0.72362, 0, -0.38331, 0, 0.81887, 0, 0.38331, 0, 0.72362, 77.21, 0.00, -20.46)
+
+[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=1488727183 instance=ExtResource("6_r6")]
+transform = Transform3D(-0.87588, 0, -0.35563, 0, 0.94533, 0, 0.35563, 0, -0.87588, 34.89, 1.32, -148.41)
+
+[node name="MossyRockA1" type="Node3D" parent="Props" unique_id=1358936418 instance=ExtResource("7_r7")]
+transform = Transform3D(-1.00858, 0, -0.11075, 0, 1.01465, 0, 0.11075, 0, -1.00858, 31.23, 3.77, -34.12)
+
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=1526398894 instance=ExtResource("8_r8")]
+transform = Transform3D(-0.89926, 0, 0.70780, 0, 1.14440, 0, -0.70780, 0, -0.89926, 173.42, 10.00, -85.87)
+
+[node name="SpruceC1" type="Node3D" parent="Props" unique_id=1441122042 instance=ExtResource("9_r9")]
+transform = Transform3D(1.04967, 0, -0.42265, 0, 1.13156, 0, 0.42265, 0, 1.04967, 31.90, 1.05, -152.97)
+
+[node name="Markers" type="Node3D" parent="." unique_id=423650286]
+
+[node name="LagoonCentre" type="Node3D" parent="Markers" unique_id=1488800233 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+site = "lagoon"
+part = "centre"
+
+[node name="WestStone" type="Node3D" parent="Markers" unique_id=1754343121 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.00, 0.00, -56.00)
+site = "lagoon"
+part = "stone"
+
+[node name="EastStone" type="Node3D" parent="Markers" unique_id=71351476 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 0.00, -56.00)
+site = "lagoon"
+part = "stone"
+
+[node name="LagoonSpring" type="Node3D" parent="Markers" unique_id=35381165 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -42.00)
+site = "lagoon"
+part = "spring"
+
+[node name="Causeway" type="Node3D" parent="Markers" unique_id=583187869 instance=ExtResource("11_r11")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, 96.00, 0.00, -68.00)
+site = "lagoon"
+rank = 1
+length = 40.0
+width = 4.2
+
+[node name="Seren" type="Node3D" parent="Markers" unique_id=285638720 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -93.00)
+resident = "tidekeeper"
+
+[node name="RegMoonpoolBasin" type="Node3D" parent="Markers" unique_id=810352320 instance=ExtResource("13_r13")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 142.00, 0.00, -96.00)
+region = "moonpool"

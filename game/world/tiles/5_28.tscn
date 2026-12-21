@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://7f9wkfa22iki2"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=567558432]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=291066801]
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=571808057 instance=ExtResource("2_r2")]
+transform = Transform3D(-1.10161, 0, -0.16581, 0, 1.11402, 0, 0.16581, 0, -1.10161, 167.28, 0.17, -160.66)
+
+[node name="Markers" type="Node3D" parent="." unique_id=840130681]
+
+[node name="NorthBeachHares" type="Node3D" parent="Markers" unique_id=177056940 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 180.00, 0.55, -104.00)
+creature = "hare"
+count = 3
+variant = "dune_hare"

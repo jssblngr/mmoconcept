@@ -107,7 +107,7 @@ func run():
 	check(book.fight.player.health==25 and book.debt==12,"solo depart adds debt")
 	check(book.fight.events.slice(-2)==["The font calls you home.",rule.on_depart],"depart lines")
 	check(not book.public_record().has("debt") and book.record().debt==12,"debt is private")
-	check(book.record().version==10,"archive version 10")
+	check(book.record().version==11,"archive version 11")
 	book.file = "user://solo.json"
 	check(book.save(),"solo save")
 
@@ -138,7 +138,7 @@ func run():
 		record.debt = bad
 		check(not book.archive.valid(record,Book.ITEMS,Book.LESSONS),"bad debt refused "+str(bad))
 	record.debt = 0.0
-	record.version = 11.0
+	record.version = 12.0
 	var future := "user://future.json"
 	var file := FileAccess.open(future,FileAccess.WRITE)
 	file.store_string(JSON.stringify(record))
@@ -161,7 +161,7 @@ func run():
 	q.balance = 100
 	b.fight.rng.seed = 123
 	for i in 10:
-		b.fight.bite(b.fight.at_den("ReedSouth"),Vector2.RIGHT)
+		b.fight.bite(b.fight.at_den("FarmEdge"),Vector2.RIGHT)
 		if q.health==0:
 			break
 	check(q.health==0,"May falls")
@@ -175,7 +175,7 @@ func run():
 	check(b.fight.player.health==25 and b.book.debt==20,"server depart adds debt")
 	check(b.fight.events.has(rule.on_depart),"server price line")
 	var saved_file = JSON.parse_string(FileAccess.get_file_as_string(b.book.file))
-	check(saved_file.debt==20.0 and saved_file.version==10.0,"server stores debt")
+	check(saved_file.debt==20.0 and saved_file.version==11.0,"server stores debt")
 	# Debt survives the server restarting.
 	w.leave("May")
 	w.leave("June")

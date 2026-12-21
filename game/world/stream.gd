@@ -10,9 +10,9 @@ extends Node3D
 # loads tile scenes; it reads world/baked only.
 
 const Map = preload("res://world/map.gd")
-const LOAD := 104.0
-const MUST := 72.0
-const FREE := 136.0
+const LOAD := 120.0
+const MUST := 80.0
+const FREE := 180.0
 
 var coast
 var map
@@ -28,7 +28,7 @@ var _clock := 0.0
 
 func _ready():
 	map = Map.shared()
-	if map.tiles.is_empty():
+	if not map.has_any_chunks():
 		return
 	# What lies beyond the built tiles (so an outer edge never shows sky)
 	# is drawn by vista.gd: the sea and the hills outside the region.
@@ -44,7 +44,7 @@ static func reach(p: Vector2,key: Vector2i) -> float:
 	return p.distance_to(p.clamp(area.position,area.end))
 
 func _process(dt: float):
-	if not map or map.tiles.is_empty():
+	if not map or not map.has_any_chunks():
 		return
 	_clock += dt
 	update(focus(),_clock<.25)
@@ -60,7 +60,7 @@ func update(p: Vector2,quick:=false):
 	for dy in range(-span,span+1):
 		for dx in range(-span,span+1):
 			var k := here+Vector2i(dx,dy)
-			if map.tiles.has(k) and not shown.has(k):
+			if map.has_chunk(k) and not shown.has(k):
 				keys.append(k)
 	for key in keys:
 		var d := reach(p,key)

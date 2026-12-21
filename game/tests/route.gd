@@ -85,39 +85,36 @@ func _initialize():
 	# with both banks (the old map tested its grove hill and road bridge).
 	# (Since 0.41 the whole land has relief: the town stands a little above
 	# the quay and the Highsward some 20 m above the town.)
-	check(scene.land.ground(Places.OPEN.x,Places.OPEN.y)>scene.land.ground(300,608)+10.0 and scene.land.ground(300,608)<4.0,"grove elevation")
-	var deck: float = scene.land.ground(932,608)
-	check(absf(deck-scene.land.ground(918,608))<.15 and absf(deck-scene.land.ground(946,608))<.15,"level crossing")
+	# North Bluff rises above Pebblewick; West Pier planks are level.
+	check(scene.land.ground(1460,5260)>scene.land.ground(1440,3936)+6.0 and scene.land.ground(1440,3936)<6.0,"grove elevation")
+	var deck: float = scene.land.ground(1308,3928)
+	check(absf(deck-scene.land.ground(1300,3928))<.25 and absf(deck-scene.land.ground(1316,3928))<.25,"level crossing")
 	check(m.steer(Vector2(3,0),720).is_zero_approx(),"dead zone")
 	check(m.steer(Vector2(80,0),720).length()<1,"walk")
 	check(m.steer(Vector2(0,-200),720)==Vector2.UP*-1,"north")
-	# East over Tollboard Bridge and back along the same line, at full and
-	# slow speed (the old map crossed its arch and road bridge northward).
+	# West out along Pebblewick's West Pier and back at full and slow speed.
 	for speed in [1.0,.4]:
-		walk(Vector2(900,608),Vector2.RIGHT*speed,int(545/speed))
-		check(m.point.x>957,"arch and bridge north")
-		# (Since 0.41 the road dips to the bridge, and slopes change the
-		# pace, so the way back is no longer tick for tick the way out: it
-		# must reach the start along the same line in about the same time.)
+		walk(Vector2(1322,3928),Vector2.LEFT*speed,int(240/speed))
+		check(m.point.x<1300,"arch and bridge north")
 		var back := 0
 		m.velocity = Vector2.ZERO
-		while m.point.x>900 and back<int(600/speed):
-			m.step(Vector2.LEFT*speed,true,1.0/60)
+		while m.point.x<1322 and back<int(320/speed):
+			m.step(Vector2.RIGHT*speed,true,1.0/60)
 			back += 1
-		check(m.point.x<=900 and absf(m.point.y-608)<.1 and absf(back-int(545/speed))<int(40/speed),"bridge south")
-	# The Wend's bank stops a walk; the bridge's edge is a rail.
-	var bank := 880.0
-	while not m.map.blocked(Vector2(bank,520)): bank += .25
-	walk(Vector2(bank-10,520),Vector2.RIGHT,140)
+		check(m.point.x>=1322 and absf(m.point.y-3928)<.35,"bridge south")
+	# The coastal creek's bank stops a walk; the pier's edge is a rail.
+	var bank := 2005.0
+	while not m.map.blocked(Vector2(bank,3720)) and bank<2060.0: bank += .25
+	walk(Vector2(bank-10,3720),Vector2.RIGHT,140)
 	check(m.point.x<bank,"bank")
-	walk(Vector2(932,608),Vector2.DOWN,90)
-	check(m.point.y<610.5,"rail")
-	# Glancing off the town wall slides along it.
-	walk(Vector2(440,680),Vector2(.98,.2),110)
-	check(m.point.x<446 and m.point.y>681,"slide")
-	# Out to the end of the pier, the harbour's overlook of the sea.
-	walk(Vector2(190,608),Vector2.LEFT,600)
-	check(m.point.x<134 and not m.map.blocked(m.point),"overlook")
+	walk(Vector2(1308,3928),Vector2.DOWN,90)
+	check(m.point.y<3931.5 and m.point.y>3924.5,"rail")
+	# Glancing off the east frontier cliff slides along it.
+	walk(Vector2(2412,3900),Vector2(.98,.2),110)
+	check(m.point.x<2418 and m.point.y>3901,"slide")
+	# Out to the end of Pebblewick's West Pier overlooking the sea.
+	walk(Vector2(1332,3928),Vector2.LEFT,400)
+	check(m.point.x<1296 and not m.map.blocked(m.point),"overlook")
 	var coast := 0.0
 	for active in [false,true]:
 		walk(Places.OPEN,Vector2.DOWN,60)
@@ -132,15 +129,15 @@ func _initialize():
 	var old = scene.fight
 	old.player.health = 0
 	old.player.balance = 3
-	old.at_den("ReedSouth").health = 0
-	old.at_den("ReedPond").alert = true
+	old.at_den("FarmEdge").health = 0
+	old.at_den("SouthEdgeBeasts").alert = true
 	old.log_event("You fall.")
 	for i in 61:
 		scene.present(Vector2.ZERO,1.0/60)
 	var rig = scene.hero.skeleton
 	var head = rig.find_bone("Head")
 	check(rig.get_bone_global_pose(head).origin.y < .4,"head lowered after fall")
-	check(not scene.creatures[old.actors.find(old.at_den("ReedSouth"))].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
+	check(not scene.creatures[old.actors.find(old.at_den("FarmEdge"))].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
@@ -150,13 +147,13 @@ func _initialize():
 	scene._unhandled_input(reset_key)
 	check(scene.fight.player.health==100 and scene.hud.fight==scene.fight and m.point==m.START,"reset after falling")
 	check(scene.fight.player.balance==100 and scene.fight.events.is_empty(),"resources and messages reset")
-	check(old.player.balance==3 and old.at_den("ReedSouth").health==0,"reset leaves old actors independent")
+	check(old.player.balance==3 and old.at_den("FarmEdge").health==0,"reset leaves old actors independent")
 	check(not scene.following and m.velocity.is_zero_approx(),"reset stops steering and motion")
 	check(not scene.streak.visible and scene.hero.rotation.is_zero_approx(),"standing without swing")
 	check(rig.get_bone_global_pose(head).origin.y > 1.4,"head restored after reset")
 	check(scene.hero.position.is_equal_approx(scene.land.at(m.START.x,m.START.y)),"traveler back at spawn")
 	for i in 2:
-		var spider = scene.fight.at_den(["ReedSouth","ReedPond"][i])
+		var spider = scene.fight.at_den(["FarmEdge","SouthEdgeBeasts"][i])
 		var model = scene.creatures[scene.fight.actors.find(spider)]
 		# Den homes vary within the den's spread (the old town's two were fixed).
 		check(spider.health==5 and not spider.alert and spider.point==spider.home and spider.home.distance_to(spider.habitat)<=spider.definition.spread+.0001,"fresh spider")

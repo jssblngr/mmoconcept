@@ -8,8 +8,8 @@ const Places = preload("res://tests/places.gd")
 const Residents = preload("res://residents.gd")
 var failures := 0
 var map = Motion.new()
-# The middle of Tollboard Bridge's deck (the old map used its road bridge).
-const DECK := Vector2(932,608)
+# The middle of Pebblewick's West Pier deck over the bay.
+const DECK := Vector2(1308,3928)
 
 # Where to stand to talk to a resident; for Sella, inside the font's ring,
 # as the old (48, 22) was.

@@ -425,7 +425,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":10,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":11,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -496,9 +496,9 @@ func restore_record(data):
 	if fight and checkpoint:
 		var c := checkpoint
 		var spot := Vector2(c.x,c.n)
-		# Before 9 every place was on the retired code-built map: wake at the
-		# font of the new world with everything else kept.
-		if data.version<9:
+		# Before 11 every place was on the retired Kettlewick/Tallowquay maps:
+		# wake at Pebblewick's font with everything else kept.
+		if data.version<11:
 			spot = fight.motion.START
 		fight.motion.point = fight.motion.resume(spot)
 		var p = fight.player

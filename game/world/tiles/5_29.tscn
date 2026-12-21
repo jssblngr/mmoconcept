@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ootvwoz3wsuc3"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://bh0h6xhasakpv" path="res://props/rocks/mossy_rock_a.tscn" id="2_r2"]
+
+[node name="Tile" type="Node3D" unique_id=1396491795]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=650842527]
+
+[node name="MossyRockA1" type="Node3D" parent="Props" unique_id=1845523000 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.31795, 0, 0.80475, 0, 0.86528, 0, -0.80475, 0, -0.31795, 172.15, 0.16, -33.04)

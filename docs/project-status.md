@@ -1,8 +1,42 @@
-# The Clearing · POC 0.41 · Verticality
+# The Clearing · POC 0.42 · The Penobay Reach (Stage 1)
+
+## 0.42 · The Penobay Reach (Stage 1) · 20 December
+
+Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake version 6**). Existing 0.41 saves (`archive < 11`) migrate automatically to Pebblewick's Font (`(1438.5, 3934.5)`) with all training, clothes, glints, and progress preserved. Client and server update together.
+
+**Two-layer world & 192 m pipeline.**
+- **Regional canvas:** 36 × 44 grid of **192 m × 192 m** tiles (`6,912 × 8,448 m`), with gross regional relief (`game/world/relief.png`, 864 × 1056) and macro ground (`game/world/macro_ground.png`, 1728 × 2112) faithfully following the coastline, Aroo's River, Saint Jonn's River, uplands, and southern marsh of the [regional map](art/concepts/maps/penobay-reach.png). See [generated overview](art/penobay-overview.png).
+- **On-demand server chunking:** The server boots from `world/baked/index.json` (16 KB) and wakes only 3 × 3 chunks around active players (evicting idle chunks after 30 s). Baked world size for all 236 Stage 1 tiles is 3.9 MB (compact RLE ground + delta-RLE heights).
+- **Client streaming & LOD:** Each 192 m tile renders as a 3 × 3 grid of 64 m sub-meshes for frustum culling, and props apply runtime `visibility_range_end` (75 m plants/goods, 130 m medium, 200–260 m buildings/trees/coastal). The distant horizon mesh (`vista.gd`) uses a 48 m step (~25k vertices) for fast startup.
+
+**Stage 1 playable areas (using the 87 CC0 workshop props).**
+- **Pebblewick** (`7_20` / `6_20`, matching [pebblewick.jpg](art/concepts/maps/pebblewick.jpg)): West Pier with flush planks, rowboats, fish rack and Tarn; Village Green with Fountain/Font and Sella; *The Salt and Lantern* tavern; Unofficial Mayor's House + notice board; Healer's Moonstone Shrine gazebo (Ena); Starter Fighter's Yard corral (Kest, Orla, Hale); Adventurer Tents & campfire (Bram); fisher cottages and clear dirt roads north, east, and south.
+- **North Farms & South Farms** (`7–9`, `15–25`, ~1.6–2.0 min from Pebblewick): Cultivated fields, wooden fences, barns/cottages, farm tracks, starter dens, and stubbed surface **Redjaw Hive** entrances (`burrow_mound` at the north edge of North Farms + hidden rocky crack in South Farms).
+- **North Beach → Moonpool Basin (NW, ~2.45 km, ~6.3 min):** Coastal route with landmarks every ~1.2–1.5 min leading to the circular two-stone tidal lagoon (`7_31`, south-to-north rising causeway and Seren).
+- **South Beach → Smuggler's Rest (SW, ~2.30 km, ~5.9 min) & Ebbrock (offshore W):** Coastal route to Wick's hidden sea cove and the `LowTide` (Pathfinding 2) path out to Ommet on Ebbrock (`4_10`).
+- **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Varn, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
+
+**Explicitly skipped in Stage 1:** No new creature or character models, no 18-node Class Web / new skills / crafting / underground Redjaw Hive layer, and no hand-dressing of Cedarhearth, Fort Rostock, Tamarak, or the 5-lake chain.
+
+[Architecture](technical-architecture.md#042--the-penobay-reach-stage-1) · [Tests](playtesting.md#042--the-penobay-reach-stage-1) · [Penobay Reach Design](penobay-reach.md)
+
+**Mac playtest route (10–15 minutes).**
+1. In GitHub Desktop pull `main`, open `game/project.godot` in Godot 4.7.2 and press **F5**. Confirm fast startup and that existing saves relocate cleanly to Pebblewick's Font.
+2. Press **F3** and tour **Pebblewick**: walk west down to the West Pier (check flush planks, boats, surf), back across the Village Green past *The Salt and Lantern* and the Moonstone Shrine, and east to the Fighter's Yard and Bram's tents. Note FPS on the M1 Air (target 60 FPS) and prop pop-in distances.
+3. Head north into **North Farms** (find the northern `burrow_mound` stub), then cut west to **North Beach** and follow the coastal landmarks north to **Moonpool Basin** (~6 min) — check landmark pacing, coastline readability, and the distant vista horizon.
+4. Or head south through **South Farms** (find the rocky crack stub) and **South Beach** to **Smuggler's Rest** and **Ebbrock** (~6 min), and check the blocked **East Frontier Gate** toward Fort Rostock.
+
+**Tested here (Linux, Godot 4.7.2).**
+- Full rebake: `Baked 236 tiles · problems 0`.
+- All 7 core gameplay suites (`route`, `combat`, `traveler`, `hunt`, `replay`, `settlement`, `care`), `workshop` (including 0.000000 m parity across the 192 m tile seam), `chunking` (lazy boot, chunk wake/eviction, geography, v10→v11 migration), `teachers`, `ways`, `lagoon`, `group`, `untraining`, `departure`, `raising`, `accounts`, `sharing`, `select` — all 0 failures.
+- Multi-process & isolated storage scripts: `sh tools/life.sh`, `sh tools/shared.sh` (`Shared failures 0`), and `sh tools/online.sh` (`Online failures 0` twice) all passed.
+- Seven 1280 × 720 Linux software renders (`docs/art/penobay/*.jpg`, Mesa llvmpipe via `tests/penobay_views.gd`) inspected at play zoom: 36–82 draw calls, 265k–391k primitives across Pebblewick Green, West Pier, Fighter's Yard, North Farms, Moonpool Basin, Smuggler's Rest, and the East Frontier Gate.
+
+**Still needs Mac playtesting.** M1 Air 60 FPS frame pacing, prop LOD fade-out feel, mouse steering on the new coastal slopes, soundscape transitions across Penobay Reach, and visual polish/scale impressions in live play.
 
 ## Penobay Reach world & class direction · 20 December
 
-Worldbuilding, concept maps and class-web direction for the upcoming world redesign are recorded in [The Penobay Reach](penobay-reach.md), with the [regional map](art/concepts/maps/penobay-reach.png) and [Pebblewick village map](art/concepts/maps/pebblewick.jpg). Documentation and concept art only; the playable build remains 0.41 below.
+Worldbuilding, concept maps and class-web direction for the redesign are recorded in [The Penobay Reach](penobay-reach.md), with the [regional map](art/concepts/maps/penobay-reach.png) and [Pebblewick village map](art/concepts/maps/pebblewick.jpg).
 
 ## Elves · solo preview
 

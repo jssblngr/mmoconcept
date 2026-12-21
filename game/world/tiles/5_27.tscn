@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://abdaxfz6d16v0"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="5_r5"]
+
+[node name="Tile" type="Node3D" unique_id=1054252482]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=155296493]
+
+[node name="SpruceC1" type="Node3D" parent="Props" unique_id=1972661370 instance=ExtResource("2_r2")]
+transform = Transform3D(0.98428, 0, 0.37843, 0, 1.05452, 0, -0.37843, 0, 0.98428, 149.38, 0.86, -30.11)
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=1795348891 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.39160, 0, 1.07481, 0, 1.14393, 0, -1.07481, 0, -0.39160, 128.23, 0.15, -69.67)
+
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=1895885447 instance=ExtResource("4_r4")]
+transform = Transform3D(0.49374, 0, 0.71631, 0, 0.86999, 0, -0.71631, 0, 0.49374, 144.08, 0.73, -18.64)
+
+[node name="MossyRockB2" type="Node3D" parent="Props" unique_id=1133929064 instance=ExtResource("4_r4")]
+transform = Transform3D(-1.02437, 0, 0.04307, 0, 1.02527, 0, -0.04307, 0, -1.02437, 168.67, 0.93, -150.83)
+
+[node name="SpruceC2" type="Node3D" parent="Props" unique_id=658731806 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.70484, 0, -0.59661, 0, 0.92343, 0, 0.59661, 0, -0.70484, 152.02, 0.55, -121.67)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1584490524]
+
+[node name="RegNorthBeachN" type="Node3D" parent="Markers" unique_id=1135428574 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 190.00, 1.54, -166.00)
+region = "north_shore"

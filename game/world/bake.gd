@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 5
+const VERSION := 6
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -64,7 +64,7 @@ static func source(key: Vector2i,problems: Array[String],folder:=Map.SOURCES) ->
 			problems.append("world/tiles/%s_%s.png could not be opened. Save it again as a PNG." % [Map.tile_name(key),which])
 			continue
 		if image.get_width()!=Ground.PIXELS or image.get_height()!=Ground.PIXELS:
-			problems.append("world/tiles/%s_%s.png is %d × %d pixels. It must be %d × %d (one pixel is half a metre). Start from world/tiles/blank_%s.png." % [Map.tile_name(key),which,image.get_width(),image.get_height(),Ground.PIXELS,Ground.PIXELS,which])
+			problems.append("world/tiles/%s_%s.png is %d × %d pixels. It must be %d × %d (one pixel is one metre). Start from world/tiles/blank_%s.png." % [Map.tile_name(key),which,image.get_width(),image.get_height(),Ground.PIXELS,Ground.PIXELS,which])
 			continue
 		if which=="ground":
 			out[0] = Ground.classify(image)
@@ -260,13 +260,7 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 	var all := sources.duplicate()
 	all[key] = own
 	var posts := Ground.posts(key,all)
-	var rows := []
-	for j in Ground.POSTS:
-		var row := []
-		for i in Ground.POSTS:
-			row.append(int(round(posts[j*Ground.POSTS+i]*100)))
-		rows.append(row)
-	data["heights"] = rows
+	data["heights"] = Ground.write_heights(posts)
 	for group in ["circles","groups","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
 	# Concealed ways (0.40): written only on tiles that have one.
@@ -336,7 +330,7 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 		if MARKERS.has(path):
 			var kind: String = MARKERS[path]
 			if not inside:
-				problems.append('%s, %s marker "%s" is outside the tile. Move it back inside the 64 m square.' % [Map.label(key),kind,name])
+				problems.append('%s, %s marker "%s" is outside the tile. Move it back inside the 192 m square.' % [Map.label(key),kind,name])
 				continue
 			var spot := [snappedf(at.x,.001),snappedf(at.y,.001)]
 			match kind:
@@ -376,21 +370,21 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 	if not path in found.used:
 		found.used.append(path)
 	if not inside:
-		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 64 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
+		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 192 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
 		return
 	var entry: Dictionary = manifest.get(path,{})
 	if node.has_method("deck"):
 		var size: Vector2 = node.deck()
 		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
 		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
-			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
+			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
 		else:
 			found.decks.append([t,size.x,size.y,node.deck_top()])
 	if node.has_method("ramp"):
 		var size: Vector3 = node.ramp()
 		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
 		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
-			problems.append('%s, prop "%s" reaches past the edge of the tile. A stair or platform only carries travellers inside its own tile: move it so all of it is inside the 64 m square.' % [Map.label(key),node.name])
+			problems.append('%s, prop "%s" reaches past the edge of the tile. A stair or platform only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
 		else:
 			found.ramps.append([t,size.x,size.y,size.z])
 		# Its rails block; a stair without rails blocks nothing.
@@ -621,8 +615,83 @@ static func refresh(force:=false) -> Array[String]:
 				cache.erase(Map.tile_name(key))
 	if todo:
 		write_cache(cache)
+	write_index()
 	Map.reread()
 	return problems
+
+# Lightweight world index (0.42): lets server and clients boot from index.json
+# and load/evict individual 192 m chunks on demand.
+static func write_index(folder:=Map.BAKED):
+	var keys := Map.baked_files(folder)
+	if keys.is_empty():
+		return
+	var hashing := HashingContext.new()
+	hashing.start(HashingContext.HASH_SHA256)
+	var tiles_arr := []
+	var dens := []
+	var residents := []
+	var regions := []
+	var arrivals := []
+	var fonts := []
+	var ways := []
+	var sites := []
+	var ext := Rect2()
+	var first := true
+	for key in keys:
+		var path: String = folder+Map.tile_name(key)+".json"
+		var raw := FileAccess.get_file_as_string(path)
+		hashing.update(Map.tile_name(key).to_utf8_buffer())
+		hashing.update(raw.replace("\r\n","\n").to_utf8_buffer())
+		var data := parse(raw)
+		if data.is_empty():
+			continue
+		var tk := [key.x,key.y]
+		tiles_arr.append(tk)
+		var area := Rect2(Map.origin(key),Vector2.ONE*Map.TILE)
+		ext = area if first else ext.merge(area)
+		first = false
+		for d in data.get("dens",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			dens.append(e)
+		for d in data.get("residents",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			residents.append(e)
+		for d in data.get("regions",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			regions.append(e)
+		for d in data.get("arrivals",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			arrivals.append(e)
+		for d in data.get("fonts",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			fonts.append(e)
+		for d in data.get("ways",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			ways.append(e)
+		for d in data.get("sites",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			sites.append(e)
+	var idx := {
+		"format":Map.FORMAT,
+		"digest":hashing.finish().hex_encode(),
+		"extent":[ext.position.x,ext.position.y,ext.size.x,ext.size.y],
+		"tiles":tiles_arr,
+		"dens":dens,
+		"residents":residents,
+		"regions":regions,
+		"arrivals":arrivals,
+		"fonts":fonts,
+		"ways":ways,
+		"sites":sites,
+	}
+	write_if_changed(folder+Map.INDEX,JSON.stringify(idx,"\t")+"\n")
 
 # For the workshop suite: every committed bake matches a fresh bake of its
 # tile, and every tile has one. Nothing is written.

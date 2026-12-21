@@ -104,19 +104,15 @@ func beside(motion,id: String) -> Vector2:
 			return place+offset
 	return motion.resume(place+Vector2(0,1.25))
 
-# The Wend's open water beside Tollboard Bridge: [west edge, east edge].
-func wend(motion) -> Vector2:
-	var west := 880.0
-	while not motion.map.blocked(Vector2(west,602)) and west<990: west += .25
-	var east := west
-	while motion.map.blocked(Vector2(east,602)): east += .25
-	return Vector2(west,east)
+# Pebblewick's West Pier deck over the bay: [west deck start, shoreline].
+func wend(_motion) -> Vector2:
+	return Vector2(1308.0,1322.0)
 
 # Where Thorn waits while Mara does her errands: within sight (50 m) of
-# every shop, 30 m from Sella and so out of earshot there, as the old yard was.
-const WAIT := Vector2(270,608)
+# every village shop, >30 m from Sella and so out of earshot there.
+const WAIT := Vector2(1446,3964)
 
-# A doorway-like spot on the Highsward green for the pull test.
+# A doorway-like spot on the open meadow for the pull test.
 const DOOR := Places.OPEN+Vector2(0,10)
 
 func run():
@@ -214,7 +210,7 @@ func run():
 		coast.respond("aid")
 		await until(func():return coast.fight.player.health>=100,"care")
 	else:
-		await until(func():return net.others[buddy].clothing==["fern","","flax","slate","",true],"other mantle")
+		await until(func():return net.others.has(buddy) and net.others[buddy].clothing==["fern","","flax","slate","",true],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
 		net.send("say","","Out of earshot")
 		await until(func():return spoken().size()==3,"speaker echo")
@@ -300,7 +296,7 @@ func run():
 	await until(func():return kept().get("practice")==(136 if lead else 100) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	var water := wend(coast.motion)
-	await until(func():return coast.motion.point.x>water.x-3 and net.others[buddy].point.x>water.x-3,"pump approach")
+	await until(func():return absf(coast.motion.point.x-(water.x-2))<2 and net.others.has(buddy) and absf(net.others[buddy].point.x-(water.x-2))<2,"pump approach")
 	await until(func():return net.others[buddy].clothing[2]==("white" if lead else "flax"),"companion shirt")
 	for i in 215:
 		coast.following = true
@@ -442,8 +438,8 @@ func stage_hunt():
 	a.halt()
 	b.halt()
 	var water := wend(m)
-	m.point = Vector2(water.x-2,608.6)
-	b.fight.motion.point = Vector2(water.x-2,607.4)
+	m.point = Vector2(water.x-2,3928.6)
+	b.fight.motion.point = Vector2(water.x-2,3927.4)
 	await until(func():return seen("Maracross") and seen("Thorncross"),"both crossed")
 	await settle()
 	a.halt()

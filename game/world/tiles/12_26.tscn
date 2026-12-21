@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://eyszt9w7j6473"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://dc77fmx5skaon" path="res://props/buildings/palisade_wall.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://cn8r1p5dypo0j" path="res://props/plants/fern_a.tscn" id="5_r5"]
+
+[node name="Tile" type="Node3D" unique_id=234217327]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1741652726]
+
+[node name="PalisadeWall1" type="Node3D" parent="Props" unique_id=288022707 instance=ExtResource("2_r2")]
+transform = Transform3D(0.86603, 0, -0.50000, 0, 1.00000, 0, 0.50000, 0, 0.86603, 1.00, 10.76, -68.00)
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=955047619 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.54708, 0, -0.79944, 0, 0.96871, 0, 0.79944, 0, -0.54708, 61.10, 11.14, -31.67)
+
+[node name="SpruceB1" type="Node3D" parent="Props" unique_id=675545502 instance=ExtResource("4_r4")]
+transform = Transform3D(1.02926, 0, -0.43394, 0, 1.11700, 0, 0.43394, 0, 1.02926, 24.86, 10.95, -54.73)
+
+[node name="SpruceA2" type="Node3D" parent="Props" unique_id=1521530486 instance=ExtResource("3_r3")]
+transform = Transform3D(1.03539, 0, 0.08672, 0, 1.03902, 0, -0.08672, 0, 1.03539, 108.41, 11.56, -47.26)
+
+[node name="FernA1" type="Node3D" parent="Props" unique_id=892276034 instance=ExtResource("5_r5")]
+transform = Transform3D(1.18833, 0, 0.09370, 0, 1.19202, 0, -0.09370, 0, 1.18833, 105.60, 11.56, -50.33)
+
+[node name="SpruceB2" type="Node3D" parent="Props" unique_id=164444208 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.71199, 0, -0.75477, 0, 1.03759, 0, 0.75477, 0, -0.71199, 18.88, 10.81, -34.76)

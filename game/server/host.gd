@@ -148,7 +148,7 @@ func start(args):
 	started = true
 	log_line("Kettlewick listening %s UDP %d · %s · %s registration · data %s" % [settings.values.bind_address,settings.values.port,Protocol.version(),settings.values.registration,ProjectSettings.globalize_path(vault.root)])
 	var tiles = preload("res://world/map.gd").shared()
-	log_line("World tiles %d · tile check %s" % [tiles.tiles.size(),Protocol.map_digest().left(12)])
+	log_line("World tiles %d (%d awake) · tile check %s" % [maxi(tiles.tile_keys.size(),tiles.tiles.size()),tiles.tiles.size(),Protocol.map_digest().left(12)])
 	if not vault.accounts and settings.values.registration=="invite":
 		log_line("No accounts yet. Type invite and press Return to make the first invitation code.")
 	log_line("Type help for commands. Type stop to save and close.")

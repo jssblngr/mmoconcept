@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d3oep150zdga2"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=1527206344]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=833969956]
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=1066532792 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.60922, 0, -0.86746, 0, 1.06002, 0, 0.86746, 0, -0.60922, 143.58, 0.28, -95.46)
+
+[node name="BirchA1" type="Node3D" parent="Props" unique_id=531513732 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.95007, 0, 0.62558, 0, 1.13753, 0, -0.62558, 0, -0.95007, 132.96, 0.29, -150.39)
+
+[node name="BirchA2" type="Node3D" parent="Props" unique_id=543249086 instance=ExtResource("3_r3")]
+transform = Transform3D(0.14500, 0, 0.95052, 0, 0.96152, 0, -0.95052, 0, 0.14500, 134.44, 0.19, -116.46)

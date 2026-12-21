@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://p8rt5itvc5e81"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=235826885]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=260695086]
+
+[node name="StumpA1" type="Node3D" parent="Props" unique_id=968895027 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.77873, 0, -0.59156, 0, 0.97794, 0, 0.59156, 0, -0.77873, 172.76, 0.63, -38.66)
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=1465639789 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.97482, 0, -0.24077, 0, 1.00411, 0, 0.24077, 0, -0.97482, 167.24, 0.45, -39.35)
