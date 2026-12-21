@@ -136,6 +136,9 @@ static func variant(style: String) -> Dictionary:
 			result.skin = rig.get_node("Hands").skin
 			for bone in ["ArmL","ArmR","ElbowL","ElbowR","HandL","HandR"]:
 				result.arms[bone] = rig.get_bone_rest(rig.find_bone(bone)).origin
+		if library.has("DrapedPlaits"):
+			for piece in ["LoosePlaits","DrapedPlaits","Hair","CapeHair"]:
+				preload("res://braid_motion.gd").mark(library[piece],piece.ends_with("Hair"),piece=="CapeHair")
 		result.parts = library
 		result.material = material
 		model.free()
@@ -176,6 +179,8 @@ static func build(names: Array, palette: Dictionary, shirt: String, pants: Strin
 	if "Hair" in pieces and library.has("DrapedPlaits"):
 		# Rest the braids on the brooch or directly on the tunic when uncovered.
 		pieces.append("DrapedPlaits" if matching or "Yoke" in pieces else "LoosePlaits")
+		if "Train" in pieces:
+			pieces[pieces.find("Hair")] = "CapeHair"
 	if "Hood" in pieces and matching and library.has("RaisedMantle"):
 		pieces[pieces.find(mantle)] = "RaisedMantle"
 	elif "Hood" not in pieces and not matching and tide and palette.has("mantle"):

@@ -19,6 +19,8 @@ var time := 0.0
 var fallen := 0.0
 var reaction := 1.0
 var previous_flash := 0.0
+const BraidMotion = preload("res://braid_motion.gd")
+var braids: BraidMotion
 var drape := preload("res://mantle_motion.gd").new()
 var cape_bone := -1
 var cape_amount := 0.0
@@ -148,6 +150,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		outfit_motion.apply(self,moving,run,layer)
 		if outfit_motion.cut:
 			outfit_motion.follow(self,dt)
+	if braids and not hooded:
+		braids.advance(skeleton.get_node("Outfit"),skeleton,travel,rotation.y,dt if fallen<=0 else 0.)
 	if hood_motion and hooded:
 		hood_motion.advance(skeleton,travel,rotation.y,dt)
 
@@ -346,6 +350,7 @@ func redress_preview():
 		dress.callv(again)
 
 func clear_grip():
+	braids = null
 	hood_motion = null
 	outfit_motion = null
 	cloak_cut = 0
@@ -370,6 +375,8 @@ func preview_fern(mode: int):
 	if mode:
 		Fern.bind_fingers(skeleton)
 		var fit := Fern.variant(STYLES[mode])
+		if fit.parts.has("DrapedPlaits"):
+			braids = BraidMotion.new(skeleton)
 		if paired_preview():
 			outfit_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
 		for bone in fit.arms:
@@ -502,6 +509,8 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	else:
 		outfit.mesh = Character.build(body,names,palette)
 	var fit := Fern.variant(style) if fern_preview else {}
+	if braids and hooded:
+		braids.reset(outfit)
 	var dynamic_hood := hooded and (fit.has("hood_skin") if fern_preview else Character.pieces(body).has("@hood_skin"))
 	if dynamic_hood and not hood_motion:
 		hood_motion = preload("res://hood_motion.gd").new(skeleton)

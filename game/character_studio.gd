@@ -56,7 +56,7 @@ func _ready():
 		studies.append(LABELS[key]+"  /  "+key if LABELS.has(key) else key)
 	setup_stage()
 	layout_controls()
-	model.select(maxi(0,studies.find("Dwarf M  /  Bracken")))
+	model.select(model.get_item_index(studies.find("Dwarf M  /  Bracken")))
 	choose_model(model.selected)
 	set_playing(true)
 
@@ -157,9 +157,20 @@ func layout_controls():
 	left.custom_minimum_size.x = 291
 	label(left,"T H E   C L E A R I N G",12,GOLD)
 	label(left,"Character studio",26,PALE)
-	options(left,model,studies,choose_model)
+	options(left,model,[],choose_model)
+	# Keep the original item IDs when interleaving the two model catalogs.
+	var titles := studies.duplicate()
 	for title in ORIGINAL:
-		model.add_item(title+"  /  Original")
+		titles.append(title+"  /  Original")
+	var races := {}
+	for id in titles.size():
+		var race: String = titles[id].get_slice(" ",0)
+		if not races.has(race):
+			races[race] = []
+		races[race].append(id)
+	for race in races:
+		for id in races[race]:
+			model.add_item(titles[id],id)
 	var arrows := box(left)
 	for direction in [-1,1]:
 		button(arrows,"Previous" if direction<0 else "Next",step_model.bind(direction)).size_flags_horizontal = SIZE_EXPAND_FILL
@@ -253,11 +264,12 @@ func choose_model(index: int):
 		actor.free()
 	actor = Traveler.new()
 	viewport.add_child(actor)
-	study = index*2+1 if index<studies.size() else 0
+	var model_id := model.get_item_id(index)
+	study = model_id*2+1 if model_id<studies.size() else 0
 	if study:
 		actor.preview_fern(study)
 	else:
-		actor.set_body(Wardrobe.BODIES[index-studies.size()])
+		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
 	fixed = actor.body=="human_new" or Character.FINE.has(actor.body)
 	for slot in slots:
 		var field: OptionButton = slots[slot]

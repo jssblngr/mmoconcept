@@ -6,8 +6,37 @@ uniform sampler2D face : source_color, filter_linear_mipmap_anisotropic, repeat_
 
 #include "res://art/mantle_motion.gdshaderinc"
 
+instance uniform vec3 left_ear : instance_index(3) = vec3(0.0);
+instance uniform vec3 left_collar : instance_index(4) = vec3(0.0);
+instance uniform vec3 left_tie : instance_index(5) = vec3(0.0);
+instance uniform vec3 left_tip : instance_index(6) = vec3(0.0);
+instance uniform vec3 right_ear : instance_index(7) = vec3(0.0);
+instance uniform vec3 right_collar : instance_index(8) = vec3(0.0);
+instance uniform vec3 right_tie : instance_index(9) = vec3(0.0);
+instance uniform vec3 right_tip : instance_index(10) = vec3(0.0);
+instance uniform vec3 nape : instance_index(11) = vec3(0.0);
+instance uniform vec3 back_collar : instance_index(12) = vec3(0.0);
+instance uniform vec3 back_plait : instance_index(13) = vec3(0.0);
+instance uniform vec3 back_tie : instance_index(14) = vec3(0.0);
+instance uniform vec3 back_tip : instance_index(15) = vec3(0.0);
+
+// Piecewise interpolation along each braid, with a pinned scalp.
+vec3 plait(float t, vec3 a, vec3 b, vec3 c, vec3 d) {
+	if (t < 1.0) return a * t;
+	if (t < 2.0) return mix(a,b,t-1.0);
+	if (t < 3.0) return mix(b,c,t-2.0);
+	return mix(c,d,t-3.0);
+}
+
 void vertex() {
-	if (UV2.x < 2.5) VERTEX += cloth_offset(COLOR.a);
+	if (UV2.x < -1.5) {
+		VERTEX += cloth_back * UV.y;
+		VERTEX += UV.x > 4.0 ? mix(back_tie,back_tip,UV.x-4.0)
+			: plait(UV.x,nape,back_collar,back_plait,back_tie);
+	} else if (UV2.x < -0.5) {
+		VERTEX += UV.y < 0.5 ? plait(UV.x,left_ear,left_collar,left_tie,left_tip)
+			: plait(UV.x,right_ear,right_collar,right_tie,right_tip);
+	} else if (UV2.x < 2.5) VERTEX += cloth_offset(COLOR.a);
 }
 
 void fragment() {
@@ -26,6 +55,13 @@ void fragment() {
 	}
 	int dye = int(floor((UV2.y + 0.01) * 0.5));
 	float polish = UV2.y - float(dye) * 2.0;
+	if (UV2.x < -0.5) {
+		// Strand coordinates follow the weaving locks. Filter fine grain at distance.
+		float fiber = UV2.y * 41.0;
+		float detail = 1.0 - smoothstep(1.0, 3.0, fwidth(fiber));
+		base *= 1.0 + detail * (0.17 * sin(fiber) + 0.08 * sin(1.7 * fiber));
+		polish = 0.0;
+	}
 	float value = dot(base, vec3(0.30, 0.59, 0.11));
 	if (dye == 1) base = value * vec3(1.3, 0.16, 0.06);
 	if (dye == 2) base = value * vec3(1.9, 1.85, 1.68);

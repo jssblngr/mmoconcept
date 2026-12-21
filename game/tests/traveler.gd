@@ -17,6 +17,7 @@ func check(ok: bool, label: String):
 
 func run():
 	check_mantle_motion()
+	check_braids()
 	for mode in [Traveler.FERN_CONCEPT,Traveler.TIDE_CONCEPT,Traveler.ZO_CONCEPT,Traveler.THOOM_CONCEPT,
 			Traveler.STARS_CONCEPT,Traveler.RUST_CONCEPT,Traveler.BRACKEN_CONCEPT,Traveler.ASTER_CONCEPT,
 			Traveler.CAIRN_CONCEPT,Traveler.RIPPLE_CONCEPT]:
@@ -459,3 +460,52 @@ func check_mantle_motion():
 		check(spring.swing==Vector3.ZERO and spring.rate==Vector3.ZERO,"reset after a pause")
 	spring.advance(Vector3.FORWARD*100,0,DT)
 	check(spring.swing==Vector3.ZERO,"ignore position corrections")
+
+func check_braids():
+	var actor := Traveler.new()
+	root.add_child(actor)
+	var state := Player.new()
+	for mode in [Traveler.CAIRN_CONCEPT,Traveler.CAIRN_GEAR]:
+		actor.preview_fern(mode)
+		actor.dress("","")
+		actor.pose(Vector2.ZERO,0.,state,false)
+		var peaks := [[0.,0.,0.,0.],[0.,0.,0.,0.],[0.,0.,0.,0.,0.]]
+		var difference := 0.
+		var strands := actor.braids.strands
+		for frame in 90:
+			actor.rotation.y = frame*.014
+			actor.pose(Vector2.UP*4.1*DT,DT,state,false)
+			for strand in strands:
+				var rear: bool = strand.id==2
+				var fit := Traveler.BraidMotion.BACK_FIT if rear else Traveler.BraidMotion.FRONT_FIT
+				for i in strand.offsets.size():
+					var pos: Vector3 = strand.offsets[i]
+					var peak: Array = peaks[strand.id]
+					peak[i] = maxf(peak[i],pos.length())
+					check(pos.length()<=fit[i].x+.00001,"bounded braid motion")
+					check(pos.z>=0. if rear else pos.z<=0.,"braid stays outside support")
+			difference = maxf(difference,strands[0].offsets[-1].distance_to(strands[1].offsets[-1]))
+		for peak in peaks:
+			check(peak.min()>.0001 and peak[-1]>peak[0],"full braid moves with stronger tip response")
+		check(difference>.005,"independent front braids")
+		actor.pose(Vector2.ZERO,DT,state,false)
+		for strand in strands:
+			check(strand.offsets[-1].length()>.0001,"braid follows stop")
+		for frame in 150:
+			actor.pose(Vector2.ZERO,DT,state,false)
+		for strand in strands:
+			for offset in strand.offsets:
+				check(offset.length()<.002,"braid settles")
+		actor.pose(Vector2.UP,1.,state,false)
+		check(not actor.braids.tracking,"skip discontinuous frame")
+	actor.dress("ember","")
+	for frame in 10:
+		actor.pose(Vector2.UP*.06,DT,state,false)
+	actor.dress("ember","","white","oat","surf",true)
+	check(not actor.braids.tracking,"hood resets braids")
+	for strand in actor.braids.strands:
+		for offset in strand.offsets:
+			check(offset==Vector3.ZERO,"hood clears each link")
+	actor.preview_fern(Traveler.ZO_CONCEPT)
+	check(actor.braids==null,"no braid driver on other outfits")
+	actor.free()

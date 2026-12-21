@@ -15,11 +15,21 @@ func run():
 	root.add_child(studio)
 	await process_frame
 	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size(),"model list")
+	var groups := []
 	for index in studio.model.item_count:
 		studio.model.select(index)
 		studio.choose_model(index)
 		studio.reset_outfit()
 		var actor = studio.actor
+		var race: String = studio.model.text.get_slice(" ",0)
+		if groups.is_empty() or groups.back()!=race:
+			check(race not in groups,"contiguous race group "+race)
+			groups.append(race)
+		if studio.study:
+			check(studio.model.text.ends_with(studio.Traveler.STYLES[studio.study]),"study matches label")
+		else:
+			var original: int = studio.Wardrobe.BODIES.find(actor.body)
+			check(original>=0 and studio.model.text==studio.ORIGINAL[original]+"  /  Original","original matches label")
 		print(studio.model.text)
 		if actor.zo_preview():
 			var rig: Skeleton3D = actor.skeleton
