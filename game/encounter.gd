@@ -37,6 +37,7 @@ class Creature:
 	var habitat: Vector2
 	var den: Vector2
 	var returning := false
+	var just_spawned := false
 	var patrol_goal: Vector2
 	var pause := 0.0
 	var leg := 0
@@ -158,8 +159,10 @@ static func forms_by_id() -> Dictionary:
 			out[f.id] = f
 	return out
 
-func _init(map_motion: Motion = Motion.new()):
+func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 	motion = map_motion
+	if not build_habitat:
+		return
 	var map = Map.shared()
 	# The den markers on workshop tiles, in tile order. Identical on every
 	# client and the server because they read the same baked files.
@@ -193,14 +196,26 @@ func _init(map_motion: Motion = Motion.new()):
 				spiders.append(creature)
 		for i in pack:
 			actors[i].mates = pack
+	# Bucket homes by the greatest possible overlap. Check neighbouring
+	# cells only and keep the original collision order for seeded replays.
 	var reach := PackedFloat32Array()
+	var width := 1.0
 	for s in actors:
-		reach.append(ground(s))
+		var radius := ground(s)
+		width = maxf(width,2*radius+2)
+		reach.append(radius)
+	var cells := {}
 	for i in actors.size():
 		var s := actors[i]
-		for j in actors.size():
-			if j!=i and actors[j].habitat.distance_to(s.habitat)<=reach[i]+reach[j]+2.0:
-				s.near.append(j)
+		var key := Vector2i((s.habitat/width).floor())
+		for dx in range(-1,2):
+			for dy in range(-1,2):
+				for j in cells.get(key+Vector2i(dx,dy),[]):
+					if actors[j].habitat.distance_to(s.habitat)<=reach[i]+reach[j]+2.0:
+						s.near.append(j)
+						actors[j].near.append(i)
+		s.near.sort()
+		cells.get_or_add(key,[]).append(i)
 
 # How far from its den a creature of this kind can ever be: its round, its
 # chase, its forays and where it comes back, whichever variant it is.
@@ -377,6 +392,7 @@ func advance_respawn(s: Creature,dt: float):
 	s.dead_time += dt
 	if s.dead_time+1e-8>=s.definition.respawn:
 		place_creature(s)
+		s.just_spawned = true
 
 func log_event(message: String):
 	events.append(message)
@@ -463,6 +479,7 @@ static func sleeps(s: Creature,nearest: float) -> bool:
 	return nearest>SLEEP and not s.alert and not s.returning
 
 func advance_creature(s: Creature, dt: float):
+	s.just_spawned = false
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
 	s.clock += dt
@@ -580,7 +597,7 @@ func go_home(s: Creature,step: float):
 func rally(s: Creature):
 	for i in s.mates:
 		var m := actors[i]
-		if m!=s and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius and keeps(m,motion.point):
+		if m!=s and not m.just_spawned and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius and keeps(m,motion.point):
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
 			m.quarry = s.quarry
@@ -668,10 +685,10 @@ func orient(heading: Vector2,active: bool) -> Vector2:
 		player.facing = intent.normalized()
 	return intent
 
-func contact(intent: Vector2,dt: float,advance:=false):
+func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=actors):
 	var best := .55
 	var target: Creature
-	for s in actors:
+	for s in nearby:
 		if s.health<=0:
 			if advance:
 				advance_respawn(s,dt)
@@ -743,8 +760,8 @@ func rng_double(target: Creature) -> bool:
 		chance = 1-(1-chance)*(1-extra)
 	return chance>0 and rng.randf()<chance
 
-func retaliate(who:="",tick:=0):
-	for s in actors:
+func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
+	for s in nearby:
 		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<s.definition.hold_off+.12:
 			var before := player.health
 			bite(s,motion.point.direction_to(s.point))

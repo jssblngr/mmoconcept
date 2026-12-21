@@ -92,3 +92,15 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 34.0
 creature = "hare"
 count = 4
 variant = "field_hare"
+
+[node name="SouthLane390" type="Node3D" parent="Markers" unique_id=1808741106 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 3.50, 8.37, -69.50)
+creature = "stoat"
+variant = "reed_stoat"
+count = 2
+
+[node name="Wild8_18" type="Node3D" parent="Markers" unique_id=661351696 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 150.00, 6.31, -153.00)
+creature = "hare"
+variant = "field_hare"
+count = 2

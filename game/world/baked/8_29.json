@@ -335,7 +335,9 @@
 		[1694.071,5587.284,1.197]
 	],
 	"groups": [1,1,2,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Wild8_29","creature":"hound","count":2,"at":[1628.0,5638.0],"variant":"gloam_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

@@ -334,7 +334,10 @@
 		[1281.374,3796.827,1.84]
 	],
 	"groups": [1,1,1,2,1,2,5,5,1,1,5,1,5,5],
-	"dens": [],
+	"dens": [
+		{"name":"SouthTide205","creature":"hare","count":2,"at":[1307.5,3738.5],"variant":"field_hare"},
+		{"name":"Wild6_19","creature":"bristleback","count":1,"at":[1192.0,3669.0],"variant":"bristleback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

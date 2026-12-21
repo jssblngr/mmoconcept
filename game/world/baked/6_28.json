@@ -327,7 +327,9 @@
 		[1305.469,5494.712,0.727]
 	],
 	"groups": [1,1,1,1,2,1,1,1,1,3,3,1,1,2,3,3,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Wild6_28","creature":"hound","count":2,"at":[1323.0,5422.0],"variant":"holt_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

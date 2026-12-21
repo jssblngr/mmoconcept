@@ -14,9 +14,9 @@ const Care = preload("res://care.gd")
 const DT := 1.0/60
 
 const SEEDS := 40
-const FIGHTER := {"Fitness":4,"Vanguard":2}
-const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":2}
-const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2}
+const FIGHTER := {"Fitness":6}
+const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":3}
+const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Mending":3}
 const FIGHTS := [["the Holt hounds","HoltEast"],["a plain mossback","TollboardGuard"]]
 
 var failures := 0
@@ -76,6 +76,7 @@ func run(seed: int,healer: String,den: String) -> Dictionary:
 		g.book.stone = i==2
 		for skill in skills:
 			g.book.lessons[skill] = Training.threshold(skills[skill])
+			g.book.practice += g.book.lessons[skill]
 		g.book.apply_training()
 		var p = g.fight.player
 		p.health = p.vitality

@@ -376,3 +376,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 108.
 creature = "bristleback"
 count = 1
 variant = "black_bristleback"
+
+[node name="Wild11_18" type="Node3D" parent="Markers" unique_id=1802607498 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 143.00, 6.71, -65.00)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 3

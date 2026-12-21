@@ -345,7 +345,9 @@
 		[1307.495,2683.276,1.048]
 	],
 	"groups": [1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,3],
-	"dens": [],
+	"dens": [
+		{"name":"Wild6_13","creature":"bristleback","count":2,"at":[1293.0,2551.0],"variant":"black_bristleback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

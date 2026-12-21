@@ -37,7 +37,7 @@ func end_contact():
 	flowing = false
 
 func practice():
-	practice_patient = load("res://encounter.gd").new()
+	practice_patient = load("res://encounter.gd").new(preload("res://motion.gd").new(),false)
 	practice_patient.motion.point = preload("res://residents.gd").PEOPLE.care.place
 	practice_patient.player.health = 76
 	release()

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="9_r9"]
 
 [node name="Tile" type="Node3D" unique_id=906295973]
 script = ExtResource("1_r1")
@@ -73,3 +74,11 @@ transform = Transform3D(0.92068, 0, 0.44905, 0, 1.02435, 0, -0.44905, 0, 0.92068
 
 [node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=570806375 instance=ExtResource("8_r8")]
 transform = Transform3D(0.57698, 0, -0.46723, 0, 0.74243, 0, 0.46723, 0, 0.57698, 90.41, 0.01, -17.96)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1764484757]
+
+[node name="NorthTide188" type="Node3D" parent="Markers" unique_id=409432316 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 158.50, 9.63, -84.50)
+creature = "hare"
+variant = "field_hare"
+count = 2

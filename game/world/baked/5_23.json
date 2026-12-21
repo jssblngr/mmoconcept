@@ -318,7 +318,8 @@
 	],
 	"groups": [5,5,2,1,1,5],
 	"dens": [
-		{"name":"ShingleCrabs","creature":"crab","count":3,"at":[1042.0,4440.0],"variant":"shingle_crab"}
+		{"name":"ShingleCrabs","creature":"crab","count":3,"at":[1042.0,4440.0],"variant":"shingle_crab"},
+		{"name":"NorthTide720","creature":"bristleback","count":1,"at":[1100.5,4597.5],"variant":"bristleback"}
 	],
 	"residents": [],
 	"regions": [],

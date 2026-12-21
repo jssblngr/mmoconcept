@@ -343,7 +343,9 @@
 		[888.197,2558.117,1.581]
 	],
 	"groups": [1,5,5,2,5,1,1,5,5,1,1,1,1,5,5,1],
-	"dens": [],
+	"dens": [
+		{"name":"SouthTide1430","creature":"hound","count":2,"at":[934.5,2675.5],"variant":"holt_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

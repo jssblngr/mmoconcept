@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
 
 [node name="Tile" type="Node3D" unique_id=855958877]
 script = ExtResource("1_r1")
@@ -194,3 +195,17 @@ transform = Transform3D(0.52523, 0, 1.07688, 0, 1.19814, 0, -1.07688, 0, 0.52523
 
 [node name="MossyRockE2" type="Node3D" parent="Props" unique_id=379292207 instance=ExtResource("4_r4")]
 transform = Transform3D(0.32958, 0, -1.14937, 0, 1.19569, 0, 1.14937, 0, 0.32958, 119.23, 7.28, -181.03)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1977832691]
+
+[node name="SouthLane585" type="Node3D" parent="Markers" unique_id=252167239 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 86.50, 8.38, -85.50)
+creature = "bristleback"
+variant = "bristleback"
+count = 1
+
+[node name="SouthOrchard148" type="Node3D" parent="Markers" unique_id=1782419970 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 168.50, 6.52, -181.50)
+creature = "bristleback"
+variant = "bristleback"
+count = 1

@@ -299,7 +299,9 @@
 		[2115.992,2648.22,1.564]
 	],
 	"groups": [1],
-	"dens": [],
+	"dens": [
+		{"name":"Wild11_13","creature":"hound","count":2,"at":[2155.0,2661.0],"variant":"holt_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

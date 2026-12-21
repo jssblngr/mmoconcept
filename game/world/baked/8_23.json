@@ -305,7 +305,9 @@
 		[1711.295,4571.253,0.665]
 	],
 	"groups": [1,1,1,1,3],
-	"dens": [],
+	"dens": [
+		{"name":"NorthLane590","creature":"bristleback","count":1,"at":[1657.5,4514.5],"variant":"bristleback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegNorthFarms","region":"north_farms","at":[1660.0,4560.0]}

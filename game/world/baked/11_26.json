@@ -307,7 +307,9 @@
 		[2177.774,5042.676,0.722]
 	],
 	"groups": [1,3,2,1,2],
-	"dens": [],
+	"dens": [
+		{"name":"NorthLane1360","creature":"bristleback","count":2,"at":[2221.5,5014.5],"variant":"black_bristleback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegNEFrontier","region":"frontier_ne","at":[2240.0,5020.0]}

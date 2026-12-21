@@ -329,7 +329,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,2,3,3,3,5,1,1,1,1],
 	"dens": [
-		{"name":"FordGuard","creature":"mossback","count":1,"at":[2080.0,3710.0],"variant":"mossback"}
+		{"name":"FordGuard","creature":"mossback","count":1,"at":[2080.0,3710.0],"variant":"mossback"},
+		{"name":"Wild10_19","creature":"stoat","count":2,"at":[1947.0,3729.0],"variant":"reed_stoat"}
 	],
 	"residents": [],
 	"regions": [],

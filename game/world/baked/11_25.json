@@ -340,7 +340,10 @@
 		[2180.0,4960.0,0.52]
 	],
 	"groups": [12,2,1,2,3,3,2,3,3,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"NorthLane1240","creature":"hound","count":1,"at":[2115.5,4957.5],"variant":"surf_hound"},
+		{"name":"Wild11_25","creature":"strider","count":1,"at":[2206.0,4819.0],"variant":"crested_strider"}
+	],
 	"residents": [
 		{"name":"Iri","resident":"ash","at":[2180.0,4960.0]}
 	],

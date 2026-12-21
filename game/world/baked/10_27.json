@@ -303,7 +303,9 @@
 		[1937.734,5251.58,1.706]
 	],
 	"groups": [1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Wild10_27","creature":"mossback","count":1,"at":[1967.0,5343.0],"variant":"lichen_mossback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

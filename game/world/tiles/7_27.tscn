@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="14_r14"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="15_r15"]
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="16_r16"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="17_r17"]
 
 [node name="Tile" type="Node3D" unique_id=1592225099]
 script = ExtResource("1_r1")
@@ -207,3 +208,15 @@ transform = Transform3D(-0.70789, 0, 1.13285, 0, 1.33584, 0, -1.13285, 0, -0.707
 [node name="Oda" type="Node3D" parent="Markers" unique_id=899835309 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 116.00, 37.41, -76.00)
 resident = "ringkeeper"
+
+[node name="Bluff324" type="Node3D" parent="Markers" unique_id=1339935046 instance=ExtResource("17_r17")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 151.50, 36.60, -1.50)
+creature = "bristleback"
+variant = "black_bristleback"
+count = 2
+
+[node name="Wild7_27" type="Node3D" parent="Markers" unique_id=1852622797 instance=ExtResource("17_r17")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 63.00, 31.45, -154.00)
+creature = "strider"
+variant = "crested_strider"
+count = 1

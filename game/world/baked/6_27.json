@@ -372,7 +372,11 @@
 		[1247.398,5357.864,1.871]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Bluff535","creature":"hound","count":2,"at":[1323.5,5290.5],"variant":"holt_hound"},
+		{"name":"Bluff690","creature":"hound","count":1,"at":[1175.5,5334.5],"variant":"surf_hound"},
+		{"name":"Wild6_27","creature":"bristleback","count":2,"at":[1233.0,5232.0],"variant":"black_bristleback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

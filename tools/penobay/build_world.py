@@ -95,6 +95,8 @@ VILLAGE_LANES = [
     ([(1396, 3933), (1396, 3946)], 1.5),
     ([(1396, 3933), (1394, 3920)], 1.5),
 ]
+TRAIL_BLUFF = [(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)]
+TRAIL_RIVER = [(1460,5240),(1590,5390),(1770,5565),(1880,5510)]
 ALL_ROADS = [
     *VILLAGE_LANES,
     ([(1560,4340),(1525,4358),(1511,4364)],2.6),
@@ -102,11 +104,11 @@ ALL_ROADS = [
     ([(1712,4618),(1742,4610),(1830,4590),(1910,4599)],2.4),
     ([(1560,3480),(1531,3459),(1510,3459),(1400,3400),(1200,3420)],2.4),
     ([(1680,3220),(1729,3210),(1750,3200),(1899,3200)],2.4),
-    ([(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)],2.1),
+    (TRAIL_BLUFF,2.1),
     ([(2000,3915),(1960,3840),(1972,3760),(2013,3720)],2.1),
     ([(2066,3720),(2130,3770),(2240,3905)],2.1),
     ([(1830,4790),(1752,4880),(1720,4920),(1640,4936)],2.2),
-    ([(1460,5240),(1590,5390),(1770,5565),(1880,5510)],2.1),
+    (TRAIL_RIVER,2.1),
     (ROAD_NORTH, 4.5),
     (ROAD_EAST, 5.0),
     (ROAD_SOUTH, 4.5),
@@ -684,6 +686,91 @@ def populate_world(builders, land):
             prop("res://props/plants/marsh_reeds.tscn",x+2*math.cos(i),n+3*math.sin(i),
                  i*41,1.6,extras={"walk_through":True})
     scatter(builders, land)
+    add_wildlife(builders, land)
+
+
+def add_wildlife(builders, land):
+    """Bake permanent homes. Difficulty follows geography, never player rank."""
+    occupied = [(b.ox+x,b.oy+y) for b in builders.values()
+                for _,rp,x,_,y,*_ in b.markers if not rp.endswith("/region.tscn")]
+    props = [(b.ox+x,b.oy+y) for b in builders.values() for _,_,x,_,y,*_ in b.props]
+    def den(name, x, n, kind, variant, count):
+        b = builders[int(x//TILE),int(n//TILE)]
+        b.add_marker("den", x, n, name, extras={"creature":kind, "variant":variant, "count":count})
+        occupied.append((x,n))
+
+    # Distance along each trail in metres, offset from its centre, inhabitants.
+    # Leave room at both ends for the village, teachers and the tide puzzle.
+    hare = ("hare","field_hare",2)
+    crabs = ("crab","shingle_crab",3)
+    stoats = ("stoat","reed_stoat",2)
+    nest = ("bristleback","bristleback",1)
+    reeds = ("stoat","dusk_stoat",3)
+    web = ("bristleback","pale_bristleback",2)
+    hunt = ("hound","holt_hound",2)
+    runner = ("hound","surf_hound",1)
+    pair = ("hound","surf_hound",2)
+    rock = ("mossback","lichen_mossback",1)
+    dark = ("bristleback","black_bristleback",2)
+    def trail(label, path, sites):
+        for metres, side, animals in sites:
+            left = metres
+            for a,b in zip(path,path[1:]):
+                length = math.dist(a,b)
+                if left <= length:
+                    dx,dy = (b[0]-a[0])/length,(b[1]-a[1])/length
+                    x = round(a[0]+left*dx-side*dy)+.5
+                    n = round(a[1]+left*dy+side*dx)+.5
+                    den(f"{label}{metres}",x,n,*animals)
+                    break
+                left -= length
+            else:
+                raise ValueError(f"{label} ends before {metres}")
+
+    trail("NorthTide", TRAIL_NORTH_BEACH, [
+        (188,-6,hare),(360,2,crabs),(535,-2,stoats),(720,1,nest),(895,-4,reeds),
+        (1060,2,web),(1225,0,runner),(1380,-3,hunt),(1510,4,dark),(1650,-2,runner),
+        (1780,2,rock),(1900,-1,pair),(2030,3,dark),(2165,0,pair),(2265,-3,rock)])
+    trail("SouthTide", TRAIL_SOUTH_BEACH, [
+        (205,5,hare),(390,-2,crabs),(600,1,nest),(780,2,stoats),(955,-3,reeds),
+        (1120,0,web),(1275,-2,runner),(1430,3,hunt),(1570,-2,dark),(1715,1,runner),
+        (1850,-3,rock),(1980,0,pair),(2100,2,dark)])
+    trail("NorthLane", ROAD_NORTH, [
+        (195,5,hare),(395,2,stoats),(590,-2,nest),(765,3,reeds),(920,1,web),
+        (1085,-2,hunt),(1240,0,runner),(1360,3,dark)])
+    trail("SouthLane", ROAD_SOUTH, [
+        (182,-5,hare),(390,-3,stoats),(585,1,nest),(765,-2,reeds),(935,2,web),
+        (1090,0,hunt),(1245,-2,runner),(1395,1,dark),(1515,2,pair)])
+    trail("EastLane", ROAD_EAST, [(312,-3,stoats),(485,2,nest),(625,-1,reeds),(815,1,hunt)])
+    trail("NorthOrchard", ROAD_NORTH_FARM_SPUR, [(135,2,stoats),(356,-1,nest),(575,2,reeds),(815,0,hunt)])
+    trail("SouthOrchard", ROAD_SOUTH_FARM_SPUR, [(148,-2,nest),(340,2,reeds),(561,0,hunt)])
+    trail("Bluff", TRAIL_BLUFF, [(145,-1,runner),(324,1,dark),(535,-2,hunt),(690,0,runner)])
+    trail("River", TRAIL_RIVER, [(140,1,hunt),(300,-1,dark),(465,0,runner)])
+
+    # One scattered home per suitable patch of hinterland. Keep the area
+    # around every resident, gate, puzzle and existing den clear. Independent
+    # tile seeds keep edits local. Use dry open ground away from the shore.
+    for (gx,gy),b in builders.items():
+        rng = random.Random(8301+gy*GRID_W+gx)
+        for _ in range(12):
+            p = x,n = b.ox+rng.randrange(18,174),b.oy+rng.randrange(18,174)
+            d = math.dist(p,FONT_POS)
+            if d<330 or not (1010<=x<=2310 and 2040<=n<=5880):
+                continue
+            if any(math.dist(p,q)<90 for q in occupied) or any(math.dist(p,q)<9 for q in props):
+                continue
+            if land.ground.crop((x-9,n-9,x+10,n+10)).getextrema() != (GRASS,GRASS):
+                continue
+            if d<650:
+                pool = [hare,stoats,nest]
+            elif d<1050:
+                pool = [reeds,web,("strider","grey_strider",1)]
+            elif d<1500:
+                pool = [hunt,dark,("strider","crested_strider",1)]
+            else:
+                pool = [pair,rock,("hound","gloam_hound",2)]
+            den(f"Wild{gx}_{gy}",x,n,*rng.choice(pool))
+            break
 
 
 def scatter(builders, land):

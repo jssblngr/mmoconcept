@@ -34,7 +34,7 @@ var writes := 0
 var write_usec := 0
 
 class Guest:
-	var fight = Encounter.new()
+	var fight = Encounter.new(preload("res://motion.gd").new(),false)
 	var book = preload("res://wardrobe.gd").new()
 	var who := ""
 	var peer := 0
@@ -83,6 +83,12 @@ func _init(map,place=false):
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
+	# Sampling spawn positions reads distant collision tiles. Drop the
+	# temporary index and let the normal idle timer retire cached bakes.
+	if map.map.lazy:
+		for k in map.map.tiles:
+			active_chunks[k] = tick
+		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
@@ -450,15 +456,30 @@ func step():
 				g.step_origin = origin
 				g.moved_tick = tick
 	tide()
+	# Skip distant idle creatures without comparing every den to every
+	# player. Keep the precise distance check in advance and the roster order.
+	var occupied := {}
+	for g in people.values():
+		var cell := Vector2i((g.fight.motion.point/Encounter.SLEEP).floor())
+		for x in range(-1,2):
+			for y in range(-1,2):
+				occupied[cell+Vector2i(x,y)] = true
+	var awake: Array[Encounter.Creature] = []
 	for s in habitat.actors:
+		if s.health>0 and not s.alert and not s.returning and not occupied.has(Vector2i((s.point/Encounter.SLEEP).floor())):
+			s.asleep = true
+			s.quarry = ""
+			continue
 		advance(s)
+		if not s.asleep and s.health>0:
+			awake.append(s)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
 		if f.player.health<=0:
 			continue
 		var origin: Vector2 = f.motion.point
-		f.contact(g.intent,DT)
+		f.contact(g.intent,DT,false,awake)
 		if origin!=f.motion.point:
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
@@ -470,7 +491,7 @@ func step():
 		var f = g.fight
 		var hp: float = f.player.health
 		if hp>0:
-			f.retaliate(who,tick)
+			f.retaliate(who,tick,awake)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if hp>f.player.health:
 				g.dirty = true

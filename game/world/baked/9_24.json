@@ -381,7 +381,10 @@
 	],
 	"groups": [1,4,4,4,4,4,4,4,4,1,1,2,1,14,1,1,2,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"NorthEdgeStoats","creature":"stoat","count":3,"at":[1840.0,4740.0],"variant":"reed_stoat"}
+		{"name":"NorthEdgeStoats","creature":"stoat","count":3,"at":[1840.0,4740.0],"variant":"reed_stoat"},
+		{"name":"NorthLane765","creature":"stoat","count":3,"at":[1743.5,4666.5],"variant":"dusk_stoat"},
+		{"name":"NorthLane920","creature":"bristleback","count":2,"at":[1849.5,4780.5],"variant":"pale_bristleback"},
+		{"name":"NorthOrchard575","creature":"stoat","count":3,"at":[1898.5,4668.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

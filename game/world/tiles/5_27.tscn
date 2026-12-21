@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
 
 [node name="Tile" type="Node3D" unique_id=1054252482]
 script = ExtResource("1_r1")
@@ -245,3 +246,15 @@ transform = Transform3D(-1.42674, 0, -0.69587, 0, 1.58739, 0, 0.69587, 0, -1.426
 [node name="RegNorthBeachN" type="Node3D" parent="Markers" unique_id=1135428574 instance=ExtResource("10_r10")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 190.00, 17.26, -166.00)
 region = "north_shore"
+
+[node name="NorthTide1380" type="Node3D" parent="Markers" unique_id=1927535654 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.50, 23.87, -29.50)
+creature = "hound"
+variant = "holt_hound"
+count = 2
+
+[node name="NorthTide1510" type="Node3D" parent="Markers" unique_id=251817261 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 36.50, 1.92, -158.50)
+creature = "bristleback"
+variant = "black_bristleback"
+count = 2

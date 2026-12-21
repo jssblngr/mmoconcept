@@ -304,7 +304,9 @@
 		[1667.437,3215.321,1.195]
 	],
 	"groups": [1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"SouthLane765","creature":"stoat","count":3,"at":[1700.5,3187.5],"variant":"dusk_stoat"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegSouthFarms","region":"south_farms","at":[1680.0,3260.0]}

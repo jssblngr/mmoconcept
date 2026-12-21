@@ -303,7 +303,10 @@
 		[1655.162,3445.396,0.818]
 	],
 	"groups": [1,2,2],
-	"dens": [],
+	"dens": [
+		{"name":"SouthLane585","creature":"bristleback","count":1,"at":[1622.5,3349.5],"variant":"bristleback"},
+		{"name":"SouthOrchard148","creature":"bristleback","count":1,"at":[1704.5,3445.5],"variant":"bristleback"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],
