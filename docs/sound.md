@@ -212,7 +212,7 @@ Two passes gave: 13 stone footfalls across the green; the hammer 4 and 6 times i
 
 ## Mac listening route
 
-Pull `claude/gifted-feynman-1zy0bf` in GitHub Desktop (or `main` once it is merged) and press **F5**. About 10 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** jumps to the next named region, **Shift+F9** to the one before, and **K** keeps creatures from hurting you. Start by day.
+Pull `main` in GitHub Desktop and press **F5**. About 10 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** jumps to the next named region, **Shift+F9** to the one before, and **K** keeps creatures from hurting you. Start by day.
 
 1. **By the font, half a minute.** The walled wind, a sign creaking now and then, hardly a bird. Walk across the cobbles: stone underfoot. Is the wind steady, without hiss?
 2. **East to the Fighter's Yard**, (1487, 3927). A hammer in short bursts, up to 50 seconds apart. Too often? Too loud? Press **T** until about 20: it should stop. Go on to the next morning.

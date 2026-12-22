@@ -13,7 +13,7 @@
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
-- **Sound fits the current map** (added after 0.45.0, same version and protocol, on `claude/gifted-feynman-1zy0bf` until merged). The walled wind stays in Pebblewick, surf only where the sea is, a hammer rings in the Fighter's Yard by day, and mill rats squeak. [Listening route, about 10 minutes](sound.md#mac-listening-route). Nobody has heard any of it yet.
+- **Sound fits the current map** (added after 0.45.0, same version and protocol). The walled wind stays in Pebblewick, surf only where the sea is, a hammer rings in the Fighter's Yard by day, and mill rats squeak. [Listening route, about 10 minutes](sound.md#mac-listening-route). Nobody has heard any of it yet.
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
 1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
