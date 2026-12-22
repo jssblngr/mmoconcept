@@ -4,7 +4,7 @@
 
 **Creator direction.** Nights dark enough that a torch is often needed and the distance is hard to see. A moon that goes through its phases in 28 days, is recorded, and decides how dark the night is. A day of 100 real minutes. A cave near Pebblewick, nearly pitch black without a torch. A torch for either hand.
 
-**Implemented for playtest** (`0.46.0`, protocol 19, tile check `3506b890a74a`, archive 12; host and players update together). On `claude/serene-thompson-f375b3`.
+**Implemented for playtest** (`0.46.0`, protocol 19, tile check `3506b890a74a`, archive 12; host and players update together). It is on `main`.
 
 - **Nights.** Under a [new moon](art/alive/night-new-moon.jpg) you see a few steps. Under a [full moon](art/alive/night-full-moon.jpg) you can walk without a torch. The distance goes with the moon: nothing past about 50 m from new moon to half, and a dim, open view under a full one. Days look as they did.
 - **The moon** takes 28 of the world's days to go round, a little under two real days. It rises, sets and is lit as its phase says. The server works it out from its clock, so everyone sees the same one and it survives a restart. At nightfall the log says what kind of night is coming.
@@ -13,7 +13,7 @@
 - **Hands and wrists.** Hands now close round what they hold, and short sleeves no longer leave a gap at the wrist. The gap was there before the torch.
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, the moon and how dark it is. **T** skips an hour ahead and **Y** moves to the moon's next phase (Shift for back).
-1. Pull this branch in GitHub Desktop and press **F5**. Press **T** until about 23, then **Y** a few times and watch the green go from full moon to new.
+1. Pull `main` in GitHub Desktop and press **F5**. Press **T** until about 23, then **Y** a few times and watch the green go from full moon to new.
 2. At new moon, walk east out of the village's lights to about (1600, 3990) without a torch. Then press **F**.
 3. Follow the path from (1454, 4077) to the cave mouth at (1406, 4099). Go in without a torch, then with one.
 4. Turn round in the first chamber and look at the mouth. Try it by day, at full moon and at new moon.
@@ -33,6 +33,8 @@
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
+
+**New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
 1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
