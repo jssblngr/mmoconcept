@@ -1,4 +1,25 @@
-# The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.43.0 · A living Pebblewick
+
+## 0.43 · A living Pebblewick · 22 December
+
+**Creator direction.** Make the world feel more alive without copying any particular game: conversations that vary, possibly with AI, residents who move, and day and night. Review how the world looks beside the new characters. Keep the fixed camera unless a free one would clearly help.
+
+**Implemented for playtest** (`0.43.0`, protocol 15, tile check `00a3fa8a6659`, archive 11; host and players update together):
+
+- **Day and night.** A day lasts 50 minutes. The server keeps the hour. Lamps, fires and windows light at dusk. Nights stay bright enough to play.
+- **Residents with a day.** Twenty-two of the 23 residents keep hours. In the village they walk between places; the outlying ones potter near home. They stop for travellers, gather in the evening and talk among themselves. Sella never leaves the font.
+- **Conversation that varies.** More than 300 new lines depend on the hour, your health, how well they know you and recent events. Nothing repeats until a resident runs out. Directions to teachers and trials are unchanged.
+- **Questions in your own words (optional AI).** Off unless the host turns it on. It can't teach, sell or give anything. [Setting it up](host-guide.md#open-questions-optional).
+- **The look.** Meadow, clear path edges, moving water, leafy trees, a working sky, and views that open at cliff edges. [Look review](look-review.md).
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Pull this branch in GitHub Desktop and press **F5**. Walk the green. **T** skips an hour ahead and **Shift+T** goes back.
+2. Watch the village at 8, 12 and 20. Greet the same person three times.
+3. At 21, visit [Bram's fire](art/alive/camp-night.jpg), then the tavern.
+4. Set the hour to about 19. Walk north-west to the [bluff at (1060, 4300)](art/alive/viewpoint-sunset.jpg), stop at the edge and wait a second. **F3** shows your position.
+
+**Not tested here.** Frame rate on the M1 Air, a real AI service, and how any of it feels. [Checks](playtesting.md#043--a-living-pebblewick).
+
 
 ## 0.42.2 · The grain sheds and the Healer trial
 

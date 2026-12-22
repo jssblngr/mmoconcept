@@ -8,6 +8,8 @@ const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
 const Lagoon = preload("res://lagoon.gd")
+const Folk = preload("res://folk.gd")
+const Clock = preload("res://clock.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -32,6 +34,17 @@ var serial := 0
 var tick := 0
 var writes := 0
 var write_usec := 0
+# The hour and the residents' day (0.43). host.gd starts both; until then
+# it is a calm afternoon with everyone at their marker, as fixtures expect.
+var clock := Clock.new()
+var folk
+# What travellers did lately, for residents to gossip about (voices.gd).
+# Kept in memory only, and only things the whole village could have seen.
+var news := []
+var news_count := 0
+const NEWS_KEPT := 16
+const NOTABLE := 55          # what a creature must teach to be worth talking about
+const NEWS_TICKS := 216000   # an hour
 
 class Guest:
 	var fight = Encounter.new(preload("res://motion.gd").new(),false)
@@ -91,6 +104,7 @@ func _init(map,place=false):
 			active_chunks[k] = tick
 		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
+	folk = Folk.new(habitat.motion)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
@@ -254,6 +268,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		make_room(f.motion,g)
 		g.last_health = f.player.health
 		sharing.risen(g.who,true)
+		remember("fell",{"who":g.who})
 	elif verb=="bye":
 		g.speaker = ""
 		g.book.reviewing = ""
@@ -288,8 +303,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 					g.book.add(item)
 					f.log_event("+ 1  "+g.book.ITEMS[item].title)
 				drops.erase(n)
-	elif verb in ["meet","answer"] and id and Residents.nearest(f.motion.point)==id and not g.threatened():
+	elif verb in ["meet","answer"] and id and in_talk(g,id) and not g.threatened():
 		g.halt()
+		var path: String = g.book.profession
 		if verb=="meet":
 			g.speaker = id
 			g.book.reviewing = ""
@@ -297,6 +313,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		elif g.speaker==id:
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
 			g.tending = g.tending or result.has("tending")
+			if g.book.profession!=path:
+				remember("pledge",{"who":g.who,"role":g.book.profession})
 	else:
 		return {}
 	g.changed = true
@@ -312,7 +330,40 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near}
+	return {"company":near,"hour":clock.hour,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
+
+# Opening a conversation takes the nearest resident. One already open goes
+# on while they stay close, even if somebody else strolls nearer.
+func in_talk(g: Guest,id: String) -> bool:
+	var p: Vector2 = g.fight.motion.point
+	return Residents.within(p,id) if g.speaker==id else Residents.nearest(p)==id
+
+func remember(kind: String,words: Dictionary):
+	if news.any(func(n): return n.kind==kind and n.words==words):
+		return
+	news_count += 1
+	news.append({"id":news_count,"kind":kind,"words":words,"tick":tick})
+	if news.size()>NEWS_KEPT:
+		news.pop_front()
+
+# The residents' day: who is near, and who is being spoken to.
+func live():
+	clock.advance()
+	if not folk.active:
+		return
+	var near := []
+	var held := {}
+	for g in people.values():
+		if not g.peer:
+			continue
+		var p: Vector2 = g.fight.motion.point
+		if g.fight.player.health>0:
+			near.append(p)
+		if g.speaker:
+			held[g.speaker] = p
+	folk.step(DT,clock.hour,near,held)
+	if tick%3600==0:
+		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
 func advance(s):
 	if s.health<=0:
@@ -389,6 +440,8 @@ func award(s,finisher):
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
 		g.dirty = true
+	if s.definition.xp>=NOTABLE:
+		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items = finisher.book.spoils(s.definition)
 	if items:
 		serial += 1
@@ -435,6 +488,7 @@ func step():
 	tick += 1
 	if tick%30==0:
 		sync_chunks()
+	live()
 	for n in drops.keys():
 		if tick>=drops[n].until:
 			drops.erase(n)
@@ -444,7 +498,7 @@ func step():
 			checkpoint(g)
 			people.erase(who)
 			continue
-		if g.speaker and (Residents.nearest(g.fight.motion.point)!=g.speaker or g.threatened() or g.fight.player.health<=0):
+		if g.speaker and (not Residents.within(g.fight.motion.point,g.speaker) or g.threatened() or g.fight.player.health<=0):
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
@@ -535,7 +589,10 @@ func tide():
 		if not g.peer or f.player.health<=0:
 			continue
 		near.append([f.motion.point,Lagoon.touching(f.care.equipped(g.book),g.active,f.motion.point,g.direction,lagoon.spring)])
+	var was: bool = lagoon.open
 	lagoon.advance(DT,near)
+	if lagoon.open and not was:
+		remember("tide",{})
 	# The two shore stones and spring are disjoint. Only living, connected
 	# people count. A solo helper or a previously opened bridge cannot sign
 	# for a candidate. A new trio may also demonstrate while the tide is set.
@@ -598,6 +655,8 @@ func offer(g: Guest):
 	for other in people.values():
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
+			if raised:
+				remember("raised",{"who":other.who,"helper":g.who})
 			credit_aid(g,other,f.care.last_amount)
 		else:
 			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
@@ -671,7 +730,12 @@ func snapshot(viewer: Guest = null) -> Array:
 	for n in drops:
 		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:
 			piles[n] = drops[n].point
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else []]
+	var residents := []
+	for id in Residents.PEOPLE:
+		var r: Dictionary = Residents.PEOPLE[id]
+		if not viewer or r.place.distance_squared_to(centre)<=reach:
+			residents.append([id,r.place,r.heading,r.walking,r.solid])
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

@@ -1,0 +1,145 @@
+{
+	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
+	"spots": {
+		"behind the bar": [1472.1, 3982.1, 1471.2, 3978.7],
+		"bar end": [1474.1, 3980.5, 1471.9, 3981.1],
+		"bar front": [1471.2, 3979.8, 1471.8, 3982.0],
+		"tavern hearth": [1477.3, 3979.2, 1478.9, 3979.2],
+		"tavern hearth side": [1477.3, 3980.7, 1478.9, 3979.2],
+		"west table": [1472.0, 3977.3, 1470.6, 3977.0],
+		"east table": [1475.3, 3976.6, 1476.5, 3975.9],
+		"east table south": [1474.8, 3975.0, 1476.5, 3975.9],
+		"tavern porch": [1475.3, 3971.9, 1473.4, 3967.9],
+		"tavern step": [1476.5, 3966.8, 1471, 3969.5],
+		"picnic table west": [1482.6, 3967.4, 1485, 3967],
+		"picnic table south": [1485.6, 3964.6, 1485, 3967],
+		"well": [1417.6, 3901.0, 1416, 3902],
+		"well north": [1415.4, 3904.1, 1416, 3902],
+		"notice board": [1420.8, 3966.2, 1420, 3968],
+		"market stall": [1414.6, 3921.5, 1412, 3922],
+		"market front": [1415.6, 3924.6, 1412, 3922],
+		"cart": [1407.2, 3927.4, 1405, 3926],
+		"fire north": [1474.4, 3896.7, 1474, 3894],
+		"fire west": [1471.0, 3893.0, 1474, 3894],
+		"fire east": [1476.9, 3894.6, 1474, 3894],
+		"fire south": [1474.6, 3891.0, 1474, 3894],
+		"font south": [1441.6, 3932.9, 1440, 3936],
+		"font east": [1443.6, 3936.6, 1440, 3936],
+		"font west": [1436.3, 3937.4, 1440, 3936],
+		"green bench": [1445.2, 3932.4, 1440, 3936],
+		"green west bench": [1435.4, 3940.2, 1440, 3936],
+		"anvil": [1484.0, 3920.6, 1485, 3922],
+		"grindstone": [1487.0, 3918.6, 1488, 3920],
+		"archery line": [1488.6, 3933.8, 1495, 3934],
+		"yard middle": [1487.4, 3926.6, 1484, 3926],
+		"yard rail": [1480.6, 3928.2, 1487, 3926],
+		"east road post": [1476.4, 3947.6, 1484, 3950],
+		"south lane": [1441.8, 3921.6, 1440, 3912],
+		"north lane": [1437.6, 3953.6, 1434, 3960],
+		"mayor's gate": [1428.4, 3973.0, 1430, 3966],
+		"shrine step": [1447.6, 3946.6, 1451, 3944],
+		"shrine east": [1457.2, 3946.4, 1451, 3944],
+		"pier end": [1300.0, 3928.0, 1290, 3928],
+		"pier middle": [1312.0, 3928.6, 1312, 3920],
+		"pier foot": [1328.0, 3927.0, 1318, 3928],
+		"quay road": [1346.0, 3921.0, 1356, 3920],
+		"salt pans": [1334.0, 3860.0, 1328, 3862]
+	},
+	"residents": {
+		"quay": [
+			{"from": 5.5, "at": ["home", "pier middle", "pier end", "pier foot"], "linger": [30, 70]},
+			{"from": 17, "at": ["home", "pier foot"], "linger": [35, 70]},
+			{"from": 19, "at": ["west table", "bar front"], "linger": [90, 170]},
+			{"from": 23.5, "at": ["home", "pier foot"], "linger": [70, 145]}
+		],
+		"ash": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}
+		],
+		"master": [
+			{"from": 5.5, "at": ["home", "fire east"], "linger": [50, 110]},
+			{"from": 13, "at": ["home", "yard rail"], "linger": [55, 110]},
+			{"from": 18.5, "at": ["fire east", "fire north"], "linger": [95, 180]},
+			{"from": 23.5, "at": ["home"], "linger": [120, 180]}
+		],
+		"guard": [
+			{"from": 5.5, "at": ["home", "archery line", "yard middle"], "linger": [35, 85]},
+			{"from": 19.5, "at": ["east road post", "tavern step", "font south", "north lane", "mayor's gate", "south lane"], "linger": [20, 45]}
+		],
+		"captain": [
+			{"from": 6, "at": ["home", "yard rail", "anvil"], "linger": [50, 95]},
+			{"from": 18.5, "at": ["fire north", "fire south"], "linger": [90, 170]},
+			{"from": 22.5, "at": ["home", "yard rail"], "linger": [70, 145]}
+		],
+		"spring": [
+			{"from": 5, "at": ["home", "font east", "shrine step"], "linger": [40, 90]},
+			{"from": 17.5, "at": ["green bench", "green west bench", "font west"], "linger": [55, 120]},
+			{"from": 21.5, "at": ["home", "font east"], "linger": [90, 180]}
+		],
+		"hospice": [
+			{"from": 6, "at": ["home", "shrine east"], "linger": [50, 100]},
+			{"from": 19, "at": ["tavern hearth", "west table"], "linger": [90, 170]},
+			{"from": 22.5, "at": ["home"], "linger": [90, 180]}
+		],
+		"host": [
+			{"from": 2, "at": ["tavern hearth side", "bar end"], "linger": [90, 180]},
+			{"from": 6, "at": ["home", "tavern step"], "linger": [35, 85]},
+			{"from": 11, "at": ["home", "picnic table west", "tavern step"], "linger": [35, 85]},
+			{"from": 15.5, "at": ["behind the bar", "bar end"], "linger": [70, 155]}
+		],
+		"factor": [
+			{"from": 1, "at": ["home", "cart"], "linger": [70, 145]},
+			{"from": 6.5, "at": ["home", "cart", "market stall"], "linger": [30, 70]},
+			{"from": 18.5, "at": ["east table", "bar front"], "linger": [90, 170]}
+		],
+		"loom": [
+			{"from": 0.5, "at": ["home"], "linger": [120, 180]},
+			{"from": 7, "at": ["home", "market front", "well"], "linger": [35, 85]},
+			{"from": 12, "at": ["home", "well"], "linger": [50, 95]},
+			{"from": 19.5, "at": ["fire west", "fire south"], "linger": [85, 155]}
+		],
+		"reed": [
+			{"from": 6, "at": ["home", "salt pans"], "linger": [40, 90]},
+			{"from": 17.5, "at": ["pier end", "pier middle"], "linger": [55, 110]},
+			{"from": 21.5, "at": ["home"], "linger": [70, 145]}
+		],
+		"warden": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 5}
+		],
+		"bonesetter": [
+			{"from": 6.5, "at": ["home"], "linger": [50, 95]},
+			{"from": 11.5, "at": ["picnic table south"], "linger": [70, 130]},
+			{"from": 14, "at": ["home", "shrine step"], "linger": [50, 100]},
+			{"from": 19, "at": ["tavern porch", "tavern hearth side"], "linger": [90, 170]},
+			{"from": 22, "at": ["home"], "linger": [90, 180]}
+		],
+		"drillmaster": [
+			{"from": 6, "at": ["home", "grindstone", "anvil"], "linger": [35, 85]},
+			{"from": 19, "at": ["east table south", "tavern hearth"], "linger": [90, 170]},
+			{"from": 23, "at": ["home", "grindstone"], "linger": [70, 145]}
+		],
+		"pathfinder": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+		],
+		"raiser": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+		],
+		"ringkeeper": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+		],
+		"hollow": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+		],
+		"houndwife": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}
+		],
+		"moonwright": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+		],
+		"tidekeeper": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3.5}
+		],
+		"unweaver": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2}
+		]
+	}
+}

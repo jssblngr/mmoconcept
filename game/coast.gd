@@ -54,6 +54,16 @@ var net
 var stream
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
+# The hour (0.43): solo play keeps it here; online the server sends it.
+var clock := preload("res://clock.gd").new()
+var light        # daylight.gd, follows the hour. Not on the server.
+var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
+var meadow       # meadow.gd, plants underfoot. Not on the server.
+# The residents' day (0.43): solo play runs it; a client only holds the
+# places the server sends. The server has its own (world.gd).
+var folk
+var muse         # muse.gd, open questions in solo play. Online the server asks.
+var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The region marker the development jump last went to.
 var jumped := -1
 
@@ -70,6 +80,9 @@ func _ready():
 	elif "client" in args:
 		net = preload("res://shared.gd").new()
 		net.name = "Shared"
+	# A scene built by a test keeps the clock's calm afternoon.
+	if not net and get_tree().current_scene==self:
+		clock.start(args+OS.get_cmdline_args())
 	# The world steps 60 times a second, but screens draw at their own rate
 	# (70-80 on the creator's Mac), so a step could show for two frames and
 	# look like a stutter. Players draw between the last two steps; the camera
@@ -88,6 +101,20 @@ func _ready():
 	lagoon = Lagoon.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
+		folk = preload("res://folk.gd").new(motion)
+		if not net and get_tree().current_scene==self:
+			folk.start(clock.hour)
+		murmurs = preload("res://murmurs.gd").new()
+		add_child(murmurs)
+		murmurs.build(self)
+		if not net and get_tree().current_scene==self:
+			muse = preload("res://muse.gd").new()
+			add_child(muse)
+			muse.report = func(line): push_warning(line)
+			muse.configure("user://"+muse.FILE)
+			talk.asking = muse.enabled
+			if muse.problem:
+				push_warning(muse.problem)
 		lagoon_view = preload("res://lagoon_view.gd").new()
 		add_child(lagoon_view)
 		lagoon_view.build(motion.map,land)
@@ -125,12 +152,20 @@ func _ready():
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	camera.fov = 25.0
-	preload("res://daylight.gd").build(self,camera)
+	light = preload("res://daylight.gd").kindle(self,camera)
 	if not serving:
 		vista = preload("res://vista.gd").new()
 		vista.name = "Vista"
 		add_child(vista)
 		vista.build(self)
+		lamps = preload("res://lamps.gd").new()
+		lamps.name = "Lamps"
+		add_child(lamps)
+		lamps.build(self)
+		meadow = preload("res://meadow.gd").new()
+		meadow.name = "Meadow"
+		add_child(meadow)
+		meadow.build(self)
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -144,6 +179,7 @@ func _ready():
 	fight.defeated.connect(reward)
 	add_child(talk)
 	talk.choose.connect(respond)
+	talk.asked.connect(wonder)
 	talk.hidden.connect(func():
 		book.reviewing = ""
 		if net and net.online:
@@ -249,6 +285,10 @@ func _unhandled_input(event):
 	if net and not net.online:
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
+	if talk.typing() and event is InputEventKey:
+		if event.pressed and event.keycode==KEY_ESCAPE:
+			talk.question.release_focus()
+		return
 	if typing and not event is InputEventMouseButton:
 		return
 	if event is InputEventMouseButton and event.pressed:
@@ -342,6 +382,11 @@ func _unhandled_input(event):
 				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
+			KEY_T:
+				# Development, solo only: an hour on, or with Shift an hour back.
+				if not net and not event.is_command_or_control_pressed():
+					clock.skip(-1.0 if event.shift_pressed else 1.0)
+					fight.log_event("Development · %s" % clock.describe(clock.hour).capitalize())
 			KEY_F9:
 				# Development, solo only: to the next named region.
 				if not net:
@@ -477,7 +522,38 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 	tide(heading,dt)
+	live(dt)
 	present(motion.point-before,dt)
+
+# Solo: the residents go about their day, and stop for whoever speaks.
+func live(dt: float):
+	if not folk or not folk.active:
+		return
+	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 else [],{talk.speaker:motion.point} if talk.visible else {})
+	for line in folk.said:
+		murmurs.say(line[0],line[1])
+	folk.said.clear()
+
+# Online: where the server says the residents near us are. One who should be
+# in sight here but was not sent has gone somewhere out of sight.
+func settle_folk(rows: Array):
+	var seen := {}
+	motion.bodies.clear()
+	for r in rows:
+		var person: Dictionary = Residents.PEOPLE.get(r[0],{})
+		if person.is_empty():
+			continue
+		seen[r[0]] = true
+		person.place = r[1]
+		person.heading = r[2]
+		person.walking = r[3]
+		person.solid = r[4]
+		if r[4]:
+			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
+	for id in Residents.PEOPLE:
+		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
+			Residents.PEOPLE[id].place = folk.AWAY
+			Residents.PEOPLE[id].walking = false
 
 # Solo: the hero (and the development helper) at the lagoon.
 func tide(heading: Vector2,dt: float):
@@ -590,6 +666,12 @@ func place_camera(focus: Vector3):
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
+	if light and not (net and net.name=="Host"):
+		if not net:
+			clock.advance()
+		light.advance(clock.hour,dt)
+		lamps.advance(clock.hour,hero.position,dt)
+		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 	if vista:
 		var at: Vector2 = motion.point
 		if net and net.get("prediction"):
@@ -772,7 +854,7 @@ func update_actions(dt: float):
 			b.marker.queue_free()
 			bundles.erase(b)
 	var id := Residents.nearest(motion.point)
-	if talk.visible and (id!=talk.speaker or fight.player.health<=0 or threatened()):
+	if talk.visible and (not Residents.within(motion.point,talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()
 	var prompt := ""
 	if fight.player.health<=0:
@@ -805,11 +887,11 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near}
+	return {"company":near,"hour":clock.hour,"health":fight.player.health/fight.player.vitality}
 
 func respond(key: String):
 	var id := talk.speaker
-	if not talk.visible or key=="leave" or id!=Residents.nearest(motion.point) or threatened() or fight.player.health<=0:
+	if not talk.visible or key=="leave" or not Residents.within(motion.point,id) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return
 	if net:
@@ -820,6 +902,19 @@ func respond(key: String):
 	refresh()
 	persist()
 	talk.queue_redraw()
+
+# A question in the traveller's own words (muse.gd), where it is offered.
+func wonder(question: String):
+	var id := talk.speaker
+	question = preload("res://muse.gd").tidy(question)
+	if not question or not Residents.within(motion.point,id) or fight.player.health<=0:
+		return
+	if net:
+		net.send("ask",id,question)
+	elif muse:
+		muse.ask("",id,question,clock.hour,[],func(line):
+			if talk.visible and talk.speaker==id:
+				apply_answer({"message":line if line else Services.Voices.shrug(book,Services.chance)}))
 
 func apply_answer(result):
 	if result.has("review"):

@@ -84,7 +84,7 @@ Codex created all new artwork and code for this project. No third-party assets, 
 | --- | --- |
 | old_arch.glb | [Blender generator](../tools/clearing.py), original fitted stonework with new radial ribs, pier trim and a carved sun. Existing shale and wall exports reused. The previous fir remains available in the repository. |
 | causeway.png | [Paint generator](../tools/paint.py), seeded noise washes, warped and chipped courses with directional relief, foundation and root darkening. The 2048 square covers east 26–74 and north 4–52. |
-| sprays.png | Same generator. Eight 256 px cells of blade, blossom and split-leaf shapes with transparent cutouts. Grass, shrubs, tree crowns and ivy share this sheet. |
+| sprays.png | (Since 0.43 also the meadow and the leaves on every tree.) Same generator. Eight 256 px cells of blade, blossom and split-leaf shapes with transparent cutouts. Grass, shrubs, tree crowns and ivy share this sheet. |
 | Shaders and tree geometry | Original Godot code in [art](../game/art), [thicket.gd](../game/thicket.gd) and [landscape.gd](../game/landscape.gd). Shared FastNoiseLite grain on stone and bark. |
 
 Run the Blender command above, then `python tools/paint.py` and `godot --headless --path game --import`. Tested with Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0. Only maintainers regenerating artwork need these tools. Keep the PNG import settings with mipmaps. Move painted foundation marks with the corresponding scenery if the layout changes.

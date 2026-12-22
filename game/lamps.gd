@@ -1,0 +1,206 @@
+extends Node3D
+
+# Lamplight after dark (0.43). Client only; nothing here is gameplay.
+#
+# Fires, lanterns, the font and people's windows come up as the light goes.
+# They are found on the workshop tiles as those are placed, by the prop they
+# belong to, so a lantern dropped into a tile lights itself. The renderer
+# allows few lamps on one surface and the M1 Air should pay for few, so only
+# the POOL nearest places hold a real light, eased in and out; every other
+# window still shows its warm pane, which costs nothing to light.
+
+const Clock = preload("res://clock.gd")
+const POOL := 6
+const NEAR := 46.0
+const EMBER := Color("ff9a4c")
+const LAMP := Color("ffc478")
+const SPRING := Color("7fe6ee")
+# prop scene: lights [local place, colour, strength, reach in metres,
+# flicker, share kept by day], and panes: the glass of each window as
+# [side it faces, place along the wall, height, depth of the glass, shape].
+const KINDS := {
+	"res://props/village/lit_campfire.tscn":{"lights":[[Vector3(0,.95,0),EMBER,5.2,13.0,.14,.12]]},
+	"res://props/goods/lantern.tscn":{"lights":[[Vector3(0,.62,0),LAMP,2.9,8.5,.03,0.0]]},
+	"res://props/buildings/tavern.tscn":{"lights":[
+		[Vector3(1.5,1.2,-.9),EMBER,3.0,9.0,.10,.35],
+		[Vector3(0,1.75,3.9),LAMP,4.2,12.0,.02,0.0],
+		[Vector3(0,1.75,-3.9),LAMP,2.6,9.0,.02,0.0]],
+		"panes":[["+z",-2.34,4.7,2.582,"tall"],["+z",.045,4.7,2.582,"tall"],["+z",2.43,4.7,2.582,"tall"],
+			["-z",2.44,4.7,2.582,"tall"],["-z",.045,4.7,2.582,"tall"],["-z",-2.34,4.7,2.582,"tall"],
+			["+x",0.0,4.75,3.534,"round"],["-x",0.0,4.75,3.558,"round"]]},
+	"res://props/buildings/cottage_a.tscn":{
+		"lights":[[Vector3(0,1.7,3.2),LAMP,3.6,10.0,.02,0.0]],
+		"panes":[["+x",.05,3.48,1.953,"arch"],["-x",.05,3.48,1.953,"arch"],["+x",.05,5.94,1.465,"dormer"],
+			["-x",.05,5.94,1.465,"dormer"],["+z",0.0,5.64,2.459,"round"],["-z",0.0,5.64,2.397,"round"]]},
+	"res://props/buildings/cottage_b.tscn":{
+		"lights":[[Vector3(0,1.7,-3.2),LAMP,3.8,11.0,.02,0.0]],
+		"panes":[["+z",.08,5.63,3.373,"round"],["-z",.1,5.63,3.676,"round"],["+x",1.96,6.0,1.518,"dormer"],
+			["+x",-1.84,6.0,1.518,"dormer"],["-x",1.95,6.0,1.336,"dormer"],["-x",-1.84,6.0,1.336,"dormer"],
+			["+x",1.0,3.45,2.018,"slim"],["+x",-.15,3.45,2.018,"slim"],["+x",-1.3,3.45,2.018,"slim"]]},
+	"res://props/buildings/cottage_c.tscn":{"lights":[[Vector3(0,1.9,2.9),LAMP,3.6,10.0,.02,0.0]]},
+	"res://props/buildings/stilt_hut.tscn":{"lights":[[Vector3(0,1.8,1.6),LAMP,2.6,9.0,.02,0.0]]},
+	"res://props/buildings/smithy.tscn":{"lights":[[Vector3(0,1.4,.6),EMBER,3.0,9.0,.12,.2]]},
+}
+# Half width, height below the middle, height above it, rounding.
+const SHAPES := {"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
+const FONT := [Vector3(0,1.5,0),SPRING,2.6,10.0,.05,0.0]
+
+var coast
+var places := []      # every light on the placed tiles: {at, look, slot}
+var slots := []       # the POOL: {lamp, place, level}
+var pane_look: StandardMaterial3D
+var panes := []
+var _glass := {}
+var dark := 0.0
+var _clock := 1.0
+var _time := 0.0
+
+func build(owner_):
+	coast = owner_
+	pane_look = StandardMaterial3D.new()
+	pane_look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pane_look.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in POOL:
+		var lamp := OmniLight3D.new()
+		lamp.visible = false
+		lamp.shadow_enabled = false
+		lamp.light_specular = .15
+		lamp.omni_attenuation = 1.0
+		lamp.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		add_child(lamp)
+		slots.append({"lamp":lamp,"place":null,"level":0.0})
+	if coast.stream:
+		coast.stream.coverage_changed.connect(gather)
+	gather()
+
+# Look over the placed tiles again: only when one is placed or freed.
+func gather():
+	places.clear()
+	panes = panes.filter(func(p): return is_instance_valid(p) and not p.is_queued_for_deletion())
+	if not coast.stream:
+		return
+	for tile in coast.stream.shown.values():
+		if tile.is_queued_for_deletion():
+			continue
+		for prop in props(tile):
+			var kind: Dictionary = KINDS[prop.scene_file_path]
+			for look in kind.get("lights",[]):
+				places.append({"at":prop.global_transform*look[0],"look":look})
+			if kind.has("panes") and not prop.has_meta("glazed"):
+				prop.set_meta("glazed",true)
+				glaze(prop,kind.panes)
+	var font: Vector2 = coast.motion.map.font_point()
+	if font.is_finite():
+		places.append({"at":coast.land.at(font.x,font.y)+FONT[0],"look":FONT})
+	# A lamp whose place went with its tile finds another.
+	for slot in slots:
+		if slot.place!=null:
+			var same := places.filter(func(p): return p.at.is_equal_approx(slot.place.at))
+			slot.place = same[0] if same else null
+	_clock = 1.0
+
+# Props stand on the tile itself or in the plain folders under it.
+func props(node: Node) -> Array:
+	var out := []
+	for child in node.get_children():
+		if KINDS.has(child.scene_file_path):
+			out.append(child)
+		elif child.scene_file_path=="" and not child is GeometryInstance3D:
+			out.append_array(props(child))
+	return out
+
+func glaze(prop: Node3D,list: Array):
+	var glass := MeshInstance3D.new()
+	glass.name = "_Panes"
+	if not _glass.has(list):
+		_glass[list] = panes_mesh(list)
+	glass.mesh = _glass[list]
+	glass.material_override = pane_look
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	glass.visible = dark>.02
+	prop.add_child(glass)
+	# The tavern's walls open when you step inside; its windows go with them.
+	var shell = prop.get("shell")
+	if shell is Node3D:
+		glass.reparent(shell)
+	panes.append(glass)
+
+# All the lit glass of one building as a single flat mesh, a hair in front of
+# the model's own grey glass and behind its frames and bars.
+static func panes_mesh(list: Array) -> ArrayMesh:
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for pane in list:
+		var shape: Array = SHAPES[pane[4]]
+		var outline := PackedVector2Array()
+		if pane[4]=="round":
+			for i in 12:
+				outline.append(Vector2.from_angle(i*TAU/12)*shape[0])
+		else:
+			outline = [Vector2(-shape[0],-shape[1]),Vector2(shape[0],-shape[1])]
+			var spring: float = shape[2]-shape[0]*.9 if shape[3] else shape[2]
+			outline.append(Vector2(shape[0],spring))
+			if shape[3]:
+				for i in range(1,6):
+					outline.append(Vector2(cos(i*PI/6)*shape[0],spring+sin(i*PI/6)*shape[0]*.9))
+			outline.append(Vector2(-shape[0],spring))
+		var side: float = -1.0 if pane[0][0]=="-" else 1.0
+		for i in range(1,outline.size()-1):
+			for corner in [outline[0],outline[i],outline[i+1]]:
+				var along: float = pane[1]+corner.x
+				var depth: float = (pane[3]+.012)*side
+				var at := Vector3(depth,pane[2]+corner.y,along) if pane[0].ends_with("x") else Vector3(along,pane[2]+corner.y,depth)
+				mesh.add_vertex(at)
+	return mesh.commit()
+
+func advance(hour: float,point: Vector3,dt: float):
+	_time += dt
+	_clock += dt
+	var before := dark
+	dark = Clock.dark(hour)
+	if dark!=before:
+		# Unlit panes are the black voids of the model itself.
+		pane_look.albedo_color = Color("1a120c").lerp(Color("ffcf86"),dark)
+		if (dark>.02)!=(before>.02):
+			for holder in panes:
+				if is_instance_valid(holder):
+					holder.visible = dark>.02
+	if _clock>=.5:
+		_clock = 0.0
+		choose(point)
+	for slot in slots:
+		var place = slot.place
+		var goal := 0.0
+		if place!=null and not slot.get("leaving",false):
+			goal = maxf(dark,place.look[5])
+		slot.level = move_toward(slot.level,goal,dt*1.6)
+		var lamp: OmniLight3D = slot.lamp
+		if slot.level<=.004:
+			lamp.visible = false
+			if slot.get("leaving",false):
+				slot.place = null
+				slot.leaving = false
+			continue
+		lamp.visible = true
+		var sway: float = place.look[4]
+		var wobble := sin(_time*9.1+place.at.x)*.6+sin(_time*15.7+place.at.z)*.4
+		lamp.light_energy = place.look[2]*slot.level*(1.0+sway*wobble)
+
+func choose(point: Vector3):
+	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and maxf(dark,p.look[5])>.01)
+	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
+	ranked = ranked.slice(0,POOL)
+	for slot in slots:
+		slot.leaving = slot.place!=null and slot.place not in ranked
+	for place in ranked:
+		if slots.any(func(s): return s.place!=null and s.place==place):
+			continue
+		for slot in slots:
+			if slot.place==null:
+				slot.place = place
+				slot.leaving = false
+				var lamp: OmniLight3D = slot.lamp
+				lamp.global_position = place.at
+				lamp.light_color = place.look[1]
+				lamp.omni_range = place.look[3]
+				break

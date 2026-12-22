@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.42.2. The server uses protocol 14 and should report tile check `eb60fdb656b2`. Allow at least three simultaneous players for a new Healer’s trial. Existing archive 11 saves still work. Keep your world-data folder when updating.
+Update players and host together to 0.43.0. The server uses protocol 15 and should report tile check `00a3fa8a6659`. Allow at least three simultaneous players for a new Healer’s trial. Existing archive 11 saves still work. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -353,6 +353,36 @@ Stop the server before editing world-data/server.cfg.
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
 | motd | (empty) | A short line at the gate |
+
+## Open questions (optional)
+
+You can let travelers ask residents anything in their own words. An AI model answers in that resident's voice. This is off by default and the game is complete without it.
+
+The first time 0.43 starts it leaves an example, `voices.cfg`, in world-data. To turn it on:
+
+1. Create an API key with Anthropic. Set a monthly spending limit there first.
+2. Stop the server. In `world-data/voices.cfg` set `enabled=true` and paste the key after `key=`.
+3. Start the server. It prints "Open questions on" with the model and the daily limit. If something is wrong it says what, and the feature stays off.
+
+To undo it, set `enabled=false`. For solo play the same file is in the game's own data folder.
+
+**What it costs.** You pay for each answer. Estimates from the size of the messages, not measured bills:
+
+| `model` | Rough cost of 1,000 answers |
+| --- | --- |
+| `claude-opus-5-6` (the default) | up to about $10 |
+| `claude-sonnet-5-6` | about half that |
+| `claude-haiku-5-5` | about 25 cents |
+
+`per_day` (200) caps answers for the whole world and `per_traveller_per_hour` (20) caps each person. The daily count starts again when the server restarts.
+
+**What is sent.** The question, that resident's own lines from the game files, the hour and the last few exchanges of that conversation. Travelers' names are replaced with "a traveller". Account names, addresses and speech between players are never sent. Tell your friends that typed questions leave your server. The box also says "answered by AI". The default model requires the provider to keep requests for 30 days.
+
+**Keep the key private.** It stays in `voices.cfg` on the server. Players never receive it, and it is not in logs or backups. Keep a copy yourself.
+
+**When it fails.** The resident shrugs and play goes on. A refused key turns the feature off until you restart.
+
+A model on your own computer can be used free of charge if it accepts the same message format. Set `url` to its `http://127.0.0.1` address. This has not been tried with a real one.
 
 ## 13. Security: what is covered and what is not
 

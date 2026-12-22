@@ -328,12 +328,16 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			prediction = Prediction.new()
 			timeout = 10
 			gate.hide_gate()
+			coast.talk.asking = data.get("asking",false)
 			if data.get("motd",""):
 				lobby.note(data.motd)
 		Protocol.S_RECORD:
 			update_record(data[0],data[1],data[2],data[3])
 		Protocol.S_HEAR:
 			hear(data[0],data[1])
+		Protocol.S_MURMUR:
+			if online and coast.murmurs:
+				coast.murmurs.say(data[0],data[1])
 		Protocol.S_CLOSE:
 			closed = data
 		Protocol.S_ROSTER:
@@ -372,6 +376,8 @@ func teardown_world():
 		other.queue_free()
 	others.clear()
 	selected = ""
+	if coast.murmurs:
+		coast.murmurs.clear()
 	lobby.leave()
 	prediction = Prediction.new()
 
@@ -524,6 +530,9 @@ func snapshot(frame: Array):
 	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
 	if frame.size()>6:
 		coast.set_tide(frame[6])
+	if frame.size()>8:
+		coast.clock.hour = frame[7]
+		coast.settle_folk(frame[8])
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:

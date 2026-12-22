@@ -8,6 +8,7 @@
 world-data/
 world-data-dev/
 connect.cfg
+voices.cfg
 *.key
 # macOS Finder metadata.
 .DS_Store

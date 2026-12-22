@@ -20,6 +20,13 @@ registration="invite"
 password_iterations=20000
 auth_per_minute=40
 CFG
+# Open questions go to a pretend service that tests/online.gd runs.
+cat >"$data/voices.cfg" <<CFG
+[voices]
+enabled=true
+key="test-key"
+url="http://127.0.0.1:$((port + 1))/v1/messages"
+CFG
 echo "Isolated results in $XDG_DATA_HOME"
 start() {
     rm -f "$XDG_DATA_HOME/stop"

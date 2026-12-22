@@ -92,6 +92,15 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 
 **The check** refuses: a skill the game doesn't know, a remark list that doesn't start at 0, has fewer than four steps, has steps all the same size or contains digits, a missing `fresh`, `done` or (with a condition) `refuse` line, an unknown condition, item or teacher in `requires`, a skill with no standing weight, an `untraining` resident who isn't a resident, a missing untraining or raising line, a cap on a skill the teacher doesn't teach, and two teachers teaching the same skill to the same path (the progress words count ranks per teacher, so overlap goes through blends such as Stewardship, Wellspring and Tidewalking instead). Each message names the teacher and the field.
 
+## Residents' days and voices
+
+Since 0.43 two more files shape the residents. Both are checked at start like the rest.
+
+- **routines.json** — `spots` names places as [east, north] in metres. Under `residents`, each person has a list of hours and where they go, earliest first. Leave someone out and they stay at home. A spot must be on open ground that can be walked to. `tests/folk.gd` walks every day and names any that fail.
+- **voices.json** — `greetings` by resident, `asides` said to nobody, `exchanges` between two people, and `news` about recent events. A line may be limited to a time of day (dawn, day, dusk, night) or a mood. Spoken bubbles hold 80 characters and the talking panel 200.
+
+After changing either, run `tests/content.gd` and `tests/folk.gd`.
+
 ## Online
 
 The server and every client read their own copy of these files. Change them on both sides together, or rebuild the downloads with `sh tools/package.sh` so they match. Back up `world-data` before changing a live server.

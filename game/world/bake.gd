@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 6
+const VERSION := 7
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -30,7 +30,6 @@ const MARKERS := {
 	"res://world/markers/way.gd":"way",
 	"res://world/markers/site.gd":"site",
 }
-const RESIDENT := .24
 const ABOUT := "Written by the game from world/tiles/%s.tscn and its pictures whenever they change. Do not edit: change the tile and press F5."
 
 static func tile_keys() -> Array[Vector2i]:
@@ -342,9 +341,8 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 					found.dens.append(den)
 				"resident":
 					found.residents.append({"name":name,"resident":str(child.resident),"at":spot})
-					# Solid like the old map's residents (landscape.solid r .24).
-					found.circles.append([spot[0],spot[1],snappedf(RESIDENT+Map.BODY,.001)])
-					found.groups.append(1)
+					# Not solid here since 0.43: residents walk about, and are
+					# solid where they stand at the time (folk.gd, motion.gd).
 				"region": found.regions.append({"name":name,"region":str(child.region),"at":spot})
 				"arrival": found.arrivals.append({"name":name,"at":spot})
 				"font": found.fonts.append({"name":name,"at":spot})

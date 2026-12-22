@@ -40,8 +40,8 @@ func lazy_boot():
 	check(map.tile_keys.size()==236,"236 Stage 1 authored tiles indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==14,"protocol bumped to 14")
-	check(Protocol.version()=="0.42.2","version bumped to 0.42.2")
+	check(Protocol.PROTOCOL==15,"protocol 15")
+	check(Protocol.version()=="0.43.0","version 0.43.0")
 
 func server_chunk_lifecycle():
 	Map.reread()

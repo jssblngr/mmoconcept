@@ -32,6 +32,8 @@ func _ready():
 			child_order_changed.connect(children_changed)
 	else:
 		apply_lod()
+		if "/trees/" in scene_file_path:
+			preload("res://world/foliage.gd").dress(self)
 
 # Decoupled client LOD (0.42): cull small clutter closer than buildings/trees
 # so 192 m authoring tiles keep draw calls low on the M1 Air.

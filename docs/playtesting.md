@@ -1097,3 +1097,27 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s 
 ```
 
 **Mac playtest.** Start fresh with K off. Try drawing one rat from each yard and judge whether the brown coat gives enough warning. In shared play have three people make the whole trip together. Check that the spring answer is clear, that all three can cross, and that only the candidate can lift a stone. Try trading places before going home. Check frame pacing at the sheds and the island summit on the M1 Air.
+
+## 0.43 · A living Pebblewick
+
+**Change.** Day and night, residents who keep hours, varied conversation, optional AI answers, and a first pass on the look. [Status](project-status.md) · [Look review](look-review.md).
+
+**Linux, Godot 4.7.2, isolated saves.** New suites, each 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/folk.gd` | The hour, every resident's day walked from midnight to midnight, stopping for travellers, no repeated line until all are used, and what the server sends |
+| `tests/muse.gd` | AI questions against a pretend service on this computer: limits, refusals, bad keys, redirects, no names or keys sent or logged |
+| `tests/outlook.gd` | Views open at a cliff after a pause and nowhere in the village, close on walking or fighting; the sky is within the camera's reach; no hour is too dark; no plants on roads, water or floors |
+
+`sh tools/online.sh` now also asks a resident a question through a real client and server and checks that only the asker's own conversation is answered.
+
+**Before and after.** Route, combat, traveler, hunt, replay, settlement, care, content, wire, workshop, teachers, chunking, identity, accounts, sharing, select, departure, danger, granary, creatures, lagoon, moonstone, raising, tavern, group, training, untraining, ways, character_studio, landscape, first_ranks, respawn, smooth, leaks, `life.sh`, `shared.sh` and `online.sh` pass on both. Three needed new expectations: chunking (version), workshop (a resident now blocks as a moving body) and lagoon (a longer snapshot).
+
+**Already failing before this work, with exactly the same failures now:** `relief` (18), `walls` (5), `west` (222) and `expedition`. They describe the world before the Penobay Reach and should be updated or retired. `roles` and `characters` capture pictures and need a display.
+
+**Measured.** Residents cost about 0.035 ms of each server step, 5.6 ms at worst when someone plans a walk. A village snapshot is 385 bytes. The meadow holds about 8,600 plants and takes at most 2.2 ms a frame while filling in. The green draws 170 batches, from 154.
+
+**Renders inspected at 1280 × 720** (software renderer): the green, pier, shore, tavern inside and out, camp, cottages, malt yard and three viewpoints at morning, afternoon, sunset, night. Four faults were found this way and fixed: the sky was never drawn, tavern windows floated when its walls opened, near and far sea did not match, and flowers hid a rat.
+
+**Still to play on Mac.** Frame rate at full screen on the green and the bluff. Residents walking past at normal speed. Whether talk on the green is pleasant or too much. Whether opening views feel like a reward. A real AI key was never used.

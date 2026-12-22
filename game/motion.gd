@@ -30,6 +30,10 @@ var indexed_chunks := {}
 # for every motion; its circles join the cell index in index_map or index_chunk.
 var map = preload("res://world/map.gd").shared()
 var fallback: Array = []
+# Residents standing about, as circles (folk.gd keeps this list; it changes
+# as they come and go, so it is never baked or indexed). One list is shared
+# by everyone in the world, and a client holds the same one for prediction.
+var bodies: Array = []
 
 func cell_at(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x/CELL),floori(p.y/CELL))
@@ -153,6 +157,7 @@ func share_map(other):
 	indexed_chunks = other.indexed_chunks
 	map = other.map
 	fallback = other.fallback
+	bodies = other.bodies
 
 func near(p: Vector2) -> Array:
 	ensure_at(p)
@@ -237,6 +242,13 @@ func resolve_circles(next: Vector2, candidates: Array) -> Vector2:
 				return resolve_circles(start,everything)
 	return next
 
+func resolve_bodies(next: Vector2) -> Vector2:
+	for o: Vector3 in bodies:
+		var diff := next-Vector2(o.x,o.y)
+		if diff.length_squared()<o.z*o.z:
+			next += diff.normalized()*(o.z-diff.length())
+	return next
+
 # Concealed ways (map.gd ways) this walker knows, by name: set from the
 # traveller's Pathfinding by the server (wardrobe.gd apply_training) and
 # told to their own client for prediction. Creatures never pass.
@@ -285,6 +297,7 @@ func along_way(origin: Vector2,next: Vector2) -> Vector2:
 		var diff := next-Vector2(o.x,o.y)
 		if diff.length_squared()<o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
+	next = resolve_bodies(next)
 	for wall in walls:
 		if wall.has_point(next):
 			return origin
@@ -306,6 +319,7 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))
+	next = resolve_bodies(next)
 	for wall in walls:
 		if wall.has_point(next):
 			if origin.x<=wall.position.x:

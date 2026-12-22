@@ -11,6 +11,11 @@ extends Node3D
 # stands above the ground around them (prominence), so it comes on while
 # climbing and goes as you come down, with no key and no switch.
 #
+# Since 0.43 it also lifts at an edge: where the land ahead of the camera
+# falls away and stays low (a cliff over the western sea), stopping there for a
+# moment opens the view, and setting off or meeting a foe closes it. Walking
+# along a cliff never moves the camera, so the chase is the same everywhere.
+#
 # Tiles are only drawn near the traveller (world/stream.gd), so beyond them
 # this draws the whole region once, coarsely (a post every 48 m, a painted
 # pixel every 16 m), the sea and the hills outside it, a sky, and haze that
@@ -22,10 +27,21 @@ const Map = preload("res://world/map.gd")
 # Prominence (m above the land around) at which the lift starts and is full.
 const RISE_FROM := 3.0
 const RISE_FULL := 22.0
+# How far the land ahead must lie below (m) for a view, and how long to stand
+# still before it opens. About a twentieth of the region's open ground has one
+# and no town does.
+const FALL_FROM := 5.0
+const FALL_FULL := 13.0
+const FAR := 120.0          # what counts as below, from here on
+const RISER := 1.5          # and anything this much higher blocks it
+const OUTLOOK := [45.0,75.0,120.0,190.0,300.0,440.0]
+const FAN := [-18.0,-9.0,0.0,9.0,18.0]
+const PAUSE := .7
+const STILL := .35          # m/s
 # Where the camera sits (boom) and where it looks, at rest and fully lifted.
 const REST := 34.0
-const BOOM := 15.0
-const GAZE := 8.5
+const BOOM := 13.0
+const GAZE := 6.5
 const PULL := 1.15          # how much further back at full lift
 const EASE := 1.4           # per second
 const SINK := 1.0
@@ -39,6 +55,9 @@ var coast
 var map
 var prominence := 0.0
 var lift := 0.0
+var fall := 0.0             # how far the land ahead drops away, m
+var rested := 0.0           # seconds stood still
+var _seen := Vector2(-1e6,0)
 var far_land: MeshInstance3D
 var _clock := 1.0
 var _coverage: Image
@@ -57,6 +76,7 @@ func build(owner_):
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://art/vista.gdshader")
 	material.set_shader_parameter("paint",paint())
+	material.set_shader_parameter("grain",preload("res://world/grain.tres"))
 	_coverage = Image.create_empty(ceili(_vista_extent.size.x/Map.TILE),ceili(_vista_extent.size.y/Map.TILE),false,Image.FORMAT_R8)
 	_mask = ImageTexture.create_from_image(_coverage)
 	material.set_shader_parameter("coverage",_mask)
@@ -80,9 +100,9 @@ func build(owner_):
 	var outside := MeshInstance3D.new()
 	outside.name = "Beyond"
 	outside.mesh = beyond_mesh()
-	var plain := StandardMaterial3D.new()
-	plain.vertex_color_use_as_albedo = true
-	plain.roughness = 1.0
+	var plain := ShaderMaterial.new()
+	plain.shader = preload("res://art/beyond.gdshader")
+	plain.set_shader_parameter("grain",preload("res://world/grain.tres"))
 	outside.material_override = plain
 	outside.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	outside.position.y = -SINK
@@ -90,10 +110,12 @@ func build(owner_):
 	var sky := MeshInstance3D.new()
 	sky.name = "Sky"
 	var dome := SphereMesh.new()
-	dome.radius = 5000
-	dome.height = 10000
-	dome.radial_segments = 24
-	dome.rings = 12
+	# Beyond where the haze is complete, inside where the camera stops (4000).
+	# At 5000, as it was until 0.43, the sky was clipped away and never seen.
+	dome.radius = 3850
+	dome.height = 7700
+	dome.radial_segments = 48
+	dome.rings = 24
 	sky.mesh = dome
 	var air := ShaderMaterial.new()
 	air.shader = preload("res://art/sky.gdshader")
@@ -104,6 +126,8 @@ func build(owner_):
 	sky.extra_cull_margin = 20000
 	coast.camera.add_child(sky)
 	sky.top_level = false
+	if coast.light:
+		coast.light.sky = air
 	var env: Environment = coast.camera.environment
 	if env:
 		env.fog_enabled = true
@@ -116,6 +140,10 @@ func build(owner_):
 		env.fog_depth_end = 3600.0
 		env.fog_depth_curve = 1.0
 		env.fog_sky_affect = 0.0
+	# From here on the hour sets the haze and the sky (daylight.gd).
+	if coast.light:
+		coast.light.hour = -1.0
+		coast.light.show_hour(coast.clock.hour)
 
 # ------------------------------------------------------------ the camera
 
@@ -132,6 +160,35 @@ func measure(p: Vector2) -> float:
 			count += 1
 	return here-total/count if count else 0.0
 
+# How far below p the land ahead stays, averaged over the lens. The
+# region's relief picture is close enough, and reading it loads no tiles.
+func outlook(p: Vector2) -> float:
+	var here := Ground.relief_at(p.x,p.y)
+	var turn: float = coast.VIEWS[coast.view_index] if coast.get("view_index")!=null else 0.0
+	var total := 0.0
+	for a in FAN:
+		# A camera turned by a positive angle looks west of north.
+		var way := deg_to_rad(turn+a)
+		var ahead := Vector2(-sin(way),cos(way))
+		var below := 0.0
+		var clear := true
+		for d in OUTLOOK:
+			var there := Ground.relief_at(p.x+ahead.x*d,p.y+ahead.y*d)
+			if there>here+RISER:
+				clear = false
+				break
+			if d>=FAR:
+				below += here-there
+		if clear:
+			total += below/4.0
+	return total/FAN.size()
+
+func resting() -> bool:
+	if coast.motion.velocity.length()>STILL:
+		return false
+	var fight = coast.get("fight")
+	return not (fight and fight.engaged)
+
 func update(p: Vector2,dt: float):
 	if not map or not map.has_any_chunks():
 		return
@@ -139,7 +196,13 @@ func update(p: Vector2,dt: float):
 	if _clock>=.1:
 		_clock = 0.0
 		prominence = measure(p)
+	rested = rested+dt if resting() else 0.0
+	if rested>PAUSE and p.distance_squared_to(_seen)>1.0:
+		_seen = p
+		fall = outlook(p)
 	var goal := smoothstep(RISE_FROM,RISE_FULL,prominence)
+	if rested>PAUSE:
+		goal = maxf(goal,smoothstep(FALL_FROM,FALL_FULL,fall))
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))
 	if absf(lift-goal)<.0005:
 		lift = goal
@@ -245,13 +308,15 @@ func paint() -> ImageTexture:
 			var rows := macro.get_height()
 			var kinds := Ground.classify(macro)
 			var bytes := PackedByteArray()
-			bytes.resize(cols*rows*3)
+			bytes.resize(cols*rows*4)
 			for k in cols*rows:
 				var paint_: Array = rgb[kinds[k]]
-				bytes[k*3] = paint_[0]
-				bytes[k*3+1] = paint_[1]
-				bytes[k*3+2] = paint_[2]
-			var out_img := Image.create_from_data(cols,rows,false,Image.FORMAT_RGB8,bytes)
+				bytes[k*4] = paint_[0]
+				bytes[k*4+1] = paint_[1]
+				bytes[k*4+2] = paint_[2]
+				# Water is clear: the shader draws the sea there.
+				bytes[k*4+3] = 0 if kinds[k] in [Ground.WATER,Ground.DECK] else 255
+			var out_img := Image.create_from_data(cols,rows,false,Image.FORMAT_RGBA8,bytes)
 			out_img.generate_mipmaps()
 			return ImageTexture.create_from_image(out_img)
 	# Fallback when no macro_ground.png exists (e.g. small test worlds).
@@ -336,7 +401,7 @@ func beyond_mesh() -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var area: Rect2 = _vista_extent
 	var inner := area.grow(-1.0)
-	var sea := Color(.105,.33,.305)
+	var sea := Color(.105,.33,.305,0)
 	for j in rows:
 		for i in cols:
 			var p: Vector2 = area.position+Vector2(i-OUT,j-OUT)*CELL

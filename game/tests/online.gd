@@ -11,6 +11,7 @@ var port := 0
 var data := ""
 var phase := "first"
 var pem := ""
+const Residents = preload("res://residents.gd")
 var serial := 0
 
 class Conn:
@@ -294,6 +295,7 @@ func first():
 	check(ash.of(Protocol.S_ENTERED).size()==1,"enter owned traveler")
 	await wait(func(): return ash.of(Protocol.S_SNAPSHOT).size()>3)
 	check(ash.of(Protocol.S_SNAPSHOT).size()>3,"snapshots flow")
+	await ask(ash)
 
 	var ash_token: String = ""
 	# A second sign-in on the same account takes over; one traveler exists.
@@ -401,6 +403,66 @@ func first():
 	check(slowed,"too many attempts from one address slowed")
 	var mark := FileAccess.open(data+"/first-done",FileAccess.WRITE)
 	mark.close()
+
+# Open questions (0.43): the server asks a pretend service on this computer
+# and only the traveller in the conversation hears the answer.
+func ask(c: Conn):
+	var service := TCPServer.new()
+	check(service.listen(port+1,"127.0.0.1")==OK,"a pretend service listens")
+	check(c.of(Protocol.S_ENTERED)[0].get("asking")==true,"the client is told that questions are open")
+	c.json(["act",1.0,"ask","care","Who are you?"])
+	await create_timer(.4).timeout
+	check(not service.is_connection_available(),"no question outside a conversation")
+	# Walk to her: travelers arrive a little apart, so steer by the snapshot.
+	var number := 1.0
+	for i in 240:
+		var away: Vector2 = Residents.PEOPLE.care.place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
+		if away.length()<Residents.REACH-.4:
+			break
+		c.raw(Protocol.steer_bytes(i+1,away.normalized(),true),Protocol.CH_STEER)
+		await physics_frame
+	for verb in ["halt","meet"]:
+		number += 1
+		c.json(["act",number,verb,"care",""])
+	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]=="care"))
+	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]=="care"),"Sella greets")
+	c.json(["act",number+1,"ask","care","Is Ember a good name?"])
+	await wait(func(): return service.is_connection_available())
+	var body := await answer(service,"It keeps a night warm.")
+	check("a traveller" in body and not "Ember" in body,"the traveller's name stays home")
+	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm."))
+	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm." and r[3]=="care"),"and the answer comes back")
+	c.json(["act",number+2,"bye","",""])
+	service.stop()
+
+# Where a traveller stands, from the raw snapshot (Protocol.put_row).
+func place(b: PackedByteArray,who: String) -> Vector2:
+	var name_bytes := who.to_utf8_buffer()
+	var at := 10
+	if b.size()<at+1+name_bytes.size()+8 or b[9]<1 or b.slice(at+1,at+1+b[at])!=name_bytes:
+		return Vector2.INF
+	at += 1+b[at]
+	return Vector2(b.decode_float(at),b.decode_float(at+4))
+
+func answer(service: TCPServer,words: String) -> String:
+	var s := service.take_connection()
+	if not s:
+		return ""
+	var got := PackedByteArray()
+	var until := Time.get_ticks_msec()+4000
+	while Time.get_ticks_msec()<until:
+		s.poll()
+		if s.get_available_bytes()>0:
+			got.append_array(s.get_data(s.get_available_bytes())[1])
+		var text := got.get_string_from_utf8()
+		var split := text.find("\r\n\r\n")
+		if split>0 and JSON.new().parse(text.substr(split+4))==OK:
+			break
+		await process_frame
+	var reply := JSON.stringify({"type":"message","stop_reason":"end_turn","content":[{"type":"text","text":words}]}).to_utf8_buffer()
+	s.put_data(("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % reply.size()).to_utf8_buffer()+reply)
+	s.disconnect_from_host()
+	return got.get_string_from_utf8()
 
 # After a server restart, accounts, travelers and position persist.
 func second():

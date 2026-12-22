@@ -60,6 +60,20 @@ Playing together
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into speech.
 
+The hour
+--------
+
+A day in the world lasts 50 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
+
+Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
+
+In solo play, T skips an hour ahead and Shift+T goes back.
+
+Your own words
+--------------
+
+Some hosts let you ask residents questions of your own. If so, a box under the choices reads "Or ask in your own words · answered by AI". What you type there is sent to an AI service, so leave out anything private. The answer is only talk. Lessons, goods and pledges still come from the choices above it. Answers can be wrong about the world.
+
 In Pebblewick
 -------------
 

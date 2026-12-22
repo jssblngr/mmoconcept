@@ -4,6 +4,8 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
+const Voices = preload("res://voices.gd")
+static var chance := RandomNumberGenerator.new()
 
 # Choosing to return to the font. Solo play and the server both come here;
 # a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
@@ -62,10 +64,14 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
 			message = "You can work on Endurance before you choose a path. It’ll help you survive the journey north."
-		elif role and role!=book.profession:
+		elif role and role!=book.profession and not book.heard.has(id+"/role"):
+			# Once a session is enough; after that they have other things to say.
+			book.heard[id+"/role"] = [role]
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
 	if id in book.visits:
-		message = "Welcome back. "+message
+		# Guidance they still need is repeated as it stands. Otherwise a
+		# returning traveller hears something new (0.43, voices.gd).
+		message = Voices.greeting(book,id,message,context,chance) if message==person.hello else "Welcome back. "+message
 	else:
 		book.visits.append(id)
 	return {"message":message,"offers":offers(book,id,context),"review":""}
@@ -229,7 +235,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.message = "Roots! I owe the beetles an apology. The Ember mantle is yours. Ula and I will cut other colours for you now."
 		result.selected = "ember"
 	elif person.topics.has(key):
-		result.message = person.topics[key]
+		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 	elif id=="care" and key=="drill" and book.profession=="Traveller" and book.practice>0:
 		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
 		result.drill = true

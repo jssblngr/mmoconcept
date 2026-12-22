@@ -16,6 +16,11 @@ const SAVE := "user://clearing-v1.json"
 const BODIES := ["human","human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m"]
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
+# Also session only: what residents have already said to this traveller
+# (voices.gd), when each last spoke, and the news they have been told.
+var heard := {}
+var greeted := {}
+var told := []
 var profession := "Traveller"
 var stone := false
 var hood := false

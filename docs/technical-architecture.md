@@ -209,3 +209,21 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **Protocol and save migration.** Version **0.42.0**, **protocol 12**, **archive 11**. [archive.gd](../game/archive.gd), [wardrobe.gd](../game/wardrobe.gd), and [server/vault.gd](../game/server/vault.gd) widen coordinate bounds to `[-50000, 50000]` and cleanly relocate any archive `< 11` to Pebblewick's Font (`Motion.START`) while preserving all training, clothing, glints, and discoveries.
 
+## 0.43 · The hour, the residents' day and the look
+
+**Protocol 15.** Each snapshot adds the hour and a row for every resident within 50 m (place, heading, walking, solid; 11 bytes each). `S_MURMUR` carries what residents say aloud to travellers within 16 m. `S_ENTERED` says whether open questions are offered. The archive is unchanged at 11. Bake version 7 no longer bakes residents into the collision map.
+
+**The hour.** [clock.gd](../game/clock.gd) works it out from the computer's clock, so nothing is saved. Tests stand at 16:00 unless they start it. `hour=21.5` on the command line holds an hour. [daylight.gd](../game/daylight.gd) blends light, fill and sky between rows of a table, and [lamps.gd](../game/lamps.gd) moves a small fixed set of real lights to the nearest lamps.
+
+**Residents.** [folk.gd](../game/folk.gd) runs where the world is decided: the server, or solo play. It reads [routines.json](../game/data/routines.json), finds a walk over a few steps so no single step stalls, and moves residents as solid bodies. Clients only draw what they are told ([neighbors.gd](../game/neighbors.gd)).
+
+**Words.** [voices.gd](../game/voices.gd) picks from [voices.json](../game/data/voices.json) by hour, health, acquaintance and recent events held in memory by [world.gd](../game/world.gd). What a traveller has heard is kept for the session only.
+
+**Open questions.** [muse.gd](../game/muse.gd) sends one HTTPS request per question from the server, with limits per traveller and per day. Answers are plain words, at most 220 characters. Any failure becomes a shrug.
+
+**The look (client only).**
+- [ground.gdshader](../game/world/ground.gdshader) smooths the painted squares and lets the prouder surface win at each edge. Steering and collision still use the squares.
+- [meadow.gd](../game/meadow.gd) lays plants in 20 m cells within a time budget. It does nothing on a server.
+- [foliage.gd](../game/world/foliage.gd) builds one mesh of leaves for each tree model from that model's own surface and colours.
+- [sea.gdshaderinc](../game/art/sea.gdshaderinc) is shared by the near, far and outer sea. It reads three global shader values, declared in `project.godot` and set by daylight.gd.
+- [vista.gd](../game/vista.gd) adds the outlook: how far the land ahead lies below, read from the relief picture, so it loads no tiles.

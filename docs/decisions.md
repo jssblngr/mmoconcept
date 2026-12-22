@@ -374,3 +374,21 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 4. The fixed camera hides a traveller on the far sides of a tower. Cut the near wall away, keep stairs on visible faces, or accept it?
 5. Should height matter in play later (seeing a den from above, creatures that tire uphill, a teacher only reachable by a climb)? Proposals only; none are built.
 6. Is the Lookout in a good place, or would you rather the first high place be somewhere with more below it (above the town, or on the coast)?
+
+## 0.43 · A living Pebblewick
+
+**Creator direction, as given.** Make the world feel more alive, starting with conversation that isn't the same every time (AI if possible), residents who move, and day and night. It needn't copy any particular MMORPG. Improve the world's look to match the characters. The fixed view is a choice, made for immersive settings with moments such as looking over a cliff to the north at the ocean and a sunset, and to keep chasing the mouse consistent and rewarding. Consider a full 3D camera only if it would improve those.
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **The camera stays fixed.** It opens at the edge of high ground when the traveller stops, and closes on moving or fighting. This answers question 3 of 0.41 for natural hills. [Reasons](look-review.md#the-camera).
+- **A 50-minute day** kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights are bright enough to fight in.
+- **Hours change where people are, never whether you can progress.** Sella is always at the font. A resident who is walking stops when approached and stays while spoken to. No shop closes.
+- **Written lines first, AI second.** Every resident has their own written lines and the game is complete with them. AI answers are optional, off by default, paid for by the host and shown only to whoever asked. They can't change anything in the world.
+- **AI runs on the server only.** Players never hold the key. Travellers' names are not sent.
+
+**Questions for the creator.**
+1. Is 50 minutes right, or should a day be longer so that dusk is rarer?
+2. Should some things happen only at certain hours, such as a night creature or a dawn catch at the pier? None do yet.
+3. Would you use AI answers in your own world? If not, more written lines are the better investment.
+4. Does the spyglass belong to Pathfinding? [Proposal](look-review.md#the-camera).

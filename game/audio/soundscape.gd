@@ -530,6 +530,8 @@ func update_care(dt: float):
 func birds(point: Vector2,dt: float):
 	var z := zone
 	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
+	# Loud at first light, all but silent after dark (0.43).
+	density *= (1.0-.94*coast.clock.dark(coast.clock.hour))*(1.5 if coast.clock.period(coast.clock.hour)=="dawn" else 1.0)
 	bird_clock -= dt
 	if bird_clock>0:
 		return

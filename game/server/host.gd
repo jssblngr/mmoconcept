@@ -15,6 +15,7 @@ const Protocol = preload("res://protocol.gd")
 const Vault = preload("res://server/vault.gd")
 const Settings = preload("res://server/settings.gd")
 const Admin = preload("res://server/admin.gd")
+const Muse = preload("res://muse.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const TOKEN_HOURS := 12
 const GATE_MINUTES := 15
@@ -36,6 +37,7 @@ class Session:
 
 var coast
 var world
+var muse               # open questions to residents, off unless voices.cfg says so
 var vault
 var settings = Settings.new()
 var cert: X509Certificate
@@ -125,6 +127,16 @@ func start(args):
 			vault.prune_backups(settings.values.backup_keep)
 	last_backup = Time.get_ticks_msec()
 	world = World.new(coast.motion,vault.characters_dir())
+	world.clock.start(args)
+	world.folk.start(world.clock.hour)
+	muse = Muse.new()
+	add_child(muse)
+	muse.report = log_line
+	muse.configure(vault.path(Muse.FILE))
+	if muse.problem:
+		log_line(muse.problem)
+	elif muse.enabled:
+		log_line("Open questions on · %s · at most %d a day" % [muse.values.model,muse.values.per_day])
 	var peer := ENetMultiplayerPeer.new()
 	peer.set_bind_ip(settings.values.bind_address)
 	if peer.create_server(settings.values.port,settings.values.max_connections)!=OK:
@@ -506,6 +518,7 @@ func release(s: Session):
 		by_character.erase(s.who)
 		if world.people.has(s.who):
 			world.leave(s.who)
+		muse.forget(s.who)
 		roster_dirty = true
 	s.who = ""
 
@@ -650,7 +663,7 @@ func enter(s: Session,who: String):
 	s.who = who
 	by_character[who] = s.peer
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
-	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd})
+	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	roster_dirty = true
 
@@ -672,9 +685,23 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 			if listener.peer and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
 				send(listener.peer,Protocol.S_HEAR,[s.who,line])
 		return
+	if verb=="ask":
+		g.request = number
+		g.idle_tick = world.tick
+		var question := Muse.tidy(key)
+		if question and muse.enabled and g.speaker==id and World.Residents.within(g.fight.motion.point,id) and g.fight.player.health>0:
+			muse.ask(s.who,id,question,world.clock.hour,world.people.keys(),answered.bind(s.who,id))
+		return
 	var result: Dictionary = world.action(g,number,verb,id,key)
 	if result:
 		send(s.peer,Protocol.S_RECORD,[{},[],result,id])
+
+# The answer to an open question, shown to whoever asked if they are still
+# in that conversation. Words only.
+func answered(line: String,who: String,id: String):
+	var g = world.people.get(who)
+	if g and g.peer and g.speaker==id:
+		send(g.peer,Protocol.S_RECORD,[{},[],{"message":line if line else World.Services.Voices.shrug(g.book,World.Services.chance)},id])
 
 func send_roster(s: Session):
 	var names := []
@@ -691,6 +718,12 @@ func _physics_process(_dt):
 	pump_jobs()
 	world.step()
 	poll_admin()
+	for line in world.folk.said:
+		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
+		for listener in world.people.values():
+			if listener.peer and from.distance_to(listener.fight.motion.point)<=16:
+				send(listener.peer,Protocol.S_MURMUR,line)
+	world.folk.said.clear()
 	for note in world.notices:
 		var peer = by_character.get(note[0])
 		if peer:
