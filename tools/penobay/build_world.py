@@ -4,8 +4,8 @@ Stage 1 world generator for The Penobay Reach (0.42).
 
 Requires Pillow, NumPy and SciPy. Generates:
   - game/world/crops.png         (1 m/px planting mask for the farms)
-  - game/world/macro_ground.png  (1728 x 2112 px, 4 m/px, full 36 x 44 tile canvas)
-  - game/world/relief.png        (864 x 1056 px, 8 m/px, 16-bit RG-encoded heights)
+  - game/world/macro_ground.png  (1920 x 2688 px, 4 m/px, full 40 x 56 tile canvas)
+  - game/world/relief.png        (960 x 1344 px, 8 m/px, 16-bit RG-encoded heights)
   - game/world/tiles/blank_ground.png & blank_height.png (192 x 192 px)
   - Stage 1 authored 192 m tiles (<gx>_<gy>.tscn, _ground.png, _height.png)
     covering Pebblewick, North/South Farms, North Beach -> Moonpool Basin,
@@ -37,12 +37,12 @@ WORLD = GAME / "world"
 TILES = WORLD / "tiles"
 BAKED = WORLD / "baked"
 
-# Regional grid: 36 x 44 tiles @ 192 m = 6,912 m E x 8,448 m N
+# Regional grid: 40 x 56 tiles @ 192 m = 7,680 m E x 10,752 m N
 TILE = 192
-GRID_W = 36
-GRID_H = 44
-WORLD_W = GRID_W * TILE  # 6912 m
-WORLD_H = GRID_H * TILE  # 8448 m
+GRID_W = 40
+GRID_H = 56
+WORLD_W = GRID_W * TILE  # 7680 m
+WORLD_H = GRID_H * TILE  # 10752 m
 
 FONT_POS = (1440.0, 3936.0)
 
@@ -794,7 +794,7 @@ def add_wildlife(builders, land):
     # around every resident, gate, puzzle and existing den clear. Independent
     # tile seeds keep edits local. Use dry open ground away from the shore.
     for (gx,gy),b in builders.items():
-        rng = random.Random(8301+gy*GRID_W+gx)
+        rng = random.Random(8301+gy*36+gx)
         for _ in range(12):
             p = x,n = b.ox+rng.randrange(18,174),b.oy+rng.randrange(18,174)
             d = math.dist(p,FONT_POS)

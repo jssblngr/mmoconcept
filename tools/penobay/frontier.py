@@ -6,7 +6,7 @@ which country (wood, spruce, marsh, heath, open grass) covers each place.
 landscape.py paints from this and build_world.py furnishes it.
 
 Arrays here are one value every eight metres, south at row zero, over the
-whole 6912 x 8448 m canvas. Requires numpy and scipy.
+whole 7680 x 10752 m canvas. Requires numpy and scipy.
 """
 import math
 
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
-WIDTH, HEIGHT = 6912, 8448
+WIDTH, HEIGHT = 7680, 10752
 CELL = 8
 COLS, ROWS = WIDTH//CELL, HEIGHT//CELL
 TILE = 192
@@ -29,14 +29,14 @@ OLD = [(2,14,9,14),(4,14,14,19),(5,14,19,22),(4,14,22,27),(4,11,27,34)]
 BORDER = [(500,1190),(1500,1130),(2300,1215),(3100,1110),(3900,1165),(4700,1075),
           (5300,1130),(5740,1260),(5870,1700),(5790,2300),(5930,2900),(5830,3500),
           (5960,4100),(5860,4700),(5940,5300),(6020,5750),(6110,6150),(6130,6480),
-          (6190,6640),(5900,6900),(5420,7040),(5190,7300),(4980,7330),(4760,7480),
-          (4420,7480),(4180,7520),(3600,7400),(2900,7540),(2250,7460),
+          (6190,6640),(5900,6900),(5520,7090),(5420,7420),(5200,7560),(4900,7590),
+          (4520,7500),(4180,7520),(3600,7400),(2900,7540),(2250,7460),
           (1500,7480),(300,7480)]
 
 # The five lakes that feed Saint Jonn's River, each several times as wide as
 # the river itself (which is 130 to 170 m). Outlines run round the shore; coves
-# and points are added at the scale of a walk. Talon Bend and the near shores
-# of Keg Lake and Crosswind can be walked; the rest is seen across the water.
+# and points are added at the scale of a walk. Talon Bend and the near
+# shore of Keg Lake can be walked; the rest is seen across the water.
 LAKES = {
     "Talon Bend":[(5070,5730),(4965,5800),(4900,5905),(4850,6010),(4765,6100),(4745,6225),(4800,6330),
                   (4760,6455),(4775,6585),(4930,6655),(5085,6585),(5120,6450),(5200,6365),(5300,6395),
@@ -45,23 +45,40 @@ LAKES = {
     "Keg Lake":[(5330,6770),(5480,6695),(5640,6730),(5800,6665),(5990,6690),(6170,6790),(6300,6950),
                 (6265,7120),(6340,7270),(6225,7430),(6040,7500),(5860,7460),(5690,7530),(5500,7480),
                 (5340,7400),(5245,7260),(5290,7110),(5205,6980),(5225,6855)],
-    "Crosswind":[(5075,7280),(4930,7225),(4780,7310),(4630,7300),(4490,7400),(4420,7560),(4510,7700),
-                 (4480,7850),(4620,7960),(4800,7920),(4905,7790),(5040,7730),(5120,7600),(5065,7480),(5130,7380)],
-    "Mudpool":[(5170,7745),(5350,7665),(5530,7705),(5700,7640),(5880,7715),(5985,7865),(5890,8000),
-               (5640,8080),(5480,8045),(5300,8095),(5130,8000),(5105,7865)],
-    "Longreach":[(5900,8060),(5760,8150),(5600,8180),(5420,8150),(5250,8215),(5060,8190),(4880,8265),
-                 (4690,8235),(4520,8335),(4380,8520),(5890,8520),(5960,8390),(6085,8335),(6190,8400),
-                 (6250,8520),(6990,8520),(6990,8250),(6740,8150),(6560,8175),(6420,8065),(6260,8095),
-                 (6130,7965),(5990,7955)],
 }
+
+
+def traced(points,pixel,ground,scale):
+    """An outline followed on the creator's map (docs/art/concepts/maps/
+    penobay-reach.png), in pixels of its crop at (480,80) enlarged four times,
+    laid down with one pixel at one place and scale metres to a pixel."""
+    return [(ground[0]+(x-pixel[0])*scale,ground[1]-(y-pixel[1])*scale) for x,y in points]
+
+
+# The creator asked for Crosswind's own shape from the map: a broad head under
+# Mudpool, a bow to the west, then a long sweep south-east to a narrow outlet.
+LAKES["Crosswind"] = traced([(388,803),(345,797),(312,803),(290,825),(268,855),(252,885),(254,915),(275,945),
+    (292,965),(297,990),(312,1008),(335,1022),(365,1030),(395,1035),(425,1043),(443,1035),(443,1010),(430,985),
+    (400,960),(375,945),(358,925),(358,905),(372,880),(374,850),(378,830)],(437,1043),(5560,7700),4.4)
+LAKES["Mudpool"] = traced([(560,650),(500,635),(455,650),(432,680),(440,715),(443,755),(480,765),(530,775),
+    (575,745),(580,700),(568,665)],(443,755),(5586,8900),5.0)
+# Its three arms run off the top of the canvas, as they fade on the map.
+LAKES["Longreach"] = traced([(607,580),(590,540),(583,490),(588,440),(530,400),(493,350),(480,310),(430,290),
+    (380,295),(350,315),(280,305),(240,285),(215,240),(130,205),(100,160),(25,122),(-20,40),(240,40),(290,105),
+    (330,160),(390,188),(430,180),(450,150),(495,140),(520,98),(530,40),(590,40),(555,98),(525,150),(515,205),
+    (545,250),(600,268),(635,310),(650,350),(690,367),(730,355),(760,310),(795,275),(810,225),(860,195),
+    (915,180),(945,120),(965,40),(1090,40),(1035,265),(955,315),(900,370),(830,385),(780,420),(750,470),(720,530),(680,570)],
+    (607,580),(6378,9600),2.9)
+# How far coves and points stray from the outline, against 1 for the others.
+WANDER = {"Crosswind":.32,"Mudpool":.5,"Longreach":.45}
 # Wooded islands: x, n, half width, half depth.
 ISLANDS = [(5470,6205,66,44),(5610,6290,30,22),(5020,6060,34,48),(5800,7060,86,58),(5560,7230,40,55),
-           (4720,7620,44,62),(5480,7880,38,24),(6500,8330,90,52)]
+           (4990,8270,30,52),(5960,9190,48,34),(6640,10110,60,84)]
 # The thoroughfares between them, 55 to 75 m wide: x, n, width.
 NARROWS = [[(5600,6780,72),(5615,6640,58),(5570,6480,74)],
-           [(5080,7360,70),(5190,7395,56),(5320,7360,74)],
-           [(5230,7900,64),(5060,7850,55),(4840,7830,68)],
-           [(5960,8020,72),(5880,7985,58),(5790,7930,70)]]
+           [(5548,7740,70),(5562,7670,54),(5650,7612,56),(5686,7560,56),(5690,7480,74)],
+           [(5325,8735,74),(5372,8790,54),(5410,8850,54),(5520,8872,56),(5620,8925,74)],
+           [(6150,9400,72),(6180,9455,54),(6290,9510,54),(6325,9560,56),(6385,9640,74)]]
 
 # Settlements: centre, and how far the ground is levelled for them.
 CEDARHEARTH = (3860,6720)
@@ -112,9 +129,9 @@ NORTHWOOD = [(3880,6790),(3960,6930),(3890,7080),(4060,7200),(4230,7180)]
 HOLLOW = [(3440,2060),(3400,1840),(3240,1700),(3290,1500),(3480,1420)]
 PASS = [(5600,3380),(5730,3440),(5770,3560)]
 # Round the lakes: from the logging camp along Talon Bend and Keg Lake to
-# Crosswind and home through the north wood, and up the quiet eastern shore.
+# the foot of Crosswind and home through the north wood, and up the quiet eastern shore.
 LAKESIDE = [(4640,6170),(4655,6330),(4665,6500),(4710,6690),(4950,6745),(5085,6830),(5095,7000),
-            (5040,7140),(4890,7140),(4700,7200),(4480,7220),(4230,7180)]
+            (5085,7170),(5120,7340),(4960,7420),(4740,7350),(4500,7270),(4230,7180)]
 EASTSHORE = [(5330,5380),(5430,5570),(5590,5760),(5750,5895),(5920,5990),(6010,6150),(5985,6330),
              (5900,6480),(5760,6595)]
 ROADS = [(NORTH,4.5),(EAST,5.0),(SOUTH,4.0),(RIM,3.0),(TIMBER,3.6)]
@@ -312,7 +329,7 @@ def country():
 
 def lakes(draw,channel):
     """Draw the northern lakes. channel is landscape.py's."""
-    for k,pts in enumerate(LAKES.values()):
+    for k,(name,pts) in enumerate(LAKES.items()):
         p = np.asarray(pts,float)
         t = np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.r_[p,p[:1]],axis=0),axis=1))]
         at = np.arange(0,t[-1],4)
@@ -322,7 +339,7 @@ def lakes(draw,channel):
         x,n = line.T
         # Coves and points, bays between them, and a broken edge.
         bite = (fbm(x,n,150,301+k,2)-.5)*92+(noise(x,n,47,321+k)-.5)*30+(noise(x,n,15,341+k)-.5)*8
-        draw.polygon(list(map(tuple,line+out*bite[:,None])),fill=1)
+        draw.polygon(list(map(tuple,line+out*(bite*WANDER.get(name,1))[:,None])),fill=1)
     for x,n,w,h in ISLANDS:
         a = np.linspace(0,math.tau,60,endpoint=False)
         r = 1+.24*np.sin(3*a+x)+.13*np.sin(5*a+n)+.05*np.sin(11*a)
@@ -374,7 +391,8 @@ def hills(z,distance):
     # Past the border the land climbs out of reach. Northward and eastward it
     # rears up; to the south it only swells, so the camera never meets it.
     past = np.clip(-signed,0,400)
-    rise = np.where(x>5600,34,np.where(n>6300,27,15))*(.7+.6*fbm(x,n,310,86))
+    rise = 15+12*ease(6000,6600,n)
+    rise = (rise+(34-rise)*ease(5300,5900,x))*(.7+.6*fbm(x,n,310,86))
     out = out+rise*(1-np.exp(-past/62))*fresh*ease(0,30,past)
     for a,b,level,r0,r1 in LEVEL:
         t = ease(r0,r1,np.hypot(x-a,n-b))

@@ -15,7 +15,7 @@ else:
 
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
 PALETTE = [(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)]
-WIDTH, HEIGHT = 6912, 8448
+WIDTH, HEIGHT = frontier.WIDTH, frontier.HEIGHT
 
 # Trace the major capes first. The narrow beach at the pier and the
 # LowTide landing are survey points, kept independent of shore roughness.
@@ -31,6 +31,7 @@ COAST = [
     (5480,928),(5690,843),(5790,881),(5880,938),(6040,977),
     (6190,1045),(6360,1350),(6480,1570),(6710,1780),(6890,1940),
     (7000,1910),(7280,2270),(7520,2190),(7960,2470),(8448,2650),
+    (9100,2570),(9900,2880),(10752,2760),
 ]
 # Gentle bends with distinctly different widths at confluences and narrows.
 AROO = [(1600,5920,254),(1790,5730,219),(1970,5650,231),(2150,5480,192),

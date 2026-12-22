@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORLD = ROOT / "game" / "world"
 PALETTE = np.array([(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)], float)
 WATER = 4
-TILE, GRID_W, GRID_H = 192, 36, 44
+TILE, GRID_W, GRID_H = 192, 40, 56
 STEP = 2
 # The part of the Reach that has water and can be walked, in metres.
 WEST, EAST, SOUTH, NORTH = 384, 2496, 1728, 6528
