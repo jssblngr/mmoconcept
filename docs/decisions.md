@@ -480,7 +480,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 
 **Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
 
-## 0.46 · The open frontier
+## 0.48 · The open frontier
 
 **Creator decisions, 22 December.**
 
@@ -503,7 +503,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 - **The farms stay close.** North and South Farms are 1 to 2 minutes from Pebblewick. They are its fields, not settlements.
 - **Six kit models were replaced** by original ones: log cabin, stilt hut, watchtower, two tents and the signpost. The CC0 originals are in the Git history before this version.
 
-### Open questions from 0.46
+### Open questions from 0.48
 
 1. **Fighters can't reach 500 ranks yet.** Creatures stop teaching a Fighter at about 290 to 350 ranks, because nothing alive is hard enough. A Healer gets there after about 2,250 good kills. *Suggestion:* keep 500 and let the four hardest creatures teach longer (Old Marrow 25, Redjaw warrior 25, black wolf 24, black bristleback 24). By calculation that makes 500 about 2,600 kills and 700 about 5,400. The alternative is to lower the number until harder country exists.
 2. **The timber road goes round the toll.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. *Suggestion:* leave it. A long, dangerous way round for the stubborn is worth more than a second gate.

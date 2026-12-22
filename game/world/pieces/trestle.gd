@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 
-# A log trestle (0.46): how the lumber towns cross a river too wide for a
+# A log trestle (0.48): how the lumber towns cross a river too wide for a
 # single span. Bents of round trunks stand in the water every few metres, the
 # outer ones raked against the current and braced crosswise, and carry squared
 # stringers, a deck of split planks and a heavy rail. One coloured mesh and

@@ -1,7 +1,7 @@
 extends RefCounted
 
 # What a creature's body is doing, over and above walking, winding up and
-# striking (0.46). The server decides it and every client draws it, because
+# striking (0.48). The server decides it and every client draws it, because
 # each one is a tell: a head coming up, a hoof raking the ground.
 
 const EASY := 0      # nothing in particular

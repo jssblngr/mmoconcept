@@ -1,6 +1,6 @@
 extends SceneTree
 
-# The guarded bridge at Chum's Toll (0.46, toll.gd): who may cross, what it
+# The guarded bridge at Chum's Toll (0.48, toll.gd): who may cross, what it
 # costs the rest, that nobody is trapped behind it, that the server decides,
 # and that a client is told only that the way is open.
 

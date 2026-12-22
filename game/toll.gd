@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Guarded gates (0.46). The captain at Chum's Toll turns away anyone too
+# Guarded gates (0.48). The captain at Chum's Toll turns away anyone too
 # green to help Fort Rostock, unless they pay. A gate is a line across a road
 # (a gate marker on a tile, world/map.gd gates); who may cross is worked out
 # here, on the server online and in the game solo, and told to a traveller's

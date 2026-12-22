@@ -1,6 +1,6 @@
 # The Penobay Reach · World & Class Direction
 
-*Design direction established 19–20 December 2026. This page records creator worldbuilding decisions and class-web proposals. Built so far: the surface of the western Reach (0.42) and the open frontier with its settlements, crossings, two lakes and wildlife (0.46, [project status](project-status.md)). Not built: the classes and guilds, the hive underground, and the three northern lakes.*
+*Design direction established 19–20 December 2026. This page records creator worldbuilding decisions and class-web proposals. Built so far: the surface of the western Reach (0.42) and the open frontier with its settlements, crossings, two lakes and wildlife (0.48, [project status](project-status.md)). Not built: the classes and guilds, the hive underground, and the three northern lakes.*
 
 ![The Penobay Reach regional concept map](art/concepts/maps/penobay-reach.png)
 
@@ -53,8 +53,8 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 ### Rivers, Crossings & Deep Wilds
 - **Aroo's River:** Flows from the northern coast beside Moonpool Basin southeastward past three mechanically distinct crossings:
   1. **Saint Jonn's Bridge (North):** Sturdy timber bridge built by lumberjacks—named in frontier lore after a stubborn lumberjack named Jonn who helped establish Fort Rostock.
-  2. **Chum's Toll (Center):** Guarded bridge on the road to **Fort Rostock**. Soldiers hold a bar across it. They judge anyone under about 500 to 700 ranks too weak to help the fort and turn them away, unless they pay a toll; whoever meets it passes freely *(creator direction, 22 December; built in 0.46 at 500 ranks and 12 glints)*.
-     - **The timber mill (east bank):** Logs floated down from Cedarhearth's camp were landed and sawn here, then hauled up to build the fort's heavy blockhouses and high fences *(creator direction, 22 December; built in 0.46)*.
+  2. **Chum's Toll (Center):** Guarded bridge on the road to **Fort Rostock**. Soldiers hold a bar across it. They judge anyone under about 500 to 700 ranks too weak to help the fort and turn them away, unless they pay a toll; whoever meets it passes freely *(creator direction, 22 December; built in 0.48 at 500 ranks and 12 glints)*.
+     - **The timber mill (east bank):** Logs floated down from Cedarhearth's camp were landed and sawn here, then hauled up to build the fort's heavy blockhouses and high fences *(creator direction, 22 December; built in 0.48)*.
   3. **Cattail Shallows (South):** Shallow, braided moving-water ford beside **Tamarak** that **requires water-crossing training** to pass safely.
 - **Saint Jonn's River:** A tributary flowing south from the northern lake chain along the **eastern side of Cedarhearth's hill** (past the log-floating camp where timber was floated downriver to build Fort Rostock) into Aroo's River.
 - **The Blackspruce (East):** Dense, dark, untouched ancient spruce forest pressing right up around Fort Rostock and stretching deep to the east toward an unnamed mountain range. Early logging pushes into The Blackspruce halted almost immediately due to monster threats, leaving it virtually unlogged.
@@ -103,6 +103,6 @@ The full 18-node class web, **24 granular core attributes**, **Active Discipline
 
 1. **Trainer, Skill & Progression Sheet (Next Design Step):** Map out specific trainers, skills, lesson-book sizes, and rank curves across Pebblewick, Cedarhearth, Tamarak, Fort Rostock, and hidden spots.
 2. **Free Asset Pass & Macro World Pipeline:** Gather matching CC0 / CC BY wilderness/frontier props, and establish the ~192 m authoring tile + macro painted terrain + on-demand server chunking pipeline.
-3. **Stage 1 — Surface Redesign (West Frontier), built in 0.42 and 0.46:** Build Pebblewick, North/South Farms (with stubbed Redjaw Hive entrances), Cedarhearth (clearcut + eastern logging camp), Tamarak, Fort Rostock, Aroo's River's three crossings, The Blackspruce edge, and the 10–15 minute wilderness routes linking them.
+3. **Stage 1 — Surface Redesign (West Frontier), built in 0.42 and 0.48:** Build Pebblewick, North/South Farms (with stubbed Redjaw Hive entrances), Cedarhearth (clearcut + eastern logging camp), Tamarak, Fort Rostock, Aroo's River's three crossings, The Blackspruce edge, and the 10–15 minute wilderness routes linking them.
 4. **Stage 2 — Shared Sub-Region Layer:** Build the underground **Redjaw Hive** (North Farms → under Aroo's River → Queen's Hive under Cedarhearth, plus the South Farms Pathfinder exit) as the first multi-layer zone transition.
-5. **Stage 3 — Outer Regions (Post-Alpha):** Expand north to the rest of the **5-Lake Chain** (the shores of Talon Bend and Keg Lake opened in 0.46; *Talon Bend → Keg Lake → Crosswind → Mudpool → Longreach*) and south into the **Southern Forest**.
+5. **Stage 3 — Outer Regions (Post-Alpha):** Expand north to the rest of the **5-Lake Chain** (the shores of Talon Bend and Keg Lake opened in 0.48; *Talon Bend → Keg Lake → Crosswind → Mudpool → Longreach*) and south into the **Southern Forest**.

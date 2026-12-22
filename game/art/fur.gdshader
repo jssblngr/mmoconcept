@@ -1,4 +1,4 @@
-// One coat for every animal (0.46): hair, feathers, wet hide, shell, horn and
+// One coat for every animal (0.48): hair, feathers, wet hide, shell, horn and
 // eyes, told apart by UV2.y (tools/fauna/clay.py writes it). The picture is
 // laid on from three sides in the pose the animal was modelled in, kept in UV
 // and UV2.x, so the coat stays on the animal while it moves. COLOR.a is how

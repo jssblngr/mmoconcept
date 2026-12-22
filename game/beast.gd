@@ -1,6 +1,6 @@
 extends Node3D
 
-# How every animal is drawn (0.46). Each form is one skinned model made by
+# How every animal is drawn (0.48). Each form is one skinned model made by
 # tools/fauna, one draw, posed here bone by bone. Feet are placed first and
 # the legs bent to reach them, so they hold the ground at any speed; the body,
 # neck, ears and tail follow what the animal is doing (pose.gd).

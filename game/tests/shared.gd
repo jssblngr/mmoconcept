@@ -171,7 +171,7 @@ func run():
 	w.action(a,1,"return","","")
 	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
 	w.leave("Mara")
-	# Every fortieth of the region's thousands (0.46).
+	# Every fortieth of the region's thousands (0.48).
 	var fallen: Array = range(0,w.habitat.actors.size(),40).map(func(i): return w.habitat.actors[i])
 	for s in fallen:
 		s.health = 0

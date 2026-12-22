@@ -276,9 +276,9 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.
 
-## 0.46 · The open frontier
+## 0.48 · The open frontier
 
-**Protocol 19.** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. Archive 11 is unchanged. `gates` is a new list in each baked tile.
+**Protocol 21.** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. Archive 12 is unchanged. `gates` is a new list in each baked tile.
 
 **How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
 

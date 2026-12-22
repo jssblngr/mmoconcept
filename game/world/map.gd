@@ -18,7 +18,7 @@ const SHORE := .71
 const FORMAT := 2
 # Travellers rest at the font within this distance.
 const REST := 2.75
-# Fonts stand in settlements, and settlements are a real walk apart (0.46).
+# Fonts stand in settlements, and settlements are a real walk apart (0.48).
 const FONTS_APART := 600.0
 
 class Tile:
@@ -693,7 +693,7 @@ func arrival() -> Variant:
 func tiled() -> bool:
 	return not fonts.is_empty()
 
-# Since 0.46 there are several fonts. Home is the one beside the arrival
+# Since 0.48 there are several fonts. Home is the one beside the arrival
 # marker: where a new traveller wakes.
 func font_point() -> Vector2:
 	if fonts:

@@ -1,4 +1,4 @@
-"""The open frontier of the Reach (0.46), in east/north metres.
+"""The open frontier of the Reach (0.48), in east/north metres.
 
 Everything east, north and south of the first playable corner: where the land
 ends, the winding roads between the settlements, the lie of the hills, and

@@ -392,7 +392,7 @@ func update_beds(dt: float):
 		bed.player.volume_db = library[id].volume_db+linear_to_db(maxf(bed.gain,.0001))
 
 func creatures(f):
-	# Only those that are up (0.46). One that has just come in sight makes no
+	# Only those that are up (0.48). One that has just come in sight makes no
 	# sound for what it did before.
 	var here := {}
 	for s in f.roster.list:

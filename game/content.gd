@@ -60,7 +60,7 @@ const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks
 # themselves are code (encounter.gd); creatures.json explains each setting.
 const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
 const CREATURE_CHOICES := ["underfoot","errand","nocturnal","diurnal"]
-# Optional lists of other creatures, by id (0.46): what it hunts.
+# Optional lists of other creatures, by id (0.48): what it hunts.
 const CREATURE_LISTS := ["hunts"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
@@ -71,7 +71,7 @@ static var HABITS := {
 	"ambusher":CHASES+BITES,
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
-	# 0.46 (wild.gd)
+	# 0.48 (wild.gd)
 	"herd":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach"]+BITES,
 	"flock":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach","shore"]+BITES,
 	"wary":["watch_radius","flee_radius","flee_speed","flee_leash","hide_for","patrol_speed","patrol_reach","shore"]+BITES,
@@ -260,7 +260,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		for topic in topics:
 			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
 		person["topics"] = filled
-		# 0.46: what they carry, for those who stand guard (kit.gd).
+		# 0.48: what they carry, for those who stand guard (kit.gd).
 		if d.has("kit"):
 			person["kit"] = c.text(d,"kit",where)
 			if person.kit not in KITS:
@@ -288,7 +288,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			c.say('resident "ash": keep the topic "%s". The madder-root errand starts there; change its answer freely.' % ERRAND_TOPIC)
 	return out
 
-# 0.46: guarded gates (toll.gd).
+# 0.48: guarded gates (toll.gd).
 static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictionary:
 	c.only(source,["about","gates"],"the file")
 	var people := section(residents,"residents")
@@ -325,7 +325,7 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 		out[id] = gate
 	return out
 
-# 0.46: the places F9 lists in solo play (landmarks.gd).
+# 0.48: the places F9 lists in solo play (landmarks.gd).
 static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","groups"],"the file")
 	var places := section(names,"places")

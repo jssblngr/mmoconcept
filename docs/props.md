@@ -29,7 +29,7 @@ The shelf's `boulder` is now `rocks/pitted_boulder`, because the workshop alread
 
 Props marked 0.44 are built in code by the scripts in `game/world/pieces` and are original project work. They have no model file.
 
-In 0.46 `cabin_log`, `stilt_hut`, `watchtower`, `tent_a`, `tent_b` and `signpost` were rebuilt the same way (`world/pieces/homestead.gd`), because the flat-coloured kit models stood out beside the painted travellers. The names are the same, so every one already placed changed with them. The fort, mill, log landing, rafts, timber stacks and spear racks are `world/pieces/heavy_timber.gd`, the long bridges `trestle.gd`, and the toll pole `toll_bar.gd`.
+In 0.48 `cabin_log`, `stilt_hut`, `watchtower`, `tent_a`, `tent_b` and `signpost` were rebuilt the same way (`world/pieces/homestead.gd`), because the flat-coloured kit models stood out beside the painted travellers. The names are the same, so every one already placed changed with them. The fort, mill, log landing, rafts, timber stacks and spear racks are `world/pieces/heavy_timber.gd`, the long bridges `trestle.gd`, and the toll pole `toll_bar.gd`.
 
 ## Trees and wild plants grown here
 

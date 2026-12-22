@@ -1,4 +1,4 @@
-"""What people have built past the old frontier (0.46), and what they left.
+"""What people have built past the old frontier (0.48), and what they left.
 
 Three settlements ten minutes and more from Pebblewick and from each other,
 the crossings on the way, and something to come upon every two minutes or so

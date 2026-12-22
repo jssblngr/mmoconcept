@@ -348,7 +348,7 @@ static func texture(kinds: PackedByteArray) -> ImageTexture:
 
 # How the water moves (tools/penobay/water.py). A world without the picture
 # gets still ponds wherever water is painted.
-# The same for the whole region at four metres a pixel (0.46).
+# The same for the whole region at four metres a pixel (0.48).
 static func water_far() -> Texture2D:
 	if ResourceLoader.exists("res://world/water_far.png"):
 		return load("res://world/water_far.png")

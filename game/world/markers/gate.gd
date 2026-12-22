@@ -1,7 +1,7 @@
 @tool
 extends "res://world/marker.gd"
 
-## A guarded gate (0.46): a line across a road that only some travellers may
+## A guarded gate (0.48): a line across a road that only some travellers may
 ## cross. It guards what lies along the marker's red (east) arrow. The bar
 ## runs across the arrow, width metres from end to end: make both ends reach
 ## water, a wall or a cliff, or people will walk round it. Anyone may always

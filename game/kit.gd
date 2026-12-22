@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What the soldiers at the toll and the fort carry (0.46): a kettle helm on
+# What the soldiers at the toll and the fort carry (0.48): a kettle helm on
 # the head, a studded collar, and a spear, shield or bow. Small coloured
 # meshes made in code and shared, set on the figure's own bones. Client only.
 

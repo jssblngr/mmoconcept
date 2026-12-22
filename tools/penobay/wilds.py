@@ -1,4 +1,4 @@
-"""Woods, rocks and living things past the old frontier (0.46).
+"""Woods, rocks and living things past the old frontier (0.48).
 
 settle() makes dens for each kind of country. grow() then plants the woods
 round them, one Stand node to a tile (world/pieces/stand.gd), so a thousand

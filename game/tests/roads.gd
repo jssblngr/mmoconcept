@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Walk every road, trail and bridge past the old frontier from end to end
-# (0.46), with a traveller's own feet and collision. tests/roads.json is
+# (0.48), with a traveller's own feet and collision. tests/roads.json is
 # written by tools/penobay/build_world.py with the roads it paints.
 #   -- name [name ...]   only those
 

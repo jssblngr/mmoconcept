@@ -52,7 +52,7 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tile_keys.size()==934,"the settled frontier (0.46) (%d tiles)" % map.tile_keys.size())
+	check(map.tile_keys.size()==934,"the settled frontier (0.48) (%d tiles)" % map.tile_keys.size())
 	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
@@ -355,7 +355,7 @@ func dens_and_residents():
 	var placed: Array = e.actors
 	# Sleepers take their places when somebody comes near. Wake them all.
 	e.settle_all()
-	# The Reach has enough dens for every country (0.46).
+	# The Reach has enough dens for every country (0.48).
 	check(placed.size()==expected and expected>=4000 and expected<=7000,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")

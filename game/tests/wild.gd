@@ -1,6 +1,6 @@
 extends SceneTree
 
-# How wild things live (0.46): one scene for each habit in wild.gd, then all
+# How wild things live (0.48): one scene for each habit in wild.gd, then all
 # of them beside a wandering traveller. godot --headless -s tests/wild.gd
 const Encounter = preload("res://encounter.gd")
 const Motion = preload("res://motion.gd")

@@ -1,5 +1,5 @@
 extends SceneTree
-# The animals as they are drawn (0.46): every form builds, moves its bones
+# The animals as they are drawn (0.48): every form builds, moves its bones
 # through every pose without going wrong, keeps its feet still on the ground,
 # stays inside its triangle budget, and a node can be handed on to another.
 #   godot --headless --path game -s tests/fauna_art.gd

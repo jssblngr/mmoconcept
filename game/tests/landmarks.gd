@@ -1,4 +1,4 @@
-# 0.46: F9's list of landmarks in solo play. Every stop is on open ground and
+# 0.48: F9's list of landmarks in solo play. Every stop is on open ground and
 # close to where it says, the list opens, goes and closes, and shared play has
 # none of it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/landmarks.gd

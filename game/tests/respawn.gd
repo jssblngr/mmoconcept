@@ -21,7 +21,7 @@ func run():
 	var rolls: int = fight.rng.state
 	fight.spawn_rng.seed = 98
 	# Thirty rounds of every fortieth creature and its neighbours: the region
-	# holds thousands since 0.46.
+	# holds thousands since 0.48.
 	for i in 30:
 		fight.populate()
 		var some: Array = range(i,fight.actors.size(),40).map(func(k): return fight.actors[k])

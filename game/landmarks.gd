@@ -1,4 +1,4 @@
-# 0.46: F9 in solo play. A list of places to go to at once, for looking the
+# 0.48: F9 in solo play. A list of places to go to at once, for looking the
 # world over without walking it. The places are in data/landmarks.json. It is
 # never built in shared play, where travelling is up to the server.
 extends "res://vellum.gd"

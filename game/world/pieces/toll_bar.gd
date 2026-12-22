@@ -1,7 +1,7 @@
 @tool
 extends "res://world/prop.gd"
 
-# A counterweighted pole across a road (0.46). It lifts for whoever may pass
+# A counterweighted pole across a road (0.48). It lifts for whoever may pass
 # and comes down behind them: coast.gd says when. Only a picture. What stops
 # people is the gate marker beside it and the rule in toll.gd.
 

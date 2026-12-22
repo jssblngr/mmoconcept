@@ -31,7 +31,7 @@ var seconds := 0.0
 var tide := .9
 var swell := 1.0
 var chart: Image
-var chart_far: Image         # the whole region, coarser (0.46)
+var chart_far: Image         # the whole region, coarser (0.48)
 var boats := []              # [node, where it was put]
 var rings: Array[MeshInstance3D] = []
 var _next := 0

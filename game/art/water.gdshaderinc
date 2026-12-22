@@ -10,7 +10,7 @@
 // sea_height) for boats and waders. Change both together.
 #include "res://art/sea.gdshaderinc"
 uniform sampler2D water_map : filter_linear, repeat_disable;
-// The same for the whole region, coarser (0.46): what lies past the old coast.
+// The same for the whole region, coarser (0.48): what lies past the old coast.
 uniform sampler2D water_far : filter_linear, repeat_disable;
 // x seconds, y how far the tide is in (0 to 1), z the strength of the swell.
 global uniform vec4 sea_state;

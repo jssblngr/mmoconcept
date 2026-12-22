@@ -41,7 +41,7 @@ func lazy_boot():
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
 	check(Protocol.PROTOCOL==19,"protocol 19")
-	check(Protocol.version()=="0.46.0","version 0.46.0")
+	check(Protocol.version()=="0.48.0","version 0.48.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -113,13 +113,13 @@ func geography_and_travel_times():
 	check(moon_d>=1950.0 and moon_d<=2600.0,"Moonpool Basin straight-line %.0f m (coastal ~6.2 min)" % moon_d)
 	check(smug_d>=1850.0 and smug_d<=2500.0,"Smuggler's Rest straight-line %.0f m (coastal ~5.8 min)" % smug_d)
 	check(absf(ebb_d-1992.0)<1.0,"Ebbrock landing straight-line %.0f m" % ebb_d)
-	# The three roadblocks of the old frontier are open roads since 0.46.
+	# The three roadblocks of the old frontier are open roads since 0.48.
 	for gate in [Vector2(2430,3900),Vector2(2320,5100),Vector2(2380,2600)]:
 		var way := 0
 		for dy in range(-14,15):
 			if not map.blocked(gate+Vector2(0,dy)): way += 1
 		check(way>=4,"the old roadblock at %s is open (%d m)" % [gate,way])
-	# Settlements are a real walk apart (creator, 0.46): six and a half minutes
+	# Settlements are a real walk apart (creator, 0.48): six and a half minutes
 	# at full speed even as the crow flies, and longer by any road.
 	for a in map.fonts:
 		for b in map.fonts:

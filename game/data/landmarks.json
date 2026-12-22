@@ -1,5 +1,5 @@
 {
-	"about": "The landmark list that F9 opens in solo play (0.46, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
+	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
 	"groups": [
 		{"title": "The frontier", "stops": [
 			["{tollboard}, at the bar", 4648, 3850],

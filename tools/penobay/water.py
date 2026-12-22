@@ -182,7 +182,7 @@ def openness(wet):
     return total/weight
 
 
-# The whole region at four metres (0.46): the rivers past the old frontier are
+# The whole region at four metres (0.48): the rivers past the old frontier are
 # one system, which rises at Moonpool and in Talon Bend and leaves to the south
 # through Tamarak's marsh. The lakes above are still.
 FAR = 4

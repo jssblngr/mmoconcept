@@ -1,7 +1,7 @@
 @tool
 extends "res://world/pieces/heavy_timber.gd"
 
-# The plain folk's buildings (0.46), in the same worked timber as the fort and
+# The plain folk's buildings (0.48), in the same worked timber as the fort and
 # mill: a log cabin, a reed-roofed hut on stilts, a lookout, two tents and a
 # signpost. They take the place of six flat-coloured models from bought-in
 # kits, name for name and in the same ground, so every one already standing in

@@ -306,7 +306,7 @@ func split_wound():
 	middle.fight.player.health = 80
 	var first = world.habitat.spiders[0]
 	var second = world.habitat.spiders[1]
-	# Only creatures that are up can have bitten anyone (0.46).
+	# Only creatures that are up can have bitten anyone (0.48).
 	world.habitat.rouse([first.point,second.point])
 	for s in [first,second]:
 		s.alert = true

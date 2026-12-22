@@ -29,7 +29,7 @@ const CRUMBS := 160
 # sees one stand still. The same rule on the server and in solo play.
 const SLEEP := 60.0
 
-# Who is up and who is asleep (0.46). The region holds thousands of
+# Who is up and who is asleep (0.48). The region holds thousands of
 # creatures; only those near a traveller are looked at each tick. The rest
 # lie in beds, by 60 m square. One roster is shared by every encounter in a
 # world. It holds places in the roster, never the encounter, so nothing here
@@ -76,7 +76,7 @@ class Creature:
 	var settled := true
 	var unplaced := false
 	var marker: Vector2
-	# 0.46 (wild.gd): how it looks (pose.gd, sent to clients), what it is
+	# 0.48 (wild.gd): how it looks (pose.gd, sent to clients), what it is
 	# about, for how long, and what it remembers of it.
 	var wild := false
 	var pose := 0
@@ -611,7 +611,7 @@ func place_creature(s: Creature):
 	s.chaser = -1
 	s.quarry_place = -1
 
-# Everyone starts afresh, each at a new spot near its den. Since 0.46 each is
+# Everyone starts afresh, each at a new spot near its den. Since 0.48 each is
 # given its spot when it is first woken, in the order they are met: a region
 # this size would otherwise be read from end to end before anyone could play.
 func populate():
@@ -701,7 +701,7 @@ func roam(s: Creature,dt: float):
 
 # Who a creature pays attention to, from any traveller's point. The server
 # offers each creature the nearest such traveller (world.gd).
-# pace: how fast they are going. Wild things hear a runner sooner (0.46).
+# pace: how fast they are going. Wild things hear a runner sooner (0.48).
 static func heeds(s: Creature,p: Vector2,pace:=6.5) -> bool:
 	var k := s.definition
 	if s.wild:
@@ -741,7 +741,7 @@ func advance_creature(s: Creature, dt: float):
 # who has it cornered. Foraging never consumes combat rolls.
 func skitter(s: Creature,dt: float):
 	var kind := s.definition
-	# Something is hunting it (0.46, wild.gd): it jinks away as best it can.
+	# Something is hunting it (0.48, wild.gd): it jinks away as best it can.
 	if s.chaser>=0:
 		var hunter := actors[s.chaser]
 		if hunter.health>0 and hunter.point.distance_to(s.point)<14 and kind.flee_speed>0:
@@ -967,7 +967,7 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 			direction = s.point-motion.point
 		if motion.storey!=0:
 			continue
-		# In the air, down its hole or under the water (0.46).
+		# In the air, down its hole or under the water (0.48).
 		if s.pose and Wild.out_of_reach(s):
 			continue
 		var kind := s.definition

@@ -99,7 +99,7 @@ func valid(d,items,subjects) -> bool:
 		return false
 	if d.has("former_ranks") and not count(d.former_ranks):
 		return false
-	# Tolls paid but not yet used (0.46).
+	# Tolls paid but not yet used (0.48).
 	if d.has("tolls") and (not d.tolls is Array or d.tolls.size()>16 or not d.tolls.all(func(id): return id is String)):
 		return false
 	if not d.get("focus") is String:

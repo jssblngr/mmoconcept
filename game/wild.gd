@@ -1,6 +1,6 @@
 extends RefCounted
 
-# How wild things live (0.46): the habits herd, flock, wary, prowler,
+# How wild things live (0.48): the habits herd, flock, wary, prowler,
 # guardian, stalker, lunger, hive and lure from data/creatures.json. The
 # older habits stay in encounter.gd. Everything here runs on the server (or
 # in solo play) for creatures that are awake; clients see only where a

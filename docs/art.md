@@ -144,7 +144,7 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 
 Provenance, rebuild and cost are in the [character record](traveler.md).
 
-## 0.46 · Country by country
+## 0.48 · Country by country
 
 The painted travellers set the standard. The ground and trees around them were made to match it, in the same brush: large soft shapes first, a few sharp accents, no photographic noise.
 

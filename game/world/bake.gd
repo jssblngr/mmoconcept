@@ -445,7 +445,7 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		problems.append('%s, prop "%s" has no footprint (its model has no base the game can measure). Add a Footprint circle to it, or tick Walk Through.' % [Map.label(key),node.name])
 	add_circles(found,Map.origin(key),t,circles)
 
-# A piece of wild country (0.46, pieces/stand.gd): every tree is a group of
+# A piece of wild country (0.48, pieces/stand.gd): every tree is a group of
 # its own, so that a wood never bakes into walls, and what already grows on
 # cliff or in water needs no circle.
 static func stand(node: Node,t: Transform3D,manifest: Dictionary,found: Dictionary,corner: Vector2):
@@ -549,7 +549,7 @@ static func heights_and_rows(todo: Array[Vector2i],all_sources: Dictionary) -> A
 		WorkerThreadPool.wait_for_group_task_completion(task)
 	return out
 
-# What each committed bake was made from (0.46), in one line a tile: the
+# What each committed bake was made from (0.48), in one line a tile: the
 # props it uses, and one checksum over everything its bake read. A fresh
 # checkout has no cache, and would otherwise bake the whole region again on
 # its first start to arrive at the files it already has.

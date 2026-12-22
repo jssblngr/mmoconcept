@@ -70,7 +70,7 @@ func run():
 	check(book.file==book.SAVE,"real save active")
 	var phase := OS.get_cmdline_user_args()[0]
 	if phase=="hunt":
-		# Since 0.46 each is given its place when somebody first comes near.
+		# Since 0.48 each is given its place when somebody first comes near.
 		scene.fight.settle_all()
 		check(scene.fight.actors.any(func(s): return s.den!=s.habitat),"entry scene scatters wildlife")
 		scene.fight.spawn_rng.seed = 328

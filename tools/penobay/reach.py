@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can everything be reached on foot? (0.46)
+"""Can everything be reached on foot? (0.48)
 
 Paints the whole baked region at one metre to the pixel: ground, bridges, and
 every trunk, rock and wall a traveller's body cannot pass. Then floods it from

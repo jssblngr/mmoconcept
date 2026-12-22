@@ -6,7 +6,7 @@ var motion = preload("res://motion.gd").new()
 var fight = Encounter.new(motion)
 var hud = preload("res://hud.gd").new()
 # The creatures in sight, by their place in the roster, and the models that
-# are waiting for the next one, by variant (0.46).
+# are waiting for the next one, by variant (0.48).
 var creatures := {}
 var stable := {}
 var serving := false         # the host's own scene draws nothing

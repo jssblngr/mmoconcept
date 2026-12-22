@@ -1,7 +1,7 @@
 @tool
 extends "res://world/prop.gd"
 
-# A piece of wild country (0.46): every tree, rock, log and fern of one tile,
+# A piece of wild country (0.48): every tree, rock, log and fern of one tile,
 # from a list of numbers. Each kind is drawn in one batch per 48 m square
 # instead of one node per tree, which is what lets a wood be a wood. The
 # models are the ordinary props, so a better tree there is better here too.

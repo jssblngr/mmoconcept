@@ -1,5 +1,5 @@
 {
-	"about": "Guarded gates (0.46, toll.gd). A gate marker on a workshop tile names one of these and says where the bar is. ranks: how many ranks, over every skill together, a traveller must have completed to walk through freely. toll: glints for anyone else, good for one crossing. Coming back out is always free. keeper speaks when a traveller walks up; any resident in takes will take the toll. Players are never told ranks as numbers, so judged gives the keeper’s opinion in words: each line applies from that share of the ranks upward. Change any number here and nothing else needs to change.",
+	"about": "Guarded gates (0.48, toll.gd). A gate marker on a workshop tile names one of these and says where the bar is. ranks: how many ranks, over every skill together, a traveller must have completed to walk through freely. toll: glints for anyone else, good for one crossing. Coming back out is always free. keeper speaks when a traveller walks up; any resident in takes will take the toll. Players are never told ranks as numbers, so judged gives the keeper’s opinion in words: each line applies from that share of the ranks upward. Change any number here and nothing else needs to change.",
 	"gates": {
 		"chums_toll": {
 			"ranks": 500,

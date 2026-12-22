@@ -1206,9 +1206,9 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
 
-## 0.46 · The open frontier
+## 0.48 · The open frontier
 
-**Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-open-frontier).
+**Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
 
 **Linux, Godot 4.7.2, isolated saves.** New checks, 0 failures:
 
@@ -1217,7 +1217,7 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 | `tests/roads.gd` | Walks all sixteen roads and trails from end to end and back, steering as a player does, and times them. Pebblewick to Fort Rostock 11.3 minutes, Cedarhearth 11.3, Tamarak 10.5. Fort to Tamarak 9.1. Cedarhearth to the fort 9.1. |
 | `tools/penobay/reach.py` | Floods the finished map from the font: 25.0 km² to walk, 1,661 markers, none out of reach. |
 | `tests/toll.gd` | At 499 ranks the bar holds and at 500 it doesn't. A toll buys one crossing and survives saving. Coming back is free. Friends can't swap places through the bar. The client predicts exactly what the server decides. Edda never says a number. |
-| `tests/wild.gd` | Each new habit does what the [bestiary](bestiary.md#the-wild-things-of-046) says: soft feet get closer to deer, one bolts and all bolt, a boar backs down, a pack loses heart, a scout cut off brings nobody. |
+| `tests/wild.gd` | Each new habit does what the [bestiary](bestiary.md#the-wild-things-of-048) says: soft feet get closer to deer, one bolts and all bolt, a boar backs down, a pack loses heart, a scout cut off brings nobody. |
 | `tests/landmarks.gd` | Every stop on F9's list lands on open ground where it says. Nothing of it exists in shared play. |
 | `tests/server_cost.gd` | Four travellers among 4,894 creatures: median 0.55 ms a tick, 3.3% of a core, 67 MB. |
 | `tests/fauna_art.gd` | Every new animal has its poses and stays within its triangle budget. |

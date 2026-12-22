@@ -1,4 +1,4 @@
-# Bestiary · 0.46 · for the creator
+# Bestiary · 0.48 · for the creator
 
 ## Spoilers
 
@@ -50,7 +50,7 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
-## The wild things of 0.46
+## The wild things of 0.48
 
 ![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
 

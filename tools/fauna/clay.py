@@ -1,4 +1,4 @@
-"""Clay for animals (0.46). Bodies are unions of soft cones and balls, turned
+"""Clay for animals (0.48). Bodies are unions of soft cones and balls, turned
 into one smooth skin; ears, antlers, bristles and feathers are swept on
 afterwards. Every vertex gets a painted colour, a surface kind and soft bone
 weights, and the result is one small .glb with a skeleton.

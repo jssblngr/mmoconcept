@@ -1,17 +1,17 @@
-# The Clearing · POC 0.46.0 · The Open Frontier
+# The Clearing · POC 0.48.0 · The Open Frontier
 
-## 0.46 · The open frontier · 22 December
+## 0.48 · The open frontier · 22 December
 
 **Creator direction.** The world should feel large and immersive without being boring, and settlements a couple of minutes apart make no sense. Bring the environments up to the standard of the newer characters. Add many more animals and monsters, right for their country, that act with some intelligence. Then, while it was being built: much larger north-east lakes, Crosswind in the shape on the concept map, a timber mill east of Chum's Toll, soldiers at the toll who turn away the weak, and a list of landmarks on F9.
 
-**Implemented for playtest** (`0.46.0`, protocol 19, tile check `4f3a9807708f`, archive 11; host and players update together). It is on the branch `claude/gracious-noether-rtqzey` and includes the painted travellers from `character-quality-pass`.
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `TILECHECK`, archive 12; host and players update together). It is on the branch `claude/gracious-noether-rtqzey` and includes the painted travellers from `character-quality-pass`.
 
 - **The size of it.** [Four times the land](art/frontier/map.jpg): 934 tiles from 236, 25 km² to walk. The old roadblocks are open. Walked at full speed, Pebblewick is 11.3 minutes from Fort Rostock, 11.3 from Cedarhearth and 10.5 from Tamarak.
 - **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
 - **Settlements.** [Cedarhearth](art/frontier/cedarhearth.jpg) on its cleared hill, the logging camp on Talon Bend, [Tamarak](art/frontier/tamarak.jpg) on stilts, [Fort Rostock](art/frontier/fort.jpg) behind its timber walls, and the [mill](art/frontier/mill.jpg) that sawed its logs. Each of the first, third and fourth has a spring where the fallen of that country wake.
 - **Chum's Toll is guarded.** [Captain Edda and three soldiers](art/frontier/toll-night.jpg) hold a bar across the bridge. Travellers with 500 ranks or more, over every skill together, walk through. Anyone else is turned back or pays 12 glints for one crossing. Coming back is free. The server decides. Both numbers are in [gates.json](data-files.md#guarded-gates).
 - **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map, but the land around them isn't open yet.
-- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,894 creatures in 1,611 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-046) (spoilers).
+- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,894 creatures in 1,611 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
 - **The look.** New painted ground for each region, undergrowth, eight new kinds of tree, and butterflies, drifting leaves and fireflies. Log cabins, stilt huts, tents, watchtowers and signposts are now original models in the game's own style.
 - **F9 lists landmarks** in solo play: [29 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.
 
@@ -22,9 +22,9 @@
 4. **F9**: *The Long Downs*. Run at some deer, then walk at them. Stand still if wolves find you.
 5. Walk one road all the way, Pebblewick to Chum's Toll (about 8 minutes). Is it long and interesting, or only long?
 
-**Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#046--the-open-frontier).
+**Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
-**Open for you.** [Three questions](decisions.md#open-questions-from-046): Fighters can't reach 500 ranks on today's creatures, the timber road goes round the toll, and the farms are still close to Pebblewick.
+**Open for you.** [Three questions](decisions.md#open-questions-from-048): Fighters can't reach 500 ranks on today's creatures, the timber road goes round the toll, and the farms are still close to Pebblewick.
 
 ## 0.45 · Rivers, surf and tides · 22 December
 

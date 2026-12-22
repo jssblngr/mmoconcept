@@ -241,7 +241,7 @@ static func spoken(text: String) -> String:
 # Who the model is asked to be. Built only from words the resident already
 # says to anyone, so nothing hidden can be coaxed out of it.
 # What kind of place a resident lives in, by the region marker nearest their
-# door (0.46). The first is the answer for everyone else.
+# door (0.48). The first is the answer for everyone else.
 const TOWNS := {
 	"square": ["pebblewick","a little harbour village with a healing font on its green, an inn, a fighters' yard and a pier"],
 	"cedarhearth": ["cedarhearth","a lumber town in the great cedars of the north, with a font, a sawmill and an alehouse, eleven minutes' hard walk from the nearest village"],

@@ -1,7 +1,7 @@
 @tool
 extends "res://world/prop.gd"
 
-# What Cedarhearth's trees became (0.46). The logs are floated down Saint
+# What Cedarhearth's trees became (0.48). The logs are floated down Saint
 # Jonn's River and Aroo's River, hauled out at the landing by Chum's Toll,
 # sawn at the mill there and carted to Fort Rostock: blockhouses with an
 # overhanging upper floor, and a stockade half again as high as a tall
