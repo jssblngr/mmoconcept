@@ -669,7 +669,7 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 			return
 		g.speech = world.tick
 		for listener in world.people.values():
-			if listener.peer and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
+			if listener.peer and g.fight.motion.shares_space(listener.fight.motion) and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
 				send(listener.peer,Protocol.S_HEAR,[s.who,line])
 		return
 	var result: Dictionary = world.action(g,number,verb,id,key)

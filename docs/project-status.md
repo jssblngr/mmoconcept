@@ -1,10 +1,12 @@
-# The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.42.3 · The Penobay Reach (Stage 1)
 
-## Mayor’s house playtest
+## 0.42.3 · Three floors in Pebblewick
 
-Follow the northwest lane from the Font past the notice board. Enter the [mayor’s house](art/penobay/mayor_lane.jpg), turn from the [teal runner](art/penobay/mayor_hall.jpg) onto either [staircase](art/penobay/mayor_stairs.jpg), cross the [upstairs gallery](art/penobay/mayor_gallery.jpg) and descend the other side. Check the view from the garden with **V**. The gallery sits over closed archives. [How the two floors work](workshop.md#walk-in-buildings).
+**Creator feedback.** The previous gallery left no walkable room underneath it. Complex buildings need full floors above one another, including basements.
 
-Use matching client and host builds with tile check `830ca829648d`. Protocol 14 and archive 11 are unchanged. [Checks and Mac playtest](playtesting.md#mayors-house).
+**First walk.** Take the northwest lane from the Font past the notice board to the [mayor’s house](art/penobay/mayor_lane.jpg). In the [hall](art/penobay/mayor_hall.jpg), walk behind the benches. Take the [west stairs](art/penobay/mayor_stairs.jpg) to the [study](art/penobay/mayor_study.jpg) and come back the same way. Take the east stairs down to the [cellar](art/penobay/mayor_cellar.jpg). Try standing in the centre of each room while a friend stays on the runner below or above you.
+
+Host and clients need 0.42.3 together (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
 ## 0.42.2 · The grain sheds and the Healer trial
 

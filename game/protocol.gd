@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 14
+const PROTOCOL := 15
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -155,8 +155,8 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 }.
-# A row keeps the 26-field array contract used by Prediction and Companion.
-# The last field, the body, is one u8 index into Wardrobe.BODIES. Creatures
+# A row keeps the 27-field array contract used by Prediction and Companion.
+# The body index is followed by a signed storey byte. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
 # Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
@@ -258,10 +258,11 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
 	s.put_u8(maxi(0,BODIES.find(row[25])))
+	s.put_8(row[26])
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(26)
+	row.resize(27)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -283,4 +284,5 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
 	row[25] = BODIES[body] if body<BODIES.size() else "human"
+	row[26] = s.get_8()
 	return row

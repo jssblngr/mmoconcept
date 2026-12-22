@@ -186,7 +186,15 @@ The tavern beside Orris in Pebblewick is the first working example. Compare the 
 
 - **Movement.** [The tavern script](../game/world/pieces/tavern.gd) supplies a level platform and rows of blockers in the prop’s local coordinates. They bake into the tile with its scale and rotation. Keep the aisle and the openings free. Normal steering, collision, saving, prediction and server movement work on the same ground. There is no room transition or extra interaction key.
 - **View.** [Both buildings](../game/world/pieces/walk_in.gd) use the local camera’s focus. The tavern opens on either porch. A second check holds it open while the roof would hide the traveller behind it. A wider exit margin keeps the cutaway steady near the threshold. [The shader](../game/world/pieces/cutaway.gdshader) clips the exterior down over a fifth of a second. The interior is built once per loaded tile on first use, batched into a single mesh, and hidden again on exit. The server has no door state to synchronize.
-- **Two stories.** The [mayor’s house](../game/world/pieces/mayors_house.gd) supplies a group of rectangular platforms and slopes through `ramps()`. Each entry gives a local transform and a vector containing half width, half length and rise. The baker applies the building transform to each surface. The 3.2 m climb follows a smooth slope under 16 visible treads. Rails stop sideways shortcuts. The [interior shader](../game/world/pieces/interior.gdshader) cuts a small opening where the stairs or upper floor hide the local traveller.
-- **Limit.** The map still has one walkable height per east/north point. The gallery covers closed archives, and the lower hall is open to the rafters. Two travellers can stand on different levels, but they cannot stand directly above one another.
 
-After changes to walls, stairs or furniture, rebake and run `tests/tavern.gd` and `tests/mayors_house.gd` in isolated storage. In shared play, leave one player outside while the other walks through, then swap.
+### Stacked floors
+
+The [mayor’s house](../game/world/pieces/mayors_house.gd) has three rooms occupying the same 12 × 14 m footprint. Stand at East 1424, North 3982 on each and press **F3**. The cellar is floor −1 at 0.72 m, the hall is floor 0 at 3.92 m and the study is floor 1 at 7.12 m.
+
+To author another building, extend [stacked.gd](../game/world/pieces/stacked.gd). Keep the prop north-facing at unit scale inside one tile. Set the origin at the street entrance height. Use `automatic()` for the shared perimeter, with the door on the south side. Supply `floor_plan()` with the half extents, bottom and top floors, vertical spacing, stairs and walls. All coordinates in this plan are east and north relative to the building centre. The mesh uses negative Z for north.
+
+- Each stair gives the lower floor, foot east/north, head east/north and width. It connects that floor to the next one up. Leave landing space at the ends. [FloorPlan](../game/world/floor_plan.gd) generates the side rails and closes the wrong end on each level.
+- Each wall gives its floor, both endpoints and a radius. Include furniture. Keep stairwells on the same floor clear of each other and other walls.
+- Call `prepare_levels()` with the half extents, roof height and spacing. Draw each floor with `build_level(level)`, including the flights meeting it and holes for downward stairs. The client caches each mesh on first use. The terrain shader opens a view into the cellar. Each tile supports one active ground cutaway at a time.
+
+After changes, rebake and run `tests/tavern.gd` and `tests/mayors_house.gd` in isolated storage. Check the doors, rails and stairs from both directions.

@@ -2,11 +2,13 @@
 
 ## Mayor’s house
 
-On Linux with Godot 4.7.2, the seven core suites and `sh tools/life.sh` passed before and after. The full bake reported 236 tiles and zero problems. Workshop, chunking, tavern, the mayor’s house and `sh tools/shared.sh` passed. The house test steers a server traveller around the loop in both directions, checks height changes, rejoins on each staircase and upstairs, pushes against barriers and checks two independent cutaway views.
+The house test steers a server traveller through the back of the ground floor and to the centre of both other floors. It reverses on each stair, rejoins mid-flight and in each room, checks barriers, and uses two independent viewers. With a second traveller at the same coordinates it checks collision, healing, pulling, packed snapshots and prediction. A separate five-floor fixture checks additional flights above and below ground.
 
-From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/mayors_house.gd`. Render with `godot --resolution 1280x720 -s tests/penobay_views.gd -- mayor_lane mayor_hall mayor_stairs mayor_gallery` on a graphical display.
+From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/mayors_house.gd`. Render with `godot --resolution 1280x720 -s tests/penobay_views.gd -- mayor_lane mayor_hall mayor_stairs mayor_study mayor_cellar mayor_well` on a graphical display.
 
-**Mac check.** Walk northwest from the Font to the notice board and teal doors. Turn across the runner before the first step. Climb, cross in front of the map table and descend on the opposite side. Reverse halfway up and try saving there. Check both sides of the east stairs and walk along the garden wall at all three camera angles. Watch for foot sliding, flicker around the cutaway and stalls on first entry. Linux software renders cannot measure M1 frame pacing.
+**Linux results.** Godot 4.7.2 passed the seven core suites and `sh tools/life.sh` before and after the change. The 236-tile bake, workshop, chunking, tavern, mayor’s house, respawn, departure, raising, group, accounts, sharing, wire, select, shared and online checks passed. One workshop run reported a headless renderer error. The isolated rerun was clean. The online test client still reports the known shutdown warnings. Software captures show the cutaway at play zoom.
+
+**Mac check.** Enter through the teal doors northwest of the Font. Cross the hall behind the benches. From the entrance climb the left staircase, walk across the study, then come down the same way. Descend the right staircase into the cellar. Try reversing, saving halfway and using **V** at both landings. With a friend, stand directly above each other, then meet on the stairs. Watch for foot sliding, a distracting view change at the midpoint and stalls on first entry. Check frame pacing on the M1 Air.
 
 ## Creator feedback
 

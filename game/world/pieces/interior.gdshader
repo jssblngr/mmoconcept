@@ -1,6 +1,6 @@
 shader_type spatial;
 
-// Keep the local traveller visible behind a stair or the raised gallery.
+// Keep the local traveller visible behind a stair or a wall.
 // Only cut material in front of them, above their feet. Dither the rim
 // to keep the rest of the mesh opaque and depth-tested.
 uniform vec3 feet;
@@ -22,4 +22,8 @@ void fragment() {
 		}
 	}
 	ALBEDO = COLOR.rgb;
+	// Warm tread strips and lanterns stay visible in the shadow of the well.
+	if (COLOR.r > 0.98 && COLOR.g > 0.75 && COLOR.b > 0.32) {
+		EMISSION = COLOR.rgb * 0.4;
+	}
 }

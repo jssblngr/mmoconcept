@@ -1,13 +1,12 @@
 @tool
-extends "res://world/pieces/walk_in.gd"
+extends "res://world/pieces/stacked.gd"
 
-# Local +z is south, toward the green. Two flights flank the public hall.
-# The upstairs map room sits over closed archives. Each point has one
-# walkable height, including along the two continuous stair slopes.
+# The west stair climbs north from the hall. The east stair descends
+# north to the cellar. All three rooms share the same exterior walls.
 const HALF := Vector2(6,7)
 const DOOR := 1.35
 const UPPER := 3.2
-const EDGE := -1.5
+const EDGE := -2.5
 const RUN := 5.0
 const FLIGHT := 2.6
 const INNER := HALF.x-FLIGHT
@@ -18,32 +17,26 @@ const BRASS := "efb652"
 const TEAL := "276567"
 const STONE := "847267"
 
-func surface_at(x: float,y: float,z: float,w: float,d: float,rise:=0.0) -> Array:
-	return [Transform3D(Basis.IDENTITY,Vector3(x,y,z)),Vector3(w*.5,d*.5,rise)]
+func floor_plan() -> Dictionary:
+	var x := HALF.x-FLIGHT*.5
+	# Flights [lower level, foot E/N, head E/N, width].
+	# Walls [level, start E/N, end E/N, radius] include solid furniture.
+	return {"half":[HALF.x,HALF.y],"rise":UPPER,"bottom":-1,"top":1,
+		"stairs":[[0,-x,EDGE,-x,EDGE+RUN,FLIGHT],[-1,x,EDGE+RUN,x,EDGE,FLIGHT]],
+		"walls":[[1,-1.15,4.2,1.15,4.2,.65],[1,-4.8,6.76,4.8,6.76,.29],
+			[0,-2.25,4.3,-.65,4.3,.4],[0,.65,4.3,2.25,4.3,.4],
+			[-1,-5.4,-1.75,-5.4,2.25,.52],[-1,-2.4,6.3,2.4,6.3,.56]]}
 
 func ramps() -> Array:
-	var out := [
-		surface_at(0,-.16,HALF.y+.7,DOOR*2,1.4,.16),
-		surface_at(0,UPPER,(EDGE-HALF.y)*.5,HALF.x*2,HALF.y+EDGE),
-		surface_at(0,0,EDGE+RUN*.5,INNER*2,RUN),
-		surface_at(0,0,(HALF.y+EDGE+RUN)*.5,HALF.x*2,HALF.y-EDGE-RUN),
-	]
-	for side in [-1,1]:
-		out.append(surface_at(side*(HALF.x-FLIGHT*.5),0,EDGE+RUN*.5,FLIGHT,RUN,UPPER))
-	return out
+	return [[Transform3D(Basis.IDENTITY,Vector3(0,-.16,HALF.y+.7)),Vector3(DOOR,.7,.16)]]
 
 func automatic() -> Array:
 	var out := []
 	row(out,Vector2(-HALF.x,-HALF.y),Vector2(HALF.x,-HALF.y))
-	row(out,Vector2(-INNER,EDGE),Vector2(INNER,EDGE))
 	for side in [-1,1]:
 		var x: float = side*HALF.x
 		row(out,Vector2(x,-HALF.y),Vector2(x,HALF.y))
 		row(out,Vector2(x,HALF.y),Vector2(side*DOOR,HALF.y))
-		row(out,Vector2(side*INNER,EDGE),Vector2(side*INNER,EDGE+RUN))
-	# Map table and bookcases.
-	row(out,Vector2(-1.15,-4.2),Vector2(1.15,-4.2),.65)
-	row(out,Vector2(-4.8,-6.76),Vector2(4.8,-6.76),.29)
 	return out
 
 func on_porch(local: Vector3,margin: float) -> bool:
@@ -51,17 +44,7 @@ func on_porch(local: Vector3,margin: float) -> bool:
 
 func _ready():
 	$Model.mesh = exterior()
-	prepare(HALF,10.7)
-	if room:
-		var sight := ShaderMaterial.new()
-		sight.shader = preload("res://world/pieces/interior.gdshader")
-		room.material_override = sight
-
-func _process(dt: float):
-	super(dt)
-	if room and room.visible and room.material_override:
-		var p: Vector2 = stream.focus()
-		room.material_override.set_shader_parameter("feet",Vector3(p.x,stream.map.height(p),-p.y))
+	prepare_levels(HALF,10.7,UPPER)
 
 func porch():
 	for i in 3:
@@ -117,62 +100,186 @@ func window(x: float,y: float,z: float,angle: float):
 	box(x,y+.16,z,1.4,.11,.22,OAK,turn)
 	box(x,y-.91,z,1.82,.14,.42,OAK,turn)
 
-func interior() -> ArrayMesh:
+func build_level(level: int) -> ArrayMesh:
 	start_mesh()
-	porch()
-	box(0,-.32,0,12.25,.5,14.25,STONE)
-	box(0,UPPER*.5-.08,-4.25,12,UPPER,5.5,TRIM)
+	var y := UPPER*level
+	var cellar := level<0
+	var tone := "736963" if cellar else WALL
+	var wood := ["a97249","b07c53","9c6540"] if not cellar else ["675751","786860","837166"]
+	# Omit only the well to the floor below. An upward flight sits on
+	# this floor. At the landing the same steps meet the floor above.
 	for i in 56:
 		var z := 6.875-i*.25
-		var y := UPPER if z<EDGE else 0.0
-		box(0,y-.05,z,12,.1,.246,["a97249","b07c53","9c6540"][i%3])
-	# The closed archive wall and gallery balustrade.
-	box(0,1.56,EDGE+.03,INNER*2,3.12,.12,WALL)
-	for i in range(-5,6):
-		box(i*.62,UPPER+.4,EDGE,.09,.8,.1,OAK)
-	for h in [UPPER,UPPER+.82]:
-		box(0,h,EDGE,INNER*2,.14,.2,TRIM)
+		var hole := level>=0 and absf(z)<RUN*.5
+		var x := (1 if level==1 else -1)*FLIGHT*.5 if hole else 0.0
+		var w := HALF.x*2-(FLIGHT if hole else 0.0)
+		box(x,y-.11,z,w,.21,.25,TRIM)
+		box(x,y-.023,z,w,.046,.244,wood[i%3])
+		if hole:
+			box((1 if level==0 else -1)*(HALF.x-FLIGHT*.5),y-UPPER-.08,z,FLIGHT,.15,.25,TRIM)
+	if level!=1:
+		stairs(-1 if level==0 else 1,y)
+	if level!=-1:
+		downstairs(-1 if level==1 else 1,y)
+	# Low walls on the camera side. The street door exists only at grade.
 	for side in [-1,1]:
-		box(side*3.68,.24,7,4.65,.48,.22,WALL)
-		box(side*3.68,.5,7,4.7,.1,.26,TRIM)
-		box(side*6,UPPER+.27,-4.25,.22,.54,5.5,WALL)
-		box(side*6,UPPER+.57,-4.25,.28,.1,5.5,OAK)
-		box(side*6,.25,2.75,.22,.5,8.5,WALL)
-		box(side*6,.54,2.75,.28,.1,8.5,OAK)
-		box(side*2.75,1.6,EDGE+.1,.22,3.2,.2,OAK)
-		stairs(side)
-	# A pinned charter above the sea-green entry runner.
-	box(0,1.72,EDGE+.12,3.2,1.92,.09,OAK)
-	box(0,1.72,EDGE+.19,2.89,1.66,.07,"ffe1a2")
-	for i in 5:
-		box(-.22,2.19-i*.21,EDGE+.24,1.6+.29*(i%2),.055,.03,"966439")
-	box(.98,1.22,EDGE+.25,.34,.34,.04,"993931",Basis(Vector3.BACK,.78))
-	box(0,.012,2.82,2.48,.024,8.32,TEAL)
-	for side in [-1,1]:
-		box(side*1.09,.03,2.82,.07,.015,8.24,BRASS)
-		for i in 5:
-			box(side*.21,.032,.1+1.42*i,.62,.015,.1,BRASS,Basis(Vector3.UP,side*.64))
-	study()
+		var gap := DOOR if level==0 else 0.0
+		var end_x: float = side*(HALF.x+gap)*.5
+		box(end_x,y+.24,7,HALF.x-gap,.48,.22,tone)
+		box(end_x,y+.5,7,HALF.x-gap,.1,.26,TRIM)
+		var h := 2.32 if cellar and side<0 else .52
+		box(side*6,y+h*.5,0,.22,h,14,tone)
+		box(side*6,y+h+.03,0,.28,.12,14,OAK)
+		for z in [-7,-2.5,2.5,7]:
+			box(side*6,y+.32,z,.27,.64,.29,TRIM)
+	if level==1:
+		lower_exterior()
+		study()
+		box(0,y+.013,-2,5.7,.025,4.7,"7f3332")
+		for side in [-1,1]:
+			box(2.64*side,y+.03,-2,.06,.014,4.48,BRASS)
+			box(2.4*side,y+.03,-2,.035,.014,4.48,BRASS)
+		compass(y+.05,-2)
+	else:
+		box(0,y+1.16,-7,12,2.32,.22,tone)
+		box(0,y+2.36,-7,12.16,.15,.26,TRIM)
+		for x in [-5.9,-3,3,5.9]:
+			box(x,y+1.19,-6.88,.19,2.38,.2,TRIM)
+		if cellar:
+			storeroom(y)
+		else:
+			porch()
+			hall()
 	return finish_mesh()
 
-func stairs(side: int):
+# Keep the street-facing walls below the study so it reads as upstairs.
+func lower_exterior():
+	porch()
+	box(0,1.44,6.97,12,3.32,.17,WALL)
+	box(0,1.39,7.08,2.7,2.84,.1,"231916")
+	box(0,2.86,7.15,3.2,.22,.36,TRIM)
+	for side in [-1,1]:
+		box(side*5.98,1.44,0,.17,3.32,14,WALL)
+		box(side*5.99,1.52,7,.25,3.23,.25,TRIM)
+		box(side*1.42,1.49,7.09,.22,3,.22,TRIM)
+		box(side*.98,1.38,7.18,.74,2.76,.12,TEAL)
+		window(side*4,1.65,7.11,0)
+		for z in [-5.25,-1.75,1.75,5.25]:
+			window(side*6.1,1.65,z,side*PI/2)
+
+func compass(y: float,z: float):
+	for i in 8:
+		var turn := Basis(Vector3.UP,PI*i/4)
+		var d := turn*Vector3.BACK
+		var length := 1.36 if i%2==0 else .92
+		box(d.x*length*.5,y,z+d.z*length*.5,.13,.02,length,BRASS,turn)
+		box(d.x*length,y+.01,z+d.z*length,.21,.02,.21,"ffe3ac",turn*Basis(Vector3.UP,.785))
+	box(0,y+.03,z,.65,.04,.65,"fff1c0",Basis(Vector3.UP,.785))
+	box(0,y+.06,z,.34,.025,.34,TEAL,Basis(Vector3.UP,.785))
+
+func hall():
+	# Village charter and two benches, with a path behind them.
+	box(0,1.3,-6.8,3.2,1.9,.12,OAK)
+	box(0,1.3,-6.72,2.89,1.66,.07,"ffe1a2")
+	for i in 5:
+		box(-.22,1.79-i*.21,-6.67,1.6+.29*(i%2),.055,.03,"966439")
+	box(.98,.88,-6.66,.34,.34,.04,"993931",Basis(Vector3.BACK,.78))
+	# Pale thresholds mark the two open mouths of the stairwells.
+	for side in [-1,1]:
+		box(side*4.7,.018,3.32,2.23,.036,1.57,TEAL if side<0 else "893e33")
+		for edge in [-1,1]:
+			box(side*4.7+.96*edge,.041,3.32,.055,.015,1.55,BRASS)
+			for i in 2:
+				box(side*4.7+.21*edge,.041,3.04+.5*i,.6,.014,.08,BRASS,Basis(Vector3.UP,-edge*.62))
+	box(0,.012,1.8,2.48,.024,10.38,TEAL)
+	for side in [-1,1]:
+		box(side*1.45,.44,-4.3,2.22,.13,.71,OAK)
+		for leg in [-.77,.77]:
+			box(side*1.45+leg,.2,-4.3,.18,.4,.58,TRIM)
+		box(side*1.09,.03,1.8,.07,.015,10.32,BRASS)
+		for i in 7:
+			box(side*.21,.032,-2.65+1.42*i,.62,.015,.1,BRASS,Basis(Vector3.UP,side*.64))
+
+# At north-up and close zoom the camera can see the inside of the
+# near retaining walls. Draw their inner faces only, so an outside
+# camera can still look over the low cutaway.
+func retaining_wall(a: Vector3,b: Vector3):
+	var up := Vector3.UP*2.34
+	batch.set_color(Color("544c49"))
+	batch.set_normal((b-a).cross(up).normalized())
+	for v in [a,b+up,b,a,a+up,b+up]:
+		batch.add_vertex(v)
+
+func storeroom(y: float):
+	retaining_wall(Vector3(6,y,-7),Vector3(6,y,7))
+	retaining_wall(Vector3(6,y,7),Vector3(-6,y,7))
+	# Stone cellar, rows of banded crates and a stack of sealed records.
+	for i in 5:
+		var z := -1.98+i*.92
+		for j in 1+i%2:
+			var h := y+.43+j*.86
+			box(-5.31,h,z,1.03,.85,.86,OAK)
+			for band in [-.29,.29]:
+				box(-5.31,h,z+band,1.08,.89,.08,TRIM)
+			box(-4.78,h,z,.04,.21,.24,BRASS)
+	for i in 5:
+		var x := (i-2)*1.15
+		box(x,y+.58,-6.29,1.09,1.16,1.09,"663e2c")
+		for h in [.2,.87,1.14]:
+			box(x,y+h,-6.29,1.13,.085,1.13,TRIM)
+		box(x,y+.61,-5.73,.48,.29,.035,"f1d196")
+	for x in [-4,4]:
+		box(x,y+1.45,-6.7,.5,.85,.4,TRIM)
+		box(x,y+1.45,-6.64,.42,.62,.45,"ffb949")
+	for i in 3:
+		box(0,y+.012,-3+i*3,2.7,.024,2.4,"4c5554")
+		for side in [-1,1]:
+			box(side*1.15,y+.029,-3+i*3,.06,.014,2.32,"af8946")
+
+# side -1 is the west flight, which rises north. The east one rises south.
+func stairs(side: int,y: float):
 	var x := side*(HALF.x-FLIGHT*.5)
-	var pitch := atan(UPPER/RUN)
 	for i in 16:
-		var fraction := (i+.5)/16
-		var top := UPPER*fraction
-		var z := EDGE+RUN*(1-fraction)
-		box(x,(top-.07)*.5,z,FLIGHT,top+.07,RUN/16,OAK)
-		box(x,top-.04,z,FLIGHT,.08,RUN/16+.04,"d2975d")
+		var t := (i+.5)/16
+		var h := UPPER*t
+		var z := side*RUN*(t-.5)
+		box(x,y+(h-.07)*.5,z,FLIGHT,h+.07,RUN/16,OAK)
+		box(x,y+h-.04,z,FLIGHT,.08,RUN/16+.04,"d2975d")
+		if side>0:
+			box(x,y+h+.008,z-RUN/32+.02,FLIGHT-.2,.016,.055,"ffe9a5")
 		if i%4==0:
-			box(side*INNER,top+.37,z,.13,.85,.13,TRIM)
+			box(side*INNER,y+h+.37,z,.13,.85,.13,TRIM)
 	for edge in [INNER,HALF.x]:
-		box(side*edge,UPPER*.5+.83,EDGE+RUN*.5,.14,.14,Vector2(RUN,UPPER).length(),OAK,Basis(Vector3.RIGHT,pitch))
+		var pitch := Basis(Vector3.RIGHT,-side*atan(UPPER/RUN))
+		box(side*edge,y+UPPER*.5+.83,0,.14,.14,Vector2(RUN,UPPER).length(),OAK,pitch)
 		for i in 2:
-			var y := i*UPPER
-			var z := EDGE+(1-i)*RUN
-			box(side*edge,y+.44,z,.21,.96,.21,TRIM)
-			box(side*edge,y+.98,z,.25,.16,.25,BRASS)
+			post(side*edge,y+i*UPPER,side*RUN*(i-.5))
+
+func post(x: float,y: float,z: float):
+	box(x,y+.44,z,.21,.96,.21,TRIM)
+	box(x,y+.98,z,.25,.16,.25,BRASS)
+
+func downstairs(side: int,y: float):
+	# Retain the sloping treads in the well when viewing from above.
+	stairs(side,y-UPPER)
+	var x := side*(HALF.x-FLIGHT*.5)
+	var z := -side*RUN*.5
+	if side>0:
+		for i in 3:
+			var tread := -1.85+i*1.25
+			var h := y+UPPER*(tread/RUN-.5)+.54
+			box(INNER+.17,h,tread,.22,.38,.29,"ffe9a5")
+	box(x,y-UPPER*.5,z,FLIGHT,UPPER,.12,TRIM)
+	box(side*INNER,y-UPPER*.5,0,.1,UPPER,RUN,TRIM)
+	for h in [.13,.8]:
+		box(x,y+h,z,FLIGHT,.1,.13,OAK)
+		box(side*INNER,y+h,0,.13,.1,RUN,OAK)
+	for i in 8:
+		box(side*INNER,y+.42,(i-3.5)*RUN/8,.09,.8,.09,TRIM)
+	for i in 4:
+		box(x+(i-1.5)*.6,y+.42,z,.09,.8,.09,TRIM)
+	post(side*INNER,y,z)
+	post(side*HALF.x,y,z)
 
 func study():
 	box(0,UPPER+.98,-6.96,12.16,1.96,.2,WALL)

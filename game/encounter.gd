@@ -290,7 +290,7 @@ func den_home(den: Dictionary,kind: Dictionary,i: int,count: int) -> Vector2:
 		return den.at
 	var turn: float = (str(den.name).hash() & 1023)/1024.0
 	var p: Vector2 = den.at+Vector2.from_angle((turn+float(i)/count)*TAU)*kind.spread*1.6
-	return p if motion.clear_spot(p) else den.at
+	return p if motion.clear_spot(p,0) else den.at
 
 # A roamer's round: stops around its den, each reachable in a straight line
 # from the one before over open ground, walked out and back. The same on
@@ -312,7 +312,7 @@ func plan_round(s: Creature):
 func open_line(a: Vector2,b: Vector2) -> bool:
 	var steps := maxi(1,ceili(a.distance_to(b)/.5))
 	for i in range(1,steps+1):
-		if not motion.clear_spot(a.lerp(b,float(i)/steps)):
+		if not motion.clear_spot(a.lerp(b,float(i)/steps),0):
 			return false
 	return true
 
@@ -346,7 +346,7 @@ func spawn_point(s: Creature) -> Vector2:
 	for attempt in 32:
 		var distance: float = sqrt(spawn_rng.randf())*s.definition.spread
 		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
-		if not motion.clear_spot(p):
+		if not motion.clear_spot(p,0):
 			continue
 		var occupied := false
 		for other in actors:
@@ -356,7 +356,7 @@ func spawn_point(s: Creature) -> Vector2:
 		if not occupied:
 			return p
 	# A crowded habitat must still repopulate on time.
-	return motion.resume(s.habitat)
+	return motion.free_spot(s.habitat)
 
 func place_creature(s: Creature):
 	if not s.forms.is_empty():
@@ -422,7 +422,7 @@ func patrol(s: Creature,dt: float):
 			var goal := s.home+Vector2.from_angle(a)*reach*(.86+.14*cos(a*3))
 			var open := true
 			for i in range(1,17):
-				if not motion.clear_spot(s.home.lerp(goal,i/16.0)):
+				if not motion.clear_spot(s.home.lerp(goal,i/16.0),0):
 					open = false
 					break
 			if open:
@@ -495,7 +495,7 @@ func advance_creature(s: Creature, dt: float):
 # who has it cornered. Foraging never consumes combat rolls.
 func skitter(s: Creature,dt: float):
 	var kind := s.definition
-	var distance := s.point.distance_to(motion.point)
+	var distance := s.point.distance_to(motion.point) if motion.storey==0 else INF
 	if distance<kind.flee_radius:
 		if s.alert:
 			s.cooldown = maxf(0,s.cooldown-dt)
@@ -531,8 +531,8 @@ func skitter(s: Creature,dt: float):
 # sentinel, each with its own way of passing the time.
 func hunt(s: Creature,dt: float):
 	var kind := s.definition
-	var distance := s.point.distance_to(motion.point)
-	if s.alert and not keeps(s,motion.point):
+	var distance := s.point.distance_to(motion.point) if motion.storey==0 else INF
+	if s.alert and (motion.storey!=0 or not keeps(s,motion.point)):
 		s.alert = false
 		s.reset_patrol()
 		s.returning = true
@@ -706,14 +706,16 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=ac
 				continue
 			advance_creature(s,dt)
 			direction = s.point-motion.point
+		if motion.storey!=0:
+			continue
 		var kind := s.definition
 		# A small creature can slip past a stationary traveler. Keep swing reach
 		# independent of body clearance so pursuing a tiny target is forgiving.
 		if kind.underfoot:
 			if direction.length()<kind.hold_off and intent.dot(direction)>0:
-				motion.point = motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off)
+				motion.move_to(motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off))
 		elif direction.length()<kind.hold_off:
-			motion.point = motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off)
+			motion.move_to(motion.constrain(motion.point,s.point-direction.normalized()*kind.hold_off))
 		var score := player.facing.dot(direction.normalized())
 		if s == engaged:
 			score += .09
@@ -772,6 +774,8 @@ func rng_double(target: Creature) -> bool:
 	return chance>0 and rng.randf()<chance
 
 func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
+	if motion.storey!=0:
+		return
 	for s in nearby:
 		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<s.definition.hold_off+.12:
 			var before := player.health

@@ -41,6 +41,9 @@ func focus() -> Vector2:
 		p += coast.net.prediction.offset
 	return p
 
+func focus_storey() -> int:
+	return coast.motion.storey
+
 static func reach(p: Vector2,key: Vector2i) -> float:
 	var area := Rect2(Map.origin(key),Vector2.ONE*Map.TILE)
 	return p.distance_to(p.clamp(area.position,area.end))

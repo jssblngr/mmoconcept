@@ -12,8 +12,10 @@ const SHOTS := [
 	["pebblewick_lane",   Vector2(1469.0, 3964.0), 21.0],
 	["mayor_lane",        Vector2(1424,3971), 18.0],
 	["mayor_hall",        Vector2(1424,3978), 18.0],
-	["mayor_stairs",      Vector2(1428.7,3981), 18.0],
-	["mayor_gallery",     Vector2(1421,3986), 18.0],
+	["mayor_stairs",      Vector2(1419.3,3981), 18.0],
+	["mayor_study",       Vector2(1424,3982), 18.0, 1],
+	["mayor_cellar",      Vector2(1424,3982), 18.0, -1],
+	["mayor_well",        Vector2(1428.7,3983), 18.0, -1],
 	["tavern_porch",      Vector2(1471.15,3967.38), 18.0],
 	["tavern_room",       Vector2(1474,3978), 18.0],
 	["grain_sheds",      Vector2(1521,3994), 18.0],
@@ -58,6 +60,7 @@ func run():
 			continue
 		var at: Vector2 = shot[1]
 		var zoom: float = shot[2]
+		scene.motion.storey = shot[3] if shot.size()>3 else 0
 		scene.motion.point = at
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)

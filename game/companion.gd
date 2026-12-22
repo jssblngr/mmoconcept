@@ -53,10 +53,11 @@ func animate(coast,dt):
 	var elapsed: float = maxf(0,cursor-samples[0][0])
 	if samples.size()>1:
 		point = point.lerp(samples[1][1][0],elapsed/(samples[1][0]-samples[0][0]))
-	visible = point.distance_to(coast.motion.point)<35
+	var storey: int = row[26]
+	visible = point.distance_to(coast.motion.point)<35 and coast.motion.map.connected(point,storey,coast.motion.point,coast.motion.storey)
 	if not visible:
 		return
-	var spot: Vector3 = coast.land.at(point.x,point.y)
+	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:

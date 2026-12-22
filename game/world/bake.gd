@@ -250,7 +250,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"ways":[],"sites":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"used":[]}
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
 	# Bridges and piers make the water under them walkable deck.
@@ -263,6 +263,8 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 	data["heights"] = Ground.write_heights(posts)
 	for group in ["circles","groups","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
+	if found.buildings:
+		data["buildings"] = found.buildings
 	# Concealed ways (0.40): written only on tiles that have one.
 	if found.ways:
 		data["ways"] = found.ways
@@ -380,6 +382,20 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
 		else:
 			found.decks.append([t,size.x,size.y,node.deck_top()])
+	if node.has_method("floor_plan"):
+		var plan: Dictionary = node.floor_plan()
+		var issue := Map.FloorPlan.problem(plan)
+		if issue:
+			problems.append("%s: %s. %s" % [Map.label(key),node.name,issue])
+			return
+		var half := Vector2(plan.half[0],plan.half[1])
+		var local := Vector2(t.origin.x,-t.origin.z)
+		if not t.basis.is_equal_approx(Basis.IDENTITY) or not Rect2(half,Vector2.ONE*Map.TILE-half*2).has_point(local):
+			problems.append("%s: %s needs unit scale, north alignment and room inside one tile." % [Map.label(key),node.name])
+			return
+		var centre := Map.origin(key)+local
+		plan.at = [centre.x,centre.y,snappedf(t.origin.y,.001)]
+		found.buildings.append(plan)
 	if node.has_method("ramp") or node.has_method("ramps"):
 		# A building can group platforms and flights under one cutaway.
 		var surfaces: Array = node.ramps() if node.has_method("ramps") else [[Transform3D.IDENTITY,node.ramp()]]
@@ -435,7 +451,7 @@ static func inputs(key: Vector2i,used: Array,manifest: Dictionary,sums:={}) -> D
 		files.append(path)
 		for dep in ResourceLoader.get_dependencies(path):
 			var file: String = dep.get_slice("::",dep.get_slice_count("::")-1)
-			if file.get_extension() in ["tscn","scn","glb","gltf"]:
+			if file.get_extension() in ["tscn","scn","glb","gltf","gd"]:
 				files.append(file)
 		if manifest.has(path):
 			out["props.json "+manifest[path].id] = JSON.stringify(manifest[path].footprint).md5_text()
@@ -512,6 +528,8 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 		groups.append("decks")
 	if data.get("ramps"):
 		groups.append("ramps")
+	if data.get("buildings"):
+		groups.append("buildings")
 	if data.get("ways"):
 		groups.append("ways")
 	if data.get("sites"):

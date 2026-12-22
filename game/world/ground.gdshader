@@ -7,6 +7,8 @@ render_mode cull_disabled;
 uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+uniform vec4 room_bounds; // centre xz, half extents
+uniform float room_floor;
 uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
 varying vec2 local;
@@ -53,6 +55,24 @@ vec3 surface(int k, vec2 field) {
 }
 
 void fragment() {
+	if (room_bounds.z > 0.0) {
+		// Cut the ground over the well. On lower levels also clear the
+		// near lip wherever the camera ray would strike the cellar floor.
+		vec3 surface_point = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		vec3 ray = surface_point - CAMERA_POSITION_WORLD;
+		vec2 below = world_xz + ray.xz * (room_floor - surface_point.y) / min(ray.y, -0.001);
+		float rim = min(room_floor + 2.28, surface_point.y);
+		vec2 above = world_xz + ray.xz * (rim - surface_point.y) / min(ray.y, -0.001);
+		// Segment vs rectangle, including rays that cross two sides at a
+		// corner without either endpoint landing inside the room.
+		vec2 mid = 0.5 * (below + above) - room_bounds.xy;
+		vec2 half_ray = 0.5 * (below - above);
+		vec2 normal = vec2(-half_ray.y, half_ray.x);
+		if (all(lessThanEqual(abs(mid), room_bounds.zw + abs(half_ray))) &&
+			abs(dot(mid, normal)) <= dot(room_bounds.zw, abs(normal))) {
+			discard;
+		}
+	}
 	vec2 field = world_xz * vec2(1., -1.);
 	// Blend the four nearest painted pixels, so edges are soft at pixel_size.
 	vec2 t = local / pixel_size - .5;
