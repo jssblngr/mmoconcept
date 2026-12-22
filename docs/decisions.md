@@ -479,3 +479,67 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Risks.** Creatures don't enter water, so the shallows could become a safe place to fight from; wading could rule out attacking and healing. Slow, wide water must be deep in the middle, or patience replaces training and the bridge loses its purpose. The hidden fords must stay worth finding, as shallow bars that ask less of you. The server must own the push and the client must predict it, which makes this a movement change with its own version.
 
 **Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
+
+## 0.46 · A new interface
+
+### Creator direction: residents are unhinged on purpose
+
+**22 December, as given.** "Ommnet should be some crazy brain surgeon. I know I keep encouraging all our npcs to be eccentric, strange, and unhinged. ...and that's intentional. :)"
+
+This holds for every resident, present and future, and for the optional AI voice.
+
+- Give each one a fixation of their own and let them be entirely sincere about it.
+- Strange, never cruel. They are fond of the traveller in their way.
+- The facts must survive the manner. A price, a permanent choice or a direction stays plain enough to act on.
+- Still in the world: no modern references, no jokes about games.
+
+**Ommet** is now "Brain surgeon, self-taught". The untraining itself is unchanged: 15 glints, the same growing share lost, the same two steps. His id in the files stays `unweaver`, because saves use it. The older residents have not been rewritten; most are milder than this, and could be turned up a few at a time.
+
+### What the creator asked for
+
+A better character screen, better inventory management, a limited inventory that a larger bag raises, "likely" a player list, a friends or social list, and a better conversation window. Other improvements were left open.
+
+A player list already existed under **O**. It opened over the satchel and hid part of it, and nothing on screen said it was there.
+
+### Prototype choices, open to change
+
+| Choice | Why | Where to change it |
+| --- | --- | --- |
+| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
+| A bag replaces the last one | One decision at a time, no bags within bags | code |
+| A full bag never destroys anything | Old saves, pledges and gifts may overfill it. It then only stops gathering, buying and undressing. | code |
+| Goods can be set down, clothing can't | Makes room, and lets friends pass things on. Some clothing is only given once, and a pile vanishes after ninety seconds. | code |
+| Friends are one-way, private and kept by account | Nothing to accept or refuse, and nobody learns they were added or removed | code |
+| A friend's arrival is announced, their departure isn't | Good news only, and not repeated when a connection drops | code |
+| Learned skills are listed by name | The log already names each finished lesson. How far each has gone stays hidden. | code |
+| Library icons in place of the drawn ones | The two styles clash side by side ([comparison](icons-and-textures.md#do-the-two-styles-fit-together)). | `PICTURES` in vellum.gd |
+| **C** opens the character page | It is the usual key. The solo cloak preview moved to **Shift+C**. | code |
+
+### How soon the satchel fills
+
+Most creatures drop something about one time in four or five, and rats one time in eleven, so goods come slowly. The first plan, twelve spaces with ten to a space, would have taken about 470 creatures near town to fill. Nobody would have noticed a limit. With two spare garments carried, the middle of many simulated hunts:
+
+| Bag | Creatures near town | Every kind of creature |
+| --- | --- | --- |
+| Satchel, 8 spaces | 133 | 62 |
+| Canvas pack, 14 | 289 | 226 |
+| Hide pack, 20 | 456 | 363 |
+
+This counts creatures, not minutes, and assumes nothing is sold along the way. If it nags or is never felt, change `stack` first.
+
+**Kept from earlier creator decisions.** The player list never shows a place, Health, path or strength. Progress is in words. The buttons stay at the lower right and the middle of the screen stays clear. There are no private messages over distance.
+
+### Proposals, not built
+
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
+- **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
+- **Looking at another traveler**, to admire their clothes at close range.
+- **A key reference** in the game, and windows that can be moved.
+
+**Questions for the creator.**
+1. Should a traveler be told when someone befriends them?
+2. Should goods set down belong to you for a few seconds first, so that a stranger can't snatch them?
+3. Is Tarn the right person for bags, or should someone stranger make them?
+

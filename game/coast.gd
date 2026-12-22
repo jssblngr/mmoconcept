@@ -33,7 +33,9 @@ var save_path := ""
 var action := Button.new()
 var mend := Button.new()
 var stone := Button.new()
-var bag_button := Button.new()
+var dock := preload("res://dock.gd").new()
+var placing := 0.0   # shared play: what was just set down is about to appear
+var burden := 0      # spaces in use when last looked at
 
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
@@ -195,6 +197,13 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
 	panel.dismissed.connect(panel.toggle)
+	panel.request_drop.connect(set_down)
+	panel.request_stone.connect(toggle_stone)
+	add_child(dock)
+	dock.build(self)
+	dock.open.connect(open_page)
+	panel.visibility_changed.connect(dock.queue_redraw)
+	panel.turned.connect(dock.queue_redraw)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
 		save_path = Wardrobe.SAVE
@@ -214,7 +223,7 @@ func _ready():
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
-	for button in [action,bag_button,mend,stone]:
+	for button in [action,mend,stone]:
 		add_child(button)
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_color_override("font_color",hud.PAPER)
@@ -226,20 +235,16 @@ func _ready():
 			edge.set_border_width_all(1)
 			edge.set_corner_radius_all(6)
 			button.add_theme_stylebox_override(style,edge)
-	mend.position = Vector2(174,125)
+	mend.position = Vector2(20,125)
 	mend.size = Vector2(126,32)
 	mend.tooltip_text = "M · Mend until well or toggle off. Both heals together double Health drain."
 	mend.pressed.connect(mend_self)
-	stone.position = Vector2(306,125)
+	stone.position = Vector2(152,125)
 	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
 	stone.size = Vector2(154,32)
 	stone.pressed.connect(toggle_stone)
 	mend.hide()
 	stone.hide()
-	bag_button.text = "I   ·   Satchel"
-	bag_button.position = Vector2(20,93)
-	bag_button.size = Vector2(142,32)
-	bag_button.pressed.connect(open_bag)
 	action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	action.size = Vector2(300,36)
 	action.position -= Vector2(150,100)
@@ -261,6 +266,8 @@ func mend_self():
 		fight.care.self_care(book,enabled)
 
 func toggle_stone():
+	if book.profession!="Healer" or fight.player.health<=0:
+		return
 	stop()
 	if net:
 		net.send("stone","","off" if book.stone else "on")
@@ -291,10 +298,14 @@ func _unhandled_input(event):
 	if net and not net.online:
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
-	if talk.typing() and event is InputEventKey:
-		if event.pressed and event.keycode==KEY_ESCAPE:
-			talk.question.release_focus()
-		return
+	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and panel.typing() else null
+	if writing:
+		if event is InputEventKey:
+			if event.pressed and event.keycode==KEY_ESCAPE:
+				writing.release_focus()
+			return
+		if event is InputEventMouseButton and event.pressed:
+			writing.release_focus()
 	if typing and not event is InputEventMouseButton:
 		return
 	if event is InputEventMouseButton and event.pressed:
@@ -326,8 +337,10 @@ func _unhandled_input(event):
 				stop()
 				if panel.visible:
 					panel.toggle()
-			KEY_I: open_bag()
-			KEY_L: open_bag(true)
+			KEY_I: open_page("satchel")
+			KEY_L: open_page("ledger")
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
+				talk.pick(event.keycode-KEY_0)
 			KEY_M: mend_self()
 			KEY_E: interact()
 			KEY_V:
@@ -343,7 +356,11 @@ func _unhandled_input(event):
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
 			KEY_C:
-				if not net and hero.paired_preview():
+				if event.is_command_or_control_pressed():
+					return
+				if not event.shift_pressed:
+					open_page("character")
+				elif not net and hero.paired_preview():
 					hero.cycle_cloak_cut()
 					panel.actor.cycle_cloak_cut()
 					var pair: Array = hero.cloak_pair()
@@ -360,10 +377,10 @@ func _unhandled_input(event):
 							"Tide • G sword • H hood","Tide human • equipped gear",
 							"Zo • G sword • H hood","Zo • equipped gear",
 							"Thoom • G sword • H hood","Thoom • equipped gear",
-							"Male Elf • C cloak • G sword • H hood","Male Elf • equipped gear • C cloak",
-							"Female Elf • C cloak • G sword • H hood","Female Elf • equipped gear • C cloak",
-							"Male Dwarf • C cloak • G sword • H hood","Male Dwarf • equipped gear • C cloak",
-							"Female Dwarf • C cloak • G sword • H hood","Female Dwarf • equipped gear • C cloak",
+							"Male Elf • Shift+C cloak • G sword • H hood","Male Elf • equipped gear • Shift+C cloak",
+							"Female Elf • Shift+C cloak • G sword • H hood","Female Elf • equipped gear • Shift+C cloak",
+							"Male Dwarf • Shift+C cloak • G sword • H hood","Male Dwarf • equipped gear • Shift+C cloak",
+							"Female Dwarf • Shift+C cloak • G sword • H hood","Female Dwarf • equipped gear • Shift+C cloak",
 							"Female Zo • G sword • H hood","Female Zo • equipped gear",
 							"Female Thoom • G sword • H hood","Female Thoom • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
@@ -401,8 +418,7 @@ func _unhandled_input(event):
 				if net:
 					net.return_to_select()
 			KEY_O:
-				if net:
-					net.roster.toggle()
+				open_page("travelers")
 			KEY_S, KEY_U:
 				if net and not event.is_command_or_control_pressed():
 					if net.selected:
@@ -464,7 +480,7 @@ func jump(region: String):
 func survey(enabled: bool):
 	surveying = enabled
 	hud.visible = not enabled
-	bag_button.visible = not enabled
+	dock.visible = not enabled
 	if net:
 		net.lobby.visible = not enabled
 	if enabled:
@@ -711,6 +727,13 @@ func refresh():
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
 	panel.refresh(book)
+	dock.queue_redraw()
+	# Room again: what was left behind may be worth another try.
+	if book.used()<burden and book.used()<book.spaces():
+		for b in bundles:
+			if not b.mine:
+				b.passed = false
+	burden = book.used()
 
 func persist():
 	save_clock = 0
@@ -733,13 +756,22 @@ func manage_lesson(skill: String,verb: String):
 		refresh()
 		persist()
 
-func open_bag(training:=false):
+# The traveller's window (satchel.gd). The page already showing closes it.
+func open_page(page: String):
+	if page not in panel.tabs():
+		return
 	survey(false)
 	talk.hide()
-	stop()
-	if panel.visible and panel.ledger!=training:
+	# Looking for a friend need not break your stride.
+	if page!="travelers":
+		stop()
+	if panel.visible and panel.page==page:
 		panel.toggle()
-	panel.toggle(training)
+	else:
+		panel.open(page)
+
+func open_bag(training:=false):
+	open_page("ledger" if training else "satchel")
 
 func reset(wipe: bool):
 	talk.hide()
@@ -798,7 +830,7 @@ func mark_bundle(point,items):
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0})
+	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0,"mine":false,"passed":false})
 
 func nearby_resident() -> String:
 	return Residents.nearest(motion.point) if motion.storey==0 else ""
@@ -810,19 +842,64 @@ func in_talk(id: String) -> bool:
 func nearby(b) -> bool:
 	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
 
+# A pile here that has not been tried since there was last room for it. One
+# that was, or that you set down yourself, waits behind anything else E does.
+func waiting(b) -> bool:
+	return nearby(b) and not b.passed
+
 func collect():
 	var haul := {}
+	var full := false
 	for b in bundles.duplicate():
 		if nearby(b):
-			for id in b.items:
-				book.add(id)
-				haul[id] = haul.get(id,0)+1
-			b.marker.queue_free()
-			bundles.erase(b)
+			var got: Dictionary = book.gather(b.items)
+			for id in got.taken:
+				haul[id] = haul.get(id,0)+got.taken[id]
+			full = full or got.left.any(func(id): return not book.room_for(id))
+			b.items = got.left
+			b.passed = true
+			if b.items.is_empty():
+				b.marker.queue_free()
+				bundles.erase(b)
 	for id in haul:
 		fight.log_event("+ %d  %s"%[haul[id],Wardrobe.ITEMS[id].title])
+	if full:
+		book.warn_full()
 	refresh()
 	persist()
+
+# Goods left on the ground: to make room, or for somebody else (world.gd).
+func set_down(id: String,every: bool):
+	if fight.player.health<=0:
+		return
+	if net:
+		placing = 1.5
+		net.send("drop",id,"all" if every else "one")
+		return
+	if motion.storey!=0:
+		fight.log_event("Set things down outside.")
+		return
+	var items: Array = book.set_down(id,every)
+	if items.is_empty():
+		return
+	stop()
+	var beside: Array = bundles.filter(func(b): return b.mine and b.point.distance_to(motion.point)<1.5)
+	if beside:
+		beside[0].items = beside[0].items+items
+		beside[0].life = 90.0
+	else:
+		mark_bundle(motion.point,items)
+		bundles.back().mine = true
+		bundles.back().passed = true
+	fight.log_event("Set down %d  %s" % [items.size(),Wardrobe.ITEMS[id].title])
+	refresh()
+	persist()
+
+# Online, a pile that appears underfoot just after setting something down.
+func placed(b: Dictionary):
+	if placing>0 and motion.point.distance_to(b.point)<1.2:
+		b.mine = true
+		b.passed = true
 
 func safe() -> bool:
 	return motion.storey==0 and motion.point.distance_to(World.FONT)<=World.REST and not threatened()
@@ -834,10 +911,12 @@ func interact():
 		stop()
 		if fight.player.health<=0:
 			net.send("return")
-		elif bundles.any(nearby):
-			net.send("gather")
 		elif talk.visible:
 			talk.hide()
+		elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident()):
+			net.send("gather")
+			for b in bundles:
+				b.passed = b.passed or nearby(b)
 		elif nearby_resident():
 			converse(nearby_resident())
 		else:
@@ -849,11 +928,11 @@ func interact():
 		persist()
 		fight.engaged = null
 		present(Vector2.ZERO,0)
-	elif bundles.any(nearby):
-		stop()
-		collect()
 	elif talk.visible:
 		talk.hide()
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident()):
+		stop()
+		collect()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif safe() and fight.player.health<fight.player.vitality:
@@ -864,9 +943,9 @@ func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
 
 func update_actions(dt: float):
+	placing = maxf(0,placing-dt)
 	hud.healer = book.profession=="Healer"
-	bag_button.position.y = 125 if hud.healer else 93
-	info.position.y = 208 if hud.healer else 132
+	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
 	mend.visible = stone.visible and book.stone
 	mend.text = "M · Stop" if fight.care.self_active else "M · Mend self"
@@ -874,6 +953,8 @@ func update_actions(dt: float):
 	stone.text = "Stow stone" if book.stone else "Equip moonstone"
 	for b in bundles.duplicate():
 		b.life -= dt
+		if b.passed and not nearby(b):
+			b.passed = false
 		b.marker.get_child(2).position.y = .59+.082*sin(age*4)
 		if b.life<=0:
 			b.marker.queue_free()
@@ -884,10 +965,12 @@ func update_actions(dt: float):
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = "E    Return to the font"
-	elif bundles.any(nearby):
-		prompt = "E    Gather spoils nearby"
+	elif bundles.any(waiting):
+		prompt = "E    Gather what lies here"
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
+	elif bundles.any(nearby):
+		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
 	action.visible = prompt!="" and not talk.visible

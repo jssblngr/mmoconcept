@@ -78,6 +78,20 @@ func _initialize():
 	caught(item_problems,['selling','"grain"','whole number'],"fractional price")
 	caught(item_problems,['shop "factor"','"silk"','cannot be worn'],"goods in a shop")
 
+	# Bags (0.46): a seller, goods and a size that make sense.
+	items = raw("items")
+	items.bags.canvas_pack.spaces = 60
+	items.bags.canvas_pack.seller = "quey"
+	items.bags.hide_pack.needs = {"rust":1}
+	items.bags["silk"] = {"title":"Silk","note":"Silk.","spaces":9,"seller":"quay","price":1}
+	items.starting_bag = "sachel"
+	item_problems = Content.problems_in("items",items)
+	caught(item_problems,['bag "canvas_pack"','at most 30'],"a bag too large to show")
+	caught(item_problems,['bag "canvas_pack"','"quey"','Did you mean "quay"'],"a bag nobody sells")
+	caught(item_problems,['bag "hide_pack"','"rust"','not a trade good'],"a bag made of a shirt")
+	caught(item_problems,['bag "silk"','already has this id'],"a bag named like an item")
+	caught(item_problems,['starting_bag','"sachel"','Did you mean "satchel"'],"an unknown first bag")
+
 	# A misspelt creature setting.
 	var creatures := raw("creatures")
 	creatures.creatures.rat["helth"] = creatures.creatures.rat.health

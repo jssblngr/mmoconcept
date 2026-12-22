@@ -247,6 +247,50 @@ static func password_problem(account: String,password: String) -> String:
 func save_account(account: Dictionary) -> bool:
 	return write_json(path("accounts/"+account.name+".json"),account)
 
+# ---------------------------------------------------------------- friends
+
+# Travelers this account keeps track of (0.46), by name, whichever of its own
+# travelers is playing. One-way and private: nobody is told they were added,
+# and only the account itself is ever sent its list.
+const MAX_FRIENDS := 60
+
+func friends_of(account: Dictionary) -> Array:
+	var list = account.get("friends")
+	return list.filter(func(who): return who is String and owners.has(who)) if list is Array else []
+
+# Both return what to tell the traveller.
+func befriend(account: Dictionary,who: String) -> String:
+	if not owners.has(who):
+		return "No traveler by that name has been here."
+	if owners[who]==account.id:
+		return "That’s one of your own travelers."
+	var list := friends_of(account)
+	if who in list:
+		return who+" is already among your friends."
+	if list.size()>=MAX_FRIENDS:
+		return "Your friends list is full. Remove someone first."
+	list.append(who)
+	list.sort()
+	return keep_friends(account,list,who+" is now among your friends.")
+
+func unfriend(account: Dictionary,who: String) -> String:
+	var list := friends_of(account)
+	if who not in list:
+		return "They aren’t among your friends."
+	list.erase(who)
+	return keep_friends(account,list,who+" is no longer among your friends.")
+
+func keep_friends(account: Dictionary,list: Array,line: String) -> String:
+	var before = account.get("friends")
+	account.friends = list
+	if save_account(account):
+		return line
+	if before is Array:
+		account.friends = before
+	else:
+		account.erase("friends")
+	return "The server could not save that. Tell your host."
+
 # Called on the main thread with a hash computed on a worker.
 func create_account(account: String,display: String,hashed: Dictionary,flags:={}) -> Dictionary:
 	var name := canonical(account)

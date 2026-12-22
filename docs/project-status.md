@@ -1,4 +1,30 @@
-# The Clearing · POC 0.45.0 · Rivers, surf and tides
+# The Clearing · POC 0.46.0 · A new interface
+
+## 0.46 · A new interface · 22 December
+
+**Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
+
+**Implemented for playtest** (`0.46.0`, protocol 19, tile check `0ddd6028b005` unchanged, archive 11; host and players update together). It is on `claude/vigilant-euler-w6mw3i`, not yet on `main`.
+
+- **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
+- **Character.** Your traveler, large and turnable, with a place for everything worn and carried. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
+- **Satchel.** Eight spaces. Five of one good share a space, and a garment takes a whole one. Tarn sells a canvas pack (14 spaces, 6 glints) and a hide pack (20 spaces, 12 glints and 4 hound hides). What doesn't fit stays on the ground. **Older saves lose nothing**: an overfull satchel keeps everything and only stops taking more.
+- **Setting goods down.** One or all of a kind. Anyone can pick them up for ninety seconds, which is also the first way to give a friend something.
+- **Travelers.** Who is online and your friends, here or away, with Share, Sense and Befriend beside them. A friend's arrival is announced. The list is private to your account and nobody is told they were added. It still shows only names and sharing.
+- **[Conversation](art/interface/conversation.jpg).** The resident's live portrait, their trade and what they say, then grouped choices with prices, icons and reasons. Number keys choose. Nib sells one or all at once.
+- **Ommet, brain surgeon.** New greeting, warnings, asides, white wool and a head mirror. What untraining does and costs is unchanged.
+- **Smaller things.** Refusals now say why. The icon library replaces the hand-drawn icons. A Credits page on the sign-in screen, because those icons ask for credit.
+
+![Before and after](art/interface/before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Choose the branch `claude/vigilant-euler-w6mw3i` in GitHub Desktop, pull, and press **F5**.
+2. Press **C**, **I** and **L** in turn, then the buttons at the lower right. On the character page choose **Shirt** and change it.
+3. Hunt rats in the malt yard, gather, and set some barley down from the satchel. Step away and pick it up again.
+4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
+5. With a friend online, press **O**. Befriend them, have them leave for over a minute and return.
+
+**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#046--a-new-interface) · [Decisions](decisions.md#046--a-new-interface).
 
 ## 0.45 · Rivers, surf and tides · 22 December
 

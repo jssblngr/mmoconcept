@@ -76,21 +76,58 @@ func run():
 	key(KEY_S,true)
 	check(net.last_social.is_empty(),"Command-S is not a share")
 	# Roster: names only, select from the list.
-	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Mara","Thorn"],"out":["Thorn"],"in":[]}))
+	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Mara","Thorn"],"out":["Thorn"],"in":[],"friends":["Wren"]}))
 	key(KEY_O)
-	check(net.roster.panel.visible,"O opens the travelers list")
+	check(scene.panel.visible and scene.panel.page=="travelers" and net.roster.is_visible_in_tree(),"O opens the travelers page")
 	await process_frame
-	var buttons: Array = net.roster.list.get_children().filter(func(b): return not b.is_queued_for_deletion())
-	check(buttons.size()==2 and "→" in buttons[1].text and "(you)" in buttons[0].text,"list marks you and your shares")
+	var buttons: Array = net.roster.list.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion())
+	check(buttons.size()==3 and "Wren" in buttons[0].text and "away" in buttons[0].text,"a friend stays listed while away")
+	buttons.pop_front()
+	check("→" in buttons[1].text and "(you)" in buttons[0].text,"list marks you and your shares")
 	check(not buttons.any(func(b): return b.text.contains("Fighter") or b.text.contains("Healer") or b.text.contains("near")),"list shows names only")
 	net.select("")
 	check(not thorn.selected and not thorn.ring.visible,"clearing removes the ring")
 	buttons[1].pressed.emit()
 	check(net.selected=="Thorn","select from the list")
 	await process_frame
-	check(net.roster.share_button.text=="Unshare Thorn" and net.roster.sense_button.visible,"list offers unshare and sense")
+	check(net.roster.chosen.text=="Thorn" and net.roster.share_button.text=="Unshare" and not net.roster.sense_button.disabled,"list offers unshare and sense")
 	net.roster.sense_button.pressed.emit()
 	check(net.last_social==["sense","Thorn"],"sense from the list")
+	check(net.roster.friend_button.text=="Befriend","list offers friendship")
+	net.roster.friend_button.pressed.emit()
+	check(net.last_social==["friend","Thorn"],"befriend from the list")
+	# An away friend can be chosen, but only to let them go.
+	net.select("Wren")
+	check(net.selected=="Wren" and net.roster.share_button.disabled and net.roster.friend_button.text=="Unfriend","an away friend")
+	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Mara","Thorn"],"out":["Thorn"],"in":[],"friends":["Wren"]}))
+	check(net.selected=="Wren","stays chosen while away")
+	# Typing a name neither speaks nor opens anything else.
+	net.select("")
+	net.roster.find.grab_focus()
+	net.roster.find.text = "sorrel"
+	net.roster.refresh()
+	key(KEY_I)
+	key(KEY_S)
+	check(scene.panel.page=="travelers" and net.last_social==["friend","Thorn"],"letters stay in the search field")
+	var press := InputEventKey.new()
+	press.keycode = KEY_ENTER
+	press.pressed = true
+	net.lobby._input(press)
+	check(not net.lobby.input.visible,"Enter in the search field does not open speech")
+	net.roster.find.text_submitted.emit("sorrel")
+	check(net.last_social==["friend","Sorrel"],"Enter adds a friend by name")
+	key(KEY_ESCAPE)
+	check(not net.roster.typing() and scene.panel.visible,"Escape leaves the field first")
+	net.roster.find.text = ""
+	net.roster.refresh()
+	# One window at a time: talk and the pages never overlap.
+	key(KEY_C)
+	check(scene.panel.page=="character" and not net.roster.is_visible_in_tree(),"C turns to the character page")
+	scene.talk.begin("care",scene.book)
+	net.roster.toggle()
+	check(not scene.talk.visible and scene.panel.page=="travelers","a page closes the conversation")
+	key(KEY_O)
+	check(not scene.panel.visible,"O again closes it")
 	# Command-click on empty ground clears. Plain click still steers.
 	click(Vector2(40,40),true)
 	check(net.selected=="" and not scene.following,"command-click elsewhere clears")

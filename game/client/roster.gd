@@ -1,124 +1,206 @@
-extends CanvasLayer
+extends VBoxContainer
 
-# Optional list of travelers in the world. Names only: no place, health,
-# training or profession, so finding someone still takes words and maps.
+# The Travelers page of the window (satchel.gd): who is in the world and who
+# this account counts as friends. Names only: no place, health, training or
+# profession, so finding someone still takes words and maps.
 # → you share with them · ← they share with you.
 
-const GOLD := Color("c89f60")
-const PAPER := Color("fff0ce")
-const MUTED := Color("c9c0a4")
+const GOLD := Color("d6ae64")
+const PAPER := Color("fff1cc")
+const MUTED := Color("bcb599")
 const BRIGHT := Color("edca82")
+const HERE := Color("9fcf95")
 
 var net
-var panel := PanelContainer.new()
+var tally := Label.new()
+var find := LineEdit.new()
+var scroll := ScrollContainer.new()
 var list := VBoxContainer.new()
-var title := Label.new()
+var chosen := Label.new()
 var actions := HBoxContainer.new()
-var hint := Label.new()
 var share_button := Button.new()
 var sense_button := Button.new()
-var opener := Button.new()
+var friend_button := Button.new()
+var hint := Label.new()
 
 func build(owner_net):
 	net = owner_net
-	layer = 2
-	add_child(panel)
-	panel.custom_minimum_size.x = 250
-	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT,Control.PRESET_MODE_MINSIZE,20)
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color("10241fe6")
-	box.border_color = GOLD
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(7)
-	box.set_content_margin_all(12)
-	panel.add_theme_stylebox_override("panel",box)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation",4)
-	panel.add_child(stack)
-	title.add_theme_color_override("font_color",BRIGHT)
-	title.add_theme_font_size_override("font_size",15)
-	stack.add_child(title)
-	stack.add_child(list)
-	stack.add_child(actions)
+	position = Vector2(18,56)
+	size = Vector2(336,542)
+	add_theme_constant_override("separation",6)
+	label(tally,14,MUTED)
+	add_child(tally)
+	add_child(find)
+	find.placeholder_text = "Find a traveler, or type a friend’s name"
+	find.max_length = 16
+	find.expand_to_text_length = false
+	find.clear_button_enabled = true
+	find.add_theme_font_size_override("font_size",14)
+	find.add_theme_color_override("font_color",PAPER)
+	find.add_theme_color_override("font_placeholder_color",Color("a89f86"))
+	for style in ["normal","focus"]:
+		var edge := box("122620","d6ae64" if style=="focus" else "796844")
+		edge.content_margin_left = 10
+		find.add_theme_stylebox_override(style,edge)
+	find.text_changed.connect(func(_text): refresh())
+	find.text_submitted.connect(func(_text): pick_first())
+	find.editing_toggled.connect(func(on): if not on: find.release_focus())
+	add_child(scroll)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.add_child(list)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation",0)
+	label(chosen,16,BRIGHT)
+	add_child(chosen)
+	add_child(actions)
 	actions.add_theme_constant_override("separation",8)
-	for b in [share_button,sense_button]:
+	for b in [share_button,sense_button,friend_button]:
 		actions.add_child(b)
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size",13)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size",14)
 		b.add_theme_color_override("font_color",PAPER)
-		var s := StyleBoxFlat.new()
-		s.bg_color = Color("2e4a37")
-		s.border_color = GOLD
-		s.set_border_width_all(1)
-		s.set_corner_radius_all(5)
-		s.content_margin_left = 10
-		s.content_margin_right = 10
-		s.content_margin_top = 3
-		s.content_margin_bottom = 3
-		for state in ["normal","hover","pressed"]:
-			b.add_theme_stylebox_override(state,s)
+		b.add_theme_color_override("font_disabled_color",Color("8a8570"))
+		b.add_theme_stylebox_override("normal",box("203630","d6ae64"))
+		b.add_theme_stylebox_override("hover",box("3b4f3b","d6ae64"))
+		b.add_theme_stylebox_override("pressed",box("3b4f3b","d6ae64"))
+		b.add_theme_stylebox_override("disabled",box("0b1414","4d4836"))
+	share_button.tooltip_text = "Pass on a little of what you learn"
 	share_button.pressed.connect(func(): net.toggle_share(net.selected,not net.selected in net.shares.out))
 	sense_button.text = "Sense"
 	sense_button.tooltip_text = "After sharing a while, sense the broad region they are in"
 	sense_button.pressed.connect(func(): net.sense(net.selected))
-	stack.add_child(hint)
-	hint.text = "⌘/Ctrl-click a traveler to select\nS share · U unshare · O close"
-	hint.add_theme_color_override("font_color",MUTED)
-	hint.add_theme_font_size_override("font_size",12)
-	panel.hide()
-	add_child(opener)
-	opener.text = "O  ·  Travelers"
-	opener.focus_mode = Control.FOCUS_NONE
-	opener.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	opener.add_theme_color_override("font_color",PAPER)
-	var edge := StyleBoxFlat.new()
-	edge.bg_color = Color("152724ef")
-	edge.border_color = GOLD
-	edge.set_border_width_all(1)
-	edge.set_corner_radius_all(6)
-	edge.set_content_margin_all(7)
-	for state in ["normal","hover","pressed"]:
-		opener.add_theme_stylebox_override(state,edge)
-	opener.pressed.connect(toggle)
-	opener.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT,Control.PRESET_MODE_MINSIZE,20)
-	opener.hide()
+	friend_button.tooltip_text = "Friends stay on this list while they are away. Nobody is told."
+	friend_button.pressed.connect(func(): net.befriend(subject(),not subject() in friends()))
+	add_child(hint)
+	label(hint,12,MUTED)
+	hint.text = "→ you share with them   ·   ← they share with you\n⌘/Ctrl-click to select someone nearby"
+	hide()
 
-func _process(_dt):
-	opener.visible = net.online and not panel.visible and not net.coast.surveying
+func label(l: Label,points: int,tint: Color):
+	l.add_theme_font_size_override("font_size",points)
+	l.add_theme_color_override("font_color",tint)
+
+func box(fill: String,edge: String) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(fill)
+	s.border_color = Color(edge)
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(5)
+	s.set_content_margin_all(5)
+	return s
 
 func toggle():
-	panel.visible = not panel.visible
-	if panel.visible:
-		net.send_json(["roster"])
+	net.coast.open_page("travelers")
+
+func opened():
+	net.send_json(["roster"])
 	refresh()
 
-func close():
-	panel.hide()
+func closed():
+	find.release_focus()
+
+func typing() -> bool:
+	return is_visible_in_tree() and find.has_focus()
+
+func friends() -> Array:
+	return net.shares.get("friends",[])
+
+# Whom the buttons act on: the selection, or a name typed in full.
+func subject() -> String:
+	return net.selected if net.selected else typed()
+
+func typed() -> String:
+	var who := find.text.strip_edges().capitalize()
+	return who if who.length()>=2 and who!=net.who else ""
+
+func matching(names: Array) -> Array:
+	var part := find.text.strip_edges().to_lower()
+	return names.filter(func(who): return part=="" or who.to_lower().contains(part))
+
+# Enter takes the first name shown, or offers to add one that is not.
+func pick_first():
+	var shown := matching(friends())+matching(net.shares.names.filter(func(who): return who!=net.who))
+	if shown:
+		net.select(shown[0])
+		find.release_focus()
+	elif typed():
+		net.befriend(typed(),true)
 
 func refresh():
-	if not panel.visible:
+	if not is_visible_in_tree():
 		return
-	var names: Array = net.shares.names
-	title.text = "Travelers in the world · %d" % names.size()
+	var here: Array = net.shares.names
+	var known := friends()
+	var about := known.filter(func(who): return who in here)
+	tally.text = "%d in the world" % here.size()+("   ·   %d of %d friends here" % [about.size(),known.size()] if known else "")
 	for child in list.get_children():
 		child.queue_free()
-	for who in names:
-		var b := Button.new()
-		b.flat = true
-		b.focus_mode = Control.FOCUS_NONE
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var marks := ""
-		if who in net.shares.out: marks += "  →"
-		if who in net.shares.get("in",[]): marks += "  ←"
-		b.text = ("▸ " if who==net.selected else "   ")+who+("  (you)" if who==net.who else "")+marks
-		b.add_theme_font_size_override("font_size",14)
-		b.add_theme_color_override("font_color",BRIGHT if who==net.selected else PAPER)
-		b.add_theme_color_override("font_hover_color",BRIGHT)
-		if who!=net.who:
-			b.pressed.connect(func(): net.select("" if net.selected==who else who))
-		list.add_child(b)
-	var chosen: String = net.selected
-	actions.visible = chosen!=""
-	share_button.text = ("Unshare " if chosen in net.shares.out else "Share with ")+chosen
-	sense_button.visible = chosen in net.shares.out
+	var mine := matching(about)+matching(known.filter(func(who): return who not in here))
+	var others := matching(here.filter(func(who): return who not in known))
+	if mine:
+		heading("Friends")
+		for who in mine:
+			entry(who,who in here)
+	if others:
+		heading("In the world")
+		for who in others:
+			entry(who,true)
+	if not mine and not others:
+		heading("Nobody by that name is here now.")
+	elif not known and find.text=="":
+		heading("Select someone and choose Befriend to keep them here.")
+	var who := subject()
+	chosen.text = who if who else "Nobody selected"
+	chosen.add_theme_color_override("font_color",BRIGHT if who else MUTED)
+	var present: bool = who in here
+	share_button.text = "Unshare" if who in net.shares.out else "Share"
+	share_button.disabled = not present and who not in net.shares.out
+	sense_button.disabled = who not in net.shares.out
+	friend_button.text = "Unfriend" if who in known else "Befriend"
+	friend_button.disabled = who==""
+
+func heading(text: String):
+	var l := Label.new()
+	label(l,13,GOLD)
+	l.text = text
+	l.custom_minimum_size.y = 26
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	list.add_child(l)
+
+func entry(who: String,present: bool):
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var on: bool = who==net.selected
+	var marks := ""
+	if who in net.shares.out: marks += "  →"
+	if who in net.shares.get("in",[]): marks += "  ←"
+	b.text = who+("  (you)" if who==net.who else "")+marks+("" if present else "   away")
+	b.add_theme_font_size_override("font_size",15)
+	b.add_theme_color_override("font_color",BRIGHT if on else PAPER if present else Color("928c77"))
+	b.add_theme_color_override("font_hover_color",BRIGHT)
+	var plain := box("273e32" if on else "00000000","d6ae64" if on else "00000000")
+	var lit := box("1f352e","796844")
+	for s in [plain,lit]:
+		s.content_margin_left = 24
+	b.add_theme_stylebox_override("normal",plain)
+	b.add_theme_stylebox_override("pressed",plain)
+	b.add_theme_stylebox_override("hover",plain if on else lit)
+	var dot := Panel.new()
+	var round := StyleBoxFlat.new()
+	round.bg_color = HERE if present else Color("00000000")
+	round.border_color = HERE if present else Color("6d6954")
+	round.set_border_width_all(1)
+	round.set_corner_radius_all(4)
+	dot.add_theme_stylebox_override("panel",round)
+	dot.position = Vector2(9,12)
+	dot.size = Vector2(7,7)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(dot)
+	if who!=net.who:
+		b.pressed.connect(func():
+			find.release_focus()
+			net.select("" if net.selected==who else who))
+	list.add_child(b)

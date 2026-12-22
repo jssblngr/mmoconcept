@@ -70,6 +70,10 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if d.has("body") and not d.body is String:
 		return false
+	# The larger bag (0.46). Missing means the one everyone starts with. How
+	# full it is never makes a save invalid.
+	if d.has("pack") and not d.pack is String:
+		return false
 	if not count(d.get("practice")) or d.worn.size()!=slots.size():
 		return false
 	for slot in slots:

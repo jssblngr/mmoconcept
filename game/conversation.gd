@@ -1,9 +1,23 @@
 extends "res://vellum.gd"
 
+# Talking to a resident (0.46). Who they are and what they say stay at the
+# top. Below, what you can do is grouped by kind: decisions, lessons, care,
+# things for sale, things to sell and questions. The top never moves and the
+# rows keep their places while you deal, so repeated clicks stay safe.
+
 signal choose(key: String)
 signal asked(question: String)
 const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
+const Neighbors = preload("res://neighbors.gd")
+const Traveler = preload("res://traveler.gd")
+const WIDE := 440.0
+const LEFT := 16.0
+const ROW := WIDE-2*LEFT
+const TOP := 202.0        # where the first group starts
+const MOST := 612.0       # tallest it gets, clear of the dock below
+const LEAST := 252.0
+const ON_STALL := 5       # goods shown at once
 var speaker := ""
 var review := ""
 var message := ""
@@ -13,21 +27,41 @@ var sale_page := 0
 var offers := []
 var hover := Vector2.ZERO
 var book
+# Goods they brought to sell, in the order shown. A kind stays listed once
+# sold out, so nothing slides under the pointer.
+var stall := []
+# The choices in reading order, for the number keys.
+var picks := []
 # Open questions (muse.gd): shown only where the world offers them.
 var asking := false
 var question := LineEdit.new()
-const TALL := 482
+# Their likeness: the same figure who stands in the world.
+var glass := SubViewport.new()
+var sitter
+var lens := Camera3D.new()
+var manner := preload("res://player.gd").new()
 
 func _ready():
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	size = Vector2(416,482)
-	position -= Vector2(440,241)
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	size = Vector2(WIDE,360)
+	position = Vector2(position.x-WIDE-20,20)
 	mouse_exited.connect(func(): hover = Vector2.ZERO; queue_redraw())
+	glass.size = Vector2i(176,176)
+	glass.own_world_3d = true
+	glass.transparent_bg = true
+	glass.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(glass)
+	glass.add_child(lens)
+	lens.fov = 24
+	var lamp := DirectionalLight3D.new()
+	glass.add_child(lamp)
+	lamp.rotation_degrees = Vector3(-28,-32,0)
+	lamp.light_color = PAPER
+	lamp.light_energy = 1.2
 	add_child(question)
-	question.position = Vector2(17,424)
-	question.size = Vector2(382,38)
+	question.size = Vector2(ROW-126,34)
 	question.max_length = preload("res://muse.gd").ASKED
-	question.placeholder_text = "Or ask in your own words  ·  answered by AI"
+	question.placeholder_text = "Ask anything  ·  answered by AI"
 	question.add_theme_font_size_override("font_size",15)
 	question.add_theme_color_override("font_color",PAPER)
 	question.add_theme_color_override("font_placeholder_color",Color("a89f86"))
@@ -41,8 +75,15 @@ func _ready():
 		edge.content_margin_right = 12
 		question.add_theme_stylebox_override(style,edge)
 	question.text_submitted.connect(submit)
+	# Enter asks and leaves you typing. Escape ends typing altogether, so the
+	# next key is a command again.
+	question.keep_editing_on_text_submit = true
+	question.editing_toggled.connect(func(on): if not on: question.release_focus())
 	question.hide()
-	hidden.connect(question.release_focus)
+	hidden.connect(func():
+		question.release_focus()
+		glass.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	)
 	hide()
 
 func submit(text: String):
@@ -61,6 +102,7 @@ func begin(id,profile,context:={}):
 	review = ""
 	speaker = id
 	sale_page = 0
+	stall = []
 	offers = []
 	# Online the server answers the greeting (shared.gd update_record).
 	message = "…"
@@ -70,95 +112,277 @@ func begin(id,profile,context:={}):
 		offers = greeting.offers
 	question.visible = asking
 	question.clear()
-	size.y = TALL+(48 if asking else 0)
+	sit(id)
 	show()
+	fit(measure_up())
 	queue_redraw()
+
+# Head and shoulders, whatever their height.
+func sit(id: String):
+	if sitter:
+		sitter.queue_free()
+	var person: Dictionary = Residents.PEOPLE[id]
+	sitter = Traveler.new()
+	glass.add_child(sitter)
+	Neighbors.figure(sitter,id)
+	sitter.rotation.y = 2.86
+	var tall: float = preload("res://character.gd").STATURE[sitter.body]*person.size.y
+	# Small people have larger heads for their height; stand back for them.
+	var near := lerpf(tall,1.0,.35)
+	lens.position = Vector3(0,1.56*tall,1.72*near)
+	lens.look_at(Vector3(0,1.5*tall,0))
+	glass.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
+func _process(dt):
+	if visible and sitter:
+		sitter.pose(Vector2.ZERO,dt,manner,false)
 
 func _gui_input(event):
 	if event is InputEventMouseMotion:
 		hover = event.position
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if choices.keys().any(func(r): return r.has_point(hover)) else Control.CURSOR_ARROW
 		queue_redraw()
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 		for rect in choices:
 			if rect.has_point(event.position):
-				if choices[rect]=="next_goods":
-					sale_page += 1
-					choices.clear()
-					queue_redraw()
-				else:
-					choose.emit(choices[rect])
+				take(choices[rect])
 				break
 
-func option(key,label,y,goods:=false):
-	var rect := Rect2(17,y,382,74 if goods else 41)
-	choices[rect] = key
-	frame(rect,Color("384934") if rect.has_point(hover) else Color("1d332e"),GOLD if rect.has_point(hover) else Color("796844"))
-	if goods:
-		icon(key,Vector2(48,y+37))
-		title(label,y+28,16,GOLD,73,318)
-		title(Wardrobe.ITEMS[key].note,y+53,13,PAPER,73,318)
+func take(key: String):
+	if key=="next_goods":
+		sale_page += 1
+		choices.clear()
+		queue_redraw()
 	else:
-		title(label,y+26,16,PAPER,17,382)
+		choose.emit(key)
+
+# A number key: the choice with that number beside it.
+func pick(number: int) -> bool:
+	if not visible or number<1 or number>picks.size():
+		return false
+	take(picks[number-1])
+	return true
+
+# ---------------------------------------------------------------- what is there to do
+
+func row(kind: String,key: String,label: String,art:="speak",aside:="") -> Dictionary:
+	return {"kind":kind,"key":key,"label":label,"art":art,"aside":aside}
+
+# Everything on offer now, grouped: [[caption, [rows]]]. Nothing here decides
+# anything; the answer to each key does (services.gd).
+func groups() -> Array:
+	var person = Residents.PEOPLE[speaker]
+	var out := []
+	if review:
+		var ways := [row("plain","later","Stay a Traveller for now","Traveller")]
+		if review in ["Healer","trial"]:
+			ways.append(row("plain","practice","Try a moonstone on Sella’s hand","stone"))
+		else:
+			ways.append(row("plain","drill","Practise guarding a friend","shield"))
+		out.append(["Before you choose",ways])
+		if review!="trial":
+			out.append(["This cannot be undone",[row("vow","pledge "+review,"Become a "+review,review,"Permanent")]])
+		return out
+	var lessons := []
+	var asks := []
+	var acts := []
+	var course: Dictionary = book.Training.COURSES.get(speaker,{})
+	for offer in offers:
+		var parts: PackedStringArray = offer[1].split("  ·  ")
+		var aside := parts[1] if parts.size()>1 else ""
+		if offer[0] in course.get("skills",{}):
+			lessons.append(row("lesson",offer[0],parts[0],offer[0] if PICTURES.has(offer[0]) else "lesson",aside))
+		elif offer[0]=="progress":
+			asks.append(row("plain",offer[0],offer[1],"note"))
+		elif offer[0]=="hilt":
+			lessons.append(row("lesson",offer[0],parts[0],"sword",aside))
+		else:
+			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword"}.get(offer[0],"speak")))
+	if acts:
+		out.append(["Decide" if acts.size()>1 else "Do",acts])
+	if lessons:
+		out.append(["Training",lessons])
+	if speaker=="care" and offers.is_empty():
+		if book.profession=="Traveller":
+			out.append(["Choose a path",["Fighter","Healer"].map(func(role): return row("plain",role,"Tell me about the "+role,role))])
+		var care := []
+		if book.stone:
+			care.append(row("plain","practice","Practise on Sella’s sore hand","stone"))
+		care.append(row("plain","aid","Tend my wounds","aid"))
+		out.append(["Care",care])
+	if speaker=="host" and book.wage_due():
+		asks.append(row("plain","pay","About those rats…","glints"))
+	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
+		asks.append(row("plain","root","Iri uses madder roots.","root"))
+	var wares := []
+	for key in Wardrobe.STOCK.get(speaker,{}):
+		wares.append(row("ware",key,Wardrobe.ITEMS[key].title))
+	for key in Wardrobe.BAGS:
+		var sack: Dictionary = Wardrobe.BAGS[key]
+		if sack.seller==speaker and (sack.spaces>book.spaces() or key==book.pack):
+			wares.append(row("ware",key,"%s  ·  %d spaces" % [sack.title,sack.spaces]))
+	if wares:
+		out.append(["For sale",wares])
+	if speaker=="factor":
+		for id in Wardrobe.PRICES:
+			if book.bag.get(id,0)>0 and id not in stall:
+				stall.append(id)
+		var pages := maxi(1,ceili(float(stall.size())/ON_STALL))
+		sale_page %= pages
+		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
+		if goods:
+			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,pages>1])
+		else:
+			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
+	for topic in person.topics:
+		asks.append(row("plain",topic,topic))
+	if asks:
+		out.append(["Ask",asks])
+	return out
+
+const TALL := {"plain":36.0,"lesson":38.0,"ware":46.0,"sale":42.0,"vow":48.0}
+const HEADING := 24.0
+const APART := 6.0
+
+func measure_up() -> float:
+	var y := TOP
+	for group in groups():
+		y += HEADING
+		for r in group[1]:
+			y += TALL[r.kind]+4
+		y += APART
+	return y+FOOT
+
+const FOOT := 50.0
+
+# Only the bottom edge moves, so what is above stays under the pointer.
+func fit(tall: float):
+	size.y = clampf(tall,LEAST,MOST)
+	question.position = Vector2(LEFT,size.y-48)
+
+# ---------------------------------------------------------------- drawing
 
 func _draw():
 	if speaker=="":
 		return
-	var person = Residents.PEOPLE[speaker]
 	choices.clear()
+	picks.clear()
 	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
-	frame(Rect2(6,6,404,size.y-12),Color.TRANSPARENT,Color("615638"))
-	title(person.title,42,22,GOLD,0,416)
-	draw_multiline_string(ThemeDB.fallback_font,Vector2(26,80),message,HORIZONTAL_ALIGNMENT_LEFT,364,16,5,PAPER)
-	var y := 176
-	if review:
-		option("later","Stay a Traveller for now",y)
-		if review in ["Healer","trial"]:
-			option("practice","Try a moonstone on Sella’s hand",y+48)
-		else:
-			option("drill","Practise guarding a friend",y+48)
-		if review=="trial":
-			return
-		option("pledge "+review,"Become a "+review+"   ·   Permanent",y+144)
+	header()
+	speech()
+	var y := TOP
+	for group in groups():
+		caption(group[0],LEFT+2,y+15,ROW-2-(78 if group.size()>2 and group[2] else 0))
+		if group.size()>2 and group[2]:
+			var more := Rect2(LEFT+ROW-68,y-2,68,24)
+			choices[more] = "next_goods"
+			press(more,"More  ›",more.has_point(hover),true,13)
+		y += HEADING
+		for r in group[1]:
+			line(r,Rect2(LEFT,y,ROW,TALL[r.kind]))
+			y += TALL[r.kind]+4
+		y += APART
+	if not is_equal_approx(clampf(y+FOOT,LEAST,MOST),size.y):
+		fit.call_deferred(y+FOOT)
+	var bye := Rect2(LEFT+ROW-118,size.y-48,118,34) if asking else Rect2(LEFT,size.y-48,ROW,34)
+	choices[bye] = "leave"
+	frame(bye,Color("2b3f35") if bye.has_point(hover) else DARK,GOLD if bye.has_point(hover) else Color("796844"))
+	hint("E",bye)
+	if not asking:
+		glyph("leave",Vector2(LEFT+44,bye.get_center().y),18,MUTED)
+	words("Farewell",Vector2(bye.position.x+(36 if asking else 66),bye.get_center().y+6),200,15,PAPER)
+
+func header():
+	var person = Residents.PEOPLE[speaker]
+	var parts: PackedStringArray = person.title.split("  ·  ")
+	var seat := Rect2(LEFT,12,82,82)
+	frame(seat,Color("1b322c"),Color("8d7847"))
+	draw_circle(seat.get_center()+Vector2(0,4),34,Color("e9ad4614"))
+	draw_texture_rect(glass.get_texture(),seat.grow(-1),false)
+	words(parts[0],Vector2(114,42),230,25,GOLD)
+	words(parts[1] if parts.size()>1 else "",Vector2(114,64),300,15,MUTED)
+	glyph("glints",Vector2(123,83),16,GOLD)
+	words(Services.glints(book.glints)+" in your purse",Vector2(136,88),200,13,PAPER)
+	var close := Rect2(WIDE-42,12,30,30)
+	choices[close] = "leave"
+	glyph("close",close.get_center(),16,PAPER if close.has_point(hover) else MUTED)
+
+func speech():
+	var box := Rect2(LEFT,102,ROW,92)
+	frame(box,Color("0b1a18"),Color("39463a"))
+	draw_rect(Rect2(LEFT+1,108,3,80),GOLD)
+	var font := ThemeDB.fallback_font
+	var points := 16
+	while points>12 and font.get_multiline_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,ROW-36,points).y>84:
+		points -= 1
+	passage(message,Vector2(LEFT+20,102+5+font.get_ascent(points)),ROW-36,points,PAPER)
+
+# The key that picks a row, small at its left.
+func hint(key: String,rect: Rect2):
+	words(key,Vector2(rect.position.x+4,rect.get_center().y+5),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
+
+func line(r: Dictionary,rect: Rect2):
+	if r.kind=="sale":
+		sale(r,rect)
 		return
-	for offer in offers:
-		option(offer[0],offer[1],y)
-		y += 48
-	if speaker=="care" and offers.is_empty():
-		if book.profession=="Traveller":
-			for role in ["Fighter","Healer"]:
-				option(role,"Tell me about the "+role,y)
-				y += 48
-		if book.stone:
-			option("practice","Practise on Sella’s sore hand",y)
-			y += 48
-		option("aid","Tend my wounds",y)
-		y += 48
-	if speaker=="host" and book.wage_due():
-		option("pay","About those rats…",y)
-		y += 48
-	if speaker=="factor":
-		var goods := Wardrobe.PRICES.keys().filter(func(id): return book.bag.get(id,0)>0)
-		var pages := maxi(1,ceili(goods.size()/2.0))
-		sale_page %= pages
-		for key in goods.slice(sale_page*2,sale_page*2+2):
-			option(key,"Sell 1 %s  ·  %d glints  ·  Have %d"%[Wardrobe.ITEMS[key].title,Wardrobe.PRICES[key],book.bag[key]],y,pages==1)
-			y += 80 if pages==1 else 48
-		if pages>1:
-			option("next_goods","More goods    %d / %d  ›"%[sale_page+1,pages],y)
-			y += 48
-	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
-		option("root","Iri uses madder roots.",y)
-		y += 48
-	for key in Wardrobe.STOCK.get(speaker,{}):
-		var price: int = Wardrobe.STOCK[speaker][key]
-		var label := "Buy  ·  1 glint" if price==1 else "Buy  ·  %d glints"%price
-		if book.worn.values().has(key) or book.bag.has(key):
-			label = "Owned"
-		if label!="Owned" and Wardrobe.ITEMS[key].slot=="Mantle" and "pattern" not in book.visits:
-			label = "Carriers only"
-		option(key,Wardrobe.ITEMS[key].title+"    "+label,y,true)
-		y += 80
-	for topic in person.topics:
-		option(topic,topic,y)
-		y += 48
-	option("leave","Farewell      ·      %d glints in purse"%book.glints,size.y-60)
+	choices[rect] = r.key
+	picks.append(r.key)
+	var hot := rect.has_point(hover)
+	var middle := rect.get_center().y
+	var vow: bool = r.kind=="vow"
+	frame(rect,Color("4a3a24") if vow and hot else Color("33291c") if vow else Color("2f473a") if hot else Color("1a2e29"),GOLD if hot or vow else Color("4b553f"))
+	hint(str(picks.size()),rect)
+	if r.kind=="ware":
+		ware(r,rect)
+		return
+	glyph(r.art,Vector2(LEFT+44,middle),22 if r.kind!="plain" else 19,GOLD if r.kind!="plain" else MUTED)
+	var closed: bool = r.aside in ["Nothing more","Mastered"]
+	words(r.label,Vector2(LEFT+66,middle+6),ROW-76,16,MUTED if closed else PAPER)
+	if r.aside:
+		var from := LEFT+66+measure(r.label,16)+14
+		words(r.aside,Vector2(from,middle+5),LEFT+ROW-12-from,13,GOLD if vow or r.aside=="Renew materials" else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+
+func ware(r: Dictionary,rect: Rect2):
+	var sack: bool = Wardrobe.BAGS.has(r.key)
+	var thing: Dictionary = Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
+	var price: int = thing.price if sack else Wardrobe.STOCK[speaker][r.key]
+	var refused := ""
+	var note: String = thing.note
+	if sack:
+		if r.key==book.pack:
+			refused = "Yours"
+		for item in thing.needs:
+			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
+	elif book.worn.values().has(r.key) or book.bag.has(r.key):
+		refused = "Owned"
+	elif thing.slot=="Mantle" and "pattern" not in book.visits:
+		refused = "Carriers only"
+	var spot := Rect2(rect.position+Vector2(26,4),Vector2(38,38))
+	frame(spot,DARK,Color("5d5637"))
+	icon(r.key,spot.get_center(),29,.5 if refused else 1.0)
+	words(r.label,rect.position+Vector2(74,20),240,16,MUTED if refused else PAPER)
+	snug(note,rect.position+Vector2(74,37),ROW-82,12,MUTED)
+	var right := rect.end.x-12
+	var level := rect.position.y+14
+	if refused:
+		words(refused,Vector2(right-100,level+5),100,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+	else:
+		glyph("glints",Vector2(right-9,level),18,GOLD)
+		words(str(price),Vector2(right-64,level+6),42,17,PAPER if book.glints>=price else Color("e08a6a"),HORIZONTAL_ALIGNMENT_RIGHT)
+
+func sale(r: Dictionary,rect: Rect2):
+	var held: int = book.bag.get(r.key,0)
+	var price: int = Wardrobe.PRICES[r.key]
+	frame(rect,Color("1a2e29"),Color("4b553f"))
+	picks.append(r.key)
+	hint(str(picks.size()),rect)
+	icon(r.key,Vector2(LEFT+46,rect.get_center().y),28,1.0 if held else .4)
+	words(r.label,rect.position+Vector2(68,19),150,15,PAPER if held else MUTED)
+	words("%d held  ·  %d each" % [held,price] if held else "All sold",rect.position+Vector2(68,36),150,12,MUTED)
+	var one := Rect2(rect.end.x-186,rect.position.y+6,68,30)
+	var every := Rect2(rect.end.x-112,rect.position.y+6,104,30)
+	if held:
+		choices[one] = r.key
+		choices[every] = Services.ALL+r.key
+	press(one,"Sell 1",one.has_point(hover),held>0)
+	press(every,"Sell all  ·  %d" % (held*price) if held else "Sell all",every.has_point(hover),held>0)

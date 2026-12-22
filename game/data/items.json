@@ -1,5 +1,5 @@
 {
-	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats.",
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with starting_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one.",
 	"items": {
 		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, with brass buttons.", "color": "31888b"},
 		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7"},
@@ -30,5 +30,12 @@
 		"factor": {"crown": 5}
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4},
-	"first_pay": 3
+	"first_pay": 3,
+	"stack": 5,
+	"starting_bag": "satchel",
+	"bags": {
+		"satchel": {"title": "Traveller’s satchel", "note": "Flax canvas and one good strap.", "spaces": 8},
+		"canvas_pack": {"title": "Canvas pack", "note": "Sailcloth, stitched twice, with two straps.", "spaces": 14, "seller": "quay", "price": 6},
+		"hide_pack": {"title": "Hide pack", "note": "Hound hide over a willow frame. It keeps the rain out.", "spaces": 20, "seller": "quay", "price": 12, "needs": {"hound_hide": 4}}
+	}
 }

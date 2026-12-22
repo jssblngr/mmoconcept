@@ -1205,3 +1205,29 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
+
+## 0.46 · A new interface
+
+**Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-interface).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/satchel.gd` | How spaces are counted. A full satchel tops up its stacks, leaves the rest on the ground and never blocks changing clothes. Nothing is charged when there is no room. Packs cost what they say and are never swapped for a smaller one. An overfull older save loads, loses nothing and can be sold down. Setting goods down, handing them to a second traveller, and limits on litter. Selling by number key and all at once. The pages, their buttons and their place on three screen sizes. |
+
+Extended: `accounts` (the friends list survives a restart, stays private and never locks anyone out when damaged), `online` (friends and arrival notices over the real network, with hostile names), `select` (the Travelers page, typing in it, one window at a time), `content` (mistakes in bag data are named) and `wire` (what a client is told).
+
+**All passing on the final code:** the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, care, accounts, sharing, select, wire, training, teachers, untraining, content, identity, chat, chunking, first_ranks, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, ways, creatures, lagoon, leaks, water, departure, granary, moonstone, raising, group, shared, smooth, character_studio, `life.sh`, `shared.sh` and `online.sh`. The seven suites and `life.sh` also passed before the change.
+
+**Still failing as before:** `expedition` (13) and `audio/trace.gd` (13). Both describe the world before the Penobay Reach, and fail in the same places on the code from before this change. `relief`, `walls` and `west` were already failing and were not run.
+
+**Renders inspected** at 1280 by 720 and 1280 by 800: every page, an overfull satchel, conversations with eleven residents, a permanent pledge, Ommet in the world and up close, and the credits. To repeat them on a display, from `game/`:
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s tests/interface_views.gd -- client
+```
+
+**Changed while testing.** The first plan was twelve spaces with ten to a space. A simulation showed it would hardly ever fill, so it became [eight, with five to a space](decisions.md#how-soon-the-satchel-fills). Escape in a text box ended typing but kept the keyboard, so the next key was lost. It now lets go.
+
+**Needs the Mac.** Whether text and icons read well on a Retina screen, dark clothes on dark sockets above all. Frame rate with the character page open. Whether eight spaces feels right. A friend arriving while you are busy.

@@ -69,12 +69,12 @@ func run():
 		await physics_frame
 	scene.zoom = 9
 	net.select("Thorn")
-	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Ash","Mara","Thorn","Wren"],"out":["Thorn"],"in":["Thorn"]}))
+	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Ash","Mara","Thorn","Wren"],"out":["Thorn"],"in":["Thorn"],"friends":["Bracken","Thorn"]}))
 	net.roster.toggle()
 	for line in ["✦ Thorn is sharing experience with you.","✦ You share experience with Thorn."]:
 		net.on_packet(1,net.Protocol.message(net.Protocol.S_NOTICE,["social",line]))
 	await shot("world")
-	net.roster.close()
+	scene.panel.hide()
 	for line in ["✦ Thorn has fallen.","✦ You sense Thorn lies out in the eastern fields."]:
 		net.on_packet(1,net.Protocol.message(net.Protocol.S_NOTICE,["alert",line]))
 	net.lobby.expanded = true

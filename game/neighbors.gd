@@ -18,6 +18,37 @@ const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
 
+# How a resident looks, here and in the conversation window alike. The actor
+# must already be in the tree.
+static func figure(actor,id: String):
+	var person: Dictionary = Residents.PEOPLE[id]
+	actor.beard = id in ["host","master"]
+	actor.look = person.get("look",[])
+	actor.dress(person.cut,"")
+	actor.scale = person.size
+	if id=="unweaver":
+		head_mirror(actor)
+
+# A surgeon's mirror on a brass band, polished with great care and worn at
+# the wrong angle.
+static func head_mirror(actor):
+	var brow := BoneAttachment3D.new()
+	actor.skeleton.add_child(brow)
+	brow.bone_name = "Head"
+	var band := TorusMesh.new()
+	band.inner_radius = .101
+	band.outer_radius = .113
+	band.rings = 28
+	band.ring_segments = 6
+	actor.ornament(band,Vector3(0,.172,-.030),Vector3(.98,1,1.04),"6b4a2c",brow).rotation = Vector3(.10,0,.10)
+	# Faces look along -Z.
+	for part in [[.040,.010,"eef4f5"],[.049,.007,"d6ae64"]]:
+		var disc := CylinderMesh.new()
+		disc.top_radius = part[0]
+		disc.bottom_radius = part[0]
+		disc.height = part[1]
+		actor.ornament(disc,Vector3(.030,.203,-.150 if part[0]<.045 else -.147),Vector3.ONE,part[2],brow).rotation = Vector3(-1.45,0,.15)
+
 # visuals is false on the server, where residents are pure data. Whoever
 # stands in the way is in motion.bodies, never in the land's collision.
 func populate(land,visuals:=true):
@@ -29,12 +60,9 @@ func populate(land,visuals:=true):
 		var p: Vector2 = person.place
 		var actor := Traveler.new()
 		add_child(actor)
-		actor.beard = id in ["host","master"]
-		actor.look = person.get("look",[])
-		actor.dress(person.cut,"")
+		figure(actor,id)
 		actor.position = land.at(p.x,p.y)
 		actor.rotation.y = PI
-		actor.scale = person.size
 		actor.time = p.x
 		actors[id] = actor
 		drawn[id] = p

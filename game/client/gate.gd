@@ -180,9 +180,42 @@ func submit():
 
 func footer():
 	var where := server_line if server_line else "No server chosen"
-	row([button("Server · "+where,show_server)])
+	row([button("Server · "+where,show_server),button("Credits",show_credits)])
 
 # ---------------------------------------------------------------- screens
+
+# Who made what the game borrows. The icons ask for this (CC BY 3.0).
+func show_credits():
+	screen = "credits"
+	clear()
+	reveal()
+	heading("Credits")
+	say("")
+	var text := RichTextLabel.new()
+	text.custom_minimum_size = Vector2(400,400)
+	text.bbcode_enabled = true
+	text.add_theme_color_override("default_color",PAPER)
+	for size in ["normal_font_size","bold_font_size"]:
+		text.add_theme_font_size_override(size,13)
+	text.append_text(credits(FileAccess.get_file_as_string("res://CREDITS.md").trim_prefix("# Credits")))
+	stack.add_child(text)
+	stack.add_child(button("Back",func(): show_login(),true))
+
+# CREDITS.md as plain reading: headings in brass, tables as lines.
+static func credits(source: String) -> String:
+	var gaps := RegEx.create_from_string("\\n{3,}")
+	var links := RegEx.create_from_string("\\[([^\\]]+)\\]\\([^)]+\\)")
+	var out := ""
+	for line in links.sub(source,"$1",true).replace("[","[lb]").split("\n"):
+		if line.begins_with("#"):
+			out += "\n\n[color=#edca82]"+line.lstrip("# ")+"[/color]\n\n"
+		elif line.begins_with("|"):
+			var cells: PackedStringArray = line.trim_prefix("|").trim_suffix("|").split("|")
+			if not cells[0].strip_edges().begins_with("---"):
+				out += "\n"+"  ·  ".join(Array(cells).map(func(c): return c.strip_edges()))+"\n"
+		else:
+			out += line+" " if line.strip_edges() else "\n\n"
+	return gaps.sub(out,"\n\n",true).strip_edges()
 
 func show_login(message:="",warn:=false):
 	screen = "login"
