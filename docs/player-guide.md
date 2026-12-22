@@ -63,7 +63,7 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into s
 The hour
 --------
 
-A day in the world lasts 50 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
+A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 

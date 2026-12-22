@@ -4,17 +4,18 @@
 
 **Creator direction.** "Update the water with fluid physics - fast moving rivers and surging ocean waves with changing tides." Then: "fix that dock/pier and remove the plane rectangle underneath the boards. Let's make it look like a real pier." And on the tide: the level should truly rise and fall, and be realistic enough to use for puzzles later.
 
-**Implemented for playtest** (`0.45.0`, protocol 18, tile check `0ddd6028b005`, archive 11; host and players update together). 0.44.1 is on `main`; this is on `claude/beautiful-cerf-j6ya7j`.
+**Implemented for playtest** (`0.45.0`, protocol 18, tile check `0ddd6028b005`, archive 11; host and players update together). It is on `main`.
 
 - **Rivers.** The Wend and the Aroo [run at speeds worked out from their real banks](art/alive/wend-rapids.jpg): quick in the narrows (almost 4 m a second), slack where they widen. Fifteen boulders stand in the Wend, and the current splits and turns white round them.
 - **Surf.** Swell comes in from the west, slows, closes up and turns to face the beach, breaks, runs up the sand and drains back. Harbours and coves are calmer than open beaches.
 - **Tides.** [High at 3 and 15, low at 9 and 21](art/alive/tide-low-high.jpg) by the world's hour, so everyone sees the same tide. The whole surface rises and falls 0.57 m, which moves the shoreline about 6 m. Wet sand and a line of weed mark how far it came, and the boats at the pier rise and fall with it.
 - **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.55, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
+- **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
-1. Pull this branch in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
+1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
 2. Press **T** until it is about 9, look at the piles and the beach, then again at about 15.
 3. Walk east to the Wend at (2013, 3768) and follow the bank south past the boulders: (2022, 3664), then (2058, 3540).
 4. At about 19, stop on the [bluff at (1030, 4313)](art/alive/viewpoint-sunset.jpg) and look down at the cove.
@@ -59,7 +60,7 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 **Implemented for playtest** (`0.43.0`, protocol 15, tile check `00a3fa8a6659`, archive 11; host and players update together):
 
-- **Day and night.** A day lasts 50 minutes. The server keeps the hour. Lamps, fires and windows light at dusk. Nights stay bright enough to play.
+- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stay bright enough to play.
 - **Residents with a day.** Twenty-two of the 23 residents keep hours. In the village they walk between places; the outlying ones potter near home. They stop for travellers, gather in the evening and talk among themselves. Sella never leaves the font.
 - **Conversation that varies.** More than 300 new lines depend on the hour, your health, how well they know you and recent events. Nothing repeats until a resident runs out. Directions to teachers and trials are unchanged.
 - **Questions in your own words (optional AI).** Off unless the host turns it on. It can't teach, sell or give anything. [Setting it up](host-guide.md#open-questions-optional).

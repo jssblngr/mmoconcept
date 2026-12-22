@@ -1203,3 +1203,5 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Renders inspected:** the pier from four places at low and high tide, surf by day and at 22:00, both rivers, the ford, the ebb at the salt marsh, Moonpool, and the bluff at sunset. The rapids were first set too far out to be seen from the bank, and were moved.
 
 **Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
+
+**The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.

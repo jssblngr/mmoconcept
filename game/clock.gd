@@ -5,13 +5,14 @@ extends RefCounted
 # carries on through a restart; clients are told it in each snapshot. Solo
 # play works it out the same way.
 #
-# 50 minutes does not divide evenly into a real day, so friends who always
-# meet at eight in the evening see a different hour each time.
+# 100 minutes does not divide evenly into a real day, so friends who always
+# meet at eight in the evening see a different hour each time, nearly
+# ten hours further on. Keep that if this changes: 90, 96 and 120 divide it.
 #
 # A clock that has not been started stands at CALM: the late-afternoon light
 # the world was painted in. Test fixtures rely on that.
 
-const DAY := 3000.0
+const DAY := 6000.0
 const CALM := 16.0
 
 var hour := CALM
