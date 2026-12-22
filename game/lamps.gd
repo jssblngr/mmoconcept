@@ -12,10 +12,16 @@ extends Node3D
 # Fires (0.44) flicker, sway and throw shadows, but only the nearest one casts
 # them: a shadowed lamp draws everything round it again. Torches are lit one
 # by one at dusk and go out at dawn; a campfire burns all day.
+#
+# Torches in people's hands (0.46) are places that move. A traveller's own
+# always has a lamp and comes first for shadows, so walking with one throws
+# the grass and the trees about. With no torch and no moon there is only the
+# eye: a faint pool round the traveller, a few steps wide, that no one else
+# sees and that a torch, the moon or the day puts out.
 
 const Clock = preload("res://clock.gd")
 const Flame = preload("res://world/pieces/flame.gd")
-const POOL := 8
+const POOL := 7          # and the eye makes the renderer's eight
 const NEAR := 46.0
 const EMBER := Color("ff9a4c")
 const FLAME := Color("ffac5c")
@@ -68,6 +74,12 @@ const KINDS := {
 }
 # Half width, height below the middle, height above it, rounding.
 const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
+# In the hand: a little less than a standing torch, and a little by day.
+const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
+# The eye: strength and reach under the open sky, and under rock.
+const EYE := Color("a9b8dc")
+const EYE_OPEN := [.70,8.0]
+const EYE_UNDER := [1.0,3.8]
 const FONT := [Vector3(0,1.5,0),SPRING,2.6,10.0,.05,0.0]
 
 var coast
@@ -80,6 +92,10 @@ var pane_look: StandardMaterial3D
 var panes := []
 var _glass := {}
 var dark := 0.0
+var shelter := 0.0         # rock overhead, 0 to 1 (coast.gd)
+var gloom := 0.0           # no moon either (clock.gd)
+var carried := []          # places in travellers' hands: {at, look, fire, lit, by}
+var eye: OmniLight3D
 var _clock := 1.0
 var _time := 0.0
 
@@ -103,6 +119,14 @@ func build(owner_):
 		lamp.shadow_caster_mask = 0xFFFFF & ~OWN
 		add_child(lamp)
 		slots.append({"lamp":lamp,"place":null,"level":0.0})
+	eye = OmniLight3D.new()
+	eye.light_color = EYE
+	eye.light_specular = 0.0
+	eye.omni_attenuation = 1.0
+	eye.shadow_enabled = false
+	eye.visible = false
+	eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(eye)
 	if coast.stream:
 		coast.stream.coverage_changed.connect(gather)
 	gather()
@@ -141,7 +165,7 @@ func gather():
 		places.append({"at":coast.land.at(font.x,font.y)+FONT[0],"look":FONT,"fire":false,"lit":0.0})
 	# A lamp whose place went with its tile goes out there and then.
 	for slot in slots:
-		if slot.place!=null:
+		if slot.place!=null and not slot.place.has("by"):
 			var same := places.filter(func(p): return p.at.is_equal_approx(slot.place.at))
 			slot.place = same[0] if same else null
 			if not same:
@@ -216,21 +240,26 @@ func advance(hour: float,point: Vector3,dt: float):
 			for holder in panes:
 				if is_instance_valid(holder):
 					holder.visible = dark>.02
-	if absf(dark-_told)>.004:
-		_told = dark
+	# Under rock a flame shows as it does at night, whatever the hour.
+	if absf(maxf(dark,shelter)-_told)>.004:
+		_told = maxf(dark,shelter)
 		for fire in fires:
 			if is_instance_valid(fire.node):
 				fire.node.burn(burning(fire.lit))
 		if Flame.look:
-			Flame.look.set_shader_parameter("dark",dark)
+			Flame.look.set_shader_parameter("dark",_told)
+	follow()
 	if _clock>=.5:
 		_clock = 0.0
 		choose(point)
+	look_about(point,dt)
 	for slot in slots:
 		var place = slot.place
 		var goal := 0.0
 		if place!=null and not slot.get("leaving",false):
 			goal = burning(place.lit) if place.lit>0 else maxf(dark,place.look[5])
+			if place.has("by"):
+				goal = maxf(goal,shelter)
 		slot.level = move_toward(slot.level,goal,dt*1.6)
 		var lamp: OmniLight3D = slot.lamp
 		if slot.level<=.004:
@@ -250,16 +279,48 @@ func advance(hour: float,point: Vector3,dt: float):
 		lamp.light_energy = place.look[2]*slot.level*(1.0+sway*wobble)
 	throw_shadows(point,dt)
 
+# Torches in hand: found on the travellers themselves, so an actor who goes
+# away takes the light along.
+func follow():
+	var bearers := [coast.hero]
+	if coast.net and coast.net.get("others"):
+		bearers.append_array(coast.net.others.values())
+	var held := []
+	for actor in bearers:
+		if not is_instance_valid(actor) or not actor.torch or not actor.visible:
+			continue
+		var known := carried.filter(func(p): return p.by==actor.get_instance_id())
+		var place: Dictionary = known[0] if known else {"look":HELD,"fire":true,"lit":0.0,"by":actor.get_instance_id(),"own":actor==coast.hero}
+		if not known:
+			_clock = 1.0
+		place.at = actor.torch.light_point()
+		held.append(place)
+	for slot in slots:
+		if slot.place!=null and slot.place.has("by") and not held.any(func(p): return is_same(p,slot.place)):
+			slot.leaving = true
+	carried = held
+
+func mine() -> bool:
+	return slots.any(func(s): return s.place!=null and s.place.get("own",false) and not s.get("leaving",false))
+
+func look_about(point: Vector3,dt: float):
+	var open: float = EYE_OPEN[0]*gloom*(1.0-shelter)
+	var goal := 0.0 if mine() else lerpf(open,EYE_UNDER[0],shelter)
+	eye.light_energy = move_toward(eye.light_energy,goal,dt*.5)
+	eye.omni_range = lerpf(EYE_OPEN[1],EYE_UNDER[1],shelter)
+	eye.visible = eye.light_energy>.004
+	eye.global_position = point+Vector3(0,2.3,0)
+
 # One fire at a time throws shadows. A nearer fire takes over only once it is
 # clearly nearer, and the old shadows fade before the new ones come up.
 func throw_shadows(point: Vector3,dt: float):
 	var best = null
 	for slot in slots:
 		if slot.place!=null and slot.place.fire and slot.level>.05 and not slot.get("leaving",false):
-			var away: float = slot.place.at.distance_to(point)-(3.0 if slot==caster else 0.0)
+			var away: float = -1.0 if slot.place.get("own",false) else slot.place.at.distance_to(point)-(3.0 if slot==caster else 0.0)
 			if away<CASTS and (best==null or away<best[0]):
 				best = [away,slot]
-	var wanted = best[1] if best and dark>CASTS_DARK else null
+	var wanted = best[1] if best and maxf(dark,shelter)>CASTS_DARK else null
 	if caster!=null:
 		var lamp: OmniLight3D = caster.lamp
 		lamp.shadow_opacity = move_toward(lamp.shadow_opacity,.85 if caster==wanted else 0.0,dt*2.5)
@@ -277,12 +338,14 @@ func burning(lit: float) -> float:
 
 func choose(point: Vector3):
 	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01)
+	ranked.append_array(carried.filter(func(p): return not p.own and p.at.distance_to(point)<NEAR))
 	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
+	ranked = carried.filter(func(p): return p.own)+ranked
 	ranked = ranked.slice(0,POOL)
 	for slot in slots:
-		slot.leaving = slot.place!=null and slot.place not in ranked
+		slot.leaving = slot.place!=null and not ranked.any(func(p): return is_same(p,slot.place))
 	for place in ranked:
-		if slots.any(func(s): return s.place!=null and s.place==place):
+		if slots.any(func(s): return s.place!=null and is_same(s.place,place)):
 			continue
 		for slot in slots:
 			if slot.place==null:

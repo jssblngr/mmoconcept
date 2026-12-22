@@ -141,6 +141,7 @@ func run():
 	var d = JSON.parse_string(FileAccess.get_file_as_string(h.file))
 	var old = d.duplicate(true)
 	old.version = 6.0
+	preload("res://tests/places.gd").before_hands(old)
 	old.erase("starts")
 	old.erase("exhausted")
 	old.materials = {"Renewal":2.0,"Stewardship":2.0}

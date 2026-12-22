@@ -97,7 +97,7 @@ func run():
 	w.action(a,5,"meet","factor","")
 	for i in 2:
 		w.action(a,6,"answer","factor","grain")
-	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag.is_empty(),"atomic pickup and retry")
+	check(a.book.glints==2 and a.book.bag.grain==1 and b.book.bag=={"torch":1},"atomic pickup and retry")
 	a.book.rats = 3
 	a.book.visits.append("pattern")
 	m.point = beside("host")

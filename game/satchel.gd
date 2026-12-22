@@ -9,7 +9,13 @@ const Content = preload("res://content.gd")
 const PAGE := Rect2(21,558,306,36)
 signal changed
 signal dismissed
+# Something for the hands (0.46) goes to Left or Right, or away with "".
+signal request_hold(hand: String)
 const ACTION := Rect2(21,513,306,37)
+const ACTION_A := Rect2(21,513,149,37)
+const ACTION_B := Rect2(178,513,149,37)
+# The figure faces out of the mirror, so its left hand is on the right.
+const HAND_AT := {"Right":Rect2(99,221,44,48),"Left":Rect2(205,221,44,48)}
 var book
 const HOOD := Rect2(252,212,88,38)
 const PER_PAGE := 14
@@ -58,6 +64,7 @@ func refresh(profile):
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
+	actor.show_torch(book.holding(book.TORCH))
 	if not book.bag.has(selected) and not book.worn.values().has(selected):
 		selected = "flax"
 	worn = book.worn.values().has(selected)
@@ -122,6 +129,18 @@ func _gui_input(event):
 				request_change.emit("hood",book.hood)
 			elif book.change("hood",book.hood):
 				changed.emit()
+		elif ACTION.has_point(p) and Wardrobe.ITEMS[selected].slot=="Hand":
+			for i in 2:
+				if [ACTION_A,ACTION_B][i].has_point(p):
+					request_hold.emit(hand_choices()[i][1])
+		elif HAND_AT.values().any(func(r): return r.has_point(p)):
+			var hand: String = HAND_AT.keys().filter(func(h): return HAND_AT[h].has_point(p))[0]
+			if book.worn[hand]:
+				selected = book.worn[hand]
+				worn = true
+			elif book.holding(book.TORCH) or book.bag.has(book.TORCH):
+				selected = book.TORCH
+				request_hold.emit(hand)
 		elif ACTION.has_point(p):
 			if request_change.has_connections():
 				request_change.emit(selected,worn)
@@ -135,6 +154,13 @@ func _gui_input(event):
 					worn = slots[rect][1]
 					break
 		queue_redraw()
+
+# What the two buttons under a torch do: [label, hand].
+func hand_choices() -> Array:
+	match book.holding(selected):
+		"Left": return [["Right hand","Right"],["Put out",""]]
+		"Right": return [["Left hand","Left"],["Put out",""]]
+	return [["Left hand","Left"],["Right hand","Right"]]
 
 func socket(x: int,y: int,id: String,equipped: bool):
 	var rect := Rect2(x,y,44,48)
@@ -171,6 +197,10 @@ func _draw():
 		var y := 55+71*(i%3)
 		socket(x,y,book.worn[slot],true)
 		title(slot,y+64,14,MUTED,x-19,82)
+	for hand in HAND_AT:
+		var at: Rect2 = HAND_AT[hand]
+		socket(int(at.position.x),int(at.position.y),book.worn[hand],true)
+		title(hand+" hand",int(at.end.y)+13,12,MUTED,int(at.position.x)-19,82)
 	if book.worn.Mantle:
 		frame(HOOD,DARK,GOLD)
 		title("Lower hood" if book.hood else "Raise hood",236,13,PAPER,252,88)
@@ -192,6 +222,17 @@ func _draw():
 	var item = Wardrobe.ITEMS[selected]
 	title(item.title,463,17)
 	title(item.note,483,13,MUTED)
+	if item.slot=="Hand":
+		var held: String = book.holding(selected)
+		var note := "Lit, in your %s hand"%held.to_lower() if held else "Either hand   ·   F lights it"
+		if held=="Right":
+			note += "   ·   Sword away"
+		title(note,504,13,GOLD)
+		for i in 2:
+			var rect: Rect2 = [ACTION_A,ACTION_B][i]
+			frame(rect,Color("344838") if rect.has_point(hover) else Color("203630"),GOLD)
+			title(hand_choices()[i][0],538,16,PAPER,int(rect.position.x),int(rect.size.x))
+		return
 	title(("Worn   ·   " if worn else "")+item.slot+"   ·   Appearance" if item.slot else "Trade good",504,13,GOLD)
 	frame(ACTION,Color("344838") if ACTION.has_point(hover) else Color("203630"),GOLD)
 	title(("Remove" if worn else "Equip") if item.slot else "Stored in satchel",538,16)

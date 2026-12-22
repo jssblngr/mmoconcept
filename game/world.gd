@@ -74,7 +74,7 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var spring_ticks := 0
-	# Whom this traveller mended lately: who -> [tick, Health] (0.46).
+	# Whom this traveller mended lately: who -> [tick, Health] (0.47).
 	var mended := {}
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
@@ -287,13 +287,22 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		f.care.self_care(g.book,key=="on")
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
-		g.book.stone = key=="on"
+		g.book.show_stone(key=="on")
 	elif verb=="pull":
 		pull(g)
 		return {}
 	elif verb=="ledger":
 		if not g.book.manage(id,key):
 			return {}
+	elif verb=="wear" and id==Wardrobe.TORCH and key in ["left","right","off"]:
+		# A torch in either hand (0.46). The left may have to give up a
+		# moonstone, and with it whoever that was healing.
+		var ready_: bool = g.book.stone
+		if not g.book.hold(id,"" if key=="off" else key.capitalize()):
+			return {}
+		if ready_ and not g.book.stone:
+			f.care.release()
+		f.log_event(g.book.torch_line())
 	elif verb=="wear" and key in ["on","off"]:
 		if not g.book.change(id,key=="off"):
 			return {}
@@ -339,7 +348,7 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
 
 # Opening a conversation takes the nearest resident. One already open goes
 # on while they stay close, even if somebody else strolls nearer.
@@ -439,12 +448,12 @@ func taunting(s) -> String:
 	return found
 
 # Whose blows took a creature down, noted as they land so that leaving
-# early changes nothing (0.46). A veteran's blows teach nobody.
+# early changes nothing (0.47). A veteran's blows teach nobody.
 func tally(s,g: Guest,dealt: int):
 	s.efforts[g.who] = s.efforts.get(g.who,0)+dealt
 	s.wasted += dealt*(1-g.book.example_of(s.definition))
 
-# What a kill teaches each traveller who fought or tended here (0.46):
+# What a kill teaches each traveller who fought or tended here (0.47):
 # only the part of the fight fought by people it could still teach, and
 # from a creature far above them only as far as their own blows reached.
 const WASTED_EVERY := 5*60*60
@@ -486,7 +495,7 @@ func award(s,finisher):
 		drops[serial] = {"point":s.point,"items":items,"until":tick+5400}
 	s.forget_fight()
 
-# The helping hand (0.46, teachers.json helping): travellers in easier
+# The helping hand (0.47, teachers.json helping): travellers in easier
 # country who drew this creature's bites, or lately mended a companion who
 # shares with them. Their companions' shares reach them in full, and once
 # per creature they learn a little of what it taught. Returns who they are.
@@ -798,7 +807,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right]
 		if viewer and g!=viewer:
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).
@@ -816,7 +825,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents]
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

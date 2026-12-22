@@ -23,7 +23,7 @@ const BUILDS := [
 	["Healer, five ranks in each of ten healing skills","",{"Spirit":5,"Flow":5,"Mending":5,"Solace":5,"Stewardship":5,"Reach":5,"Surge":5,"Circle":5,"Raising":5,"Wellspring":5},"Spirit"],
 	["Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2","",{"Fitness":5,"Vanguard":3,"Challenge":3,"Fury":2},"Fury"],
 	["Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4","",{"Fitness":3,"Pathfinding":4,"Tidewalking":4},"Tidewalking"],
-	# 0.46: a hundred, three hundred and a thousand ranks.
+	# 0.47: a hundred, three hundred and a thousand ranks.
 	["Fighter of a hundred ranks","",{"Fitness":7,"Endurance":16,"Poise":15,"Footwork":15,"Dodge":15,"Aim":8,"Force":15,"Vanguard":9},"Force"],
 	["Healer of a hundred ranks","",{"Fitness":7,"Endurance":14,"Spirit":14,"Flow":14,"Mending":14,"Solace":10,"Stewardship":14,"Raising":10,"Reach":3},"Mending"],
 	["Fighter of three hundred","",{"Fitness":7,"Endurance":42,"Poise":42,"Footwork":42,"Dodge":42,"Aim":20,"Force":42,"Vanguard":42,"Tidewalking":21},"Force"],

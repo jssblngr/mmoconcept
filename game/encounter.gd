@@ -46,7 +46,7 @@ class Creature:
 	var intercept_until := 0
 	var contributors := {}
 	var bites := {}
-	# Since it last stood whole at home (0.46, world.gd award): the Health
+	# Since it last stood whole at home (0.47, world.gd award): the Health
 	# each traveller's blows took, how much of that came from travellers it
 	# has nothing left to teach, whom it bit at, and the Health its small
 	# bites have cost each since a Healer last had a wound to close.
@@ -801,7 +801,7 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 			if who:
 				s.drew[who] = tick
 				# A wound worth a Healer's hand: eight Health in one bite, or in
-				# several small ones (0.46). Further bites may land before the
+				# several small ones (0.47). Further bites may land before the
 				# first eight Health flow back.
 				s.nips[who] = s.nips.get(who,0.0)+before-player.health
 				if s.nips[who]>=care.MIN_SUPPORT:

@@ -1,4 +1,4 @@
-# 0.46: are the paths balanced, does country open slowly, and does helping
+# 0.47: are the paths balanced, does country open slowly, and does helping
 # pay without beating hunting? Everything is measured in the real combat and
 # server code (duel.gd, party.gd). Prints the tables for docs/economy.md.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd
@@ -29,7 +29,7 @@ const SPREADS := {
 	},
 }
 # The strongest builds a search found for standing alone, for the same
-# experience as an even spread (docs/economy.md, 0.46).
+# experience as an even spread (docs/economy.md, 0.47).
 const SHARPEST := {
 	"Fighter":[
 		[50000,{"Endurance":23,"Force":20,"Vanguard":20,"Poise":18,"Footwork":18,"Aim":9,"Dodge":8,"Fitness":7,"Tidewalking":7,"Renewal":5,"Fury":3}],

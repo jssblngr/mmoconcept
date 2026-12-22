@@ -25,8 +25,13 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := "human"
-var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots}
-var bag := {}
+# Left and Right are the hands (0.46). An item whose slot is Hand goes in
+# either. The sword is always at the right hip and is put away while something
+# else is in that hand; a Healer's moonstone needs the left.
+const HANDS := ["Left","Right"]
+const TORCH := "torch"
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":""}
+var bag: Dictionary = GOODS.bag.duplicate()
 var practice := 0
 var file := ""
 # Server only. The account that owns this character. Never sent to clients.
@@ -43,6 +48,8 @@ func change(id: String, remove: bool) -> bool:
 	if not ITEMS.has(id) or (id=="white" and profession!="Healer"):
 		return false
 	var slot: String = ITEMS[id].slot
+	if slot=="Hand":
+		return hold(id,"" if remove else free_hand())
 	if slot == "" or (remove and worn[slot]!=id) or (not remove and not bag.has(id)):
 		return false
 	if worn[slot] != "":
@@ -58,6 +65,63 @@ func change(id: String, remove: bool) -> bool:
 
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
+
+# Take something in the Left or Right hand, or put it away with "". False when
+# they have none or it is already so. One pair of hands: the left cannot hold
+# a torch and a moonstone, so taking up one puts the other by.
+func hold(id: String,hand: String) -> bool:
+	if not ITEMS.has(id) or ITEMS[id].slot!="Hand" or (hand!="" and hand not in HANDS):
+		return false
+	var now := holding(id)
+	if now==hand or (now=="" and not bag.has(id)):
+		return false
+	if now:
+		worn[now] = ""
+	else:
+		bag[id] -= 1
+		if bag[id]==0:
+			bag.erase(id)
+	if hand:
+		if worn[hand]:
+			add(worn[hand])
+		worn[hand] = id
+		if hand=="Left":
+			stone = false
+	else:
+		add(id)
+	return true
+
+# Which hand something is in, or "".
+func holding(id: String) -> String:
+	return "Left" if worn.get("Left")==id else "Right" if worn.get("Right")==id else ""
+
+# Where a torch goes when nobody says: the left, so the sword stays out,
+# unless that hand has a moonstone in it.
+func free_hand() -> String:
+	return "Right" if stone else "Left"
+
+# A Healer's moonstone in the palm, or stowed. A torch there changes hands.
+func show_stone(out: bool) -> bool:
+	if profession!="Healer":
+		return false
+	stone = out
+	if out and worn.Left:
+		var held: String = worn.Left
+		worn.Left = ""
+		if worn.Right:
+			add(held)
+		else:
+			worn.Right = held
+	return true
+
+# What the log says once a torch has been moved.
+func torch_line() -> String:
+	var hand := holding(TORCH)
+	if not hand:
+		return "You put out your torch."
+	if hand=="Right":
+		return "Torch lit, in your right hand. Your sword is put away."
+	return "Torch lit, in your left hand."+(" Your moonstone is stowed." if profession=="Healer" else "")
 
 const Training = preload("res://training.gd")
 const Care = preload("res://care.gd")
@@ -155,7 +219,7 @@ func choose(role: String) -> bool:
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
-	stone = role=="Healer"
+	show_stone(role=="Healer")
 	if stone:
 		add("white")
 		change("white",false)
@@ -298,7 +362,7 @@ func share_of(kind: Dictionary) -> float:
 		return yard_share(kind)
 	return Training.reaching(standing(),kind.lesson)
 
-# The four below (0.46) serve world.gd award(). Mill rats go by ranks, with
+# The four below (0.47) serve world.gd award(). Mill rats go by ranks, with
 # as many again before a helper's blows stop teaching anyone.
 # How far my blows still show a learner something: 1 near the creature's own
 # measure, 0 well past it.
@@ -521,7 +585,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":12,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -549,6 +613,11 @@ func restore_record(data):
 		if profession=="Healer":
 			add("white")
 			change("white",false)
+	if data.get("version",1)<12:
+		# Before 0.46 nobody had hands to hold things in, or a torch.
+		worn.merge({"Left":"","Right":""})
+		if not bag.has(TORCH):
+			add(TORCH)
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)
@@ -565,8 +634,8 @@ func restore_record(data):
 	# Archives before 10 were never unpicked.
 	unlearned = int(data.get("unlearned",0))
 	seasoned = float(data.get("seasoned",0.0))
-	# Before 12 standing was the weighted ranks themselves.
-	if data.get("version",1)<12:
+	# Before 13 standing was the weighted ranks themselves.
+	if data.get("version",1)<13:
 		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	if data.get("version",1)<6:

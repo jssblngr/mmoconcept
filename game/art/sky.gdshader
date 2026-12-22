@@ -2,12 +2,14 @@ shader_type spatial;
 render_mode unshaded, cull_front, fog_disabled, depth_draw_never, shadows_disabled;
 // A plain sky round the camera (vista.gd): haze at the horizon, clearing
 // upward. Only seen when the camera lifts on high ground. Since 0.43 its
-// colours, the setting sun, the moon and the stars follow the hour
-// (daylight.gd sets every uniform).
+// colours, the setting sun, the moon and the stars follow the hour, and since
+// 0.46 the moon shows its phase (daylight.gd sets every uniform).
 uniform vec3 haze : source_color = vec3(.76, .83, .85);
 uniform vec3 zenith : source_color = vec3(.44, .61, .78);
 uniform vec3 sun = vec3(0., 1., 0.);
 uniform vec3 moon = vec3(0., 1., 0.);
+uniform float age = 3.14159;    // the moon's: 0 new, PI full, TAU new again
+uniform float moonlight = 1.;   // how much of its face is lit
 uniform float night = 0.;
 uniform float glow = 0.;
 varying vec3 direction;
@@ -44,13 +46,26 @@ void fragment() {
 	vec3 lit = mix(vec3(.93, .94, .95), mix(vec3(.62, .34, .38), vec3(1., .62, .38), pow(near_sun, 14.)), glow);
 	air = mix(air, mix(lit, haze * .55, night), cloud * .62);
 	if (night > .01) {
+		// Where on the moon's face this is: 1 at its edge, lit from the right
+		// while it grows and from the left as it goes.
+		vec3 across = normalize(cross(moon, vec3(0., 1., 0.)));
+		vec2 q = vec2(dot(d, across), dot(d, cross(across, moon))) / .0205;
+		float r = length(q);
+		float face = (1. - smoothstep(.95, 1.03, r)) * step(0., dot(d, moon));
+		float up = smoothstep(.25, .9, night);
 		vec3 cell = floor(d * 210.);
-		float star = step(.992, speck(cell)) * (1. - smoothstep(.1, .5, length(fract(d * 210.) - .5)));
-		air += vec3(.78, .86, 1.) * star * night * smoothstep(.004, .06, d.y) * (1. - cloud) * (.4 + .6 * speck(cell + 7.));
+		float star = step(mix(.986, .992, moonlight), speck(cell)) * (1. - smoothstep(.1, .5, length(fract(d * 210.) - .5)));
+		air += vec3(.78, .86, 1.) * star * night * smoothstep(.004, .06, d.y) * (1. - cloud) * (1. - face) * (.4 + .6 * speck(cell + 7.));
 		float near_moon = max(dot(d, moon), 0.);
-		float up = smoothstep(.55, 1., night);
-		air += vec3(.45, .55, .8) * up * pow(near_moon, 90.) * .35;
-		air = mix(air, vec3(.93, .95, 1.), smoothstep(.99972, .99982, near_moon) * up);
+		air += vec3(.45, .55, .8) * up * moonlight * (pow(near_moon, 90.) * .22 * smoothstep(-.01, .05, d.y) + pow(near_moon, 1400.) * .25);
+		if (face > 0.) {
+			vec3 round_ = vec3(q, sqrt(max(1. - r * r, 0.)));
+			float lit_side = smoothstep(-.04, .16, dot(round_, vec3(sin(age), 0., -cos(age))));
+			float seas = drift(q * 1.3 + 4.) * .55 + drift(q * 2.9 + 9.) * .3 + drift(q * 6.7 + 2.) * .15;
+			vec3 stone = vec3(.93, .95, 1.) * mix(1., .80, smoothstep(.42, .72, seas));
+			// Its dark side is a shade paler than the sky it hides.
+			air = mix(air, mix(zenith * 1.25 + vec3(.012, .016, .026), stone, lit_side), face * up);
+		}
 	}
 	ALBEDO = air;
 }

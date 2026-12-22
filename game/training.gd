@@ -17,10 +17,10 @@ static var RAISING: Dictionary = DATA.raising
 # The unteacher's price (0.40, wardrobe.gd unlearn).
 static var UNTRAINING: Dictionary = DATA.untraining
 
-# What the helping hand learns (0.46, world.gd award).
+# What the helping hand learns (0.47, world.gd award).
 static var HELPING: Dictionary = DATA.helping
 
-# Hidden combat standing (0.46): completed ranks weighted by skill, plus the
+# Hidden combat standing (0.47): completed ranks weighted by skill, plus the
 # ranks saved experience would buy, on a scale where every step up takes
 # about a third more ranks than the last. The same for both paths. Saved
 # experience joins the trained ranks as the long side of a right angle:
@@ -54,11 +54,11 @@ static func reaching(at: float,lesson: float) -> float:
 	return minf(1.0,teaching(at,lesson))*grasp(at,lesson)
 
 # How much of a creature far above someone they can take in when others did
-# the fighting (0.46).
+# the fighting (0.47).
 static func grasp(at: float,lesson: float) -> float:
 	return 1.0-smoothstep(STANDING.share_from,STANDING.share_to,lesson-at)
 
-# Whether a blow from this standing still teaches those who watch (0.46): 1
+# Whether a blow from this standing still teaches those who watch (0.47): 1
 # for anyone near the creature's own measure, 0 for a veteran well past it.
 static func example(at: float,lesson: float) -> float:
 	return minf(1.0,teaching(at-STANDING.blow_slack,lesson))
@@ -83,7 +83,7 @@ static func teacher(role: String,skill: String) -> String:
 static func rank(xp: int) -> int:
 	return floori((sqrt(1.0+xp/5.0)-1)/2)
 
-# What ranks give when they never run out (0.46): the first adds step, each
+# What ranks give when they never run out (0.47): the first adds step, each
 # later one a little less, always approaching limit.
 static func mellow(step: float,limit: float,ranks: float) -> float:
 	return limit*step*ranks/(limit+step*ranks) if ranks>0 else 0.0

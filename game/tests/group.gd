@@ -20,7 +20,7 @@ const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Mending":3}
 # The markers' names are older than what lives there now: "GloamHounds" holds
 # the three Holt hounds nearest town, "HoltEast" two gloam hounds close by.
 const FIGHTS := [["the Holt hounds","GloamHounds"],["a plain mossback","TollboardGuard"]]
-# Not yet for a group this new (0.46): country is unlocked slowly.
+# Not yet for a group this new (0.47): country is unlocked slowly.
 const BEYOND := ["the gloam hounds","HoltEast"]
 
 var failures := 0

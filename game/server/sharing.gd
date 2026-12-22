@@ -152,7 +152,7 @@ func sense(sharer: String,recipient: String) -> String:
 # their own hidden standing (Training.reaching): nothing from a creature
 # they have outgrown, and nothing from one far above them, so a veteran
 # cannot carry a newcomer. What does not reach them stays with the earner.
-# helpers (0.46, world.gd lend_hand) holds companions who have outgrown the
+# helpers (0.47, world.gd lend_hand) holds companions who have outgrown the
 # creature but helped here: that part of their share reaches them after all.
 func divert(earner: String,kind: Dictionary,gain: int,helpers:={}) -> int:
 	var kept := gain

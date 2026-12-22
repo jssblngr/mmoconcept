@@ -1,5 +1,5 @@
 {
- "about": "Recipe for game/audio. Every source is CC0 1.0 as shown on its own OpenGameArt page (checked 2026-12-17). Rebuild with: python3 tools/sounds.py. Originals are cached outside the repository.",
+ "about": "Recipe for game/audio. The moonstone sounds (care, raise) are synthesised; every other source is CC0 1.0 as shown on its own OpenGameArt page (checked 2026-12-17). Rebuild with: python3 tools/sounds.py. Originals are cached outside the repository.",
  "fetched": "2026-12-17",
  "sources": {
   "park_wind": {
@@ -114,22 +114,6 @@
    "page": "https://opengameart.org/content/blacksmiths-hammer",
    "url": "https://opengameart.org/sites/default/files/blacksmithhammer.wav",
    "sha256": "a26c2e964e468fb7e68c8adf2b1c1d6e6778fe6e5ef4842463ae211e55ec7ae2",
-   "licence": "CC0 1.0"
-  },
-  "bell3": {
-   "title": "Bell dings/chimes (bell_ding3)",
-   "author": "PWL",
-   "page": "https://opengameart.org/content/bell-dingschimes",
-   "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
-   "sha256": "99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434",
-   "licence": "CC0 1.0"
-  },
-  "bell4": {
-   "title": "Bell dings/chimes (bell_ding4)",
-   "author": "PWL",
-   "page": "https://opengameart.org/content/bell-dingschimes",
-   "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
-   "sha256": "b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876",
    "licence": "CC0 1.0"
   },
   "dings": {
@@ -991,51 +975,40 @@
    "kind": "care",
    "loop": true,
    "channels": 1,
-   "volume_db": -19,
+   "volume_db": -17,
    "pitch": 0,
-   "describe": "Moonstone care in progress: a soft, slow-blooming open fifth that swells while the glow lasts.",
+   "describe": "Moonstone care in progress: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
    "loudness": "integrated",
    "target_lufs": -20,
    "files": [
     {
-     "type": "sequence",
-     "length": 8,
-     "items": [
-      {
-       "source": "bell4",
-       "at": 0.0,
-       "gain_db": 0,
-       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.6"
-      },
-      {
-       "source": "bell4",
-       "at": 1.9,
-       "gain_db": -3,
-       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.5"
-      },
-      {
-       "source": "bell3",
-       "at": 3.3,
-       "gain_db": -5,
-       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.7"
-      },
-      {
-       "source": "bell4",
-       "at": 4.6,
-       "gain_db": -2,
-       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.6"
-      },
-      {
-       "source": "bell4",
-       "at": 6.3,
-       "gain_db": -4,
-       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.5"
-      }
+     "type": "moonstone",
+     "length": 16,
+     "wrap": true,
+     "seed": 28,
+     "root": 73.4375,
+     "pitch": [[0, 0]],
+     "detune": [[0, 1], [-0.0625, 0.3], [0.125, 0.25]],
+     "harmonics": 22,
+     "even": 0.55,
+     "wubs": 18,
+     "lean": 0.8,
+     "sharp": 1.15,
+     "shut": [[0, 48]],
+     "open": [[0, 430], [5, 540], [11, 390], [16, 430]],
+     "resonance": 2.2,
+     "floor": 0.22,
+     "drive": 1.6,
+     "ghosts": [
+      {"semitones": 31, "gain_db": -26, "shiver": 4.1, "drift": [[3, 0], [7.5, 1], [10.5, 1], [15.5, 0]], "swell": [[0, 0.5], [3, 0.4], [9, 1], [13, 0.4], [16, 0.5]]},
+      {"semitones": 36, "gain_db": -28, "shiver": 4.7, "drift": [[1, 0], [6, -1], [9, -1], [14.5, 0]], "swell": [[0, 1], [5, 0.4], [9, 0.3], [16, 1]]}
      ],
-     "filters": "lowpass=f=2200,lowpass=f=2200,aecho=0.8:0.7:120|260:0.35|0.22"
+     "echo": 3.5,
+     "hum_echo": 0.08,
+     "level": [[0, 1]]
     }
    ],
-   "changes": "Two struck bells taken an octave and a fifth down, the strike removed with slow fade-ins so each note blooms rather than rings, five overlapping notes at irregular times over 8 s with tails wrapped across the loop point, a short room echo, low-passed at 2.2 kHz, loudness normalised."
+   "changes": "Made from sine waves alone. Three slightly detuned hums on a low D (73 Hz) pass through a filter that opens and closes 18 times in 16 s, opening quickly and closing slowly, with a gentle overdrive so small speakers can carry the low note. Far behind them two quiet voices slide between notes a semitone apart in a 3.5 s echo. Every part fits the loop a whole number of times; loudness normalised."
   },
   {
    "id": "raise",
@@ -1044,38 +1017,38 @@
    "channels": 1,
    "volume_db": -15,
    "pitch": 0,
-   "describe": "A fallen traveller rises by moonstone: a fuller, rising bloom of the same bells.",
+   "describe": "A fallen traveller rises by moonstone: the same voice in three widening wubs that climb an octave.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
     {
-     "type": "sequence",
-     "length": 4.5,
+     "type": "moonstone",
+     "length": 4.8,
      "wrap": false,
-     "items": [
-      {
-       "source": "bell3",
-       "at": 0.0,
-       "gain_db": 0,
-       "filters": "asetrate=44100*0.5,aresample=44100,afade=t=in:d=0.25"
-      },
-      {
-       "source": "bell4",
-       "at": 0.22,
-       "gain_db": -2,
-       "filters": "asetrate=44100*0.749,aresample=44100,afade=t=in:d=0.2"
-      },
-      {
-       "source": "bell4",
-       "at": 0.48,
-       "gain_db": -5,
-       "filters": "afade=t=in:d=0.15"
-      }
+     "seed": 29,
+     "root": 73.4375,
+     "pitch": [[0, 0], [0.75, 0], [1.05, 7], [1.65, 7], [2.0, 12]],
+     "detune": [[0, 1], [-0.15, 0.3], [0.25, 0.25]],
+     "harmonics": 22,
+     "even": 0.55,
+     "wubs": 5.4,
+     "lean": 0.7,
+     "sharp": 1.1,
+     "shut": [[0, 50], [2.0, 90], [3.0, 200]],
+     "open": [[0, 430], [2.2, 620], [4.5, 260]],
+     "resonance": 2.2,
+     "floor": 0.22,
+     "drive": 1.6,
+     "ghosts": [
+      {"semitones": 19, "gain_db": -19, "shiver": 4.1, "drift": [[0, 0]], "swell": [[0, 0], [2.2, 1]]},
+      {"semitones": 24, "gain_db": -22, "shiver": 4.7, "drift": [[1.8, -1], [2.8, 0]], "swell": [[0.8, 0], [2.6, 1]]}
      ],
-     "filters": "lowpass=f=3200,aecho=0.8:0.75:140|310:0.4|0.25,afade=t=out:st=3.3:d=1.2"
+     "echo": 4.0,
+     "hum_echo": 0.1,
+     "level": [[0, 0], [0.12, 1], [2.6, 1], [4.8, 0]]
     }
    ],
-   "changes": "The care bells stacked root, fifth and octave a quarter second apart with soft attacks, a room echo, low-passed at 3.2 kHz, 1.2 s fade, normalised."
+   "changes": "The care voice, made the same way: one wub each on the root, fifth and octave at the care loop's pace, the filter opening a little wider each time, the far voices rising behind, then a 2.2 s fade, normalised."
   },
   {
    "id": "lesson",

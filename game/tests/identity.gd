@@ -87,6 +87,7 @@ func run():
 	var d = b.record()
 	d.version = 2
 	d.worn = {"Mantle":"ember","Head":""}
+	Places.before_hands(d)
 	d.erase("hood")
 	for key in ["profession","stone"]:
 		d.erase(key)

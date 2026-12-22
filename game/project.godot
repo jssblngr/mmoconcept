@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Clearing"
-config/version="0.46.0"
+config/version="0.47.0"
 run/main_scene="res://boot.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/flush_stdout_on_print=true
@@ -38,6 +38,10 @@ anti_aliasing/quality/msaa_3d=1
 air_haze={
 "type": "vec3",
 "value": Vector3(0.54, 0.65, 0.7)
+}
+air_fill={
+"type": "vec3",
+"value": Vector3(0.2, 0.25, 0.4)
 }
 air_sun={
 "type": "vec3",

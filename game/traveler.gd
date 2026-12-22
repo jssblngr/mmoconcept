@@ -39,10 +39,13 @@ func mount():
 		model.scale = Vector3.ONE*Character.DRAW[body]
 		return
 	var stone := stone_hand!=null and stone_hand.visible
+	var lit := torch_hand
+	torch_hand = ""
 	if model:
 		tree.free()
 		model.free()
 		stone_hand = null
+		torch = null
 		glow_strength = 0.0
 	rig = Character.RIGS[body]
 	model = Character.BODIES[rig].instantiate()
@@ -78,6 +81,7 @@ func mount():
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
 	show_stone(stone)
+	show_torch(lit)
 
 func blend(label: String, a: String, b: String):
 	graph.add_node(label,AnimationNodeBlend2.new())
@@ -133,6 +137,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.advance(0)
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
+	if torch:
+		raise_torch(dt)
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
 		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
@@ -417,6 +423,11 @@ func preview_fern(mode: int):
 	fit_stone()
 	if again:
 		dress.callv(again)
+	# The torch goes into this model's own fist.
+	if torch_hand:
+		var lit := torch_hand
+		show_torch("")
+		show_torch(lit)
 
 # What the character is wearing, by piece. Tests and the healing glow read this.
 var wearing: Array = []
@@ -483,7 +494,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			blade.skeleton = NodePath("..")
 		blade.mesh = Character.fine(body,"Sword")
 		blade.skin = outfit.skin
-		blade.visible = shirt!="npc"
+		blade.visible = shirt!="npc" and torch_hand!="Right"
 		return
 	var style: String = STYLES[fern_preview]
 	var mantle: String = CUTS.get(cut,"")
@@ -497,7 +508,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		outfit_motion.set_cut(mantle if fitted else "")
 	# Ember and Dusk reach past the knee. Short shoulder cuts carry less swing.
 	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust","Aster"] else .38 if mantle else 0.0)
-	var names := ["Skin","Hands","Eyes","Lashes","Brows"]
+	var names := ["Skin","Fists" if torch_hand=="Left" and Character.has_piece(body,"Fists") else "Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
 	names.append("Linen" if shirt=="white" else "Tunic")
@@ -524,7 +535,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		names.append("Cuffs")
 	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc" and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
+	if shirt!="npc" and torch_hand!="Right" and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -535,7 +546,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	wearing = names
 	if fern_preview:
 		if not finger_motion.has("R"):
-			set_grip("Sword","Sword" in names,true)
+			set_grip("Sword","Sword" in names or torch_hand=="Right",true)
 		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview() and not explicit_dyes,style)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
@@ -630,6 +641,110 @@ func show_stone(equipped: bool):
 	ornament(ring,Vector3.ZERO,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
 	ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
 	fit_stone()
+
+# ------------------------------------------------------------ a torch in hand
+# Held up and a little forward, whatever the legs are doing (0.46). The swing,
+# a flinch and a fall take the arm back; what is in the hand goes with it.
+var torch_hand := ""       # Left, Right or ""
+var torch: Node3D          # carried.gd
+var _mount: BoneAttachment3D
+var _raised := 0.0
+const REACHES := Vector3(.15,-.02,-.33)   # from the shoulder: out, up, ahead
+const RAISE := 5.0
+
+func show_torch(hand: String):
+	if hand==torch_hand:
+		return
+	torch_hand = hand
+	if _mount and is_instance_valid(_mount):
+		_mount.free()
+	_mount = null
+	torch = null
+	if hand and skeleton:
+		_mount = BoneAttachment3D.new()
+		skeleton.add_child(_mount)
+		_mount.bone_name = "HandL" if hand=="Left" else "HandR"
+		torch = preload("res://carried.gd").new()
+		_mount.add_child(torch)
+		seat_torch()
+		torch.scale = Vector3.ONE*lerpf(1.0,Character.HAND[rig],.7)
+		_raised = 0.0
+	if fern_preview:
+		if hand=="Left":
+			grip.L = 1.0
+			Fern.left_fist(skeleton)
+		else:
+			grip.L = 0.0
+			set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
+			set_grip("Sword",true,true)
+	shade_from_fire(hand!="")
+	redress_preview()
+
+# Through the closed fist, where the sword's grip goes.
+func seat_torch():
+	var at: Vector3 = Character.grip(body)
+	if fern_preview:
+		var centre: Array = Fern.items.Sword.centre_mm
+		at = Vector3(centre[0],centre[1],0)*.001
+	torch.position = at*Vector3(-1 if torch_hand=="Left" else 1,1,1)
+
+# Its own flame would throw the bearer's shadow over half the view, so the
+# bearer is left out of what firelight casts (lamps.gd OWN).
+func shade_from_fire(own: bool):
+	for part in find_children("*","MeshInstance3D",true,false):
+		if own and part.layers==1:
+			part.layers = 2
+		elif not own and part.layers==2:
+			part.layers = 1
+
+func raise_torch(dt: float):
+	_raised = move_toward(_raised,1.0,dt*RAISE) if dt>0 else 1.0
+	var amount: float = smoothstep(0,1,_raised)*(1.0-float(tree.get("parameters/Down/blend_amount")))
+	if torch_hand=="Right":
+		amount *= 1.0-float(tree.get("parameters/Attack/blend_amount"))
+	if amount<=.001:
+		return
+	var side := "L" if torch_hand=="Left" else "R"
+	var hand := skeleton.find_bone("Hand"+side)
+	var elbow := skeleton.get_bone_parent(hand)
+	var arm := skeleton.get_bone_parent(elbow)
+	var chest := skeleton.get_bone_global_pose(skeleton.get_bone_parent(arm))
+	var upper := skeleton.get_bone_global_pose(arm)
+	var lower := skeleton.get_bone_global_pose(elbow)
+	var palm := skeleton.get_bone_global_pose(hand)
+	var a := upper.origin.distance_to(lower.origin)
+	var b := lower.origin.distance_to(palm.origin)
+	# The way the traveller faces, in the skeleton's own space.
+	var turn := (model.transform.basis*skeleton_turn()).orthonormalized().inverse()
+	var out := -1.0 if side=="L" else 1.0
+	var goal := turn*(Vector3(REACHES.x*out,REACHES.y,REACHES.z)*((a+b)/.515))
+	var reach := clampf(goal.length(),absf(a-b)+.01,(a+b)*.97)
+	var along := goal.normalized()
+	# The elbow hangs below the line from shoulder to hand, a little outward.
+	var hang := turn*Vector3(.35*out,-1,.15)
+	hang = (hang-along*hang.dot(along)).normalized()
+	var cosine := clampf((a*a+reach*reach-b*b)/(2.0*a*reach),-1,1)
+	var bent := upper.origin+(along*cosine+hang*sqrt(1.0-cosine*cosine))*a
+	var held := upper.origin+along*reach
+	var first := Quaternion((lower.origin-upper.origin).normalized(),(bent-upper.origin).normalized())
+	var upper_turn := first*upper.basis.get_rotation_quaternion()
+	var second := Quaternion((first*(palm.origin-lower.origin)).normalized(),(held-bent).normalized())
+	var lower_turn := second*first*lower.basis.get_rotation_quaternion()
+	# The torch stands up, leaning ahead, and the wrist follows the forearm.
+	var up := turn*Vector3(.10*out,1.0,-.30).normalized()
+	var back := (bent-held).normalized()
+	back = (back-up*back.dot(up)).normalized()
+	var palm_turn := Basis(back.cross(-up),back,-up).orthonormalized().get_rotation_quaternion()
+	var root := chest.basis.get_rotation_quaternion()
+	turn_bone(arm,root.inverse()*upper_turn,amount)
+	turn_bone(elbow,upper_turn.inverse()*lower_turn,amount)
+	turn_bone(hand,lower_turn.inverse()*palm_turn,amount)
+
+func turn_bone(bone: int,to: Quaternion,amount: float):
+	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))
+
+func skeleton_turn() -> Basis:
+	return (model.get_node("Traveler") as Node3D).transform.basis*skeleton.transform.basis
 
 # Allocate only on first care. The shaders share the renderer clock, so
 # both ends of a transfer breathe together without an extra light pass.
