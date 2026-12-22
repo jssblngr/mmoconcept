@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="10_r10"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="12_r12"]
 
 [node name="Tile" type="Node3D" unique_id=1960736416]
 script = ExtResource("1_r1")
@@ -106,3 +108,28 @@ walk_through = true
 
 [node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=1938901731 instance=ExtResource("10_r10")]
 transform = Transform3D(-0.62380, 0, 0.58170, 0, 0.85294, 0, -0.58170, 0, -0.62380, 120.64, 0.13, -108.34)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1585857769 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/seed_spikes", "plants/shrub_b", "trees/birch_a")
+things = PackedFloat32Array(2, 92.8, 18.12, 84.6, 99, 0.94, 0, 53.9, 17.15, 76.0, 288, 1.02, 0, 33.3, 10.27, 60.1, 26, 1.49, 1, 16.5, 0.18, 30.2, 265, 1.14, 1, 86.4, 24.96, -76.7, 255, 1.16)
+
+[node name="Markers" type="Node3D" parent="." unique_id=160519404]
+
+[node name="Meadow4_26d" type="Node3D" parent="Markers" unique_id=576468211 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 135.50, 24.76, -145.50)
+creature = "fox"
+variant = "red_fox"
+count = 1
+
+[node name="Beach4_26r" type="Node3D" parent="Markers" unique_id=43724003 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 69.50, 0.30, -161.50)
+creature = "piper"
+variant = "shore_piper"
+count = 7
+
+[node name="Beach4_26v" type="Node3D" parent="Markers" unique_id=1090937227 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 80.50, 0.02, -44.50)
+creature = "piper"
+variant = "shore_piper"
+count = 5

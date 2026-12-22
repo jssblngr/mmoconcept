@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://7hphdt907qc92"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+
+[node name="Tile" type="Node3D" unique_id=11215833]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=507297850]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1495241389 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("rocks/pitted_boulder", "trees/pine", "trees/spruce_a")
+things = PackedFloat32Array(1, -88.4, 62.80, -2.5, 54, 1.01, 2, -88.3, 62.75, -5.1, 240, 1.10, 2, -92.5, 61.76, -16.1, 113, 0.96, 1, -91.2, 62.08, -17.4, 359, 1.05, 2, -93.3, 62.15, -34.1, 187, 0.90, 0, -88.0, 62.84, -33.9, 159, 1.44, 1, -93.8, 62.66, -47.5, 47, 1.26)

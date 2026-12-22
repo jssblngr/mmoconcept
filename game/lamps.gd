@@ -136,8 +136,10 @@ func gather():
 			if kind.has("panes") and not prop.has_meta("glazed"):
 				prop.set_meta("glazed",true)
 				glaze(prop,kind.panes)
-	var font: Vector2 = coast.motion.map.font_point()
-	if font.is_finite():
+	for f in coast.motion.map.fonts:
+		var font: Vector2 = f.at
+		if font.distance_to(coast.motion.point)>400:
+			continue
 		places.append({"at":coast.land.at(font.x,font.y)+FONT[0],"look":FONT,"fire":false,"lit":0.0})
 	# A lamp whose place went with its tile goes out there and then.
 	for slot in slots:

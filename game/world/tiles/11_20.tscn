@@ -8,9 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="8_r8"]
-[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="9_r9"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="11_r11"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="12_r12"]
 
 [node name="Tile" type="Node3D" unique_id=866403741]
 script = ExtResource("1_r1")
@@ -279,24 +280,35 @@ transform = Transform3D(-0.77947, 0, 0.23831, 0, 0.81508, 0, -0.23831, 0, -0.779
 [node name="SpruceB14" type="Node3D" parent="Props" unique_id=1879941978 instance=ExtResource("5_r5")]
 transform = Transform3D(0.58762, 0, 1.45440, 0, 1.56862, 0, -1.45440, 0, 0.58762, 172.50, 12.99, -80.43)
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=470572201 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/fern_a", "plants/fern_b", "plants/marsh_reeds", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/pine", "trees/spruce_a", "trees/spruce_b", "trees/spruce_c", "wood/log_fallen", "wood/stump_tall")
+things = PackedFloat32Array(10, -38.4, 0.24, 94.5, 190, 1.08, 8, 12.4, 3.96, 89.7, 254, 0.93, 8, 38.3, 6.69, 92.4, 42, 0.90, 8, 44.0, 7.25, 94.5, 359, 1.20, 8, 84.1, 10.71, 92.2, 354, 0.84, 8, 23.7, 5.28, 84.9, 235, 1.05, 8, 65.5, 9.65, 84.5, 319, 0.90, 8, 69.2, 10.00, 83.2, 154, 0.98, 8, 76.4, 10.47, 85.4, 232, 0.95, 8, 86.5, 10.98, 87.9, 208, 1.02, 8, -31.7, 0.71, 81.0, 94, 1.27, 7, 33.4, 6.62, 76.7, 331, 1.19, 7, 37.1, 6.98, 78.2, 68, 0.93, 8, 84.5, 11.17, 79.4, 111, 1.12, 8, 25.0, 5.80, 73.8, 18, 1.13, 8, 31.4, 6.71, 69.3, 326, 0.90, 7, 45.9, 8.23, 70.9, 308, 1.25, 8, 71.9, 10.55, 74.0, 326, 1.28, 8, 90.7, 11.70, 71.2, 130, 0.99, 10, -22.4, 1.77, 66.3, 166, 1.01, 7, 19.9, 5.62, 65.6, 285, 0.90, 8, 37.0, 7.68, 62.2, 30, 1.15, 8, 64.9, 10.31, 65.9, 81, 1.00, 8, 72.4, 10.88, 66.5, 118, 1.04, 8, 25.2, 6.56, 59.1, 346, 1.00, 8, 29.9, 7.64, 49.9, 28, 0.98, 9, 67.0, 11.13, 51.2, 217, 1.19, 8, 62.8, 11.02, 46.6, 136, 1.01, 12, 69.7, 11.59, 45.1, 347, 0.84, 10, 86.0, 12.30, 47.2, 41, 1.11, 8, 93.8, 12.47, 46.3, 238, 1.05, 10, 13.2, 6.77, 38.3, 59, 0.94, 8, 56.6, 10.93, 39.0, 325, 0.93, 8, 32.6, 10.36, 17.8, 208, 0.90, 8, 38.2, 11.59, 8.0, 108, 1.05, 7, 54.1, 12.51, 8.2, 25, 1.19, 8, 66.8, 12.89, 10.5, 249, 0.88, 8, 86.8, 13.04, 12.7, 175, 0.86, 8, 92.7, 13.02, 11.2, 42, 1.26, 8, 21.3, 10.86, 2.5, 324, 0.84, 7, 40.5, 12.22, 1.4, 15, 1.11, 8, 79.7, 13.18, 4.7, 193, 0.97, 8, 62.4, 13.30, -3.8, 154, 0.85, 8, 86.2, 13.23, -2.7, 315, 1.12, 8, 63.3, 13.55, -12.2, 203, 0.84, 8, 63.8, 13.78, -22.7, 248, 1.16, 8, 70.7, 13.76, -25.8, 249, 1.12, 8, 90.3, 13.47, -26.5, 157, 1.14, 8, 49.3, 14.14, -30.9, 327, 0.86, 10, -10.5, 15.83, -64.8, 287, 1.12, 7, 29.7, 15.63, -64.9, 17, 1.18, 11, 48.7, 7.81, 91.7, 146, 1.06, 5, -27.6, 0.85, 83.5, 18, 1.25, 0, 25.3, 5.54, 81.8, 313, 1.42, 5, 31.6, 7.10, 61.8, 297, 1.29, 1, 40.4, 8.07, 61.8, 330, 1.02, 1, -28.7, 2.41, 48.9, 198, 0.88, 1, 60.2, 10.70, 48.9, 225, 1.37, 0, 27.5, 9.89, 18.2, 21, 1.24, 1, 6.3, 9.22, 6.7, 124, 1.06, 1, 17.6, 10.63, 2.1, 311, 1.43, 3, -65.0, 6.88, -13.5, 232, 1.01, 11, 90.4, 13.37, -19.5, 253, 1.45, 11, 37.4, 14.01, -27.9, 65, 1.26, 11, 53.9, 13.96, -26.1, 112, 0.82, 11, 68.2, 13.77, -24.8, 233, 1.00, 6, -87.8, 9.22, -33.1, 314, 1.22, 6, -3.8, 16.49, -76.2, 20, 1.41, 3, -74.4, 16.18, -90.8, 21, 1.01, 5, -65.3, -0.04, 91.9, 215, 1.23, 4, -76.0, -0.04, 85.8, 122, 0.86, 2, -73.3, -0.04, 86.7, 268, 0.88, 2, -91.4, -0.04, 75.0, 214, 1.16)
+
 [node name="Markers" type="Node3D" parent="." unique_id=281877512]
 
-[node name="Wenna" type="Node3D" parent="Markers" unique_id=51353654 instance=ExtResource("9_r9")]
+[node name="Wenna" type="Node3D" parent="Markers" unique_id=51353654 instance=ExtResource("10_r10")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.00, 11.49, -72.00)
 resident = "warden"
 
-[node name="TollboardGuard" type="Node3D" parent="Markers" unique_id=243861274 instance=ExtResource("10_r10")]
+[node name="TollboardGuard" type="Node3D" parent="Markers" unique_id=243861274 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 48.00, 1.49, -50.00)
 creature = "mossback"
 count = 1
 variant = "mossback"
 
-[node name="RegEastFrontier" type="Node3D" parent="Markers" unique_id=110460980 instance=ExtResource("11_r11")]
+[node name="RegEastFrontier" type="Node3D" parent="Markers" unique_id=110460980 instance=ExtResource("12_r12")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.00, 11.37, -70.00)
 region = "frontier_e"
 
-[node name="EastLane625" type="Node3D" parent="Markers" unique_id=782481046 instance=ExtResource("10_r10")]
+[node name="EastLane625" type="Node3D" parent="Markers" unique_id=782481046 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 9.50, 1.87, -69.50)
 creature = "stoat"
 variant = "dusk_stoat"
+count = 3
+
+[node name="Meadow11_20a" type="Node3D" parent="Markers" unique_id=1556042450 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 94.50, 14.20, -139.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
 count = 3

@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="9_r9"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
 
 [node name="Tile" type="Node3D" unique_id=127720130]
 script = ExtResource("1_r1")
@@ -124,16 +125,27 @@ transform = Transform3D(-1.25707, 0, -0.43284, 0, 1.32950, 0, 0.43284, 0, -1.257
 [node name="SpruceC3" type="Node3D" parent="Props" unique_id=179976559 instance=ExtResource("9_r9")]
 transform = Transform3D(-1.42630, 0, -0.43607, 0, 1.49148, 0, 0.43607, 0, -1.42630, 150.82, 24.82, -10.14)
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=364757271 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/shrub_a", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/pitted_boulder", "rocks/shale_flat", "trees/birch_a", "trees/spruce_c")
+things = PackedFloat32Array(0, 90.8, 28.74, 56.7, 164, 1.27, 5, -34.7, 29.47, 30.5, 340, 0.95, 5, 72.9, 33.76, 4.0, 53, 0.91, 5, -30.4, 34.37, -30.5, 296, 1.12, 6, -21.8, 35.13, -59.8, 110, 0.91, 1, -54.7, 23.74, 75.8, 292, 1.44, 1, -68.3, 24.07, 70.2, 115, 0.93, 1, -49.9, 25.65, 60.6, 230, 1.17, 1, -72.7, 25.35, 58.4, 61, 1.43, 2, -55.6, 26.46, 52.5, 193, 1.27, 1, -49.3, 27.10, 48.3, 42, 1.50, 1, -54.8, 27.69, 41.9, 348, 0.98, 1, -18.6, 30.21, 27.5, 23, 0.88, 1, -71.0, 29.65, 20.8, 194, 0.97, 1, -94.4, 30.35, 9.7, 251, 1.41, 1, -83.8, 30.64, 8.8, 169, 1.29, 4, -48.5, 32.34, -2.7, 127, 1.11, 1, 13.0, 33.44, -2.6, 209, 1.03, 1, -94.3, 32.28, -10.8, 191, 0.92, 1, -60.1, 32.59, -8.0, 325, 1.13, 1, 78.5, 34.21, -12.0, 237, 1.23, 1, -40.1, 33.55, -17.5, 291, 1.24, 1, 39.1, 34.44, -21.6, 148, 1.26, 1, -35.5, 34.21, -27.9, 282, 1.40, 1, -61.2, 34.32, -33.4, 280, 1.04, 3, -15.5, 34.55, -33.2, 295, 0.89, 1, -80.4, 34.43, -37.9, 292, 1.19, 1, -41.6, 34.75, -40.2, 65, 0.83, 1, 33.5, 34.43, -46.5, 115, 1.46, 3, 48.0, 34.07, -50.1, 85, 1.24, 3, -93.2, 35.39, -58.3, 339, 1.49, 1, 67.5, 32.91, -61.7, 128, 1.16, 4, -67.1, 35.82, -72.1, 43, 1.12, 2, -56.3, 35.73, -73.0, 59, 1.21, 1, -50.8, 35.62, -70.4, 158, 1.33, 1, 77.7, 31.91, -69.6, 179, 0.92, 1, 9.2, 34.09, -80.0, 33, 1.02, 1, 40.9, 33.06, -76.1, 80, 0.91, 1, -74.5, 36.13, -85.5, 137, 1.03, 2, 40.8, 32.68, -82.5, 113, 1.12, 1, 68.5, 30.89, -87.5, 38, 1.22, 1, -63.0, 36.00, -90.8, 304, 0.94, 1, -57.8, 35.89, -93.8, 179, 1.30, 3, -41.3, 35.46, -92.9, 94, 0.88, 3, -5.1, 34.13, -94.5, 190, 0.86, 1, 8.7, 33.61, -92.4, 196, 0.99, 2, 18.8, 33.16, -91.9, 276, 1.49, 2, 51.1, 31.61, -90.4, 98, 0.92)
+
 [node name="Markers" type="Node3D" parent="." unique_id=849355821]
 
-[node name="Bluff145" type="Node3D" parent="Markers" unique_id=58653296 instance=ExtResource("10_r10")]
+[node name="Bluff145" type="Node3D" parent="Markers" unique_id=58653296 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 65.50, 27.86, -49.50)
 creature = "hound"
 variant = "surf_hound"
 count = 1
 
-[node name="Wild8_26" type="Node3D" parent="Markers" unique_id=58498313 instance=ExtResource("10_r10")]
+[node name="Wild8_26" type="Node3D" parent="Markers" unique_id=58498313 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 118.00, 34.36, -157.00)
 creature = "hound"
 variant = "holt_hound"
 count = 2
+
+[node name="Heath8_26f" type="Node3D" parent="Markers" unique_id=32216978 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 40.50, 35.22, -147.50)
+creature = "hare"
+variant = "jack_hare: 1, dune_hare: 2"
+count = 3

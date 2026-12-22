@@ -58,7 +58,9 @@ const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks
 # Creature settings every kind has, and those each habit adds. The habits
 # themselves are code (encounter.gd); creatures.json explains each setting.
 const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
-const CREATURE_CHOICES := ["underfoot","errand"]
+const CREATURE_CHOICES := ["underfoot","errand","nocturnal","diurnal"]
+# Optional lists of other creatures, by id (0.46): what it hunts.
+const CREATURE_LISTS := ["hunts"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
 static var HABITS := {
@@ -68,9 +70,20 @@ static var HABITS := {
 	"ambusher":CHASES+BITES,
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
+	# 0.46 (wild.gd)
+	"herd":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach"]+BITES,
+	"flock":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach","shore"]+BITES,
+	"wary":["watch_radius","flee_radius","flee_speed","flee_leash","hide_for","patrol_speed","patrol_reach","shore"]+BITES,
+	"prowler":["watch_radius","flee_radius","flee_speed","flee_leash","patrol_speed","patrol_reach","hunt_radius","chase_speed"]+BITES,
+	"guardian":["watch_radius","warn_radius","aggro_radius","warn_for","bluffs","charge_speed","charge_reach","daze","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
+	"stalker":["watch_radius","aggro_radius","circle_radius","chase_speed","call_radius","courage","hunt_radius","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
+	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
+	"hive":CHASES+["patrol_speed","patrol_reach","call_radius","scout"]+BITES,
+	"lure":["watch_radius","lead_radius","aggro_radius","chase_speed","leash","hide_for","patrol_speed"]+BITES,
 }
 # How each kind is drawn (beast.gd).
-const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback"]
+const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -79,7 +92,7 @@ const VARIANT_BONUSES := ["evade","accuracy","training_ranks"]
 # How far a creature can notice or keep after a traveller. Under 50 m: what
 # a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
 # from everyone sleep (encounter.gd SLEEP) without looking for anyone.
-const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius"]
+const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius","warn_radius","hunt_radius"]
 
 static var _raw := {}
 static var _built := {}
@@ -722,7 +735,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			c.say('%s: shape "%s" is not one the game can draw (%s). A new shape needs a programmer.%s' % [where,shape,", ".join(SHAPES),c.guess(shape,SHAPES)])
 		var settings: Array = HABITS.get(habit,[])
 		var numbers: Array = CREATURE.filter(func(k): return k not in ["habit","shape","drops","variants"])+settings
-		c.only(d,CREATURE+CREATURE_CHOICES+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
+		c.only(d,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
 		var base := {"habit":habit,"shape":shape,"kind":id}
 		for key in CREATURE_CHOICES:
 			base[key] = false
@@ -733,6 +746,14 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 					c.wrong(where,key,"true or false",d[key])
 		for key in numbers:
 			base[key] = creature_number(c,d,key,where)
+		if d.has("hunts"):
+			var prey: Array = d.hunts if d.hunts is Array else []
+			if not d.hunts is Array:
+				c.wrong(where,"hunts","a list of creature ids in [ ]",d.hunts)
+			for other in prey:
+				if not creatures.has(other):
+					c.say('%s hunts "%s", but there is no creature with that id.%s' % [where,other,c.guess(str(other),creatures.keys())])
+			base["hunts"] = prey
 		base["drops"] = creature_drops(c,d,where,items,catalogue)
 		if settings.has("loop_points") and d.get("loop_points") is float and (d.loop_points<2 or d.loop_points>12):
 			c.say('%s: "loop_points" should be 2 to 12.' % where)
@@ -795,8 +816,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 # The habits and settings the file explains must be the ones the game has.
 static func explain_creatures(c: Checker,source: Dictionary):
 	var settings: Dictionary = c.texts(source,"settings","the file")
-	c.only(settings,CREATURE+CREATURE_CHOICES+VARIANT_BONUSES,"settings")
-	for key in CREATURE+CREATURE_CHOICES:
+	c.only(settings,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+VARIANT_BONUSES,"settings")
+	for key in CREATURE+CREATURE_CHOICES+CREATURE_LISTS:
 		if source.get("settings") is Dictionary and not settings.has(key):
 			c.say('settings: "%s" is not explained.' % key)
 	var habits: Dictionary = c.group(source,"habits","the file")

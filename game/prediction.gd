@@ -32,7 +32,7 @@ func move(f,heading: Vector2,active: bool):
 		if f.motion.map.connected(f.motion.point,f.motion.storey,row[0],row[26]):
 			near.append(row[0])
 	f.motion.block(origin,near)
-	f.contact(f.orient(heading,active),DT)
+	f.contact(f.orient(heading,active),DT,false,f.roster.list)
 	f.motion.block(origin,near)
 
 func predict(f,heading: Vector2,active: bool):
@@ -54,14 +54,20 @@ func accept(f,frame,who) -> bool:
 	var before: Vector2 = f.motion.point
 	var previous_level: int = f.motion.storey
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
-	for i in f.actors.size():
+	# Only those sent are looked at. The rest are far beyond reach and view:
+	# hidden, and absent for prediction.
+	var shown: Array = frame[9] if frame.size()>9 else range(f.actors.size()).filter(func(i): return present.is_empty() or present[i])
+	if last_tick<0:
+		f.roster.list.assign(f.actors)
+	for s in f.roster.list:
+		s.hidden = true
+		s.health = 0
+	f.roster.list.clear()
+	for i in shown:
 		var s = f.actors[i]
-		s.hidden = not present.is_empty() and not present[i]
-		if s.hidden:
-			# Far beyond reach and view. Treat as absent for prediction.
-			s.health = 0
-			continue
+		s.hidden = false
 		s.read_from(frame[2],i*s.WIDTH)
+		f.roster.list.append(s)
 	pose(f.player,row)
 	f.motion.point = row[0]
 	f.motion.storey = row[26]

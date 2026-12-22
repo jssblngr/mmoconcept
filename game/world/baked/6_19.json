@@ -331,12 +331,15 @@
 		[1279.542,3804.419,1.87],
 		[1279.247,3801.732,1.738],
 		[1280.089,3799.236,2.234],
-		[1281.374,3796.827,1.84]
+		[1281.374,3796.827,1.84],
+		[1207.509,3660.859,0.843],
+		[1323.411,3718.767,0.787]
 	],
-	"groups": [1,1,1,2,1,2,5,5,1,1,5,1,5,5],
+	"groups": [1,1,1,2,1,2,5,5,1,1,5,1,5,5,1,1],
 	"dens": [
 		{"name":"SouthTide205","creature":"hare","count":2,"at":[1307.5,3738.5],"variant":"field_hare"},
-		{"name":"Wild6_19","creature":"bristleback","count":1,"at":[1192.0,3669.0],"variant":"bristleback"}
+		{"name":"Wild6_19","creature":"bristleback","count":1,"at":[1192.0,3669.0],"variant":"bristleback"},
+		{"name":"Beach6_19a","creature":"seal","count":3,"at":[1243.5,3761.5],"variant":"grey_seal"}
 	],
 	"residents": [],
 	"regions": [],

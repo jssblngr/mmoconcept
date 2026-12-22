@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="25_r25"]
 [ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="26_r26"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="27_r27"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="28_r28"]
 
 [node name="Tile" type="Node3D" unique_id=98014011]
 script = ExtResource("1_r1")
@@ -372,3 +373,9 @@ region = "smugglers"
 [node name="RegEbbrock" type="Node3D" parent="Markers" unique_id=107035165 instance=ExtResource("27_r27")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.00, 0.15, -118.00)
 region = "ebbrock"
+
+[node name="Beach4_10i" type="Node3D" parent="Markers" unique_id=1247288792 instance=ExtResource("28_r28")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.50, 0.00, -30.50)
+creature = "seal"
+variant = "grey_seal"
+count = 4

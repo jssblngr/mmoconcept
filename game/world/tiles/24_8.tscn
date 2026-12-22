@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://xzablxnih85f0"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://bqe17xgsf8i6" path="res://props/grey/pier.tscn" id="2_r2"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
+
+[node name="Tile" type="Node3D" unique_id=771456317]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=390588678]
+
+[node name="CattailWalkB1" type="Node3D" parent="Props" unique_id=1347889302 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 21.50, 0.35, -176.00)
+length = 34.97
+width = 3.0
+above = 0.55
+posts = 2
+ropes = 0
+
+[node name="CattailWalkB2" type="Node3D" parent="Props" unique_id=493387660 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 56.50, 0.35, -176.00)
+length = 34.97
+width = 3.0
+above = 0.55
+posts = 2
+ropes = 0
+
+[node name="CattailWalkC1" type="Node3D" parent="Props" unique_id=1196847401 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 129.00, 0.35, -176.00)
+length = 41.97
+width = 3.0
+above = 0.55
+posts = 2
+ropes = 0
+
+[node name="CattailWalkC2" type="Node3D" parent="Props" unique_id=42573170 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 171.00, 0.35, -176.00)
+length = 41.97
+width = 3.0
+above = 0.55
+posts = 2
+ropes = 0
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=726952108 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/grass_clump_a", "plants/marsh_reeds", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "trees/birch_a", "wood/log_fallen", "wood/stump_tall")
+things = PackedFloat32Array(4, -10.4, -0.04, -54.7, 322, 1.15, 4, -1.5, -0.04, -59.7, 48, 1.16, 4, -12.6, -0.04, -66.6, 276, 0.87, 4, -7.2, -0.04, -67.3, 284, 1.11, 6, 0.1, -0.04, -94.5, 68, 0.84, 0, -10.3, -0.04, -60.6, 244, 0.88, 1, -10.8, -0.04, -68.4, 295, 0.89, 5, -1.4, -0.04, -67.1, 154, 1.04, 0, 5.7, -0.04, -70.1, 115, 0.89, 0, -8.5, -0.04, -87.7, 67, 1.13, 1, -1.1, -0.03, -87.3, 355, 1.25, 0, -5.3, -0.03, -90.2, 2, 1.05, 1, 3.8, -0.04, -91.0, 133, 1.13, 0, -61.8, -0.04, -10.5, 277, 1.36, 1, -48.5, -0.04, -23.7, 152, 1.12, 0, -76.0, -0.04, -36.0, 176, 1.08, 0, -78.5, -0.04, -43.4, 34, 1.29, 1, -92.2, -0.04, -48.0, 321, 1.34, 1, -73.0, -0.04, -46.4, 80, 0.82, 1, -65.0, -0.04, -47.8, 120, 0.95, 2, 1.6, -0.04, -45.1, 77, 1.21, 0, -63.7, -0.04, -58.1, 111, 0.92, 1, -55.7, -0.04, -53.8, 328, 0.94, 1, -91.4, -0.04, -65.5, 284, 1.27, 1, 13.0, -0.04, -64.5, 200, 0.95, 3, -87.5, -0.04, -69.2, 49, 1.08, 1, -88.0, -0.04, -91.4, 184, 1.30, 1, 91.4, -0.04, -93.7, 354, 1.23)
+
+[node name="Markers" type="Node3D" parent="." unique_id=791961954]
+
+[node name="RegCattail1" type="Node3D" parent="Markers" unique_id=1189001020 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.00, 0.00, -176.00)
+region = "cattail"
+
+[node name="Shore24_8a" type="Node3D" parent="Markers" unique_id=1285745785 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 69.50, 0.00, -146.50)
+creature = "gull"
+variant = "herring_gull"
+count = 3

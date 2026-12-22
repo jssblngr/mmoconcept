@@ -109,7 +109,7 @@ func lie_low(point: Vector2):
 	_look_again -= 1
 	if _look_again<=0:
 		_look_again = 15
-		near_by = coast.fight.actors.filter(func(c): return c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
+		near_by = coast.fight.roster.list.filter(func(c): return c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
 		near_by.sort_custom(func(a,b): return a.point.distance_squared_to(point)<b.point.distance_squared_to(point))
 	var spots := PackedVector4Array()
 	for b in coast.bundles:

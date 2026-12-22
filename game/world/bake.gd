@@ -14,7 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
-const VERSION := 7
+const VERSION := 8
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
 # committed bake changes only when its gameplay data does.
@@ -246,20 +246,26 @@ static func write_if_changed(path: String,text: String) -> bool:
 
 # The bake of one tile from its node tree. sources holds kinds and heights
 # for this tile and any neighbours (edge heights are shared).
-static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary) -> Dictionary:
+static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary,ready:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
 	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"used":[]}
+	found.kinds = sources.get(key,TileScript.source_blank())[0]
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
 	# Bridges and piers make the water under them walkable deck.
 	if found.decks:
 		own = [lay_decks(own[0],found.decks),own[1]]
-	data["ground"] = Ground.write_rows(own[0])
-	var all := sources.duplicate()
-	all[key] = own
-	var posts := Ground.posts(key,all)
-	data["heights"] = Ground.write_heights(posts)
+	# ready: rows and heights worked out beforehand on other threads (refresh).
+	# A deck changes the rows, and where a bridge lies the heights too.
+	if ready and not found.decks:
+		data["ground"] = ready.ground
+		data["heights"] = ready.heights
+	else:
+		data["ground"] = Ground.write_rows(own[0])
+		var all := sources.duplicate()
+		all[key] = own
+		data["heights"] = Ground.write_heights(Ground.posts(key,all))
 	for group in ["circles","groups","dens","residents","regions","arrivals","fonts"]:
 		data[group] = found[group]
 	if found.buildings:
@@ -373,6 +379,9 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 192 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
 		return
 	var entry: Dictionary = manifest.get(path,{})
+	if node.has_method("scattered"):
+		stand(node,t,manifest,found,Map.origin(key))
+		return
 	if node.has_method("deck"):
 		var size: Vector2 = node.deck()
 		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
@@ -430,6 +439,23 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 		problems.append('%s, prop "%s" has no footprint (its model has no base the game can measure). Add a Footprint circle to it, or tick Walk Through.' % [Map.label(key),node.name])
 	add_circles(found,Map.origin(key),t,circles)
 
+# A piece of wild country (0.46, pieces/stand.gd): every tree is a group of
+# its own, so that a wood never bakes into walls, and what already grows on
+# cliff or in water needs no circle.
+static func stand(node: Node,t: Transform3D,manifest: Dictionary,found: Dictionary,corner: Vector2):
+	var solid := []
+	for path in node.paths():
+		if not path in found.used:
+			found.used.append(path)
+		var e: Dictionary = manifest.get(path,{})
+		solid.append([] if e.get("walk_through",false) else circles_from_entry(e))
+	var n := Ground.PIXELS
+	for c in node.circles(solid):
+		var p := t*Vector3(c.x,0,c.y)
+		var kind: int = found.kinds[clampi(n-1-int(-p.z/Ground.PIXEL),0,n-1)*n+clampi(int(p.x/Ground.PIXEL),0,n-1)]
+		if kind!=Ground.CLIFF and kind!=Ground.WATER:
+			add_circles(found,corner,t,[c])
+
 # One group of circles per prop, in order, so the game can tell a house's
 # outline or a wall's row from its neighbour's (map.gd, straight runs).
 static func add_circles(found: Dictionary,corner: Vector2,t: Transform3D,circles: Array):
@@ -447,10 +473,7 @@ static func inputs(key: Vector2i,used: Array,manifest: Dictionary,sums:={}) -> D
 	var files := surroundings(key)
 	for path in used:
 		files.append(path)
-		for dep in ResourceLoader.get_dependencies(path):
-			var file: String = dep.get_slice("::",dep.get_slice_count("::")-1)
-			if file.get_extension() in ["tscn","scn","glb","gltf","gd"]:
-				files.append(file)
+		files.append_array(needs(path,sums))
 		if manifest.has(path):
 			out["props.json "+manifest[path].id] = JSON.stringify(manifest[path].footprint).md5_text()
 	for file in files:
@@ -458,6 +481,18 @@ static func inputs(key: Vector2i,used: Array,manifest: Dictionary,sums:={}) -> D
 		if FileAccess.file_exists(file):
 			out[short] = expected(key,file,sums)
 	return out
+
+# The files a prop is made of, looked up once a run.
+static func needs(path: String,sums: Dictionary) -> Array:
+	var key := "needs "+path
+	if not sums.has(key):
+		var out := []
+		for dep in ResourceLoader.get_dependencies(path):
+			var file: String = dep.get_slice("::",dep.get_slice_count("::")-1)
+			if file.get_extension() in ["tscn","scn","glb","gltf","gd"]:
+				out.append(file)
+		sums[key] = out
+	return sums[key]
 
 # Only whether a neighbour exists matters, not its contents.
 static func expected(key: Vector2i,file: String,sums: Dictionary) -> String:
@@ -489,6 +524,59 @@ static func unchanged(key: Vector2i,given: Dictionary,manifest: Dictionary,sums:
 	for file in surroundings(key):
 		if not given.has(file.trim_prefix("res://")) and FileAccess.file_exists(file):
 			return false
+	return true
+
+# Each tile's ground rows and heights, which are only arithmetic, on every
+# core at once. The scenes themselves are read afterwards, one by one.
+static func heights_and_rows(todo: Array[Vector2i],all_sources: Dictionary) -> Array:
+	var out := []
+	out.resize(todo.size())
+	Ground.relief_at(0,0)      # its picture is opened once, on this thread
+	var work := func(i: int):
+		var own: Array = all_sources.get(todo[i],TileScript.source_blank())
+		out[i] = {"ground":Ground.write_rows(own[0]),"heights":Ground.write_heights(Ground.posts(todo[i],all_sources))}
+	if todo.size()<4:
+		for i in todo.size():
+			work.call(i)
+	else:
+		var task := WorkerThreadPool.add_group_task(work,todo.size())
+		WorkerThreadPool.wait_for_group_task_completion(task)
+	return out
+
+# What each committed bake was made from (0.46), in one line a tile: the
+# props it uses, and one checksum over everything its bake read. A fresh
+# checkout has no cache, and would otherwise bake the whole region again on
+# its first start to arrive at the files it already has.
+const STAMPS := "res://world/baked/stamps.json"
+
+static func seal(inputs_: Dictionary) -> String:
+	return JSON.stringify(inputs_,"",true).md5_text()
+
+static func read_stamps() -> Dictionary:
+	if not FileAccess.file_exists(STAMPS):
+		return {}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(STAMPS))
+	return parsed if parsed is Dictionary else {}
+
+static func write_stamps(stamps: Dictionary):
+	var lines := []
+	var names := stamps.keys()
+	names.sort()
+	for tile in names:
+		lines.append("%s: %s" % [JSON.stringify(tile),JSON.stringify(stamps[tile],"",true)])
+	write_if_changed(STAMPS,"{\n"+",\n".join(lines)+"\n}\n")
+
+# Whether the committed bake is what this checkout would make. If so, the
+# cache learns what it was made from, as if it had just been baked here.
+static func vouched(key: Vector2i,stamps: Dictionary,manifest: Dictionary,sums: Dictionary,cache: Dictionary) -> bool:
+	var stamp = stamps.get(Map.tile_name(key))
+	if not stamp is Dictionary or not FileAccess.file_exists(baked_path(key)):
+		return false
+	var given := inputs(key,stamp.props.map(func(p): return PROPS+p),manifest,sums)
+	if seal(given)!=stamp.sum:
+		return false
+	given.bake = float(VERSION)     # as it reads back from JSON
+	cache[Map.tile_name(key)] = given
 	return true
 
 static func read_cache() -> Dictionary:
@@ -562,18 +650,18 @@ static func committed(key: Vector2i) -> Dictionary:
 	return parser.data
 
 # Bake one tile from its files. Returns {text, data, inputs, problems}.
-static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary,sums:={}) -> Dictionary:
+static func bake(key: Vector2i,manifest: Dictionary,all_sources: Dictionary,sums:={},ready:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var scene = ResourceLoader.load(Map.scene_path(key),"",ResourceLoader.CACHE_MODE_REPLACE)
 	if not scene is PackedScene or not scene.can_instantiate():
 		problems.append("%s could not be opened. Open it in the editor to see why." % Map.label(key))
 		return {"problems":problems}
 	var root: Node = scene.instantiate()
-	var result := describe(key,root,all_sources,manifest)
+	var result := describe(key,root,all_sources,manifest,ready)
 	root.free()
 	problems.append_array(result.problems)
 	var given := inputs(key,result.used,manifest,sums)
-	return {"text":text(key,result.data),"data":result.data,"inputs":given,"problems":problems}
+	return {"text":text(key,result.data),"data":result.data,"inputs":given,"used":result.used,"problems":problems}
 
 static func same_gameplay(a: Dictionary,b: Dictionary) -> bool:
 	return JSON.stringify(Map.gameplay(a))==JSON.stringify(Map.gameplay(b))
@@ -602,30 +690,37 @@ static func refresh(force:=false) -> Array[String]:
 	var cache := read_cache()
 	var sums := {}
 	var ids := {}
+	var stamps := read_stamps()
 	var todo: Array[Vector2i] = []
 	for key in keys:
-		var given = cache.get(Map.tile_name(key),{})
+		var tile := Map.tile_name(key)
+		if not force and not cache.has(tile) and vouched(key,stamps,manifest,sums,cache):
+			continue
+		var given = cache.get(tile,{})
 		if force or not given is Dictionary or not unchanged(key,given,manifest,sums,ids):
 			todo.append(key)
 	if todo:
 		var present := {}
 		for key in keys:
 			present[key] = true
-		var needed := []
+		var needed := {}
 		for key in todo:
 			for dy in [-1,0,1]:
 				for dx in [-1,0,1]:
 					var k: Vector2i = key+Vector2i(dx,dy)
-					if present.has(k) and not k in needed:
-						needed.append(k)
-		var all_sources := sources(needed,problems)
-		for key in todo:
-			var result := bake(key,manifest,all_sources,sums)
+					if present.has(k):
+						needed[k] = true
+		var all_sources := sources(needed.keys(),problems)
+		var ready := heights_and_rows(todo,all_sources)
+		for i in todo.size():
+			var key := todo[i]
+			var result := bake(key,manifest,all_sources,sums,ready[i])
 			problems.append_array(result.problems)
 			if result.problems:
 				continue
 			write_if_changed(baked_path(key),result.text)
 			cache[Map.tile_name(key)] = result.inputs
+			stamps[Map.tile_name(key)] = {"props":result.used.map(func(p): return p.trim_prefix(PROPS)),"sum":seal(result.inputs)}
 	# A deleted tile's bake goes too (never all of them at once: an empty
 	# list more likely means the folder could not be read).
 	if keys:
@@ -633,7 +728,10 @@ static func refresh(force:=false) -> Array[String]:
 			if not key in keys and not FileAccess.file_exists(Map.scene_path(key)):
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(baked_path(key)))
 				cache.erase(Map.tile_name(key))
+				stamps.erase(Map.tile_name(key))
 	if todo:
+		write_stamps(stamps)
+	if todo or FileAccess.file_exists(STAMPS) and not FileAccess.file_exists(CACHE):
 		write_cache(cache)
 	write_index()
 	Map.reread()

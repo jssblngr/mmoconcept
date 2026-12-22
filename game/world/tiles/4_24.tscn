@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
 
 [node name="Tile" type="Node3D" unique_id=54646881]
 script = ExtResource("1_r1")
@@ -10,3 +11,11 @@ script = ExtResource("1_r1")
 
 [node name="ShoreRocksA1" type="Node3D" parent="Props" unique_id=666294871 instance=ExtResource("2_r2")]
 transform = Transform3D(-1.05480, 0, 0.94975, 0, 1.41937, 0, -0.94975, 0, -1.05480, 134.32, 0.01, -167.68)
+
+[node name="Markers" type="Node3D" parent="." unique_id=60568771]
+
+[node name="Beach4_24c" type="Node3D" parent="Markers" unique_id=1307645189 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 153.50, 0.01, -148.50)
+creature = "piper"
+variant = "shore_piper"
+count = 6

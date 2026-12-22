@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="10_r10"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="12_r12"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="12_r12"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="13_r13"]
 
 [node name="Tile" type="Node3D" unique_id=1175375172]
 script = ExtResource("1_r1")
@@ -170,20 +171,37 @@ walk_through = true
 [node name="PittedBoulder2" type="Node3D" parent="Props" unique_id=1787311923 instance=ExtResource("4_r4")]
 transform = Transform3D(1.27048, 0, -0.17855, 0, 1.28296, 0, 0.17855, 0, 1.27048, 129.18, 13.93, -156.76)
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=909716054 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/fern_b", "plants/seed_spikes", "plants/shrub_a", "plants/shrub_b", "trees/birch_a", "trees/pine", "trees/spruce_a", "wood/stump_tall")
+things = PackedFloat32Array(7, -65.4, 11.39, 81.3, 195, 1.16, 5, -48.9, 11.91, 67.2, 241, 1.08, 2, 77.1, 12.15, 66.9, 113, 1.22, 7, -73.6, 11.51, 54.4, 210, 1.19, 6, -93.6, 12.05, 21.2, 254, 1.07, 4, -57.7, 13.21, -8.6, 28, 1.03, 3, -43.2, 12.02, 67.7, 245, 1.26, 0, -64.1, 11.68, 56.7, 14, 0.83, 3, -9.7, 12.35, 36.3, 301, 0.80, 1, -85.6, 12.14, 20.3, 99, 0.90, 1, -46.7, 12.49, 11.0, 314, 1.23, 1, 63.8, 11.33, 3.7, 98, 1.31, 3, 56.1, 11.47, -8.4, 166, 1.37, 1, 2.0, 12.56, -16.6, 3, 1.27)
+
 [node name="Markers" type="Node3D" parent="." unique_id=3922621]
 
-[node name="HighNorth" type="Node3D" parent="Markers" unique_id=1061533260 instance=ExtResource("11_r11")]
+[node name="HighNorth" type="Node3D" parent="Markers" unique_id=1061533260 instance=ExtResource("12_r12")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.00, 17.51, -150.00)
 creature = "bristleback"
 count = 2
 variant = "pale_bristleback"
 
-[node name="RegNorthFarmsBurrows" type="Node3D" parent="Markers" unique_id=908947411 instance=ExtResource("12_r12")]
+[node name="RegNorthFarmsBurrows" type="Node3D" parent="Markers" unique_id=908947411 instance=ExtResource("13_r13")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.00, 14.52, -120.00)
 region = "north_farms"
 
-[node name="NorthOrchard815" type="Node3D" parent="Markers" unique_id=106414032 instance=ExtResource("11_r11")]
+[node name="NorthOrchard815" type="Node3D" parent="Markers" unique_id=106414032 instance=ExtResource("12_r12")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 110.50, 12.12, -91.50)
 creature = "hound"
 variant = "holt_hound"
 count = 2
+
+[node name="RedjawScouts2" type="Node3D" parent="Markers" unique_id=1394344399 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 94.00, 17.69, -180.00)
+creature = "redjaw"
+variant = "redjaw_scout"
+count = 3
+
+[node name="Broad9_25i" type="Node3D" parent="Markers" unique_id=1339142512 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 14.50, 11.06, -19.50)
+creature = "fox"
+variant = "red_fox"
+count = 1

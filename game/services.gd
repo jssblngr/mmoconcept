@@ -12,8 +12,9 @@ static var chance := RandomNumberGenerator.new()
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	# The font nearest to where they fell (0.46), not always the first.
 	motion.storey = 0
-	motion.point = motion.START
+	motion.point = motion.return_point(motion.point)
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit

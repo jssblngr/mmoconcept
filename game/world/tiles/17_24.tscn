@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://j96cr0lnxvzh2"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=1086625022]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=892404955]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=199574996 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/grass_clump_a", "plants/marsh_reeds", "plants/seed_spikes", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "trees/birch_a", "trees/pine", "trees/spruce_a", "trees/spruce_c", "wood/stump_tall")
+things = PackedFloat32Array(6, -37.3, 2.83, 87.2, 61, 0.96, 9, 5.1, 0.41, 81.9, 348, 1.12, 8, -34.0, 1.35, 70.1, 33, 0.84, 8, 15.9, 0.08, 75.4, 309, 1.04, 10, 29.1, -0.03, 72.8, 293, 0.90, 7, -35.7, 1.33, 67.7, 208, 1.00, 6, 12.0, 0.03, 66.9, 229, 1.22, 6, 20.0, -0.04, 58.1, 61, 0.98, 6, 17.7, -0.04, 54.1, 82, 1.04, 6, -65.1, 0.77, 21.0, 134, 1.11, 10, -12.9, -0.04, 13.9, 100, 1.15, 6, -82.2, 0.09, -20.8, 268, 1.25, 6, -44.7, -0.04, -32.4, 204, 1.09, 10, -59.4, -0.04, -51.7, 138, 1.09, 6, -66.5, -0.04, -64.6, 240, 1.11, 6, -67.3, -0.04, -72.3, 348, 1.12, 2, -82.7, 8.08, 93.3, 104, 0.83, 4, -93.5, 7.30, 76.1, 273, 0.81, 2, -46.4, 2.55, 76.2, 122, 1.01, 4, -70.2, 3.11, 58.0, 19, 1.42, 2, 3.1, -0.03, 47.0, 104, 1.32, 4, -67.8, 1.57, 38.4, 342, 0.94, 3, -70.9, 1.32, 28.9, 181, 1.15, 3, -82.8, 1.11, 9.4, 112, 0.93, 3, -71.4, -0.02, -31.7, 311, 1.33, 3, -78.9, -0.03, -57.8, 251, 1.33, 5, 48.6, -0.04, 82.4, 29, 1.29, 1, 38.0, -0.04, 70.2, 122, 1.15, 0, -13.0, -0.04, 9.8, 328, 0.88, 1, -19.6, -0.04, -5.0, 187, 1.20, 1, -26.3, -0.04, -18.6, 215, 0.83, 0, -39.5, -0.04, -33.6, 34, 1.21, 0, -35.2, -0.04, -30.6, 191, 1.20, 1, -53.7, -0.04, -72.6, 62, 0.84, 1, -61.7, -0.04, -90.8, 79, 1.16)
+
+[node name="Markers" type="Node3D" parent="." unique_id=741930572]
+
+[node name="Shore17_24c" type="Node3D" parent="Markers" unique_id=151320821 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 81.50, 0.06, -60.50)
+creature = "toad"
+variant = "bog_toad"
+count = 2

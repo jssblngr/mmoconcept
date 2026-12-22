@@ -286,6 +286,7 @@ def relief(water):
 class Landscape:
     def __init__(self, roads, keys):
         water = water_mask()
+        self.water = water
         self.height,level = relief(water)
         self.posts = self.height.astype(float)*(64/65535)
         self.level = level

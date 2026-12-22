@@ -400,6 +400,12 @@ func resume(p: Vector2,level:=0) -> Vector2:
 		storey = 0
 	return found
 
+# Beside the font nearest a place: the arrival marker at home, or a step
+# south of any other font.
+func return_point(p: Vector2) -> Vector2:
+	var font: Vector2 = map.near_font(p)
+	return START if font==map.font_point() else free_spot(font+Vector2(0,-1.9))
+
 # Creature placement always probes the street and never relocates the
 # local traveller, even when the two share a Motion instance in solo play.
 func free_spot(p: Vector2,level:=0) -> Vector2:

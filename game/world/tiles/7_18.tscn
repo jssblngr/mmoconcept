@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="8_r8"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
 
 [node name="Tile" type="Node3D" unique_id=348002165]
 script = ExtResource("1_r1")
@@ -159,3 +161,22 @@ transform = Transform3D(-0.12231, 0, 1.39795, 0, 1.40329, 0, -1.39795, 0, -0.122
 
 [node name="MossyRockE2" type="Node3D" parent="Props" unique_id=919514184 instance=ExtResource("4_r4")]
 transform = Transform3D(-0.70989, 0, -1.09313, 0, 1.30341, 0, 1.09313, 0, -0.70989, 125.39, 8.55, -86.40)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1784516095 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/fern_a", "plants/shrub_b", "rocks/mossy_rock_a", "rocks/mossy_rock_e", "trees/birch_a")
+things = PackedFloat32Array(4, -1.6, 8.62, 94.0, 36, 0.85, 4, 12.1, 8.69, 92.6, 208, 1.26, 4, 33.7, 8.78, 91.6, 306, 1.26, 4, 1.2, 8.75, 78.0, 17, 1.21, 4, 3.1, 8.79, 74.2, 100, 1.03, 4, 76.0, 8.73, 33.4, 203, 1.00, 1, -3.8, 8.63, 90.7, 130, 1.05, 2, 8.4, 8.66, 94.5, 122, 1.41, 0, -2.5, 8.71, 79.7, 197, 1.02, 3, 88.0, 8.25, 10.3, 328, 1.19, 1, -86.3, 7.65, -69.5, 61, 1.13)
+
+[node name="Markers" type="Node3D" parent="." unique_id=12690791]
+
+[node name="Broad7_18b" type="Node3D" parent="Markers" unique_id=1928066791 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 117.50, 8.97, -22.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 4
+
+[node name="Meadow7_18f" type="Node3D" parent="Markers" unique_id=132842747 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 112.50, 7.47, -130.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 6

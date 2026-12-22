@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://34bm6hudsbz62"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://cf830ssrgyofn" path="res://props/grey/bridge.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://db1crrmn5bwm6" path="res://props/buildings/palisade_gate.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://bjxap8hb6ac5o" path="res://props/buildings/cottage_c.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://dttvh8lj778y5" path="res://props/goods/crate_b.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://bldqxeywyywt" path="res://props/village/bench.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://dvvlrah556m1m" path="res://props/village/lit_campfire.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://ctcqp1u6r86jb" path="res://props/village/stool.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://lg12z7gwr5f00" path="res://props/village/torch.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://d13443fh21d0w" path="res://props/wood/log_fallen.tscn" id="12_r12"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="13_r13"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="14_r14"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="15_r15"]
+
+[node name="Tile" type="Node3D" unique_id=138299447]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1314502881]
+
+[node name="ChumsTollBridge1" type="Node3D" parent="Props" unique_id=504418727 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 60.75, 0.50, -10.00)
+length = 37.47
+width = 6.4
+
+[node name="ChumsTollBridge2" type="Node3D" parent="Props" unique_id=339116922 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 98.25, 0.50, -10.00)
+length = 37.47
+width = 6.4
+
+[node name="ChumsTollBridge3" type="Node3D" parent="Props" unique_id=767220971 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 135.75, 0.50, -10.00)
+length = 37.47
+width = 6.4
+
+[node name="ChumsTollBridge4" type="Node3D" parent="Props" unique_id=40970987 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 173.25, 0.50, -10.00)
+length = 37.47
+width = 6.4
+
+[node name="ChumsBar" type="Node3D" parent="Props" unique_id=1229799008 instance=ExtResource("3_r3")]
+transform = Transform3D(0.00000, 0, 1.05000, 0, 1.05000, 0, -1.05000, 0, 0.00000, 23.00, 0.01, -10.00)
+
+[node name="ChumsHouse" type="Node3D" parent="Props" unique_id=429845519 instance=ExtResource("4_r4")]
+transform = Transform3D(1.57569, 0, 0.27784, 0, 1.60000, 0, -0.27784, 0, 1.57569, 9.00, 0.03, -29.00)
+
+[node name="CrateB1" type="Node3D" parent="Props" unique_id=838896989 instance=ExtResource("5_r5")]
+transform = Transform3D(1.28025, 0, 0.22574, 0, 1.30000, 0, -0.22574, 0, 1.28025, 18.00, 0.02, -19.00)
+
+[node name="BarrelA1" type="Node3D" parent="Props" unique_id=1398168481 instance=ExtResource("6_r6")]
+transform = Transform3D(1.28025, 0, 0.22574, 0, 1.30000, 0, -0.22574, 0, 1.28025, 16.40, 0.02, -20.40)
+
+[node name="Bench1" type="Node3D" parent="Props" unique_id=241421105 instance=ExtResource("7_r7")]
+transform = Transform3D(1.40000, 0, 0.00000, 0, 1.40000, 0, -0.00000, 0, 1.40000, 5.00, 0.04, -19.60)
+
+[node name="LitCampfire1" type="Node3D" parent="Props" unique_id=1264169690 instance=ExtResource("8_r8")]
+transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, 3.00, 0.04, -21.00)
+
+[node name="Stool1" type="Node3D" parent="Props" unique_id=1595590306 instance=ExtResource("9_r9")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 2.16, 0.04, -23.46)
+
+[node name="StumpA1" type="Node3D" parent="Props" unique_id=908492041 instance=ExtResource("10_r10")]
+transform = Transform3D(0.27362, 0, 0.75175, 0, 0.80000, 0, -0.75175, 0, 0.27362, 0.67, 0.05, -19.85)
+
+[node name="Stool2" type="Node3D" parent="Props" unique_id=134785369 instance=ExtResource("9_r9")]
+transform = Transform3D(-0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, -0.84265, 4.44, 0.04, -18.84)
+
+[node name="Torch1" type="Node3D" parent="Props" unique_id=1544830642 instance=ExtResource("11_r11")]
+transform = Transform3D(0.58070, 0, -0.81412, 0, 1.00000, 0, 0.81412, 0, 0.58070, 18.00, 0.02, -3.50)
+
+[node name="Torch2" type="Node3D" parent="Props" unique_id=830513437 instance=ExtResource("11_r11")]
+transform = Transform3D(-0.97237, 0, 0.23345, 0, 1.00000, 0, -0.23345, 0, -0.97237, 18.00, 0.02, -16.50)
+
+[node name="Torch3" type="Node3D" parent="Props" unique_id=627679455 instance=ExtResource("11_r11")]
+transform = Transform3D(-0.98163, 0, 0.19081, 0, 1.00000, 0, -0.19081, 0, -0.98163, 36.00, 0.00, -5.00)
+
+[node name="Torch4" type="Node3D" parent="Props" unique_id=1792200265 instance=ExtResource("11_r11")]
+transform = Transform3D(0.93358, 0, -0.35837, 0, 1.00000, 0, 0.35837, 0, 0.93358, 36.00, 0.00, -15.00)
+
+[node name="LogFallen1" type="Node3D" parent="Props" unique_id=1841365605 instance=ExtResource("12_r12")]
+transform = Transform3D(0.20876, 0, 1.48540, 0, 1.50000, 0, -1.48540, 0, 0.20876, 191.09, -0.28, -121.50)
+walk_through = true
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=337996051 instance=ExtResource("13_r13")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/grass_clump_a", "plants/shrub_b", "trees/birch_a", "wood/stump_tall")
+things = PackedFloat32Array(3, -67.9, -0.04, 47.5, 135, 1.02, 2, -67.0, -0.04, 37.4, 283, 1.19, 2, -91.5, -0.04, -1.6, 219, 1.04, 2, -80.5, -0.04, 1.4, 5, 1.27, 2, -83.3, -0.04, -5.5, 163, 1.20, 1, -90.7, -0.04, 2.4, 255, 1.30, 0, -54.0, -0.04, 44.9, 3, 0.85, 0, -60.0, -0.04, 35.8, 307, 1.29, 0, -67.2, -0.04, 11.4, 237, 0.89)
+
+[node name="Markers" type="Node3D" parent="." unique_id=540379072]
+
+[node name="Chum" type="Node3D" parent="Markers" unique_id=684853229 instance=ExtResource("14_r14")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 0.01, -15.40)
+resident = "tollkeeper"
+
+[node name="RegChumsToll1" type="Node3D" parent="Markers" unique_id=1050222417 instance=ExtResource("15_r15")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 32.00, 0.00, -10.00)
+region = "chums_toll"

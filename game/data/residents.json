@@ -211,6 +211,172 @@
 			"look": {"body": "halfling_m", "wool": "2b2b30", "hair": "c8c0b0", "skin": "d39a76"},
 			"hello": "Lessons are knots. I can untie them, all of them, but the rope is never quite as long afterwards.",
 			"topics": {}
+		},
+		"sawyer": {
+			"title": "Hob  ·  Sawyer",
+			"cut": "reed",
+			"size": [1.12, 1.02, 1.12],
+			"look": {"body": "human", "wool": "6f5a3a", "hair": "5a3420", "skin": "c48a68"},
+			"hello": "Mind the ruts. Every tree that stood on this hill went down it, one at a time, and I know where most of them ended up.",
+			"topics": {
+				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {rostock} by the end of the summer.",
+				"What do you cut now?": "Less. Hob’s rule: leave every tenth tree, and leave the ones the woodpeckers argue over."
+			}
+		},
+		"alewife": {
+			"title": "Marra  ·  Alewife",
+			"cut": "host",
+			"size": [1.08, 0.96, 1.08],
+			"look": {"body": "dwarf_f", "wool": "8a4a32", "hair": "b5532a", "skin": "d9a17c"},
+			"hello": "Boots off if they’re wet, on if they’re not. You’ve walked from the coast? Then the first cup is on the house and the second is on your conscience.",
+			"topics": {
+				"What’s out in the woods?": "Wolves, in the deep spruce. They’ll walk round you a good while before they try you. Stand where you can see them all, and don’t run. Running is how they decide.",
+				"Any roads east?": "The timber road, from the camp down to {rostock}. Nine minutes, if nothing stops you to talk."
+			}
+		},
+		"watchman": {
+			"title": "Tam  ·  Tower watch",
+			"cut": "factor",
+			"size": [0.94, 1.04, 0.94],
+			"look": {"body": "halfling_m", "wool": "45566b", "hair": "3a2a1c", "skin": "d3a27e"},
+			"hello": "Shh. Hear that whistle on the moor? Marmots. They saw something before I did. They always do.",
+			"topics": {
+				"What do you watch for?": "Smoke, mostly. A bear once. She stood up, so I sat down, and we both felt better.",
+				"What’s to the north?": "Moor, then water. Five lakes in a row, joined like beads. {longreach} is the long one."
+			}
+		},
+		"logboss": {
+			"title": "Brannoch  ·  Log boss",
+			"cut": "host",
+			"size": [1.2, 1.06, 1.2],
+			"look": {"body": "dwarf_m", "wool": "7a3426", "hair": "7b3b1e", "skin": "c98a68"},
+			"hello": "You’re standing where {rostock} started. We rolled her into the river here, one trunk after another, and let the water do the walking.",
+			"topics": {
+				"How did you float the logs?": "Snowmelt. Chain them up, shout, and get out of the way. Down Saint Jonn’s River, then Aroo’s. Greta’s people caught them on the east bank above {tollboard}.",
+				"Why build a fort at all?": "Because the crews in the Blackspruce stopped coming back for supper. So the next thing we built had walls."
+			}
+		},
+		"sergeant": {
+			"title": "Rook  ·  Gate sergeant",
+			"cut": "factor",
+			"size": [1.14, 1.06, 1.14],
+			"look": {"body": "human", "wool": "5d2c28", "hair": "22201e", "skin": "8a5a3e"},
+			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
+			"topics": {
+				"Tell me about the walls.": "Cedarhearth pine. Floated down two rivers, sawn at the mill by {tollboard}, carted here with an escort. Every trunk taller than it needs to be. I asked for that.",
+				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company."
+			}
+		},
+		"armourer": {
+			"title": "Petra  ·  Armourer",
+			"cut": "reed",
+			"size": [1.1, 0.98, 1.1],
+			"look": {"body": "dwarf_f", "wool": "3e3a38", "hair": "d8a24a", "skin": "b9805e"},
+			"hello": "If it’s dented, I can fix it. If it’s bitten through, tell me what did it and how big its mouth was.",
+			"topics": {
+				"What does the damage here?": "Boar. They only know one direction. Step aside at the last moment and let them meet a tree. Then you hit them.",
+				"Redjaw?": "One is a nuisance. It sees you, and it runs home, and then there are nine. Don’t let it get home."
+			}
+		},
+		"quartermaster": {
+			"title": "Oswin  ·  Quartermaster",
+			"cut": "loom",
+			"size": [1.02, 0.97, 1.02],
+			"look": {"body": "halfling_m", "wool": "6a6a48", "hair": "8b8b86", "skin": "d9a98a"},
+			"hello": "Rope, pitch, salt pork, blankets. Everything here arrived on somebody’s back, so I count it twice.",
+			"topics": {
+				"Why four blockhouses?": "So that every wall has two of them looking along it. The top floor leans out so you can see your own feet, and whatever is chewing on them.",
+				"Quiet posting?": "I had one of those once. Lovely. Nobody to blame for anything."
+			}
+		},
+		"boatwright": {
+			"title": "Isk  ·  Boatwright",
+			"cut": "reed",
+			"size": [0.96, 1.05, 0.96],
+			"look": {"body": "elf", "wool": "4c6a5c", "hair": "2c241c", "skin": "c99a72"},
+			"hello": "Tide doesn’t come this far in, but the marsh breathes all the same. Everything here stands on legs, me included.",
+			"topics": {
+				"Can I walk across {shingle_ford}?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
+				"Glowing?": "Wisps. They back away as you come on, always just a little further. Look where you’re putting your feet, not where they’re putting theirs."
+			}
+		},
+		"herbwife": {
+			"title": "Nettie  ·  Herbwife",
+			"cut": "care",
+			"size": [0.98, 0.95, 0.98],
+			"look": {"body": "halfling_f", "wool": "6c7d3f", "hair": "c4b49a", "skin": "e0ab8c"},
+			"hello": "Sit up on the boards. The mud has toads in it, and the toads have opinions.",
+			"topics": {
+				"How do I handle the toads?": "They crouch before they jump. When you see it crouch, be somewhere else. After, it sits there wondering where you went.",
+				"What grows here?": "Everything that bites, and next to each one the thing that cures it. The marsh is fair like that."
+			}
+		},
+		"eelcatcher": {
+			"title": "Dov  ·  Eel catcher",
+			"cut": "reed",
+			"size": [1.0, 1.0, 1.0],
+			"look": {"body": "human", "wool": "4a4f58", "hair": "6a5a48", "skin": "a8734f"},
+			"hello": "Don’t mind the heron. He was here first and he’s better at it.",
+			"topics": {
+				"Any tips?": "Stand still. Then stand stiller. Walk soft and half of what lives here won’t trouble to leave.",
+				"What’s south of here?": "Trees. The old hunters’ path goes in. There’s a bear in there with a scar and a name."
+			}
+		},
+		"tollkeeper": {
+			"title": "Chum  ·  Tollkeeper",
+			"cut": "host",
+			"size": [1.22, 0.94, 1.22],
+			"look": {"body": "dwarf_m", "wool": "77643a", "hair": "9a9088", "skin": "d08f6a"},
+			"hello": "Welcome to {tollboard}. The toll is one friendly word. I’ve been offered less.",
+			"topics": {
+				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {rostock}, that is, the whole of it, wet and in the wrong order.",
+				"Why is it guarded?": "Everything west of here sleeps at night because everything east of here has to come past me."
+			}
+		},
+		"millwright": {
+			"title": "Greta  ·  Millwright",
+			"cut": "reed",
+			"size": [1.06, 1.03, 1.06],
+			"look": {"body": "human", "wool": "8a5b34", "hair": "c79a55", "skin": "d3a07a"},
+			"hello": "Stand clear of the skids. We don’t lose fingers here, but only because I shout.",
+			"topics": {
+				"What was this place for?": "One thing. Brannoch’s crew sent the trees down two rivers. We pulled them out at this bend, dried them, squared them, and carted them up the road to be {rostock}.",
+				"How much timber was it?": "Two thousand trunks for the stockade and the same again for the blockhouses. You can still find the ones that sank. The eels are very well housed.",
+				"And now?": "Repairs. Something leans on those walls most nights. So we keep the saw sharp."
+			}
+		},
+		"bridgewarden": {
+			"title": "Aldous  ·  Bridge warden",
+			"cut": "care",
+			"size": [0.95, 1.06, 0.95],
+			"look": {"body": "elf", "wool": "55606a", "hair": "d8d2c4", "skin": "d9a98a"},
+			"hello": "This is {heron_steps}. Jonn wasn’t a saint. He was a lumberjack who wouldn’t go round.",
+			"topics": {
+				"Tell me about Jonn.": "They told him the river couldn’t be bridged here. He said he’d heard that about rivers. Then he helped raise {rostock}, and wouldn’t go round that either.",
+				"Which way is Cedarhearth?": "Across, then follow the ruts north and uphill. When the trees stop, you’re close."
+			}
+		},
+		"halfway": {
+			"title": "Mab  ·  Halfway fire",
+			"cut": "host",
+			"size": [1.04, 0.92, 1.04],
+			"look": {"body": "halfling_f", "wool": "9a5a3a", "hair": "5b3a26", "skin": "c98a68"},
+			"hello": "Halfway to anywhere, this is. I keep the kettle on for people who’ve just realised how far it is.",
+			"topics": {
+				"How far to the river?": "Two minutes to {tollboard}. Four more to {rostock}, with the mill on your left as you come off the bridge.",
+				"Is it safe out here?": "By day. The deer will tell you. When every head comes up at once, look where they’re looking."
+			}
+		},
+		"collier": {
+			"title": "Wynn  ·  Charcoal burner",
+			"cut": "reed",
+			"size": [0.92, 1.03, 0.92],
+			"look": {"body": "human", "wool": "2f2c2a", "hair": "1d1a18", "skin": "9a6a4c"},
+			"hello": "Smoke keeps the wolves thinking. I don’t mind what it keeps you.",
+			"topics": {
+				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",
+				"Seen the big bear?": "Old Marrow. West of here, under the crags. If he stands up, stop. If he huffs, back away. If he comes on and pulls up short, that was the polite one."
+			}
 		}
 	}
 }

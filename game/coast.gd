@@ -5,7 +5,11 @@ const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
 var fight = Encounter.new(motion)
 var hud = preload("res://hud.gd").new()
-var creatures := []
+# The creatures in sight, by their place in the roster, and the models that
+# are waiting for the next one, by variant (0.46).
+var creatures := {}
+var stable := {}
+var serving := false         # the host's own scene draws nothing
 var land = preload("res://landscape.gd").new()
 var camera := Camera3D.new()
 var hero := preload("res://traveler.gd").new()
@@ -97,7 +101,7 @@ func _ready():
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
-	var serving: bool = net!=null and net.name=="Host"
+	serving = net!=null and net.name=="Host"
 	neighbors.populate(land,not serving)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
@@ -136,15 +140,6 @@ func _ready():
 		var glint = land.part(streak,BoxMesh.new(),Vector3(-sin(a)*1.07,0,-cos(a)*1.07),Vector3(.13,.012+i*.006,.012+i*.008),"fff2b4")
 		glint.rotation.y = a
 		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	for creature in fight.actors:
-		# The server draws nothing for creatures from workshop tiles.
-		if creature.tile and serving:
-			creatures.append(null)
-			continue
-		var model = preload("res://beast.gd").new()
-		add_child(model)
-		model.visible = false
-		creatures.append(model)
 	add_child(hud)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -508,6 +503,7 @@ func _physics_process(dt: float):
 	if net:
 		net.play(heading,dt)
 		return
+	fight.roster.hour = clock.hour
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -607,6 +603,44 @@ func place_helper():
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	fight.log_event("A helper waits here. F10 beside them sends them away.")
 
+# Models only for the creatures in sight: the region holds thousands. Beyond
+# the farthest corner at full zoom they go on living without being posed.
+const SIGHT := 46.0
+func show_creatures(dt: float):
+	if serving:
+		return
+	var seen := {}
+	for animal in fight.roster.list if net else fight.rouse([motion.point]):
+		if animal.hidden or motion.point.distance_squared_to(animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+			continue
+		if animal.health<=0 and animal.dead_time>=1.0:
+			continue
+		var model = creatures.get(animal.place)
+		# A new one of its kind may have come back in its place.
+		if model and model.get_meta("form")!=animal.definition.id:
+			put_away(animal.place)
+			model = null
+		if not model:
+			var idle: Array = stable.get_or_add(animal.definition.id,[])
+			model = idle.pop_back() if idle else null
+			if not model:
+				model = preload("res://beast.gd").new()
+				model.set_meta("form",animal.definition.id)
+				add_child(model)
+			creatures[animal.place] = model
+		seen[animal.place] = true
+		model.show_state(animal,land,dt)
+	for place in creatures.keys():
+		if not seen.has(place):
+			put_away(place)
+
+func put_away(place: int):
+	var model = creatures[place]
+	model.visible = false
+	model.reset_stride()
+	creatures.erase(place)
+	stable[model.get_meta("form")].append(model)
+
 func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
@@ -618,15 +652,7 @@ func present(travel: Vector2, dt: float):
 		helper.visible = helper_level==motion.storey
 		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
-	for i in creatures.size():
-		var animal = fight.actors[i]
-		# Beyond the farthest corner at max zoom, keep simulating without posing.
-		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42 or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
-			if creatures[i].visible:
-				creatures[i].visible = false
-				creatures[i].reset_stride()
-		else:
-			creatures[i].show_state(animal,land,dt)
+	show_creatures(dt)
 	hud.queue_redraw()
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
@@ -758,8 +784,8 @@ func reset(wipe: bool):
 	hud.fight = fight
 	tending = false
 	age = 0
-	for model in creatures:
-		model.reset_stride()
+	for place in creatures.keys():
+		put_away(place)
 	if wipe:
 		var path := book.file if book.file else save_path
 		book = Wardrobe.new()
@@ -825,7 +851,7 @@ func collect():
 	persist()
 
 func safe() -> bool:
-	return motion.storey==0 and motion.point.distance_to(World.FONT)<=World.REST and not threatened()
+	return motion.storey==0 and motion.point.distance_to(motion.map.near_font(motion.point))<=World.REST and not threatened()
 
 func interact():
 	if net:
@@ -894,7 +920,7 @@ func update_actions(dt: float):
 	action.text = prompt
 
 func threatened() -> bool:
-	return motion.storey==0 and fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
+	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
 
 func converse(id: String):
 	survey(false)

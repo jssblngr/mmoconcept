@@ -18,6 +18,8 @@ const SHORE := .71
 const FORMAT := 2
 # Travellers rest at the font within this distance.
 const REST := 2.75
+# Fonts stand in settlements, and settlements are a real walk apart (0.46).
+const FONTS_APART := 600.0
 
 class Tile:
 	var key: Vector2i
@@ -683,12 +685,25 @@ func arrival() -> Variant:
 func tiled() -> bool:
 	return not fonts.is_empty()
 
+# Since 0.46 there are several fonts. Home is the one beside the arrival
+# marker: where a new traveller wakes.
 func font_point() -> Vector2:
 	if fonts:
-		return fonts[0].at
+		return near_font(arrivals[0].at if arrivals else fonts[0].at)
 	if arrivals:
 		return arrivals[0].at
 	return extent.get_center()
+
+# The font nearest a place: where someone who falls there comes back to.
+func near_font(p: Vector2) -> Vector2:
+	var best := font_point() if fonts.is_empty() else Vector2.ZERO
+	var least := INF
+	for f in fonts:
+		var d: float = p.distance_squared_to(f.at)
+		if d<least:
+			least = d
+			best = f.at
+	return best
 
 func start_point() -> Vector2:
 	return arrivals[0].at if arrivals else font_point()
@@ -762,11 +777,10 @@ func check() -> Array[String]:
 	for a in arrivals:
 		if blocked(a.at):
 			found.append('%s, arrival marker "%s" stands on water or cliff. Move it onto open ground.' % [label(a.tile),a.name])
-	if fonts.size()>1:
-		var spots := []
-		for f in fonts:
-			spots.append('"%s" in %s' % [f.name,label(f.tile)])
-		found.append("world/tiles: there are %d font markers (%s). Keep one: it is where everyone rests and returns." % [fonts.size(),", ".join(spots)])
+	for i in fonts.size():
+		for j in i:
+			if fonts[i].at.distance_to(fonts[j].at)<FONTS_APART:
+				found.append('world/tiles: font markers "%s" in %s and "%s" in %s are %.0f m apart. Give each settlement one font, at least %d m from the next.' % [fonts[j].name,label(fonts[j].tile),fonts[i].name,label(fonts[i].tile),fonts[i].at.distance_to(fonts[j].at),FONTS_APART])
 	for f in fonts:
 		if blocked(f.at):
 			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
@@ -786,8 +800,8 @@ func check() -> Array[String]:
 	else:
 		if arrivals.is_empty():
 			found.append('world/tiles: there is a font marker ("%s" in %s) but no arrival marker, so nobody would know where to appear. Put one arrival marker beside the font.' % [fonts[0].name,label(fonts[0].tile)])
-		elif arrivals[0].at.distance_to(fonts[0].at)>REST-.25:
-			found.append('%s, arrival marker "%s" is %.1f m from the font. Travellers who return to the font appear there, so put it within %.1f m of the font marker, where they can rest at once.' % [label(arrivals[0].tile),arrivals[0].name,arrivals[0].at.distance_to(fonts[0].at),REST-.25])
+		elif arrivals[0].at.distance_to(font_point())>REST-.25:
+			found.append('%s, arrival marker "%s" is %.1f m from the font. Travellers who return to the font appear there, so put it within %.1f m of the font marker, where they can rest at once.' % [label(arrivals[0].tile),arrivals[0].name,arrivals[0].at.distance_to(font_point()),REST-.25])
 	return found
 
 static func guess(Checker,word: String,options: Array) -> String:

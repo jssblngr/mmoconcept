@@ -20,7 +20,18 @@
 		"stoat_fur": {"title": "Stoat fur", "slot": "", "note": "A sleek strip, tawny on top and cream below.", "color": "c89058"},
 		"quill": {"title": "Strider quill", "slot": "", "note": "A long hollow feather-spine, stiff as a reed.", "color": "a8b0b8"},
 		"hound_hide": {"title": "Hound hide", "slot": "", "note": "Thick, dun and hard-wearing.", "color": "8a6c4c"},
-		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"}
+		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"},
+		"venison": {"title": "Haunch of venison", "slot": "", "note": "Dark, lean and heavier than it looks.", "color": "8a3f35"},
+		"antler": {"title": "Shed antler", "slot": "", "note": "Six points, and a grip as if made for a knife.", "color": "cdb58c"},
+		"fox_pelt": {"title": "Fox pelt", "slot": "", "note": "Red as a hearth, white at the tip.", "color": "c4602c"},
+		"feather": {"title": "Barred feather", "slot": "", "note": "Brown, cream and brown again. It was very good at hiding.", "color": "b09a78"},
+		"tusk": {"title": "Boar tusk", "slot": "", "note": "Curved like a bad mood.", "color": "e4dcc4"},
+		"bear_hide": {"title": "Bear hide", "slot": "", "note": "It takes two to carry and one brave one to fetch.", "color": "5a3d2a"},
+		"wolf_pelt": {"title": "Wolf pelt", "slot": "", "note": "Grey on grey, and warm against the wind.", "color": "83868a"},
+		"seal_oil": {"title": "Seal oil", "slot": "", "note": "Burns clean, smells otherwise.", "color": "d8c47a"},
+		"toad_gland": {"title": "Toad gland", "slot": "", "note": "Do not lick. People ask.", "color": "7d8f3a"},
+		"chitin": {"title": "Redjaw chitin", "slot": "", "note": "A curved red plate, light and hard as horn.", "color": "a8452c"},
+		"wisplight": {"title": "Wisplight", "slot": "", "note": "A bead of cold light that never quite sits still.", "color": "bfe8d8"}
 	},
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 	"shops": {
@@ -29,6 +40,6 @@
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5}
 	},
-	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4},
+	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "chitin": 4, "wisplight": 5},
 	"first_pay": 3
 }

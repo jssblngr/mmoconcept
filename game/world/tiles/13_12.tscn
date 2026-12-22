@@ -1,8 +1,139 @@
 [gd_scene format=3 uid="uid://7wwvmn8a495o0"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="9_r9"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
 
 [node name="Tile" type="Node3D" unique_id=6596933]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1903546848]
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=564418409 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.47458, 0, 1.11804, 0, 1.21459, 0, -1.11804, 0, -0.47458, 146.61, 12.56, -13.22)
+
+[node name="SpruceA1" type="Node3D" parent="Props" unique_id=123496702 instance=ExtResource("3_r3")]
+transform = Transform3D(0.71863, 0, -0.50319, 0, 0.87729, 0, 0.50319, 0, 0.71863, 58.96, 12.06, -163.85)
+
+[node name="SpruceC1" type="Node3D" parent="Props" unique_id=1576771206 instance=ExtResource("4_r4")]
+transform = Transform3D(0.19105, 0, 1.35939, 0, 1.37275, 0, -1.35939, 0, 0.19105, 71.49, 12.03, -168.21)
+
+[node name="BirchA1" type="Node3D" parent="Props" unique_id=1604726968 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.01641, 0, -0.66006, 0, 1.21193, 0, 0.66006, 0, -1.01641, 63.45, 12.06, -160.52)
+
+[node name="SpruceC2" type="Node3D" parent="Props" unique_id=1388783635 instance=ExtResource("4_r4")]
+transform = Transform3D(0.49116, 0, -1.05330, 0, 1.16219, 0, 1.05330, 0, 0.49116, 54.92, 12.02, -172.42)
+
+[node name="BirchA2" type="Node3D" parent="Props" unique_id=659975003 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.11276, 0, -0.72263, 0, 1.32681, 0, 0.72263, 0, -1.11276, 55.79, 12.06, -159.57)
+
+[node name="SpruceA2" type="Node3D" parent="Props" unique_id=1650718732 instance=ExtResource("3_r3")]
+transform = Transform3D(0.78194, 0, -0.36462, 0, 0.86277, 0, 0.36462, 0, 0.78194, 67.91, 12.02, -172.04)
+
+[node name="ShrubB1" type="Node3D" parent="Props" unique_id=1491455092 instance=ExtResource("6_r6")]
+transform = Transform3D(0.78907, 0, -1.61783, 0, 1.80000, 0, 1.61783, 0, 0.78907, 61.01, 12.03, -172.12)
+walk_through = true
+
+[node name="BirchA3" type="Node3D" parent="Props" unique_id=521737309 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.75745, 0, 1.26061, 0, 1.47067, 0, -1.26061, 0, -0.75745, 151.38, 11.99, -97.55)
+
+[node name="SpruceB1" type="Node3D" parent="Props" unique_id=1278252220 instance=ExtResource("7_r7")]
+transform = Transform3D(1.22157, 0, 0.44461, 0, 1.29997, 0, -0.44461, 0, 1.22157, 146.90, 12.27, -78.04)
+
+[node name="BirchA4" type="Node3D" parent="Props" unique_id=1506226566 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.37667, 0, -1.23204, 0, 1.28833, 0, 1.23204, 0, -0.37667, 140.42, 12.14, -83.30)
+
+[node name="BirchA5" type="Node3D" parent="Props" unique_id=1546192824 instance=ExtResource("5_r5")]
+transform = Transform3D(0.60066, 0, 1.48668, 0, 1.60343, 0, -1.48668, 0, 0.60066, 157.50, 12.27, -83.35)
+
+[node name="ShrubB2" type="Node3D" parent="Props" unique_id=257556783 instance=ExtResource("6_r6")]
+transform = Transform3D(-1.80000, 0, 0.00000, 0, 1.80000, 0, -0.00000, 0, -1.80000, 146.79, 12.08, -90.95)
+walk_through = true
+
+[node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=61143065 instance=ExtResource("8_r8")]
+transform = Transform3D(1.31626, 0, -0.95632, 0, 1.62699, 0, 0.95632, 0, 1.31626, 41.61, 11.91, -181.59)
+
+[node name="MossyRockE2" type="Node3D" parent="Props" unique_id=1756453527 instance=ExtResource("2_r2")]
+transform = Transform3D(0.10384, 0, 1.18689, 0, 1.19142, 0, -1.18689, 0, 0.10384, 5.04, 8.71, -62.15)
+
+[node name="MossyRockE3" type="Node3D" parent="Props" unique_id=331963737 instance=ExtResource("2_r2")]
+transform = Transform3D(0.11752, 0, 1.34329, 0, 1.34843, 0, -1.34329, 0, 0.11752, 183.54, 12.94, -61.47)
+
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=280524649 instance=ExtResource("9_r9")]
+transform = Transform3D(-0.28995, 0, 1.36411, 0, 1.39459, 0, -1.36411, 0, -0.28995, 155.24, 11.67, -115.29)
+
+[node name="MossyRockE4" type="Node3D" parent="Props" unique_id=511972636 instance=ExtResource("2_r2")]
+transform = Transform3D(-1.05269, 0, -0.98165, 0, 1.43937, 0, 0.98165, 0, -1.05269, 37.93, 9.89, -70.24)
+
+[node name="MossyRockE5" type="Node3D" parent="Props" unique_id=1065417409 instance=ExtResource("2_r2")]
+transform = Transform3D(0.69248, 0, 0.62351, 0, 0.93182, 0, -0.62351, 0, 0.69248, 8.22, 11.41, -148.67)
+
+[node name="SpruceA3" type="Node3D" parent="Props" unique_id=206381504 instance=ExtResource("3_r3")]
+transform = Transform3D(0.14544, 0, 1.03484, 0, 1.04501, 0, -1.03484, 0, 0.14544, 171.05, 12.21, -88.51)
+
+[node name="BirchA6" type="Node3D" parent="Props" unique_id=495837095 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00382, 0, -0.84231, 0, 1.31040, 0, 0.84231, 0, 1.00382, 177.63, 12.62, -72.81)
+
+[node name="BirchA7" type="Node3D" parent="Props" unique_id=945788738 instance=ExtResource("5_r5")]
+transform = Transform3D(-1.56285, 0, -0.30379, 0, 1.59210, 0, 0.30379, 0, -1.56285, 188.17, 12.35, -84.29)
+
+[node name="SpruceA4" type="Node3D" parent="Props" unique_id=1674714180 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.41920, 0, 0.78840, 0, 0.89292, 0, -0.78840, 0, -0.41920, 178.46, 12.25, -87.65)
+
+[node name="ShrubB3" type="Node3D" parent="Props" unique_id=240412863 instance=ExtResource("6_r6")]
+transform = Transform3D(0.09420, 0, -1.79753, 0, 1.80000, 0, 1.79753, 0, 0.09420, 180.37, 12.52, -77.40)
+walk_through = true
+
+[node name="MossyRockB2" type="Node3D" parent="Props" unique_id=1711351050 instance=ExtResource("9_r9")]
+transform = Transform3D(0.82531, 0, -0.26816, 0, 0.86778, 0, 0.26816, 0, 0.82531, 69.91, 10.19, -47.53)
+
+[node name="MossyRockB3" type="Node3D" parent="Props" unique_id=124347906 instance=ExtResource("9_r9")]
+transform = Transform3D(0.35300, 0, -0.72375, 0, 0.80525, 0, 0.72375, 0, 0.35300, 163.80, 13.07, -11.03)
+
+[node name="BirchA8" type="Node3D" parent="Props" unique_id=1564852911 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.10732, 0, 1.02113, 0, 1.02675, 0, -1.02113, 0, -0.10732, 170.04, 11.38, -124.35)
+
+[node name="BirchA9" type="Node3D" parent="Props" unique_id=101337097 instance=ExtResource("5_r5")]
+transform = Transform3D(1.03323, 0, -0.62083, 0, 1.20540, 0, 0.62083, 0, 1.03323, 162.08, 11.44, -124.99)
+
+[node name="SpruceA5" type="Node3D" parent="Props" unique_id=72765031 instance=ExtResource("3_r3")]
+transform = Transform3D(0.10777, 0, -1.54113, 0, 1.54489, 0, 1.54113, 0, 0.10777, 148.54, 11.72, -114.28)
+
+[node name="SpruceA6" type="Node3D" parent="Props" unique_id=611085936 instance=ExtResource("3_r3")]
+transform = Transform3D(0.86788, 0, -0.29883, 0, 0.91789, 0, 0.29883, 0, 0.86788, 165.58, 11.88, -102.61)
+
+[node name="MossyRockE6" type="Node3D" parent="Props" unique_id=66038816 instance=ExtResource("2_r2")]
+transform = Transform3D(0.56450, 0, -1.32987, 0, 1.44472, 0, 1.32987, 0, 0.56450, 88.66, 10.45, -25.54)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=90294757 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/seed_spikes", "plants/shrub_a", "plants/shrub_b", "rocks/mossy_rock_e", "trees/birch_a")
+things = PackedFloat32Array(4, -48.7, 9.66, 39.5, 91, 1.26, 1, 9.3, 11.81, -22.9, 17, 0.95, 3, -75.1, 10.14, 5.6, 31, 1.17, 3, -52.9, 11.03, -6.6, 83, 0.92, 2, 40.9, 11.91, -2.5, 114, 1.29, 2, -68.2, 11.68, -48.1, 264, 1.36, 0, -94.5, 11.26, -56.5, 0, 1.46)
+
+[node name="Markers" type="Node3D" parent="." unique_id=554310600]
+
+[node name="Meadow13_12b" type="Node3D" parent="Markers" unique_id=935882761 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 149.50, 12.44, -67.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 5
+
+[node name="Meadow13_12c" type="Node3D" parent="Markers" unique_id=101986403 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 32.50, 9.86, -73.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6
+
+[node name="Meadow13_12j" type="Node3D" parent="Markers" unique_id=1779033782 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 80.50, 11.95, -132.50)
+creature = "fox"
+variant = "red_fox"
+count = 1

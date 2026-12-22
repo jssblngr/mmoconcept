@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="5_r5"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="7_r7"]
 
 [node name="Tile" type="Node3D" unique_id=307181430]
 script = ExtResource("1_r1")
@@ -28,3 +30,22 @@ transform = Transform3D(0.70481, 0, -1.17301, 0, 1.36847, 0, 1.17301, 0, 0.70481
 
 [node name="ShoreRocksA2" type="Node3D" parent="Props" unique_id=594979485 instance=ExtResource("5_r5")]
 transform = Transform3D(-0.90471, 0, -0.93686, 0, 1.30238, 0, 0.93686, 0, -0.90471, 172.79, 0.28, -76.70)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=384609708 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("trees/birch_a")
+things = PackedFloat32Array(0, 66.2, 3.37, -10.7, 199, 1.23)
+
+[node name="Markers" type="Node3D" parent="." unique_id=554972807]
+
+[node name="Meadow3_10f" type="Node3D" parent="Markers" unique_id=1163092746 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 178.50, 3.97, -142.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 6
+
+[node name="Beach3_10j" type="Node3D" parent="Markers" unique_id=814902111 instance=ExtResource("7_r7")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.50, 0.03, -85.50)
+creature = "seal"
+variant = "grey_seal"
+count = 3

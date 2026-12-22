@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
 
 [node name="Tile" type="Node3D" unique_id=416843795]
 script = ExtResource("1_r1")
@@ -19,3 +20,11 @@ transform = Transform3D(-0.41735, 0, 1.08722, 0, 1.16457, 0, -1.08722, 0, -0.417
 
 [node name="ShoreRocksA4" type="Node3D" parent="Props" unique_id=1605729612 instance=ExtResource("2_r2")]
 transform = Transform3D(1.36333, 0, 0.14329, 0, 1.37084, 0, -0.14329, 0, 1.36333, 135.95, 0.00, -46.82)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1216402736]
+
+[node name="Beach8_30m" type="Node3D" parent="Markers" unique_id=383706801 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 77.50, 0.00, -67.50)
+creature = "gull"
+variant = "herring_gull"
+count = 4

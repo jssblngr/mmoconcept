@@ -361,7 +361,10 @@
 		[998.724,6168.527,1.865]
 	],
 	"groups": [5,5,5,5,5,5,5,5,3,5,5,5,5],
-	"dens": [],
+	"dens": [
+		{"name":"Beach5_32b","creature":"piper","count":6,"at":[1113.5,6267.5],"variant":"shore_piper"},
+		{"name":"Beach5_32p","creature":"seal","count":5,"at":[1025.5,6237.5],"variant":"grey_seal"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

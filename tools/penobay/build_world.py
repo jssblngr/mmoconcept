@@ -25,10 +25,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import frontier
+    from . import frontier, places, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
     import frontier
+    import places
+    import wilds
     from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -619,19 +621,14 @@ def populate_world(builders, land):
     prop("res://props/goods/lantern.tscn",          839.0, 2040.0, 0)
 
     # ------------------------------------------------------------------
-    # 6. WENDFORD CONCEALED WAY (Pathfinding 1) & 3 BLOCKED FRONTIER GATES
+    # 6. WENDFORD CONCEALED WAY (Pathfinding 1) & THE THREE OLD FRONTIER GATES
     # ------------------------------------------------------------------
     marker("way", 2039.0, 3720.0, "WendFord", 0, {"rank": 1, "length": 40.0, "width": 4.2})
     for ry in (3710, 3714, 3726, 3730):
         prop("res://props/plants/marsh_reeds.tscn", 2018.0, ry, ry * 7)
         prop("res://props/plants/marsh_reeds.tscn", 2061.0, ry, ry * 11)
 
-    # East Road Gate (12_20, ~2406 E, 3900 N) — toward Chum's Toll & Fort Rostock
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3900.0, 90, 1.0, "EastFrontierGate")
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3910.0, 90, 1.0)
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3890.0, 90, 1.0)
-    prop("res://props/village/signpost.tscn",        2396.0, 3906.0, -90, 1.0, "EastRoadSign")
-    prop("res://props/wood/log_fallen.tscn",         2398.0, 3892.0, 15)
+    # East Road Gate (12_20, ~2406 E, 3900 N) — toward Chum's Toll & Fort Rostock (places.py)
     marker("resident", 2260.0, 3912.0, "Wenna", 0, {"resident": "warden"})
     # Temporary Stage 1 pocket for Grell (houndwife) & frontier dens
     marker("resident", 2320.0, 3820.0, "Grell", 0, {"resident": "houndwife"})
@@ -645,9 +642,6 @@ def populate_world(builders, land):
     marker("den", 2340.0, 3660.0, "ElderMossback",  0, {"creature": "mossback", "count": 1, "variant": "elder_mossback"})
 
     # NE Road Gate (11_26, ~2290 E, 5055 N) — toward Saint Jonn's Bridge & Cedarhearth
-    prop("res://props/wood/log_fallen.tscn",         2295.0, 5055.0, -25, 1.2, "NEFrontierBarricade")
-    prop("res://props/buildings/palisade_wall.tscn", 2305.0, 5060.0, -30, 1.0)
-    prop("res://props/village/signpost.tscn",        2280.0, 5046.0, -45, 1.0, "NERoadSign")
     # Temporary Stage 1 pockets for Iri (ash) & Hesk (raiser)
     marker("resident", 2180.0, 4960.0, "Iri", 0, {"resident": "ash"})
     prop("res://props/village/tent_a.tscn", 2174.0, 4966.0, 30)
@@ -655,11 +649,6 @@ def populate_world(builders, land):
     marker("resident", 1960.0, 4422.0, "Hesk", 0, {"resident": "raiser"})
 
     # SE Road Gate (12_13, ~2340 E, 2675 N) — toward Cattail Shallows & Tamarak
-    prop("res://props/coastal/pier_planks.tscn",     2345.0, 2672.0, 25, 1.2, "BrokenBoardwalk")
-    prop("res://props/buildings/palisade_wall.tscn", 2358.0, 2668.0, 25, 1.0)
-    prop("res://props/village/signpost.tscn",        2330.0, 2684.0, 45, 1.0, "SERoadSign")
-    for k in range(6):
-        prop("res://props/plants/marsh_reeds.tscn", 2338.0 + k * 4.0, 2660.0 + (k % 2) * 5.0, k * 40)
     # Temporary Stage 1 pockets for Varn (hollow) & Oda (ringkeeper)
     marker("resident", 1980.0, 2860.0, "Varn", 0, {"resident": "hollow"})
     prop("res://props/rocks/mossy_rock_a.tscn", 1972.0, 2866.0, 25)
@@ -727,9 +716,13 @@ def populate_world(builders, land):
     for i,(x,n,r,kind) in enumerate(RAPIDS):
         broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
+    places.place(prop, marker, land, land.water)
     crags(prop, land)
-    scatter(builders, land)
-    add_wildlife(builders, land)
+    old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
+    scatter(old, land)
+    add_wildlife(old, land)
+    wilds.settle(builders, land, ALL_ROADS)
+    wilds.grow(builders, land, ALL_ROADS)
 
 
 def add_wildlife(builders, land):

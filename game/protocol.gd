@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 18
+const PROTOCOL := 19
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -163,8 +163,8 @@ static func token(code: String) -> int:
 # byte. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
-# Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
-const BEAST := 10
+# Floats per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
+const BEAST := 11
 
 static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
@@ -180,10 +180,11 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	var beasts: PackedFloat32Array = frame[2]
 	var count := beasts.size()/BEAST
-	var shown := []
-	for i in count:
-		if present.is_empty() or present[i]:
-			shown.append(i)
+	var shown: Array = frame[9] if frame.size()>9 else []
+	if frame.size()<=9:
+		for i in count:
+			if present.is_empty() or present[i]:
+				shown.append(i)
 	s.put_u16(shown.size())
 	for i in shown:
 		s.put_u32(roster[i].id)
@@ -243,6 +244,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	beasts.resize(count*BEAST)
 	var present := PackedByteArray()
 	present.resize(count)
+	var shown := []
 	for i in s.get_u16():
 		var index: int = places.get(s.get_u32(),-1)
 		for k in BEAST:
@@ -251,6 +253,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 				beasts[index*BEAST+k] = value
 		if index>=0:
 			present[index] = 1
+			shown.append(index)
 	var piles := {}
 	for i in s.get_u8():
 		var n := s.get_u32()
@@ -273,7 +276,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0])
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,shown]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
