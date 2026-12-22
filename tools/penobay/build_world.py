@@ -25,9 +25,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from .landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    from . import frontier
+    from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
-    from landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    import frontier
+    from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -48,20 +50,24 @@ FONT_POS = (1440.0, 3936.0)
 ROAD_NORTH = [
     (1440, 3972), (1460, 4120), (1560, 4340), (1680, 4560), (1712,4618), (1748,4669),
     (1850, 4780), (2080, 4940), (2320, 5060),  # NE Gate @ 11_26
-    (2750, 5140), (3260, 5180),                # Saint Jonn's Bridge
-    (3600, 5650), (3780, 6250), (3860, 6720),  # Cedarhearth
 ]
+# On past the old frontier (frontier.py): Saint Jonn's Bridge, Cedarhearth.
+ROAD_NORTH += frontier.laid([ROAD_NORTH[-1]]+frontier.NORTH,61)[1:]
 ROAD_EAST = [
     (1498, 3952), (1523, 3949), (1580, 3936), (1760, 3930), (2000, 3915),
     (2240, 3905), (2420, 3900),                # East Gate @ 12_20
-    (3100, 3880), (3900, 3860), (4750, 3840),  # Chum's Toll
-    (5280, 3840),                              # Fort Rostock
 ]
+# Chum's Toll, then Fort Rostock.
+ROAD_EAST += frontier.laid([ROAD_EAST[-1]]+frontier.EAST,62)[1:]
 ROAD_SOUTH = [
     (1440, 3900), (1465, 3720), (1560, 3480), (1680, 3220),
     (1840, 2980), (2100, 2800), (2350, 2680),  # SE Gate @ 12_13
-    (2950, 2380), (3650, 2060), (4380, 1760),  # Tamarak
 ]
+# Down through the marsh to Tamarak.
+ROAD_SOUTH += frontier.laid([ROAD_SOUTH[-1]]+frontier.SOUTH,63)[1:]
+ROAD_RIM = frontier.laid(frontier.RIM,64)
+ROAD_TIMBER = frontier.laid(frontier.TIMBER,65)
+FOOTPATHS = [frontier.wind(line,70+i,1.6) for i,(line,_) in enumerate(frontier.TRAILS)]
 TRAIL_NORTH_BEACH = [
     (1408,3955),(1345,4050),(1250,4200),(1209,4342),(1130,4475),
     (1101,4598),(1026,4720),(972,4845),(945,5008),(1009,5210),
@@ -117,34 +123,18 @@ ALL_ROADS = [
     (TRAIL_SOUTH_BEACH, 3.8),
     (ROAD_NORTH_FARM_SPUR, 3.5),
     (ROAD_SOUTH_FARM_SPUR, 3.5),
+    (ROAD_RIM, 3.0),
+    (ROAD_TIMBER, 3.6),
+    *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
 ]
 
-# Stage 1 playable tile set (x, y) — 236 tiles covering all Stage 1 POIs + 1-tile closure border
-def stage1_tiles():
-    keys = set()
-    # South Beach, Smuggler's Rest (4_10), Ebbrock (3_10 and 4_10), SE Gate (12_13)
-    for y in range(9, 14):
-        for x in range(2, 14):
-            keys.add((x, y))
-    # South Farms (7_14..10_17) & South Beach
-    for y in range(14, 19):
-        for x in range(4, 14):
-            keys.add((x, y))
-    # Pebblewick (6_20..7_20), Open Meadow (8_20), East Gate (12_20)
-    for y in range(19, 22):
-        for x in range(5, 14):
-            keys.add((x, y))
-    # North Farms (7_22..10_25), Redjaw burrows (8_25..9_25), NE Gate (11_26)
-    for y in range(22, 27):
-        for x in range(4, 14):
-            keys.add((x, y))
-    # North Beach & Moonpool Basin (7_31)
-    for y in range(27, 34):
-        for x in range(4, 11):
-            keys.add((x, y))
-    return sorted(keys, key=lambda k: (k[1], k[0]))
-
-STAGE1_SET = set(stage1_tiles())
+# Width and depth of each stand in the first corner. Deciduous shelter belts
+# dominate by South Farms, with denser spruce across the southern ridges.
+WOODS = [(1250,3270,188,191),(1360,3380,139,143),(1550,2730,260,176),
+         (1280,2160,264,243),(1660,2090,288,241),(1500,2460,198,190),
+         (2065,4280,163,216),(2290,3740,139,231),(1870,5660,135,138),
+         (1190,5170,165,120),(1370,4500,125,203),(1790,4140,92,120),
+         (1100,4220,117,117),(1920,3330,76,147),(1720,4750,85,97)]
 
 # Godot .tscn Writer Helpers
 # ---------------------------------------------------------------------------
@@ -907,13 +897,6 @@ def scatter(builders, land):
             r = 21 if "/markers/" in rp else 8 if "buildings/" in rp else 4
             draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
 
-    # Width and depth of each stand. Deciduous shelter belts dominate by
-    # South Farms, with denser spruce across the southern and eastern ridges.
-    woods = [(1250,3270,188,191),(1360,3380,139,143),(1550,2730,260,176),
-             (1280,2160,264,243),(1660,2090,288,241),(1500,2460,198,190),
-             (2065,4280,163,216),(2290,3740,139,231),(1870,5660,135,138),
-             (1190,5170,165,120),(1370,4500,125,203),(1790,4140,92,120),
-             (1100,4220,117,117),(1920,3330,76,147),(1720,4750,85,97)]
     # Broken hedgerows echo the slanted plot edges, leaving gaps to turn in.
     for j,pts in enumerate(FIELDS):
         for a,b in zip(pts,pts[1:]):
@@ -946,7 +929,7 @@ def scatter(builders, land):
                 if rng.random()<.55:
                     place("rocks/shore_rocks_a",x,n,rng.uniform(.6,1.5))
                 continue
-            forest = max(math.exp(-((x-e)/w)**2-((n-y)/h)**2) for e,y,w,h in woods)
+            forest = max(math.exp(-((x-e)/w)**2-((n-y)/h)**2) for e,y,w,h in WOODS)
             if rng.random()<.062+.9*forest:
                 for _ in range(rng.randint(3,6)):
                     tree = "birch_a" if rng.random()<(.62 if 2750<n<3800 else .23) else rng.choice(["spruce_a","spruce_b","spruce_c"])
@@ -965,7 +948,7 @@ def scatter(builders, land):
 
 def main():
     if "--force" not in sys.argv:
-        sys.exit("Pass --force to regenerate the 236 authored tiles, replacing manual edits.")
+        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits.")
     print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
 
     TILES.mkdir(parents=True, exist_ok=True)
@@ -975,12 +958,12 @@ def main():
     Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
     Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
 
-    land = Landscape(ALL_ROADS, STAGE1_SET)
+    keys = sorted(frontier.tiles(water_mask()))
+    land = Landscape(ALL_ROADS, set(keys))
     macro_img = land.save(WORLD)
 
-    # Stage 1 authored tiles (192x192 ground/height PNG + .tscn)
-    keys = stage1_tiles()
-    print(f"Authoring {len(keys)} Stage 1 tiles (192m each)...", flush=True)
+    # Authored tiles (192x192 ground/height PNG + .tscn)
+    print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
     populate_world(builders, land)
 

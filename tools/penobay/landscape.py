@@ -8,6 +8,11 @@ from PIL import Image, ImageDraw
 from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
+if __package__:
+    from . import frontier
+else:
+    import frontier
+
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
 PALETTE = [(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)]
 WIDTH, HEIGHT = 6912, 8448
@@ -205,6 +210,9 @@ def water_mask():
     ]:
         shore(draw,pts)
     channel(draw,[(4660,2140,65),(4540,1920,76),(4600,1640,48),(4800,1470,64)])
+    for x,y,w,h in frontier.BARS:
+        shore(draw,[(x+w*math.cos(a*math.tau/9),y+h*math.sin(a*math.tau/9)) for a in range(9)],False)
+    frontier.pools(lambda x,y,r: oval(draw,x,y,r,1))
     return mask
 
 
@@ -278,6 +286,7 @@ def relief(water):
     z += 8*hill(1445,6125,50,39)*ease(15,55,distance)
     z *= ease(40,85,np.hypot(x-1440,n-6020))
     z *= ease(45,110,np.hypot(x-912,n-2038))
+    z = frontier.hills(z,distance)
     level = sculpt(z,x,n)
     return np.round(np.clip(z,0,63)*65535/64).astype(np.uint16),level
 
@@ -327,6 +336,8 @@ class Landscape:
         for line,r in roads:
             path(draw,line,r,EARTH)
             path(crops,line,r+3,0)
+        for x,y,r,kind in frontier.YARDS:
+            oval(draw,x,y,r,kind)
         for x,y in [(1510,4370),(1740,4620),(1520,3450),(1750,3210)]:
             oval(draw,x,y,12,EARTH)
             oval(crops,x,y,19,0)
@@ -350,16 +361,24 @@ class Landscape:
         wet = water.point(lambda k: 255 if k else 0)
         self.ground.paste(WATER,mask=wet)
         self.macro = self.ground.resize((WIDTH//4,HEIGHT//4),0)
-        # Stage limits are collision only on authored tiles. Never dam a river.
+        # Past the border the land is broken rock and tangle, along a line that
+        # wanders. The regional picture keeps its turf, so the woods and hills
+        # beyond still look like woods and hills from a distance.
+        _,signed = frontier.walkable()
+        fresh,_ = frontier.near_old()
+        signed = np.where(fresh>0,signed,40.).astype(np.float32)
+        line = np.asarray(Image.fromarray(signed).resize((WIDTH,HEIGHT),Image.Resampling.BILINEAR))
+        row,col = np.mgrid[0:HEIGHT,0:WIDTH].astype(np.float32)
+        ragged = 3.2*np.sin(col/6.1+1.9*np.sin(row/8.3))+2.6*np.sin(row/5.2+2*np.sin(col/11.))
+        self.ground.paste(CLIFF,mask=Image.fromarray(np.uint8(line+ragged<0)*255))
+        del row,col,line,ragged
+        # Whatever a tile's edge does, nobody walks off the last one.
         for gx,gy in keys:
             x,y = gx*192,gy*192
             for dx,dy in [(0,1),(0,-1),(1,0),(-1,0)]:
                 if (gx+dx,gy+dy) not in keys:
                     draw.rectangle((x+max(dx,0)*177,y+max(dy,0)*177,
                                     x+191+min(dx,0)*177,y+191+min(dy,0)*177),fill=CLIFF)
-        for box in [(2418,1750,2688,5150),(1980,5070,2688,5400),
-                    (1880,1700,2688,2640),(768,6480,2112,6528),(384,1728,2688,1870)]:
-            draw.rectangle(box,fill=CLIFF)
         self.ground.paste(WATER,mask=wet)
         self.crops.paste(0,mask=wet)
 
@@ -443,5 +462,6 @@ class Landscape:
         macro.save(world/"macro_ground.png")
         z = self.height[::-1]
         Image.fromarray(np.stack([z>>8,z&255,z>>8],axis=2).astype(np.uint8)).save(world/"relief.png")
+        frontier.biome_picture().save(world/"biome.png",optimize=True)
         self.crops.crop((1152,2688,2112,4992)).transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(world/"crops.png")
         return macro
