@@ -546,6 +546,7 @@ func snapshot(frame: Array):
 		coast.set_tide(frame[6])
 	if frame.size()>8:
 		coast.clock.hour = frame[7]
+		coast.clock.moon = frame[9]
 		coast.settle_folk(frame[8])
 	coast.tending = row[13]
 	f.care.self_active = row[18]

@@ -91,7 +91,7 @@ func saves():
 	var c := fresh()
 	check(c.restore(b.file) and c.pack=="hide_pack" and c.bag==b.bag,"round trip")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(d.version==11,"archive version unchanged")
+	check(d.version==c.archive.NEWEST,"the current archive version")
 	# From before the limit: far too much, and nothing about a bag.
 	d.erase("pack")
 	d.bag = {"grain":900.0,"silk":35.0,"crown":1.0}
@@ -300,6 +300,42 @@ func windows():
 	panel._gui_input(click)
 	check(b.worn.Mantle=="ember" and b.bag.has("dusk"),"double-click wears it")
 	click.double_click = false
+	# The torch (0.46) hangs at the belt, whatever else is carried.
+	await process_frame
+	b.bag = {"grain":40,"torch":1}
+	scene.refresh()
+	check(b.used()==8 and panel.cells().all(func(c): return c.id!="torch"),"a torch takes no space")
+	await process_frame
+	click.position = panel.slots.find_key(["torch",false]).get_center()
+	panel._gui_input(click)
+	await process_frame
+	click.position = panel.controls.find_key(["Right","hold"]).get_center()
+	panel._gui_input(click)
+	check(b.worn.Right=="torch","light it in the right hand")
+	await process_frame
+	click.position = panel.controls.find_key(["","hold"]).get_center()
+	panel._gui_input(click)
+	check(b.worn.Right=="" and b.bag.torch==1,"and put it out with a full satchel")
+	key(scene,KEY_C)
+	await process_frame
+	click.position = panel.controls.find_key(["Left hand","part"]).get_center()
+	panel._gui_input(click)
+	await process_frame
+	click.position = panel.controls.find_key(["Left","hold"]).get_center()
+	panel._gui_input(click)
+	check(b.worn.Left=="torch","or from the character page")
+	b.profession = "Healer"
+	await process_frame
+	panel.queue_redraw()
+	await process_frame
+	click.position = panel.controls.find_key(["","stone"]).get_center()
+	panel._gui_input(click)
+	check(b.stone and b.worn.Left=="" and b.worn.Right=="torch","a moonstone sends the torch to the other hand")
+	await process_frame
+	click.position = panel.controls.find_key(["","stone"]).get_center()
+	panel._gui_input(click)
+	check(not b.stone and b.worn.Right=="torch","and an empty hand stows it")
+	b.profession = "Traveller"
 	key(scene,KEY_L)
 	check(panel.page=="ledger" and panel.ledger,"L turns the page")
 	key(scene,KEY_L)

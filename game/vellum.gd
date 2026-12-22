@@ -57,7 +57,7 @@ func press(rect: Rect2,label: String,hot: bool,live:=true,font_size:=14):
 const PICTURES := {
 	"flax":"garments/shirt","white":"garments/shirt","rust":"garments/shirt","slate":"garments/trousers","oat":"garments/trousers",
 	"hide":"garments/boots","surf":"garments/boots","ember":"garments/mantle","fern":"garments/mantle","dusk":"garments/mantle-tails",
-	"tide":"garments/cape-short","crown":"garments/circlet","hood":"garments/hood",
+	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","hood":"garments/hood",
 	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
 	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
 	"glints":"goods/glints","stone":"goods/moonstone","sword":"goods/sword","shield":"goods/shield",
@@ -151,6 +151,11 @@ func sketch(id: String, center: Vector2):
 			draw_arc(Vector2(0,-5),16,0,PI,20,GOLD,4,true)
 			for side in [-1,1]:
 				draw_line(Vector2(16*side,-4),Vector2(19*side,-16),Color("df5726"),5,true)
+		"torch":
+			draw_line(Vector2(-7,16),Vector2(2,-3),Color("8a6040"),4,true)
+			draw_line(Vector2(1,-1),Vector2(5,-9),Color("3a2c22"),9,true)
+			draw_colored_polygon([Vector2(-1,-6),Vector2(-1,-12),Vector2(4,-15),Vector2(7,-21),Vector2(11,-14),Vector2(12,-8),Vector2(8,-4),Vector2(3,-3)],Color("e8602a"))
+			draw_colored_polygon([Vector2(2,-6),Vector2(3,-10),Vector2(7,-15),Vector2(9,-9),Vector2(7,-5)],color.lightened(.35))
 		"hare_pelt","hound_hide":
 			var outline := PackedVector2Array([Vector2(-6,-14),Vector2(6,-14),Vector2(14,-10),Vector2(10,-4),Vector2(10,5),Vector2(15,12),Vector2(8,15),Vector2(3,11),Vector2(-3,11),Vector2(-8,15),Vector2(-15,12),Vector2(-10,5),Vector2(-10,-4),Vector2(-14,-10),Vector2(-6,-14)])
 			draw_colored_polygon(outline,color)

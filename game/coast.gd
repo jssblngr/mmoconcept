@@ -196,6 +196,7 @@ func _ready():
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
+	panel.request_hold.connect(take_torch)
 	panel.dismissed.connect(panel.toggle)
 	panel.request_drop.connect(set_down)
 	panel.request_stone.connect(toggle_stone)
@@ -272,8 +273,31 @@ func toggle_stone():
 	if net:
 		net.send("stone","","off" if book.stone else "on")
 	else:
-		book.stone = not book.stone
+		book.show_stone(not book.stone)
 		refresh()
+		persist()
+
+# F lights the torch or puts it out; with Shift it goes to the other hand. The
+# server decides online, as it does for clothes.
+func toggle_torch(other: bool):
+	if fight.player.health<=0:
+		return
+	var now: String = book.holding(book.TORCH)
+	var hand: String = book.free_hand() if now=="" else ""
+	if other:
+		hand = "Right" if now=="Left" else "Left" if now=="Right" else "Right" if hand=="Left" else "Left"
+	take_torch(hand)
+
+func take_torch(hand: String):
+	if net:
+		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
+		return
+	var ready_: bool = book.stone
+	if book.hold(book.TORCH,hand):
+		if ready_ and not book.stone:
+			stop()
+		refresh()
+		fight.log_event(book.torch_line())
 		persist()
 
 func stop():
@@ -348,6 +372,9 @@ func _unhandled_input(event):
 				view_index = (view_index+1)%VIEWS.size()
 				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 				sync_view()
+			KEY_F:
+				if not event.is_command_or_control_pressed():
+					toggle_torch(event.shift_pressed)
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_H:
@@ -409,7 +436,12 @@ func _unhandled_input(event):
 				# Development, solo only: an hour on, or with Shift an hour back.
 				if not net and not event.is_command_or_control_pressed():
 					clock.skip(-1.0 if event.shift_pressed else 1.0)
-					fight.log_event("Development · %s" % clock.describe(clock.hour).capitalize())
+					fight.log_event("Development · %s, %s" % [clock.describe(clock.hour).capitalize(),clock.phase(clock.moon)])
+			KEY_Y:
+				# Development, solo only: on to the moon's next phase, or back.
+				if not net and not event.is_command_or_control_pressed():
+					clock.next_phase(event.shift_pressed)
+					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
 			KEY_F9:
 				# Development, solo only: to the next named region.
 				if not net:
@@ -657,6 +689,7 @@ func present(travel: Vector2, dt: float):
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
 		info.text += "    Floor %d" % motion.storey
+		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
 			info.text += "    Above the land around %.1f m" % vista.prominence
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
@@ -685,8 +718,26 @@ func sync_view():
 		hero.reset_physics_interpolation()
 	place_camera(hero.position)
 
+# A word as the last light goes, so a dark night is no surprise.
+const NIGHTFALL := 20.4
+var told_hour := -1.0
+
+func tell_nightfall():
+	var before := told_hour
+	told_hour = clock.hour
+	if before>=0 and before<NIGHTFALL and clock.hour>=NIGHTFALL and clock.hour-before<.5 and DisplayServer.get_name()!="headless":
+		fight.log_event(nightfall())
+
+func nightfall() -> String:
+	var line: String = clock.nightfall(clock.moon)
+	if book.holding(book.TORCH)=="" and clock.gloom(22.0,clock.moon)>.4:
+		line += " F lights your torch."
+	return line
+
 func place_camera(focus: Vector3):
 	var back := zoom * .5 / tan(deg_to_rad(camera.fov * .5))
+	if light:
+		light.back = back*(vista.pull() if vista and vista.lift>0 else 1.0)
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
@@ -701,7 +752,16 @@ func _process(dt: float):
 	if light and not (net and net.name=="Host"):
 		if not net:
 			clock.advance()
+		light.moon = clock.moon
+		tell_nightfall()
+		var roof := 0.0
+		if stream:
+			for deep in stream.roofs.values():
+				roof = maxf(roof,deep)
+		light.shelter = move_toward(light.shelter,roof,dt*1.5)
+		lamps.shelter = light.shelter
 		light.advance(clock.hour,dt)
+		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.advance(clock.hour,hero.position,dt)
 		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 		sea.advance(clock.hour,dt)
@@ -726,6 +786,7 @@ func refresh():
 		play_as(book.body)
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
+	hero.show_torch(book.holding(book.TORCH))
 	panel.refresh(book)
 	dock.queue_redraw()
 	# Room again: what was left behind may be worth another try.
@@ -995,7 +1056,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"health":fight.player.health/fight.player.vitality}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality}
 
 func respond(key: String):
 	var id := talk.speaker

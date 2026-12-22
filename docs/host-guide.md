@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.47.0. The server uses protocol 20 and should report tile check `0ddd6028b005`. Allow at least three simultaneous players for a new Healer’s trial. Existing archive 11 saves still work. Keep your world-data folder when updating.
+Update players and host together to 0.47.0. The server uses protocol 20 and should report tile check `3506b890a74a`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 12 from then on, so **back up world-data first**: 0.45 cannot read a traveler saved since 0.46. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -298,6 +298,10 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.47.0 build uses protocol 20, so the server and every player must update together. Saves stay at archive 12. Each account file gains a friends list and a traveler with a larger pack remembers it. Travelers who carry more than the new satchel holds keep everything. Rolling back to 0.46 works, but forgets larger packs.
+
+The 0.46.0 build uses protocol 19 and traveler archive 12, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Every traveler is given a torch the first time they return. A day now lasts 100 minutes instead of 50, and the moon has phases. Both follow the computer's clock, so there is nothing to set. Rolling back needs the backup, because 0.45 refuses archive 12.
 
 The 0.38.0 build uses protocol 5 and traveler archive 8, so the server and every player must update together. It adds the hidden cost of departing; older travelers load owing nothing. Back up the world before upgrading. Rolling back requires the matching pre-upgrade backup, because 0.36.3 refuses archive 8.
 

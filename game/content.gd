@@ -8,7 +8,7 @@ extends RefCounted
 
 const FOLDER := "res://data/"
 const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices"]
-const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
@@ -624,7 +624,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -640,7 +640,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
 		if d.get("slot") is String and d.slot not in SLOTS:
-			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head or empty "".' % [where,d.slot])
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head, Hand or empty "".' % [where,d.slot])
 		item["note"] = c.text(d,"note",where)
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
@@ -648,7 +648,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
-	for id in ["white","ember"]:
+	for id in ["white","ember","torch"]:
 		if listed and not catalogue.has(id):
 			c.say('item "%s" is missing. The game gives it out by this id.' % id)
 	var basics: Dictionary = c.texts(source,"starting_clothes","the file")
@@ -659,6 +659,19 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		elif basics.has(slot) and listed and catalogue.get(basics[slot],{}).get("slot")!=slot:
 			c.say('starting_clothes: "%s" should name an item worn as %s.' % [basics[slot],slot])
 	out["basics"] = basics
+	var bag := {}
+	var packed = source.get("starting_bag",[])
+	if not packed is Array:
+		c.wrong("the file","starting_bag",'a list of item ids such as ["torch"]',packed)
+		packed = []
+	for id in packed:
+		if not id is String or (listed and not catalogue.has(id)):
+			c.say('starting_bag: "%s" is not an item.%s' % [id,c.guess(str(id),catalogue.keys())])
+		elif bag.has(id) or basics.values().has(id):
+			c.say('starting_bag: "%s" is given twice.' % id)
+		else:
+			bag[id] = 1
+	out["bag"] = bag
 	var stock := {}
 	var shops: Dictionary = c.group(source,"shops","the file")
 	for who in shops:

@@ -2506,7 +2506,7 @@
 			"variant": "surf_hound"
 		}
 	],
-	"digest": "0ddd6028b00518bd2e9c0c54b9adac7bb3ff9c6c95e151c9df229900b8bc52bc",
+	"digest": "3506b890a74a7dd70c048ae808cd8a45d79a038f09d4ab36b8dff74433a37090",
 	"extent": [
 		384.0,
 		1728.0,
@@ -2646,6 +2646,18 @@
 			"tile": [
 				11,
 				20
+			]
+		},
+		{
+			"at": [
+				1409.0,
+				4090.0
+			],
+			"name": "RegWickless",
+			"region": "wickless",
+			"tile": [
+				7,
+				21
 			]
 		},
 		{

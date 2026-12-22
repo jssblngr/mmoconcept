@@ -7,7 +7,7 @@
 **Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `claude/vigilant-euler-w6mw3i`, not yet on `main`.
 
 - **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
-- **Character.** Your traveler, large and turnable, with a place for everything worn and carried. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
+- **Character.** Your traveler, large and turnable, with a place for everything worn and carried, both hands included: sword, moonstone or torch. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
 - **Satchel.** Eight spaces. Five of one good share a space, and a garment takes a whole one. Tarn sells a canvas pack (14 spaces, 6 glints) and a hide pack (20 spaces, 12 glints and 4 hound hides). What doesn't fit stays on the ground. **Older saves lose nothing**: an overfull satchel keeps everything and only stops taking more.
 - **Setting goods down.** One or all of a kind. Anyone can pick them up for ninety seconds, which is also the first way to give a friend something.
 - **Travelers.** Who is online and your friends, here or away, with Share, Sense and Befriend beside them. A friend's arrival is announced. The list is private to your account and nobody is told they were added. It still shows only names and sharing.
@@ -26,6 +26,26 @@
 
 **Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#047--a-new-interface) · [Decisions](decisions.md#047--a-new-interface).
 
+## 0.46 · Dark nights, the moon and a cave · 22 December
+
+**Creator direction.** Nights dark enough that a torch is often needed and the distance is hard to see. A moon that goes through its phases in 28 days, is recorded, and decides how dark the night is. A day of 100 real minutes. A cave near Pebblewick, nearly pitch black without a torch. A torch for either hand.
+
+**Implemented for playtest** (`0.46.0`, protocol 19, tile check `3506b890a74a`, archive 12; host and players update together). It is on `main`.
+
+- **Nights.** Under a [new moon](art/alive/night-new-moon.jpg) you see a few steps. Under a [full moon](art/alive/night-full-moon.jpg) you can walk without a torch. The distance goes with the moon: nothing past about 50 m from new moon to half, and a dim, open view under a full one. Days look as they did.
+- **The moon** takes 28 of the world's days to go round, a little under two real days. It rises, sets and is lit as its phase says. The server works it out from its clock, so everyone sees the same one and it survives a restart. At nightfall the log says what kind of night is coming.
+- **[The torch](art/alive/night-torch.jpg).** Everyone has one, old travellers included. **F** lights it or puts it out, **Shift+F** changes hands, or use the hand sockets in the satchel. In the left hand your sword stays out, but a Healer's moonstone is stowed. In the right hand the sword is put away. It never burns out, and other players see its light.
+- **The cave,** "the Wickless" for now, is north of Pebblewick: [four chambers](art/alive/cave-torch.jpg) in a loop, one way in, nobody living there yet. From the first step in, nothing outside can be seen. [Daylight or moonlight falls in at the mouth](art/alive/cave-mouth.jpg) and fades over the first several steps.
+- **Hands and wrists.** Hands now close round what they hold, and short sleeves no longer leave a gap at the wrist. The gap was there before the torch.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, the moon and how dark it is. **T** skips an hour ahead and **Y** moves to the moon's next phase (Shift for back).
+1. Pull `main` in GitHub Desktop and press **F5**. Press **T** until about 23, then **Y** a few times and watch the green go from full moon to new.
+2. At new moon, walk east out of the village's lights to about (1600, 3990) without a torch. Then press **F**.
+3. Follow the path from (1454, 4077) to the cave mouth at (1406, 4099). Go in without a torch, then with one.
+4. Turn round in the first chamber and look at the mouth. Try it by day, at full moon and at new moon.
+
+**Not tested here.** Frame rate on the M1 Air with a torch in hand, above all in the cave, where its shadows move all the time. How dark the darkest night looks on a real screen. [Checks](playtesting.md#046--dark-nights-the-moon-and-a-cave).
+
 ## 0.45 · Rivers, surf and tides · 22 December
 
 **Creator direction.** "Update the water with fluid physics - fast moving rivers and surging ocean waves with changing tides." Then: "fix that dock/pier and remove the plane rectangle underneath the boards. Let's make it look like a real pier." And on the tide: the level should truly rise and fall, and be realistic enough to use for puzzles later.
@@ -39,6 +59,8 @@
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
+
+**New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
 1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
@@ -86,7 +108,7 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 **Implemented for playtest** (`0.43.0`, protocol 15, tile check `00a3fa8a6659`, archive 11; host and players update together):
 
-- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stay bright enough to play.
+- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stayed bright enough to play until 0.46.
 - **Residents with a day.** Twenty-two of the 23 residents keep hours. In the village they walk between places; the outlying ones potter near home. They stop for travellers, gather in the evening and talk among themselves. Sella never leaves the font.
 - **Conversation that varies.** More than 300 new lines depend on the hour, your health, how well they know you and recent events. Nothing repeats until a resident runs out. Directions to teachers and trials are unchanged.
 - **Questions in your own words (optional AI).** Off unless the host turns it on. It can't teach, sell or give anything. [Setting it up](host-guide.md#open-questions-optional).

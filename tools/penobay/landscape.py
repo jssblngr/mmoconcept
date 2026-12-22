@@ -327,6 +327,9 @@ class Landscape:
         for line,r in roads:
             path(draw,line,r,EARTH)
             path(crops,line,r+3,0)
+        # Bare earth under the cave, a little inside its knoll's outline.
+        for x,y,r in [(1400,4112,14.5),(1390,4111,7),(1410,4112,7),(1410,4118,6.5),(1405,4101,4)]:
+            oval(draw,x,y,r,EARTH)
         for x,y in [(1510,4370),(1740,4620),(1520,3450),(1750,3210)]:
             oval(draw,x,y,12,EARTH)
             oval(crops,x,y,19,0)

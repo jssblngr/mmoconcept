@@ -56,7 +56,7 @@ func run():
 	b.worn.Mantle = "ember"
 	b.visits.append("pattern")
 	b.pack = "canvas_pack"
-	b.bag = {"grain":13,"shell":4,"hound_hide":2,"quill":3,"stoat_fur":2,"tide":1,"dusk":1,"fern":1}
+	b.bag = {"grain":13,"shell":4,"hound_hide":2,"quill":3,"stoat_fur":2,"tide":1,"dusk":1,"fern":1,"torch":1}
 	b.lessons.merge({"Mending":300,"Spirit":300,"Fitness":300,"Renewal":300,"Flow":200},true)
 	b.collect("hospice","Mending")
 	b.collect("spring","Spirit")
@@ -64,6 +64,9 @@ func run():
 	scene.refresh()
 	await shot("world")
 	await page("character")
+	b.hold("torch","Right")
+	scene.panel.part = "Right hand"
+	await page("character","character-hands")
 	scene.panel.selected = "grain"
 	await page("satchel")
 	b.bag.merge({"silk":16,"scute":7,"hare_pelt":14,"crown":1,"surf":1,"slate":1},true)

@@ -1206,6 +1206,40 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
 
+## 0.46 · Dark nights, the moon and a cave
+
+**Change.** Dark nights, a moon with phases, a 100-minute day, a torch for either hand, a cave, and hands that close. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-moon-dark-places-and-hands).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| `tests/night.gd` | Checks |
+| --- | --- |
+| Moon | A day is 100 minutes and a cycle 28 days. Eight phases in order. Two machines agree. A full moon lights midnight and a new one doesn't; half moons light half the night each. |
+| Nights | Darker the thinner the moon. The distance ends within 60 m at new moon and stays open at full. Noon is the same whatever the moon. |
+| Torch | One torch, in one hand, or put away. The left stows a moonstone. The server decides, refuses anything else, and tells everyone which hand. |
+| Saves | A lit torch is kept. A torch in both hands is refused. A 0.45 traveller loads and is given one. |
+| Cave | Every chamber can be reached on foot. There is one way in and no gap in the rock. A third of a second under the arch nothing outside can be seen, and it is back on the way out. |
+| Hands | Every body has closed hands, and no gap between wrist and sleeve. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), night, landscape, chunking, content, wire, outlook, hearths, water, folk, danger, tavern, mayors_house, accounts, sharing, departure, identity, untraining, training, moonstone, granary, muse, ways, creatures, lagoon, raising, group, first_ranks, smooth, leaks, workshop, `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh` and `online.sh` also passed on 0.45.0 before the change. teachers and respawn passed before the last small change to the world, the removal of one torch, and were not run again. After `main` was merged in, the seven, night, select, folk, outlook, wire, hearths, water, muse and chunking passed again.
+
+**Not run:** `relief`, `walls`, `west` and `expedition`, which already failed on 0.45, and `roles` and `characters`.
+
+**A fault the suites caught.** The host's `import` command kept its own copy of the newest save version and would have refused every 0.46 traveller. The number now lives in one place, `archive.gd`.
+
+**Expectations changed on purpose.** `outlook` allowed no hour to be dark; it now asks that of a full moon only. Saves are version 12, protocol 19, and a new satchel holds a torch.
+
+**Measured.** Snapshots grow about 2% (8,915 to 9,119 bytes with 100 travellers in one place).
+
+**Creator feedback during the work,** separate from the tests:
+- The first torch grip was wrong: the hand was mangled and the wrist had a gap. Both fixed and shown again.
+- Seeing the outside map from inside the cave was "a no go". The outside now goes black at the first step.
+- A light at the mouth should be the light from outside, not a torch, and very subtle under a new moon. A standing torch on the path 12 m away was taken out too.
+
+**Renders inspected:** the green at new and full moon and by day, a dark field with and without a torch, the lanes at dusk, the bluff at new and full moon, the mayor's house on a dark night, the cave from outside and inside with and without a torch, its mouth at noon, dusk, full and new moon, the satchel's hand sockets, and hands on every body. `tests/night_views.gd` makes them.
+
+**Needs the Mac.** Frame rate with a torch in hand, above all in the cave. Whether the darkest night is too dark or not dark enough on a real screen. Whether **F** is a comfortable key while steering.
+
 ## 0.47 · A new interface
 
 **Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#047--the-interface).
@@ -1214,11 +1248,11 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 | Suite | Checks |
 | --- | --- |
-| `tests/satchel.gd` | How spaces are counted. A full satchel tops up its stacks, leaves the rest on the ground and never blocks changing clothes. Nothing is charged when there is no room. Packs cost what they say and are never swapped for a smaller one. An overfull older save loads, loses nothing and can be sold down. Setting goods down, handing them to a second traveller, and limits on litter. Selling by number key and all at once. The pages, their buttons and their place on three screen sizes. |
+| `tests/satchel.gd` | How spaces are counted. A full satchel tops up its stacks, leaves the rest on the ground and never blocks changing clothes. Nothing is charged when there is no room. Packs cost what they say and are never swapped for a smaller one. An overfull older save loads, loses nothing and can be sold down. Setting goods down, handing them to a second traveller, and limits on litter. Selling by number key and all at once. A torch takes no space and can always be put away. The pages, their buttons and their place on three screen sizes. |
 
 Extended: `accounts` (the friends list survives a restart, stays private and never locks anyone out when damaged), `online` (friends and arrival notices over the real network, with hostile names), `select` (the Travelers page, typing in it, one window at a time), `content` (mistakes in bag data are named) and `wire` (what a client is told).
 
-**All passing on the final code:** the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, care, accounts, sharing, select, wire, training, teachers, untraining, content, identity, chat, chunking, first_ranks, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, ways, creatures, lagoon, leaks, water, departure, granary, moonstone, raising, group, shared, smooth, character_studio, `life.sh`, `shared.sh` and `online.sh`. The seven suites and `life.sh` also passed before the change.
+**All passing on the final code:** the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, care, accounts, sharing, select, wire, training, teachers, untraining, content, identity, chat, chunking, first_ranks, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, ways, creatures, lagoon, leaks, water, departure, granary, moonstone, raising, group, shared, smooth, character_studio, night, `life.sh`, `shared.sh` and `online.sh`. The seven suites and `life.sh` also passed before the change.
 
 **Still failing as before:** `expedition` (13) and `audio/trace.gd` (13). Both describe the world before the Penobay Reach, and fail in the same places on the code from before this change. `relief`, `walls` and `west` were already failing and were not run.
 

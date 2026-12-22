@@ -287,7 +287,12 @@ static func gains_for(z: Dictionary) -> Dictionary:
 		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
 
 func bed_gains(p: Vector2) -> Dictionary:
-	return gains_for(zones(p))
+	var gains := gains_for(zones(p))
+	# Under rock the open country is left at the mouth.
+	if coast.light:
+		for id in gains:
+			gains[id] *= 1.0-.9*coast.light.shelter
+	return gains
 
 # ------------------------------------------------------------ watching
 

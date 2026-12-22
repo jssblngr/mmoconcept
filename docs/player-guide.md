@@ -44,6 +44,7 @@ Playing together
 | E | Talk to someone or use something in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
+| F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
 | M | Mend yourself (Healers) |
@@ -89,7 +90,13 @@ A day in the world lasts 100 minutes, and everyone shares the same hour. Residen
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
-In solo play, T skips an hour ahead and Shift+T goes back.
+Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. It never burns out. You can also choose a hand for it in your satchel or on your character page. It hangs at your belt and takes no space.
+
+In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
+
+There is a cave north of Pebblewick. Bring your torch.
+
+In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
 Your own words
 --------------

@@ -4,8 +4,15 @@ extends RefCounted
 #
 # At CALM (16:00) every value is the late-afternoon light the world was
 # painted in: a stronger sun against a weaker, bluer fill, so sunlit routes
-# and sheltered edges read as different places. Night is moonlit, never
-# black: a traveller, a creature and a path must all still read at play zoom.
+# and sheltered edges read as different places.
+#
+# Night (0.46) is only as bright as its moon. The night rows of HOURS are a
+# full moon well up: a traveller, a creature and a path still read at play
+# zoom without a torch. STARLIGHT is a night with no moon: shapes a few steps
+# off, and nothing beyond. Every other night lies between (clock.gd moonlight),
+# and the haze that hides far hills by day closes in as it darkens, so
+# distance is the first thing to go. Rock overhead (shelter, a cave) takes
+# away sun, moon and stars alike.
 # The tonemap stays linear so lamps, windows and the approved healing glow
 # keep their exact brightness; that is also why they seem to light up as the
 # world darkens round them. Prototype tuning.
@@ -14,8 +21,8 @@ const Clock = preload("res://clock.gd")
 # hour, lamp colour, lamp energy, fill colour, fill energy, haze, zenith,
 # saturation, contrast. Blended between rows, round midnight.
 const HOURS := [
-	[0.0,"86a6f2",.62,"5470bc",.50,"24355c","0b152d",.84,1.04],
-	[4.5,"86a6f2",.58,"5672ba",.50,"2f4268","14203f",.84,1.04],
+	[0.0,"86a6f2",.50,"5470bc",.30,"15203a","0a1328",.80,1.04],
+	[4.5,"86a6f2",.47,"5672ba",.30,"1a2742","0f1a34",.80,1.04],
 	[5.2,"d8a9b4",.0,"8a90c8",.80,"9a8ca6","41578a",.84,1.03],
 	[6.0,"ffbd92",1.2,"94a2d0",.74,"ecc2ab","7496c4",.88,1.04],
 	[8.0,"ffdcb2",1.12,"93aad6",.70,"dcd7cd","6f9dcc",.86,1.07],
@@ -25,13 +32,23 @@ const HOURS := [
 	[18.0,"ffc88c",1.18,"939fce",.68,"e6cbaa","7190be",.88,1.06],
 	[19.7,"ffa274",1.3,"9490cc",.70,"f2a474","5f6fae",.88,1.04],
 	[20.5,"e08a86",.0,"8886c8",.84,"b0747c","3a4a80",.86,1.03],
-	[21.2,"86a6f2",.56,"5a74bc",.56,"35466e","14203f",.84,1.04],
+	[21.4,"86a6f2",.46,"5a74bc",.33,"1f2b49","111b37",.80,1.04],
 ]
+# With no moon: fill colour and energy, haze, zenith, saturation.
+const STARLIGHT := ["4a5c94",.045,"04060c","03060f",.62]
+# Under rock, where no sky reaches.
+const BURIED := ["4a4a5c",.006,"000000"]
+# The haze: metres past the traveller where it begins, and where it is whole.
+const CLEAR := [100.0,3560.0]
+const MOONLIT := [16.0,2200.0]
+const MOONLESS := [2.0,46.0]
+const UNDER := [3.0,30.0]
 # Where the lamp stands: hour, pitch, yaw. The sun rises east, passes the
 # south and sets north-west, where the fixed camera looks from high ground
 # (vista.gd). It never drops below 19 degrees, so shadows stay on screen.
+# The moon's place goes by the hours either side of its highest (clock.gd).
 const SUN := [[5.2,-19.0,104.0],[8.0,-29.0,76.0],[11.0,-50.0,34.0],[13.0,-55.0,-10.0],[16.0,-41.0,-67.0],[18.4,-26.0,-108.0],[20.5,-19.0,-146.0]]
-const MOON := [[20.5,-26.0,62.0],[24.6,-54.0,8.0],[29.2,-30.0,-58.0]]
+const MOON := [[-6.2,-19.0,84.0],[-3.5,-28.0,62.0],[.4,-54.0,8.0],[4.6,-30.0,-52.0],[6.2,-19.0,-72.0]]
 const SUN_UP := 5.2
 const SUN_DOWN := 20.5
 # The lamp's direction moves in small steps: a shadow edge that crawls every
@@ -42,8 +59,12 @@ var sun: DirectionalLight3D
 var env: Environment
 var sky: ShaderMaterial     # set by vista.gd
 var hour := -1.0
+var moon := Clock.FULL
+var shelter := 0.0         # how much rock is overhead, 0 to 1 (coast.gd)
+var back := 40.6           # how far the camera stands off (coast.gd)
 var now := {}
 var _clock := STEP
+var _shown := Vector3(-1,-1,-1)
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -83,9 +104,42 @@ static func sample(h: float) -> Dictionary:
 			out[name_] = lerpf(a[k+1],b[k+1],t)
 	return out
 
-static func angle(h: float) -> Vector3:
-	var moon := h<SUN_UP or h>=SUN_DOWN
-	return track(MOON,h+24.0 if h<SUN_UP else h) if moon else track(SUN,h)
+# The same, under a moon this many days old.
+static func under(h: float,age: float) -> Dictionary:
+	var out := sample(h)
+	var gloom := Clock.gloom(h,age)
+	var light_ := Clock.moonlight(h,age)
+	out.moonlight = light_*Clock.deep(h)
+	out.gloom = gloom
+	if h<SUN_UP or h>=SUN_DOWN:
+		out.energy *= light_
+	out.fill = out.fill.lerp(Color(STARLIGHT[0]),gloom)
+	# The eye adds these up by ratio, so they are blended by ratio too: a half
+	# moon then looks half way between, not like a full one.
+	out.fill_energy = out.fill_energy*pow(STARLIGHT[1]/out.fill_energy,gloom)
+	out.haze = out.haze.lerp(Color(STARLIGHT[2]),gloom)
+	out.zenith = out.zenith.lerp(Color(STARLIGHT[3]),gloom)
+	out.saturation = lerpf(out.saturation,STARLIGHT[4],gloom)
+	var deep := Clock.deep(h)
+	out.near = lerpf(CLEAR[0],lerpf(MOONLESS[0],MOONLIT[0],light_),deep)
+	out.far = CLEAR[1]*pow(MOONLESS[1]*pow(MOONLIT[1]/MOONLESS[1],light_)/CLEAR[1],deep)
+	return out
+
+# What rock overhead takes from it, 0 outside to 1 deep in.
+static func beneath(out: Dictionary,shelter_: float) -> Dictionary:
+	if shelter_<=0:
+		return out
+	out.energy *= 1.0-shelter_
+	out.fill = out.fill.lerp(Color(BURIED[0]),shelter_)
+	out.fill_energy = out.fill_energy*pow(BURIED[1]/out.fill_energy,shelter_)
+	out.haze = out.haze.lerp(Color(BURIED[2]),shelter_)
+	out.near = lerpf(out.near,minf(out.near,UNDER[0]),shelter_)
+	out.far = lerpf(out.far,minf(out.far,UNDER[1]),shelter_)
+	return out
+
+static func angle(h: float,age := Clock.FULL) -> Vector3:
+	var night := h<SUN_UP or h>=SUN_DOWN
+	return track(MOON,Clock.moon_angle(h,age)) if night else track(SUN,h)
 
 static func track(path: Array,h: float) -> Vector3:
 	var last: Array = path[0]
@@ -99,16 +153,24 @@ static func track(path: Array,h: float) -> Vector3:
 
 func advance(h: float,dt: float):
 	_clock += dt
-	if _clock>=STEP or absf(h-hour)>.05:
+	if _clock>=STEP or absf(h-hour)>.05 or not same():
 		show_hour(h)
+
+# Whether all but the hour is as it was last shown.
+func same() -> bool:
+	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02
 
 func show_hour(h: float):
 	_clock = 0.0
-	if is_equal_approx(h,hour):
+	if is_equal_approx(h,hour) and same():
 		return
 	hour = h
-	now = sample(h)
-	sun.rotation_degrees = angle(h)
+	_shown = Vector3(moon,shelter,back)
+	now = under(h,moon)
+	# What the sky gives to the first steps of a cave (art/cave.gdshader).
+	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
+	now = beneath(now,shelter)
+	sun.rotation_degrees = angle(h,moon)
 	sun.light_color = now.light
 	sun.light_energy = now.energy
 	sun.visible = now.energy>.01
@@ -117,32 +179,47 @@ func show_hour(h: float):
 	env.adjustment_saturation = now.saturation
 	env.adjustment_contrast = now.contrast
 	env.fog_light_color = now.haze
+	env.fog_depth_begin = back+now.near
+	env.fog_depth_end = back+now.far
 	var disc := toward(track(SUN,clampf(h,SUN_UP,SUN_DOWN)),h)
 	var glow := smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
 	# The sea shows the same sky (art/sea.gdshaderinc).
 	var haze: Color = now.haze.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("air_haze",Vector3(haze.r,haze.g,haze.b))
+	RenderingServer.global_shader_parameter_set("air_fill",Vector3(fill.r,fill.g,fill.b))
 	var dark := Clock.dark(h)*(1.0-glow)
-	var moon := toward(MOON_SEEN,-1.0)
-	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else moon)
-	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*float(h>12.0) if glow>dark else MOON_ROAD*dark)
+	var seen := moon_seen(Clock.moon_angle(h,moon))
+	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else seen)
+	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*float(h>12.0) if glow>dark else MOON_ROAD*dark*Clock.moonlight(h,moon))
 	if sky:
 		sky.set_shader_parameter("haze",now.haze)
 		sky.set_shader_parameter("zenith",now.zenith)
 		sky.set_shader_parameter("night",dark)
 		sky.set_shader_parameter("sun",disc)
-		sky.set_shader_parameter("moon",moon)
+		sky.set_shader_parameter("moon",seen)
+		sky.set_shader_parameter("age",moon/Clock.MONTH*TAU)
+		sky.set_shader_parameter("moonlight",Clock.lit_face(moon))
 		sky.set_shader_parameter("glow",glow)
+
+# The painted moon crosses the lens from right to left in the hours it is up,
+# rising out of the horizon and going back into it. A real one would climb out
+# of the south-east; from this fixed camera nobody would ever see that.
+static func moon_seen(angle_: float) -> Vector3:
+	var height := cos(clampf(angle_/Clock.UP,-1.6,1.6)*PI*.5)
+	var degrees := Vector3(-MOON_HIGH*height if height>0 else 4.0*-height,MOON_SEEN+MOON_SWING*clampf(angle_/Clock.UP,-1.2,1.2),0)
+	return Basis.from_euler(Vector3(deg_to_rad(degrees.x),deg_to_rad(degrees.y),0)).z
 
 # The disc drawn in the sky sinks right to the horizon as the sun goes down,
 # though its light keeps to a useful angle, and it goes down in the
 # north-north-west: the lens is 43 degrees wide and the usual view looks 30
 # degrees west of north, so that is where a traveller at the edge of a cliff
-# can watch it (vista.gd). The moon hangs near by all night for the same reason.
+# can watch it (vista.gd). The moon keeps to the same stretch of sky.
 const SETS := -157.0
 const ROAD := Vector3(.86,.52,.27)
 const MOON_ROAD := Vector3(.16,.22,.34)
-const MOON_SEEN := Vector3(-4.0,-143.0,0)
+const MOON_SEEN := -146.0
+const MOON_SWING := 13.0
+const MOON_HIGH := 3.7
 static func toward(degrees: Vector3,h: float) -> Vector3:
 	var v := degrees
 	if h>17.0:
