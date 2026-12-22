@@ -17,7 +17,11 @@ const SEEDS := 40
 const FIGHTER := {"Fitness":6}
 const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":3}
 const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Mending":3}
-const FIGHTS := [["the Holt hounds","HoltEast"],["a plain mossback","TollboardGuard"]]
+# The markers' names are older than what lives there now: "GloamHounds" holds
+# the three Holt hounds nearest town, "HoltEast" two gloam hounds close by.
+const FIGHTS := [["the Holt hounds","GloamHounds"],["a plain mossback","TollboardGuard"]]
+# Not yet for a group this new (0.46): country is unlocked slowly.
+const BEYOND := ["the gloam hounds","HoltEast"]
 
 var failures := 0
 var motion := Motion.new()
@@ -36,7 +40,7 @@ func _initialize():
 		return
 	motion.index_map()
 	# Isolate these duels from unrelated spawns and their random draws.
-	motion.map.dens = motion.map.dens.filter(func(d): return d.name in ["HoltEast","TollboardGuard"])
+	motion.map.dens = motion.map.dens.filter(func(d): return d.name in ["GloamHounds","TollboardGuard","HoltEast"])
 	if "formation" in OS.get_cmdline_user_args():
 		compare_approaches()
 		quit(0)
@@ -45,7 +49,7 @@ func _initialize():
 	print("| Group (%d seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |" % SEEDS)
 	print("|---|---|---:|---:|---:|---:|---:|")
 	for healer in ["none","plain","raiser"]:
-		for fight in FIGHTS:
+		for fight in (FIGHTS+[BEYOND] if healer=="raiser" else FIGHTS):
 			var tally := {"clean":0,"costly":0,"lost":0,"raises":0,"both":0}
 			for seed in SEEDS:
 				var r := run(seed,healer,fight[1])
@@ -60,10 +64,12 @@ func _initialize():
 		var raiser: Dictionary = results[["raiser",fight[1]]]
 		check(raiser.clean>none.clean,"a Healer who can raise brings more of the group home against %s (%d vs %d)" % [fight[0],raiser.clean,none.clean])
 		check(raiser.lost<=none.lost,"and loses no more often (%d vs %d)" % [raiser.lost,none.lost])
-	var hounds: Dictionary = results[["raiser","HoltEast"]]
+	var hounds: Dictionary = results[["raiser","GloamHounds"]]
 	check(hounds.clean+hounds.costly>=SEEDS*.6,"with a raising Healer the forest edge is workable: the hounds usually fall (%d of %d)" % [hounds.clean+hounds.costly,SEEDS])
-	var raised := func(who): return results[[who,"HoltEast"]].raises+results[[who,"TollboardGuard"]].raises
+	var raised := func(who): return results[[who,"GloamHounds"]].raises+results[[who,"TollboardGuard"]].raises
 	check(raised.call("raiser")>raised.call("plain"),"Raising reaches falls a plain Healer cannot (%d vs %d raises)" % [raised.call("raiser"),raised.call("plain")])
+	var gloam: Dictionary = results[["raiser",BEYOND[1]]]
+	check(gloam.clean<=SEEDS*.2,"but deeper country waits: the same group cannot yet clear the gloam hounds (%d of %d)" % [gloam.clean,SEEDS])
 	print("Group failures ",failures)
 	quit(1 if failures else 0)
 

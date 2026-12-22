@@ -46,6 +46,14 @@ class Creature:
 	var intercept_until := 0
 	var contributors := {}
 	var bites := {}
+	# Since it last stood whole at home (0.46, world.gd award): the Health
+	# each traveller's blows took, how much of that came from travellers it
+	# has nothing left to teach, whom it bit at, and the Health its small
+	# bites have cost each since a Healer last had a wound to close.
+	var efforts := {}
+	var wasted := 0.0
+	var drew := {}
+	var nips := {}
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
@@ -101,6 +109,14 @@ class Creature:
 		den = start
 		point = home
 		reset_patrol()
+
+	func forget_fight():
+		contributors.clear()
+		bites.clear()
+		efforts.clear()
+		wasted = 0.0
+		drew.clear()
+		nips.clear()
 
 	func reset_patrol():
 		patrol_goal = home
@@ -362,8 +378,7 @@ func place_creature(s: Creature):
 	if not s.forms.is_empty():
 		choose_form(s)
 	s.generation += 1
-	s.bites.clear()
-	s.contributors.clear()
+	s.forget_fight()
 	s.intercept = ""
 	s.quarry = ""
 	s.den = spawn_point(s)
@@ -571,8 +586,7 @@ func hunt(s: Creature,dt: float):
 		s.returning = false
 		s.retracing = false
 		s.trail.clear()
-		s.bites.clear()
-		s.contributors.clear()
+		s.forget_fight()
 
 # Straight home, unless that way is blocked (a river between, a bridge or
 # ford behind): then back along the chase's own trail.
@@ -784,11 +798,17 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 			if who and s.intercept==who and tick<=s.intercept_until:
 				s.contributors[who] = tick
 			s.intercept = ""
-			if who and before-player.health>=care.MIN_SUPPORT:
-				# Further bites may land before the first eight Health flow back.
-				if not s.bites.has(who) or tick-s.bites[who].tick>600:
-					s.bites[who] = {"tick":tick,"aid":{}}
-				s.bites[who].tick = tick
+			if who:
+				s.drew[who] = tick
+				# A wound worth a Healer's hand: eight Health in one bite, or in
+				# several small ones (0.46). Further bites may land before the
+				# first eight Health flow back.
+				s.nips[who] = s.nips.get(who,0.0)+before-player.health
+				if s.nips[who]>=care.MIN_SUPPORT:
+					s.nips.erase(who)
+					if not s.bites.has(who) or tick-s.bites[who].tick>600:
+						s.bites[who] = {"tick":tick,"aid":{}}
+					s.bites[who].tick = tick
 			if player.health<=0:
 				motion.velocity = Vector2.ZERO
 				return

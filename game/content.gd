@@ -25,17 +25,17 @@ const NEEDED := {
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
-	"Endurance":["health"],
-	"Poise":["balance"],
-	"Footwork":["balance_per_second"],
+	"Endurance":["health","health_limit"],
+	"Poise":["balance","balance_limit"],
+	"Footwork":["balance_per_second","balance_per_second_limit"],
 	"Aim":["accuracy"],
 	"Dodge":["evasion","evasion_limit"],
-	"Force":["extra_damage"],
+	"Force":["extra_damage","extra_damage_limit"],
 	"Renewal":["health_per_second","health_per_second_limit"],
-	"Spirit":["spirit"],
-	"Flow":["spirit_per_second"],
+	"Spirit":["spirit","spirit_limit"],
+	"Flow":["spirit_per_second","spirit_per_second_limit"],
 	"Mending":["heal_others","heal_others_limit"],
-	"Solace":["heal_self"],
+	"Solace":["heal_self","heal_self_limit"],
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
@@ -398,7 +398,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dicti
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","raising","untraining","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","raising","untraining","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -416,6 +416,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
+	out["helping"] = build_helping(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
 	out["progress"] = c.text(source,"progress","the file")
@@ -548,6 +549,22 @@ static func build_remarks(c: Checker,d: Dictionary,where: String) -> Array:
 		c.say('%s remarks: make the steps uneven, so nobody can count ranks from the words.' % where)
 	return out
 
+# What a traveller learns by helping in easier country (0.46, world.gd).
+static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"helping","the file")
+	var where := "helping"
+	c.only(d,["about","part","near","lately","learned","wasted"],where)
+	var out := {}
+	# More than half and helping would pay better than hunting.
+	out.part = c.number(d,"part",where,0.0,0.5)
+	out.near = c.number(d,"near",where,0.0,50.0)
+	out.lately = c.number(d,"lately",where,0.0,600.0)
+	for key in ["learned","wasted"]:
+		out[key] = c.text(d,key,where)
+		if digits.search(out[key]):
+			c.say('helping: "%s" should not show numbers.' % key)
+	return out
+
 # Raising the fallen (0.40, care.gd).
 static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"raising","the file")
@@ -590,7 +607,7 @@ static func build_untraining(c: Checker,source: Dictionary,known: Dictionary) ->
 static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"standing","the file")
 	var where := "standing"
-	c.only(d,["about","weights","unspent","unspent_split","fade_over","above_per_rank","above_most","little_below","share_from","share_to","gentle","gentle_from","gentle_scale"],where)
+	c.only(d,["about","weights","unspent","unspent_split","fade_over","above_per_rank","above_most","little_below","share_from","share_to","scale","knee","blow_slack"],where)
 	var out := {}
 	var weights: Dictionary = c.group(d,"weights",where)
 	var w := {}
@@ -612,13 +629,9 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	out["little_below"] = c.number(d,"little_below",where,0.0,1.0)
 	out["share_from"] = c.number(d,"share_from",where,0.0,100.0)
 	out["share_to"] = c.number(d,"share_to",where,0.0,100.0)
-	var gentle = d.get("gentle",[])
-	if not gentle is Array or gentle.any(func(k): return not k is String or k not in RANKS):
-		c.wrong(where,"gentle","a list of skill names",gentle)
-		gentle = []
-	out["gentle"] = gentle
-	out["gentle_from"] = c.number(d,"gentle_from",where,0.0,100.0)
-	out["gentle_scale"] = c.number(d,"gentle_scale",where,0.0,100.0)
+	out["scale"] = c.number(d,"scale",where,0.1,100.0)
+	out["knee"] = c.number(d,"knee",where,0.1,1000.0)
+	out["blow_slack"] = c.number(d,"blow_slack",where,0.0,100.0)
 	if out.share_to<=out.share_from and d.has("share_to") and d.has("share_from"):
 		c.say('standing: "share_to" should be more than "share_from".')
 	return out

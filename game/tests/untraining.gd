@@ -83,6 +83,19 @@ func hoarding():
 	var spent := Training.standing({"Fitness":Training.threshold(5),"Vanguard":Training.threshold(3)},0)
 	var saved := Training.standing({},Training.threshold(5)+Training.threshold(3))
 	check(saved>=spent-1,"saving experience never looks much weaker than spending it (%.1f vs %.1f)" % [saved,spent])
+	# Nor, over a long life, much stronger (0.46): the same pool spread over
+	# eight skills, saved, and half of each, on both paths.
+	for path in [["Endurance","Poise","Footwork","Dodge","Force","Vanguard","Aim","Tidewalking"],["Endurance","Spirit","Flow","Mending","Solace","Stewardship","Wellspring","Reach"]]:
+		for rank in [5,20,80,200]:
+			var all := {}
+			var half := {}
+			for skill in path:
+				all[skill] = Training.threshold(rank)
+				half[skill] = Training.threshold(roundi(rank/sqrt(2.0)))
+			var pool: int = path.size()*Training.threshold(rank)
+			var stands := [Training.standing(all,0),Training.standing({},pool),Training.standing(half,pool/2)]
+			check(stands.max()-stands.min()<1.5,"spent, saved or half of each, %d ranks a skill look alike (%.1f, %.1f, %.1f)" % [rank,stands[0],stands[1],stands[2]])
+
 
 func unpick():
 	var g = veteran("Orla",2)
@@ -186,7 +199,7 @@ func archive():
 	b.file = path
 	check(b.save(),"saved")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(data.version==11 and data.unlearned==2 and data.seasoned==7.5,"archive version 11")
+	check(data.version==12 and data.unlearned==2 and data.seasoned==7.5,"archive version 12")
 	data.erase("unlearned")
 	data.erase("seasoned")
 	data.version = 9
@@ -196,7 +209,21 @@ func archive():
 	var old := Book.new()
 	old.bind(Encounter.new())
 	check(old.restore(path) and old.unlearned==0 and old.seasoned==0.0,"a version 9 file reads as never unpicked")
-	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==11.0,"and saves as version 11")
+	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==12.0,"and saves as version 12")
+	# Before 12 standing was the weighted ranks themselves (0.46).
+	data.version = 11
+	data.unlearned = 1
+	data.seasoned = 40.0
+	f = FileAccess.open(path,FileAccess.WRITE)
+	f.store_string(JSON.stringify(data))
+	f.close()
+	var older := Book.new()
+	older.bind(Encounter.new())
+	check(older.restore(path) and older.unlearned==1 and absf(older.seasoned-Training.measure(40.0))<.01,"a version 11 file's kept standing moves to the new scale once (%.2f)" % older.seasoned)
+	var moved: float = older.seasoned
+	var again := Book.new()
+	again.bind(Encounter.new())
+	check(older.save() and again.restore(path) and again.seasoned==moved,"and is not moved twice")
 	data.version = 11
 	data.unlearned = -1
 	data.seasoned = 0.0

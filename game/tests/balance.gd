@@ -1,0 +1,537 @@
+# 0.46: are the paths balanced, does country open slowly, and does helping
+# pay without beating hunting? Everything is measured in the real combat and
+# server code (duel.gd, party.gd). Prints the tables for docs/economy.md.
+# XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd
+# Add "-- years" for the slower projection of a life of play.
+extends SceneTree
+
+const Duel = preload("res://tests/duel.gd")
+const Party = preload("res://tests/party.gd")
+const World = preload("res://world.gd")
+const Motion = preload("res://motion.gd")
+const Encounter = preload("res://encounter.gd")
+const Training = preload("res://training.gd")
+const Map = preload("res://world/map.gd")
+const Book = preload("res://wardrobe.gd")
+const DT := 1.0/60
+
+# Sensible ways to spend ranks, as weights.
+const SPREADS := {
+	"Fighter":{
+		"even":{"Endurance":1,"Poise":1,"Footwork":1,"Dodge":1,"Aim":.5,"Force":1,"Vanguard":1,"Tidewalking":.7},
+		"striker":{"Endurance":.6,"Poise":.3,"Footwork":1.4,"Dodge":.2,"Aim":1,"Force":2,"Vanguard":1},
+		"guard":{"Endurance":2,"Poise":1.2,"Footwork":.8,"Dodge":1.6,"Force":.3,"Vanguard":1,"Tidewalking":.5},
+	},
+	"Healer":{
+		"even":{"Endurance":1,"Spirit":1,"Flow":1,"Mending":1,"Solace":.7,"Stewardship":1,"Wellspring":.8,"Raising":.8},
+		"wayfarer":{"Endurance":1.8,"Spirit":1,"Flow":.4,"Mending":.2,"Solace":1.6,"Stewardship":.5,"Tidewalking":1.8},
+		"mender":{"Endurance":.6,"Spirit":1.2,"Flow":1.2,"Mending":2,"Solace":.2,"Stewardship":1.4,"Wellspring":1},
+	},
+}
+# The strongest builds a search found for standing alone, for the same
+# experience as an even spread (docs/economy.md, 0.46).
+const SHARPEST := {
+	"Fighter":[
+		[50000,{"Endurance":23,"Force":20,"Vanguard":20,"Poise":18,"Footwork":18,"Aim":9,"Dodge":8,"Fitness":7,"Tidewalking":7,"Renewal":5,"Fury":3}],
+		[250000,{"Endurance":58,"Force":42,"Tidewalking":42,"Vanguard":41,"Footwork":40,"Dodge":28,"Poise":24,"Aim":16,"Renewal":8,"Fitness":7}],
+	],
+	"Healer":[
+		[50000,{"Endurance":35,"Stewardship":24,"Solace":13,"Spirit":12,"Fitness":7,"Renewal":7,"Tidewalking":7,"Wellspring":2}],
+		[250000,{"Endurance":65,"Tidewalking":54,"Stewardship":39,"Spirit":32,"Solace":32,"Flow":23,"Wellspring":20,"Renewal":15,"Fitness":7}],
+	],
+}
+
+var failures := 0
+var party := Party.new()
+
+func check(ok,label):
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	# An attentive Healer, who doesn't wait for a companion to be badly hurt.
+	party.mend_below = .9
+	if "years" in OS.get_cmdline_user_args():
+		years()
+	else:
+		builds()
+		growth()
+		limits()
+		country()
+		company()
+		blows()
+		beyond()
+		helping()
+		nips()
+	print("Balance failures ",failures)
+	quit(1 if failures else 0)
+
+# ------------------------------------------------------------ builds
+
+static func spread(role: String,kind: String,total: int) -> Dictionary:
+	var core: Dictionary = SPREADS[role][kind].duplicate()
+	var ranks := {}
+	if total>0:
+		ranks.Fitness = mini(7,maxi(1,total/4))
+	if total<150:
+		core.erase("Tidewalking")
+		core.erase("Wellspring")
+	if total<30:
+		core.erase("Vanguard")
+		core.erase("Stewardship")
+	if core.has("Raising") and total>=100:
+		core.erase("Raising")
+		ranks.Raising = 10
+	var left := total
+	for skill in ranks:
+		left -= ranks[skill]
+	var sum := 0.0
+	for skill in core:
+		sum += core[skill]
+	for skill in core:
+		ranks[skill] = maxi(0,roundi(left*core[skill]/sum))
+	return ranks
+
+static func price(ranks: Dictionary) -> int:
+	var sum := 0
+	for skill in ranks:
+		sum += Training.threshold(ranks[skill])
+	return sum
+
+static func total_for(role: String,kind: String,xp: int) -> int:
+	var total := 1
+	while price(spread(role,kind,total+1))<=xp:
+		total += 1
+	return total
+
+# How many blows a lone traveller lands before falling to a creature that
+# never dies: heavy, quick and very heavy biters in turn (geometric mean).
+const TRIALS := [[24.0,9.0,1.3],[14.0,6.0,1.0],[38.0,12.0,2.2]]
+func stand(role: String,ranks: Dictionary,seeds:=6) -> float:
+	var product := 1.0
+	for trial in TRIALS:
+		var form: Dictionary = Encounter.FORMS.black_bristleback.duplicate()
+		form.health = 1000000
+		form.damage = trial[0]
+		form.guard_reduction = trial[1]
+		form.bite_interval = trial[2]
+		var dealt := 0.0
+		for i in seeds:
+			var e := Encounter.new(Duel.arena(),false)
+			var p = e.player
+			Training.apply(p,role,Duel.experience(ranks))
+			p.health = p.vitality
+			p.spirit = p.spirit_max
+			p.balance = p.capacity
+			e.rng.seed = i*7+3
+			var s := Encounter.Creature.new(form,Vector2(0,2))
+			e.actors.append(s)
+			e.spiders.append(s)
+			for t in 60*600:
+				e.step(e.motion.point.direction_to(s.point),true,DT)
+				if p.health<=0:
+					break
+				if role=="Healer" and p.health<p.vitality:
+					e.care.last_amount = 0
+					e.care.raised = false
+					e.care.mend_self(e,DT)
+			dealt += form.health-s.health
+		product *= dealt/seeds
+	return pow(product,1.0/TRIALS.size())
+
+func builds():
+	print("| Alone, for the same experience | ranks | standing | strength against an even spread |")
+	print("|---|---:|---:|---:|")
+	for role in SPREADS:
+		for sharp in SHARPEST[role]:
+			var even := stand(role,spread(role,"even",total_for(role,"even",sharp[0])))
+			for kind in SPREADS[role]:
+				var total := total_for(role,kind,sharp[0])
+				var ranks := spread(role,kind,total)
+				var ratio := stand(role,ranks)/even
+				print("| %s, %s, %s | %d | %.1f | %.2f |" % [role,kind,grouped(sharp[0]),total,Training.standing(Duel.experience(ranks),0),ratio])
+				if kind!="mender":
+					check(ratio>=.6,"%s %s stands up for itself (%.2f of an even spread)" % [role,kind,ratio])
+			var best: float = stand(role,sharp[1])/even
+			var count := 0
+			for skill in sharp[1]:
+				count += sharp[1][skill]
+			check(absf(price(sharp[1])-sharp[0])<sharp[0]*.07,"the sharpest build costs what it says")
+			print("| %s, sharpest found, %s | %d | %.1f | %.2f |" % [role,grouped(sharp[0]),count,Training.standing(Duel.experience(sharp[1]),0),best])
+			check(best<=1.35,"the sharpest %s is not far beyond a sensible one (%.2f)" % [role,best])
+	print("")
+
+static func grouped(n: int) -> String:
+	return str(n) if n<1000 else "%d,%03d" % [n/1000,n%1000]
+
+func growth():
+	print("| Ranks, evenly spread | Fighter | Healer | Healer, wayfarer | (strength; a fresh traveller is one) |")
+	print("|---:|---:|---:|---:|---|")
+	var fresh := stand("Traveller",{})
+	var seen := {}
+	for total in [30,100,300,1000,3000]:
+		var row := [stand("Fighter",spread("Fighter","even",total))/fresh,stand("Healer",spread("Healer","even",total))/fresh,stand("Healer",spread("Healer","wayfarer",total))/fresh]
+		seen[total] = row
+		print("| %s | %.1f | %.1f | %.1f | |" % [grouped(total),row[0],row[1],row[2]])
+	check(seen[100][0]>=1.5 and seen[100][0]<=4,"a hundred ranks matter without making a giant (%.1f)" % seen[100][0])
+	check(seen[1000][0]>=2*seen[300][0] and seen[3000][0]>=1.5*seen[1000][0],"and a thousand more always matter")
+	check(seen[3000][0]<=40,"but nobody outgrows the world (%.1f)" % seen[3000][0])
+	for total in [30,100]:
+		check(seen[total][2]>=.5*seen[total][0],"a young Healer can look after themselves (%d ranks: %.2f of a Fighter)" % [total,seen[total][2]/seen[total][0]])
+	check(seen[1000][2]>=.25*seen[1000][0] and seen[1000][2]<=.6*seen[1000][0],"an old one still leans on friends (%.2f)" % (seen[1000][2]/seen[1000][0]))
+	print("")
+
+# Ranks ease off but never stop, and no build turns the heavy hilt's
+# opening into every blow.
+func limits():
+	for skill in ["Endurance","Poise","Footwork","Dodge","Force","Spirit","Flow","Mending","Solace"]:
+		var last := -INF
+		for rank in [0,1,10,100,1000,3000]:
+			var e := Encounter.new(Duel.arena(),false)
+			Training.apply(e.player,"Healer" if skill in ["Spirit","Flow","Mending","Solace"] else "Fighter",Duel.experience({skill:rank}))
+			var p = e.player
+			var now: float = {"Endurance":p.vitality,"Poise":p.capacity,"Footwork":p.recovery,"Dodge":p.dodge,"Force":p.bonus_hit,"Spirit":p.spirit_max,"Flow":p.spirit_rate,"Mending":p.ally_speed,"Solace":p.self_speed}[skill]
+			check(now>last,"%s is never finished (rank %d)" % [skill,rank])
+			last = now
+	for ranks in [{"Footwork":3000},{"Footwork":3000,"Tidewalking":3000,"Fitness":7,"Vanguard":3000},{"Footwork":3000,"Poise":3000}]:
+		var e := Encounter.new(Duel.arena(),false)
+		var p = e.player
+		Training.apply(p,"Fighter",Duel.experience(ranks))
+		var swing: float = p.swing_cost+6
+		# Every swing costs more than returns before the next, so the hilt's
+		# full-Balance blows run out after a few.
+		var drain: float = swing-p.recovery*p.INTERVAL
+		check(drain>0 and .05*p.capacity/drain<4,"the heavy hilt opens a fight, never carries it (%s)" % [ranks])
+
+# ------------------------------------------------------------ country
+
+func clears(roles: Array,total: int,foe: Array,seeds:=8) -> float:
+	return party.many(roles.map(func(r): return [r,spread(r,"even",total)]),foe,seeds).clean
+
+# Country opens with ranks and with company.
+func country():
+	print("| Den | alone at | everyone came home |")
+	print("|---|---|---:|")
+	const F := ["Fighter"]
+	const FF := ["Fighter","Fighter"]
+	const FFH := ["Fighter","Fighter","Healer"]
+	for row in [
+		["bristleback",1,F,20,true],["dusk_stoat",3,F,8,false],["dusk_stoat",3,F,100,true],
+		["holt_hound",2,F,40,false],["holt_hound",2,F,200,true],["holt_hound",3,FF,6,false],["holt_hound",3,FF,60,true],
+		["black_bristleback",2,FF,10,false],["black_bristleback",2,FF,100,true],
+		["gloam_hound",2,F,200,false],["gloam_hound",2,F,700,true],["gloam_hound",2,FF,20,false],["gloam_hound",2,FFH,150,true],
+		["lichen_mossback",1,F,200,false],["lichen_mossback",1,F,1000,true],["lichen_mossback",1,FF,50,false],["lichen_mossback",1,FFH,200,true],
+		["elder_mossback",1,F,1000,false],["elder_mossback",1,FF,300,false],["elder_mossback",1,FFH,700,true],
+	]:
+		var rate := clears(row[2],row[3],[row[0],row[1]])
+		var who := " and ".join(row[2].map(func(r): return r[0]))
+		print("| %s × %d | %s, %d ranks each | %d%% |" % [row[0],row[1],who,row[3],roundi(rate*100)])
+		check(rate>=.7 if row[4] else rate<=.4,"%s × %d against %s at %d ranks: %d%% came home" % [row[0],row[1],who,row[3],roundi(rate*100)])
+	print("")
+
+# At the edge of what a group can do, a Healer decides it and learns too.
+func company():
+	print("| Den, ranks each | two Fighters | two Fighters and a Healer | three Fighters | the Healer learns, of a Fighter's part |")
+	print("|---|---:|---:|---:|---:|")
+	var parts := []
+	for row in [["black_bristleback",3,100],["gloam_hound",3,150],["gloam_hound",2,60]]:
+		var foe := [row[0],row[1]]
+		var pair := clears(["Fighter","Fighter"],row[2],foe)
+		var with := party.many(["Fighter","Fighter","Healer"].map(func(r): return [r,spread(r,"even",row[2])]),foe,8)
+		var three := clears(["Fighter","Fighter","Fighter"],row[2],foe)
+		var part: float = with.learned[2]/maxf(1,(with.learned[0]+with.learned[1])/2)
+		parts.append(part)
+		print("| %s × %d, %d | %d%% | %d%% | %d%% | %d%% |" % [row[0],row[1],row[2],roundi(pair*100),roundi(with.clean*100),roundi(three*100),roundi(part*100)])
+		check(with.clean>=pair and with.clean>=.6,"a Healer brings the group home from %s (%d%%, %d%% without)" % [row[0],roundi(with.clean*100),roundi(pair*100)])
+	var mean: float = parts.reduce(func(a,b): return a+b)/parts.size()
+	check(mean>=.5,"and learns a fair part of what the Fighters do (%.2f)" % mean)
+	print("")
+
+# ------------------------------------------------------------ credit
+
+const HERE := Vector2(2160,3890)
+
+# A world with one creature at arm's length of everyone named.
+func yard(id: String,people: Dictionary) -> Dictionary:
+	var motion := Motion.new()
+	motion.index_map()
+	var kind := ""
+	for k in Encounter.KINDS:
+		for f in Encounter.KINDS[k].forms:
+			if f.id==id:
+				kind = k
+	motion.map.dens = [{"tile":motion.map.key_at(HERE),"name":"Trial","creature":kind,"count":1,"variant":id,"at":HERE}]
+	var w := World.new(motion,"user://balance")
+	var s = w.habitat.actors[0]
+	for who in people:
+		w.join(who,w.people.size()+2)
+		var g = w.people[who]
+		g.book.file = ""
+		g.book.profession = people[who][0]
+		g.book.stone = people[who][0]=="Healer"
+		for skill in people[who][1]:
+			g.book.lessons[skill] = Training.threshold(people[who][1][skill])
+			g.book.practice += g.book.lessons[skill]
+		g.book.apply_training()
+		g.fight.player.health = g.fight.player.vitality
+		g.fight.motion.point = s.point+Vector2(1.2,0)
+		g.fight.events.clear()
+		g.set_meta("initial",g.book.practice)
+	return {"w":w,"s":s}
+
+# This many of its hits, landed by hand; the world tallies and awards.
+func land(at: Dictionary,who: String,count: int):
+	var w = at.w
+	var s = at.s
+	var g = w.people[who]
+	for i in count:
+		if s.health<=0:
+			return
+		s.contributors[who] = w.tick
+		var stood: int = s.health
+		s.health -= 1
+		w.tally(s,g,stood-s.health)
+		if s.health==0:
+			w.award(s,g)
+
+func learned(at: Dictionary,who: String) -> int:
+	var book = at.w.people[who].book
+	return book.practice-at.w.people[who].get_meta("initial")
+
+const VETERAN := {"Fitness":7,"Endurance":60,"Force":60,"Vanguard":60,"Footwork":60,"Poise":60,"Dodge":60}
+const FRIEND := {"Fitness":7,"Endurance":6,"Force":6,"Vanguard":6}
+const NOVICE := {"Fitness":5}
+
+# A veteran's blows teach nobody; a friend a little ahead costs nothing.
+func blows():
+	var full := 0
+	var at := yard("bristleback",{"Kit":["Fighter",NOVICE]})
+	full = at.w.people.Kit.book.gain_for(at.s.definition)
+	land(at,"Kit",at.s.health)
+	check(learned(at,"Kit")==full and full>=at.s.definition.xp,"alone, a novice learns it all (%d)" % full)
+	at = yard("bristleback",{"Kit":["Fighter",NOVICE],"Mara":["Fighter",FRIEND]})
+	land(at,"Mara",3)
+	land(at,"Kit",at.s.health)
+	check(learned(at,"Kit")==full,"a friend a little ahead takes nothing away")
+	at = yard("bristleback",{"Kit":["Fighter",NOVICE],"Orla":["Fighter",VETERAN]})
+	land(at,"Kit",1)
+	land(at,"Orla",at.s.health)
+	var tagged := learned(at,"Kit")
+	check(tagged<=ceili(full*.25),"one blow beside a veteran teaches one blow's worth (%d of %d)" % [tagged,full])
+	check(Training.HELPING.wasted in at.w.people.Orla.fight.events,"and the veteran is told so")
+	check(not RegEx.create_from_string("[0-9]").search(Training.HELPING.wasted+Training.HELPING.learned),"in words")
+	# A veteran alone in easy country hears nothing of the kind.
+	at = yard("bristleback",{"Orla":["Fighter",VETERAN]})
+	land(at,"Orla",at.s.health)
+	check(Training.HELPING.wasted not in at.w.people.Orla.fight.events,"nobody to teach, nothing said")
+	# The mill rats judge by ranks; the same holds.
+	at = yard("mill_rat",{"Kit":["Fighter",NOVICE],"Orla":["Fighter",VETERAN]})
+	land(at,"Orla",at.s.health-1)
+	land(at,"Kit",1)
+	check(learned(at,"Kit")<=ceili(at.s.definition.xp*.55),"nor do veterans clear the mill for newcomers (%d)" % learned(at,"Kit"))
+
+# Creatures far above someone teach them only for blows of their own.
+func beyond():
+	const KEEN := {"Fitness":7,"Endurance":75,"Force":75,"Vanguard":75,"Footwork":75,"Poise":75,"Dodge":75}
+	var at := yard("lichen_mossback",{"Kit":["Fighter",NOVICE],"Mara":["Fighter",KEEN]})
+	check(at.w.people.Mara.book.gain_for(at.s.definition)>0,"a lichen mossback still teaches the strong friend")
+	land(at,"Kit",1)
+	land(at,"Mara",at.s.health)
+	check(learned(at,"Kit")<=at.s.definition.xp*.1,"a single blow beside them teaches a newcomer almost nothing (%d)" % learned(at,"Kit"))
+	at = yard("lichen_mossback",{"Kit":["Fighter",NOVICE],"Ash":["Fighter",NOVICE]})
+	var half: int = at.s.health/2
+	land(at,"Kit",half)
+	land(at,"Ash",at.s.health)
+	check(learned(at,"Kit")>=at.s.definition.xp,"two newcomers who bring one down themselves learn it all (%d)" % learned(at,"Kit"))
+
+# Helping in easier country.
+func helping():
+	var own := 0
+	for case in ["guard","mend","token","idle","far","unshared","veterans"]:
+		var kit: Dictionary = VETERAN if case=="veterans" else NOVICE
+		var at := yard("bristleback",{"Kit":["Fighter",kit],"Orla":["Healer",VETERAN]})
+		var w = at.w
+		var s = at.s
+		var orla = w.people.Orla
+		var full: int = w.people.Kit.book.gain_for(s.definition)
+		if case!="unshared":
+			w.sharing.links["Kit"] = {"Orla":{"mature":0.0,"carry":0.0}}
+		match case:
+			"guard","far","unshared","veterans":
+				s.drew["Orla"] = w.tick
+			"mend":
+				orla.mended["Kit"] = [w.tick,12.0]
+			"token":
+				orla.mended["Kit"] = [w.tick,2.0]
+		if case=="far":
+			orla.fight.motion.point = s.point+Vector2(40,0)
+		check(orla.book.gain_for(s.definition)==0,"the veteran has outgrown it")
+		land(at,"Kit",s.health)
+		var got := learned(at,"Orla")
+		if case in ["guard","mend"]:
+			own = roundi(full*(.1+Training.HELPING.part))
+			check(absi(got-own)<=1 and Training.HELPING.learned in orla.fight.events,"a veteran learns by helping: %s (%d of %d)" % [case,got,full])
+			check(learned(at,"Kit")>=floori(full*.9),"the one they help loses only the share they chose to give")
+		else:
+			check(got==0 and Training.HELPING.learned not in orla.fight.events,"nothing for it: %s (%d)" % [case,got])
+	# Five newcomers at once still teach a veteran less than hunting does.
+	var hunting: float = Encounter.FORMS.lichen_mossback.xp
+	check(own*2<hunting*.5,"helping is small beside hunting (%d for a bristleback, %d for a lichen mossback)" % [own,hunting])
+
+# Several small bites make a wound a Healer can earn by closing.
+func nips():
+	var at := yard("reed_stoat",{"Kit":["Fighter",NOVICE],"Ena":["Healer",NOVICE]})
+	var w = at.w
+	var s = at.s
+	var kit = w.people.Kit
+	s.alert = true
+	var bites := 0
+	while not s.bites.has("Kit") and bites<30:
+		s.quarry = "Kit"
+		s.cooldown = 0
+		s.point = kit.fight.motion.point+Vector2(.5,0)
+		kit.fight.retaliate("Kit",w.tick,[s] as Array[Encounter.Creature])
+		bites += 1
+	check(s.bites.has("Kit") and bites>=2,"small bites add up to a wound (%d)" % bites)
+	w.credit_aid(w.people.Ena,kit,8.0)
+	check(s.contributors.has("Ena"),"and mending it earns the Healer their part")
+
+# ------------------------------------------------------------ years
+
+# A rough life of play: at each number of ranks, the best hunting each
+# company can do (fights measured in the real server; walks between dens and
+# rests worked out), then ranks against hours. Not a promise: people talk,
+# explore and get lost. BUSY is the part of an hour spent hunting.
+const BUSY := .45
+const PACE := 5.0          # metres a second, about a walk with the path
+const BETWEEN := 25.0      # seconds from one den to the next
+const AT := [5,20,45,75,110,170,270,420,650,950,1350,1900]
+const HOURS := [2,10,25,50,130,260,520,780,1300,2600]
+const COMPANIES := {"F":["Fighter"],"H":["Healer"],"FH":["Fighter","Healer"],"FFH":["Fighter","Fighter","Healer"]}
+const LIVES := {
+	"Fighter, always alone":["F",{"F":1.0}],
+	"Healer, always alone":["H",{"H":1.0}],
+	"Fighter, a third alone, a third with a Healer, a third in three":["F",{"F":.35,"FH":.35,"FFH":.3}],
+	"Healer, the same":["H",{"H":.35,"FH":.35,"FFH":.3}],
+	"Fighter in a regular three":["F",{"F":.1,"FFH":.9}],
+	"Healer in a regular three":["H",{"H":.1,"FFH":.9}],
+}
+
+func years():
+	var dens := {}
+	var map = Map.shared()
+	for d in map.dens:
+		if d.get("variant",""):
+			# A mixed den ("field_hare: 5, jack_hare: 1") counts as its usual one.
+			dens.get_or_add(d.variant.get_slice(",",0).get_slice(":",0).strip_edges(),[]).append([d.at.distance_to(map.font_point()),d.count])
+	var hourly := {}
+	print("| Ranks | "+" | ".join(COMPANIES.keys())+" | (experience an hour while hunting, and where) |")
+	print("|---:|"+"---:|".repeat(COMPANIES.size())+"---|")
+	for total in AT:
+		var cells := []
+		for name in COMPANIES:
+			# The den that teaches the company most, and what each path gets there.
+			var best := {"all":0.0,"Fighter":0.0,"Healer":0.0,"where":"—"}
+			for id in dens:
+				var found := hunt(COMPANIES[name],total,id,dens[id])
+				if found.get("all",0.0)>best.all:
+					best = found
+					best.where = id.replace("_"," ")
+			for role in ["Fighter","Healer"]:
+				hourly[[role,name,total]] = best.get(role,0.0)
+			cells.append("%s %s" % ["/".join(["Fighter","Healer"].filter(func(r): return r in COMPANIES[name]).map(func(r): return grouped(int(best.get(r,0.0))))),best.where])
+		print("| %s | %s | |" % [grouped(total)," | ".join(cells)])
+	print("")
+	print("| Ranks after this many hours of play | "+" | ".join(HOURS.map(func(h): return grouped(h)))+" |")
+	print("|---|"+"---:|".repeat(HOURS.size()))
+	var typical := []
+	var healing := []
+	for life in LIVES:
+		var row := live(hourly,"Fighter" if LIVES[life][0]=="F" else "Healer",LIVES[life][1])
+		if LIVES[life][1].size()==3 and LIVES[life][0]=="F":
+			typical = row
+		elif LIVES[life][1].size()==3:
+			healing = row
+		print("| %s | %s |" % [life," | ".join(row.map(func(r): return grouped(r)))])
+	check(typical[0]<=120,"a first evening is a beginning (%d ranks)" % typical[0])
+	check(typical[5]>=500 and typical[5]<=1500,"a year of five hours a week comes near the disciplines (%d)" % typical[5])
+	for i in range(3,HOURS.size()):
+		check(healing[i]>=typical[i]*.75 and healing[i]<=typical[i]*1.25,"the two paths keep pace (%d and %d after %d hours)" % [typical[i],healing[i],HOURS[i]])
+	check(typical[8]>=typical[5]*1.25,"five years on they're still learning (%d)" % typical[8])
+
+func hunt(roles: Array,total: int,id: String,where: Array) -> Dictionary:
+	where.sort()
+	var middle: Array = where[where.size()/2]
+	var form: Dictionary = Encounter.FORMS[id]
+	var members := roles.map(func(r): return [r,spread(r,"wayfarer" if roles==["Healer"] else "even",total)])
+	var worth := 0.0
+	for m in members:
+		var book := Book.new()
+		for skill in m[1]:
+			book.lessons[skill] = Training.threshold(m[1][skill])
+		worth += book.gain_for(form)
+	if worth<=0 or form.damage<=0:
+		return {}
+	var r := party.many(members,[id,middle[1]],3)
+	if r.clean<.6:
+		return {}
+	var e := Encounter.new(Duel.arena(),false)
+	var lost := 0.0
+	var heal := 0.0
+	var flow := 0.0
+	for m in members:
+		Training.apply(e.player,m[0],Duel.experience(m[1]))
+		lost += e.player.vitality*maxf(0,1-r.health)
+		if m[0]=="Healer":
+			heal += 5*e.player.ally_speed if members.size()>1 else 3*e.player.self_speed
+			flow += e.player.spirit_rate
+	var rest := 0.0
+	if heal>0:
+		rest = lost/heal+lost*(1.2 if members.size()>1 else 1.6)/flow
+	else:
+		# Alone and hurt: back to the font whenever half their Health is gone.
+		rest = maxf(0,1-r.health)/.5*(2*middle[0]/PACE+20)
+	var falls: float = (1-r.clean)*(2*middle[0]/PACE+60)
+	var hour: float = 3600/(r.seconds+BETWEEN+rest+falls)
+	# No faster than they come back, on a round of eight dens.
+	hour = minf(hour,mini(8,where.size())*3600/float(form.respawn))
+	var out := {"all":0.0}
+	for i in roles.size():
+		out.all += hour*r.learned[i]/roles.size()
+		out[roles[i]] = out.get(roles[i],0.0)+hour*r.learned[i]/roles.count(roles[i])
+	return out
+
+func live(hourly: Dictionary,role: String,mix: Dictionary) -> Array:
+	var total := 0.0
+	var clock := 0.0
+	var row := []
+	for mark in HOURS:
+		while clock<mark:
+			var rate := 0.0
+			for name in mix:
+				rate += mix[name]*between(hourly,role,name,total)*BUSY
+			# Three skills at first, then eight that never end and a few small ones.
+			var skills := 3.0 if total<20 else 8.0
+			var held := total/3 if total<20 else maxf(0,total-minf(total*.3,57))/8
+			var step := minf(.25 if clock<10 else 1.0,mark-clock)
+			total += rate*step/(40*(held+1))
+			clock += step
+		row.append(roundi(total))
+	return row
+
+func between(hourly: Dictionary,role: String,name: String,total: float) -> float:
+	var low: int = AT[0]
+	var high: int = AT[-1]
+	for at in AT:
+		if at<=total:
+			low = at
+		if at>=total:
+			high = at
+			break
+	var a: float = hourly[[role,name,low]]
+	var b: float = hourly[[role,name,high]]
+	return a if high<=low else lerpf(a,b,clampf((total-low)/(high-low),0,1))

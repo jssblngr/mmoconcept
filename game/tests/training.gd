@@ -52,7 +52,7 @@ func run():
 	check(b.lessons.Poise==0 and b.lessons.Footwork==20,"independent progress")
 	b.absorb(40)
 	b.manage("Footwork","train")
-	check(b.lessons[b.focus]==20 and p.capacity==106,"resume")
+	check(b.lessons[b.focus]==20 and p.capacity>101.9 and p.capacity<102,"resume")
 	if DisplayServer.get_name()!="headless":
 		panel.queue_redraw()
 		await RenderingServer.frame_post_draw
@@ -79,7 +79,7 @@ func run():
 	check("Footwork" in b.materials and panel.confirm=="Footwork","confirm before discarding")
 	panel._gui_input(click)
 	b.collect("guard","Footwork")
-	check(b.lessons.Footwork==600 and not b.focus and b.reserve==0 and p.recovery>16,"only partial rank lost")
+	check(b.lessons.Footwork==600 and not b.focus and b.reserve==0 and p.recovery>15.5,"only partial rank lost")
 	b.manage("Fitness","train")
 	b.absorb(840)
 	b.collect("captain","Vanguard")
@@ -115,7 +115,7 @@ func run():
 	h.manage("Stewardship","train")
 	h.absorb(40)
 	var q = h.fight.player
-	check(is_equal_approx(q.spirit_max,102.8) and q.spirit_rate>4 and q.ally_speed>1 and q.vitality>101 and q.self_speed==1,"balanced care")
+	check(absf(q.spirit_max-101.223)<.001 and q.spirit_rate>4 and q.ally_speed>1 and q.vitality>100.4 and q.self_speed==1,"balanced care")
 	h.collect("master","Renewal")
 	h.manage("Renewal","train")
 	h.absorb(41)
@@ -124,7 +124,7 @@ func run():
 	check(q.health==0,"no passive raising")
 	q.health = 50
 	h.fight.care.advance(q,60)
-	check(is_equal_approx(q.health,50.6) and q.spirit==q.spirit_max,"slow recovery")
+	check(is_equal_approx(q.health,51.2) and q.spirit==q.spirit_max,"slow recovery")
 	h.file = "user://ledger-%d.json"%Time.get_ticks_usec()
 	var copy := Book.new()
 	copy.bind(Encounter.new())
@@ -134,10 +134,10 @@ func run():
 	h.absorb(40)
 	var before: float = q.health
 	h.fight.care.mend_self(h.fight,1.0)
-	check(is_equal_approx(q.health-before,3.24),"trained self care")
+	check(absf(q.health-before-3.0893)<.001,"trained self care")
 	p.health = 50
 	h.fight.care.transfer(h.fight,f,1.0)
-	check(is_equal_approx(p.health,55.08),"trained contact healing")
+	check(absf(p.health-55.012)<.001,"trained contact healing")
 	var d = JSON.parse_string(FileAccess.get_file_as_string(h.file))
 	var old = d.duplicate(true)
 	old.version = 6.0
@@ -153,7 +153,7 @@ func run():
 	for skill in ["Reach","Surge","Challenge","Pathfinding","Fury","Renewal"]:
 		var end := Training.cap(skill)
 		check(Training.remaining(skill,{skill:Training.threshold(end)})==0,"master "+skill)
-	check(Training.remaining("Renewal",{"Renewal":Training.threshold(24),"Tidewalking":120})==0,"blended ceiling")
+	check(Training.remaining("Renewal",{"Renewal":Training.threshold(24),"Tidewalking":400})==0,"blended ceiling")
 	var legacy := Book.new()
 	legacy.bind(Encounter.new())
 	legacy.file = "user://old-way.json"

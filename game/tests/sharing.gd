@@ -67,10 +67,10 @@ func run():
 		total_kept += s.divert("Mara",kind,7)
 	check(total_kept+(thorn.practice-given_before)==350,"no experience created or lost")
 	# A companion who has outgrown a creature cannot be fed by it.
-	# Since 0.39: standing fade_over (3) ranks beyond its lesson level.
+	# Since 0.39: standing fade_over (3) beyond its lesson level.
 	var saved: int = thorn.reserve
 	var practised: int = thorn.practice
-	thorn.reserve = Training.threshold(ceili(kind.lesson)+3)
+	thorn.reserve = 8*Training.threshold(20)
 	check(s.divert("Mara",kind,10)==10 and thorn.practice==practised,"outgrown creatures do not transfer")
 	thorn.reserve = saved
 	# Nor can a strong friend carry a newcomer through creatures far above

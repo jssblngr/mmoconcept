@@ -7,6 +7,7 @@ const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
+static var HELPING: Dictionary = Care.Training.HELPING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
@@ -73,6 +74,11 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var spring_ticks := 0
+	# Whom this traveller mended lately: who -> [tick, Health] (0.46).
+	var mended := {}
+	# The part of a helper's lesson too small to give yet.
+	var helping := 0.0
+	var hinted := -36000
 
 	func halt():
 		fight.care.release()
@@ -432,15 +438,42 @@ func taunting(s) -> String:
 			found = who
 	return found
 
+# Whose blows took a creature down, noted as they land so that leaving
+# early changes nothing (0.46). A veteran's blows teach nobody.
+func tally(s,g: Guest,dealt: int):
+	s.efforts[g.who] = s.efforts.get(g.who,0)+dealt
+	s.wasted += dealt*(1-g.book.example_of(s.definition))
+
+# What a kill teaches each traveller who fought or tended here (0.46):
+# only the part of the fight fought by people it could still teach, and
+# from a creature far above them only as far as their own blows reached.
+const WASTED_EVERY := 5*60*60
 func award(s,finisher):
+	var total := 0.0
+	for who in s.efforts:
+		total += s.efforts[who]
+	var taught: float = 1-s.wasted/total if total>0 else 1.0
+	var gains := {}
 	for who in s.contributors:
 		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
 		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>9:
 			continue
+		var own: float = 2*s.efforts.get(who,0)/total if total>0 else 0.0
+		gains[who] = roundi(g.book.gain_for(s.definition)*taught*maxf(g.book.grasp_of(s.definition),minf(1.0,own)))
+	for who in s.efforts:
+		if not people.has(who):
+			continue
+		var g: Guest = people[who]
+		if g.peer and tick-g.hinted>=WASTED_EVERY and g.book.example_of(s.definition)<.5 and gains.keys().any(func(o): return o!=who and people[o].book.gain_for(s.definition)>0):
+			g.hinted = tick
+			g.fight.log_event(HELPING.wasted)
+	var helpers := lend_hand(s,gains)
+	for who in gains:
+		var g: Guest = people[who]
 		var first: bool = g.book.practice==0
-		var kept: int = sharing.divert(who,s.definition,g.book.gain_for(s.definition))
+		var kept: int = sharing.divert(who,s.definition,gains[who],helpers)
 		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
@@ -451,7 +484,42 @@ func award(s,finisher):
 	if items:
 		serial += 1
 		drops[serial] = {"point":s.point,"items":items,"until":tick+5400}
-	s.contributors.clear()
+	s.forget_fight()
+
+# The helping hand (0.46, teachers.json helping): travellers in easier
+# country who drew this creature's bites, or lately mended a companion who
+# shares with them. Their companions' shares reach them in full, and once
+# per creature they learn a little of what it taught. Returns who they are.
+func lend_hand(s,gains: Dictionary) -> Dictionary:
+	var helpers := {}
+	for who in people:
+		var g: Guest = people[who]
+		if not g.peer or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
+			continue
+		var past: float = g.book.outgrown(s.definition)
+		if past<=0:
+			continue
+		var most := 0
+		for learner in gains:
+			if learner!=who and who in sharing.outgoing(learner) and helped(g,learner,s):
+				most = maxi(most,gains[learner])
+		if most<=0:
+			continue
+		helpers[who] = past
+		g.helping += most*HELPING.part*past
+		var units := floori(g.helping)
+		g.helping -= units
+		if units>0 and g.book.absorb(units)>0:
+			g.fight.log_event(HELPING.learned)
+		g.changed = true
+		g.dirty = true
+	return helpers
+
+func helped(g: Guest,learner: String,s) -> bool:
+	if s.drew.has(g.who):
+		return true
+	var note: Array = g.mended.get(learner,[])
+	return note.size()==2 and tick-note[0]<=HELPING.lately*60 and note[1]+1e-9>=Care.MIN_SUPPORT
 
 # On-demand server chunking (0.42): wake 3x3 192 m chunks around active
 # travellers and evict chunks idle for CHUNK_TTL ticks (30 s) with no alert
@@ -550,9 +618,12 @@ func step():
 		if origin!=f.motion.point:
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
+		var stood: int = target.health if target else 0
 		f.strike(who,tick)
-		if target and target.health==0:
-			award(target,g)
+		if target and target.health<stood:
+			tally(target,g,stood-target.health)
+			if target.health==0:
+				award(target,g)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
@@ -672,6 +743,10 @@ func offer(g: Guest):
 # Spend each point restored once. Close a substantial wound after eight
 # effective Health, crediting each helper who supplied at least half.
 func credit_aid(helper: Guest,patient: Guest,amount: float):
+	var note: Array = helper.mended.get(patient.who,[tick,0.0])
+	if tick-note[0]>HELPING.lately*60:
+		note[1] = 0.0
+	helper.mended[patient.who] = [tick,note[1]+amount]
 	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
 	for s in helper.fight.spiders:
 		var wound = s.bites.get(patient.who)

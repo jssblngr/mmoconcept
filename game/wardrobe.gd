@@ -298,6 +298,23 @@ func share_of(kind: Dictionary) -> float:
 		return yard_share(kind)
 	return Training.reaching(standing(),kind.lesson)
 
+# The four below (0.46) serve world.gd award(). Mill rats go by ranks, with
+# as many again before a helper's blows stop teaching anyone.
+# How far my blows still show a learner something: 1 near the creature's own
+# measure, 0 well past it.
+func example_of(kind: Dictionary) -> float:
+	if kind.has("training_ranks"):
+		return clampf(2.0-float(yard_ranks())/kind.training_ranks,0.0,1.0)
+	return Training.example(standing(),kind.lesson)
+
+# How much of it I can take in when others did the fighting.
+func grasp_of(kind: Dictionary) -> float:
+	return 1.0 if kind.has("training_ranks") else Training.grasp(standing(),kind.lesson)
+
+# How far past it I am: 0 while it teaches me fully, 1 when it has nothing left.
+func outgrown(kind: Dictionary) -> float:
+	return 1.0-(yard_share(kind) if kind.has("training_ranks") else minf(1.0,Training.teaching(standing(),kind.lesson)))
+
 # The log line for my kill: defeat, little or slaughter, in words only.
 func kill_line(kind: Dictionary) -> String:
 	var lines: Dictionary = Content.data("creatures").get("kill_lines",{})
@@ -504,7 +521,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":11,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":12,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -548,6 +565,9 @@ func restore_record(data):
 	# Archives before 10 were never unpicked.
 	unlearned = int(data.get("unlearned",0))
 	seasoned = float(data.get("seasoned",0.0))
+	# Before 12 standing was the weighted ranks themselves.
+	if data.get("version",1)<12:
+		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0

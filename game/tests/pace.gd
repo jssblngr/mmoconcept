@@ -23,6 +23,11 @@ const BUILDS := [
 	["Healer, five ranks in each of ten healing skills","",{"Spirit":5,"Flow":5,"Mending":5,"Solace":5,"Stewardship":5,"Reach":5,"Surge":5,"Circle":5,"Raising":5,"Wellspring":5},"Spirit"],
 	["Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2","",{"Fitness":5,"Vanguard":3,"Challenge":3,"Fury":2},"Fury"],
 	["Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4","",{"Fitness":3,"Pathfinding":4,"Tidewalking":4},"Tidewalking"],
+	# 0.46: a hundred, three hundred and a thousand ranks.
+	["Fighter of a hundred ranks","",{"Fitness":7,"Endurance":16,"Poise":15,"Footwork":15,"Dodge":15,"Aim":8,"Force":15,"Vanguard":9},"Force"],
+	["Healer of a hundred ranks","",{"Fitness":7,"Endurance":14,"Spirit":14,"Flow":14,"Mending":14,"Solace":10,"Stewardship":14,"Raising":10,"Reach":3},"Mending"],
+	["Fighter of three hundred","",{"Fitness":7,"Endurance":42,"Poise":42,"Footwork":42,"Dodge":42,"Aim":20,"Force":42,"Vanguard":42,"Tidewalking":21},"Force"],
+	["Fighter of a thousand","",{"Fitness":7,"Endurance":140,"Poise":140,"Footwork":140,"Dodge":140,"Aim":70,"Force":140,"Vanguard":140,"Tidewalking":83},"Force"],
 ]
 const PREY := ["rat","field_hare","shingle_crab","reed_stoat","bristleback","pale_bristleback","grey_strider","holt_hound","mossback","gloam_hound","lichen_mossback","elder_mossback"]
 
@@ -85,7 +90,13 @@ func first_hour():
 	print("| Now blows | %s |" % " | ".join(now.map(func(r): return str(r.blows))))
 	var ratio: float = float(now.back().blows)/old.back().blows
 	check(ratio>=.75 and ratio<=1.3,"the first three ranks take close to 0.38's effort (%.2f of its blows)" % ratio)
-	check(now.back().bristlebacks>=1,"a fresh traveller moves on to bristlebacks within the first three ranks")
+	# Newcomers stay close to home for their first fifty to a hundred ranks
+	# (0.42.2), but the granary's small rats are outgrown well before that.
+	var done := 0
+	for ranks in range(0,200):
+		if Encounter.FORMS.rat.xp*Training.teaching(Training.measure(ranks),Encounter.FORMS.rat.lesson)>=1:
+			done = ranks
+	check(done>=5 and done<=30,"granary rats are outgrown within thirty weighted ranks (%d)" % done)
 
 func walk(rat: Callable,bristle: Callable,marks: Array,old: bool) -> Array:
 	var practice := 0

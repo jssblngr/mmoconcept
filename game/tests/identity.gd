@@ -69,7 +69,7 @@ func run():
 	check(fighter.recovery>healer.recovery and fighter.swing_cost<healer.swing_cost,"sustain")
 	w.people.Healer.book.lessons.Poise = 202000
 	w.people.Healer.book.apply_training()
-	check(healer.swing_cost==45,"growing tradeoff")
+	check(is_equal_approx(healer.swing_cost,34),"growing tradeoff")
 	# Solo, including full v2 ledger and real Sella collision.
 	var b = scene.book
 	var f = scene.fight
@@ -119,14 +119,14 @@ func run():
 	scene.mend.pressed.emit()
 	for i in 60:
 		scene._physics_process(w.DT)
-	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,64.6),"mouse self-care")
+	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,66.4),"mouse self-care")
 	scene.mend.pressed.emit()
 	scene._physics_process(w.DT)
 	check(not f.care.self_active and is_equal_approx(f.player.health,41.6),"stop mending")
 	scene.persist()
 	var restored = scene.Wardrobe.new()
 	restored.bind(scene.Encounter.new())
-	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,41.6) and is_equal_approx(restored.fight.player.spirit,64.6),"solo reopen")
+	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,41.6) and is_equal_approx(restored.fight.player.spirit,66.4),"solo reopen")
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(b.file))
 	for value in [-1,101,"100",null]:
 		saved.state.spirit = value

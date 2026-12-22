@@ -133,7 +133,7 @@ func run():
 		if lead:
 			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return kept().get("practice")==100 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -292,8 +292,9 @@ func run():
 	# 0.39: Mara (Renewal, standing near 0) learns 50 again; Thorn, now a
 	# little stronger, 48 (0.38: 114 and 80). 0.40: saved experience counts
 	# as if spread over two skills, so Thorn's 50 saved no longer lifts his
-	# standing and he learns 50 again.
-	await until(func():return kept().get("practice")==(136 if lead else 100) and spider.health==0,"support and fighter credit")
+	# standing and he learns 50 again. 0.46: it counts smoothly from the
+	# first point, so he learns 49.
+	await until(func():return kept().get("practice")==(136 if lead else 99) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	var water := wend(coast.motion)
 	await until(func():return absf(coast.motion.point.x-(water.x-2))<2 and net.others.has(buddy) and absf(net.others[buddy].point.x-(water.x-2))<2,"pump approach")

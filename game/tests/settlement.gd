@@ -31,7 +31,7 @@ func run():
 	b.manage("Poise","train")
 	b.collect("captain","Endurance")
 	b.manage("Endurance","train")
-	check(b.lessons.Poise==93 and scene.fight.player.capacity==106 and b.lessons.Endurance==0,"allocate practice once")
+	check(b.lessons.Poise==93 and absf(scene.fight.player.capacity-101.987)<.01 and b.lessons.Endurance==0,"allocate practice once")
 	# A spot under the coastal creek's water, a metre and a half from the west bank.
 	var drowned := Vector2(2024,3720)
 	m.point = drowned
@@ -84,7 +84,7 @@ func run():
 		write("",JSON.stringify(d))
 		check(not fresh.restore(path) and fresh.file=="","reject bad currency")
 	d.glints = 16
-	d.version = 12
+	d.version = 13
 	write("",JSON.stringify(d))
 	check(not fresh.restore(path),"unknown future save")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

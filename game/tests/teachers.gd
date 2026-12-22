@@ -134,13 +134,15 @@ func hidden():
 	b.fight.motion.point = beside(b.fight.motion,"hollow")
 	met = act(b,"meet","hollow")
 	check(met.offers.is_empty() and met.message.contains("Soft hands"),"Varn refuses the unhurt")
-	b.book.reserve = 480
+	b.book.reserve = 9000
+	check(b.book.standing()>=5,"savings enough to stand high")
 	check(not Services.allowed(b.book,"hollow"),"saved practice alone cannot unlock Varn")
 	b.book.reserve = 0
-	b.book.lessons.Fitness = 480
-	check(not Services.allowed(b.book,"hollow"),"investing the savings keeps access consistent")
-	b.book.lessons.Fitness = Training.threshold(6)
-	check(b.book.standing()>=6,"standing six")
+	b.book.lessons.Fitness = Training.threshold(7)
+	check(not Services.allowed(b.book,"hollow"),"Fitness alone is not yet hurt a while")
+	for skill in ["Force","Vanguard","Aim","Poise"]:
+		b.book.lessons[skill] = Training.threshold(12)
+	check(b.book.standing()>=5,"standing five")
 	met = act(b,"meet","hollow")
 	check(not met.offers.is_empty(),"Varn teaches the seasoned")
 	# Grell: carrying a hound hide.
@@ -372,7 +374,7 @@ func lore():
 		a += int(plain.fight.rng_double(bristle))
 		b += int(learned.fight.rng_double(bristle))
 	check(a==b,"and none against anything else")
-	check(evaded(learned,hound)>evaded(plain,hound)+30 and evaded(learned,bristle)==evaded(plain,bristle),"and dodges hounds better")
+	check(evaded(learned,hound)>evaded(plain,hound)+10 and evaded(learned,bristle)==evaded(plain,bristle),"and dodges hounds better")
 
 func evaded(book: Book,s) -> int:
 	var f = book.fight
@@ -401,26 +403,39 @@ func blends():
 	var plain := trained("Fighter",{})
 	check(walker.fight.player.recovery>plain.fight.player.recovery and walker.fight.player.regen>0 and walker.fight.player.vitality>plain.fight.player.vitality,"Tidewalking: footing, renewal, a little Health")
 	check(walker.fight.motion.passes.has("WendFord") and not walker.fight.motion.passes.has("LowTide"),"and a little Pathfinding")
-	# Fitness and Stewardship still give exactly what they did.
+	# Fitness and Stewardship spread their ranks as ever; what the ranks are
+	# worth eases off as they add up (0.46).
 	var fit := trained("Fighter",{"Fitness":4})
-	check(is_equal_approx(fit.fight.player.vitality,100+8*4/6.0) and is_equal_approx(fit.fight.player.capacity,100+6*4/6.0),"Fitness as before")
-	check(is_equal_approx(tovin.fight.player.spirit_max,100+8*.35*8),"Stewardship as before")
+	check(is_equal_approx(fit.fight.player.vitality,100+Training.mellow(3,500,4/6.0)) and is_equal_approx(fit.fight.player.capacity,100+Training.mellow(2,300,4/6.0)),"Fitness spreads evenly")
+	check(is_equal_approx(tovin.fight.player.spirit_max,100+Training.mellow(3.5,900,.35*8)),"Stewardship spreads as before")
 
-# Gentle skills: a Healer who spreads widely is not starved.
+# One measure for both paths (0.46): every step takes longer than the last,
+# healing weighs about half, and nobody is starved or runs on for ever.
 func standing():
 	var spread := {}
 	for skill in ["Spirit","Flow","Mending","Solace","Stewardship","Reach","Surge","Circle","Raising","Wellspring"]:
 		spread[skill] = Training.threshold(5)
-	var raw := 0.0
-	for skill in spread:
-		raw += Training.STANDING.weights[skill]*5
 	var at := Training.standing(spread,0)
-	check(at<raw-2,"a wide Healer stands below the raw sum (%.2f, raw %.2f)" % [at,raw])
+	var blows := {}
+	for skill in ["Fitness","Force","Vanguard","Aim","Poise","Footwork","Dodge","Endurance","Challenge","Tidewalking"]:
+		blows[skill] = Training.threshold(5)
+	var fighter := Training.standing(blows,0)
+	check(at<fighter and at>fighter-2,"a wide Healer stands a little below a Fighter of as many ranks (%.2f, %.2f)" % [at,fighter])
+	var last := 0.0
+	var before := 0.0
+	var slower := true
+	for ranks in range(10,3000,10):
+		var now := Training.measure(ranks)
+		slower = slower and now>before and (last==0.0 or now-before<=last+1e-9)
+		last = now-before
+		before = now
+	check(slower,"standing always rises, each step more slowly")
 	check(Training.teaching(at,Encounter.FORMS.bristleback.lesson)>.5,"bristlebacks still teach them")
-	check(is_equal_approx(Training.standing({"Renewal":Training.threshold(5)},0),1.0),"a little care counts as before")
-	check(is_equal_approx(Training.standing({"Fitness":Training.threshold(5),"Vanguard":Training.threshold(3)},0),8.0),"fighters as before")
-	# Saved experience counts as if spread over two skills (0.40 part 3).
-	check(Training.standing({},Training.threshold(6))>=6.0,"unspent experience counts in full")
+	check(Training.standing({"Renewal":Training.threshold(5)},0)<Training.standing({"Force":Training.threshold(5)},0),"care counts for less than blows")
+	check(Training.standing({"Pathfinding":Training.threshold(6)},0)==0.0,"knowing the ways costs nothing")
+	# Saved experience counts as if spread over many skills (untraining.gd
+	# checks that saving is never better or worse than spending).
+	check(Training.standing({},Training.threshold(6))>0.0,"unspent experience counts")
 
 # The content check explains mistakes in plain words.
 func checks():

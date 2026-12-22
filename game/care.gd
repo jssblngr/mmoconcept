@@ -5,7 +5,7 @@ const WINDUP := .38
 const ALLY_RATE := 5.0
 const SELF_RATE := 3.0
 const SPIRIT_PER_HP := 1.2
-const SELF_SPIRIT_PER_HP := 2.2
+const SELF_SPIRIT_PER_HP := 1.6
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
 # 0.40: how deep a fall can be raised comes from teachers.json "raising".
