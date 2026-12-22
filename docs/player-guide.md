@@ -43,6 +43,7 @@ Playing together
 | Enter | Speak to people nearby |
 | E | Talk to someone or use something in front of you |
 | I | Open your satchel and choose clothing |
+| F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | L | Open your Training Ledger |
 | M | Mend yourself (Healers) |
 | O | Show who is online |
@@ -63,11 +64,17 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into s
 The hour
 --------
 
-A day in the world lasts 50 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
+A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
-In solo play, T skips an hour ahead and Shift+T goes back.
+Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. It never burns out. You can also choose a hand for it in your satchel.
+
+In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
+
+There is a cave north of Pebblewick. Bring your torch.
+
+In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
 Your own words
 --------------

@@ -84,6 +84,16 @@ static func curl(target: Skeleton3D, item: String, amount: float, relaxed := fal
 			target.set_bone_pose_rotation(target.find_bone(name),pose)
 
 
+# The left hand closed as the right one closes on the sword (a torch, 0.46).
+static func left_fist(target: Skeleton3D):
+	var limits: Dictionary = fits.Sword.get("limits",{})
+	for joint in joints:
+		var name: String = joint[0]
+		if name.ends_with("L"):
+			var q: Quaternion = rotations[name.left(-1)+"R"]
+			var pose := Quaternion.IDENTITY.slerp(Quaternion(q.x,-q.y,-q.z,q.w),limits.get(name.left(-2),.12))
+			target.set_bone_pose_rotation(target.find_bone(name),pose)
+
 static func prepare():
 	if paint:
 		return

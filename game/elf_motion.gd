@@ -54,6 +54,7 @@ func apply(actor, moving: float, run: float, layer: float):
 		var side: String = arm[0]
 		var right := side=="R"
 		var held: bool = not actor.blade_stowed if right else actor.stone_hand!=null and actor.stone_hand.visible
+		held = held or actor.torch_hand==("Right" if right else "Left")
 		if held or actor.finger_motion.has(side):
 			continue
 		var sign_x := 1. if right else -1.

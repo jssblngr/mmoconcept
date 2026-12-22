@@ -382,13 +382,13 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Everything below is prototype tuning or an engineering choice,** open to change.
 
 - **The camera stays fixed.** It opens at the edge of high ground when the traveller stops, and closes on moving or fighting. This answers question 3 of 0.41 for natural hills. [Reasons](look-review.md#the-camera).
-- **A 50-minute day** kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights are bright enough to fight in.
+- **A 50-minute day** (100 since 0.46) kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights were bright enough to fight in until 0.46.
 - **Hours change where people are, never whether you can progress.** Sella is always at the font. A resident who is walking stops when approached and stays while spoken to. No shop closes.
 - **Written lines first, AI second.** Every resident has their own written lines and the game is complete with them. AI answers are optional, off by default, paid for by the host and shown only to whoever asked. They can't change anything in the world.
 - **AI runs on the server only.** Players never hold the key. Travellers' names are not sent.
 
 **Questions for the creator.**
-1. Is 50 minutes right, or should a day be longer so that dusk is rarer?
+1. Is 50 minutes right, or should a day be longer so that dusk is rarer? *Answered in 0.46: 100 minutes.*
 2. Should some things happen only at certain hours, such as a night creature or a dawn catch at the pier? None do yet.
 3. Would you use AI answers in your own world? If not, more written lines are the better investment.
 4. Does the spyglass belong to Pathfinding? [Proposal](look-review.md#the-camera).
@@ -417,7 +417,7 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Everything below is prototype tuning or an engineering choice,** open to change.
 
 - **Solved once, not simulated live.** [Why](technical-architecture.md#045--rivers-surf-and-tides).
-- **Two tides in each 50-minute day,** about 25 minutes from one high water to the next. High at 3 and 15, low at 9 and 21.
+- **Two tides in each day,** about 50 minutes from one high water to the next (25 before the 0.46 day). High at 3 and 15, low at 9 and 21.
 - **The tide covers only sand you could already walk on,** and you still can. Nobody is cut off or trapped.
 - **The tide is a true level.** Still water stands at −0.45 m at low tide and +0.12 m at high, the same everywhere on the open coast, whatever the waves do. The pier's boards were raised to 1.3 m so that this can be seen.
 - **Moonpool has no tide or swell,** so its stones and spring stay easy to read.
@@ -461,3 +461,28 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Risks.** Creatures don't enter water, so the shallows could become a safe place to fight from; wading could rule out attacking and healing. Slow, wide water must be deep in the middle, or patience replaces training and the bridge loses its purpose. The hidden fords must stay worth finding, as shallow bars that ask less of you. The server must own the push and the client must predict it, which makes this a movement change with its own version.
 
 **Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
+
+## 0.46 · Dark nights, the moon and a cave
+
+**Creator decisions.**
+
+- Night is dark. It often needs a torch, and the distance is hard to see.
+- The moon takes 28 of the world's days to go round. Its phase is recorded and may affect the world, first of all how dark the night is: incredibly dark when new, bright enough to walk by when full.
+- A day lasts 100 real minutes.
+- A cave is nearly pitch black without a torch.
+- Nobody sees out of a cave. The outside goes black at the first step in.
+- No torch stands at a cave's mouth. What falls in is the light outside: daylight, moonlight, or on a new moon night the faintest hint.
+
+**Prototype tuning or engineering choices,** open to change.
+
+- **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
+- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies.
+- **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
+- **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
+- **A torch doesn't draw creatures** or change what they notice.
+- **The cave's name, the Wickless, is a placeholder.**
+
+**Questions for the creator.**
+1. Should a torch in the sword hand stop you striking, or make a weak strike of its own?
+2. What lives in the cave, and does it fear the light or come to it?
+3. What else should the moon do? Suggestions, none built: bigger tides at new and full moon, a creature or a herb that only appears at full moon, moonstones that hold more when the moon is full.

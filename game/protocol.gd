@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 18
+const PROTOCOL := 19
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -49,7 +49,7 @@ static func pem(cert: X509Certificate) -> String:
 
 # Item and profession tables for packed rows. Append only.
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
-const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer"]
+const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
 
 static func steer_bytes(seq: int,heading: Vector2,active: bool) -> PackedByteArray:
 	var b := PackedByteArray()
@@ -157,10 +157,10 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 },
-# the lagoon, f32 hour, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags }.
-# A row keeps the 27-field array contract used by Prediction and Companion.
+# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags }.
+# A row keeps the 29-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
-# byte. Creatures
+# byte and what is in the left and right hands (0.46). Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
 # Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
@@ -201,12 +201,13 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u8(int(site[0]))
 		s.put_float(site[1])
 		s.put_u8(int(site[2])|int(site[3])<<1)
-	# The hour, and the residents near enough to see (0.43): their place in
+	# The hour, the moon's age in days (0.46), and the residents near enough to see (0.43): their place in
 	# the sorted list of ids, where they are, which way they face, and
 	# whether they walk or stand in the way.
 	var folk: Array = frame[8] if frame.size()>8 else []
 	var ids := resident_ids()
 	s.put_float(frame[7] if frame.size()>7 else 16.0)
+	s.put_float(frame[9] if frame.size()>9 else 14.0)
 	s.put_u8(folk.size())
 	for r in folk:
 		s.put_u8(ids.find(r[0]))
@@ -262,6 +263,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var flags := s.get_u8()
 		site = [held,level,flags&1!=0,flags&2!=0]
 	var hour := s.get_float()
+	var moon := s.get_float()
 	var folk := []
 	var ids := resident_ids()
 	for i in s.get_u8():
@@ -273,7 +275,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0])
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
@@ -294,10 +296,12 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
 	s.put_u8(maxi(0,BODIES.find(row[25])))
 	s.put_8(row[26])
+	s.put_u8(token(row[27]))
+	s.put_u8(token(row[28]))
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(27)
+	row.resize(29)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -320,4 +324,7 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var body := s.get_u8()
 	row[25] = BODIES[body] if body<BODIES.size() else "human"
 	row[26] = s.get_8()
+	for k in [27,28]:
+		var n := s.get_u8()
+		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	return row

@@ -89,6 +89,8 @@ func animate(coast,dt):
 	if clothing!=outfit:
 		clothing = outfit
 		dress.callv(outfit)
+	if row.size()>=29:
+		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)
