@@ -470,35 +470,21 @@
    "id": "care",
    "kind": "care",
    "loop": true,
-   "volume_db": -19,
+   "volume_db": -17,
    "pitch_semitones": 0,
-   "describe": "Moonstone care in progress: a soft, slow-blooming open fifth that swells while the glow lasts.",
+   "describe": "Moonstone care in progress: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
    "files": [
     "res://audio/care.ogg"
    ],
    "provenance": [
     {
-     "source": "bell4",
-     "title": "Bell dings/chimes (bell_ding4)",
-     "author": "PWL",
-     "page": "https://opengameart.org/content/bell-dingschimes",
-     "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
-     "licence": "CC0 1.0",
-     "sha256": "b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876",
-     "fetched": "2026-12-17"
-    },
-    {
-     "source": "bell3",
-     "title": "Bell dings/chimes (bell_ding3)",
-     "author": "PWL",
-     "page": "https://opengameart.org/content/bell-dingschimes",
-     "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
-     "licence": "CC0 1.0",
-     "sha256": "99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434",
-     "fetched": "2026-12-17"
+     "source": "synthesised",
+     "title": "Synthesised for this game",
+     "author": "tools/sounds.py",
+     "licence": "original work, no outside recording"
     }
    ],
-   "changes": "Two struck bells taken an octave and a fifth down, the strike removed with slow fade-ins so each note blooms rather than rings, five overlapping notes at irregular times over 8 s with tails wrapped across the loop point, a short room echo, low-passed at 2.2 kHz, loudness normalised."
+   "changes": "Made from sine waves alone. Three slightly detuned hums on a low D (73 Hz) pass through a filter that opens and closes 18 times in 16 s, opening quickly and closing slowly, with a gentle overdrive so small speakers can carry the low note. Far behind them two quiet voices slide between notes a semitone apart in a 3.5 s echo. Every part fits the loop a whole number of times; loudness normalised."
   },
   {
    "id": "raise",
@@ -506,33 +492,19 @@
    "loop": false,
    "volume_db": -15,
    "pitch_semitones": 0,
-   "describe": "A fallen traveller rises by moonstone: a fuller, rising bloom of the same bells.",
+   "describe": "A fallen traveller rises by moonstone: the same voice in three widening wubs that climb an octave.",
    "files": [
     "res://audio/raise.ogg"
    ],
    "provenance": [
     {
-     "source": "bell3",
-     "title": "Bell dings/chimes (bell_ding3)",
-     "author": "PWL",
-     "page": "https://opengameart.org/content/bell-dingschimes",
-     "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
-     "licence": "CC0 1.0",
-     "sha256": "99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434",
-     "fetched": "2026-12-17"
-    },
-    {
-     "source": "bell4",
-     "title": "Bell dings/chimes (bell_ding4)",
-     "author": "PWL",
-     "page": "https://opengameart.org/content/bell-dingschimes",
-     "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
-     "licence": "CC0 1.0",
-     "sha256": "b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876",
-     "fetched": "2026-12-17"
+     "source": "synthesised",
+     "title": "Synthesised for this game",
+     "author": "tools/sounds.py",
+     "licence": "original work, no outside recording"
     }
    ],
-   "changes": "The care bells stacked root, fifth and octave a quarter second apart with soft attacks, a room echo, low-passed at 3.2 kHz, 1.2 s fade, normalised."
+   "changes": "The care voice, made the same way: one wub each on the root, fifth and octave at the care loop's pace, the filter opening a little wider each time, the far voices rising behind, then a 2.2 s fade, normalised."
   },
   {
    "id": "lesson",

@@ -14,6 +14,8 @@
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
 
+**New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
+
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
 1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
 2. Press **T** until it is about 9, look at the piles and the beach, then again at about 15.
