@@ -4,6 +4,7 @@ extends Control
 const Traveler = preload("res://traveler.gd")
 const Character = preload("res://character.gd")
 const Wardrobe = preload("res://wardrobe.gd")
+const Painted = preload("res://painted.gd")
 const Player = preload("res://player.gd")
 const Map = preload("res://world/map.gd")
 const Motion = preload("res://motion.gd")
@@ -160,7 +161,7 @@ func toggle(row: Control, node: CheckBox, title: String, enabled := false):
 	node.button_pressed = enabled
 	row.add_child(node)
 	node.toggled.connect(func(on):
-		if playing and node in [sword,stone] and actor.articulated_grip():
+		if playing and node in [sword,stone] and (actor.articulated_grip() or actor.painted):
 			if node==sword:
 				actor.preview_blade(not on)
 			else:
@@ -197,6 +198,12 @@ func layout_controls():
 		titles[id] = studies[id]
 	for body in ORIGINAL:
 		titles[studies.size()+Wardrobe.BODIES.find(body)] = ORIGINAL[body]+"  /  Original"
+	# Painted travellers take IDs after both catalogs, first within their race.
+	var painted := {}
+	for id in Painted.CAST:
+		painted[studies.size()+Wardrobe.BODIES.size()+painted.size()] = Painted.CAST[id].title+"  /  Painted"
+	painted.merge(titles)
+	titles = painted
 	var races := {}
 	for id in titles:
 		var race: String = titles[id].get_slice(" ",0)
@@ -305,11 +312,14 @@ func choose_model(index: int):
 	viewport.add_child(actor)
 	var model_id := model.get_item_id(index)
 	study = model_id*2+1 if model_id<studies.size() else 0
-	if study:
+	var figure := model_id-studies.size()-Wardrobe.BODIES.size()
+	if figure>=0:
+		actor.preview_painted(Painted.CAST.keys()[figure])
+	elif study:
 		actor.preview_fern(study)
 	else:
 		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
-	fixed = Character.FINE.has(actor.body)
+	fixed = actor.painted!="" or Character.FINE.has(actor.body)
 	for slot in slots:
 		var field: OptionButton = slots[slot]
 		var selected := choice(slot) if field.item_count else "concept"
@@ -362,18 +372,24 @@ func dress():
 		actor.select_alternate_cloak(cut=="other")
 	cuffs.visible = actor.zo_preview()
 	actor.preview_cuffs = cuffs.button_pressed
-	hood.disabled = fixed or cut==""
+	hood.disabled = not actor.hood_cloth if actor.painted else fixed or cut==""
 	var raised := hood.button_pressed and not hood.disabled
 	slots.Head.disabled = fixed or raised
 	actor.blade_stowed = not sword.button_pressed
 	actor.attire = []  # The cloak override and sword are outside the clothing cache key.
 	actor.dress("" if concept else cut,choice("Head"),choice("Shirt"),choice("Pants"),choice("Boots"),raised,true)
-	if Character.FINE.has(actor.body):
+	if actor.painted:
+		actor.raise_hood(raised)
+		actor.hold("Sword",sword.button_pressed,true)
+		actor.stone_wanted = stone.button_pressed
+		actor.hold("Moonstone",stone.button_pressed,true)
+	elif Character.FINE.has(actor.body):
 		actor.skeleton.get_node("Blade").visible = sword.button_pressed
-	actor.show_stone(stone.button_pressed)
+	if not actor.painted:
+		actor.show_stone(stone.button_pressed)
 	if study:
 		actor.set_grip("Moonstone",stone.button_pressed,true)
-	note.text = "Fixed outfit on this original model." if fixed else ("Lower the hood to view headwear." if raised else "Switch models to compare the same gear.")
+	note.text = ("Fixed outfit from the race painting." if actor.painted else "Fixed outfit on this original model.") if fixed else ("Lower the hood to view headwear." if raised else "Switch models to compare the same gear.")
 	if actor.is_inside_tree():
 		sample_pose(0.0)
 		update_camera()
@@ -389,7 +405,7 @@ func toggle_play():
 
 func choose_clip(index: int):
 	clip.select(index)
-	var gait: Array = Character.GAIT[actor.body]
+	var gait: Array = actor.strides()
 	var seconds := actor.player.get_animation(ACTIONS[index]).length
 	if index in [1,2]:
 		seconds = gait[index-1]*actor.preview_scale()/stride_speed()
@@ -465,7 +481,7 @@ func _process(delta: float):
 func view(preset: String):
 	current_view = preset
 	spin.set_pressed_no_signal(false)
-	var scale_factor: float = actor.preview_scale()*Character.STATURE[actor.body]
+	var scale_factor: float = actor.preview_scale()*actor.stature()
 	var height := 1.78*scale_factor
 	pan = Vector3.ZERO
 	focus = Vector3.UP*height*.5

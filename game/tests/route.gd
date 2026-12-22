@@ -35,6 +35,24 @@ func _initialize():
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
 		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
+	switch.keycode = KEY_N
+	var cast: Array = scene.Painted.CAST.keys()+[""]
+	for id in cast+["fen_f"]:
+		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
+		scene._unhandled_input(switch)
+		check(scene.hero.painted==id and scene.panel.actor.painted==id,"N mirror "+id)
+		if scene.hero.hood_cloth:
+			var lift := InputEventKey.new()
+			lift.keycode = KEY_H
+			lift.pressed = true
+			for up in [true,false]:
+				scene._unhandled_input(lift)
+				for figure in [scene.hero,scene.panel.actor]:
+					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
+		check(scene.hero.attire==clothes and scene.hero.body=="human","N keeps clothes and body "+id)
+	switch.shift_pressed = false
+	scene._unhandled_input(switch)
+	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"N returns to the standard human")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))

@@ -26,6 +26,7 @@ const VIEWS := [0,30,45]
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
+const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
 var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
@@ -333,7 +334,12 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_H:
-				if not net and hero.concept_preview() and not book.worn.Mantle:
+				if not net and hero.hood_cloth:
+					var up: bool = not hero.hood_up
+					for figure in [hero,panel.actor]:
+						figure.raise_hood(up)
+					fight.log_event("Hood raised" if up else "Hood lowered")
+				elif not net and hero.concept_preview() and not book.worn.Mantle:
 					var raised: bool = not hero.trial_hood
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
@@ -344,11 +350,23 @@ func _unhandled_input(event):
 					var pair: Array = hero.cloak_pair()
 					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
-				if not net and hero.fern_preview:
+				if not net and (hero.fern_preview or hero.painted):
 					var stow: bool = not hero.blade_stowed
 					hero.preview_blade(stow)
 					panel.actor.preview_blade(stow)
 					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
+			KEY_N:
+				# Development, solo only: the painted travellers, then the standard human.
+				if not net:
+					var cast: Array = Painted.CAST.keys()+[""]
+					var id: String = cast[posmod(cast.find(hero.painted)+(-1 if event.shift_pressed else 1),cast.size())]
+					for figure in [hero,panel.actor]:
+						if id:
+							figure.preview_painted(id)
+						else:
+							figure.set_body("human")
+					panel.refresh(book)
+					fight.log_event(Painted.CAST[id].title+" • N next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",

@@ -15,6 +15,32 @@ Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and p
 
 For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
 
+## Painted travellers · solo preview
+
+[Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
+
+- In solo play press **N** for the next painted traveller and **Shift+N** for the previous one. After the female Fen comes the standard human. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Sword, moonstone and hood switches work there. Clothing choices do not, because each outfit is part of the model.
+
+| | |
+| --- | --- |
+| Catalogue | [painted.gd](../game/painted.gd): title, height, stride and hand size. Files load only when a figure is first shown |
+| Model | About 22,500 triangles with both props (male Fen 11,800), one skin, 50 to 63 bones with three joints per finger |
+| Textures | One 2048 px colour and one relief map each, compressed on the graphics card. About 8 MB in memory per character |
+| Clips | Idle, Walk, Run, Swing, Hit and Fall, plus `_Sword` and `_Stone` versions that only drive the right or left arm |
+| Arms | The forearm takes up part of the wrist's turn, so the wrist does not pinch |
+| Cloth | [drape_cloth.gd](../game/drape_cloth.gd) drives the capes of nine figures and the eight [raised hoods](art/painted-hoods.jpg). It adds 44 to 98 bones to those figures and costs at most 0.25 ms per frame on the Linux PC. Only the player's own previews use it |
+
+**Weight in the cloth.** The long capes (both Elves, female Dwarf) hang as a loose net held at the collar. They fall under gravity, trail in a run, swing wide in a turn, rest against arms and legs, and settle at a stop. The shorter capes (Humans, male Dwarf, Halflings, female Thoom) keep their painted cut and add the same trailing and settling on top, because a fully loose net tore them apart in a sword swing. A raised hood is a separate piece. The brim is held at the brow and the slack grows toward the collar, so it does not flap or slip back. Hair and ears draw in underneath. The female Thoom has no hood because of her crest and eyes. The Zo, male Thoom and Fen wear cloth fixed to the body and have no live cape or hood.
+
+**Not removable.** Capes were tried as separate garments and dropped. The paintings never show the shirts underneath, and the invented ones looked worse than the approved figures.
+
+**Why a separate catalogue.** Adding them to the shared body list would touch saves, accounts and the protocol, and would load every model at start on the M1 Air. The trade-off is that they cannot wear satchel clothes. If the creator prefers this look, the next decision is whether outfits stay fixed or get cut into wardrobe pieces. Try that on one character first.
+
+**Known flaws.** Elves: sleeve and cape cloth stretches under the arms at the widest point of a swing. Male Elf: ragged cape tips. Female Elf: some cape orange on the inner legs, and her ponytail shows below the raised hood. Female Thoom: slits in the coat beside the sword hand. Female Dwarf: ragged coat hem and a faint pale patch by the left hand. Male Dwarf: dark patch on the tunic by the right hip. Both Halflings: frayed curls. Male Halfling: some marks remain on the cheeks. Female Human: brown tone in the back hair. Male Fen: ragged tunic hem at the left hip and a dark gap in the right sleeve mid-swing. Female Fen: a slight kink in the tail. Hands are a little pinker than faces. The second pass removed the dark lines on the female Human's neck and jaw, softened the marks on the male Halfling's face and most of the female Dwarf's orange patch, and closed the tear in the male Halfling's cape.
+
+**Source record.** Each body was generated on the creator's own PC from the project's character sheet with TRELLIS.2 (MIT licence), then rebuilt: the generated hands were replaced with the project's own hand meshes, the sheet was projected back onto the model, and rig, weights and clips were made in Blender 5.3.1. Sword and moonstone are the project's. The Blender files and build scripts are kept outside this repository in the creator's character work folder.
+
 ## Human character standard
 
 The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.

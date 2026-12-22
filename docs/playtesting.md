@@ -1205,3 +1205,28 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
+
+## Painted travellers
+
+Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
+
+- **Suites.** Route, combat, traveler, hunt, replay, respawn, character studio, accounts, sharing, select, facing, leaks, moonstone, care, creatures and group report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Route now presses N through the whole cast. Character studio checks each figure's clips, sword reach, props, feet and arm layers, and that switching looks leaves nothing behind.
+- **In the real game.** All fourteen were reached with key presses. A switch took 11 to 19 ms. The scene drew about 263,000 primitives in 142 calls, against 313,000 in 150 with the previous default figure. Texture memory rose by about 8 MB and did not build up. The sword trail, healing glow and satchel mirror were inspected in renders.
+- **Feet.** Sliding is 0.01 to 0.04 m/s at a walk and 0.05 to 0.19 m/s at a run. Existing bodies measured 0.07 to 0.14 m/s at a run.
+
+- **First open.** A fresh copy imports and passes the studio, route and traveler suites. Godot itself crashed during 1 of 32 first imports with these files and 1 of 31 without them, at different points. Opening the project again completed the import.
+
+**Feedback, 22 December 2026.** Accepted as “a solid pass” after a run on the Linux PC. Jesse said they look good. No device, frame rate or combat notes were given.
+
+**Not confirmed.** Mac appearance and M1 Air frame pacing. How they feel in a fight. On the Mac, press N through the cast at zoom 11 and 18, run and turn with a Zo and a Halfling, then fight one rat as a Fen.
+
+### Second pass · cloth and hoods
+
+Linux, Godot 4.7.2, 22 December 2026.
+
+- **Suites.** Route, combat, traveler, hunt, replay, settlement, respawn and character studio report no failures, as do `life.sh` and `shared.sh`. Route now raises and lowers each hood with H on the traveler and in the mirror. Character studio checks the hood switch, and that cloth stays on the body and settles after a run.
+- **Cost.** 0.07 to 0.19 ms per frame for a cape and up to 0.24 ms with the hood as well, median on the Linux PC processor. The M1 Air has not been measured.
+- **Export.** A Windows pack loaded all fourteen figures with nine capes and eight hoods. The export presets now include `art/painted/*.json`, which holds the cloth.
+- **Renders.** All fourteen were compared with the first pass in a run and a sword swing from several sides.
+
+**Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.

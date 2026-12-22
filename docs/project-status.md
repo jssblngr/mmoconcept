@@ -82,6 +82,16 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
+## Painted travellers · second pass awaiting creator review
+
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **N** in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+
+**Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
+
+**Second pass.** Nine capes now move with weight and eight figures have a [raised hood](art/painted-hoods.jpg) on **H**. The approved models are otherwise unchanged apart from paint repairs on four of them.
+
+Still open: the creator's view of the cloth, frame pacing on the M1 Air, the small flaws listed with the models, and whether outfits stay fixed or become wardrobe pieces.
+
 ## 0.42.2 · The grain sheds and the Healer trial
 
 **Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.

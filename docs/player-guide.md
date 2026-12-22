@@ -52,6 +52,7 @@ Playing together
 | B | Ask yourself which way you are facing |
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
 | Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
+| N / Shift+N | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
 | C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | F9 | Solo play only: jump to the world workshop's test tiles and back (for building, see [the workshop guide](workshop.md)) |

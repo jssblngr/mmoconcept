@@ -10,11 +10,100 @@ func check(ok: bool, message: String):
 		failures += 1
 		printerr("FAIL ",message)
 
+# A painted traveller: every clip and layer present, props follow their switches,
+# feet near the ground, fingers around the sword and each arm layered alone.
+func painted(studio):
+	var actor = studio.actor
+	var rig: Skeleton3D = actor.skeleton
+	for clip in studio.Painted.CLIPS:
+		for suffix in ["","_Sword","_Stone"]:
+			check(actor.player.has_animation(clip+suffix),actor.painted+" clip "+clip+suffix)
+	# The swing's arc follows the point of this blade.
+	var blade: MeshInstance3D = rig.get_node("Sword")
+	var hand := rig.find_bone("HandR")
+	var reach := 0.0
+	for bind in blade.skin.get_bind_count():
+		if blade.skin.get_bind_name(bind)=="HandR" or blade.skin.get_bind_bone(bind)==hand:
+			for corner in blade.mesh.get_faces():
+				var at: Vector3 = blade.skin.get_bind_pose(bind)*corner
+				if at.length()>reach:
+					reach = at.length()
+					blade.set_meta("point",at)
+	check(reach>0. and blade.get_meta("point",Vector3.ZERO).distance_to(studio.Painted.tip(actor.painted))<.04,actor.painted+" sword point")
+	var hooded: bool = studio.Painted.has_hood(actor.painted)
+	check(studio.hood.disabled!=hooded,actor.painted+" hood switch")
+	if hooded:
+		var piece: MeshInstance3D = actor.hood_cloth.piece
+		check(not piece.visible,actor.painted+" hood starts down")
+		studio.hood.button_pressed = true
+		check(piece.visible and actor.hood_up,actor.painted+" hood raised")
+		studio.hood.button_pressed = false
+		check(not piece.visible and not actor.hood_up,actor.painted+" hood lowered")
+	cloth(actor)
+	studio.pose_at(1,.3)
+	for item in ["Sword","Moonstone"]:
+		var side: String = studio.Painted.ARMS[item]
+		var other := "L" if side=="R" else "R"
+		var box: CheckBox = studio.sword if item=="Sword" else studio.stone
+		check(rig.get_node(item).visible,actor.painted+" shows "+item)
+		var near := rig.get_bone_pose_rotation(rig.find_bone("Index2"+side))
+		var far := rig.get_bone_pose_rotation(rig.find_bone("Index2"+other))
+		box.button_pressed = false
+		check(not rig.get_node(item).visible,actor.painted+" hides "+item)
+		check(near.angle_to(rig.get_bone_pose_rotation(rig.find_bone("Index2"+side)))>.15,actor.painted+" opens hand "+side)
+		check(far.angle_to(rig.get_bone_pose_rotation(rig.find_bone("Index2"+other)))<.01,actor.painted+" keeps hand "+other)
+		box.button_pressed = true
+	studio.set_playing(true)
+	studio.sword.button_pressed = false
+	check(actor.reach.has("Sword") and rig.get_node("Sword").visible,actor.painted+" lowers sword over time")
+	actor.reach.Sword.custom_step(.3)
+	check(not rig.get_node("Sword").visible,actor.painted+" sword put away")
+	studio.set_playing(false)
+	studio.sword.button_pressed = true
+	for clip in 5:
+		for frame in [0,7,15]:
+			studio.choose_clip(clip)
+			studio.seek(frame)
+			var low := INF
+			for bone in ["BootL","BootR"]:
+				low = minf(low,rig.get_bone_global_pose(rig.find_bone(bone)).origin.y)
+			var tall: float = studio.Painted.CAST[actor.painted].height
+			check(low>0. and low<tall*.17,"%s feet %s %d at %.3f"%[actor.painted,studio.clip.text,frame,low])
+
+# Live cloth trails a run, never leaves the body, and comes to rest.
+func cloth(actor):
+	for piece in [actor.cape_cloth,actor.hood_cloth]:
+		if not piece:
+			continue
+		piece.reset()
+		var rig: Skeleton3D = actor.skeleton
+		var rest := {}
+		for bone in rig.get_bone_count():
+			if rig.get_bone_name(bone).begins_with("Drape") or rig.get_bone_name(bone).begins_with("Hood"):
+				rest[bone] = rig.get_bone_global_pose(bone).origin
+		check(not rest.is_empty(),actor.painted+" cloth bones")
+		var moved := 0.0
+		for stage in [[90,Vector2(0,-4.)],[240,Vector2.ZERO]]:
+			moved = 0.0
+			for tick in stage[0]:
+				piece.advance(stage[1],actor.rotation.y,1./60)
+				for bone in rest:
+					var at := rig.get_bone_global_pose(bone).origin
+					if not at.is_finite() or at.distance_to(rest[bone])>1.2:
+						check(false,actor.painted+" cloth stays on the body")
+						return
+			var before := {}
+			for bone in rest: before[bone] = rig.get_bone_global_pose(bone).origin
+			piece.advance(stage[1],actor.rotation.y,1./60)
+			for bone in rest: moved = maxf(moved,rig.get_bone_global_pose(bone).origin.distance_to(before[bone]))
+		check(moved<.004,"%s cloth settles (%.4f)"%[actor.painted,moved])
+		piece.reset()
+
 func run():
 	var studio = preload("res://character_studio.tscn").instantiate()
 	root.add_child(studio)
 	await process_frame
-	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1,"model list")
+	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1+studio.Painted.CAST.size(),"model list")
 	var groups := []
 	for index in studio.model.item_count:
 		studio.model.select(index)
@@ -25,7 +114,10 @@ func run():
 		if groups.is_empty() or groups.back()!=race:
 			check(race not in groups,"contiguous race group "+race)
 			groups.append(race)
-		if studio.study:
+		if actor.painted:
+			check(studio.model.text==studio.Painted.CAST[actor.painted].title+"  /  Painted","painted label")
+			painted(studio)
+		elif studio.study:
 			var style: String = studio.Traveler.STYLES[studio.study]
 			check(studio.model.text.ends_with({"Zo":"Flint","Thoom":"Reed"}.get(style,style)),"study matches label")
 		else:
@@ -108,7 +200,7 @@ func run():
 		for item in [studio.sword,studio.stone]:
 			item.button_pressed = false
 			item.button_pressed = true
-		check(actor.stone_hand.visible,"stone restored")
+		check(actor.holding_stone(),"stone restored")
 		for i in studio.ACTIONS.size():
 			studio.pose_at(i,.44)
 			check(not studio.playing and studio.frame>0,"pose "+studio.clip.text)
@@ -129,6 +221,24 @@ func run():
 				check(studio.camera.near<.01,"orthographic close-up")
 			studio.zoom(.08)
 			check(studio.camera.transform.is_finite(),"camera "+title)
+	# Stepping between wardrobe previews, painted travellers and saved bodies keeps
+	# the held items and leaves nothing of the last figure behind.
+	var walker = studio.Traveler.new()
+	studio.viewport.add_child(walker)
+	walker.dress("","","white")
+	walker.show_stone(true)
+	for step in ["fen_f",studio.Traveler.TIDE_CONCEPT,"dwarf_m","elf_f","halfling_m*","zo_m","human*"]:
+		if step is int: walker.preview_fern(step)
+		elif step.ends_with("*"): walker.set_body(step.trim_suffix("*"))
+		else: walker.preview_painted(step)
+		check(walker.painted==(step if step is String and not step.ends_with("*") else ""),"painted state %s"%step)
+		check(walker.holding_stone(),"stone kept through %s"%step)
+		check("Sword" in walker.wearing,"sword kept through %s"%step)
+		check(walker.find_children("*","AnimationTree",false,false).size()==1,"one figure after %s"%step)
+		walker.show_mending(1.)
+		check(walker.skeleton.get_node("Outfit").material_overlay==walker.rim,"glow on %s"%step)
+		walker.show_mending(0.)
+	walker.free()
 	studio.view("Shoulders")
 	studio.pose_at(2,.4)
 	studio.yaw = .6
