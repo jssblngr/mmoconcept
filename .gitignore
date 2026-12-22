@@ -12,3 +12,7 @@ voices.cfg
 *.key
 # macOS Finder metadata.
 .DS_Store
+# Godot writes these again whenever the project opens. Tracking them now would
+# stop a checkout that already has them from switching branches.
+/game/world/tiles/*.import
+/game/world/macro_ground.png.import
