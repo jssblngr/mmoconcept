@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b1d7y7qdicp4a"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_jlhlp"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_pbv3m"]
+[ext_resource type="PackedScene" uid="uid://c3syp504ajoij" path="res://art/props/plants/bracken_a.glb" id="3_rtkc4"]
+
+[node name="BrackenA" type="Node3D" unique_id=916098281]
+script = ExtResource("1_jlhlp")
+walk_through = true
+surface = ExtResource("2_pbv3m")
+
+[node name="Model" parent="." unique_id=23190337 instance=ExtResource("3_rtkc4")]

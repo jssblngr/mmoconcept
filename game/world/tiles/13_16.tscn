@@ -87,8 +87,8 @@ transform = Transform3D(-1.07809, 0, -1.07809, 0, 1.52464, 0, 1.07809, 0, -1.078
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=868202127 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/seed_spikes", "plants/shrub_a", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/pitted_boulder", "trees/birch_a")
-things = PackedFloat32Array(5, 41.8, 6.38, 48.8, 309, 1.16, 5, 14.2, 5.92, 37.7, 169, 1.18, 5, 58.7, 5.76, 26.1, 33, 0.84, 5, 53.6, 3.86, -44.5, 265, 1.17, 5, -92.9, 6.72, -56.7, 32, 1.17, 1, -91.2, 6.61, -79.7, 296, 1.08, 3, -79.9, 3.13, 94.3, 2, 1.28, 2, 24.0, 5.64, 23.6, 311, 1.01, 4, -93.9, 5.55, -12.0, 152, 1.31, 3, 17.5, 4.65, -23.8, 249, 1.28, 0, -82.7, 6.30, -30.1, 82, 1.21, 2, 67.5, 3.65, -73.0, 86, 0.82, 2, -55.5, 5.80, -84.6, 76, 1.44)
+kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/pitted_boulder", "trees/birch_a", "trees/birch_b", "trees/oak_a", "trees/oak_b", "trees/sapling_a")
+things = PackedFloat32Array(7, 41.8, 6.38, 48.8, 309, 1.16, 6, 14.2, 5.92, 37.7, 169, 1.18, 8, 58.7, 5.76, 26.1, 33, 0.84, 5, 53.6, 3.86, -44.5, 265, 1.17, 7, -92.9, 6.72, -56.7, 32, 1.17, 9, -91.2, 6.61, -79.7, 296, 1.08, 3, -79.9, 3.13, 94.3, 2, 1.28, 0, 24.0, 5.64, 23.6, 311, 1.01, 4, -93.9, 5.55, -12.0, 152, 1.31, 3, 17.5, 4.65, -23.8, 249, 1.28, 1, -82.7, 6.30, -30.1, 82, 1.21, 2, 67.5, 3.65, -73.0, 86, 0.82, 2, -55.5, 5.80, -84.6, 76, 1.44)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1946675691]
 

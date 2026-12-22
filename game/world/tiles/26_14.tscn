@@ -10,5 +10,5 @@ script = ExtResource("1_r1")
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=1294460783 instance=ExtResource("2_r2")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/marsh_reeds", "rocks/mossy_rock_e", "trees/birch_a", "wood/stump_tall")
-things = PackedFloat32Array(2, -92.1, -0.04, 92.9, 117, 1.16, 2, -90.4, -0.04, 87.7, 60, 1.06, 3, -94.5, -0.04, 54.7, 281, 1.07, 3, 91.4, -0.04, -87.3, 311, 1.05, 0, -94.5, -0.04, 15.6, 296, 0.89, 1, 88.0, -0.04, -72.6, 153, 1.25)
+kinds = PackedStringArray("plants/marsh_reeds", "rocks/mossy_rock_e", "trees/birch_b", "trees/snag_a", "trees/snag_b")
+things = PackedFloat32Array(2, -92.1, -0.04, 92.9, 117, 1.16, 2, -90.4, -0.04, 87.7, 60, 1.06, 3, -94.5, -0.04, 54.7, 281, 1.07, 4, 91.4, -0.04, -87.3, 311, 1.05, 0, -94.5, -0.04, 15.6, 296, 0.89, 1, 88.0, -0.04, -72.6, 153, 1.25)

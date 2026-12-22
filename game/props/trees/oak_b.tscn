@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bhdco1u53e83"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_ck8f6"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_qtqiw"]
+[ext_resource type="PackedScene" uid="uid://clc85sheeqasv" path="res://art/props/trees/oak_b.glb" id="3_6hjue"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_m8lck"]
+
+[node name="OakB" type="Node3D" unique_id=1248647535]
+script = ExtResource("1_ck8f6")
+surface = ExtResource("2_qtqiw")
+
+[node name="Model" parent="." unique_id=721483728 instance=ExtResource("3_6hjue")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_m8lck")]
+radius = 0.68

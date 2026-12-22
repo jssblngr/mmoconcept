@@ -60,6 +60,22 @@ attribution. Downscaled, softened and recoloured by tools/textures.py.
 | tilled-soil | [Farm Soil](https://polyhaven.com/a/farm_soil) | Amal Kumar |
 | river-bed | [River Small Rocks](https://polyhaven.com/a/river_small_rocks) | Rob Tuytel (Photography, Processing); Rico Cilliers (Minor adjustment) |
 
+## Bark · Poly Haven
+
+Courtesy credit; these photographs are CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/) and need no attribution.
+Each was cut to a narrow strip that closes round a trunk, reduced and regraded by
+tools/flora/paint_leaves.py into game/art/flora/trees.png. Leaves, undergrowth,
+woodland floors and the tree models themselves are the project's own work
+(tools/flora). Checksums are in tools/flora_sources.json.
+
+| Source | Author | Used for |
+| --- | --- | --- |
+| [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) | Rob Tuytel | oak bark |
+| [Pine Bark](https://polyhaven.com/a/pine_bark) | Dimitrios Savva | pine bark |
+| [Japanese Cedar Bark](https://polyhaven.com/a/japanese_cedar_bark) | Charlotte Baglioni | spruce bark |
+| [Bark Willow](https://polyhaven.com/a/bark_willow) | Dario Barresi, Dimitrios Savva | willow and alder bark |
+
 ## Props · Poly Haven
 
 Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no
@@ -80,7 +96,7 @@ change is listed in tools/props_sources.json. Workshop props in game/props.
 | [Dry Branches Medium 01](https://polyhaven.com/a/dry_branches_medium_01) | Rico Cilliers | wood/branches |
 | [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | plants/fern_a, plants/fern_b, plants/fern_c |
 | [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | plants/grass_clump_a |
-| [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | plants/shrub_a, plants/shrub_b |
+| [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | plants/shrub_a |
 | [Shrub 03](https://polyhaven.com/a/shrub_03) | Rico Cilliers | plants/seed_spikes |
 | [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | plants/dandelions |
 | [Celandine 01](https://polyhaven.com/a/celandine_01) | Rob Tuytel, Rico Cilliers | plants/celandine |
@@ -113,8 +129,8 @@ and recoloured by tools/props.py; every change is listed in tools/props_sources.
 | Source | Author | Props |
 | --- | --- | --- |
 | [Fantasy Town Kit 2.0](https://kenney.nl/assets/fantasy-town-kit) | Kenney | village/fountain |
-| [Survival Kit 2.0](https://kenney.nl/assets/survival-kit) | Kenney | coastal/fish_rack, village/tent_a, village/signpost, village/anvil_bench, village/grindstone |
-| [Nature Kit 2.1](https://kenney.nl/assets/nature-kit) | Kenney | coastal/bridge_wood, coastal/bridge_stone, village/tent_b, village/campfire, village/fence_wood, village/fence_gate, wood/log_stack, wood/stump_tall, plants/marsh_reeds, plants/lily_pad, rocks/standing_stone_a, rocks/standing_stone_b, rocks/burrow_mound |
+| [Survival Kit 2.0](https://kenney.nl/assets/survival-kit) | Kenney | coastal/fish_rack, village/anvil_bench, village/grindstone |
+| [Nature Kit 2.1](https://kenney.nl/assets/nature-kit) | Kenney | coastal/bridge_wood, coastal/bridge_stone, village/campfire, village/fence_wood, village/fence_gate, wood/log_stack, wood/stump_tall, plants/lily_pad, rocks/standing_stone_a, rocks/standing_stone_b, rocks/burrow_mound |
 | [Pirate Kit 2.1](https://kenney.nl/assets/pirate-kit) | Kenney | coastal/rowboat_a |
 
 ## Props · Quaternius
@@ -126,8 +142,7 @@ and recoloured by tools/props.py; every change is listed in tools/props_sources.
 | Source | Author | Props |
 | --- | --- | --- |
 | [Medieval Village Pack](https://quaternius.com/packs/medievalvillage.html) | Quaternius | buildings/cottage_a, buildings/cottage_b, buildings/cottage_c, buildings/tavern, buildings/smithy, buildings/shrine_gazebo, buildings/sawmill, village/well, village/cart, village/market_stall, village/cauldron |
-| [Ultimate Fantasy RTS Pack](https://quaternius.com/packs/ultimatefantasyrts.html) | Quaternius | buildings/cabin_log, buildings/stilt_hut, buildings/watchtower, buildings/palisade_wall, buildings/palisade_gate, buildings/palisade_tower, village/archery_range |
-| [Ultimate Nature Pack](https://quaternius.com/packs/ultimatenature.html) | Quaternius | trees/spruce_a, trees/spruce_b, trees/spruce_c, trees/birch_a |
+| [Ultimate Fantasy RTS Pack](https://quaternius.com/packs/ultimatefantasyrts.html) | Quaternius | buildings/palisade_wall, buildings/palisade_gate, buildings/palisade_tower, village/archery_range |
 | [Ships Pack](https://quaternius.com/packs/ships.html) | Quaternius | coastal/rowboat_b |
 
 ## Sounds · OpenGameArt

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://yri7j211klst"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_882q7"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_5o0wo"]
+[ext_resource type="PackedScene" uid="uid://bvr31oe20gei8" path="res://art/props/plants/bramble_a.glb" id="3_ewmx0"]
+
+[node name="BrambleA" type="Node3D" unique_id=892757450]
+script = ExtResource("1_882q7")
+walk_through = true
+surface = ExtResource("2_5o0wo")
+
+[node name="Model" parent="." unique_id=8713706 instance=ExtResource("3_ewmx0")]

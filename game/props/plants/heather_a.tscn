@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dfm17joemwm5a"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_aigka"]
+[ext_resource type="Material" path="res://art/flora/undergrowth.tres" id="2_643iw"]
+[ext_resource type="PackedScene" uid="uid://c0gn4qf56fhaw" path="res://art/props/plants/heather_a.glb" id="3_q3se4"]
+
+[node name="HeatherA" type="Node3D" unique_id=689650979]
+script = ExtResource("1_aigka")
+walk_through = true
+surface = ExtResource("2_643iw")
+
+[node name="Model" parent="." unique_id=527175143 instance=ExtResource("3_q3se4")]

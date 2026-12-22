@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://diy3erdnxin6x"]
 
-[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_p6bq3"]
-[ext_resource type="PackedScene" uid="uid://y0xaqadrclwj" path="res://art/props/buildings/stilt_hut.glb" id="2_jacjo"]
+[ext_resource type="Script" path="res://world/pieces/homestead.gd" id="1_home"]
 
 [node name="StiltHut" type="Node3D" unique_id=1076766972]
-script = ExtResource("1_p6bq3")
+script = ExtResource("1_home")
+kind = "hut"
 
-[node name="Model" parent="." unique_id=1864572419 instance=ExtResource("2_jacjo")]
+[node name="Timber" type="MeshInstance3D" parent="."]

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d0un8ksi43dch"]
 
-[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_sopq7"]
-[ext_resource type="PackedScene" uid="uid://p68btl8bxlv2" path="res://art/props/buildings/cabin_log.glb" id="2_2sl7d"]
+[ext_resource type="Script" path="res://world/pieces/homestead.gd" id="1_home"]
 
 [node name="CabinLog" type="Node3D" unique_id=858104493]
-script = ExtResource("1_sopq7")
+script = ExtResource("1_home")
+kind = "log_cabin"
 
-[node name="Model" parent="." unique_id=1422515650 instance=ExtResource("2_2sl7d")]
+[node name="Timber" type="MeshInstance3D" parent="."]

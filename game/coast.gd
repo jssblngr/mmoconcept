@@ -65,6 +65,7 @@ var clock := preload("res://clock.gd").new()
 var light        # daylight.gd, follows the hour. Not on the server.
 var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
 var meadow       # meadow.gd, plants underfoot. Not on the server.
+var ambient      # ambient.gd, butterflies, falling leaves and fireflies. Not on the server.
 var sea          # sea.gd, tide, swell and what floats. Not on the server.
 # The residents' day (0.43): solo play runs it; a client only holds the
 # places the server sends. The server has its own (world.gd).
@@ -168,6 +169,9 @@ func _ready():
 		meadow.name = "Meadow"
 		add_child(meadow)
 		meadow.build(self)
+		ambient = preload("res://ambient.gd").new()
+		ambient.name = "Ambient"
+		add_child(ambient)
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -752,6 +756,7 @@ func _process(dt: float):
 		light.advance(clock.hour,dt)
 		lamps.advance(clock.hour,hero.position,dt)
 		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+		ambient.advance(motion.point,clock.hour,dt)
 		sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
