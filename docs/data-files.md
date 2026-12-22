@@ -60,7 +60,11 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 `kill_lines` holds what the log says when a creature falls: `defeat` while it still teaches, `little` when it barely does, `slaughter` when it teaches nothing. Each needs `{name}` and may not contain digits.
 
-In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
+In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how the weighted ranks become a standing (`scale`, `knee`), how far ahead a friend can be before their blows stop teaching others (`blow_slack`), how saved experience counts (`unspent`, `unspent_split`), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
+
+`helping` (0.47) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
+
+A variant may also have its own `respawn`, as the elder mossback does.
 
 **Add a variant.** Under the kind's `variants`, copy an existing entry and give it a new id, for example `"marsh_hare"`. Change its `tint`, `scale` and any numbers. Add its name under `"creatures"` in names.json: `"marsh_hare": "marsh hare"`. Give it `"weight": 0` if it should appear only where a den asks for it. Press F5.
 
@@ -84,7 +88,7 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 - **Remarks.** `remarks` is a list of `[ranks, "words"]`: the remark a traveller hears once they have completed that many ranks with this teacher. Start at 0, use at least four steps that are not all the same size, and never write digits. `lines.fresh` (fresh materials needed) and `lines.done` (nothing more for now) are added after the remark.
 - **Conditions.** `requires` can hold `company` (how many other travellers must stand within 6 m), `standing` (hidden combat standing), `carrying` (an item id that must be in the satchel), or `trained_with` (a teacher id) with `trained_ranks`. A teacher with a condition needs `lines.refuse`: what they say instead of teaching. Don't state the rule in it.
 - **Caps.** `caps` gives a skill's most ranks, for example `{"Pathfinding": 6}`.
-- **Numbers of a skill.** Under `"ranks"`, what one rank adds (and its limit). Under `"standing"`, its weight and whether it is `gentle`.
+- **Numbers of a skill.** Under `"ranks"`, what the first rank adds and, for most skills, the `_limit` that later ranks lean toward but never pass ([curve](economy.md#every-rank-helps-each-a-little-less)). Dodge, Force, Fury and Houndlore use their limits too. Under `"standing"`, its weight.
 - **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen) and `untraining` (who unteaches, the share lost, the price, every line).
 - **The ledger words.** The ledger's words (*Fresh materials, Begun, Well along, Last lesson, Spent, Mastered*) are in [wardrobe.gd](../game/wardrobe.gd) `BANDS`; changing how many there are needs a programmer.
 

@@ -20,6 +20,8 @@ Condensed at the creator's request. Each milestone has checkpoints. A checkpoint
 | **0.41 — Makers** | **a. The profession map.** *Accepted 20 December:* [Crafting Profession Map & Horizontal Equipment](crafting-and-equipment.md) (7 guilds, horizontal forever-worn weapons/armour, gentle cross-guild maintenance, 2-craft focus rule). **b. First proof.** Lumberjack/Woodworking + Blacksmithing chain (crafted arrows & Woodcutter's Axe) built and played. | The creator accepts the map, and one made item changes hands between two players. |
 | **0.42 — Private alpha** | Spatial grid and delta snapshots toward 100 players, SQLite, an operational review, then invite a small group. | A small invited group plays for a week. |
 
+**Since then** (22 December): 0.43 to 0.46 brought the village to life, water and tides, dark nights and a cave. 0.47 [paced growth over years](decisions.md#047--growing-over-years). The land we have lasts to about 1,500 to 2,000 ranks, so new country with stronger creatures belongs somewhere after the private alpha.
+
 **Dressing the west is not a milestone.** Ground, props and light are the creator's ongoing work in the workshop from 0.38b onward, with help on request. Art work with no end point is what stalled the character models. A small ambience sound test can ride along if accepted.
 
 **Variants.** A variant must look different in a way a player can learn, because numbers stay hidden. Colour and size are the tell. Where it's cheap, give the stronger variant a small change of habit too, so it isn't only the same fight with more Health.

@@ -1239,3 +1239,44 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Renders inspected:** the green at new and full moon and by day, a dark field with and without a torch, the lanes at dusk, the bluff at new and full moon, the mayor's house on a dark night, the cave from outside and inside with and without a torch, its mouth at noon, dusk, full and new moon, the satchel's hand sockets, and hands on every body. `tests/night_views.gd` makes them.
 
 **Needs the Mac.** Frame rate with a torch in hand, above all in the cave. Whether the darkest night is too dark or not dark enough on a real screen. Whether **F** is a comfortable key while steering.
+
+## 0.47 · Growing over years
+
+**Change.** New rank curves, one measure of standing, harder country farther out, credit for one's own part of a fight, and learning by helping. [Status](project-status.md) · [Numbers](economy.md#047--growing-over-years).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite `tests/balance.gd`, 0 failures. It fights real creatures with the real combat and server code:
+
+| Part | Checks |
+| --- | --- |
+| Builds | For the same experience no build found is more than 1.35 times an even spread, and no sensible one falls under 0.6. |
+| Growth | 100, 300, 1,000 and 3,000 ranks each matter and none outgrows the world. A young Healer holds their own alone. |
+| Limits | No skill is ever finished. The heavy hilt never carries a whole fight. |
+| Country | Each den is too much too soon and possible later, alone and in company. |
+| Company | A Healer brings home groups that fail without one. |
+| Credit | One blow beside a veteran pays for one blow. Friends a little apart lose nothing. Two newcomers who bring something down themselves learn it all. |
+| Helping | Pays only a veteran who guards or mends a companion that shares with them, once per creature, and far less than hunting. |
+| `-- years` | Projects a life of play. The two paths stay within a quarter of each other and are still learning after five years. |
+
+Run it from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd`. It takes about a minute, the projection about three.
+
+**Small groups at the forest edge,** `tests/group.gd`:
+
+| Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
+|---|---|---:|---:|---:|---:|---:|
+| Two Fighters | the Holt hounds | 4 | 11 | 25 | 0 | 4 |
+| Two Fighters | a plain mossback | 1 | 39 | 0 | 0 | 0 |
+| Two Fighters and a Healer without Raising | the Holt hounds | 38 | 1 | 1 | 16 | 38 |
+| Two Fighters and a Healer without Raising | a plain mossback | 5 | 35 | 0 | 0 | 0 |
+| Two Fighters and a Healer with Raising | the Holt hounds | 38 | 1 | 1 | 16 | 38 |
+| Two Fighters and a Healer with Raising | a plain mossback | 40 | 0 | 0 | 32 | 29 |
+| Two Fighters and a Healer with Raising | the gloam hounds | 0 | 0 | 40 | 10 | 0 |
+
+The last row is there to stay lost: the gloam hounds are for later. Two den markers have each other's names: `GloamHounds` holds Holt hounds and `HoltEast` holds gloam hounds. That was so before, and I left the map alone.
+
+**All passing after joining 0.46:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, content, training, teachers, untraining, creatures, sharing, departure, raising, group, pace, balance, identity, wire, first_ranks, moonstone, danger, ways, accounts, select, lagoon, granary, folk, night, chunking, workshop, water, tavern, mayors_house, hearths, delivery, leaks, cost, server_cost, `life.sh`, `shared.sh` and `online.sh`.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13, last run just before joining 0.46). **Not run:** tests that need a display. Nothing visual changed.
+
+**Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 20.
+
+**Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.

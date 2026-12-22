@@ -20,7 +20,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
 | **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
-| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 6 or more (hidden; about Fitness 4 and Vanguard 2) |
+| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 5 or more (hidden; about 50 ranks for a Fighter. Until 0.47: 6 on the old scale, about 6 ranks) |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
 | **Ommet**, unweaver | the low-tide islet off the Netting, tile 1_9 | everyone | — | unpicks every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
@@ -39,7 +39,7 @@ A teacher who will not teach yet says so in character, and never names the rule:
 
 ## What the new skills do
 
-"Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
+Numbers updated in 0.47. Town skills are in the [economy table](economy.md#every-rank-helps-each-a-little-less). "Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
@@ -47,16 +47,16 @@ A teacher who will not teach yet says so in character, and never names the rule:
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
 | **Raising** | Hesk | Reach deeper falls (see raising below). | +4 depth per rank |
-| **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.5 Spirit, 0.7 Flow, 0.25 Raising |
+| **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.45 Spirit, 0.5 Flow, 0.06 Raising |
 | **Challenge** | Hale | A hound choosing whom to chase counts you nearer than you are; a roused creature turns to you if you stand close enough, whoever it was after. | seem nearer by 0.6 m per rank (at most 5 m); turn them within 2 m + 0.2 per rank (at most 4 m) |
-| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +12% double-blow chance per rank (at most 60%); −3 Health per rank |
+| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +6% double-blow chance per rank (at most 30%); −3 Health per rank |
 | **Pathfinding** | Wick (fast), Seren (slowly, via Tidewalking) | Opens concealed ways. | 1 way rank per rank |
-| **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +3% per rank (at most 25%); double blow +10% per rank (at most 80%) |
-| **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.6 Footwork, 0.6 Renewal, 0.3 Endurance, 0.25 Pathfinding |
+| **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
+| **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.5 Spirit, 0.7 Flow, 0.25 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden): Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1. The gentle skills (all healing skills, Renewal and Pathfinding) count fully to 2 together, then ever more slowly ([economy](economy.md#040--teachers-raising-and-untraining)).
+**Combat standing weights** (hidden, 0.47): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 

@@ -111,6 +111,7 @@ Numbers remain hidden in ordinary play; players feel every attribute through mov
 ## 4. Long-Curve Progression, Lesson Books & Dungeon Pace
 
 - **Hundreds of Ranks per Skill:** Core skills scale across **100–300+ meaningful ranks** (no hard cap), with smaller per-rank increments that make balancing easier and keep every session rewarding (~12–25 ranks/session for newcomers; ~2–5 hard-won ranks/session for veterans).
+- **Measured pace *(0.47)*:** a regular three at five hours a week would reach about 850 ranks in a year and 1,000 in a year and a half. Whether to lower the number below is an [open question](decisions.md#047--growing-over-years).
 - **Emergent Discipline Unlock (~1,000–1,500 Ranks):** Players stay in their base class (**Fighter** only or **Healer** only) for roughly **1,000–1,500 total ranks**—allowing **months to a year of play** (or more for casual players) before disciplines begin opening up organically as emergent progression matching how they naturally built their character.
 - **Redjaw Hive (First Group Dungeon):** Designed as a **newbie-friendly group dungeon** accessible to parties with **~100–500 total ranks** working together (North Farms sinkholes → deeper tunnels → eventually Queen's Hive under Cedarhearth for stronger groups, plus the South Farms Pathfinder back exit).
 - **Variable Lesson-Book Tiers:**

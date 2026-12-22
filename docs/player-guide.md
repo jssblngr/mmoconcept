@@ -156,6 +156,8 @@ Sharing
 
 Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. A companion learns from your share only as far as that creature could teach them: nothing from a creature they have outgrown, and less and less from one far beyond them. While you share with someone, you hear when they fall, rise or return home.
 
+You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
+
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
 If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".

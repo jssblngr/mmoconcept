@@ -1,4 +1,4 @@
-# The Clearing · Economy and training · 0.43.0 (unchanged since 0.42.2)
+# The Clearing · Economy and training · 0.47.0
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -17,13 +17,133 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 
 A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per click. Stock is infinite, wearables unique and nonrefundable. No creature coins. Expected gross income per kill after the initial payment is 0.18 or 0.88 glints assuming every bundle is collected and sold. Five rats have about a 62% chance of no barley. Deliberately test that dry run. Depositing one reward per ordinary kill would undermine scarcity. The payment covers old travelers too, counting only kills since migration. No crafting, recurring stipend, player exchange, floor persistence or harvesting skill yet. Test player demand before adding stronger currency sources.
 
+## 0.47 · Growing over years
+
+Prototype tuning. The request, the reasons and the questions are in [decisions](decisions.md#047--growing-over-years). Values are in [teachers.json](../game/data/teachers.json) and [creatures.json](../game/data/creatures.json). `tests/balance.gd` prints every table here from the real combat and server code; add `-- years` for the projection.
+
+### What was wrong in 0.46 and before
+
+- **The world ran out.** A Fighter outgrew nearly everything at 50 to 70 ranks. At about 100 they could beat most of the world alone, and at 300 the elder mossback.
+- **Fighters left Healers behind.** Measured alone against the same creatures, a Fighter was 2.2 times as strong as a Healer early on and 19 times later.
+- **Some ranks never slowed down.** Endurance, Poise and Footwork gave as much for rank 200 as for rank 1. Dodge, Fury and Houndlore gave everything within a few ranks and then nothing.
+- **One tap paid in full.** A veteran could kill and a newcomer who had landed one blow learned the whole amount. That was the quickest way to level a friend.
+- **Helping paid nothing.** A veteran in easier country learned nothing at all.
+
+### The builds a min-maxer would chase
+
+A quick model searched for the strongest mix at each amount of experience. The present winners were then fought in the real game.
+
+| Build | In 0.46 | Now |
+|---|---|---|
+| The strongest Fighter: Endurance first, then Footwork, Dodge, Vanguard, Force, Tidewalking and Fury 5 | about 1.9 times an even spread at 130 ranks, and Endurance never slowed | the best mix found is worth 1.00 to 1.02 of an even spread |
+| The strongest Healer alone: Tidewalking and Endurance, no healing at all | the best at every amount of experience tried | the best mixes now include Stewardship, Solace and Spirit |
+| Houndlore 8 | doubled a Fighter's strength against hounds, which also teach the most | useful in the forest, no longer decisive |
+| Heavy hilt with about 40 ranks of Footwork | every blow doubled, for ever | Footwork eases off, so the hilt stays a choice of moments |
+| Tidewalking | 1.75 ranks of value for one | 1.25 for one, still the best single lesson for a lone Healer |
+| Healer built for the road (Endurance, Tidewalking, Solace) | | 1.2 to 1.3 times an even Healer alone, and mends others less. Left as it is: this is the Wayfarer of the class web |
+| Wide Healer | standing hardly rose, so weak prey taught for ever | one measure of standing for both paths |
+| Surf hounds | paid about twice what their danger was worth | they bite as hard as they pay |
+| Being carried | one blow for full credit | see below |
+
+### Every rank helps, each a little less
+
+Most skills now follow `limit × step × ranks ÷ (limit + step × ranks)`. The first ranks give nearly the full step, and no rank gives nothing. The cost of a rank is unchanged (40 × its number), so spreading out and going deep are both reasonable.
+
+| Skill | One rank before | The first rank now | Limit it leans toward |
+|---|---:|---:|---:|
+| Endurance, Health | 8 | 3 | 500 |
+| Poise, Balance | 6 | 2 | 300 |
+| Footwork, Balance a second | 0.6 | 0.12 | 14 |
+| Dodge, evasion | 5%, full at 8 ranks | 0.4% | 30% |
+| Force, chance of a double blow | 10%, already easing off | 1.2% | 90% |
+| Spirit | 8 | 3.5 | 900 |
+| Flow, Spirit a second | 0.25 | 0.1 | 14 |
+| Mending, others faster | 8%, up to 300% | 1.2% | 250% |
+| Solace, yourself faster | 8% | 3% | 400% |
+| Renewal, Health a second | 0.01 up to 0.25 | 0.02 | 0.5 |
+
+Fury adds 6% a rank up to 30% (was 12% up to 60%). Houndlore adds 1.2% evasion up to 10% and 5% double blows up to 40% (was 3% to 25% and 10% to 80%). Tidewalking gives 0.4 Footwork, 0.3 Renewal, 0.3 Endurance and 0.25 Pathfinding. Wellspring gives 0.45 Spirit, 0.5 Flow and 0.06 Raising. A trained Healer's swing now costs up to 4 more Balance than a Fighter's, not 26, and mending themselves costs 1.6 Spirit a point, not 2.2, so a Healer alone can grow.
+
+### One measure of standing
+
+Ranks completed are added up by weight, `W`: attack skills 1, defence and Aim 0.6, healing 0.5, Reach, Surge, Circle, Raising and Challenge 0.4, Renewal 0.3, Pathfinding 0. Then **standing = 3.6 × ln(1 + W ÷ 13)**, the same for both paths. Each step takes about a third more ranks than the one before. This replaces the separate squeezing of gentle skills (0.40) and of prey above lesson 10 (0.42.2). Creatures' lesson numbers did not have to change. Saved experience counts as if it were spread over eight skills, so hoarding is neither better nor worse than training.
+
+### Who learns from a kill
+
+- **Only the part fought by people it could still teach.** If a veteran deals half the blows, everyone learns half. Friends up to two steps apart never hold each other back.
+- **Far above you** (6 to 10 steps) a creature teaches only as far as your own blows reached. Half of them earns it all. A strong friend cannot carry a newcomer.
+- **The helping hand.** A traveller who has outgrown a creature still learns from it if a companion who shares with them learns, they stand within 24 m, and they drew its bites or mended or raised that companion. The share then reaches them in full, plus 15% of what the companion learned, once per creature.
+- **So a veteran helps by guarding and mending, not by killing.** The log says "You learn by helping." or, at most once every five minutes, "They would learn more from their own blows."
+- **It stays smaller than hunting.** The test fails if helping with two bristlebacks pays even half of what one creature at the veteran's own level does.
+- **Many small bites count** toward the eight Health that opens a Healer's claim. Before, only one large bite did.
+
+### Country opens slowly
+
+How often everyone came home standing, with ranks spread evenly:
+
+| Den | Too soon | Ready |
+|---|---|---|
+| Three dusk stoats, alone | 8 ranks: 0% | 100 ranks: 100% |
+| Two Holt hounds, alone | 40: 0% | 200: 100% |
+| Three Holt hounds, two Fighters | 6: 25% | 60: 100% |
+| Two black bristlebacks, two Fighters | 10: 0% | 100: 100% |
+| Two gloam hounds, alone | 200: 0% | 700: 100% |
+| Two gloam hounds, in company | two Fighters, 20: 0% | with a Healer, 150: 100% |
+| Lichen mossback, alone | 200: 0% | 1,000: 100% |
+| Lichen mossback, in company | two Fighters, 50: 0% | with a Healer, 200: 100% |
+| Elder mossback, alone | 1,000: 0% | not measured further |
+| Elder mossback, in company | two Fighters, 300: 0% | with a Healer, 700: 100% |
+
+The elder now takes 100 blows and stays away for ten minutes after it falls.
+
+### Strength alone, and why company matters
+
+A fresh traveller is 1.
+
+| Ranks, evenly spread | Fighter | Healer | Healer built for the road |
+|---:|---:|---:|---:|
+| 30 | 1.5 | 1.2 | 1.3 |
+| 100 | 2.5 | 1.5 | 1.8 |
+| 300 | 5.5 | 2.0 | 3.0 |
+| 1,000 | 14.8 | 3.6 | 5.2 |
+| 3,000 | 28.4 | 4.6 | 8.4 |
+
+A Fighter is still the stronger alone. A Healer is worth more to a group:
+
+| Den, ranks each | Two Fighters | Two Fighters and a Healer | Three Fighters | The Healer learns, of a Fighter's part |
+|---|---:|---:|---:|---:|
+| Three black bristlebacks, 100 | 13% | 100% | 88% | 90% |
+| Three gloam hounds, 150 | 0% | 75% | 63% | 103% |
+| Two gloam hounds, 60 | 25% | 88% | 50% | 16% |
+
+The last row is the known weak spot. When a fight is short and the Healer mostly raises people afterwards, they learn little. Each restored point counts once (0.42.1), which I left alone.
+
+### Ranks over years of play
+
+A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year.
+
+| Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fighter, always alone | 35 | 89 | 121 | 156 | 242 | 336 | 428 | 489 | 589 | 773 |
+| Healer, always alone | 39 | 96 | 129 | 170 | 263 | 349 | 438 | 497 | 582 | 710 |
+| Fighter, a third alone, a third with a Healer, a third in three | 47 | 115 | 204 | 305 | 497 | 696 | 960 | 1,134 | 1,342 | 1,638 |
+| Healer, the same | 29 | 111 | 191 | 276 | 442 | 644 | 944 | 1,149 | 1,416 | 1,753 |
+| Fighter in a regular three | 59 | 145 | 272 | 397 | 626 | 851 | 1,138 | 1,304 | 1,509 | 1,809 |
+| Healer in a regular three | 36 | 135 | 230 | 316 | 493 | 756 | 1,103 | 1,309 | 1,560 | 1,866 |
+
+- **The first evening** still brings 30 to 60 ranks near home.
+- **Two years at five hours a week** is about 950 ranks in mixed company. Someone always alone is near 430, so company is worth more than twice as much without solo play ever stopping.
+- **The two paths keep pace** within about 11% in mixed company. In a regular three the Healer trails by about a fifth for the first half year, then draws level.
+- **The land we have lasts to about 1,500 to 2,000 ranks.** Only the elder teaches by then. New regions with lessons from 15 up are needed before anyone gets there.
+- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to five years at five hours a week, or half that at ten. The class web says "months to a year+". See the [questions](decisions.md#047--growing-over-years).
+
 ## Instruction
 
 **Until 0.38:** practice included invested and saved experience. A kill earned ceil(base × max(0, 1 − practice / teaching limit)). Base and limit were 12 and 180 for rats, 40 and 2,400 for bristlebacks. **Since 0.39** the limit is gone; see [what a kill teaches](#039--what-a-kill-teaches). Practice is still counted but only as a record. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
 
-See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Endurance adds 8 Health, Poise adds 6 Balance and Footwork adds 0.6 Balance per second. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
+See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
-The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. One full specialist rank grants 8 Spirit, 0.25 Spirit per second or 8% of base healing speed respectively. Solace independently adds 8% of base self-care speed. Mending tops out at four times base speed to keep concurrent care affordable. Renewal adds 0.01 Health per second per rank up to 0.25 per second while alive.
+The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. What a rank adds is in the [0.47 table](#every-rank-helps-each-a-little-less).
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
 
@@ -33,7 +153,7 @@ The two sheds each have three grey rats and one brown rat. Both reuse the rodent
 
 Grey and brown rats teach 40 and 60 practice respectively, fading over the last five ranks before 60 and 80 total ranks. This applies to direct and shared practice. Count completed ranks plus the ranks saved practice would buy in one skill. Keep that total as a floor when untraining. The player sees the usual kill messages. These limits are tuning for the sheds only. Bram’s Fitness and Renewal top out at 32 ranks together. Ena offers Endurance to Travellers in sets that fit either profession.
 
-Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
+**Replaced in 0.47** by [one measure of standing](#one-measure-of-standing). Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
 
 ## 0.42.1 · Practice and group play
 
@@ -43,7 +163,7 @@ Current local limits are Pathfinding 2, Fury 5, Challenge 10, Reach 12, Surge 14
 
 **Helping.** Challenge must redirect an active pursuit away from a connected companion and take the attack within three seconds. A dodge counts. A substantial bite opens a claim on eight Health of effective care. Each point can be assigned once, in creature roster order. When the eight are restored, helpers who supplied at least four each qualify. Circle uses what actually reached each secondary patient. The existing ten-second and nine-metre limits at the kill still apply.
 
-**Current group experiment.** Each Fighter has Fitness 6. Both Healers have Fitness 2, Renewal 3, Spirit 2, Reach 2 and Mending 3. The specialist adds Raising 4. This measures the value of adding those lessons, with a larger total investment. The test isolates two dens and sets spawn seeds before choosing the approach. Each row uses 40 server simulations with the same starting lines and a 150-second limit. Compare within this table. The older results below used different builds and starting points.
+**The group experiment as it was in 0.42.1.** The 0.47 results are in [playtesting](playtesting.md#047--growing-over-years). Each Fighter has Fitness 6. Both Healers have Fitness 2, Renewal 3, Spirit 2, Reach 2 and Mending 3. The specialist adds Raising 4. This measures the value of adding those lessons, with a larger total investment. The test isolates two dens and sets spawn seeds before choosing the approach. Each row uses 40 server simulations with the same starting lines and a 150-second limit. Compare within this table. The older results below used different builds and starting points.
 
 | Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
 |---|---|---:|---:|---:|---:|---:|
@@ -69,8 +189,8 @@ Bram’s loan is free and reversible. At 95% Balance or higher a landed swing de
 
 Prototype tuning; the reasons are in [decisions](decisions.md#040--teachers-and-a-shared-discovery) and every teacher's numbers on the creator-only [teachers page](teachers.md). Values in [teachers.json](../game/data/teachers.json).
 
-- **Standing for wide builds.** The gentle skills (Renewal, Spirit, Flow, Mending, Solace, Stewardship, Reach, Surge, Circle, Raising, Wellspring, Pathfinding) count by their weights until together they reach 2 (`gentle_from`), then by 2 + 2.5 × ln(1 + excess ÷ 2.5) (`gentle_scale`). A Healer with five ranks in each of ten healing skills stands at about 5 (8 uncompressed), so bristlebacks still teach them. Attack and defence skills count as before. New weights: Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1.
-- **Saved experience** counts as the ranks it would buy spread over two skills (`unspent_split` 2), times two. 80 saved now counts like two first ranks (standing 2), as spending it would. This is why the first hour moved from rats to bristlebacks a little sooner (table above).
+- **Standing for wide builds** (replaced in 0.47). The gentle skills (Renewal, Spirit, Flow, Mending, Solace, Stewardship, Reach, Surge, Circle, Raising, Wellspring, Pathfinding) count by their weights until together they reach 2 (`gentle_from`), then by 2 + 2.5 × ln(1 + excess ÷ 2.5) (`gentle_scale`). A Healer with five ranks in each of ten healing skills stands at about 5 (8 uncompressed), so bristlebacks still teach them. Attack and defence skills count as before. New weights: Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1.
+- **Saved experience** (eight skills since 0.47) counts as the ranks it would buy spread over two skills (`unspent_split` 2), times two. 80 saved now counts like two first ranks (standing 2), as spending it would. This is why the first hour moved from rats to bristlebacks a little sooner (table above).
 - **Untraining** (Ommet): all lesson experience returns as saved experience less 30% the first time, 10% more each later time, at most 60% (`lost`, `lost_more`, `lost_most`), for 15 glints (`price`). What is lost is also taken off practice, so the record stays consistent. Creatures go on judging the traveller by the standing they had when unpicked (`seasoned`, kept in the save), so unpicking never makes weak creatures teach again. Debt is untouched.
 - **Raising.** Depth = the felling blow + 4 per minute lain, at most 60. One Healer's reach = 14 + 4 × Raising + 0.5 × Mending (Wellspring gives 0.25 Raising per rank). Healers pressing within 0.6 s add 60% of each other's reach beyond the strongest. A raise costs 32 Spirit + 0.5 per point of depth beyond 14. The fallen see whether any equipped Healer within 24 m could reach them, alone or together.
 
@@ -91,37 +211,41 @@ Over three full runs while tuning, the Healer with Raising brought the whole gro
 
 Prototype tuning, replacing the fixed practice limit with the creator's original rule. Implemented in [training.gd](../game/training.gd) (`standing`, `teaching`, `reaching`) and [wardrobe.gd](../game/wardrobe.gd) (`gain_for`, `kill_line`, `share_of`). Values in [teachers.json](../game/data/teachers.json) `standing`.
 
-- **Combat standing** (hidden, server only) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
+- **Combat standing** (hidden, server only; [replaced in 0.47](#one-measure-of-standing)) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
 - **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 20 for the elder mossback.
 - **Gain** = the creature's xp × teaching, rounded. The gap is standing − lesson.
   - At or below the creature (gap ≤ 0): full, plus 5% for each level the creature is above you, at most 25% more (`above_per_rank`, `above_most`).
   - Above it: fading smoothly (smoothstep) to nothing at 3 levels past it (`fade_over`).
 - **The log line**, from creatures.json `kill_lines`: "You defeat the {name}." while a kill teaches at least a third (`little_below` 0.34), "You defeat the {name}. It had little left to teach you." below that, and "You slaughter the {name}." when it teaches nothing. No numbers.
 - **Shared gain.** The sharer's own gain (judged by the sharer's standing) × 10% × the recipient's *reach*, paid as before to up to five companions. Reach is the creature's teaching for the recipient, never above full, and it fades from 1 to 0 as the creature stands 6 to 10 levels above the recipient (`share_from`, `share_to`). So a veteran who slaughters something shares nothing, and what still teaches a veteran is too far above a newcomer to carry them. A Healer who never strikes still learns from shares and from support credit (their own full gain judged by their own standing). Departure debt takes its cut first from anything that arrives.
-- **Ceiling.** Nothing in the world teaches past a standing of about 23 (the elder mossback, lesson 20, fades out 3 levels past). That is the practical ceiling until more land exists. A traveller at 0.38's old cap (Fitness 7 and Vanguard 7, standing 14) still has gloam hounds, lichen mossbacks and the elder to learn from, all in the forest and too strong to face alone.
+- **Ceiling** (as it was in 0.39). Nothing in the world teaches past a standing of about 23 (the elder mossback, lesson 20, fades out 3 levels past). That is the practical ceiling until more land exists. A traveller at 0.38's old cap (Fitness 7 and Vanguard 7, standing 14) still has gloam hounds, lichen mossbacks and the elder to learn from, all in the forest and too strong to face alone.
 
-**Kills to the next rank** for a few builds (the last three rows added in 0.40). Generated by `tests/pace.gd` from the live data, not by hand: rerun it after changing creatures.json or teachers.json and paste its output here. A dash means the creature teaches that build nothing. Each build has nothing saved and nothing in training beyond the next rank.
+**Kills to the next rank** for a few builds, regenerated in 0.47. Generated by `tests/pace.gd` from the live data, not by hand: rerun it after changing creatures.json or teachers.json and paste its output here. A dash means the creature teaches that build nothing. Each build has nothing saved and nothing in training beyond the next rank.
 
 | Build, training for the next rank in | granary rat | field hare | shingle crab | reed stoat | bristleback | pale bristleback | grey strider | holt hound | mossback | gloam hound | lichen mossback | elder mossback |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A fresh traveller → Fitness 1 | 4 | 3 | 2 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 1 |
-| Fighter, Fitness 3 → Fitness 4 | — | 20 | 8 | 8 | 4 | 3 | 5 | 3 | 2 | 2 | 1 | 1 |
-| Fighter, Fitness 5 and Vanguard 3 → Vanguard 4 | — | — | — | — | — | 4 | 11 | 3 | 2 | 2 | 1 | 1 |
-| Guard, Fitness 3 and Poise 5 → Poise 6 | — | — | — | 24 | 8 | 5 | 8 | 4 | 3 | 3 | 2 | 1 |
-| Healer, Fitness 2 and Renewal 5 → Renewal 6 | — | 30 | 12 | 11 | 6 | 4 | 7 | 4 | 3 | 3 | 2 | 1 |
-| At 0.38's old cap, Fitness 7 and Vanguard 7 → Vanguard 8 | — | — | — | — | — | — | — | — | — | 5 | 3 | 2 |
-| Healer, five ranks in each of ten healing skills → Spirit 6 | — | — | 240 | 14 | 6 | 5 | 8 | 4 | 3 | 3 | 2 | 1 |
-| Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2 → Fury 3 | — | — | — | — | — | — | — | 5 | 18 | 2 | 1 | 1 |
-| Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4 → Tidewalking 5 | — | — | 100 | 11 | 5 | 4 | 7 | 3 | 2 | 2 | 2 | 1 |
+| Fighter, Fitness 3 → Fitness 4 | 16 | 10 | 7 | 7 | 4 | 3 | 5 | 3 | 2 | 2 | 1 | 1 |
+| Fighter, Fitness 5 and Vanguard 3 → Vanguard 4 | 32 | 10 | 7 | 7 | 4 | 3 | 5 | 3 | 2 | 2 | 1 | 1 |
+| Guard, Fitness 3 and Poise 5 → Poise 6 | 35 | 15 | 11 | 11 | 6 | 4 | 7 | 4 | 3 | 2 | 2 | 1 |
+| Healer, Fitness 2 and Renewal 5 → Renewal 6 | 24 | 15 | 10 | 10 | 5 | 4 | 7 | 4 | 3 | 2 | 2 | 1 |
+| At 0.38's old cap, Fitness 7 and Vanguard 7 → Vanguard 8 | — | 30 | 15 | 15 | 8 | 5 | 9 | 5 | 3 | 3 | 2 | 1 |
+| Healer, five ranks in each of ten healing skills → Spirit 6 | — | 80 | 16 | 12 | 6 | 4 | 8 | 4 | 3 | 2 | 2 | 1 |
+| Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2 → Fury 3 | 60 | 9 | 6 | 6 | 3 | 2 | 4 | 2 | 2 | 1 | 1 | 1 |
+| Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4 → Tidewalking 5 | 29 | 13 | 9 | 9 | 5 | 4 | 6 | 3 | 2 | 2 | 1 | 1 |
+| Fighter of a hundred ranks → Force 16 | — | — | — | 214 | 43 | 12 | 23 | 10 | 7 | 6 | 3 | 2 |
+| Healer of a hundred ranks → Mending 15 | — | — | — | 55 | 19 | 11 | 20 | 10 | 6 | 5 | 3 | 2 |
+| Fighter of three hundred → Force 43 | — | — | — | — | — | — | — | 33 | 34 | 15 | 9 | 4 |
+| Fighter of a thousand → Force 141 | — | — | — | — | — | — | — | — | — | 76 | 34 | 12 |
 
-**The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if the current rule is more than 30% faster or slower. Regenerated in 0.40 (the row was “0.39” before; 0.39 took 4, 12 and 15 kills and 4, 12 and 27 blows).
+**The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if the first rank or three takes more than 30% more or less effort. Since 0.47 granary rats teach through the first three ranks instead of running out during them, so a newcomer moves on when they choose to.
 
 | A fresh traveller, rats then bristlebacks | to 40 | to 120 | to 240 |
 |---|---|---|---|
 | 0.38 kills (rats + bristlebacks) | 4 (4 + 0) | 10 (10 + 0) | 17 (15 + 2) |
-| Now kills (rats + bristlebacks) | 4 (4 + 0) | 8 (7 + 1) | 11 (7 + 4) |
+| Now kills (rats + bristlebacks) | 4 (4 + 0) | 11 (11 + 0) | 24 (24 + 0) |
 | 0.38 blows | 4 | 10 | 25 |
-| Now blows | 4 | 12 | 27 |
+| Now blows | 4 | 11 | 24 |
 
 Experience 40, 120 and 240 buy the first three Fitness ranks.
 

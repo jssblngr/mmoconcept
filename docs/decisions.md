@@ -504,3 +504,38 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 1. Should a torch in the sword hand stop you striking, or make a weak strike of its own?
 2. What lives in the cave, and does it fear the light or come to it?
 3. What else should the moon do? Suggestions, none built: bigger tides at new and full moon, a creature or a herb that only appears at full moon, moonstones that hold more when the moon is full.
+
+## 0.47 · Growing over years
+
+**Creator direction, 22 December.** Find the strongest builds a min-maxer would chase and balance Fighters and Healers. Make rank gain fun over several years, not a month or two. Let people grow slowly into further country, and gain something from helping those in easier country through sharing.
+
+**Prototype tuning or engineering choices,** open to change. The numbers are in [economy](economy.md#047--growing-over-years).
+
+- **Ranks ease off, the price of a rank doesn't change.** A steeper price would have hidden growth from players for weeks. This way there is always a next rank within reach, and each one is worth having.
+- **Nobody loses a rank.** But an existing traveller is weaker than before with the same ranks, because each one gives less. The alternative was new country at once.
+- **Danger rises with distance.** The forest creatures hit harder and last longer. Creatures near Pebblewick are as they were.
+- **One hidden measure of standing for both paths,** so a Healer meets the same steps at the same pace.
+- **Blows teach the one who strikes them.** A veteran who kills for a newcomer takes the lesson away, and a kill far above you pays only for your own part. This replaces full credit for one blow.
+- **Helping is guarding and mending.** It pays a little, only when the companion has chosen to share with the helper, and only in country the helper has outgrown.
+- **A Healer alone can grow,** more slowly than a Fighter, and is worth more than a third Fighter in a group.
+
+**Questions for the creator.**
+
+1. **Does the pace suit you?** A regular three at five hours a week would have about 850 ranks after one year and 1,500 after five. The class web opens disciplines at 1,000 to 1,500 ranks and calls that "months to a year+". Lower the ranks to about 600 to 900, or keep it as a goal of several years? I would lower them.
+2. **Should Varn wait for about 50 ranks?** He used to teach after about six.
+3. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
+
+**Suggestions, none built.**
+
+- **New country with lessons from 15 up.** The land we have teaches until about 1,500 to 2,000 ranks. It needs creatures of about these strengths:
+
+| Country | Lesson | For a group of about | Compared with today |
+|---|---:|---:|---|
+| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback |
+| The Blackspruce, deep | 18 to 21 | 1,000 to 1,800 | about the elder mossback |
+| Beyond the passes | 22 to 25 | 2,000 to 5,000 | nothing yet |
+
+- **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
+- **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
+- **Aim needs a longer life.** Creatures rarely dodge, so a few ranks are enough. More evasive creatures would give it work.
+- **Light as the first Scholar's art.** See the [class web](class-web-progression.md).

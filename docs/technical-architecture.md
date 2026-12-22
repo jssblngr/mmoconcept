@@ -292,3 +292,11 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Light at the mouth** is in [cave.gdshader](../game/art/cave.gdshader). It takes the sky's light as it is outside, spreads it as it goes in and fades it over about nine metres. `hint` is what is left with no moon.
 
 **Hands.** [hands.gd](../game/hands.gd) mends the imported bodies as they load. It makes a closed left hand from the right one, adds a forearm where a short sleeve ended in nothing, and finds the middle of the grip. The model files are untouched.
+
+## 0.47 · Growth, credit and helping
+
+**Protocol 20, archive 13.** Messages are unchanged; the version moves because client and server must agree on what a rank does. Saves keep their shape. The standing kept by untraining (`seasoned`) moves to the new scale once, when a save older than 13 loads.
+
+- **[training.gd](../game/training.gd)** holds the curve every skill uses (`mellow`), standing (`measure`, `standing`), what a creature teaches (`teaching`), how far above is too far (`grasp`) and whose blows still teach others (`example`).
+- **[world.gd](../game/world.gd)** keeps, for each creature and only during a fight, who dealt what, who drew its bites and how many blows taught nobody (`tally`). `award` turns that into experience when it falls, and `lend_hand` finds the helpers. All of it is on the server and none of it is sent to a client.
+- **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
