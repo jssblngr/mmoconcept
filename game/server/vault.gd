@@ -407,7 +407,7 @@ func import_character(source: String,account_name: String,rename:="") -> String:
 	if not FileAccess.file_exists(source) or parser.parse(FileAccess.get_file_as_string(source))!=OK:
 		return "Could not read "+source+"."
 	var data = parser.data
-	if not Archive.new().valid(data,Wardrobe.ITEMS,Wardrobe.LESSONS) or data.get("version",0)>11:
+	if not Archive.new().valid(data,Wardrobe.ITEMS,Wardrobe.LESSONS) or data.get("version",0)>Archive.NEWEST:
 		return "Could not read a valid traveler from "+source+"."
 	if data.get("owner") is String and data.owner and data.owner!=account.id:
 		return "That archive already belongs to another account."

@@ -304,7 +304,17 @@ static func gains_for(z: Dictionary) -> Dictionary:
 		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
 
 func bed_gains(p: Vector2) -> Dictionary:
-	return gains_for(zones(p))
+	return muffled(gains_for(zones(p)))
+
+# Under rock the open country is left at the mouth.
+func muffled(gains: Dictionary) -> Dictionary:
+	for id in gains:
+		gains[id] *= 1.0-.9*under_rock()
+	return gains
+
+# How much rock is over the listener, 0 to 1.
+func under_rock() -> float:
+	return coast.light.shelter if coast.light else 0.0
 
 # ------------------------------------------------------------ watching
 
@@ -399,7 +409,7 @@ func observe(dt: float):
 	spots(point,dt)
 
 func update_beds(dt: float):
-	var gains := gains_for(zone)
+	var gains := muffled(gains_for(zone))
 	for id in beds:
 		var bed = beds[id]
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
@@ -551,6 +561,7 @@ func birds(point: Vector2,dt: float):
 	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
 	# Loud at first light, all but silent after dark (0.43).
 	density *= (1.0-.94*coast.clock.dark(coast.clock.hour))*(1.5 if coast.clock.period(coast.clock.hour)=="dawn" else 1.0)
+	density *= 1.0-under_rock()
 	bird_clock -= dt
 	if bird_clock>0:
 		return

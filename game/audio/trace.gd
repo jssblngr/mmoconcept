@@ -17,6 +17,8 @@ const Training = preload("res://training.gd")
 const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
+const Cave = preload("res://world/pieces/cave.gd")
+const CAVE := Vector2(1400,4112)      # tests/night.gd
 const DT := 1.0/60
 var scene
 var sound
@@ -49,6 +51,12 @@ func minute():
 	for i in 6:
 		await process_frame
 		idle(600)
+
+# The client judges the rock overhead as it draws; walks here pass no frames.
+func overhead(rock: float):
+	var until := Time.get_ticks_msec()+20000
+	while scene.light.shelter!=rock and Time.get_ticks_msec()<until:
+		await process_frame
 
 # Along the streets (tests/places.gd), at full stride.
 func walk(goal: Vector2) -> bool:
@@ -404,6 +412,30 @@ func run():
 	print("a minute at the pier's end: ",heard.count("bird")," birds, ",heard.count("town_hammer")," hammer, ",heard.count("town_creak")," creaks")
 	check(heard.count("town_creak")>=1 and heard.count("town_hammer")==0,"at the pier's end: ropes creak, no hammer")
 	check(sound.beds.bed_coast.gain>.9,"and the surf has come up")
+
+	# Into the Wickless: the wind stays at the mouth and no bird calls in the
+	# rock. The rock overhead comes from the client's own picture of the cave.
+	arrive(marked(map.regions,"region","wickless"),"the path by the Wickless")
+	idle(120)
+	check(sound.beds.bed_country.gain>.9,"open wind outside the Wickless")
+	var far: Array = Cave.ROOMS.back()
+	arrive(CAVE+Vector2(far[0],-far[1]),"the Wickless' far chamber")
+	await overhead(1.0)
+	check(scene.light.shelter==1.0,"there is rock overhead")
+	idle(180)
+	mark = sound.frame
+	await minute()
+	heard = since(mark)
+	var loudest := 0.0
+	for id in sound.beds:
+		loudest = maxf(loudest,sound.beds[id].gain)
+	print("a minute in the Wickless: ",heard.count("bird")," birds, loudest bed %.2f" % loudest)
+	check(loudest<.15,"the wind is left at the cave's mouth")
+	check(not heard.has("bird"),"no bird calls inside the rock")
+	arrive(marked(map.regions,"region","wickless"),"the path by the Wickless again")
+	print("  rock overhead on stepping out %.2f" % scene.light.shelter)
+	await overhead(0.0)
+	check(scene.light.shelter==0.0,"and the sky is overhead again")
 
 	# Open country, 210 m east of the font.
 	arrive(meadow,"the meadow")

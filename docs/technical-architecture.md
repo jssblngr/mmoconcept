@@ -275,3 +275,20 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **Piers.** [deck.gd](../game/world/pieces/deck.gd) says where a pier can be walked and [jetty.gd](../game/world/pieces/jetty.gd) builds it as one mesh and one draw. A deck now carries feet over the beach as well as over water. A gangway bakes as a ramp, like the porch of the mayor's house, and circles along its sides stop anyone climbing up from the sand. The bake version is unchanged.
 
 **A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.
+
+## 0.46 · The moon, dark places and hands
+
+**Protocol 19, archive 12.** A snapshot now ends with the moon's age in days, and each traveller's row with what is in their left and right hands. Saves gain `Left` and `Right` under `worn`. The newest save version is `Archive.NEWEST`, used by the game, the server and the import command.
+
+**The moon.** [clock.gd](../game/clock.gd) works out its age from the same clock as the hour: 28 days of 6,000 seconds. `moonlight(hour, moon)` runs from 0 to 1 and is what anything in the world should ask. `gloom` is the darkness left over. On the command line `moon=new`, `moon=full` or `moon=0` to `28` sets it for a test server.
+
+**Dark.** [daylight.gd](../game/daylight.gd) mixes each night between a dark one and a moonlit one, then takes the sky away with `shelter`, how much rock is overhead. A cave tells the stream how deep the viewer stands (`stream.roofs`) and coast.gd passes it on. All of this is on the player's machine. The server never decides anything by what can be seen, so a changed client could see in the dark. That matters only if darkness is ever used against other players.
+
+**Torches in hand** are places in [lamps.gd](../game/lamps.gd) that move. A traveller's own comes first for a light and for shadows. The renderer allows eight lamps on a surface: seven for the world and one for the eye, the faint pool round a traveller with no torch.
+
+**A cave is one shape.** [cave.gd](../game/world/pieces/cave.gd) makes one field from rooms, passages and an outline. The walls, floor, hill and collision circles are all drawn from it, so they can't disagree. The floor is the tile's own ground, so creatures and gathering would work inside with no new code. For another cave, copy the piece and change the lists at the top.
+
+- **From the first step in,** [cave_curtain.gdshader](../game/art/cave_curtain.gdshader) blacks out everything beyond the rock's outline and the arch.
+- **Light at the mouth** is in [cave.gdshader](../game/art/cave.gdshader). It takes the sky's light as it is outside, spreads it as it goes in and fades it over about nine metres. `hint` is what is left with no moon.
+
+**Hands.** [hands.gd](../game/hands.gd) mends the imported bodies as they load. It makes a closed left hand from the right one, adds a forearm where a short sleeve ended in nothing, and finds the middle of the grip. The model files are untouched.

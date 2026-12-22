@@ -40,8 +40,8 @@ func lazy_boot():
 	check(map.tile_keys.size()==236,"236 Stage 1 authored tiles indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==18,"protocol 18")
-	check(Protocol.version()=="0.45.0","version 0.45.0")
+	check(Protocol.PROTOCOL==19,"protocol 19")
+	check(Protocol.version()=="0.46.0","version 0.46.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -144,8 +144,10 @@ func migration_v10_to_v11():
 	# Rewrite saved file as a 0.41 (version 10) save standing in old Tallowquay (300, 608).
 	var file := ProjectSettings.globalize_path(path+"Maren.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Maren.json"))
-	check(saved.version==11.0,"new saves are archive version 11")
+	check(saved.version==12.0,"new saves are archive version 12")
 	saved.version = 10.0
+	# Nobody had hands to hold things in then, or a torch.
+	preload("res://tests/places.gd").before_hands(saved)
 	saved.state.x = 300.0
 	saved.state.n = 608.0
 	var out := FileAccess.open(file,FileAccess.WRITE)
@@ -156,7 +158,7 @@ func migration_v10_to_v11():
 	check(again.join("Maren",3)=="","v10 Tallowquay save opens cleanly")
 	var m = again.people.Maren
 	check(m.fight.motion.point.distance_to(Map.shared().start_point())<1.5,"v10 traveller relocates to Pebblewick font (%s)" % m.fight.motion.point)
-	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and m.book.seasoned==4.5 and m.book.bag.get("silk",0)==1,"all v10 traveller state preserved")
+	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and m.book.seasoned==4.5 and m.book.bag.get("silk",0)==1 and m.book.bag.get("torch",0)==1,"all v10 traveller state preserved")
 	# Solo wardrobe migration check
 	var fight := Encounter.new(Motion.new())
 	var solo := Wardrobe.new()

@@ -20,6 +20,7 @@
 		"heron_steps": "Saint Jonn's Bridge",
 		"gloamholt": "the Blackspruce edge",
 		"moonpool": "Moonpool Basin",
+		"wickless": "the Wickless",
 		"smugglers": "Smuggler's Rest",
 		"ebbrock": "Ebbrock",
 		"font": "the font"
@@ -31,6 +32,7 @@
 		"threadmarket": "by {threadmarket} in {pebblewick}",
 		"kilnside": "near {kilnside} in {pebblewick}",
 		"ryebarrow": "among {ryebarrow}, north of {pebblewick}",
+		"wickless": "by {wickless}, north of {pebblewick}",
 		"north_farms": "among {ryebarrow}, north of {pebblewick}",
 		"lowfold": "along {east_gate}, east of {pebblewick}",
 		"sorrelmead": "among {sorrelmead}, south of {pebblewick}",

@@ -13,6 +13,13 @@ const BEAST := OPEN+Vector2(23.6,16)
 # The open area tests may use around OPEN.
 const AREA := Rect2(OPEN+Vector2(-6,-6),Vector2(42,30))
 
+# A record as it was before 0.46, when nobody had hands to hold things in.
+static func before_hands(record: Dictionary) -> Dictionary:
+	record.worn.erase("Left")
+	record.worn.erase("Right")
+	record.bag.erase("torch")
+	return record
+
 # A walking route between two open points as a few straight legs, found on a
 # half-metre grid with the same rule a traveller's feet use
 # (Motion.clear_spot). The mechanics suites once walked a few metres across

@@ -1,6 +1,8 @@
 # Sound · first pass
 
-**Not yet heard by anyone.** Merged into 0.40.1 and [re-fitted to the Penobay Reach](#what-was-verified-linux-godot-472) on 22 December: the beds, surf, place sounds, footfalls and creature voices follow the current map (below). Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
+**First feedback from the Mac (22 December).** The creator didn't like the healing bells, so healing and raising now have a low moonstone hum ([why](#choices-and-their-reasons)). The new hum was measured, not heard, before it was handed over; nothing has been said about the other sounds yet.
+
+**The first pass.** Merged into 0.40.1 and [re-fitted to the Penobay Reach](#what-was-verified-linux-godot-472) on 22 December: the beds, surf, place sounds, footfalls and creature voices follow the current map (below). Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
 
 **Creator direction (17 December).** Add sounds now if assets fit the game and vision, with freedom for creative choices. Sound should make the world feel inhabited and help players read what happened without a HUD. Restraint over coverage: if a sound does not clearly fit, leave it out. The [0.36 review](review-0.36.md) noted that much of the remembered atmosphere of games like this comes from sound.
 
@@ -14,6 +16,7 @@
 | The West Pier | The surf, with a little of the village's wind behind it, and ropes and boats creaking | Distance from the pier's marker (`netting`): 45 to 90 m. The creak is at the `pier middle` spot, heard within 30 m |
 | The beaches, the pier, Smuggler's Rest and Ebbrock | Surf (`bed_coast`) | Water the ocean reaches within 48 m: full within 16 m. Rivers, ponds and Moonpool bring no surf |
 | Seren's islet in Moonpool | Country wind and fewer birds | Within about 34 m of the lagoon's centre marker |
+| The Wickless | Near silence: every bed drops to a tenth and no bird calls. Your own steps and any fight stay as loud as outside | The rock overhead that darkens the cave (0.46), growing over the first several steps in |
 | Walking and running | Footfalls on soft ground (grass, earth, sand), on cobbles (stone) and on the pier and any other boards laid over water (wood) | The stride phase of your traveller passing each foot's landing, and the painted ground under that foot; louder when running. Companions' footfalls are 6 dB quieter |
 | Swinging | `swing` when the blow meets a creature, `miss` (longer, airier) when it meets air | Your Balance cooldown starting a new swing; whether a creature flashes within three steps |
 | A blow lands | `hit` on the creature, and on you when bitten | A creature's or traveller's hit flash |
@@ -21,8 +24,8 @@
 | Striders, bristlebacks, hounds and mossbacks | A low hiss when one notices you, a snarl on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Kind, alert, lunge, health; a lunge that draws no flash on you |
 | Crabs | Only the blows: no voice in the library fits a crab | |
 | Falling | A soft body thud | Health reaching zero |
-| Moonstone care | A slow-blooming open fifth of soft bells that swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
-| A traveller rises by moonstone | A fuller, rising bloom of the same bells, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
+| Moonstone care | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
+| A traveller rises by moonstone | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
 | Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts (any resident, teacher or Ommet) | The panels opening and closing |
 | A lesson completes | One soft low ring, no fanfare, nothing to count | The ledger's line "… lesson completed." in the message log, solo or from the server |
 | Untraining | Nothing beyond Ommet's page turn. Losing lessons does not chime; the walk home is silent | |
@@ -31,7 +34,8 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 
 ## Choices and their reasons
 
-- **Healing is the signature, so it is made, not picked.** No CC0 "heal" sound fitted: the candidates were harp arpeggios or game chimes, which read as rewards. The care loop uses two plain struck bells by PWL, taken an octave and a fifth down so they are warm rather than bright, with the strike removed so each note blooms instead of rings. Five notes overlap at irregular times in an eight-second loop, so it never pulses in time with anything and never resolves like a jingle. The raise uses the same bells stacked root, fifth and octave a quarter second apart, so a rescue sounds like care completing rather than a separate effect.
+- **Healing is the signature, so it is made, not picked.** No CC0 "heal" sound fitted: the candidates were harp arpeggios or game chimes, which read as rewards. The first version, built from two slowed bells, went the same way: the creator heard "the weird bell sound" and asked for a low, slow "wub wub wub, almost a hum", eerie, "like something coming from a moon... or a moonSTONE" (22 December). It is now synthesised in `tools/sounds.py` with no recording behind it. A hum on a low D opens and closes 18 times in a sixteen-second loop, and two quiet voices far behind it slide between notes a semitone apart, which is where the eeriness comes from. Each heal starts at the beginning of a wub. The raise is the same voice stepping root, fifth and octave at the same pace, so a rescue sounds like care completing rather than a separate effect.
+- **The low note has to survive a laptop.** The M1 Air's speakers carry little of a 73 Hz note, so a gentle overdrive adds overtones the ear hears it by. Through a filter standing in for small speakers, the wub keeps its full depth (about 12 dB between open and shut) and the loop measures 3 dB quieter than the bells did, so its volume went up 2 dB.
 - **Birds are placed, not baked.** The bird calls are six short phrases played at random points around you, so they thin out in the village and by the sea, and follow the hour: most at dawn, almost none after dark. One line in `soundscape.gd` (`density` in `birds()`) controls it.
 - **The village has no hens and no busy bed.** No CC0 hen recording was found. Pebblewick is the country wind filtered as if heard between walls, with two place sounds: a hammer at the anvil in the Fighter's Yard, and a creak (a sign by the font, ropes and boats at the pier). The hammer stops in the evening, when Orla and Hale leave the yard; nobody is shown swinging it yet.
 - **Where you are comes from the workshop's own data.** The village and the pier reach a set distance from their region markers, surf follows the [water chart](technical-architecture.md#045--rivers-surf-and-tides), and place sounds stand at villagers' spots in `data/routines.json`. Nothing is a coordinate in code, so moving a marker or a spot moves its sound. After repainting water, run `tools/penobay/water.py` as usual and the surf follows.
@@ -42,7 +46,7 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 
 ## Library and provenance
 
-26 sounds, 55 Ogg Vorbis files (mono for positional sounds, stereo for the three beds), 2,388,083 bytes. The whole `game/audio` folder, with import files, scripts, the manifest and the listening room, is 2.46 MB. Every source is CC0 1.0 as shown on its own OpenGameArt page, checked on 17 December 2026, the date fetched. Kenney asks for optional credit; nobody requires it. The manifest `game/audio/sounds.json` carries the same fields per sound (title, author, page, URL, licence, SHA-256, date fetched, changes).
+26 sounds, 55 Ogg Vorbis files (mono for positional sounds, stereo for the three beds), 2,404,056 bytes. The whole `game/audio` folder, with import files, scripts, the manifest and the listening room, is 2.49 MB. `care` and `raise` are original to this project. Every other source is CC0 1.0 as shown on its own OpenGameArt page, checked on 17 December 2026, the date fetched. Kenney asks for optional credit; nobody requires it. The manifest `game/audio/sounds.json` carries the same fields per sound (title, author, page, URL, licence, SHA-256, date fetched, changes).
 
 | Sound | Takes | Source | Changes |
 | --- | ---: | --- | --- |
@@ -63,8 +67,8 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 | `bristle_stir` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about four semitones, low-passed at 6 kHz, normalised. |
 | `bristle_bite` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about three semitones, low-passed at 6.5 kHz, normalised. |
 | `bristle_die` | 1 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) · rubberduck | Pitched down about three and a half semitones, low-passed at 5 kHz, normalised. |
-| `care` | 1 | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) · PWL | Two struck bells taken an octave and a fifth down, the strike removed with slow fade-ins so each note blooms rather than rings, five overlapping notes at irregular times over 8 s with tails wrapped across the loop point, a short room echo, low-passed at 2.2 kHz, loudness normalised. |
-| `raise` | 1 | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) · PWL | The care bells stacked root, fifth and octave a quarter second apart with soft attacks, a room echo, low-passed at 3.2 kHz, 1.2 s fade, normalised. |
+| `care` | 1 | Synthesised for this game by `tools/sounds.py` | Three slightly detuned hums on a low D (73 Hz) through a filter that opens and closes 18 times in 16 s, gentle overdrive, two far voices drifting by a semitone in a 3.5 s echo, seamless by construction, loudness normalised. |
+| `raise` | 1 | Synthesised for this game by `tools/sounds.py` | The care voice, one wub each on the root, fifth and octave, the filter opening a little wider each time, the far voices rising behind, 2.2 s fade, normalised. |
 | `lesson` | 1 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) · StarNinjas | Pitched down a fifth, strike softened with a 40 ms fade-in, low-passed at 3.5 kHz, faded out, normalised. |
 | `ui_satchel` | 2 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 100 Hz, normalised. |
 | `ui_ledger_open` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 100 Hz, normalised. |
@@ -89,8 +93,6 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 | creature1 | [80-CC0-creature-SFX_0.zip](https://opengameart.org/sites/default/files/80-CC0-creature-SFX_0.zip) | rubberduck | `5d4002eea42f278e76543bb36e8ddd2cb978588a13271984191d8228f5d26768` |
 | creature2 | [80-CC0-creature-sfx-2.zip](https://opengameart.org/sites/default/files/80-CC0-creature-sfx-2.zip) | rubberduck | `6d251aeaaaa9c2fffed8fc2f64bab3104725ceabf9259a8441994e7a20cfe22f` |
 | hammer | [blacksmithhammer.wav](https://opengameart.org/sites/default/files/blacksmithhammer.wav) | VishwaJai | `a26c2e964e468fb7e68c8adf2b1c1d6e6778fe6e5ef4842463ae211e55ec7ae2` |
-| bell3 | [bell_ding3.wav](https://opengameart.org/sites/default/files/bell_ding3.wav) | PWL | `99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434` |
-| bell4 | [bell_ding4.wav](https://opengameart.org/sites/default/files/bell_ding4.wav) | PWL | `b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876` |
 | dings | [ding_-_starninjas.zip](https://opengameart.org/sites/default/files/ding_-_starninjas.zip) | StarNinjas | `2da62025a7eb90c91a62f68b6b25a7c54e632ccb82bca9446f6eda7110a6ebe2` |
 
 
@@ -146,8 +148,8 @@ rat_die          rat_die.ogg               0.40    -9.89  -18.5  -16.1
 bristle_stir     bristle_stir.ogg          0.83    -3.95  -23.2  -16.1         
 bristle_bite     bristle_bite.ogg          0.42    -2.04  -22.2  -16.3         
 bristle_die      bristle_die.ogg           0.97    -6.18  -22.3  -16.3         
-care             care.ogg                  8.00    -3.81  -20.0  -13.2     0.02
-raise            raise.ogg                 4.81    -5.49  -22.1  -16.0         
+care             care.ogg                 16.00    -8.00  -20.0  -16.2     0.75
+raise            raise.ogg                 4.80    -7.21  -20.2  -16.0         
 lesson           lesson.ogg                3.25    -6.06  -24.7  -16.0         
 ui_satchel       ui_satchel_1.ogg          0.34    -0.78  -24.4  -18.7         
 ui_satchel       ui_satchel_2.ogg          0.30    -1.22  -23.7  -18.1         
@@ -158,7 +160,7 @@ town_hammer      town_hammer.ogg           0.59    -7.43  -21.1  -16.0
 town_creak       town_creak_1.ogg          0.66    -7.59  -21.9  -16.0         
 town_creak       town_creak_2.ogg          0.83    -6.70  -22.6  -16.1         
 
-55 Ogg files, 2.39 MB
+55 Ogg files, 2.40 MB
 ```
 
 ## Rebuild
@@ -167,11 +169,12 @@ town_creak       town_creak_2.ogg          0.83    -6.70  -22.6  -16.1
 sudo apt install ffmpeg p7zip-full      # or brew install ffmpeg p7zip
 pip install numpy scipy
 python3 tools/sounds.py                 # fetches originals into ~/.cache/mmoconcept-sounds, checks hashes, writes game/audio
+python3 tools/sounds.py --only=care,raise  # rebuilds just the moonstone sounds; no downloads or 7z needed
 python3 tools/sounds.py --verify        # re-measures the committed files
 cd game && godot --headless --import
 ```
 
-Change a sound by editing `tools/sounds_sources.json` (cuts, filters, gains, volumes, pitch spread) and rebuilding. Every original's SHA-256 is checked; a changed upstream file stops the build. The build is deterministic on one machine.
+Change a sound by editing `tools/sounds_sources.json` (cuts, filters, gains, volumes, pitch spread) and rebuilding. For the moonstone, `wubs` is how many fit in `length` seconds, `root` the pitch in Hz, `open` how bright each wub gets, and the `gain_db` of the two `ghosts` how much of the eerie layer you hear. Every original's SHA-256 is checked; a changed upstream file stops the build. The build is deterministic on one machine.
 
 ## Mute and volume
 
@@ -187,7 +190,9 @@ It reads eleven names from `coast.gd` (`fight`, `hero`, `motion`, `land`, `camer
 
 ## What was verified (Linux, Godot 4.7.2)
 
-**Re-fit to the Penobay Reach (22 December, on 0.45.0).** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 134 checks, 0 failures, in under two minutes. Before the change it reported 13 failures. With the old faults put back in a scratch copy, the new trace fails 12 checks.
+**Re-fit to the Penobay Reach (22 December, on 0.45.0).** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 134 checks, 0 failures. Before the change it reported 13 failures. With the old faults put back in a scratch copy, the new trace fails 12 checks.
+
+**Merged with 0.46 (22 December).** 142 checks, 0 failures. 0.46 meant to leave the wind at the Wickless' mouth, but the code that plays the beds never asked how much rock was overhead, so it blew at full strength inside, with birds. Both now stop there, and eight new checks walk in and out. The two that matter fail on the code as it was.
 
 | What the 13 failures were | Count | Checks |
 | --- | ---: | --- |
@@ -208,11 +213,13 @@ Two passes gave: 13 stone footfalls across the green; the hammer 4 and 6 times i
 - **Exported pack.** `--export-pack "Linux client"` holds `CREDITS.md`, `audio/sounds.json` and all 55 imported Oggs.
 - Suites: see [the project status](project-status.md) for 0.40.1 with assets.
 
-**Not verified.** Nothing has been heard, on the old map or this one. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise or lesson were not exercised (the trace is solo; the server's lesson line was emulated by calling the same `log_event`). CPU cost was measured only on Linux; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds, and about 300 ground lookups four times a second.
+**Moonstone hum, 22 December.** Two builds gave identical files. In `audio/trace.gd` the care loop starts and fades with the glow and the raise plays once; the listening room plays both.
+
+**Not verified.** None of this was heard while it was built, and the new fit to the Reach has not been heard since. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise or lesson were not exercised (the trace is solo; the server's lesson line was emulated by calling the same `log_event`). CPU cost was measured only on Linux; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds, and about 300 ground lookups four times a second.
 
 ## Mac listening route
 
-Pull `main` in GitHub Desktop and press **F5**. About 10 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** jumps to the next named region, **Shift+F9** to the one before, and **K** keeps creatures from hurting you. Start by day.
+Pull `main` in GitHub Desktop and press **F5**. About 12 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** jumps to the next named region, **Shift+F9** to the one before, and **K** keeps creatures from hurting you. Start by day.
 
 1. **By the font, half a minute.** The walled wind, a sign creaking now and then, hardly a bird. Walk across the cobbles: stone underfoot. Is the wind steady, without hiss?
 2. **East to the Fighter's Yard**, (1487, 3927). A hammer in short bursts, up to 50 seconds apart. Too often? Too loud? Press **T** until about 20: it should stop. Go on to the next morning.
@@ -220,9 +227,10 @@ Pull `main` in GitHub Desktop and press **F5**. About 10 minutes, solo. Headphon
 4. **Back to the grain sheds**, (1519, 3995). Press **K**, then strike a mill rat: it squeaks when hit and when it falls. Is a rat's squeak too small for it?
 5. **West to the pier**, (1330, 3928), and out to its end at (1289, 3928). The surf rises over the village's wind, the boards sound as wood, ropes creak. Is this surf too lively for a harbour? Stay a minute: can you hear the four waves repeating?
 6. **Shift+F9 once, to Moonpool.** Still water, so no surf, only wind and birds. Is that right, or does the shore want a quiet lapping of its own?
-7. **F9 five times, to the east frontier**, (2260, 3910). With **K** still on, walk east to the hounds at (2311, 3904). They still have the bristleback's voice. Acceptable or wrong?
-8. **F8, F1, F2**, then restart. The setting should survive.
+7. **F9 three times, to the Wickless.** Press **F** for the torch and walk in. The wind should die away over the first several steps, with no birds inside, and come back as you leave. Is near silence right, or does the cave want a sound of its own?
+8. **F9 three times more, to the east frontier**, (2260, 3910). With **K** still on, walk east to the hounds at (2311, 3904). They still have the bristleback's voice. Acceptable or wrong?
+9. **F8, F1, F2**, then restart. The setting should survive.
 
-**If you have longer.** Become a Healer and press M: the care loop should be warm and quiet, not bright or sweet. Finish a lesson: does the ring feel like the ledger, or like a game reward? Online, let a Healer friend raise you, alone and then two together: the raise should sound once.
+**If you have longer.** Become a Healer at Sella and press **M**. The low wub should swell and fade with the glow. Is it slow and low enough? Eerie, or just gloomy? Can you still hear it on the laptop's own speakers, and does it wear on you over a long heal? Finish a lesson: does the ring feel like the ledger, or like a game reward? Online, let a Healer friend raise you, alone and then two together: the raise should sound once, climbing in three wubs.
 
 Tell me which sound to replace first, which to turn up or down, and whether anything should go entirely.
