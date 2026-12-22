@@ -12,6 +12,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.interpolate import CubicSpline
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
 WIDTH, HEIGHT = 6912, 8448
@@ -27,9 +28,40 @@ OLD = [(2,14,9,14),(4,14,14,19),(5,14,19,22),(4,14,22,27),(4,11,27,34)]
 # broken edge of the southern woods, and the sea.
 BORDER = [(500,1190),(1500,1130),(2300,1215),(3100,1110),(3900,1165),(4700,1075),
           (5300,1130),(5740,1260),(5870,1700),(5790,2300),(5930,2900),(5830,3500),
-          (5960,4100),(5860,4700),(5940,5300),(5820,5900),(5890,6500),(5700,6880),
-          (5350,7120),(4900,7300),(4300,7470),(3600,7400),(2900,7540),(2250,7460),
+          (5960,4100),(5860,4700),(5940,5300),(6020,5750),(6110,6150),(6130,6480),
+          (6190,6640),(5900,6900),(5420,7040),(5190,7300),(4980,7330),(4760,7480),
+          (4420,7480),(4180,7520),(3600,7400),(2900,7540),(2250,7460),
           (1500,7480),(300,7480)]
+
+# The five lakes that feed Saint Jonn's River, each several times as wide as
+# the river itself (which is 130 to 170 m). Outlines run round the shore; coves
+# and points are added at the scale of a walk. Talon Bend and the near shores
+# of Keg Lake and Crosswind can be walked; the rest is seen across the water.
+LAKES = {
+    "Talon Bend":[(5070,5730),(4965,5800),(4900,5905),(4850,6010),(4765,6100),(4745,6225),(4800,6330),
+                  (4760,6455),(4775,6585),(4930,6655),(5085,6585),(5120,6450),(5200,6365),(5300,6395),
+                  (5400,6480),(5560,6530),(5725,6490),(5860,6385),(5915,6225),(5850,6085),(5710,6010),
+                  (5610,5900),(5465,5850),(5335,5760),(5200,5705)],
+    "Keg Lake":[(5330,6770),(5480,6695),(5640,6730),(5800,6665),(5990,6690),(6170,6790),(6300,6950),
+                (6265,7120),(6340,7270),(6225,7430),(6040,7500),(5860,7460),(5690,7530),(5500,7480),
+                (5340,7400),(5245,7260),(5290,7110),(5205,6980),(5225,6855)],
+    "Crosswind":[(5075,7280),(4930,7225),(4780,7310),(4630,7300),(4490,7400),(4420,7560),(4510,7700),
+                 (4480,7850),(4620,7960),(4800,7920),(4905,7790),(5040,7730),(5120,7600),(5065,7480),(5130,7380)],
+    "Mudpool":[(5170,7745),(5350,7665),(5530,7705),(5700,7640),(5880,7715),(5985,7865),(5890,8000),
+               (5640,8080),(5480,8045),(5300,8095),(5130,8000),(5105,7865)],
+    "Longreach":[(5900,8060),(5760,8150),(5600,8180),(5420,8150),(5250,8215),(5060,8190),(4880,8265),
+                 (4690,8235),(4520,8335),(4380,8520),(5890,8520),(5960,8390),(6085,8335),(6190,8400),
+                 (6250,8520),(6990,8520),(6990,8250),(6740,8150),(6560,8175),(6420,8065),(6260,8095),
+                 (6130,7965),(5990,7955)],
+}
+# Wooded islands: x, n, half width, half depth.
+ISLANDS = [(5470,6205,66,44),(5610,6290,30,22),(5020,6060,34,48),(5800,7060,86,58),(5560,7230,40,55),
+           (4720,7620,44,62),(5480,7880,38,24),(6500,8330,90,52)]
+# The thoroughfares between them, 55 to 75 m wide: x, n, width.
+NARROWS = [[(5600,6780,72),(5615,6640,58),(5570,6480,74)],
+           [(5080,7360,70),(5190,7395,56),(5320,7360,74)],
+           [(5230,7900,64),(5060,7850,55),(4840,7830,68)],
+           [(5960,8020,72),(5880,7985,58),(5790,7930,70)]]
 
 # Settlements: centre, and how far the ground is levelled for them.
 CEDARHEARTH = (3860,6720)
@@ -74,13 +106,20 @@ TIMBER = [(3960,6680),(4130,6590),(4270,6420),(4440,6330),(4600,6220),(4650,6090
 # Footpaths, for those who leave the roads.
 DOWNS = [(3190,3800),(3090,4010),(3180,4230),(3040,4470),(3060,4720),(2900,4930),(2800,5150)]
 SOUTHWOOD = [(2760,2380),(2660,2130),(2700,1890),(2480,1700),(2250,1660),(2010,1500),
-             (1740,1540),(1530,1400),(1330,1480),(1240,1700),(1150,1900),(1110,2075)]
+             (1740,1540),(1530,1400),(1330,1480),(1250,1700),(1235,1900),(1195,2080),(1150,2190),(1104,2262)]
 MOOR = [(3830,6760),(3620,6860),(3390,6790),(3120,6930),(2860,6830),(2620,6900),(2390,6800),(2180,6860)]
 NORTHWOOD = [(3880,6790),(3960,6930),(3890,7080),(4060,7200),(4230,7180)]
 HOLLOW = [(3440,2060),(3400,1840),(3240,1700),(3290,1500),(3480,1420)]
 PASS = [(5600,3380),(5730,3440),(5770,3560)]
+# Round the lakes: from the logging camp along Talon Bend and Keg Lake to
+# Crosswind and home through the north wood, and up the quiet eastern shore.
+LAKESIDE = [(4640,6170),(4655,6330),(4665,6500),(4710,6690),(4950,6745),(5085,6830),(5095,7000),
+            (5040,7140),(4890,7140),(4700,7200),(4480,7220),(4230,7180)]
+EASTSHORE = [(5330,5380),(5430,5570),(5590,5760),(5750,5895),(5920,5990),(6010,6150),(5985,6330),
+             (5900,6480),(5760,6595)]
 ROADS = [(NORTH,4.5),(EAST,5.0),(SOUTH,4.0),(RIM,3.0),(TIMBER,3.6)]
-TRAILS = [(DOWNS,2.0),(SOUTHWOOD,2.0),(MOOR,2.0),(NORTHWOOD,2.0),(HOLLOW,1.9),(PASS,1.8)]
+TRAILS = [(DOWNS,2.0),(SOUTHWOOD,2.0),(MOOR,2.0),(NORTHWOOD,2.0),(HOLLOW,1.9),(PASS,1.8),
+          (LAKESIDE,2.2),(EASTSHORE,1.9)]
 
 # Trodden and paved ground: x, n, radius, kind (landscape.py's numbers).
 _EARTH,_COBBLES = 1,2
@@ -231,6 +270,8 @@ def country():
     wx,wn = x+warp,n+(fbm(x,n,420,12)-.5)*420
     # The Blackspruce: the whole east, thinning onto the river flats.
     spruce = ease(5180,5480,wx)*ease(1500,2000,wn)*(1-ease(6300,6900,wn)*.35)
+    # Past the lakes it never ends.
+    spruce = np.maximum(spruce,ease(4300,5100,wx)*ease(6900,7500,wn)*.9)
     spruce = np.maximum(spruce,.95*hill(wx,wn,3990,4830,430,350))
     spruce = np.maximum(spruce,.9*hill(wx,wn,4700,5000,230,330))
     spruce = np.maximum(spruce,.85*hill(wx,wn,2560,4560,240,330))
@@ -267,6 +308,27 @@ def country():
     f["heath"] = np.clip(heath,0,1)
     f["felled"] = np.clip(felled,0,1)
     return f
+
+
+def lakes(draw,channel):
+    """Draw the northern lakes. channel is landscape.py's."""
+    for k,pts in enumerate(LAKES.values()):
+        p = np.asarray(pts,float)
+        t = np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.r_[p,p[:1]],axis=0),axis=1))]
+        at = np.arange(0,t[-1],4)
+        curve = CubicSpline(t,np.r_[p,p[:1]],bc_type="periodic")
+        line,way = curve(at),curve(at,1)
+        out = np.stack([way[:,1],-way[:,0]],-1)/np.linalg.norm(way,axis=1)[:,None]
+        x,n = line.T
+        # Coves and points, bays between them, and a broken edge.
+        bite = (fbm(x,n,150,301+k,2)-.5)*92+(noise(x,n,47,321+k)-.5)*30+(noise(x,n,15,341+k)-.5)*8
+        draw.polygon(list(map(tuple,line+out*bite[:,None])),fill=1)
+    for x,n,w,h in ISLANDS:
+        a = np.linspace(0,math.tau,60,endpoint=False)
+        r = 1+.24*np.sin(3*a+x)+.13*np.sin(5*a+n)+.05*np.sin(11*a)
+        draw.polygon(list(zip(x+w*r*np.cos(a),n+h*r*np.sin(a))),fill=0)
+    for line in NARROWS:
+        channel(draw,line)
 
 
 def pools(draw_blob):
@@ -312,8 +374,8 @@ def hills(z,distance):
     # Past the border the land climbs out of reach. Northward and eastward it
     # rears up; to the south it only swells, so the camera never meets it.
     past = np.clip(-signed,0,400)
-    steep = np.where(n>6300,.62,np.where(x>5600,.55,.26))
-    out = out+past*steep*fresh*ease(0,30,past)
+    rise = np.where(x>5600,34,np.where(n>6300,27,15))*(.7+.6*fbm(x,n,310,86))
+    out = out+rise*(1-np.exp(-past/62))*fresh*ease(0,30,past)
     for a,b,level,r0,r1 in LEVEL:
         t = ease(r0,r1,np.hypot(x-a,n-b))
         out = level+(out-level)*t
@@ -321,6 +383,18 @@ def hills(z,distance):
     # Banks and beaches meet the water level.
     shore = ease(12,120,distance)
     return np.where(fresh>0,z*(1-fresh)+out*shore*fresh,z)
+
+
+def bare_rock():
+    """Where the mountains stand above the trees: the eastern range only."""
+    x,n = grid()
+    line = 5620+(fbm(x,n,260,91)-.5)*300
+    roads = Image.new("L",(COLS,ROWS))
+    draw = ImageDraw.Draw(roads)
+    for points,_ in ROADS+TRAILS:
+        draw.line([(a/CELL,b/CELL) for a,b in points],fill=1,width=3)
+    away = distance_transform_edt(np.asarray(roads)==0)*CELL>60
+    return away & (x>line) & (n>1000+(fbm(x,n,200,92)-.5)*260) & (n<5650+(fbm(x,n,200,93)-.5)*300)
 
 
 def biome_picture():

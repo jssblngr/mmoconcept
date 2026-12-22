@@ -197,18 +197,9 @@ def water_mask():
                 [(1960,3150),(1990,3200),(2060,3150),(1990,3110)],
                 [(2220,2870),(2288,2930),(2370,2890),(2320,2830)]]:
         shore(draw,pts)
-    # Connected headwaters on the distant canvas. These are not playable tiles.
-    channel(draw,[(5120,5780,54),(5360,6300,48),(4990,6880,54),(5400,7350,45),(5680,7870,55)])
-    for pts in [
-        [(4860,5720),(4910,5910),(5240,5830),(5490,5900),(5450,5670),(5130,5710)],
-        [(5050,6240),(5130,6410),(5380,6480),(5620,6340),(5470,6080),(5260,6160)],
-        [(4870,6750),(4800,6980),(4980,7070),(5170,6930),(5110,6760)],
-        [(5230,7270),(5320,7440),(5560,7490),(5590,7320),(5400,7220)],
-        [(5540,7790),(5390,7970),(4890,8160),(5200,8150),(5460,8110),(5620,8310),
-         (5710,8080),(5940,7950),(6360,8250),(6180,7950),(5820,7830),(5660,7650)],
-        [(4020,1850),(4240,2200),(4500,2140),(4310,1850),(4480,1570),(4260,1430),(4200,1690)]
-    ]:
-        shore(draw,pts)
+    frontier.lakes(draw,channel)
+    # The still water round Tamarak.
+    shore(draw,[(4020,1850),(4240,2200),(4500,2140),(4310,1850),(4480,1570),(4260,1430),(4200,1690)])
     channel(draw,[(4660,2140,65),(4540,1920,76),(4600,1640,48),(4800,1470,64)])
     for x,y,w,h in frontier.BARS:
         shore(draw,[(x+w*math.cos(a*math.tau/9),y+h*math.sin(a*math.tau/9)) for a in range(9)],False)
@@ -356,7 +347,7 @@ class Landscape:
         for site in CLIFFS:
             self.face(site,draw)
         # Distant mountain silhouettes rather than a rectangular cliff wall.
-        peaks = Image.fromarray(np.uint8((self.posts>39) & (np.arange(WIDTH//8)*8>5150))*255).resize((WIDTH,HEIGHT),0)
+        peaks = Image.fromarray(np.uint8((self.posts>39) & frontier.bare_rock())*255).resize((WIDTH,HEIGHT),0)
         self.ground.paste(CLIFF,mask=peaks)
         wet = water.point(lambda k: 255 if k else 0)
         self.ground.paste(WATER,mask=wet)

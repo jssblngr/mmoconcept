@@ -946,6 +946,44 @@ def scatter(builders, land):
                         place("plants/marsh_reeds",x+rng.uniform(-4,4),n+rng.uniform(-4,4),rng.uniform(1,2),True)
 
 
+def overview(land, keys):
+    """A labelled chart of the whole Reach, 4 m a pixel, with every authored
+    tile outlined and a scale bar, for judging sizes and distances."""
+    import numpy as np
+    img = np.asarray(land.rgb(land.macro)).astype(float)
+    grown = lambda a: np.asarray(Image.fromarray(np.float32(a)).resize((WORLD_W//4,WORLD_H//4),Image.Resampling.BILINEAR))
+    turf = (img[...,1]>img[...,0]) & (img[...,1]>img[...,2])
+    for name,tint in (("broad",(48,96,32)),("spruce",(22,66,56)),("marsh",(98,116,66)),("heath",(142,112,112)),("felled",(164,136,90))):
+        a = grown(frontier.country()[name])[::-1,:,None]*.7*turf[...,None]
+        img = img*(1-a)+np.array(tint)*a
+    gn,gx = np.gradient(grown(land.posts))
+    lit = np.clip(1+(gx-gn)*.35,.45,1.35)[::-1,:,None]
+    img = np.where((img[...,2]>img[...,0]*1.8)[...,None],img,img*lit)
+    chart = Image.fromarray(np.uint8(np.clip(img,0,255)))
+    draw = ImageDraw.Draw(chart,"RGBA")
+    at = lambda x,n: (x/4,(WORLD_H-n)/4)
+    for gx,gy in keys:
+        x,y = at(gx*TILE,(gy+1)*TILE)
+        draw.rectangle((x,y,x+TILE//4-1,y+TILE//4-1),outline=(255,220,80,60))
+    from PIL import ImageFont
+    font = lambda size: ImageFont.load_default(size)
+    for name,x,n in [("Pebblewick",*FONT_POS),("Cedarhearth",*frontier.CEDARHEARTH),("Fort Rostock",*frontier.ROSTOCK),
+                     ("Tamarak",*frontier.TAMARAK),("Chum's Toll",*frontier.TOLL),("Saint Jonn's Bridge",*frontier.JONNS),
+                     ("Logging camp",*frontier.CAMP)]:
+        x,y = at(x,n)
+        draw.ellipse((x-7,y-7,x+7,y+7),fill=(255,244,214),outline=(40,30,20))
+        draw.text((x,y+10),name,font=font(26),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="ma")
+    for name,pts in frontier.LAKES.items():
+        xs,ns = [min(max(p[0],0),WORLD_W) for p in pts],[min(max(p[1],0),WORLD_H) for p in pts]
+        x,y = at((min(xs)+max(xs))/2,(min(ns)+max(ns))/2)
+        draw.text((x,y),f"{name}\n{(max(xs)-min(xs))/1000:.1f} x {(max(ns)-min(ns))/1000:.1f} km",font=font(24),
+                  fill=(226,240,255),stroke_width=3,stroke_fill=(16,30,70),anchor="mm",align="center")
+    x,y = 60,WORLD_H//4-60
+    draw.rectangle((x,y,x+250,y+8),fill=(255,248,226),outline=(30,24,18))
+    draw.text((x+125,y-8),"1 km, about 2 min 34 s on foot",font=font(22),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="mb")
+    return chart
+
+
 def main():
     if "--force" not in sys.argv:
         sys.exit("Pass --force to regenerate every authored tile, replacing manual edits.")
@@ -978,17 +1016,7 @@ def main():
         land.tile_height(gx, gy).save(h_path)
         builders[(gx, gy)].write_tscn(s_path)
 
-    # Save overview image in docs/art/penobay-overview.png
-    ov = macro_img.resize((864, 1056), Image.Resampling.NEAREST)
-    draw = ImageDraw.Draw(ov)
-    for (gx, gy) in keys:
-        x0 = gx * (TILE // 8)
-        y0 = 1056 - (gy + 1) * (TILE // 8)
-        draw.rectangle([x0, y0, x0 + 23, y0 + 23], outline=(255, 220, 80))
-    fx = int(FONT_POS[0] / 8)
-    fy = 1056 - int(FONT_POS[1] / 8)
-    draw.ellipse([fx - 5, fy - 5, fx + 5, fy + 5], fill=(0, 240, 255))
-    ov.save(ROOT / "docs" / "art" / "penobay-overview.png")
+    overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)
     print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)
 
 if __name__ == "__main__":
