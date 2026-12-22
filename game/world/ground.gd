@@ -348,6 +348,12 @@ static func texture(kinds: PackedByteArray) -> ImageTexture:
 
 # How the water moves (tools/penobay/water.py). A world without the picture
 # gets still ponds wherever water is painted.
+# The same for the whole region at four metres a pixel (0.46).
+static func water_far() -> Texture2D:
+	if ResourceLoader.exists("res://world/water_far.png"):
+		return load("res://world/water_far.png")
+	return null
+
 static func water_map() -> Texture2D:
 	if ResourceLoader.exists("res://world/water.png"):
 		return load("res://world/water.png")
@@ -364,6 +370,7 @@ static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 		_material.set_shader_parameter("water_map",water_map())
+		_material.set_shader_parameter("water_far",water_far())
 	var mat := _material.duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
 	mat.set_shader_parameter("dim",dim)

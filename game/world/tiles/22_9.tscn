@@ -19,24 +19,24 @@ script = ExtResource("1_r1")
 [node name="Props" type="Node3D" parent="." unique_id=277130072]
 
 [node name="TamarakWestWalk4" type="Node3D" parent="Props" unique_id=13867107 instance=ExtResource("2_r2")]
-transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 23.67, 0.35, -36.00)
-length = 47.3
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 23.50, 0.35, -36.00)
+length = 46.97
 width = 3.4
 above = 0.55
 posts = 2
 ropes = 0
 
 [node name="TamarakWestWalk5" type="Node3D" parent="Props" unique_id=1372855039 instance=ExtResource("2_r2")]
-transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 71.00, 0.35, -36.00)
-length = 47.3
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 70.50, 0.35, -36.00)
+length = 46.97
 width = 3.4
 above = 0.55
 posts = 2
 ropes = 0
 
 [node name="TamarakWestWalk6" type="Node3D" parent="Props" unique_id=1286556842 instance=ExtResource("2_r2")]
-transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 118.33, 0.35, -36.00)
-length = 47.3
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 118.00, 0.35, -36.00)
+length = 47.97
 width = 3.4
 above = 0.55
 posts = 2

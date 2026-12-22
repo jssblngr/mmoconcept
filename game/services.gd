@@ -5,6 +5,7 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
+const Toll = preload("res://toll.gd")
 static var chance := RandomNumberGenerator.new()
 
 # Choosing to return to the font. Solo play and the server both come here;
@@ -130,7 +131,7 @@ static func offers(book,id: String,context:={}) -> Array:
 			return [["unlearn confirm",Training.UNTRAINING.confirm],["keep",Training.UNTRAINING.decline]]
 		return [["unlearn",Training.UNTRAINING.ask]]
 	if id not in Wardrobe.Training.COURSES:
-		return list
+		return Toll.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
 	if not allowed(book,id,context):
 		return list
@@ -208,6 +209,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
+	var gate := Toll.answer(book,id,key)
+	if gate:
+		result.merge(gate)
+		return result
 	if id=="moonwright" and key=="harvest" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
 		book.visits.erase(Wardrobe.CALLED)
 		book.visits.append(Wardrobe.RAW_STONE)

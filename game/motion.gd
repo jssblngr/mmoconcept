@@ -297,8 +297,29 @@ func opening(p: Vector2,origin:=Vector2.INF) -> bool:
 			return true
 	return false
 
-# walker is false for creatures: they never take a concealed way.
+# How close to a barred gate's line anyone comes.
+const BAR := .45
+
+# walker is false for creatures: they never take a concealed way, and nobody
+# asks them for a toll.
 func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
+	var kept := find_way(origin,next,walker)
+	return hold_gates(origin,kept) if walker and map.gates else kept
+
+# Guarded gates (toll.gd) stop only a step toward what they guard, by someone
+# who may not pass. Stepping back, and coming out from behind one, is always
+# free, so a gate can never trap anyone.
+func hold_gates(origin: Vector2,next: Vector2) -> Vector2:
+	for gate in map.gates:
+		var to: float = (next-gate.at).dot(gate.along)
+		var from: float = (origin-gate.at).dot(gate.along)
+		if from>=0 or to<=-BAR or to<=from or passes.has("gate "+gate.gate):
+			continue
+		if absf((next-gate.at).dot(gate.along.orthogonal()))<=gate.half:
+			next -= gate.along*(to-maxf(from,-BAR))
+	return next
+
+func find_way(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
 	if walker and opening(next,origin):
 		return along_way(origin,next)
 	var kept := ground(origin,next)

@@ -260,7 +260,8 @@
 			"title": "Rook  ·  Gate sergeant",
 			"cut": "factor",
 			"size": [1.14, 1.06, 1.14],
-			"look": {"body": "human", "wool": "5d2c28", "hair": "22201e", "skin": "8a5a3e"},
+			"look": {"body": "human", "wool": "6b2b26", "hair": "22201e", "skin": "8a5a3e"},
+			"kit": "spear",
 			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
 			"topics": {
 				"Tell me about the walls.": "Cedarhearth pine. Floated down two rivers, sawn at the mill by {tollboard}, carted here with an escort. Every trunk taller than it needs to be. I asked for that.",
@@ -327,10 +328,79 @@
 			"cut": "host",
 			"size": [1.22, 0.94, 1.22],
 			"look": {"body": "dwarf_m", "wool": "77643a", "hair": "9a9088", "skin": "d08f6a"},
-			"hello": "Welcome to {tollboard}. The toll is one friendly word. I’ve been offered less.",
+			"hello": "Welcome to {tollboard}. If Captain Edda likes the look of you, it’s free. If she doesn’t, it’s me you talk to, and I’m very reasonable.",
 			"topics": {
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {rostock}, that is, the whole of it, wet and in the wrong order.",
-				"Why is it guarded?": "Everything west of here sleeps at night because everything east of here has to come past me."
+				"Why is it guarded?": "{rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
+				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
+				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
+			}
+		},
+		"fortshield": {
+			"title": "Brin  ·  East gate",
+			"cut": "factor",
+			"size": [1.04, 1.02, 1.04],
+			"look": {"body": "human", "wool": "6b2b26", "hair": "b0703a", "skin": "d6a07c"},
+			"kit": "shield",
+			"hello": "That side of the gate’s the interesting side. I’d finish your dinner first.",
+			"topics": {
+				"What comes at the walls?": "Boar, when they’re angry. Redjaw, when they’re organised. And something at night that only leans. It leans for about an hour. Then it goes home."
+			}
+		},
+		"fortbow": {
+			"title": "Hale  ·  Drill yard",
+			"cut": "factor",
+			"size": [0.98, 1.0, 0.98],
+			"look": {"body": "elf", "wool": "6b2b26", "hair": "5b4432", "skin": "c48f6c"},
+			"kit": "bow",
+			"hello": "Edda let you over, did she? Then stand up straight. She’ll ask me about it.",
+			"topics": {
+				"What’s the drill?": "Shield, spear, bow, in that order, and nobody runs after anything. Things that run away from us are generally going to fetch something."
+			}
+		},
+		"tollcaptain": {
+			"title": "Edda  ·  Captain of the toll",
+			"cut": "factor",
+			"size": [1.08, 1.08, 1.08],
+			"look": {"body": "human", "wool": "6b2b26", "hair": "8f8b84", "skin": "b9805c"},
+			"kit": "spear",
+			"hello": "Stop there a moment. Hands where I can see them. Good hands. Now, what have they done?",
+			"topics": {
+				"What are you looking for?": "Someone who’ll still be standing on the third night. It isn’t size. I’ve waved through a halfling and sent home an ox of a man.",
+				"What’s it like at {rostock}?": "Loud, then quiet, then loud. They can use every pair of hands that knows what it’s doing. They can’t use one more to carry back."
+			}
+		},
+		"tollspear": {
+			"title": "Gil  ·  Soldier",
+			"cut": "factor",
+			"size": [1.02, 1.0, 1.02],
+			"look": {"body": "human", "wool": "6b2b26", "hair": "3a2415", "skin": "8f5c3f"},
+			"kit": "spear",
+			"hello": "Talk to the captain. I just hold this up. It’s heavier than it looks and it looks heavy.",
+			"topics": {
+				"Were you at the fort?": "Two winters. You sleep in your boots. Then you come here and wake up at every duck."
+			}
+		},
+		"tollshield": {
+			"title": "Ansel  ·  Soldier",
+			"cut": "factor",
+			"size": [1.1, 1.0, 1.1],
+			"look": {"body": "dwarf_m", "wool": "6b2b26", "hair": "a4562a", "skin": "c98c68"},
+			"kit": "shield",
+			"hello": "No hard feelings. I was turned back here myself. Three times. Now I do the turning.",
+			"topics": {
+				"How did you get through?": "I went home and hit things until they stopped hitting back. Then I hit bigger things. There’s no trick. I did look for one."
+			}
+		},
+		"tollbow": {
+			"title": "Wen  ·  Archer",
+			"cut": "factor",
+			"size": [0.96, 1.02, 0.96],
+			"look": {"body": "elf", "wool": "6b2b26", "hair": "c9b27a", "skin": "dcae8c"},
+			"kit": "bow",
+			"hello": "You’re across, then. Good. Keep left of the mill, and keep your voice down past the second marker.",
+			"topics": {
+				"What do you see from here?": "Everything that thinks the river’s a good idea. Mostly otters. Twice, it wasn’t otters."
 			}
 		},
 		"millwright": {

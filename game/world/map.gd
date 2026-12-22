@@ -54,6 +54,7 @@ var residents := {}      # resident id -> {tile, name, at}
 var ways := []           # concealed ways: {tile, name, rank, a, b, r, site}
 var sites := []          # parts of shared discoveries: {tile, name, site, part, at}
 var open_sites := {}
+var gates := []          # guarded gates (toll.gd): {tile, name, gate, at, along, half}
 const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -177,6 +178,8 @@ func _load_index(path: String) -> bool:
 	for d in idx.get("sites",[]):
 		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
 		sites.append({"tile":k,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
+	for d in idx.get("gates",[]):
+		gates.append(gate_from(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
 	return true
 
 func has_chunk(key: Vector2i) -> bool:
@@ -235,7 +238,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","gates"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -243,6 +246,9 @@ static func point(v) -> Vector2:
 	if v is Array and v.size()==2 and (v[0] is float or v[0] is int) and (v[1] is float or v[1] is int):
 		return Vector2(v[0],v[1])
 	return Vector2(INF,INF)
+
+static func gate_from(key: Vector2i,d: Dictionary) -> Dictionary:
+	return {"tile":key,"name":str(d.get("name","")),"gate":str(d.get("gate","")),"at":point(d.get("at")),"along":point(d.get("along")),"half":float(d.get("half",4.0))}
 
 func say(key: Vector2i,line: String):
 	problems.append("%s, %s" % [label(key),line])
@@ -321,6 +327,8 @@ func add(key: Vector2i,data: Dictionary):
 		ways.append(way)
 	for d in data.get("sites",[]):
 		sites.append({"tile":key,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
+	for d in data.get("gates",[]):
+		gates.append(gate_from(key,d))
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
 func _build_tile_collision(tile: Tile):
@@ -795,6 +803,17 @@ func check() -> Array[String]:
 			found.append('%s, discovery marker "%s": "%s" is not a discovery the game knows (%s).' % [label(d.tile),d.name,d.site,", ".join(SITES)])
 		elif blocked(d.at):
 			found.append('%s, discovery marker "%s" stands on water or cliff. Move it onto open ground.' % [label(d.tile),d.name])
+	var known: Dictionary = preload("res://content.gd").data("gates")
+	for g in gates:
+		var where := '%s, guarded gate "%s"' % [label(g.tile),g.name]
+		if not known.has(g.gate):
+			found.append('%s: "%s" is not in data/gates.json. Use one of %s.' % [where,g.gate,", ".join(known.keys())])
+		if blocked(g.at):
+			found.append('%s stands on water or cliff. Put it on the road it guards.' % where)
+		var across: Vector2 = g.along.orthogonal()
+		for side in [-1,1]:
+			if not blocked(g.at+across*side*g.half):
+				found.append('%s can be walked round: its %s end is on open ground. Make it wider, or move it to where the road is narrow.' % [where,"left" if side>0 else "right"])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:

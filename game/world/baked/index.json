@@ -22862,7 +22862,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "9e864da800ecc7281db24fb63b5376b997c3ef936fd404ab3bb5cd012fcc354b",
+	"digest": "4097224569db763b675d59e9e0fff26f1cc41f70a73e83d614a4910f72ae7e30",
 	"extent": [
 		384.0,
 		960.0,
@@ -22905,6 +22905,25 @@
 		}
 	],
 	"format": 2,
+	"gates": [
+		{
+			"along": [
+				1.0,
+				0.0
+			],
+			"at": [
+				4660.0,
+				3850.0
+			],
+			"gate": "chums_toll",
+			"half": 4.2,
+			"name": "TollGate",
+			"tile": [
+				24,
+				20
+			]
+		}
+	],
 	"regions": [
 		{
 			"at": [
@@ -24242,11 +24261,59 @@
 		},
 		{
 			"at": [
-				4628.5,
-				3855.4
+				4645.0,
+				3858.4
 			],
 			"name": "Chum",
 			"resident": "tollkeeper",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				4657.2,
+				3852.1
+			],
+			"name": "Edda",
+			"resident": "tollcaptain",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				4658.8,
+				3847.5
+			],
+			"name": "Gil",
+			"resident": "tollspear",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				4653.4,
+				3847.4
+			],
+			"name": "Ansel",
+			"resident": "tollshield",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				4664.5,
+				3852.2
+			],
+			"name": "Wen",
+			"resident": "tollbow",
 			"tile": [
 				24,
 				20
@@ -24295,6 +24362,30 @@
 			],
 			"name": "Oswin",
 			"resident": "quartermaster",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5562.0,
+				4186.8
+			],
+			"name": "Brin",
+			"resident": "fortshield",
+			"tile": [
+				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5523.0,
+				4164.0
+			],
+			"name": "Hale",
+			"resident": "fortbow",
 			"tile": [
 				28,
 				21

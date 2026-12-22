@@ -74,6 +74,11 @@ var debt := 0
 var unlearned := 0
 var seasoned := 0.0
 var former_ranks := 0
+# Guarded gates (toll.gd): tolls paid and not yet used, and which keepers have
+# already spoken this visit (never saved or sent).
+const Toll = preload("res://toll.gd")
+var tolls := []
+var hailed := {}
 const LESSONS := ["Endurance","Poise"]
 var glints := 0
 var visits := []
@@ -132,6 +137,7 @@ func apply_training():
 	if fight.player.heavy:
 		fight.player.swing_cost += 6.0
 	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
+	fight.motion.passes.merge(Toll.open(self,fight.motion.map.gates))
 
 # These personal milestones travel with the existing resident/errand flags.
 # A raw stone never equips or enables care. Sella binds it at the pledge.
@@ -281,6 +287,13 @@ func yard_ranks() -> int:
 		total += level(skill)
 	return maxi(former_ranks,total)
 
+# Ranks completed, over every skill (toll.gd). Server only, like standing.
+func ranks() -> int:
+	var total := 0
+	for skill in lessons:
+		total += level(skill)
+	return total
+
 func yard_share(kind: Dictionary) -> float:
 	return clampf((kind.training_ranks-yard_ranks())/5.0,0.0,1.0)
 
@@ -422,6 +435,8 @@ func record() -> Dictionary:
 	var data := public_record()
 	if former_ranks:
 		data.former_ranks = former_ranks
+	if tolls:
+		data.tolls = tolls
 	if owner:
 		data.owner = owner
 	# Written only while owed, so a traveler in good standing saves as before.
@@ -549,6 +564,7 @@ func restore_record(data):
 	unlearned = int(data.get("unlearned",0))
 	seasoned = float(data.get("seasoned",0.0))
 	former_ranks = int(data.get("former_ranks",0))
+	tolls = data.get("tolls",[]).duplicate()
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

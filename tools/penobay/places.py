@@ -41,14 +41,15 @@ def place(prop, marker, land, water):
         p("village/fountain", e, n, 0, 1., name+"Basin", walk_through=True)
 
     def deck(name, n, e0, e1, width, style, y=None):
-        """A straight crossing due east, cut at tile seams and every 48 m."""
+        """A straight crossing due east, cut at tile seams and every 48 m. Always
+        on whole metres: a joint in the middle of one leaves it open water."""
         cuts = [float(e0)]
         while cuts[-1]<e1-.01:
             here = cuts[-1]
             seam = (math.floor(here/TILE+1e-6)+1)*TILE
             end = min(seam,e1)
             parts = max(1,math.ceil((end-here)/48))
-            cuts.append(here+(end-here)/parts)
+            cuts.append(end if parts==1 else round(here+(end-here)/parts))
         extras = {"width":width}
         if style=="pier":
             extras |= {"above":.55,"posts":2,"ropes":0}
@@ -94,7 +95,10 @@ def place(prop, marker, land, water):
     def timber(e, n, count=3, yaw=0., size=1.4):
         a = math.radians(yaw)
         for i in range(count):
-            p("wood/log_stack", e+i*4.2*math.cos(a), n+i*4.2*math.sin(a), yaw+90, size)
+            p("wood/timber_stack", e+i*4.2*math.cos(a), n+i*4.2*math.sin(a), yaw+90, size*.78, number=i%3+1)
+
+    def boards(e, n, yaw=0., number=1, size=1.1):
+        p("wood/board_stack", e, n, yaw, size, number=number)
 
     def ruin(e, n, yaw=0., size=1.):
         a = math.radians(yaw)
@@ -142,7 +146,7 @@ def place(prop, marker, land, water):
                               (34,46,-6,"cabin_log",1.45),(38,-18,-24,"cabin_log",1.5),(-26,-38,8,"cottage_a",1.55),
                               (24,-46,-16,"cabin_log",1.45),(-34,46,14,"cabin_log",1.4)]:
         p("buildings/"+kind, x+e, n+m, yaw, size)
-        p("wood/log_stack", x+e-5.4, n+m-3.2, yaw+80, 1.1)
+        p("wood/timber_stack", x+e-5.4, n+m-3.2, yaw+80, 1.1)
         p("wood/stump_a", x+e+4.6, n+m-4.6, e*7%360, .9)
     p("village/market_stall", x+18, n+15, -32, 1.3)
     p("village/cart", x+24, n+7, 70, 1.4)
@@ -203,7 +207,7 @@ def place(prop, marker, land, water):
     # A high stockade with its step inside, broken by three gates, and a
     # blockhouse standing out from each corner to shoot along the walls.
     side = [(-41,-41,41,-41),(46,-36,46,36),(41,41,-41,41),(-46,36,-46,-36)]
-    gates = {0:-6.,2:4.,3:0.}
+    gates = {0:-6.,2:-4.5,3:0.}
     for k,(ax,an,bx,bn) in enumerate(side):
         long = math.hypot(bx-ax,bn-an)
         ux,un = (bx-ax)/long,(bn-an)/long
@@ -223,22 +227,39 @@ def place(prop, marker, land, water):
     p("buildings/blockhouse", x+27, n+27, 0, 1.12, "RostockKeep")
     p("buildings/smithy", x+31, n+5, -20, 1.3, "RostockForge")
     p("buildings/tavern", x-22, n+27, 8, 1.6, "RostockHall")
-    for e,m,yaw in [(-1,31,0),(-35,-13,70),(33,-16,-74),(-21,-30,14),(16,-30,-10)]:
+    for e,m,yaw in [(7,31.5,0),(-35,-13,70),(33,-16,-74),(-21,-30,14),(16,-30,-10)]:
         p("buildings/cabin_log", x+e, n+m, yaw, 1.4)
     p("village/archery_range", x+23, n-20, -90, .9)
     p("village/anvil_bench", x+22, n+3, 20, 1.2)
     p("village/grindstone", x+22, n+7, 0, 1.2)
     # The last of the raft timber, and boards from the mill, never put away.
     timber(x-31, n+13, 2, 80)
-    p("wood/log_fallen", x+13, n+31, 30, 1.6)
+    p("wood/log_fallen", x+15.5, n+31, 30, 1.6)
     p("village/market_stall", x-15, n+13, 40, 1.25)
     p("goods/crate_a", x-12, n+16, 30, 1.2)
     p("goods/barrel_a", x-18, n+16.5, 0, 1.2)
     p("goods/barrel_b", x-19.6, n+15.7, 0, 1.2)
     p("village/cart", x-21, n-10, 25, 1.4)
     fire(x+11, n-10)
-    p("village/tent_a", x+4, n-20, 160, 1.5)
-    p("village/tent_b", x-5, n-22, 185, 1.5)
+    # The drill square, and what is always being mended round it.
+    for e,m,yaw in [(-7,-20,8),(1,-21.5,-6),(37,-3,-88)]:
+        p("village/spear_rack", x+e, n+m, yaw, 1.15)
+    for k,(e,m,yaw) in enumerate([(-27,18.5,78),(-31,20,84),(8,20,12),(12.6,22,-6),(-6,-33,2)]):
+        boards(x+e, n+m, yaw, k%3+1)
+    timber(x+34, n-31, 2, 0)
+    p("wood/axe_b", x-26, n+13.6, 40, 1.5, walk_through=True)
+    p("wood/stump_a", x-25.4, n+13, 0, 1.)
+    for e,m,yaw in [(27,-3,20),(-28,-24,100)]:
+        p("village/cart", x+e, n+m, yaw, 1.4)
+    for k,(e,m) in enumerate([(29,-5.5),(30.2,-4.4),(-30,-1.5),(-31.2,-.4),(-30,.9),(5,26),(6.2,27),(-37,24)]):
+        p("goods/barrel_"+"ab"[k%2], x+e, n+m, k*50, 1.2)
+    for k,(e,m) in enumerate([(27.2,-7),(-32.5,-3),(3.4,27.4),(-36,26.2),(-37.4,26.6)]):
+        p("goods/crate_"+"ab"[k%2], x+e, n+m, k*37, 1.25)
+    p("village/cauldron", x+15, n-13, 0, 1.4)
+    p("village/picnic_table", x+6.5, n-14.5, 24, 1.4)
+    p("village/bench", x-9, n+18, 200, 1.4)
+    p("village/well", x-20, n-1, 0, 1.4)
+    fire(x-12, n-12)
     for a in range(30,390,60):
         lamp(x+18*math.cos(math.radians(a)), n+18*math.sin(math.radians(a)))
     for e,m in [(-51,9),(-51,-7),(12,46),(-14,-46)]:
@@ -250,6 +271,8 @@ def place(prop, marker, land, water):
     someone("sergeant","Rook",x-38,n+4.5)
     someone("armourer","Petra",x+20,n+11)
     someone("quartermaster","Oswin",x-12,n+9.5)
+    someone("fortshield","Brin",x+42,n+6.8)
+    someone("fortbow","Hale",x+3,n-16)
 
     # ================================================================ TAMARAK
     # Stilts and boardwalks on an island of peat between the lake and the river.
@@ -299,7 +322,19 @@ def place(prop, marker, land, water):
         lamp(x+e, n+m)
     p("buildings/cabin_log", 4880, n+13, -20, 1.4)
     sign(4876, n-7, 90)
-    someone("tollkeeper","Chum",x-11.5,n+5.4)
+    someone("tollkeeper","Chum",x+5.,n+8.4)
+    # The captain's bar stands where the bridge leaves the bank, so nobody goes
+    # round. data/gates.json says who may pass, and what Chum charges the rest.
+    marker("gate", x+20, n, "TollGate", 0, {"gate":"chums_toll","width":8.4})
+    p("village/toll_bar", x+20, n, 90, 1., "TollBar", y=.8, width=6.)
+    someone("tollcaptain","Edda",x+17.2,n+2.1)
+    someone("tollspear","Gil",x+18.8,n-2.5)
+    someone("tollshield","Ansel",x+13.4,n-2.6)
+    someone("tollbow","Wen",x+24.5,n+2.2)
+    p("village/spear_rack", x+8, n-7.4, 4, 1.1)
+    p("village/stool", x+6.6, n+9.2, 0, 1.1)
+    p("goods/chest", x+3.6, n+9.4, 160, 1.2, "TollChest")
+    fire(x+1.5, n-9.5)
 
     # Across the bridge and a little upstream: where the logs came ashore. The
     # camp's timber rode down Saint Jonn's River and Aroo's River to a boom at
@@ -318,6 +353,8 @@ def place(prop, marker, land, water):
     timber(edge+15, n+14, 4, 90)
     timber(edge+22, n-13, 4, 0)
     timber(edge+61, n+1, 3, 70)
+    for k,(e,m,yaw) in enumerate([(56,17,6),(56.4,19.6,2),(61,18,8),(31,22,80),(34,22.6,84)]):
+        boards(edge+e, n+m, yaw, k%3+1, 1.15)
     p("village/cart", edge+36, n-3, 100, 1.5)
     p("village/cart", edge+30, n-22, 60, 1.5)
     p("buildings/cabin_log", edge+20, n+36, 10, 1.45, "SawyersHut")
@@ -394,9 +431,9 @@ def place(prop, marker, land, water):
     p("wood/log_fallen", 4664, 5752, 25, 2.1); p("wood/log_mossy_a", 4636, 5722, 80, 1.6)
     camp(5360, 5398, 1, False, 10)
     p("wood/log_fallen", 5458, 5206, -20, 2.4)
-    p("wood/log_stack", 5470, 5192, 60, 1.4)
+    p("wood/timber_stack", 5470, 5192, 60, 1.1)
     p("village/cart", 5326, 4962, 220, 1.5)       # its team never came back
-    p("wood/log_stack", 5320, 4972, 20, 1.3)
+    p("wood/timber_stack", 5320, 4972, 20, 1.)
     for k in range(4):                            # where the wolves sing
         p("rocks/glacial_a", 5322+k*7, 4584+5*math.sin(k*1.7), k*81, 1.3+.35*(k==1))
 

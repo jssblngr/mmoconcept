@@ -78,6 +78,7 @@ func build(owner_):
 	material.set_shader_parameter("paint",paint())
 	material.set_shader_parameter("grain",preload("res://world/grain.tres"))
 	material.set_shader_parameter("water_map",Ground.water_map())
+	material.set_shader_parameter("water_far",Ground.water_far())
 	_coverage = Image.create_empty(ceili(_vista_extent.size.x/Map.TILE),ceili(_vista_extent.size.y/Map.TILE),false,Image.FORMAT_R8)
 	_mask = ImageTexture.create_from_image(_coverage)
 	material.set_shader_parameter("coverage",_mask)

@@ -24,12 +24,14 @@ const WADE := .34            # how deep a traveller stands in open water
 const BAR := Vector3(1440,6020,34)
 const RINGS := 10            # ripples kept for those who wade nearby
 const MAP := Rect2(384,1728,2112,4800)
+const REGION := Rect2(0,0,7680,10752)
 
 var coast
 var seconds := 0.0
 var tide := .9
 var swell := 1.0
 var chart: Image
+var chart_far: Image         # the whole region, coarser (0.46)
 var boats := []              # [node, where it was put]
 var rings: Array[MeshInstance3D] = []
 var _next := 0
@@ -44,6 +46,8 @@ func build(owner_):
 	chart = Ground.water_map().get_image()
 	if chart.is_compressed():
 		chart.decompress()
+	if Ground.water_far():
+		chart_far = Ground.water_far().get_image()
 	if coast.stream:
 		coast.stream.coverage_changed.connect(gather)
 		gather()
@@ -110,9 +114,13 @@ func ride(boat: Node3D,moored: Transform3D):
 # x, y the current (east, north, metres a second), z metres out from the shore,
 # w how open to the ocean, or below 0 how broken the river is.
 func chart_at(p: Vector2) -> Vector4:
-	if not MAP.has_point(p):
+	# The finer picture where there is one, short of the seam the shader blends.
+	var fine := MAP.grow(-12).has_point(p)
+	if not fine and (not chart_far or not REGION.has_point(p)):
 		return Vector4(0,0,47,1.0 if p.x<MAP.position.x else 0.0)
-	var c := chart.get_pixel(int((p.x-MAP.position.x)/MAP.size.x*chart.get_width()),int((MAP.end.y-p.y)/MAP.size.y*chart.get_height()))
+	var over: Rect2 = MAP if fine else REGION
+	var from: Image = chart if fine else chart_far
+	var c := from.get_pixel(int((p.x-over.position.x)/over.size.x*from.get_width()),int((over.end.y-p.y)/over.size.y*from.get_height()))
 	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
 
 static func tidal(open: float) -> float:

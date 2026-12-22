@@ -47,6 +47,10 @@ func run():
 			var test := Encounter.new(world)
 			test.spawn_rng.seed = 400+index
 			var actor = test.actors[index]
+			# Neighbours who are up may stand on the spot first. Leave them out.
+			for i in actor.near:
+				test.actors[i].health = 0
+				test.actors[i].dead_time = -1e6
 			world.point = world.START if mode=="away" else actor.den
 			if mode=="fallen":
 				test.player.health = 0
@@ -59,6 +63,6 @@ func run():
 			check(actor.home==actor.point and actor.den==actor.point,"new home")
 			check(actor.point!=actor.habitat,"randomized position")
 			points.append(actor.point)
-		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player")
+		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player (%s, %s)" % [fight.actors[index].definition.id,points])
 	print("Respawn failures ", failures)
 	quit(failures)

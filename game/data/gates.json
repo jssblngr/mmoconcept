@@ -1,0 +1,26 @@
+{
+	"about": "Guarded gates (0.46, toll.gd). A gate marker on a workshop tile names one of these and says where the bar is. ranks: how many ranks, over every skill together, a traveller must have completed to walk through freely. toll: glints for anyone else, good for one crossing. Coming back out is always free. keeper speaks when a traveller walks up; any resident in takes will take the toll. Players are never told ranks as numbers, so judged gives the keeper’s opinion in words: each line applies from that share of the ranks upward. Change any number here and nothing else needs to change.",
+	"gates": {
+		"chums_toll": {
+			"ranks": 500,
+			"toll": 12,
+			"keeper": "tollcaptain",
+			"takes": ["tollcaptain", "tollkeeper"],
+			"wave": "Captain Edda looks you over once and lifts her chin. The bar goes up.",
+			"halt": "Captain Edda steps across. “Not yet, friend. Talk to me, pay Chum, or turn round.”",
+			"paid": "The bar goes up. “Straight across. No stopping to look at ducks.”",
+			"used": "Behind you, the bar comes down again.",
+			"ask": "Am I strong enough for the fort?",
+			"offer": "Pay the toll  ·  {toll} glints",
+			"thanks": "That’ll do. It’s good for one crossing, and coming back is free. Stay on the road. If something red runs away from you, don’t follow it.",
+			"poor": "That’s not enough. The toll’s {toll}. Orris buys pelts back in {pebblewick}, if you’ve got any.",
+			"judged": [
+				[0.0, "No. I’m sorry, but no. The last one your size came back in a barrow. Learn a trade by the coast first, and come and show me."],
+				[0.2, "You’ve been hit by something and got up again. That’s a start. It’s not a fort. Come back when you’ve done it a few hundred times."],
+				[0.5, "Better than most who try it. {rostock} would eat you by the second night, though. Keep at it."],
+				[0.8, "Close. I mean it. Another season of whatever you’ve been doing, and I’ll carry your bag across myself."],
+				[1.0, "You? Go on over. They need you more than I need the conversation."]
+			]
+		}
+	}
+}

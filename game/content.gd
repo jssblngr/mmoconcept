@@ -7,11 +7,12 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","gates"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
+const KITS := ["spear","shield","bow"]
 const CUTS := ["","host","factor","care","loom","reed"]
 # The madder-root errand starts from this question to Iri (services.gd).
 const ERRAND_TOPIC := "What makes that red?"
@@ -179,6 +180,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
+		"gates": return build_gates(c,source,raw("residents",sources),raw("names",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
@@ -240,7 +242,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","kit"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -257,6 +259,11 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		for topic in topics:
 			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
 		person["topics"] = filled
+		# 0.46: what they carry, for those who stand guard (kit.gd).
+		if d.has("kit"):
+			person["kit"] = c.text(d,"kit",where)
+			if person.kit not in KITS:
+				c.say('%s: kit "%s" is not something they can carry. Use one of %s.' % [where,person.kit,", ".join(KITS)])
 		# 0.40: an optional look so new residents differ without new models.
 		if d.has("look"):
 			var look: Dictionary = c.group(d,"look",where)
@@ -278,6 +285,43 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 				c.say('resident "%s" is missing. The game refers to them by this id.' % id)
 		if out.has("ash") and source.residents.ash.get("topics") is Dictionary and ERRAND_TOPIC not in out.ash.topics:
 			c.say('resident "ash": keep the topic "%s". The madder-root errand starts there; change its answer freely.' % ERRAND_TOPIC)
+	return out
+
+# 0.46: guarded gates (toll.gd).
+static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","gates"],"the file")
+	var people := section(residents,"residents")
+	var places := section(names,"places")
+	var gates: Dictionary = c.group(source,"gates","the file")
+	var out := {}
+	for id in gates:
+		var where := 'gate "%s"' % id
+		var d = gates[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		var lines := ["wave","halt","paid","used","ask","offer","thanks","poor"]
+		c.only(d,["ranks","toll","keeper","takes","judged"]+lines,where)
+		var gate := {"ranks":c.whole(d,"ranks",where),"toll":c.whole(d,"toll",where),"keeper":c.text(d,"keeper",where),"takes":[],"judged":[]}
+		for who in [gate.keeper]+(d.takes if d.get("takes") is Array else []):
+			if not people.has(who):
+				c.say('%s: "%s" is not in data/residents.json.' % [where,who])
+		if d.get("takes") is Array:
+			gate.takes = d.takes
+		for key in lines:
+			gate[key] = c.fill(c.text(d,key,where).replace("{toll}",str(gate.toll)),places,where+" "+key)
+		var last := -1.0
+		for pair in (d.judged if d.get("judged") is Array else []):
+			if not (pair is Array and pair.size()==2 and pair[0] is float and pair[1] is String) or pair[0]<=last:
+				c.say('%s judged: each line is [share, "words"], with the shares rising from 0.' % where)
+				continue
+			if RegEx.create_from_string("\\d").search(pair[1]):
+				c.say('%s judged: say it without numbers. Players are never told their ranks.' % where)
+			last = pair[0]
+			gate.judged.append([pair[0],c.fill(pair[1],places,where+" judged")])
+		if gate.judged.is_empty() or gate.judged[0][0]>0:
+			c.say('%s judged: the first line should start at 0.' % where)
+		out[id] = gate
 	return out
 
 # 0.43: where residents go through the day (folk.gd).

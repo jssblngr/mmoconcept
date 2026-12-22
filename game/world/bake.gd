@@ -29,6 +29,7 @@ const MARKERS := {
 	"res://world/markers/font.gd":"font",
 	"res://world/markers/way.gd":"way",
 	"res://world/markers/site.gd":"site",
+	"res://world/markers/gate.gd":"gate",
 }
 const ABOUT := "Written by the game from world/tiles/%s.tscn and its pictures whenever they change. Do not edit: change the tile and press F5."
 
@@ -249,7 +250,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary,ready:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"gates":[],"used":[]}
 	found.kinds = sources.get(key,TileScript.source_blank())[0]
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
@@ -273,6 +274,8 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 	# Concealed ways (0.40): written only on tiles that have one.
 	if found.ways:
 		data["ways"] = found.ways
+	if found.gates:
+		data["gates"] = found.gates
 	if found.sites:
 		data["sites"] = found.sites
 	# Where a traveller walks on a deck, they stand on its planks, not on the
@@ -362,6 +365,9 @@ static func walk(key: Vector2i,root: Node,node: Node,manifest: Dictionary,found:
 						way["site"] = str(child.site)
 					found.ways.append(way)
 				"site": found.sites.append({"name":name,"site":str(child.site),"part":str(child.part),"at":spot})
+				"gate":
+					var ahead := Vector2(t.basis.x.x,-t.basis.x.z).normalized()
+					found.gates.append({"name":name,"gate":str(child.gate),"at":spot,"along":[snappedf(ahead.x,.0001),snappedf(ahead.y,.0001)],"half":snappedf(float(child.width)*.5,.001)})
 			continue
 		if script==Footprint:
 			add_circles(found,corner,t,[Vector3(0,0,child.radius)])
@@ -620,6 +626,8 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 		groups.append("ways")
 	if data.get("sites"):
 		groups.append("sites")
+	if data.get("gates"):
+		groups.append("gates")
 	for g in groups.size():
 		var group: String = groups[g]
 		var items: Array = data[group]
@@ -753,6 +761,7 @@ static func write_index(folder:=Map.BAKED):
 	var fonts := []
 	var ways := []
 	var sites := []
+	var gates := []
 	var ext := Rect2()
 	var first := true
 	for key in keys:
@@ -796,6 +805,10 @@ static func write_index(folder:=Map.BAKED):
 			var e: Dictionary = d.duplicate()
 			e["tile"] = tk
 			sites.append(e)
+		for d in data.get("gates",[]):
+			var e: Dictionary = d.duplicate()
+			e["tile"] = tk
+			gates.append(e)
 	var idx := {
 		"format":Map.FORMAT,
 		"digest":hashing.finish().hex_encode(),
@@ -808,6 +821,7 @@ static func write_index(folder:=Map.BAKED):
 		"fonts":fonts,
 		"ways":ways,
 		"sites":sites,
+		"gates":gates,
 	}
 	write_if_changed(folder+Map.INDEX,JSON.stringify(idx,"\t")+"\n")
 

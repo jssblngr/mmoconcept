@@ -8,7 +8,7 @@ extends "res://world/prop.gd"
 # traveller can reach. Each kind is one coloured mesh, shared by all of its
 # size. The front of everything, and the outside of a wall, is +z.
 
-@export_enum("blockhouse","stockade","gate","mill","landing","raft") var kind := "blockhouse":
+@export_enum("blockhouse","stockade","gate","mill","landing","raft","stack","boards","rack") var kind := "blockhouse":
 	set(value):
 		kind = value
 		raise_timber()
@@ -84,6 +84,14 @@ func automatic() -> Array:
 			line(out,Vector2(-1.9,-10.2),Vector2(1.9,-10.2),.7)
 			for x in [-4.4,4.4]:
 				out.append(Vector3(x,-3.0,.35))
+		"stack":
+			for z in [-.75,0.0,.75]:
+				line(out,Vector2(-2.1,z),Vector2(2.1,z),.55)
+		"boards":
+			for z in [-.35,.35]:
+				line(out,Vector2(-1.6,z),Vector2(1.6,z),.42)
+		"rack":
+			line(out,Vector2(-1.2,0),Vector2(1.2,0),.28)
 	return out
 
 func line(out: Array,a: Vector2,b: Vector2,r: float):
@@ -363,3 +371,57 @@ func raft():
 		z += r*2.04
 	for x in [-2.2,2.3]:
 		timber(Vector3(x,.30,-3.7),Vector3(x+.1,.30,3.7),.08,.08,DARK,6)
+
+# Logs waiting to be sawn, heaped between stakes on two bearers.
+func stack():
+	for x in [-1.5,1.5]:
+		timber(Vector3(x,.05,-1.35),Vector3(x,.05,1.35),.10,.10,DARK,6)
+		for s in [-1,1]:
+			timber(Vector3(x,-.3,s*1.36),Vector3(x,1.25,s*1.40),.07,.055,DARK,6)
+	var y := .12
+	for row in 4:
+		var many := 5-row
+		var last := 0.0
+		for i in many:
+			var r: float = f.rng.randf_range(.21,.27)
+			var z: float = (i-(many-1)*.5)*.51
+			var off: float = f.rng.randf_range(-.22,.22)
+			timber(Vector3(-2.2+off,y+r,z),Vector3(2.2+off,y+r*.96,z),r,r*.9,LOG.lerp(DARK,f.rng.randf()*.55),9)
+			# Fresh ends, pale against the bark.
+			for s in [-1,1]:
+				var at := Vector3(s*2.2+off,y+r,z)
+				timber(at,at+Vector3(s*.012,0,0),r*.86,r*.84,PALE,9)
+			last = maxf(last,r)
+		y += last*1.74
+
+# Sawn boards laid crosswise on stickers to dry.
+func boards():
+	for x in [-1.3,0.0,1.3]:
+		beam(Vector3(x,.06,0),Vector3(.14,.14,1.5))
+	for row in 6:
+		var y := .17+row*.125
+		for i in 5:
+			var wide: float = f.rng.randf_range(.24,.28)
+			beam(Vector3(f.rng.randf_range(-.09,.09),y,(i-2)*.29),Vector3(3.6+f.rng.randf_range(-.2,.1),.055,wide),PALE.lerp(LOG,f.rng.randf()*.7),Basis(Vector3.UP,f.rng.randf_range(-.012,.012)))
+		if row<5:
+			for x in [-1.3,0.0,1.3]:
+				beam(Vector3(x,y+.06,0),Vector3(.06,.05,1.42))
+
+# Spears and shields kept where a hand can find them in the dark.
+func rack():
+	for s in [-1,1]:
+		timber(Vector3(s*1.25,-.3,0),Vector3(s*1.25,1.35,0),.075,.065,DARK,7)
+		timber(Vector3(s*1.25,.0,.45),Vector3(s*1.25,.75,.02),.045,.04,DARK,6)
+	for y in [.42,1.2]:
+		beam(Vector3(0,y,0),Vector3(2.7,.09,.07),LOG)
+	for i in 7:
+		var x := -1.0+i*.333
+		var lean: float = f.rng.randf_range(-.04,.04)
+		timber(Vector3(x,.0,.18),Vector3(x+lean,2.15,-.07),.02,.017,LOG,6)
+		f.stick(Vector3(x+lean,2.14,-.07),Vector3(x+lean*1.1,2.24,-.08),.012,.034,IRON.lightened(.35),4)
+		f.stick(Vector3(x+lean*1.1,2.24,-.08),Vector3(x+lean*1.2,2.46,-.10),.034,.002,IRON.lightened(.45),4)
+	for x in [-.7,.55]:
+		var at := Vector3(x,.62,.12)
+		f.stick(at,at+Vector3(0,0,.05),.36,.36,CLOTH,16)
+		f.stick(at-Vector3(0,0,.004),at+Vector3(0,0,.035),.385,.385,IRON,16)
+		f.stick(at+Vector3(0,0,.05),at+Vector3(0,0,.12),.09,.03,IRON.lightened(.3),9)

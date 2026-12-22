@@ -528,6 +528,8 @@ func _physics_process(dt: float):
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
 		fight.step(heading,following,dt)
+		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
+			persist()
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or fight.care.practice_patient:
 			var patient = fight.care.practice_patient
@@ -659,6 +661,22 @@ func put_away(place: int):
 	creatures.erase(place)
 	stable[model.get_meta("form")].append(model)
 
+# The bar at a guarded gate lifts for whoever may pass, and for anyone it is
+# already letting through (toll.gd). Only a picture of the rule.
+func work_bars(dt: float):
+	for bar in get_tree().get_nodes_in_group("toll_bars"):
+		var at := Vector2(bar.global_position.x,-bar.global_position.z)
+		if at.distance_to(motion.point)>70:
+			continue
+		var wanted := false
+		for gate in motion.map.gates:
+			if gate.at.distance_to(at)<4:
+				var ahead: float = (motion.point-gate.at).dot(gate.along)
+				wanted = at.distance_to(motion.point)<8 and (ahead>-.2 or motion.passes.has(Wardrobe.Toll.key(gate.gate)))
+		if net and not wanted:
+			wanted = net.others.values().any(func(o): return Vector2(o.position.x,-o.position.z).distance_to(at)<1.8)
+		bar.lift(wanted,dt)
+
 func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
@@ -671,6 +689,8 @@ func present(travel: Vector2, dt: float):
 		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	show_creatures(dt)
+	if motion.map.gates:
+		work_bars(dt)
 	hud.queue_redraw()
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt

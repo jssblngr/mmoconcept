@@ -313,7 +313,7 @@ func fighting():
 	check(not s.contributors.has("Fen"),"drawing attention alone earns nothing")
 	f.fight.motion.point = s.point+Vector2.RIGHT*s.definition.hold_off
 	s.cooldown = 0
-	f.fight.retaliate("Fen",arena.tick)
+	f.fight.retaliate("Fen",arena.tick,[s])
 	check(s.contributors.has("Fen") and not s.intercept,"taking the redirected attack counts")
 	s.contributors.clear()
 	s.cooldown = 0

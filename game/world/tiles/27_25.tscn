@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://bc714p6ssyiwv" path="res://props/village/cart.tscn" id="2_r2"]
-[ext_resource type="PackedScene" uid="uid://b8le8vwx0aqgq" path="res://props/wood/log_stack.tscn" id="3_r3"]
+[ext_resource type="PackedScene" path="res://props/wood/timber_stack.tscn" id="3_r3"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
 
@@ -14,8 +14,8 @@ script = ExtResource("1_r1")
 [node name="Cart1" type="Node3D" parent="Props" unique_id=1668581442 instance=ExtResource("2_r2")]
 transform = Transform3D(-1.14907, 0, -0.96418, 0, 1.50000, 0, 0.96418, 0, -1.14907, 142.00, 11.76, -162.00)
 
-[node name="LogStack1" type="Node3D" parent="Props" unique_id=61806329 instance=ExtResource("3_r3")]
-transform = Transform3D(1.22160, 0, 0.44463, 0, 1.30000, 0, -0.44463, 0, 1.22160, 136.00, 11.28, -172.00)
+[node name="TimberStack1" type="Node3D" parent="Props" unique_id=294487359 instance=ExtResource("3_r3")]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969, 136.00, 11.28, -172.00)
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=981462413 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)

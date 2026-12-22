@@ -1,6 +1,7 @@
 extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
+const Kit = preload("res://kit.gd")
 var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
@@ -32,6 +33,8 @@ func populate(land,visuals:=true):
 		actor.beard = id in ["host","master"]
 		actor.look = person.get("look",[])
 		actor.dress(person.cut,"")
+		if person.get("kit",""):
+			Kit.equip(actor,person.kit)
 		actor.position = land.at(p.x,p.y)
 		actor.rotation.y = PI
 		actor.scale = person.size

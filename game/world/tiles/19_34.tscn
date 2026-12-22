@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://bjxap8hb6ac5o" path="res://props/buildings/cottage_c.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://b8le8vwx0aqgq" path="res://props/wood/log_stack.tscn" id="4_r4"]
+[ext_resource type="PackedScene" path="res://props/wood/timber_stack.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://c824ecodv07e1" path="res://props/buildings/cottage_a.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://briwthjph08xb" path="res://props/village/well.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://jx0yahhnghrv" path="res://props/rocks/standing_stone_a.tscn" id="7_r7"]
@@ -29,7 +29,7 @@ transform = Transform3D(0.45000, 0, -0.77942, 0, 0.90000, 0, 0.77942, 0, 0.45000
 [node name="CottageC1" type="Node3D" parent="Props" unique_id=845000598 instance=ExtResource("3_r3")]
 transform = Transform3D(0.98506, 0, 1.26082, 0, 1.60000, 0, -1.26082, 0, 0.98506, 164.00, 34.00, -172.00)
 
-[node name="LogStack1" type="Node3D" parent="Props" unique_id=14713192 instance=ExtResource("4_r4")]
+[node name="TimberStack1" type="Node3D" parent="Props" unique_id=1126591497 instance=ExtResource("4_r4")]
 transform = Transform3D(-0.73604, 0, 0.81746, 0, 1.10000, 0, -0.81746, 0, -0.73604, 158.60, 34.00, -168.80)
 
 [node name="StumpA2" type="Node3D" parent="Props" unique_id=387641217 instance=ExtResource("2_r2")]
@@ -38,7 +38,7 @@ transform = Transform3D(0.82219, 0, 0.36606, 0, 0.90000, 0, -0.36606, 0, 0.82219
 [node name="CottageA1" type="Node3D" parent="Props" unique_id=270242146 instance=ExtResource("5_r5")]
 transform = Transform3D(1.53492, 0, 0.21572, 0, 1.55000, 0, -0.21572, 0, 1.53492, 186.00, 34.00, -154.00)
 
-[node name="LogStack2" type="Node3D" parent="Props" unique_id=1010735989 instance=ExtResource("4_r4")]
+[node name="TimberStack2" type="Node3D" parent="Props" unique_id=276021652 instance=ExtResource("4_r4")]
 transform = Transform3D(0.03839, 0, 1.09933, 0, 1.10000, 0, -1.09933, 0, 0.03839, 180.60, 34.00, -150.80)
 
 [node name="StumpA3" type="Node3D" parent="Props" unique_id=1495913691 instance=ExtResource("2_r2")]
@@ -206,14 +206,17 @@ transform = Transform3D(-0.13216, 0, 1.07633, 0, 1.08441, 0, -1.07633, 0, -0.132
 [node name="StumpA14" type="Node3D" parent="Props" unique_id=1729680523 instance=ExtResource("2_r2")]
 transform = Transform3D(0.58161, 0, 1.09386, 0, 1.23887, 0, -1.09386, 0, 0.58161, 44.44, 36.47, -33.90)
 
-[node name="LogStack3" type="Node3D" parent="Props" unique_id=535769667 instance=ExtResource("4_r4")]
-transform = Transform3D(0.47883, 0, 1.31557, 0, 1.40000, 0, -1.31557, 0, 0.47883, 182.00, 34.03, -96.00)
+[node name="TimberStack3" type="Node3D" parent="Props" unique_id=1581894142 instance=ExtResource("4_r4")]
+transform = Transform3D(0.37349, 0, 1.02614, 0, 1.09200, 0, -1.02614, 0, 0.37349, 182.00, 34.03, -96.00)
+number = 1
 
-[node name="LogStack4" type="Node3D" parent="Props" unique_id=427866176 instance=ExtResource("4_r4")]
-transform = Transform3D(0.47883, 0, 1.31557, 0, 1.40000, 0, -1.31557, 0, 0.47883, 185.95, 34.03, -94.56)
+[node name="TimberStack4" type="Node3D" parent="Props" unique_id=1896558326 instance=ExtResource("4_r4")]
+transform = Transform3D(0.37349, 0, 1.02614, 0, 1.09200, 0, -1.02614, 0, 0.37349, 185.95, 34.03, -94.56)
+number = 2
 
-[node name="LogStack5" type="Node3D" parent="Props" unique_id=230570215 instance=ExtResource("4_r4")]
-transform = Transform3D(0.47883, 0, 1.31557, 0, 1.40000, 0, -1.31557, 0, 0.47883, 189.89, 34.04, -93.13)
+[node name="TimberStack5" type="Node3D" parent="Props" unique_id=1212172683 instance=ExtResource("4_r4")]
+transform = Transform3D(0.37349, 0, 1.02614, 0, 1.09200, 0, -1.02614, 0, 0.37349, 189.89, 34.04, -93.13)
+number = 3
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=775097743 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)

@@ -10,6 +10,7 @@ const Care = preload("res://care.gd")
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
+const Toll = preload("res://toll.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -518,6 +519,9 @@ func step():
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
+				if m.map.gates and Toll.watch(g.book):
+					g.changed = true
+					g.dirty = true
 	tide()
 	# Only creatures near somebody are up (encounter.gd rouse). Keep the
 	# precise distance check in advance and the roster order.
@@ -759,7 +763,7 @@ func make_room(m,guest):
 	for ring in range(1,12):
 		for i in 24:
 			var spot: Vector2 = m.point+Vector2.from_angle(i*TAU/24)*ring*.82
-			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot):
+			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot) and m.hold_gates(m.point,spot)==spot:
 				m.point = spot
 				return
 
@@ -776,6 +780,9 @@ func pull(g: Guest):
 		g.fight.log_event("Stand close, then try again.")
 		return
 	var dest = partner.fight.motion
+	# Neither of them is handed over a barred gate.
+	if m.hold_gates(m.point,dest.point)!=dest.point or dest.hold_gates(dest.point,m.point)!=m.point:
+		return
 	for i in range(1,16):
 		var spot: Vector2 = m.point.lerp(dest.point,i/16.0)
 		if not m.clear_spot(spot):

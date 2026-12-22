@@ -17,6 +17,7 @@ only when intentionally regenerating Stage 1 from the written plan.
 """
 
 import hashlib
+import json
 import math
 import random
 import re
@@ -717,12 +718,24 @@ def populate_world(builders, land):
         broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     places.place(prop, marker, land, land.water)
+    write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
     scatter(old, land)
     add_wildlife(old, land)
     wilds.settle(builders, land, ALL_ROADS)
     wilds.grow(builders, land, ALL_ROADS)
+
+
+def write_roads():
+    """For tests/roads.gd, which walks every one of them, as they are painted."""
+    lines = {"NorthRoad":ROAD_NORTH,"EastRoad":ROAD_EAST,"SouthRoad":ROAD_SOUTH,"RimRoad":ROAD_RIM,"TimberRoad":ROAD_TIMBER,
+             "NorthBeach":TRAIL_NORTH_BEACH,"SouthBeach":TRAIL_SOUTH_BEACH}
+    names = {id(v):n.title() for n,v in vars(frontier).items() if n.isupper()}
+    for (line,_),path in zip(frontier.TRAILS,FOOTPATHS):
+        lines[names[id(line)]] = path
+    out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
+    (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
 
 
 def add_wildlife(builders, land):
