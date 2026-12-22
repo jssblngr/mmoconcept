@@ -248,6 +248,8 @@ func middle(region: String) -> Vector2:
 # Footfalls follow the painted ground: cobbles ring as stone, bridges, piers
 # and other decks as wood, everything soft (grass, earth, sand) as grass.
 func surface(p: Vector2) -> String:
+	if map.on_boards(p):
+		return "wood"
 	match map.kind_at(p):
 		Ground.COBBLES: return "stone"
 		Ground.DECK: return "wood"

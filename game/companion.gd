@@ -58,6 +58,10 @@ func animate(coast,dt):
 	if not visible:
 		return
 	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
+	if coast.sea and storey==0:
+		var ground := spot.y
+		spot.y += coast.sea.footing(point,ground)
+		coast.sea.wade(self,point,ground)
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:

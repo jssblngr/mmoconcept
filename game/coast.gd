@@ -60,6 +60,7 @@ var clock := preload("res://clock.gd").new()
 var light        # daylight.gd, follows the hour. Not on the server.
 var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
 var meadow       # meadow.gd, plants underfoot. Not on the server.
+var sea          # sea.gd, tide, swell and what floats. Not on the server.
 # The residents' day (0.43): solo play runs it; a client only holds the
 # places the server sends. The server has its own (world.gd).
 var folk
@@ -163,6 +164,10 @@ func _ready():
 		lamps.name = "Lamps"
 		add_child(lamps)
 		lamps.build(self)
+		sea = preload("res://sea.gd").new()
+		sea.name = "Sea"
+		add_child(sea)
+		sea.build(self)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
 		add_child(meadow)
@@ -651,7 +656,12 @@ func sync_view():
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
-	var spot := Vector3(point.x,motion.height_at(point),-point.y)
+	var ground: float = motion.height_at(point)
+	var spot := Vector3(point.x,ground,-point.y)
+	if sea and motion.storey==0:
+		# Up with the water where a known way crosses it (sea.gd).
+		spot.y += sea.footing(point,ground)
+		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	hero.position = spot
 	if jumped:
@@ -678,6 +688,7 @@ func _process(dt: float):
 		light.advance(clock.hour,dt)
 		lamps.advance(clock.hour,hero.position,dt)
 		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+		sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
 		if net and net.get("prediction"):

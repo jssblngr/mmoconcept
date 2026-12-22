@@ -1180,3 +1180,26 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Pictures looked at.** The mayor's house from the lane and on its three floors, at noon, 16:00 and 21:30. These use a software renderer, so they show how it looks and not how fast it runs.
 
 **Needs the Mac.** Frame rate at night in the hall and by the torch at the door. The 0.42.3 and 0.44 Mac checks still stand.
+
+## 0.45 · Rivers, surf and tides
+
+**Change.** Water that moves: currents solved from the real banks, breaking surf, a tide, floating boats, waders. The West Pier is rebuilt in timber. [Status](project-status.md) · [How it works](technical-architecture.md#045--rivers-surf-and-tides).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/water.gd` | The client's sea and the shader use the same numbers. The solved shoreline agrees with the painted banks at 221,202 places, with none different. The Wend and the Aroo run downstream, quicker where they narrow. The tide is high at 3 and 15 and low at 9 and 21. Waves travel in and close up near the beach. Boats stay moored, ride the tide and never capsize. Waders stand knee-deep at the ford and dry on the causeway. The tide changes no ground and closes no beach. |
+| the same, for the pier | Still water under it stands at −0.45 m at low tide and +0.12 m at high. The highest wave passes 1.05 m under the boards. The piles reach below the lowest water. The gangway has no steps. The landing can be stood on. Nobody can climb the sides from the beach. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), water, content, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, chunking, ways, creatures, lagoon, leaks, wire, teachers, identity, accounts, sharing, select, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, smooth, `life.sh`, `shared.sh` and `online.sh`.
+
+**Still failing as before:** `relief` (18), `walls` (5), `west` (220) and `expedition` (13). They describe the world before the Penobay Reach. `roles` and `characters` need a display and were not run.
+
+**A fault in our own check, now fixed.** `shared.sh` failed at some times of day and not others, on 0.44.1 as well. Its travellers walk the pier in a straight line, and at certain hours of the world's day a villager stood in the middle of it. The villager now stands at the edge, and the check holds the world at noon.
+
+**Measured** in the software renderer, so for comparison only. Against 0.44.1, a view full of river takes about 20% longer to draw and the open sea and the green 2 to 4% or less. The pier went from twelve pieces to two.
+
+**Renders inspected:** the pier from four places at low and high tide, surf by day and at 22:00, both rivers, the ford, the ebb at the salt marsh, Moonpool, and the bluff at sunset. The rapids were first set too far out to be seen from the bank, and were moved.
+
+**Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.

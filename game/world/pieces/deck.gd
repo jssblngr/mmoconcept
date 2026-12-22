@@ -20,7 +20,36 @@ extends "res://world/prop.gd"
 		width = value
 		rebuild()
 
+@export_group("Pier")
+## How high a pier's boards stand over the beach. Its piles go down past the
+## lowest tide from there, and a gangway comes down this far.
+@export_range(0.3,4.0,0.05,"suffix:m") var above := 0.3:
+	set(value):
+		above = value
+		rebuild()
+## A slope down to the beach at the blue arrow's end. 0 for none.
+@export_range(0.0,10.0,0.5,"suffix:m") var gangway := 0.0:
+	set(value):
+		gangway = value
+		rebuild()
+## Which sides have mooring posts standing above the boards.
+@export_enum("neither:0","left:-1","right:1","both:2") var posts := 2:
+	set(value):
+		posts = value
+		rebuild()
+## Which of those have a rope slung from post to post.
+@export_enum("neither:0","left:-1","right:1","both:2") var ropes := 0:
+	set(value):
+		ropes = value
+		rebuild()
+## A ladder down to the water on the left side, near the far end.
+@export var ladder := false:
+	set(value):
+		ladder = value
+		rebuild()
+
 const Block = preload("res://world/pieces/block.gd")
+const Jetty = preload("res://world/pieces/jetty.gd")
 
 func _init():
 	walk_through = true
@@ -47,7 +76,23 @@ func deck_top() -> float:
 		_: return .26
 
 func automatic() -> Array:
-	return []
+	# A gangway's sides over the beach: nobody steps up onto it, or walks
+	# under it. Its foot is open, where it is low enough to step onto.
+	if style!="pier" or gangway<=0:
+		return []
+	var out := []
+	var z := length*.5-gangway-3.0
+	while z<length*.5-gangway*.3:
+		for side in [-1,1]:
+			out.append(Vector3(side*(width*.5+.12),z,.1))
+		z += .4
+	return out
+
+# Where a pier slopes down to the beach, feet follow the slope (bake.gd).
+func ramps() -> Array:
+	if style!="pier" or gangway<=0:
+		return []
+	return [[Transform3D(Basis.IDENTITY,Vector3(0,Jetty.TOP-above,(length-gangway)*.5)),Vector3(width*.5,gangway*.5,above)]]
 
 func build():
 	if not is_inside_tree():
@@ -58,9 +103,19 @@ func build():
 		old.free()
 	var node := MeshInstance3D.new()
 	node.name = "Built"
-	node.mesh = mesh_for(style,width,length)
-	node.material_override = Block.material()
+	if style=="pier":
+		node.mesh = pier_mesh()
+	else:
+		node.mesh = mesh_for(style,width,length)
+		node.material_override = Block.material()
 	add_child(node)
+
+func pier_mesh() -> ArrayMesh:
+	var key := "pier %.2f|%.2f|%.2f|%.1f|%d|%d|%s" % [width,length,above,gangway,posts,ropes,ladder]
+	var shared := Block.cache()
+	if not shared.has(key):
+		shared[key] = Jetty.build(width,length,above,gangway,posts,ropes,ladder)
+	return shared[key]
 
 static func mesh_for(kind: String,w: float,l: float) -> ArrayMesh:
 	var key := "deck %s|%.2f|%.2f" % [kind,w,l]
@@ -82,12 +137,6 @@ static func mesh_for(kind: String,w: float,l: float) -> ArrayMesh:
 			for z in [-l*.25,l*.25]:
 				for s in [-1,1]:
 					Block.box(st,Vector3(s*(w*.5-.3),-.5,z),Vector3(.3,1.2,.3),plank.darkened(.4))
-		"pier":
-			Block.box(st,Vector3(0,.15,0),Vector3(w,.3,l),plank.lightened(.05))
-			var piles := maxi(2,int(ceil(l/3.0))+1)
-			for i in piles:
-				for s in [-1,1]:
-					Block.box(st,Vector3(s*(w*.5-.15),-.45,lerpf(-l*.5+.2,l*.5-.2,float(i)/(piles-1))),Vector3(.28,1.4,.28),plank.darkened(.35))
 		"log":
 			Block.box(st,Vector3(0,.2,0),Vector3(w*.7,.45,l),Color("6b5038"))
 			Block.box(st,Vector3(0,.44,0),Vector3(w*.45,.08,l*.98),Color("7d6045"))

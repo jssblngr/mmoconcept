@@ -1,4 +1,4 @@
-# How the world looks · review for 0.43, updated for 0.44
+# How the world looks · review for 0.43, updated for 0.45
 
 22 December. The creator asked why the world feels lacking beside the new character models, and whether the fixed camera is still the right choice. This compares renders of the game at play zoom with the character models and with [The Tidal Gate](art/concepts/README.md). "Done" is in 0.43 or 0.44 as marked. Everything under "Next" and "Ideas" is a proposal.
 
@@ -45,6 +45,22 @@ No downloaded assets were added. What building the cliffs taught us:
 - **A cliff must face the camera to be seen.** The view looks north-west, so only walls facing south or east show. A cliff that drops away from you is all edge and no rock. The two northern headlands therefore curl round a cove, and you look across at their inner wall.
 - **The ground under a cliff can hide the player.** Close beneath rock to the south-east, the camera would be inside it. That ground is broken rock you can't walk on, marked by fallen blocks. A test checks this for all three camera angles.
 - **The south bluff is the quietest of the three.** It looks out to a sea stack rather than across a cove.
+
+## Done in 0.45
+
+| Change | Costs, in the software renderer |
+| --- | --- |
+| Rivers that run, with boulders, wakes and white water | A view full of river takes about 20% longer to draw |
+| Surf that breaks and runs up the beach, wet sand, weed at the tide line | 2 to 4% |
+| Tides, twice a day | None |
+| Boats that float, travellers who wade, ripples | A few small draws near wading travellers |
+| A timber pier in place of the slab and eleven loose sets of boards | Fewer draws: two for the pier |
+
+![The pier](art/alive/pier-day.jpg)
+![Low and high tide at the pier](art/alive/tide-low-high.jpg)
+![The Wend among its boulders](art/alive/wend-rapids.jpg)
+
+No downloaded assets were added.
 
 ## The camera
 

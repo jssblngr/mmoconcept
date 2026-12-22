@@ -16,3 +16,5 @@ voices.cfg
 # stop a checkout that already has them from switching branches.
 /game/world/tiles/*.import
 /game/world/macro_ground.png.import
+# Left out of 0.44.1, so every checkout has already made its own.
+/game/world/room.gdshaderinc.uid

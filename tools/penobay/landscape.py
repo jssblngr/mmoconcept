@@ -36,6 +36,17 @@ AROO = [(1600,5920,254),(1790,5730,219),(1970,5650,231),(2150,5480,192),
         (5140,1300,207),(5460,960,254),(5570,540,216),(5910,-70,292)]
 JONN = [(5130,5780,128),(5050,5550,134),(5130,5290,144),
         (4990,5060,131),(4670,4840,149),(4510,4600,157),(4290,4340,167)]
+# Boulders standing in the rivers, where the current is quick (0.45). water.py
+# splits the current round them. The concealed ford at 3720 north stays clear.
+# x, n, radius, prop
+RAPIDS = [
+    (2031,3776,2.2,"mossy_rock_b"),(2042,3771,1.7,"pitted_boulder"),(2026,3767,1.6,"mossy_rock_e"),
+    (2036,3761,2.4,"pitted_boulder"),
+    (2030,3689,1.7,"pitted_boulder"),(2040,3682,2.3,"mossy_rock_b"),(2033,3675,1.6,"mossy_rock_e"),
+    (2046,3669,1.9,"pitted_boulder"),(2036,3664,2.4,"mossy_rock_b"),(2042,3656,1.7,"mossy_rock_e"),
+    (2053,3647,2.0,"pitted_boulder"),(2070,3553,2.1,"mossy_rock_b"),(2082,3546,1.7,"pitted_boulder"),
+    (2073,3537,2.5,"mossy_rock_b"),(2091,3539,1.8,"mossy_rock_e"),
+]
 # Field corners follow the farm lanes. Opposite sides need not be parallel.
 # The first edge sets the plough direction.
 FIELDS = [

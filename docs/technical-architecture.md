@@ -253,3 +253,25 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 **Residents keep to storey 0.** Their bodies, their walks and their conversations ignore anyone on another floor. The server decides this, as it does everything else.
 
 **One rule for the open cellar.** [room.gdshaderinc](../game/world/room.gdshaderinc) holds the test for what lies over an open room. The ground and the meadow both use it, so plants vanish exactly where the ground does.
+
+## 0.45 · Rivers, surf and tides
+
+**Protocol 18** marks the changed world only: two tiles gained boulders and a third the new pier. Messages, archive 11 and bake version 7 are unchanged.
+
+**Why no live fluid simulation.** Simulating the coast while playing would take most of the M1 Air's time, and each player would see different water. The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
+
+**Solved ahead of time.** [water.py](../tools/penobay/water.py) reads the painted ground and writes `game/world/water.png`, one pixel every 2 m. Run it again after painting water (about 17 seconds). It holds:
+
+- **the current,** from steady shallow-water flow: what goes in comes out, deeper water runs faster, and boulders (`RAPIDS` in landscape.py) stand in the way
+- **the distance to the shore,** in the water and up the beach
+- **how open the coast is** to swell from the west, or how broken the river is
+
+The speeds are scaled so that quick water runs at about 3 m a second. The pattern is solved; the overall pace is chosen.
+
+**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. The ground mesh is lifted to make the surface; its shadow stays where the ground was laid, or waves would shade each other. Rivers draw noise out along the current and carry it downstream.
+
+**The client's sea.** [sea.gd](../game/sea.gd) sets one global shader value, `sea_state` (seconds, tide, swell), floats the rowboats, and draws waders at the right height with ripples. It repeats the shader's height formula. `tests/water.gd` fails if their numbers part. The server never loads it: water decides nothing about where anyone can stand.
+
+**Piers.** [deck.gd](../game/world/pieces/deck.gd) says where a pier can be walked and [jetty.gd](../game/world/pieces/jetty.gd) builds it as one mesh and one draw. A deck now carries feet over the beach as well as over water. A gangway bakes as a ramp, like the porch of the mayor's house, and circles along its sides stop anyone climbing up from the sand. The bake version is unchanged.
+
+**A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.

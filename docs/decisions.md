@@ -409,3 +409,55 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Questions for the creator.**
 1. Should the edge stop you, as now, or be a risk?
 2. Do the torches belong everywhere people live, or only in Pebblewick?
+
+## 0.45 · Rivers, surf and tides
+
+**Creator direction, as given.** "Update the water with fluid physics - fast moving rivers and surging ocean waves with changing tides."
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **Solved once, not simulated live.** [Why](technical-architecture.md#045--rivers-surf-and-tides).
+- **Two tides in each 50-minute day,** about 25 minutes from one high water to the next. High at 3 and 15, low at 9 and 21.
+- **The tide covers only sand you could already walk on,** and you still can. Nobody is cut off or trapped.
+- **The tide is a true level.** Still water stands at −0.45 m at low tide and +0.12 m at high, the same everywhere on the open coast, whatever the waves do. The pier's boards were raised to 1.3 m so that this can be seen.
+- **Moonpool has no tide or swell,** so its stones and spring stay easy to read.
+
+**Questions for the creator.**
+1. Should low tide open anything, such as the path to Ebbrock or a cave?
+2. Is the surf at Pebblewick's own beach too lively for a harbour?
+
+### Proposal: the tide in puzzles
+
+**Creator direction.** The level should truly rise and fall, and be realistic, because it may be used for puzzles.
+
+**What is ready.** The tide is worked out from the world's hour, which the server already keeps. A puzzle on the server can therefore know the exact level at any moment without trusting a player's machine: a door that floats, a cave that opens at low water, a boat that only clears a bar at high.
+
+**What is not.** Today the level is only drawn. It changes nothing about where anyone can stand, and the rise is modest for two reasons. The beach is flat, so a higher tide would run far up toward the village. And water stops walkers at its painted edge, so a lower one would bare sand that looks walkable and isn't.
+
+**Suggestion.** Do it together with wading, below. Once people may step into shallow water, shape the beaches and the sea bed as real slopes and let depth be the level minus the ground. The range could then grow to about 1.5 m. Try it first at one cove, away from the village.
+
+### Proposal: wading against the current
+
+**Creator idea, 22 December, not built.** Any player can walk into shallow water but is pushed back by the current. Those trained by the teacher of crossings can walk or swim through faster water.
+
+**Today.** Water stops everyone at its edge. Pathfinding, taught by Wick and more slowly by Seren, opens hidden strips: rank 1 for the ford at the Wend, rank 2 for the low-tide path.
+
+**Why it is better than what we have.** The river shows why you can't cross instead of simply stopping you. You can try, fail and see how close you came. It uses the same steering as everything else, and rank becomes something you feel.
+
+**What the river says.** Tried on paper with the solved current, walking straight across:
+
+| Where on the Wend | Width | Current, usual and quickest | At a run, 6.5 m/s | At a wade, 2.5 m/s |
+| --- | --- | --- | --- | --- |
+| Narrows, 3720 north | 36 m | 3.4, 3.9 m/s | 6 s, 19 m downstream | 14 s, 49 m |
+| Middle, 3270 north | 88 m | 1.3, 1.6 | 14 s, 17 m | 35 s, 44 m |
+| Slow reach, 3000 north | 126 m | 0.8, 1.1 | 19 s, 16 m | 50 s, 42 m |
+
+A push alone stops nobody: at a run anyone crosses anywhere. Three things together would make it work.
+
+1. **Wading is slow,** slower the deeper it gets.
+2. **Water faster than you can stand in takes your Balance.** At none you lose your footing and are carried to the nearest bank. No damage.
+3. **Training raises the current you can stand in.** Untrained, the edges only; then the slow reach, the middle, and at last the narrows. Swimming, for water too deep to stand in, could be a later lesson.
+
+**Risks.** Creatures don't enter water, so the shallows could become a safe place to fight from; wading could rule out attacking and healing. Slow, wide water must be deep in the middle, or patience replaces training and the bridge loses its purpose. The hidden fords must stay worth finding, as shallow bars that ask less of you. The server must own the push and the client must predict it, which makes this a movement change with its own version.
+
+**Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.

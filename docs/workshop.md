@@ -75,7 +75,7 @@ The props on the shelf are in `game/props` by kind: `rocks`, `trees`, `ruins`, `
 | `standing_stone` | a single stone | yes |
 | `crops`, `reeds` | a strip of field or reeds | no, walk through |
 | `grove` | a clump of a dozen trees | yes, each trunk |
-| `bridge`, `pier`, `log`, `stepping_stones` | a deck over water; set **Length** and **Width** | no: the water under the deck becomes walkable, the water either side still blocks, so the edges act as rails |
+| `bridge`, `pier`, `log`, `stepping_stones` | a deck over water; set **Length** and **Width** | no: the water under the deck becomes walkable, the water either side still blocks, so the edges act as rails. A pier also has **Above** (how high its boards stand over the beach), a **Gangway** down to the sand at the blue arrow's end, **Posts**, **Ropes** and a **Ladder** |
 
 A bridge only works over painted water and must sit inside one tile. Travellers and creatures stand on its planks (the bake records the deck's height). Walls and hedges are rows of circles: walking into one nearly head-on stops you, at a glancing angle you slide along it.
 
@@ -98,6 +98,8 @@ A bridge only works over painted water and must sit inside one tile. Travellers 
 5. Save. Godot's view updates within a second.
 
 **Height.** `4_9_height.png` works the same way in grey: black is the lowest ground, white is 4 m higher. Keep it gentle: a slope from black to white over 20 pixels (10 m) is already steep. Since 0.41 slopes change walking speed: uphill is slower, downhill a little faster ([how much](decisions.md#041--verticality)). Where tiles meet, the game averages the edge so there is never a step.
+
+**Water that moves (0.45).** New painted water is a still pond at first. To give a changed coast its surf and tide, or a changed river bank its current, run `python3 tools/penobay/water.py` from the project folder (it needs Pillow, numpy and scipy) and commit `game/world/water.png`. A new river also needs a line in `RIVERS` at the top of that file, saying where it rises and leaves.
 
 **Hills and valleys.** The tile's own height picture is for small things (a bank, a hollow, a mound). Big shapes live in one picture for the whole region, `game/world/relief.png`: 304 × 304 pixels, one pixel for every 4 m, top = north, black is the sea (0 m) and white is 64 m. Its height is added to every tile's own. It was drawn by `sh tools/west.sh --relief` ([preview](art/relief.jpg)). You can paint it in a paint app in plain grey (it is read as grey ÷ 255 × 64 m, so one grey step is 0.25 m), then press F5; every tile re-bakes, which takes under a minute. **Two cautions:** rocks, houses and residents do not follow a hand-painted change yet (they keep their old height and will float or sink; ask for the re-seat step if you start painting), and running the tool again paints over hand work.
 

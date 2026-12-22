@@ -176,6 +176,9 @@ func lay(count: int) -> bool:
 		var kind: int = coast.motion.map.kind_at(p)
 		if kind not in [Ground.GRASS,Ground.SAND,Ground.CLIFF]:
 			continue
+		# Nothing roots where the tide comes in.
+		if kind!=Ground.CLIFF and coast.sea and coast.sea.floods(p):
+			continue
 		var trodden := 0.0
 		for at: Vector2 in job.worn:
 			trodden = maxf(trodden,1.0-smoothstep(WORN*.55,WORN,at.distance_to(p)))

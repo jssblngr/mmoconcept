@@ -25,9 +25,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from .landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS
+    from .landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
-    from landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS
+    from landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -440,10 +440,17 @@ def populate_world(builders, land):
     marker("resident", 1436.3, 3883.9, "Vey", 0, {"resident": "loom"})
 
     # West Pier & Shore (Tile 6_20: 1152..1344)
-    # Walkable pier deck over water dressed with flush wooden planks
-    prop("res://props/grey/pier.tscn", 1308.0, 3928.0, 90, 1.0, "WestPierDeck", y=0.25, extras={"length": 34.0, "width": 4.2})
-    for px in range(1293, 1324, 3):
-        prop("res://props/coastal/pier_planks.tscn", float(px), 3928.0, 90, 1.35, y=0.56)
+    # A timber pier with a gangway down to the beach, and a landing across its
+    # far end. Both are walked on (world/pieces/deck.gd). The boards stand 1.3 m
+    # over mean water: 1.2 m clear at high tide, 1.75 m at low.
+    prop("res://props/grey/pier.tscn", 1308.5, 3928.0, 90, 1.0, "WestPierDeck", y=1.0,
+         extras={"length": 35.0, "width": 4.2, "above": 1.3, "gangway": 7.0, "ropes": 1, "ladder": True})
+    prop("res://props/grey/pier.tscn", 1288.9, 3928.0, 0, 1.0, "WestPierLanding", y=1.0,
+         extras={"length": 11.0, "width": 4.2, "above": 1.3, "posts": -1})
+    prop("res://props/goods/crate_a.tscn", 1288.0, 3932.6, 12, y=1.3)
+    prop("res://props/goods/lantern.tscn", 1289.0, 3932.8, 0, y=1.3)
+    prop("res://props/goods/barrel_a.tscn", 1287.7, 3923.5, 40, y=1.3)
+    prop("res://props/goods/barrel_b.tscn", 1288.7, 3923.2, 10, y=1.3)
     prop("res://props/coastal/rowboat_a.tscn", 1302.0, 3934.0, 82, 1.65, y=-0.35)
     prop("res://props/coastal/rowboat_b.tscn", 1306.0, 3922.0, 96, 1.65, y=-0.35)
     prop("res://props/coastal/fish_rack.tscn", 1331.0, 3934.0, 75, 1.65)
@@ -726,6 +733,10 @@ def populate_world(builders, land):
         for i in range(8):
             prop("res://props/plants/marsh_reeds.tscn",x+2*math.cos(i),n+3*math.sin(i),
                  i*41,1.6,extras={"walk_through":True})
+    # Boulders standing in the quick water. water.py parts the current round them.
+    for i,(x,n,r,kind) in enumerate(RAPIDS):
+        broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
+        prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     crags(prop, land)
     scatter(builders, land)
     add_wildlife(builders, land)
