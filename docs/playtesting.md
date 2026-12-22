@@ -1131,4 +1131,6 @@ Linux, Godot 4.7.2, 22 December 2026.
 - **Export.** A Windows pack loaded all fourteen figures with nine capes and eight hoods. The export presets now include `art/painted/*.json`, which holds the cloth.
 - **Renders.** All fourteen were compared with the first pass in a run and a sword swing from several sides.
 
+- **With 0.42.3.** After merging the mayor's house, the seven core suites, character studio, mayor's house, facing, leaks, tavern, care, chunking, creatures, raising, departure, workshop, first ranks, teachers, accounts, sharing, select, chat, moonstone, group and wire report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Painted characters were rendered in the hall, study and cellar and on both stairs.
+
 **Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
