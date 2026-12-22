@@ -5,9 +5,10 @@ extends RefCounted
 # carries on through a restart; clients are told it in each snapshot. Solo
 # play works it out the same way.
 #
-# A day is 100 minutes (0.46, the creator's number; it was 50). That does not
-# divide evenly into a real day, so friends who always meet at eight in the
-# evening see a different hour each time.
+# A day is 100 minutes, the creator's number (it was 50). That does not divide
+# evenly into a real day, so friends who always meet at eight in the evening
+# see a different hour each time, nearly ten hours further on. Keep that if
+# this changes: 90, 96 and 120 divide it. The moon would jump, too.
 #
 # The moon (0.46) goes round once in MONTH of those days, 0 when new and 14
 # when full, and is worked out from the same clock: every machine agrees on

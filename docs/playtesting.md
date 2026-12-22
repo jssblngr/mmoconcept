@@ -1204,6 +1204,8 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
 
+**The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
+
 ## 0.46 · Dark nights, the moon and a cave
 
 **Change.** Dark nights, a moon with phases, a 100-minute day, a torch for either hand, a cave, and hands that close. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-moon-dark-places-and-hands).
@@ -1219,7 +1221,7 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 | Cave | Every chamber can be reached on foot. There is one way in and no gap in the rock. A third of a second under the arch nothing outside can be seen, and it is back on the way out. |
 | Hands | Every body has closed hands, and no gap between wrist and sleeve. |
 
-**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), night, landscape, chunking, content, wire, outlook, hearths, water, folk, danger, tavern, mayors_house, accounts, sharing, departure, identity, untraining, training, moonstone, granary, muse, ways, creatures, lagoon, raising, group, first_ranks, smooth, leaks, workshop, `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh` and `online.sh` also passed on 0.45.0 before the change. select, teachers and respawn passed before the last small change to the world, the removal of one torch, and were not run again.
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), night, landscape, chunking, content, wire, outlook, hearths, water, folk, danger, tavern, mayors_house, accounts, sharing, departure, identity, untraining, training, moonstone, granary, muse, ways, creatures, lagoon, raising, group, first_ranks, smooth, leaks, workshop, `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh` and `online.sh` also passed on 0.45.0 before the change. teachers and respawn passed before the last small change to the world, the removal of one torch, and were not run again. After `main` was merged in, the seven, night, select, folk, outlook, wire, hearths, water, muse and chunking passed again.
 
 **Not run:** `relief`, `walls`, `west` and `expedition`, which already failed on 0.45, and `roles` and `characters`.
 

@@ -382,13 +382,13 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Everything below is prototype tuning or an engineering choice,** open to change.
 
 - **The camera stays fixed.** It opens at the edge of high ground when the traveller stops, and closes on moving or fighting. This answers question 3 of 0.41 for natural hills. [Reasons](look-review.md#the-camera).
-- **A 50-minute day** (100 since 0.46) kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights were bright enough to fight in until 0.46.
+- **A 50-minute day** (100 since 22 December, [below](#creator-decision-a-100-minute-day)) kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights were bright enough to fight in until 0.46.
 - **Hours change where people are, never whether you can progress.** Sella is always at the font. A resident who is walking stops when approached and stays while spoken to. No shop closes.
 - **Written lines first, AI second.** Every resident has their own written lines and the game is complete with them. AI answers are optional, off by default, paid for by the host and shown only to whoever asked. They can't change anything in the world.
 - **AI runs on the server only.** Players never hold the key. Travellers' names are not sent.
 
 **Questions for the creator.**
-1. Is 50 minutes right, or should a day be longer so that dusk is rarer? *Answered in 0.46: 100 minutes.*
+1. ~~Is 50 minutes right, or should a day be longer so that dusk is rarer?~~ Answered: 100 minutes.
 2. Should some things happen only at certain hours, such as a night creature or a dawn catch at the pier? None do yet.
 3. Would you use AI answers in your own world? If not, more written lines are the better investment.
 4. Does the spyglass belong to Pathfinding? [Proposal](look-review.md#the-camera).
@@ -417,7 +417,7 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Everything below is prototype tuning or an engineering choice,** open to change.
 
 - **Solved once, not simulated live.** [Why](technical-architecture.md#045--rivers-surf-and-tides).
-- **Two tides in each day,** about 50 minutes from one high water to the next (25 before the 0.46 day). High at 3 and 15, low at 9 and 21.
+- **Two tides in each 100-minute day,** about 50 minutes from one high water to the next. High at 3 and 15, low at 9 and 21.
 - **The tide covers only sand you could already walk on,** and you still can. Nobody is cut off or trapped.
 - **The tide is a true level.** Still water stands at −0.45 m at low tide and +0.12 m at high, the same everywhere on the open coast, whatever the waves do. The pier's boards were raised to 1.3 m so that this can be seen.
 - **Moonpool has no tide or swell,** so its stones and spring stay easy to read.
@@ -425,6 +425,24 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 **Questions for the creator.**
 1. Should low tide open anything, such as the path to Ebbrock or a cave?
 2. Is the surf at Pebblewick's own beach too lively for a harbour?
+
+### Creator decision: a 100-minute day
+
+**Creator direction, 22 December.** 100 minutes, up from 50. The creator first took a suggested 75, then chose 100 while planning seasons and moon phases for a later session. The moon came [in 0.46](#046--dark-nights-the-moon-and-a-cave). Seasons are not designed yet.
+
+| | |
+| --- | --- |
+| World days in a real day | 14.4 |
+| One world hour | 4 min 10 s |
+| Full daylight, dusk, night | 44, 10 and 33 minutes |
+| Low tide to high | 25 minutes |
+| A 365-day year | about 25 real days |
+
+Regular meetings still find a different hour each time: nearly ten hours further on each evening, coming round again every fifth.
+
+**The cost is waiting.** A play session under 100 minutes may miss day or night altogether, and someone who just misses low tide waits up to 50 minutes. If that spoils a tide puzzle, give the tide its own quicker clock rather than shortening the day.
+
+**For a calendar.** The hour comes straight from the server's clock, so a date could too, with nothing to save. Changing the day's length later would then make the date jump, so settle the length before players live by a calendar.
 
 ### Proposal: the tide in puzzles
 
@@ -468,7 +486,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 
 - Night is dark. It often needs a torch, and the distance is hard to see.
 - The moon takes 28 of the world's days to go round. Its phase is recorded and may affect the world, first of all how dark the night is: incredibly dark when new, bright enough to walk by when full.
-- A day lasts 100 real minutes.
+- A day lasts 100 real minutes ([more](#creator-decision-a-100-minute-day)).
 - A cave is nearly pitch black without a torch.
 - Nobody sees out of a cave. The outside goes black at the first step in.
 - No torch stands at a cave's mouth. What falls in is the light outside: daylight, moonlight, or on a new moon night the faintest hint.
