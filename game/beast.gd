@@ -70,7 +70,8 @@ const BUG := {
 }
 # kin: family. model: the file, or one for each variant id, the first being
 # the usual. shadow: width and depth of the soft shade underneath. span: how
-# long a stride is against the leg. bound: hind feet together.
+# long a stride is against the leg. bound: hind feet together. belly: how high
+# the hips stay lying down. dye: how far a variant's tint turns the coat.
 const FORMS := {
 	"rodent":{"kin":"quad","model":"rodent","shadow":[.5,.42],"belly":.92,"leap":.25,"stream":6.0,"poses":{
 		Pose.WATCH:{PITCH:48,REAR:1,NECK:-24,HEAD:-12,EAR:-1,STIFF:.7},
@@ -136,7 +137,7 @@ const FORMS := {
 		Pose.WATCH:{NECK:34,HEAD:-14,STIFF:1},Pose.WARN:{NECK:30,HEAD:0,JAW:.9,STIFF:1},Pose.CALL:{NECK:40,HEAD:22,JAW:.9,STIFF:1},
 		Pose.FEED:{NECK:-14,HEAD:-14,NIBBLE:1},Pose.REST:{SINK:0,NECK:-20,HEAD:4,PITCH:-1},
 		Pose.HIDE:{SINK:1,NECK:-10,STIFF:1},Pose.STALK:{SINK:.45,NECK:4},Pose.CHARGE:{NECK:14,JAW:.7},Pose.DAZED:{SWAY:1,NECK:-14}}},
-	"strider":{"kin":"bird","model":"strider","shadow":[1.2,.5],"belly":.22,"span":1.15,"beat":2.6,"poses":{
+	"strider":{"kin":"bird","model":"strider","shadow":[1.2,.5],"belly":.22,"span":1.15,"beat":2.6,"dye":.42,"poses":{
 		Pose.FEED:{PITCH:-22,NECK:-84,HEAD:14,NIBBLE:1},
 		Pose.REST:{SINK:.9,NECK:-20,PITCH:-4}}},
 	"heron":{"kin":"bird","model":"heron","shadow":[.9,.5],"belly":.22,"beat":2.0,"glides":true,"poses":{
@@ -151,7 +152,7 @@ const FORMS := {
 		Pose.FLY:{WING:1,LIFT:4.2,PITCH:6}}},
 	"gull":{"kin":"bird","model":"gull","shadow":[.6,.4],"belly":.45,"beat":2.7,"glides":true,"poses":{
 		Pose.FLY:{WING:1,LIFT:6.0,PITCH:2}}},
-	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"poses":{}},
+	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{}},
 	"crab":{"kin":"bug","model":"crab","shadow":[1.3,.5],"belly":.50,"bury":.72,"sideways":true,"buries":true,"poses":{
 		Pose.WARN:{PITCH:12,JAW:1,STIFF:1},Pose.CALL:{PITCH:14,JAW:1},Pose.CHARGE:{PITCH:4,JAW:.8}}},
 	"ant":{"kin":"bug","model":{"scout":"scout","warrior":"warrior"},"shadow":[1.6,.5],"belly":.62,"span":1.25,"poses":{}},
@@ -204,6 +205,9 @@ var hip_low := .35       # hips above the ground lying down, as a share of the l
 var skin: MeshInstance3D
 var shade: MeshInstance3D
 var look := {}
+var known = null          # the definition it was last shown with
+var asked := {}
+var pose_ := -1
 
 var last := Vector2.ZERO
 var stride := 0.0        # how many strides it has walked
@@ -303,6 +307,8 @@ func build(definition: Dictionary):
 	form = shape if FORMS.has(shape) else FALLBACK
 	look = FORMS[form]
 	hip_low = look.get("belly",.35)
+	pose_ = -1
+	known = definition
 	size = definition.get("scale",1.0)
 	if not _skin:
 		_skin = ShaderMaterial.new()
@@ -369,8 +375,10 @@ func asks(pose: int) -> Dictionary:
 	return _asked[key]
 
 func show_state(s,land,dt:=0.0):
-	if form=="" or model_for(s.definition)!=model:
-		build(s.definition)
+	if not is_same(s.definition,known):
+		known = s.definition
+		if form!=known.get("shape","") or model_for(known)!=model:
+			build(known)
 	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
 	size = s.definition.scale
 	if not visible:
@@ -440,7 +448,10 @@ func feel(s,dt: float):
 	# A plain ambusher at rest lies in wait, as it did before poses were sent.
 	if pose==Pose.EASY and s.definition.get("habit","")=="ambusher" and not s.alert and s.flash<=0 and moving<.2:
 		pose = Pose.HIDE
-	var ask := asks(pose)
+	if pose!=pose_:
+		pose_ = pose
+		asked = asks(pose)
+	var ask := asked
 	for k in ask:
 		want[k] = ask[k]
 	if s.alert and pose==Pose.EASY:
