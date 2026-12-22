@@ -227,3 +227,13 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 - [foliage.gd](../game/world/foliage.gd) builds one mesh of leaves for each tree model from that model's own surface and colours.
 - [sea.gdshaderinc](../game/art/sea.gdshaderinc) is shared by the near, far and outer sea. It reads three global shader values, declared in `project.godot` and set by daylight.gd.
 - [vista.gd](../game/vista.gd) adds the outlook: how far the land ahead lies below, read from the relief picture, so it loads no tiles.
+
+## 0.44 · Fire, the house kit and cliffs
+
+**Protocol 16** marks the changed world only: tiles, props and collision differ, the messages do not. Archive 11 and bake version 7 are unchanged.
+
+**Fire (client only).** [flame.gd](../game/world/pieces/flame.gd) is one mesh and one draw, moved entirely by [flame.gdshader](../game/art/flame.gdshader). It builds itself in any prop scene. [lamps.gd](../game/lamps.gd) finds fires by their prop, lights the nearest eight places of any kind with real lamps, and gives cube shadows to the nearest fire within 24 m. The Compatibility renderer has no cheaper lamp shadow.
+
+**Building in code.** [forge.gd](../game/world/pieces/forge.gd) joins boxes, beams, slabs and plates into one coloured mesh. [cottage.gd](../game/world/pieces/cottage.gd), [weaving.gd](../game/world/pieces/weaving.gd), [torch.gd](../game/world/pieces/torch.gd) and [crags.gd](../game/world/pieces/crags.gd) use it, so new props need no downloaded models.
+
+**Cliffs.** [landscape.py](../tools/penobay/landscape.py) lists three sites in `CLIFFS`, each with its edge, headland and cove. `sculpt` reshapes the region's relief, which has a post every 8 m. `face` then paints the steep ground as cliff, which blocks walking, and adds up to 4 m of one-metre detail in each tile's height picture so that the lip is sharp. It also closes ground that the camera could not see. `crags` in [build_world.py](../tools/penobay/build_world.py) adds rock columns, fallen blocks and stacks as one mesh for each 48 m square. The ground and the crags share one rock pattern, [cliff.gdshaderinc](../game/art/cliff.gdshaderinc).

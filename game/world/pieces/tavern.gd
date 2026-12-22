@@ -86,6 +86,13 @@ func _process(dt: float):
 	reveal = next
 	if reveal>0 and not room.mesh:
 		room.mesh = interior()
+		var fire := preload("res://world/pieces/flame.gd").new()
+		fire.name = "_Flame"
+		fire.position = Vector3(2.52,.29,-1.45)
+		fire.bed = .17
+		fire.smoke = 0
+		fire.embers = 5
+		room.add_child(fire)
 	room.visible = reveal>0
 	shell.visible = reveal<1
 	shell.material_override.set_shader_parameter("reveal",reveal)
@@ -153,8 +160,9 @@ func interior() -> ArrayMesh:
 	box(2.9,.52,-1.45,.2,.88,1.26,"3b3330")
 	for z in [-2.02,-.88]:
 		box(2.67,.52,z,.55,.78,.17,"89766b")
+	# Coals. The flames over them move, so they are a piece of their own.
 	for j in 5:
-		box(2.49,.31,-1.83+j*.19,.17,.16+.12*(j%2),.16,"ff822b" if j%2 else "ffcd60")
+		box(2.49,.255,-1.83+j*.19,.17,.05+.03*(j%2),.16,"8a2f16" if j%2 else "b8501c")
 	box(2.67,.97,-1.45,.72,.14,1.42,oak)
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true

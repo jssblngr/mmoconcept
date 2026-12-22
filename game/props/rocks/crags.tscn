@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://vzmjnrchc8ra0"]
+
+[ext_resource type="Script" path="res://world/pieces/crags.gd" id="1_crags"]
+
+[node name="Crags" type="Node3D"]
+script = ExtResource("1_crags")
+walk_through = true
+
+[node name="Rock" type="MeshInstance3D" parent="."]

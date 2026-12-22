@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dveetq71pggu2"]
+
+[ext_resource type="Script" path="res://world/pieces/torch.gd" id="1_torch"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_flame"]
+
+[node name="WallTorch" type="Node3D"]
+script = ExtResource("1_torch")
+on_wall = true
+walk_through = true
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+
+[node name="_Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.26, 0.3)
+script = ExtResource("2_flame")
+bed = 0.17
+tongues = 4
+embers = 6
+smoke = 2
+by_night = true

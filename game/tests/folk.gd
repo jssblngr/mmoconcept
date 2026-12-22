@@ -101,7 +101,8 @@ func day(motion):
 				continue
 			walked[id] = walked.get(id,0.0)+person.place.distance_to(before[id])
 			check(person.place.distance_to(before[id])<Folk.PACE*.1+.01 or before[id].distance_to(watcher)>100,"%s never jumps in view" % id)
-			if not motion.clear_spot(person.place):
+			# A path is tried every 12 cm, so it may shave a corner by a hair.
+			if not motion.clear_spot(person.place) and not [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT].any(func(side): return motion.clear_spot(person.place+side*.01)):
 				stuck[id] = person.place
 			if not life.path:
 				been[id] = been.get(id,{})

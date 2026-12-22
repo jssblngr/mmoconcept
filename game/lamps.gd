@@ -8,18 +8,29 @@ extends Node3D
 # allows few lamps on one surface and the M1 Air should pay for few, so only
 # the POOL nearest places hold a real light, eased in and out; every other
 # window still shows its warm pane, which costs nothing to light.
+#
+# Fires (0.44) flicker, sway and throw shadows, but only the nearest one casts
+# them: a shadowed lamp draws everything round it again. Torches are lit one
+# by one at dusk and go out at dawn; a campfire burns all day.
 
 const Clock = preload("res://clock.gd")
-const POOL := 6
+const Flame = preload("res://world/pieces/flame.gd")
+const POOL := 8
 const NEAR := 46.0
 const EMBER := Color("ff9a4c")
+const FLAME := Color("ffac5c")
 const LAMP := Color("ffc478")
 const SPRING := Color("7fe6ee")
+const CASTS := 24.0        # m within which the nearest fire throws shadows
+const CASTS_DARK := .12    # and how dark it must be to be worth it
+const OWN := 2             # render layer of what a fire's own light ignores
 # prop scene: lights [local place, colour, strength, reach in metres,
 # flicker, share kept by day], and panes: the glass of each window as
 # [side it faces, place along the wall, height, depth of the glass, shape].
 const KINDS := {
-	"res://props/village/lit_campfire.tscn":{"lights":[[Vector3(0,.95,0),EMBER,5.2,13.0,.14,.12]]},
+	"res://props/village/lit_campfire.tscn":{"lights":[[Vector3(0,1.0,0),EMBER,6.4,15.0,.16,.12]],"fire":true},
+	"res://props/village/torch.tscn":{"lights":[[Vector3(0,2.2,0),FLAME,7.2,13.0,.13,0.0]],"fire":true},
+	"res://props/village/wall_torch.tscn":{"lights":[[Vector3(0,.62,.48),FLAME,3.6,10.0,.13,0.0]],"fire":true},
 	"res://props/goods/lantern.tscn":{"lights":[[Vector3(0,.62,0),LAMP,2.9,8.5,.03,0.0]]},
 	"res://props/buildings/tavern.tscn":{"lights":[
 		[Vector3(1.5,1.2,-.9),EMBER,3.0,9.0,.10,.35],
@@ -37,17 +48,25 @@ const KINDS := {
 		"panes":[["+z",.08,5.63,3.373,"round"],["-z",.1,5.63,3.676,"round"],["+x",1.96,6.0,1.518,"dormer"],
 			["+x",-1.84,6.0,1.518,"dormer"],["-x",1.95,6.0,1.336,"dormer"],["-x",-1.84,6.0,1.336,"dormer"],
 			["+x",1.0,3.45,2.018,"slim"],["+x",-.15,3.45,2.018,"slim"],["+x",-1.3,3.45,2.018,"slim"]]},
+	"res://props/buildings/thatched_cottage.tscn":{
+		"lights":[[Vector3(1.6,1.6,4.3),LAMP,3.0,9.0,.02,0.0]],
+		"panes":[["+z",-2.75,1.52,3.03,"wide"],["+z",1.15,1.52,3.03,"wide"],["+z",2.95,1.52,3.03,"wide"],
+			["-z",-1.7,1.52,3.03,"wide"],["-z",1.9,1.52,3.03,"wide"],["+x",0.0,3.8,4.33,"small"],["-x",1.75,1.5,4.33,"wide"],
+			["+z",1.55,4.41,2.385,"small"]]},
 	"res://props/buildings/cottage_c.tscn":{"lights":[[Vector3(0,1.9,2.9),LAMP,3.6,10.0,.02,0.0]]},
 	"res://props/buildings/stilt_hut.tscn":{"lights":[[Vector3(0,1.8,1.6),LAMP,2.6,9.0,.02,0.0]]},
 	"res://props/buildings/smithy.tscn":{"lights":[[Vector3(0,1.4,.6),EMBER,3.0,9.0,.12,.2]]},
 }
 # Half width, height below the middle, height above it, rounding.
-const SHAPES := {"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
+const SHAPES := {"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
 const FONT := [Vector3(0,1.5,0),SPRING,2.6,10.0,.05,0.0]
 
 var coast
 var places := []      # every light on the placed tiles: {at, look, slot}
 var slots := []       # the POOL: {lamp, place, level}
+var fires := []       # every flame on the placed tiles: {node, lit}
+var caster            # the slot whose light throws shadows
+var _told := -1.0
 var pane_look: StandardMaterial3D
 var panes := []
 var _glass := {}
@@ -67,6 +86,12 @@ func build(owner_):
 		lamp.light_specular = .15
 		lamp.omni_attenuation = 1.0
 		lamp.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		# The one kind of lamp shadow this renderer has.
+		lamp.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
+		lamp.shadow_bias = .06
+		lamp.shadow_normal_bias = 1.4
+		lamp.shadow_blur = 1.6
+		lamp.shadow_caster_mask = 0xFFFFF & ~OWN
 		add_child(lamp)
 		slots.append({"lamp":lamp,"place":null,"level":0.0})
 	if coast.stream:
@@ -76,6 +101,8 @@ func build(owner_):
 # Look over the placed tiles again: only when one is placed or freed.
 func gather():
 	places.clear()
+	fires.clear()
+	_told = -1.0
 	panes = panes.filter(func(p): return is_instance_valid(p) and not p.is_queued_for_deletion())
 	if not coast.stream:
 		return
@@ -84,19 +111,34 @@ func gather():
 			continue
 		for prop in props(tile):
 			var kind: Dictionary = KINDS[prop.scene_file_path]
+			var lit := 0.0
+			var fire := bool(kind.get("fire",false))
+			if fire:
+				var flame = prop.get_node_or_null("_Flame")
+				# Some hands are quicker than others at dusk.
+				lit = .12+.45*fposmod(sin(prop.global_position.x*12.99+prop.global_position.z*78.23)*437.58,1.0) if flame and flame.by_night else 0.0
+				if flame:
+					fires.append({"node":flame,"lit":lit})
+				var frame = prop.get_node_or_null("Frame")
+				if frame:
+					frame.layers = OWN
 			for look in kind.get("lights",[]):
-				places.append({"at":prop.global_transform*look[0],"look":look})
+				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit})
 			if kind.has("panes") and not prop.has_meta("glazed"):
 				prop.set_meta("glazed",true)
 				glaze(prop,kind.panes)
 	var font: Vector2 = coast.motion.map.font_point()
 	if font.is_finite():
-		places.append({"at":coast.land.at(font.x,font.y)+FONT[0],"look":FONT})
-	# A lamp whose place went with its tile finds another.
+		places.append({"at":coast.land.at(font.x,font.y)+FONT[0],"look":FONT,"fire":false,"lit":0.0})
+	# A lamp whose place went with its tile goes out there and then.
 	for slot in slots:
 		if slot.place!=null:
 			var same := places.filter(func(p): return p.at.is_equal_approx(slot.place.at))
 			slot.place = same[0] if same else null
+			if not same:
+				slot.level = 0.0
+				slot.leaving = false
+				slot.lamp.visible = false
 	_clock = 1.0
 
 # Props stand on the tile itself or in the plain folders under it.
@@ -165,6 +207,13 @@ func advance(hour: float,point: Vector3,dt: float):
 			for holder in panes:
 				if is_instance_valid(holder):
 					holder.visible = dark>.02
+	if absf(dark-_told)>.004:
+		_told = dark
+		for fire in fires:
+			if is_instance_valid(fire.node):
+				fire.node.burn(burning(fire.lit))
+		if Flame.look:
+			Flame.look.set_shader_parameter("dark",dark)
 	if _clock>=.5:
 		_clock = 0.0
 		choose(point)
@@ -172,7 +221,7 @@ func advance(hour: float,point: Vector3,dt: float):
 		var place = slot.place
 		var goal := 0.0
 		if place!=null and not slot.get("leaving",false):
-			goal = maxf(dark,place.look[5])
+			goal = burning(place.lit) if place.lit>0 else maxf(dark,place.look[5])
 		slot.level = move_toward(slot.level,goal,dt*1.6)
 		var lamp: OmniLight3D = slot.lamp
 		if slot.level<=.004:
@@ -184,10 +233,41 @@ func advance(hour: float,point: Vector3,dt: float):
 		lamp.visible = true
 		var sway: float = place.look[4]
 		var wobble := sin(_time*9.1+place.at.x)*.6+sin(_time*15.7+place.at.z)*.4
+		if place.fire:
+			# A slow swell under the flutter, and a light that shifts, so the
+			# shadows it throws lean and dance.
+			wobble = wobble*.6+sin(_time*3.3+place.at.z*1.7)*.4+sin(_time*23.0+place.at.x*2.1)*.25
+			lamp.global_position = place.at+Vector3(sin(_time*4.7+place.at.x),sin(_time*6.1)*.6,cos(_time*3.9+place.at.z))*.055
 		lamp.light_energy = place.look[2]*slot.level*(1.0+sway*wobble)
+	throw_shadows(point,dt)
+
+# One fire at a time throws shadows. A nearer fire takes over only once it is
+# clearly nearer, and the old shadows fade before the new ones come up.
+func throw_shadows(point: Vector3,dt: float):
+	var best = null
+	for slot in slots:
+		if slot.place!=null and slot.place.fire and slot.level>.05 and not slot.get("leaving",false):
+			var away: float = slot.place.at.distance_to(point)-(3.0 if slot==caster else 0.0)
+			if away<CASTS and (best==null or away<best[0]):
+				best = [away,slot]
+	var wanted = best[1] if best and dark>CASTS_DARK else null
+	if caster!=null:
+		var lamp: OmniLight3D = caster.lamp
+		lamp.shadow_opacity = move_toward(lamp.shadow_opacity,.85 if caster==wanted else 0.0,dt*2.5)
+		if lamp.shadow_opacity<=.01 or not lamp.visible:
+			lamp.shadow_enabled = false
+			caster = null
+	if caster==null and wanted!=null:
+		caster = wanted
+		caster.lamp.shadow_opacity = .02
+		caster.lamp.shadow_enabled = true
+
+# How well something lit at dusk burns, by how dark it is.
+func burning(lit: float) -> float:
+	return smoothstep(lit,lit+.14,dark) if lit>0 else 1.0
 
 func choose(point: Vector3):
-	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and maxf(dark,p.look[5])>.01)
+	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01)
 	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
 	ranked = ranked.slice(0,POOL)
 	for slot in slots:

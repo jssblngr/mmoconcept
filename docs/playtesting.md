@@ -1121,3 +1121,36 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s 
 **Renders inspected at 1280 × 720** (software renderer): the green, pier, shore, tavern inside and out, camp, cottages, malt yard and three viewpoints at morning, afternoon, sunset, night. Four faults were found this way and fixed: the sky was never drawn, tavern windows floated when its walls opened, near and far sea did not match, and flowers hid a rat.
 
 **Still to play on Mac.** Frame rate at full screen on the green and the bluff. Residents walking past at normal speed. Whether talk on the green is pleasant or too much. Whether opening views feel like a reward. A real AI key was never used.
+
+## 0.44 · Firelight and cliffs
+
+**Change.** Moving fire that lights its surroundings, Vey's dressed cottage, and rock cliffs at the three viewpoints. [Status](project-status.md) · [Look review](look-review.md#done-in-044).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/hearths.gd` | Torches burn only after dark and are lit one by one; campfires burn all day; one fire throws shadows, never two; no lamp stays behind after a jump. The brink stops a walker in three directions at each viewpoint. Both headlands and the smugglers' fire can be walked to. Nobody can stand where rock hides them from any of the three camera angles. Vey can be reached and the cottage is solid. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), content, folk, muse, outlook, hearths, workshop, landscape, danger, chunking, tavern, ways, creatures, lagoon, leaks, wire, teachers, identity, accounts, sharing, select, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, smooth, `life.sh`, `shared.sh` and `online.sh`.
+
+Two suites have new expectations. Chunking has the new version. Folk now allows a path to shave a corner by up to one centimetre, because paths are tried every 12 cm and Vey's passed their loom 2 mm too close.
+
+**Still failing as before:** `relief` (18), `walls` (5), `west` (220, was 222) and `expedition` (13, was 11). They describe the world before the Penobay Reach. `expedition` now survives its first leg, so it reaches two more checks that expect places from the old map. `roles` and `characters` need a display and were not run.
+
+**Faults the checks found, now fixed.** A fence stood in the south road. The camera stayed partly raised while walking and fighting on the new bluffs. On part of one cove's beach the camera would have been inside the rock. The north cliff's headland was in plain sight but cut off by two metres of rock.
+
+**Measured** at 1280 × 720 with the software renderer, so these are amounts drawn and not frame rates:
+
+| Place | Day | Night |
+| --- | --- | --- |
+| Bram's fire | 103 draws | 204 |
+| Vey's cottage, from the south | 124 | 218 |
+| The green | 177 | 281 |
+| Bluff, view open | 74 | 75 |
+
+The night figures include shadows from the nearest fire. Setting `CASTS` to 0 in `lamps.gd` turns them off; beside one torch that saved 32 draws of 107.
+
+**Renders inspected:** the cottage by day and night, camp, torches, green, tavern room, both coves from the beach, and the three viewpoints between morning and moonlight.
+
+**Still to play on Mac.** Frame rate at full screen at night beside Bram's fire and on the green, and on the bluff. Whether the flicker is comfortable. How walking along the brink feels. Whether the thatch and white walls sit well beside the older cottages.

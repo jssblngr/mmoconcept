@@ -16,12 +16,15 @@ uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
 varying vec2 local;
 varying vec3 world;
+varying vec3 facing;
 #include "res://art/patches.gdshaderinc"
 #include "res://art/sea.gdshaderinc"
+#include "res://art/cliff.gdshaderinc"
 
 void vertex() {
 	local = UV;
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	facing = NORMAL;
 }
 
 int kind_at(ivec2 p) {
@@ -51,7 +54,7 @@ vec3 stones(vec2 p, float keep) {
 }
 
 // The colour of one kind, and in w how proud it stands where kinds meet.
-vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float shoal) {
+vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float shoal, float span) {
 	float g = textureGrad(grain, field * .09, dx * .09, dy * .09).r;
 	float fine = textureGrad(grain, field * .6, dx * .6, dy * .6).r;
 	if (k == 4 || k == 6) {
@@ -106,18 +109,14 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float shoal) {
 		sand *= mix(vec3(1.), vec3(.66, .63, .60), smoothstep(.25, .75, shoal));
 		return vec4(sand, .40 + .16 * fine);
 	}
-	// Cliff: broken ledges that follow the height, with moss on the flats.
-	float chips = textureGrad(grain, field * .41, dx * .41, dy * .41).r;
-	float ledge = textureGrad(grain, vec2((field.x + field.y) * .11, world.y * .62), dx * .3, dy * .3).r;
-	vec3 rock = mix(vec3(.30, .28, .26), vec3(.55, .52, .45), smoothstep(.25, .75, ledge * .6 + chips * .4)) * (.72 + .36 * g);
-	rock = mix(rock, vec3(.24, .31, .14), smoothstep(.56, .72, g) * .55);
-	return vec4(rock, .6 + .3 * chips);
+	return cliff_face(grain, world, facing, span, .35);
 }
 
 void fragment() {
 	vec2 field = world.xz * vec2(1., -1.);
 	vec2 dx = dFdx(field);
 	vec2 dy = dFdy(field);
+	float span = max(length(dFdx(world)), length(dFdy(world)));
 	// Roughen the lines between kinds, but not where the next tile takes over.
 	vec2 inner = min(local, vec2(textureSize(kinds, 0)) * pixel_size - local);
 	float loose = smoothstep(0., 2.5, min(inner.x, inner.y));
@@ -133,6 +132,15 @@ void fragment() {
 		for (int x = 0; x < 3; x++) {
 			share[kind_at(mid + ivec2(x - 1, y - 1))] += wx[x] * wy[y];
 		}
+	}
+	// Ground too steep for turf shows the rock beneath it.
+	float bare = smoothstep(.80, .66, facing.y) * (share[0] + share[1] + share[3]);
+	if (bare > .01) {
+		float keep = 1. - smoothstep(.80, .66, facing.y);
+		share[0] *= keep;
+		share[1] *= keep;
+		share[3] *= keep;
+		share[5] += bare;
 	}
 	float water = share[4] + share[6];
 	// How near the shore is, looked for a few metres around.
@@ -157,7 +165,7 @@ void fragment() {
 	float wet = 0.;
 	for (int k = 0; k < 7; k++) {
 		if (share[k] < .015) continue;
-		vec4 s = surface(k, field, dx, dy, shoal);
+		vec4 s = surface(k, field, dx, dy, shoal, span);
 		float w = share[k] * (.35 + s.w);
 		w *= w;
 		w *= w;

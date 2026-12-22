@@ -1,6 +1,6 @@
-# How the world looks · review for 0.43
+# How the world looks · review for 0.43, updated for 0.44
 
-22 December. The creator asked why the world feels lacking beside the new character models, and whether the fixed camera is still the right choice. This compares renders of the game at play zoom with the character models and with [The Tidal Gate](art/concepts/README.md). "Done" is in 0.43. Everything under "Next" and "Ideas" is a proposal.
+22 December. The creator asked why the world feels lacking beside the new character models, and whether the fixed camera is still the right choice. This compares renders of the game at play zoom with the character models and with [The Tidal Gate](art/concepts/README.md). "Done" is in 0.43 or 0.44 as marked. Everything under "Next" and "Ideas" is a proposal.
 
 ## What was wrong
 
@@ -28,6 +28,24 @@ The characters have fine shapes and painted detail. The ground they stood on had
 
 On the green this went from 154 draws to 170. No downloaded assets were added. Plants and leaves use the project's own `art/sprays.png`.
 
+## Done in 0.44
+
+| Change | Costs |
+| --- | --- |
+| Moving fire for campfires, torches and the tavern hearth: flames, embers, smoke and glow | One draw for each fire |
+| Firelight that flickers, with shadows from the nearest fire after dark | The dearest thing here. At Bram's fire 103 draws become 204 at night. If the Mac struggles, shadows are the first thing to drop. |
+| Vey's cottage, built in code from a kit with settings for size, shutters, lean-to and dormer | From the south, 124 draws by day and 218 at night for the whole scene |
+| Rock walls, coves, fallen blocks and sea stacks at the three viewpoints | 73 to 97 draws with the view open |
+| Plants lit from above, as the ground is | None |
+
+![Vey's cottage by day and night](art/alive/vey-cottage.jpg)
+
+No downloaded assets were added. What building the cliffs taught us:
+
+- **A cliff must face the camera to be seen.** The view looks north-west, so only walls facing south or east show. A cliff that drops away from you is all edge and no rock. The two northern headlands therefore curl round a cove, and you look across at their inner wall.
+- **The ground under a cliff can hide the player.** Close beneath rock to the south-east, the camera would be inside it. That ground is broken rock you can't walk on, marked by fallen blocks. A test checks this for all three camera angles.
+- **The south bluff is the quietest of the three.** It looks out to a sea stack rather than across a cove.
+
 ## The camera
 
 **Recommendation: keep it fixed.** Chasing the mouse works because the ground under the pointer always means the same thing. A free camera would also show the back of every house, cliff and tree, which all need finishing, and would draw far more at once on the M1 Air. It would cost the most and help the least of anything here.
@@ -37,7 +55,7 @@ On the green this went from 154 draws to 170. No downloaded assets were added. P
 ![Sunset from the bluff](art/alive/viewpoint-sunset.jpg)
 ![Sunset from the south bluff](art/alive/south-bluff-sunset.jpg)
 
-The usual view looks north-west, so the sun sets there. Three good places, as east and north on the **F3** readout: the bluff at (1060, 4300), about 530 m north-west of the font; the [north cliff](art/alive/cliff-last-light.jpg) at (932, 5164), also good [by moonlight](art/alive/cliff-moon.jpg); and the south bluff at (1052, 1996).
+The usual view looks north-west, so the sun sets there. Three good places, as east and north on the **F3** readout: the bluff at (1030, 4313), about 560 m north-west of the font; the [north cliff](art/alive/cliff-last-light.jpg) at (907, 5157), also good [by moonlight](art/alive/cliff-moon.jpg); and the south bluff at (1033, 1994).
 
 **Doors on hidden sides.** The usual view shows south and east walls. In order of cost:
 
@@ -56,11 +74,11 @@ The catch: the server only tells each player about creatures within 50 m, partly
 
 ## Next, in order of value
 
-1. **Dress the buildings.** They are now the weakest thing on screen. Several cottages have blank walls. Add shutters, window boxes, ivy, lintels and chimney smoke with the existing pieces. *Experiment: dress one cottage and compare.*
-2. **Real cliffs.** Most "cliffs" are grassy slopes. Place rock faces along the edges at the three viewpoints so there is a drop to peer over.
+1. **Dress more houses.** Vey's cottage shows up its neighbours. The kit can dress the other Pebblewick cottages with different sizes, colours and extras. *The two cottages nearest the green would change the village most.*
+2. **Rock on other coasts.** The three viewpoints have cliffs. The rest of the coast is still grassy slope, which is fine where nobody stops to look.
 3. **Ground things in place.** Trodden earth at doors, longer grass against walls and fences, leaves under trees. The meadow can do most of this.
 4. **More kinds of tree.** One broad old oak and one dead tree would break the repetition more than twenty new small props.
-5. **More that moves.** Gulls over the pier, washing on lines, a turning sign, fish jumping, moths round lanterns.
+5. **More that moves.** Gulls over the pier, a turning sign, fish jumping, moths round lanterns.
 6. **The font's water** is a flat cyan. A darker pool with a soft glow would suit the most-seen object in the game. Left alone because the healing glow was approved as it is.
 7. **Weather.** Mist at dawn is nearly free. Rain is not.
 

@@ -40,6 +40,8 @@ func _ready():
 func apply_lod():
 	var path := scene_file_path
 	var far := 130.0
+	if "/rocks/crags" in path:
+		return
 	if "/plants/" in path or "/goods/" in path:
 		far = 75.0
 	elif "/buildings/" in path or "/trees/" in path or "/coastal/" in path:

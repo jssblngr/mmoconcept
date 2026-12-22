@@ -6,7 +6,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.interpolate import PchipInterpolator, CubicSpline
-from scipy.ndimage import distance_transform_edt, map_coordinates
+from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
 PALETTE = [(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)]
@@ -65,6 +65,58 @@ FIELDS = [
 ]
 
 
+# Sea cliffs at the three high viewpoints (0.44). The fixed camera looks thirty
+# degrees west of north, so only a face turned to the south or east is ever
+# seen, and the brink you stand on hides whatever lies closer than about a
+# hundred metres. Two headlands therefore hook round a cove: you stand at its
+# head and see the whole of the far wall, with the open sea beyond.
+#   edge  the line where the drop is halfway, land on its right hand
+#   sea   closes the outline round the low ground at the foot
+#   tops  (x, n, height, reach) the land rises to at least this near the edge
+#   low   height of the ground at the foot
+#   land, cove  ground added to the sea, then water let into the land
+#   stacks (x, n, radius, height) of rock left standing offshore
+#   view  where to stand, kept clear of trees
+CLIFFS = [
+    dict(view=(1030,4312),low=1.2,
+         edge=[(1006,4196),(988,4222),(976,4252),(956,4290),(944,4322),(936,4355),
+               (931,4390),(934,4420),(944,4445),(962,4464),(984,4474),(1003,4476),
+               (1010,4466),(1004,4455),(988,4446),(972,4432),(963,4412),(966,4388),
+               (976,4366),(992,4348),(1010,4335),(1026,4329),(1041,4328),(1051,4343),
+               (1055,4372),(1062,4402),(1075,4430),(1096,4456)],
+         sea=[(1070,4530),(890,4530),(880,4200)],
+         tops=[(1056,4296,32,95),(956,4356,25,76),(956,4428,20,62),(990,4464,17,46)],
+         land=[(934,4310),(925,4350),(920,4390),(923,4425),(935,4454),(957,4475),
+               (984,4485),(1009,4487),(1021,4469),(1012,4450),(990,4420),(990,4360)],
+         cove=[(1026,4458),(1037,4432),(1046,4398),(1043,4366),(1035,4343),(1024,4342),
+               (1008,4350),(990,4364),(979,4384),(975,4404),(983,4422),(998,4436),
+               (1014,4448)],
+         stacks=[(1021,4493,8,15),(1011,4507,5,8)]),
+    dict(view=(907,5156),low=1.2,
+         edge=[(925,5062),(910,5092),(892,5122),(866,5143),(845,5163),(830,5188),
+               (821,5220),(820,5248),(832,5272),(854,5284),(876,5288),(886,5279),
+               (880,5268),(862,5259),(853,5244),(854,5222),(862,5204),(872,5188),
+               (886,5177),(898,5171),(912,5172),(921,5190),(929,5212),(946,5234),
+               (972,5258)],
+         sea=[(960,5340),(790,5340),(790,5060)],
+         tops=[(934,5160,25,85),(858,5184,19,56),(836,5236,16,54),(862,5276,14,40)],
+         land=[(848,5138),(831,5157),(818,5184),(808,5220),(810,5252),(823,5279),
+               (850,5294),(878,5299),(898,5282),(889,5262),(866,5236),(872,5200)],
+         cove=[(905,5276),(921,5248),(914,5212),(908,5188),(899,5183),(886,5188),
+               (871,5202),(863,5222),(864,5238),(873,5249),(892,5261)],
+         stacks=[(897,5304,8,13),(888,5317,5,7)]),
+    # The third looks down on the smugglers' fire instead of across a cove.
+    dict(view=(1033,1994),low=3.0,
+         edge=[(958,1884),(952,1920),(953,1960),(962,1995),(973,2026),(985,2046),
+               (999,2045),(1011,2028),(1021,2011),(1035,2004),(1050,2012),(1061,2032),
+               (1077,2054),(1104,2074),(1136,2086)],
+         sea=[(1110,2150),(1010,2110),(960,2085),(880,2085),(880,1884)],
+         tops=[(1050,1984,33,95),(980,2010,27,50)],
+         land=None,cove=None,
+         stacks=[(941,2172,10,15),(920,2198,6,8)]),
+]
+
+
 def oval(draw, x, y, r, color):
     draw.ellipse((x-r,y-r,x+r,y+r), fill=color)
 
@@ -116,6 +168,10 @@ def water_mask():
                 (745,1981),(816,2001)],False)
     for x,y,r in [(822,1963,9),(675,2080,10),(719,2114,7),(849,1985,5)]:
         oval(draw,x,y,r,0)
+    for site in CLIFFS:
+        if site["cove"]:
+            shore(draw,site["land"],False)
+            shore(draw,site["cove"])
     # WendFord is on a separate floodplain. Keep the 35 m narrows straight
     # across the concealed way, with broad reed-fringed pools on either side.
     channel(draw,[(2108,3820,74),(2064,3795,63),(2040,3756,47),(2039,3720,35),
@@ -144,6 +200,35 @@ def water_mask():
 def ease(a,b,v):
     t = np.clip((v-a)/(b-a),0,1)
     return t*t*(3-2*t)
+
+
+def sculpt(z, x, n):
+    """Cut the sea cliffs. Returns the land with its drops, the same land as
+    if it ran on level past each edge, and how far each post is inside."""
+    level = z.copy()
+    for site in CLIFFS:
+        e = np.asarray(site["edge"],float)
+        lo = np.minimum(e.min(0),np.min(site["sea"],axis=0))-120
+        hi = np.maximum(e.max(0),np.max(site["sea"],axis=0))+120
+        box = (slice(max(int(lo[1]//8),0),int(hi[1]//8)),slice(max(int(lo[0]//8),0),int(hi[0]//8)))
+        bx,bn = x[box],n[box]
+        # The foot: everything on the seaward side of the edge.
+        foot = Image.new("L",bx.shape[::-1])
+        ImageDraw.Draw(foot).polygon([((a-bx[0,0])/8,(b-bn[0,0])/8) for a,b in site["edge"]+site["sea"]],fill=1)
+        foot = np.asarray(foot)>0
+        back = distance_transform_edt(~foot)*8
+        # The drop dies away toward each end of the edge.
+        w = 1.
+        for a,b in (e[0],e[-1]):
+            w = w*ease(6,58,np.hypot(bx-a,bn-b))
+        high = z[box].copy()
+        for a,b,top,reach in site["tops"]:
+            near = 1-ease(.45,1,np.hypot(bx-a,bn-b)/reach)
+            high += np.maximum(top-high,0)*near*w
+        level[box] = high
+        low = np.minimum(z[box],site["low"])
+        z[box] = np.where(foot,high+(low-high)*w,high)
+    return level
 
 
 def relief(water):
@@ -182,14 +267,16 @@ def relief(water):
     z += 8*hill(1445,6125,50,39)*ease(15,55,distance)
     z *= ease(40,85,np.hypot(x-1440,n-6020))
     z *= ease(45,110,np.hypot(x-912,n-2038))
-    return np.round(np.clip(z,0,63)*65535/64).astype(np.uint16)
+    level = sculpt(z,x,n)
+    return np.round(np.clip(z,0,63)*65535/64).astype(np.uint16),level
 
 
 class Landscape:
     def __init__(self, roads, keys):
         water = water_mask()
-        self.height = relief(water)
+        self.height,level = relief(water)
         self.posts = self.height.astype(float)*(64/65535)
+        self.level = level
         # Mask for client-side crops, cropped to the farm belt in save().
         self.crops = Image.new("L",(WIDTH,HEIGHT))
         crops = ImageDraw.Draw(self.crops)
@@ -240,6 +327,12 @@ class Landscape:
         for line in [[(890,2007),(918,1999),(946,2010),(954,2043)],
                      [(900,2072),(920,2081),(939,2073)]]:
             path(draw,line,5,CLIFF)
+        # Fine height for the tile pictures: 255 is four metres. Only the sea
+        # cliffs use it, to keep a crisp lip on ground eight metres coarse.
+        self.detail = np.zeros((HEIGHT,WIDTH),np.uint8)
+        self.verges = []
+        for site in CLIFFS:
+            self.face(site,draw)
         # Distant mountain silhouettes rather than a rectangular cliff wall.
         peaks = Image.fromarray(np.uint8((self.posts>39) & (np.arange(WIDTH//8)*8>5150))*255).resize((WIDTH,HEIGHT),0)
         self.ground.paste(CLIFF,mask=peaks)
@@ -259,9 +352,68 @@ class Landscape:
         self.ground.paste(WATER,mask=wet)
         self.crops.paste(0,mask=wet)
 
+    def spline(self,posts,x,n):
+        return map_coordinates(posts,[n/8-.5,x/8-.5],prefilter=False,mode="nearest")
+
+    def face(self,site,draw):
+        """Paint the steep ground as cliff, which nobody can walk on, and
+        carry the turf level right up to a ragged brink."""
+        pts = np.asarray(site["edge"]+site["sea"])
+        x0,n0 = np.round(pts.min(0)-70)
+        x1,n1 = pts.max(0)+70
+        n,x = np.mgrid[n0:n1,x0:x1].astype(float)+.5
+        now = self.spline(self.posts,x,n)
+        flat = self.spline(self.level,x,n)
+        gn,gx = np.gradient(now)
+        steep = np.hypot(gn,gx)
+        drop = flat-now
+        # Slow and quick wander, so the brink is bitten rather than drawn.
+        ragged = np.sin(x/5.3+1.7*np.sin(n/7.1))+np.sin(n/4.1+2.1*np.sin(x/9.7))+.7*np.sin(x/1.9+n/2.3)
+        held = np.clip(3.35+.32*ragged,0,3.95)
+        # Only the land side of the edge is turf: the foot keeps its own slope.
+        foot = Image.new("L",x.shape[::-1])
+        ImageDraw.Draw(foot).polygon([(a-x0,b-n0) for a,b in pts],fill=1)
+        turf = (drop<held) & (np.asarray(foot)==0)
+        cliff = ~turf & (steep>.55)
+        # No stray crumbs: a pixel follows most of its neighbours.
+        around = sum(np.roll(np.roll(cliff,i,0),j,1).astype(int) for i in (-1,0,1) for j in (-1,0,1))
+        cliff = around>=5
+        # The camera stands back to the south-east, looking down at thirty-four
+        # degrees. Close under a cliff to that side it would be inside the
+        # rock, so ground it cannot see is broken rock too: nobody walks where
+        # they would lose sight of themselves.
+        tall = np.maximum(now,np.where(turf,flat,now))
+        blind = np.zeros(now.shape,bool)
+        for turn in (0,30,45):
+            for d in range(4,40,3):
+                dx = round(d*math.sin(math.radians(turn)))
+                dn = round(-d*math.cos(math.radians(turn)))
+                other = np.full(now.shape,-99.)
+                other[-dn:,:other.shape[1]-dx] = tall[:tall.shape[0]+dn,dx:]
+                blind |= other>tall+.2+d*math.tan(math.radians(34))
+        kept = np.asarray(self.ground.crop((int(x0),int(n0),int(x0)+x.shape[1],int(n0)+x.shape[0])))
+        blind = binary_closing(blind,iterations=4) & (kept!=WATER)
+        cliff |= blind
+        # Where such ground meets open ground, for fallen blocks to mark it.
+        verge = blind & binary_dilation(~cliff & (kept!=WATER) & ~turf,iterations=2)
+        self.verges.append([(x0+i+.5,n0+j+.5) for j,i in np.argwhere(verge)])
+        # Ledges and gullies on the face itself, up to about two metres.
+        ledge = (now/4.6+.35*np.sin(x/6)+.35*np.sin(n/7))%1
+        gully = .5+.5*np.sin(x/2.7+1.3*np.sin(n/3.9))*np.sin(n/3.1+1.1*np.sin(x/5.1))
+        rough = np.where(ledge<.5,ledge*2.4,(1-ledge)*2.4)*(.35+.65*gully)+1.1*gully
+        lift = np.where(cliff,np.clip(rough-1.4,-1.4,2)*ease(0,.6,steep),0)
+        lift = np.where(~cliff & turf,np.clip(drop,0,4),lift)
+        box = (slice(int(n0),int(n0)+x.shape[0]),slice(int(x0),int(x0)+x.shape[1]))
+        self.detail[box] = np.maximum(self.detail[box],np.round(np.clip(lift,0,4)*255/4).astype(np.uint8))
+        # The beach was laid by distance from the water. Up here it is turf.
+        kinds = np.asarray(self.ground.crop((int(x0),int(n0),int(x0)+x.shape[1],int(n0)+x.shape[0])))
+        high = (kinds==SAND) & (now>4.5)
+        self.ground.paste(GRASS,(int(x0),int(n0)),Image.fromarray(np.uint8(high)*255))
+        self.ground.paste(CLIFF,(int(x0),int(n0)),Image.fromarray(np.uint8(cliff)*255))
+
     def elevation(self,x,n):
         # Match Ground.relief_at's cubic B-spline without prefiltering.
-        return map_coordinates(self.posts,[[n/8-.5],[x/8-.5]],prefilter=False,mode="nearest")[0]
+        return map_coordinates(self.posts,[[n/8-.5],[x/8-.5]],prefilter=False,mode="nearest")[0]+self.detail[int(n),int(x)]*(4/255)
 
     @staticmethod
     def rgb(image):
@@ -270,6 +422,10 @@ class Landscape:
     def tile(self,gx,gy):
         x,y = gx*192,gy*192
         return self.rgb(self.ground.crop((x,y,x+192,y+192)))
+
+    def tile_height(self,gx,gy):
+        x,y = gx*192,gy*192
+        return Image.fromarray(self.detail[y:y+192,x:x+192][::-1]).convert("RGB")
 
     def save(self,world):
         macro = self.rgb(self.macro)

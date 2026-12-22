@@ -1,4 +1,23 @@
-# The Clearing · POC 0.43.0 · A living Pebblewick
+# The Clearing · POC 0.44.0 · Firelight and cliffs
+
+## 0.44 · Firelight and cliffs · 22 December
+
+**Creator direction.** Dress a cottage, build the cliff edges, and make fire that moves and gives light, for both campfires and torches.
+
+**Implemented for playtest** (`0.44.0`, protocol 16, tile check `5fb425de4e75`, archive 11; host and players update together):
+
+- **Fire.** Flames, embers and smoke move. Campfires, [torches](art/alive/torch-lane.jpg) and the tavern hearth light what is round them, and the light flickers. The nearest fire throws moving shadows after dark. Eleven torches stand along Pebblewick's lanes and one hangs at Vey's door. They are lit one by one at dusk and go out at dawn.
+- **Vey's cottage.** The weaver's house south of the green has a [timber frame, thatch, shutters, flower boxes, ivy and a smoking chimney](art/alive/vey-cottage.jpg). A loom stands under its lean-to and dyed cloth moves on a line. Walls, windows and lean-to are settings, so the same kit can dress other houses.
+- **Cliffs.** Rock walls, coves, fallen blocks and sea stacks at the three viewpoints. The edge stops you: nobody falls. You can walk out along both northern headlands. The beaches beneath them are for looking at, not reaching. Two small dens that stood on the viewpoints are gone and one crab den moved, so the Reach has 343 creatures in 178 dens.
+- **Two faults of 0.43 fixed.** Meadow plants were lit from below, so they stayed dark beside a fire. The camera stayed partly raised while walking and fighting on the highest ground; it now rises less when walking and never in a fight.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
+1. Pull this branch in GitHub Desktop and press **F5**. From the font, walk south to Vey's cottage at (1430, 3882) by day.
+2. Press **T** until it is about 21. Walk round the torches, then east to Bram's fire at (1474, 3894). Walk round it and watch your shadow.
+3. Set about 19. Walk north-west to the [bluff at (1030, 4313)](art/alive/viewpoint-sunset.jpg). Stop at the edge, wait a second, then try to walk off it.
+4. If you have time, the [north cliff](art/alive/cliff-last-light.jpg) is at (907, 5157) and the [south bluff](art/alive/south-bluff-sunset.jpg) at (1033, 1994).
+
+**Not tested here.** Frame rate on the M1 Air, above all at night beside a fire, where shadows roughly double what is drawn. How the edge feels to walk along. [Checks](playtesting.md#044--firelight-and-cliffs).
 
 ## 0.43 · A living Pebblewick · 22 December
 
@@ -16,7 +35,7 @@
 1. Pull this branch in GitHub Desktop and press **F5**. Walk the green. **T** skips an hour ahead and **Shift+T** goes back.
 2. Watch the village at 8, 12 and 20. Greet the same person three times.
 3. At 21, visit [Bram's fire](art/alive/camp-night.jpg), then the tavern.
-4. Set the hour to about 19. Walk north-west to the [bluff at (1060, 4300)](art/alive/viewpoint-sunset.jpg), stop at the edge and wait a second. **F3** shows your position.
+4. Set the hour to about 19. Walk north-west to the bluff at (1060, 4300), stop at the edge and wait a second. **F3** shows your position.
 
 **Not tested here.** Frame rate on the M1 Air, a real AI service, and how any of it feels. [Checks](playtesting.md#043--a-living-pebblewick).
 

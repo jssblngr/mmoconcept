@@ -25,8 +25,8 @@ const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 
 # Prominence (m above the land around) at which the lift starts and is full.
-const RISE_FROM := 3.0
-const RISE_FULL := 22.0
+const RISE_FROM := 6.0
+const RISE_FULL := 34.0
 # How far the land ahead must lie below (m) for a view, and how long to stand
 # still before it opens. About a twentieth of the region's open ground has one
 # and no town does.
@@ -201,6 +201,9 @@ func update(p: Vector2,dt: float):
 		_seen = p
 		fall = outlook(p)
 	var goal := smoothstep(RISE_FROM,RISE_FULL,prominence)
+	var fight = coast.get("fight")
+	if fight and fight.engaged:
+		goal = 0.0             # the ground always looks the same in a fight
 	if rested>PAUSE:
 		goal = maxf(goal,smoothstep(FALL_FROM,FALL_FULL,fall))
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))

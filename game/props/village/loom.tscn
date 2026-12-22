@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://1dc4tbslbdk50"]
+
+[ext_resource type="Script" path="res://world/pieces/weaving.gd" id="1_weaving"]
+
+[node name="Loom" type="Node3D"]
+script = ExtResource("1_weaving")
+kind = "loom"
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+

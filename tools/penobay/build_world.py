@@ -25,9 +25,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from .landscape import Landscape, PALETTE, GRASS, SAND, FIELDS
+    from .landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS
 else:
-    from landscape import Landscape, PALETTE, GRASS, SAND, FIELDS
+    from landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -94,6 +94,7 @@ VILLAGE_LANES = [
     ([(1431, 3918), (1425, 3909), (1416, 3904)], 2),
     ([(1396, 3933), (1396, 3946)], 1.5),
     ([(1396, 3933), (1394, 3920)], 1.5),
+    ([(1444, 3881), (1437, 3882.5), (1429, 3880.6), (1422, 3882)], 1.2),
 ]
 TRAIL_BLUFF = [(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)]
 TRAIL_RIVER = [(1460,5240),(1590,5390),(1770,5565),(1880,5510)]
@@ -252,7 +253,7 @@ class TileBuilder:
             lines.append(f"transform = Transform3D({c:.5f}, 0, {s:.5f}, 0, {sc:.5f}, 0, {-s:.5f}, 0, {c:.5f}, {lx:.2f}, {y:.2f}, {-ln:.2f})")
             for k, v in extras.items():
                 if isinstance(v, str):
-                    lines.append(f'{k} = "{v}"')
+                    lines.append(f'{k} = {v}' if v.startswith("Packed") else f'{k} = "{v}"')
                 elif isinstance(v, bool):
                     lines.append(f'{k} = {"true" if v else "false"}')
                 else:
@@ -372,7 +373,7 @@ def populate_world(builders, land):
     fence(1410, 3975, 0, 3)
     fence(1400, 3881, -10, 14)
     fence(1399, 3882, 90, 5)
-    fence(1441, 3875, 90, 5)
+    # Nothing on the east side: the weaver's yard is open to the road.
     for x, z in [(1412, 3982), (1412, 3985), (1412, 3988), (1420, 3888), (1420, 3891)]:
         for i in range(4):
             prop("res://props/plants/fern_a.tscn", x + 1.4 * i, z, i * 30, 1.5,
@@ -404,18 +405,39 @@ def populate_world(builders, land):
     prop("res://props/wood/log_stack.tscn",   1486.0, 3893.0, 20)
     marker("resident", 1468.0, 3901.0, "Bram", 0, {"resident": "master"})
 
+    # Cresset torches where lanes meet and people gather, lit at dusk
+    # (lamps.gd lights the nearest eight lamps and fires).
+    for i,(e,n) in enumerate([(1421.5,3951.5),(1462.5,3942.5),(1447.5,3968.0),(1466.0,3962.0),
+                              (1427.5,3925.0),(1451.5,3927.5),(1447.5,3896.5),(1476.5,3924.0),(1324.5,3932.8),
+                              (1428.0,3971.5),(1399.0,3929.6)]):
+        prop("res://props/village/torch.tscn", e, n, i*67, 1.0, f"Torch{i+1}")
+
     # Fisher & Town Cottages (W & S of Village Green)
     prop("res://props/buildings/cottage_a.tscn", 1396.0, 3955.0, 75, 1.65, "WestCottageNorth")
     prop("res://props/buildings/cottage_c.tscn", 1394.0, 3912.0, 100, 1.65, "WestCottageSouth")
     prop("res://props/buildings/cottage_a.tscn", 1408.0, 3888.0, 65, 1.65, "SouthCottageWest")
-    prop("res://props/buildings/cottage_c.tscn", 1432.0, 3884.0, 10, 1.65, "SouthCottageEast")
+    # Vey the weaver's, the first cottage dressed after the village map: the
+    # loom stands under the lean-to and the dyed cloth dries in the front yard.
+    def by_vey(rp, x, z, yaw=0, sc=1.0, name=None, up=None):
+        # x along the front wall and z out from it, in the cottage's own metres.
+        c,s = math.cos(math.radians(12)),math.sin(math.radians(12))
+        e,n = 1428.5+1.15*(x*c+z*s),3886.0-1.15*(z*c-x*s)
+        prop(rp, e, n, 12+yaw, sc, name, None if up is None else land.elevation(1428.5,3886.0)+up*1.15)
+    by_vey("res://props/buildings/thatched_cottage.tscn", 0, 0, 0, 1.15, "SouthCottageEast")
+    by_vey("res://props/village/wall_torch.tscn", .62, 3.07, 0, 1.0, "VeyDoorTorch", 1.62)
+    by_vey("res://props/village/loom.tscn", 5.4, -.35, 0, 1.1, "VeyLoom")
+    by_vey("res://props/village/drying_line.tscn", -8.6, 2.6, -4, 1.0, "VeyDryingLine")
+    by_vey("res://props/goods/barrel_a.tscn", -4.75, 2.1, 30, 1.0)
+    by_vey("res://props/goods/bucket_a.tscn", -5.0, 3.0, 80, 1.0)
+    by_vey("res://props/goods/crate_a.tscn", 6.0, -2.35, 10, 1.0)
+    by_vey("res://props/wood/log_stack.tscn", -6.0, -.6, 94, .8)
     prop("res://props/village/well.tscn",         1416.0, 3902.0, 0)
     prop("res://props/village/market_stall.tscn", 1412.0, 3922.0, 90)
     prop("res://props/village/cart.tscn",         1405.0, 3926.0, 25)
     prop("res://props/goods/barrel_b.tscn",       1411.0, 3919.0, 0)
     prop("res://props/goods/crate_b.tscn",        1414.0, 3925.0, 15)
     marker("resident", 1415.5, 3922.0, "Nib", 0, {"resident": "factor"})
-    marker("resident", 1428.0, 3892.0, "Vey", 0, {"resident": "loom"})
+    marker("resident", 1436.3, 3883.9, "Vey", 0, {"resident": "loom"})
 
     # West Pier & Shore (Tile 6_20: 1152..1344)
     # Walkable pier deck over water dressed with flush wooden planks
@@ -528,7 +550,7 @@ def populate_world(builders, land):
     prop("res://props/village/campfire.tscn",    1228.0, 4344.0, 0)
     prop("res://props/village/tent_a.tscn",      1234.0, 4348.0, -45)
     prop("res://props/village/signpost.tscn",    1236.0, 4334.0, 10)
-    marker("den", 1042.0, 4440.0, "ShingleCrabs", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab"})
+    marker("den", 1050.0, 4476.0, "ShingleCrabs", 0, {"creature": "crab", "count": 3, "variant": "shingle_crab"})
 
     prop("res://props/rocks/shore_rocks_a.tscn", 1105.0, 4840.0, 20)
     prop("res://props/rocks/coast_rock.tscn",    1118.0, 4862.0, -40)
@@ -704,6 +726,7 @@ def populate_world(builders, land):
         for i in range(8):
             prop("res://props/plants/marsh_reeds.tscn",x+2*math.cos(i),n+3*math.sin(i),
                  i*41,1.6,extras={"walk_through":True})
+    crags(prop, land)
     scatter(builders, land)
     add_wildlife(builders, land)
 
@@ -776,6 +799,8 @@ def add_wildlife(builders, land):
             d = math.dist(p,FONT_POS)
             if d<330 or not (1010<=x<=2310 and 2040<=n<=5880):
                 continue
+            if any(math.dist(p,site["view"])<60 for site in CLIFFS):
+                continue
             if any(math.dist(p,q)<90 for q in occupied) or any(math.dist(p,q)<9 for q in props):
                 continue
             if land.ground.crop((x-9,n-9,x+10,n+10)).getextrema() != (GRASS,GRASS):
@@ -792,6 +817,65 @@ def add_wildlife(builders, land):
             break
 
 
+def crags(prop, land):
+    """Stand broken rock along the sea cliffs, where the camera can see it."""
+    for s,site in enumerate(CLIFFS):
+        rng = random.Random(4400+s)
+        groups = {}
+        def add(e,n,foot,w,d,h,yaw):
+            # One mesh for each 48 m square, so each is drawn only in view.
+            groups.setdefault((int(e//48),int(n//48)),[]).append((e,n,foot,w,d,h,yaw))
+        edge = site["edge"]
+        for (ax,an),(bx,bn) in zip(edge,edge[1:]):
+            long = math.dist((ax,an),(bx,bn))
+            # Land lies on the right of the line as it is written.
+            ox,on = -(bn-an)/long,(bx-ax)/long
+            # Faces turned away to the north-west are never on screen.
+            seen = ox*.5-on*.866>-.35
+            t = rng.uniform(0,3)
+            while t<long:
+                e,n = ax+(bx-ax)*t/long,an+(bn-an)*t/long
+                brink = land.elevation(e-ox*9,n-on*9)
+                foot = land.elevation(e+ox*9,n+on*9)
+                drop = brink-foot
+                if drop>4:
+                    w = rng.uniform(1.8,4.2)
+                    out = rng.uniform(-2.4,1.2)
+                    top = brink-.4-rng.choice([.02,.05,.12,.25,.5])*rng.uniform(.6,1)*drop
+                    yaw = math.degrees(math.atan2(ox,-on))
+                    add(e+ox*out,n+on*out,foot-1.5,w,rng.uniform(2.4,3.8),top-foot+1.5,yaw+rng.uniform(-14,14))
+                    # Fallen blocks at the foot.
+                    if seen and rng.random()<.8:
+                        q = rng.uniform(7,13)
+                        r = rng.uniform(.7,2.0)
+                        be,bn_ = e+ox*q+rng.uniform(-2,2),n+on*q+rng.uniform(-2,2)
+                        add(be,bn_,min(land.elevation(be,bn_),1.0)-.8 if site["cove"] else land.elevation(be,bn_)-.5,r*1.2,r,r*rng.uniform(1.0,1.7)+.6,rng.uniform(0,360))
+                t += rng.uniform(3.4,6.2) if seen else rng.uniform(9,14)
+        # A line of fallen blocks where the ground under a cliff is closed.
+        laid = []
+        for x,n in rng.sample(land.verges[s],len(land.verges[s])):
+            if all(math.dist((x,n),p)>3.1 for p in laid):
+                laid.append((x,n))
+                r = rng.uniform(.55,1.7)
+                add(x,n,land.elevation(x,n)-.4,r*1.25,r,r*rng.uniform(.8,1.5)+.9,rng.uniform(0,360))
+        for x,n,r,h in site["stacks"]:
+            add(x,n,-2.5,r*.72,r*.62,h+2.5,rng.uniform(0,360))
+            for k in range(5):
+                a = k*1.26+rng.uniform(-.4,.4)
+                q = r*rng.uniform(.62,1.0)
+                add(x+q*math.cos(a),n+q*math.sin(a),-2.5,r*rng.uniform(.22,.42),r*rng.uniform(.2,.36),
+                    2.5+h*rng.uniform(.12,.62),rng.uniform(0,360))
+        for k,(_,list_) in enumerate(sorted(groups.items())):
+            e0 = round(sum(c[0] for c in list_)/len(list_),1)
+            n0 = round(sum(c[1] for c in list_)/len(list_),1)
+            # The mesh may lap over a seam, but its node has to stay inside.
+            e0 = min(max(e0,e0//TILE*TILE+1),e0//TILE*TILE+TILE-1)
+            n0 = min(max(n0,n0//TILE*TILE+1),n0//TILE*TILE+TILE-1)
+            flat = ", ".join(f"{v:.2f}" for e,n,y,w,d,h,yaw in list_ for v in (e-e0,y,-(n-n0),w,d,h,yaw))
+            prop("res://props/rocks/crags.tscn",e0,n0,name=f"Crags{s+1}{chr(97+k)}",y=0.0,
+                 extras={"walk_through":True,"rocks":f"PackedFloat32Array({flat})","number":10*s+k})
+
+
 def scatter(builders, land):
     """Group trees into actual woods. Reserve lanes, farm plots, encounters
     and marker approaches before placing anything with a footprint."""
@@ -803,7 +887,8 @@ def scatter(builders, land):
         draw.polygon(pts,fill=1)
     for x,n,r in [(1440,3936,100),(1655,3995,113),(1780,3860,45),
                   (1440,6020,65),(2039,3720,45),(874,2038,39),
-                  (1680,2910,65),(1308,3928,52),(1460,5260,25)]:
+                  (1680,2910,65),(1308,3928,52),(1460,5260,25),
+                  *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)]]:
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():
         for _,rp,lx,_,ln,*_ in b.props+b.markers:
@@ -888,7 +973,6 @@ def main():
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
     populate_world(builders, land)
 
-    blank_h = Image.new("RGB", (TILE, TILE), (0, 0, 0))
     for (gx, gy) in keys:
         stem = f"{gx}_{gy}"
         g_path = TILES / f"{stem}_ground.png"
@@ -897,7 +981,7 @@ def main():
 
         g_img = land.tile(gx, gy)
         g_img.save(g_path)
-        blank_h.save(h_path)
+        land.tile_height(gx, gy).save(h_path)
         builders[(gx, gy)].write_tscn(s_path)
 
     # Save overview image in docs/art/penobay-overview.png

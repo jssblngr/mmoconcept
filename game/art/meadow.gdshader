@@ -47,9 +47,14 @@ void vertex() {
 
 void fragment() {
 	vec4 ink = texture(atlas, UV, .1);
-	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.78, 1.22, height);
+	// Leaves sit in the turf's own range; petals stay bright above it.
+	float petal = smoothstep(-.02, .10, max(ink.b * 1.05, ink.r * .94) - ink.g);
+	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.78, 1.22, height) * mix(.40, .62, petal);
 	ALPHA = ink.a;
 	ALPHA_SCISSOR_THRESHOLD = .4;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
+	// Both faces of a spray look up. Without this the side toward the camera
+	// was lit from below: dark beside a torch, bright once the sun had set.
+	if (!FRONT_FACING) NORMAL = -NORMAL;
 }

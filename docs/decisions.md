@@ -392,3 +392,20 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 2. Should some things happen only at certain hours, such as a night creature or a dawn catch at the pier? None do yet.
 3. Would you use AI answers in your own world? If not, more written lines are the better investment.
 4. Does the spyglass belong to Pathfinding? [Proposal](look-review.md#the-camera).
+
+## 0.44 · Firelight and cliffs
+
+**Creator direction, as given.** Dress a cottage, build the cliff edges, and make fire "actually moving fire" that acts "as a light source, for both campfires and torches".
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **Only the nearest fire throws shadows,** and only after dark. Each one that does draws its surroundings again, and the M1 Air should pay for that once.
+- **Torches burn only at night.** Campfires burn all day.
+- **Cliff edges stop you.** There is no falling and no fall damage. A drop that kills would make the best places in the world the ones to avoid.
+- **The best cliffs curl round a cove,** because the fixed camera shows only rock that faces south or east.
+- **The first dressed cottage is Vey's,** so the loom and dyed cloth say who lives there. It stands on the map's south cottage plot.
+- **The camera never lifts in a fight.** This keeps the ground under the pointer the same everywhere.
+
+**Questions for the creator.**
+1. Should the edge stop you, as now, or be a risk?
+2. Do the torches belong everywhere people live, or only in Pebblewick?

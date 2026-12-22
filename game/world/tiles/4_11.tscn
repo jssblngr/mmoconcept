@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://ri31a6y01vh41"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://vzmjnrchc8ra0" path="res://props/rocks/crags.tscn" id="2_r2"]
 
 [node name="Tile" type="Node3D" unique_id=1205289266]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=610723574]
+
+[node name="Crags3e" type="Node3D" parent="Props" unique_id=1619159576 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 162.70, 0.00, -73.10)
+walk_through = true
+rocks = PackedFloat32Array(10.30, -2.50, 13.10, 7.20, 6.20, 17.50, 299.63, 18.12, -2.50, 13.14, 3.84, 3.50, 8.19, 68.33, 15.70, -2.50, 6.44, 2.36, 3.16, 7.56, 265.16, 1.50, -2.50, 8.94, 3.43, 2.77, 8.90, 180.48, 4.94, -2.50, 18.33, 2.93, 2.53, 6.60, 8.21, 12.80, -2.50, 21.47, 3.57, 2.92, 7.50, 216.36, -10.70, -2.50, -12.90, 4.32, 3.72, 10.50, 298.11, -5.78, -2.50, -14.56, 1.40, 1.48, 5.52, 211.70, -9.65, -2.50, -18.12, 2.10, 1.88, 4.69, 221.12, -14.27, -2.50, -15.75, 1.39, 2.01, 7.35, 196.31, -14.85, -2.50, -10.59, 1.58, 1.40, 4.08, 113.29, -8.22, -2.50, -9.58, 1.95, 1.93, 3.66, 177.82)
+number = 24
