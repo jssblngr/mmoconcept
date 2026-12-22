@@ -380,13 +380,17 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 			problems.append('%s, prop "%s" reaches past the edge of the tile. A bridge or pier only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
 		else:
 			found.decks.append([t,size.x,size.y,node.deck_top()])
-	if node.has_method("ramp"):
-		var size: Vector3 = node.ramp()
-		var corners := [t*Vector3(size.x,0,size.y),t*Vector3(-size.x,0,size.y),t*Vector3(size.x,0,-size.y),t*Vector3(-size.x,0,-size.y)]
-		if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
-			problems.append('%s, prop "%s" reaches past the edge of the tile. A stair or platform only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
-		else:
-			found.ramps.append([t,size.x,size.y,size.z])
+	if node.has_method("ramp") or node.has_method("ramps"):
+		# A building can group platforms and flights under one cutaway.
+		var surfaces: Array = node.ramps() if node.has_method("ramps") else [[Transform3D.IDENTITY,node.ramp()]]
+		for surface in surfaces:
+			var at: Transform3D = t*surface[0]
+			var size: Vector3 = surface[1]
+			var corners := [at*Vector3(size.x,0,size.y),at*Vector3(-size.x,0,size.y),at*Vector3(size.x,0,-size.y),at*Vector3(-size.x,0,-size.y)]
+			if corners.any(func(c): return c.x<0 or c.x>Map.TILE or c.z>0 or c.z<-Map.TILE):
+				problems.append('%s, prop "%s" reaches past the edge of the tile. A stair or platform only carries travellers inside its own tile: move it so all of it is inside the 192 m square.' % [Map.label(key),node.name])
+			else:
+				found.ramps.append([at,size.x,size.y,size.z])
 		# Its rails block; a stair without rails blocks nothing.
 		add_circles(found,Map.origin(key),t,node.circles())
 		return

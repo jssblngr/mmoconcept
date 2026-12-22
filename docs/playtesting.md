@@ -1,5 +1,13 @@
 # Playtests and regression checks
 
+## Mayor’s house
+
+On Linux with Godot 4.7.2, the seven core suites and `sh tools/life.sh` passed before and after. The full bake reported 236 tiles and zero problems. Workshop, chunking, tavern, the mayor’s house and `sh tools/shared.sh` passed. The house test steers a server traveller around the loop in both directions, checks height changes, rejoins on each staircase and upstairs, pushes against barriers and checks two independent cutaway views.
+
+From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/mayors_house.gd`. Render with `godot --resolution 1280x720 -s tests/penobay_views.gd -- mayor_lane mayor_hall mayor_stairs mayor_gallery` on a graphical display.
+
+**Mac check.** Walk northwest from the Font to the notice board and teal doors. Turn across the runner before the first step. Climb, cross in front of the map table and descend on the opposite side. Reverse halfway up and try saving there. Check both sides of the east stairs and walk along the garden wall at all three camera angles. Watch for foot sliding, flicker around the cutaway and stalls on first entry. Linux software renders cannot measure M1 frame pacing.
+
 ## Creator feedback
 
 | Revision | Observation and response |
