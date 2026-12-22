@@ -150,7 +150,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		outfit_motion.apply(self,moving,run,layer)
 		if outfit_motion.cut:
 			outfit_motion.follow(self,dt)
-	if fern_preview in [FERN_CONCEPT, FERN_GEAR] and not hooded:
+	if fern_preview in [FERN_CONCEPT, FERN_GEAR, RIPPLE_CONCEPT, RIPPLE_GEAR] and not hooded:
 		sway_locks(dt if fallen<=0 else 0.)
 	if braids and not hooded:
 		braids.advance(skeleton.get_node("Outfit"),skeleton,travel,rotation.y,dt if fallen<=0 else 0.)
@@ -311,7 +311,10 @@ func preview_scale() -> float:
 var fern_preview := STANDARD
 
 func articulated_grip() -> bool:
-	return zo_preview() or fern_preview in [FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR]
+	return zo_preview() or thoom_preview() or fern_preview in [FERN_CONCEPT, FERN_GEAR, TIDE_CONCEPT, TIDE_GEAR]
+
+func thoom_preview() -> bool:
+	return fern_preview in [THOOM_CONCEPT, THOOM_GEAR, RIPPLE_CONCEPT, RIPPLE_GEAR]
 
 func zo_preview() -> bool:
 	return fern_preview in [ZO_CONCEPT,ZO_GEAR,CAIRN_CONCEPT,CAIRN_GEAR]
@@ -347,7 +350,7 @@ func set_grip(item: String, holding: bool, immediate:=false):
 func curl_hand(amount: float, item: String):
 	var side: String = Fern.items[item].side
 	grip[side] = amount
-	Fern.curl(skeleton,item,amount,articulated_grip())
+	Fern.curl(skeleton,item,amount,articulated_grip(),thoom_preview())
 	# Reveal each prop only once the fingers clear its resting position.
 	if item=="Moonstone" and stone_hand:
 		stone_hand.get_child(0).visible = Fern.can_show("Moonstone",amount)
@@ -537,7 +540,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	else:
 		outfit.mesh = Character.build(body,names,palette)
 	var fit := Fern.variant(style) if fern_preview else {}
-	if hooded and style=="Fern":
+	if hooded and style in ["Fern","Ripple"]:
 		last_crown = Vector3.ZERO
 		outfit.set_instance_shader_parameter(&"nape",Vector3.ZERO)
 	if braids and hooded:

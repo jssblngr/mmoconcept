@@ -57,7 +57,10 @@ static func bind_fingers(target: Skeleton3D):
 # Blend to the sampled open grip before either prop becomes visible.
 const ZO_REST := {"Thumb":.65,"Index":.17,"Middle":.21,"Ring":.25,"Little":.30}
 
-static func curl(target: Skeleton3D, item: String, amount: float, relaxed := false):
+# Spread the webs at rest. Return to the measured grip before either item appears.
+const WEB_SPREAD := {"Index":.18,"Middle":.055,"Ring":-.055,"Little":-.20}
+
+static func curl(target: Skeleton3D, item: String, amount: float, relaxed := false, webbed := false):
 	var side: String = items[item].side
 	var limits: Dictionary = fits[item].get("limits",{})
 	for joint in joints:
@@ -71,7 +74,10 @@ static func curl(target: Skeleton3D, item: String, amount: float, relaxed := fal
 				var rest: Quaternion = rotations[name.left(-1)+"R"]
 				if side=="L":
 					rest = Quaternion(rest.x,-rest.y,-rest.z,rest.w)
-				rest = Quaternion.IDENTITY.slerp(rest,ZO_REST[name.left(-2)])
+				var digit := name.left(-2)
+				rest = Quaternion.IDENTITY.slerp(rest,ZO_REST[digit]*(.55 if webbed else 1.))
+				if webbed and digit in WEB_SPREAD and name.ends_with("1"+side):
+					rest = Quaternion(Vector3.RIGHT,WEB_SPREAD[digit])*rest
 				if name.begins_with("Thumb1"):
 					rest = Quaternion(Vector3.RIGHT,-.33 if side=="R" else -.47)*rest
 				pose = rest.slerp(Quaternion.IDENTITY.slerp(q,.12),smoothstep(0.,.12,amount))

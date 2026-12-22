@@ -42,6 +42,50 @@ void vertex() {
 	} else if (UV2.x < 2.5) VERTEX += cloth_offset(COLOR.a);
 }
 
+// Thoom rest coordinates keep the markings attached as limbs bend.
+vec3 thoom_skin(vec3 p, vec3 tone, float kind) {
+	vec3 q = p * 62.0;
+	float detail = 1.0 - smoothstep(0.26, 1.4, length(fwidth(q)));
+	float grain = sin(q.x*4.1 + q.z*3.7 + sin(q.y*3.2)) * sin(q.y*4.2 - q.z*3.3 + sin(q.x*3.4));
+	tone *= 1.0 + detail * grain * (abs(kind-.15)<.01 ? .011 : .045);
+	if (kind > 0.25) {
+		// Amber translucent-looking web, with a lighter scalloped edge.
+		return tone * vec3(1.26,1.13,1.14);
+	}
+	q = q * .41 + .085 * sin(q.yzx * 1.27);
+	vec3 cell = floor(q);
+	vec3 offset = fract(sin(vec3(dot(cell,vec3(13,7,43)),dot(cell,vec3(31,3,19)),dot(cell,vec3(17,11,5)))) * 439.0);
+	float radius = .04 + .23 * offset.x;
+	float dist = length(fract(q) - .3 - .4 * offset);
+	float spot = (1.0 - smoothstep(radius*.68,radius,dist)) * smoothstep(.19,.60,offset.y);
+	if (abs(kind-.15)<.01) {
+		float crown = smoothstep(1.620,1.69,p.y);
+		float throat = (1.0-smoothstep(1.46,1.54,p.y))*smoothstep(.029,.073,abs(p.x-.5));
+		// Larger broken clusters on the crown and neck, finer flecks on cheeks.
+		float field = max(crown, throat * smoothstep(.28,.39,p.z));
+		float cloud = sin(q.x*2.7 + sin(q.y*4.3)) * cos(q.z*3.1 + q.y*2.5);
+		float patch = smoothstep(.40,.78,cloud + .21*grain);
+		spot = max(spot * (.25 + field),patch * field * .81);
+		tone *= 1.0 + detail*(.048*cloud+.022*grain);
+	}
+	return tone * (1.0 - spot * detail * vec3(.51,.51,.68));
+}
+
+vec3 thoom_eye(vec2 p) {
+	float r = length(p);
+	float aa = clamp(fwidth(r),.012,.18);
+	float angle = atan(p.y,p.x + .0001);
+	float fibers = sin(39.0*angle+4.0*r) * cos(21.0*angle-6.0*r);
+	vec3 iris = mix(vec3(.17,.24,.016),vec3(.52,.52,.043),smoothstep(.15,.72,r));
+	iris *= 1.0 + .23 * fibers * (1.0-smoothstep(.016,.08,aa));
+	iris = mix(iris,vec3(.037,.033,.008),smoothstep(.54-aa,.63+aa,r));
+	vec3 eye = mix(iris,vec3(.79,.61,.46) * (1.0 - .59*smoothstep(.75,1.0,r)),smoothstep(.69-aa,.69+aa,r));
+	float pupil = length(p * vec2(7.6,2.04));
+	eye = mix(vec3(.004,.003,.001),eye,smoothstep(.84-aa,1.0+aa,pupil));
+	float glint = length(p-vec2(.10,.29));
+	return mix(eye,vec3(1.0),1.0-smoothstep(.083-aa,.12+aa,glint));
+}
+
 void fragment() {
 	vec3 base = pow(max(COLOR.rgb, vec3(0.0)), vec3(0.455));
 	if (UV2.x > 2.5) {
@@ -95,7 +139,13 @@ void fragment() {
 	int dye = int(floor((UV2.y + 0.01) * 0.5));
 	float polish = UV2.x > 1.5 && UV2.x < 2.5 ? 0.0 : UV2.y - float(dye) * 2.0;
 	float embroidery = 0.0;
-	if (abs(UV2.x - 1.25) < 0.02) {
+	if (abs(UV2.x - 0.2) < 0.01) {
+		base = thoom_eye((UV - vec2(.5)) / .45);
+		embroidery = .22;
+	} else if (UV2.x > .08 && UV2.x < .32) {
+		base = thoom_skin(vec3(UV.x, UV.y*2.0, UV2.y),base,UV2.x);
+		polish = .14;
+	} else if (abs(UV2.x - 1.25) < 0.02) {
 		// Fern's front panels store distance from the hem. Filter stitches into
 		// a single band at game zoom and lift the gold fern on the back.
 		// Wrap a common wool sample around the shoulder, feathering into

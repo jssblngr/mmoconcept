@@ -70,9 +70,20 @@ func run():
 					check(actor.arc_anchor().x>.7,"Sword wind-up")
 				if frame==16:
 					check(actor.arc_anchor().x<-.7,"Sword follow-through")
-		if studio.study==studio.Traveler.FERN_CONCEPT:
+		if actor.thoom_preview():
+			check(is_equal_approx(actor.preview_scale(),.8),"Thoom stature")
+			for side in ["R","L"]:
+				var item = "Sword" if side=="R" else "Moonstone"
+				var hand = actor.skeleton
+				var index_joint = hand.find_bone("Index1"+side)
+				actor.set_grip(item,false,true)
+				var spread = hand.get_bone_pose_rotation(index_joint)
+				actor.curl_hand(.12,item)
+				check(spread.angle_to(hand.get_bone_pose_rotation(index_joint))>.12,"web closes "+side)
+				actor.set_grip(item,true,true)
+		if studio.study in [studio.Traveler.FERN_CONCEPT, studio.Traveler.RIPPLE_CONCEPT]:
 			studio.pose_at(2,.4)
-			check(actor.lock_offset.length()>.00001 and actor.lock_offset.length()<.012,"Fern hair follows stride")
+			check(actor.lock_offset.length()>.00001 and actor.lock_offset.length()<.012,"Hair or crest follows stride")
 			studio.hood.button_pressed = true
 			check(actor.last_crown==Vector3.ZERO,"hood resets hair")
 			studio.hood.button_pressed = false
