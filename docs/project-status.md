@@ -4,7 +4,7 @@
 
 **Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
 
-**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `claude/vigilant-euler-w6mw3i`, not yet on `main`.
+**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `main`.
 
 - **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
 - **Character.** Your traveler, large and turnable, with a place for everything worn and carried, both hands included: sword, moonstone or torch. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
@@ -18,7 +18,7 @@
 ![Before and after](art/interface/before-after.jpg)
 
 **Mac playtest route (about 10 minutes, solo).**
-1. Choose the branch `claude/vigilant-euler-w6mw3i` in GitHub Desktop, pull, and press **F5**.
+1. Pull `main` in GitHub Desktop and press **F5**.
 2. Press **C**, **I** and **L** in turn, then the buttons at the lower right. On the character page choose **Shirt** and change it.
 3. Hunt rats in the malt yard, gather, and set some barley down from the satchel. Step away and pick it up again.
 4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
