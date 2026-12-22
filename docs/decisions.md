@@ -588,7 +588,29 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 1. **Should Varn wait for about 50 ranks?** He used to teach after about six.
 2. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
 
-3. **May a wayfarer help a group partly by fighting?** Measured, most of what they add to a fight is their blows and not their mending ([table](economy.md#does-a-healer-help-by-fighting)). I would leave it until it has been played.
+### Creator direction: a wayfarer is a healer, not a fighter
+
+**Creator direction, 22 December.** Wayfarers may help a little by fighting, but landing attacks becomes difficult for them later on. They should never be as strong as Fighters at the same level.
+
+**Proposal, tried on a copy, not built.** The further a creature is beyond your training in Aim and Force, the more often your swing misses. It is one rule for everyone. Fighters train those skills and hardly notice it. Healers only get what Fitness gives, so they fall behind by themselves. It also gives Aim, which is used up early today, a long life.
+
+| Swings that land | Fighter | Wayfarer |
+|---|---:|---:|
+| Bristleback, 20 ranks | 94% | 93% |
+| Holt hound, 100 ranks | 96% | 71% |
+| Gloam hound, 150 ranks | 97% | 46% |
+| Elder mossback, 700 ranks | 99% | 27% |
+
+| A wayfarer's strength alone, as a part of a Fighter's | Today | With the rule |
+|---|---:|---:|
+| 100 ranks | 72% | 43% |
+| 300 ranks | 55% | 36% |
+| 1,000 ranks | 35% | 25% |
+
+- **Fighters keep their balance.** Every den in the [country table](economy.md#country-opens-slowly) comes out the same for them, except that two complete newcomers no longer get lucky against three Holt hounds.
+- **Healers in company lose almost nothing:** about 630 ranks after a year at five hours a week, against 644.
+- **A Healer who is always alone pays for it:** about 280 ranks after a year, against 350, and little left to hunt alone by 650.
+- **What a wayfarer does instead.** Raising. In the same fight with three gloam hounds, a wayfarer who only mends brings the group home 22% of the time today. With ten ranks of Raising, under the new rule, it is 63%.
 
 ### Creator decision: anyone may receive any number of shares
 

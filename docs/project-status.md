@@ -16,7 +16,7 @@
 
 **Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares).
 
-**Three questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, Healers in short fights, and wayfarers who help by fighting.
+**Two questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, and Healers in short fights. A [proposal to make blows harder to land for wayfarers](decisions.md#creator-direction-a-wayfarer-is-a-healer-not-a-fighter) waits for your go-ahead.
 
 **Mac playtest route (about 15 minutes, by day; F3 shows your position).**
 1. In GitHub Desktop switch to the branch `claude/upbeat-keller-ry2agg`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
