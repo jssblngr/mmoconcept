@@ -11,6 +11,7 @@ uniform vec4 low[16];
 varying vec2 world_xz;
 varying float height;
 #include "res://art/patches.gdshaderinc"
+#include "res://world/room.gdshaderinc"
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -24,6 +25,8 @@ void vertex() {
 	// The far ones go first here, later there, so the meadow thins out.
 	float ends = reach * mix(.5, 1., patch_hash(floor(root.xz * 9.)));
 	float keep = 1. - smoothstep(ends - 5., ends, distance(root.xz, walker.xz));
+	// Nothing stands over an open cellar, or on the lip cut away before it.
+	if (over_room(root, CAMERA_POSITION_WORLD)) keep = 0.;
 	float flat_ = 0.;
 	for (int i = 0; i < 16; i++) {
 		if (low[i].z > 0.) flat_ = max(flat_, 1. - smoothstep(low[i].z * .7, low[i].z, distance(root.xz, low[i].xy)));

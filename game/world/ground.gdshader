@@ -12,6 +12,7 @@ render_mode cull_disabled;
 uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+#include "res://world/room.gdshaderinc"
 uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
 varying vec2 local;
@@ -113,6 +114,7 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float shoal, float span) {
 }
 
 void fragment() {
+	if (over_room((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD)) discard;
 	vec2 field = world.xz * vec2(1., -1.);
 	vec2 dx = dFdx(field);
 	vec2 dy = dFdy(field);

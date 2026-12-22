@@ -10,6 +10,12 @@ const SHOTS := [
 	["pebblewick_camp",   Vector2(1473.0, 3894.0), 20.0],
 	["pebblewick_yard",   Vector2(1490.0, 3928.0), 20.0],
 	["pebblewick_lane",   Vector2(1469.0, 3964.0), 21.0],
+	["mayor_lane",        Vector2(1424,3971), 18.0],
+	["mayor_hall",        Vector2(1424,3978), 18.0],
+	["mayor_stairs",      Vector2(1419.3,3981), 18.0],
+	["mayor_study",       Vector2(1424,3982), 18.0, 1],
+	["mayor_cellar",      Vector2(1424,3982), 18.0, -1],
+	["mayor_well",        Vector2(1428.7,3983), 18.0, -1],
 	["tavern_porch",      Vector2(1471.15,3967.38), 18.0],
 	["tavern_room",       Vector2(1474,3978), 18.0],
 	["grain_sheds",      Vector2(1521,3994), 18.0],
@@ -54,6 +60,7 @@ func run():
 			continue
 		var at: Vector2 = shot[1]
 		var zoom: float = shot[2]
+		scene.motion.storey = shot[3] if shot.size()>3 else 0
 		scene.motion.point = at
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)
@@ -87,7 +94,7 @@ func run():
 			scene.zoom = zoom
 			# Settle the lift at this location before capturing the view.
 			scene.vista.update(at,10.0)
-		if name_.begins_with("tavern_"):
+		if name_.begins_with("tavern_") or name_.begins_with("mayor_"):
 			await create_timer(.3).timeout
 		for _f in 3:
 			await process_frame

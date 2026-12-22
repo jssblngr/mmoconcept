@@ -63,6 +63,7 @@ class Guest:
 	var tending := false
 	var step_origin := Vector2.ZERO
 	var moved_tick := -1
+	var step_level := 0
 	var intent := Vector2.ZERO
 	var changed := true
 	var dirty := true
@@ -80,13 +81,15 @@ class Guest:
 		fight.motion.velocity = Vector2.ZERO
 
 	func threatened() -> bool:
+		if fight.motion.storey!=0:
+			return false
 		for s in fight.spiders:
 			if s.alert and s.health>0 and s.point.distance_to(fight.motion.point)<8:
 				return true
 		return false
 
 	func safe() -> bool:
-		return fight.motion.point.distance_to(fight.motion.map.font_point())<=REST and not threatened()
+		return fight.motion.storey==0 and fight.motion.point.distance_to(fight.motion.map.font_point())<=REST and not threatened()
 
 # The second argument is either the legacy friends flag or a directory path.
 func _init(map,place=false):
@@ -183,7 +186,7 @@ func tell(who: String,line: String,urgent:=false):
 func checkpoint(g: Guest):
 	var p = g.fight.player
 	# A fall deepens while lying (0.40); save it a whole point at a time.
-	var state := [g.fight.motion.point,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet,floori(Care.depth(p))]
+	var state := [g.fight.motion.point,g.fight.motion.storey,p.facing,p.health,p.balance,p.cooldown,p.spirit,p.quiet,floori(Care.depth(p))]
 	if not g.dirty and state==g.saved:
 		return
 	var start := Time.get_ticks_usec()
@@ -297,7 +300,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="gather":
 		for n in drops.keys():
 			var b = drops[n]
-			if f.motion.point.distance_to(b.point)<4.75:
+			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
 				g.halt()
 				for item in b.items:
 					g.book.add(item)
@@ -328,7 +331,7 @@ const COMPANY := 6.0
 func context(g: Guest) -> Dictionary:
 	var near := 0
 	for other in people.values():
-		if other!=g and other.peer and other.fight.player.health>0 and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
+		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
 	return {"company":near,"hour":clock.hour,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
 
@@ -336,6 +339,8 @@ func context(g: Guest) -> Dictionary:
 # on while they stay close, even if somebody else strolls nearer.
 func in_talk(g: Guest,id: String) -> bool:
 	var p: Vector2 = g.fight.motion.point
+	if g.fight.motion.storey!=0:
+		return false
 	return Residents.within(p,id) if g.speaker==id else Residents.nearest(p)==id
 
 func remember(kind: String,words: Dictionary):
@@ -357,7 +362,7 @@ func live():
 		if not g.peer:
 			continue
 		var p: Vector2 = g.fight.motion.point
-		if g.fight.player.health>0:
+		if g.fight.player.health>0 and g.fight.motion.storey==0:
 			near.append(p)
 		if g.speaker:
 			held[g.speaker] = p
@@ -376,7 +381,7 @@ func advance(s):
 	var choice := ""
 	for who in people:
 		var f = people[who].fight
-		if f.player.health<=0:
+		if f.player.health<=0 or f.motion.storey!=0:
 			continue
 		var p: Vector2 = f.motion.point
 		var d: float = p.distance_to(s.point)
@@ -419,7 +424,7 @@ func taunting(s) -> String:
 	var found := ""
 	for who in people:
 		var f = people[who].fight
-		if f.player.health<=0 or f.player.taunt<=0:
+		if f.motion.storey!=0 or f.player.health<=0 or f.player.taunt<=0:
 			continue
 		var d: float = f.motion.point.distance_to(s.point)
 		if d<=f.player.taunt and d<best:
@@ -432,7 +437,7 @@ func award(s,finisher):
 		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
-		if g.fight.motion.point.distance_to(s.point)>9:
+		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>9:
 			continue
 		var first: bool = g.book.practice==0
 		var kept: int = sharing.divert(who,s.definition,g.book.gain_for(s.definition))
@@ -498,7 +503,7 @@ func step():
 			checkpoint(g)
 			people.erase(who)
 			continue
-		if g.speaker and (not Residents.within(g.fight.motion.point,g.speaker) or g.threatened() or g.fight.player.health<=0):
+		if g.speaker and (not in_talk(g,g.speaker) or g.threatened() or g.fight.player.health<=0):
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
@@ -511,6 +516,7 @@ func step():
 		if g.fight.player.health>0:
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
+			g.step_level = m.storey
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
 			m.block(origin,neighbors(g,true))
 			if m.point!=origin:
@@ -629,7 +635,7 @@ func helpers():
 			continue
 		var reaches := []
 		for other in people.values():
-			if other!=g and other.peer and other.fight.care.equipped(other.book) and other.fight.motion.point.distance_to(g.fight.motion.point)<=HELP_NEAR:
+			if other!=g and other.peer and other.fight.care.equipped(other.book) and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=HELP_NEAR:
 				reaches.append(other.fight.player.raise_depth)
 		p.help = Care.combined(reaches)
 		var band: int = Care.band(p)
@@ -717,7 +723,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey]
 		if viewer and g!=viewer:
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).
@@ -741,10 +747,11 @@ func neighbors(guest,reserve:=false) -> Array:
 	var points := []
 	for g in people.values():
 		if g!=guest:
-			points.append(g.fight.motion.point)
+			if guest.fight.motion.shares_space(g.fight.motion):
+				points.append(g.fight.motion.point)
 			# A provisional step into a creature can still be pushed back
 			# during contact. Don't let a following ally claim that space.
-			if reserve and g.moved_tick==tick:
+			if reserve and g.moved_tick==tick and guest.fight.motion.map.connected(guest.fight.motion.point,guest.fight.motion.storey,g.step_origin,g.step_level):
 				points.append(g.step_origin)
 	return points
 
@@ -765,7 +772,7 @@ func pull(g: Guest):
 	var partner: Guest
 	for other in people.values():
 		var d: float = m.point.distance_to(other.fight.motion.point)
-		if other!=g and d<best:
+		if other!=g and other.fight.motion.storey==m.storey and d<best:
 			partner = other
 			best = d
 	if not partner or tick-maxi(g.pulled,partner.pulled)<120:
@@ -777,7 +784,7 @@ func pull(g: Guest):
 		if not m.clear_spot(spot):
 			return
 		for other in people.values():
-			if other!=g and other!=partner and spot.distance_to(other.fight.motion.point)<m.BODY:
+			if other!=g and other!=partner and m.shares_space(other.fight.motion) and spot.distance_to(other.fight.motion.point)<m.BODY:
 				return
 	var old: Vector2 = m.point
 	m.point = dest.point

@@ -1,5 +1,15 @@
 # Playtests and regression checks
 
+## Mayor’s house
+
+The house test steers a server traveller through the back of the ground floor and to the centre of both other floors. It reverses on each stair, rejoins mid-flight and in each room, checks barriers, and uses two independent viewers. With a second traveller at the same coordinates it checks collision, healing, pulling, packed snapshots and prediction. A separate five-floor fixture checks additional flights above and below ground.
+
+From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/mayors_house.gd`. Render with `godot --resolution 1280x720 -s tests/penobay_views.gd -- mayor_lane mayor_hall mayor_stairs mayor_study mayor_cellar mayor_well` on a graphical display.
+
+**Linux results.** Godot 4.7.2 passed the seven core suites and `sh tools/life.sh` before and after the change. The 236-tile bake, workshop, chunking, tavern, mayor’s house, respawn, departure, raising, group, accounts, sharing, wire, select, shared and online checks passed. One workshop run reported a headless renderer error. The isolated rerun was clean. The online test client still reports the known shutdown warnings. Software captures show the cutaway at play zoom.
+
+**Mac check.** Enter through the teal doors northwest of the Font. Cross the hall behind the benches. From the entrance climb the left staircase, walk across the study, then come down the same way. Descend the right staircase into the cellar. Try reversing, saving halfway and using **V** at both landings. With a friend, stand directly above each other, then meet on the stairs. Watch for foot sliding, a distracting view change at the midpoint and stalls on first entry. Check frame pacing on the M1 Air.
+
 ## Creator feedback
 
 | Revision | Observation and response |
@@ -1154,3 +1164,19 @@ The night figures include shadows from the nearest fire. Setting `CASTS` to 0 in
 **Renders inspected:** the cottage by day and night, camp, torches, green, tavern room, both coves from the beach, and the three viewpoints between morning and moonlight.
 
 **Still to play on Mac.** Frame rate at full screen at night beside Bram's fire and on the green, and on the bluff. Whether the flicker is comfortable. How walking along the brink feels. Whether the thatch and white walls sit well beside the older cottages.
+
+## 0.44.1 · Both lines of work together
+
+**What was checked on Linux (Godot 4.7.2).** The 236-tile bake reports no problems. These pass on the joined version:
+
+- the seven gameplay suites and `sh tools/life.sh`
+- `mayors_house`, `folk`, `hearths`, `tavern`, `outlook`, `landscape`, `chunking`, `workshop`, `content`, `muse` and the other current suites
+- `accounts`, `sharing`, `select`, `wire`, `sh tools/shared.sh` and `sh tools/online.sh`
+
+Four suites for the old map still fail exactly as they did in 0.44: `relief` 18, `walls` 5, `west` 220 and `expedition` 13. `roles` and `characters` were not run.
+
+**New checks.** `folk` now stands a traveller on each floor of the mayor's house with a resident at the same spot. The resident is in the way on the ground floor only, and can be spoken to from the street only.
+
+**Pictures looked at.** The mayor's house from the lane and on its three floors, at noon, 16:00 and 21:30. These use a software renderer, so they show how it looks and not how fast it runs.
+
+**Needs the Mac.** Frame rate at night in the hall and by the torch at the door. The 0.42.3 and 0.44 Mac checks still stand.

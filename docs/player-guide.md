@@ -77,7 +77,11 @@ Some hosts let you ask residents questions of your own. If so, a box under the c
 In Pebblewick
 -------------
 
-Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently. Other buildings are still closed.
+Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently.
+
+Take the northwest fork from the font. Pass the notice board and walk through the teal doors of the mayor’s house. Facing in, the **left staircase** leads up to the study. The **right staircase** leads down to the cellar. Each connects to the main hall, so retrace your steps to return. Walk normally and the view follows you. Press **V** to change the angle. You can save on the stairs.
+
+Companions on another floor appear when you reach their level or meet them on the same staircase. Move to their floor before trying to heal or pull them.
 
 Use the page arrow in a full satchel to reach the rest of your gear. At Nib, **More goods** shows the next things you can sell. You can keep a hide for a teacher while selling something else.
 

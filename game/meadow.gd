@@ -215,7 +215,7 @@ func lay(count: int) -> bool:
 			continue
 		else:
 			cell = LEAVES[int(tone*3)%3]
-		if not coast.motion.clear_spot(p):
+		if not coast.motion.clear_spot(p,0):
 			if kind!=Ground.CLIFF:
 				continue
 		var at: Vector3 = coast.land.at(p.x,p.y,-.02)

@@ -386,7 +386,7 @@ func footing(p: Vector2) -> float:
 	return 1.5 if motion.map.kind_at(p)==0 else 1.0
 
 func open_at(p: Vector2) -> bool:
-	if not motion.clear_spot(p):
+	if not motion.clear_spot(p,0):
 		return false
 	for o: Vector3 in motion.bodies:
 		if Vector2(o.x,o.y).distance_squared_to(p)<o.z*o.z:
@@ -396,7 +396,7 @@ func open_at(p: Vector2) -> bool:
 func clear_line(a: Vector2,b: Vector2) -> bool:
 	var n := maxi(1,ceili(a.distance_to(b)/.12))
 	for i in range(1,n+1):
-		if not motion.clear_spot(a.lerp(b,float(i)/n)):
+		if not motion.clear_spot(a.lerp(b,float(i)/n),0):
 			return false
 	return true
 

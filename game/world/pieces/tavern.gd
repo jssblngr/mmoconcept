@@ -1,5 +1,5 @@
 @tool
-extends "res://world/prop.gd"
+extends "res://world/pieces/walk_in.gd"
 
 # A raised floor in the same coordinate system as the porch. Use the
 # workshop's level platform and wall shapes for solo, prediction and host.
@@ -27,90 +27,14 @@ func automatic() -> Array:
 	row(out,Vector2(2.61,-1.9),Vector2(2.61,-1.0),.29)
 	return out
 
-func row(out: Array,a: Vector2,b: Vector2,r:=.1):
-	var steps := ceili(a.distance_to(b)/.34)
-	for i in steps+1:
-		var p := a.lerp(b,float(i)/steps)
-		out.append(Vector3(p.x,p.y,r))
-
-var stream: Node
-var shell: MeshInstance3D
-var room: MeshInstance3D
-var reveal := 0.0
-var opened := false
-
 func _ready():
-	super()
-	set_process(false)
-	if Engine.is_editor_hint():
-		return
-	# Only streamed client tiles have a local viewer. The editor, server
-	# and footprint bake never need the room mesh or a camera.
-	stream = get_parent()
-	while stream and not stream.has_method("focus"):
-		stream = stream.get_parent()
-	if not stream:
-		return
-	shell = $Model.find_children("*","MeshInstance3D",true,false)[0] if not $Model is MeshInstance3D else $Model
-	var skin := ShaderMaterial.new()
-	skin.shader = preload("res://world/pieces/cutaway.gdshader")
-	skin.set_shader_parameter("paint",shell.get_active_material(0).albedo_texture)
-	shell.material_override = skin
-	room = MeshInstance3D.new()
-	room.visible = false
-	add_child(room)
-	set_process(true)
-	_process(1.0)
+	prepare(HALF,5.4)
 
-func _process(dt: float):
-	if not stream:
-		return
-	var p: Vector2 = stream.focus()
-	var local := to_local(Vector3(p.x,global_position.y,-p.y))
-	var x := absf(local.x)
-	var z := absf(local.z)
-	# Open on either porch before the awning can cover the player. A
-	# wider exit margin prevents flicker when steering near the threshold.
-	var margin := .38 if opened else 0.0
-	opened = (x<HALF.x+margin and z<HALF.y+margin) or (x<1.45+margin and z<4.85+margin)
-	# Beyond the rear porch the roof can still hide someone walking
-	# away. Test the local viewer's orthographic sight line as well.
-	var camera := get_viewport().get_camera_3d()
-	if not opened and camera and x<15 and z<15:
-		var eye := global_basis.inverse()*camera.global_basis.z
-		var roof := AABB(Vector3(-HALF.x,0,-HALF.y),Vector3(2*HALF.x,5.4,2*HALF.y))
-		opened = roof.grow(margin).intersects_ray(local+Vector3.UP*.45,eye)!=null
-	var next := move_toward(reveal,1.0 if opened else 0.0,dt*5.0)
-	if next==reveal:
-		return
-	reveal = next
-	if reveal>0 and not room.mesh:
-		room.mesh = interior()
-		var fire := preload("res://world/pieces/flame.gd").new()
-		fire.name = "_Flame"
-		fire.position = Vector3(2.52,.29,-1.45)
-		fire.bed = .17
-		fire.smoke = 0
-		fire.embers = 5
-		room.add_child(fire)
-	room.visible = reveal>0
-	shell.visible = reveal<1
-	shell.material_override.set_shader_parameter("reveal",reveal)
-
-# Build the room as a single coloured mesh the first time anyone enters.
-var batch: SurfaceTool
-func box(x: float,y: float,z: float,w: float,h: float,d: float,colour: String):
-	var arrays := BoxMesh.new().get_mesh_arrays()
-	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-	for i in arrays[Mesh.ARRAY_INDEX]:
-		batch.set_color(Color(colour))
-		batch.set_normal(normals[i])
-		batch.add_vertex(Vector3(x,y,z)+vertices[i]*Vector3(w,h,d))
+func on_porch(local: Vector3,margin: float) -> bool:
+	return absf(local.x)<1.45+margin and absf(local.z)<4.85+margin
 
 func interior() -> ArrayMesh:
-	batch = SurfaceTool.new()
-	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	start_mesh()
 	var oak := "603927"
 	var trim := "402a22"
 	var brass := "dda44c"
@@ -164,10 +88,11 @@ func interior() -> ArrayMesh:
 	for j in 5:
 		box(2.49,.255,-1.83+j*.19,.17,.05+.03*(j%2),.16,"8a2f16" if j%2 else "b8501c")
 	box(2.67,.97,-1.45,.72,.14,1.42,oak)
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	batch.set_material(mat)
-	var result := batch.commit()
-	batch = null
-	return result
+	var fire := preload("res://world/pieces/flame.gd").new()
+	fire.name = "_Flame"
+	fire.position = Vector3(2.52,.29,-1.45)
+	fire.bed = .17
+	fire.smoke = 0
+	fire.embers = 5
+	room.add_child(fire)
+	return finish_mesh()

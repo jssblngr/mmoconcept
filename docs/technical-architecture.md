@@ -209,6 +209,14 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **Protocol and save migration.** Version **0.42.0**, **protocol 12**, **archive 11**. [archive.gd](../game/archive.gd), [wardrobe.gd](../game/wardrobe.gd), and [server/vault.gd](../game/server/vault.gd) widen coordinate bounds to `[-50000, 50000]` and cleanly relocate any archive `< 11` to Pebblewick's Font (`Motion.START`) while preserving all training, clothing, glints, and discoveries.
 
+## 0.42.3 · Stacked interiors
+
+The tile bake stores a building plan alongside ordinary ramps. Each loaded tile reconstructs the [flights and per-floor collision segments](../game/world/floor_plan.gd). The server reads the same plan as solo movement and client prediction. The shared map contains no viewer state.
+
+A traveller’s position now includes `Motion.storey`. On a flight both levels use the same continuous slope. The floor changes at the midpoint, including on reversal or rollback. The local cutaway switches rooms there. Occupancy and healing checks distinguish floors and allow contact across the midpoint of a single flight. Creatures remain at street level. The mayor’s house is the first authored example.
+
+Protocol 15 adds one signed byte at snapshot row index 26. Clients still send steering only. Prediction restores the server floor before replaying inputs. Archive 11 adds an optional signed `state.storey`, defaulting to ground level for earlier saves. Missing floors fall back to street-level placement. Departure, reset and regional travel clear the floor.
+
 ## 0.43 · The hour, the residents' day and the look
 
 **Protocol 15.** Each snapshot adds the hour and a row for every resident within 50 m (place, heading, walking, solid; 11 bytes each). `S_MURMUR` carries what residents say aloud to travellers within 16 m. `S_ENTERED` says whether open questions are offered. The archive is unchanged at 11. Bake version 7 no longer bakes residents into the collision map.
@@ -237,3 +245,11 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 **Building in code.** [forge.gd](../game/world/pieces/forge.gd) joins boxes, beams, slabs and plates into one coloured mesh. [cottage.gd](../game/world/pieces/cottage.gd), [weaving.gd](../game/world/pieces/weaving.gd), [torch.gd](../game/world/pieces/torch.gd) and [crags.gd](../game/world/pieces/crags.gd) use it, so new props need no downloaded models.
 
 **Cliffs.** [landscape.py](../tools/penobay/landscape.py) lists three sites in `CLIFFS`, each with its edge, headland and cove. `sculpt` reshapes the region's relief, which has a post every 8 m. `face` then paints the steep ground as cliff, which blocks walking, and adds up to 4 m of one-metre detail in each tile's height picture so that the lip is sharp. It also closes ground that the camera could not see. `crags` in [build_world.py](../tools/penobay/build_world.py) adds rock columns, fallen blocks and stacks as one mesh for each 48 m square. The ground and the crags share one rock pattern, [cliff.gdshaderinc](../game/art/cliff.gdshaderinc).
+
+## 0.44.1 · Stacked floors meet the living village
+
+**Protocol 17.** 0.42.3 and 0.43 each used protocol 15 for different messages, so the joined build takes a new number. A traveller's row ends with the storey byte; the hour and the residents follow the creatures as in 0.43.
+
+**Residents keep to storey 0.** Their bodies, their walks and their conversations ignore anyone on another floor. The server decides this, as it does everything else.
+
+**One rule for the open cellar.** [room.gdshaderinc](../game/world/room.gdshaderinc) holds the test for what lies over an open room. The ground and the meadow both use it, so plants vanish exactly where the ground does.

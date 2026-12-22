@@ -357,7 +357,7 @@ def populate_world(builders, land):
     marker("resident", 1471.0, 3966.0, "Orris", 0, {"resident": "host"})
 
     # Unofficial Mayor's House (NW of Village Green) + Notice Board + Fenced Garden
-    prop("res://props/buildings/cottage_b.tscn", 1424.0, 3982.0, 12, 1.5, "MayorsHouse")
+    prop("res://props/buildings/mayors_house.tscn", 1424.0, 3982.0, 0, 1.0, "MayorsHouse", y=3.92)
     prop("res://props/village/signpost.tscn",    1420.0, 3968.0, 20, 1.0, "NoticeBoard")
     def fence(x, z, yaw, count):
         angle = math.radians(yaw)

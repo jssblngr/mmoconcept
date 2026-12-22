@@ -53,12 +53,21 @@ const KINDS := {
 		"panes":[["+z",-2.75,1.52,3.03,"wide"],["+z",1.15,1.52,3.03,"wide"],["+z",2.95,1.52,3.03,"wide"],
 			["-z",-1.7,1.52,3.03,"wide"],["-z",1.9,1.52,3.03,"wide"],["+x",0.0,3.8,4.33,"small"],["-x",1.75,1.5,4.33,"wide"],
 			["+z",1.55,4.41,2.385,"small"]]},
+	"res://props/buildings/mayors_house.tscn":{
+		"lights":[[Vector3(0,2.3,8.4),LAMP,3.8,11.0,.02,0.0],[Vector3(0,2.5,-1),LAMP,3.4,10.0,.02,0.0],
+			[Vector3(0,5.7,-2),LAMP,3.4,10.0,.02,0.0],[Vector3(0,-.9,-3),LAMP,3.4,9.0,.03,0.0]],
+		"panes":[
+			["+z",-4.0,1.8,7.135,"leaded"],["+z",-4.0,4.8,7.135,"leaded"],["+z",4.0,1.8,7.135,"leaded"],["+z",4.0,4.8,7.135,"leaded"],["+x",-5.25,1.8,6.135,"leaded"],
+			["+x",-5.25,4.8,6.135,"leaded"],["+x",-1.75,1.8,6.135,"leaded"],["+x",-1.75,4.8,6.135,"leaded"],["+x",1.75,1.8,6.135,"leaded"],["+x",1.75,4.8,6.135,"leaded"],
+			["+x",5.25,1.8,6.135,"leaded"],["+x",5.25,4.8,6.135,"leaded"],["-z",-4.0,1.8,7.135,"leaded"],["-z",-4.0,4.8,7.135,"leaded"],["-z",4.0,1.8,7.135,"leaded"],
+			["-z",4.0,4.8,7.135,"leaded"],["-x",-5.25,1.8,6.135,"leaded"],["-x",-5.25,4.8,6.135,"leaded"],["-x",-1.75,1.8,6.135,"leaded"],["-x",-1.75,4.8,6.135,"leaded"],
+			["-x",1.75,1.8,6.135,"leaded"],["-x",1.75,4.8,6.135,"leaded"],["-x",5.25,1.8,6.135,"leaded"],["-x",5.25,4.8,6.135,"leaded"],["+z",0.0,5.0,7.135,"leaded"]]},
 	"res://props/buildings/cottage_c.tscn":{"lights":[[Vector3(0,1.9,2.9),LAMP,3.6,10.0,.02,0.0]]},
 	"res://props/buildings/stilt_hut.tscn":{"lights":[[Vector3(0,1.8,1.6),LAMP,2.6,9.0,.02,0.0]]},
 	"res://props/buildings/smithy.tscn":{"lights":[[Vector3(0,1.4,.6),EMBER,3.0,9.0,.12,.2]]},
 }
 # Half width, height below the middle, height above it, rounding.
-const SHAPES := {"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
+const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
 const FONT := [Vector3(0,1.5,0),SPRING,2.6,10.0,.05,0.0]
 
 var coast

@@ -412,7 +412,7 @@ func save() -> bool:
 		var p = fight.player
 		var point: Vector2 = fight.motion.point
 		# Retain a zero pulse timer for readers of the original v3 format.
-		checkpoint = {"x":point.x,"n":point.y,"dx":p.facing.x,"dn":p.facing.y,
+		checkpoint = {"x":point.x,"n":point.y,"storey":fight.motion.storey,"dx":p.facing.x,"dn":p.facing.y,
 			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
@@ -581,7 +581,7 @@ func restore_record(data):
 		# wake at Pebblewick's font with everything else kept.
 		if data.version<11:
 			spot = fight.motion.START
-		fight.motion.point = fight.motion.resume(spot)
+		fight.motion.point = fight.motion.resume(spot,int(c.get("storey",0)) if data.version>=11 else 0)
 		var p = fight.player
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)

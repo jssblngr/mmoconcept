@@ -28,6 +28,20 @@ func _ready():
 		add_child(Ground.node(tile.posts,tile.kinds))
 		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
+# All nine patches of this tile share one material. Let the local cutaway
+# expose the stairwell and the room below the terrain without changing
+# the height field used by movement or neighbouring tiles.
+func cut_ground(area: Vector4,base: float):
+	var ground := get_node_or_null("Ground")
+	if ground:
+		var mat: ShaderMaterial = ground.get_child(0).material_override
+		mat.set_shader_parameter("room_bounds",area)
+		mat.set_shader_parameter("room_floor",base)
+	var viewer = get_parent().get("coast") if get_parent() else null
+	if viewer and viewer.get("meadow"):
+		viewer.meadow.look.set_shader_parameter("room_bounds",area+Vector4(0,0,.4,.4) if area.z>0 else area)
+		viewer.meadow.look.set_shader_parameter("room_floor",base)
+
 # Editor: redraw when a picture changes on disk, for example after painting
 # it in another app and coming back.
 func _process(dt: float):

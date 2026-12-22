@@ -1,4 +1,17 @@
-# The Clearing · POC 0.44.0 · Firelight and cliffs
+# The Clearing · POC 0.44.1 · Firelight and cliffs, with the mayor's house
+
+## 0.44.1 · Both lines of work together · 22 December
+
+The mayor's house and stacked floors (0.42.3, on `main`) and the living village (0.43 and 0.44, on `claude/beautiful-cerf-j6ya7j`) were built side by side. This version joins them on the branch. `main` is unchanged.
+
+**Host and players update together:** `0.44.1`, protocol 17, tile check `d5b9e6882853`, archive 11. Saves from either line load.
+
+- The [mayor's house](art/alive/mayor-night.jpg) has lit windows, a porch lamp and a lamp on each floor after dark.
+- Its pale walls are drawn slightly darker, because the brighter 0.43 sun bleached them at noon.
+- Meadow plants clear away over the open cellar.
+- Residents belong to the street: they don't bump into, talk to or wait for anyone upstairs or in the cellar.
+
+**Mac playtest.** Do the 0.44 route below, then the [mayor's house check](playtesting.md#mayors-house) once by day and once at about 21.
 
 ## 0.44 · Firelight and cliffs · 22 December
 
@@ -39,12 +52,19 @@
 
 **Not tested here.** Frame rate on the M1 Air, a real AI service, and how any of it feels. [Checks](playtesting.md#043--a-living-pebblewick).
 
+## 0.42.3 · Three floors in Pebblewick
+
+**Creator feedback.** The previous gallery left no walkable room underneath it. Complex buildings need full floors above one another, including basements.
+
+**First walk.** Take the northwest lane from the Font past the notice board to the [mayor’s house](art/penobay/mayor_lane.jpg). In the [hall](art/penobay/mayor_hall.jpg), walk behind the benches. Take the [west stairs](art/penobay/mayor_stairs.jpg) to the [study](art/penobay/mayor_study.jpg) and come back the same way. Take the east stairs down to the [cellar](art/penobay/mayor_cellar.jpg). Try standing in the centre of each room while a friend stays on the runner below or above you.
+
+Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
 ## 0.42.2 · The grain sheds and the Healer trial
 
 **Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.
 
-**Playtest.** Host and players need 0.42.2 together (protocol 14, map `eb60fdb656b2`, archive 11). The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
+**Playtest.** The original grain sheds build used map `eb60fdb656b2`. The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
 
 **First walk.** Go northeast from the font through the malt yard to the [two grain sheds](art/penobay/grain_sheds.jpg). Try one grey rat and one brown rat separately. Stop at Bram and Ena before setting out. With two friends, follow the north beach to Moonpool. Have them take separate shore stones while you stand at the spring. Cross and follow the lanterns to [Pip’s pool](art/penobay/growing_pool.jpg). Take a moonstone back to Sella. [Measurements and checks](playtesting.md#0422--the-grain-sheds-and-the-healer-trial).
 

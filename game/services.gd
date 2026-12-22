@@ -12,6 +12,7 @@ static var chance := RandomNumberGenerator.new()
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	motion.storey = 0
 	motion.point = motion.START
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
@@ -174,6 +175,7 @@ static func unpick(book,key: String) -> Dictionary:
 		result.message = book.unlearn()
 		if result.message==u.done and book.fight:
 			var motion = book.fight.motion
+			motion.storey = 0
 			motion.point = motion.START
 			motion.velocity = Vector2.ZERO
 			book.fight.care.release()

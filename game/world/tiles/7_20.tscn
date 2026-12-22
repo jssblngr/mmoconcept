@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cylxocmc4xqvu" path="res://props/goods/wine_barrel.tscn" id="17_r17"]
 [ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="18_r18"]
 [ext_resource type="PackedScene" uid="uid://csdhs2y2qltrn" path="res://props/goods/lantern.tscn" id="19_r19"]
-[ext_resource type="PackedScene" uid="uid://cvksnjfaxlmld" path="res://props/buildings/cottage_b.tscn" id="20_r20"]
+[ext_resource type="PackedScene" path="res://props/buildings/mayors_house.tscn" id="20_r20"]
 [ext_resource type="PackedScene" uid="uid://dbep1t2fnhqtg" path="res://props/village/fence_wood.tscn" id="21_r21"]
 [ext_resource type="PackedScene" uid="uid://cn8r1p5dypo0j" path="res://props/plants/fern_a.tscn" id="22_r22"]
 [ext_resource type="PackedScene" uid="uid://c4k3a33q65y8q" path="res://props/village/archery_range.tscn" id="23_r23"]
@@ -497,7 +497,7 @@ transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 126.00, 4.47, -129.50)
 
 [node name="MayorsHouse" type="Node3D" parent="Props" unique_id=85714401 instance=ExtResource("20_r20")]
-transform = Transform3D(1.46722, 0, 0.31187, 0, 1.50000, 0, -0.31187, 0, 1.46722, 80.00, 3.79, -142.00)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 80.00, 3.92, -142.00)
 
 [node name="NoticeBoard" type="Node3D" parent="Props" unique_id=1836972281 instance=ExtResource("14_r14")]
 transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969, 76.00, 3.70, -128.00)

@@ -261,6 +261,21 @@ func shared_play():
 	check(w.action(a,2,"meet","host","").is_empty(),"and not where he usually is")
 	w.step()
 	check(a.speaker=="","walking off ends it")
+	# Upstairs and in the cellar nobody meets the people of the street.
+	var hall := Vector2(1424,3982)
+	var m = a.fight.motion
+	orris.place = hall
+	m.point = hall+Vector2(1.2,0)
+	for level in [-1,0,1]:
+		m.storey = level
+		m.bodies = [Vector3(hall.x,hall.y,.5)]
+		check(m.clear_spot(m.point),"room to stand on floor %d" % level)
+		check((m.constrain(hall+Vector2(.6,0),hall+Vector2(.2,0)).distance_to(hall)<.45)==(level!=0),"a resident is in the way on the ground floor only, not on %d" % level)
+		check(w.action(a,3+level+1,"meet","host","").has("message")==(level==0),"and is spoken to from the ground floor only, not from %d" % level)
+	m.storey = 1
+	w.step()
+	check(a.speaker=="","climbing the stairs ends a conversation")
+	m.storey = 0
 	# Deeds worth repeating.
 	w.remember("hunt",{"who":"Mara","beast":"gloam hound"})
 	w.remember("hunt",{"who":"Mara","beast":"gloam hound"})

@@ -110,7 +110,7 @@ func select_patient(f,heading: Vector2,patients: Array):
 	var patient
 	var best := .86
 	for other in patients:
-		if other==f or other.player.health>=other.player.vitality:
+		if other==f or not f.motion.shares_space(other.motion) or other.player.health>=other.player.vitality:
 			continue
 		var delta: Vector2 = other.motion.point-f.motion.point
 		var score := heading.dot(delta.normalized())
@@ -244,7 +244,7 @@ func spread(f,patient,patients: Array,amount: float):
 	if p.circle_radius<=0 or amount<=0:
 		return
 	for other in patients:
-		if other==f or other==patient or other==practice_patient:
+		if other==f or other==patient or other==practice_patient or not patient.motion.shares_space(other.motion):
 			continue
 		var o = other.player
 		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
