@@ -29,7 +29,7 @@ func run():
 			root.get_texture().get_image().save_png("user://%s%d.png"%[view[0],angle])
 	scene.camera.rotation_degrees = Vector3(-scene.motion.PITCH,0,0)
 	scene.hud.hide()
-	scene.bag_button.hide()
+	scene.dock.hide()
 	scene.creatures[2].rotation.y = 1.2
 	scene.motion.point = scene.fight.at_den("HoltSouth").point
 	scene.zoom = .95

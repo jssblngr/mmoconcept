@@ -330,8 +330,14 @@ func first():
 			check(birch.of(Protocol.S_ENTERED).is_empty(),"no entry into another's traveler")
 			birch.json(["create","Fennel"])
 			await wait(func(): return birch.of(Protocol.S_CHARACTERS).size()>1)
+			# Ember counts Fennel as a friend, and hears of the arrival.
+			ash2.json(["friend","Fennel"])
+			await wait(func(): return ash2.of(Protocol.S_ROSTER).any(func(e): return e.friends==["Fennel"]))
 			birch.json(["enter","Fennel"])
 			await wait(func(): return birch.of(Protocol.S_ENTERED).size()>0)
+			await wait(func(): return ash2.of(Protocol.S_NOTICE).any(func(n): return "Fennel has arrived" in n[1]))
+			check(ash2.of(Protocol.S_NOTICE).filter(func(n): return "Fennel has arrived" in n[1]).size()==1,"a friend's arrival is told")
+			check(not birch.of(Protocol.S_NOTICE).any(func(n): return "Ember" in n[1] and "friend" in n[1]) and birch.of(Protocol.S_ROSTER).all(func(e): return e.friends==[]),"nobody learns who added them")
 			# Malformed and hostile messages after sign-in. The server
 			# ignores them, and repeated abuse ends the session.
 			birch.raw(PackedByteArray([99,1,2,3]))
@@ -354,6 +360,19 @@ func first():
 			for entry in birch.of(Protocol.S_ROSTER):
 				roster = entry.names==["Ember","Fennel"] and not "ash" in JSON.stringify(entry) and not "point" in JSON.stringify(entry)
 			check(roster,"player list names travelers only")
+			# Friends (0.47): private to the account that keeps them.
+			birch.json(["friend","Ember"])
+			await wait(func(): return birch.of(Protocol.S_ROSTER).any(func(e): return e.friends==["Ember"]))
+			check(birch.of(Protocol.S_ROSTER).back().friends==["Ember"],"befriend over the network")
+			await create_timer(.6).timeout
+			var told: int = birch.of(Protocol.S_NOTICE).size()
+			birch.json(["friend","../../etc"])
+			await create_timer(.6).timeout
+			birch.json(["friend",{"a":1}])
+			birch.json(["friend"])
+			await create_timer(.6).timeout
+			check(birch.state=="connected" and birch.of(Protocol.S_ROSTER).back().friends==["Ember"],"odd names change nothing")
+			check(birch.of(Protocol.S_NOTICE).slice(told).all(func(n): return not "etc" in n[1].to_lower()),"and are not repeated back")
 			for k in 900:
 				birch.raw(PackedByteArray([Protocol.C_JSON])+"[\"roster\"]".to_utf8_buffer())
 			await wait(func(): return birch.of(Protocol.S_CLOSE).size()>0,6)

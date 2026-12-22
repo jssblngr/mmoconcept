@@ -40,7 +40,7 @@ var closed := []
 var quick := ""
 var quick_step := ""
 var selected := ""
-var shares := {"names":[],"out":[],"in":[]}
+var shares := {"names":[],"out":[],"in":[],"friends":[]}
 var characters := {}
 var resolving := -1
 var resolve_left := 0.0
@@ -64,8 +64,10 @@ func start(args):
 	add_child(gate)
 	gate.build(self)
 	roster = Roster.new()
-	add_child(roster)
 	roster.build(self)
+	coast.panel.guest = roster
+	coast.panel.add_child(roster)
+	coast.dock.fit()
 	refresh_server()
 	var mp: SceneMultiplayer = multiplayer
 	mp.auth_callback = on_auth
@@ -78,7 +80,7 @@ func start(args):
 	coast.panel.request_change.connect(func(id,remove): send("wear",id,"off" if remove else "on"))
 	coast.hud.shared = true
 	coast.hud.hide()
-	coast.bag_button.hide()
+	coast.dock.hide()
 	if quick and target:
 		quick_login(quick)
 	elif target:
@@ -342,9 +344,10 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			closed = data
 		Protocol.S_ROSTER:
 			shares = data
-			if selected and selected not in shares.names:
+			if selected and selected not in shares.names and selected not in shares.get("friends",[]):
 				select("")
 			roster.refresh()
+			coast.dock.queue_redraw()
 		Protocol.S_NOTICE:
 			var kind: String = data[0]
 			if kind in ["create","enter"]:
@@ -370,8 +373,8 @@ func teardown_world():
 	coast.stone.hide()
 	coast.mend.hide()
 	coast.hud.hide()
-	coast.bag_button.hide()
-	roster.close()
+	coast.dock.hide()
+	coast.panel.who = ""
 	for other in others.values():
 		other.queue_free()
 	others.clear()
@@ -429,6 +432,12 @@ func toggle_share(name_tag: String,on: bool):
 		last_social = ["share" if on else "unshare",name_tag]
 		send_json(last_social)
 
+# A friend is a name this account keeps. It is private and one-way.
+func befriend(name_tag: String,on: bool):
+	if name_tag and online:
+		last_social = ["friend" if on else "unfriend",name_tag]
+		send_json(last_social)
+
 func sense(name_tag: String):
 	if name_tag and online:
 		last_social = ["sense",name_tag]
@@ -448,10 +457,14 @@ func slash(line: String) -> bool:
 			toggle_share(name_tag,verb=="share")
 		"sense":
 			sense(name_tag)
-		"who","travelers":
+		"friend","unfriend":
+			if not name_tag:
+				coast.fight.log_event("Select a traveler or type /"+verb+" Name")
+			befriend(name_tag,verb=="friend")
+		"who","travelers","friends":
 			roster.toggle()
 		_:
-			coast.fight.log_event("Try /share, /unshare, /sense or /who")
+			coast.fight.log_event("Try /share, /sense, /friend or /who")
 	return true
 
 # ---------------------------------------------------------------- frames
@@ -521,9 +534,10 @@ func snapshot(frame: Array):
 		coast.hero.fallen = 1 if row[3]<=0 else 0
 		coast.hero.dye(who)
 		coast.panel.actor.dye(who)
+		coast.panel.who = who
 		coast.age = 0
 		coast.hud.show()
-		coast.bag_button.show()
+		coast.dock.show()
 		lobby.arrive(who)
 		get_window().title = who+"  ·  "+server_name()
 		send_json(["roster"])
@@ -548,6 +562,7 @@ func snapshot(frame: Array):
 		if not coast.bundles.any(func(b): return b.serial==n):
 			coast.mark_bundle(frame[3][n],[])
 			coast.bundles.back().serial = n
+			coast.placed(coast.bundles.back())
 	for name_tag in others.keys():
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()

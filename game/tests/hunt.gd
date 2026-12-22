@@ -113,10 +113,14 @@ func run():
 	click.button_index=MOUSE_BUTTON_LEFT
 	click.pressed=true
 	click.position=scene.panel.ACTION.get_center()
+	# The buttons are those last drawn.
+	await process_frame
 	scene.panel._gui_input(click)
 	check(outfit.mesh!=original and book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps skins")
+	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
+	await process_frame
 	scene.panel._gui_input(click)
 	scene.open_bag()
 	var wounded: float = fight.player.health

@@ -192,7 +192,7 @@ It reads eleven names from `coast.gd` (`fight`, `hero`, `motion`, `land`, `camer
 
 **Re-fit to the Penobay Reach (22 December, on 0.45.0).** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 134 checks, 0 failures. Before the change it reported 13 failures. With the old faults put back in a scratch copy, the new trace fails 12 checks.
 
-**Merged with 0.46 (22 December).** 142 checks, 0 failures. 0.46 meant to leave the wind at the Wickless' mouth, but the code that plays the beds never asked how much rock was overhead, so it blew at full strength inside, with birds. Both now stop there, and eight new checks walk in and out. The two that matter fail on the code as it was.
+**Merged with 0.46 and 0.47 (22 December).** 142 checks, 0 failures. Satchel and ledger still sound from the new window. Its Character and Travelers pages open with the satchel's leather, and turning from page to page is silent. 0.46 meant to leave the wind at the Wickless' mouth, but the code that plays the beds never asked how much rock was overhead, so it blew at full strength inside, with birds. Both now stop there, and eight new checks walk in and out. The two that matter fail on the code as it was.
 
 | What the 13 failures were | Count | Checks |
 | --- | ---: | --- |

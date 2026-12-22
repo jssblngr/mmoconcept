@@ -8,6 +8,8 @@
 		"ledger_empty": "Visit Bram by the yard",
 		"ledger_empty_where": "south-east of {font}, by the drill yard.",
 		"sella_first_hunt": "Try the malt yard northeast of {font} before pledging as a Fighter. The old sheds beyond have teeth. For healing, ask me about Moonpool.",
-		"sella_before_path": "First, head northeast to the malt yard. Steer into a rat until it falls. Then come back to me."
+		"sella_before_path": "First, head northeast to the malt yard. Steer into a rat until it falls. Then come back to me.",
+		"satchel_full": "No room left. Sell to Nib, or ask Tarn at the pier about a larger pack.",
+		"satchel_full_largest": "No room left. Sell something to Nib or set it down."
 	}
 }

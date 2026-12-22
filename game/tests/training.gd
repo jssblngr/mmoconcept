@@ -43,8 +43,13 @@ func run():
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
-	# 0.40: compact ledger rows (five slots); Train is at the right of a row.
-	click.position = Vector2(260,100)
+	var aim := func(subject: String,verb: String):
+		for rect in panel.controls:
+			if panel.controls[rect]==[subject,verb]:
+				click.position = rect.get_center()
+				return
+		check(false,"no button to %s %s" % [verb,subject])
+	aim.call("Footwork","train")
 	panel._gui_input(click)
 	check(b.focus=="Footwork","ledger click")
 	b.absorb(20)
@@ -74,9 +79,11 @@ func run():
 	check(b.lessons.Footwork==605 and b.materials.Footwork==10,"renew and no stacking")
 	panel.queue_redraw()
 	await process_frame
-	click.position = Vector2(260,137)
+	aim.call("Footwork","remove")
 	panel._gui_input(click)
 	check("Footwork" in b.materials and panel.confirm=="Footwork","confirm before discarding")
+	await process_frame
+	aim.call("Footwork","remove")
 	panel._gui_input(click)
 	b.collect("guard","Footwork")
 	check(b.lessons.Footwork==600 and not b.focus and b.reserve==0 and p.recovery>16,"only partial rank lost")

@@ -1212,7 +1212,7 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **Linux, Godot 4.7.2.** From `game/`, `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd`: 13 failures before, 0 of 134 checks after. Route, combat, traveler, hunt, replay, settlement, respawn and `life.sh` passed before and after, with identical output from the six suites compared (all but traveler and `life.sh`). Care, water, folk and content passed after.
 
-**After merging with 0.46.** The trace: 0 of 142 checks failed. Route, combat, traveler, hunt, replay, settlement, care, night, respawn, folk, content and `life.sh` passed. The merge also fixed the wind and birds that played inside the Wickless.
+**After merging with 0.46, and again with 0.47.** The trace: 0 of 142 checks failed. Route, combat, traveler, hunt, replay, settlement, care, night, respawn, folk, content and `life.sh` passed both times, and satchel with 0.47. The merge also fixed the wind and birds that played inside the Wickless.
 
 **Not run.** `shared.sh`, `online.sh` and the account suites: only the client's sound changed, and it removes itself on the server and in headless runs. Version, protocol, map and saves are unchanged.
 
@@ -1251,3 +1251,29 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Renders inspected:** the green at new and full moon and by day, a dark field with and without a torch, the lanes at dusk, the bluff at new and full moon, the mayor's house on a dark night, the cave from outside and inside with and without a torch, its mouth at noon, dusk, full and new moon, the satchel's hand sockets, and hands on every body. `tests/night_views.gd` makes them.
 
 **Needs the Mac.** Frame rate with a torch in hand, above all in the cave. Whether the darkest night is too dark or not dark enough on a real screen. Whether **F** is a comfortable key while steering.
+
+## 0.47 · A new interface
+
+**Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#047--the-interface).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/satchel.gd` | How spaces are counted. A full satchel tops up its stacks, leaves the rest on the ground and never blocks changing clothes. Nothing is charged when there is no room. Packs cost what they say and are never swapped for a smaller one. An overfull older save loads, loses nothing and can be sold down. Setting goods down, handing them to a second traveller, and limits on litter. Selling by number key and all at once. A torch takes no space and can always be put away. The pages, their buttons and their place on three screen sizes. |
+
+Extended: `accounts` (the friends list survives a restart, stays private and never locks anyone out when damaged), `online` (friends and arrival notices over the real network, with hostile names), `select` (the Travelers page, typing in it, one window at a time), `content` (mistakes in bag data are named) and `wire` (what a client is told).
+
+**All passing on the final code:** the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, care, accounts, sharing, select, wire, training, teachers, untraining, content, identity, chat, chunking, first_ranks, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, ways, creatures, lagoon, leaks, water, departure, granary, moonstone, raising, group, shared, smooth, character_studio, night, `life.sh`, `shared.sh` and `online.sh`. The seven suites and `life.sh` also passed before the change.
+
+**Still failing as before:** `expedition` (13) and `audio/trace.gd` (13). Both describe the world before the Penobay Reach, and fail in the same places on the code from before this change. `relief`, `walls` and `west` were already failing and were not run.
+
+**Renders inspected** at 1280 by 720 and 1280 by 800: every page, an overfull satchel, conversations with eleven residents, a permanent pledge, Ommet in the world and up close, and the credits. To repeat them on a display, from `game/`:
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s tests/interface_views.gd -- client
+```
+
+**Changed while testing.** The first plan was twelve spaces with ten to a space. A simulation showed it would hardly ever fill, so it became [eight, with five to a space](decisions.md#how-soon-the-satchel-fills). Escape in a text box ended typing but kept the keyboard, so the next key was lost. It now lets go.
+
+**Needs the Mac.** Whether text and icons read well on a Retina screen, dark clothes on dark sockets above all. Frame rate with the character page open. Whether eight spaces feels right. A friend arriving while you are busy.
