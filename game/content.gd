@@ -624,7 +624,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_clothes","shops","selling","first_pay","stack","starting_bag","bags"],"the file")
+	c.only(source,["about","items","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -691,11 +691,11 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
 	return out
 
-# 0.46: how much a traveller can carry (wardrobe.gd spaces and used).
+# 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
 const MOST_SPACES := 30    # what the satchel page shows at once
 static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: Dictionary,catalogue: Dictionary):
 	out["stack"] = c.whole(source,"stack","the file",1)
-	out["starting_bag"] = c.text(source,"starting_bag","the file")
+	out["first_bag"] = c.text(source,"first_bag","the file")
 	var bags: Dictionary = c.group(source,"bags","the file")
 	var built := {}
 	for id in bags:
@@ -710,7 +710,7 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 			c.say('%s: spaces can be at most %d, which is what the satchel shows.' % [where,MOST_SPACES])
 		if catalogue.has(id):
 			c.say('%s: an item already has this id. Give the bag another.' % where)
-		if id!=out.starting_bag:
+		if id!=out.first_bag:
 			bag.seller = c.text(d,"seller",where)
 			if residents and bag.seller and not residents.has(bag.seller):
 				c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,bag.seller,c.guess(bag.seller,residents.keys())])
@@ -721,8 +721,8 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 				if catalogue and catalogue.get(item,{}).get("slot","?")!="":
 					c.say('%s needs "%s", which is not a trade good in items.%s' % [where,item,c.guess(item,catalogue.keys())])
 		built[id] = bag
-	if source.get("bags") is Dictionary and not built.has(out.starting_bag):
-		c.say('starting_bag: there is no bag with the id "%s".%s' % [out.starting_bag,c.guess(out.starting_bag,built.keys())])
+	if source.get("bags") is Dictionary and not built.has(out.first_bag):
+		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:

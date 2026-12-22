@@ -480,7 +480,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 
 **Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
 
-## 0.46 · A new interface
+## 0.47 · A new interface
 
 ### Creator direction: residents are unhinged on purpose
 

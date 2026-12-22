@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# Lower right (0.46): one button for each page of the traveller's window,
+# Lower right (0.47): one button for each page of the traveller's window,
 # with its key. Small marks say when a page is worth opening.
 
 signal open(page: String)

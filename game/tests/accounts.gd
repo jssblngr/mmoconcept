@@ -107,7 +107,7 @@ func run():
 	w.leave("Mara")
 	check(vault.load_all()=="" and vault.owners.get("Mara")==mara.id and vault.characters_of(mara.id)==["Mara"],"ownership index")
 
-	# Friends (0.46): kept with the account, one-way, only travelers who exist.
+	# Friends (0.47): kept with the account, one-way, only travelers who exist.
 	check(w.create("Pike",thorn.id),"another traveler")
 	vault.load_all()
 	mara = vault.accounts.mara

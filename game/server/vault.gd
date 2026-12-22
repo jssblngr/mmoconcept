@@ -249,7 +249,7 @@ func save_account(account: Dictionary) -> bool:
 
 # ---------------------------------------------------------------- friends
 
-# Travelers this account keeps track of (0.46), by name, whichever of its own
+# Travelers this account keeps track of (0.47), by name, whichever of its own
 # travelers is playing. One-way and private: nobody is told they were added,
 # and only the account itself is ever sent its list.
 const MAX_FRIENDS := 60

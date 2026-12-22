@@ -360,7 +360,7 @@ func first():
 			for entry in birch.of(Protocol.S_ROSTER):
 				roster = entry.names==["Ember","Fennel"] and not "ash" in JSON.stringify(entry) and not "point" in JSON.stringify(entry)
 			check(roster,"player list names travelers only")
-			# Friends (0.46): private to the account that keeps them.
+			# Friends (0.47): private to the account that keeps them.
 			birch.json(["friend","Ember"])
 			await wait(func(): return birch.of(Protocol.S_ROSTER).any(func(e): return e.friends==["Ember"]))
 			check(birch.of(Protocol.S_ROSTER).back().friends==["Ember"],"befriend over the network")

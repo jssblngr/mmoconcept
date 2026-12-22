@@ -28,7 +28,7 @@ var icon: Texture2D = load("res://icons/garments/shirt.svg")
 draw_texture_rect(icon, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false, Color(Wardrobe.ITEMS["flax"].color))
 ```
 
-**In the game since 0.46.** The interface draws them all through `picture()` in [vellum.gd](../game/vellum.gd), whose `PICTURES` table says which icon stands for what. The old drawings remain as the fallback for an item without an icon. Items keep their own colours, lifted a little when dark so that slate pants and the Vesper tails show on a dark socket. The credits are on the sign-in screen, as CC BY asks.
+**In the game since 0.47.** The interface draws them all through `picture()` in [vellum.gd](../game/vellum.gd), whose `PICTURES` table says which icon stands for what. The old drawings remain as the fallback for an item without an icon. Items keep their own colours, lifted a little when dark so that slate pants and the Vesper tails show on a dark socket. The credits are on the sign-in screen, as CC BY asks.
 
 ### Do the two styles fit together?
 

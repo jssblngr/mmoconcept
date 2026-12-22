@@ -1,4 +1,4 @@
-# Renders the 0.46 interface: the window's pages, conversations and the
+# Renders the 0.47 interface: the window's pages, conversations and the
 # shared-play pages. Server replies are injected, so no network is needed.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
 #     godot --resolution 1280x720 -s tests/interface_views.gd -- client

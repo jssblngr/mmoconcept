@@ -70,7 +70,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if d.has("body") and not d.body is String:
 		return false
-	# The larger bag (0.46). Missing means the one everyone starts with. How
+	# The larger bag (0.47). Missing means the one everyone starts with. How
 	# full it is never makes a save invalid.
 	if d.has("pack") and not d.pack is String:
 		return false

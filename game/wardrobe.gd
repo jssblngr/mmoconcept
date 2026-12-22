@@ -12,7 +12,7 @@ static var FIRST_PAY: int = GOODS.first_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
-static var FIRST_BAG: String = GOODS.starting_bag
+static var FIRST_BAG: String = GOODS.first_bag
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -31,7 +31,7 @@ var hood := false
 var body := "human"
 var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots}
 var bag := {}
-# Which of BAGS holds it all (0.46). A larger one replaces the last.
+# Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
 var practice := 0
 var file := ""
@@ -516,7 +516,7 @@ func record() -> Dictionary:
 	# Written only while owed, so a traveler in good standing saves as before.
 	if debt>0:
 		data["debt"] = debt
-	# Likewise only once it has been replaced (0.46).
+	# Likewise only once it has been replaced (0.47).
 	if pack!=FIRST_BAG:
 		data["pack"] = pack
 	return data
@@ -554,7 +554,7 @@ func ledger_rows() -> Array:
 func learned() -> bool:
 	return seen.get("learned",false) if viewing else practice>0
 
-# The skills in which they have finished a lesson, by name only (0.46). The
+# The skills in which they have finished a lesson, by name only (0.47). The
 # log said so each time; how far each has gone stays hidden.
 func known() -> Array:
 	if viewing:

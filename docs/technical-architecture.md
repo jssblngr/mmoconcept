@@ -49,7 +49,7 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [player.gd](../game/player.gd) | Player tuning constants and per-player Health, Balance, facing, cooldown and feedback state. |
 | [beast.gd](../game/beast.gd) | One MultiMesh per creature. Local ellipsoids follow gait phase, attack, damage and collapse. The mesh and material are shared. |
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
-| [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.46](#046--the-interface) |
+| [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
@@ -277,7 +277,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.
 
-## 0.46 · The interface
+## 0.47 · The interface
 
 **One window.** [satchel.gd](../game/satchel.gd) draws the Character, Satchel and Ledger pages, and gives its space to [roster.gd](../game/client/roster.gd) for Travelers. `coast.open_page()` is the only way in, for keys and for the buttons in [dock.gd](../game/dock.gd), so a page and a conversation can never overlap. Each page redraws from the traveller's record and keeps a table of what can be clicked (`controls`, `slots`). The tests look buttons up there instead of guessing at positions.
 

@@ -308,7 +308,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
 				g.halt()
 				# What does not fit, or is a second of something they wear,
-				# stays for whoever comes next (0.46).
+				# stays for whoever comes next (0.47).
 				var got: Dictionary = g.book.gather(b.items)
 				for item in got.taken:
 					haul[item] = haul.get(item,0)+got.taken[item]
@@ -323,7 +323,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if haul.is_empty():
 			return {}
 	elif verb=="drop" and key in ["one","all"]:
-		# Set goods down for somebody else, or to make room (0.46).
+		# Set goods down for somebody else, or to make room (0.47).
 		if f.motion.storey!=0:
 			f.log_event("Set things down outside.")
 			return {}

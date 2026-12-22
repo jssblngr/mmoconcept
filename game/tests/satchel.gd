@@ -1,4 +1,4 @@
-# 0.46 a satchel with a limit: what fits, what is left behind, setting goods
+# 0.47 a satchel with a limit: what fits, what is left behind, setting goods
 # down for others, larger bags, older saves, and the pages that show it all.
 #
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/satchel.gd

@@ -1,10 +1,10 @@
-# The Clearing · POC 0.46.0 · A new interface
+# The Clearing · POC 0.47.0 · A new interface
 
-## 0.46 · A new interface · 22 December
+## 0.47 · A new interface · 22 December
 
 **Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
 
-**Implemented for playtest** (`0.46.0`, protocol 19, tile check `0ddd6028b005` unchanged, archive 11; host and players update together). It is on `claude/vigilant-euler-w6mw3i`, not yet on `main`.
+**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `claude/vigilant-euler-w6mw3i`, not yet on `main`.
 
 - **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
 - **Character.** Your traveler, large and turnable, with a place for everything worn and carried. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
@@ -24,7 +24,7 @@
 4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
 5. With a friend online, press **O**. Befriend them, have them leave for over a minute and return.
 
-**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#046--a-new-interface) · [Decisions](decisions.md#046--a-new-interface).
+**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#047--a-new-interface) · [Decisions](decisions.md#047--a-new-interface).
 
 ## 0.45 · Rivers, surf and tides · 22 December
 

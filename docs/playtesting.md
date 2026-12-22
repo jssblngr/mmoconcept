@@ -1206,9 +1206,9 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
 
-## 0.46 · A new interface
+## 0.47 · A new interface
 
-**Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-interface).
+**Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#047--the-interface).
 
 **Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
 

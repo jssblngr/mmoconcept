@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# Talking to a resident (0.46). Who they are and what they say stay at the
+# Talking to a resident (0.47). Who they are and what they say stay at the
 # top. Below, what you can do is grouped by kind: decisions, lessons, care,
 # things for sale, things to sell and questions. The top never moves and the
 # rows keep their places while you deal, so repeated clicks stay safe.

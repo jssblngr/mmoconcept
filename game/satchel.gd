@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# The traveller's own window at the right (0.46), one page at a time:
+# The traveller's own window at the right (0.47), one page at a time:
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
 #   ledger     training materials
