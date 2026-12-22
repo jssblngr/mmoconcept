@@ -1,8 +1,10 @@
 extends SceneTree
 
-# Scripted check that each sound fires on the right event in the west
-# region. It plays a solo route headless with the soundscape forced on and
+# Scripted check that each sound fires on the right event in the Penobay
+# Reach. It plays a solo route headless with the soundscape forced on and
 # records every trigger. Nothing is heard; this checks wiring, not the mix.
+# Places come from the map's own markers, dens and villagers' spots where they
+# can, so they move with the world.
 # From game/:
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd
 # A first pass confirms that without the force flag a headless run removes
@@ -14,6 +16,7 @@ const Ground = preload("res://world/ground.gd")
 const Training = preload("res://training.gd")
 const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
+const Content = preload("res://content.gd")
 const DT := 1.0/60
 var scene
 var sound
@@ -40,6 +43,13 @@ func idle(n: int):
 	for i in n:
 		tick(Vector2.ZERO,false)
 
+# Stand and listen. The engine clears finished sound requests only when a
+# frame passes; without one now and then it takes minutes to quit.
+func minute():
+	for i in 6:
+		await process_frame
+		idle(600)
+
 # Along the streets (tests/places.gd), at full stride.
 func walk(goal: Vector2) -> bool:
 	var legs := Places.route(scene.motion,scene.motion.point,goal)
@@ -54,6 +64,11 @@ func walk(goal: Vector2) -> bool:
 			tick(scene.motion.point.direction_to(leg))
 	scene.stop()
 	return scene.motion.point.distance_to(goal)<1.0
+
+# A walk the next check depends on: a traveller who fell or got stuck on the
+# way would hear the wrong place.
+func arrive(goal: Vector2,where: String):
+	check(walk(goal) and scene.fight.player.health>0,"walked to "+where)
 
 func since(mark: int) -> Array:
 	return sound.trace.filter(func(t): return t[0]>mark).map(func(t): return t[1])
@@ -71,6 +86,37 @@ func ground_near(around: Vector2,kind: int,reach: float) -> Vector2:
 			if map.kind_at(p)==kind and scene.motion.clear_spot(p):
 				return p
 	return Vector2.INF
+
+# Places by the names the map and the villagers' day give them.
+func marked(list: Array,key: String,name: String) -> Vector2:
+	for m in list:
+		if m[key]==name:
+			return m.at
+	check(false,"%s is on the map" % name)
+	return Vector2.INF
+
+func near_water(p: Vector2,reach: float) -> bool:
+	for r in range(1,int(reach)+1):
+		for k in 24:
+			if scene.motion.map.kind_at(p+Vector2.from_angle(TAU*k/24)*r)==Ground.WATER:
+				return true
+	return false
+
+func spot(name: String) -> Vector2:
+	return Content.data("routines").spots[name].at
+
+# Walk up to one creature and strike until it falls. True if it did. held
+# keeps the traveller on their feet against one that outfights a newcomer:
+# this listens to the fight rather than judging it.
+func hunt(animal,held := false) -> bool:
+	for t in 900:
+		if held:
+			scene.fight.player.health = 100
+		tick(scene.motion.point.direction_to(animal.point))
+		if animal.health==0:
+			break
+	idle(20)
+	return animal.health==0
 
 func run():
 	# Pass 1: without the flag a headless scene drops its soundscape.
@@ -114,17 +160,32 @@ func run():
 	var kinds_heard := {}
 	for s in scene.fight.actors:
 		kinds_heard[s.definition.get("kind","")] = true
-	check(kinds_heard.size()==kinds.size(),"every creature in the west has a kind (%s)" % [kinds_heard.keys()])
+	check(kinds_heard.size()==kinds.size(),"every creature in the Reach has a kind (%s)" % [kinds_heard.keys()])
 
-	# Beds at real places in the west region.
+	# Everything the soundscape names is on the map: a region or spot that has
+	# gone leaves its sound with nowhere to play.
+	var marks := {}
+	for r in map.regions:
+		marks[r.region] = true
+	for region in Soundscape.TOWN.keys()+Soundscape.HARBOUR.keys()+Soundscape.FOREST:
+		check(marks.has(region),"region %s is on the map" % region)
+	for i in Soundscape.SPOTS.size():
+		var place: Vector2 = sound.spot_places[i]
+		check(place.is_finite() and map.covers(place),"%s has somewhere to play: %s" % [Soundscape.SPOTS[i].id,place])
+
+	# Beds at real places in the Reach.
+	var meadow: Vector2 = Places.OPEN
 	var places := {
 		"the font":map.font_point(),
-		"the north shore":Vector2(160,864),
+		"the north shore":marked(map.dens,"name","ShingleCrabs"),
 		"the lagoon":sound.lagoon,
-		"the Highsward":Vector2(780,925),
-		"the Wend bank":Vector2(904,700),
-		"Gloamholt":Vector2(1070,560),
-		"Ryebarrow":Vector2(352,928),
+		"Moonpool's beach":marked(map.regions,"region","moonpool"),
+		"the east meadow":meadow,
+		"the Wend bank":Vector2(2013,3768),
+		"the Aroo bank":Vector2(1852,5576),
+		"the east frontier":marked(map.regions,"region","frontier_e"),
+		"North Farms":marked(map.regions,"region","north_farms"),
+		"North Beach, 190 m from the pier":marked(map.dens,"name","NorthTide188"),
 	}
 	var g := {}
 	for name in places:
@@ -132,49 +193,52 @@ func run():
 		print("  beds at %s %s: %s, region %s, sea %.1f m" % [name,places[name],g[name],map.region_at(places[name]),sound.sea_distance(places[name])])
 	check(sound.lagoon.is_finite(),"the lagoon's centre marker is found")
 	check(g["the font"].bed_town>.9 and g["the font"].bed_coast<.05,"the font: town bed, no surf")
+	for name in ["tavern step","notice board","yard middle","fire south","well","market stall"]:
+		check(sound.bed_gains(spot(name)).bed_town>.9,"Pebblewick, the %s: town bed" % name)
 	check(g["the north shore"].bed_coast>.9 and g["the north shore"].bed_town<.05,"the north shore: surf leads")
 	check(g["the lagoon"].bed_coast<g["the north shore"].bed_coast*.5,"the lagoon is sheltered: surf drops")
-	check(g["the Highsward"].bed_country>.99,"the Highsward: open country")
+	check(g["Moonpool's beach"].bed_coast<.01,"Moonpool's beach: no surf on still water")
+	check(g["the east meadow"].bed_country>.99,"the meadow east of Pebblewick: open country")
 	check(g["the Wend bank"].bed_country>.99 and g["the Wend bank"].bed_coast<.01,"the Wend brings no surf")
-	check(g["Gloamholt"].bed_country>.99 and sound.zones(places["Gloamholt"]).forest==1.0,"Gloamholt: forest")
-	check(g["Ryebarrow"].bed_country>.99,"Ryebarrow: open country")
-	var quay := Vector2.INF
-	for r in map.regions:
-		if r.region=="netting" and sound.sea_distance(r.at)<8 and scene.motion.clear_spot(r.at):
-			quay = r.at
-			break
-	check(quay.is_finite(),"a Netting marker by the harbour water")
-	if quay.is_finite():
-		var harbour: Dictionary = sound.bed_gains(quay)
-		print("  beds on the quay %s: %s" % [quay,harbour])
-		check(harbour.bed_coast>.9 and harbour.bed_town>.1,"the Netting: surf with the town behind it")
+	check(g["the Aroo bank"].bed_country>.99 and g["the Aroo bank"].bed_coast<.01,"the Aroo brings no surf")
+	for name in ["the Wend bank","the Aroo bank","Moonpool's beach"]:
+		check(scene.motion.clear_spot(places[name]) and near_water(places[name],16),"%s is dry ground beside water" % name)
+	check(g["the east frontier"].bed_country>.99 and sound.zones(places["the east frontier"]).forest==1.0,"the east frontier: forest")
+	check(g["North Farms"].bed_country>.99,"North Farms: open country")
+	check(g["North Beach, 190 m from the pier"].bed_town<.01,"North Beach: the town is left behind")
+	var quay := spot("pier end")
+	check(map.region_at(quay)=="netting" and sound.sea_distance(quay)<8 and scene.motion.clear_spot(quay),"the West Pier's end is over the harbour water")
+	var harbour: Dictionary = sound.bed_gains(quay)
+	print("  beds on the pier %s: %s" % [quay,harbour])
+	check(harbour.bed_coast>.9 and harbour.bed_town>.1,"the West Pier: surf with the town behind it")
 
 	# Surfaces from the painted ground.
 	var cobbles := ground_near(map.font_point(),Ground.COBBLES,40)
-	var deck := ground_near(Vector2(912,604),Ground.DECK,30)
+	var deck := ground_near(marked(map.regions,"region","netting"),Ground.DECK,30)
 	check(cobbles.is_finite() and sound.surface(cobbles)=="stone","cobbles ring as stone")
-	check(deck.is_finite() and sound.surface(deck)=="wood","Tollboard Bridge's deck sounds as wood")
-	check(sound.surface(Vector2(780,925))=="grass","the Highsward is soft ground")
+	check(deck.is_finite() and sound.surface(deck)=="wood","the West Pier's boards sound as wood")
+	check(sound.surface(meadow)=="grass","the meadow is soft ground")
 	idle(120)
 
-	# Rats in the Kilnside malt yard: swing, hit and the rat's voice by kind.
+	# Across the cobbled green. It is the only paving in Pebblewick: the lanes
+	# are earth and stay soft.
+	arrive(Vector2(1431,3935),"the west side of the green")
+	var mark: int = sound.frame
+	walk(Vector2(1453,3944))
+	var walked := since(mark)
+	print("across the green: ",walked.count("step_stone")," stone, ",walked.count("step_grass")," grass, ",walked.count("step_wood")," wood")
+	check(walked.count("step_stone")>=6,"the cobbled green gives stone footfalls")
+
+	# Rats in the malt yard: swing, hit and the rat's voice by kind.
 	var rats: Array = scene.fight.actors.filter(func(s): return s.definition.get("kind","")=="rat")
 	rats.sort_custom(func(a,b): return a.habitat.distance_to(scene.motion.START)<b.habitat.distance_to(scene.motion.START))
 	rats = rats.filter(func(s): return s.habitat.distance_to(rats[0].habitat)<6)
-	var mark: int = sound.frame
-	walk(rats[0].home)
-	var walked := since(mark)
-	var hunt_mark := mark
-	print("walk to the malt yard: ",walked.count("step_stone")," stone, ",walked.count("step_grass")," grass, ",walked.count("step_wood")," wood")
-	check(walked.count("step_stone")>=6,"cobbled streets give stone footfalls")
 	mark = sound.frame
+	arrive(rats[0].home,"the malt yard")
+	var hunt_mark := mark
 	for rat in rats:
 		var before: int = sound.frame
-		for t in 900:
-			tick(scene.motion.point.direction_to(rat.point))
-			if rat.health==0:
-				break
-		idle(20)
+		hunt(rat)
 		print("  rat health ",rat.health," heard ",voiced(since(before)))
 		scene.interact()
 	var heard := since(hunt_mark)
@@ -186,13 +250,33 @@ func run():
 	var hits: Array = sound.trace.filter(func(t): return t[0]>hunt_mark and t[1]=="hit")
 	check(hits.size()>0 and sound.trace.any(func(t): return t[1]=="swing" and t[0]==hits[0][0]),"the swing sounds on the same step as the hit")
 
-	# A minute in the malt yard: Kilnside's hammer.
+	# A mill rat from the burrow by the grain sheds has the rats' voice.
+	var burrow := marked(map.dens,"name","EastMillBurrow")
+	var millers: Array = scene.fight.actors.filter(func(s): return s.definition.get("kind","")=="mill_rat" and s.habitat.distance_to(burrow)<1)
+	check(millers.size()==1,"one mill rat in the burrow")
 	mark = sound.frame
-	idle(3600)
+	var felled := hunt(millers[0],true)
 	heard = since(mark)
-	print("a minute in Kilnside: ",heard.count("bird")," birds, ",heard.count("town_hammer")," hammer, ",heard.count("town_creak")," creaks")
-	check(heard.count("town_hammer")>=2,"Kilnside's hammer is heard in the malt yard")
+	print("mill rat: ",voiced(heard))
+	check(felled and heard.count("rat_hurt")>=1 and heard.count("rat_die")==1,"a mill rat squeals when struck and when it falls")
+	scene.reset(false)      # away from its neighbours, who have woken
+	idle(80)
+
+	# A minute in the Fighter's Yard: the hammer at the anvil.
+	arrive(spot("yard middle"),"the Fighter's Yard")
+	mark = sound.frame
+	await minute()
+	heard = since(mark)
+	print("a minute in the Fighter's Yard: ",heard.count("bird")," birds, ",heard.count("town_hammer")," hammer, ",heard.count("town_creak")," creaks")
+	check(heard.count("town_hammer")>=2,"the hammer is heard in the Fighter's Yard")
 	check(heard.count("bird")<=2,"birds thin out in town")
+	var hour: float = scene.clock.hour
+	scene.clock.hour = 23.0
+	idle(180)
+	mark = sound.frame
+	await minute()
+	check(not since(mark).has("town_hammer"),"nobody hammers at eleven at night")
+	scene.clock.hour = hour
 
 	# Satchel, ledger and a conversation with Sella.
 	mark = sound.frame
@@ -207,7 +291,7 @@ func run():
 	heard = since(mark)
 	print("satchel and ledger: ",heard)
 	check(heard==["ui_satchel","ui_satchel","ui_ledger_open","ui_ledger_close"],"satchel and ledger sounds")
-	walk(scene.motion.resume(Residents.PEOPLE["care"].place+Vector2(0,-1.2)))
+	arrive(scene.motion.resume(Residents.PEOPLE["care"].place+Vector2(0,-1.2)),"Sella by the font")
 	mark = sound.frame
 	scene.converse("care")
 	idle(2)
@@ -217,7 +301,7 @@ func run():
 
 	# A minute by the font: the square's sign, no hammer, few birds.
 	mark = sound.frame
-	idle(3600)
+	await minute()
 	heard = since(mark)
 	print("a minute by the font: ",heard.count("bird")," birds, ",heard.count("town_hammer")," hammer, ",heard.count("town_creak")," creaks")
 	check(heard.count("town_creak")>=1 and heard.count("town_hammer")==0,"by the font: a sign creaks, no hammer")
@@ -307,18 +391,24 @@ func run():
 	scene.reset(false)
 	idle(80)
 
-	# Footfalls over Tollboard Bridge: wood, and a walking rhythm.
-	if deck.is_finite():
-		walk(deck+Vector2(-12,0))
-		mark = sound.frame
-		walk(deck+Vector2(10,0))
-		heard = since(mark)
-		print("over the bridge: ",heard.count("step_wood")," wood, ",heard.count("step_grass")," grass, ",heard.count("step_stone")," stone")
-		check(heard.count("step_wood")>=3,"Tollboard Bridge gives wooden footfalls")
-	var field := Vector2(780,925)
-	walk(field)
+	# Out along the West Pier: wood underfoot, and the ropes creak.
+	arrive(marked(map.regions,"region","netting"),"the foot of the pier")
 	mark = sound.frame
-	walk(field+Vector2(0,20))
+	arrive(quay,"the pier's end")
+	heard = since(mark)
+	print("along the pier: ",heard.count("step_wood")," wood, ",heard.count("step_grass")," grass, ",heard.count("step_stone")," stone")
+	check(heard.count("step_wood")>=3,"the West Pier gives wooden footfalls")
+	mark = sound.frame
+	await minute()
+	heard = since(mark)
+	print("a minute at the pier's end: ",heard.count("bird")," birds, ",heard.count("town_hammer")," hammer, ",heard.count("town_creak")," creaks")
+	check(heard.count("town_creak")>=1 and heard.count("town_hammer")==0,"at the pier's end: ropes creak, no hammer")
+	check(sound.beds.bed_coast.gain>.9,"and the surf has come up")
+
+	# Open country, 210 m east of the font.
+	arrive(meadow,"the meadow")
+	mark = sound.frame
+	arrive(meadow+Vector2(0,20),"and on through it")
 	var steps: Array = sound.trace.filter(func(t): return t[0]>mark and t[1]=="step_grass").map(func(t): return t[0])
 	var gaps := []
 	for i in range(1,steps.size()):
@@ -326,11 +416,11 @@ func run():
 	print("frames between grass footfalls ",gaps)
 	check(gaps.size()>2 and gaps.min()>=12 and gaps.max()<=40,"footfalls are evenly spaced")
 
-	# A minute on the Highsward: birds, no surf, no town.
+	# A minute in the meadow: birds, no surf, no town.
 	mark = sound.frame
-	idle(3600)
+	await minute()
 	heard = since(mark)
-	print("a minute on the Highsward: ",heard.count("bird")," birds")
+	print("a minute in the meadow: ",heard.count("bird")," birds")
 	check(heard.count("bird")>=1 and heard.count("bird")<=14 and heard.count("town_hammer")==0,"sparse birds in the fields")
 	check(sound.beds.bed_coast.gain<.01 and sound.beds.bed_country.gain>.95,"the beds have settled on open country")
 	print("Trace failures ",failures)

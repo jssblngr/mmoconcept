@@ -1205,3 +1205,13 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 **Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
+
+### Sound re-fitted to the Reach
+
+**Change.** The client soundscape still described the town before 0.42. Pebblewick's bed, the surf, the hammer, the pier's creak and the mill rats' voice now follow the current map. [What was wrong and what changed](sound.md#what-was-verified-linux-godot-472).
+
+**Linux, Godot 4.7.2.** From `game/`, `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd`: 13 failures before, 0 of 134 checks after. Route, combat, traveler, hunt, replay, settlement, respawn and `life.sh` passed before and after, with identical output from the six suites compared (all but traveler and `life.sh`). Care, water, folk and content passed after.
+
+**Not run.** `shared.sh`, `online.sh` and the account suites: only the client's sound changed, and it removes itself on the server and in headless runs. Version, protocol, map and saves are unchanged.
+
+**Needs the Mac.** All of it by ear: the [listening route](sound.md#mac-listening-route).
