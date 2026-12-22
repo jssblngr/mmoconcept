@@ -28,6 +28,7 @@
 ### Center Spine: Uncommitted Traveller & Hidden Scholar
 - **Traveller *(Starting Base)*:** Modest combat ceiling (roughly equal to a well-spec'd **Wayfarer**; cannot heal or train advanced Fighter skills). **Allowed to train all crafting and obscure secondary skills without penalty** (bypassing the 2-craft Guild Focus limit). The **only** path to discovering **Scholar**.
 - **Scholar *(Hidden & Exceedingly Rare)*:** Minimal combat impact; masters of world lore, mapping, puzzles, and non-combat utility.
+  - **First Scholar skill: illumination *(creator idea, 22 December; not built)*:** A spell that gives light. It adds no combat power, but a group would want one along. Nights are kept [bright enough to play](decisions.md#043--a-living-pebblewick), so it matters most somewhere truly dark, such as the Redjaw Hive or deep in The Blackspruce. Those places need to be dark first. *Open:* whether torches give a weaker version to everyone, and whether the light also shows things others miss (*World Perception*).
   - **World-Gated, Per-Character Seeded Trail:** No player-council gatekeeping. Each Traveller's path to Scholar is generated deterministically from their character ID (selecting 3–4 required world mysteries, puzzles, and obscure skill milestones from a larger pool of 12–15 world secrets), so no single walkthrough can spoil everyone's path while obscure trainers still give genuine warm/cold hints.
 
 ### Fighter Wing *(11 Disciplines — Matching Party Ratios)*
