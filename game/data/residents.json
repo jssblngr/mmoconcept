@@ -296,7 +296,7 @@
 			"look": {"body": "elf", "wool": "4c6a5c", "hair": "2c241c", "skin": "c99a72"},
 			"hello": "Tide doesn’t come this far in, but the marsh breathes all the same. Everything here stands on legs, me included.",
 			"topics": {
-				"Can I walk across {shingle_ford}?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
+				"Can I walk across the marsh?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
 				"Glowing?": "Wisps. They back away as you come on, always just a little further. Look where you’re putting your feet, not where they’re putting theirs."
 			}
 		},

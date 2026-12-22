@@ -20,16 +20,28 @@ func run():
 	var fight = scene.fight
 	var rolls: int = fight.rng.state
 	fight.spawn_rng.seed = 98
-	for i in 128:
+	# Thirty rounds of every fortieth creature and its neighbours: the region
+	# holds thousands since 0.46.
+	for i in 30:
 		fight.populate()
-		for s in fight.actors:
+		var some: Array = range(i,fight.actors.size(),40).map(func(k): return fight.actors[k])
+		for s in some:
+			fight.settle(s)
+			for k in s.near:
+				fight.settle(fight.actors[k])
+		for s in some:
 			check(world.clear_spot(s.point),"walkable spawn")
 			check(s.point.distance_to(s.habitat)<=s.definition.spread+.0001,"no habitat drift")
-			for other in fight.actors:
+			for k in s.near:
+				var other = fight.actors[k]
 				if s!=other:
 					check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation")
 	check(fight.rng.state==rolls,"spawns do not consume combat rolls")
-	for index in fight.actors.size():
+	# One of each kind and count of den.
+	var kinds := {}
+	for s in fight.actors:
+		kinds.get_or_add("%s %d" % [s.definition.id,s.mates.size()],s.place)
+	for index in kinds.values():
 		var points := []
 		for mode in ["camp","away","fallen"]:
 			var test := Encounter.new(world)

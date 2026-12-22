@@ -613,7 +613,8 @@ static func guardian(e,s,dt: float):
 			elif d>k.watch_radius*1.2 and s.since>4:
 				turn_to(s,CALM)
 		_:
-			if d<k.watch_radius*loud(pace) or struck:
+			# However quietly you stand there, this is too near.
+			if d<maxf(k.warn_radius,k.watch_radius*loud(pace)) or struck:
 				turn_to(s,LOOK)
 				return
 			if s.point.distance_to(s.den)>k.patrol_reach*1.6:

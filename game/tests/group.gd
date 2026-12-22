@@ -88,15 +88,12 @@ func compare_approaches():
 func run(seed: int,healer: String,den: String) -> Dictionary:
 	seed(seed)
 	var w := World.new(motion,"user://group-%s-%s-%d-%s-%s" % [healer,den,seed,heavy,flank])
-	var foes: Array = Encounter.from_den(w.habitat.actors,den)
 	# Pick the starting line from the seeded home, too.
 	w.habitat.rng.seed = seed
 	w.habitat.spawn_rng.seed = seed
 	w.habitat.populate()
-	for s in w.habitat.actors:
-		if not s in foes:
-			s.health = 0
-			s.dead_time = -1e9
+	var foes: Array = w.habitat.den(den)
+	w.habitat.only(foes)
 	var party := []
 	var names := ["Brand","Corin"]+(["Ilse"] if healer!="none" else [])
 	var start: Vector2 = motion.resume(foes[0].home+Vector2(-9,0))

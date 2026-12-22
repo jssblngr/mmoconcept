@@ -58,10 +58,7 @@ func run():
 
 # Only these creatures take part; the rest stay down for the whole test.
 func alone(e: Encounter,keep: Array):
-	for s in e.actors:
-		if not s in keep:
-			s.health = 0
-			s.dead_time = -1e9
+	e.only(keep)
 
 # One tick with the traveller standing at p.
 func tick(e: Encounter,p: Vector2):
@@ -158,7 +155,7 @@ func territorial():
 
 func pack():
 	var e := Encounter.new(motion)
-	var stoats: Array = Encounter.from_den(e.actors,"SouthFarmStoats")
+	var stoats: Array = e.den("SouthFarmStoats")
 	check(stoats.size()==3 and stoats.all(func(x): return x.definition.habit=="pack"),"SouthFarmStoats is a pack of three")
 	alone(e,stoats)
 	var centre := Vector2.ZERO
@@ -173,7 +170,7 @@ func pack():
 	check(stoats.all(func(x): return x.alert),"its den-mates join the chase")
 	# A territorial den does not.
 	var e2 := Encounter.new(motion)
-	var pair: Array = Encounter.from_den(e2.actors,"EastMillRats")
+	var pair: Array = e2.den("EastMillRats")
 	alone(e2,pair)
 	var mid: Vector2 = (pair[0].point+pair[1].point)/2
 	var q: Vector2 = pair[0].point+mid.direction_to(pair[0].point)*(pair[0].definition.aggro_radius-.2)
@@ -349,7 +346,7 @@ func danger():
 	var e := Encounter.new(motion)
 	var book := Book.new()
 	book.bind(e)
-	var rats: Array = Encounter.from_den(e.actors,"MaltYardRats")
+	var rats: Array = e.den("MaltYardRats")
 	alone(e,rats)
 	e.motion.point = motion.resume(rats[0].home+Vector2(-2,0))
 	check(brawl(e,rats,90.0)==INF and rats.all(func(r): return r.health==0) and e.player.health==e.player.vitality,"a new traveller clears the malt yard unharmed")
@@ -357,7 +354,7 @@ func danger():
 	e = Encounter.new(motion)
 	book = Book.new()
 	book.bind(e)
-	var hounds: Array = Encounter.from_den(e.actors,"HoltEast")
+	var hounds: Array = e.den("HoltEast")
 	alone(e,hounds)
 	e.motion.point = motion.resume(hounds[0].home+Vector2(-6,0))
 	var fell := brawl(e,hounds,90.0)
@@ -386,7 +383,7 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==9,"nine kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==24,"twenty-four kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
@@ -421,7 +418,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==23,"23 distinct creatures (%d)" % total)
+	check(total==55,"55 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)
@@ -439,7 +436,7 @@ func mixes():
 		only = only and pale.definition.id=="pale_bristleback"
 	check(only,"HighNorth raises only pale bristlebacks")
 	# A weighted den raises its mix in proportion: rat 2, barn rat 1.
-	var granary: Array = Encounter.from_den(a.actors,"MaltYardRats")
+	var granary: Array = a.den("MaltYardRats")
 	var barn := 0
 	var n := 0
 	for s in granary:
@@ -695,4 +692,4 @@ func payloads():
 		var alive: float = beasts[i*width+4]
 		counts = counts and (alive==0.0 or alive==1.0)
 	check(counts,"a snapshot says only whether each creature stands, never how many hits it has left")
-	check(beasts.size()==w.habitat.actors.size()*width and width==10,"a snapshot carries nothing else about creatures")
+	check(beasts.size()==w.habitat.actors.size()*width and width==11,"a snapshot carries nothing else about creatures")

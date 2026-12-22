@@ -778,7 +778,7 @@
 			"wake_delay": 0.3,
 			"variants": {
 				"red_fox": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
-				"moor_fox": {"weight": 1.0, "tint": "b8ab9c", "scale": 0.94, "watch_radius": 22.0}
+				"moor_fox": {"weight": 1.0, "tint": "b8ab9c", "scale": 0.94, "xp": 22, "lesson": 3.0, "watch_radius": 22.0}
 			}
 		},
 		"grouse": {
@@ -809,8 +809,8 @@
 			"wake_delay": 0.3,
 			"variants": {
 				"meadow_grouse": {"weight": 2.0, "tint": "ffffff", "scale": 1.0},
-				"wood_grouse": {"weight": 1.0, "tint": "8a7058", "scale": 1.15, "flee_radius": 2.8},
-				"moor_grouse": {"weight": 1.0, "tint": "a0563c", "scale": 1.0, "flee_radius": 4.6}
+				"wood_grouse": {"weight": 1.0, "tint": "8a7058", "scale": 1.15, "xp": 8, "lesson": 0.4, "flee_radius": 2.8},
+				"moor_grouse": {"weight": 1.0, "tint": "a0563c", "scale": 1.0, "xp": 9, "lesson": 0.6, "flee_radius": 4.6}
 			}
 		},
 		"piper": {
@@ -838,7 +838,8 @@
 			"guard_reduction": 0.0,
 			"bite_interval": 1.2,
 			"wake_delay": 0.3,
-			"variants": {"shore_piper": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}}
+			"variants": {"shore_piper": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"grey_piper": {"weight": 1.0, "tint": "97a3b0", "scale": 1.0, "xp": 6, "lesson": 0.2, "flee_radius": 8.5}}
 		},
 		"gull": {
 			"habit": "flock",
@@ -865,7 +866,8 @@
 			"guard_reduction": 0.0,
 			"bite_interval": 1.2,
 			"wake_delay": 0.3,
-			"variants": {"herring_gull": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}}
+			"variants": {"herring_gull": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"great_gull": {"weight": 1.0, "tint": "b9bcc6", "scale": 1.28, "xp": 7, "lesson": 0.3, "flee_radius": 3.0}}
 		},
 		"heron": {
 			"habit": "flock",
@@ -891,7 +893,8 @@
 			"guard_reduction": 0.0,
 			"bite_interval": 1.2,
 			"wake_delay": 0.3,
-			"variants": {"grey_heron": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}}
+			"variants": {"grey_heron": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"night_heron": {"weight": 1.0, "tint": "76809a", "scale": 0.82, "xp": 13, "lesson": 0.8, "flee_radius": 7.5}}
 		},
 		"marmot": {
 			"habit": "wary",
@@ -919,7 +922,8 @@
 			"guard_reduction": 0.0,
 			"bite_interval": 1.2,
 			"wake_delay": 0.3,
-			"variants": {"moor_marmot": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}}
+			"variants": {"moor_marmot": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"hoary_marmot": {"weight": 1.0, "tint": "b9b6ae", "scale": 1.18, "xp": 11, "lesson": 0.9, "hide_for": 8.0, "flee_radius": 9.0}}
 		},
 		"seal": {
 			"habit": "wary",
@@ -945,7 +949,7 @@
 			"guard_reduction": 3.0,
 			"bite_interval": 1.4,
 			"wake_delay": 0.4,
-			"variants": {"grey_seal": {"weight": 3.0, "tint": "ffffff", "scale": 1.0}, "dark_seal": {"weight": 1.0, "tint": "5a5652", "scale": 1.12}}
+			"variants": {"grey_seal": {"weight": 3.0, "tint": "ffffff", "scale": 1.0}, "dark_seal": {"weight": 1.0, "tint": "5a5652", "scale": 1.12, "xp": 26, "lesson": 2.6, "flee_radius": 6.5}}
 		},
 		"boar": {
 			"habit": "guardian",
@@ -1022,14 +1026,14 @@
 			"wake_delay": 0.7,
 			"variants": {
 				"brown_bear": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
-				"old_bear": {"weight": 1.0, "tint": "3e2c20", "scale": 1.15, "health": 24, "xp": 210, "lesson": 18.5, "damage": 40.0, "guard_reduction": 12.0},
+				"old_bear": {"weight": 1.0, "tint": "3e2c20", "scale": 1.15, "health": 24, "xp": 210, "lesson": 18.5, "bluffs": 0.0, "damage": 40.0, "guard_reduction": 12.0},
 				"old_marrow": {
 					"weight": 0.0,
 					"tint": "6a6058",
 					"scale": 1.42,
 					"health": 40,
-					"xp": 340,
-					"lesson": 23.0,
+					"xp": 225,
+					"lesson": 19.0,
 					"damage": 55.0,
 					"guard_reduction": 15.0,
 					"warn_radius": 13.0,
@@ -1112,7 +1116,7 @@
 			"wake_delay": 0.4,
 			"variants": {
 				"grey_wolf": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
-				"black_wolf": {"weight": 1.0, "tint": "3a3a40", "scale": 1.12, "health": 7, "xp": 66, "lesson": 12.0, "damage": 13.0, "guard_reduction": 5.0}
+				"black_wolf": {"weight": 1.0, "tint": "3a3a40", "scale": 1.12, "health": 7, "xp": 66, "lesson": 12.0, "courage": 0.25, "circle_radius": 5.0, "damage": 13.0, "guard_reduction": 5.0}
 			}
 		},
 		"toad": {
@@ -1220,7 +1224,8 @@
 			"guard_reduction": 2.0,
 			"bite_interval": 2.0,
 			"wake_delay": 0.2,
-			"variants": {"marsh_wisp": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}}
+			"variants": {"marsh_wisp": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
+				"blue_wisp": {"weight": 1.0, "tint": "7fa8ff", "scale": 1.1, "xp": 54, "lesson": 8.5, "lead_radius": 10.0}}
 		}
 	}
 }

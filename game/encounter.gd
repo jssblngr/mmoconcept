@@ -316,6 +316,36 @@ func settle_all():
 	for s in actors:
 		settle(s)
 
+# One more creature than the dens hold, up at once: for tests and trials.
+func add(s: Creature):
+	s.place = actors.size()
+	s.stirred = roster.stirred
+	s.wild = Wild.handles(s.definition.habit)
+	actors.append(s)
+	roster.places[s.id] = s.place
+	roster.reach.append(ground(s))
+	roster.up[s.place] = true
+	roster.list.append(s)
+
+# Take everyone else out of the world, for good: for tests and trials that
+# want a few creatures to themselves.
+func only(keep: Array):
+	roster.beds.clear()
+	roster.up.clear()
+	roster.list.clear()
+	roster.stirred.clear()
+	for s in actors:
+		s.bedded = false
+		s.touched = false
+		s.asleep = false
+		if s in keep:
+			settle(s)
+			roster.up[s.place] = true
+			roster.list.append(s)
+		else:
+			s.health = 0
+			s.dead_time = -1e9
+
 func lie_down(s: Creature):
 	s.bed = Vector2i((s.point/SLEEP).floor())
 	var bed: PackedInt32Array = roster.beds.get(s.bed,PackedInt32Array())
@@ -342,7 +372,9 @@ func get_up(s: Creature):
 		roster.beds.erase(s.bed)
 	else:
 		roster.beds[s.bed] = bed
-	settle(s)
+	# One struck down in its sleep is settled when it comes back.
+	if s.health>0:
+		settle(s)
 	s.bedded = false
 	s.touched = false
 	s.asleep = false
@@ -367,7 +399,8 @@ func rouse(points: Array) -> Array[Creature]:
 				if warm.has(key):
 					continue
 				warm[key] = true
-				for i in roster.beds.get(key,PackedInt32Array()):
+				# A copy: getting up takes each out of the bed being read.
+				for i in roster.beds.get(key,PackedInt32Array()).duplicate():
 					get_up(actors[i])
 					changed = true
 	for i in roster.up.keys():
@@ -598,6 +631,8 @@ func populate():
 func advance_respawn(s: Creature,dt: float):
 	s.dead_time += dt
 	if s.dead_time+1e-8>=s.definition.respawn:
+		s.unplaced = false
+		settle(s)
 		place_creature(s)
 		s.just_spawned = true
 
