@@ -54,6 +54,14 @@ func mount():
 	player = model.get_node("AnimationPlayer")
 	skeleton = model.get_node("Traveler/Skeleton3D")
 	cape_bone = skeleton.find_bone("Cape")
+	cape_cloth = null
+	hood_cloth = null
+	if painted:
+		if Painted.has_cape(painted):
+			cape_cloth = Painted.cape(painted,skeleton)
+		if Painted.has_hood(painted):
+			hood_cloth = Painted.hood(painted,skeleton)
+		raise_hood(hood_up)
 	if not painted:
 		# The imported pieces are a library. One merged, dyed mesh is what draws.
 		for child in skeleton.get_children():
@@ -139,7 +147,13 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
 	if painted:
-		return  # Cloth, tail, ears, forearms and fingers are in the painted clips.
+		# Tail, ears, forearms and fingers are in the painted clips. Loose cloth
+		# is worked out here, so it answers to real steps, turns and stops.
+		if cape_cloth:
+			cape_cloth.advance(travel,rotation.y,dt)
+		if hood_cloth and hood_cloth.piece.visible:
+			hood_cloth.advance(travel,rotation.y,dt)
+		return
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
 	if cape_amount>0 and cape_bone>=0:
@@ -281,6 +295,20 @@ func preview_painted(id: String):
 		dress.callv(again)
 
 var stone_wanted := false
+var cape_cloth: Painted.Cloth  # The cape that is part of a painted figure.
+var hood_cloth: Painted.Cloth  # Its raised hood, hidden while the hood is down.
+var hood_up := false
+
+func raise_hood(raised: bool):
+	hood_up = raised
+	if hood_cloth:
+		hood_cloth.piece.visible = raised
+		hood_cloth.reset()
+		# Hair and ears draw in under the hood so they cannot poke through it.
+		var outfit: MeshInstance3D = skeleton.get_node("Outfit")
+		var index := outfit.find_blend_shape_by_name("HoodTuck")
+		if index>=0:
+			outfit.set_blend_shape_value(index,1. if raised else 0.)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
 # fingers close, so it never hangs in an open hand.

@@ -41,6 +41,14 @@ func _initialize():
 		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
 		scene._unhandled_input(switch)
 		check(scene.hero.painted==id and scene.panel.actor.painted==id,"N mirror "+id)
+		if scene.hero.hood_cloth:
+			var lift := InputEventKey.new()
+			lift.keycode = KEY_H
+			lift.pressed = true
+			for up in [true,false]:
+				scene._unhandled_input(lift)
+				for figure in [scene.hero,scene.panel.actor]:
+					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
 		check(scene.hero.attire==clothes and scene.hero.body=="human","N keeps clothes and body "+id)
 	switch.shift_pressed = false
 	scene._unhandled_input(switch)

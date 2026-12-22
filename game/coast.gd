@@ -293,7 +293,12 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_H:
-				if not net and hero.concept_preview() and not book.worn.Mantle:
+				if not net and hero.hood_cloth:
+					var up: bool = not hero.hood_up
+					for figure in [hero,panel.actor]:
+						figure.raise_hood(up)
+					fight.log_event("Hood raised" if up else "Hood lowered")
+				elif not net and hero.concept_preview() and not book.worn.Mantle:
 					var raised: bool = not hero.trial_hood
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
@@ -320,7 +325,7 @@ func _unhandled_input(event):
 						else:
 							figure.set_body("human")
 					panel.refresh(book)
-					fight.log_event("Painted "+Painted.CAST[id].title+" • N next • G sword" if id else "Standard human")
+					fight.log_event(Painted.CAST[id].title+" • N next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",

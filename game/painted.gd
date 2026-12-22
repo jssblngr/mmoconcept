@@ -4,6 +4,7 @@
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
 
+const Cloth = preload("res://drape_cloth.gd")
 const FOLDER := "res://art/painted/"
 const CLIPS := ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Metres tall, ground covered by a walk and a run cycle with the speeds between
@@ -46,6 +47,34 @@ static func figure(id: String) -> Node3D:
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
 	model.get_node("Traveler/Skeleton3D/Outfit").set_surface_override_material(0,skin)
 	return model
+
+# A raised hood is its own piece, hung on a cloth net and shown when it is up.
+static func has_hood(id: String) -> bool:
+	return ResourceLoader.exists(FOLDER+id+"_hood.glb")
+
+static func hood(id: String, rig: Skeleton3D) -> Cloth:
+	var path := FOLDER+id+"_hood"
+	var source: Node3D = load(path+".glb").instantiate()
+	var shape: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
+	var cloth := Cloth.new(rig,shape.mesh,shape.skin,load(path+"_net.json").data,"Hood")
+	source.free()
+	cloth.piece.name = "Hood"
+	var skin := StandardMaterial3D.new()
+	skin.albedo_texture = load(path+"_color.jpg")
+	skin.normal_enabled = true
+	skin.normal_texture = load(path+"_relief.jpg")
+	skin.roughness = .92
+	skin.metallic_specular = .2
+	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
+	cloth.piece.set_surface_override_material(0,skin)
+	return cloth
+
+# A cape that is part of the painted figure, carried by the same live cloth.
+static func has_cape(id: String) -> bool:
+	return ResourceLoader.exists(FOLDER+id+"_cape_net.json")
+
+static func cape(id: String, rig: Skeleton3D) -> Cloth:
+	return Cloth.new(rig,null,null,load(FOLDER+id+"_cape_net.json").data,"Drape")
 
 # One clip with the sword arm and the stone arm laid over it. Weight 0 skips a layer.
 static func layered(graph: AnimationNodeBlendTree, clip: String, skeleton: Skeleton3D) -> String:

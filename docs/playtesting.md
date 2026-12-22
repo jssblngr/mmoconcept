@@ -1108,4 +1108,17 @@ Linux results for the [fourteen painted characters](traveler.md#painted-travelle
 
 - **First open.** A fresh copy imports and passes the studio, route and traveler suites. Godot itself crashed during 1 of 32 first imports with these files and 1 of 31 without them, at different points. Opening the project again completed the import.
 
-**Not tested.** Mac appearance and M1 Air frame pacing. How they feel in a fight. On the Mac, press N through the cast at zoom 11 and 18, run and turn with a Zo and a Halfling, then fight one rat as a Fen.
+**Feedback, 22 December 2026.** Accepted as “a solid pass” after a run on the Linux PC. Jesse said they look good. No device, frame rate or combat notes were given.
+
+**Not confirmed.** Mac appearance and M1 Air frame pacing. How they feel in a fight. On the Mac, press N through the cast at zoom 11 and 18, run and turn with a Zo and a Halfling, then fight one rat as a Fen.
+
+### Second pass · cloth and hoods
+
+Linux, Godot 4.7.2, 22 December 2026.
+
+- **Suites.** Route, combat, traveler, hunt, replay, settlement, respawn and character studio report no failures, as do `life.sh` and `shared.sh`. Route now raises and lowers each hood with H on the traveler and in the mirror. Character studio checks the hood switch, and that cloth stays on the body and settles after a run.
+- **Cost.** 0.07 to 0.19 ms per frame for a cape and up to 0.24 ms with the hood as well, median on the Linux PC processor. The M1 Air has not been measured.
+- **Export.** A Windows pack loaded all fourteen figures with nine capes and eight hoods. The export presets now include `art/painted/*.json`, which holds the cloth.
+- **Renders.** All fourteen were compared with the first pass in a run and a sword swing from several sides.
+
+**Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.

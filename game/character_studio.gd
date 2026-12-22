@@ -372,13 +372,14 @@ func dress():
 		actor.select_alternate_cloak(cut=="other")
 	cuffs.visible = actor.zo_preview()
 	actor.preview_cuffs = cuffs.button_pressed
-	hood.disabled = fixed or cut==""
+	hood.disabled = not actor.hood_cloth if actor.painted else fixed or cut==""
 	var raised := hood.button_pressed and not hood.disabled
 	slots.Head.disabled = fixed or raised
 	actor.blade_stowed = not sword.button_pressed
 	actor.attire = []  # The cloak override and sword are outside the clothing cache key.
 	actor.dress("" if concept else cut,choice("Head"),choice("Shirt"),choice("Pants"),choice("Boots"),raised,true)
 	if actor.painted:
+		actor.raise_hood(raised)
 		actor.hold("Sword",sword.button_pressed,true)
 		actor.stone_wanted = stone.button_pressed
 		actor.hold("Moonstone",stone.button_pressed,true)

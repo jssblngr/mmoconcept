@@ -30,6 +30,16 @@ func painted(studio):
 					reach = at.length()
 					blade.set_meta("point",at)
 	check(reach>0. and blade.get_meta("point",Vector3.ZERO).distance_to(studio.Painted.tip(actor.painted))<.04,actor.painted+" sword point")
+	var hooded: bool = studio.Painted.has_hood(actor.painted)
+	check(studio.hood.disabled!=hooded,actor.painted+" hood switch")
+	if hooded:
+		var piece: MeshInstance3D = actor.hood_cloth.piece
+		check(not piece.visible,actor.painted+" hood starts down")
+		studio.hood.button_pressed = true
+		check(piece.visible and actor.hood_up,actor.painted+" hood raised")
+		studio.hood.button_pressed = false
+		check(not piece.visible and not actor.hood_up,actor.painted+" hood lowered")
+	cloth(actor)
 	studio.pose_at(1,.3)
 	for item in ["Sword","Moonstone"]:
 		var side: String = studio.Painted.ARMS[item]
@@ -59,6 +69,35 @@ func painted(studio):
 				low = minf(low,rig.get_bone_global_pose(rig.find_bone(bone)).origin.y)
 			var tall: float = studio.Painted.CAST[actor.painted].height
 			check(low>0. and low<tall*.17,"%s feet %s %d at %.3f"%[actor.painted,studio.clip.text,frame,low])
+
+# Live cloth trails a run, never leaves the body, and comes to rest.
+func cloth(actor):
+	for piece in [actor.cape_cloth,actor.hood_cloth]:
+		if not piece:
+			continue
+		piece.reset()
+		var rig: Skeleton3D = actor.skeleton
+		var rest := {}
+		for bone in rig.get_bone_count():
+			if rig.get_bone_name(bone).begins_with("Drape") or rig.get_bone_name(bone).begins_with("Hood"):
+				rest[bone] = rig.get_bone_global_pose(bone).origin
+		check(not rest.is_empty(),actor.painted+" cloth bones")
+		var moved := 0.0
+		for stage in [[90,Vector2(0,-4.)],[240,Vector2.ZERO]]:
+			moved = 0.0
+			for tick in stage[0]:
+				piece.advance(stage[1],actor.rotation.y,1./60)
+				for bone in rest:
+					var at := rig.get_bone_global_pose(bone).origin
+					if not at.is_finite() or at.distance_to(rest[bone])>1.2:
+						check(false,actor.painted+" cloth stays on the body")
+						return
+			var before := {}
+			for bone in rest: before[bone] = rig.get_bone_global_pose(bone).origin
+			piece.advance(stage[1],actor.rotation.y,1./60)
+			for bone in rest: moved = maxf(moved,rig.get_bone_global_pose(bone).origin.distance_to(before[bone]))
+		check(moved<.004,"%s cloth settles (%.4f)"%[actor.painted,moved])
+		piece.reset()
 
 func run():
 	var studio = preload("res://character_studio.tscn").instantiate()
