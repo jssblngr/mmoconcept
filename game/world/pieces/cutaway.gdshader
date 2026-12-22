@@ -1,6 +1,8 @@
 shader_type spatial;
 
 uniform sampler2D paint : source_color;
+uniform bool tinted = false;
+uniform float top = 8.2;
 uniform float reveal = 0.0;
 varying float height;
 
@@ -9,8 +11,8 @@ void vertex() {
 }
 
 void fragment() {
-	if (height > mix(8.2, -0.1, reveal)) {
+	if (height > mix(top, -0.1, reveal)) {
 		discard;
 	}
-	ALBEDO = texture(paint, UV).rgb;
+	ALBEDO = tinted ? COLOR.rgb : texture(paint, UV).rgb;
 }

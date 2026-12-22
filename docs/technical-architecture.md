@@ -209,3 +209,11 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **Protocol and save migration.** Version **0.42.0**, **protocol 12**, **archive 11**. [archive.gd](../game/archive.gd), [wardrobe.gd](../game/wardrobe.gd), and [server/vault.gd](../game/server/vault.gd) widen coordinate bounds to `[-50000, 50000]` and cleanly relocate any archive `< 11` to Pebblewick's Font (`Motion.START`) while preserving all training, clothing, glints, and discoveries.
 
+
+## 0.42.3 · Stacked interiors
+
+The tile bake stores a building plan alongside ordinary ramps. Each loaded tile reconstructs the [flights and per-floor collision segments](../game/world/floor_plan.gd). The server reads the same plan as solo movement and client prediction. The shared map contains no viewer state.
+
+A traveller’s position now includes `Motion.storey`. On a flight both levels use the same continuous slope. The floor changes at the midpoint, including on reversal or rollback. The local cutaway switches rooms there. Occupancy and healing checks distinguish floors and allow contact across the midpoint of a single flight. Creatures remain at street level. The mayor’s house is the first authored example.
+
+Protocol 15 adds one signed byte at snapshot row index 26. Clients still send steering only. Prediction restores the server floor before replaying inputs. Archive 11 adds an optional signed `state.storey`, defaulting to ground level for earlier saves. Missing floors fall back to street-level placement. Departure, reset and regional travel clear the floor.

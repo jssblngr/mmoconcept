@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.42.2. The server uses protocol 14 and should report tile check `eb60fdb656b2`. Allow at least three simultaneous players for a new Healer’s trial. Existing archive 11 saves still work. Keep your world-data folder when updating.
+Update players and host together to the same 0.42.3 build. The mayor’s house playtest uses protocol 15 and tile check `dec3e23262db`. Allow at least three simultaneous players for a new Healer’s trial. Existing archive 11 saves still work. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 

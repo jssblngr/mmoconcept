@@ -7,6 +7,7 @@ extends RefCounted
 # lightweight index and load/evict individual 192 m chunks as travellers move.
 
 const Ground = preload("res://world/ground.gd")
+const FloorPlan = preload("res://world/floor_plan.gd")
 const TILE := Ground.TILE
 const BAKED := "res://world/baked/"
 const SOURCES := "res://world/tiles/"
@@ -24,6 +25,7 @@ class Tile:
 	var open: PackedInt64Array   # open pixels as bits (Ground.decode)
 	var posts: PackedFloat32Array
 	var data := {}
+	var buildings: Array[FloorPlan] = []
 	# Per-chunk collision geometry for on-demand server chunking.
 	var prop_circles: Array[Vector3] = []
 	var prop_groups := PackedInt32Array()
@@ -231,7 +233,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","ways","sites"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -261,6 +263,8 @@ func _parse_tile(key: Vector2i,data: Dictionary) -> Tile:
 	for k in data:
 		if not k in ["ground","heights","about","inputs","circles"]:
 			tile.data[k] = data[k]
+	for plan in data.get("buildings",[]):
+		tile.buildings.append(FloorPlan.new(plan,BODY))
 	var decoded := Ground.decode(rows)
 	tile.kinds = decoded[0]
 	tile.open = decoded[1]
@@ -589,10 +593,33 @@ func kind_at(p: Vector2) -> int:
 func blocked(p: Vector2) -> bool:
 	return Ground.blocking(kind_at(p)) if covers(p) else false
 
-func height(p: Vector2) -> float:
+func building_at(p: Vector2) -> FloorPlan:
+	var tile: Tile = ensure_chunk(key_at(p))
+	if tile:
+		for plan in tile.buildings:
+			if plan.bounds.has_point(p):
+				return plan
+	return null
+
+# Travellers on opposite halves of the same staircase still meet.
+func connected(a: Vector2,level_a: int,b: Vector2,level_b: int) -> bool:
+	if level_a==level_b:
+		return true
+	if absi(level_a-level_b)!=1:
+		return false
+	var plan := building_at(a)
+	if not plan:
+		return false
+	var flight := plan.flight_at(a,level_a)
+	return flight!=null and flight.contains(b,level_b)
+
+func height(p: Vector2,storey:=0) -> float:
 	var tile: Tile = ensure_chunk(key_at(p))
 	if not tile:
 		return Ground.relief_at(p.x,p.y)
+	for plan in tile.buildings:
+		if plan.bounds.has_point(p):
+			return plan.height(p,storey)
 	if tile.data.has("decks") and kind_at(p)==Ground.DECK:
 		for d in tile.data.decks:
 			var offset := p-Vector2(d[0],d[1])

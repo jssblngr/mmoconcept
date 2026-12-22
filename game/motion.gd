@@ -6,6 +6,7 @@ const PITCH := 34.0
 # font (world/map.gd).
 static var START: Vector2 = preload("res://world/map.gd").shared().start_point()
 var point := START
+var storey := 0  # signed, street level is zero
 var velocity := Vector2.ZERO
 var walls: Array[Rect2] = []
 var obstacles: Array[Vector3] = []
@@ -185,10 +186,19 @@ static func pace(grade: float) -> float:
 	return minf(1.0+.6*g,DESCENT)
 
 # Rise per metre from p toward direction (positive uphill).
-func grade(p: Vector2,direction: Vector2) -> float:
+func grade(p: Vector2,direction: Vector2,level:=0) -> float:
 	if direction.is_zero_approx():
 		return 0.0
-	return (map.height(p+direction.normalized()*PROBE)-map.height(p))/PROBE
+	var probe := p+direction.normalized()*PROBE
+	var plan = map.building_at(p)
+	if plan:
+		# Do not sample through a rail or over a drop at the end of a ramp.
+		var flight = plan.flight_at(p,level)
+		if flight:
+			return direction.normalized().dot(flight.run.normalized())*plan.rise/flight.run.length()
+		if not plan.bounds.has_point(probe) or plan.flight_at(probe,level):
+			return 0.0
+	return (map.height(probe,level)-map.height(p,level))/PROBE
 
 func step(heading: Vector2, active: bool, dt: float):
 	var rate := acceleration if active else friction
@@ -196,12 +206,26 @@ func step(heading: Vector2, active: bool, dt: float):
 		rate = brake
 	var goal := Vector2.ZERO
 	if active:
-		var ease := pace(grade(point,heading))
-		if ease<STAIR and map.on_stair(point):
+		var ease := pace(grade(point,heading,storey))
+		if ease<STAIR and (map.on_stair(point) or map.building_at(point)!=null):
 			ease = STAIR
 		goal = heading*max_speed*ease
 	velocity = velocity.move_toward(goal, rate*dt)
-	point = constrain(point, point + velocity*dt)
+	move_to(constrain(point, point + velocity*dt))
+
+# Re-evaluate the landing on every accepted step, including a rollback
+# when another traveller is standing across the middle of the flight.
+func move_to(p: Vector2):
+	point = p
+	var plan = map.building_at(p)
+	if plan:
+		storey = plan.level_at(p,storey)
+
+func shares_space(other) -> bool:
+	return map.connected(point,storey,other.point,other.storey)
+
+func height_at(p: Vector2) -> float:
+	return map.height(p,storey)
 
 # Out of a capsule along its normal: the part of a step along the wall is kept.
 # Without edges, the straight runs of shore (map.gd EDGE) are passed over.
@@ -263,6 +287,14 @@ func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
 	if walker and opening(next,origin):
 		return along_way(origin,next)
 	var kept := ground(origin,next)
+	var plan = map.building_at(origin)
+	var level := storey if walker else 0
+	if plan:
+		kept = resolve_lines(kept,plan.walls[level],origin)
+		if not walker:
+			kept = resolve_lines(kept,plan.entrances,origin)
+		if level!=0 and not plan.bounds.has_point(kept):
+			return origin
 	# Stopped dead at the side of a way this walker is on (open water beyond
 	# it, with no shore to slide along): slide along the way's side instead,
 	# as along a wall, keeping the part of the step along the way.
@@ -319,7 +351,13 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 	# Tiles keep their own edges and painted water; nothing lies beyond them.
 	return map.keep(origin,next)
 
-func clear_spot(p: Vector2) -> bool:
+func clear_spot(p: Vector2,level:=storey) -> bool:
+	var plan = map.building_at(p)
+	if plan:
+		if not plan.clear(p,level):
+			return false
+	elif level!=0:
+		return false
 	if not map.covers(p) or map.blocked(p):
 		return false
 	ensure_at(p)
@@ -334,13 +372,26 @@ func clear_spot(p: Vector2) -> bool:
 			return false
 	return true
 
-func resume(p: Vector2) -> Vector2:
-	if clear_spot(p):
+func resume(p: Vector2,level:=0) -> Vector2:
+	storey = level
+	if storey!=0:
+		var plan = map.building_at(p)
+		if not plan or not plan.walls.has(storey):
+			storey = 0
+	var found := free_spot(p,storey)
+	if found==START:
+		storey = 0
+	return found
+
+# Creature placement always probes the street and never relocates the
+# local traveller, even when the two share a Motion instance in solo play.
+func free_spot(p: Vector2,level:=0) -> Vector2:
+	if clear_spot(p,level):
 		return p
 	for ring in range(1,33):
 		for i in 24:
 			var candidate := p+Vector2.from_angle(i*TAU/24)*ring*.25
-			if clear_spot(candidate):
+			if clear_spot(candidate,level):
 				return candidate
 	return START
 
@@ -351,5 +402,5 @@ func block(origin: Vector2,neighbors: Array):
 		return
 	for other in neighbors:
 		if point.distance_squared_to(other)<BODY*BODY and point.distance_squared_to(other)<origin.distance_squared_to(other):
-			point = origin
+			move_to(origin)
 			return

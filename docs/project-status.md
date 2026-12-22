@@ -1,4 +1,12 @@
-# The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.42.3 · The Penobay Reach (Stage 1)
+
+## 0.42.3 · Three floors in Pebblewick
+
+**Creator feedback.** The previous gallery left no walkable room underneath it. Complex buildings need full floors above one another, including basements.
+
+**First walk.** Take the northwest lane from the Font past the notice board to the [mayor’s house](art/penobay/mayor_lane.jpg). In the [hall](art/penobay/mayor_hall.jpg), walk behind the benches. Take the [west stairs](art/penobay/mayor_stairs.jpg) to the [study](art/penobay/mayor_study.jpg) and come back the same way. Take the east stairs down to the [cellar](art/penobay/mayor_cellar.jpg). Try standing in the centre of each room while a friend stays on the runner below or above you.
+
+Host and clients need 0.42.3 together (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
 ## Painted travellers · second pass awaiting creator review
 
@@ -14,7 +22,7 @@ Still open: the creator's view of the cloth, frame pacing on the M1 Air, the sma
 
 **Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.
 
-**Playtest.** Host and players need 0.42.2 together (protocol 14, map `eb60fdb656b2`, archive 11). The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
+**Playtest.** The original grain sheds build used map `eb60fdb656b2`. The Reach now has 347 creatures in 180 dens. Existing Healers keep their path. Solo players can practise on Sella, but a new pledge as a Healer requires shared play.
 
 **First walk.** Go northeast from the font through the malt yard to the [two grain sheds](art/penobay/grain_sheds.jpg). Try one grey rat and one brown rat separately. Stop at Bram and Ena before setting out. With two friends, follow the north beach to Moonpool. Have them take separate shore stones while you stand at the spring. Cross and follow the lanterns to [Pip’s pool](art/penobay/growing_pool.jpg). Take a moonstone back to Sella. [Measurements and checks](playtesting.md#0422--the-grain-sheds-and-the-healer-trial).
 

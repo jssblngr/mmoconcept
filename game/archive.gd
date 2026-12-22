@@ -114,6 +114,8 @@ func valid(d,items,subjects) -> bool:
 	var c = d.get("state")
 	if not c is Dictionary or not number(c.get("x"),-50000,50000) or not number(c.get("n"),-50000,50000):
 		return false
+	if c.has("storey") and (not number(c.storey,-128,127) or c.storey!=floor(c.storey)):
+		return false
 	if d.version>=3:
 		if d.get("profession") not in ["Traveller","Fighter","Healer"] or not d.get("stone") is bool:
 			return false

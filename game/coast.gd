@@ -45,6 +45,7 @@ const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
 # Development, solo only (F10): a helper who stands where you leave them.
+var helper_level := 0
 var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
@@ -262,7 +263,7 @@ func _unhandled_input(event):
 				if talk.visible and not typing:
 					talk.hide()
 					return
-				var id := Residents.nearest(motion.point)
+				var id := nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
@@ -527,19 +528,20 @@ func set_tide(state: Array):
 func place_helper():
 	if net:
 		return
-	if helper_at.is_finite() and motion.point.distance_to(helper_at)<1.6:
+	if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<1.6:
 		helper_at = Vector2.INF
 		if helper:
 			helper.queue_free()
 			helper = null
 		fight.log_event("The helper wanders off.")
 		return
+	helper_level = motion.storey
 	helper_at = motion.point
 	if not helper:
 		helper = preload("res://traveler.gd").new()
 		add_child(helper)
 		helper.dress("guard","")
-	helper.position = land.at(helper_at.x,helper_at.y)
+	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	fight.log_event("A helper waits here. F10 beside them sends them away.")
 
 func present(travel: Vector2, dt: float):
@@ -547,13 +549,16 @@ func present(travel: Vector2, dt: float):
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt)
+	for b in bundles:
+		b.marker.visible = motion.storey==0
 	if helper:
+		helper.visible = helper_level==motion.storey
 		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	for i in creatures.size():
 		var animal = fight.actors[i]
 		# Beyond the farthest corner at max zoom, keep simulating without posing.
-		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42:
+		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42 or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			if creatures[i].visible:
 				creatures[i].visible = false
 				creatures[i].reset_stride()
@@ -572,6 +577,7 @@ func present(travel: Vector2, dt: float):
 	info.visible = debug
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		info.text += "    Floor %d" % motion.storey
 		if vista:
 			info.text += "    Above the land around %.1f m" % vista.prominence
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
@@ -587,7 +593,7 @@ func sync_view():
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
-	var spot: Vector3 = land.at(point.x,point.y)
+	var spot := Vector3(point.x,motion.height_at(point),-point.y)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	hero.position = spot
 	if jumped:
@@ -668,6 +674,7 @@ func reset(wipe: bool):
 	for b in bundles:
 		b.marker.queue_free()
 	bundles.clear()
+	motion.storey = 0
 	motion.point = motion.START
 	fight = Encounter.new(motion)
 	if get_tree().current_scene==self:
@@ -718,8 +725,11 @@ func mark_bundle(point,items):
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0})
 
+func nearby_resident() -> String:
+	return Residents.nearest(motion.point) if motion.storey==0 else ""
+
 func nearby(b) -> bool:
-	return motion.point.distance_to(b.point)<4.75
+	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
 
 func collect():
 	var haul := {}
@@ -736,7 +746,7 @@ func collect():
 	persist()
 
 func safe() -> bool:
-	return motion.point.distance_to(World.FONT)<=World.REST and not threatened()
+	return motion.storey==0 and motion.point.distance_to(World.FONT)<=World.REST and not threatened()
 
 func interact():
 	if net:
@@ -749,8 +759,8 @@ func interact():
 			net.send("gather")
 		elif talk.visible:
 			talk.hide()
-		elif Residents.nearest(motion.point):
-			converse(Residents.nearest(motion.point))
+		elif nearby_resident():
+			converse(nearby_resident())
 		else:
 			net.send("rest")
 		return
@@ -765,8 +775,8 @@ func interact():
 		collect()
 	elif talk.visible:
 		talk.hide()
-	elif Residents.nearest(motion.point):
-		converse(Residents.nearest(motion.point))
+	elif nearby_resident():
+		converse(nearby_resident())
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
@@ -789,7 +799,7 @@ func update_actions(dt: float):
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)
-	var id := Residents.nearest(motion.point)
+	var id := nearby_resident()
 	if talk.visible and (id!=talk.speaker or fight.player.health<=0 or threatened()):
 		talk.hide()
 	var prompt := ""
@@ -805,11 +815,11 @@ func update_actions(dt: float):
 	action.text = prompt
 
 func threatened() -> bool:
-	return fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
+	return motion.storey==0 and fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
 
 func converse(id: String):
 	survey(false)
-	if not id or Residents.nearest(motion.point)!=id or threatened() or fight.player.health<=0:
+	if not id or nearby_resident()!=id or threatened() or fight.player.health<=0:
 		return
 	stop()
 	if panel.visible:
@@ -822,12 +832,12 @@ func converse(id: String):
 # Solo play: who stands near, for residents who care (services.gd allowed).
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
-	var near := 1 if helper_at.is_finite() and motion.point.distance_to(helper_at)<=World.COMPANY else 0
+	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
 	return {"company":near}
 
 func respond(key: String):
 	var id := talk.speaker
-	if not talk.visible or key=="leave" or id!=Residents.nearest(motion.point) or threatened() or fight.player.health<=0:
+	if not talk.visible or key=="leave" or id!=nearby_resident() or threatened() or fight.player.health<=0:
 		talk.hide()
 		return
 	if net:
