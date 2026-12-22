@@ -588,7 +588,13 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 1. **Should Varn wait for about 50 ranks?** He used to teach after about six.
 2. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
 
-3. **Should one traveller be able to take shares from any number of people?** Each sharer gives up a tenth, at any distance, even to someone idle in town. Ten sharers double a person's pace. A limit of five, like the limit on giving, would settle it.
+3. **May a wayfarer help a group partly by fighting?** Measured, most of what they add to a fight is their blows and not their mending ([table](economy.md#does-a-healer-help-by-fighting)). I would leave it until it has been played.
+
+### Creator decision: anyone may receive any number of shares
+
+**Creator direction, 22 December.** Leave it unlimited. Players can then give shares to people who cannot easily take an active part in earning experience, such as Healers and Scholars.
+
+It works at any distance, and each sharer still gives up a tenth of their own. The cost to keep in mind: ten people sharing with one double that person's pace, even while they stand idle in town. A Scholar who earns nothing by fighting would live on this, so it is also the first piece of how that class grows.
 
 ### Creator decision: disciplines open at 1,000 to 1,500 ranks
 

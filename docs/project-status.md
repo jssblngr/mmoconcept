@@ -14,9 +14,9 @@
 - **Travellers keep every rank and possession,** but are weaker than before with the same ranks. Varn now asks for about 50 ranks.
 - **Pace, projected:** 30 to 60 ranks on the first evening, about 700 to 850 after a year at five hours a week, 1,350 to 1,500 after five. Someone always alone reaches about 340 and 590. [All the numbers](economy.md#048--growing-over-years).
 
-**Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come.
+**Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares).
 
-**Three questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, Healers in short fights, and how many people may share with one traveller.
+**Three questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, Healers in short fights, and wayfarers who help by fighting.
 
 **Mac playtest route (about 15 minutes, by day; F3 shows your position).**
 1. In GitHub Desktop switch to the branch `claude/upbeat-keller-ry2agg`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.

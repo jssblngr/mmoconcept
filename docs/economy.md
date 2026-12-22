@@ -118,6 +118,34 @@ A Fighter is still the stronger alone. A Healer is worth more to a group:
 
 The last row is the known weak spot. When a fight is short and the Healer mostly raises people afterwards, they learn little. Each restored point counts once (0.42.1), which I left alone.
 
+### Does a Healer help by fighting?
+
+Three creatures against two Fighters and one other, 32 fights a row, measured once with a separate script. "Blows that do nothing" shows what is left when the third member cannot hurt anything.
+
+| The third member | Three black bristlebacks, 100 ranks: all came home | Three gloam hounds, 150 ranks | Their part of the damage |
+|---|---:|---:|---:|
+| Nobody | 25% | 0% | |
+| Healer, mending | 100% | 84% | 7 to 9% |
+| Healer, mending, blows that do nothing | 84% | 63% | 0 |
+| Wayfarer, mending | 69% | 22% | 10% |
+| Wayfarer, mending, blows that do nothing | 50% | 6% | 0 |
+| Wayfarer, only striking | 69% | 66% | 17 to 21% |
+| Wayfarer, only striking, blows that do nothing | 28% | 0% | 0 |
+| Third Fighter | 81% | 78% | 27 to 33% |
+
+- **A mending Healer helps by mending.** Their few blows land by themselves when they brush past a creature on the way to a patient.
+- **A wayfarer helps mostly by fighting,** because they train little Mending. They still strike far more softly than a Fighter, and the gap widens.
+- **Learning does not depend on blows either.** With blows that do nothing a mending Healer still learned 42 to 93% of a Fighter's part in four different fights.
+
+Damage a minute against something that stands still, evenly trained:
+
+| Ranks | Fighter | Healer | Wayfarer | Wayfarer before 0.48 |
+|---:|---:|---:|---:|---:|
+| 0 | 31 | 23 | 23 | 23 |
+| 100 | 47 | 21 | 23 | 29 |
+| 300 | 73 | 21 | 25 | 47 |
+| 1,000 | 107 | 21 | 30 | 71 |
+
 ### Ranks over years of play
 
 A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year.
