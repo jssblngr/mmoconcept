@@ -1,6 +1,6 @@
 # Third-party props in the world workshop
 
-87 third-party props, buildings, trees and nature pieces, all **CC0 1.0** (36 from the first Poly Haven pass + 51 from the Penobay Reach pass across Poly Haven, Kenney and Quaternius), that you drag into a tile exactly like the workshop's own rocks and trees. They are in the prop list (`game/props/props.json`) with their footprints, triangle counts, source and licence. **No tile uses them yet**: dressing the region is your work.
+81 third-party props, buildings and nature pieces, all **CC0 1.0** (from Poly Haven, Kenney and Quaternius), that you drag into a tile exactly like the workshop's own rocks and trees. They are in the prop list (`game/props/props.json`) with their footprints, triangle counts, source and licence. **No tile uses them yet**: dressing the region is your work.
 
 ![Penobay Reach pass props beside existing Poly Haven props on the Highsward at zoom 24](art/props/penobay-zoom24.jpg)
 
@@ -8,7 +8,7 @@
 
 *On the Highsward at zoom 18, added to a running copy of the world only (`game/tests/props_views.gd`). At the back, the workshop's own boulder, pine, shale, fir and drystone wall; in front, from the left, the mossy rocks, a rock face and the pitted boulder, a stump and the fallen log, ferns, grass, dandelions and a shrub, and the goods. [The same at the closest zoom, 11](art/props/west-zoom11.jpg).*
 
-Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props/`); not yet seen on the Mac.**
+Status: **81 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props/`); not yet seen on the Mac.**
 
 ## Where they are
 
@@ -19,8 +19,8 @@ Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props
 | `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `lit_campfire`, `torch`, `wall_torch`, `loom`, `drying_line` (last four 0.44), `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
 | `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound`, `crags` (0.44, laid by the world generator) |
 | `wood/` | `stump_a`, `stump_b`, `stump_tall`, `log_thin`, `log_fallen`, `log_stack`, `branches`, `axe_a`, `axe_b`, `hammer` |
-| `trees/` (beside `pine`, `fir`) | `spruce_a`, `spruce_b`, `spruce_c`, `birch_a` |
-| `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `shrub_b`, `seed_spikes`, `dandelions`, `celandine`, `marsh_reeds`, `lily_pad` |
+| `trees/` (beside `pine`, `fir`) | grown here, see below |
+| `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `seed_spikes`, `dandelions`, `celandine`, `lily_pad` |
 | `goods/` | `wine_barrel`, `barrel_a`, `barrel_b`, `crate_a`, `crate_b`, `bucket_a`, `bucket_b`, `basket_lidded`, `lantern`, `chest` |
 
 Each prop is a workshop scene, `game/props/<group>/<name>.tscn`: a `world/prop.gd` node (the same script as `rocks/boulder.tscn`) holding the model from `game/art/props/<group>/<name>.glb`. The model and its one base-colour texture (`<name>_base.webp`) live under `game/art` because the workshop lists every model it finds under `game/props` as a prop of its own. Units are metres at real scale, +Y up, the origin at ground level in the middle of the prop. Every model has one material: roughness 1, no metal, no normal map; plants and trees are double-sided.
@@ -28,6 +28,27 @@ Each prop is a workshop scene, `game/props/<group>/<name>.tscn`: a `world/prop.g
 The shelf's `boulder` is now `rocks/pitted_boulder`, because the workshop already has a `rocks/boulder`. The coast pieces joined `rocks/`, the shelf's dock pieces are `goods/`.
 
 Props marked 0.44 are built in code by the scripts in `game/world/pieces` and are original project work. They have no model file.
+
+## Trees and wild plants grown here
+
+These are the project's own models, not third-party ones. `tools/flora/trees.py` grows them from fixed seeds and `tools/flora/paint_leaves.py`, `paint_undergrowth.py` and `paint_floors.py` paint their sheets; only the bark comes from photographs (`tools/flora_sources.json`, CC0).
+
+| Folder | Props |
+|---|---|
+| `trees/` | `birch_a`–`c`, `oak_a`, `oak_b`, `alder_a`, `willow_a`, `spruce_a`–`c`, `spruce_tall_a`, `spruce_tall_b`, `pine_tall_a`, `pine_tall_b`, `snag_a`, `snag_b`, `sapling_a` |
+| `wood/` | `log_mossy_a`, `log_mossy_b`, `stump_mossy` |
+| `rocks/` | `glacial_a`, `glacial_b`, `scree_a` |
+| `plants/` (walk through, except `shrub_b`) | `bracken_a`, `bramble_a`, `heather_a`, `cattails_a`, `sedge_a`, `marsh_reeds`, `shrub_b` |
+
+`birch_a`, `spruce_a`–`c`, `shrub_b` and `marsh_reeds` took the places of the first packs' models and stand on exactly the same footprints. Every tree has one Footprint child at its trunk. A tree is one draw: a near model of 900 to 3,400 triangles within 62 m and a far one of 50 to 540 beyond (`world/foliage.gd`). Leaves between the camera and the traveller thin out (`art/flora.gdshader`).
+
+To change them, from the repository root with Pillow, NumPy and skia-python installed, run the painter or `python3 tools/flora/trees.py [names]`, let Godot import, then from `game/`:
+
+```
+godot --headless -s ../tools/flora/scenes.gd
+```
+
+The ground, the plants underfoot (`meadow.gd`) and the small life in the air (`ambient.gd`) follow `world/biome.png`, 8 m to a pixel, north up: red broadleaf wood, green spruce, blue marsh, alpha heath, nothing for open meadow. Save it as a PNG with straight alpha and keep its import settings, because most of it has an alpha of zero and colours that matter.
 
 ## Using them
 
@@ -109,7 +130,6 @@ All sources are from [Poly Haven](https://polyhaven.com) under CC0 1.0 ([licence
 | `plants/fern_c` | 0.55 × 0.61 × 0.29 | 784 | 512 px | walk through | [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | kept fern_02_a from the set; decimated 784 to 784 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
 | `plants/grass_clump_a` | 0.88 × 0.97 × 0.32 | 2,999 | 512 px | walk through | [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | arranged 11 pieces of the set into one patch; decimated 33,991 to 2,999 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
 | `plants/shrub_a` | 1.11 × 1.28 × 1.5 | 3,000 | 512 px | automatic: 3 circles | [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | kept shrub_02_b from the set; decimated 5,242 to 3,000 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
-| `plants/shrub_b` | 1.08 × 1.1 × 1.2 | 3,000 | 512 px | automatic: r 0.37 | [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | kept shrub_02_d from the set; decimated 5,188 to 3,000 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
 | `plants/seed_spikes` | 0.45 × 0.4 × 0.4 | 1,999 | 512 px | walk through | [Shrub 03](https://polyhaven.com/a/shrub_03) | Rico Cilliers | arranged 4 pieces of the set into one patch; decimated 8,287 to 1,999 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
 | `plants/dandelions` | 0.64 × 0.5 × 0.16 | 2,500 | 512 px | walk through | [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | arranged 5 pieces of the set into one patch; decimated 54,764 to 2,500 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |
 | `plants/celandine` | 0.82 × 0.77 × 0.19 | 2,500 | 512 px | walk through | [Celandine 01](https://polyhaven.com/a/celandine_01) | Rob Tuytel, Rico Cilliers | arranged 5 pieces of the set into one patch; decimated 8,966 to 2,500 triangles; kept the source UVs; base colour reduced to 512 px; softened detail and regraded toward the 'foliage' palette; one material, roughness 1, no metal; origin at ground centre |

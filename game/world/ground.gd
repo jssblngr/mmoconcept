@@ -355,6 +355,28 @@ static func water_map() -> Texture2D:
 	still.set_pixel(0,0,Color8(128,128,0,128))
 	return ImageTexture.create_from_image(still)
 
+# What grows where: red broadleaf litter, green spruce needles, blue marsh,
+# alpha heath, 8 m a pixel. A world without the picture is open meadow.
+const BIOME := "res://world/biome.png"
+static func biome_map() -> Texture2D:
+	if ResourceLoader.exists(BIOME):
+		return load(BIOME)
+	return ImageTexture.create_from_image(Image.create_empty(1,1,false,Image.FORMAT_RGBA8))
+
+# The bare earth of a tile, blurred over about 3 m. The shader finds the
+# middle of a lane in it, for wheel ruts and the grass between them.
+static func lanes(kinds: PackedByteArray) -> ImageTexture:
+	var data := PackedByteArray()
+	data.resize(kinds.size())
+	var at := kinds.find(EARTH)
+	while at>=0:
+		data[at] = 255
+		at = kinds.find(EARTH,at+1)
+	var image := Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data)
+	image.resize(PIXELS/3,PIXELS/3,Image.INTERPOLATE_LANCZOS)
+	image.resize(PIXELS,PIXELS,Image.INTERPOLATE_CUBIC)
+	return ImageTexture.create_from_image(image)
+
 static var _material: ShaderMaterial
 
 static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
@@ -364,8 +386,11 @@ static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 		_material.set_shader_parameter("water_map",water_map())
+		_material.set_shader_parameter("biome",biome_map())
+		_material.set_shader_parameter("floors",load("res://art/flora/floors.webp"))
 	var mat := _material.duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
+	mat.set_shader_parameter("lanes",lanes(kinds))
 	mat.set_shader_parameter("dim",dim)
 	mat.set_shader_parameter("pixel_size",PIXEL)
 	return mat

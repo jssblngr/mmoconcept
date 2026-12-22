@@ -12,6 +12,9 @@ render_mode cull_disabled;
 uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+uniform sampler2D lanes : filter_linear, repeat_disable;
+uniform sampler2D biome : filter_linear, repeat_disable, hint_default_transparent;
+uniform sampler2DArray floors : source_color, filter_linear_mipmap, repeat_enable;
 #include "res://world/room.gdshaderinc"
 uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
@@ -67,8 +70,93 @@ vec3 stones(vec2 p, float keep) {
 	return best;
 }
 
+// One painted floor (tools/flora/paint_floors.py), 8 m across. It is laid
+// twice, the second time turned and shifted, and the two trade places in
+// broad patches so that no square of it can be picked out.
+vec4 lay(float layer, vec2 field, vec2 dx, vec2 dy, float g) {
+	const mat2 turn = mat2(vec2(.0958, .0680), vec2(-.0680, .0958));
+	vec4 a = textureGrad(floors, vec3(field / 8., layer), dx / 8., dy / 8.);
+	vec4 b = textureGrad(floors, vec3(turn * field + .37, layer), turn * dx, turn * dy);
+	return mix(a, b, smoothstep(.38, .62, g + (b.a - a.a) * .28));
+}
+
+// How much of each region lies here: x broadleaf litter, y spruce needles,
+// z marsh, w heath. The picture has north at the top and 8 m to a pixel. The
+// edges wander, so nobody sees the pixels.
+vec4 region_at(vec2 xz, float broad, float close) {
+	vec2 size = vec2(textureSize(biome, 0));
+	vec2 off = vec2(broad - .5, close - .5) * 22.;
+	return texture(biome, vec2(xz.x + off.x, size.y * 8. + xz.y + off.y) / (size * 8.));
+}
+
+// Open ground: turf, and what lies over it in the woods, marsh and heath.
+// `pools` tells where water stands in the peat.
+vec4 region(vec2 field, vec2 dx, vec2 dy, float g, inout float pools) {
+	float broad = textureGrad(grain, field * .021, dx * .021, dy * .021).r;
+	float patchy = textureGrad(grain, field * .047 + .2, dx * .047, dy * .047).r;
+	vec4 b = region_at(world.xz, broad, g);
+	// Grass comes through in the lighter places of a wood.
+	float glade = smoothstep(.50, .72, patchy) * .55;
+	b *= vec4(1. - glade, 1. - glade * .8, 1., 1.);
+	float share[6];
+	share[0] = max(1. - dot(b, vec4(1.)), 0.) + .06;
+	share[1] = b.x;
+	share[2] = b.y;
+	share[3] = b.z;
+	share[4] = b.w;
+	share[5] = (b.x * .40 + b.y * .70) * smoothstep(.48, .60, 1. - patchy) + b.z * .10;
+	const float layers[6] = float[6](0., 1., 2., 3., 4., 7.);
+	const vec3 tint[6] = vec3[6](vec3(1.12, .98, .86), vec3(.60, .70, .88), vec3(.80, .92, 1.02), vec3(1.10), vec3(1.0, .99, .96), vec3(1.12, 1.0, .90));
+	vec4 sum = vec4(0.);
+	float total = 0.;
+	for (int i = 0; i < 6; i++) {
+		if (share[i] < .05) continue;
+		vec4 s = lay(layers[i], field, dx, dy, g);
+		float w = share[i] * (.25 + s.a);
+		w *= w;
+		w *= w;
+		sum += vec4(s.rgb * tint[i], s.a) * w;
+		total += w;
+		if (i == 3) pools = share[3] * smoothstep(.30, .16, s.a);
+	}
+	sum /= total;
+	return vec4(sum.rgb, .42 + .5 * sum.a);
+}
+
+// Bare earth. A lane keeps two wheel ruts and a grassy crown: `lanes` holds
+// the earth of the tile, blurred, whose slope over its curve is the distance
+// to the middle of the lane. Wide yards are flat in it and get no ruts.
+vec4 track(vec2 field, vec2 dx, vec2 dy, float g) {
+	vec4 soil = lay(6., field, dx, dy, g);
+	vec3 color = soil.rgb * vec3(1.02, .98, .94);
+	vec2 px = 1. / vec2(textureSize(kinds, 0));
+	vec2 uv = local / pixel_size * px;
+	vec2 e = px * 1.5;
+	float m = texture(lanes, uv).r;
+	float r = texture(lanes, uv + vec2(e.x, 0.)).r, l = texture(lanes, uv - vec2(e.x, 0.)).r;
+	float d = texture(lanes, uv + vec2(0., e.y)).r, u = texture(lanes, uv - vec2(0., e.y)).r;
+	vec2 slope = vec2(r - l, d - u) / 3.;
+	float curve = (4. * m - r - l - u - d) / 2.25;
+	float loose = smoothstep(1.5, 5., min(min(uv.x, uv.y), min(1. - uv.x, 1. - uv.y)) / px.x);
+	float lane = smoothstep(.010, .028, curve) * loose;
+	float fine = textureGrad(grain, field * .33, dx * .33, dy * .33).r;
+	float away = length(slope) / max(curve, .004) + (g - .5) * .5;
+	float rut = exp(-pow((away - .95) / .30, 2.)) * lane * smoothstep(.25, .5, fine + .2);
+	float crown = smoothstep(.55, .10, away) * lane;
+	color *= 1. - .34 * rut;
+	float verge = max(crown * .62, smoothstep(.62, .35, m) * .5);
+	verge = smoothstep(.36, .60, verge + (fine - .5) * .9 + (g - .5) * .5) * .8;
+	if (verge > .02) {
+		vec4 b = region_at(world.xz, g, fine);
+		float leafy = step(.45, max(b.x, b.y));
+		vec4 grass = lay(leafy * (b.x > b.y ? 1. : 2.), field, dx, dy, g);
+		color = mix(color, grass.rgb * mix(vec3(1.08, .95, .84), vec3(.62, .70, .84), leafy), verge * smoothstep(.2, .5, grass.a + .15));
+	}
+	return vec4(color, .38 + .3 * soil.a - .14 * rut);
+}
+
 // The colour of one kind, and in w how proud it stands where kinds meet.
-vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span) {
+vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span, inout float pools) {
 	float g = textureGrad(grain, field * .09, dx * .09, dy * .09).r;
 	float fine = textureGrad(grain, field * .6, dx * .6, dy * .6).r;
 	if (k == 4 || k == 6) {
@@ -77,31 +165,10 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span) {
 		vec3 s = stones(field * 1.4, .22);
 		return vec4(mix(bed, mix(vec3(.30, .29, .26), vec3(.52, .48, .41), s.y), smoothstep(.0, .25, s.x) * .8), .30);
 	}
-	vec2 meadow = abs(mod(field, vec2(17., 44.)) - vec2(8.5, 22.)) + vec2(12., 0.);
-	vec3 turf = textureGrad(causeway, meadow / 48. + .5, dx / 48., dy / 48.).rgb;
 	if (k == 0) {
-		// Break up the mirrored meadow pattern with a second, oblique cut.
-		vec2 crossfield = vec2(.67 * field.x + .42 * field.y, .67 * field.y - .42 * field.x);
-		vec2 verge = abs(mod(crossfield, vec2(17., 44.)) - vec2(8.5, 22.)) + vec2(12., 0.);
-		vec3 blades = textureGrad(causeway, verge / 48. + .5, dx / 48., dy / 48.).rgb;
-		// Short strokes, leaning a little differently from place to place.
-		float lean = (g - .5) * 1.6;
-		vec2 comb = vec2(field.x + field.y * lean, field.y * .34) * 2.1;
-		float stroke = textureGrad(grain, comb, dx * 2.1, dy * 2.1).r;
-		float tip = smoothstep(.52, .74, stroke);
-		float root = smoothstep(.5, .28, stroke);
-		vec3 sward = mix(mix(turf, blades, .46), vec3(.30, .41, .17), .42);
-		sward = sward * (1.02 + .16 * g) * (1. - .26 * root) + vec3(.13, .15, .035) * tip;
-		return vec4(sward, .42 + .5 * stroke);
+		return region(field, dx, dy, g, pools);
 	} else if (k == 1) {
-		float clods = textureGrad(grain, field * .37, dx * .37, dy * .37).r;
-		vec3 soil = mix(vec3(.43, .335, .225), vec3(.58, .47, .33), smoothstep(.3, .7, clods)) * (.88 + .20 * g + .08 * fine);
-		// Small stones, gathered here and there as traffic leaves them.
-		vec3 s = stones(field * 2.7, .06 + .30 * smoothstep(.48, .66, g));
-		float lit = smoothstep(.0, .30, s.x);
-		vec3 rock = mix(vec3(.36, .32, .26), vec3(.55, .49, .40), s.y) * (.88 + .24 * s.z);
-		soil *= 1. - .22 * smoothstep(-.35, .0, s.x) * (1. - lit);
-		return vec4(mix(soil, rock, lit * .85), .38 + .2 * clods + .2 * lit);
+		return track(field, dx, dy, g);
 	} else if (k == 2) {
 		vec2 setts = vec2(abs(mod(field.x, 2.4) - 1.2) - .6, abs(mod(field.y, 12.) - 6.) - 15.);
 		vec3 cobble = textureGrad(causeway, setts / 48. + .5, dx / 48., dy / 48.).rgb;
@@ -110,15 +177,10 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span) {
 		float moss = joint * smoothstep(.45, .62, g);
 		return vec4(mix(cobble * vec3(.84, .77, .68), vec3(.22, .29, .12), moss * .7), .62 - .25 * joint);
 	} else if (k == 3) {
-		// Wind ripples, fading in and out, and a scatter of shell.
-		float drift = textureGrad(grain, field * .03, dx * .03, dy * .03).r;
-		float ridge = sin((field.x * .55 + field.y) * 7.5 + g * 9. + drift * 6.);
-		float near = 1. - smoothstep(.02, .09, max(length(dx), length(dy)));
-		vec3 sand = mix(vec3(.70, .59, .40), vec3(.83, .73, .53), smoothstep(.3, .7, g)) * (.90 + .16 * fine);
-		sand *= 1. + .055 * ridge * smoothstep(.4, .62, drift) * near;
-		vec3 s = stones(field * 1.9, .07);
-		sand = mix(sand, mix(vec3(.60, .52, .44), vec3(.95, .90, .80), s.y) * (.95 + .2 * s.z), smoothstep(.0, .2, s.x));
-		return vec4(sand, .40 + .16 * fine);
+		// Wind ripples, shells and dry weed; greyer and stonier here and there.
+		vec4 sand = lay(5., field, dx, dy, g);
+		float coarse = smoothstep(.52, .74, textureGrad(grain, field * .05 + .3, dx * .05, dy * .05).r);
+		return vec4(sand.rgb * mix(vec3(.80, .77, .72), vec3(.66, .66, .64), coarse), .36 + .22 * sand.a);
 	}
 	return cliff_face(grain, world, facing, span, .35);
 }
@@ -157,9 +219,10 @@ void fragment() {
 	float water = share[4] + share[6];
 	vec3 color = vec3(0.);
 	float total = 0.;
+	float pools = 0.;
 	for (int k = 0; k < 7; k++) {
 		if (share[k] < .015) continue;
-		vec4 s = surface(k, field, dx, dy, span);
+		vec4 s = surface(k, field, dx, dy, span, pools);
 		float w = share[k] * (.35 + s.w);
 		w *= w;
 		w *= w;
@@ -170,6 +233,14 @@ void fragment() {
 	color *= mix(patch_tint(world.xz), vec3(.96), water);
 	float rough = 1.;
 	float shine = .2;
+	pools *= share[0];
+	if (pools > .01) {
+		color *= 1. - .35 * pools;
+		rough = mix(1., .52, pools);
+		shine = mix(.2, .34, pools);
+		vec3 from = normalize(world - CAMERA_POSITION_WORLD);
+		EMISSION = air_haze * pools * .10 * (1. + 3. * pow(1. - abs(from.y), 4.)) * dim;
+	}
 
 	vec4 here = water_at(world.xz);
 	float open = max(here.w, 0.);
