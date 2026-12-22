@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.47
+# Bestiary · for the creator · numbers from 0.48
 
 ## Spoilers
 
@@ -70,6 +70,6 @@ The first variant of each kind (bold) is the usual one. Nib buys the new drops f
 
 **Dangerous roads.** The track south from the Reedsward to Shingle Ford passes 4 m from the Ford stoats. Just over Tollboard Bridge a mossback sits 7 m off the East Road. The road stoats are 23 m north of the East Road at about 500 m.
 
-**Too dangerous alone.** Since 0.47 danger rises more steeply with distance. A new traveller who walks into the Holt hounds falls within seconds. What a party needs for each den is in [economy](economy.md#country-opens-slowly). An evenly trained Fighter of 1,000 ranks never beat the elder mossback alone in the tests; two Fighters and a Healer of 700 each did every time.
+**Too dangerous alone.** Since 0.48 danger rises more steeply with distance. A new traveller who walks into the Holt hounds falls within seconds. What a party needs for each den is in [economy](economy.md#country-opens-slowly). An evenly trained Fighter of 1,000 ranks never beat the elder mossback alone in the tests; two Fighters and a Healer of 700 each did every time.
 
 The lagoon (tile 2_15) is empty, kept for the first shared encounter.

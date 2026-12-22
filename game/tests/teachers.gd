@@ -404,12 +404,12 @@ func blends():
 	check(walker.fight.player.recovery>plain.fight.player.recovery and walker.fight.player.regen>0 and walker.fight.player.vitality>plain.fight.player.vitality,"Tidewalking: footing, renewal, a little Health")
 	check(walker.fight.motion.passes.has("WendFord") and not walker.fight.motion.passes.has("LowTide"),"and a little Pathfinding")
 	# Fitness and Stewardship spread their ranks as ever; what the ranks are
-	# worth eases off as they add up (0.47).
+	# worth eases off as they add up (0.48).
 	var fit := trained("Fighter",{"Fitness":4})
 	check(is_equal_approx(fit.fight.player.vitality,100+Training.mellow(3,500,4/6.0)) and is_equal_approx(fit.fight.player.capacity,100+Training.mellow(2,300,4/6.0)),"Fitness spreads evenly")
 	check(is_equal_approx(tovin.fight.player.spirit_max,100+Training.mellow(3.5,900,.35*8)),"Stewardship spreads as before")
 
-# One measure for both paths (0.47): every step takes longer than the last,
+# One measure for both paths (0.48): every step takes longer than the last,
 # healing weighs about half, and nobody is starved or runs on for ever.
 func standing():
 	var spread := {}

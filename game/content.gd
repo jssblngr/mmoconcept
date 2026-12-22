@@ -21,7 +21,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path","satchel_full","satchel_full_largest"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -549,7 +549,7 @@ static func build_remarks(c: Checker,d: Dictionary,where: String) -> Array:
 		c.say('%s remarks: make the steps uneven, so nobody can count ranks from the words.' % where)
 	return out
 
-# What a traveller learns by helping in easier country (0.47, world.gd).
+# What a traveller learns by helping in easier country (0.48, world.gd).
 static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"helping","the file")
 	var where := "helping"
@@ -637,7 +637,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -714,7 +714,42 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			c.say('selling: "%s" is clothing. Only goods with an empty slot can be sold.' % id)
 	out["prices"] = prices
 	out["first_pay"] = c.whole(source,"first_pay","the file",0)
+	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
 	return out
+
+# 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
+const MOST_SPACES := 30    # what the satchel page shows at once
+static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: Dictionary,catalogue: Dictionary):
+	out["stack"] = c.whole(source,"stack","the file",1)
+	out["first_bag"] = c.text(source,"first_bag","the file")
+	var bags: Dictionary = c.group(source,"bags","the file")
+	var built := {}
+	for id in bags:
+		var where := 'bag "%s"' % id
+		var d = bags[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","note","spaces","seller","price","needs"],where)
+		var bag := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"spaces":c.whole(d,"spaces",where,1),"seller":"","price":0,"needs":{}}
+		if bag.spaces>MOST_SPACES:
+			c.say('%s: spaces can be at most %d, which is what the satchel shows.' % [where,MOST_SPACES])
+		if catalogue.has(id):
+			c.say('%s: an item already has this id. Give the bag another.' % where)
+		if id!=out.first_bag:
+			bag.seller = c.text(d,"seller",where)
+			if residents and bag.seller and not residents.has(bag.seller):
+				c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,bag.seller,c.guess(bag.seller,residents.keys())])
+			bag.price = c.whole(d,"price",where,0)
+			var needs: Dictionary = c.group(d,"needs",where) if d.has("needs") else {}
+			for item in needs:
+				bag.needs[item] = c.whole(needs,item,where+" needs",1)
+				if catalogue and catalogue.get(item,{}).get("slot","?")!="":
+					c.say('%s needs "%s", which is not a trade good in items.%s' % [where,item,c.guess(item,catalogue.keys())])
+		built[id] = bag
+	if source.get("bags") is Dictionary and not built.has(out.first_bag):
+		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
+	out["bags"] = built
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
 	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")

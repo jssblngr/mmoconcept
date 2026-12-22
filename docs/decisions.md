@@ -505,11 +505,75 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 2. What lives in the cave, and does it fear the light or come to it?
 3. What else should the moon do? Suggestions, none built: bigger tides at new and full moon, a creature or a herb that only appears at full moon, moonstones that hold more when the moon is full.
 
-## 0.47 · Growing over years
+## 0.47 · A new interface
+
+### Creator direction: residents are unhinged on purpose
+
+**22 December, as given.** "Ommnet should be some crazy brain surgeon. I know I keep encouraging all our npcs to be eccentric, strange, and unhinged. ...and that's intentional. :)"
+
+This holds for every resident, present and future, and for the optional AI voice.
+
+- Give each one a fixation of their own and let them be entirely sincere about it.
+- Strange, never cruel. They are fond of the traveller in their way.
+- The facts must survive the manner. A price, a permanent choice or a direction stays plain enough to act on.
+- Still in the world: no modern references, no jokes about games.
+
+**Ommet** is now "Brain surgeon, self-taught". The untraining itself is unchanged: 15 glints, the same growing share lost, the same two steps. His id in the files stays `unweaver`, because saves use it. The older residents have not been rewritten; most are milder than this, and could be turned up a few at a time.
+
+### What the creator asked for
+
+A better character screen, better inventory management, a limited inventory that a larger bag raises, "likely" a player list, a friends or social list, and a better conversation window. Other improvements were left open.
+
+A player list already existed under **O**. It opened over the satchel and hid part of it, and nothing on screen said it was there.
+
+### Prototype choices, open to change
+
+| Choice | Why | Where to change it |
+| --- | --- | --- |
+| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
+| The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
+| A bag replaces the last one | One decision at a time, no bags within bags | code |
+| A full bag never destroys anything | Old saves, pledges and gifts may overfill it. It then only stops gathering, buying and undressing. | code |
+| Goods can be set down, clothing can't | Makes room, and lets friends pass things on. Some clothing is only given once, and a pile vanishes after ninety seconds. | code |
+| Friends are one-way, private and kept by account | Nothing to accept or refuse, and nobody learns they were added or removed | code |
+| A friend's arrival is announced, their departure isn't | Good news only, and not repeated when a connection drops | code |
+| Learned skills are listed by name | The log already names each finished lesson. How far each has gone stays hidden. | code |
+| Library icons in place of the drawn ones | The two styles clash side by side ([comparison](icons-and-textures.md#do-the-two-styles-fit-together)). | `PICTURES` in vellum.gd |
+| **C** opens the character page | It is the usual key. The solo cloak preview moved to **Shift+C**. | code |
+
+### How soon the satchel fills
+
+Most creatures drop something about one time in four or five, and rats one time in eleven, so goods come slowly. The first plan, twelve spaces with ten to a space, would have taken about 470 creatures near town to fill. Nobody would have noticed a limit. With two spare garments carried, the middle of many simulated hunts:
+
+| Bag | Creatures near town | Every kind of creature |
+| --- | --- | --- |
+| Satchel, 8 spaces | 133 | 62 |
+| Canvas pack, 14 | 289 | 226 |
+| Hide pack, 20 | 456 | 363 |
+
+This counts creatures, not minutes, and assumes nothing is sold along the way. If it nags or is never felt, change `stack` first.
+
+**Kept from earlier creator decisions.** The player list never shows a place, Health, path or strength. Progress is in words. The buttons stay at the lower right and the middle of the screen stays clear. There are no private messages over distance.
+
+### Proposals, not built
+
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
+- **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
+- **Looking at another traveler**, to admire their clothes at close range.
+- **A key reference** in the game, and windows that can be moved.
+
+**Questions for the creator.**
+1. Should a traveler be told when someone befriends them?
+2. Should goods set down belong to you for a few seconds first, so that a stranger can't snatch them?
+3. Is Tarn the right person for bags, or should someone stranger make them?
+
+## 0.48 · Growing over years
 
 **Creator direction, 22 December.** Find the strongest builds a min-maxer would chase and balance Fighters and Healers. Make rank gain fun over several years, not a month or two. Let people grow slowly into further country, and gain something from helping those in easier country through sharing.
 
-**Prototype tuning or engineering choices,** open to change. The numbers are in [economy](economy.md#047--growing-over-years).
+**Prototype tuning or engineering choices,** open to change. The numbers are in [economy](economy.md#048--growing-over-years).
 
 - **Ranks ease off, the price of a rank doesn't change.** A steeper price would have hidden growth from players for weeks. This way there is always a next rank within reach, and each one is worth having.
 - **Nobody loses a rank.** But an existing traveller is weaker than before with the same ranks, because each one gives less. The alternative was new country at once.
@@ -521,9 +585,32 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 
 **Questions for the creator.**
 
-1. **Does the pace suit you?** A regular three at five hours a week would have about 850 ranks after one year and 1,500 after five. The class web opens disciplines at 1,000 to 1,500 ranks and calls that "months to a year+". Lower the ranks to about 600 to 900, or keep it as a goal of several years? I would lower them.
-2. **Should Varn wait for about 50 ranks?** He used to teach after about six.
-3. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
+1. **Should Varn wait for about 50 ranks?** He used to teach after about six.
+2. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
+
+3. **Should one traveller be able to take shares from any number of people?** Each sharer gives up a tenth, at any distance, even to someone idle in town. Ten sharers double a person's pace. A limit of five, like the limit on giving, would settle it.
+
+### Creator decision: disciplines open at 1,000 to 1,500 ranks
+
+**Creator direction, 22 December.** Keep 1,000 to 1,500, not the 900 I suggested. About a year to open the advanced disciplines feels right. Players should want to return over several years. Quests, experience bonuses and resting in a library while offline may add experience later. None of those is built.
+
+**What it means with hunting alone.** Projected months from the 0.48 fights:
+
+| Player | 1,000 ranks | 1,250 | 1,500 |
+|---|---:|---:|---:|
+| 25 hours a week in a regular three, hunting 65% of the time | 2 to 3 | 4 | 7 to 8 |
+| The same, hunting 45% | 3 to 4 | 6 | 11 to 12 |
+| 10 hours a week in mixed company, 45% | 13 | 22 to 24 | 35 to 44 |
+| 4 hours a week in mixed company, 45% | 33 to 34 | 55 to 59 | 88 to 110 |
+
+**Sharing does not change these.** It moves experience and creates none: in six different fights a group's total was the same with and without it. It does move a Healer closer to the Fighters. Only the small bonus for helping adds anything new.
+
+**Suggestions, none built.**
+
+- **Leave the ranks and creatures as they are.** The midcore player reaches 1,000 in about a year, and later sources have room to work in.
+- **Give those sources a budget.** If quests and bonuses add a quarter, and the library is worth three hours of ordinary play a week, 1,250 ranks take the midcore player 13 to 15 months, and 1,000 take the casual one 15 instead of 33.
+- **Make the library worth the same to everyone.** A flat amount each week helps most those who play least, and hardly moves those who play most. Let it fill up after a few weeks away, so returning feels good and leaving is never the better plan.
+- **Open the gentler disciplines near 1,000 and the demanding ones near 1,500.**
 
 **Suggestions, none built.**
 

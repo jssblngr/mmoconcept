@@ -22,6 +22,8 @@ const GATE_MINUTES := 15
 const MAX_JOBS := 2
 const MAX_QUEUE := 16
 const MAX_GATE_MESSAGES := 6    # hello plus a few sign-in attempts per connection
+const FRIEND_GAP := 30          # ticks between changes to a friends list, each of which is saved
+const RETURN_TICKS := 3600      # back within a minute: friends are not told again
 const MAX_AUTH_PER_MINUTE := 120 # across every address, protects the hashing workers
 
 class Session:
@@ -34,6 +36,7 @@ class Session:
 	var steer_budget := 120.0
 	var command_budget := 20.0
 	var strikes := 0
+	var befriended := -FRIEND_GAP
 
 var coast
 var world
@@ -58,6 +61,7 @@ var links := {}        # every ENet peer still connected, authenticated or not
 var closing := -1
 var close_reason := ""
 var roster_dirty := false
+var departed := {}     # character -> tick they last left the world
 var last_backup := 0
 var console := Thread.new()
 var console_lines := []
@@ -516,6 +520,7 @@ func release(s: Session):
 	if s.who and by_character.get(s.who)==s.peer:
 		log_line("Depart "+s.who)
 		by_character.erase(s.who)
+		departed[s.who] = world.tick
 		if world.people.has(s.who):
 			world.leave(s.who)
 		muse.forget(s.who)
@@ -636,6 +641,13 @@ func handle(s: Session,msg: Array):
 			if line:
 				world.tell(s.who,line)
 			roster_dirty = true
+		"friend","unfriend":
+			if not g or world.tick-s.befriended<FRIEND_GAP:
+				return
+			s.befriended = world.tick
+			var other := text_arg(msg,1).strip_edges().capitalize()
+			world.tell(s.who,World.Sharing.MARK+(vault.befriend(s.account,other) if op=="friend" else vault.unfriend(s.account,other)))
+			send_roster(s)
 		"roster":
 			if g:
 				send_roster(s)
@@ -665,6 +677,7 @@ func enter(s: Session,who: String):
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
+	herald(who)
 	roster_dirty = true
 
 func act(s: Session,g,number: int,verb: String,id: String,key: String):
@@ -708,7 +721,16 @@ func send_roster(s: Session):
 	for who in by_character:
 		names.append(who)
 	names.sort()
-	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":world.sharing.outgoing(s.who),"in":world.sharing.incoming(s.who)})
+	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":world.sharing.outgoing(s.who),"in":world.sharing.incoming(s.who),"friends":vault.friends_of(s.account)})
+
+# Whoever counts this traveller as a friend hears that they have arrived.
+# Not again when they are only back from a dropped connection.
+func herald(who: String):
+	if world.tick-departed.get(who,-RETURN_TICKS)<RETURN_TICKS:
+		return
+	for s in sessions.values():
+		if s.who and s.who!=who and who in vault.friends_of(s.account):
+			world.tell(s.who,World.Sharing.MARK+who+" has arrived.")
 
 # ---------------------------------------------------------------- loop
 

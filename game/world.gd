@@ -46,6 +46,9 @@ var news_count := 0
 const NEWS_KEPT := 16
 const NOTABLE := 55          # what a creature must teach to be worth talking about
 const NEWS_TICKS := 216000   # an hour
+const PILE_TICKS := 5400     # ninety seconds, then whatever lies there is gone
+const PILES := 6             # piles one traveller may leave lying about at once
+const PILES_SEEN := 40       # the nearest piles sent to each traveller
 
 class Guest:
 	var fight = Encounter.new(preload("res://motion.gd").new(),false)
@@ -74,7 +77,7 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var spring_ticks := 0
-	# Whom this traveller mended lately: who -> [tick, Health] (0.47).
+	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
 	var mended := {}
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
@@ -313,14 +316,48 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.halt()
 		g.tending = true
 	elif verb=="gather":
+		var haul := {}
+		var full := false
 		for n in drops.keys():
 			var b = drops[n]
 			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
 				g.halt()
-				for item in b.items:
-					g.book.add(item)
-					f.log_event("+ 1  "+g.book.ITEMS[item].title)
-				drops.erase(n)
+				# What does not fit, or is a second of something they wear,
+				# stays for whoever comes next (0.47).
+				var got: Dictionary = g.book.gather(b.items)
+				for item in got.taken:
+					haul[item] = haul.get(item,0)+got.taken[item]
+				full = full or got.left.any(func(item): return not g.book.room_for(item))
+				b.items = got.left
+				if b.items.is_empty():
+					drops.erase(n)
+		for item in haul:
+			f.log_event("+ %d  %s" % [haul[item],g.book.ITEMS[item].title])
+		if full:
+			g.book.warn_full()
+		if haul.is_empty():
+			return {}
+	elif verb=="drop" and key in ["one","all"]:
+		# Set goods down for somebody else, or to make room (0.47).
+		if f.motion.storey!=0:
+			f.log_event("Set things down outside.")
+			return {}
+		var mine: Array = drops.values().filter(func(b): return b.get("who","")==g.who)
+		var beside: Array = mine.filter(func(b): return b.point.distance_to(f.motion.point)<1.5)
+		if beside.is_empty() and mine.size()>=PILES:
+			f.log_event("Enough of your things are lying about already.")
+			return {}
+		var items: Array = g.book.set_down(id,key=="all")
+		if items.is_empty():
+			return {}
+		g.halt()
+		if beside:
+			beside[0].items = beside[0].items+items
+			beside[0].until = tick+PILE_TICKS
+		else:
+			serial += 1
+			drops[serial] = {"point":f.motion.point,"items":items,"until":tick+PILE_TICKS,"who":g.who}
+		f.log_event("Set down %d  %s" % [items.size(),g.book.ITEMS[id].title])
 	elif verb in ["meet","answer"] and id and in_talk(g,id) and not g.threatened():
 		g.halt()
 		var path: String = g.book.profession
@@ -448,12 +485,12 @@ func taunting(s) -> String:
 	return found
 
 # Whose blows took a creature down, noted as they land so that leaving
-# early changes nothing (0.47). A veteran's blows teach nobody.
+# early changes nothing (0.48). A veteran's blows teach nobody.
 func tally(s,g: Guest,dealt: int):
 	s.efforts[g.who] = s.efforts.get(g.who,0)+dealt
 	s.wasted += dealt*(1-g.book.example_of(s.definition))
 
-# What a kill teaches each traveller who fought or tended here (0.47):
+# What a kill teaches each traveller who fought or tended here (0.48):
 # only the part of the fight fought by people it could still teach, and
 # from a creature far above them only as far as their own blows reached.
 const WASTED_EVERY := 5*60*60
@@ -492,10 +529,10 @@ func award(s,finisher):
 	var items = finisher.book.spoils(s.definition)
 	if items:
 		serial += 1
-		drops[serial] = {"point":s.point,"items":items,"until":tick+5400}
+		drops[serial] = {"point":s.point,"items":items,"until":tick+PILE_TICKS}
 	s.forget_fight()
 
-# The helping hand (0.47, teachers.json helping): travellers in easier
+# The helping hand (0.48, teachers.json helping): travellers in easier
 # country who drew this creature's bites, or lately mended a companion who
 # shares with them. Their companions' shares reach them in full, and once
 # per creature they learn a little of what it taught. Returns who they are.
@@ -817,9 +854,12 @@ func snapshot(viewer: Guest = null) -> Array:
 			row[17] = 100.0
 		players[who] = row
 	var piles := {}
-	for n in drops:
-		if not viewer or drops[n].point.distance_squared_to(centre)<=reach:
-			piles[n] = drops[n].point
+	var heaps := drops.keys().filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach)
+	if heaps.size()>PILES_SEEN:
+		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
+		heaps.resize(PILES_SEEN)
+	for n in heaps:
+		piles[n] = drops[n].point
 	var residents := []
 	for id in Residents.PEOPLE:
 		var r: Dictionary = Residents.PEOPLE[id]

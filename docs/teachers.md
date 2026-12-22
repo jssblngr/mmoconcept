@@ -20,10 +20,10 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
 | **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
-| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 5 or more (hidden; about 50 ranks for a Fighter. Until 0.47: 6 on the old scale, about 6 ranks) |
+| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 5 or more (hidden; about 50 ranks for a Fighter. Until 0.48: 6 on the old scale, about 6 ranks) |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
-| **Ommet**, unweaver | the low-tide islet off the Netting, tile 1_9 | everyone | — | unpicks every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
+| **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 A teacher who will not teach yet says so in character, and never names the rule:
 
@@ -39,7 +39,7 @@ A teacher who will not teach yet says so in character, and never names the rule:
 
 ## What the new skills do
 
-Numbers updated in 0.47. Town skills are in the [economy table](economy.md#every-rank-helps-each-a-little-less). "Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
+Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every-rank-helps-each-a-little-less). "Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Numbers updated in 0.47. Town skills are in the [economy table](economy.md#every
 
 **Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden, 0.47): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
+**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 
@@ -105,7 +105,7 @@ The fallen see "A healer near could still reach you." or "No one near could reac
 
 ## Untraining (Ommet)
 
-Ask "Untie my lessons". He warns that some thread frays away for good, more each time, and the materials go to the sea. Choose "Yes. Untie them all, and lose what frays" or "Not today". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
+Ask "Take my lessons out". He warns that some practice slops away forever, more each time, and that the materials go too. Choose "Open me up, and lose what spills" or "I’ll keep my head shut". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
 
 ## The lagoon (tile 2_15)
 

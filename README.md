@@ -59,7 +59,8 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | Escape | Close conversation or bag and stop |
 | E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
 | M or Mend self | Toggle continuous self-care with the moonstone equipped. Press M again to stop while keeping contact. |
-| I or Satchel | Stop and inspect gear. Select an icon, then Equip or Remove. The world keeps moving. |
+| C, I, L, O or the lower-right buttons | Character, Satchel, Ledger and (shared play) Travelers. One page at a time. The world keeps moving. |
+| 1 to 9 | Make that numbered choice in a conversation |
 | R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
 | Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
 | B | Brief local bearings relative to the current camera |

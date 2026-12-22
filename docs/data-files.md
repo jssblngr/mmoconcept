@@ -7,7 +7,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
-| [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. |
+| [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
 | [creatures.json](../game/data/creatures.json) | Since 0.39, eight kinds of creature, each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 
 Each file starts with an `about` line that explains its fields.
@@ -19,6 +19,7 @@ Each file starts with an `about` line that explains its fields.
 - Positions are east and north in metres, as F3 shows them: `[300, 608]` is the font.
 - To use a place name in someone's words, write its id from names.json in curly brackets: `Welcome to {tallowquay}.`
 - Iri's topic "What makes that red?" starts the madder-root errand. Keep the question; change the answer freely.
+- Residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose). Keep prices, warnings and directions clear all the same.
 - New skills, new habits, new creature shapes and new clothing styles need a programmer, because the game must be told what they do. The check says so if you try. A new creature kind or variant using an existing habit and shape needs no code (since 0.39).
 
 ## When something is wrong
@@ -62,7 +63,7 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how the weighted ranks become a standing (`scale`, `knee`), how far ahead a friend can be before their blows stop teaching others (`blow_slack`), how saved experience counts (`unspent`, `unspent_split`), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
 
-`helping` (0.47) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
+`helping` (0.48) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
 
 A variant may also have its own `respawn`, as the elder mossback does.
 

@@ -129,7 +129,7 @@ func _process(dt):
 			redraw()
 
 func _input(event):
-	if not net.online or not event is InputEventKey or not event.pressed or event.echo or net.coast.talk.typing():
+	if not net.online or not event is InputEventKey or not event.pressed or event.echo or net.coast.talk.typing() or net.coast.panel.typing():
 		return
 	var enter: bool = event.keycode in [KEY_ENTER,KEY_KP_ENTER]
 	if input.visible and (enter or event.keycode==KEY_ESCAPE):

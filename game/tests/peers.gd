@@ -292,7 +292,7 @@ func run():
 	# 0.39: Mara (Renewal, standing near 0) learns 50 again; Thorn, now a
 	# little stronger, 48 (0.38: 114 and 80). 0.40: saved experience counts
 	# as if spread over two skills, so Thorn's 50 saved no longer lifts his
-	# standing and he learns 50 again. 0.47: it counts smoothly from the
+	# standing and he learns 50 again. 0.48: it counts smoothly from the
 	# first point, so he learns 49.
 	await until(func():return kept().get("practice")==(136 if lead else 99) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")

@@ -5,7 +5,7 @@ Four libraries from a survey of free asset sources (17 December), merged into 0.
 | Library | Where | Source and licence | In the running game? | Details |
 | --- | --- | --- | --- | --- |
 | Props, 36 | Workshop scenes in `game/props/{rocks,wood,plants,goods}/`, models in `game/art/props/` | Poly Haven, CC0 | Placeable in the world workshop like any prop; no tile uses them yet. Browse with `game/props/_shelf.tscn` and F6 | [props](props.md) |
-| Sounds, 26 | `game/audio/` | OpenGameArt, CC0 | Yes. One node in `coast.tscn`, following the west region's markers, ground and creature kinds. F8 mutes, F1 and F2 change volume | [sound](sound.md) |
+| Sounds, 26 | `game/audio/` | OpenGameArt, CC0 | Yes. One node in `coast.tscn`, following the Reach's markers, water, ground and creature kinds. F8 mutes, F1 and F2 change volume | [sound](sound.md) |
 | Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn` | [icons and textures](icons-and-textures.md) |
 | Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn` | [icons and textures](icons-and-textures.md) |
 

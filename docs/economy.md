@@ -1,4 +1,4 @@
-# The Clearing · Economy and training · 0.47.0
+# The Clearing · Economy and training · 0.48.0
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -17,9 +17,9 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 
 A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per click. Stock is infinite, wearables unique and nonrefundable. No creature coins. Expected gross income per kill after the initial payment is 0.18 or 0.88 glints assuming every bundle is collected and sold. Five rats have about a 62% chance of no barley. Deliberately test that dry run. Depositing one reward per ordinary kill would undermine scarcity. The payment covers old travelers too, counting only kills since migration. No crafting, recurring stipend, player exchange, floor persistence or harvesting skill yet. Test player demand before adding stronger currency sources.
 
-## 0.47 · Growing over years
+## 0.48 · Growing over years
 
-Prototype tuning. The request, the reasons and the questions are in [decisions](decisions.md#047--growing-over-years). Values are in [teachers.json](../game/data/teachers.json) and [creatures.json](../game/data/creatures.json). `tests/balance.gd` prints every table here from the real combat and server code; add `-- years` for the projection.
+Prototype tuning. The request, the reasons and the questions are in [decisions](decisions.md#048--growing-over-years). Values are in [teachers.json](../game/data/teachers.json) and [creatures.json](../game/data/creatures.json). `tests/balance.gd` prints every table here from the real combat and server code; add `-- years` for the projection.
 
 ### What was wrong in 0.46 and before
 
@@ -135,7 +135,8 @@ A projection, not a measurement of people. It takes the den that teaches each gr
 - **Two years at five hours a week** is about 950 ranks in mixed company. Someone always alone is near 430, so company is worth more than twice as much without solo play ever stopping.
 - **The two paths keep pace** within about 11% in mixed company. In a regular three the Healer trails by about a fifth for the first half year, then draws level.
 - **The land we have lasts to about 1,500 to 2,000 ranks.** Only the elder teaches by then. New regions with lessons from 15 up are needed before anyone gets there.
-- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to five years at five hours a week, or half that at ten. The class web says "months to a year+". See the [questions](decisions.md#047--growing-over-years).
+- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to five years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
+- **Sharing is not in the projection** and would not change a group's total. It moves experience between people.
 
 ## Instruction
 
@@ -143,7 +144,7 @@ A projection, not a measurement of people. It takes the den that teaches each gr
 
 See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
-The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. What a rank adds is in the [0.47 table](#every-rank-helps-each-a-little-less).
+The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. What a rank adds is in the [0.48 table](#every-rank-helps-each-a-little-less).
 
 Sella tends the well. Her dialogue and the ring shortcut use the same local recovery, ten Health per second within 2.75 m, interrupted by steering or pursuit. No offline ticks. Portable care arrived in 0.33. E while fallen explicitly returns with 25 Health and full Balance, at the price below.
 
@@ -153,7 +154,7 @@ The two sheds each have three grey rats and one brown rat. Both reuse the rodent
 
 Grey and brown rats teach 40 and 60 practice respectively, fading over the last five ranks before 60 and 80 total ranks. This applies to direct and shared practice. Count completed ranks plus the ranks saved practice would buy in one skill. Keep that total as a floor when untraining. The player sees the usual kill messages. These limits are tuning for the sheds only. Bram’s Fitness and Renewal top out at 32 ranks together. Ena offers Endurance to Travellers in sets that fit either profession.
 
-**Replaced in 0.47** by [one measure of standing](#one-measure-of-standing). Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
+**Replaced in 0.48** by [one measure of standing](#one-measure-of-standing). Previously even the strongest wild creature stopped teaching at standing 23. To leave a next step after the sheds, prey with lesson 10 or higher now evaluate standing above 10 as `10 + 3 × ln(1 + (standing − 10) / 3)` before applying the usual reward curve. This extends their usefulness for existing veterans too. Teacher requirements and the restriction on sharing with beginners still use the original standing. Watch the jump in difficulty from the sheds to the few creatures that can still teach a heavily trained Traveller.
 
 ## 0.42.1 · Practice and group play
 
@@ -163,7 +164,7 @@ Current local limits are Pathfinding 2, Fury 5, Challenge 10, Reach 12, Surge 14
 
 **Helping.** Challenge must redirect an active pursuit away from a connected companion and take the attack within three seconds. A dodge counts. A substantial bite opens a claim on eight Health of effective care. Each point can be assigned once, in creature roster order. When the eight are restored, helpers who supplied at least four each qualify. Circle uses what actually reached each secondary patient. The existing ten-second and nine-metre limits at the kill still apply.
 
-**The group experiment as it was in 0.42.1.** The 0.47 results are in [playtesting](playtesting.md#047--growing-over-years). Each Fighter has Fitness 6. Both Healers have Fitness 2, Renewal 3, Spirit 2, Reach 2 and Mending 3. The specialist adds Raising 4. This measures the value of adding those lessons, with a larger total investment. The test isolates two dens and sets spawn seeds before choosing the approach. Each row uses 40 server simulations with the same starting lines and a 150-second limit. Compare within this table. The older results below used different builds and starting points.
+**The group experiment as it was in 0.42.1.** The 0.48 results are in [playtesting](playtesting.md#048--growing-over-years). Each Fighter has Fitness 6. Both Healers have Fitness 2, Renewal 3, Spirit 2, Reach 2 and Mending 3. The specialist adds Raising 4. This measures the value of adding those lessons, with a larger total investment. The test isolates two dens and sets spawn seeds before choosing the approach. Each row uses 40 server simulations with the same starting lines and a 150-second limit. Compare within this table. The older results below used different builds and starting points.
 
 | Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
 |---|---|---:|---:|---:|---:|---:|
@@ -189,8 +190,8 @@ Bram’s loan is free and reversible. At 95% Balance or higher a landed swing de
 
 Prototype tuning; the reasons are in [decisions](decisions.md#040--teachers-and-a-shared-discovery) and every teacher's numbers on the creator-only [teachers page](teachers.md). Values in [teachers.json](../game/data/teachers.json).
 
-- **Standing for wide builds** (replaced in 0.47). The gentle skills (Renewal, Spirit, Flow, Mending, Solace, Stewardship, Reach, Surge, Circle, Raising, Wellspring, Pathfinding) count by their weights until together they reach 2 (`gentle_from`), then by 2 + 2.5 × ln(1 + excess ÷ 2.5) (`gentle_scale`). A Healer with five ranks in each of ten healing skills stands at about 5 (8 uncompressed), so bristlebacks still teach them. Attack and defence skills count as before. New weights: Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1.
-- **Saved experience** (eight skills since 0.47) counts as the ranks it would buy spread over two skills (`unspent_split` 2), times two. 80 saved now counts like two first ranks (standing 2), as spending it would. This is why the first hour moved from rats to bristlebacks a little sooner (table above).
+- **Standing for wide builds** (replaced in 0.48). The gentle skills (Renewal, Spirit, Flow, Mending, Solace, Stewardship, Reach, Surge, Circle, Raising, Wellspring, Pathfinding) count by their weights until together they reach 2 (`gentle_from`), then by 2 + 2.5 × ln(1 + excess ÷ 2.5) (`gentle_scale`). A Healer with five ranks in each of ten healing skills stands at about 5 (8 uncompressed), so bristlebacks still teach them. Attack and defence skills count as before. New weights: Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1.
+- **Saved experience** (eight skills since 0.48) counts as the ranks it would buy spread over two skills (`unspent_split` 2), times two. 80 saved now counts like two first ranks (standing 2), as spending it would. This is why the first hour moved from rats to bristlebacks a little sooner (table above).
 - **Untraining** (Ommet): all lesson experience returns as saved experience less 30% the first time, 10% more each later time, at most 60% (`lost`, `lost_more`, `lost_most`), for 15 glints (`price`). What is lost is also taken off practice, so the record stays consistent. Creatures go on judging the traveller by the standing they had when unpicked (`seasoned`, kept in the save), so unpicking never makes weak creatures teach again. Debt is untouched.
 - **Raising.** Depth = the felling blow + 4 per minute lain, at most 60. One Healer's reach = 14 + 4 × Raising + 0.5 × Mending (Wellspring gives 0.25 Raising per rank). Healers pressing within 0.6 s add 60% of each other's reach beyond the strongest. A raise costs 32 Spirit + 0.5 per point of depth beyond 14. The fallen see whether any equipped Healer within 24 m could reach them, alone or together.
 
@@ -211,7 +212,7 @@ Over three full runs while tuning, the Healer with Raising brought the whole gro
 
 Prototype tuning, replacing the fixed practice limit with the creator's original rule. Implemented in [training.gd](../game/training.gd) (`standing`, `teaching`, `reaching`) and [wardrobe.gd](../game/wardrobe.gd) (`gain_for`, `kill_line`, `share_of`). Values in [teachers.json](../game/data/teachers.json) `standing`.
 
-- **Combat standing** (hidden, server only; [replaced in 0.47](#one-measure-of-standing)) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
+- **Combat standing** (hidden, server only; [replaced in 0.48](#one-measure-of-standing)) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
 - **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 20 for the elder mossback.
 - **Gain** = the creature's xp × teaching, rounded. The gap is standing − lesson.
   - At or below the creature (gap ≤ 0): full, plus 5% for each level the creature is above you, at most 25% more (`above_per_rank`, `above_most`).
@@ -220,7 +221,7 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 - **Shared gain.** The sharer's own gain (judged by the sharer's standing) × 10% × the recipient's *reach*, paid as before to up to five companions. Reach is the creature's teaching for the recipient, never above full, and it fades from 1 to 0 as the creature stands 6 to 10 levels above the recipient (`share_from`, `share_to`). So a veteran who slaughters something shares nothing, and what still teaches a veteran is too far above a newcomer to carry them. A Healer who never strikes still learns from shares and from support credit (their own full gain judged by their own standing). Departure debt takes its cut first from anything that arrives.
 - **Ceiling** (as it was in 0.39). Nothing in the world teaches past a standing of about 23 (the elder mossback, lesson 20, fades out 3 levels past). That is the practical ceiling until more land exists. A traveller at 0.38's old cap (Fitness 7 and Vanguard 7, standing 14) still has gloam hounds, lichen mossbacks and the elder to learn from, all in the forest and too strong to face alone.
 
-**Kills to the next rank** for a few builds, regenerated in 0.47. Generated by `tests/pace.gd` from the live data, not by hand: rerun it after changing creatures.json or teachers.json and paste its output here. A dash means the creature teaches that build nothing. Each build has nothing saved and nothing in training beyond the next rank.
+**Kills to the next rank** for a few builds, regenerated in 0.48. Generated by `tests/pace.gd` from the live data, not by hand: rerun it after changing creatures.json or teachers.json and paste its output here. A dash means the creature teaches that build nothing. Each build has nothing saved and nothing in training beyond the next rank.
 
 | Build, training for the next rank in | granary rat | field hare | shingle crab | reed stoat | bristleback | pale bristleback | grey strider | holt hound | mossback | gloam hound | lichen mossback | elder mossback |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -238,7 +239,7 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 | Fighter of three hundred → Force 43 | — | — | — | — | — | — | — | 33 | 34 | 15 | 9 | 4 |
 | Fighter of a thousand → Force 141 | — | — | — | — | — | — | — | — | — | 76 | 34 | 12 |
 
-**The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if the first rank or three takes more than 30% more or less effort. Since 0.47 granary rats teach through the first three ranks instead of running out during them, so a newcomer moves on when they choose to.
+**The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if the first rank or three takes more than 30% more or less effort. Since 0.48 granary rats teach through the first three ranks instead of running out during them, so a newcomer moves on when they choose to.
 
 | A fresh traveller, rats then bristlebacks | to 40 | to 120 | to 240 |
 |---|---|---|---|

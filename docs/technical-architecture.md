@@ -30,7 +30,7 @@ flowchart LR
 | --- | --- | --- |
 | Shared rules | encounter, motion, care, services, wardrobe, archive, world, landscape and residents | Client prediction, solo play and server authority |
 | Protocol | [protocol.gd](../game/protocol.gd): version, message kinds, channels, size limits, packed snapshot and steering codecs, UTF-8 and JSON validation | Both ends |
-| Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) player list, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
+| Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) players and friends page, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
 | Server | [host.gd](../game/server/host.gd) connections and authentication, [sharing](../game/server/sharing.gd), world loop | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
@@ -49,7 +49,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [player.gd](../game/player.gd) | Player tuning constants and per-player Health, Balance, facing, cooldown and feedback state. |
 | [beast.gd](../game/beast.gd) | One MultiMesh per creature. Local ellipsoids follow gait phase, attack, damage and collapse. The mesh and material are shared. |
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
-| [satchel.gd](../game/satchel.gd) | Clickable slots and a second traveler in an isolated SubViewport that renders only while open. |
+| [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
+| [dock.gd](../game/dock.gd) | The page buttons at the lower right |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -293,9 +294,21 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **Hands.** [hands.gd](../game/hands.gd) mends the imported bodies as they load. It makes a closed left hand from the right one, adds a forearm where a short sleeve ended in nothing, and finds the middle of the grip. The model files are untouched.
 
-## 0.47 · Growth, credit and helping
+## 0.47 · The interface
 
-**Protocol 20, archive 13.** Messages are unchanged; the version moves because client and server must agree on what a rank does. Saves keep their shape. The standing kept by untraining (`seasoned`) moves to the new scale once, when a save older than 13 loads.
+**One window.** [satchel.gd](../game/satchel.gd) draws the Character, Satchel and Ledger pages, and gives its space to [roster.gd](../game/client/roster.gd) for Travelers. `coast.open_page()` is the only way in, for keys and for the buttons in [dock.gd](../game/dock.gd), so a page and a conversation can never overlap. Each page redraws from the traveller's record and keeps a table of what can be clicked (`controls`, `slots`). The tests look buttons up there instead of guessing at positions.
+
+**Shared drawing.** [vellum.gd](../game/vellum.gd) holds the panel, text that shrinks to fit, buttons, captions and icons. Both the window and [conversation.gd](../game/conversation.gd) are built on it. The resident in a conversation's portrait comes from `Neighbors.figure()`, which also builds the one in the world, so they can't differ.
+
+**The bag.** Rules are in [wardrobe.gd](../game/wardrobe.gd): `spaces()`, `used()`, `room_for()`, `gather()`, `set_down()`, `buy_bag()`. The server decides with them, and solo play uses the same code. `add()` never refuses, so gifts, pledges and older saves can overfill a bag. Anything a player chooses to take asks `room_for()` first. The archive stays at version 12 and gains an optional `pack`, written once the first bag has been replaced.
+
+**Piles.** `drop` is a new command. A traveller may leave six piles, and a second drop within 1.5 m joins the first. Each lasts ninety seconds. Snapshots carry the forty nearest, so nobody can flood the others with litter.
+
+**Friends.** Names in the account file, kept by [vault.gd](../game/server/vault.gd) (`friends`, sixty at most) and sent only to that account in `S_ROSTER`. Changes are limited to two a second, because each is saved. An arrival is told to those who listed that traveller, unless they left less than a minute before. A damaged list is read as empty and never stops a sign-in.
+
+## 0.48 · Growth, credit and helping
+
+**Protocol 21, archive 13.** Messages are unchanged; the version moves because client and server must agree on what a rank does. Saves keep their shape. The standing kept by untraining (`seasoned`) moves to the new scale once, when a save older than 13 loads.
 
 - **[training.gd](../game/training.gd)** holds the curve every skill uses (`mellow`), standing (`measure`, `standing`), what a creature teaches (`teaching`), how far above is too far (`grasp`) and whose blows still teach others (`example`).
 - **[world.gd](../game/world.gd)** keeps, for each creature and only during a fight, who dealt what, who drew its bites and how many blows taught nobody (`tally`). `award` turns that into experience when it falls, and `lend_hand` finds the helpers. All of it is on the server and none of it is sent to a client.

@@ -83,7 +83,7 @@ func hoarding():
 	var spent := Training.standing({"Fitness":Training.threshold(5),"Vanguard":Training.threshold(3)},0)
 	var saved := Training.standing({},Training.threshold(5)+Training.threshold(3))
 	check(saved>=spent-1,"saving experience never looks much weaker than spending it (%.1f vs %.1f)" % [saved,spent])
-	# Nor, over a long life, much stronger (0.47): the same pool spread over
+	# Nor, over a long life, much stronger (0.48): the same pool spread over
 	# eight skills, saved, and half of each, on both paths.
 	for path in [["Endurance","Poise","Footwork","Dodge","Force","Vanguard","Aim","Tidewalking"],["Endurance","Spirit","Flow","Mending","Solace","Stewardship","Wellspring","Reach"]]:
 		for rank in [5,20,80,200]:
@@ -211,7 +211,7 @@ func archive():
 	old.bind(Encounter.new())
 	check(old.restore(path) and old.unlearned==0 and old.seasoned==0.0,"a version 9 file reads as never unpicked")
 	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==13.0,"and saves as version 13")
-	# Before 13 standing was the weighted ranks themselves (0.47).
+	# Before 13 standing was the weighted ranks themselves (0.48).
 	data.version = 12
 	data.worn.merge({"Left":"","Right":""})
 	data.unlearned = 1

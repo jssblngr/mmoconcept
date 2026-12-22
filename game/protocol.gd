@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 20
+const PROTOCOL := 21
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -21,6 +21,8 @@ const S_RECORD := 102
 const S_HEAR := 103
 const S_CHARACTERS := 104
 const S_CLOSE := 105
+# {names, out, in, friends}: who is online, shares each way, and (0.47) the
+# account's own friends list, away or not. Never a place, Health or path.
 const S_ROSTER := 106
 const S_NOTICE := 107
 const S_ENTERED := 108

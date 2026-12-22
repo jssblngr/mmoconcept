@@ -1,10 +1,10 @@
-# The Clearing · POC 0.47.0 · Growing over years
+# The Clearing · POC 0.48.0 · Growing over years
 
-## 0.47 · Growing over years · 22 December
+## 0.48 · Growing over years · 22 December
 
 **Creator direction.** Review the progression, find the strongest builds, balance Fighters and Healers, and pace ranks over several years. People should grow slowly into further country and gain something from helping others in easier country.
 
-**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a`, archive 13; host and players update together). It is on `claude/upbeat-keller-ry2agg`, which includes everything on `main` up to 0.46.
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3506b890a74a`, archive 13; host and players update together). It is on `claude/upbeat-keller-ry2agg`, which includes everything on `main` up to 0.47, the new interface.
 
 - **Every rank helps, each a little less.** No skill runs straight up for ever or stops dead after a few ranks. The strongest Fighter build found is now worth about the same as sensible, even training; it was nearly twice as strong.
 - **Slower country.** The forest, the surf hounds and the mossbacks are harder. The elder mossback needs a practised group. Near Pebblewick nothing changed.
@@ -12,9 +12,11 @@
 - **No carrying.** You learn from the part of a fight that people at your level fought. One blow beside a veteran no longer pays in full.
 - **A helping hand.** If a companion shares with you, guard or mend them in country you have outgrown and you learn a little too.
 - **Travellers keep every rank and possession,** but are weaker than before with the same ranks. Varn now asks for about 50 ranks.
-- **Pace, projected:** 30 to 60 ranks on the first evening, about 700 to 850 after a year at five hours a week, 1,350 to 1,500 after five. Someone always alone reaches about 340 and 590. [All the numbers](economy.md#047--growing-over-years).
+- **Pace, projected:** 30 to 60 ranks on the first evening, about 700 to 850 after a year at five hours a week, 1,350 to 1,500 after five. Someone always alone reaches about 340 and 590. [All the numbers](economy.md#048--growing-over-years).
 
-**Three questions for you** are in [decisions](decisions.md#047--growing-over-years): the overall pace, Varn, and Healers in short fights.
+**Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come.
+
+**Three questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, Healers in short fights, and how many people may share with one traveller.
 
 **Mac playtest route (about 15 minutes, by day; F3 shows your position).**
 1. In GitHub Desktop switch to the branch `claude/upbeat-keller-ry2agg`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
@@ -22,7 +24,33 @@
 3. With a friend on the same version: have them share with you (**S**). At the mill rats let them strike while you draw bites or mend. The log should say "You learn by helping." Then kill one yourself and see what it says.
 4. Take a Fighter and a Healer to the Holt hounds together.
 
-**Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#047--growing-over-years).
+**Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
+
+## 0.47 · A new interface · 22 December
+
+**Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
+
+**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `main`.
+
+- **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
+- **Character.** Your traveler, large and turnable, with a place for everything worn and carried, both hands included: sword, moonstone or torch. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
+- **Satchel.** Eight spaces. Five of one good share a space, and a garment takes a whole one. Tarn sells a canvas pack (14 spaces, 6 glints) and a hide pack (20 spaces, 12 glints and 4 hound hides). What doesn't fit stays on the ground. **Older saves lose nothing**: an overfull satchel keeps everything and only stops taking more.
+- **Setting goods down.** One or all of a kind. Anyone can pick them up for ninety seconds, which is also the first way to give a friend something.
+- **Travelers.** Who is online and your friends, here or away, with Share, Sense and Befriend beside them. A friend's arrival is announced. The list is private to your account and nobody is told they were added. It still shows only names and sharing.
+- **[Conversation](art/interface/conversation.jpg).** The resident's live portrait, their trade and what they say, then grouped choices with prices, icons and reasons. Number keys choose. Nib sells one or all at once.
+- **Ommet, brain surgeon.** New greeting, warnings, asides, white wool and a head mirror. What untraining does and costs is unchanged.
+- **Smaller things.** Refusals now say why. The icon library replaces the hand-drawn icons. A Credits page on the sign-in screen, because those icons ask for credit.
+
+![Before and after](art/interface/before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Pull `main` in GitHub Desktop and press **F5**.
+2. Press **C**, **I** and **L** in turn, then the buttons at the lower right. On the character page choose **Shirt** and change it.
+3. Hunt rats in the malt yard, gather, and set some barley down from the satchel. Step away and pick it up again.
+4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
+5. With a friend online, press **O**. Befriend them, have them leave for over a minute and return.
+
+**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#047--a-new-interface) · [Decisions](decisions.md#047--a-new-interface).
 
 ## 0.46 · Dark nights, the moon and a cave · 22 December
 
@@ -57,6 +85,7 @@
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
+- **Sound fits the current map** (added after 0.45.0, same version and protocol). The walled wind stays in Pebblewick, surf only where the sea is, a hammer rings in the Fighter's Yard by day, and mill rats squeak. Inside the Wickless the wind and birds stop. [Listening route, about 12 minutes](sound.md#mac-listening-route). The new fit has not been heard yet.
 
 **New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
 
