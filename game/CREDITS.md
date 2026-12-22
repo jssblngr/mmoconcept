@@ -152,6 +152,12 @@ by tools/sounds.py; per-sound changes are in game/audio/sounds.json.
 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
+## Painted travellers
+
+The fourteen characters in game/art/painted are the project's own, made from its own character
+sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
+machine. No third-party model or texture is included and no attribution is required.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

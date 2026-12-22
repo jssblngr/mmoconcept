@@ -15,6 +15,27 @@ Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and p
 
 For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
 
+## Painted travellers · solo preview
+
+[Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The creator has not approved them yet. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
+
+- In solo play press **N** for the next painted traveller and **Shift+N** for the previous one. After the female Fen comes the standard human. **G** hides or draws the sword. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Sword and moonstone switches work there. Clothing choices do not, because each outfit is part of the model.
+
+| | |
+| --- | --- |
+| Catalogue | [painted.gd](../game/painted.gd): title, height, stride and hand size. Files load only when a figure is first shown |
+| Model | About 22,500 triangles with both props (male Fen 11,800), one skin, 50 to 63 bones with three joints per finger |
+| Textures | One 2048 px colour and one relief map each, compressed on the graphics card. About 8 MB in memory per character |
+| Clips | Idle, Walk, Run, Swing, Hit and Fall, plus `_Sword` and `_Stone` versions that only drive the right or left arm |
+| Arms | The forearm takes up part of the wrist's turn, so the wrist does not pinch |
+
+**Why a separate catalogue.** Adding them to the shared body list would touch saves, accounts and the protocol, and would load every model at start on the M1 Air. The trade-off is that they cannot wear satchel clothes. If the creator prefers this look, the next decision is whether outfits stay fixed or get cut into wardrobe pieces. Try that on one character first.
+
+**Known flaws.** Male Elf: ragged cape tips. Female Elf: some cape orange on the inner legs. Female Thoom: slits in the coat beside the sword hand. Female Dwarf: ragged coat hem and an orange patch by the left hand. Male Dwarf: dark patch on the tunic by the right hip. Both Halflings: frayed curls. Female Human: brown tone in the back hair. Male Fen: ragged tunic hem at the left hip and a dark gap in the right sleeve mid-swing. Female Fen: a slight kink in the tail. Hands are a little pinker than faces.
+
+**Source record.** Each body was generated on the creator's own PC from the project's character sheet with TRELLIS.2 (MIT licence), then rebuilt: the generated hands were replaced with the project's own hand meshes, the sheet was projected back onto the model, and rig, weights and clips were made in Blender 5.3.1. Sword and moonstone are the project's. The Blender files and build scripts are kept outside this repository in the creator's character work folder.
+
 ## Human character standard
 
 The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.

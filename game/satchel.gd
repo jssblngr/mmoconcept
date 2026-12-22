@@ -49,7 +49,7 @@ func _ready():
 # The mirror steps closer to a small traveler, though not so close that it
 # hides how small they are.
 func look():
-	var near := lerpf(preload("res://character.gd").STATURE[actor.body]*actor.preview_scale(),1,.4)
+	var near := lerpf(actor.stature()*actor.preview_scale(),1,.4)
 	camera.position = Vector3(0,1.23,4.47)*near
 	camera.look_at(Vector3(0,.91,0)*near)
 

@@ -1,5 +1,11 @@
 # The Clearing · POC 0.42.2 · The Penobay Reach (Stage 1)
 
+## Painted travellers · awaiting creator review
+
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are ready for a solo look on the `character-quality-pass` branch. Press **N** in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+
+Still needed: the creator's approval of the look, and frame pacing on the M1 Air.
+
 ## 0.42.2 · The grain sheds and the Healer trial
 
 **Creator direction.** Newcomers should learn their first 50–100 ranks close to home. A single rat should cost about a third of their Health and fall in two or three hits. A Healer must rely on two other players before receiving a moonstone.

@@ -1097,3 +1097,15 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s 
 ```
 
 **Mac playtest.** Start fresh with K off. Try drawing one rat from each yard and judge whether the brown coat gives enough warning. In shared play have three people make the whole trip together. Check that the spring answer is clear, that all three can cross, and that only the candidate can lift a stone. Try trading places before going home. Check frame pacing at the sheds and the island summit on the M1 Air.
+
+## Painted travellers
+
+Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
+
+- **Suites.** Route, combat, traveler, hunt, replay, respawn, character studio, accounts, sharing, select, facing, leaks, moonstone, care, creatures and group report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Route now presses N through the whole cast. Character studio checks each figure's clips, sword reach, props, feet and arm layers, and that switching looks leaves nothing behind.
+- **In the real game.** All fourteen were reached with key presses. A switch took 11 to 19 ms. The scene drew about 263,000 primitives in 142 calls, against 313,000 in 150 with the previous default figure. Texture memory rose by about 8 MB and did not build up. The sword trail, healing glow and satchel mirror were inspected in renders.
+- **Feet.** Sliding is 0.01 to 0.04 m/s at a walk and 0.05 to 0.19 m/s at a run. Existing bodies measured 0.07 to 0.14 m/s at a run.
+
+- **First open.** A fresh copy imports and passes the studio, route and traveler suites. Godot itself crashed during 1 of 32 first imports with these files and 1 of 31 without them, at different points. Opening the project again completed the import.
+
+**Not tested.** Mac appearance and M1 Air frame pacing. How they feel in a fight. On the Mac, press N through the cast at zoom 11 and 18, run and turn with a Zo and a Halfling, then fight one rat as a Fen.
