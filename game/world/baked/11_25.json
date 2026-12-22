@@ -357,8 +357,7 @@
 	"dens": [
 		{"name":"NorthLane1240","creature":"hound","count":1,"at":[2115.5,4957.5],"variant":"surf_hound"},
 		{"name":"Wild11_25","creature":"strider","count":1,"at":[2206.0,4819.0],"variant":"crested_strider"},
-		{"name":"Meadow11_25a","creature":"hare","count":3,"at":[2226.5,4908.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow11_25d","creature":"hare","count":3,"at":[2296.5,4864.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow11_25a","creature":"hare","count":3,"at":[2226.5,4908.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [
 		{"name":"Iri","resident":"ash","at":[2180.0,4960.0]}

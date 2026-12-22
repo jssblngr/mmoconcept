@@ -345,15 +345,14 @@
 		[1836.012,3463.954,0.766],
 		[1835.314,3463.7,0.856],
 		[1822.253,3486.849,0.624],
-		[1882.608,3505.435,0.639],
-		[1894.987,3533.569,0.691]
+		[1894.808,3533.435,0.639]
 	],
-	"groups": [3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,2,1,2,3,1,1,1,1,1,1,1,1,1,1],
+	"groups": [3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,2,1,2,3,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"ReedSouth","creature":"bristleback","count":1,"at":[1780.0,3560.0],"variant":"bristleback"},
 		{"name":"ReedPond","creature":"bristleback","count":1,"at":[1815.0,3545.0],"variant":"bristleback"},
 		{"name":"Meadow9_18b","creature":"hare","count":4,"at":[1873.5,3640.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow9_18g","creature":"deer","count":4,"at":[1814.5,3463.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_18p","creature":"fox","count":1,"at":[1874.5,3495.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

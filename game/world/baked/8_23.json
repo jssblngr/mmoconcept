@@ -307,9 +307,9 @@
 	"groups": [1,1,1,1,3],
 	"dens": [
 		{"name":"NorthLane590","creature":"bristleback","count":1,"at":[1657.5,4514.5],"variant":"bristleback"},
-		{"name":"Meadow8_23d","creature":"grouse","count":4,"at":[1546.5,4506.5],"variant":"meadow_grouse"},
-		{"name":"Meadow8_23k","creature":"fox","count":1,"at":[1663.5,4424.5],"variant":"red_fox"},
-		{"name":"Meadow8_23l","creature":"deer","count":5,"at":[1668.5,4588.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow8_23c","creature":"grouse","count":4,"at":[1581.5,4422.5],"variant":"meadow_grouse"},
+		{"name":"Meadow8_23h","creature":"deer","count":6,"at":[1667.5,4434.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow8_23j","creature":"deer","count":5,"at":[1556.5,4553.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [

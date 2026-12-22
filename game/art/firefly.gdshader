@@ -16,6 +16,9 @@ void vertex() {
 void fragment() {
 	float d = length(UV * 2. - 1.);
 	float glow = pow(max(1. - d, 0.), 2.6) * .55 + smoothstep(.17, .07, d) * 1.6;
-	ALBEDO = COLOR.rgb * COLOR.rgb;
-	ALPHA = clamp(glow * lit, 0., 1.);
+	// Faded in the colour, not in ALPHA: near a fire that throws shadows the
+	// Compatibility renderer adds the card once more without its alpha, and a
+	// firefly became a bright square.
+	ALBEDO = COLOR.rgb * COLOR.rgb * clamp(glow * lit, 0., 1.);
+	ALPHA = 1.;
 }

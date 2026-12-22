@@ -22,7 +22,19 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 24.0
 region = "low_meads"
 
 [node name="Meadow23_16a" type="Node3D" parent="Markers" unique_id=1994555724 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 79.50, 9.24, -184.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 27.50, 11.06, -170.50)
 creature = "hare"
 variant = "field_hare: 4, jack_hare: 1"
 count = 4
+
+[node name="Meadow23_16f" type="Node3D" parent="Markers" unique_id=1717615774 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 114.50, 10.28, -90.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 3
+
+[node name="Meadow23_16t" type="Node3D" parent="Markers" unique_id=24233893 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 33.50, 9.94, -12.50)
+creature = "hound"
+variant = "surf_hound"
+count = 2

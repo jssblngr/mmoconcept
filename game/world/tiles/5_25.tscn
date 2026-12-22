@@ -111,7 +111,7 @@ transform = Transform3D(-0.46740, 0, 1.28417, 0, 1.36658, 0, -1.28417, 0, -0.467
 [node name="Wild" type="Node3D" parent="Props" unique_id=1342413037 instance=ExtResource("13_r13")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "trees/oak_a")
-things = PackedFloat32Array(5, 94.5, 16.72, 37.7, 78, 1.09, 5, 9.4, 16.50, -45.7, 229, 0.89, 5, 73.8, 21.36, -91.4, 132, 0.99, 5, 76.6, 21.69, -94.5, 76, 1.23, 3, -49.7, 11.63, 93.3, 159, 1.37, 2, -11.5, 12.48, 87.0, 12, 1.45, 2, -37.4, 13.11, 42.3, 116, 1.41, 4, 27.0, 14.18, 26.2, 210, 1.36, 3, 34.7, 14.40, 26.1, 224, 1.22, 2, -16.2, 13.63, 20.3, 44, 0.95, 1, 55.7, 15.28, 19.5, 351, 1.00, 0, 5.7, 15.86, -34.8, 54, 0.82, 0, 14.1, 17.09, -54.2, 173, 1.48, 0, -91.7, 16.90, -65.5, 305, 1.09, 4, 74.3, 20.48, -80.1, 168, 1.16)
+things = PackedFloat32Array(5, 94.5, 16.72, 37.7, 78, 1.09, 5, 9.4, 16.50, -45.7, 229, 0.89, 5, 73.8, 21.36, -91.4, 132, 0.99, 5, 76.6, 21.69, -94.5, 76, 1.23, 3, -49.7, 11.63, 93.3, 159, 1.37, 2, -11.5, 12.48, 87.0, 12, 1.45, 2, -37.4, 13.11, 42.3, 116, 1.41, 4, 53.1, 14.86, 34.1, 210, 1.36, 3, 27.0, 14.18, 26.2, 224, 1.22, 2, 34.7, 14.40, 26.1, 44, 0.95, 1, -16.2, 13.63, 20.3, 351, 1.00, 0, 55.7, 15.28, 19.5, 54, 0.82, 0, 5.7, 15.86, -34.8, 173, 1.48, 0, -9.2, 16.80, -54.4, 305, 1.09, 4, 14.1, 17.09, -54.2, 168, 1.16, 2, -91.7, 16.90, -65.5, 242, 1.29, 1, 74.3, 20.48, -80.1, 327, 0.95)
 
 [node name="Markers" type="Node3D" parent="." unique_id=631330063]
 
@@ -127,20 +127,20 @@ creature = "strider"
 variant = "grey_strider"
 count = 1
 
-[node name="Meadow5_25b" type="Node3D" parent="Markers" unique_id=694530449 instance=ExtResource("14_r14")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 152.50, 14.88, -54.50)
+[node name="Meadow5_25e" type="Node3D" parent="Markers" unique_id=1986006010 instance=ExtResource("14_r14")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.50, 13.65, -65.50)
 creature = "fox"
 variant = "red_fox"
 count = 1
 
-[node name="Meadow5_25o" type="Node3D" parent="Markers" unique_id=1789185107 instance=ExtResource("14_r14")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 79.50, 12.93, -35.50)
-creature = "grouse"
-variant = "meadow_grouse"
-count = 6
-
-[node name="Meadow5_25q" type="Node3D" parent="Markers" unique_id=814897465 instance=ExtResource("14_r14")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 82.50, 16.99, -153.50)
+[node name="Meadow5_25h" type="Node3D" parent="Markers" unique_id=372185001 instance=ExtResource("14_r14")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 158.50, 13.89, -7.50)
 creature = "deer"
 variant = "doe: 5, stag: 1"
 count = 4
+
+[node name="Meadow5_25k" type="Node3D" parent="Markers" unique_id=990804346 instance=ExtResource("14_r14")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 70.50, 17.99, -171.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6

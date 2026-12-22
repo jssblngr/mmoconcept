@@ -75,20 +75,8 @@ creature = "hound"
 variant = "holt_hound"
 count = 2
 
-[node name="Beach4_13c" type="Node3D" parent="Markers" unique_id=157152697 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 145.50, 0.00, -17.50)
-creature = "seal"
-variant = "grey_seal"
-count = 3
-
-[node name="Beach4_13j" type="Node3D" parent="Markers" unique_id=1672628839 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 63.50, 0.00, -62.50)
-creature = "gull"
-variant = "herring_gull"
-count = 4
-
-[node name="Meadow4_13l" type="Node3D" parent="Markers" unique_id=1785642077 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.50, 7.58, -107.50)
-creature = "hare"
-variant = "field_hare: 4, jack_hare: 1"
-count = 4
+[node name="Meadow4_13b" type="Node3D" parent="Markers" unique_id=767451010 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 98.50, 2.14, -142.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 5

@@ -33,8 +33,8 @@ things = PackedFloat32Array(9, 6.0, 0.07, 92.6, 113, 0.92, 5, 52.1, -0.04, 90.5,
 
 [node name="Markers" type="Node3D" parent="." unique_id=224986399]
 
-[node name="Shore23_8a" type="Node3D" parent="Markers" unique_id=1397716391 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.50, 0.00, -130.50)
-creature = "toad"
-variant = "bog_toad"
-count = 2
+[node name="Shore23_8k" type="Node3D" parent="Markers" unique_id=239885588 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 99.50, 0.00, -132.50)
+creature = "piper"
+variant = "shore_piper"
+count = 5

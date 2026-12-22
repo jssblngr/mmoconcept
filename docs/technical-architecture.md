@@ -275,3 +275,22 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **Piers.** [deck.gd](../game/world/pieces/deck.gd) says where a pier can be walked and [jetty.gd](../game/world/pieces/jetty.gd) builds it as one mesh and one draw. A deck now carries feet over the beach as well as over water. A gangway bakes as a ramp, like the porch of the mayor's house, and circles along its sides stop anyone climbing up from the sand. The bake version is unchanged.
 
 **A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.
+
+## 0.46 · The open frontier
+
+**Protocol 19.** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. Archive 11 is unchanged. `gates` is a new list in each baked tile.
+
+**How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
+
+**A thousand trees, a few numbers.** Trees are not scene nodes. Each tile has one [Stand](../game/world/pieces/stand.gd) with a row of numbers for each tree. It draws them in batches, thins them with distance and gives each a trunk to walk round.
+
+**Sleeping creatures.** The world holds 4,894. Every tick used to look at all of them. Now they lie in beds, squares of 60 m, and only the beds round each traveller are opened ([encounter.gd](../game/encounter.gd), `rouse`). A creature gets its exact place when somebody first comes near. Measured on the server with four travellers: median 0.55 ms a tick, 2.0 ms at the 95th percentile, 3.3% of a core and 67 MB. With nobody about, 5 microseconds.
+
+**Behaviour.** [wild.gd](../game/wild.gd) holds the nine new habits. They run only on the server, like the old ones; clients are sent a place, a facing and a pose. Every number they use is in creatures.json.
+
+**Gates.** [toll.gd](../game/toll.gd) decides on the server who may pass: enough ranks, a paid crossing, or already on the far side. The client is told only which gates are open to its own traveller, so it can predict its steps. The rank total itself is never sent.
+
+**Landmarks.** [landmarks.gd](../game/landmarks.gd) is created only when there is no network. There is no message for it, so a client can't ask a server to move it.
+
+**Light that fades in colour.** Beside a fire that throws shadows, the Compatibility renderer draws an added (`blend_add`) surface once more without its alpha. Fireflies became bright squares. Additive shaders here now fade their colour and leave alpha at 1.
+

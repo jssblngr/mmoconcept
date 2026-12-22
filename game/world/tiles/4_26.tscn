@@ -112,24 +112,18 @@ transform = Transform3D(-0.62380, 0, 0.58170, 0, 0.85294, 0, -0.58170, 0, -0.623
 [node name="Wild" type="Node3D" parent="Props" unique_id=1585857769 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/seed_spikes", "plants/shrub_b", "trees/oak_a")
-things = PackedFloat32Array(2, 92.8, 18.12, 84.6, 99, 0.94, 0, 53.9, 17.15, 76.0, 288, 1.02, 0, 33.3, 10.27, 60.1, 26, 1.49, 1, 16.5, 0.18, 30.2, 265, 1.14, 1, 86.4, 24.96, -76.7, 255, 1.16)
+things = PackedFloat32Array(2, 92.8, 18.12, 84.6, 99, 0.94, 0, 33.3, 10.27, 60.1, 288, 1.02, 0, -5.9, 0.03, 47.1, 26, 1.49, 1, 16.5, 0.18, 30.2, 265, 1.14, 1, 86.4, 24.96, -76.7, 255, 1.16)
 
 [node name="Markers" type="Node3D" parent="." unique_id=160519404]
 
-[node name="Meadow4_26d" type="Node3D" parent="Markers" unique_id=576468211 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 135.50, 24.76, -145.50)
-creature = "fox"
-variant = "red_fox"
-count = 1
+[node name="Meadow4_26b" type="Node3D" parent="Markers" unique_id=1378174699 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 141.50, 16.21, -21.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 3
 
-[node name="Beach4_26r" type="Node3D" parent="Markers" unique_id=43724003 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 69.50, 0.30, -161.50)
-creature = "piper"
-variant = "shore_piper"
-count = 7
-
-[node name="Beach4_26v" type="Node3D" parent="Markers" unique_id=1090937227 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 80.50, 0.02, -44.50)
-creature = "piper"
-variant = "shore_piper"
-count = 5
+[node name="Meadow4_26i" type="Node3D" parent="Markers" unique_id=784476313 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 136.50, 24.98, -154.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 3

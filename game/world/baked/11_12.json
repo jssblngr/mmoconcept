@@ -345,8 +345,8 @@
 	"dens": [
 		{"name":"Wild11_12","creature":"mossback","count":1,"at":[2145.0,2359.0],"variant":"lichen_mossback"},
 		{"name":"Meadow11_12a","creature":"deer","count":6,"at":[2252.5,2470.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow11_12c","creature":"fox","count":1,"at":[2242.5,2344.5],"variant":"red_fox"},
-		{"name":"Meadow11_12d","creature":"deer","count":3,"at":[2185.5,2425.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_12h","creature":"deer","count":3,"at":[2269.5,2384.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow11_12j","creature":"deer","count":5,"at":[2175.5,2428.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

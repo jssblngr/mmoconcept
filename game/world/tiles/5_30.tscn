@@ -61,19 +61,19 @@ transform = Transform3D(-0.75245, 0, -0.96309, 0, 1.22218, 0, 0.96309, 0, -0.752
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=1370349994 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/pitted_boulder", "trees/sapling_a")
-things = PackedFloat32Array(4, -41.8, 6.78, 79.0, 333, 1.07, 2, 10.2, 2.32, 78.9, 235, 1.26, 0, 9.2, 2.10, 73.1, 112, 1.08, 3, 4.4, 0.20, 13.0, 186, 1.31, 1, -76.0, 0.41, -89.3, 355, 1.10)
+kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/sapling_a")
+things = PackedFloat32Array(5, -41.8, 6.78, 79.0, 333, 1.07, 2, 10.2, 2.32, 78.9, 235, 1.26, 0, 9.2, 2.10, 73.1, 112, 1.08, 4, -42.4, 3.86, 38.5, 186, 1.31, 1, 4.4, 0.20, 13.0, 355, 1.10, 3, -76.0, 0.41, -89.3, 330, 1.04)
 
 [node name="Markers" type="Node3D" parent="." unique_id=984380180]
 
-[node name="Meadow5_30d" type="Node3D" parent="Markers" unique_id=1527932753 instance=ExtResource("10_r10")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 48.50, 1.32, -128.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 6
+[node name="Meadow5_30c" type="Node3D" parent="Markers" unique_id=1483134810 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 118.50, 0.57, -49.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4
 
-[node name="Meadow5_30r" type="Node3D" parent="Markers" unique_id=1802102449 instance=ExtResource("10_r10")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.50, 3.03, -54.50)
+[node name="Meadow5_30j" type="Node3D" parent="Markers" unique_id=842598367 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 57.50, 1.22, -168.50)
 creature = "grouse"
 variant = "meadow_grouse"
-count = 5
+count = 4

@@ -347,8 +347,7 @@
 	"groups": [1,1,2,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Wild8_29","creature":"hound","count":2,"at":[1628.0,5638.0],"variant":"gloam_hound"},
-		{"name":"Shore8_29c","creature":"gull","count":3,"at":[1706.5,5613.5],"variant":"herring_gull"},
-		{"name":"Meadow8_29h","creature":"grouse","count":4,"at":[1567.5,5700.5],"variant":"meadow_grouse"}
+		{"name":"Meadow8_29c","creature":"hare","count":3,"at":[1553.5,5720.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

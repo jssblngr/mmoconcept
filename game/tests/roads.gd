@@ -21,6 +21,9 @@ func _initialize():
 	m.index_map()
 	for gate in m.map.gates:
 		m.passes[Toll.key(gate.gate)] = true
+	# And as someone who has learned the crossing of water, for the Shallows.
+	for way in m.map.ways:
+		m.passes[way.name] = true
 	var total := 0.0
 	for name in roads:
 		if only and name not in only:

@@ -313,7 +313,8 @@
 	],
 	"groups": [5,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore4_14i","creature":"gull","count":3,"at":[865.5,2738.5],"variant":"herring_gull"}
+		{"name":"Beach4_14e","creature":"gull","count":3,"at":[906.5,2778.5],"variant":"herring_gull"},
+		{"name":"Beach4_14g","creature":"seal","count":5,"at":[855.5,2718.5],"variant":"grey_seal"}
 	],
 	"residents": [],
 	"regions": [],

@@ -340,14 +340,14 @@
 		[2041.012,6149.82,0.712],
 		[1946.946,6163.593,0.831],
 		[2061.729,6213.542,0.624],
-		[2080.356,6318.272,0.654]
+		[2063.556,6243.272,0.654]
 	],
 	"groups": [2,3,2,1,3,1,1,1,1,3,3,3,3,1,1,1,2,1,3,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow10_32a","creature":"deer","count":6,"at":[1928.5,6290.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow10_32c","creature":"deer","count":5,"at":[1997.5,6203.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow10_32e","creature":"deer","count":5,"at":[2070.5,6252.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow10_32r","creature":"deer","count":6,"at":[2098.5,6328.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow10_32c","creature":"grouse","count":5,"at":[2067.5,6184.5],"variant":"meadow_grouse"},
+		{"name":"Meadow10_32g","creature":"deer","count":4,"at":[1989.5,6207.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow10_32o","creature":"fox","count":1,"at":[2064.5,6290.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

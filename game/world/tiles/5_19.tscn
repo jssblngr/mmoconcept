@@ -10,8 +10,8 @@ script = ExtResource("1_r1")
 
 [node name="Markers" type="Node3D" parent="." unique_id=976651338]
 
-[node name="Beach5_19e" type="Node3D" parent="Markers" unique_id=1194077487 instance=ExtResource("2_r2")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 146.50, 0.00, -35.50)
-creature = "gull"
-variant = "herring_gull"
-count = 5
+[node name="Beach5_19m" type="Node3D" parent="Markers" unique_id=504582217 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 159.50, 0.00, -32.50)
+creature = "seal"
+variant = "grey_seal"
+count = 4

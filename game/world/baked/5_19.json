@@ -298,7 +298,7 @@
 	"circles": [],
 	"groups": [],
 	"dens": [
-		{"name":"Beach5_19e","creature":"gull","count":5,"at":[1106.5,3683.5],"variant":"herring_gull"}
+		{"name":"Beach5_19m","creature":"seal","count":4,"at":[1119.5,3680.5],"variant":"grey_seal"}
 	],
 	"residents": [],
 	"regions": [],

@@ -349,7 +349,7 @@
 	"dens": [
 		{"name":"Wild10_13","creature":"bristleback","count":2,"at":[1964.0,2653.0],"variant":"black_bristleback"},
 		{"name":"Meadow10_13a","creature":"deer","count":6,"at":[2014.5,2541.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow10_13i","creature":"grouse","count":6,"at":[2066.5,2634.5],"variant":"meadow_grouse"}
+		{"name":"Meadow10_13c","creature":"hare","count":4,"at":[2052.5,2681.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

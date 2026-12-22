@@ -63,16 +63,16 @@ func reeds(a: Vector3,b: Vector3,c: Vector3,d: Vector3,courses: int):
 	f.v_axis = (b-a).normalized()
 	for i in courses:
 		var t := float(i)/courses
-		var t2 := minf(1,t+1.35/courses)
-		var n := maxi(3,roundi(a.lerp(c,t).distance_to(b.lerp(d,t))/.17))
+		var t2 := minf(1,t+1.7/courses)
+		var n := maxi(3,roundi(a.lerp(c,t).distance_to(b.lerp(d,t))/.10))
 		for k in n:
 			var p := a.lerp(c,t).lerp(b.lerp(d,t),float(k)/n)
 			var q := a.lerp(c,t).lerp(b.lerp(d,t),(k+1.04)/n)
 			var r := a.lerp(c,t2).lerp(b.lerp(d,t2),(k+1.04)/n)
 			var s := a.lerp(c,t2).lerp(b.lerp(d,t2),float(k)/n)
-			var lift: Vector3 = out*(.10+f.rng.randf()*.05)
-			var ragged: Vector3 = -up*f.rng.randf()*.13
-			var colour := Jetty.tone(f,REED.lerp(SHAKE,f.rng.randf()*.55),.26)
+			var lift: Vector3 = out*(.07+f.rng.randf()*.07)
+			var ragged: Vector3 = -up*f.rng.randf()*.30
+			var colour := Jetty.tone(f,REED.lerp(SHAKE,f.rng.randf()*.35),.20)
 			f.plate(p+lift+ragged,q+lift+ragged,r+out*.03,s+out*.03,out,colour)
 			f.plate(p+lift+ragged,q+lift+ragged,q+ragged-out*.02,p+ragged-out*.02,-up,Color(colour.darkened(.5),colour.a))
 	f.plate(a,b,d,c,-out,Color(DARK.darkened(.45),.3))
@@ -186,7 +186,7 @@ func hut():
 		f.box(at,Vector3(.12,.16,.12),Color(CLOTH.lerp(LINEN,f.rng.randf()),.6),Basis(Vector3.UP,f.rng.randf()))
 	var eave := deck+high-.10
 	for s in [-1,1]:
-		reeds(Vector3(s*2.62,eave-.12,back-.5),Vector3(s*2.62,eave-.12,3.22),Vector3(0,4.05,back-.5),Vector3(0,4.05,3.22),8)
+		reeds(Vector3(s*2.62,eave-.12,back-.5),Vector3(s*2.62,eave-.12,3.22),Vector3(0,4.05,back-.5),Vector3(0,4.05,3.22),6)
 	for i in 13:
 		var z := lerpf(back-.45,3.15,i/12.0)
 		for s in [-1,1]:

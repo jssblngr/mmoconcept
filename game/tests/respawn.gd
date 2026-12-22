@@ -48,6 +48,7 @@ func run():
 			test.spawn_rng.seed = 400+index
 			var actor = test.actors[index]
 			# Neighbours who are up may stand on the spot first. Leave them out.
+			test.settle(actor)
 			for i in actor.near:
 				test.actors[i].health = 0
 				test.actors[i].dead_time = -1e6

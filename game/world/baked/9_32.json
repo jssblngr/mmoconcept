@@ -328,9 +328,7 @@
 	"groups": [1,5,3,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow9_32a","creature":"hare","count":4,"at":[1853.5,6207.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Beach9_32t","creature":"piper","count":7,"at":[1806.5,6151.5],"variant":"shore_piper"},
-		{"name":"Beach9_32w","creature":"gull","count":3,"at":[1788.5,6217.5],"variant":"herring_gull"},
-		{"name":"Meadow9_32z","creature":"fox","count":1,"at":[1780.5,6309.5],"variant":"red_fox"}
+		{"name":"Meadow9_32i","creature":"deer","count":4,"at":[1765.5,6300.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

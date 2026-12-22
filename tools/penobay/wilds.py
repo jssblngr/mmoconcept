@@ -10,7 +10,7 @@ import random
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import distance_transform_edt, map_coordinates
+from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
     from . import frontier
@@ -92,11 +92,15 @@ def settle(builders, land, roads):
     rock = distance_transform_edt(np.isin(ground[::2,::2],(WATER,CLIFF))==0)*2
     water = distance_transform_edt(~wet[::2,::2])*2
     _,signed = frontier.walkable()
+    # Only land with people or a font on it. The rest is skerries nobody can
+    # reach, and nothing lives there for travellers to look at and never meet.
+    pieces,_ = label(~np.isin(ground[::2,::2],(WATER,CLIFF)))
+    peopled = {pieces[int(n)//2,int(x)//2] for x,n,_ in quiet}-{0}
     count = {}
 
     def den(name, x, n, kind, variant, many):
         b = builders.get((int(x//TILE),int(n//TILE)))
-        if not b:
+        if not b or pieces[int(n)//2,int(x)//2] not in peopled:
             return False
         b.add_marker("den", x, n, name, extras={"creature":kind,"variant":variant,"count":many})
         taken.append((x,n))

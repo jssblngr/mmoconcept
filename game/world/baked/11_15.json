@@ -327,8 +327,7 @@
 	],
 	"groups": [5,5,1,1,1,1,1,1,5,1,1,1,2,1,1],
 	"dens": [
-		{"name":"Marsh11_15a","creature":"toad","count":2,"at":[2127.5,3000.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Shore11_15e","creature":"toad","count":3,"at":[2289.5,3015.5],"variant":"bog_toad"}
+		{"name":"Marsh11_15a","creature":"toad","count":2,"at":[2127.5,3000.5],"variant":"bog_toad: 3, king_toad: 1"}
 	],
 	"residents": [],
 	"regions": [],

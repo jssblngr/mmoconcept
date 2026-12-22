@@ -86,14 +86,14 @@ creature = "boar"
 variant = "sow: 2, tusker: 1"
 count = 3
 
-[node name="Meadow7_25s" type="Node3D" parent="Markers" unique_id=629489441 instance=ExtResource("9_r9")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 153.50, 16.82, -49.50)
-creature = "boar"
-variant = "sow: 2, tusker: 1"
-count = 2
+[node name="Meadow7_25d" type="Node3D" parent="Markers" unique_id=1483378736 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 85.50, 21.18, -9.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 5
 
-[node name="Meadow7_25z" type="Node3D" parent="Markers" unique_id=1127083855 instance=ExtResource("9_r9")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 33.50, 23.77, -168.50)
-creature = "boar"
-variant = "sow: 2, tusker: 1"
-count = 1
+[node name="Meadow7_25r" type="Node3D" parent="Markers" unique_id=1388267801 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 162.50, 16.17, -68.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 6

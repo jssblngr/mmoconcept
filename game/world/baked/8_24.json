@@ -365,7 +365,8 @@
 	"groups": [14,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"UpperFarmHares","creature":"hare","count":3,"at":[1620.0,4690.0],"variant":"field_hare: 3, jack_hare: 1"},
-		{"name":"Meadow8_24a","creature":"grouse","count":4,"at":[1594.5,4769.5],"variant":"meadow_grouse"}
+		{"name":"Meadow8_24a","creature":"grouse","count":4,"at":[1594.5,4769.5],"variant":"meadow_grouse"},
+		{"name":"Broad8_24o","creature":"deer","count":5,"at":[1696.5,4740.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

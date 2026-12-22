@@ -17,7 +17,7 @@ things = PackedFloat32Array(7, -26.1, 7.37, 90.2, 89, 1.15, 11, -22.3, 7.39, 90.
 [node name="Markers" type="Node3D" parent="." unique_id=1677546674]
 
 [node name="Meadow20_13a" type="Node3D" parent="Markers" unique_id=415038899 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 38.50, 7.53, -125.50)
-creature = "hare"
-variant = "field_hare: 4, jack_hare: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 89.50, 7.75, -81.50)
+creature = "wolf"
+variant = "grey_wolf"
 count = 4

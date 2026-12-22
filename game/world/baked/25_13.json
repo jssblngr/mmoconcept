@@ -354,8 +354,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow25_13a","creature":"bristleback","count":1,"at":[4970.5,2544.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Meadow25_13g","creature":"grouse","count":4,"at":[4894.5,2634.5],"variant":"meadow_grouse"}
+		{"name":"Meadow25_13a","creature":"fox","count":1,"at":[4959.5,2594.5],"variant":"red_fox"},
+		{"name":"Meadow25_13c","creature":"grouse","count":6,"at":[4827.5,2550.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

@@ -355,13 +355,14 @@
 		[2091.725,3728.07,0.808],
 		[2009.028,3824.542,0.789],
 		[2009.548,3823.964,0.883],
-		[2006.852,3830.685,0.694]
+		[1975.652,3827.685,0.694]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,3,2,3,3,1,2,3,1,2,2,3,3,3,5,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"FordGuard","creature":"mossback","count":1,"at":[2080.0,3710.0],"variant":"mossback"},
 		{"name":"Wild10_19","creature":"stoat","count":2,"at":[1947.0,3729.0],"variant":"reed_stoat"},
-		{"name":"Meadow10_19q","creature":"grouse","count":6,"at":[1989.5,3831.5],"variant":"meadow_grouse"}
+		{"name":"Meadow10_19d","creature":"fox","count":1,"at":[1991.5,3830.5],"variant":"red_fox"},
+		{"name":"Shore10_19h","creature":"heron","count":2,"at":[2019.5,3681.5],"variant":"grey_heron"}
 	],
 	"residents": [],
 	"regions": [],

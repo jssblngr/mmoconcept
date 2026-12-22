@@ -185,8 +185,8 @@ creature = "fox"
 variant = "red_fox"
 count = 1
 
-[node name="Meadow6_24b" type="Node3D" parent="Markers" unique_id=205110852 instance=ExtResource("11_r11")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 34.50, 15.33, -173.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 5
+[node name="Meadow6_24c" type="Node3D" parent="Markers" unique_id=583252129 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 62.50, 14.48, -135.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4

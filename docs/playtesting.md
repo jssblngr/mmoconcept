@@ -1206,6 +1206,36 @@ Four suites for the old map still fail exactly as they did in 0.44: `relief` 18,
 
 **The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
 
+## 0.46 · The open frontier
+
+**Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-open-frontier).
+
+**Linux, Godot 4.7.2, isolated saves.** New checks, 0 failures:
+
+| Check | What it does |
+| --- | --- |
+| `tests/roads.gd` | Walks all sixteen roads and trails from end to end and back, steering as a player does, and times them. Pebblewick to Fort Rostock 11.3 minutes, Cedarhearth 11.3, Tamarak 10.5. Fort to Tamarak 9.1. Cedarhearth to the fort 9.1. |
+| `tools/penobay/reach.py` | Floods the finished map from the font: 25.0 km² to walk, 1,661 markers, none out of reach. |
+| `tests/toll.gd` | At 499 ranks the bar holds and at 500 it doesn't. A toll buys one crossing and survives saving. Coming back is free. Friends can't swap places through the bar. The client predicts exactly what the server decides. Edda never says a number. |
+| `tests/wild.gd` | Each new habit does what the [bestiary](bestiary.md#the-wild-things-of-046) says: soft feet get closer to deer, one bolts and all bolt, a boar backs down, a pack loses heart, a scout cut off brings nobody. |
+| `tests/landmarks.gd` | Every stop on F9's list lands on open ground where it says. Nothing of it exists in shared play. |
+| `tests/server_cost.gd` | Four travellers among 4,894 creatures: median 0.55 ms a tick, 3.3% of a core, 67 MB. |
+| `tests/fauna_art.gd` | Every new animal has its poses and stays within its triangle budget. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), wild, toll, landmarks, creatures, ways, water, content, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, chunking, lagoon, leaks, wire, teachers, identity, accounts, sharing, shared, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, pace, smooth, `life.sh`, `shared.sh` and `online.sh`.
+
+**Tests changed to fit the new world.** `life` places the animals before it looks at them, because they are now placed when somebody comes near. `ways` expects the second ford. `respawn` settles its creature first. `wild` stands near enough to the herd that all of it is awake.
+
+**Still failing as before:** `relief` (18), `walls` (5) and `expedition`. They describe the world before the Penobay Reach. `west` tests that retired map tile by tile and now reports more (1,713, from 220). `roads.gd` and `reach.py` do its work. `smooth` measures real time between frames and failed once while pictures were being rendered beside it; alone it passed three times in three.
+
+**Faults found by these checks and fixed.** Invisible blocks at the joints of the long bridges. Cedarhearth's spring, lost on a tile seam. A stuck corner at the fort's gate. Dens on rocks nobody could reach. Fireflies drawn as squares beside a fire.
+
+**Measured** in the software renderer, so for comparison only. At zoom 22 the toll at night draws 181 calls and 443,000 triangles. The heaviest view found, in the Blackspruce, is 263 calls and 622,000. The targets are 1,500 and 700,000.
+
+**Renders inspected:** the toll by day and night, the fort, Cedarhearth by day and night, Tamarak, the mill, the logging camp, the ford, each country, nine kinds of animal where they live, and the landmark list.
+
+**Needs the Mac.** Frame rate, above all in the Blackspruce and at the toll after dark. The first import of the new pictures. How a long walk feels, and whether the animals read as clever.
+
 ## Painted travellers
 
 Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.

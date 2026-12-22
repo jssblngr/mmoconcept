@@ -479,3 +479,32 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Risks.** Creatures don't enter water, so the shallows could become a safe place to fight from; wading could rule out attacking and healing. Slow, wide water must be deep in the middle, or patience replaces training and the bridge loses its purpose. The hidden fords must stay worth finding, as shallow bars that ask less of you. The server must own the push and the client must predict it, which makes this a movement change with its own version.
 
 **Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
+
+## 0.46 · The open frontier
+
+**Creator decisions, 22 December.**
+
+| Decision | In the creator's words, or close to them |
+| --- | --- |
+| Distance | "I don't feel like settlements should be within a couple minutes walking distance of each other." The [Reach page](penobay-reach.md#5-world-scale--architecture-creator-direction) asks for 10 to 15 minutes. |
+| The lakes are settled | "Lakes should be quite large", and Crosswind keeps "that specific shape from the mock up image". Mudpool and Longreach moved north to make room. Approved as "perfect!" Don't redraw them without asking. |
+| The timber mill | It stands on the right bank by Chum's Toll. Logs floated down from the logging camp were landed and sawn there to build Fort Rostock's blockhouses and high fences. |
+| Chum's Toll is guarded | Soldiers turn away anyone under "500-700 ranks" as too weak to help the fort, unless they pay. Anyone who meets it passes freely. |
+| F9 | A list of landmarks to teleport to. |
+
+**Prototype choices, open to change.**
+
+- **500 ranks and 12 glints.** 500 is the low end of the creator's range. Both are one number each in gates.json.
+- **What counts as ranks.** Every completed rank in every skill, together. Players never see the number, so Edda gives her opinion in words that change as they near it.
+- **One payment, one crossing.** Coming back is free, so nobody is stranded on the far side.
+- **Cattail Shallows now needs the crossing lesson** (Pathfinding 1), as the Reach page asks. That also closes the southern way round the toll to the untrained.
+- **Animals keep to their country.** Outside Pebblewick, nothing that fights has a den within 100 m of a settlement's spring. The fort has the closest neighbours, as the front should.
+- **Sleeping creatures.** Those further than 60 m from any traveller stand still and cost almost nothing. Nobody is ever sent them.
+- **The farms stay close.** North and South Farms are 1 to 2 minutes from Pebblewick. They are its fields, not settlements.
+- **Six kit models were replaced** by original ones: log cabin, stilt hut, watchtower, two tents and the signpost. The CC0 originals are in the Git history before this version.
+
+### Open questions from 0.46
+
+1. **Fighters can't reach 500 ranks yet.** Creatures stop teaching a Fighter at about 290 to 350 ranks, because nothing alive is hard enough. A Healer gets there after about 2,250 good kills. *Suggestion:* keep 500 and let the four hardest creatures teach longer (Old Marrow 25, Redjaw warrior 25, black wolf 24, black bristleback 24). By calculation that makes 500 about 2,600 kills and 700 about 5,400. The alternative is to lower the number until harder country exists.
+2. **The timber road goes round the toll.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. *Suggestion:* leave it. A long, dangerous way round for the stubborn is worth more than a second gate.
+3. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.

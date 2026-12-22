@@ -196,17 +196,23 @@ class TileBuilder:
         lx = e - self.ox
         ln = n - self.oy
         if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
-            return
+            # On a tile seam. Growing things there are simply left out. Anything
+            # somebody put there on purpose moves up to half a metre inside.
+            if not name and res_path.split("/props/")[-1].split("/")[0] in ("trees","plants","rocks","wood"):
+                return
+            lx, ln = self.inside(lx), self.inside(ln)
         y = self.land.elevation(e, n) if y_override is None else y_override
         stem = Path(res_path).stem.title().replace("_", "")
         nm = name if name else self._uniq(stem)
         self.props.append((nm, res_path, lx, y, ln, yaw_deg, scale, extras or {}))
 
+    @staticmethod
+    def inside(v):
+        return min(max(v, 0.5), TILE - 0.5)
+
     def add_marker(self, kind, e, n, name, yaw_deg=0.0, extras=None):
-        lx = e - self.ox
-        ln = n - self.oy
-        if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
-            return
+        lx = self.inside(e - self.ox)
+        ln = self.inside(n - self.oy)
         y = self.land.elevation(e, n)
         res_path = f"res://world/markers/{kind}.tscn"
         self.markers.append((name, res_path, lx, y, ln, yaw_deg, extras or {}))
@@ -290,6 +296,8 @@ def populate_world(builders, land):
         b = get_b(e, n)
         if b:
             b.add_marker(kind, e, n, name, yaw, extras)
+        else:
+            print(f"  marker {name} has no tile at {e:.0f}, {n:.0f}")
 
     # ------------------------------------------------------------------
     # 1. PEBBLEWICK (faithful to docs/art/concepts/maps/pebblewick.jpg)

@@ -330,8 +330,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_30a","creature":"deer","count":5,"at":[3908.5,5804.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow20_30k","creature":"fox","count":1,"at":[3972.5,5897.5],"variant":"red_fox"}
+		{"name":"Meadow20_30j","creature":"strider","count":2,"at":[3945.5,5847.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

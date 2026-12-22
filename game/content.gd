@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","gates"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","gates","landmarks"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -181,6 +181,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
 		"gates": return build_gates(c,source,raw("residents",sources),raw("names",sources))
+		"landmarks": return build_landmarks(c,source,raw("names",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
@@ -323,6 +324,28 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 			c.say('%s judged: the first line should start at 0.' % where)
 		out[id] = gate
 	return out
+
+# 0.46: the places F9 lists in solo play (landmarks.gd).
+static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","groups"],"the file")
+	var places := section(names,"places")
+	var groups := []
+	for d in (source.groups if source.get("groups") is Array else []):
+		if not (d is Dictionary and d.get("title") is String and d.get("stops") is Array):
+			c.say('each group needs a "title" and its "stops".')
+			continue
+		c.only(d,["title","stops"],'group "%s"' % d.title)
+		var stops := []
+		for stop in d.stops:
+			if not (stop is Array and stop.size()==3 and stop[0] is String and stop[1] is float and stop[2] is float):
+				c.say('group "%s": each stop is ["what the list says", metres east, metres north].' % d.title)
+				continue
+			var label: String = c.fill(stop[0],places,'landmark "%s"' % stop[0])
+			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2])])
+		groups.append({"title":c.fill(d.title,places,'group "%s"' % d.title),"stops":stops})
+	if groups.is_empty():
+		c.say('"groups" needs at least one group.')
+	return {"groups":groups}
 
 # 0.43: where residents go through the day (folk.gd).
 static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionary:

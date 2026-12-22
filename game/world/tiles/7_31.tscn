@@ -265,8 +265,8 @@ creature = "piper"
 variant = "shore_piper"
 count = 7
 
-[node name="Meadow7_31m" type="Node3D" parent="Markers" unique_id=8161448 instance=ExtResource("23_r23")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 149.50, 2.17, -162.50)
-creature = "fox"
-variant = "red_fox"
-count = 1
+[node name="Beach7_31e" type="Node3D" parent="Markers" unique_id=832376718 instance=ExtResource("23_r23")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 0.00, -11.50)
+creature = "piper"
+variant = "shore_piper"
+count = 6

@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://bqe17xgsf8i6" path="res://props/grey/pier.tscn" id="2_r2"]
-[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="4_r4"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="5_r5"]
+[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
 
 [node name="Tile" type="Node3D" unique_id=771456317]
 script = ExtResource("1_r1")
@@ -12,16 +14,8 @@ script = ExtResource("1_r1")
 [node name="Props" type="Node3D" parent="." unique_id=390588678]
 
 [node name="CattailWalkB1" type="Node3D" parent="Props" unique_id=1347889302 instance=ExtResource("2_r2")]
-transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 21.50, 0.35, -176.00)
-length = 34.97
-width = 3.0
-above = 0.55
-posts = 2
-ropes = 0
-
-[node name="CattailWalkB2" type="Node3D" parent="Props" unique_id=493387660 instance=ExtResource("2_r2")]
-transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 56.50, 0.35, -176.00)
-length = 34.97
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 10.00, 0.35, -176.00)
+length = 11.97
 width = 3.0
 above = 0.55
 posts = 2
@@ -43,19 +37,37 @@ above = 0.55
 posts = 2
 ropes = 0
 
-[node name="Wild" type="Node3D" parent="Props" unique_id=726952108 instance=ExtResource("3_r3")]
+[node name="MossyRockB1" type="Node3D" parent="Props" unique_id=1403936658 instance=ExtResource("3_r3")]
+transform = Transform3D(0.55000, 0, 0.00000, 0, 0.55000, 0, -0.00000, 0, 0.55000, 21.00, -0.62, -179.40)
+
+[node name="MossyRockE1" type="Node3D" parent="Props" unique_id=750767321 instance=ExtResource("4_r4")]
+transform = Transform3D(0.20836, 0, 0.60513, 0, 0.64000, 0, -0.60513, 0, 0.20836, 29.00, -0.62, -172.30)
+
+[node name="MossyRockB2" type="Node3D" parent="Props" unique_id=1575281780 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.39007, 0, 0.30475, 0, 0.49500, 0, -0.30475, 0, -0.39007, 38.00, -0.62, -179.60)
+
+[node name="MossyRockE2" type="Node3D" parent="Props" unique_id=575021311 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.70448, 0, -0.45750, 0, 0.84000, 0, 0.45750, 0, -0.70448, 47.00, -0.62, -172.60)
+
+[node name="MossyRockB3" type="Node3D" parent="Props" unique_id=82841085 instance=ExtResource("3_r3")]
+transform = Transform3D(0.10645, 0, -0.42693, 0, 0.44000, 0, 0.42693, 0, 0.10645, 56.00, -0.62, -179.70)
+
+[node name="MossyRockE3" type="Node3D" parent="Props" unique_id=1446899346 instance=ExtResource("4_r4")]
+transform = Transform3D(0.75711, 0, -0.06624, 0, 0.76000, 0, 0.06624, 0, 0.75711, 64.00, -0.62, -172.40)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=726952108 instance=ExtResource("5_r5")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "rocks/glacial_b", "rocks/mossy_rock_e", "trees/alder_a", "trees/birch_b", "trees/snag_b", "trees/willow_a", "wood/log_mossy_b")
-things = PackedFloat32Array(6, -10.4, -0.04, -54.7, 322, 1.15, 8, -1.5, -0.04, -59.7, 48, 1.16, 6, -12.6, -0.04, -66.6, 276, 0.87, 5, -7.2, -0.04, -67.3, 284, 1.11, 7, 0.1, -0.04, -94.5, 68, 0.84, 2, -10.3, -0.04, -60.6, 244, 0.88, 0, -10.8, -0.04, -68.4, 295, 0.89, 9, -1.4, -0.04, -67.1, 154, 1.04, 2, 5.7, -0.04, -70.1, 115, 0.89, 2, -8.5, -0.04, -87.7, 67, 1.13, 0, -1.1, -0.03, -87.3, 355, 1.25, 2, -5.3, -0.03, -90.2, 2, 1.05, 1, 3.8, -0.04, -91.0, 133, 1.13, 2, -61.8, -0.04, -10.5, 277, 1.36, 0, -48.5, -0.04, -23.7, 152, 1.12, 2, -76.0, -0.04, -36.0, 176, 1.08, 2, -78.5, -0.04, -43.4, 34, 1.29, 0, -92.2, -0.04, -48.0, 321, 1.34, 1, -73.0, -0.04, -46.4, 80, 0.82, 0, -65.0, -0.04, -47.8, 120, 0.95, 3, 1.6, -0.04, -45.1, 77, 1.21, 2, -63.7, -0.04, -58.1, 111, 0.92, 0, -55.7, -0.04, -53.8, 328, 0.94, 1, -91.4, -0.04, -65.5, 284, 1.27, 0, 13.0, -0.04, -64.5, 200, 0.95, 4, -87.5, -0.04, -69.2, 49, 1.08, 0, -88.0, -0.04, -91.4, 184, 1.30, 0, 91.4, -0.04, -93.7, 354, 1.23)
+things = PackedFloat32Array(6, -10.4, -0.04, -54.7, 322, 1.15, 8, -1.5, -0.04, -59.7, 48, 1.16, 6, -12.6, -0.04, -66.6, 276, 0.87, 5, -7.2, -0.04, -67.3, 284, 1.11, 7, 0.1, -0.04, -94.5, 68, 0.84, 2, -10.3, -0.04, -60.6, 244, 0.88, 0, -10.8, -0.04, -68.4, 295, 0.89, 9, -1.4, -0.04, -67.1, 154, 1.04, 2, 5.7, -0.04, -70.1, 115, 0.89, 2, -8.5, -0.04, -87.7, 67, 1.13, 0, -1.1, -0.03, -87.3, 355, 1.25, 2, -5.3, -0.03, -90.2, 2, 1.05, 1, 3.8, -0.04, -91.0, 133, 1.13, 2, -61.8, -0.04, -10.5, 277, 1.36, 0, -48.5, -0.04, -23.7, 152, 1.12, 2, -76.0, -0.04, -36.0, 176, 1.08, 2, -78.5, -0.04, -43.4, 34, 1.29, 0, -92.2, -0.04, -48.0, 321, 1.34, 1, -73.0, -0.04, -46.4, 80, 0.82, 0, -65.0, -0.04, -47.8, 120, 0.95, 3, 1.6, -0.04, -45.1, 77, 1.21, 2, -63.7, -0.04, -58.1, 111, 0.92, 0, -55.7, -0.04, -53.8, 328, 0.94, 1, -25.1, -0.04, -52.1, 284, 1.27, 0, -91.4, -0.04, -65.5, 200, 0.95, 4, 13.0, -0.04, -64.5, 49, 1.08, 0, -87.5, -0.04, -69.2, 184, 1.30, 0, -88.0, -0.04, -91.4, 354, 1.23, 2, 91.4, -0.04, -93.7, 6, 1.04)
 
 [node name="Markers" type="Node3D" parent="." unique_id=791961954]
 
-[node name="RegCattail1" type="Node3D" parent="Markers" unique_id=1189001020 instance=ExtResource("4_r4")]
+[node name="CattailFord" type="Node3D" parent="Markers" unique_id=1235441787 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 44.00, 0.00, -176.00)
+rank = 1
+length = 64.0
+width = 4.2
+
+[node name="RegCattail1" type="Node3D" parent="Markers" unique_id=1189001020 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.00, 0.00, -176.00)
 region = "cattail"
-
-[node name="Shore24_8a" type="Node3D" parent="Markers" unique_id=1285745785 instance=ExtResource("5_r5")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 69.50, 0.00, -146.50)
-creature = "gull"
-variant = "herring_gull"
-count = 3

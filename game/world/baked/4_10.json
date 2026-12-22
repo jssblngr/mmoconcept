@@ -454,7 +454,7 @@
 	],
 	"groups": [7,1,2,1,2,8,1,1,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,5,3,1,1,1,1,1,1,5,1,1,5,5,5],
 	"dens": [
-		{"name":"Beach4_10i","creature":"seal","count":4,"at":[883.5,1950.5],"variant":"grey_seal"}
+		{"name":"Meadow4_10b","creature":"hare","count":4,"at":[911.5,1960.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [
 		{"name":"Wick","resident":"pathfinder","at":[912.0,2038.0]},

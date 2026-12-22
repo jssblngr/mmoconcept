@@ -362,7 +362,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore23_8a","creature":"toad","count":2,"at":[4516.5,1666.5],"variant":"bog_toad"}
+		{"name":"Shore23_8k","creature":"piper","count":5,"at":[4515.5,1668.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [],

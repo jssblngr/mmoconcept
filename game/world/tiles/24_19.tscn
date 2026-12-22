@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://ctcqp1u6r86jb" path="res://props/village/stool.tscn" id="4_r4"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="5_r5"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="6_r6"]
 
 [node name="Tile" type="Node3D" unique_id=643296994]
 script = ExtResource("1_r1")
@@ -23,13 +22,5 @@ transform = Transform3D(-0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, -0.842
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=1861780329 instance=ExtResource("5_r5")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a")
-things = PackedFloat32Array(0, -90.1, -0.04, 16.1, 22, 1.13, 2, -89.1, -0.04, 2.1, 200, 1.05, 1, -59.8, -0.04, -56.2, 249, 1.08, 0, -60.7, -0.04, -62.5, 303, 1.22, 1, -58.5, -0.04, -63.4, 167, 1.05)
-
-[node name="Markers" type="Node3D" parent="." unique_id=1154734709]
-
-[node name="Shore24_19b" type="Node3D" parent="Markers" unique_id=1084917715 instance=ExtResource("6_r6")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 23.50, 0.00, -122.50)
-creature = "toad"
-variant = "bog_toad"
-count = 2
+kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "plants/shrub_b")
+things = PackedFloat32Array(3, -86.5, -0.04, -24.4, 22, 1.19, 2, -90.1, -0.04, 16.1, 200, 1.05, 1, -89.1, -0.04, 2.1, 249, 1.08, 0, -59.8, -0.04, -56.2, 303, 1.22, 1, -60.7, -0.04, -62.5, 167, 1.05, 2, -58.5, -0.04, -63.4, 206, 0.87)

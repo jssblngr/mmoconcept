@@ -298,6 +298,7 @@
 			"hello": "Tide doesn’t come this far in, but the marsh breathes all the same. Everything here stands on legs, me included.",
 			"topics": {
 				"Can I walk across the marsh?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
+				"How do I get over the river?": "The boards give out in the middle. There’s a bar under the water there, and feet that have been taught will find it. Yours would find the river. Wick teaches it, in a cove south of {pebblewick}. Otherwise it’s back round to {tollboard}.",
 				"Glowing?": "Wisps. They back away as you come on, always just a little further. Look where you’re putting your feet, not where they’re putting theirs."
 			}
 		},
@@ -367,7 +368,7 @@
 			"hello": "Stop there a moment. Hands where I can see them. Good hands. Now, what have they done?",
 			"topics": {
 				"What are you looking for?": "Someone who’ll still be standing on the third night. It isn’t size. I’ve waved through a halfling and sent home an ox of a man.",
-				"What’s it like at {rostock}?": "Loud, then quiet, then loud. They can use every pair of hands that knows what it’s doing. They can’t use one more to carry back."
+				"What’s it like at the fort?": "Loud, then quiet, then loud. They can use every pair of hands that knows what it’s doing. They can’t use one more to carry back."
 			}
 		},
 		"tollspear": {

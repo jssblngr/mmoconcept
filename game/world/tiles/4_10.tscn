@@ -374,8 +374,8 @@ region = "smugglers"
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.00, 0.15, -118.00)
 region = "ebbrock"
 
-[node name="Beach4_10i" type="Node3D" parent="Markers" unique_id=1247288792 instance=ExtResource("28_r28")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.50, 0.00, -30.50)
-creature = "seal"
-variant = "grey_seal"
+[node name="Meadow4_10b" type="Node3D" parent="Markers" unique_id=658785235 instance=ExtResource("28_r28")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 143.50, 0.42, -40.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
 count = 4

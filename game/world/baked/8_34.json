@@ -305,9 +305,7 @@
 		[1725.031,6595.383,1.403]
 	],
 	"groups": [1,1,1,1,1,1,1],
-	"dens": [
-		{"name":"Beach8_34c","creature":"seal","count":4,"at":[1652.5,6545.5],"variant":"grey_seal"}
-	],
+	"dens": [],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

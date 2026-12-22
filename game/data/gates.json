@@ -17,7 +17,7 @@
 			"judged": [
 				[0.0, "No. I’m sorry, but no. The last one your size came back in a barrow. Learn a trade by the coast first, and come and show me."],
 				[0.2, "You’ve been hit by something and got up again. That’s a start. It’s not a fort. Come back when you’ve done it a few hundred times."],
-				[0.5, "Better than most who try it. {rostock} would eat you by the second night, though. Keep at it."],
+				[0.5, "Better than most who try it. Fort Rostock would eat you by the second night, though. Keep at it."],
 				[0.8, "Close. I mean it. Another season of whatever you’ve been doing, and I’ll carry your bag across myself."],
 				[1.0, "You? Go on over. They need you more than I need the conversation."]
 			]

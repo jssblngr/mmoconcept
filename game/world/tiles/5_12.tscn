@@ -241,8 +241,14 @@ creature = "deer"
 variant = "doe: 5, stag: 1"
 count = 3
 
-[node name="Beach5_12r" type="Node3D" parent="Markers" unique_id=885092311 instance=ExtResource("15_r15")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 13.50, 0.00, -128.50)
-creature = "seal"
-variant = "grey_seal"
-count = 3
+[node name="Meadow5_12b" type="Node3D" parent="Markers" unique_id=1784142836 instance=ExtResource("15_r15")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 21.18, -159.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 4
+
+[node name="Beach5_12o" type="Node3D" parent="Markers" unique_id=398056532 instance=ExtResource("15_r15")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 25.50, 0.00, -159.50)
+creature = "piper"
+variant = "shore_piper"
+count = 7

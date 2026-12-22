@@ -331,7 +331,7 @@
 	"dens": [
 		{"name":"River300","creature":"bristleback","count":2,"at":[1663.5,5460.5],"variant":"black_bristleback"},
 		{"name":"Wild8_28","creature":"hound","count":2,"at":[1566.0,5545.0],"variant":"gloam_hound"},
-		{"name":"Meadow8_28c","creature":"boar","count":3,"at":[1567.5,5460.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow8_28h","creature":"fox","count":1,"at":[1700.5,5560.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

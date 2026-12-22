@@ -314,8 +314,7 @@
 	],
 	"groups": [5,5,5],
 	"dens": [
-		{"name":"Shore6_30o","creature":"piper","count":6,"at":[1163.5,5767.5],"variant":"shore_piper"},
-		{"name":"Beach6_30u","creature":"gull","count":4,"at":[1264.5,5786.5],"variant":"herring_gull"}
+		{"name":"Beach6_30c","creature":"gull","count":3,"at":[1317.5,5810.5],"variant":"herring_gull"}
 	],
 	"residents": [],
 	"regions": [],

@@ -320,7 +320,9 @@
 		[4717.739,4183.318,1.359]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Meadow24_21a","creature":"boar","count":2,"at":[4788.5,4147.5],"variant":"sow: 2, tusker: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

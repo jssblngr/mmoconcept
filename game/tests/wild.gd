@@ -323,8 +323,10 @@ func night():
 	if got.is_empty(): return
 	var e: Encounter = got[0]
 	e.roster.hour = 0.5
-	for i in 600: tick(e,beside(got[1][0],45))
-	check(got[1].all(func(s): return s.pose==Pose.REST),"deer lie down at night")
+	# Near enough that the whole herd is awake to be seen (nobody is sent a
+	# creature past 50 m, and those stand still where they are).
+	for i in 600: tick(e,beside(got[1][0],34))
+	check(got[1].all(func(s): return s.pose==Pose.REST),"deer lie down at night (%s at %s m)" % [got[1].map(func(s): return s.pose),got[1].map(func(s): return roundi(s.point.distance_to(motion.point)))])
 
 # ------------------------------------------------------------ where they live
 

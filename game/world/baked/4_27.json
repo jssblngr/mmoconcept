@@ -323,7 +323,9 @@
 		[925.478,5192.659,1.707]
 	],
 	"groups": [2,5,5,5,1,5,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Beach4_27b","creature":"seal","count":3,"at":[930.5,5239.5],"variant":"grey_seal"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

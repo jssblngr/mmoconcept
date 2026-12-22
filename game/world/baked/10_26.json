@@ -312,7 +312,7 @@
 		[1989.326,5040.205,0.737],
 		[1958.4,5013.5,1.062],
 		[2035.0,5022.8,0.926],
-		[1958.7,5085.3,0.435],
+		[2075.8,5058.0,0.435],
 		[1988.619,5017.395,0.694],
 		[1989.192,5017.128,0.771],
 		[2099.255,5042.824,0.776],
@@ -329,9 +329,9 @@
 	"groups": [3,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Wild10_26","creature":"hound","count":2,"at":[2084.0,5140.0],"variant":"holt_hound"},
-		{"name":"Meadow10_26f","creature":"fox","count":1,"at":[1990.5,5130.5],"variant":"red_fox"},
-		{"name":"Meadow10_26j","creature":"deer","count":5,"at":[2069.5,5043.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow10_26l","creature":"deer","count":4,"at":[1945.5,5061.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow10_26c","creature":"grouse","count":6,"at":[1950.5,5169.5],"variant":"meadow_grouse"},
+		{"name":"Meadow10_26g","creature":"deer","count":5,"at":[1944.5,5082.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow10_26k","creature":"deer","count":5,"at":[2042.5,5078.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

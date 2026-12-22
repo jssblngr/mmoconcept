@@ -189,20 +189,20 @@ creature = "bristleback"
 variant = "bristleback"
 count = 1
 
-[node name="Meadow8_23d" type="Node3D" parent="Markers" unique_id=606550681 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 10.50, 11.16, -90.50)
+[node name="Meadow8_23c" type="Node3D" parent="Markers" unique_id=262720446 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 45.50, 10.27, -6.50)
 creature = "grouse"
 variant = "meadow_grouse"
 count = 4
 
-[node name="Meadow8_23k" type="Node3D" parent="Markers" unique_id=109851301 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 127.50, 12.22, -8.50)
-creature = "fox"
-variant = "red_fox"
-count = 1
+[node name="Meadow8_23h" type="Node3D" parent="Markers" unique_id=112608136 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 131.50, 12.49, -18.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6
 
-[node name="Meadow8_23l" type="Node3D" parent="Markers" unique_id=1939715302 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.50, 12.06, -172.50)
+[node name="Meadow8_23j" type="Node3D" parent="Markers" unique_id=1034391930 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 12.10, -137.50)
 creature = "deer"
 variant = "doe: 5, stag: 1"
 count = 5

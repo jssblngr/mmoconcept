@@ -330,9 +330,7 @@
 		[1123.3,3287.8,0.907]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [
-		{"name":"Beach5_17o","creature":"seal","count":3,"at":[1076.5,3312.5],"variant":"grey_seal"}
-	],
+	"dens": [],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

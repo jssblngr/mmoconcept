@@ -368,16 +368,16 @@
 		[1428.2,3002.4,0.456],
 		[1415.2,3005.3,0.878],
 		[1427.449,2885.898,1.376],
-		[1430.529,2954.273,1.312],
-		[1374.424,2973.278,0.824],
-		[1511.955,3062.034,0.595]
+		[1396.129,2957.073,1.312],
+		[1430.524,2954.478,0.824],
+		[1374.655,2973.234,0.595]
 	],
 	"groups": [1,1,3,3,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,3,3,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Wild7_15","creature":"strider","count":1,"at":[1491.0,3010.0],"variant":"grey_strider"},
 		{"name":"Meadow7_15a","creature":"hare","count":4,"at":[1510.5,2928.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow7_15e","creature":"hare","count":4,"at":[1394.5,3053.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow7_15h","creature":"deer","count":5,"at":[1389.5,2961.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow7_15k","creature":"hare","count":4,"at":[1397.5,2906.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Meadow7_15r","creature":"grouse","count":4,"at":[1370.5,3001.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

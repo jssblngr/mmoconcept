@@ -307,7 +307,8 @@
 	"groups": [1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"SouthLane765","creature":"stoat","count":3,"at":[1700.5,3187.5],"variant":"dusk_stoat"},
-		{"name":"Meadow8_16a","creature":"deer","count":6,"at":[1584.5,3193.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow8_16a","creature":"deer","count":6,"at":[1584.5,3193.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow8_16l","creature":"grouse","count":5,"at":[1624.5,3130.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [

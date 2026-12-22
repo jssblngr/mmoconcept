@@ -377,7 +377,7 @@
 	"dens": [
 		{"name":"Wild6_24","creature":"strider","count":1,"at":[1207.0,4664.0],"variant":"grey_strider"},
 		{"name":"Broad6_24a","creature":"fox","count":1,"at":[1320.5,4686.5],"variant":"red_fox"},
-		{"name":"Meadow6_24b","creature":"deer","count":5,"at":[1186.5,4781.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow6_24c","creature":"hare","count":4,"at":[1214.5,4743.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -344,7 +344,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow11_31a","creature":"fox","count":1,"at":[2294.5,6051.5],"variant":"red_fox"},
-		{"name":"Meadow11_31n","creature":"fox","count":1,"at":[2184.5,6022.5],"variant":"red_fox"}
+		{"name":"Meadow11_31i","creature":"grouse","count":6,"at":[2190.5,6098.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

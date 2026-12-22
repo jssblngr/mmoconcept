@@ -143,9 +143,9 @@ func paid():
 	check(past(g)>4,"a step back does not cost another toll")
 	walk(w,g,gate.along,7.0)
 	check(past(g)>Toll.ACROSS and g.book.tolls.is_empty() and not g.fight.motion.passes.has(Toll.key(ID)),"used up on the far side (%.1f, %s)" % [past(g),g.book.tolls])
-	walk(w,g,-gate.along,8.0)
+	walk(w,g,-gate.along,9.0)
 	check(past(g)<-1,"home for nothing")
-	walk(w,g,gate.along,2.0)
+	walk(w,g,gate.along,3.5)
 	check(past(g)<0,"the next crossing is another toll")
 
 # Swapping places with someone (P) must not hand anyone across.

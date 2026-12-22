@@ -331,9 +331,8 @@
 	"dens": [
 		{"name":"SouthLane1395","creature":"bristleback","count":2,"at":[2158.5,2773.5],"variant":"black_bristleback"},
 		{"name":"SouthLane1515","creature":"hound","count":2,"at":[2267.5,2722.5],"variant":"surf_hound"},
-		{"name":"Marsh11_14i","creature":"toad","count":3,"at":[2153.5,2847.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Meadow11_14n","creature":"hare","count":4,"at":[2159.5,2699.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Shore11_14s","creature":"piper","count":4,"at":[2251.5,2834.5],"variant":"shore_piper"}
+		{"name":"Shore11_14f","creature":"piper","count":4,"at":[2282.5,2801.5],"variant":"shore_piper"},
+		{"name":"Marsh11_14w","creature":"toad","count":2,"at":[2213.5,2843.5],"variant":"bog_toad: 3, king_toad: 1"}
 	],
 	"residents": [],
 	"regions": [

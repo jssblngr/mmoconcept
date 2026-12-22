@@ -54,6 +54,7 @@ var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
+var landmarks                    # F9's list; solo play only (landmarks.gd)
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -195,6 +196,10 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
 	panel.dismissed.connect(panel.toggle)
+	if not net:
+		landmarks = preload("res://landmarks.gd").new()
+		add_child(landmarks)
+		landmarks.chosen.connect(visit)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
 		save_path = Wardrobe.SAVE
@@ -307,6 +312,9 @@ func _unhandled_input(event):
 				if talk.visible and not typing:
 					talk.hide()
 					return
+				if landmarks and landmarks.visible:
+					landmarks.hide()
+					return
 				var id := nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
@@ -326,6 +334,8 @@ func _unhandled_input(event):
 				stop()
 				if panel.visible:
 					panel.toggle()
+				if landmarks:
+					landmarks.hide()
 			KEY_I: open_bag()
 			KEY_L: open_bag(true)
 			KEY_M: mend_self()
@@ -411,9 +421,11 @@ func _unhandled_input(event):
 					clock.skip(-1.0 if event.shift_pressed else 1.0)
 					fight.log_event("Development · %s" % clock.describe(clock.hour).capitalize())
 			KEY_F9:
-				# Development, solo only: to the next named region.
-				if not net:
-					jump("" if not event.shift_pressed else "-")
+				# Solo only: the landmark list. With Shift, the next named region.
+				if event.shift_pressed:
+					jump("")
+				elif landmarks:
+					open_landmarks()
 			KEY_F6:
 				if net:
 					net.return_to_select()
@@ -441,8 +453,23 @@ func _unhandled_input(event):
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
 
-# Solo development jump to a region marker, for testing the world. F9 goes
-# to the next named region in turn, Shift+F9 to the previous one; `-- --at=id`
+# F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
+func open_landmarks():
+	if not landmarks.visible:
+		talk.hide()
+		if panel.visible:
+			panel.toggle()
+		stop()
+	landmarks.toggle()
+
+func visit(title: String,at: Vector2):
+	if net or fight.player.health<=0:
+		return
+	arrive(at)
+	fight.log_event("Landmark · "+title)
+
+# Solo development jump to a region marker, for testing the world. Shift+F9
+# goes to the next named region in turn; `-- --at=id`
 # starts at the first marker of region id. Like R, it is not part of the
 # game and does nothing online.
 func jump(region: String):
@@ -465,12 +492,16 @@ func jump(region: String):
 		var step := -1 if region=="-" else 1
 		var count := list.size()
 		target = posmod(jumped+step,count) if jumped>=0 or step>0 else count-1
-	talk.hide()
-	stop()
 	jumped = target
 	var mark: Dictionary = list[target]
-	motion.point = motion.resume(mark.at)
-	fight.log_event("Development jump · %s · %s (F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+	arrive(mark.at)
+	fight.log_event("Development jump · %s · %s (Shift+F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+
+func arrive(at: Vector2):
+	talk.hide()
+	stop()
+	motion.ensure_at(at)
+	motion.point = motion.resume(at)
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
 	if stream:
@@ -804,6 +835,8 @@ func manage_lesson(skill: String,verb: String):
 
 func open_bag(training:=false):
 	survey(false)
+	if landmarks:
+		landmarks.hide()
 	talk.hide()
 	stop()
 	if panel.visible and panel.ledger!=training:

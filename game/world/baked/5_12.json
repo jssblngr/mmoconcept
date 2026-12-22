@@ -439,7 +439,8 @@
 		{"name":"CoveCrabs","creature":"crab","count":3,"at":[1012.0,2380.0],"variant":"cove_crab: 3, great_crab: 1"},
 		{"name":"SouthTide1715","creature":"hound","count":1,"at":[1055.5,2419.5],"variant":"surf_hound"},
 		{"name":"Meadow5_12a","creature":"deer","count":3,"at":[1121.5,2367.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Beach5_12r","creature":"seal","count":3,"at":[973.5,2432.5],"variant":"grey_seal"}
+		{"name":"Meadow5_12b","creature":"grouse","count":4,"at":[1130.5,2463.5],"variant":"meadow_grouse"},
+		{"name":"Beach5_12o","creature":"piper","count":7,"at":[985.5,2463.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [

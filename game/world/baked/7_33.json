@@ -315,7 +315,7 @@
 	],
 	"groups": [5,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath7_33c","creature":"deer","count":5,"at":[1462.5,6394.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Beach7_33l","creature":"seal","count":5,"at":[1429.5,6389.5],"variant":"grey_seal"}
 	],
 	"residents": [],
 	"regions": [],

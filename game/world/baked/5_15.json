@@ -340,7 +340,8 @@
 		{"name":"SouthBeachCrabs2","creature":"crab","count":3,"at":[1010.0,2890.0],"variant":"shingle_crab: 3, cove_crab: 1"},
 		{"name":"SouthTide1120","creature":"bristleback","count":2,"at":[992.5,2932.5],"variant":"pale_bristleback"},
 		{"name":"Wild5_15","creature":"bristleback","count":2,"at":[1111.0,2942.0],"variant":"pale_bristleback"},
-		{"name":"Meadow5_15d","creature":"hare","count":3,"at":[1030.5,3026.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow5_15b","creature":"hare","count":4,"at":[1011.5,3019.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Meadow5_15l","creature":"hare","count":4,"at":[1125.5,3034.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

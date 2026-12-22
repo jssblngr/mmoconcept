@@ -327,8 +327,9 @@
 	"dens": [
 		{"name":"UpperMillRats","creature":"mill_rat","count":3,"at":[1544.0,4000.0],"variant":"mill_rat"},
 		{"name":"UpperMillBurrow","creature":"mill_rat","count":1,"at":[1552.0,4003.0],"variant":"vicious_rat"},
-		{"name":"Meadow8_20d","creature":"deer","count":3,"at":[1614.5,3958.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow8_20r","creature":"deer","count":3,"at":[1633.5,3870.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow8_20c","creature":"deer","count":3,"at":[1605.5,3892.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow8_20e","creature":"grouse","count":4,"at":[1687.5,3871.5],"variant":"meadow_grouse"},
+		{"name":"Meadow8_20f","creature":"grouse","count":6,"at":[1648.5,3970.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

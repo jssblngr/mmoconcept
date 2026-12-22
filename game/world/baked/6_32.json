@@ -304,9 +304,7 @@
 		[1187.835,6268.889,1.399]
 	],
 	"groups": [5,1],
-	"dens": [
-		{"name":"Beach6_32w","creature":"piper","count":7,"at":[1209.5,6282.5],"variant":"shore_piper"}
-	],
+	"dens": [],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

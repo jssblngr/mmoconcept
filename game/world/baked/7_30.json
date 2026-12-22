@@ -356,8 +356,8 @@
 	"dens": [
 		{"name":"NorthTide2165","creature":"hound","count":2,"at":[1393.5,5807.5],"variant":"surf_hound"},
 		{"name":"NorthTide2265","creature":"mossback","count":1,"at":[1426.5,5901.5],"variant":"lichen_mossback"},
-		{"name":"Beach7_30s","creature":"piper","count":7,"at":[1489.5,5850.5],"variant":"shore_piper"},
-		{"name":"Beach7_30v","creature":"piper","count":6,"at":[1361.5,5885.5],"variant":"shore_piper"}
+		{"name":"Meadow7_30e","creature":"fox","count":1,"at":[1468.5,5816.5],"variant":"red_fox"},
+		{"name":"Beach7_30g","creature":"piper","count":6,"at":[1364.5,5924.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [],

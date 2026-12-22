@@ -306,7 +306,7 @@
 	],
 	"groups": [1,5,1],
 	"dens": [
-		{"name":"Meadow4_30c","creature":"hare","count":4,"at":[926.5,5809.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow4_30b","creature":"hare","count":3,"at":[938.5,5778.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

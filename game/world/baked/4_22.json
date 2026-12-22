@@ -305,7 +305,7 @@
 	],
 	"groups": [5,1],
 	"dens": [
-		{"name":"Beach4_22p","creature":"seal","count":5,"at":[922.5,4303.5],"variant":"grey_seal"}
+		{"name":"Beach4_22b","creature":"seal","count":5,"at":[935.5,4294.5],"variant":"grey_seal"}
 	],
 	"residents": [],
 	"regions": [],

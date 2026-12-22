@@ -55,7 +55,7 @@ Playing together
 | N / Shift+N | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
 | C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
-| F9 | Solo play only: jump to the world workshop's test tiles and back (for building, see [the workshop guide](workshop.md)) |
+| F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
 
@@ -124,6 +124,15 @@ The game never shows numbers for your training. Ask a teacher **How am I doing?*
 
 It is said that somewhere off the paths someone can unpick everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
 
+Beyond Pebblewick
+-----------------
+
+The old roadblocks are gone and three roads lead out: north to the loggers of Cedarhearth, east to Fort Rostock and south to the marsh folk of Tamarak. Each is a walk of ten minutes or more. Signposts name the way. Travel in the morning, or carry company.
+
+Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
+
+Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Chum takes a toll from anyone who means to try all the same. Coming back is free.
+
 Creatures
 ---------
 
@@ -134,6 +143,8 @@ Start with the harmless rats at the malt yard northeast of the font. A little fa
 Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
 
 In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
+
+Watch animals before you walk up to them. Many hear a runner long before they hear a walker. Some give you a warning first, and mean it. A few would rather be followed.
 
 When a creature falls, the log tells you how much it taught you:
 

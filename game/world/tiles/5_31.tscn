@@ -40,14 +40,14 @@ things = PackedFloat32Array(2, -47.0, 1.13, 49.7, 236, 1.01, 0, -60.5, 0.83, 85.
 
 [node name="Markers" type="Node3D" parent="." unique_id=1718248501]
 
-[node name="Shore5_31d" type="Node3D" parent="Markers" unique_id=1921073087 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.50, 0.44, -54.50)
+[node name="Shore5_31h" type="Node3D" parent="Markers" unique_id=613813900 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 73.50, 0.14, -73.50)
 creature = "gull"
 variant = "herring_gull"
-count = 3
+count = 4
 
-[node name="Beach5_31x" type="Node3D" parent="Markers" unique_id=1310859309 instance=ExtResource("8_r8")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 44.50, 0.00, -125.50)
-creature = "piper"
-variant = "shore_piper"
-count = 5
+[node name="Beach5_31k" type="Node3D" parent="Markers" unique_id=711338240 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 42.50, 0.00, -152.50)
+creature = "gull"
+variant = "herring_gull"
+count = 4

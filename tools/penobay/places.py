@@ -155,6 +155,30 @@ def place(prop, marker, land, water):
     p("village/well", x-24, n-12, 0, 1.2)
     p("wood/axe_a", x+44, n+12, 30, 1.6, walk_through=True)
     p("wood/stump_tall", x+43.4, n+11.2, 0, 1.6)
+    # A yard that works for its living: log benches facing the spring, a day's
+    # splitting half done, cut boards waiting for the cart.
+    for deg,r in [(35,11.5),(95,11),(150,11.8),(215,11.2),(325,11.6)]:
+        q = math.radians(deg)
+        p("wood/log_thin", x+r*math.cos(q), n+r*math.sin(q), 90-deg, 1.25)
+        p("wood/stump_b", x+(r+.4)*math.cos(q+.26), n+(r+.4)*math.sin(q+.26), deg*3, .7)
+    p("wood/stump_a", x+13.5, n-14.5, 10, 1.35, "ChoppingBlock")
+    soft("wood/axe_b", x+13.9, n-13.9, 40, 1.5)
+    timber(x+17.5, n-18, 2, -34)
+    for e,m,yaw in [(11.6,-16.2,20),(15.4,-13,110),(12.2,-12.6,65),(14.6,-16.8,150)]:
+        soft("wood/branches", x+e, n+m, yaw, .8)
+    p("village/grindstone", x+8.5, n-18.5, 70, 1.25)
+    timber(x-17.5, n+6.5, 2, 78)
+    timber(x-18.5, n-2.5, 2, 84)
+    p("goods/crate_a", x-15, n+11.5, 24, 1.25)
+    p("goods/crate_b", x-16.6, n+12.4, -8, 1.2)
+    p("goods/barrel_a", x-14.6, n+13.2, 0, 1.2)
+    p("goods/barrel_b", x-21.2, n-10.2, 30, 1.2)
+    p("goods/bucket_a", x-22.4, n-9.6, 0, 1.3)
+    p("goods/basket_lidded", x+27.6, n+9.4, 50, 1.3)
+    p("goods/crate_a", x+27, n+4.6, 74, 1.2)
+    p("wood/log_fallen", x-9, n-20, 12, 1.25)
+    p("wood/log_fallen", x+1.5, n-21.5, 6, 1.2)
+    fire(x-3, n+17.5)
     # The ring the first loggers would not fell round.
     stones(x-80, n-34, 9, 10.5, .2, 1.05)
     fire(x-80, n-34)
@@ -307,6 +331,13 @@ def place(prop, marker, land, water):
     someone("herbwife","Nettie",x+9,n-9)
     someone("eelcatcher","Dov",4322.,walk)
 
+    # The drowned length of the walk over the Shallows: a hidden way, and what
+    # is left of the old piles for a careful eye to follow.
+    fn,f0,f1 = frontier.FORD
+    marker("way", (f0+f1)/2, fn, "CattailFord", 0, {"rank":1,"length":float(f1-f0),"width":4.2})
+    for k,(e,m,size) in enumerate([(4629,3.4,1.0),(4637,-3.7,.8),(4646,3.6,.9),(4655,-3.4,1.05),(4664,3.7,.8),(4672,-3.6,.95)]):
+        p("rocks/mossy_rock_"+"be"[k%2], e, fn+m, k*71, size*[.55,.8][k%2], y=-.62)
+
     # ================================================================ THE CROSSINGS
     x,n = 4640,3850
     p("buildings/palisade_gate", x-9, n, 90, 1.05, "ChumsBar")
@@ -318,7 +349,7 @@ def place(prop, marker, land, water):
     p("goods/barrel_a", x-15.6, n+10.4, 10, 1.3)
     p("village/bench", x-27, n+9.6, 0, 1.4)
     fire(x-29, n+2+9)
-    for e,m in [(-14,-6.5),(-14,6.5),(4,-5),(4,5),(219,5),(219,-5)]:
+    for e,m in [(-14,-6.5),(-14,6.5),(4,-5),(4,5),(16.4,-4.4),(16.4,4.4),(219,5),(219,-5)]:
         lamp(x+e, n+m)
     p("buildings/cabin_log", 4880, n+13, -20, 1.4)
     sign(4876, n-7, 90)
@@ -328,7 +359,7 @@ def place(prop, marker, land, water):
     marker("gate", x+20, n, "TollGate", 0, {"gate":"chums_toll","width":8.4})
     p("village/toll_bar", x+20, n, 90, 1., "TollBar", y=.8, width=6.)
     someone("tollcaptain","Edda",x+17.2,n+2.1)
-    someone("tollspear","Gil",x+18.8,n-2.5)
+    someone("tollspear","Gil",x+18.8,n-1.3)
     someone("tollshield","Ansel",x+13.4,n-2.6)
     someone("tollbow","Wen",x+24.5,n+2.2)
     p("village/spear_rack", x+8, n-7.4, 4, 1.1)

@@ -336,15 +336,15 @@
 		[2497.691,3180.04,0.83],
 		[2497.633,3179.373,0.909],
 		[2609.255,3191.839,1.765],
-		[2659.638,3240.982,0.583],
-		[2536.734,3252.527,0.813]
+		[2667.238,3199.882,0.583],
+		[2659.734,3240.927,0.813]
 	],
 	"groups": [3,3,1,2,1,1,1,1,2,1,2,3,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow13_16a","creature":"deer","count":5,"at":[2528.5,3220.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow13_16c","creature":"grouse","count":5,"at":[2522.5,3108.5],"variant":"meadow_grouse"},
-		{"name":"Meadow13_16k","creature":"deer","count":6,"at":[2662.5,3186.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow13_16m","creature":"fox","count":1,"at":[2651.5,3100.5],"variant":"red_fox"}
+		{"name":"Meadow13_16c","creature":"boar","count":1,"at":[2634.5,3184.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Meadow13_16e","creature":"grouse","count":6,"at":[2566.5,3126.5],"variant":"meadow_grouse"},
+		{"name":"Meadow13_16w","creature":"hare","count":3,"at":[2671.5,3106.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

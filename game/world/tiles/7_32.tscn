@@ -110,8 +110,8 @@ transform = Transform3D(0.65301, 0, -0.89880, 0, 1.11097, 0, 0.89880, 0, 0.65301
 
 [node name="Markers" type="Node3D" parent="." unique_id=195924446]
 
-[node name="Beach7_32e" type="Node3D" parent="Markers" unique_id=1673313325 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.50, 0.01, -46.50)
-creature = "piper"
-variant = "shore_piper"
-count = 6
+[node name="Beach7_32z" type="Node3D" parent="Markers" unique_id=529501752 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 113.50, 0.00, -49.50)
+creature = "gull"
+variant = "herring_gull"
+count = 3

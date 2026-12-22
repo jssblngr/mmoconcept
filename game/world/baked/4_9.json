@@ -357,9 +357,8 @@
 	],
 	"groups": [1,1,1,2,1,1,1,1,2,2,1,3,1,1,1,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,2,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow4_9c","creature":"deer","count":5,"at":[915.5,1828.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Beach4_9d","creature":"gull","count":5,"at":[796.5,1851.5],"variant":"herring_gull"},
-		{"name":"Meadow4_9t","creature":"deer","count":3,"at":[943.5,1897.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow4_9b","creature":"grouse","count":6,"at":[849.5,1813.5],"variant":"meadow_grouse"},
+		{"name":"Meadow4_9f","creature":"deer","count":5,"at":[917.5,1876.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

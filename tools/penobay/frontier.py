@@ -97,9 +97,12 @@ CROSSINGS = {
     "LogBridge":(5420,5018,5184,4.4,"bridge"),
     "TamarakWestWalk":(1764,4126,4366,3.4,"pier"),
     "CattailWalkA":(1712,4500,4578,3.0,"pier"),
-    "CattailWalkB":(1712,4612,4682,3.0,"pier"),
+    "CattailWalkB":(1712,4612,4624,3.0,"pier"),
     "CattailWalkC":(1712,4716,4806,3.0,"pier"),
 }
+# The Shallows ask for the crossing of water (penobay-reach.md): the boards
+# give out here and only travellers with Pathfinding find the bar beneath.
+FORD = (1712,4620,4684)
 # Gravel bars in the Shallows, between the lengths of boardwalk.
 BARS = [(4595,1712,24,46),(4699,1712,22,58),(4640,1660,16,30),(4730,1784,15,28),(4570,1786,14,26)]
 
@@ -222,7 +225,7 @@ def on_bridge(a,b):
 
 
 def laid(points,seed,amount=1.):
-    """wind(), but straight over the bridges."""
+    """wind(), but straight over the bridges and the ford."""
     out = []
     run = [points[0]]
     for a,b in zip(points,points[1:]):

@@ -344,8 +344,7 @@
 	"dens": [
 		{"name":"SouthTide1275","creature":"hound","count":1,"at":[999.5,2801.5],"variant":"surf_hound"},
 		{"name":"Wild5_14","creature":"hound","count":2,"at":[1098.0,2742.0],"variant":"holt_hound"},
-		{"name":"Meadow5_14f","creature":"hare","count":3,"at":[1079.5,2837.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow5_14s","creature":"fox","count":1,"at":[1011.5,2701.5],"variant":"red_fox"}
+		{"name":"Meadow5_14c","creature":"fox","count":1,"at":[1068.5,2830.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],
