@@ -25,6 +25,36 @@ func gauge(y: float, title: String, amount: float, maximum: float, color: Color)
 	draw_rect(Rect2(108,y+9,147*amount/maximum,11),color)
 	draw_rect(Rect2(108,y+9,147*amount/maximum,2),Color(1,1,1,.24))
 
+# What has just happened, newest last. Long lines wrap, short of the prompt in
+# the middle of the screen, and the oldest go first when there is no room.
+const ROWS := 8
+func log_box():
+	var font := ThemeDB.fallback_font
+	var widest := maxf(320,size.x*.5-190)
+	var rows := []
+	var across := 294.0
+	for i in range(fight.events.size()-1,-1,-1):
+		var said := wrapped(font,str(fight.events[i]),widest-26)
+		if rows and rows.size()+said.size()>ROWS:
+			break
+		rows = said+rows
+	for row in rows:
+		across = maxf(across,font.get_string_size(row,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
+	var start: float = (315 if shared else size.y-36)-rows.size()*22
+	panel(Rect2(20,start,across+26,22*rows.size()+16))
+	for i in rows.size():
+		text_at(Vector2(33,start+22+i*22),rows[i])
+
+static func wrapped(font: Font,line: String,across: float) -> Array:
+	var out := [""]
+	for word in line.split(" "):
+		var longer: String = word if out[-1]=="" else out[-1]+" "+word
+		if out[-1]!="" and font.get_string_size(longer,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x>across:
+			out.append(word)
+		else:
+			out[-1] = longer
+	return out
+
 func _draw():
 	if not fight:
 		return
@@ -39,10 +69,7 @@ func _draw():
 		panel(Rect2(20,174,204,30))
 		text_at(Vector2(32,194),"Recovering balance…",GOLD)
 	if fight.message_time>0:
-		var start: float = (315 if shared else size.y-36)-fight.events.size()*22
-		panel(Rect2(20,start,320,22*fight.events.size()+16))
-		for i in fight.events.size():
-			text_at(Vector2(33,start+22+i*22),fight.events[i])
+		log_box()
 	if fight.player.health<=0:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))

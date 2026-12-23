@@ -1,4 +1,4 @@
-# The Clearing · POC 0.50.0
+# The Clearing · POC 0.51.0
 
 ## 0.48 · Growing over years · 22 December
 
@@ -32,7 +32,8 @@
 
 **Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
 
-- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. The groundwork is in 0.50.0 (protocol 40; host and players update together). It changes nothing you can see.
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. `main` is at 0.51.0 (protocol 41; host and players update together).
+- **To play: [the forge](crafting/forge.md)** (0.51), at East 1496, North 3922 in the Fighter's Yard. Beat a bar into an axe head. It teaches itself as you go. [Five-minute Mac route](crafting/forge.md#mac-route).
 - **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
 - **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
 - **The gate:** nothing after the first three activities is built until the creator has played them.

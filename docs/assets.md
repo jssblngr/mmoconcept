@@ -10,6 +10,8 @@ Four libraries from a survey of free asset sources (17 December), merged into 0.
 | Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn` | [icons and textures](icons-and-textures.md) |
 | Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn` | [icons and textures](icons-and-textures.md) |
 
+The forge's nine sounds in `game/making/forge/` are original, written by `tools/forge_sounds.py` ([the forge](crafting/forge.md#sounds-and-models)).
+
 **Rules followed.** Only CC0 and CC BY are accepted, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
 
 | Library | Build | Sources and record |

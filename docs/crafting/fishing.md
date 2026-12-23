@@ -117,7 +117,11 @@ sh tools/fishing.sh                                # a real server and two clien
 NETEM="75 20 0.03" sh tools/fishing.sh             # and over a poor connection
 ```
 
-`tests/fishing_views.gd` films a real catch with a simulated hand on the mouse, which is where the pictures come from.
+To watch a catch, by a simulated hand on the real cursor and **E**, with sound ([films](hands.md#films)). `fish` leaves one kind in the water, and `fish=old` puts a mackerel on for the old one to take:
+
+```sh
+sh tools/film.sh /tmp/trout.avi work=aroo_rocks mind=fishers fish=trout hour=15 view=0 seconds=44
+```
 
 | | |
 | --- | --- |

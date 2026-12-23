@@ -423,7 +423,8 @@ func log_event(message: String):
 	events.append(message)
 	if events.size()>3:
 		events.pop_front()
-	message_time = 4
+	# Long enough to read it.
+	message_time = maxf(message_time,clampf(message.length()*.065,4,9))
 
 # Patrol by short out-and-back forays. Sample an open segment before
 # committing, so a creature never plans to walk through a hedge or river.
