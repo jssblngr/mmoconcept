@@ -594,7 +594,7 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 - **Someone to be like.** Pebblewick's champion wears the sea-green shirt every newcomer starts in, with a red cloak, a sword and the bristle circlet, which players can buy. He names his scars and is fond of them.
 - **He keeps encouraging.** What he tells a Fighter changes as they grow, without a number. At about 50 ranks he sends them on to Brunna. Travellers and Healers get kind words of their own. Residents pass on the news of each new Fighter.
 
-**Prototype choices, open to change.** **Brunna** is new: a big, quiet woman in the hollow on the Reedsward where Varn used to hide, who hits the same stone every morning and thinks it is about to speak. She teaches Fury at about 50 ranks, as he did, at the same strength. She is meant to move to Tamarak and teach the Mauler when that exists.
+**Creator decision, 23 December: keep Brunna.** She is new: a big, quiet woman in the hollow on the Reedsward where Varn used to hide, who hits the same stone every morning and thinks it is about to speak. She teaches Fury at about 50 ranks, as he did, at the same strength. When Tamarak exists she moves there and teaches the Mauler discipline, at 1,000 to 1,500 ranks like the others. Whether Fury goes with her or finds another teacher is open.
 
 **Creator decision, 23 December: ten ranks before Varn takes a Traveller.** The creator had first said 50 while thinking of this step, then "10 or 15" on seeing what 50 would cost someone with only Fitness, Endurance and Renewal to train. I chose the lower of the two:
 
