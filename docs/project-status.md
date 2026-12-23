@@ -14,6 +14,7 @@
 - **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#055--one-world).
 
 **Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
+0. Keep your present traveller: in Finder choose **Go > Go to Folder**, enter `~/Library/Application Support/Godot/app_userdata/The Clearing`, and copy `clearing-v1.json` somewhere else. All branches share that file. `main` leaves a 0.55 save alone but can't open it, so put the copy back before you return to `main`.
 1. In GitHub Desktop choose the branch `claude/elegant-goodall-tsv1wh`, pull, open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
 2. **F9**, *The mouth, North Farms*. Walk in. Do the new redjaws read as well in a fight as the old ones?
 3. **F9**, *The Queen's Chamber*, with **K** for safety. Look at her, then leave.

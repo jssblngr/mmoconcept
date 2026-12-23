@@ -1344,6 +1344,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 - **Online fights would have jittered.** The client's copies of creatures started asleep, and its movement ignores sleepers. So the server held a traveller at sword's length while the screen stepped 30 cm closer and was pulled back, 20 times a second. The fault came with the Open Frontier. `tests/shared.gd` printed it but never failed on it; now it does. Off by more than 2 cm in 92 frames of 240, now 1, as on `main`.
 - **Colours and motion lost beside lakes.** Posts and stones in the water used up the renderer's room for values of their own. They share now ([why](technical-architecture.md#055--one-world)).
 - **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
+- **Stones hung over the lake bed** by Saint Jonn's shrine, set there when water was flat. They are let down to the bed when drawn.
 - **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
 - **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#055--one-world)).
 
@@ -1351,7 +1352,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Sixteen pictures.** The ground shader reads twelve and the engine two more, and a Mac allows sixteen. With the driver here made to report sixteen, the toll and the ford drew the same and without errors.
 
-**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. SERVERCOST
+**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000 by day and 180 and 410,000 after dark, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. SERVERCOST
 
 **Still failing as before:** `relief`, `walls`, `west` and `expedition`, which describe retired maps. **Need a display, so not run headless:** `first_steps`, `homecoming`, `characters`, `roles` and the picture scripts.
 
