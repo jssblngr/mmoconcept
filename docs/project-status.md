@@ -24,7 +24,7 @@
 - **Wrong directions put right.** Orris, Sella, Iri, Vey and Ula each gave a direction that no longer matched the land.
 - **Also fixed:** Tarn’s goods had grown so many that his window ran off the screen and hid the question about the rod. Goods now turn by the page.
 
-| The map, seen from inside the hive | A signpost and its card |
+| The map on your first day | A signpost and its card |
 | --- | --- |
 | ![The map page](art/map/page.jpg) | ![A signpost](art/map/signpost.jpg) |
 

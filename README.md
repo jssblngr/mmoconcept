@@ -63,7 +63,8 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | 1 to 9 | Make that numbered choice in a conversation |
 | R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
 | Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
-| B | Brief local bearings relative to the current camera |
+| N | The map. Fog covers what you have no map of, and the gold arrowhead is you |
+| B | Brief local bearings relative to the current camera, and the nearest signpost |
 | F4 | Hide or restore the interface for screenshots. Time keeps moving. |
 | F3 | Toggle performance and position readout |
 | F11 | Toggle borderless fullscreen |

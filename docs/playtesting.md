@@ -1334,6 +1334,27 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.55 · A map and signposts
+
+**Change.** A world map with fog, cleared by maps that are bought or earned, and signposts that lead where they say. Version 0.55.0, protocol 46, tile check `7d1fdda5303c`, archive 13. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-map-and-the-signposts).
+
+**Linux, Godot 4.7.2, isolated saves, joined with the hive’s doorways.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **N**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
+| `tests/signs.gd` | Every arm of every signpost: the place exists and may be named, walking along the arm brings you nearer over open ground, the minutes are fair, and the post stands on the ground. No road is far from a sign. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, workshop, wire, satchel, chunking, accounts, sharing, select, training, teachers, folk, care, ways, doorway, hive, hive_fights, creatures, balance, hands, felling, fishing, forge, water, lagoon, night, outlook, leaks, smooth, group, raising, hearths, tavern, moonstone, identity and others, with `life.sh` (also before the change), `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. `shared.sh` failed once while five other suites ran beside it, because a sign-in did not get through. By itself it passes.
+
+**A packed build** holds the new map files. It was not started.
+
+**Failing on `main` too, with the same lines:** `relief` (18), `walls` (5), `west` (234), `expedition` (10), `landscape` (1) and `delivery`. They were written for the older map.
+
+**Looked at in renders:** the whole map, each part, the fog, the fog lifting, the marker underground, the three shop windows, and six signposts by day, dusk and torchlight. To make them again: `VIEWS=folder godot -s tests/atlas_views.gd -- whole farms sign-green`.
+
+**Still for the Mac:** pinch and two-finger drag, the lettering, the frame rate with the map open, and whether it helps someone who is lost.
+
 ## 0.54 · Clear water
 
 **Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: the version, protocol and tile check `b503c7563fbc` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#054--clear-water).
