@@ -60,6 +60,7 @@ const PICTURES := {
 	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","hood":"garments/hood",
 	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
 	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
+	"chitin":"materials/shell","ichor":"tools/remedy","queens_amber":"materials/crystals",
 	"glints":"goods/glints","stone":"goods/moonstone","sword":"goods/sword","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",

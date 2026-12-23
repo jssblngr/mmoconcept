@@ -179,6 +179,9 @@ func everyone_reachable():
 	for id in Residents.PEOPLE:
 		check(map.residents.has(id),"resident %s has a marker" % id)
 	for d in map.dens:
+		# The hive's own suite walks down there (tests/hive.gd).
+		if d.at.x>=64*192:
+			continue
 		check(reachable_near(d.at,.5),"den %s in %s can be reached on foot" % [d.name,Map.label(d.tile)])
 	check(reachable_near(map.font_point(),1.0),"the font can be reached")
 

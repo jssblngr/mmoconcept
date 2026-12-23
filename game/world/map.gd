@@ -51,6 +51,7 @@ var dens := []           # {tile, name, creature, count, variant, at}
 var residents := {}      # resident id -> {tile, name, at}
 var ways := []           # concealed ways: {tile, name, rank, a, b, r, site}
 var sites := []          # parts of shared discoveries: {tile, name, site, part, at}
+var seams := []          # ways down and back up: {tile, name, to, at, in, r, shift}
 var open_sites := {}
 const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
@@ -69,6 +70,7 @@ static func shared():
 
 static func reread():
 	_shared = null
+	load("res://world/scent.gd").forget()
 	return shared()
 
 static func key_at(p: Vector2) -> Vector2i:
@@ -126,6 +128,7 @@ static func load_from(dir_path: String,use_lazy:=false):
 		hashing.update(text.replace("\r\n","\n").to_utf8_buffer())
 		map.tile_keys[key] = true
 		map.add(key,parser.data)
+	map.join_seams()
 	map.shores()
 	map.straighten()
 	map.digest = hashing.finish().hex_encode()
@@ -175,7 +178,52 @@ func _load_index(path: String) -> bool:
 	for d in idx.get("sites",[]):
 		var k := Vector2i(int(d.tile[0]),int(d.tile[1]))
 		sites.append({"tile":k,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
+	for d in idx.get("seams",[]):
+		seams.append(read_seam(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
+	join_seams()
 	return true
+
+# ------------------------------------------------------------ under the ground
+
+static func read_seam(key: Vector2i,d: Dictionary) -> Dictionary:
+	return {"tile":key,"name":str(d.get("name","")),"to":str(d.get("to","")),"at":point(d.get("at")),"in":point(d.get("in")),"r":float(d.get("r",1.0)),"shift":Vector2.ZERO}
+
+# Each seam and the one it leads to are the same doorway seen from its two
+# sides. shift is what crossing adds to where a traveller stands.
+func join_seams():
+	for seam in seams:
+		var other := seams.filter(func(o): return o.name==seam.to)
+		seam.shift = other[0].at-seam.at if other else Vector2.ZERO
+
+# Where a step from one place to another comes out: usually where it went, or
+# past a seam it crossed. Walking back over the line brings a traveller back.
+# Only a walker's step counts, never being set down somewhere.
+func through(from: Vector2,to: Vector2) -> Vector2:
+	for seam in seams:
+		if absf(to.x-seam.at.x)>4.0+seam.r or absf(to.y-seam.at.y)>4.0+seam.r or from.distance_squared_to(to)>9.0:
+			continue
+		var after: float = (to-seam.at).dot(seam["in"])
+		if after<=0 or (from-seam.at).dot(seam["in"])>0 or absf((to-seam.at).cross(seam["in"]))>seam.r:
+			continue
+		return to+seam.shift
+	return to
+
+# How far a place is from the nearest seam a traveller could cross there.
+func seam_near(p: Vector2) -> float:
+	var best := INF
+	for seam in seams:
+		if seam.shift!=Vector2.ZERO and p.distance_squared_to(seam.at)<best*best:
+			var side: Vector2 = seam["in"].orthogonal()*seam.r
+			best = minf(best,p.distance_to(Geometry2D.get_closest_point_to_segment(p,seam.at-side,seam.at+side)))
+	return best
+
+# The same place seen from the far side of every seam within reach.
+func beyond_seams(p: Vector2,reach: float) -> Array:
+	var out := []
+	for seam in seams:
+		if seam.shift!=Vector2.ZERO and p.distance_squared_to(seam.at)<reach*reach:
+			out.append(p+seam.shift)
+	return out
 
 func has_chunk(key: Vector2i) -> bool:
 	return tile_keys.has(key) or tiles.has(key)
@@ -233,7 +281,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -290,8 +338,9 @@ func add(key: Vector2i,data: Dictionary):
 		return
 	tiles[key] = tile
 	var corner := origin(key)
-	var area := Rect2(corner,Vector2.ONE*TILE)
-	extent = area if tiles.size()==1 else extent.merge(area)
+	if not Ground.deep(key):
+		var area := Rect2(corner,Vector2.ONE*TILE)
+		extent = extent.merge(area) if extent.has_area() else area
 	for c in tile.prop_circles:
 		circles.append(c)
 	for g in tile.prop_groups:
@@ -319,6 +368,8 @@ func add(key: Vector2i,data: Dictionary):
 		ways.append(way)
 	for d in data.get("sites",[]):
 		sites.append({"tile":key,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
+	for d in data.get("seams",[]):
+		seams.append(read_seam(key,d))
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
 func _build_tile_collision(tile: Tile):
@@ -616,7 +667,7 @@ func connected(a: Vector2,level_a: int,b: Vector2,level_b: int) -> bool:
 func height(p: Vector2,storey:=0) -> float:
 	var tile: Tile = ensure_chunk(key_at(p))
 	if not tile:
-		return Ground.relief_at(p.x,p.y)
+		return 0.0 if Ground.under(p) else Ground.relief_at(p.x,p.y)
 	for plan in tile.buildings:
 		if plan.bounds.has_point(p):
 			return plan.height(p,storey)
@@ -781,6 +832,13 @@ func check() -> Array[String]:
 			found.append('%s, discovery marker "%s": "%s" is not a discovery the game knows (%s).' % [label(d.tile),d.name,d.site,", ".join(SITES)])
 		elif blocked(d.at):
 			found.append('%s, discovery marker "%s" stands on water or cliff. Move it onto open ground.' % [label(d.tile),d.name])
+	for seam in seams:
+		var where := 'seam "%s"' % seam.name
+		var other := seams.filter(func(o): return o.name==seam.to)
+		if other.size()!=1 or other[0].to!=seam.name:
+			found.append('%s, %s leads to "%s", but there should be exactly one seam of that name and it should lead back.%s' % [label(seam.tile),where,seam.to,guess(Checker,seam.to,seams.map(func(o): return o.name))])
+		elif seam["in"].dot(other[0]["in"])>-.999 or not is_equal_approx(seam.r,other[0].r):
+			found.append('%s, %s and "%s" should be as wide as each other and turned opposite ways, so whoever walks through keeps walking straight on.' % [label(seam.tile),where,seam.to])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:

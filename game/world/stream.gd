@@ -13,6 +13,8 @@ const Map = preload("res://world/map.gd")
 const LOAD := 120.0
 const MUST := 80.0
 const FREE := 180.0
+const SEAM := 60.0      # how near a seam its far side is made ready
+const SEEN := 46.0      # and how far from its far side
 
 signal coverage_changed
 
@@ -65,15 +67,21 @@ func update(p: Vector2,quick:=false):
 	var previous_loads := loads
 	var keys := shown.keys()
 	var previous_size := keys.size()
-	var here := Map.key_at(p)
+	# What lies beyond a seam close by must be there before it is crossed (0.49).
+	var places: Array = [p]+map.beyond_seams(p,SEAM)
 	var span := ceili((LOAD+far)/Map.TILE)
-	for dy in range(-span,span+1):
-		for dx in range(-span,span+1):
-			var k := here+Vector2i(dx,dy)
-			if map.has_chunk(k) and not shown.has(k):
-				keys.append(k)
+	for there in places:
+		var here := Map.key_at(there)
+		for dy in range(-span,span+1):
+			for dx in range(-span,span+1):
+				var k := here+Vector2i(dx,dy)
+				if map.has_chunk(k) and not k in keys:
+					keys.append(k)
 	for key in keys:
-		var d := reach(p,key)
+		var d := INF
+		for there in places:
+			# Through a seam it is only wanted a little way, and in good time.
+			d = minf(d,reach(there,key)+(0.0 if there==p else MUST-SEEN))
 		if shown.has(key):
 			if d>FREE+far and not quick:
 				shown[key].queue_free()

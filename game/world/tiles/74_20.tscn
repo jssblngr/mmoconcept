@@ -1,0 +1,324 @@
+[gd_scene format=3 uid="uid://p72q4pj5234s0"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/hive/eggs.tscn" id="2_r2"]
+[ext_resource type="PackedScene" path="res://props/hive/amber.tscn" id="3_r3"]
+[ext_resource type="PackedScene" path="res://props/hive/husk.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="6_r6"]
+
+[node name="Tile" type="Node3D" unique_id=466543873]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=443069297]
+
+[node name="Eggs1" type="Node3D" parent="Props" unique_id=1598389443 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.50277, 0, 0.72223, 0, 0.88000, 0, -0.72223, 0, -0.50277, 73.26, 29.00, -119.83)
+number = 4
+
+[node name="Eggs2" type="Node3D" parent="Props" unique_id=1627567329 instance=ExtResource("2_r2")]
+transform = Transform3D(0.90106, 0, 0.12725, 0, 0.91000, 0, -0.12725, 0, 0.90106, 73.37, 29.00, -125.12)
+number = 7
+
+[node name="Eggs3" type="Node3D" parent="Props" unique_id=998044614 instance=ExtResource("2_r2")]
+transform = Transform3D(0.62259, 0, -0.63599, 0, 0.89000, 0, 0.63599, 0, 0.62259, 80.40, 29.00, -127.35)
+number = 6
+
+[node name="Eggs4" type="Node3D" parent="Props" unique_id=268240083 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.86535, 0, -0.77251, 0, 1.16000, 0, 0.77251, 0, -0.86535, 76.51, 29.00, -112.91)
+number = 3
+
+[node name="Amber1" type="Node3D" parent="Props" unique_id=525014816 instance=ExtResource("3_r3")]
+transform = Transform3D(0.55069, 0, -0.67353, 0, 0.87000, 0, 0.67353, 0, 0.55069, 69.46, 28.98, -131.99)
+number = 4
+walk_through = true
+
+[node name="Eggs5" type="Node3D" parent="Props" unique_id=1326503733 instance=ExtResource("2_r2")]
+transform = Transform3D(0.37831, 0, -0.99019, 0, 1.06000, 0, 0.99019, 0, 0.37831, 23.48, 23.00, -185.20)
+number = 1
+
+[node name="Eggs6" type="Node3D" parent="Props" unique_id=287467252 instance=ExtResource("2_r2")]
+transform = Transform3D(0.30368, 0, 0.84722, 0, 0.90000, 0, -0.84722, 0, 0.30368, 14.23, 23.00, -180.60)
+number = 4
+
+[node name="Eggs7" type="Node3D" parent="Props" unique_id=291997974 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.05764, 0, 1.02839, 0, 1.03000, 0, -1.02839, 0, -0.05764, 1.78, 23.00, -189.42)
+number = 6
+
+[node name="Eggs8" type="Node3D" parent="Props" unique_id=1805423169 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.81777, 0, -0.44289, 0, 0.93000, 0, 0.44289, 0, -0.81777, 17.06, 23.00, -183.94)
+number = 2
+
+[node name="Eggs9" type="Node3D" parent="Props" unique_id=1361782177 instance=ExtResource("2_r2")]
+transform = Transform3D(1.01399, 0, -0.30890, 0, 1.06000, 0, 0.30890, 0, 1.01399, 24.87, 23.00, -187.47)
+number = 7
+
+[node name="Amber2" type="Node3D" parent="Props" unique_id=1227246225 instance=ExtResource("3_r3")]
+transform = Transform3D(0.91650, 0, -0.71108, 0, 1.16000, 0, 0.71108, 0, 0.91650, 33.26, 23.20, -179.22)
+number = 3
+walk_through = true
+
+[node name="Amber3" type="Node3D" parent="Props" unique_id=1164235159 instance=ExtResource("3_r3")]
+transform = Transform3D(0.11453, 0, -1.01355, 0, 1.02000, 0, 1.01355, 0, 0.11453, 114.96, 26.01, -190.42)
+number = 4
+walk_through = true
+
+[node name="Husk1" type="Node3D" parent="Props" unique_id=1746926359 instance=ExtResource("4_r4")]
+transform = Transform3D(0.09868, 0, -0.89457, 0, 0.90000, 0, 0.89457, 0, 0.09868, 155.86, 30.00, -147.08)
+number = 6
+walk_through = true
+
+[node name="Amber4" type="Node3D" parent="Props" unique_id=79054012 instance=ExtResource("3_r3")]
+transform = Transform3D(0.47656, 0, -0.73979, 0, 0.88000, 0, 0.73979, 0, 0.47656, 79.00, 29.00, -131.36)
+number = 1
+walk_through = true
+
+[node name="Amber5" type="Node3D" parent="Props" unique_id=1794385157 instance=ExtResource("3_r3")]
+transform = Transform3D(0.09333, 0, 0.97555, 0, 0.98000, 0, -0.97555, 0, 0.09333, 88.24, 29.15, -143.04)
+number = 8
+walk_through = true
+
+[node name="Amber6" type="Node3D" parent="Props" unique_id=419965773 instance=ExtResource("3_r3")]
+transform = Transform3D(0.64869, 0, -0.54927, 0, 0.85000, 0, 0.54927, 0, 0.64869, 100.72, 29.36, -152.52)
+number = 2
+walk_through = true
+
+[node name="Amber7" type="Node3D" parent="Props" unique_id=985979172 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.01659, 0, 1.14988, 0, 1.15000, 0, -1.14988, 0, -0.01659, 114.37, 29.57, -155.83)
+number = 3
+walk_through = true
+
+[node name="Amber8" type="Node3D" parent="Props" unique_id=93699405 instance=ExtResource("3_r3")]
+transform = Transform3D(0.23113, 0, 1.02425, 0, 1.05000, 0, -1.02425, 0, 0.23113, 131.02, 29.84, -146.36)
+number = 3
+walk_through = true
+
+[node name="Amber9" type="Node3D" parent="Props" unique_id=1028395686 instance=ExtResource("3_r3")]
+transform = Transform3D(0.14102, 0, 0.86863, 0, 0.88000, 0, -0.86863, 0, 0.14102, 147.93, 30.00, -146.75)
+number = 1
+walk_through = true
+
+[node name="Eggs10" type="Node3D" parent="Props" unique_id=1771399339 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.84079, 0, -0.12478, 0, 0.85000, 0, 0.12478, 0, -0.84079, 90.78, 29.18, -144.23)
+number = 3
+
+[node name="Amber10" type="Node3D" parent="Props" unique_id=1569438991 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.13700, 0, 0.79833, 0, 0.81000, 0, -0.79833, 0, -0.13700, 98.06, 29.32, -150.53)
+number = 7
+walk_through = true
+
+[node name="Amber11" type="Node3D" parent="Props" unique_id=947611133 instance=ExtResource("3_r3")]
+transform = Transform3D(0.00806, 0, -0.70995, 0, 0.71000, 0, 0.70995, 0, 0.00806, 111.28, 29.52, -155.80)
+number = 7
+walk_through = true
+
+[node name="Amber12" type="Node3D" parent="Props" unique_id=797580691 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.82372, 0, -0.20974, 0, 0.85000, 0, 0.20974, 0, -0.82372, 136.64, 29.91, -144.35)
+number = 2
+walk_through = true
+
+[node name="Amber13" type="Node3D" parent="Props" unique_id=526131899 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00537, 0, -0.09656, 0, 1.01000, 0, 0.09656, 0, 1.00537, 67.53, 28.54, -147.55)
+number = 1
+walk_through = true
+
+[node name="Amber14" type="Node3D" parent="Props" unique_id=1212997710 instance=ExtResource("3_r3")]
+transform = Transform3D(0.33686, 0, -0.76950, 0, 0.84000, 0, 0.76950, 0, 0.33686, 74.83, 28.09, -158.55)
+number = 4
+walk_through = true
+
+[node name="Amber15" type="Node3D" parent="Props" unique_id=1541952652 instance=ExtResource("3_r3")]
+transform = Transform3D(0.90874, 0, 0.30950, 0, 0.96000, 0, -0.30950, 0, 0.90874, 88.57, 27.41, -167.36)
+number = 7
+walk_through = true
+
+[node name="Amber16" type="Node3D" parent="Props" unique_id=972583530 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.48704, 0, 0.72090, 0, 0.87000, 0, -0.72090, 0, -0.48704, 100.75, 26.84, -173.51)
+number = 5
+walk_through = true
+
+[node name="Amber17" type="Node3D" parent="Props" unique_id=1807891163 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.59502, 0, -0.56422, 0, 0.82000, 0, 0.56422, 0, -0.59502, 111.03, 26.30, -181.36)
+number = 5
+walk_through = true
+
+[node name="Amber18" type="Node3D" parent="Props" unique_id=1933936253 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.29014, 0, -0.66987, 0, 0.73000, 0, 0.66987, 0, -0.29014, 68.76, 28.92, -134.39)
+number = 8
+walk_through = true
+
+[node name="Amber19" type="Node3D" parent="Props" unique_id=1044104967 instance=ExtResource("3_r3")]
+transform = Transform3D(0.94312, 0, 0.26630, 0, 0.98000, 0, -0.26630, 0, 0.94312, 69.94, 28.39, -151.54)
+number = 5
+walk_through = true
+
+[node name="Eggs11" type="Node3D" parent="Props" unique_id=633985564 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.17071, 0, -0.70976, 0, 0.73000, 0, 0.70976, 0, -0.17071, 89.63, 27.35, -168.97)
+number = 5
+
+[node name="Amber20" type="Node3D" parent="Props" unique_id=806930855 instance=ExtResource("3_r3")]
+transform = Transform3D(0.27001, 0, 0.87949, 0, 0.92000, 0, -0.87949, 0, 0.27001, 94.60, 27.12, -170.50)
+number = 4
+walk_through = true
+
+[node name="Amber21" type="Node3D" parent="Props" unique_id=1647482528 instance=ExtResource("3_r3")]
+transform = Transform3D(0.79511, 0, 0.30050, 0, 0.85000, 0, -0.30050, 0, 0.79511, 112.94, 26.21, -183.81)
+number = 5
+walk_through = true
+
+[node name="Amber22" type="Node3D" parent="Props" unique_id=1368602848 instance=ExtResource("3_r3")]
+transform = Transform3D(1.04774, 0, 0.06883, 0, 1.05000, 0, -0.06883, 0, 1.04774, 3.80, 33.18, -101.95)
+number = 1
+walk_through = true
+
+[node name="Amber23" type="Node3D" parent="Props" unique_id=1605273766 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.81116, 0, 0.12010, 0, 0.82000, 0, -0.12010, 0, -0.81116, 18.13, 32.30, -107.16)
+number = 4
+walk_through = true
+
+[node name="Amber24" type="Node3D" parent="Props" unique_id=1381761234 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.75072, 0, 0.67566, 0, 1.01000, 0, -0.67566, 0, -0.75072, 36.70, 31.05, -98.47)
+number = 6
+walk_through = true
+
+[node name="Amber25" type="Node3D" parent="Props" unique_id=1483698633 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.22258, 0, -0.92356, 0, 0.95000, 0, 0.92356, 0, -0.22258, 58.28, 29.68, -102.10)
+number = 1
+walk_through = true
+
+[node name="Amber26" type="Node3D" parent="Props" unique_id=1578833099 instance=ExtResource("3_r3")]
+transform = Transform3D(-1.07783, 0, -0.06847, 0, 1.08000, 0, 0.06847, 0, -1.07783, 68.63, 29.01, -111.07)
+number = 3
+walk_through = true
+
+[node name="Eggs12" type="Node3D" parent="Props" unique_id=1258829751 instance=ExtResource("2_r2")]
+transform = Transform3D(0.33960, 0, -0.95120, 0, 1.01000, 0, 0.95120, 0, 0.33960, 3.93, 33.99, -82.39)
+number = 2
+
+[node name="Amber27" type="Node3D" parent="Props" unique_id=1874500932 instance=ExtResource("3_r3")]
+transform = Transform3D(1.01988, 0, -0.01555, 0, 1.02000, 0, 0.01555, 0, 1.01988, 10.32, 32.78, -105.20)
+number = 7
+walk_through = true
+
+[node name="Eggs13" type="Node3D" parent="Props" unique_id=643065799 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.69342, 0, 0.41865, 0, 0.81000, 0, -0.41865, 0, -0.69342, 28.27, 31.68, -106.02)
+number = 8
+
+[node name="Eggs14" type="Node3D" parent="Props" unique_id=1615853098 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.95952, 0, -0.03020, 0, 0.96000, 0, 0.03020, 0, -0.95952, 44.54, 30.61, -103.34)
+number = 5
+
+[node name="Amber28" type="Node3D" parent="Props" unique_id=1510421929 instance=ExtResource("3_r3")]
+transform = Transform3D(0.43864, 0, 0.92087, 0, 1.02000, 0, -0.92087, 0, 0.43864, 67.51, 29.08, -108.41)
+number = 5
+walk_through = true
+
+[node name="Amber29" type="Node3D" parent="Props" unique_id=1113432216 instance=ExtResource("3_r3")]
+transform = Transform3D(0.36709, 0, 0.84359, 0, 0.92000, 0, -0.84359, 0, 0.36709, 61.40, 28.81, -127.58)
+number = 4
+walk_through = true
+
+[node name="Amber30" type="Node3D" parent="Props" unique_id=268691607 instance=ExtResource("3_r3")]
+transform = Transform3D(0.61462, 0, 0.52758, 0, 0.81000, 0, -0.52758, 0, 0.61462, 49.08, 28.01, -124.80)
+number = 1
+walk_through = true
+
+[node name="Amber31" type="Node3D" parent="Props" unique_id=381909792 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.64545, 0, -0.61278, 0, 0.89000, 0, 0.61278, 0, -0.64545, 30.71, 26.23, -129.82)
+number = 1
+walk_through = true
+
+[node name="Amber32" type="Node3D" parent="Props" unique_id=1051880242 instance=ExtResource("3_r3")]
+transform = Transform3D(1.07849, 0, 0.33728, 0, 1.13000, 0, -0.33728, 0, 1.07849, 13.69, 24.53, -137.73)
+number = 3
+walk_through = true
+
+[node name="Amber33" type="Node3D" parent="Props" unique_id=287804763 instance=ExtResource("3_r3")]
+transform = Transform3D(0.10363, 0, -0.89401, 0, 0.90000, 0, 0.89401, 0, 0.10363, 3.03, 23.38, -149.80)
+number = 4
+walk_through = true
+
+[node name="Amber34" type="Node3D" parent="Props" unique_id=1005283000 instance=ExtResource("3_r3")]
+transform = Transform3D(0.00498, 0, -1.03999, 0, 1.04000, 0, 1.03999, 0, 0.00498, 19.59, 24.88, -139.48)
+number = 8
+walk_through = true
+
+[node name="Amber35" type="Node3D" parent="Props" unique_id=1266640635 instance=ExtResource("3_r3")]
+transform = Transform3D(0.93475, 0, 0.09919, 0, 0.94000, 0, -0.09919, 0, 0.93475, 46.19, 23.74, -186.87)
+number = 2
+walk_through = true
+
+[node name="Amber36" type="Node3D" parent="Props" unique_id=1339593871 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.12492, 0, -0.96192, 0, 0.97000, 0, 0.96192, 0, -0.12492, 35.64, 23.28, -180.02)
+number = 4
+walk_through = true
+
+[node name="Eggs15" type="Node3D" parent="Props" unique_id=1838074276 instance=ExtResource("2_r2")]
+transform = Transform3D(0.87285, 0, 0.46715, 0, 0.99000, 0, -0.46715, 0, 0.87285, 42.65, 23.58, -184.34)
+number = 3
+
+[node name="Eggs16" type="Node3D" parent="Props" unique_id=1341961914 instance=ExtResource("2_r2")]
+transform = Transform3D(-0.71278, 0, 0.62805, 0, 0.95000, 0, -0.62805, 0, -0.71278, 31.15, 23.07, -181.39)
+number = 6
+
+[node name="Amber37" type="Node3D" parent="Props" unique_id=742911586 instance=ExtResource("3_r3")]
+transform = Transform3D(-1.10190, 0, -0.49991, 0, 1.21000, 0, 0.49991, 0, -1.10190, 9.46, 34.00, -73.63)
+number = 2
+walk_through = true
+
+[node name="Amber38" type="Node3D" parent="Props" unique_id=672628096 instance=ExtResource("3_r3")]
+transform = Transform3D(1.05554, 0, 0.22856, 0, 1.08000, 0, -0.22856, 0, 1.05554, 85.76, 29.00, -125.52)
+number = 8
+walk_through = true
+
+[node name="Amber39" type="Node3D" parent="Props" unique_id=629999582 instance=ExtResource("3_r3")]
+transform = Transform3D(0.09895, 0, -1.04533, 0, 1.05000, 0, 1.04533, 0, 0.09895, 61.45, 28.90, -121.76)
+number = 4
+walk_through = true
+
+[node name="Amber40" type="Node3D" parent="Props" unique_id=742264463 instance=ExtResource("3_r3")]
+transform = Transform3D(0.89427, 0, -0.49060, 0, 1.02000, 0, 0.49060, 0, 0.89427, 146.14, 30.00, -146.39)
+number = 2
+walk_through = true
+
+[node name="Markers" type="Node3D" parent="." unique_id=584840330]
+
+[node name="BroodEastCradle" type="Node3D" parent="Markers" unique_id=1642628670 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 81.00, 29.00, -120.00)
+creature = "redjaw"
+count = 5
+variant = "redjaw_broodling"
+
+[node name="BroodEastCradle2" type="Node3D" parent="Markers" unique_id=78117294 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 71.00, 29.00, -124.00)
+creature = "redjaw"
+count = 1
+variant = "redjaw_guard"
+
+[node name="BroodVent" type="Node3D" parent="Markers" unique_id=262541317 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 152.00, 30.00, -142.00)
+creature = "redjaw"
+count = 3
+variant = "redjaw_scout"
+
+[node name="BroodEggChamber4" type="Node3D" parent="Markers" unique_id=703323106 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 11.00, 23.00, -173.00)
+creature = "redjaw"
+count = 6
+variant = "redjaw_broodling"
+
+[node name="BroodEggChamber5" type="Node3D" parent="Markers" unique_id=532703071 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 21.00, 23.00, -188.00)
+creature = "redjaw"
+count = 6
+variant = "redjaw_broodling"
+
+[node name="BroodEggChamber7" type="Node3D" parent="Markers" unique_id=1979617761 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 7.00, 23.00, -185.00)
+creature = "redjaw"
+count = 1
+variant = "redjaw_guard"
+
+[node name="RegBrood10" type="Node3D" parent="Markers" unique_id=1766662434 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 75.50, 29.00, -119.50)
+region = "hive_brood"

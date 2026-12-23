@@ -232,7 +232,7 @@ func sync_ground():
 	var count := 0
 	for key in shown:
 		var tile = map.tiles.get(key)
-		if not tile:
+		if not tile or Ground.deep(key):
 			continue
 		var corner := Map.origin(key)
 		var cell := Vector2i((corner-_vista_extent.position)/Map.TILE)

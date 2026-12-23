@@ -19,6 +19,14 @@ extends RefCounted
 # own height, so the tile pictures keep their small detail and hills/valleys
 # are painted once at regional scale.
 #
+# Underground (0.49): tiles from column DEEP on lie far off to the side of the
+# map and are the inside of a hive or a mine (world/hollow.gd draws them).
+# Cliff there is solid earth and everything else is dug out, so painting earth
+# digs a tunnel. No relief is added, and since tunnels go down a long way their
+# height picture is read like relief.png: red is the coarse part and green the
+# fine, black is 0 m and white is 64 m. Travellers cross to and from the
+# surface, and from one depth to the next, at seam markers.
+#
 # Client rendering splits each 192 m tile into a 3 x 3 grid of 64 m x 64 m
 # sub-meshes so Godot frustum-culls offscreen patches cleanly on the M1 Air.
 
@@ -46,6 +54,14 @@ const SAND := 3
 const WATER := 4
 const CLIFF := 5
 const DECK := 6
+const DEEP := 64
+
+# Whether a tile, or a place on the map, is under the ground.
+static func deep(key: Vector2i) -> bool:
+	return key.x>=DEEP
+
+static func under(p: Vector2) -> bool:
+	return p.x>=DEEP*TILE
 
 static func blocking(kind: int) -> bool:
 	return kind==WATER or kind==CLIFF
@@ -85,7 +101,9 @@ static func rgba(image: Image) -> Image:
 	picture.convert(Image.FORMAT_RGBA8)
 	return picture
 
-static func elevations(image: Image) -> PackedFloat32Array:
+static func elevations(image: Image,buried:=false) -> PackedFloat32Array:
+	if buried:
+		return relief_heights(image)
 	var heights := PackedFloat32Array()
 	heights.resize(PIXELS*PIXELS)
 	var picture := rgba(image)
@@ -102,7 +120,7 @@ static func elevations(image: Image) -> PackedFloat32Array:
 
 # The height this tile alone gives a post (i east, j south from the north
 # edge, both 0..96): the four pixels around it (2 pixels per post), clamped.
-static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: int) -> float:
+static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: int,rise:=CLIFF_RISE) -> float:
 	var total := 0.0
 	for row in [j*2-1,j*2]:
 		for col in [i*2-1,i*2]:
@@ -111,7 +129,7 @@ static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: in
 			if kinds[index]==WATER or kinds[index]==DECK:
 				total -= WATER_DIP
 			elif kinds[index]==CLIFF:
-				total += CLIFF_RISE
+				total += rise
 	return total*.25
 
 # ------------------------------------------------------------ the lie of the land
@@ -196,9 +214,11 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 	var out := PackedFloat32Array()
 	out.resize(POSTS*POSTS)
 	var own: Array = sources[key]
+	var buried := deep(key)
+	var rise := 0.0 if buried else CLIFF_RISE
 	for j in POSTS:
 		for i in POSTS:
-			var total: float = post(own[0],own[1],i,j)
+			var total: float = post(own[0],own[1],i,j,rise)
 			var count := 1
 			var dx := [0]
 			var dy := [0]
@@ -214,9 +234,10 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 					if not sources.has(other):
 						continue
 					var them: Array = sources[other]
-					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1))
+					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1),rise)
 					count += 1
-			out[j*POSTS+i] = snappedf(total/count+relief_at(key.x*TILE+i*POST_STEP,(key.y+1)*TILE-j*POST_STEP),.001)
+			var lie := 0.0 if buried else relief_at(key.x*TILE+i*POST_STEP,(key.y+1)*TILE-j*POST_STEP)
+			out[j*POSTS+i] = snappedf(total/count+lie,.001)
 	return out
 
 # Height inside a tile from its posts. lx east and ln north of the tile's

@@ -17,6 +17,12 @@ extends "res://world/prop.gd"
 const Forge = preload("res://world/pieces/forge.gd")
 const Crags = preload("res://world/pieces/crags.gd")
 const GRAIN := preload("res://world/grain.tres")
+#
+# Since 0.49 there is more than one: a plan says what is dug and how it looks.
+# The Wickless is the first and the default everywhere below; the mouth of the
+# Redjaw Hive in the North Farms is the second. That one goes nowhere by
+# itself: at its end a seam leads down (world/markers/seam.gd).
+
 const ROOMS := [[3.5,4.6,4.1],[-10.2,3.8,3.5],[10.4,-6.4,3.3],[-8.2,-7.6,4.3]]
 # From, to, half the width. The first is the way in.
 const PASSAGES := [[3.5,4.6,9.0,20.1,1.75],[.5,3.6,-5.5,5.4,1.4],[-5.5,5.4,-10.2,3.8,1.4],
@@ -29,6 +35,12 @@ const CAPS := [[-11.6,-6.7,1.0],[-11.2,-6.0,.6],[-11.9,-7.7,.7],[-9.0,-11.2,.8],
 const MOUTH := Vector2(6.34,12.6)       # under the arch
 const OUT := Vector2(.334,.9426)        # and out of it
 const HALF := Vector2(19.0,17.2)        # the knoll
+const WICKLESS := {"id":"wickless","rooms":ROOMS,"passages":PASSAGES,"pillars":PILLARS,"caps":CAPS,"clay":false}
+const BURROW := {"id":"burrow","clay":true,
+	"rooms":[[3.5,4.6,4.0],[-5.4,-1.2,3.2],[10.6,-5.4,2.9]],
+	"passages":[[3.5,4.6,9.0,20.1,1.8],[1.2,3.4,-5.4,-1.2,1.6],[-5.4,-1.2,-4.0,-4.4,1.7],[-4.0,-4.4,-4.0,-14.2,1.9],[4.6,2.4,10.6,-5.4,1.4]],
+	"pillars":[[1.2,6.4,.36,1.4],[12.0,-6.8,.42,1.6]],
+	"caps":[[-7.7,-2.4,.7],[11.9,-3.6,.6],[-6.6,-3.6,.5]]}
 const CELL := .8
 const COLS := 53
 const ROWS := 48
@@ -39,11 +51,12 @@ const DUSK := [.8,8.0]
 const SIGHT := .58
 const VIEWS := [0.0,30.0,45.0]          # coast.gd
 
-static var _shape := {}
-static var _rock: ShaderMaterial
+static var _shapes := {}
+static var _rocks := {}
 static var _glow: StandardMaterial3D
-static var _outline: ImageTexture
+static var _outlines := {}
 const SPAN := 44.0                      # metres the curtain's outline covers
+@export_enum("wickless","burrow") var dug := "wickless"
 var stream: Node
 var shell: MeshInstance3D
 var room: MeshInstance3D
@@ -66,16 +79,19 @@ static func rough(p: Vector2,wide: float) -> float:
 	var y := int(i.y)
 	return lerpf(lerpf(hashed(x,y),hashed(x+1,y),f.x),lerpf(hashed(x,y+1),hashed(x+1,y+1),f.x),f.y)*2.0-1.0
 
+func plan() -> Dictionary:
+	return BURROW if dug=="burrow" else WICKLESS
+
 # Below 0 in the open space inside: how far from its walls.
-static func open_space(p: Vector2) -> float:
+static func open_space(p: Vector2,plan_:=WICKLESS) -> float:
 	var near := 1e6
-	for r in ROOMS:
+	for r in plan_.rooms:
 		near = blend(near,p.distance_to(Vector2(r[0],r[1]))-r[2])
-	for w in PASSAGES:
+	for w in plan_.passages:
 		var a := Vector2(w[0],w[1])
 		var b := Vector2(w[2],w[3])
 		near = blend(near,p.distance_to(Geometry2D.get_closest_point_to_segment(p,a,b))-w[4])
-	return near+.28*rough(p,1.9)
+	return near+(.16 if plan_.clay else .28)*rough(p,1.9)
 
 static func blend(a: float,b: float) -> float:
 	var h := clampf(.5+.5*(b-a)/.9,0,1)
@@ -90,9 +106,9 @@ static func beyond(p: Vector2) -> float:
 	return (p-MOUTH).dot(OUT)
 
 # The posts everything is drawn between, nudged so no rows show.
-static func shape() -> Dictionary:
-	if _shape:
-		return _shape
+static func shape(plan_:=WICKLESS) -> Dictionary:
+	if _shapes.has(plan_.id):
+		return _shapes[plan_.id]
 	var at := PackedVector2Array()
 	var solid := PackedFloat32Array()
 	var hill := PackedFloat32Array()
@@ -102,7 +118,7 @@ static func shape() -> Dictionary:
 	for j in ROWS:
 		for i in COLS:
 			var p := Vector2(i-(COLS-1)*.5+(hashed(i,j)-.5)*.5,j-(ROWS-1)*.5+(hashed(i+90,j+50)-.5)*.5)*CELL
-			var o := open_space(p)
+			var o := open_space(p,plan_)
 			var e := outline_at(p)
 			at.append(p)
 			open.append(o)
@@ -111,8 +127,8 @@ static func shape() -> Dictionary:
 			solid.append(maxf(e,-o))
 			# Open a little past the arch, so the dark in it stands clear.
 			hill.append(maxf(e,-maxf(o,-beyond(p)-1.1)))
-	_shape = {"at":at,"solid":solid,"hill":hill,"open":open,"rim":rim,"floor":under}
-	return _shape
+	_shapes[plan_.id] = {"at":at,"solid":solid,"hill":hill,"open":open,"rim":rim,"floor":under}
+	return _shapes[plan_.id]
 
 static func sampled(field: PackedFloat32Array,p: Vector2) -> float:
 	var q := p/CELL+Vector2((COLS-1)*.5,(ROWS-1)*.5)
@@ -160,14 +176,16 @@ static func carve(field: PackedFloat32Array,inside:=true) -> Dictionary:
 # What stops a traveller: circles in the rock along every wall, in order round
 # each one so the map can slide along straight runs, then the pillars.
 func automatic() -> Array:
-	return ring_circles()
+	return ring_circles(plan())
 
-static var _circles := []
-static func ring_circles() -> Array:
-	if _circles:
-		return _circles
+static var _circled := {}
+static func ring_circles(plan_:=WICKLESS) -> Array:
+	if _circled.has(plan_.id):
+		return _circled[plan_.id]
+	var _circles := []
+	_circled[plan_.id] = _circles
 	const R := .42
-	for loop in loops():
+	for loop in loops(plan_):
 		var last := Vector2.INF
 		for k in loop.size():
 			var a: Vector2 = loop[k]
@@ -182,13 +200,13 @@ static func ring_circles() -> Array:
 					continue
 				last = p
 				_circles.append(Vector3(p.x,p.y,R))
-	for c in PILLARS:
+	for c in plan_.pillars:
 		_circles.append(Vector3(c[0],c[1],c[2]))
 	return _circles
 
-static func loops() -> Array:
+static func loops(plan_:=WICKLESS) -> Array:
 	var next := {}
-	for e in carve(shape().solid).edges:
+	for e in carve(shape(plan_).solid).edges:
 		next[(e[0]*1000).round()] = [e[0],(e[1]*1000).round()]
 	var out := []
 	while next:
@@ -246,6 +264,7 @@ func _ready():
 # The knoll's outline as a small picture for the curtain: half grey on the
 # line, lighter within, an eighth of the range a metre.
 static func outline_map() -> ImageTexture:
+	var _outline: ImageTexture = _outlines.get(0)
 	if not _outline:
 		const SIDE := 88
 		var image := Image.create_empty(SIDE,SIDE,false,Image.FORMAT_R8)
@@ -254,6 +273,7 @@ static func outline_map() -> ImageTexture:
 				var e := outline_at((Vector2(x+.5,y+.5)/SIDE-Vector2(.5,.5))*SPAN)
 				image.set_pixel(x,y,Color(clampf(.5-e/8.0,0,1),0,0))
 		_outline = ImageTexture.create_from_image(image)
+		_outlines[0] = _outline
 	return _outline
 
 func show_hill(ground: Callable):
@@ -262,7 +282,9 @@ func show_hill(ground: Callable):
 	var skin := ShaderMaterial.new()
 	skin.shader = preload("res://art/cave_hill.gdshader")
 	skin.set_shader_parameter("grain",GRAIN)
-	shell.mesh = hill_mesh(ground,skin)
+	if plan().clay:
+		skin.set_shader_parameter("clay",1.0)
+	shell.mesh = hill_mesh(ground,skin,plan())
 	add_child(shell)
 
 # The tile's ground under a point of ours, against our own foot.
@@ -279,7 +301,7 @@ func _process(dt: float):
 	var from := to_local(Vector3(p.x,global_position.y,-p.y))
 	var local := Vector2(from.x,from.z)
 	var within := absf(local.x)<HALF.x+4 and absf(local.y)<HALF.y+4
-	opened = within and beyond(local)<(.9 if opened else .35) and open_space(local)<.8 and outline_at(local)<1.5
+	opened = within and beyond(local)<(.9 if opened else .35) and open_space(local,plan())<.8 and outline_at(local)<1.5
 	# How much rock is overhead, for whoever is looking.
 	stream.roofs[get_instance_id()] = smoothstep(DUSK[0],DUSK[1],local.distance_to(MOUTH)) if opened else 0.0
 	if within or reveal>0:
@@ -290,7 +312,8 @@ func _process(dt: float):
 		return
 	reveal = next
 	if reveal>0 and not room.mesh:
-		room.mesh = inside_mesh(lay_of_the_land)
+		room.mesh = inside_mesh(lay_of_the_land,plan())
+		var _rock: ShaderMaterial = _rocks[dug]
 		_rock.set_shader_parameter("mouth",global_transform*Vector3(MOUTH.x,0,MOUTH.y))
 		var out := global_transform.basis*Vector3(OUT.x,0,OUT.y)
 		_rock.set_shader_parameter("way_out",Vector2(out.x,out.z).normalized())
@@ -308,30 +331,44 @@ static func hill_height(p: Vector2,e: float) -> float:
 	# Ledges, as weather leaves them.
 	return lerpf(h,roundf(h/1.15)*1.15,.62)
 
-static func hill_mesh(ground: Callable,skin: Material) -> ArrayMesh:
-	var s := shape()
+static func hill_mesh(ground: Callable,skin: Material,plan_:=WICKLESS) -> ArrayMesh:
+	var s := shape(plan_)
 	var forge = Forge.new(23)
 	var cut := carve(s.hill)
 	var top := func(p: Vector2) -> Vector3: return Vector3(p.x,ground.call(p)+hill_height(p,outline_at(p)),p.y)
 	for face in cut.faces:
 		cover(forge,face,top,Color.WHITE)
 	for e in cut.edges:
-		wall(forge,e,top,ground,Color.WHITE,.45)
-	# Broken rock about the rim, and a stack either side of the way in.
+		wall(forge,e,top,ground,Color.WHITE,.45,plan_)
+	# Broken rock about the rim, and a stack either side of the way in. About a
+	# burrow, chimneys of baked clay.
 	var side := Vector2(-OUT.y,OUT.x)
-	for c in [[MOUTH+OUT*.9-side*3.5,1.5,1.7,4.6,10.0],[MOUTH+OUT*1.0+side*3.3,1.35,1.5,5.1,40.0],
+	for c in [] if plan_.clay else [[MOUTH+OUT*.9-side*3.5,1.5,1.7,4.6,10.0],[MOUTH+OUT*1.0+side*3.3,1.35,1.5,5.1,40.0],
 			[Vector2(-14.2,5.0),1.7,1.9,3.6,20.0],[Vector2(-12.6,-9.6),2.0,1.6,4.6,75.0],[Vector2(13.6,-8.8),1.7,2.0,4.4,130.0],
 			[Vector2(15.4,1.4),1.6,2.2,3.7,15.0],[Vector2(-4.0,13.2),2.1,1.4,3.4,5.0],[Vector2(-2.0,-3.0),2.6,2.2,7.6,35.0],[Vector2(6.0,-1.0),2.0,2.3,7.2,80.0]]:
 		var foot: Vector2 = c[0]
 		Crags.crag(forge,Vector3(foot.x,ground.call(foot)-.6,foot.y),Vector3(c[1],c[3]+.6,c[2]),deg_to_rad(c[4]))
+	for c in CHIMNEYS if plan_.clay else []:
+		var foot: Vector2 = Vector2(c[0],c[1])
+		chimney(forge,Vector3(foot.x,ground.call(foot)+(hill_height(foot,outline_at(foot))-.6 if outline_at(foot)<-.8 else -.3),foot.y),c[2],c[3])
 	# The arch: a long slab over two posts, and the dark behind it.
 	var foot_: float = ground.call(MOUTH)
 	var turn := Basis(Vector3.UP,atan2(OUT.x,OUT.y))
 	var at := func(x: float,y: float,z: float) -> Vector3: return Vector3(MOUTH.x,foot_,MOUTH.y)+turn*Vector3(x,y,z)
-	forge.box(at.call(.1,ARCH+.55,.55),Vector3(5.6,.95,1.9),Color("e8e2d8"),turn*Basis(Vector3.FORWARD,.05))
-	forge.box(at.call(-.5,ARCH+1.35,.35),Vector3(3.9,.75,1.7),Color("d6cfc2"),turn*Basis(Vector3.FORWARD,-.07))
-	for way in [-1.0,1.0]:
-		forge.box(at.call(way*2.15,ARCH*.45,.45),Vector3(.8,ARCH*1.1+.5,1.3),Color("ded7ca"),turn*Basis(Vector3.FORWARD,way*.05))
+	if plan_.clay:
+		# A lip of trodden clay instead, thick at the foot.
+		var last := []
+		for i in 13:
+			var t := i*PI/12
+			var wide := 2.25+.12*sin(i*2.7)
+			var p: Vector3 = at.call(-cos(t)*wide,.55+sin(t)*(ARCH-.05),.35+.10*sin(i*1.9))
+			if last:
+				forge.stick(last[0],p,.62-.17*sin(t-PI/12),.62-.17*sin(t),Color("e6d6c4") if i%2 else Color("cfb9a4"),7)
+			last = [p]
+		for way in [-1.0,1.0]:
+			forge.stick(at.call(way*2.3,-.6,.35),at.call(way*2.25,.6,.35),.85,.62,Color("d8c4b0"),8)
+	else:
+		slabs(forge,at,turn)
 	var dark := Color(0,0,0,0)
 	var steps := 7
 	for i in steps:
@@ -342,12 +379,35 @@ static func hill_mesh(ground: Callable,skin: Material) -> ArrayMesh:
 		forge.plate(low.call(a),low.call(b),rise.call(b),rise.call(a),Vector3(OUT.x,0,OUT.y),dark)
 	return forge.finish(skin)
 
+static func slabs(forge,at: Callable,turn: Basis):
+	forge.box(at.call(.1,ARCH+.55,.55),Vector3(5.6,.95,1.9),Color("e8e2d8"),turn*Basis(Vector3.FORWARD,.05))
+	forge.box(at.call(-.5,ARCH+1.35,.35),Vector3(3.9,.75,1.7),Color("d6cfc2"),turn*Basis(Vector3.FORWARD,-.07))
+	for way in [-1.0,1.0]:
+		forge.box(at.call(way*2.15,ARCH*.45,.45),Vector3(.8,ARCH*1.1+.5,1.3),Color("ded7ca"),turn*Basis(Vector3.FORWARD,way*.05))
+
+# x, z, height, thickness.
+const CHIMNEYS := [[-1.4,14.6,3.6,1.0],[12.4,11.2,4.4,1.15],[-8.0,8.0,2.6,.9],[-12.6,1.6,3.8,1.1],[14.6,-1.0,3.2,1.0],[-3.0,-1.0,5.2,1.2],
+	[5.4,-6.4,4.4,1.1],[-9.6,-8.8,3.0,.9],[16.8,6.0,1.9,.7],[-16.4,7.2,1.7,.7]]
+
+# A crooked stack of trodden clay with a dark throat.
+static func chimney(forge,foot: Vector3,tall: float,wide: float):
+	var rng: RandomNumberGenerator = forge.rng
+	var rows := ceili(tall/.55)
+	var lean := Vector3(rng.randf()-.5,0,rng.randf()-.5)*.34*tall
+	for i in rows:
+		var u := float(i)/rows
+		var v := float(i+1)/rows
+		var fat := wide*(1.25-.75*u)*rng.randf_range(.93,1.07)
+		forge.stick(foot+lean*u*u+Vector3(0,tall*u,0),foot+lean*v*v+Vector3(0,tall*v,0),fat,wide*(1.25-.75*v)*(1.06 if i%2 else .96),Color("e0ccb8") if i%2 else Color("c8b09a"),9)
+	var head := foot+lean+Vector3(0,tall,0)
+	forge.stick(head-Vector3(0,.05,0),head+Vector3(0,.02,0),wide*.34,wide*.32,Color(0,0,0,0),9)
+
 # ------------------------------------------------------------ inside
 
 # As tall as the rock may stand at a post without covering floor behind it,
 # from any of the three ways the camera can be turned.
-static func inner_height(p: Vector2) -> float:
-	var s := shape()
+static func inner_height(p: Vector2,plan_:=WICKLESS) -> float:
+	var s := shape(plan_)
 	var most := 4.0+.7*rough(p,2.4)
 	for v in VIEWS:
 		var away := Vector2(-sin(deg_to_rad(v)),-cos(deg_to_rad(v)))
@@ -359,30 +419,33 @@ static func inner_height(p: Vector2) -> float:
 			d += CELL*.5
 	return most
 
-static func inside_mesh(ground: Callable) -> ArrayMesh:
-	if not _rock:
-		_rock = ShaderMaterial.new()
-		_rock.shader = preload("res://art/cave.gdshader")
-		_rock.set_shader_parameter("grain",GRAIN)
-	var s := shape()
+static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
+	if not _rocks.has(plan_.id):
+		var look := ShaderMaterial.new()
+		look.shader = preload("res://art/cave.gdshader")
+		look.set_shader_parameter("grain",GRAIN)
+		look.set_shader_parameter("clay",1.0 if plan_.clay else 0.0)
+		_rocks[plan_.id] = look
+	var _rock: ShaderMaterial = _rocks[plan_.id]
+	var s := shape(plan_)
 	var forge = Forge.new(31)
 	var tops := {}
 	var top := func(p: Vector2) -> Vector3:
 		if not tops.has(p):
-			tops[p] = Vector3(p.x,ground.call(p)+inner_height(p),p.y)
+			tops[p] = Vector3(p.x,ground.call(p)+inner_height(p,plan_),p.y)
 		return tops[p]
 	var cut := carve(s.solid)
 	for face in cut.faces:
 		cover(forge,face,top,Color(.86,.84,.86))
 	for e in cut.edges:
-		wall(forge,e,top,ground,Color(.95,.93,.92),.32)
+		wall(forge,e,top,ground,Color(.95,.93,.92),.32,plan_)
 	# The floor, a hand's breadth over the tile's own, as far as the arch.
 	var floor_at := func(p: Vector2) -> Vector3: return Vector3(p.x,ground.call(p)+.05,p.y)
 	# It runs on under the walls, which lean back from its edge.
 	for face in carve(s.floor).faces:
 		if face.all(func(p): return outline_at(p)<1.2):
 			cover(forge,face,floor_at,Color(1,1,1,0))
-	for c in PILLARS:
+	for c in plan_.pillars:
 		pillar(forge,Vector3(c[0],ground.call(Vector2(c[0],c[1])),c[1]),c[2],c[3])
 	# Rubble at the feet of the walls.
 	var rng: RandomNumberGenerator = forge.rng
@@ -400,7 +463,7 @@ static func inside_mesh(ground: Callable) -> ArrayMesh:
 		_glow.vertex_color_use_as_albedo = true
 		_glow.vertex_color_is_srgb = true
 	var shine = Forge.new(41)
-	for c in CAPS:
+	for c in plan_.caps:
 		for i in 7:
 			var way: float = i*2.4+c[0]
 			var foot: Vector2 = Vector2(c[0],c[1])+Vector2.from_angle(way)*.17*sqrt(i)*c[2]
@@ -427,7 +490,7 @@ static func up(forge,a: Vector3,b: Vector3,c: Vector3,tone: Color):
 
 # A wall between two points of the outline, in a few broken courses. It only
 # ever leans back into the rock, never out over the floor.
-static func wall(forge,e: Array,top: Callable,ground: Callable,tone: Color,lean: float):
+static func wall(forge,e: Array,top: Callable,ground: Callable,tone: Color,lean: float,plan_:=WICKLESS):
 	var a: Vector2 = e[0]
 	var b: Vector2 = e[1]
 	if a.distance_squared_to(b)<1e-6:
@@ -451,15 +514,15 @@ static func wall(forge,e: Array,top: Callable,ground: Callable,tone: Color,lean:
 				var p: Vector2 = ends[k][0]
 				# The same nudge from both walls that share a corner.
 				var nudge := hashed(roundi(p.x*40)+r*7,roundi(p.y*40))
-				var back := inward(p)*lean*nudge
+				var back := inward(p,plan_)*lean*nudge
 				now[k] = Vector3(p.x+back.x,lerpf(ends[k][1],ends[k][2],t+(nudge-.5)*.18/ROWS_UP),p.y+back.y)
 		var shade_ := tone.darkened(forge.rng.randf()*.16)
 		forge.plate(last[0],last[1],now[1],now[0],out,shade_)
 		last = now
 
 # Which way the rock lies from a point on a wall.
-static func inward(p: Vector2) -> Vector2:
-	var s := shape()
+static func inward(p: Vector2,plan_:=WICKLESS) -> Vector2:
+	var s := shape(plan_)
 	var f: PackedFloat32Array = s.solid
 	var g := Vector2(sampled(f,p+Vector2(CELL,0))-sampled(f,p-Vector2(CELL,0)),sampled(f,p+Vector2(0,CELL))-sampled(f,p-Vector2(0,CELL)))
 	return -g.normalized() if g.length_squared()>1e-9 else Vector2.ZERO

@@ -471,6 +471,16 @@ func advance(s):
 	s.quarry = choice
 	var owner = habitat if choice=="" else people[choice].fight
 	owner.advance_creature(s,DT)
+	if owner.cries:
+		pass_on(owner)
+
+# What was heard by more than whoever a creature is after (encounter.gd cries).
+func pass_on(owner):
+	for cry in owner.cries:
+		for g in people.values():
+			if g.peer and g.fight.motion.storey==0 and Encounter.in_hearing(cry,g.fight.motion.point):
+				g.fight.log_event(cry[2])
+	owner.cries.clear()
 
 # Challenge (0.40): a roused creature turns to the nearest challenger who
 # stands within their taunt, whoever it was after.
@@ -630,13 +640,15 @@ func wake_around(p: Vector2):
 	var m = habitat.motion
 	if not m.map.lazy:
 		return
-	var center: Vector2i = m.map.key_at(p)
-	for dy in [-1,0,1]:
-		for dx in [-1,0,1]:
-			var k := center+Vector2i(dx,dy)
-			if m.map.has_chunk(k):
-				m.index_chunk(k)
-				active_chunks[k] = tick
+	# Round about, and round the far side of any seam close by (0.49).
+	for there in [p]+m.map.beyond_seams(p,40.0):
+		var center: Vector2i = m.map.key_at(there)
+		for dy in [-1,0,1]:
+			for dx in [-1,0,1]:
+				var k := center+Vector2i(dx,dy)
+				if m.map.has_chunk(k):
+					m.index_chunk(k)
+					active_chunks[k] = tick
 
 func sync_chunks():
 	var m = habitat.motion
@@ -723,6 +735,8 @@ func step():
 			tally(target,g,stood-target.health)
 			if target.health==0:
 				award(target,g)
+				if f.cries:
+					pass_on(f)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
@@ -732,6 +746,12 @@ func step():
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if hp>f.player.health:
 				g.dirty = true
+	for s in awake:
+		if s.swept:
+			s.swept = false
+			for who in people:
+				people[who].fight.brushed(s,who,tick)
+				people[who].dirty = true
 	helpers()
 	for g in people.values():
 		if g.peer and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):

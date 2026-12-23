@@ -21,7 +21,10 @@
 		"stoat_fur": {"title": "Stoat fur", "slot": "", "note": "A sleek strip, tawny on top and cream below.", "color": "c89058"},
 		"quill": {"title": "Strider quill", "slot": "", "note": "A long hollow feather-spine, stiff as a reed.", "color": "a8b0b8"},
 		"hound_hide": {"title": "Hound hide", "slot": "", "note": "Thick, dun and hard-wearing.", "color": "8a6c4c"},
-		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"}
+		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"},
+		"chitin": {"title": "Redjaw chitin", "slot": "", "note": "A curved red plate, light and hard as horn.", "color": "a8452c"},
+		"ichor": {"title": "Redjaw ichor", "slot": "", "note": "Thick, amber and sour. It never quite dries.", "color": "d89a34"},
+		"queens_amber": {"title": "Queen’s amber", "slot": "", "note": "Warm to the touch. Something in it still moves.", "color": "ffb43a"}
 	},
 	"starting_bag": ["torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
@@ -31,7 +34,7 @@
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5}
 	},
-	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4},
+	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "chitin": 3, "ichor": 3},
 	"first_pay": 3,
 	"stack": 5,
 	"first_bag": "satchel",

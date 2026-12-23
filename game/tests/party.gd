@@ -149,7 +149,7 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 			stuck = stuck+1 if last.distance_to(f.motion.point)<.01 else maxi(0,stuck-1)
 			g.set_meta("last",f.motion.point)
 			g.set_meta("stuck",stuck)
-			var to: Vector2 = (beside(at,f.motion.point,party,foes,g)-f.motion.point).normalized()
+			var to: Vector2 = heading(g,beside(at,f.motion.point,party,foes,g))
 			if stuck>8:
 				to = to.rotated(PI/2*(1 if (w.tick/40)%2==0 else -1))
 			w.steer(g,g.sequence+1,to,true)
@@ -157,7 +157,7 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 		var front := standing.filter(func(o): return o.book.profession=="Fighter")
 		if front:
 			var d: Vector2 = front[0].fight.motion.point+Vector2(-2.5,0)-f.motion.point
-			w.steer(g,g.sequence+1,d.normalized() if d.length()>.5 else Vector2.ZERO,d.length()>.5)
+			w.steer(g,g.sequence+1,heading(g,f.motion.point+d) if d.length()>.5 else Vector2.ZERO,d.length()>.5)
 			return true
 	var target = null
 	for s in foes:
@@ -169,10 +169,15 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 		var place := party.find(g)
 		if party.size()>1 and f.motion.point.distance_to(goal)>1.6:
 			goal += Vector2(0,1.3*(1 if place%2 else -1))
-		w.steer(g,g.sequence+1,f.motion.point.direction_to(goal),true)
+		w.steer(g,g.sequence+1,heading(g,goal),true)
 	else:
 		w.steer(g,g.sequence+1,Vector2.ZERO,false)
 	return true
+
+# Which way to walk for somewhere: straight, on open ground. The hive's
+# parties (hive_fights.gd) know their way round corners.
+func heading(g,goal: Vector2) -> Vector2:
+	return g.fight.motion.point.direction_to(goal)
 
 func beside(at: Vector2,from: Vector2,party: Array,foes: Array,me) -> Vector2:
 	var best := at

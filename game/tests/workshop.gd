@@ -52,7 +52,7 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tile_keys.size()==236,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
+	check(map.tile_keys.size()==253,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
 	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
@@ -351,8 +351,9 @@ func dens_and_residents():
 	for d in map.dens:
 		expected += d.count
 	var placed: Array = e.actors
-	# The Reach has enough dens for field and coastal routes.
-	check(placed.size()==expected and expected>=300 and expected<=400,"den markers add %d creatures" % placed.size())
+	# The Reach has enough dens for field and coastal routes, and the hive
+	# under it about as many again (0.49).
+	check(placed.size()==expected and expected>=600 and expected<=720,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")

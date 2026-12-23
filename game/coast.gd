@@ -23,6 +23,8 @@ var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
 const World = preload("res://world.gd")
+const Ground = preload("res://world/ground.gd")
+const Hollow = preload("res://world/hollow.gd")
 var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
 var bundles := []
@@ -758,19 +760,46 @@ func _process(dt: float):
 		if stream:
 			for deep in stream.roofs.values():
 				roof = maxf(roof,deep)
+		go_under(Ground.under(motion.point))
+		if below:
+			roof = 1.0
+			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
+		# Toward a way down, or back up, it grows too dark to see (0.49).
+		light.env.adjustment_brightness = smoothstep(SEAM_DARK[0],SEAM_DARK[1],motion.map.seam_near(motion.point))
 		lamps.shelter = light.shelter
 		light.advance(clock.hour,dt)
+		if below:
+			# Each deck of the hive has its own light about it (world/hollow.gd).
+			var earth: Array = Hollow.EARTHS[Hollow.deck(motion.map.key_at(motion.point))]
+			light.env.ambient_light_color = Color(earth[2])
+			light.env.ambient_light_energy = earth[3]*1.15
+			light.env.fog_depth_end = light.back+42.0
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.advance(clock.hour,hero.position,dt)
-		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
-		sea.advance(clock.hour,dt)
+		if not below:
+			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
 		if net and net.get("prediction"):
 			at += net.prediction.offset
 		vista.update(at,dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
+
+# Under the ground there is no sky, sea or grass, only what is dug out.
+var below := false
+const SEAM_DARK := [.6,7.5]
+func go_under(now: bool):
+	if now==below:
+		return
+	below = now
+	light.hour = -1.0
+	for thing in [vista,meadow,camera.get_node_or_null("Sky")]:
+		if thing:
+			thing.visible = not now
+	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR
+	light.env.background_color = Color.BLACK
 
 func play_as(body: String):
 	hero.set_body(body)

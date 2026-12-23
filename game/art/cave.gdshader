@@ -10,6 +10,7 @@ uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform vec3 mouth = vec3(0., -1000., 0.);
 uniform vec2 way_out = vec2(0., 1.);
 uniform float gain = 8.5;
+uniform float clay = 0.; // the hive's mouth (0.49) is dug in red earth
 uniform vec3 hint = vec3(.42, .49, .62);
 global uniform vec3 air_fill;
 varying vec3 world;
@@ -41,6 +42,11 @@ void fragment() {
 		tone *= vec3(.80, .80, .84);
 		ROUGHNESS = .92;
 		SPECULAR = .15;
+	}
+	if (clay > .5) {
+		float worked = texture(grain, vec2(dot(world.xz, vec2(-facing.z, facing.x)) * .2, world.y * .33)).r;
+		vec3 earth = mix(vec3(.11, .052, .032), vec3(.42, .25, .15), .3 + .6 * worked);
+		tone = mix(tone * vec3(1.15, .80, .60), earth, COLOR.a < .5 ? .35 : .8);
 	}
 	ALBEDO = tone * COLOR.rgb;
 	vec2 from = world.xz - mouth.xz;
