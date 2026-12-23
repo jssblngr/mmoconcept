@@ -37,7 +37,7 @@ anti_aliasing/quality/msaa_3d=1
 
 air_haze={
 "type": "vec3",
-"value": Vector3(0.54, 0.65, 0.7)
+"value": Vector3(0.76, 0.83, 0.85)
 }
 air_fill={
 "type": "vec3",
@@ -50,6 +50,30 @@ air_sun={
 air_road={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
+}
+air_zenith={
+"type": "vec3",
+"value": Vector3(0.44, 0.61, 0.78)
+}
+air_dim={
+"type": "vec3",
+"value": Vector3(0.46, 0.55, 0.69)
+}
+air_lamp={
+"type": "vec3",
+"value": Vector3(1.03, 0.89, 0.7)
+}
+air_toward={
+"type": "vec3",
+"value": Vector3(-0.695, 0.656, 0.295)
+}
+air_moon={
+"type": "vec4",
+"value": Vector4(0, 1, 0, 0)
+}
+air_age={
+"type": "float",
+"value": 3.14159
 }
 sea_state={
 "type": "vec4",

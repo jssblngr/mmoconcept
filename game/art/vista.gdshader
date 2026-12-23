@@ -4,7 +4,6 @@ render_mode cull_disabled;
 // paint is clear (alpha 0) where there is water.
 uniform sampler2D paint : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D coverage : filter_nearest, repeat_disable;
-uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform bool seam = false;
 varying vec3 world;
 #include "res://art/water.gdshaderinc"
@@ -21,20 +20,17 @@ void fragment() {
 	vec3 color = land.rgb;
 	float wet = 1. - smoothstep(.35, .65, land.a);
 	if (wet > .01) {
-		vec2 field = world.xz * vec2(1., -1.);
-		vec2 dx = dFdx(field);
-		vec2 dy = dFdy(field);
+		vec2 p = world.xz;
+		float span = max(length(dFdx(p)), length(dFdy(p)));
 		vec3 from = normalize(world - CAMERA_POSITION_WORLD);
-		float slant = sea_slant(from);
-		vec3 sea = deep_sea(sea_ripple(grain, field, dx, dy)) * .96;
+		vec4 here = water_at(p);
+		vec3 sea = deep_sea(p, from, span, mix(.35, 1., smoothstep(0., .5, here.w)) * sea_state.z);
 		// Surf along a coast too far away to have its tiles.
-		vec4 here = water_at(world.xz);
 		float to_shore = here.z + FLOOD * sea_state.y * tidal(here.w);
-		float foam = surf_foam(to_shore, world.xz, here.w) * .7 * smoothstep(1400., 500., distance(world, CAMERA_POSITION_WORLD));
-		sea = mix(sea, vec3(.62, .70, .68), foam);
-		slant *= 1. - foam;
-		color = mix(land.rgb, sea * (1. - slant), wet);
-		EMISSION = (air_haze * slant * .8 + sea_road(grain, field, dx, dy, from) * (1. - foam)) * wet;
+		float white = surf_foam(to_shore, p, here.w) * .7 * smoothstep(1400., 500., distance(world, CAMERA_POSITION_WORLD));
+		sea = mix(sea, vec3(.66, .74, .73) * daylit(vec3(0., 1., 0.)), white);
+		color = land.rgb * (1. - wet);
+		EMISSION = sea * wet;
 	}
 	ALBEDO = color;
 	ROUGHNESS = 1.0;

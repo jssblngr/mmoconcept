@@ -2,6 +2,8 @@
 
 Two libraries of free third-party assets, added for the world workshop and later interface work, merged into 0.40.1 as new files only. **Nothing in the game uses them yet**; they sit beside the game until a milestone wires them in.
 
+**In the ground since 0.48.** `shingle` is the pebble bed under all water ([clear water](technical-architecture.md#048--clear-water)).
+
 **On main since 0.40.1.** Nothing on main used `game/icons` or `game/art/textures` before, so no path collides. The workshop's painted ground does not read these textures: it reads only `game/world/tiles/<tile>_ground.png` and `_height.png` (the six colours in `world/ground-colours.png`), and its bake lists props only from `game/props`, so the texture folder changes no bake and no prop list. The workshop's ground is still drawn by `world/ground.gdshader`; using these surfaces there would be a later change.
 
 | Library | Where | Count | Size in Git | Licence |

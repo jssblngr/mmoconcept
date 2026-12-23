@@ -1,5 +1,7 @@
-// How the Reach's water moves (0.45), the same near (world/ground.gdshader)
-// and far (art/vista.gdshader).
+// How the Reach's water moves (0.45), the same for its surface
+// (world/water.gdshader), its bed (world/ground.gdshader), whatever stands or
+// swims in it (art/sunken.gdshader, art/fish.gdshader) and far away
+// (art/vista.gdshader).
 //
 // water_map is worked out once from the real banks (tools/penobay/water.py):
 // the river's current, the distance to the shore and how open the coast is.
@@ -10,8 +12,6 @@
 // sea_height) for boats and waders. Change both together.
 #include "res://art/sea.gdshaderinc"
 uniform sampler2D water_map : filter_linear, repeat_disable;
-// x seconds, y how far the tide is in (0 to 1), z the strength of the swell.
-global uniform vec4 sea_state;
 
 const vec4 REACH_MAP = vec4(384., 1728., 2112., 4800.); // west, south, wide, long
 const float OMEGA = .9666;      // one wave every 6.5 seconds
@@ -84,21 +84,6 @@ float surf_runup(vec2 p, float open, float ragged) {
 	return max(open, 0.) * (.35 + (RUNUP + ragged * 2.4) * tongue);
 }
 
-// Foam as torn lace: a web of threads that fills in as there is more of it.
-// web is 1 along the threads and falls to 0 in the middle of the holes.
-float foam_web(sampler2D noise, vec2 field, vec2 dx, vec2 dy) {
-	float wide = textureGrad(noise, field * .031, dx * .031, dy * .031).r;
-	vec2 bent = field + (wide - .5) * 5.;
-	float a = textureGrad(noise, bent * .052, dx * .1, dy * .1).r;
-	float b = textureGrad(noise, bent * vec2(-.083, .079) + .37, dx * .15, dy * .15).r;
-	float threads = max(1. - abs(2. * a - 1.) * 3.4, .86 - abs(2. * b - 1.) * 3.);
-	return clamp(threads * .72 + wide * .34, 0., 1.);
-}
-
-float lace(float web, float cover) {
-	return smoothstep(1.02 - cover, 1.30 - cover * .9, web) * smoothstep(0., .08, cover);
-}
-
 // How much of the surf is white at a point: the breaking crest, then the foam
 // it leaves behind thinning to threads before the next one comes.
 float surf_foam(float to_shore, vec2 p, float open) {
@@ -107,39 +92,43 @@ float surf_foam(float to_shore, vec2 p, float open) {
 	float breaking = smoothstep(15., 8.5, to_shore) * smoothstep(-.6, .8, to_shore);
 	// 0 as the crest arrives, 1 just before the next.
 	float age = fract((phase - .75) / 6.28318);
-	float front = smoothstep(0., .025, age) * exp(-age * 9.);
-	float left = smoothstep(0., .06, age) * (1. - age) * (1. - age) * smoothstep(13., 4., to_shore);
-	return clamp((front * .85 + left * .50) * breaking * sets * smoothstep(.0, .5, open + .1), 0., 1.) * min(sea_state.z, 1.05);
+	float front = smoothstep(0., .05, age) * exp(-age * 8.);
+	float left = smoothstep(0., .06, age) * (1. - age) * (1. - age) * smoothstep(14., 3., to_shore);
+	return clamp((front * .95 + left * .62) * breaking * sets * smoothstep(.0, .5, open + .1), 0., 1.) * min(sea_state.z, 1.05);
 }
 
-// Noise drawn out along the current and carried by it. Two copies take turns,
-// each starting over while the other is seen, so it flows without end.
-// x the long streaks, y the chop between them, z how the surface leans across.
-vec3 river_grain(sampler2D noise, vec2 field, vec2 flow, vec2 dx, vec2 dy) {
-	float speed = length(flow);
-	vec2 along = flow / max(speed, .05);
-	vec2 across = vec2(-along.y, along.x) * .30;
-	along *= .14 + .12 * speed;
-	// Broad and smooth: a sharp change here would crumple the current.
-	float offset = textureLod(noise, field * .0045, 4.).r * 1.6;
-	vec3 total = vec3(0.);
-	vec2 gx = dx * .26;
-	vec2 gy = dy * .26;
-	for (int k = 0; k < 2; k++) {
-		float turn = fract(sea_state.x / 2.4 + offset + float(k) * .5);
-		vec2 at = field - flow * (turn - .5) * 2.4 + float(k) * vec2(7.3, 3.1);
-		// Most of the weight in the middle, or the ends would show as echoes.
-		float sum = 0.;
-		for (int i = -4; i <= 4; i++) sum += textureGrad(noise, (at + along * (float(i) + float(k) * .5)) * .068, gx, gy).r * (5. - abs(float(i)));
-		float left = textureGrad(noise, (at + across) * .068, gx * 2., gy * 2.).r;
-		float right = textureGrad(noise, (at - across) * .068, gx * 2., gy * 2.).r;
-		total += vec3(sum / 25., textureGrad(noise, at * .11, gx, gy).r, (left - right) * 1.4) * (1. - abs(2. * turn - 1.));
-	}
-	// Averaging flattens the noise. Stretch it again.
-	return vec3(clamp((total.x - .5) * 2.6 + .5, 0., 1.), total.yz);
+// ------------------------------------------------------------ the bed (0.48)
+
+// How far the bed lies under the painted ground, which is where the surface
+// of a pond or river is. Drawing only: nobody's feet go by it. Beaches shelve
+// gently, river banks fall away.
+float bed_drop(vec4 w) {
+	float out_ = max(w.z, 0.);
+	float sea = min(out_ * .078 + out_ * out_ * .0009, 4.2);
+	float river = 1.35 * (1. - exp(-out_ * .22));
+	return mix(river, sea, tidal(w.w));
 }
 
-// Light lost on the way to the bed and back: red first.
-vec3 through(float depth) {
-	return exp(-depth * vec3(2.1, .72, .62));
+// The water's own colour, seen through this much of it: green over the shallows,
+// deep teal out to sea, darker where a river runs.
+vec3 water_body(float depth, vec4 w) {
+	float tide = tidal(w.w);
+	return mix(mix(GREEN, BROOK, smoothstep(.15, .6, length(w.xy)) * (1. - tide)), DEEP, smoothstep(.8, 4.2, depth) * mix(.45, 1., tide));
+}
+
+// Where someone has painted a new pond, or filled one in, since the map was
+// made, trust the paint. painted: how much of this place is water, by the
+// ground pictures; rock: how much of it is cliff, which stands clear.
+vec4 trusting(vec4 w, float painted, float rock) {
+	if (painted > .8 && w.z < -2.) w.z = 6.;
+	if (painted < .2 && w.z > 2.) w.z = -9.;
+	w.z -= 14. * rock * (1. - painted);
+	return w;
+}
+
+// How far inside the water's edge a point is, in metres: negative is dry.
+// still is measured from where the tide stands now; torn frays the edge.
+float water_edge(float still, vec2 p, float open, vec2 torn) {
+	float ragged = (torn.x - .5) * 1.1 + (torn.y - .5) * .5;
+	return still + surf_runup(p, open, ragged) + ragged * .8 + .07 * sin(sea_state.x * .9 + p.x * .9 - p.y * .7) * (1. - min(open * 4., 1.));
 }

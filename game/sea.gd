@@ -12,6 +12,7 @@ extends Node
 # sees the same one and it can be learned: in at three, out at nine.
 
 const Ground = preload("res://world/ground.gd")
+const Clock = preload("res://clock.gd")
 const HIGH := 3.0            # hours, night and afternoon
 const OMEGA := .9666
 const LOW := -.45
@@ -22,8 +23,14 @@ const SHELF := .03
 const WADE := .34            # how deep a traveller stands in open water
 # Where a sandbar carries the way across instead: Seren's causeway. x, n, radius.
 const BAR := Vector3(1440,6020,34)
-const RINGS := 10            # ripples kept for those who wade nearby
 const MAP := Rect2(384,1728,2112,4800)
+# The wind's waves (0.48, art/waves.gdshader): how many, the metres one picture
+# of them covers, their longest and shortest, and how steep they are together.
+const SIZE := 256
+const LONG := {"count":18,"tile":17.0,"from":17.0,"to":1.5,"steep":.30,"spread":1.25}
+const SHORT := {"count":26,"tile":4.3,"from":1.45,"to":.13,"steep":.40,"spread":1.9}
+const WIND := .22            # radians south of east: the way the waves go
+const HOUR := 3600.0         # `seconds` starts over then, and every wave with it
 
 var coast
 var seconds := 0.0
@@ -31,9 +38,12 @@ var tide := .9
 var swell := 1.0
 var chart: Image
 var boats := []              # [node, where it was put]
-var rings: Array[MeshInstance3D] = []
-var _next := 0
-var _strides := {}           # traveller -> where the last ripple was left
+var ripples                  # ripples.gd
+var fish                     # fish.gd
+var piles := []              # [place, how the water stood there last]
+var _strides := {}           # traveller -> where they last pushed the water
+var _sunk: ShaderMaterial
+var _pile := 0
 
 # How far in the tide is at an hour of the world's day, 0 (out) to 1 (in).
 static func tide_at(hour: float) -> float:
@@ -47,27 +57,71 @@ func build(owner_):
 	if coast.stream:
 		coast.stream.coverage_changed.connect(gather)
 		gather()
-	var ripple := QuadMesh.new()
-	ripple.orientation = PlaneMesh.FACE_Y
-	ripple.size = Vector2(1.7,1.7)
-	for i in RINGS:
-		var ring := MeshInstance3D.new()
-		ring.mesh = ripple
-		ring.material_override = ShaderMaterial.new()
-		ring.material_override.shader = preload("res://art/ripple.gdshader")
-		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		ring.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		ring.visible = false
-		ring.set_meta("born",-9.0)
-		add_child(ring)
-		rings.append(ring)
+	if DisplayServer.get_name()!="headless":
+		ripples = preload("res://ripples.gd").new()
+		ripples.name = "Ripples"
+		add_child(ripples)
+		ripples.build()
+	fish = preload("res://fish.gd").new()
+	fish.name = "Fish"
+	add_child(fish)
+	fish.build(self)
+	raise_wind()
+	var lagoon = coast.lagoon_view
+	if lagoon and lagoon.bar:
+		# Seren's sandbar and its stones come up through the water.
+		for part in [lagoon.bar]+lagoon.steps:
+			sink(part,part,Vector2(part.position.x,-part.position.z))
 
 # Boats on the water near by. One drawn up on the sand stays where it is.
 func gather():
 	boats = boats.filter(func(b): return is_instance_valid(b[0]) and b[0].is_inside_tree())
+	piles = piles.filter(func(d): return is_instance_valid(d[2]) and d[2].is_inside_tree())
 	for tile in coast.stream.shown.values():
 		if not tile.is_queued_for_deletion():
+			if not tile.has_meta("soaked"):
+				tile.set_meta("soaked",true)
+				soak(tile)
 			moor(tile)
+
+# Whatever stands in the water shows through it, dimmer the deeper it goes
+# (art/sunken.gdshader).
+func soak(node: Node):
+	for child in node.get_children():
+		if child.name=="Ground":
+			continue
+		if child is Node3D and child.scene_file_path!="":
+			var p := Vector2(child.global_position.x,-child.global_position.z)
+			if chart_at(p).z<-1.5 or child.global_position.y>2.5:
+				continue
+			for part in ([child] if child is GeometryInstance3D else [])+child.find_children("*","GeometryInstance3D",true,false):
+				sink(part,child,p)
+			if child.get("above")!=null and child.get("style")=="pier":
+				stand(child)
+		elif not child is GeometryInstance3D:
+			soak(child)
+
+func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
+	var box: AABB = part.global_transform*part.get_aabb()
+	if box.position.y>.2 or part.material_overlay:
+		return
+	if not _sunk:
+		_sunk = ShaderMaterial.new()
+		_sunk.shader = preload("res://art/sunken.gdshader")
+		_sunk.render_priority = -110
+		Ground.wet(_sunk)
+	part.material_overlay = _sunk
+	part.set_instance_shader_parameter("laid",clampf(prop.global_position.y,LOW,.4) if tidal(chart_at(p).w)<=0 else LOW)
+
+# Where a pier's piles meet the water (world/pieces/jetty.gd).
+func stand(pier: Node3D):
+	var rows := maxi(2,roundi((pier.length-pier.gangway-.7)/3.5)+1)
+	for i in rows:
+		for side in [-1,1]:
+			var at: Vector3 = pier.global_transform*Vector3(side*(pier.width*.5+.16),0,lerpf(-pier.length*.5+.35,pier.length*.5-pier.gangway-.35,float(i)/(rows-1)))
+			var p := Vector2(at.x,-at.z)
+			if chart_at(p).z>-5:
+				piles.append([p,0.0,pier])
 
 func moor(node: Node):
 	for child in node.get_children():
@@ -80,30 +134,153 @@ func moor(node: Node):
 		elif child.scene_file_path=="" and not child is GeometryInstance3D:
 			moor(child)
 
+# Two small pictures drawn afresh each frame that every water surface reads:
+# how the waves slope, and how they gather light on the bed.
+func raise_wind():
+	if DisplayServer.get_name()=="headless":
+		return
+	var waves := painted("Waves",false)
+	var glare := painted("Glare",true)
+	Ground.stir(waves,glare)
+	var others: Array = [fish.body.material_override]
+	if coast.vista:
+		others.append_array(coast.vista.seas)
+	for mat in others:
+		mat.set_shader_parameter("waves",waves)
+
+func painted(name_: String,glare: bool) -> Texture2D:
+	var view := SubViewport.new()
+	view.name = name_
+	view.size = Vector2i(SIZE,SIZE)
+	view.disable_3d = true
+	view.transparent_bg = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var paper := ColorRect.new()
+	paper.size = Vector2(SIZE,SIZE)
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://art/waves.gdshader")
+	mat.set_shader_parameter("glare",glare)
+	for part in [["long_",LONG],["short_",SHORT]]:
+		var made := blow(part[1])
+		mat.set_shader_parameter(part[0],made[0])
+		mat.set_shader_parameter(part[0].trim_suffix("_")+"_rate",made[1])
+	paper.material = mat
+	view.add_child(paper)
+	add_child(view)
+	return view.get_texture()
+
+# A spread of waves going roughly downwind, each at the speed its length gives
+# it on deep water, with the skin of the water pulling on the smallest. The
+# same ones every time, and all of them whole within HOUR.
+static func blow(sort: Dictionary) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 49+int(sort.count)
+	var waves := PackedVector4Array()
+	var rates := PackedFloat32Array()
+	var total := 0.0
+	while waves.size()<sort.count:
+		var share: float = (waves.size()+rng.randf())/sort.count
+		var length: float = sort.from*pow(sort.to/sort.from,share)
+		var way := WIND+(rng.randf()+rng.randf()-1.0)*float(sort.spread)
+		var across := Vector2(roundf(cos(way)*sort.tile/length),roundf(sin(way)*sort.tile/length))
+		if across==Vector2.ZERO or waves.has(Vector4(across.x,across.y,0,0)):
+			continue
+		var k: float = across.length()*TAU/sort.tile
+		var steep := lerpf(1.0,.75,share)
+		total += steep*steep*.5
+		waves.append(Vector4(across.x,across.y,steep,rng.randf()*TAU))
+		rates.append(roundf(sqrt(9.81*k+.000074*k*k*k)*HOUR/TAU)*TAU/HOUR)
+	for i in waves.size():
+		waves[i].z *= sort.steep*.42/sqrt(total)
+	return [waves,rates]
+
 func advance(hour: float,dt: float):
-	seconds = fmod(seconds+dt,3600.0)
+	seconds = fmod(seconds+dt,HOUR)
 	tide = tide_at(hour)
 	# The wind gets up a little toward evening.
 	swell = .88+.18*sin((hour-13.0)*TAU/24.0)
 	RenderingServer.global_shader_parameter_set("sea_state",Vector4(seconds,tide,swell,0))
 	for boat in boats:
 		if is_instance_valid(boat[0]):
-			ride(boat[0],boat[1])
-	for ring in rings:
-		var age: float = seconds-ring.get_meta("born")
-		ring.visible = age>=0 and age<1.6
-		if ring.visible:
-			ring.material_override.set_shader_parameter("age",age/1.6)
-			ring.position.y = ring.get_meta("ground")+rise(ring.get_meta("at"),ring.get_meta("ground"))+.03
+			ride(boat[0],boat[1],dt)
+	fish.advance(hour,dt)
+	if ripples:
+		wash(dt)
+		ripples.advance(coast.motion.point,FLOOD*tide,dt)
+		light_up(hour)
 
-func ride(boat: Node3D,moored: Transform3D):
+# The swell climbs and falls round every pile, and sends a ring out from it.
+func wash(dt: float):
+	if piles.is_empty() or dt<=0:
+		return
+	for i in mini(6,piles.size()):
+		_pile = (_pile+1)%piles.size()
+		var pile: Array = piles[_pile]
+		if pile[0].distance_to(coast.motion.point)>18:
+			continue
+		var now := height(pile[0])
+		var rose: float = now-pile[1]
+		pile[1] = now
+		if absf(rose)<.2:
+			ripples.drop(pile[0],.26,clampf(rose*.5,-.03,.03))
+
+# What the surface mirrors besides the sky: the fires and lanterns near by, and
+# the moon. The painted moon keeps low over the horizon (daylight.gd), where
+# the play camera never looks, so the water has one of its own that crosses the
+# same view: up from the right as the moon rises, nearest at its highest, and
+# away to the left. It is the same moon, with the same phase, and it goes as
+# the view opens and the painted one comes into sight.
+const MOON_NEAR := 40.0      # degrees up at its highest: a little below the traveller
+const MOON_FAR := 27.0
+const MOON_SWING := 15.0
+# Where it is seen (x, y, z) and how bright (w).
+func moon_seen(hour: float) -> Vector4:
+	var angle_: float = Clock.moon_angle(hour,coast.clock.moon)/Clock.UP
+	var up := maxf(1.0-smoothstep(.86,1.0,absf(angle_)),0.0)
+	var lift: float = coast.vista.lift if coast.vista else 0.0
+	var bright: float = Clock.dark(hour)*up*(1.0-smoothstep(.0,.35,lift))*(1.0-coast.light.shelter)
+	var climb := deg_to_rad(lerpf(MOON_FAR,MOON_NEAR,cos(clampf(angle_,-1,1)*PI*.5)))
+	var turn := deg_to_rad(coast.VIEWS[coast.view_index]+angle_*MOON_SWING)
+	return Vector4(-sin(turn)*cos(climb),sin(climb),-cos(turn)*cos(climb),bright)
+
+func light_up(hour: float):
+	var skin := Ground.surface()
+	RenderingServer.global_shader_parameter_set("air_moon",moon_seen(hour))
+	RenderingServer.global_shader_parameter_set("air_age",coast.clock.moon/Clock.MONTH*TAU)
+	var near := []
+	if coast.lamps:
+		for slot in coast.lamps.slots:
+			var lamp: OmniLight3D = slot.lamp
+			if lamp.visible and lamp.global_position.y<9 and chart_at(Vector2(lamp.global_position.x,-lamp.global_position.z)).z>-14:
+				near.append(lamp)
+	var places := PackedVector4Array()
+	var looks := PackedVector4Array()
+	places.resize(4)
+	looks.resize(4)
+	for i in mini(near.size(),4):
+		var at: Vector3 = near[i].global_position
+		var c: Color = near[i].light_color
+		places[i] = Vector4(at.x,at.y,at.z,clampf(near[i].light_energy*.42,0,1.6))
+		looks[i] = Vector4(c.r,c.g,c.b,0)
+	skin.set_shader_parameter("lamps",places)
+	skin.set_shader_parameter("lamp_looks",looks)
+
+func ride(boat: Node3D,moored: Transform3D,dt:=0.0):
 	var p := Vector2(moored.origin.x,-moored.origin.z)
 	var here := height(p)
 	var east := height(p+Vector2(1.2,0))-height(p-Vector2(1.2,0))
 	var north := height(p+Vector2(0,1.2))-height(p-Vector2(0,1.2))
 	var up := Vector3(-east/2.4,1,north/2.4).normalized()
 	var lean := Basis(Quaternion(Vector3.UP,up.slerp(Vector3.UP,.45)))
+	var was := boat.global_position.y
 	boat.global_transform = Transform3D(lean*moored.basis,moored.origin+Vector3.UP*(here-LOW))
+	# Its hull slaps the water at either end as it goes.
+	if ripples and dt>0 and p.distance_to(coast.motion.point)<20:
+		var fell := was-boat.global_position.y
+		if absf(fell)<.1:
+			var along := Vector2(boat.global_basis.z.x,-boat.global_basis.z.z).normalized()
+			var end := 1.0 if Engine.get_process_frames()%2 else -1.0
+			ripples.drop(p+along*end*1.5,.8,clampf(fell*.8,-.03,.03))
 
 # ---------------------------------------------------------------- the surface
 
@@ -160,30 +337,31 @@ func footing(p: Vector2,ground: float) -> float:
 	var w := chart_at(p)
 	return rise(p,ground)-WADE*smoothstep(0.0,5.0,w.z)
 
+# How far the bed lies under still water, as bed_drop in water.gdshaderinc.
+static func bed(w: Vector4) -> float:
+	var out := maxf(w.z,0)
+	return lerpf(1.35*(1.0-exp(-out*.22)),minf(out*.078+out*out*.0009,4.2),tidal(w.w))
+
 # Whether the sea ever covers this place: beach plants keep above it.
 func floods(p: Vector2) -> bool:
 	var w := chart_at(p)
 	return w.w>.02 and w.z>-(FLOOD+1.2+RUNUP*.6*w.w)*tidal(w.w)
 
-# Ripples spread from whoever walks through water.
+# Whoever walks through water pushes it before them, harder the faster they
+# go, and leaves a wake.
 func wade(who: Object,p: Vector2,ground: float):
-	if ground>LOW+RANGE+.2 or rings.is_empty():
+	if not ripples or ground>LOW+RANGE+.2:
 		return
 	var w := chart_at(p)
 	if w.z+FLOOD*tide*tidal(w.w)<.4:
 		return
-	var last: Vector2 = _strides.get(who.get_instance_id(),Vector2.INF)
-	if last.is_finite() and last.distance_to(p)<.85:
-		return
-	if not last.is_finite():
-		_strides[who.get_instance_id()] = p
-		return
+	var id := who.get_instance_id()
+	var last: Vector2 = _strides.get(id,Vector2.INF)
 	if _strides.size()>64:
 		_strides.clear()
-	_strides[who.get_instance_id()] = p
-	var ring := rings[_next]
-	_next = (_next+1)%RINGS
-	ring.set_meta("born",seconds)
-	ring.set_meta("ground",ground)
-	ring.set_meta("at",p)
-	ring.position = Vector3(p.x,ground,-p.y)
+	_strides[id] = p
+	var gone := last.distance_to(p)
+	if last.is_finite() and gone>.004 and gone<1.0:
+		# One foot, then the other.
+		var side := (p-last).orthogonal().normalized()*.13*signf(sin(seconds*11.0))
+		ripples.drop(p+side,.30,clampf(gone*.30,0,.036))

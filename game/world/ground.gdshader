@@ -12,6 +12,8 @@ render_mode cull_disabled;
 uniform sampler2D kinds : filter_nearest, repeat_disable;
 uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
+uniform sampler2D shingle : source_color, repeat_enable, filter_linear_mipmap;
+uniform sampler2D glare : repeat_enable, filter_linear; // art/waves.gdshader
 #include "res://world/room.gdshaderinc"
 uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
@@ -22,22 +24,24 @@ varying vec3 facing;
 #include "res://art/water.gdshaderinc"
 #include "res://art/cliff.gdshaderinc"
 
+// How far the water's surface stands over the ground here.
+varying float over;
+
 void vertex() {
 	local = UV;
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = NORMAL;
-	// The ground is laid at low tide. The sea lifts its own surface here, and
-	// lies still in the distance, where vista.gd takes over.
-	vec4 here = water_at(world.xz);
-	if (PROJECTION_MATRIX[3][3] == 0.) {
+	// The ground pictures say where the water's surface lies when it is low.
+	// The bed is laid under that, and water.gdshader draws the surface.
+	int k = int(texelFetch(kinds, clamp(ivec2(UV / pixel_size), ivec2(0), textureSize(kinds, 0) - 1), 0).r * 255. / 40. + .5);
+	vec4 here = trusting(water_at(world.xz), k == 4 || k == 6 ? 1. : 0., k == 5 ? 1. : 0.);
+	over = 0.;
+	if (world.y < 1. || here.z > 0.) {
 		float lively = 1. - smoothstep(55., 95., distance(world, CAMERA_POSITION_WORLD));
-		float lift = water_level(world.y, here, world.xz, lively) - world.y;
-		VERTEX.y += lift;
-		world.y += lift;
-	} else if (world.y < .1 && here.w > .01) {
-		// The sun's shadow map, seen without perspective: hold the sea well
-		// under itself, or waves would throw hard shadows on one another.
-		VERTEX.y -= smoothstep(-10., -2., here.z);
+		float drop = bed_drop(here);
+		over = water_level(world.y, here, world.xz, lively) - world.y + drop;
+		VERTEX.y -= drop;
+		world.y -= drop;
 	}
 }
 
@@ -72,10 +76,11 @@ vec4 surface(int k, vec2 field, vec2 dx, vec2 dy, float span) {
 	float g = textureGrad(grain, field * .09, dx * .09, dy * .09).r;
 	float fine = textureGrad(grain, field * .6, dx * .6, dy * .6).r;
 	if (k == 4 || k == 6) {
-		// The bed: sand and small stones. The water over it comes later.
-		vec3 bed = mix(vec3(.50, .43, .30), vec3(.66, .57, .41), smoothstep(.3, .7, g)) * (.88 + .2 * fine);
-		vec3 s = stones(field * 1.4, .22);
-		return vec4(mix(bed, mix(vec3(.30, .29, .26), vec3(.52, .48, .41), s.y), smoothstep(.0, .25, s.x) * .8), .30);
+		// The bed: rounded shingle, with sand lying over it in drifts.
+		vec3 stone = textureGrad(shingle, field * .37, dx * .37, dy * .37).rgb;
+		vec3 silt = mix(vec3(.34, .29, .20), vec3(.60, .52, .37), smoothstep(.25, .75, g)) * (.86 + .24 * fine);
+		float drift = smoothstep(.40, .62, textureGrad(grain, field * .055, dx * .055, dy * .055).r + .25 * (.45 - stone.g));
+		return vec4(mix(stone * vec3(1.18, 1.10, .92), silt, drift), .30);
 	}
 	vec2 meadow = abs(mod(field, vec2(17., 44.)) - vec2(8.5, 22.)) + vec2(12., 0.);
 	vec3 turf = textureGrad(causeway, meadow / 48. + .5, dx / 48., dy / 48.).rgb;
@@ -129,6 +134,14 @@ void fragment() {
 	vec2 dx = dFdx(field);
 	vec2 dy = dFdy(field);
 	float span = max(length(dFdx(world)), length(dFdy(world)));
+	vec4 here = water_at(world.xz);
+	float under = max(over, 0.);
+	vec2 slope = vec2(0.);
+	if (under > .02) {
+		// Seen through moving water, everything on the bed wavers.
+		slope = wave_slopes(world.xz, vec2(.35, .8), span);
+		field += slope * vec2(1., -1.) * min(under, 1.6) * .42;
+	}
 	// Roughen the lines between kinds, but not where the next tile takes over.
 	vec2 inner = min(local, vec2(textureSize(kinds, 0)) * pixel_size - local);
 	float loose = smoothstep(0., 2.5, min(inner.x, inner.y));
@@ -171,97 +184,39 @@ void fragment() {
 	float rough = 1.;
 	float shine = .2;
 
-	vec4 here = water_at(world.xz);
 	float open = max(here.w, 0.);
 	float tide = tidal(here.w);
-	// The painted ground has the last word. Where someone has painted a new
-	// pond or filled one in since the map was made, trust the paint.
-	float shore = here.z;
-	if (water > .8 && shore < -2.) shore = 6.;
-	if (water < .2 && shore > 2.) shore = -9.;
-	// Rock stands clear of the sea at its foot.
-	shore -= 14. * share[5] * (1. - water);
+	// The painted ground has the last word (trusting, in water.gdshaderinc).
+	float shore = trusting(here, water, share[5]).z;
 	if (water > .02 || shore > -FLOOD * tide - (RUNUP + 1.4) * open - 4.5) {
-		float ragged = fray.x + wander.y * 1.4;
+		vec2 torn = vec2(texture(foam, world.xz * .061).a, texture(foam, world.xz * .17 + .3).b);
 		float still = shore + FLOOD * sea_state.y * tide;
-		float reach = still + surf_runup(world.xz, open, ragged) + ragged * .9;
-		// Pond and river edges stay where they were painted.
-		reach = max(reach, (water - .5) * 1.6);
+		float edge = water_edge(still, world.xz, open, torn);
 		// Sand stays dark where a wave has just been, and damp to the tide mark.
-		float damp = smoothstep(-(RUNUP + 1.2) * open - .9, -(RUNUP - 1.6) * open - .2, still + ragged) * tide;
-		damp = max(damp, smoothstep(-.75, -.1, reach));
-		color *= mix(vec3(1.), vec3(.60, .57, .55), damp);
-		rough = mix(rough, .42, damp * tide);
+		float damp = smoothstep(-(RUNUP + 1.2) * open - .9, -(RUNUP - 1.6) * open - .2, still + torn.x - .5) * tide;
+		damp = max(damp, smoothstep(-.95, -.05, edge));
+		color *= mix(vec3(1.), mix(vec3(.74, .70, .65), vec3(.60, .56, .52), tide), damp);
+		rough = mix(rough, .38, damp * tide);
+		shine = mix(shine, .5, damp * tide);
 		// What the last high water left behind: a broken line of weed.
-		float weed = open * smoothstep(.75, .0, abs(shore + FLOOD + 2.6 + wander.x * 3.)) * step(.5, texture(grain, field * .33).r + fray.y * .5);
-		color = mix(color, vec3(.17, .15, .08), clamp(weed, 0., .8) * (1. - water));
+		float weed = open * smoothstep(1.1, .1, abs(shore + FLOOD + 2.6 + wander.x * 3.)) * smoothstep(.40, .62, texture(foam, world.xz * .21 + .5).r) * smoothstep(.42, .60, texture(foam, world.xz * .083).a);
+		color = mix(color, vec3(.20, .17, .09), clamp(weed, 0., .75) * (1. - water));
 
-		float wet = smoothstep(.0, .22, reach);
-		if (wet > .003) {
-			// Close by only: far off the sea must match vista.gd's.
-			float near = 1. - smoothstep(60., 130., distance(world, CAMERA_POSITION_WORLD));
-			vec3 from = normalize(world - CAMERA_POSITION_WORLD);
-			float speed = length(here.xy);
-			float river = smoothstep(.12, .5, speed);
-			float ripple = sea_ripple(grain, field, dx, dy);
-			float froth = textureGrad(grain, field * .23 - vec2(0., TIME * .02), dx * .3, dy * .3).r;
-			float height = sea_height(still, world.xz, open);
-			float depth = max(reach * .055, still * .10 + height * .5);
-			vec3 body = deep_sea(ripple) * .96;
-			float foam = 0.;
-			vec2 rush = vec2(0.);
-			if (open > .01) {
-				float web = foam_web(grain, field + vec2(sin(TIME * .31), cos(TIME * .23)) * .5, dx, dy);
-				foam = lace(web, surf_foam(still, world.xz, open));
-				// The lip of each tongue as it slides up the sand.
-				float lip = smoothstep(.0, .12, reach) * smoothstep(.75, .16, reach);
-				foam = max(foam, lip * (.35 + .75 * froth) * smoothstep(.02, .3, open));
-				// Light comes through the top of a wave about to break.
-				body += vec3(.05, .16, .13) * smoothstep(.10, .42, height) * near;
-				body *= 1. - .12 * smoothstep(.02, -.14, height) * near;
-			} else {
-				float lap = smoothstep(.0, .14, reach) * smoothstep(.62, .2, reach + .22 * sin(TIME * .9 + field.x * .3 + field.y * .2));
-				foam = lap * (.25 + .6 * froth) * (1. - river * .4);
+		float depth = max(under, max(edge, 0.) * .045);
+		if (depth > .004) {
+			// Down to the bed and back up to the eye.
+			vec3 clear = through(depth * 1.7);
+			// Ripples gather the light into a net that plays over the bed.
+			float play = smoothstep(.03, .45, depth) * exp(-depth * .6) * (1. - smoothstep(.05, .22, span)) * min(air_lamp.g * 1.3, 1.);
+			if (play > .01) {
+				vec2 at = world.xz + air_toward.xz * depth / max(air_toward.y, .3);
+				vec2 net = vec2(textureLod(glare, at / SHORT_TILE, 0.).r, textureLod(glare, ASKEW * at / (SHORT_TILE * 1.47) + .17, 0.).g);
+				color *= 1. + (net.x + net.y + net.x * net.y * 5. - .82) * play;
 			}
-			if (river > .0) {
-				vec2 run = vec2(here.x, -here.y);
-				vec3 streak = river_grain(grain, field, run, dx, dy);
-				float quick = smoothstep(1.2, 3.6, speed);
-				body = mix(body, mix(vec3(.035, .150, .160), vec3(.19, .41, .37), smoothstep(.18, .86, streak.x)), river);
-				float torrent = clamp(-here.w * 1.15 + quick * .20, 0., 1.);
-				foam = max(foam, lace(streak.x * .88 + (streak.y - .5) * .4, torrent * .72) * river);
-				rush = vec2(-run.y, run.x) * vec2(1., -1.) / max(speed, .05) * streak.z * (.35 + .55 * quick) * river;
-				depth = max(depth, .5 * river * smoothstep(0., 4., still));
-			}
-			vec3 clear = through(depth * 1.6);
-			vec3 seen = color * clear + body * (1. - clear);
-			foam *= mix(.88, .60, 1. - near) * wet;
-			// Foam is thick and white in the middle, thin and sea-coloured at
-			// its edges, with its own soft hollows.
-			vec3 white = mix(vec3(.50, .63, .62), vec3(.80, .83, .78), smoothstep(.30, .95, foam * .6 + froth * .6));
-			seen = mix(seen, white, clamp(foam, 0., .92));
-
-			// The slope of the surface: waves by how they rise toward the
-			// shore, the river by how its streaks lie, and ripples on top.
-			float a = textureGrad(grain, field * .27 + TIME * vec2(.030, .012), dx * .27, dy * .27).r;
-			float b = textureGrad(grain, field * .41 - TIME * vec2(.017, .026), dx * .41, dy * .41).r;
-			vec2 slope = vec2(0.);
-			if (open > .01 && near > .01) {
-				vec2 out_ = vec2(water_at(world.xz + vec2(3., 0.)).z - water_at(world.xz - vec2(3., 0.)).z,
-					water_at(world.xz + vec2(0., 3.)).z - water_at(world.xz - vec2(0., 3.)).z) / 6.;
-				slope = out_ * (sea_height(still + .4, world.xz, open) - height) * 1.4;
-			} else if (river > 0.) {
-				slope = rush;
-			}
-			slope = clamp(slope, vec2(-.9), vec2(.9)) + (vec2(a, b) - .5) * .30 * smoothstep(.1, 1.5, still);
-			vec3 up = normalize(vec3(-slope.x * near, 1., -slope.y * near));
-			NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(up, 0.)).xyz, wet));
-			float slant = pow(1. - clamp(dot(up, -from), 0., 1.), 5.) * .62 * wet * (1. - foam);
-			seen *= 1. - slant;
-			EMISSION = (air_haze * slant * .8 + sea_road(grain, field, dx, dy, from) * wet * (1. - foam)) * dim;
-			color = mix(color, seen, wet);
-			rough = mix(rough, mix(1., .32, (1. - foam) * near), wet);
-			shine = mix(shine, mix(.1, .34, near), wet);
+			vec3 body = water_body(depth, here);
+			color = color * clear + body * (1. - clear);
+			rough = mix(rough, 1., smoothstep(.0, .1, depth));
+			shine = mix(shine, .0, smoothstep(.0, .1, depth));
 		}
 	}
 	ALBEDO = color * dim;

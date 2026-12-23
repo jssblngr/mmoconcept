@@ -184,9 +184,20 @@ func show_hour(h: float):
 	var disc := toward(track(SUN,clampf(h,SUN_UP,SUN_DOWN)),h)
 	var glow := smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
 	# The sea shows the same sky (art/sea.gdshaderinc).
-	var haze: Color = now.haze.srgb_to_linear()
+	# As the screen shows them: the renderer works in those terms, and adds a
+	# shadowed lamp to the fill on the screen itself. So a strength counts as its
+	# 2.2nd root.
+	var haze: Color = now.haze
 	RenderingServer.global_shader_parameter_set("air_haze",Vector3(haze.r,haze.g,haze.b))
 	RenderingServer.global_shader_parameter_set("air_fill",Vector3(fill.r,fill.g,fill.b))
+	# And its surface is lit without the renderer's lamps (world/water.gdshader).
+	var high: Color = now.zenith
+	var dim: Color = now.fill*pow(now.fill_energy,1/2.2)
+	var lamp: Color = now.light*pow(maxf(now.energy,0),1/2.2)
+	RenderingServer.global_shader_parameter_set("air_zenith",Vector3(high.r,high.g,high.b))
+	RenderingServer.global_shader_parameter_set("air_dim",Vector3(dim.r,dim.g,dim.b))
+	RenderingServer.global_shader_parameter_set("air_lamp",Vector3(lamp.r,lamp.g,lamp.b))
+	RenderingServer.global_shader_parameter_set("air_toward",sun.basis.z)
 	var dark := Clock.dark(h)*(1.0-glow)
 	var seen := moon_seen(Clock.moon_angle(h,moon))
 	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else seen)

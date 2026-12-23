@@ -9,6 +9,7 @@ extends Node3D
 
 const Lagoon = preload("res://lagoon.gd")
 const STEPS := 9
+const SUNK := 1.75           # how far the shut causeway lies under where it will stand
 
 var land
 var stones: Array[MeshInstance3D] = []
@@ -60,8 +61,10 @@ func build(map,ground):
 	glow.position = Vector3(0,1.0,0)
 	spring.add_child(glow)
 	# The causeway: the concealed way that belongs to the lagoon. Where it
-	# crosses water a sandbar lies just under the surface, with stepping
-	# stones on it, and both rise as the water draws back.
+	# crosses water a sandbar lies in the bed, with stepping stones on it, and
+	# both rise as the water draws back. The water is clear (0.48), so while
+	# the way is shut they are under the bed and not drawn: nobody should be
+	# able to find it by looking down.
 	for way in map.ways:
 		if way.site!=Lagoon.SITE:
 			continue
@@ -80,12 +83,14 @@ func build(map,ground):
 		bar.mesh = BoxMesh.new()
 		bar.mesh.size = Vector3(way.r*2.2,.4,from.distance_to(to)+1.6)
 		bar.material_override = material(Color("c9b48a"))
-		bar.position = Vector3(mid.x,surface-.5,-mid.y)
+		bar.visible = false
+		bar.position = Vector3(mid.x,surface-SUNK,-mid.y)
 		bar.rotation.y = atan2(-(to.x-from.x),(to.y-from.y))
 		add_child(bar)
 		for i in STEPS:
 			var p: Vector2 = from.lerp(to,(i+.5)/STEPS)
 			var step := disc(p,.55,.25,rock)
+			step.visible = false
 			steps.append(step)
 			step_base.append(step.position.y)
 		# A ring of foam round the islet stirs when both stones are pressed.
@@ -175,9 +180,11 @@ func show_state(state: Array,dt: float):
 	clock += dt
 	if bar:
 		# Bared by the water drawing back: the sandbar and stones rise.
-		bar.position.y = surface-.5+level*.48
+		bar.visible = level>.001
+		bar.position.y = surface-.02-(1.0-level)*SUNK
 		for i in steps.size():
-			steps[i].position.y = step_base[i]-.4+level*.42
+			steps[i].visible = level>.001
+			steps[i].position.y = step_base[i]+.02-(1.0-level)*SUNK
 		var stir := 0.0
 		if held&3==3 or shown[2]:
 			stir = .35+.25*sin(clock*3.0)

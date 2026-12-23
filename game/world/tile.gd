@@ -25,7 +25,7 @@ func _ready():
 	var map = Map.shared()
 	var tile = map.ensure_chunk(key)
 	if tile:
-		add_child(Ground.node(tile.posts,tile.kinds))
+		add_child(Ground.node(tile.posts,tile.kinds,1.0,key))
 		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
 # All nine patches of this tile share one material. Let the local cutaway
@@ -115,7 +115,7 @@ func preview():
 				continue
 			var posts := Ground.posts(k,sources)
 			# Neighbours are shown darker, for lining up paths and slopes.
-			var land := Ground.node(posts,sources[k][0],1.0 if k==key else .5)
+			var land := Ground.node(posts,sources[k][0],1.0 if k==key else .5,k)
 			land.position = Vector3(dx*Ground.TILE,0,-dy*Ground.TILE)
 			holder.add_child(land)
 			if k==key:

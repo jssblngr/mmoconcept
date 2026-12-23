@@ -111,7 +111,7 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 
 ## The lagoon (tile 2_15)
 
-**What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway under water from the beach (162, 963.5) to the islet (162, 986.5).
+**What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway hidden under the bed from the beach (162, 963.5) to the islet (162, 986.5).
 
 | Step | What it takes | What you see |
 |---|---|---|

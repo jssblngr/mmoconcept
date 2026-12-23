@@ -1332,3 +1332,39 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.48 · Clear water
+
+**Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: version, protocol 21 and tile check `d9be37906ffb` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#048--clear-water).
+
+**Linux, Godot 4.7.2, isolated saves.** `tests/water.gd` keeps all its 0.45 checks and gains these, 0 failures:
+
+| Part | Checks |
+| --- | --- |
+| Surface | Built only where there is water. The bed is lowered in the drawing alone. The game and the shader agree on its depth. |
+| Pictures | `foam.png` keeps its import settings (mipmaps, no compression). |
+| The moon | The water shows it in the ordinary view through the night, and not by day. |
+| Fish | The same places have the same fish. They keep to water deep enough for them. |
+| The causeway | Can't be seen in Moonpool while it is shut. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, water, lagoon, content, chunking, landscape, outlook, leaks, `life.sh`, `shared.sh` and `online.sh`.
+
+**Passing before the last small edits** (faster tile building, calmer fish near piers, a drawing fix under water) and not repeated: ways, workshop, night, hearths, mayors_house, moonstone, tavern, granary, wire, folk, identity, raising, teachers, untraining, training, facing, departure, danger, satchel, muse, smooth, pace, accounts, sharing, select.
+
+**Failing as before:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `delivery` reports no result and prints 9,024 script errors from `companion.gd:56`, exactly as it does without this change. **Not run to an end:** `crowd`, and `first_steps`, `journey`, `outing` and `homecoming`, which are for recording films.
+
+**Looked at in real renders** (software drawing, not the Mac), up to 2560 × 1440: the West Pier at high and low tide, surf by day and night, the Wend's rapids and calm water, Moonpool by day, by night and with the causeway shut, half up and open, wading, all four kinds of fish, the bluff at noon and dusk, a full and a crescent moon. Land and the cave look as they did. To make more, from `game/` with a display: `godot -s tests/water_views.gd -- out=/some/folder size=1280x720 pier:1300,3928:16`. A shot is `name:east,north:hour`, then optionally zoom and view; more options are at the top of the file.
+
+**Measured** in the software renderer, for comparison only. Time to draw one frame at 1280 × 720, two passes each:
+
+| View | Before | After |
+| --- | ---: | ---: |
+| West Pier | 1,212 and 1,215 ms | 1,500 and 1,605 ms |
+| Surf | 1,019 and 1,016 ms | 1,368 and 1,368 ms |
+| Inland | 1,273 and 1,329 ms | 1,244 and 1,377 ms |
+
+Putting a tile of ground into the world while walking takes about 10 ms, water included, where it took 13 ms without. The ground meshes are the same, vertex for vertex, in the four tiles compared.
+
+**Found on the way.** A server's first start on a cold disk took 46 seconds here, with or without this change. `online.sh` gives up after 40, so run it again if it stops at once.
+
+**Needs the Mac.** Frame rate at the pier, in the surf and beside the Wend, above all. Whether the waves and ripples move at a pace that feels right. Whether the moon in the water feels natural when you turn the camera. Whether the fish are easy enough to notice, and shy enough.

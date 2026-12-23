@@ -1,5 +1,31 @@
 # The Clearing · POC 0.48.0 · Growing over years
 
+## 0.48 · Clear water · 23 December
+
+**Creator direction.** Another pass at the water: it looked painterly but "slightly low quality and pixelated". Make it look like real water, with fluid motion, some translucency, clouds reflected, and fish under the surface where they belong. And "it would be cool to see the moon reflected in the water also", even when it is directly overhead.
+
+**Implemented for playtest** on the branch `claude/awesome-heisenberg-bcl8bh`, not yet on `main`. Only the picture changed: still `0.48.0`, protocol 21, tile check `d9be37906ffb`, archive 13. It plays with anyone on 0.48.
+
+- **You can see into it.** Water is now a clear surface over a real bed: sand and shingle, sunlight playing over them in nets, shadows of piles, boats and people. Colour comes from depth, green in the shallows, teal out to sea, darker in rivers.
+- **It moves like water.** Forty-four waves of different lengths, each at its true speed, so the surface gathers and crosses without repeating. The tides, surf and currents of 0.45 are the same underneath.
+- **Things disturb it.** Wading, boats and the swell round the pier's piles send out rings that spread, cross and come back off the bank.
+- **It mirrors the sky:** haze, drifting clouds, nearby lamps, and the moon in its real phase.
+- **[The moon](art/alive/water-moon.jpg)** lies in the water in the ordinary view. It comes up on the right, is nearest you at its highest, and leaves on the left. This is a small cheat: the moon painted in the sky keeps low over the horizon, and a true reflection of it would never be in view.
+- **[Fish](art/alive/water-fish.jpg).** Silver shoals round the pier and in the shallows, bass further out, trout holding against the river’s current, slow carp in Moonpool. They dart away when you wade close, and mind you less up on a pier. The same places always have them. They can’t be caught and mean nothing to the server.
+- **Moonpool keeps its secret.** Clear water would have shown the hidden causeway to anyone who looked down. While it is shut it now lies under the bed, and you see it rise through the water when it opens.
+- **Also fixed:** a straight seam in the clouds, due north. It is now due south, where the camera never looks.
+
+![Before and after](art/alive/water-before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour, **Y** moves the moon on.
+1. In GitHub Desktop fetch, switch to the branch `claude/awesome-heisenberg-bcl8bh` and press **F5**. Watch the frame rate from here on: this is the main thing to learn.
+2. Walk out on the West Pier to (1300, 3928). Look for the shoals by the boats and the bed under the piles.
+3. Walk south along the beach to (1330, 3862) and stand in the surf for a minute.
+4. Press **T** until about 23, with a full moon (**Y**). Find the moon in the water, from the pier and from the beach.
+5. Walk to the Wend at (2041, 3720), wade across and look at your wake and the white water.
+
+**Not tested here.** Frame rate on the M1 Air: with the software renderer here, a view full of sea takes a quarter to a third longer than before, and land no longer. How it feels in motion: I judged single frames and short sequences. [Checks](playtesting.md#048--clear-water).
+
 ## 0.48 · Growing over years · 22 December
 
 **Creator direction.** Review the progression, find the strongest builds, balance Fighters and Healers, and pace ranks over several years. People should grow slowly into further country and gain something from helping others in easier country.

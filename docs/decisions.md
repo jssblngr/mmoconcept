@@ -680,3 +680,18 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
+
+## 0.48 · Clear water
+
+### Creator direction: water like water
+
+The water was painterly but "slightly low quality and pixelated". The creator wants it to look like actual water, with fluid motion, some translucency, perhaps clouds reflected, and fish swimming under it "when and where appropriate". The moon should be reflected "even when not at the horizon camera angle", for instance when directly above.
+
+### Choices made in answering it (prototype tuning)
+
+- **Clear, not glassy.** The bed shows in the shallows and is lost within about two metres of depth, where the water's own colour takes over. Real water mirrors about 2% of the sky from this angle. Here it is about 8%, or clouds would never be noticed.
+- **The moon is moved into view.** A true reflection would never appear in the play camera, because the painted moon keeps low. The one in the water follows the same clock and phase but crosses the ordinary view. *If this feels wrong when you turn the camera with **V** (it turns with you), the alternative is a moon that stays put and is often out of view.*
+- **No true reflections of buildings, boats or people.** They would need the whole scene drawn twice. The sky, the moon and lamps are worked out instead, at almost no cost.
+- **A small live simulation, only for ripples.** The coast is still solved ahead of time. The 32 m round the player is simulated, on the graphics card.
+- **Fish are scenery.** No catching, no skill, nothing on the server. Fishing would be a design decision of its own.
+- **Secrets under water stay hidden** until they are earned. This applies to anything later put under the surface.

@@ -259,7 +259,7 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 **Protocol 18** marks the changed world only: two tiles gained boulders and a third the new pier. Messages, archive 11 and bake version 7 are unchanged.
 
-**Why no live fluid simulation.** Simulating the coast while playing would take most of the M1 Air's time, and each player would see different water. The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
+**Why no live fluid simulation of the coast.** It would take most of the M1 Air's time, and each player would see different water. (A small one for ripples round the traveller came with [clear water](#048--clear-water).) The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
 
 **Solved ahead of time.** [water.py](../tools/penobay/water.py) reads the painted ground and writes `game/world/water.png`, one pixel every 2 m. Run it again after painting water (about 17 seconds). It holds:
 
@@ -269,7 +269,7 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 The speeds are scaled so that quick water runs at about 3 m a second. The pattern is solved; the overall pace is chosen.
 
-**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. The ground mesh is lifted to make the surface; its shadow stays where the ground was laid, or waves would shade each other. Rivers draw noise out along the current and carry it downstream.
+**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. How the surface and the bed are drawn changed in 0.48: see [clear water](#048--clear-water).
 
 **The client's sea.** [sea.gd](../game/sea.gd) sets one global shader value, `sea_state` (seconds, tide, swell), floats the rowboats, and draws waders at the right height with ripples. It repeats the shader's height formula. `tests/water.gd` fails if their numbers part. The server never loads it: water decides nothing about where anyone can stand.
 
@@ -315,3 +315,32 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Raising.** A creature remembers whom it felled and how hard (`felled`) until they rise, it goes home or it falls. If it falls first, what is left to learn moves to the fallen traveller (`fall` in world.gd), together with what each Healer has already had. `credit_raise` pays the difference. None of it is saved.
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
+
+## 0.48 · Clear water
+
+Client only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.
+
+**Layers, back to front.** Each adds its part without copying the screen or reading its depth, which would cost the M1 Air a full-screen pass.
+
+| Layer | What it adds |
+| --- | --- |
+| [ground.gdshader](../game/world/ground.gdshader) | The bed. Under water the ground mesh is drawn lower by `bed_drop`, as shingle and sand. It wavers with the ripples, catches nets of light and loses its colour with depth, red first. |
+| [sunken.gdshader](../game/art/sunken.gdshader) | An overlay on whatever stands in the water, stronger the deeper a part lies. `sea.gd` lays it on props as tiles load. |
+| [fish.gdshader](../game/art/fish.gdshader) | One MultiMesh for every fish |
+| [water.gdshader](../game/world/water.gdshader) | The surface: mirrored sky, sparkle, foam, light through a breaking wave, lamps. A mesh of its own, built only within 13 m of water, one material for all of it. It closes between 60 and 125 m and becomes `deep_sea`, the colour vista.gdshader and beyond.gdshader use. |
+
+Only the drawing of the ground is lowered. Height, collision and footing are as they were.
+
+**Pictures made each frame** by [sea.gd](../game/sea.gd), 256 × 256 each. `Waves` holds the slopes of 44 waves ([waves.gdshader](../game/art/waves.gdshader)), each at the speed gravity and surface tension give its length, all repeating within an hour. `Glare` holds how those ripples focus light on the bed. [ripples.gd](../game/ripples.gd) runs the wave equation in a 32 m tank that travels with the player: two pictures take turns, a third turns heights into slopes. It sleeps when nothing has stirred for seven seconds. None of these exist on a headless client, and the server never loads sea.gd.
+
+**Shared light.** daylight.gd sets `air_haze`, `air_zenith`, `air_dim`, `air_lamp` and `air_toward` in screen values, not linear ones: this renderer adds a shadowed sun on the screen, so `daylit()` has to do the same to match lit ground. sea.gd sets `air_moon` (where the water shows the moon, and how bright) and `air_age` (its phase).
+
+**The moon in the water is placed, not traced.** `moon_seen` puts it in the ordinary view: 27° up at its rising, 40° at its highest, 15° to either side of wherever the camera is turned. It fades out as the high view opens, where the painted moon and its road take over.
+
+**foam.png** is data in four channels ([water_textures.py](../tools/water_textures.py)). Its import settings matter: mipmaps on, no compression, and `detect_3d` off, or the editor recompresses it into visible blocks. `tests/water.gd` fails if they change.
+
+**Fish** ([fish.gd](../game/fish.gd)) come from hashing 21 m squares of the chart, so the same places always have the same shoals. At most 7 shoals and 72 fish are awake, within 31 m.
+
+**Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
+
+**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.
