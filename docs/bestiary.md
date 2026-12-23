@@ -90,7 +90,7 @@ Distances to notice and to call are walked along the tunnels.
 
 ![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
 
-The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. 4,860 creatures live in 1,597 dens. Only those within 60 m of somebody are awake.
+The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. With the hive, 5,151 creatures live in 1,719 dens. Only those within 60 m of somebody are awake.
 
 **How the new habits think.** This is what players are meant to work out for themselves.
 
@@ -124,13 +124,13 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 | dark seal | wary | 5 | 8 | 26 | 2.6 | seal oil 35% |
 | **wild sow** | guardian | 7 | 16 | 50 | 8 | tusk 25%, venison 30% |
 | old tusker | guardian | 10 | 22 | 75 | 11.5 | tusk 45%, venison 35% |
-| **cow moose** | guardian | 14 | 26 | 110 | 12 | venison 60% |
-| bull moose | guardian | 20 | 36 | 170 | 24 | venison 60%, antler 50% |
-| **brown bear** | guardian | 18 | 34 | 150 | 15 | bear hide 35%, venison 20% |
-| old bear | guardian | 24 | 40 | 210 | 24 | bear hide 35%, venison 20% |
-| Old Marrow | guardian | 40 | 55 | 225 | 25 | bear hide 100% |
-| **grey wolf** | stalker | 5 | 10 | 48 | 9 | wolf pelt 28% |
-| black wolf | stalker | 7 | 13 | 66 | 12 | wolf pelt 28% |
+| **cow moose** | guardian | 18 | 30 | 125 | 12 | venison 60% |
+| bull moose | guardian | 34 | 42 | 205 | 15.5 | venison 60%, antler 50% |
+| **brown bear** | guardian | 30 | 44 | 190 | 15 | bear hide 35%, venison 20% |
+| old bear | guardian | 42 | 50 | 265 | 16.5 | bear hide 35%, venison 20% |
+| Old Marrow | guardian | 100 | 62 | 420 | 20.5 | bear hide 100% |
+| **grey wolf** | stalker | 6 | 12 | 48 | 9 | wolf pelt 28% |
+| black wolf | stalker | 9 | 17 | 78 | 12 | wolf pelt 28% |
 | **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
 | king toad | lunger | 8 | 20 | 60 | 10 | toad gland 30% |
 | **marsh wisp** | lure | 2 | 9 | 44 | 7 | wisplight 25% |
@@ -138,32 +138,34 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 
 Old Marrow is one bear with one den. It appears only there.
 
+**Strengthened in 0.55.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The lessons of the four hardest came down from 24 and 25. [Why, and the question that leaves open](decisions.md#055--one-world).
+
 **Where they live, and how many.**
 
 | Kind | Creatures | Dens | Country |
 | --- | ---: | ---: | --- |
-| deer | 1,160 | 255 | fields, woods and the felled hill |
-| grouse | 1,089 | 227 | fields, woods and moor |
-| hare | 647 | 189 | fields, dunes and moor |
-| boar | 257 | 105 | broadleaf woods, some fields |
-| wolf | 241 | 64 | the Blackspruce, the downs and the moor |
-| bristleback | 227 | 117 | fields and woods |
-| hound | 193 | 101 | woods and far fields |
-| fox | 185 | 185 | fields, woods and moor |
-| piper | 162 | 30 | beaches and river sand |
-| marmot | 120 | 25 | the North Moor |
-| stoat | 100 | 39 | reeds and field edges |
+| deer | 1,099 | 243 | fields, woods and the felled hill |
+| grouse | 1,094 | 228 | fields, woods and moor |
+| hare | 644 | 188 | fields, dunes and moor |
+| boar | 251 | 102 | broadleaf woods, some fields |
+| wolf | 251 | 66 | the Blackspruce, the downs and the moor |
+| bristleback | 225 | 116 | fields and woods |
+| hound | 192 | 100 | woods and far fields |
+| fox | 183 | 183 | fields, woods and moor |
+| piper | 182 | 33 | beaches and river sand |
+| marmot | 114 | 24 | the North Moor |
+| stoat | 97 | 38 | reeds and field edges |
 | strider | 97 | 67 | far fields, marsh and moor |
-| gull | 74 | 21 | beaches and river mouths |
-| toad | 69 | 23 | the marsh |
-| heron | 62 | 41 | marsh and river banks |
-| mossback | 44 | 44 | one here and there, by water and stone |
-| seal | 30 | 7 | quiet beaches |
-| moose | 29 | 21 | marsh and spruce clearings |
-| bear | 24 | 24 | deep woods |
+| gull | 76 | 21 | beaches and river mouths |
+| toad | 59 | 20 | the marsh |
+| heron | 61 | 39 | marsh and river banks |
+| mossback | 43 | 43 | one here and there, by water and stone |
+| seal | 41 | 10 | quiet beaches |
+| moose | 30 | 21 | marsh and spruce clearings |
+| bear | 25 | 25 | deep woods |
 | crab | 24 | 8 | beaches |
 | rat | 19 | 5 | the farms and the malt yard |
-| redjaw | 17 | 5 | the North Farms burrows and the Blackspruce edge |
+| redjaw | 32 | 14 | the North Farms by the hive, and the Blackspruce. 288 more live [in the hive](#the-redjaw-hive) |
 | wisp | 16 | 4 | the marsh, after dark |
 | mill rat | 8 | 4 | the grain sheds |
 

@@ -48,7 +48,8 @@ func run():
 	quit(1 if failures else 0)
 
 # So many travellers in the Queen's chamber, with her roused and nobody
-# struck yet. Everything else that lives is put away.
+# struck yet. Everything else that lives near by is put away; the rest of the
+# world sleeps, and stays asleep if it is not touched.
 func stage(count: int):
 	scene_no += 1
 	var motion := Motion.new()
@@ -56,7 +57,7 @@ func stage(count: int):
 	w = World.new(motion,"user://draw%d" % scene_no)
 	her = w.habitat.at_den("BroodQueensChamber")
 	for s in w.habitat.actors:
-		if s!=her:
+		if s!=her and s.point.distance_to(her.point)<400:
 			s.health = 0
 			s.dead_time = -1e9
 	at = her.point
@@ -380,7 +381,7 @@ func wire():
 	for row in [[0,Draw.REACHING],[1,Draw.MAY],[3,Draw.WATCH]]:
 		var frame: Array = w.snapshot(who(row[0]))
 		var seen := Protocol.decode_snapshot(Protocol.encode_snapshot(frame,w.habitat.actors),w.habitat.actors)
-		check(seen.size()==11 and seen[10]==frame[10] and seen[10].has(n),"%s is told over the wire" % NAMES[row[0]])
+		check(seen.size()==frame.size() and seen[10]==frame[10] and seen[10].has(n),"%s is told over the wire" % NAMES[row[0]])
 		check(seen[10][n]==[AMBER,row[1],90,1],"each sees their own part %s" % [seen[10][n]])
 	w.drops[n].draw.won = "Mara"
 	check(w.snapshot(who(0))[10][n][1]==Draw.YOURS and w.snapshot(who(1))[10][n][1]==Draw.KEPT,"and whose it is")

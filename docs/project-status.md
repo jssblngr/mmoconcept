@@ -1,4 +1,28 @@
-# The Clearing · POC 0.54.0
+# The Clearing · POC 0.55.0
+
+## 0.55 · One world · 23 December
+
+**Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The toll's price waits for new numbers.
+
+**Implemented for playtest** (`0.55.0`, protocol 46, tile check `19fb1b9adaf8`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.55 has saved a traveller, older versions can't open them, so back up first.
+
+- **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
+- **Everything `main` had is still there:** the hive, clear water, the draw, fishing, felling and the forge.
+- **Clear water everywhere,** on the frontier's lakes, rivers and marsh too.
+- **The redjaws have new bodies.** All nine castes, told apart by size and colour. [The Queen before and after](art/hive/queen-0.55.jpg).
+- **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
+- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#055--one-world).
+
+**Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
+1. In GitHub Desktop choose the branch `claude/elegant-goodall-tsv1wh`, pull, open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
+2. **F9**, *The mouth, North Farms*. Walk in. Do the new redjaws read as well in a fight as the old ones?
+3. **F9**, *The Queen's Chamber*, with **K** for safety. Look at her, then leave.
+4. **F9**, *The Blackspruce*. This is the heaviest view in the game. Run through it for a minute.
+5. **F9**, *Chum's Toll, at the bar*. Look at the water under the bridge, then press **T** until it is dark.
+6. **F9**, *Tamarak* and *Fort Rostock, west gate*. Do the ground and water look like one world with Pebblewick?
+7. Fish from the West Pier for a minute, to see that nothing there changed.
+
+**Not tested here.** The M1 Air's frame rate, how it feels to play, and a real group in the new country. [Checks](playtesting.md#055--one-world).
 
 ## 0.54 · Clear water · 23 December
 
@@ -46,7 +70,7 @@
 3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
 4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
 
-**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#054-art-pass).
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. The redjaws were then the plainest thing in the hive; they have new bodies [since 0.55](#055--one-world--23-december). [Checks](playtesting.md#054-art-pass).
 
 ## 0.49 · The Redjaw Hive · 23 December
 
@@ -114,13 +138,12 @@
 - **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
 - **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
 - **The gate:** nothing after the first three activities is built until the creator has played them.
-# The Clearing · POC 0.48.0 · The Open Frontier
 
 ## 0.48 · The open frontier · 22 December
 
 **Creator direction.** The world should feel large and immersive without being boring, and settlements a couple of minutes apart make no sense. Bring the environments up to the standard of the newer characters. Add many more animals and monsters, right for their country, that act with some intelligence. Then, while it was being built: much larger north-east lakes, Crosswind in the shape on the concept map, a timber mill east of Chum's Toll, soldiers at the toll who turn away the weak, and a list of landmarks on F9.
 
-**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3b5a470c6e06`, archive 12; host and players update together). It is on the branch `claude/gracious-noether-rtqzey` and includes everything in 0.47 below and the painted travellers from `character-quality-pass`.
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3b5a470c6e06`, archive 12; host and players update together). It was built on the branch `claude/gracious-noether-rtqzey` and joined the rest [in 0.55](#055--one-world--23-december). Play that instead.
 
 - **The size of it.** [Four times the land](art/frontier/map.jpg): 934 tiles from 236, 25 km² to walk. The old roadblocks are open. Walked at full speed, Pebblewick is 11.3 minutes from Fort Rostock, 11.3 from Cedarhearth and 10.5 from Tamarak.
 - **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
@@ -134,7 +157,7 @@
 - **Fitted to 0.46 and 0.47.** The painted travellers can carry the torch in either hand. The toll's choices and the eleven new trade goods have icons in the new windows, and the cave is on the landmark list. The new goods also fill a satchel sooner.
 
 **Mac playtest route (about 15 minutes, solo).** **F3** shows your position, **T** skips an hour ahead.
-1. In GitHub Desktop choose the branch `claude/gracious-noether-rtqzey`, pull and press **F5**. The first import takes a few minutes.
+1. Start as in [0.55](#055--one-world--23-december).
 2. Press **F9** and choose *Chum's Toll, at the bar*. Try to walk through, then press **E** at Captain Edda. Press **T** until it is dark.
 3. **F9**: *Fort Rostock, west gate*, *Cedarhearth*, *Tamarak*. Walk round each for a minute.
 4. **F9**: *The Long Downs*. Run at some deer, then walk at them. Stand still if wolves find you.
@@ -142,7 +165,7 @@
 
 **Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
-**Settled since.** The four hardest creatures teach for longer, so a Fighter can reach 500 ranks (about 2,000 kills). The timber road round the toll is by design.
+**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [set aside in 0.55](decisions.md#055--one-world), pending your word. The timber road round the toll is by design.
 
 **Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
 

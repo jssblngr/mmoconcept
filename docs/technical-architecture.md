@@ -316,6 +316,20 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.55 · One world
+
+The Open Frontier (0.48 on its branch) and `main` (0.54) joined. Protocol 46, archive 14.
+
+**Creatures.** The frontier's beds of sleeping creatures and the hive's dens share one roster. `Encounter.waken` opens the beds round each traveller, and `disturb` wakes one that a den-mate's alarm, a shriek or the Queen's call concerns, however far it lies from anyone. Anything touched while asleep (struck, shown, set by a test) is put in `roster.stirred` and is awake from the next tick. A test that touches all 5,151 of them keeps them all awake and runs ten times slower.
+
+**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot with a works message has to fit one datagram (`Hands.ROOM`). Places stay exact; the rest is good to a thousandth.
+
+**Rolled dens are data.** [wilds.py](../tools/penobay/wilds.py) reads the frontier's scattered dens from [dens.json](../tools/penobay/dens.json), so a new clearing removes the dens it crowds and moves no others. `build_world.py --force --roll` throws the dice again.
+
+**Room for about 250 values.** A shader's `instance uniform` gives one thing a value of its own, and the Compatibility renderer has 4,096 slots, 16 for each such thing. Past that the engine prints "Too many instances using shader instance variables" and the thing is drawn wrong. Contact shades and whatever stands in water used one each and overflowed it beside the frontier's lakes. They now share a few materials (`shade_of` in [daylight.gd](../game/daylight.gd), `sink` in [sea.gd](../game/sea.gd)). Travellers, creatures and flames still use them: about 80 at the busiest places. Don't give one to anything there are many of. `tests/water.gd` guards the two that were changed.
+
+**Pictures in the ground shader.** Twelve, and the engine adds two, of the sixteen a Mac allows. Checked here by making the driver report sixteen: the same picture, no errors.
+
 ## 0.54 · Clear water
 
 The picture only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.
@@ -347,7 +361,7 @@ Only the drawing of the ground is lowered. Height, collision and footing are as 
 
 **Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
 
-**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.
+**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples twelve pictures (0.55: eight here, four more for the painted floors), and the engine adds two, its sky and the sun's shadow. Mac OpenGL allows sixteen in all, so there is room for two more at most. A reflection probe or an area light would take units the ground already uses.
 
 ## 0.49.1 · The draw
 

@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.55.0. The server uses protocol 46 and should report tile check `TILECHECK`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 14 from then on, so **back up world-data first**: 0.54 and earlier cannot read a traveler saved since 0.55. Keep your world-data folder when updating.
+Update players and host together to 0.55.0. The server uses protocol 46 and should report tile check `19fb1b9adaf8`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 14 from then on, so **back up world-data first**: 0.54 and earlier cannot read a traveler saved since 0.55. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 

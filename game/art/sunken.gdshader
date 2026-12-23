@@ -3,7 +3,7 @@ render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;
 // Laid over whatever stands in the water (piles, hulls, boulders), between the
 // thing itself and the surface: the deeper a part of it lies, the more of the
 // water's colour is in the way (0.54, sea.gd).
-instance uniform float laid = -.45;  // the painted ground at its foot
+uniform float laid = -.45;  // the painted ground at its foot
 varying vec3 world;
 varying float level;
 #include "res://art/water.gdshaderinc"

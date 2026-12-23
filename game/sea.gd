@@ -42,7 +42,7 @@ var ripples                  # ripples.gd
 var fish                     # fish.gd
 var piles := []              # [place, how the water stood there last]
 var _strides := {}           # traveller -> where they last pushed the water
-var _sunk: ShaderMaterial
+var _sunk := {}               # how the ground lies there -> what is laid over it
 var _pile := 0
 
 # How far in the tide is at an hour of the world's day, 0 (out) to 1 (in).
@@ -102,13 +102,18 @@ func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
 	var box: AABB = part.global_transform*part.get_aabb()
 	if box.position.y>.2 or part.material_overlay:
 		return
-	if not _sunk:
-		_sunk = ShaderMaterial.new()
-		_sunk.shader = load("res://art/sunken.gdshader")
-		_sunk.render_priority = -110
-		Ground.wet(_sunk)
-	part.material_overlay = _sunk
-	part.set_instance_shader_parameter("laid",clampf(prop.global_position.y,LOW,.4) if tidal(chart_at(p).w)<=0 else LOW)
+	# Shared, to the nearest five centimetres. There is room for only about 250
+	# things with a value of their own (docs/technical-architecture.md, 0.55),
+	# and 150 posts, stones and hulls stand in the water by some lakes.
+	var laid := snappedf(clampf(prop.global_position.y,LOW,.4),.05) if tidal(chart_at(p).w)<=0 else LOW
+	if not _sunk.has(laid):
+		var over := ShaderMaterial.new()
+		over.shader = load("res://art/sunken.gdshader")
+		over.render_priority = -110
+		over.set_shader_parameter("laid",laid)
+		Ground.wet(over)
+		_sunk[laid] = over
+	part.material_overlay = _sunk[laid]
 
 # Where a pier's piles meet the water (world/pieces/jetty.gd).
 func stand(pier: Node3D):

@@ -340,7 +340,7 @@ func build(definition: Dictionary):
 		shade = preload("res://daylight.gd").footing(self,look.shadow[0],look.shadow[1])
 	else:
 		shade.mesh.size = Vector2.ONE*look.shadow[0]
-		shade.set_instance_shader_parameter("depth",look.shadow[1])
+		shade.material_override = preload("res://daylight.gd").shade_of(look.shadow[1])
 	var wanted := model_for(definition)
 	if glow:
 		glow.visible = form=="wisp"

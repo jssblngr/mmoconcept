@@ -33,6 +33,7 @@ func run():
 	feet(scene)
 	boats(scene)
 	pier(scene)
+	shared_out(scene)
 	surface(scene)
 	secret(scene)
 	moon(scene)
@@ -51,6 +52,13 @@ func same_numbers():
 		check(find!=null and is_equal_approx(find.get_string(1).to_float(),(Sea as Script).get_script_constant_map()[name]),"%s is the same in sea.gd and the shader" % name)
 
 # Every six metres of the walkable Reach: painted water is water on the chart.
+# The renderer has room for about 250 things with a shader value of their own.
+# What there are many of has to share its materials instead (0.55).
+func shared_out(scene):
+	for path in ["res://art/sunken.gdshader","res://art/footing.gdshader"]:
+		check(not FileAccess.get_file_as_string(path).contains("instance uniform"),"%s holds no value for each thing" % path.get_file())
+	check(scene.sea._sunk.size()<=20,"what stands in the water shares %d materials" % scene.sea._sunk.size())
+
 func banks(scene):
 	var map = scene.motion.map
 	var wrong := []
