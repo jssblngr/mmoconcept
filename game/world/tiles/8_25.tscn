@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://o8n4fvibfnjx" path="res://props/rocks/redjaw.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://bdegx1vl5n2dg" path="res://props/plants/shrub_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="7_r7"]
@@ -16,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="14_r14"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="15_r15"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="16_r16"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=327990929]
 script = ExtResource("1_r1")
@@ -39,9 +39,6 @@ transform = Transform3D(-1.07362, 0, 0.41212, 0, 1.15000, 0, -0.41212, 0, -1.073
 
 [node name="MossyRockB3" type="Node3D" parent="Props" unique_id=1652359270 instance=ExtResource("3_r3")]
 transform = Transform3D(-0.32253, 0, 0.84022, 0, 0.90000, 0, -0.84022, 0, -0.32253, 132.50, 16.71, -136.50)
-
-[node name="RedjawWarningSign" type="Node3D" parent="Props" unique_id=1151813336 instance=ExtResource("4_r4")]
-transform = Transform3D(0.96593, 0, 0.25882, 0, 1.00000, 0, -0.25882, 0, 0.96593, 184.00, 14.79, -120.00)
 
 [node name="SpruceB1" type="Node3D" parent="Props" unique_id=1253125807 instance=ExtResource("5_r5")]
 transform = Transform3D(-0.42324, 0, 1.22917, 0, 1.30000, 0, -1.22917, 0, -0.42324, 101.00, 19.08, -160.00)
@@ -209,6 +206,11 @@ walk_through = true
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "plants/fern_b", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b")
 things = PackedFloat32Array(5, 33.6, 9.77, 67.8, 251, 1.03, 7, 37.9, 9.87, 64.5, 347, 1.22, 8, 64.3, 10.52, 52.2, 359, 0.94, 6, 76.1, 10.87, 46.9, 222, 0.89, 2, -9.1, 9.96, 74.5, 159, 1.26, 0, 21.6, 9.67, 71.9, 259, 1.09, 1, 84.4, 10.68, 59.8, 32, 0.94, 2, -46.8, 11.79, 41.8, 33, 1.30, 3, -14.1, 11.07, 38.0, 338, 1.13, 0, 85.5, 11.22, 40.4, 294, 1.08, 4, -55.8, 13.95, -5.5, 123, 1.17, 2, -11.8, 19.59, -71.1, 357, 1.29, 3, -87.5, 20.04, -88.0, 119, 0.85, 3, 41.6, 21.51, -82.1, 324, 1.19)
+
+[node name="RedjawWarningSign" type="Node3D" parent="Props" unique_id=1063105769 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 184.00, 15.04, -123.00)
+arms = Array[String](["ryebarrow 141 1", "pebblewick 141 3"])
+note = "Red clay past here. Don’t put your hand in it."
 
 [node name="Markers" type="Node3D" parent="." unique_id=106802975]
 

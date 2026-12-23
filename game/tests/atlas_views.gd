@@ -1,0 +1,101 @@
+# Renders the traveller's map (0.55) as it is bought and earned, and signposts.
+#   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
+#     godot --resolution 1280x720 -s tests/atlas_views.gd -- [names of shots]
+# Images go to user://views/, or to the folder in VIEWS.
+extends SceneTree
+
+const SHOTS := {
+	# name: [where, maps owned, zoom (0 the whole painting), page]
+	"new": [Vector2(1440,3932),[],1.05],
+	"whole": [Vector2(1440,3932),[],0.0],
+	"farms": [Vector2(1655,4560),["north_farms"],1.05],
+	"south": [Vector2(1560,3300),["north_farms","south_farms"],1.6],
+	"beach": [Vector2(960,5600),["north_farms","moonpool"],1.05],
+	"all": [Vector2(1890,3916),["north_farms","south_farms","moonpool"],0.0],
+	"fogged": [Vector2(1200,5000),[],1.05],
+	"lifting": [Vector2(1440,3932),["north_farms"],1.05],
+	"below": [Vector2(12486,3860),["north_farms"],1.05],
+}
+# name: [where the traveller stands, hour, zoom]
+const SIGNS := {
+	"sign-green": [Vector2(1438,3950),14.0,12.0],
+	"sign-farms": [Vector2(1560,4342),14.0,14.0],
+	"sign-redjaw": [Vector2(1722,4919),19.3,13.0],
+	"sign-east": [Vector2(2388,3903),14.0,16.0],
+	"sign-night": [Vector2(1131,4473),23.5,12.0],
+	"sign-last": [Vector2(1036,2460),11.0,16.0],
+}
+var scene
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared.") or DisplayServer.get_name()=="headless":
+		quit(2)
+		return
+	run.call_deferred()
+
+func shot(label: String):
+	await process_frame
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var folder := OS.get_environment("VIEWS") if OS.get_environment("VIEWS") else "user://views"
+	DirAccess.make_dir_recursive_absolute(folder)
+	root.get_texture().get_image().save_png(folder+"/map-"+label+".png")
+	print("Saved ",label)
+
+func run():
+	scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	await process_frame
+	var wanted := OS.get_cmdline_user_args()
+	var atlas = scene.panel.atlas
+	for label in SHOTS:
+		if wanted and label not in wanted:
+			continue
+		var how: Array = SHOTS[label]
+		scene.motion.point = how[0]
+		scene.stream.update(how[0])
+		scene.fight.player.facing = Vector2(.4,.9).normalized()
+		scene.book.charts = how[1].duplicate()
+		atlas.shown = [] if label=="lifting" else scene.book.owned_charts()
+		scene.panel.hide()
+		scene.open_page("map")
+		scene.present(Vector2.ZERO,0.0)
+		scene.hint.hide()
+		if label=="lifting":
+			atlas.lifting = .42
+			atlas.fog.set_shader_parameter("lift",.42)
+		atlas.zoom = how[2]
+		atlas.settle()
+		await shot(label)
+	for label in SIGNS:
+		if wanted and label not in wanted:
+			continue
+		var how: Array = SIGNS[label]
+		scene.panel.hide()
+		scene.motion.point = how[0]
+		scene.zoom = how[2]
+		scene.clock.skip(how[1]-scene.clock.hour)
+		if label=="sign-night":
+			scene.book.hold("torch","Left")
+			scene.refresh()
+		for i in 9:
+			scene.stream.update(how[0])
+			scene.present(Vector2.ZERO,.1)
+			await process_frame
+		scene.hint.hide()
+		await shot(label)
+		print(scene.bearing())
+	if wanted.is_empty() or "shop" in wanted:
+		scene.panel.hide()
+		scene.motion.point = Vector2(1339,3857)
+		scene.stream.update(scene.motion.point)
+		scene.present(Vector2.ZERO,0.0)
+		scene.book.glints = 5
+		scene.book.charts = ["moonpool"]
+		for who in ["reed","quay","host"]:
+			scene.book.paid = true
+			scene.book.charts = [] if who=="host" else ["moonpool"]
+			scene.talk.begin(who,scene.book,{})
+			await shot("shop-"+who)
+	quit()

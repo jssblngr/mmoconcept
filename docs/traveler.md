@@ -19,7 +19,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 [Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
 
-- In solo play press **N** for the next painted traveller and **Shift+N** for the previous one. After the female Fen comes the standard human. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. After the female Fen comes the standard human. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
 - In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Sword, moonstone and hood switches work there. Clothing choices do not, because each outfit is part of the model.
 
 | | |

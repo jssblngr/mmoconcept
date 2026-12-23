@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="6_r6"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1656728078]
 script = ExtResource("1_r1")
@@ -90,6 +91,10 @@ transform = Transform3D(1.35894, 0, -0.49462, 0, 1.44616, 0, 0.49462, 0, 1.35894
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "rocks/pitted_boulder", "trees/oak_a")
 things = PackedFloat32Array(2, 86.2, 5.59, 28.9, 307, 0.82, 2, 43.8, 6.43, -94.5, 100, 1.15, 1, 46.6, 6.19, -38.0, 56, 0.98, 0, 35.0, 6.43, -90.4, 206, 0.96)
+
+[node name="SouthFarmsSign" type="Node3D" parent="Props" unique_id=220042623 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 18.00, 8.40, -25.00)
+arms = Array[String](["south_beach 234 1", "pebblewick 338 1", "tamarak 155 9"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1247288850]
 

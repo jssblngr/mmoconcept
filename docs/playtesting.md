@@ -1336,7 +1336,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## 0.56 · One world
 
-**Change.** The Open Frontier merged into 0.54. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
+**Change.** The Open Frontier merged into 0.55. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
 
 **Linux, Godot 4.7.2, isolated saves.** SUITESLIST
 
@@ -1351,15 +1351,38 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
 
+**Joined with the map and the signposts of 0.55,** which reached `main` during the merge too. The signs had called the toll, Fort Rostock, Cedarhearth, Tamarak and Saint Jonn’s Bridge shut. They now give the minutes there, and nine posts past the old roadblocks have working arms. `tests/signs.gd` walks every arm of all 34. The painting's lakes, camp and log bridge are pinned to where they were built, and no part of the land folds over.
+
 **Tests changed to fit.** `draw`, `hive` and `balance` place or wake their creatures first, because creatures sleep now. `leaks` allows 5,000 more objects on its walk, from 4,000: the busiest country has more in it, and all of it goes again. `landscape` walks round the hidden crack, which it had failed on since the hive. `delivery` had printed 9,024 script errors since 0.46; its traveller is up to date again. `hive_fights` allows ten travellers of 300 ranks one lucky win in three: over 13 fights each they won once here and once on `main`. `reach.py` follows the hive's doorways: 25.0 km² to walk, 1,771 markers, none out of reach.
 
 **Sixteen pictures.** The ground shader reads twelve and the engine two more, and a Mac allows sixteen. With the driver here made to report sixteen, the toll and the ford drew the same and without errors.
 
-**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000 by day and 180 and 410,000 after dark, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. SERVERCOST
+**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000 by day and 180 and 410,000 after dark, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. Four travellers cost it 1.1 to 1.2 ms a step, 6 to 7% of a core, against 1.4 ms and 8% on `main`; an idle world 0.01 ms against 0.56, because everything sleeps.
 
 **Still failing as before:** `relief`, `walls`, `west` and `expedition`, which describe retired maps. **Need a display, so not run headless:** `first_steps`, `homecoming`, `characters`, `roles` and the picture scripts.
 
 **Needs the Mac:** frame rate, above all in the Blackspruce and at the toll after dark, and everything about how it feels.
+
+## 0.55 · A map and signposts
+
+**Change.** A world map with fog, cleared by maps that are bought or earned, and signposts that lead where they say. Version 0.55.0, protocol 46, tile check `7d1fdda5303c`, archive 13. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-map-and-the-signposts).
+
+**Linux, Godot 4.7.2, isolated saves, joined with the hive’s doorways.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **N**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
+| `tests/signs.gd` | Every arm of every signpost: the place exists and may be named, walking along the arm brings you nearer over open ground, the minutes are fair, and the post stands on the ground. No road is far from a sign. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, workshop, wire, satchel, chunking, accounts, sharing, select, training, teachers, folk, care, ways, doorway, hive, hive_fights, creatures, balance, hands, felling, fishing, forge, water, lagoon, night, outlook, leaks, smooth, group, raising, hearths, tavern, moonstone, identity and others, with `life.sh` (also before the change), `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. `shared.sh` failed once while five other suites ran beside it, because a sign-in did not get through. By itself it passes.
+
+**A packed build** holds the new map files. It was not started.
+
+**Failing on `main` too, with the same lines:** `relief` (18), `walls` (5), `west` (234), `expedition` (10), `landscape` (1) and `delivery`. They were written for the older map.
+
+**Looked at in renders:** the whole map, each part, the fog, the fog lifting, the marker underground, the three shop windows, and six signposts by day, dusk and torchlight. To make them again: `VIEWS=folder godot -s tests/atlas_views.gd -- whole farms sign-green`.
+
+**Still for the Mac:** pinch and two-finger drag, the lettering, the frame rate with the map open, and whether it helps someone who is lost.
 
 ## 0.54 · Clear water
 

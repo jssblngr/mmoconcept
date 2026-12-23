@@ -4,12 +4,14 @@
 
 **Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The toll's price waits for new numbers.
 
-**Implemented for playtest** (`0.56.0`, protocol 47, tile check `19fb1b9adaf8`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
+**Implemented for playtest** (`0.56.0`, protocol 47, tile check `929b4597a063`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
 
 - **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
 - **Everything `main` had is still there:** the hive and the doorways you can see through, clear water, the draw, fishing, felling and the forge.
 - **Clear water everywhere,** on the frontier's lakes, rivers and marsh too.
 - **The redjaws have new bodies.** All nine castes, told apart by size and colour. [The Queen before and after](art/hive/queen-0.56.jpg).
+- **The map and the signposts of 0.55 reach the frontier.** You are in the right spot on the painting out there too, still under fog: nobody sells maps of it yet. Nine new signposts point the way, and the old ones no longer call those roads shut.
+- **The painted travellers moved from N to J,** because **N** now opens the map.
 - **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
 - **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#056--one-world).
 
@@ -24,6 +26,43 @@
 7. Fish from the West Pier for a minute, to see that nothing there changed.
 
 **Not tested here.** The M1 Air's frame rate, how it feels to play, and a real group in the new country. [Checks](playtesting.md#056--one-world).
+
+## 0.55 · A map with fog on it, and signposts that point · 23 December
+
+**Creator direction.** Lost players need signposts or directions that work, or a way to get to know where they are. Then: "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", with "a small gold marker of where your character is", which "will also help us stay true to the concept map". The creator asked for a trial of it.
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
+
+- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
+- **Four parts, each its own map:**
+
+| Map | How you get it |
+| --- | --- |
+| Pebblewick | Everyone starts with it |
+| North Farms | Orris gives it with the pay for three rats. Someone paid before 0.55 can ask |
+| South Farms | Ula sells it, 4 glints |
+| North Beach, to Moonpool | Ula sells it, 8 glints |
+
+- **Everything else stays fog,** including Cedarhearth, Tamarak and Fort Rostock, which are painted but not built. Ula is the salt dyer on the shore south of the pier.
+- **Twenty-five signposts** stand where roads part, with arms that lead where they say. Come near and a card gives each place, an arrow the way to steer, and the minutes to run there. Shut roads say so. They replace the old posts, which pointed nowhere in particular.
+- **B** now also says how far off the nearest signpost is, and which way.
+- **Hidden places stay hidden.** No sign or label names them. *The painting itself does show the redjaw burrows and the crack in South Farms to anyone who has those maps.*
+- **Wrong directions put right.** Orris, Sella, Iri, Vey and Ula each gave a direction that no longer matched the land.
+- **Also fixed:** Tarn’s goods had grown so many that his window ran off the screen and hid the question about the rod. Goods now turn by the page.
+
+| The map on your first day | A signpost and its card |
+| --- | --- |
+| ![The map page](art/map/page.jpg) | ![A signpost](art/map/signpost.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
+2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
+4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
+5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?
+
+**Not tested here.** The trackpad gestures, the lettering in the Mac’s own font, and the frame rate on the M1 Air. Prices and the shapes of the four parts are first guesses. [Checks](playtesting.md#055--a-map-and-signposts) · [Decision](decisions.md#055--a-map-with-fog-on-it).
 
 ## 0.54 · Doorways you can see through · 23 December
 
@@ -325,7 +364,7 @@ Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. 
 
 ## Painted travellers · second pass awaiting creator review
 
-Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **N** in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **J** (**N** until 0.56) in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 

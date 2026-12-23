@@ -4,8 +4,8 @@
 		{"title": "The frontier", "stops": [
 			["{tollboard}, at the bar", 4648, 3850],
 			["The Rostock timber mill", 4868, 3944],
-			["{rostock}, west gate", 5462, 4180],
-			["{rostock}, inside", 5514, 4174],
+			["{fort_rostock}, west gate", 5462, 4180],
+			["{fort_rostock}, inside", 5514, 4174],
 			["{cedarhearth}", 3860, 6712],
 			["The logging camp", 4640, 6166],
 			["{tamarak}", 4412, 1776],

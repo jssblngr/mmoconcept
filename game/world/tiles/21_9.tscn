@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bqe17xgsf8i6" path="res://props/grey/pier.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://csdhs2y2qltrn" path="res://props/goods/lantern.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://e72f0k52l0ud" path="res://props/coastal/rowboat_b.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="5_r5"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1518239262]
 script = ExtResource("1_r1")
@@ -53,9 +53,6 @@ transform = Transform3D(1.60000, 0, 0.00000, 0, 1.60000, 0, -0.00000, 0, 1.60000
 transform = Transform3D(0.27784, 0, 1.57569, 0, 1.60000, 0, -1.57569, 0, 0.27784, 178.00, -0.35, -44.00)
 walk_through = true
 
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=477755864 instance=ExtResource("5_r5")]
-transform = Transform3D(0.00000, 0, -1.35000, 0, 1.35000, 0, 1.35000, 0, 0.00000, 80.00, 0.00, -41.00)
-
 [node name="Lantern5" type="Node3D" parent="Props" unique_id=1655688431 instance=ExtResource("3_r3")]
 transform = Transform3D(1.70000, 0, 0.00000, 0, 1.70000, 0, -0.00000, 0, 1.70000, 34.00, 0.00, -54.60)
 
@@ -66,6 +63,10 @@ transform = Transform3D(1.70000, 0, 0.00000, 0, 1.70000, 0, -0.00000, 0, 1.70000
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "trees/alder_a", "trees/birch_b", "trees/snag_a", "trees/snag_b", "trees/willow_a", "wood/log_mossy_b")
 things = PackedFloat32Array(6, -54.5, 0.06, 94.5, 65, 1.23, 5, -42.2, -0.01, 83.3, 147, 1.27, 3, -32.4, -0.02, 84.9, 193, 1.28, 7, 14.9, -0.04, 84.9, 109, 1.05, 3, -94.5, 0.23, 81.8, 306, 0.99, 6, -64.8, 0.05, 73.6, 162, 1.17, 3, -15.4, -0.04, 74.1, 207, 0.96, 6, -94.5, 0.21, 65.6, 47, 1.06, 4, -73.9, 0.06, 67.2, 328, 0.85, 7, -37.2, -0.03, 66.7, 252, 0.92, 7, -28.1, -0.04, 66.6, 240, 1.02, 3, -14.4, -0.04, 67.6, 232, 0.99, 5, -91.1, 0.11, 59.9, 300, 0.94, 6, -82.0, 0.04, 59.6, 15, 0.89, 3, -39.6, -0.04, 46.6, 3, 0.83, 5, -87.1, -0.03, 37.8, 353, 1.21, 6, -80.7, -0.03, 41.0, 356, 1.18, 7, -91.5, -0.03, 33.0, 343, 0.97, 3, -87.4, -0.03, 31.2, 31, 0.83, 6, -60.7, -0.04, 35.6, 132, 1.22, 5, -77.4, -0.04, 26.6, 206, 0.97, 3, -91.7, -0.03, 21.6, 319, 1.17, 2, -72.3, 0.33, 93.5, 205, 1.35, 0, -61.5, 0.14, 94.5, 8, 1.09, 0, -9.5, -0.04, 94.0, 33, 1.47, 1, -55.7, 0.06, 83.5, 3, 1.33, 2, -47.1, 0.01, 82.1, 89, 1.31, 2, -38.9, -0.01, 87.6, 146, 0.97, 2, -34.7, -0.02, 84.0, 127, 1.26, 2, -4.8, -0.04, 82.4, 340, 0.87, 2, -93.2, 0.27, 78.3, 202, 1.40, 0, -13.5, -0.04, 76.4, 80, 0.81, 2, 1.8, -0.04, 79.9, 297, 1.19, 0, 9.1, -0.04, 75.3, 148, 1.12, 0, 17.5, -0.04, 78.6, 117, 0.86, 1, -87.7, 0.23, 70.9, 87, 0.81, 0, -27.4, -0.03, 72.1, 208, 0.82, 1, -17.7, -0.04, 68.8, 171, 1.18, 1, 1.6, -0.04, 68.9, 175, 1.42, 1, -94.5, 0.17, 62.0, 245, 1.44, 1, -67.5, 0.00, 62.9, 203, 0.92, 1, -54.1, -0.04, 42.6, 280, 1.15, 1, -36.4, -0.04, 42.3, 17, 1.41, 0, -78.3, -0.04, 31.0, 250, 1.45, 8, -87.3, -0.03, 25.8, 321, 1.09, 2, -87.6, -0.04, 18.5, 212, 1.36, 2, -77.6, -0.04, 19.5, 304, 1.01, 2, -89.2, -0.04, 4.1, 244, 1.22, 0, 11.2, -0.04, 89.7, 266, 1.09, 1, 31.6, -0.04, 93.5, 49, 0.85, 0, 18.3, -0.04, 86.4, 179, 0.94, 0, 31.3, -0.04, 87.6, 122, 1.01, 0, -63.0, -0.04, 20.1, 97, 0.87)
+
+[node name="TamarakSign" type="Node3D" parent="Props" unique_id=298047924 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 66.00, 0.00, -43.00)
+arms = Array[String](["sorrelmead 266 9", "pebblewick 266 10"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=206372847]
 

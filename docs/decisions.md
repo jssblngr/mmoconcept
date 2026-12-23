@@ -687,6 +687,26 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
+## 0.55 · A map with fog on it
+
+### Creator direction
+
+Lost players need help that works. The creator chose "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", on which "a small gold marker" always shows your own character. It should keep the game true to the concept map. This replaces the older line that there is no world map. Signposts stay beside it, from the same request.
+
+### Kept from before
+
+- No quest markers. Other players are never shown on the map: finding someone still takes a friend, a bearing or a Mystic.
+- Finding your way costs nothing: everyone has the first map, the marker, the signposts and **B**.
+- Hidden places are not named on any sign, label or resident’s map.
+
+### Choices made in answering it (prototype tuning)
+
+- **The painting is the map, not a drawing of the tiles.** The land was laid out from it but does not match it metre for metre, so 74 pairs of points bend one onto the other. Where the painting and the land disagree the marker follows the painting: it may move a little faster in one field than another. *The alternative, a map drawn from the tiles, would be exact and would stop being the concept.*
+- **The marker shows in the fog.** You always know roughly where you are. What you buy is knowing what is around you.
+- **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
+- **Signs give minutes, not metres,** at a steady run by road.
+- **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+
 ## 0.54 · Clear water
 
 ### Creator direction: water like water
@@ -761,7 +781,16 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 **Questions for the creator.**
 
 1. **May the four hardest creatures go back down?** In the frontier you chose to "raise the limit on the 4 hardest creatures" (Old Marrow and the elder mossback to 25, the old bear and the bull moose to 24), so that a Fighter could reach 500 ranks at all. `main` has since replaced the measure that stopped Fighters, and it uses the same number for how hard a creature is to hit. At 24, a lone old bear would be as hard to hit as the Redjaw Queen and would teach for ever. The merge therefore has them at 20.5, 20, 16.5 and 15.5. Fighters still pass 500 ranks without the raise. Say so if you would rather have yours.
-2. **Is 500 ranks still the right price at the toll?** TOLLNUMBERS
+2. **Is 500 ranks still the right price at the toll?** Free passage, projected at five hours of play a week ([table](economy.md#ranks-over-years-of-play)):
+
+   | How they play | Hours to 500 ranks | About |
+   | --- | ---: | --- |
+   | In a regular three | 67 to 85 | 3 to 4 months |
+   | A third alone, the rest in company | 111 to 118 | 5 to 6 months |
+   | Healer, always alone | 308 | 14 months |
+   | Fighter, always alone | 500 | almost 2 years |
+
+   `main` without the frontier gives a lone Fighter 516 hours and a lone Healer 303, so the merge is not what makes it long. **Recommendation: keep it.** Anyone can pay 12 glints for a crossing, and the timber road goes round. If a lone Fighter should get there in about a year, 400 ranks would do it.
 
 ## 0.48 · The open frontier
 

@@ -197,7 +197,7 @@ func groups() -> Array:
 		elif offer[0]=="hilt":
 			lessons.append(row("lesson",offer[0],parts[0],"sword",aside))
 		else:
-			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
+			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
@@ -223,6 +223,9 @@ func groups() -> Array:
 		var sack: Dictionary = Wardrobe.BAGS[key]
 		if sack.seller==speaker and (sack.spaces>book.spaces() or key==book.pack):
 			wares.append(row("ware",key,"%s  ·  %d spaces" % [sack.title,sack.spaces]))
+	for key in Wardrobe.CHARTS:
+		if Wardrobe.CHARTS[key].seller==speaker:
+			wares.append(row("ware",key,Wardrobe.CHARTS[key].title))
 	if wares:
 		out.append(["For sale",wares])
 	if speaker=="factor":
@@ -240,15 +243,34 @@ func groups() -> Array:
 		asks.append(row("plain",topic,topic))
 	if asks:
 		out.append(["Ask",asks])
+	shelve(out)
 	return out
+
+# With more to sell and say than fits, the goods wait on further pages, so
+# no question ever hides behind the Farewell (0.55).
+func shelve(out: Array):
+	var over := height(out)-MOST
+	for group in out:
+		if over>0 and group[0]=="For sale":
+			var each := maxi(2,group[1].size()-ceili(over/(TALL.ware+4)))
+			var pages := ceili(float(group[1].size())/each)
+			if pages<2:
+				return
+			sale_page %= pages
+			group[0] = "For sale  ·  %d of %d" % [sale_page+1,pages]
+			group[1] = group[1].slice(sale_page*each,(sale_page+1)*each)
+			group.append(true)
 
 const TALL := {"plain":36.0,"lesson":38.0,"ware":46.0,"sale":42.0,"vow":48.0}
 const HEADING := 24.0
 const APART := 6.0
 
 func measure_up() -> float:
+	return height(groups())
+
+func height(list: Array) -> float:
 	var y := TOP
-	for group in groups():
+	for group in list:
 		y += HEADING
 		for r in group[1]:
 			y += TALL[r.kind]+4
@@ -346,8 +368,9 @@ func line(r: Dictionary,rect: Rect2):
 
 func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)
-	var thing: Dictionary = Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
-	var price: int = thing.price if sack else Wardrobe.STOCK[speaker][r.key]
+	var chart: bool = Wardrobe.CHARTS.has(r.key)
+	var thing: Dictionary = Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
+	var price: int = thing.price if sack or chart else Wardrobe.STOCK[speaker][r.key]
 	var refused := ""
 	var note: String = thing.note
 	if sack:
@@ -355,13 +378,18 @@ func ware(r: Dictionary,rect: Rect2):
 			refused = "Yours"
 		for item in thing.needs:
 			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
+	elif chart:
+		refused = "Owned" if book.has_chart(r.key) else ""
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
 		refused = "Owned"
 	elif thing.slot=="Mantle" and "pattern" not in book.visits:
 		refused = "Carriers only"
 	var spot := Rect2(rect.position+Vector2(26,4),Vector2(38,38))
 	frame(spot,DARK,Color("5d5637"))
-	icon(r.key,spot.get_center(),29,.5 if refused else 1.0)
+	if chart:
+		glyph("map",spot.get_center(),27,Color(Color(thing.color).lightened(.35),.5 if refused else 1.0))
+	else:
+		icon(r.key,spot.get_center(),29,.5 if refused else 1.0)
 	words(r.label,rect.position+Vector2(74,20),240,16,MUTED if refused else PAPER)
 	snug(note,rect.position+Vector2(74,37),ROW-82,12,MUTED)
 	var right := rect.end.x-12

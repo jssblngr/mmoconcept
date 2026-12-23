@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://d13443fh21d0w" path="res://props/wood/log_fallen.tscn" id="2_r2"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="6_r6"]
@@ -13,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="11_r11"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="12_r12"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="13_r13"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1548287553]
 script = ExtResource("1_r1")
@@ -21,9 +21,6 @@ script = ExtResource("1_r1")
 
 [node name="NEFrontierBarricade" type="Node3D" parent="Props" unique_id=1274417533 instance=ExtResource("2_r2")]
 transform = Transform3D(0.91925, 0, -0.77135, 0, 1.20000, 0, 0.77135, 0, 0.91925, 179.00, 8.44, -71.00)
-
-[node name="NERoadSign" type="Node3D" parent="Props" unique_id=538854260 instance=ExtResource("3_r3")]
-transform = Transform3D(0.84853, 0, -0.84853, 0, 1.20000, 0, 0.84853, 0, 0.84853, 168.00, 9.42, -48.00)
 
 [node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=161203456 instance=ExtResource("4_r4")]
 transform = Transform3D(-0.83785, 0, -0.39069, 0, 0.92446, 0, 0.39069, 0, -0.83785, 76.31, 10.88, -87.30)
@@ -65,6 +62,10 @@ transform = Transform3D(0.92113, 0, 0.14589, 0, 0.93261, 0, -0.14589, 0, 0.92113
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "trees/oak_a", "trees/oak_b", "trees/sapling_a")
 things = PackedFloat32Array(5, -51.2, 9.89, 79.8, 12, 1.01, 5, -81.1, 11.33, 19.7, 100, 0.96, 6, -48.8, 10.60, -38.5, 172, 0.92, 4, -58.4, 9.25, -90.0, 107, 1.15, 5, 44.6, 5.22, -92.5, 229, 1.01, 0, -78.2, 11.09, 32.9, 35, 1.25, 3, 33.9, 9.37, 6.1, 318, 1.20, 1, 35.4, 9.16, -1.3, 64, 1.33, 2, -20.4, 10.55, -12.7, 219, 0.88, 2, 75.0, 7.57, -14.0, 203, 1.06, 3, 43.7, 8.50, -17.1, 91, 1.35, 1, 90.9, 6.92, -24.3, 225, 1.48, 2, 8.4, 6.85, -85.5, 341, 1.42)
+
+[node name="NERoadSign" type="Node3D" parent="Props" unique_id=1846187340 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 166.00, 9.31, -53.00)
+arms = Array[String](["heron_steps 63 2", "pebblewick 243 4", "cedarhearth 63 7"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1762811744]
 

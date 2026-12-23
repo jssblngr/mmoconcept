@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://cvuenin7v82jc" path="res://props/rocks/standing_stone_b.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="7_r7"]
@@ -26,9 +25,6 @@ transform = Transform3D(0.76604, 0, 0.64279, 0, 1.00000, 0, -0.64279, 0, 0.76604
 
 [node name="BirchA2" type="Node3D" parent="Props" unique_id=1624021953 instance=ExtResource("3_r3")]
 transform = Transform3D(-0.50000, 0, 0.86603, 0, 1.00000, 0, -0.86603, 0, -0.50000, 24.00, 17.93, -164.00)
-
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=1941198633 instance=ExtResource("4_r4")]
-transform = Transform3D(0.98481, 0, -0.17365, 0, 1.00000, 0, 0.17365, 0, 0.98481, 0.50, 17.13, -168.00)
 
 [node name="SpruceC1" type="Node3D" parent="Props" unique_id=125190909 instance=ExtResource("5_r5")]
 transform = Transform3D(0.22371, 0, -1.59175, 0, 1.60739, 0, 1.59175, 0, 0.22371, 15.58, 29.46, -6.93)

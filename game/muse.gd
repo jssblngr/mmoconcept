@@ -246,7 +246,7 @@ const TOWNS := {
 	"square": ["pebblewick","a little harbour village with a healing font on its green, an inn, a fighters' yard and a pier"],
 	"cedarhearth": ["cedarhearth","a lumber town in the great cedars of the north, with a font, a sawmill and an alehouse, eleven minutes' hard walk from the nearest village"],
 	"logging_camp": ["talon","a river camp where felled cedars are rolled into the water and floated south"],
-	"fort_rostock": ["rostock","a timber fort of blockhouses behind a high stockade, on the edge of the dark spruce woods, built to hold back the beasts that come out of them"],
+	"fort_rostock": ["fort_rostock","a timber fort of blockhouses behind a high stockade, on the edge of the dark spruce woods, built to hold back the beasts that come out of them"],
 	"rostock_mill": ["tollboard","a toll bridge over a wide river, with a timber mill on the east bank that cut the logs for a fort"],
 	"chums_toll": ["tollboard","a toll bridge over a wide river, with a timber mill on the east bank that cut the logs for a fort"],
 	"tamarak": ["tamarak","a village of huts on stilts over a great marsh, with a font and long boardwalks"],

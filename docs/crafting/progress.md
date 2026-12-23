@@ -13,6 +13,8 @@
 
 ## Log
 
+**23 December.** *Added by the map’s session.* The creator had [the world map and signposts](../project-status.md) merged, as 0.55.0, protocol 46. The next merge is protocol 47. Nothing under `making/` changed. Goods for sale now turn by the page when a window would overflow, which Tarn’s did.
+
 **23 December.** *Added by the water's session.* The creator asked for the [clear water](../project-status.md) to be merged with fishing in mind. Version 0.54.0 and protocol 45 stay. Nothing under `making/` changed. The same simulated anglers were run on `main` before and after, by day and by night, and the pictures compared at every sign an angler reads. Three things were changed for fishing: the scenery fish keep out of every fishing water, deep water is lighter after dark so that shadows show, and the moon in the water dims while your line is out. A new water in `making.json` clears itself of scenery fish. **For you to decide:** people can now see the bed, and `Water.depth` is a different depth from the one they see (`Sea.bed`).
 
 **23 December.** *Added by the hive's session.* The creator had the Redjaw Hive merged, as 0.54.0, protocol 45. The next merge is protocol 46. Saves with fish and saves with redjaw goods now open in the same game, so the hive is no longer a reason to hold M4. Snapshots end with one more byte, for rare finds, and 8 more for each find in sight. **E** goes to a bundle first, then a rare find, a resident, and a work.

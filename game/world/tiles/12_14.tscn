@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://gwyznufztvr21"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="5_r5"]
@@ -11,14 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://odlmylftcedh" path="res://props/plants/marsh_reeds.tscn" id="9_r9"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="10_r10"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1446420162]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=1601639724]
-
-[node name="SERoadSign" type="Node3D" parent="Props" unique_id=1709690382 instance=ExtResource("2_r2")]
-transform = Transform3D(0.84853, 0, 0.84853, 0, 1.20000, 0, -0.84853, 0, 0.84853, 27.00, 6.51, -6.00)
 
 [node name="BirchA1" type="Node3D" parent="Props" unique_id=1348177769 instance=ExtResource("3_r3")]
 transform = Transform3D(0.07558, 0, 1.44221, 0, 1.44419, 0, -1.44221, 0, 0.07558, 75.49, 2.76, -74.56)
@@ -202,6 +199,10 @@ walk_through = true
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/oak_a", "trees/oak_b")
 things = PackedFloat32Array(5, -58.1, 6.31, 84.2, 295, 1.11, 4, 18.9, 7.26, 67.2, 91, 1.07, 5, 49.3, 8.00, 68.0, 159, 1.24, 4, 88.3, 2.09, -74.6, 244, 0.86, 0, -13.9, 5.61, 58.5, 333, 1.22, 0, -92.3, 3.33, 49.4, 332, 1.29, 0, -46.6, 3.61, 43.1, 139, 1.10, 1, 4.9, 4.76, 40.2, 124, 1.11, 2, -43.6, 2.00, 18.2, 67, 1.27, 2, -79.9, 0.51, -2.3, 283, 0.96, 3, 93.0, 2.36, -63.5, 225, 0.89)
+
+[node name="SERoadSign" type="Node3D" parent="Props" unique_id=173813763 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 23.00, 6.23, -9.00)
+arms = Array[String](["pebblewick 295 4", "tamarak 117 6"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1279571896]
 

@@ -52,10 +52,11 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
-| B | Ask yourself which way you are facing |
+| N | Open your map. You are the gold arrowhead. |
+| B | Ask yourself where you are, and which way the nearest signpost is |
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
 | Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
-| N / Shift+N | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
+| J / Shift+J | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
@@ -65,6 +66,18 @@ Playing together
 You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
+
+Finding your way
+----------------
+
+**Your map (N)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
+
+- Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
+- You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
+
+**Signposts** stand where roads part. Walk up to one and a card shows where each road goes, how many minutes it takes to run there, and which way to steer. A greyed arm is a road you can’t get through yet.
+
+Not every place is on a map or a sign.
 
 Your satchel
 ------------

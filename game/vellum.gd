@@ -71,7 +71,7 @@ const PICTURES := {
 	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
-	"satchel":"hud/satchel","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","speak":"hud/speak",
+	"map":"hud/map","satchel":"hud/satchel","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","speak":"hud/speak",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
 }

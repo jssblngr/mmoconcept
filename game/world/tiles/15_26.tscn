@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=874589459]
 script = ExtResource("1_r1")
@@ -13,6 +14,10 @@ script = ExtResource("1_r1")
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/birch_b", "trees/oak_a", "trees/oak_b", "trees/sapling_a", "trees/snag_a")
 things = PackedFloat32Array(9, -25.0, 10.62, 74.2, 9, 1.13, 6, 6.6, 8.91, 7.5, 342, 0.97, 8, 83.2, 5.95, -10.4, 317, 1.11, 9, -35.3, 7.35, -26.2, 206, 1.14, 7, 91.8, 2.98, -29.0, 285, 1.12, 6, -84.8, 7.55, -30.2, 282, 1.11, 9, 7.9, 5.69, -31.7, 264, 1.10, 7, 65.5, 1.99, -45.3, 350, 1.04, 8, 62.4, 0.18, -78.0, 4, 0.95, 10, 81.2, -0.03, -88.5, 62, 0.97, 6, 68.8, -0.02, -92.7, 81, 0.87, 5, -73.0, 10.13, 89.8, 318, 0.93, 1, -31.4, 10.53, 57.2, 62, 0.83, 3, -17.8, 10.53, 39.6, 144, 1.30, 4, 65.4, 9.97, 32.9, 92, 1.26, 2, -86.2, 11.25, 20.4, 235, 1.23, 2, -27.3, 10.34, 19.0, 146, 1.48, 2, 15.4, 8.76, 8.7, 4, 1.13, 2, 39.4, 9.21, 13.4, 111, 1.38, 5, -13.3, 9.18, 2.5, 335, 0.94, 4, 67.1, 8.27, 2.6, 113, 1.25, 5, -82.7, 9.80, -6.2, 60, 1.06, 4, -55.5, 9.69, -4.1, 249, 1.40, 2, -33.8, 9.34, -5.2, 258, 0.80, 1, 3.5, 8.22, -6.9, 223, 1.14, 1, -67.6, 8.68, -19.1, 78, 1.17, 3, -40.6, 8.39, -17.3, 164, 1.25, 4, 35.6, 6.69, -16.7, 49, 1.33, 2, -34.3, 5.44, -40.1, 78, 1.16, 2, -19.9, 4.92, -42.6, 167, 1.24, 5, -1.9, 4.40, -42.5, 172, 1.31, 5, 61.0, 2.42, -42.4, 167, 1.38, 2, -77.6, 4.85, -49.6, 129, 1.44, 0, -64.8, 5.08, -48.6, 298, 1.05, 3, -93.5, 1.54, -78.1, 22, 0.96, 4, 3.9, 0.99, -75.5, 153, 0.91, 3, 53.8, 0.06, -86.0, 293, 0.84, 2, -31.0, 0.36, -93.5, 61, 0.80)
+
+[node name="JonnsBridgeSign" type="Node3D" parent="Props" unique_id=1080539566 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 181.00, 0.02, -183.00)
+arms = Array[String](["cedarhearth 73 5", "pebblewick 242 6"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1491354752]
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://dc77fmx5skaon" path="res://props/buildings/palisade_wall.tscn" id="2_r2"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://d13443fh21d0w" path="res://props/wood/log_fallen.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="6_r6"]
@@ -14,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="12_r12"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="13_r13"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="14_r14"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=879162703]
 script = ExtResource("1_r1")
@@ -25,9 +25,6 @@ transform = Transform3D(0.20791, 0, 0.97815, 0, 1.00000, 0, -0.97815, 0, 0.20791
 
 [node name="PalisadeWall1" type="Node3D" parent="Props" unique_id=164828750 instance=ExtResource("2_r2")]
 transform = Transform3D(-0.24192, 0, 0.97030, 0, 1.00000, 0, -0.97030, 0, -0.24192, 101.00, 10.37, -48.00)
-
-[node name="EastRoadSign" type="Node3D" parent="Props" unique_id=570535291 instance=ExtResource("3_r3")]
-transform = Transform3D(0.00000, 0, -1.20000, 0, 1.20000, 0, 1.20000, 0, 0.00000, 92.00, 10.84, -68.50)
 
 [node name="LogFallen1" type="Node3D" parent="Props" unique_id=288496029 instance=ExtResource("4_r4")]
 transform = Transform3D(0.96593, 0, 0.25882, 0, 1.00000, 0, -0.25882, 0, 0.96593, 95.00, 10.57, -48.00)
@@ -228,6 +225,10 @@ walk_through = true
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/bracken_a", "plants/fern_b", "plants/seed_spikes", "plants/shrub_b", "trees/birch_a", "trees/pine_tall_a", "trees/pine_tall_b", "trees/snag_b", "trees/spruce_a", "trees/spruce_b", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_a")
 things = PackedFloat32Array(10, -88.2, 11.37, 89.6, 45, 0.93, 8, -66.3, 11.26, 90.2, 213, 0.87, 10, -56.1, 11.04, 94.5, 300, 1.10, 5, -19.3, 10.50, 94.0, 2, 1.06, 8, 7.6, 9.96, 91.0, 9, 1.19, 10, 17.4, 9.72, 92.0, 178, 0.89, 6, -91.0, 11.46, 86.2, 224, 1.22, 7, -74.7, 11.38, 88.4, 33, 1.00, 11, -56.6, 11.31, 84.8, 115, 1.16, 11, -47.0, 11.11, 87.5, 107, 1.24, 10, -29.1, 10.86, 84.3, 136, 1.11, 8, -22.4, 10.65, 88.5, 176, 1.23, 5, 4.3, 10.07, 86.3, 70, 1.15, 5, -79.3, 11.64, 80.3, 314, 0.86, 11, -73.2, 11.69, 76.7, 279, 1.02, 10, -65.5, 11.58, 78.2, 216, 1.24, 9, -57.7, 11.51, 77.1, 168, 1.01, 11, -51.1, 11.32, 80.9, 9, 1.10, 11, -31.3, 11.01, 78.7, 348, 0.95, 10, -15.4, 10.62, 80.7, 203, 0.95, 6, -80.7, 11.81, 74.2, 291, 1.13, 11, -71.8, 11.74, 74.5, 121, 1.21, 10, -67.5, 11.69, 74.7, 166, 1.03, 11, -39.1, 11.28, 72.7, 219, 1.22, 10, 3.9, 10.20, 69.9, 246, 1.25, 11, -29.4, 11.22, 62.4, 27, 0.92, 8, -39.5, 11.51, 59.1, 139, 1.27, 9, -76.0, 12.29, 50.7, 301, 1.24, 11, -57.9, 11.99, 53.1, 152, 1.24, 10, -53.7, 11.98, 48.5, 200, 1.26, 10, -37.5, 11.58, 50.8, 209, 0.88, 6, -30.2, 11.39, 50.3, 12, 0.95, 11, -93.2, 12.47, 47.2, 104, 1.17, 5, -16.6, 11.07, 42.7, 331, 1.09, 10, -9.5, 10.81, 46.9, 315, 1.21, 4, 64.6, 8.74, 27.9, 338, 0.96, 6, -21.1, 11.38, 22.3, 216, 0.88, 11, -58.2, 12.37, 15.5, 119, 0.94, 8, -28.1, 11.62, 17.0, 83, 1.21, 11, -78.3, 12.78, 9.3, 211, 1.03, 7, -46.3, 12.12, 11.6, 309, 1.23, 10, -66.2, 12.60, 3.1, 326, 0.91, 11, -87.4, 13.01, -4.0, 318, 1.13, 10, -76.5, 12.82, -2.0, 138, 1.15, 10, -44.6, 12.15, -1.4, 51, 1.10, 8, 37.7, 10.10, -3.2, 230, 0.82, 9, -92.9, 13.14, -10.6, 351, 0.93, 8, -56.9, 12.48, -12.4, 354, 0.89, 9, -94.2, 13.28, -22.2, 77, 1.16, 11, -87.9, 13.37, -38.0, 277, 1.13, 1, -61.7, 11.24, 89.5, 32, 1.34, 3, 62.8, 8.49, 53.2, 19, 1.35, 1, -89.1, 12.39, 51.1, 5, 1.13, 0, -62.8, 12.54, 1.0, 238, 1.16, 2, 33.2, 10.42, -11.2, 6, 1.16, 12, -82.6, 13.05, -20.4, 203, 0.99, 2, -71.5, 13.28, -52.4, 192, 0.93, 2, -47.4, 12.88, -55.6, 276, 1.04)
+
+[node name="EastRoadSign" type="Node3D" parent="Props" unique_id=417388297 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 87.00, 10.99, -67.00)
+arms = Array[String](["pebblewick 271 2", "tollboard 92 6", "fort_rostock 92 9"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1698158578]
 

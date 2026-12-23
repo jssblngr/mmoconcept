@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://cf830ssrgyofn" path="res://props/grey/bridge.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://lg12z7gwr5f00" path="res://props/village/torch.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="4_r4"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
@@ -39,9 +38,6 @@ transform = Transform3D(-0.99990, 0, -0.01396, 0, 1.00000, 0, 0.01396, 0, -0.999
 
 [node name="Torch2" type="Node3D" parent="Props" unique_id=255125642 instance=ExtResource("3_r3")]
 transform = Transform3D(0.99881, 0, -0.04885, 0, 1.00000, 0, 0.04885, 0, 0.99881, 15.00, 0.01, -178.60)
-
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=303306145 instance=ExtResource("4_r4")]
-transform = Transform3D(0.67500, 0, 1.16913, 0, 1.35000, 0, -1.16913, 0, 0.67500, 2.00, 0.03, -176.00)
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=1379469031 instance=ExtResource("5_r5")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)

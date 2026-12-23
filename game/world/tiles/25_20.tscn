@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cf830ssrgyofn" path="res://props/grey/bridge.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://lg12z7gwr5f00" path="res://props/village/torch.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://d0un8ksi43dch" path="res://props/buildings/cabin_log.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="5_r5"]
 [ext_resource type="PackedScene" path="res://props/coastal/log_landing.tscn" id="6_r6"]
 [ext_resource type="PackedScene" path="res://props/buildings/lumber_mill.tscn" id="7_r7"]
 [ext_resource type="PackedScene" path="res://props/coastal/log_raft.tscn" id="8_r8"]
@@ -42,9 +41,6 @@ transform = Transform3D(0.99452, 0, -0.10453, 0, 1.00000, 0, 0.10453, 0, 0.99452
 
 [node name="CabinLog1" type="Node3D" parent="Props" unique_id=1084208811 instance=ExtResource("4_r4")]
 transform = Transform3D(1.31557, 0, -0.47883, 0, 1.40000, 0, 0.47883, 0, 1.31557, 80.00, 0.42, -23.00)
-
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=582017149 instance=ExtResource("5_r5")]
-transform = Transform3D(0.00000, 0, 1.35000, 0, 1.35000, 0, -1.35000, 0, 0.00000, 76.00, 0.24, -3.00)
 
 [node name="RostockLanding" type="Node3D" parent="Props" unique_id=1400815445 instance=ExtResource("6_r6")]
 transform = Transform3D(0.00000, 0, -1.05000, 0, 1.05000, 0, 1.05000, 0, 0.00000, 40.50, 0.55, -104.00)
@@ -190,9 +186,6 @@ transform = Transform3D(0.77715, 0, 0.62932, 0, 1.00000, 0, -0.62932, 0, 0.77715
 
 [node name="Torch7" type="Node3D" parent="Props" unique_id=644750129 instance=ExtResource("3_r3")]
 transform = Transform3D(0.92718, 0, -0.37461, 0, 1.00000, 0, 0.37461, 0, 0.92718, 66.00, 0.16, -76.00)
-
-[node name="Signpost2" type="Node3D" parent="Props" unique_id=861066404 instance=ExtResource("5_r5")]
-transform = Transform3D(1.16913, 0, 0.67500, 0, 1.35000, 0, -0.67500, 0, 1.16913, 114.00, 3.26, -30.00)
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=379977956 instance=ExtResource("15_r15")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)

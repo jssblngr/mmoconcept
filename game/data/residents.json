@@ -7,7 +7,7 @@
 			"size": [1, 1, 1],
 			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
 			"topics": {
-				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
+				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
 				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
 				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
 				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
@@ -20,7 +20,7 @@
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
 				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests.",
-				"The hounds east of here?": "Leave them be. Deeper in, a woman keeps their company. She won’t speak to anyone who smells only of town."
+				"The hounds out here?": "Leave them be. A long way south, where the East Road gives up, a woman keeps their company. She won’t speak to anyone who smells only of town."
 			}
 		},
 		"care": {
@@ -29,7 +29,7 @@
 			"size": [0.96, 0.94, 0.96],
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
-				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}.",
+				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches beside {threadmarket}, straight east of here. Or ask a signpost. They never change the subject.",
 				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Varn makes Fighters at the yard gate, and Hale shouts at them inside it. Others keep to themselves."
 			}
 		},
@@ -82,7 +82,7 @@
 			"size": [1.29, 0.97, 1.24],
 			"hello": "Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 			"topics": {
-				"Any work?": "Three rats for three glints, once. East of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
+				"Any work?": "Three rats for three glints, once. I’ll throw in a map. North-east of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
 				"Why the empty malt house?": "When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",
 				"Who stitched that hem?": "Someone who likes the sound of the surf more than the sound of my customers. Look for purple thread."
 			}
@@ -98,7 +98,7 @@
 			"title": "Vey  ·  Clothier",
 			"cut": "loom",
 			"size": [0.94, 1.05, 0.94],
-			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. The East Road leads out through {east_gate} to {tollboard}.",
+			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. Follow {east_gate} far enough and you’ll come to {tollboard}.",
 			"topics": {
 				"What’s a glint?": "A brass flake stamped with the font’s ring. Orris pays in them. So does Nib, if you have barley or silk."
 			}
@@ -110,7 +110,8 @@
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
-				"The west lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
+				"How do you make a map?": "I walk until I’m lost, then I go home and draw the last place I was sure of. The rest is fog, and I leave it as fog. A map that guesses is a story. I sell stories too, but not to people with boots on.",
+				"The northern lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
 			}
 		},
 		"warden": {
@@ -251,7 +252,7 @@
 			"look": {"body": "human", "wool": "6f5a3a", "hair": "5a3420", "skin": "c48a68"},
 			"hello": "Mind the ruts. Every tree that stood on this hill went down it, one at a time, and I know where most of them ended up.",
 			"topics": {
-				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {rostock} by the end of the summer.",
+				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {fort_rostock} by the end of the summer.",
 				"What do you cut now?": "Less. Hob’s rule: leave every tenth tree, and leave the ones the woodpeckers argue over."
 			}
 		},
@@ -263,7 +264,7 @@
 			"hello": "Boots off if they’re wet, on if they’re not. You’ve walked from the coast? Then the first cup is on the house and the second is on your conscience.",
 			"topics": {
 				"What’s out in the woods?": "Wolves, in the deep spruce. They’ll walk round you a good while before they try you. Stand where you can see them all, and don’t run. Running is how they decide.",
-				"Any roads east?": "The timber road, from the camp down to {rostock}. Nine minutes, if nothing stops you to talk."
+				"Any roads east?": "The timber road, from the camp down to {fort_rostock}. Nine minutes, if nothing stops you to talk."
 			}
 		},
 		"watchman": {
@@ -282,7 +283,7 @@
 			"cut": "host",
 			"size": [1.2, 1.06, 1.2],
 			"look": {"body": "dwarf_m", "wool": "7a3426", "hair": "7b3b1e", "skin": "c98a68"},
-			"hello": "You’re standing where {rostock} started. We rolled her into the river here, one trunk after another, and let the water do the walking.",
+			"hello": "You’re standing where {fort_rostock} started. We rolled her into the river here, one trunk after another, and let the water do the walking.",
 			"topics": {
 				"How did you float the logs?": "Snowmelt. Chain them up, shout, and get out of the way. Down Saint Jonn’s River, then Aroo’s. Greta’s people caught them on the east bank above {tollboard}.",
 				"Why build a fort at all?": "Because the crews in the Blackspruce stopped coming back for supper. So the next thing we built had walls."
@@ -363,8 +364,8 @@
 			"look": {"body": "dwarf_m", "wool": "77643a", "hair": "9a9088", "skin": "d08f6a"},
 			"hello": "Welcome to {tollboard}. If Captain Edda likes the look of you, it’s free. If she doesn’t, it’s me you talk to, and I’m very reasonable.",
 			"topics": {
-				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {rostock}, that is, the whole of it, wet and in the wrong order.",
-				"Why is it guarded?": "{rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
+				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
+				"Why is it guarded?": "{fort_rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
 				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
 				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
 			}
@@ -443,7 +444,7 @@
 			"look": {"body": "human", "wool": "8a5b34", "hair": "c79a55", "skin": "d3a07a"},
 			"hello": "Stand clear of the skids. We don’t lose fingers here, but only because I shout.",
 			"topics": {
-				"What was this place for?": "One thing. Brannoch’s crew sent the trees down two rivers. We pulled them out at this bend, dried them, squared them, and carted them up the road to be {rostock}.",
+				"What was this place for?": "One thing. Brannoch’s crew sent the trees down two rivers. We pulled them out at this bend, dried them, squared them, and carted them up the road to be {fort_rostock}.",
 				"How much timber was it?": "Two thousand trunks for the stockade and the same again for the blockhouses. You can still find the ones that sank. The eels are very well housed.",
 				"And now?": "Repairs. Something leans on those walls most nights. So we keep the saw sharp."
 			}
@@ -455,7 +456,7 @@
 			"look": {"body": "elf", "wool": "55606a", "hair": "d8d2c4", "skin": "d9a98a"},
 			"hello": "This is {heron_steps}. Jonn wasn’t a saint. He was a lumberjack who wouldn’t go round.",
 			"topics": {
-				"Tell me about Jonn.": "They told him the river couldn’t be bridged here. He said he’d heard that about rivers. Then he helped raise {rostock}, and wouldn’t go round that either.",
+				"Tell me about Jonn.": "They told him the river couldn’t be bridged here. He said he’d heard that about rivers. Then he helped raise {fort_rostock}, and wouldn’t go round that either.",
 				"Which way is Cedarhearth?": "Across, then follow the ruts north and uphill. When the trees stop, you’re close."
 			}
 		},
@@ -466,7 +467,7 @@
 			"look": {"body": "halfling_f", "wool": "9a5a3a", "hair": "5b3a26", "skin": "c98a68"},
 			"hello": "Halfway to anywhere, this is. I keep the kettle on for people who’ve just realised how far it is.",
 			"topics": {
-				"How far to the river?": "Two minutes to {tollboard}. Four more to {rostock}, with the mill on your left as you come off the bridge.",
+				"How far to the river?": "Two minutes to {tollboard}. Four more to {fort_rostock}, with the mill on your left as you come off the bridge.",
 				"Is it safe out here?": "By day. The deer will tell you. When every head comes up at once, look where they’re looking."
 			}
 		},

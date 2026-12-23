@@ -53,6 +53,7 @@ func _get_tooltip(point: Vector2) -> String:
 	match page:
 		"satchel": line += "\n%d of %d spaces" % [coast.book.used(),coast.book.spaces()]
 		"ledger": line += "\n"+(coast.book.exhausted+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.focus if coast.book.focus else "Choose training")
+		"map": line += "\n"+coast.whereabouts()
 		"travelers": line += "\n%d friends here" % friends()
 	return line
 
@@ -78,6 +79,9 @@ func _draw():
 				draw_rect(Rect2(bar.position,Vector2(bar.size.x*minf(1,share),3)),Color("dfa343") if share>=1 else Color("6f9a72"))
 			"ledger":
 				if coast.book.exhausted:
+					badge(rect,"!")
+			"map":
+				if coast.panel.atlas.fresh():
 					badge(rect,"!")
 			"travelers":
 				if friends()>0:

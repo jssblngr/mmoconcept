@@ -1084,6 +1084,11 @@ def main():
         land.tile_height(gx, gy).save(h_path)
         builders[(gx, gy)].write_tscn(s_path)
 
+    # Signposts (0.55): the plain ones placed above only keep their spots
+    # clear of trees. These know where the roads go.
+    import signs
+    signs.write(signs.plan())
+
     overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)
     print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)
 

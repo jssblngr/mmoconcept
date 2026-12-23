@@ -68,6 +68,7 @@ var stream
 var doorway      # what lies beyond one, drawn in its place (world/doorway.gd)
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
+var waymark      # waymark.gd, the card of a signpost close by. Not on the server.
 # The hour (0.43): solo play keeps it here; online the server sends it.
 var clock := preload("res://clock.gd").new()
 var light        # daylight.gd, follows the hour. Not on the server.
@@ -211,6 +212,10 @@ func _ready():
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
 	fight.defeated.connect(reward)
+	if not serving:
+		waymark = preload("res://waymark.gd").new()
+		waymark.coast = self
+		add_child(waymark)
 	add_child(talk)
 	talk.choose.connect(respond)
 	talk.asked.connect(wonder)
@@ -219,6 +224,7 @@ func _ready():
 		if net and net.online:
 			net.send("bye")
 	)
+	panel.atlas.coast = self
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
@@ -409,6 +415,9 @@ func _unhandled_input(event):
 					landmarks.hide()
 			KEY_I: open_page("satchel")
 			KEY_L: open_page("ledger")
+			KEY_N:
+				if not event.is_command_or_control_pressed():
+					open_page("map")
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
 				talk.pick(event.keycode-KEY_0)
 			KEY_M: mend_self()
@@ -449,8 +458,9 @@ func _unhandled_input(event):
 					hero.preview_blade(stow)
 					panel.actor.preview_blade(stow)
 					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
-			KEY_N:
-				# Development, solo only: the painted travellers, then the standard human.
+			KEY_J:
+				# Development, solo only: the painted travellers, then the standard
+				# human. They were on N until the map took it (0.56).
 				if not net:
 					var cast: Array = Painted.CAST.keys()+[""]
 					var id: String = cast[posmod(cast.find(hero.painted)+(-1 if event.shift_pressed else 1),cast.size())]
@@ -460,7 +470,7 @@ func _unhandled_input(event):
 						else:
 							figure.set_body("human")
 					panel.refresh(book)
-					fight.log_event(Painted.CAST[id].title+" • N next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
+					fight.log_event(Painted.CAST[id].title+" • J next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",
@@ -612,15 +622,27 @@ func survey(enabled: bool):
 		if panel.visible:
 			panel.toggle()
 
+# Where this is, in words. Place names come from data/names.json; on the
+# tiles, region markers.
+func whereabouts() -> String:
+	var marked: String = motion.map.region_at(motion.point) if motion.map else ""
+	var words: String = Content.names().regions.get(marked,marked)
+	return words.left(1).to_upper()+words.substr(1)
+
 func bearing() -> String:
-	var p: Vector2 = motion.point
-	# Place names come from data/names.json; on the tiles, region markers.
-	var area := ""
-	var marked: String = motion.map.region_at(p) if motion.map else ""
-	if marked:
-		var words: String = Content.names().regions.get(marked,marked)
-		area = words.left(1).to_upper()+words.substr(1)
-	return area+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
+	return whereabouts()+signpost()+(" · N up, E right" if view_index==0 else " · N upper right, E lower right")
+
+# Which way the nearest signpost is, when one stands in the land about.
+const POINTS := ["north","north-east","east","south-east","south","south-west","west","north-west"]
+func signpost() -> String:
+	var post: Node3D = waymark.nearest(motion.point,420.0) if waymark and motion.storey==0 else null
+	if not post:
+		return ""
+	var way: Vector2 = waymark.spot(post)-motion.point
+	if way.length()<waymark.REACH:
+		return ""
+	var turn := posmod(roundi((PI*.5-way.angle())/(TAU/8)),8)
+	return " · A signpost %d m %s" % [maxi(1,roundi(way.length()/10))*10,POINTS[turn]]
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
 	var heading: Vector2 = motion.steer(offset,height)
@@ -878,6 +900,8 @@ func present(travel: Vector2, dt: float):
 	if motion.map.gates:
 		work_bars(dt)
 	hud.queue_redraw()
+	if waymark:
+		waymark.advance(dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1078,8 +1102,8 @@ func open_page(page: String):
 	if landmarks:
 		landmarks.hide()
 	talk.hide()
-	# Looking for a friend need not break your stride.
-	if page!="travelers":
+	# Neither a friend nor the map need break your stride.
+	if page not in ["map","travelers"]:
 		stop()
 	if panel.visible and panel.page==page:
 		panel.toggle()
