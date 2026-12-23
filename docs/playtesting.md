@@ -1347,7 +1347,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 - **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
 - **Stones hung over the lake bed** by Saint Jonn's shrine, set there when water was flat. They are let down to the bed when drawn.
 - **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
-- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#056--one-world)).
+- **The four hardest creatures** taught as if they were the Queen. The creator has since [confirmed that raise](decisions.md#056--one-world), so they do again. After it, the seven gameplay suites, creatures, danger, wild, content, care, fauna_art, group, balance, `tools/life.sh` and `tools/shared.sh` pass.
 
 **Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
 

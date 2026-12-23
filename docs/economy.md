@@ -168,7 +168,7 @@ Every creature has a lesson, which is also how dangerous it is. A traveller has 
 | Holt hound, 100 ranks | 96% | 75% |
 | Gloam hound, 150 ranks | 97% | 49% |
 | Lichen mossback, 300 ranks | 98% | 46% |
-| Elder mossback, 700 ranks | 99% | 27% |
+| Elder mossback, 700 ranks (raised in 0.56) | 68% | 22% |
 
 Healers only get what Fitness gives, and Fitness ends at seven lessons, so their hand stops growing while the country gets harder. Near Pebblewick nothing changed for anyone. It also gives Aim, which was used up within a few ranks, a longer life.
 
@@ -321,7 +321,7 @@ Over three full runs while tuning, the Healer with Raising brought the whole gro
 Prototype tuning, replacing the fixed practice limit with the creator's original rule. Implemented in [training.gd](../game/training.gd) (`standing`, `teaching`, `reaching`) and [wardrobe.gd](../game/wardrobe.gd) (`gain_for`, `kill_line`, `share_of`). Values in [teachers.json](../game/data/teachers.json) `standing`.
 
 - **Combat standing** (hidden, server only; [replaced in 0.48](#one-measure-of-standing)) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
-- **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 20 for the elder mossback.
+- **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 25 for the elder mossback and Old Marrow (20 for the elder before 0.56). The Redjaw Queen, the old bear and the bull moose stand at 24.
 - **Gain** = the creature's xp × teaching, rounded. The gap is standing − lesson.
   - At or below the creature (gap ≤ 0): full, plus 5% for each level the creature is above you, at most 25% more (`above_per_rank`, `above_most`).
   - Above it: fading smoothly (smoothstep) to nothing at 3 levels past it (`fade_over`).

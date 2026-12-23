@@ -13,7 +13,7 @@
 - **The map and the signposts of 0.55 reach the frontier.** You are in the right spot on the painting out there too, still under fog: nobody sells maps of it yet. Nine new signposts point the way, and the old ones no longer call those roads shut.
 - **The painted travellers moved from N to J,** because **N** now opens the map.
 - **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
-- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#056--one-world).
+- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest have the raise you asked for, and are as hard to hit as the Queen or harder. [What that means in a fight](decisions.md#056--one-world).
 
 **Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
 0. Your traveller carries over. To be able to return to an older version with them, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing`.
@@ -227,7 +227,7 @@
 
 **Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
-**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [set aside in 0.56](decisions.md#056--one-world), pending your word. The timber road round the toll is by design.
+**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [confirmed](decisions.md#056--one-world). The timber road round the toll is by design.
 
 **Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
 
