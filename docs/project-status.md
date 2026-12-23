@@ -4,7 +4,7 @@
 
 **Creator direction.** A newcomer's area inside a ship sailing from the mainland. You wake hooded, with nobody able to tell who you are, and find that out room by room: washroom, mess, barber, captain, five rats, sleep, and ashore at Pebblewick for good. Two washrooms, "the washroom of the gender they were choosing", with door pictures instead of words. A cloak in the closet to change people. NPCs who peer under the hood, regret losing you and joke about your height. Then: "it feels like a lot is cramped together", with room to learn to steer, and "a second below deck where the food stores and rats are that's a large open area". The hooded figure may be used for GMs. The old human model goes.
 
-**Implemented for playtest** on branch `claude/dreamy-brahmagupta-634kqo`, not on `main`. Version `0.58.0`, protocol 49, archive 15, tile check `0c6bdbd8ccd5`. It includes the archery yard below. Host and players update together. Once 0.58 has saved a traveller, 0.57 can't open them, so back up first.
+**On `main` for playtest** since 23 December, at the creator's word, to be tried on the live world. Version `0.58.0`, protocol 49, archive 15, tile check `0c6bdbd8ccd5`. It includes the archery yard below. Host and players update together. Once 0.58 has saved a traveller, 0.57 can't open them, so back up first.
 
 | Your cabin | The mess |
 | --- | --- |
@@ -23,13 +23,15 @@
 
 **Mac playtest route (about 10 minutes, solo).**
 0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` if you want to go back to 0.57 with that traveller.
-1. In GitHub Desktop fetch, choose the branch above and pull. Open Godot, let the import finish and press **F5**.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
 2. Press **N**. Your own traveller sails in again and keeps everything. Pressing **N** aboard skips to the next step.
 3. Steer about before you do anything. Is there room to learn it in the cabin, the lobby and the mess?
 4. Take one washroom, then the other. Talk to somebody in the mess who is *not* yours as well as somebody who is.
 5. After the barber, talk to the others in the mess again: the jokes about your height, and what they say about your cloak. Then try the closet.
 6. Up to the captain, down to the hold, five rats, back, sleep. In port, change your mind once, then go ashore.
 7. Watch the frame rate (**F3**) on deck and in the mess. It is the main thing to learn.
+
+**On the live world.** Back up world-data, update the server first ([host guide, section 10](host-guide.md#10-update-to-a-new-version)), then every player. A new traveler starts aboard; `sail NAME` in the server window puts an existing one there.
 
 **Not tested here.** The M1 Air's frame rate, how the steering feels indoors, sound, and a real newcomer who has never seen the game.
 
