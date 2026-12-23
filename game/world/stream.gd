@@ -26,6 +26,9 @@ var loads := 0       # tiles placed so far, for tests
 # their houses and trees stand in the wider view. Tiles that must be there
 # at once (MUST) are unchanged.
 var far := 0.0
+# Rock over the traveller's head, by the cave it belongs to: 0 to 1
+# (world/pieces/cave.gd). daylight.gd and lamps.gd go by the most of them.
+var roofs := {}
 var _clock := 0.0
 
 func _ready():

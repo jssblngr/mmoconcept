@@ -106,6 +106,9 @@ VILLAGE_LANES = [
     ([(1444, 3881), (1437, 3882.5), (1429, 3880.6), (1422, 3882)], 1.2),
 ]
 TRAIL_BLUFF = [(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)]
+# A path off the North Road to a dark mouth in a knoll (0.46).
+CAVE = (1400, 4112)
+CAVE_PATH = [(1454.5,4077),(1437,4080),(1421,4084),(1411,4090),(1407.5,4097)]
 TRAIL_RIVER = [(1460,5240),(1590,5390),(1770,5565),(1880,5510)]
 ALL_ROADS = [
     *VILLAGE_LANES,
@@ -119,6 +122,7 @@ ALL_ROADS = [
     ([(2066,3720),(2130,3770),(2240,3905)],2.1),
     ([(1830,4790),(1752,4880),(1720,4920),(1640,4936)],2.2),
     (TRAIL_RIVER,2.1),
+    (CAVE_PATH,1.5),
     (ROAD_NORTH, 4.5),
     (ROAD_EAST, 5.0),
     (ROAD_SOUTH, 4.5),
@@ -670,11 +674,18 @@ def populate_world(builders, land):
     marker("resident", 1460.0, 5260.0, "Oda", 0, {"resident": "ringkeeper"})
 
     # ------------------------------------------------------------------
+    # The Wickless: a cave with no light of its own (0.46). Unturned, because
+    # its walls are cut to suit the fixed camera.
+    # ------------------------------------------------------------------
+    prop("res://props/caves/wickless.tscn", *CAVE, name="TheWickless")
+
+    # ------------------------------------------------------------------
     # 7. REGION MARKERS (for rescue/fall bearings, F9 jump & soundscape)
     # ------------------------------------------------------------------
     region_pts = [
         ("square",      1440, 3936, "RegPebblewickGreen"),
         ("netting",     1330, 3928, "RegPebblewickPier"),
+        ("wickless",    1409, 4090, "RegWickless"),
         ("north_farms", 1660, 4560, "RegNorthFarms"),
         ("north_farms", 1740, 4920, "RegNorthFarmsBurrows"),
         ("south_farms", 1680, 3260, "RegSouthFarms"),
@@ -902,7 +913,7 @@ def scatter(builders, land):
         draw.polygon(pts,fill=1)
     for x,n,r in [(1440,3936,100),(1655,3995,113),(1780,3860,45),
                   (1440,6020,65),(2039,3720,45),(874,2038,39),
-                  (1680,2910,65),(1308,3928,52),(1460,5260,25),
+                  (1680,2910,65),(1308,3928,52),(1460,5260,25),(*CAVE,29),
                   *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)]]:
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():

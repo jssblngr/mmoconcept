@@ -342,7 +342,8 @@
 	"dens": [
 		{"name":"Wild11_17","creature":"strider","count":1,"at":[2179.0,3285.0],"variant":"grey_strider"},
 		{"name":"Meadow11_17a","creature":"hare","count":4,"at":[2265.5,3439.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow11_17c","creature":"hare","count":4,"at":[2271.5,3351.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow11_17c","creature":"hare","count":4,"at":[2271.5,3351.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Shore11_17x","creature":"gull","count":4,"at":[2188.5,3400.5],"variant":"herring_gull"}
 	],
 	"residents": [],
 	"regions": [],

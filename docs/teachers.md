@@ -23,7 +23,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 6 or more (hidden; about Fitness 4 and Vanguard 2) |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
-| **Ommet**, unweaver | the low-tide islet off the Netting, tile 1_9 | everyone | — | unpicks every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
+| **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 A teacher who will not teach yet says so in character, and never names the rule:
 
@@ -105,7 +105,7 @@ The fallen see "A healer near could still reach you." or "No one near could reac
 
 ## Untraining (Ommet)
 
-Ask "Untie my lessons". He warns that some thread frays away for good, more each time, and the materials go to the sea. Choose "Yes. Untie them all, and lose what frays" or "Not today". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
+Ask "Take my lessons out". He warns that some practice slops away forever, more each time, and that the materials go too. Choose "Open me up, and lose what spills" or "I’ll keep my head shut". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
 
 ## The lagoon (tile 2_15)
 

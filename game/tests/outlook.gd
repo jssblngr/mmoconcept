@@ -77,7 +77,8 @@ func hours(scene):
 		check(sun.y>-.02 and (h<19.3 or sun.y<sin(deg_to_rad(6.0))),"near the horizon at %.1f (%.3f)" % [h,sun.y])
 	for i in 96:
 		var now: Dictionary = Daylight.sample(i*.25)
-		check(now.energy+now.fill_energy>=.8,"never too dark to play at %.2f (%.2f)" % [i*.25,now.energy+now.fill_energy])
+		# Under a full moon, that is. Darker moons need a torch (night.gd).
+		check(now.energy+now.fill_energy>=.75,"never too dark to play at %.2f (%.2f)" % [i*.25,now.energy+now.fill_energy])
 
 func meadow(scene):
 	var field = scene.meadow

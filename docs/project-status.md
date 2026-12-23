@@ -4,16 +4,18 @@
 
 **Creator direction.** The world should feel large and immersive without being boring, and settlements a couple of minutes apart make no sense. Bring the environments up to the standard of the newer characters. Add many more animals and monsters, right for their country, that act with some intelligence. Then, while it was being built: much larger north-east lakes, Crosswind in the shape on the concept map, a timber mill east of Chum's Toll, soldiers at the toll who turn away the weak, and a list of landmarks on F9.
 
-**Implemented for playtest** (`0.48.0`, protocol 21, tile check `TILECHECK`, archive 12; host and players update together). It is on the branch `claude/gracious-noether-rtqzey` and includes the painted travellers from `character-quality-pass`.
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3b5a470c6e06`, archive 12; host and players update together). It is on the branch `claude/gracious-noether-rtqzey` and includes everything in 0.47 below and the painted travellers from `character-quality-pass`.
 
 - **The size of it.** [Four times the land](art/frontier/map.jpg): 934 tiles from 236, 25 km² to walk. The old roadblocks are open. Walked at full speed, Pebblewick is 11.3 minutes from Fort Rostock, 11.3 from Cedarhearth and 10.5 from Tamarak.
 - **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
 - **Settlements.** [Cedarhearth](art/frontier/cedarhearth.jpg) on its cleared hill, the logging camp on Talon Bend, [Tamarak](art/frontier/tamarak.jpg) on stilts, [Fort Rostock](art/frontier/fort.jpg) behind its timber walls, and the [mill](art/frontier/mill.jpg) that sawed its logs. Each of the first, third and fourth has a spring where the fallen of that country wake.
 - **Chum's Toll is guarded.** [Captain Edda and three soldiers](art/frontier/toll-night.jpg) hold a bar across the bridge. Travellers with 500 ranks or more, over every skill together, walk through. Anyone else is turned back or pays 12 glints for one crossing. Coming back is free. The server decides. Both numbers are in [gates.json](data-files.md#guarded-gates).
 - **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map, but the land around them isn't open yet.
-- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,894 creatures in 1,611 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
+- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,860 creatures in 1,597 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
 - **The look.** New painted ground for each region, undergrowth, eight new kinds of tree, and butterflies, drifting leaves and fireflies. Log cabins, stilt huts, tents, watchtowers and signposts are now original models in the game's own style.
-- **F9 lists landmarks** in solo play: [29 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.
+- **F9 lists landmarks** in solo play: [30 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.
+
+- **Fitted to 0.46 and 0.47.** The painted travellers can carry the torch in either hand. The toll's choices and the eleven new trade goods have icons in the new windows, and the cave is on the landmark list. The new goods also fill a satchel sooner.
 
 **Mac playtest route (about 15 minutes, solo).** **F3** shows your position, **T** skips an hour ahead.
 1. In GitHub Desktop choose the branch `claude/gracious-noether-rtqzey`, pull and press **F5**. The first import takes a few minutes.
@@ -25,6 +27,52 @@
 **Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
 **Open for you.** [Three questions](decisions.md#open-questions-from-048): Fighters can't reach 500 ranks on today's creatures, the timber road goes round the toll, and the farms are still close to Pebblewick.
+
+## 0.47 · A new interface · 22 December
+
+**Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
+
+**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `main`.
+
+- **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
+- **Character.** Your traveler, large and turnable, with a place for everything worn and carried, both hands included: sword, moonstone or torch. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
+- **Satchel.** Eight spaces. Five of one good share a space, and a garment takes a whole one. Tarn sells a canvas pack (14 spaces, 6 glints) and a hide pack (20 spaces, 12 glints and 4 hound hides). What doesn't fit stays on the ground. **Older saves lose nothing**: an overfull satchel keeps everything and only stops taking more.
+- **Setting goods down.** One or all of a kind. Anyone can pick them up for ninety seconds, which is also the first way to give a friend something.
+- **Travelers.** Who is online and your friends, here or away, with Share, Sense and Befriend beside them. A friend's arrival is announced. The list is private to your account and nobody is told they were added. It still shows only names and sharing.
+- **[Conversation](art/interface/conversation.jpg).** The resident's live portrait, their trade and what they say, then grouped choices with prices, icons and reasons. Number keys choose. Nib sells one or all at once.
+- **Ommet, brain surgeon.** New greeting, warnings, asides, white wool and a head mirror. What untraining does and costs is unchanged.
+- **Smaller things.** Refusals now say why. The icon library replaces the hand-drawn icons. A Credits page on the sign-in screen, because those icons ask for credit.
+
+![Before and after](art/interface/before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Pull `main` in GitHub Desktop and press **F5**.
+2. Press **C**, **I** and **L** in turn, then the buttons at the lower right. On the character page choose **Shirt** and change it.
+3. Hunt rats in the malt yard, gather, and set some barley down from the satchel. Step away and pick it up again.
+4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
+5. With a friend online, press **O**. Befriend them, have them leave for over a minute and return.
+
+**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#047--a-new-interface) · [Decisions](decisions.md#047--a-new-interface).
+
+## 0.46 · Dark nights, the moon and a cave · 22 December
+
+**Creator direction.** Nights dark enough that a torch is often needed and the distance is hard to see. A moon that goes through its phases in 28 days, is recorded, and decides how dark the night is. A day of 100 real minutes. A cave near Pebblewick, nearly pitch black without a torch. A torch for either hand.
+
+**Implemented for playtest** (`0.46.0`, protocol 19, tile check `3506b890a74a`, archive 12; host and players update together). It is on `main`.
+
+- **Nights.** Under a [new moon](art/alive/night-new-moon.jpg) you see a few steps. Under a [full moon](art/alive/night-full-moon.jpg) you can walk without a torch. The distance goes with the moon: nothing past about 50 m from new moon to half, and a dim, open view under a full one. Days look as they did.
+- **The moon** takes 28 of the world's days to go round, a little under two real days. It rises, sets and is lit as its phase says. The server works it out from its clock, so everyone sees the same one and it survives a restart. At nightfall the log says what kind of night is coming.
+- **[The torch](art/alive/night-torch.jpg).** Everyone has one, old travellers included. **F** lights it or puts it out, **Shift+F** changes hands, or use the hand sockets in the satchel. In the left hand your sword stays out, but a Healer's moonstone is stowed. In the right hand the sword is put away. It never burns out, and other players see its light.
+- **The cave,** "the Wickless" for now, is north of Pebblewick: [four chambers](art/alive/cave-torch.jpg) in a loop, one way in, nobody living there yet. From the first step in, nothing outside can be seen. [Daylight or moonlight falls in at the mouth](art/alive/cave-mouth.jpg) and fades over the first several steps.
+- **Hands and wrists.** Hands now close round what they hold, and short sleeves no longer leave a gap at the wrist. The gap was there before the torch.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, the moon and how dark it is. **T** skips an hour ahead and **Y** moves to the moon's next phase (Shift for back).
+1. Pull `main` in GitHub Desktop and press **F5**. Press **T** until about 23, then **Y** a few times and watch the green go from full moon to new.
+2. At new moon, walk east out of the village's lights to about (1600, 3990) without a torch. Then press **F**.
+3. Follow the path from (1454, 4077) to the cave mouth at (1406, 4099). Go in without a torch, then with one.
+4. Turn round in the first chamber and look at the mouth. Try it by day, at full moon and at new moon.
+
+**Not tested here.** Frame rate on the M1 Air with a torch in hand, above all in the cave, where its shadows move all the time. How dark the darkest night looks on a real screen. [Checks](playtesting.md#046--dark-nights-the-moon-and-a-cave).
 
 ## 0.45 · Rivers, surf and tides · 22 December
 
@@ -39,6 +87,9 @@
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
+- **Sound fits the current map** (added after 0.45.0, same version and protocol). The walled wind stays in Pebblewick, surf only where the sea is, a hammer rings in the Fighter's Yard by day, and mill rats squeak. Inside the Wickless the wind and birds stop. [Listening route, about 12 minutes](sound.md#mac-listening-route). The new fit has not been heard yet.
+
+**New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
 1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
@@ -86,7 +137,7 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 **Implemented for playtest** (`0.43.0`, protocol 15, tile check `00a3fa8a6659`, archive 11; host and players update together):
 
-- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stay bright enough to play.
+- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stayed bright enough to play until 0.46.
 - **Residents with a day.** Twenty-two of the 23 residents keep hours. In the village they walk between places; the outlying ones potter near home. They stop for travellers, gather in the evening and talk among themselves. Sella never leaves the font.
 - **Conversation that varies.** More than 300 new lines depend on the hour, your health, how well they know you and recent events. Nothing repeats until a resident runs out. Directions to teachers and trials are unchanged.
 - **Questions in your own words (optional AI).** Off unless the host turns it on. It can't teach, sell or give anything. [Setting it up](host-guide.md#open-questions-optional).

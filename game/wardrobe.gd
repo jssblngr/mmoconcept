@@ -9,6 +9,10 @@ static var ITEMS: Dictionary = GOODS.items
 static var STOCK: Dictionary = GOODS.stock
 static var PRICES: Dictionary = GOODS.prices
 static var FIRST_PAY: int = GOODS.first_pay
+# What travellers carry things in, and how many of one good share a space.
+static var BAGS: Dictionary = GOODS.bags
+static var STACK: int = GOODS.stack
+static var FIRST_BAG: String = GOODS.first_bag
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -25,8 +29,15 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := "human"
-var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots}
-var bag := {}
+# Left and Right are the hands (0.46). An item whose slot is Hand goes in
+# either. The sword is always at the right hip and is put away while something
+# else is in that hand; a Healer's moonstone needs the left.
+const HANDS := ["Left","Right"]
+const TORCH := "torch"
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":""}
+var bag: Dictionary = GOODS.bag.duplicate()
+# Which of BAGS holds it all (0.47). A larger one replaces the last.
+var pack := FIRST_BAG
 var practice := 0
 var file := ""
 # Server only. The account that owns this character. Never sent to clients.
@@ -43,7 +54,13 @@ func change(id: String, remove: bool) -> bool:
 	if not ITEMS.has(id) or (id=="white" and profession!="Healer"):
 		return false
 	var slot: String = ITEMS[id].slot
+	if slot=="Hand":
+		return hold(id,"" if remove else free_hand())
 	if slot == "" or (remove and worn[slot]!=id) or (not remove and not bag.has(id)):
+		return false
+	# Changing one garment for another always fits: they trade places.
+	if remove and not room_for(id):
+		warn_full()
 		return false
 	if worn[slot] != "":
 		add(worn[slot])
@@ -56,8 +73,150 @@ func change(id: String, remove: bool) -> bool:
 			bag.erase(id)
 	return true
 
+# Never refuses: gifts, pledges and older saves may overfill the bag. A full
+# or overfull bag only stops what the traveller chooses to add (room_for).
 func add(id: String):
 	bag[id] = bag.get(id,0)+1
+
+func spend(id: String,count: int):
+	bag[id] -= count
+	if bag[id]<=0:
+		bag.erase(id)
+
+# ---------------------------------------------------------------- the bag
+
+func spaces() -> int:
+	return BAGS[pack].spaces
+
+# Garments take a space each. Goods share one, STACK at a time. Things for the
+# hand hang at the belt and take none, so a torch can always be put away.
+static func spaces_for(id: String,count: int) -> int:
+	match ITEMS[id].slot:
+		"Hand": return 0
+		"": return ceili(float(count)/STACK)
+	return count
+
+func used() -> int:
+	var total := 0
+	for id in bag:
+		total += spaces_for(id,bag[id])
+	return total
+
+func room_for(id: String) -> bool:
+	var held: int = bag.get(id,0)
+	var more := spaces_for(id,held+1)-spaces_for(id,held)
+	return more==0 or used()+more<=spaces()
+
+func larger_bag() -> bool:
+	return BAGS.values().any(func(b): return b.spaces>spaces())
+
+func full_line() -> String:
+	return Content.hint("satchel_full" if larger_bag() else "satchel_full_largest")
+
+func warn_full():
+	if fight:
+		fight.log_event(full_line())
+
+# Take what fits from a pile. Returns {"taken": {id: count}, "left": [ids]}.
+# A garment they already have stays where it is: nobody carries two.
+func gather(items: Array) -> Dictionary:
+	var taken := {}
+	var left := []
+	for id in items:
+		var second: bool = ITEMS[id].slot!="" and (bag.has(id) or worn.values().has(id))
+		if second or not room_for(id):
+			left.append(id)
+			continue
+		add(id)
+		taken[id] = taken.get(id,0)+1
+	return {"taken":taken,"left":left}
+
+# Goods to leave on the ground: one, or all of a kind. Clothing stays.
+func set_down(id: String,every: bool) -> Array:
+	if not ITEMS.has(id) or ITEMS[id].slot or bag.get(id,0)<=0:
+		return []
+	var items := []
+	items.resize(bag[id] if every else 1)
+	items.fill(id)
+	spend(id,items.size())
+	return items
+
+# What stands between this traveller and a larger bag, or "" when it is theirs
+# to have: "small", "glints" or the id of a good they are short of.
+func bag_wants(id: String) -> String:
+	var b: Dictionary = BAGS[id]
+	if b.spaces<=spaces():
+		return "small"
+	for item in b.needs:
+		if bag.get(item,0)<b.needs[item]:
+			return item
+	return "glints" if glints<b.price else ""
+
+func buy_bag(who: String,id: String) -> bool:
+	if not BAGS.has(id) or BAGS[id].seller!=who or bag_wants(id):
+		return false
+	glints -= BAGS[id].price
+	for item in BAGS[id].needs:
+		spend(item,BAGS[id].needs[item])
+	pack = id
+	return true
+
+# Take something in the Left or Right hand, or put it away with "". False when
+# they have none or it is already so. One pair of hands: the left cannot hold
+# a torch and a moonstone, so taking up one puts the other by.
+func hold(id: String,hand: String) -> bool:
+	if not ITEMS.has(id) or ITEMS[id].slot!="Hand" or (hand!="" and hand not in HANDS):
+		return false
+	var now := holding(id)
+	if now==hand or (now=="" and not bag.has(id)):
+		return false
+	if now:
+		worn[now] = ""
+	else:
+		bag[id] -= 1
+		if bag[id]==0:
+			bag.erase(id)
+	if hand:
+		if worn[hand]:
+			add(worn[hand])
+		worn[hand] = id
+		if hand=="Left":
+			stone = false
+	else:
+		add(id)
+	return true
+
+# Which hand something is in, or "".
+func holding(id: String) -> String:
+	return "Left" if worn.get("Left")==id else "Right" if worn.get("Right")==id else ""
+
+# Where a torch goes when nobody says: the left, so the sword stays out,
+# unless that hand has a moonstone in it.
+func free_hand() -> String:
+	return "Right" if stone else "Left"
+
+# A Healer's moonstone in the palm, or stowed. A torch there changes hands.
+func show_stone(out: bool) -> bool:
+	if profession!="Healer":
+		return false
+	stone = out
+	if out and worn.Left:
+		var held: String = worn.Left
+		worn.Left = ""
+		if worn.Right:
+			add(held)
+		else:
+			worn.Right = held
+	return true
+
+# What the log says once a torch has been moved.
+func torch_line() -> String:
+	var hand := holding(TORCH)
+	if not hand:
+		return "You put out your torch."
+	if hand=="Right":
+		return "Torch lit, in your right hand. Your sword is put away."
+	return "Torch lit, in your left hand."+(" Your moonstone is stowed." if profession=="Healer" else "")
 
 const Training = preload("res://training.gd")
 const Care = preload("res://care.gd")
@@ -90,17 +249,15 @@ var fight
 var checkpoint := {}
 var archive = preload("res://archive.gd").new()
 
-func trade(who: String,id: String) -> bool:
-	if who=="factor" and PRICES.has(id) and bag.get(id,0)>0:
-		glints += PRICES[id]
-		bag[id] -= 1
-		if bag[id]==0:
-			bag.erase(id)
+func trade(who: String,id: String,count:=1) -> bool:
+	if who=="factor" and PRICES.has(id) and count>0 and bag.get(id,0)>=count:
+		glints += PRICES[id]*count
+		spend(id,count)
 		return true
 	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
 		return false
 	var price: int = STOCK.get(who,{}).get(id,-1)
-	if price<0 or glints<price or bag.has(id) or worn.values().has(id):
+	if price<0 or glints<price or bag.has(id) or worn.values().has(id) or not room_for(id):
 		return false
 	glints -= price
 	add(id)
@@ -161,7 +318,7 @@ func choose(role: String) -> bool:
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
-	stone = role=="Healer"
+	show_stone(role=="Healer")
 	if stone:
 		add("white")
 		change("white",false)
@@ -442,6 +599,9 @@ func record() -> Dictionary:
 	# Written only while owed, so a traveler in good standing saves as before.
 	if debt>0:
 		data["debt"] = debt
+	# Likewise only once it has been replaced (0.47).
+	if pack!=FIRST_BAG:
+		data["pack"] = pack
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -477,6 +637,15 @@ func ledger_rows() -> Array:
 func learned() -> bool:
 	return seen.get("learned",false) if viewing else practice>0
 
+# The skills in which they have finished a lesson, by name only (0.47). The
+# log said so each time; how far each has gone stays hidden.
+func known() -> Array:
+	if viewing:
+		return seen.get("known",[])
+	var names := lessons.keys().filter(func(skill): return level(skill)>0)
+	names.sort()
+	return names
+
 # Orris's one wage is due.
 func wage_due() -> bool:
 	return seen.get("wage",false) if viewing else rats>=3 and not paid
@@ -491,8 +660,8 @@ func view() -> Dictionary:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
 	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
-		"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
-		"learned":practice>0,"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
+		"pack":pack,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 
 # Online clients only. Never used by the server or solo play.
@@ -507,6 +676,7 @@ func restore_view(data: Dictionary):
 	bag = data.get("bag",{}).duplicate()
 	for id in bag:
 		bag[id] = int(bag[id])
+	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
 	focus = data.get("focus","")
@@ -519,7 +689,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":11,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -542,11 +712,17 @@ func restore_record(data):
 	body = data.get("body","human") if data.get("body") in BODIES else "human"
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
+	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	if data.get("version",1)<4:
 		worn.merge(BASICS)
 		if profession=="Healer":
 			add("white")
 			change("white",false)
+	if data.get("version",1)<12:
+		# Before 0.46 nobody had hands to hold things in, or a torch.
+		worn.merge({"Left":"","Right":""})
+		if not bag.has(TORCH):
+			add(TORCH)
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)

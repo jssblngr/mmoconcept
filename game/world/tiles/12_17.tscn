@@ -68,8 +68,8 @@ transform = Transform3D(0.59781, 0, -0.53827, 0, 0.80443, 0, 0.53827, 0, 0.59781
 
 [node name="Wild" type="Node3D" parent="Props" unique_id=14925321 instance=ExtResource("8_r8")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
-kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/pitted_boulder", "trees/oak_a")
-things = PackedFloat32Array(5, -64.7, 8.65, 51.3, 187, 1.19, 2, 63.6, 6.94, 90.5, 321, 1.50, 2, -87.6, 7.68, 64.5, 207, 1.01, 2, -1.2, 7.86, 55.4, 221, 0.83, 4, 9.7, 7.64, 56.6, 112, 1.38, 1, 59.8, 6.17, 23.1, 340, 0.99, 2, 10.2, 7.65, 10.6, 57, 0.81, 2, -84.6, 8.75, -10.8, 21, 0.94, 3, 30.4, 6.91, -10.0, 341, 0.92, 2, -74.6, 9.01, -26.5, 107, 1.28, 2, 93.0, 5.52, -25.4, 300, 1.34, 0, 88.1, 5.67, -30.9, 262, 1.18, 4, -35.5, 8.47, -42.0, 94, 1.11, 2, 61.4, 6.46, -56.2, 169, 1.20, 4, 85.4, 7.03, -85.2, 18, 1.32)
+kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/oak_a")
+things = PackedFloat32Array(6, -64.7, 8.65, 51.3, 187, 1.19, 2, 63.6, 6.94, 90.5, 321, 1.50, 2, -87.6, 7.68, 64.5, 207, 1.01, 2, -1.2, 7.86, 55.4, 221, 0.83, 5, 9.7, 7.64, 56.6, 112, 1.38, 1, 59.8, 6.17, 23.1, 340, 0.99, 2, 10.2, 7.65, 10.6, 57, 0.81, 2, -84.6, 8.75, -10.8, 21, 0.94, 3, 30.4, 6.91, -10.0, 341, 0.92, 2, -74.6, 9.01, -26.5, 107, 1.28, 2, 93.0, 5.52, -25.4, 300, 1.34, 0, 88.1, 5.67, -30.9, 262, 1.18, 5, -35.5, 8.47, -42.0, 94, 1.11, 2, 61.4, 6.46, -56.2, 169, 1.20, 5, -32.1, 7.96, -62.5, 18, 1.32, 4, 85.4, 7.03, -85.2, 83, 1.01)
 
 [node name="Markers" type="Node3D" parent="." unique_id=1633330523]
 
@@ -90,9 +90,3 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 152.
 creature = "fox"
 variant = "red_fox"
 count = 1
-
-[node name="Meadow12_17x" type="Node3D" parent="Markers" unique_id=1971457674 instance=ExtResource("9_r9")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 71.50, 8.01, -151.50)
-creature = "hare"
-variant = "field_hare: 4, jack_hare: 1"
-count = 4

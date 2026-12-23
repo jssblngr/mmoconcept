@@ -205,11 +205,11 @@
 			"topics": {}
 		},
 		"unweaver": {
-			"title": "Ommet  ·  Unweaver",
+			"title": "Ommet  ·  Brain surgeon, self-taught",
 			"cut": "host",
 			"size": [0.94, 1.1, 0.94],
-			"look": {"body": "halfling_m", "wool": "2b2b30", "hair": "c8c0b0", "skin": "d39a76"},
-			"hello": "Lessons are knots. I can untie them, all of them, but the rope is never quite as long afterwards.",
+			"look": {"body": "halfling_m", "wool": "cfd8cb", "hair": "f3efe2", "skin": "d39a76"},
+			"hello": "Sit! Mind the jars. Every lesson you ever learned is a wet little lump, and I have a spoon. I only drop some of it.",
 			"topics": {}
 		},
 		"sawyer": {

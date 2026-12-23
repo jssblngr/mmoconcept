@@ -314,9 +314,3 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 21.5
 creature = "fox"
 variant = "red_fox"
 count = 1
-
-[node name="Shore10_18v" type="Node3D" parent="Markers" unique_id=1980970446 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 142.50, 0.00, -132.50)
-creature = "heron"
-variant = "grey_heron"
-count = 1

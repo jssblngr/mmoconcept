@@ -108,3 +108,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 35.5
 creature = "fox"
 variant = "red_fox"
 count = 1
+
+[node name="Meadow10_31q" type="Node3D" parent="Markers" unique_id=850987020 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 175.50, 10.59, -76.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4

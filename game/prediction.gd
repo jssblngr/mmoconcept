@@ -56,7 +56,7 @@ func accept(f,frame,who) -> bool:
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	# Only those sent are looked at. The rest are far beyond reach and view:
 	# hidden, and absent for prediction.
-	var shown: Array = frame[9] if frame.size()>9 else range(f.actors.size()).filter(func(i): return present.is_empty() or present[i])
+	var shown: Array = frame[10] if frame.size()>10 else range(f.actors.size()).filter(func(i): return present.is_empty() or present[i])
 	if last_tick<0:
 		f.roster.list.assign(f.actors)
 	for s in f.roster.list:

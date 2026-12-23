@@ -344,8 +344,7 @@
 	"dens": [
 		{"name":"Wild11_10","creature":"hound","count":2,"at":[2244.0,2059.0],"variant":"gloam_hound"},
 		{"name":"Meadow11_10a","creature":"deer","count":5,"at":[2156.5,2099.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow11_10c","creature":"grouse","count":4,"at":[2171.5,1938.5],"variant":"meadow_grouse"},
-		{"name":"Meadow11_10w","creature":"deer","count":5,"at":[2236.5,1982.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_10c","creature":"grouse","count":4,"at":[2171.5,1938.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

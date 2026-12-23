@@ -117,7 +117,7 @@ Please check the sword grip in a swing, the hem and purse when running, and hood
 
 ### Elf cloaks
 
-Press **C** in either Elf concept view to try the other cloak, remove it, then restore the original. In equipped view the cycle goes from the inventory slot to Stars, Rust, no cloak and back to the inventory slot. Switch views to clear the override. These previews grant no items. The satchel mirror follows the same controls.
+Press **Shift+C** in either Elf concept view to try the other cloak, remove it, then restore the original. In equipped view the cycle goes from the inventory slot to Stars, Rust, no cloak and back to the inventory slot. Switch views to clear the override. These previews grant no items. The satchel mirror follows the same controls.
 
 The [male](art/concepts/characters/elf-male.png) and [female](art/concepts/characters/elf-female.png) project sheets provide the painted maps for the original Blender meshes. The hands, sword, fitted hood and circlet reuse project geometry. The assets remain under the project's existing terms. No external asset pack was used.
 
@@ -125,7 +125,7 @@ Both Elves use Fern’s 46 joints plus two lower cloak joints parented to Cape. 
 
 ### Dwarf cloaks
 
-In either concept view, **C** tries the other Dwarf cloak, removes it and restores the original. In equipped view it cycles from your inventory mantle through Bracken, Aster, no cloak and back. This visual override resets on switching views. Use **I** to inspect the mirror. Compare a high step and a tight turn with both cloaks, then try the hood and circlet separately. The beard stays visible under the hood.
+In either concept view, **Shift+C** tries the other Dwarf cloak, removes it and restores the original. In equipped view it cycles from your inventory mantle through Bracken, Aster, no cloak and back. This visual override resets on switching views. Use **I** to inspect the mirror. Compare a high step and a tight turn with both cloaks, then try the hood and circlet separately. The beard stays visible under the hood.
 
 On the male Dwarf, Ember uses Bracken’s fitted shoulder folds and a longer back panel. On the female Dwarf, Ember follows Aster’s crossed shawl, gold piping and split train. Fern reaches the elbows with saffron edging. Tidekeeper’s cape is shorter and squarer. Vesper tails have a split indigo train and pale stars. All four inventory mantles use the fitted shoulders and existing cloak joints on both Dwarves. Shader dye IDs 8–11 tint Aster’s painted folds and 12 adds the stars on Bracken’s Vesper hem. Check that the male Dwarf’s braids sit outside the collar with the hood up and down.
 

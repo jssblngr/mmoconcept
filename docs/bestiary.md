@@ -54,7 +54,7 @@ The first variant of each kind (bold) is the usual one. Nib buys the new drops f
 
 ![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
 
-The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. 4,894 creatures live in 1,611 dens. Only those within 60 m of somebody are awake.
+The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. 4,860 creatures live in 1,597 dens. Only those within 60 m of somebody are awake.
 
 **How the new habits think.** This is what players are meant to work out for themselves.
 

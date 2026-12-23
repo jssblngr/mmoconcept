@@ -158,8 +158,8 @@ creature = "hare"
 variant = "field_hare: 4, jack_hare: 1"
 count = 4
 
-[node name="Meadow10_9v" type="Node3D" parent="Markers" unique_id=1741872899 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 78.50, 6.57, -23.50)
+[node name="Meadow10_9y" type="Node3D" parent="Markers" unique_id=584955592 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 81.50, 6.45, -8.50)
 creature = "deer"
 variant = "doe: 5, stag: 1"
 count = 5

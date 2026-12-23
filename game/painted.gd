@@ -30,6 +30,29 @@ const ARMS := {"Sword": "R", "Moonstone": "L"}
 const LAYER := {"Sword": "_Sword", "Moonstone": "_Stone"}
 const LIMB := ["Arm","Elbow","Roll","Hand","Thumb","Index","Middle","Ring","Little"]
 
+const HOLDS := {"Sword": "Right", "Moonstone": "Left"}
+
+# Where a stick goes through the closed fist, from the wrist.
+static func grip(id: String) -> Vector3:
+	return Vector3(-.001,-.082,0)*CAST[id].hand
+
+# The painted clips close the right hand round a sword and cup the left under a
+# moonstone. A torch in the left takes the right hand's fist, mirrored.
+static func left_fist(figure: Node3D):
+	var rig: Skeleton3D = figure.skeleton
+	var clip: Animation = figure.player.get_animation("Idle"+LAYER.Sword)
+	for track in clip.get_track_count():
+		if clip.track_get_type(track)!=Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := clip.track_get_path(track).get_concatenated_subnames()
+		var part := bone.left(-1)
+		if not bone.ends_with("R") or part.rstrip("0123456789") not in LIMB.slice(4):
+			continue
+		var other := rig.find_bone(part+"L")
+		if other>=0:
+			var q := clip.rotation_track_interpolate(track,0)
+			rig.set_bone_pose_rotation(other,Quaternion(q.x,-q.y,-q.z,q.w))
+
 static func stature(id: String) -> float:
 	return CAST[id].height/1.8
 

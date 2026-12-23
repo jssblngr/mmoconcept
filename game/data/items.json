@@ -1,5 +1,5 @@
 {
-	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats.",
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Hand for something held in either hand, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own, and things for the hand hang at the belt and take none. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one.",
 	"items": {
 		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, with brass buttons.", "color": "31888b"},
 		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7"},
@@ -13,6 +13,7 @@
 		"dusk": {"title": "Vesper tails", "slot": "Mantle", "note": "Split indigo silk with a starry border.", "color": "9365c8"},
 		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
 		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e"},
+		"torch": {"title": "Torch", "slot": "Hand", "note": "Pitch and rag. Burns as long as you hold it.", "color": "ffa64a"},
 		"grain": {"title": "Sun barley", "slot": "", "note": "Sweet grain from the ruined malt house.", "color": "f6c269"},
 		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"},
 		"hare_pelt": {"title": "Hare pelt", "slot": "", "note": "Soft and light, still smelling of clover.", "color": "b08a62"},
@@ -33,6 +34,7 @@
 		"chitin": {"title": "Redjaw chitin", "slot": "", "note": "A curved red plate, light and hard as horn.", "color": "a8452c"},
 		"wisplight": {"title": "Wisplight", "slot": "", "note": "A bead of cold light that never quite sits still.", "color": "bfe8d8"}
 	},
+	"starting_bag": ["torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 	"shops": {
 		"quay": {"rust": 1, "oat": 1, "surf": 1},
@@ -41,5 +43,12 @@
 		"factor": {"crown": 5}
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "chitin": 4, "wisplight": 5},
-	"first_pay": 3
+	"first_pay": 3,
+	"stack": 5,
+	"first_bag": "satchel",
+	"bags": {
+		"satchel": {"title": "Traveller’s satchel", "note": "Flax canvas and one good strap.", "spaces": 8},
+		"canvas_pack": {"title": "Canvas pack", "note": "Sailcloth, stitched twice, with two straps.", "spaces": 14, "seller": "quay", "price": 6},
+		"hide_pack": {"title": "Hide pack", "note": "Hound hide over a willow frame. It keeps the rain out.", "spaces": 20, "seller": "quay", "price": 12, "needs": {"hound_hide": 4}}
+	}
 }

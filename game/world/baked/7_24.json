@@ -446,6 +446,7 @@
 		{"name":"Wild7_24","creature":"bristleback","count":2,"at":[1371.0,4755.0],"variant":"pale_bristleback"},
 		{"name":"Broad7_24b","creature":"fox","count":1,"at":[1385.5,4641.5],"variant":"red_fox"},
 		{"name":"Meadow7_24e","creature":"hare","count":3,"at":[1516.5,4782.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Meadow7_24g","creature":"deer","count":6,"at":[1456.5,4733.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow7_24h","creature":"grouse","count":6,"at":[1494.5,4615.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],

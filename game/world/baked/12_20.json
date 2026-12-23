@@ -460,8 +460,7 @@
 	"dens": [
 		{"name":"EastLane815","creature":"hound","count":2,"at":[2311.5,3904.5],"variant":"holt_hound"},
 		{"name":"Meadow12_20a","creature":"deer","count":6,"at":[2436.5,4017.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow12_20e","creature":"grouse","count":5,"at":[2427.5,3885.5],"variant":"meadow_grouse"},
-		{"name":"Meadow12_20y","creature":"hare","count":3,"at":[2377.5,3963.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow12_20e","creature":"grouse","count":5,"at":[2427.5,3885.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

@@ -388,7 +388,7 @@
 		{"name":"Shore9_28b","creature":"heron","count":2,"at":[1876.5,5543.5],"variant":"grey_heron"},
 		{"name":"Meadow9_28c","creature":"deer","count":6,"at":[1827.5,5478.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow9_28l","creature":"deer","count":5,"at":[1798.5,5401.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow9_28w","creature":"fox","count":1,"at":[1738.5,5455.5],"variant":"red_fox"}
+		{"name":"Meadow9_28v","creature":"hare","count":4,"at":[1738.5,5459.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

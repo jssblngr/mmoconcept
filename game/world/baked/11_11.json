@@ -347,7 +347,7 @@
 		{"name":"Wild11_11","creature":"hound","count":2,"at":[2248.0,2207.0],"variant":"gloam_hound"},
 		{"name":"Meadow11_11c","creature":"deer","count":5,"at":[2160.5,2209.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow11_11f","creature":"hare","count":4,"at":[2221.5,2277.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow11_11v","creature":"boar","count":1,"at":[2290.5,2127.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow11_11x","creature":"deer","count":3,"at":[2127.5,2282.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

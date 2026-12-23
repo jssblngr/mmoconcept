@@ -107,6 +107,35 @@ func run():
 	w.leave("Mara")
 	check(vault.load_all()=="" and vault.owners.get("Mara")==mara.id and vault.characters_of(mara.id)==["Mara"],"ownership index")
 
+	# Friends (0.47): kept with the account, one-way, only travelers who exist.
+	check(w.create("Pike",thorn.id),"another traveler")
+	vault.load_all()
+	mara = vault.accounts.mara
+	thorn = vault.accounts.thorn
+	check(vault.friends_of(mara).is_empty(),"no friends at first")
+	check("now among" in vault.befriend(mara,"Pike") and vault.friends_of(mara)==["Pike"],"befriend")
+	check("already" in vault.befriend(mara,"Pike") and "own" in vault.befriend(mara,"Mara") and "No traveler" in vault.befriend(mara,"Nobody") and "No traveler" in vault.befriend(mara,"../../etc") and vault.friends_of(mara)==["Pike"],"only others, only once, only real")
+	check(vault.friends_of(thorn).is_empty() and not "mara" in FileAccess.get_file_as_string(vault.path("accounts/thorn.json")).to_lower(),"the other account is not told")
+	check(vault.load_all()=="" and vault.friends_of(vault.accounts.mara)==["Pike"],"friends survive a restart")
+	mara = vault.accounts.mara
+	thorn = vault.accounts.thorn
+	mara.friends = ["Pike",7.0,"Gone",null]
+	check(vault.friends_of(mara)==["Pike"],"odd entries are passed over")
+	mara.friends = "Pike"
+	check(vault.friends_of(mara).is_empty() and Vault.valid_account(mara),"a damaged list never locks anyone out")
+	mara.friends = []
+	for i in Vault.MAX_FRIENDS:
+		var made := "Aa"+char(97+i/26)+char(97+i%26)
+		vault.owners[made] = "someone"
+		vault.befriend(mara,made)
+	check(vault.friends_of(mara).size()==Vault.MAX_FRIENDS and "full" in vault.befriend(mara,"Pike"),"a list has an end")
+	check("no longer" in vault.unfriend(mara,"Aaaa") and "aren’t" in vault.unfriend(mara,"Aaaa") and vault.friends_of(mara).size()==Vault.MAX_FRIENDS-1,"unfriend")
+	mara.erase("friends")
+	vault.save_account(mara)
+	vault.load_all()
+	mara = vault.accounts.mara
+	thorn = vault.accounts.thorn
+
 	# Legacy import copies, never moves, and never claims another's traveler.
 	var legacy := World.new(map,"user://legacy-test")
 	legacy.join("Wren",3)

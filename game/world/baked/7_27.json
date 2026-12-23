@@ -370,8 +370,7 @@
 	"dens": [
 		{"name":"Bluff324","creature":"bristleback","count":2,"at":[1495.5,5185.5],"variant":"black_bristleback"},
 		{"name":"Wild7_27","creature":"strider","count":1,"at":[1407.0,5338.0],"variant":"crested_strider"},
-		{"name":"Heath7_27c","creature":"grouse","count":6,"at":[1355.5,5205.5],"variant":"moor_grouse"},
-		{"name":"Heath7_27v","creature":"marmot","count":6,"at":[1519.5,5267.5],"variant":"moor_marmot"}
+		{"name":"Heath7_27c","creature":"grouse","count":6,"at":[1355.5,5205.5],"variant":"moor_grouse"}
 	],
 	"residents": [
 		{"name":"Oda","resident":"ringkeeper","at":[1460.0,5260.0]}

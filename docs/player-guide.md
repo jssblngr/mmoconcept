@@ -42,10 +42,13 @@ Playing together
 | Click and hold | Walk toward the pointer |
 | Enter | Speak to people nearby |
 | E | Talk to someone or use something in front of you |
-| I | Open your satchel and choose clothing |
+| C | Your character: what you wear and what you are learning |
+| I | Open your satchel |
+| F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | L | Open your Training Ledger |
+| 1 to 9 | In a conversation, make the choice with that number |
 | M | Mend yourself (Healers) |
-| O | Show who is online |
+| O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
@@ -53,13 +56,33 @@ Playing together
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
 | Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
 | N / Shift+N | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
-| C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
+| Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
 
-You can also type `/share Name`, `/unshare Name`, `/sense Name` or `/who` into speech.
+You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
+
+The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
+
+Your satchel
+------------
+
+You start with eight spaces. Five of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
+
+Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
+
+Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
+
+If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
+
+Friends
+-------
+
+Press O, choose a traveler and choose Befriend. You can also type a name into the box at the top and press Enter, even when they are away. Your friends stay on the list with a mark for here or away, and you are told when one arrives.
+
+The list belongs to your account, so all your travelers share it. Nobody is told that you added or removed them. Neither list shows where anyone is. To find someone who shares with you, use Sense.
 
 The hour
 --------
@@ -68,7 +91,13 @@ A day in the world lasts 100 minutes, and everyone shares the same hour. Residen
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
-In solo play, T skips an hour ahead and Shift+T goes back.
+Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. It never burns out. You can also choose a hand for it in your satchel or on your character page. It hangs at your belt and takes no space.
+
+In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
+
+There is a cave north of Pebblewick. Bring your torch.
+
+In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
 Your own words
 --------------
@@ -84,7 +113,7 @@ Take the northwest fork from the font. Pass the notice board and walk through th
 
 Companions on another floor appear when you reach their level or meet them on the same staircase. Move to their floor before trying to heal or pull them.
 
-Use the page arrow in a full satchel to reach the rest of your gear. At Nib, **More goods** shows the next things you can sell. You can keep a hide for a teacher while selling something else.
+At Nib, **More goods** shows the next things you can sell. You can keep a hide for a teacher or for Tarn while selling something else.
 
 Training
 --------
@@ -102,7 +131,7 @@ You can always walk back to the mainland, even if the water rises. Solo practice
 
 ### Lessons
 
-Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from the bottom of the satchel. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
+Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
 
 Bram also lends a heavy hilt. A hit with nearly full Balance lands a double blow. Every swing costs more Balance, even a miss. Return the fitting to Bram for your usual grip. Your clothes are up to you.
 
@@ -122,7 +151,7 @@ These five are not the only teachers. Others teach elsewhere in town, and some l
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
-It is said that somewhere off the paths someone can unpick everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
+It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
 
 Beyond Pebblewick
 -----------------

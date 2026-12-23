@@ -113,10 +113,14 @@ func run():
 	click.button_index=MOUSE_BUTTON_LEFT
 	click.pressed=true
 	click.position=scene.panel.ACTION.get_center()
+	# The buttons are those last drawn.
+	await process_frame
 	scene.panel._gui_input(click)
 	check(outfit.mesh!=original and book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps skins")
+	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
+	await process_frame
 	scene.panel._gui_input(click)
 	scene.open_bag()
 	var wounded: float = fight.player.health
@@ -157,7 +161,7 @@ func run():
 	scene.reset(false)
 	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")
 	scene.reset(true)
-	check(restored.restore(path) and restored.practice==0 and restored.bag.is_empty() and restored.worn.Mantle=="","full reset")
+	check(restored.restore(path) and restored.practice==0 and restored.bag=={"torch":1} and restored.worn.Mantle=="","full reset")
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.collect()

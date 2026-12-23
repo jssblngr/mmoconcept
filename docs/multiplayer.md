@@ -54,7 +54,7 @@ Movement, contact, damage, Balance, care, raising, possessions, purchases, cloth
 
 ## What each player receives
 
-Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Speech reaches 16 m.
+Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Since 0.47 it also carries the account’s own friends list, to that account alone. Speech reaches 16 m.
 
 ## Saving
 

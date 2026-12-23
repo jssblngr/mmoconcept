@@ -351,7 +351,8 @@
 	"dens": [
 		{"name":"Wild10_27","creature":"strider","count":1,"at":[2030.0,5286.0],"variant":"crested_strider"},
 		{"name":"Meadow10_27a","creature":"hare","count":4,"at":[2032.5,5369.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow10_27d","creature":"grouse","count":4,"at":[1963.5,5335.5],"variant":"meadow_grouse"}
+		{"name":"Meadow10_27d","creature":"grouse","count":4,"at":[1963.5,5335.5],"variant":"meadow_grouse"},
+		{"name":"Meadow10_27t","creature":"grouse","count":4,"at":[1956.5,5250.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

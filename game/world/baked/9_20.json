@@ -355,7 +355,8 @@
 	"dens": [
 		{"name":"FarmEdge","creature":"bristleback","count":1,"at":[1780.0,3860.0],"variant":"bristleback"},
 		{"name":"EastLane312","creature":"stoat","count":2,"at":[1808.5,3924.5],"variant":"reed_stoat"},
-		{"name":"Meadow9_20i","creature":"hare","count":3,"at":[1895.5,3893.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow9_20i","creature":"hare","count":3,"at":[1895.5,3893.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Meadow9_20w","creature":"hare","count":3,"at":[1734.5,3957.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

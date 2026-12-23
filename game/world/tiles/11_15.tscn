@@ -375,3 +375,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.5
 creature = "toad"
 variant = "bog_toad: 3, king_toad: 1"
 count = 2
+
+[node name="Shore11_15y" type="Node3D" parent="Markers" unique_id=1381450329 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 159.50, 0.00, -148.50)
+creature = "piper"
+variant = "shore_piper"
+count = 6

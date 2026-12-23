@@ -353,7 +353,8 @@
 		{"name":"Meadow10_30b","creature":"deer","count":3,"at":[1930.5,5898.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow10_30f","creature":"deer","count":5,"at":[2006.5,5936.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Shore10_30h","creature":"heron","count":1,"at":[2057.5,5767.5],"variant":"grey_heron"},
-		{"name":"Shore10_30j","creature":"heron","count":1,"at":[1941.5,5818.5],"variant":"grey_heron"}
+		{"name":"Shore10_30j","creature":"heron","count":1,"at":[1941.5,5818.5],"variant":"grey_heron"},
+		{"name":"Meadow10_30q","creature":"hare","count":3,"at":[2090.5,5929.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

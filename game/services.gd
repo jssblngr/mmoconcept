@@ -7,6 +7,11 @@ const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Toll = preload("res://toll.gd")
 static var chance := RandomNumberGenerator.new()
+# Before a good's id, in what is said to Nib: every one of them, not just one.
+const ALL := "all "
+
+static func glints(count: int) -> String:
+	return "1 glint" if count==1 else "%d glints" % count
 
 # Choosing to return to the font. Solo play and the server both come here;
 # a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
@@ -276,18 +281,36 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		book.apply_training()
 	elif id=="host" and key=="pay" and book.wages():
 		result.message = "Three glints. And if anyone asks, those were very large rats."
+	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
+		var good := key.trim_prefix(ALL)
+		var count: int = book.bag.get(good,0) if key.begins_with(ALL) else 1
+		if book.trade(id,good,count):
+			var earned: int = Wardrobe.PRICES[good]*count
+			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count),glints(earned)]
+		else:
+			result.message = "Bring some along next time."
+	elif Wardrobe.BAGS.has(key) and Wardrobe.BAGS[key].seller==id:
+		var wants: String = book.bag_wants(key)
+		if book.buy_bag(id,key):
+			result.message = "%s, all yours. I moved your things across. Room for more now." % Wardrobe.BAGS[key].title
+			fight.log_event("Your %s has %d spaces." % [Wardrobe.BAGS[key].title.to_lower(),book.spaces()])
+		elif wants=="small":
+			result.message = "The one on your back already holds as much."
+		elif wants=="glints":
+			result.message = "A few glints short, I’m afraid."
+		else:
+			result.message = "I’ll need %d %s for that. Bring them and I’ll stitch it while you wait." % [Wardrobe.BAGS[key].needs[wants],Wardrobe.ITEMS[wants].title.to_lower()]
 	elif Wardrobe.ITEMS.has(key):
 		var item = Wardrobe.ITEMS[key]
 		if book.trade(id,key):
-			if item.slot:
-				result.selected = key
-				result.message = item.title+" is yours. Try it on in your satchel."
-			else:
-				result.message = "Good stock. I’ll take it. You’ve earned %d glints."%Wardrobe.PRICES[key]
+			result.selected = key
+			result.message = item.title+" is yours. Try it on in your satchel."
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
 		elif book.bag.has(key) or book.worn.values().has(key):
 			result.message = "You already have one."
+		elif item.slot and book.glints>=Wardrobe.STOCK.get(id,{}).get(key,INF) and not book.room_for(key):
+			result.message = "You’ve nowhere to put it. Make some room in your satchel first."
 		else:
-			result.message = "A few glints short, I’m afraid." if item.slot else "Bring some along next time."
+			result.message = "A few glints short, I’m afraid."
 	return result

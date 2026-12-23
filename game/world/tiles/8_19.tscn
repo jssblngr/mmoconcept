@@ -140,9 +140,3 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.5
 creature = "grouse"
 variant = "meadow_grouse"
 count = 6
-
-[node name="Meadow8_19v" type="Node3D" parent="Markers" unique_id=850978378 instance=ExtResource("9_r9")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.50, 5.33, -44.50)
-creature = "fox"
-variant = "red_fox"
-count = 1

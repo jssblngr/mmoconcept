@@ -9,10 +9,10 @@ extends Node
 # dedicated server, in headless runs and with the Dummy audio driver it
 # removes itself.
 #
-# Where you are comes from the west region's own data, as the client already
-# has it (world/map.gd): the region markers (town quarters, the Netting,
-# shores, farms, fields, the Wend, Gloamholt), the painted ground under your
-# feet (cobbles, decks, grass, earth, sand) and the lagoon's site marker.
+# Where you are comes from the Reach's own data, as the client already has it:
+# the region markers (world/map.gd), the painted ground under your feet
+# (cobbles, decks, grass, earth, sand), the water chart (sea.gd), Moonpool's
+# centre marker and the villagers' named spots (data/routines.json).
 #
 # Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
 # development jump and helper). The choice is kept in user://client.cfg
@@ -20,28 +20,32 @@ extends Node
 
 const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
+const Content = preload("res://content.gd")
 const PREFS := "user://client.cfg"
-# Region ids (data/names.json) by the bed they belong to. A region not listed
-# here (a new one) counts as open country.
-const TOWN := ["square","bellward","threadmarket","kilnside"]
-const HARBOUR := ["netting"]
-const SHORES := ["netting","north_shore","south_shore","moonpool","smugglers","ebbrock"]
-const FOREST := ["gloamholt","frontier_e","frontier_ne","frontier_se"]
-# Surf: water belonging to a shore region within this many metres.
+# Regions (data/names.json) with a sound of their own; the rest is open
+# country. Markers stand far apart in the Reach and the nearest one to a
+# meadow can be a village 400 m away, so a settlement reaches only so far from
+# its marker: [all of it within, none of it beyond], in metres.
+const TOWN := {"square":[70.0,130.0]}
+const HARBOUR := {"netting":[45.0,90.0]}
+const FOREST := ["frontier_e","frontier_ne","frontier_se"]
+# Surf: full within SURF_NEAR metres of water the ocean reaches, gone by
+# SURF_FAR. The chart's openness is above OCEAN only on such water.
 const SURF_NEAR := 16.0
 const SURF_FAR := 48.0
-# The lagoon is sheltered: inside this ring round its centre marker the surf
-# drops to a murmur.
+const OCEAN := .02
+# Fewer birds call inside this ring round Moonpool's centre marker.
 const LAGOON_RING := 34.0
-# Occasional sounds tied to a place, placed at the middle of a region's
-# markers: a hammer in Kilnside's malt yard and in Threadmarket, a sign
-# creaking by the font and rigging in the Netting. every: seconds between
-# bursts; burst: strikes per burst.
+# Occasional sounds tied to a place: a hammer at the anvil in the Fighter's
+# Yard, a sign creaking by the font, ropes and boats creaking at the West
+# Pier. The place is a villagers' spot (data/routines.json) or the middle of
+# a region's markers. every: seconds between bursts; burst: strikes per
+# burst; hours: when it is heard, if not always (Orla and Hale leave the
+# anvil in the evening).
 const SPOTS := [
-	{"id":"town_hammer","region":"kilnside","range":60.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
-	{"id":"town_hammer","region":"threadmarket","range":50.0,"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
+	{"id":"town_hammer","spot":"anvil","range":40.0,"hours":[6.0,19.0],"every":[22.0,50.0],"burst":[2,4],"gap":[.55,.8]},
 	{"id":"town_creak","region":"square","range":26.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
-	{"id":"town_creak","region":"netting","range":30.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
+	{"id":"town_creak","spot":"pier middle","range":30.0,"every":[8.0,20.0],"burst":[1,1],"gap":[0,0]},
 ]
 # Creature voices by kind (the "kind" of data/creatures.json, whatever the
 # variant or its display name). Small creatures squeal when struck and when
@@ -50,6 +54,7 @@ const SPOTS := [
 # A kind not listed here is silent but for the blows.
 const VOICES := {
 	"rat":{"hurt":"rat_hurt","die":"rat_die"},
+	"mill_rat":{"hurt":"rat_hurt","die":"rat_die"},
 	"hare":{"hurt":"rat_hurt","die":"rat_die"},
 	"stoat":{"hurt":"rat_hurt","die":"rat_die"},
 	"crab":{},
@@ -170,7 +175,7 @@ func start():
 		add_child(care)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
-		spot_places.append(middle(spot.region))
+		spot_places.append(place_of(spot))
 	load_prefs()
 	baseline()
 	set_physics_process(true)
@@ -235,6 +240,12 @@ func at(p: Vector2, height := .4) -> Vector3:
 
 # ------------------------------------------------------------ where am I
 
+# Where a place sound comes from, or nowhere if the map no longer has it.
+func place_of(spot: Dictionary) -> Vector2:
+	if spot.has("region"):
+		return middle(spot.region)
+	return Content.data("routines").spots.get(spot.spot,{}).get("at",Vector2.INF)
+
 # The middle of a region's markers, or nowhere if the region has none.
 func middle(region: String) -> Vector2:
 	var sum := Vector2.ZERO
@@ -255,39 +266,55 @@ func surface(p: Vector2) -> String:
 		Ground.DECK: return "wood"
 	return "grass"
 
-# Metres to the nearest water that belongs to a shore region (the sea, the
-# harbour, the lagoon), up to SURF_FAR. The Wend and the field ponds belong
-# to inland regions and bring no surf.
+# Metres to the nearest water the ocean reaches, up to SURF_FAR. Rivers,
+# ponds and Moonpool bring no surf.
 func sea_distance(p: Vector2) -> float:
 	var best := INF
 	for k in 12:
 		var dir := Vector2.from_angle(TAU*k/12)
 		var r := 2.0
 		while r<=SURF_FAR and r<best:
-			var q := p+dir*r
-			if map.kind_at(q)==Ground.WATER:
-				if map.region_at(q) in SHORES:
-					best = r
+			var water: Vector4 = coast.sea.chart_at(p+dir*r)
+			if water.z>0 and water.w>OCEAN:
+				best = r
 				break
 			r += 2.0
 	return best
 
-# 0..1 weights for where the listener is. The town, harbour and forest come
-# from the nearest region marker (the bed gains glide, so its edges blur);
-# the surf from shore water nearby; the lagoon from its centre marker.
+# 0..1: how far inside the nearest of these places p is.
+func within(p: Vector2,places: Dictionary) -> float:
+	var most := 0.0
+	for r in map.regions:
+		if places.has(r.region):
+			var reach: Array = places[r.region]
+			most = maxf(most,1.0-smoothstep(reach[0],reach[1],p.distance_to(r.at)))
+	return most
+
+# 0..1 weights for where the listener is. The town and harbour fade with
+# distance from their markers, the surf with distance from the sea; forest is
+# the nearest region marker's; the lagoon comes from its centre marker.
 func zones(p: Vector2) -> Dictionary:
-	var region: String = map.region_at(p)
-	var sea := 1.0-smoothstep(SURF_NEAR,SURF_FAR,sea_distance(p))
+	var harbour := within(p,HARBOUR)
 	var pool := 1.0-smoothstep(LAGOON_RING*.6,LAGOON_RING,p.distance_to(lagoon)) if lagoon.is_finite() else 0.0
-	return {"coast":sea*(1.0-.7*pool),"town":1.0 if region in TOWN else (.6 if region in HARBOUR else 0.0),
-		"harbour":1.0 if region in HARBOUR else 0.0,"forest":1.0 if region in FOREST else 0.0,"lagoon":pool}
+	return {"coast":1.0-smoothstep(SURF_NEAR,SURF_FAR,sea_distance(p)),"town":maxf(within(p,TOWN),.6*harbour),
+		"harbour":harbour,"forest":1.0 if map.region_at(p) in FOREST else 0.0,"lagoon":pool}
 
 static func gains_for(z: Dictionary) -> Dictionary:
 	return {"bed_coast":z.coast,"bed_town":z.town*(1.0-.5*z.coast),
 		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
 
 func bed_gains(p: Vector2) -> Dictionary:
-	return gains_for(zones(p))
+	return muffled(gains_for(zones(p)))
+
+# Under rock the open country is left at the mouth.
+func muffled(gains: Dictionary) -> Dictionary:
+	for id in gains:
+		gains[id] *= 1.0-.9*under_rock()
+	return gains
+
+# How much rock is over the listener, 0 to 1.
+func under_rock() -> float:
+	return coast.light.shelter if coast.light else 0.0
 
 # ------------------------------------------------------------ watching
 
@@ -385,7 +412,7 @@ func observe(dt: float):
 	spots(point,dt)
 
 func update_beds(dt: float):
-	var gains := gains_for(zone)
+	var gains := muffled(gains_for(zone))
 	for id in beds:
 		var bed = beds[id]
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
@@ -545,6 +572,7 @@ func birds(point: Vector2,dt: float):
 	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
 	# Loud at first light, all but silent after dark (0.43).
 	density *= (1.0-.94*coast.clock.dark(coast.clock.hour))*(1.5 if coast.clock.period(coast.clock.hour)=="dawn" else 1.0)
+	density *= 1.0-under_rock()
 	bird_clock -= dt
 	if bird_clock>0:
 		return
@@ -563,6 +591,8 @@ func spots(point: Vector2,dt: float):
 		spot_clocks[i] = rng.randf_range(spot.every[0],spot.every[1])
 		var place: Vector2 = spot_places[i]
 		if not place.is_finite() or point.distance_to(place)>spot.range:
+			continue
+		if spot.has("hours") and (coast.clock.hour<spot.hours[0] or coast.clock.hour>=spot.hours[1]):
 			continue
 		var t := 0.0
 		for strike in rng.randi_range(spot.burst[0],spot.burst[1]):

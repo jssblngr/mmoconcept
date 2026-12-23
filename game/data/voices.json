@@ -533,25 +533,25 @@
 		},
 		"unweaver": {
 			"any": [
-				"I had a knot this morning I couldn’t place. I think it was yours. I think it will be.",
-				"People bring me regrets and call them lessons. I charge the same.",
-				"Nothing up my sleeves. Well. Rope."
+				"I took out my own sense of direction last spring. Best thing I ever did. Is this the island?",
+				"Somebody left a memory in my coat. A goose, a ladder, terrible shame. Is it yours?",
+				"Nothing up my sleeves. Well. Spoons."
 			],
 			"dawn": [
-				"You’re early. Regret usually sleeps in."
+				"Early! Good. Brains are firmest before breakfast. Like butter."
 			],
 			"day": [
-				"I’m picking apart a very old promise. Don’t mind me. It’s nearly rope again."
+				"Don’t mind the humming. That’s the third jar along. He was a fiddler."
 			],
 			"dusk": [
-				"Everything looks tied to everything else at this hour. It isn’t. I’ve checked."
+				"Hold the lantern. Closer. No, closer. No, that’s my ear."
 			],
 			"night": [
-				"Best not decide anything at night. I’ll still be here in the morning, and so will you. All of you.",
-				"I can hear a knot slipping, somewhere out over the water. Not one of mine."
+				"I do my best work in the dark. Fewer distractions. Such as seeing.",
+				"If you hear knocking, it’s one of the jars. Don’t answer. They only want the last word."
 			],
 			"hurt": [
-				"That one I can’t untie. Wrong sort of undoing. Find a Healer."
+				"Ooh, you’re leaking. That’s outside work. I only do insides. Find a Healer before you drip on my spoons."
 			]
 		},
 		"sawyer": {
@@ -1177,7 +1177,7 @@
 		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
 		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
 		"tidekeeper": ["Not there. There.", "In a mood, are we?"],
-		"unweaver": ["Over. Under. Gone.", "Whose were you, then?"],
+		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"],
 		"sawyer": ["Knot. Knot. Oh, you’re a knot.", "That one next. No. That one."],
 		"alewife": ["Whose boots are these?", "Three cups. I put out four."],
 		"watchman": ["That’s a rock. That’s a rock. That’s not a rock.", "Morning, Longreach."],
