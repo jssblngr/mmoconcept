@@ -77,7 +77,7 @@ func keep(name: String,w,p,extra:={}):
 	for o in w.works.values():
 		if o!=w:
 			others.append([o.id,o.shown()])
-	kept[name] = [w.id,w.shown(),{"stand":p.fight.motion.point,"facing":p.fight.player.facing,"mine":w.mine(hand) if hand else [],"words":w.says(hand) if hand else "","others":others}.merged(extra)]
+	kept[name] = [w.id,w.shown(),{"stand":p.fight.motion.point,"facing":p.fight.player.facing,"mine":w.mine(hand) if hand else [],"words":w.says(hand) if hand else "","others":others}.merged(extra,true)]
 	if hand and w.pose(hand)[0]!="" and w.pose(hand).size()==3:
 		kept[name][2]["pose"] = w.pose(hand)
 
@@ -135,6 +135,17 @@ func run():
 				keep("7_done",w,p)
 	)
 	hung_up()
+	# Splitting behind the next tree.
+	var c = Bench.new(3)
+	c.hour = 12.0
+	var log_ = c.work("ash_right")
+	var g := Fellers.new("careful","ash_right",Vector2(-.45,.9).normalized())
+	var h = c.player("Ann",log_.stand,g.mind)
+	c.run(80,func():
+		if log_.along>.6:
+			var there: Dictionary = {"stand":log_.works["ash_east"].at+Vector2(-1.1,2.0),}
+			keep("6_behind",log_,h,there)
+		return log_.state==Felling.SPLIT)
 	# With the front cut on the far side, and on the near one.
 	for side in ["north","south"]:
 		var b = Bench.new(8)

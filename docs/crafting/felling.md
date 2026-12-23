@@ -41,7 +41,7 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 - the camera comes near, draws back by steps as the tree wakes, and all the way as it goes. It comes near again for the split;
 - the trunk above the cut fades, so you look down on the face: pale where wood still holds, darker where your bites are. Higher up it stays faintly, for the lean;
 - the loose chip is bright, and drawn over anybody standing in front of it;
-- the crown throws no shade on the work, and neighbouring crowns thin when they hang in the way.
+- the crown throws no shade on the work, and neighbouring crowns and trunks thin when they stand in the way.
 
 That goes against [opaque scenery](../movement.md#experimental-camera-and-terrain), for these four trees only.
 
@@ -54,7 +54,7 @@ Simulated players, 24 trees each. "On the mark" is a sound log within 15° of wh
 | Careful | 23 s | 8° | 21 | 0 | 0 | 24 |
 | Careful, 150 ms | 22 s | 8° | 22 | 0 | 0 | 24 |
 | Careless | 77 s | 38° | 2 | 0 | 3 | 2 |
-| Hammering | 80 s | 45° | 0 | 20 | 4 | 0 |
+| Hammering | 78 s | 45° | 0 | 20 | 4 | 0 |
 | Sways by habit, never looks at the lean | 25 s | 46° | 12 | 1 | 0 | 23 |
 
 Trees counted as not down in time are left out of the first two columns. Other lazy plans, 16 trees each: never moving took 60 s and tore every one, with four not down. Never walking round the back took 22 s, tore every one, and five were hit by their own tree. Two careful people took 18 s over 32 trees. These players react in a fixed way and never dawdle: expect a person to take two or three times as long.

@@ -4,6 +4,8 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_always, shadows_disabled;
 instance uniform float open = 0.0;
+// Or all of it, where it stands between the camera and somebody at the next tree.
+instance uniform float thin = 0.0;
 varying vec3 here;
 
 void vertex() {
@@ -14,5 +16,5 @@ void fragment() {
 	ALBEDO = COLOR.rgb * .8;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
-	ALPHA = mix(1., .55 * smoothstep(.5, 3.6, here.y), open);
+	ALPHA = mix(1., .55 * smoothstep(.5, 3.6, here.y), open) * (1. - .75 * thin);
 }

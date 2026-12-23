@@ -54,6 +54,7 @@ var split_drawn := -1.0
 var age := 0.0
 var opened := 0.0            # how far the trunk has faded above the cut
 var glow := 0.0
+var aside := 0.0             # how far it has thinned for somebody at another tree
 var zoomed := 0.0            # where the camera is while this view has it, else 0
 var woken := 0               # the most it has stirred while they were at it
 var kept := 18.0             # their own zoom, given back afterwards
@@ -355,10 +356,14 @@ func depth(theta: float) -> float:
 # light and the crown throws no shade on the work.
 func see_through(now: int,mine: Array,dt: float):
 	var cutting := now==Felling.STANDING and not mine.is_empty()
+	aside = move_toward(aside,float(now==Felling.STANDING and not cutting and in_front()),dt*3)
 	opened = move_toward(opened,float(cutting),dt/(.5 if cutting else .25))
 	for item in [neck,bole]:
-		item.material_override = _veil if opened>0 else _bark
-		item.set_instance_shader_parameter("open" if opened>0 else "lit",smoothstep(0,1,opened))
+		var veiled := opened>0 or aside>.01
+		item.material_override = _veil if veiled else _bark
+		if veiled:
+			item.set_instance_shader_parameter("open",smoothstep(0,1,opened))
+			item.set_instance_shader_parameter("thin",aside)
 	for item in [crown,bole,neck]:
 		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if cutting else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var near := cutting or (now==Felling.LYING and not mine.is_empty())
@@ -377,6 +382,18 @@ func see_through(now: int,mine: Array,dt: float):
 			gone = 1.0-smoothstep(3.2,4.8,(eye+ray*far).distance_to(middle))
 	thinned = lerpf(thinned,gone*.88,.15)
 	crown.set_instance_shader_parameter("ghost",thinned)
+
+# Whether this trunk hides somebody busy at another tree.
+func in_front() -> bool:
+	if not coast.stage or not coast.stage.at_it or not coast.camera or not coast.hero:
+		return false
+	var eye: Vector3 = coast.camera.global_position
+	var chest: Vector3 = coast.hero.global_position+Vector3.UP
+	var a := Vector2(eye.x,eye.z)
+	var b := Vector2(chest.x,chest.z)
+	var trunk := Vector2(global_position.x,global_position.z)
+	var q := Geometry2D.get_closest_point_to_segment(trunk,a,b)
+	return q.distance_to(trunk)<GIRTH+.45 and q.distance_to(b)>1.0 and lerpf(chest.y,eye.y,q.distance_to(b)/a.distance_to(b))-global_position.y<6.0
 
 # The camera comes near while you are at the cut or the split, draws back by
 # steps as the tree wakes, and all the way once it goes, so the fall is seen
@@ -545,6 +562,12 @@ func cleave(line: PackedFloat32Array,along: float,off: float,flip: bool,ended: b
 			if before:
 				skin(st,before,row)
 			before = row
+			if i==0 or i==36:
+				# The end of the log is wood, not air.
+				for j in range(1,8):
+					for v: Vector3 in [row[0],row[j],row[j+1]]:
+						st.set_color(bare("e8c88e"))
+						st.add_vertex(v)
 			# Lines of the grain along the top. The dark one is the heart.
 			var lines := []
 			for k in range(-3,4):
