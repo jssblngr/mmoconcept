@@ -2,7 +2,7 @@
 	"about": "Where things are made and how each activity is tuned (docs/crafting/hands.md). A kind is one activity, making/<kind>.gd and making/<kind>_view.gd. reach is how near someone begins, leash how far off counts as walking away, sight how far it is seen, all in metres. Each work has at [east, north], stand [east, north] where a person can stand to begin, and tuning that changes the kind's for this place alone. Work ids are never reused.",
 	"kinds": {
 		"fishing": {
-			"about": "Fishing (docs/crafting/fishing.md). Places are [east, north], distances metres, times seconds, weights pounds. near and far: the shortest and longest cast. line: all there is on the rod. drift: how much of the current the bait feels. gaff: near enough to lift a fish out. lift: the heaviest that can be swung up onto the pier. quiet: the fastest walk that frightens nothing. Under kinds: power is how hard it runs, turns how easily it is turned, turning what being turned costs it, tires how fast it tires, senses how far off it notices bait, starts how near a splash frightens it, teases how many false bites, stays how long a strike will hook it. Under stock: n is how many when hours, tide and rising suit it, always how many otherwise.",
+			"about": "Fishing (docs/crafting/fishing.md). Places are [east, north], distances metres, times seconds, weights pounds. near and far: the shortest and longest cast. line: all there is on the rod. drift: how much of the current the bait feels. gaff: near enough to lift a fish out. lift: the heaviest that can be swung up onto the pier. quiet: the fastest walk that frightens nothing. sets: how much of a hook worked loose is put right by turning the fish. Under kinds: power is how hard it runs, turns how easily it is turned, turning what being turned costs it, tires how fast it tires, senses how far off it notices bait, starts how near a splash frightens it, teases how many false bites, stays how long a strike will hook it. Under stock: n is how many when hours, tide and rising suit it, always how many otherwise.",
 			"reach": 1.0,
 			"leash": 9.0,
 			"sight": 48.0,
@@ -25,6 +25,7 @@
 				"dawdle": 20.0,
 				"lair": 8.5,
 				"mouthful": 3.2,
+				"sets": 0.6,
 				"refill": [60, 140],
 				"kinds": {
 					"chub": {
@@ -89,9 +90,9 @@
 						"leads": 2.3,
 						"tires": 1.7,
 						"turning": 0.17,
-						"run": [1.0, 1.6],
+						"run": [1.7, 2.4],
 						"rest": [0.5, 1.0],
-						"loosens": 1.9,
+						"loosens": 1.4,
 						"shies": 0,
 						"tow": 0,
 						"shoals": true,

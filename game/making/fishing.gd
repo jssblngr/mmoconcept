@@ -1074,6 +1074,8 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 
 func turn(line: Line,fish):
 	fish.life -= fish.spec.turning
+	# And the hook goes home again: late is forgiven, never is not.
+	line.loose = maxf(0,line.loose-float(tuning.sets))
 	fish.begin(Fish.REST,fish.seconds_of_rest()+.5)
 	fish.dazed = 1.6
 	line.turned = 1.3
@@ -1247,7 +1249,7 @@ func pose(hand) -> Array:
 
 static func problems(tuning_: Dictionary) -> Array:
 	var wrong := []
-	for key in ["near","far","line","spare","drift","gaff","lift","slack","effort","quiet","breath","dawdle","lair","mouthful"]:
+	for key in ["near","far","line","spare","drift","gaff","lift","slack","effort","quiet","breath","dawdle","lair","mouthful","sets"]:
 		if not tuning_.get(key) is float and not tuning_.get(key) is int:
 			wrong.append('tuning "%s" should be a number.' % key)
 	for kind_ in KINDS:

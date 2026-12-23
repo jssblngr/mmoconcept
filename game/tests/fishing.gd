@@ -526,14 +526,18 @@ func measure():
 	var all := {}
 	for kind in given.kinds.split(","):
 		var got := {}
-		for style in ["careful","careless","hammering"]:
+		for style in (given.styles.split(",") if given.styles else ["careful","middling","careless","hammering"]):
 			for delay in given.delays.split_floats(","):
 				var t := fish_for(kind,style,delay)
 				table(style,kind,delay,t)
 				got[[style,delay]] = t.landed
 				all[[style,delay]] = all.get([style,delay],0)+t.landed
+				if style=="middling" and kind in ["chub","mackerel","flounder"]:
+					check(t.landed>.55*(t.landed+t.lost),"%s: somebody on a first evening lands most of what they hook" % kind)
 				if style=="careful":
 					check(t.bites and t.bites[t.bites.size()/2]<20,"%s: something bites before anyone is bored" % kind)
+	if given.styles:
+		return
 	var slow: float = given.delays.split_floats(",")[-1]
 	var good: int = all[["careful",0.0]]
 	check(good>=1.5*all[["careless",0.0]] and good>=1.5*all[["hammering",0.0]],"careful hands beat careless and hammering ones")

@@ -54,7 +54,7 @@ A strike hooks for at least 1.3 s after the real sign, plus the person's delay. 
 | --- | --- | --- |
 | Three waters, three places | Pier and beach are one work | Walking a fish from pier to sand would have counted as walking off, and a friend below couldn't have reached it |
 | River at about (2058, 3750) | The **west** bank at (2015, 3764) | On the east bank the nearest rock is over 20 m out. On the west there are three within a cast, and it is 742 m from the start on foot, not 978 |
-| Too tight too long, and it parts | Also: holding straight against runs works the hook loose | Without it the best plan was dull. Half strength straight back landed five kinds of six |
+| Too tight too long, and it parts | Also: holding straight against runs works the hook loose, and turning the fish sets it again | Without it the best plan was dull. Half strength straight back landed five kinds of six. Setting it again forgives somebody who was slow but got there |
 | The strain passes when you ease | A frayed line stays frayed a while | Easing off just in time, every time, was as good as turning the fish |
 | Pollock goes under the pier | It goes for the posts along the edge, never beneath | Nobody could see the fight. For the same reason fish keep out of the strip the boards hide |
 | Around a post: walk round | Or give it line, and it slips off | The words said *ease off* and easing lost the fish |
@@ -72,7 +72,7 @@ Everything is under `fishing` in [`making.json`](../../game/data/making.json), e
 | Fights are too long or short | `turning` (what being turned costs a fish) and `tires`, per kind |
 | Fish are too hard to turn | `turns` |
 | Lines break too easily | `power` |
-| Holding on is too forgiving | `loosens` |
+| Holding on is too forgiving | `loosens` up, or `sets` down |
 | Bites take too long | `senses` and `comes` |
 | Striking feels unfair | `stays` |
 | You get out of breath | `effort` |
@@ -81,30 +81,32 @@ Everything is under `fishing` in [`making.json`](../../game/data/making.json), e
 
 Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 800 s a row. *Careful* reads and answers after 0.28 s. *Careless* answers after 0.75 s, pulls straight back with everything, and jumps at a third of the false signs. *Hammering* presses E and pulls without looking.
 
-| Landed (casts) | Careful | Careful, 150 ms | Careless | Careless, 150 ms | Hammering | Cast to hook, s | Fight, s |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Chub | 28 (36) | 27 (34) | 10 (67) | 14 (61) | 0 | 12 | 7 |
-| Mackerel | 27 (30) | 25 (28) | 9 (48) | 11 (43) | 0 | 15 | 11 |
-| Flounder | 23 (27) | 23 (26) | 12 (38) | 13 (33) | 0 | 16 | 12 |
-| Pollock | 8 (10) | 6 (10) | 0 (48) | 0 (42) | 0 | 10 | 69, walk ashore included |
-| Brook trout | 15 (30) | 15 (28) | 0 (42) | 1 (41) | 0 | 11 | 16 |
-| Eel | 12 (30) | 11 (29) | 1 (49) | 0 (48) | 0 | 11 | 20 |
-| **All** | **113** | **107** | **32** | **39** | **0** | | |
+| Landed (casts) | Careful | Careful, 150 ms | Middling | Middling, 150 ms | Careless | Careless, 150 ms | Cast to hook, s | Fight, careful and middling, s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Chub | 28 (36) | 27 (34) | 23 (32) | 24 (33) | 11 (64) | 14 (60) | 12 | 7, 9 |
+| Mackerel | 27 (30) | 25 (28) | 18 (30) | 16 (30) | 10 (48) | 12 (42) | 15 | 11, 13 |
+| Flounder | 23 (27) | 23 (26) | 20 (24) | 20 (24) | 12 (38) | 13 (33) | 16 | 12, 15 |
+| Pollock | 8 (10) | 6 (10) | 4 (10) | 5 (9) | 0 (48) | 0 (42) | 10 | 69, 113, walk ashore included |
+| Brook trout | 15 (30) | 15 (28) | 9 (28) | 8 (27) | 2 (40) | 6 (39) | 11 | 16, 23 |
+| Eel | 12 (30) | 11 (29) | 12 (25) | 9 (27) | 3 (46) | 2 (48) | 11 | 20, 26 |
+| **All** | **113** | **107** | **86** | **82** | **38** | **47** | | |
 
-Careful lands 3.5 times as many as careless, 2.7 times when both have the delay, and loses 5% at 150 ms. The narrowest is flounder, 1.8 times. **Pollock misses the target of losing no more than a tenth:** 8 to 6 here, 12 to 10 over twenty minutes. None that were hooked and played out got away, but each took longer (about 100 s). Careful hands land every fish they hook here because they never misread the screen. A person will. These rows have only one kind in the water. In the real water, at five hours of the day, a careful angler hooks something 9 to 12 s after the cast, 20 at the longest.
+*Middling* is the best guess at somebody's first evening: the right idea, answered after half a second, up to 25 degrees off, and surprised by every run for a second. Of those hooked and played out it lands 88% of the chub, 69% of the mackerel, 100% of the flounder, 67% of the pollock, 69% of the trout and 100% of the eels. It lands Old Arrears too, seven or eight times in eight.
 
-**Trying to beat it**, 600 s each, with careful hands for everything but the fight. Landed of those hooked:
+Hammering lands nothing, because it never lets a bait lie. Careful lands 3 times as many as careless, 2.3 times when both have the delay, and loses 5% at 150 ms. The narrowest is flounder, 1.8 times. **Pollock misses the target of losing no more than a tenth:** 8 to 6 here. None that were played out got away, but each took longer. Careful hands land every fish they hook here because they never misread the screen. A person will. These rows have only one kind in the water. In the real water, at five hours of the day, a careful angler hooks something 9 to 12 s after the cast, 20 at the longest.
+
+**Trying to beat it**, 800 s each, with careful hands for everything but the fight. Landed of those played out:
 
 | | Straight back, half strength | Straight back, letting go when it sings | Halfway across |
 | --- | --- | --- | --- |
-| Chub | 17 of 21 | 19 of 21 | 20 of 21 |
-| Mackerel | 4 of 26 | 5 of 29 | 10 of 26 |
-| Flounder | 12 of 13 | 15 of 16 | 16 of 17 |
-| Pollock | 0 of 18 | 0 of 17 | 0 of 19 |
-| Brook trout | 1 of 10 | 0 of 17 | 3 of 15 |
-| Eel | 0 of 14 | 0 of 15 | 0 of 14 |
+| Chub | 24 of 28 | 27 of 29 | 27 of 29 |
+| Mackerel | 11 of 27 | 21 of 28 | 19 of 30 |
+| Flounder | 16 of 16 | 20 of 20 | 22 of 22 |
+| Pollock | 0 of 12 | 0 of 14 | 0 of 24 |
+| Brook trout | 8 of 14 | 3 of 17 | 3 of 19 |
+| Eel | 0 of 14 | 3 of 14 | 5 of 11 |
 
-Always across and never pulling land nothing. Dull pulling works on **chub** and **flounder** on purpose: they are the fish for a first evening. With a flounder it takes 16 to 27 s where careful hands take 12. Striking at every twitch hooks no chub, eel, mackerel or flounder. It costs little with pollock and trout, which often give no false sign.
+Always across and never pulling land nothing. Dull pulling works on **chub** and **flounder** on purpose: they are the fish for a first evening. With a flounder it takes up to twice as long as careful hands do. Pulling with everything and letting go as the line sings is close to playing properly, and lands three mackerel in four. Striking at every twitch hooks no chub, eel, mackerel or flounder. It costs little with pollock and trout, which often give no false sign.
 
 **The words are true.** In over a hundred fights by three sorts of angler no fish lay within reach, not to be landed, while the words said *pull it in* or *it's tiring* for more than 0.3 s (`-- feet` in the suite, which fails at 2 s).
 
