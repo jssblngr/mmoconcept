@@ -10,6 +10,8 @@ const Protocol = preload("res://protocol.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Content = preload("res://content.gd")
 const Draw = preload("res://server/draw.gd")
+const Admin = preload("res://server/admin.gd")
+const Host = preload("res://server/host.gd")
 const AMBER := "queens_amber"
 const NAMES := ["Mara","Thorn","Wren","Ash","Bracken","Pip","Sedge","Tansy"]
 var failures := 0
@@ -39,6 +41,7 @@ func run():
 	room()
 	nobody()
 	odds()
+	practising()
 	wire()
 	await shown()
 	print("Draw failures ",failures)
@@ -329,6 +332,42 @@ func odds():
 		w.notices.clear()
 	# Four standard deviations of 1000 in 4000 is about 110.
 	check(won.size()==4 and won.values().all(func(k): return absi(k-1000)<110),"even odds %s" % [won])
+
+# The host's practice amber is a draw like any other, and leaves nothing.
+func practising():
+	check("not running" in Admin.run(null,null,"practice"),"practice needs a running server")
+	stage(3)
+	her.alert = false
+	var host := Host.new()
+	host.world = w
+	host.started = true
+	check("Nemo is not in the world" in Admin.run(host,null,"practice nemo"),"and somebody to set it by")
+	for i in 2:
+		who(i).fight.motion.point = w.habitat.motion.resume(at+Vector2(i,0))
+	who(2).fight.motion.point = at+Vector2(80,0)
+	var reply: String = Admin.run(host,null,"practice")
+	var n := find()
+	check("by Mara for Mara, Thorn." in reply and heard(1,"for practice") and not heard(2,"for practice"),"it is for those nearby: %s" % reply)
+	var glad := Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(who(1)),w.habitat.actors),w.habitat.actors)
+	check(glad[10].has(n) and glad[10][n][1]==Draw.MAY,"who see it as they would a real one")
+	Admin.run(host,null,"practice thorn")
+	check(w.drops.size()==1 and find()!=n,"one at a time")
+	n = find()
+	who(2).fight.motion.point = who(0).fight.motion.point
+	seconds(.1)
+	check(w.drops[n].draw["for"].size()==3,"latecomers may try it too")
+	for i in 3:
+		act(i,"gather")
+		reach(i)
+	check(w.drops[n].draw.reached.size()==3,"all three reach")
+	seconds(6)
+	check(w.drops.is_empty() and range(3).all(func(i): return heard(i,"amber comes to") and heard(i,"crumbles")),"one is drawn, by name, and it crumbles")
+	Admin.run(host,null,"practice")
+	seconds(91)
+	check(w.drops.is_empty() and heard(0,"Nobody reached"),"so it does with no hands out")
+	check(range(3).all(func(i): return not who(i).book.bag.has(AMBER)),"and nobody ever has any of it")
+	host.world = null
+	host.free()
 
 func wire():
 	stage(4)

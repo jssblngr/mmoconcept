@@ -22,7 +22,8 @@
 4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
 5. With a Pathfinder of rank 2 or more, look for the crack at (1846, 2945) in the South Farms.
 6. When friends are on: go down to the red floor and stand in a barrack until it hums.
-7. If a group ever brings the Queen down and she leaves amber: did everyone understand what to do, and was 90 seconds enough to raise the fallen? Alone it simply lies in her bundle.
+7. **Try the draw without the Queen.** Double-click Kettlewick.command, wait for both windows, then type **3** in its Terminal window and press Return. Practice amber appears beside Mara. Press **E** in each window, or in only one. It crumbles once it is drawn.
+8. If a group ever brings the Queen down and she leaves amber: did everyone understand what to do, and was 90 seconds enough to raise the fallen? Alone it simply lies in her bundle.
 
 **Not tested here.** How any of it feels, and the M1 Air’s frame rate underground. The difficulty comes from [scripted parties](economy.md#049--the-redjaw-hive), which follow orders better than people do and are worse at improvising. [Checks](playtesting.md#049--the-redjaw-hive) · [Decisions and open questions](decisions.md#049--the-redjaw-hive).
 

@@ -39,7 +39,7 @@ The server is light. With ten players it spends under a millisecond per update a
 
 ## 2. Try it on your Mac first
 
-From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's.
+From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's. Type 3 in its Terminal window to set down a practice amber by Mara and try the draw with both windows.
 
 To try the real server on your Mac, double-click Host Kettlewick.command, or use the Mac server package. The Terminal window that opens is the server console: type `invite`, `status` or `stop` there. It keeps its world in:
 
@@ -216,6 +216,7 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
 | `kick NAME` | Sign a traveler out. They can return. |
 | `say MESSAGE` | A notice to everyone online |
+| `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
 | `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
 | `restore FILE` | Replace the world from a backup (server stopped) |
@@ -299,7 +300,7 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.49.1 build uses protocol 23, so the server and every player must update together. Saves are unchanged. The Queen's amber is now drawn for among those who fought her. A draw that is still open when the server stops is lost, like anything else lying on the ground.
+The 0.49.1 build uses protocol 23, so the server and every player must update together. Saves are unchanged. The Queen's amber is now drawn for among those who fought her. `practice` in the server window sets down one to try it with. A refused sign-in now stays connected for up to two seconds, so that a slow computer still reads why. A draw that is still open when the server stops is lost, like anything else lying on the ground.
 
 The 0.49.0 build uses protocol 22, so the server and every player must update together. It adds the Redjaw Hive under the North Farms, with about 310 more creatures. Saves stay at archive 13, but 0.48 does not know the new goods, so back up world-data before updating in case you want to go back. The Queen is always in her chamber after a restart.
 

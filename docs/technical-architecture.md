@@ -322,6 +322,8 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 A find is a pile in `drops` with a `draw` entry: who may reach, who has, who won. `gather` skips it unless you won it. The action `reach` names the pile and `on` or `off`; the server checks that you stand by it, are on your feet and took part. Changes of mind are limited to eight, 0.75 seconds apart. Snapshots end with the finds in sight (8 bytes each): the item, what it is to this viewer, the seconds left and how many reach. Nobody is told over the wire who else may reach. The winner is chosen by the server's own dice, seeded afresh at each start.
 
+The host's `practice` command makes a find with a `practice` mark. It is open to anyone within hearing, takes every step of a real one, and is erased when it is settled.
+
 Solo play has no draw: the amber lies in the traveller's own bundle.
 
 ## 0.49 · Under the ground

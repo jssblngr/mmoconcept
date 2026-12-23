@@ -97,6 +97,33 @@ func open(s,item: String,finisher: String):
 		"draw":{"item":item,"for":names,"reached":[],"won":"","turns":{},"calm":-1}}
 	say(world.drops[world.serial],"%s glows where the %s fell. Those who fought may reach for it." % [title(item),s.definition.name])
 
+# The host sets one down by a traveller, for anyone there to try the draw with.
+# It goes through every step of a real one except the last: it crumbles, so no
+# command ever makes something rare. Answers the host in words.
+func practice(who: String) -> String:
+	var g = world.people.get(who)
+	if g==null:
+		return who+" is not in the world."
+	if g.fight.motion.storey!=0:
+		return who+" is upstairs. Ask them to come down first."
+	for n in world.drops.keys():
+		if world.drops[n].has("draw") and world.drops[n].draw.has("practice"):
+			world.drops.erase(n)
+	var item: String = Wardrobe.ITEMS.keys().filter(rare)[0]
+	world.serial += 1
+	var b := {"point":beside(g.fight.motion.point),"items":[item],"until":world.tick+int(SECONDS*60),
+		"draw":{"item":item,"for":[],"reached":[],"won":"","turns":{},"calm":-1,"practice":true}}
+	world.drops[world.serial] = b
+	welcome(b)
+	say(b,"Your host sets down %s for practice. Anyone here may reach for it." % title(item))
+	return "Set down a practice %s by %s for %s. It crumbles once it is drawn." % [title(item),who,", ".join(b.draw["for"])]
+
+# A practice find is for whoever is there, latecomers too.
+func welcome(b: Dictionary):
+	for who in world.people:
+		if world.people[who].peer and who not in b.draw["for"] and hears(world.people[who],b):
+			b.draw["for"].append(who)
+
 # A step aside, so that it does not lie under the ordinary bundle.
 func beside(at: Vector2) -> Vector2:
 	for i in 8:
@@ -155,6 +182,8 @@ func advance():
 			if world.tick>=b.until:
 				release(b,"%s was not picked up. It lies there for anyone." % title(b.draw.item))
 			continue
+		if b.draw.has("practice"):
+			welcome(b)
 		# Nobody else to wait for: the time is up a few moments later. Those
 		# who lie fallen beside it are waited for; those who left are not.
 		var waited: Array = b.draw["for"].filter(func(who): return world.people.has(who) and hears(world.people[who],b))
@@ -169,6 +198,14 @@ func advance():
 
 func settle(n: int,b: Dictionary):
 	var hands: Array = b.draw.reached.filter(func(who): return world.people.has(who))
+	if b.draw.has("practice"):
+		var lucky: String = hands[dice.randi_range(0,hands.size()-1)] if hands else ""
+		say(b,"%s comes to %s." % [title(b.draw.item),lucky] if lucky else "Nobody reached for %s." % title(b.draw.item),lucky!="",lucky)
+		if lucky:
+			world.tell(lucky,"%s comes to you." % title(b.draw.item),true)
+		say(b,"It was only for practice, and it crumbles.")
+		world.drops.erase(n)
+		return
 	if hands.is_empty():
 		release(b,"Nobody reached for %s. It lies there for anyone." % title(b.draw.item))
 		return

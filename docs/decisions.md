@@ -695,6 +695,7 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **It ends early** five seconds after everyone still there has reached, or at once for somebody alone. The fallen are waited for. Whoever keeps their hands to themselves makes the group wait the full time.
 - **No room?** It waits three minutes for the winner. After that, or if nobody reaches, it is an ordinary bundle for anyone.
 - **Only what is marked rare** in items.json. Today that is the amber.
+- **Practice amber crumbles.** The host can set one down to try the draw (the creator asked for this). It never reaches a satchel, so no command makes something rare.
 
 **Possible later step, not built: quiet luck.** With eight people each wins about once in 32 Queens. Each time you reach and miss you could have one more lot next time, until you win. It must be remembered with each traveller, so it needs a new save version.
 
