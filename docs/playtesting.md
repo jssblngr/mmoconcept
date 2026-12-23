@@ -1341,7 +1341,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Suite | Checks |
 | --- | --- |
-| `tests/hive.gd` (5 s) | Doorways come in pairs and lead back. Every chamber, den and egg can be walked to, there is more than one way round, and depth means danger. The crack and the fall stop anyone below Pathfinding 2. Noticing goes by the tunnels and grows from caste to caste. A shriek can be prevented. A den boils over at uneven times and goes home. Broodlings hatch, the Queen calls her brood, and only she has amber. Only gentle redjaws live by the mouth. A player on a delayed connection goes down and up again without a flicker, and the hive is awake around them. |
+| `tests/hive.gd` (5 s) | Doorways come in pairs and lead back. Every den can be walked to from the mouth, and each floor is deeper and harder than the one above. The crack and the fall stop anyone below Pathfinding 2. Noticing goes by the tunnels and grows from caste to caste. A shriek can be prevented. A den boils over at uneven times and goes home. Broodlings hatch, the Queen calls her brood, and only she has amber. Only gentle redjaws live by the mouth. A player on a delayed connection goes down and up again without a flicker, and the hive is awake around them. |
 | `tests/hive_fights.gd -- runs`, `-- deep`, `-- queen` (10 to 80 s each, side by side) | The [table of parties](economy.md#049--the-redjaw-hive): who can hunt where, and who must not beat the Queen. |
 | `tests/hive_views.gd -- mouth_outside queen …` (needs a display) | Writes the [pictures](art/hive). |
 
