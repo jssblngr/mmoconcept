@@ -1,4 +1,18 @@
 {
 	"about": "Where things are made and how each activity is tuned (docs/crafting/hands.md). A kind is one activity, making/<kind>.gd and making/<kind>_view.gd. reach is how near someone begins, leash how far off counts as walking away, sight how far it is seen, all in metres. Each work has at [east, north], stand [east, north] where a person can stand to begin, and tuning that changes the kind's for this place alone. Work ids are never reused.",
-	"kinds": {}
+	"kinds": {
+		"forge": {
+			"about": "One bar and an axe head (docs/crafting/forge.md). turn: the way the bar lies, degrees north of east. sweep: how far to either side still points at the bar. stand: metres from the smith to the bar. piece: length of one piece of it. hearth: metres from anvil to fire. spare: metal over what the chalk needs. left: seconds before a bar nobody is at is put away. Costs are Balance, rests are seconds. cold: below this heat a hard blow opens flaws, brittle how fast. drive and even: what a heavy and a light blow move. cool, creep and soak: heat a second lost, passed along and taken from the fire, whose heart is wide pieces across. scale and burn: metal lost a second in the fire, and white.",
+			"reach": 3, "leash": 5, "sight": 40,
+			"tuning": {
+				"turn": 30, "sweep": 50, "stand": 0.95, "piece": 0.15, "hearth": 2.1, "spare": 1.07, "left": 45,
+				"tap_cost": 3, "blow_cost": 22, "tap_rest": 0.4, "blow_rest": 0.85, "company": 1.25,
+				"cold": 0.36, "brittle": 0.6, "drive": 0.42, "even": 0.30,
+				"cool": 0.04, "creep": 0.12, "soak": 0.42, "wide": 2.6, "scale": 0.006, "burn": 0.10
+			},
+			"works": {
+				"yard_anvil": {"about": "The Fighter's Yard in Pebblewick, on the open side: the residents' rounds cross at the old mending anvil, and never come here.", "at": [1496.5, 3921.5], "stand": [1496, 3922.4]}
+			}
+		}
+	}
 }
