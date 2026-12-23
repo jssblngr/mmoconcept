@@ -46,7 +46,7 @@ class Stand extends "res://tests/making/picture.gd":
 		scene.fight.player.facing = options.facing
 		scene.vista.update(stand,10.0)
 		var people := [["",options.pose]] if options.has("pose") else []
-		for i in 50:
+		for i in 110:
 			tick += 1
 			if tick%Hands.EVERY==0:
 				var head := Protocol.work_head(tick,place,options.has("pose"),options.get("words",""),Vector2.ZERO,options.get("mine",[]))
@@ -135,6 +135,18 @@ func run():
 				keep("7_done",w,p)
 	)
 	hung_up()
+	# With the front cut on the far side, and on the near one.
+	for side in ["north","south"]:
+		var b = Bench.new(8)
+		b.hour = 12.0
+		var w = b.work("ash_left")
+		var f := Fellers.new("careful","ash_left",Vector2(0,1) if side=="north" else Vector2(0,-1))
+		var p = b.player("Ann",w.stand,f.mind)
+		b.run(40,func():
+			if w.blows==6: keep("9_%s_front" % side,w,p)
+			if w.alarm==2 and w.blows>8: keep("9_%s_back" % side,w,p)
+			if w.alarm==2 and w.blows>8: keep("9_%s_back_night" % side,w,p,{"hour":23.0})
+			return w.state==Felling.FALLING)
 	var picture = await Stand.open(self,folder)
 	for name in kept:
 		if only.is_empty() or name in only:

@@ -81,13 +81,13 @@ func build():
 	crown.material_override = _leaves
 	upper.add_child(crown)
 	chip = piece(self)
-	chip.mesh = sliver(2.1)
+	chip.mesh = sliver(1.75,"f6e0ac",1.32)
 	chip.material_override = plain("fff0b0")
 	chip.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	# A dark edge, so it stands out from the wood and the grass alike.
 	var edge := MeshInstance3D.new()
-	edge.mesh = sliver(2.1)
-	edge.scale = Vector3(1.22,2.0,1.12)
+	edge.mesh = sliver(1.75,"f6e0ac",1.32)
+	edge.scale = Vector3(1.2,1.9,1.18)
 	edge.material_override = plain("4a2a12")
 	edge.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	edge.material_override.cull_mode = BaseMaterial3D.CULL_FRONT
@@ -98,7 +98,7 @@ func build():
 	litter = MultiMeshInstance3D.new()
 	litter.multimesh = MultiMesh.new()
 	litter.multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	litter.multimesh.mesh = sliver(.7,"c9a566")
+	litter.multimesh.mesh = sliver(.7,"d9c096")
 	litter.multimesh.instance_count = CHIPS
 	litter.multimesh.visible_instance_count = 0
 	litter.material_override = _bark
@@ -268,8 +268,8 @@ func standing(shown: Array,_mine: Array):
 		var in_ := depth(theta)
 		# It starts up as the blow frees it, then trembles there.
 		var fresh := exp(-jolt*6.0)
-		chip.position = out*(GIRTH*(1.0-in_*.6)+.30)+Vector3.UP*(CUT+.16+.10*fresh)
-		chip.basis = (Basis.looking_at(-out,Vector3.UP)*Basis(Vector3.RIGHT,-.55+.12*sin(age*9.0))).scaled(Vector3.ONE*(1.0+.35*fresh))
+		chip.position = out*(GIRTH*(1.0-in_*.6)+.26)+Vector3.UP*(CUT+.16+.10*fresh)
+		chip.basis = (Basis.looking_at(-out,Vector3.UP)*Basis(Vector3.RIGHT,-.42+.12*sin(age*9.0))).scaled(Vector3.ONE*(1.0+.35*fresh))
 
 func hang_over(tilt: Vector2,shake:=Vector3.ZERO):
 	var over := Vector3(tilt.x,0,-tilt.y)/Felling.TALL+shake
@@ -583,13 +583,13 @@ static func bare(paint: String) -> Color:
 static func barked(paint: String) -> Color:
 	return Color(paint).srgb_to_linear()
 
-func sliver(size:=1.0,paint:="f6e0ac") -> ArrayMesh:
+func sliver(size:=1.0,paint:="f6e0ac",stout:=1.0) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var w := .085*size
-	var l := .20*size
+	var w := .085*size*stout
+	var l := .20*size/stout
 	var t := .035*size
-	var p := [Vector3(-w,-t,l),Vector3(w,-t,l),Vector3(w*.8,-t*.3,-l),Vector3(-w*.8,-t*.3,-l),Vector3(-w,t,l),Vector3(w,t,l),Vector3(w*.8,t*.3,-l),Vector3(-w*.8,t*.3,-l)]
+	var p := [Vector3(-w,-t,l),Vector3(w,-t,l),Vector3(w*.62,-t*.3,-l),Vector3(-w*.3,-t*.3,-l*.8),Vector3(-w,t,l),Vector3(w,t,l),Vector3(w*.62,t*.3,-l),Vector3(-w*.3,t*.3,-l*.8)]
 	for f in [[4,5,6,7],[3,2,1,0],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]:
 		for k in [0,2,1,0,3,2]:
 			st.set_color(bare(paint))
@@ -625,7 +625,7 @@ func carve(hollow: float):
 			var b1: Vector3 = b.out*GIRTH+Vector3.UP*(base+up*b.mouth)
 			var a2: Vector3 = a.out*a["in"]+Vector3.UP*base
 			var b2: Vector3 = b.out*b["in"]+Vector3.UP*base
-			quad(st,a1,b1,a2,b2,bare("b97b3e"),bare("d79c58"))
+			quad(st,a1,b1,a2,b2,bare("c49a68"),bare("dbb680"))
 			for v in [a2,b2,Vector3.UP*base]:
 				st.set_color(bare(HEART if v.x==0 and v.z==0 else "fbe6b4"))
 				st.add_vertex(v)
