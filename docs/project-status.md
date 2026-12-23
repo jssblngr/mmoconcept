@@ -4,7 +4,7 @@
 
 **Creator direction.** Lost players need signposts or directions that work, or a way to get to know where they are. Then: "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", with "a small gold marker of where your character is", which "will also help us stay true to the concept map". The creator asked for a trial of it.
 
-**Implemented for playtest, on the branch `claude/eager-hopper-9gqac2`, not on `main`.** Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
 
 - **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
 - **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
@@ -29,7 +29,7 @@
 | ![The map page](art/map/page.jpg) | ![A signpost](art/map/signpost.jpg) |
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
-1. In GitHub Desktop switch to `claude/eager-hopper-9gqac2`, pull, and press **F5**. The first start imports the painting and takes a little longer.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
 2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
 3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
 4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
