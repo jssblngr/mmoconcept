@@ -2,9 +2,9 @@
 
 ## 0.56 · One world · 23 December
 
-**Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The toll's price waits for new numbers.
+**Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The creator asked for it on `main` on 23 December. [The numbers for the toll](decisions.md#056--one-world) are in; its price is unchanged.
 
-**Implemented for playtest** (`0.56.0`, protocol 47, tile check `dda3985cc141`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
+**Implemented for playtest** (`0.56.0`, protocol 47, tile check `dda3985cc141`, archive 14; host and players update together). It is on `main`. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
 
 - **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
 - **Everything `main` had is still there:** the hive and the doorways you can see through, clear water, the draw, fishing, felling and the forge.
@@ -16,8 +16,8 @@
 - **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#056--one-world).
 
 **Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
-0. Keep your present traveller: in Finder choose **Go > Go to Folder**, enter `~/Library/Application Support/Godot/app_userdata/The Clearing`, and copy `clearing-v1.json` somewhere else. All branches share that file. `main` leaves a 0.56 save alone but can't open it, so put the copy back before you return to `main`.
-1. In GitHub Desktop choose the branch `claude/elegant-goodall-tsv1wh`, pull, open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
+0. Your traveller carries over. To be able to return to an older version with them, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing`.
+1. Quit Godot. In GitHub Desktop choose `main` and pull. Open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
 2. **F9**, *The mouth, North Farms*. Walk in. Do the new redjaws read as well in a fight as the old ones?
 3. **F9**, *The Queen's Chamber*, with **K** for safety. Look at her, then leave.
 4. **F9**, *The Blackspruce*. This is the heaviest view in the game. Run through it for a minute.

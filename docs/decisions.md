@@ -766,7 +766,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 ## 0.56 · One world
 
-**Creator decision, 23 December.** Merge the whole Open Frontier into the current game, on a branch, to be played before it goes to `main`. The plan the creator approved:
+**Creator decision, 23 December.** Merge the whole Open Frontier into the current game, first on a branch. Later the same day the creator asked for it on `main`. The plan the creator approved:
 
 - **Redjaws.** The hive's castes, numbers and swarming stay. They wear the scout and warrior bodies made for the frontier. The frontier's own three dens by the burrows are gone. Its colony in the Blackspruce stays, now as the hive's scouts and warriors.
 - **Water.** `main`'s clear water everywhere, including the frontier's rivers and lakes, with the frontier's painted ground and trees.
