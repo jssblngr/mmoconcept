@@ -180,7 +180,7 @@ NETEM="75 20 0.03" sh tools/hands.sh               # and over a poor connection
 | The post, bench | Careful 36 felled, careless 16, hammering 4. At 150 ms: 36, 0, 4 |
 | A view | The post draws 2 things and has no light |
 
-The seven core suites, `life.sh`, `content`, `shared.sh`, `online.sh` and the others that touch what changed passed before and after.
+Passed before and after: the seven core suites, `life.sh`, `content`, `lagoon`, `shared`, `shared.sh`, `online.sh`, `wire`, `accounts`, `sharing`, `chunking`, `folk`, `night`, `mayors_house`, `moonstone`, `water` and `ways`. `select` passed after. `relief` and `walls` fail with the same lines before and after, so they are not part of this.
 
 **Not tested:** anything on a Mac, how it feels to a person, sound, real internet play, more than two real clients at once, and a full exported server (the water and data were read from an exported pack, run with the editor's binary).
 
