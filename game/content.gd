@@ -227,7 +227,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","wears"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -258,6 +258,16 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			if body and body not in RESIDENT_BODIES:
 				c.say('%s look: body "%s" should be one of %s.' % [where,body,", ".join(RESIDENT_BODIES)])
 			person["look"] = colours+[body]
+		# 0.48: things a traveller can own too. Whoever wears a shirt of their
+		# own also carries a sword, as travellers do (traveler.gd dress).
+		if d.has("wears"):
+			var wears: Dictionary = c.texts(d,"wears",where)
+			c.only(wears,["Head","Shirt","Pants","Boots"],where+" wears")
+			var items := section(raw("items",{}),"items")
+			for slot in wears:
+				if not items.has(wears[slot]) or items[wears[slot]].get("slot")!=slot:
+					c.say('%s wears "%s", which is not something for %s in items.json.%s' % [where,wears[slot],slot,c.guess(wears[slot],items.keys())])
+			person["wears"] = wears
 		out[id] = person
 	if source.get("residents") is Dictionary:
 		for id in NEEDED.residents:
@@ -322,7 +332,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
+const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
@@ -452,7 +462,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 			continue
 		if residents is Dictionary and not known.has(id):
 			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
-		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines"],where)
+		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines","towards","others"],where)
 		var course := {}
 		course["role"] = c.text(d,"role",where)
 		if d.get("role") is String and d.role not in ROLES:
@@ -473,7 +483,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["fresh","done","refuse"],where+" lines")
+		c.only(lines,["fresh","done","refuse","welcome","joined"],where+" lines")
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
@@ -482,7 +492,15 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		for key in lines:
 			if digits.search(lines[key]):
 				c.say('%s lines: "%s" should not show numbers. Progress stays hidden.' % [where,key])
+		if lines.has("welcome")!=lines.has("joined"):
+			c.say('%s lines: "welcome" and "joined" belong together: what they say, and what the log says.' % where)
 		course["lines"] = lines
+		course["towards"] = build_towards(c,d,where)
+		course["others"] = c.texts(d,"others",where) if d.has("others") else {}
+		c.only(course.others,["Traveller","Fighter","Healer"],where+" others")
+		for path in course.others:
+			if digits.search(course.others[path]):
+				c.say('%s others: "%s" should not show numbers.' % [where,path])
 		courses[id] = course
 	# One teacher per skill and role, so the ledger knows whose set it is.
 	var taught := {}
@@ -499,6 +517,30 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 static var digits := RegEx.create_from_string("[0-9]")
 
 # What a hidden teacher asks before they will teach (services.gd allowed()).
+# What a teacher who asks for standing says on the way there: [part of the way,
+# words], from 0 up. In words only, so nobody learns the number.
+static func build_towards(c: Checker,d: Dictionary,where: String) -> Array:
+	var out := []
+	if not d.has("towards"):
+		return out
+	var asks = d.get("requires")
+	if not asks is Dictionary or not asks.has("standing"):
+		c.say('%s has "towards", which only suits a teacher who requires standing.' % where)
+	var last := -1.0
+	for pair in (d.towards if d.towards is Array else []):
+		if not pair is Array or pair.size()!=2 or not (pair[0] is float or pair[0] is int) or not pair[1] is String:
+			c.say('%s towards: each step should be like [0.4, "words"].' % where)
+			continue
+		if pair[0]<=last or pair[0]>=1 or (out.is_empty() and pair[0]!=0):
+			c.say('%s towards: the steps should start at 0, rise, and stay under 1.' % where)
+		if digits.search(pair[1]):
+			c.say('%s towards: "%s" should not show numbers. Progress stays hidden.' % [where,pair[1]])
+		last = pair[0]
+		out.append([float(pair[0]),pair[1]])
+	if out.is_empty():
+		c.say('%s towards should be a list of steps like [0, "words"].' % where)
+	return out
+
 static func build_requires(c: Checker,d: Dictionary,where: String,known: Dictionary,teachers: Dictionary) -> Dictionary:
 	if not d.has("requires"):
 		return {}

@@ -53,8 +53,16 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
-	if not allowed(book,id,context):
-		message = Training.COURSES[id].lines.refuse
+	var elsewhere: bool = Training.COURSES.has(id) and Training.COURSES[id].others.has(book.profession)
+	if elsewhere or not allowed(book,id,context):
+		message = nudge(book,id)
+	elif joins(book,id):
+		# Said once, whether or not they met before (0.48).
+		book.visits.append(id+JOINED)
+		if id not in book.visits:
+			book.visits.append(id)
+		book.fight.log_event(Training.COURSES[id].lines.joined)
+		return {"message":Training.COURSES[id].lines.welcome,"offers":offers(book,id,context),"review":"","joined":true}
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 		if Wardrobe.RAW_STONE in book.visits:
@@ -70,7 +78,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
 			message = "You can work on Endurance before you choose a path. It’ll help you survive the journey north."
-		elif role and role!=book.profession and not book.heard.has(id+"/role"):
+		elif role and role!=book.profession and not elsewhere and not book.heard.has(id+"/role"):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
@@ -82,6 +90,37 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		book.visits.append(id)
 	return {"message":message,"offers":offers(book,id,context),"review":""}
 
+# A guild within the path (0.48): a teacher with a welcome takes people in
+# once, for good. Kept with the places and people they know.
+const JOINED := "/joined"
+static func joins(book,id: String) -> bool:
+	var course = Training.COURSES.get(id)
+	return course!=null and course.lines.has("welcome") and course.role==book.profession and id+JOINED not in book.visits
+
+# What a teacher says to someone they won't teach yet: words for another
+# path if they have any, else how far along they are, never as a number.
+static func waiting(book,id: String) -> String:
+	var course: Dictionary = Training.COURSES[id]
+	if course.role and course.role!=book.profession:
+		return course.others.get(book.profession,course.lines.refuse)
+	var line: String = course.lines.refuse
+	for step in course.towards:
+		if Training.standing(book.lessons,0)>=step[0]*course.requires.standing:
+			line = step[1]
+	return line
+
+# Those with words for the way there introduce themselves first. After that
+# they say each once a session, and otherwise talk as anybody does.
+static func nudge(book,id: String) -> String:
+	var line := waiting(book,id)
+	var course: Dictionary = Training.COURSES[id]
+	if course.towards.is_empty() and course.others.is_empty():
+		return line
+	if id not in book.visits or line in book.heard.get(id+"/waiting",[]):
+		return Residents.PEOPLE[id].hello
+	book.heard[id+"/waiting"] = [line]
+	return line
+
 # Whether a teacher will teach this traveller now (teachers.json requires).
 # Decided where the record lives; the client is never told the rule.
 # context.company: other travellers standing near (world.gd company()).
@@ -92,7 +131,7 @@ static func allowed(book,id: String,context:={}) -> bool:
 	var r: Dictionary = course.requires
 	if r.has("company") and context.get("company",0)<r.company:
 		return false
-	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
+	if r.has("standing") and id+JOINED not in book.visits and Training.standing(book.lessons,0)<r.standing:
 		return false
 	if r.has("carrying") and book.bag.get(r.carrying,0)<=0:
 		return false
@@ -260,7 +299,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
 	elif id in Training.COURSES and not allowed(book,id,context):
-		result.message = Training.COURSES[id].lines.refuse
+		result.message = waiting(book,id)
 	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:
 		result.message = remark(book,id)
 	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:

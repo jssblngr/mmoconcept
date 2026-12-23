@@ -20,7 +20,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
 | **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
-| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 5 or more (hidden; about 50 ranks for a Fighter. Until 0.48: 6 on the old scale, about 6 ranks) |
+| **Varn**, champion of Pebblewick | beside the lane at the Fighter’s Yard gate, tile 7_20; evenings at the tavern or Bram’s fire (until 0.48: hidden in a hollow on the Reedsward) | Fighters | 4 | Fury | 5 | combat standing 5 or more (never stated; about 50 ranks for a Fighter), once: his guild keeps its members |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
@@ -31,11 +31,11 @@ A teacher who will not teach yet says so in character, and never names the rule:
 |---|---|
 | Hesk | "Your hands are too new for this. Go and mend the living a while longer." |
 | Oda | "One voice is only an echo here. Come back when you are not alone." |
-| Varn | "Soft hands. Go and get hurt a while. Come back with scars." |
+| Varn (not hidden) | Encouragement that changes at 0, 40% and 80% of the way: "Not a mark on you yet! That’s all right…", "You’ve started a collection!…", "Look at you! I’ve started telling people your name…" Each is said once a session. Travellers and Healers get lines of their own. |
 | Grell | "You smell of town. Bring me something of theirs, and we'll talk." |
-| Hesk, Oda, Varn to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
+| Hesk, Oda to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
 
-**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions a man in a hollow out on the Reedsward who speaks only to fighters who've bled (Varn). Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
+**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest, Bram and Sella point to Varn at the yard gate, who isn't hidden any more. Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
 
 ## What the new skills do
 
@@ -74,7 +74,7 @@ Every teacher answers "How am I doing?" from the ranks you have completed *with 
 | Wick | 1, 2, 4, 6 |
 | Hesk | 1, 3, 6, 10 |
 | Oda | 2, 3, 6, 9, 14 |
-| Varn | 1, 2, 5, 8 |
+| Varn | 1, 2, 4, 5 (his cap; the last was 8 and could never be heard) |
 | Grell | 1, 3, 4, 8 |
 | Seren | 2, 5, 7, 12 |
 

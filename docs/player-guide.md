@@ -142,11 +142,12 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
 | Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
+| Varn | Fighters he has taken into his guild | Fury: harder blows when badly hurt, for a little less Health |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Varn takes in Fighters who have trained a while and gone farther out; talk to him now and then to hear how close you are. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
-These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
+These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 

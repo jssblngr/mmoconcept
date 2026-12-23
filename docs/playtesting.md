@@ -1323,7 +1323,11 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **And once more the same day,** after raising began to teach: the same suites and tools pass.
 
-**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13). **Not run:** tests that need a display. Nothing visual changed.
+**A third time that day,** after Varn moved to Pebblewick: the same suites and tools pass, and so does `muse`. `teachers` now follows him from the first greeting to joining: he stands near the font, introduces himself, has words for each path, encourages in three steps, welcomes once, and membership survives a save and untraining. `muse` and `folk` check his words and his day.
+
+**Looked at in real renders** (software drawing, not the Mac): Varn on the lane at play zoom, and three of his conversations.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13). **Not run:** the other tests that need a display.
 
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 

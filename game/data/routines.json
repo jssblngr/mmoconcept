@@ -33,6 +33,7 @@
 		"archery line": [1488.6, 3933.8, 1495, 3934],
 		"yard middle": [1487.4, 3926.6, 1484, 3926],
 		"yard rail": [1480.6, 3928.2, 1487, 3926],
+		"yard gate": [1471.5, 3933, 1440, 3936],
 		"east road post": [1476.4, 3947.6, 1484, 3950],
 		"south lane": [1441.8, 3921.6, 1440, 3912],
 		"north lane": [1437.6, 3953.6, 1434, 3960],
@@ -127,7 +128,9 @@
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
 		],
 		"hollow": [
-			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+			{"from": 6.5, "at": ["yard gate"], "linger": [70, 150]},
+			{"from": 19, "at": ["tavern hearth", "bar end", "fire south"], "linger": [90, 170]},
+			{"from": 23.5, "at": ["yard gate"], "linger": [70, 150]}
 		],
 		"houndwife": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}

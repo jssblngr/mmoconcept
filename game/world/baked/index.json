@@ -2506,7 +2506,7 @@
 			"variant": "surf_hound"
 		}
 	],
-	"digest": "3506b890a74a7dd70c048ae808cd8a45d79a038f09d4ab36b8dff74433a37090",
+	"digest": "e3903f493a5207aa6b96fc465ce09bd7f1b11472f88a3e3828423a1b411927d3",
 	"extent": [
 		384.0,
 		1728.0,
@@ -2760,18 +2760,6 @@
 		},
 		{
 			"at": [
-				1980.0,
-				2860.0
-			],
-			"name": "Varn",
-			"resident": "hollow",
-			"tile": [
-				10,
-				14
-			]
-		},
-		{
-			"at": [
 				2320.0,
 				3820.0
 			],
@@ -2897,6 +2885,18 @@
 			],
 			"name": "Hale",
 			"resident": "drillmaster",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1471.5,
+				3933.0
+			],
+			"name": "Varn",
+			"resident": "hollow",
 			"tile": [
 				7,
 				20

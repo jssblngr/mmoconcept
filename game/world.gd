@@ -368,6 +368,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.speaker = id
 			g.book.reviewing = ""
 			result = Services.greet(g.book,id,context(g))
+			if result.erase("joined"):
+				remember("joined",{"who":g.who})
 		elif g.speaker==id:
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
 			g.tending = g.tending or result.has("tending")

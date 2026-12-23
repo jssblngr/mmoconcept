@@ -77,9 +77,10 @@ func roster():
 	var hidden := 0
 	for id in courses:
 		check(Residents.ON_TILES.has(id),"%s stands on a tile" % id)
-		if courses[id].requires or id in ["pathfinder","tidekeeper"]:
+		# Varn asks for standing but stands in the middle of the village (0.48).
+		if (courses[id].requires or id in ["pathfinder","tidekeeper"]) and id!="hollow":
 			hidden += 1
-	check(hidden>=6,"at least four hidden teachers (%d)" % hidden)
+	check(hidden>=5,"at least four hidden teachers (%d)" % hidden)
 	check(Training.SLOTS==5,"five ledger slots")
 	var names := {}
 	for id in courses:
@@ -92,6 +93,52 @@ func roster():
 			skills[skill] = true
 	for skill in ["Reach","Surge","Circle","Raising","Wellspring","Challenge","Fury","Pathfinding","Houndlore","Tidewalking"]:
 		check(skills.has(skill),"%s is taught" % skill)
+
+# Varn (0.48): the village's champion. He is easy to find, says who he is,
+# encourages whoever is not ready, and takes a Fighter in once, for good.
+func champion(g):
+	var varn: Dictionary = Training.COURSES.hollow
+	var hello: String = Residents.PEOPLE.hollow.hello
+	var home: Vector2 = Residents.PEOPLE.hollow.home
+	check(home.distance_to(g.fight.motion.START)<45,"Varn stands near the font (%.0f m)" % home.distance_to(g.fight.motion.START))
+	g.fight.motion.point = beside(g.fight.motion,"hollow")
+	for path in ["Traveller","Healer"]:
+		g.book.profession = path
+		g.book.visits.erase("hollow")
+		g.book.heard.clear()
+		check(act(g,"meet","hollow").message==hello,"he introduces himself to a "+path)
+		check(act(g,"answer","hollow","How do I join?").message==Residents.PEOPLE.hollow.topics["How do I join?"],"and answers their questions")
+		var met := act(g,"meet","hollow")
+		check(met.message.contains(varn.others[path]) and met.offers.is_empty(),"and has kind words for a "+path)
+		check(not act(g,"meet","hollow").message.contains(varn.others[path]),"said once")
+	g.book.profession = "Fighter"
+	var steps: Array = varn.towards.map(func(s): return s[1])
+	var said := []
+	for ranks in [0,1,2,4,7,10,14,20,30]:
+		for skill in ["Force","Aim","Poise","Footwork"]:
+			g.book.lessons[skill] = Training.threshold(ranks)
+		g.book.heard.clear()
+		if Services.allowed(g.book,"hollow"):
+			break
+		var line := Services.waiting(g.book,"hollow")
+		if line not in said:
+			said.append(line)
+	check(said==steps,"his encouragement grows as they do (%d of %d)" % [said.size(),steps.size()])
+	check(Services.allowed(g.book,"hollow"),"until they are ready")
+	w.news.clear()
+	var met := act(g,"meet","hollow")
+	check(met.message==varn.lines.welcome and not met.offers.is_empty() and not met.has("joined"),"then he takes them in")
+	check(w.news.any(func(n): return n.kind=="joined" and n.words.who==g.who),"and the village hears of it")
+	check(act(g,"meet","hollow").message!=varn.lines.welcome,"welcomed once")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(g.book.public_record()))
+	check("hollow/joined" in saved.visits,"membership is kept in the save")
+	var b := fresh()
+	b.visits.append("hollow/joined")
+	b.file = "user://joined.json"
+	var copy := fresh()
+	check(b.save() and copy.restore(b.file) and "hollow/joined" in copy.visits,"and comes back from it")
+	g.book.lessons = {}
+	check(Services.allowed(g.book,"hollow"),"and lasts through untraining")
 
 # Hidden teachers answer only when their condition holds. Every check is on
 # the server; the client sends only meet and answer.
@@ -129,11 +176,14 @@ func hidden():
 	a.book.lessons.Solace = Training.threshold(1)
 	met = act(a,"meet","raiser")
 	check(not met.offers.is_empty(),"Hesk teaches after three ranks with Tovin")
+	champion(b)
+	b.book.visits.erase("hollow/joined")
+	b.book.lessons = {}
 	# Varn: standing.
 	b.book.profession = "Fighter"
 	b.fight.motion.point = beside(b.fight.motion,"hollow")
 	met = act(b,"meet","hollow")
-	check(met.offers.is_empty() and met.message.contains("Soft hands"),"Varn refuses the unhurt")
+	check(met.offers.is_empty(),"Varn does not teach the untried")
 	b.book.reserve = 9000
 	check(b.book.standing()>=5,"savings enough to stand high")
 	check(not Services.allowed(b.book,"hollow"),"saved practice alone cannot unlock Varn")
@@ -144,7 +194,7 @@ func hidden():
 		b.book.lessons[skill] = Training.threshold(12)
 	check(b.book.standing()>=5,"standing five")
 	met = act(b,"meet","hollow")
-	check(not met.offers.is_empty(),"Varn teaches the seasoned")
+	check(not met.offers.is_empty() and met.message==Training.COURSES.hollow.lines.welcome,"Varn welcomes the seasoned into his guild")
 	# Grell: carrying a hound hide.
 	b.fight.motion.point = beside(b.fight.motion,"houndwife")
 	met = act(b,"meet","houndwife")
