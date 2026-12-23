@@ -1337,7 +1337,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Change.** The hive’s models, walls, floors and light, on the client only. [Status](project-status.md) · [How it is drawn](technical-architecture.md#049--under-the-ground).
 
-**Linux, Godot 4.7.2, isolated saves.** Before: route, combat, traveler, hunt, replay, settlement, care, hive, night, content, chunking, creatures, workshop, cost, draw and `life.sh`, 0 failures. After: the same, and respawn (in four shares), leaks, smooth and `shared.sh`, 0 failures. `workshop` failed once on the way, because a new function was called `deck` and [bake.gd](../game/world/bake.gd) takes any prop with a `deck` for a bridge. It was renamed, and `hive` now checks for that and that every sculpted piece is whole. Accounts, sharing, select and `online.sh` were not run: nothing they cover was touched.
+**Linux, Godot 4.7.2, isolated saves.** Before: route, combat, traveler, hunt, replay, settlement, care, hive, night, content, chunking, creatures, workshop, cost, draw and `life.sh`, 0 failures. After: the same, and respawn (in four shares), leaks, smooth and `shared.sh`, 0 failures. `workshop` failed once on the way, because a new function was called `deck` and [bake.gd](../game/world/bake.gd) takes any prop with a `deck` for a bridge. It was renamed, and `hive` now checks for that and that every sculpted piece is whole.
+
+**Again on the merge with 0.54.0,** 0 failures in the seven gameplay suites, hive, hive_fights (runs), draw, hands, felling, forge, fishing, content, chunking, creatures, night, workshop, care, cost, leaks, smooth, `life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. `tests/fishing.gd` takes more than five minutes in one go here; in seven parts side by side, about two. Accounts, sharing and select were not run: nothing they cover was touched.
 
 **Renders inspected** (software drawing, not the Mac), at play zoom: all of `tests/hive_views.gd`, the draw, and a throwaway merge with the painted travellers, which merges cleanly but for one conflict in this page.
 
