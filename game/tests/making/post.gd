@@ -14,7 +14,7 @@ const BLOCK := {
 	"script":"res://tests/making/post",
 	"reach":3.0,"leash":6.0,"sight":40.0,
 	"news":{},
-	"tuning":{"turn":4.0,"gain":0.3,"loss":0.3,"effort":14.0,"tall":4.0,"fall":1.6,"lies":20.0,"hurt":20.0,"grain":2,"tow":0.0,"keeps":false},
+	"tuning":{"turn":4.0,"gain":0.3,"loss":0.3,"effort":14.0,"tall":4.0,"fall":1.6,"lies":20.0,"hurt":20.0,"grain":2,"tow":0.0,"keeps":false,"once":0},
 	"works":{
 		"near_post":{"at":[1656,3940],"stand":[1654,3940]},
 		"far_post":{"at":[1670,3940],"stand":[1668,3940]},
@@ -31,6 +31,7 @@ var loose := 0.0             # 0 firm to 1 falling
 var lean := Vector2.ZERO     # how far the top hangs over, metres
 var way := Vector2.RIGHT     # where it was last pushed
 var pushes := 0
+var parted := []             # why people stopped, for the tests
 
 # The rocking: out one way for half a turn, then back.
 func swing() -> float:
@@ -52,8 +53,11 @@ func says(_hand) -> String:
 
 func join(hand):
 	hand.say("You put your shoulder to the post.")
+	if tuning.once==1:
+		hand.done()
 
 func part(hand,why: String):
+	parted.append(why)
 	if why=="threatened":
 		hand.say("You let go of the post.")
 
@@ -61,6 +65,8 @@ func keeps(_hand) -> bool:
 	return tuning.keeps
 
 func press(hand):
+	if tuning.once==2:
+		hand.done()
 	if state!=STANDING or hand.heading.length()<.2 or not hand.spend(tuning.effort):
 		return
 	pushes += 1

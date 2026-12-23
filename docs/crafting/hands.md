@@ -89,7 +89,7 @@ Then `godot -- --work=green_bell` starts solo play beside it. That is all.
 | `away(point)` | Often. How far somebody there is from it. Decides who may begin, who has walked off and who sees it. A stretch of water answers with the distance to its bank |
 | `offer(hand)` / `says(hand)` | The words after **E** for somebody near / at it. `""` offers nothing |
 | `refuses(hand)` | On beginning. Why not, in words, or `""` |
-| `join`, `press`, `part(hand,why)` | They begin, press E, stop: `left`, `walked`, `threatened`, `fell`, `gone` |
+| `join`, `press`, `part(hand,why)` | They begin, press E, stop: `left`, `walked`, `threatened`, `fell`, `gone`, or `done` when you called `hand.done()` |
 | `step(dt,hands,air)` | Every tick while anybody is in sight |
 | `wake(seconds)` | Somebody came back after nobody was near for so long. Nothing was stepped meanwhile, so grow the tree here |
 | `keeps(hand)` | True: they stand, steering only aims, and setting off ends it. False: they walk as usual |
@@ -97,7 +97,7 @@ Then `godot -- --work=green_bell` starts solo play beside it. That is all.
 | `shown()`, `mine(hand)` | What everyone / only they are told |
 | `pose(hand)` | `[tool, high, lean]`, both 0 to 1, for everyone to see |
 
-**A hand** has `who`, `point`, `velocity`, `heading` (also while standing), `active` (walking), `torch`, `player` (Balance, Health), `book` (to look at, never to change), `delay` and `since`. It does things through `say`, `give`, `spend`, `hurt`, `turn`, `tell` (village gossip), `tow` (being dragged, 3 m/s at most) and `patience(seconds)`, which is how long a moment stays open for this person's connection.
+**A hand** has `who`, `point`, `velocity`, `heading` (also while standing), `active` (walking), `torch`, `player` (Balance, Health), `book` (to look at, never to change), `delay` and `since`. It does things through `say`, `give`, `spend`, `hurt`, `turn`, `tell` (village gossip), `done` (there is nothing more for them to do here: they leave it within the tick, also straight from `join`), `tow` (being dragged, 3 m/s at most) and `patience(seconds)`, which is how long a moment stays open for this person's connection.
 
 **`air`** has `hour`, `moon`, `tide`, `current.call(point)`, `water.call(point)` (depth in metres, 0 on land), `out.call(point)` (metres from the water's edge, below 0 on land) and `near.call(point,radius)`: hands for *everybody* living there, at a work or not. That is how a tree finds who is under it and how fish notice who is running on the bank.
 

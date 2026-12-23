@@ -147,10 +147,13 @@ func step(dt: float,sky: Dictionary):
 		var w = works[id]
 		for hand in w.hands.duplicate():
 			# One may have ended another's part, or their own.
-			if hand.presses>0 and hand.work==w:
+			if hand.presses>0 and hand.work==w and not hand.finished:
 				hand.presses -= 1
 				w.press(hand)
 		w.step(dt,w.hands.duplicate(),weather)
+		for hand in w.hands.duplicate():
+			if hand.finished:
+				end(hand,"done")
 	for hand in people.values():
 		hand.tow = hand.tow.limit_length(TOW) if hand.work and hand.tow.is_finite() else Vector2.ZERO
 	if tick%EVERY==0:
@@ -163,6 +166,8 @@ func ending(hand) -> String:
 		return "gone"
 	if hand.player.health<=0:
 		return "fell"
+	if hand.finished:
+		return "done"
 	if tick%EVERY==0 and threatened(hand.who):
 		return "threatened"
 	if hand.level!=0 or hand.work.away(hand.point)>hand.work.leash:
@@ -264,6 +269,7 @@ func begin(hand,w) -> bool:
 	hand.since = 0.0
 	hand.presses = 0
 	hand.rested = false
+	hand.finished = false
 	hand.tow = Vector2.ZERO
 	w.hands.append(hand)
 	w.join(hand)
