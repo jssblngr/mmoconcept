@@ -241,6 +241,15 @@ func hands():
 			check(w.lines.is_empty() and not bench.making.busy("Ann"),"nothing is left behind after %s in %d" % [why,phase])
 			check(p.goods.get("mackerel",0)==int(phase==Fishing.HOLDING),"and only a landed fish is kept")
 			check(fish.state!=Fish.HOOKED,"and the fish is off the hook")
+	# Somebody who really leaves loses it, by the beach or by the pier's foot.
+	for way in [Vector2(1,.2),Vector2(.2,-1)]:
+		var leaving := water("",3)
+		var p = angler(leaving,"Ann",BEACH if way.x>.5 else Vector2(1322,3899),func(_sees): return [way,true,false])
+		leaving.run(.1)
+		var line = hooked(leaving,"Ann","west_water","mackerel",p.fight.motion.point+Vector2(-7,0))
+		line.fish.pounds = 1.0
+		leaving.run(12,func(): return not leaving.making.busy("Ann"))
+		check(not leaving.making.busy("Ann") and leaving.work("west_water").lines.is_empty(),"walking away ends a catch (they got to %s)" % p.fight.motion.point)
 	# Nonsense from a client.
 	var bench := water("",4)
 	var n := {"i":0}
@@ -337,11 +346,39 @@ func old():
 
 # What is sent, and how much of it.
 func wire():
+	for count in [1,2,3,4]:
+		size_with(count)
+	# The time it takes, beside the example post with as many at it (hands.md).
+	var spent := {}
+	for kind in ["fishing","post"]:
+		if kind=="post":
+			Bench.use({"post":preload("res://tests/making/post.gd").BLOCK})
+		var bench: Bench = water("",8) if kind=="fishing" else Bench.new(8)
+		var id := "west_water" if kind=="fishing" else "near_post"
+		for i in 2:
+			angler(bench,"A%d" % i,BEACH+Vector2(0,i*1.5) if kind=="fishing" else Vector2(1654,3940+i),still)
+		bench.run(1)
+		var w = bench.work(id)
+		for i in 2:
+			if kind=="fishing":
+				hooked(bench,"A%d" % i,id,"mackerel",BEACH+Vector2(-7,i*1.5))
+			else:
+				bench.making.ask("A%d" % i,id,"begin")
+		var took := []
+		for i in 1200:
+			var start := Time.get_ticks_usec()
+			w.step(1.0/60,w.hands.duplicate(),bench.making.weather)
+			took.append(Time.get_ticks_usec()-start)
+		took.sort()
+		spent[kind] = [took[600],took[1140]]
+	print("    a tick with two at it, us in the middle and at the 95th: fishing %s, the example post %s" % [spent.fishing,spent.post])
+
+func size_with(count: int):
 	var bench := water("",8)
 	bench.hour = 17.5
 	var most := 0
 	var minds := []
-	for i in 4:
+	for i in count:
 		var who := Anglers.new("careful","west_water",bench.work("west_water").at,i)
 		minds.append(who)
 		who.ashore = Vector2(1321,3928)
@@ -349,7 +386,6 @@ func wire():
 	var w = bench.work("west_water")
 	var sizes := []
 	var shown := 0
-	var spent := []
 	for i in 60*90:
 		bench.step()
 		if i%30==0:
@@ -365,13 +401,16 @@ func wire():
 			var kinds: Array = told.lines.filter(func(l): return l.phase==Fishing.FIGHT and l.mode not in [Fish.LEAP,Fish.SPENT] and l.kind!=Fishing.NOTHING)
 			check(kinds.is_empty(),"nobody is told what is on the line before it is seen")
 	sizes.sort()
-	print("    four lines at once: %d bytes in the middle, %d at most, %d fish showing" % [sizes[sizes.size()/2],most,shown])
-	check(sizes[sizes.size()/2]<=230 and most<=300,"four lines out stay small")
+	print("    %d out: %d bytes in the middle, %d at most, %d fish showing" % [count,sizes[sizes.size()/2],most,shown])
+	check(sizes[sizes.size()/2]<200 if count<4 else most<=300,"%d lines out stay small" % count)
 	# Every packed number comes back.
 	var line = w.lines.values()[0]
 	var back: Dictionary = Fishing.read(w.shown(),w.at).lines[0]
 	check(back.slot==line.slot and back.phase==line.phase and absf(back.tension-clampf(line.tension,0,2))<.04,"a line reads back as it was")
+	if count<4:
+		return
 	# The time it takes, with six people fighting.
+	var spent := []
 	bench = water("",8)
 	for i in 6:
 		angler(bench,"A%d" % i,BEACH+Vector2(0,i*1.5),still)

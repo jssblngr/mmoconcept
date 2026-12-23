@@ -103,8 +103,8 @@ Always across and never pulling land nothing. Dull pulling still works on **chub
 
 | | |
 | --- | --- |
-| Message | One line out: about 100 bytes. Four lines, eleven fish showing: 205 in the middle of the range, 241 at most |
-| Server | 0.18 ms a tick with six people fighting one water at once, 0.30 at the 95th percentile |
+| Message | Bytes in the middle of the range, and at most, with eleven fish showing: one line out 80 and 107, two 126 and 153, three 168 and 195, four 205 and 241 |
+| Server | 0.18 to 0.27 ms a tick with six people fighting in one water at once. With two, 0.13 ms (0.19 at the 95th percentile), where the example post with two at it takes 0.003. Most of that is the fish and the line against the posts |
 | Drawing | 3 to 5 extra draw calls with a line out, 0.12 to 0.23 ms of script a frame on the machine here. No lights, no shadows |
 
 ## Tested
@@ -122,8 +122,8 @@ NETEM="75 20 0.03" sh tools/fishing.sh             # and over a poor connection
 | | |
 | --- | --- |
 | Before and after | The seven core suites, `content`, `life.sh`, `shared.sh`: passed |
-| After | `tests/fishing.gd`, `folk`, `satchel`, `training`, `fishing.sh`, and `fishing.sh` with 75 to 95 ms each way and 3% lost: passed |
-| `tests/hands.gd` | Passes but for *under 0.3 ms a tick*, which fails on this machine without fishing too (0.59 ms before, 0.39 after) |
+| After | `tests/fishing.gd`, `hands` with `SLOW=1`, `folk`, `satchel`, `training`, `fishing.sh`, and `fishing.sh` with 75 to 95 ms each way and 3% lost: passed |
+| `tests/hands.gd` | Passes but for *under 0.3 ms a tick*, which fails on this machine without fishing too (0.59 ms before, 0.39 after). `SLOW=1` lets it pass |
 | With the new water | Merged in a scratch copy with `claude/awesome-heisenberg-bcl8bh` at 528ca61 and filmed: float, line, fish and wakes read as well or better. No suites were run on that merge |
 
 `tests/hands.gd` and `tests/folk.gd` each had a check that assumed no activity has news of its own. Both now allow for it.
@@ -137,11 +137,10 @@ NETEM="75 20 0.03" sh tools/fishing.sh             # and over a poor connection
 - Old Arrears "a little wiser each time" isn't built. It is the same fish every time.
 - Crossing lines do nothing to each other, so that nobody can spoil a stranger's fish.
 - Two shoals of decoration drawn by the new water (`fish.gd` on its branch) live in these waters too. They are much smaller and lighter, and can be told apart. `Fishing.fished(point)` says where to leave room.
-- The satchel draws no picture for the six fish until `vellum.gd` names one.
 
 ## Mac route
 
-Solo, F5, about eight minutes. F3 shows the coordinates.
+Solo, F5, about eight minutes, two more for the river. F3 shows the coordinates. On foot from the font at (1440, 3936) the pier is due **west**: straight along to its foot at (1328, 3928), about 110 m. The beach is on your right as you reach it.
 
 1. **Tarn**, by the pier at (1333, 3930) or walking up and down it. *May I borrow a rod?* Ask *What's biting?* as well.
 2. **The beach**, about (1315, 3944), just north of the pier. Walk the last ten metres slowly. Can you see fish before you cast? **E**, point at the water, **E**.
@@ -149,6 +148,6 @@ Solo, F5, about eight minutes. F3 shows the coordinates.
 4. **The pier**, (1300, 3926), best near three o'clock on the world's clock. Hook a pollock on the south side and walk it back to the sand.
 5. **The pier head**, (1289, 3930), at the same hour. Hook something small there and see what comes.
 6. Turn the view with **V** during a fight. Can you still tell where it is going?
-7. **At night**, if you have time: the river at (2015, 3764), for eels. `godot -- --work=aroo_rocks hour=22` starts there, but ask Tarn for the rod first.
+7. **At night**, if you have time: the river at (2015, 3764), for eels. On foot from the font it is about 740 m: east along the road past (1800, 3938), then southeast by (1920, 3858) and (1980, 3798) to the bank. `godot -- --work=aroo_rocks hour=22` starts there, but ask Tarn for the rod first.
 
 The question that matters: **would you do it a tenth time if you didn't need the fish?**

@@ -286,7 +286,7 @@
 				"west_water": {
 					"about": "The West Pier and the open beach on both sides of it. One water, so a fish can be walked from the pier to the sand.",
 					"at": [1303, 3932],
-					"stand": [1301, 3926.6],
+					"stand": [1301, 3929.4],
 					"tuning": {
 						"open": [-1, 0],
 						"banks": [[[1322, 3893], [1320, 3912], [1318, 3925]], [[1317, 3931], [1315, 3945], [1310, 3955], [1306, 3965], [1300, 3972]]],
