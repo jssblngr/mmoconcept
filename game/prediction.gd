@@ -75,6 +75,8 @@ func accept(f,frame,who) -> bool:
 	for i in shown:
 		var s = f.actors[i]
 		s.hidden = false
+		# Whatever is told of is awake here, and stands in the way.
+		s.asleep = false
 		s.read_from(frame[2],i*s.WIDTH)
 		f.roster.list.append(s)
 	pose(f.player,row)

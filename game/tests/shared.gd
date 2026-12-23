@@ -206,7 +206,7 @@ func latency(ms):
 	var f = preload("res://encounter.gd").new()
 	f.motion.share_map(map)
 	var pred = Prediction.new()
-	pred.accept(f,w.snapshot(),"Trial")
+	pred.accept(f,w.snapshot(g),"Trial")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 44
 	var packets := []
@@ -232,7 +232,7 @@ func latency(ms):
 				packets.erase(packet)
 		w.step()
 		if t%3==0 and (ms==0 or rng.randf()>.03):
-			packets.append([t+delay(ms,rng),w.snapshot()])
+			packets.append([t+delay(ms,rng),w.snapshot(g)])
 		for packet in packets.duplicate():
 			if packet.size()==2 and packet[0]<=t:
 				if pred.accept(f,packet[1],"Trial"):
@@ -246,6 +246,10 @@ func latency(ms):
 	errors.sort()
 	distances.sort()
 	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
+	if ms==0:
+		# With nothing on the way, the client is where the server puts it,
+		# in a fight as much as on the road (0.55).
+		check(corrections<=5,"the client walks as the server does (%d of %d frames off)" % [corrections,errors.size()])
 	check(w.habitat.at_den("ReedSouth").health==0 and g.book.practice==Wardrobe.new().gain_for(w.habitat.at_den("ReedSouth").definition) and distances.back()<2,"latency "+str(ms))
 
 func delay(ms,rng):
