@@ -580,6 +580,8 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 | The timber mill | It stands on the right bank by Chum's Toll. Logs floated down from the logging camp were landed and sawn there to build Fort Rostock's blockhouses and high fences. |
 | Chum's Toll is guarded | Soldiers turn away anyone under "500-700 ranks" as too weak to help the fort, unless they pay. Anyone who meets it passes freely. |
 | F9 | A list of landmarks to teleport to. |
+| Fighters and the toll | "Raise the limit on the 4 hardest creatures", so that 500 ranks can be reached. |
+| The timber road | The way round the toll "was by design". |
 
 **Prototype choices, open to change.**
 
@@ -594,6 +596,11 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Open questions from 0.48
 
-1. **Fighters can't reach 500 ranks yet.** Creatures stop teaching a Fighter at about 290 to 350 ranks, because nothing alive is hard enough. A Healer gets there after about 2,250 good kills. *Suggestion:* keep 500 and let the four hardest creatures teach longer (Old Marrow 25, Redjaw warrior 25, black wolf 24, black bristleback 24). By calculation that makes 500 about 2,600 kills and 700 about 5,400. The alternative is to lower the number until harder country exists.
-2. **The timber road goes round the toll.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. *Suggestion:* leave it. A long, dangerous way round for the stubborn is worth more than a second gate.
-3. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.
+1. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.
+2. **Is about 2,000 kills the right price for free passage?** At one a minute that is over 30 hours. The toll is there for everybody else. The number in gates.json is the quickest thing to change.
+
+**Settled on 23 December.**
+
+- **Fighters can reach 500 ranks.** They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
+- **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

@@ -1290,6 +1290,7 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s t
 | `tools/penobay/reach.py` | Floods the finished map from the font: 25.0 km² to walk, 1,647 markers, none out of reach. |
 | `tests/toll.gd` | At 499 ranks the bar holds and at 500 it doesn't. A toll buys one crossing and survives saving. Coming back is free. Friends can't swap places through the bar. The client predicts exactly what the server decides. Edda never says a number. |
 | `tests/wild.gd` | Each new habit does what the [bestiary](bestiary.md#the-wild-things-of-048) says: soft feet get closer to deer, one bolts and all bolt, a boar backs down, a pack loses heart, a scout cut off brings nobody. |
+| `tests/pace.gd` | Also counts the kills to the toll's 500 ranks: about 2,000 for a Fighter and 1,600 for a Healer. It fails if either path stops short. |
 | `tests/landmarks.gd` | Every stop on F9's list lands on open ground where it says. Nothing of it exists in shared play. |
 | `tests/server_cost.gd` | Four travellers among 4,860 creatures: median 0.65 ms a tick, 3.9% of a core, 66 MB. |
 | `tests/fauna_art.gd` | Every new animal has its poses and stays within its triangle budget. |

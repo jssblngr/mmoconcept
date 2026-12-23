@@ -26,7 +26,9 @@
 
 **Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
-**Open for you.** [Three questions](decisions.md#open-questions-from-048): Fighters can't reach 500 ranks on today's creatures, the timber road goes round the toll, and the farms are still close to Pebblewick.
+**Settled since.** The four hardest creatures teach for longer, so a Fighter can reach 500 ranks (about 2,000 kills). The timber road round the toll is by design.
+
+**Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
 
 ## 0.47 · A new interface · 22 December
 

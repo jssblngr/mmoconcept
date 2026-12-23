@@ -46,7 +46,7 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 | gloam hound | pack | blue-black and larger. Faster, chases further | 7 | 17 | 80 | 13.5 | hound hide 25% |
 | **mossback** | sentinel | green shell with moss, as big as a cart | 12 | 30 | 90 | 9 | scute 30% |
 | lichen mossback | sentinel | pale lichen colour, larger. Watches from 12 m | 18 | 38 | 130 | 14 | scute 30% |
-| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 34 | 60 | 240 | 20 | scute 30% |
+| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 34 | 60 | 240 | 25 | scute 30% |
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
@@ -90,10 +90,10 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 | **wild sow** | guardian | 7 | 16 | 50 | 8 | tusk 25%, venison 30% |
 | old tusker | guardian | 10 | 22 | 75 | 11.5 | tusk 45%, venison 35% |
 | **cow moose** | guardian | 14 | 26 | 110 | 12 | venison 60% |
-| bull moose | guardian | 20 | 36 | 170 | 16 | venison 60%, antler 50% |
+| bull moose | guardian | 20 | 36 | 170 | 24 | venison 60%, antler 50% |
 | **brown bear** | guardian | 18 | 34 | 150 | 15 | bear hide 35%, venison 20% |
-| old bear | guardian | 24 | 40 | 210 | 18.5 | bear hide 35%, venison 20% |
-| Old Marrow | guardian | 40 | 55 | 225 | 19 | bear hide 100% |
+| old bear | guardian | 24 | 40 | 210 | 24 | bear hide 35%, venison 20% |
+| Old Marrow | guardian | 40 | 55 | 225 | 25 | bear hide 100% |
 | **grey wolf** | stalker | 5 | 10 | 48 | 9 | wolf pelt 28% |
 | black wolf | stalker | 7 | 13 | 66 | 12 | wolf pelt 28% |
 | **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
