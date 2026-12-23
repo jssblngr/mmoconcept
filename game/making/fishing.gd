@@ -23,7 +23,7 @@ const FIGHT := 3
 const HOLDING := 4           # the fish is out, and they decide
 
 # What the angler is told in a few words while they fish (mine).
-enum {QUIET,DRY,DRAGGED,ON,TURNED,TURNING,RUNNING,SINGING,SLACK,ROUND,BOTTOM,LEAPING,COMING,TIRED,BEATEN,HEAVY,ARMS,END,THIEF,LOOSE,FREE}
+enum {QUIET,DRY,DRAGGED,ON,TURNED,TURNING,RUNNING,SINGING,SLACK,ROUND,BOTTOM,LEAPING,COMING,TIRED,BEATEN,HEAVY,ARMS,END,THIEF,LOOSE,FREE,EDGE}
 const WORDS := {
 	QUIET:"",
 	DRY:"That’s dry land",
@@ -45,6 +45,7 @@ const WORDS := {
 	END:"That’s all the line there is",
 	THIEF:"Something enormous wants your fish",
 	FREE:"It’s come free. Pull it in",
+	EDGE:"It can’t come any nearer. Go to it",
 	LOOSE:"The hook is working loose. Don’t pull against it",
 }
 
@@ -81,6 +82,7 @@ class Line:
 	var tired := false
 	var turned := 0.0        # seconds since it was turned, for the words
 	var hard := 0.0          # how hard they held while it was in the air
+	var stalled := 0.0       # seconds of pulling that got it no nearer
 	var eased := 0.0         # seconds of ease while it was caught on something
 	var free := 0.0          # seconds since it slipped off
 
@@ -419,6 +421,7 @@ func hooked(line: Line,fish):
 	line.loose = 0
 	line.free = 0
 	line.eased = 0
+	line.stalled = 0
 	line.grace = 1.0
 	line.rubbing = false
 	line.tired = false
@@ -445,8 +448,11 @@ func lose(line: Line,said: String):
 func near_enough(line: Line) -> bool:
 	return line.spot.distance_to(line.hand.point)<(tuning.gaff+.9 if on_deck(line.hand.point) else tuning.gaff)
 
+# Tired enough to be lifted out as it lies there. Fresher than that it won't lie
+# still within reach of anybody (mind).
+const TIRED_OUT := .3
 func beaten(fish) -> bool:
-	return fish.mode==Fish.SPENT or fish.life<.12
+	return fish.mode==Fish.SPENT or fish.mode==Fish.REST and fish.life<TIRED_OUT
 
 # Somebody else's fish that this person could lift out from where they are.
 func liftable(hand):
@@ -853,7 +859,7 @@ func fight(line: Line,dt: float):
 	var bears: float = s*fish.spec.weight+fish.effort*power*(.24*leaving+.95*against)
 	bears -= .3*fish.effort*maxf(0,fish.way.dot(toward))
 	if fish.mode==Fish.STUCK:
-		bears = s*(.55+.75*maxf(0,along.dot(toward)))
+		bears = s*(.55+.38*maxf(0,along.dot(toward)))
 	var reached: float = tuning.line
 	if d>reached:
 		bears += (d-reached)*.6*minf(1,s+fish.effort)
@@ -878,7 +884,11 @@ func fight(line: Line,dt: float):
 	else:
 		line.slack = maxf(0,line.slack-dt*2)
 	# The arms.
-	var cost: float = tuning.effort*line.tension*s*dt
+	# Pulling at what can't come any nearer is no work.
+	var idle: bool = fish.mode in [Fish.REST,Fish.SPENT] and (d<1.2 or line.stalled>.4)
+	var cost: float = 0.0 if idle else tuning.effort*line.tension*s*dt
+	if fish.mode==Fish.STUCK:
+		cost *= absf(along.cross(toward))
 	if not hand.spend(cost):
 		line.tired = true
 	elif hand.player.balance>25:
@@ -916,6 +926,12 @@ func fight(line: Line,dt: float):
 			if next.distance_to(centre)<snag_.z-.2:
 				next = centre+(next-centre).normalized()*(snag_.z-.2)
 	next = slide(line.spot,next,hand.point)
+	# The sand or the boards may hold it where it is.
+	var gained: float = line.spot.distance_to(hand.point)-next.distance_to(hand.point)
+	if fish.mode in [Fish.REST,Fish.SPENT] and p.dot(toward)>.2 and gained<.25*dt:
+		line.stalled += dt
+	else:
+		line.stalled = 0
 	line.spot = next
 	fish.spot = next
 	mind(line,fish,along,s,across,dt)
@@ -944,7 +960,7 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 	if fish.mode==Fish.RUN:
 		line.loose += maxf(0,-along.dot(fish.way)-.35)*s*float(fish.spec.loosens)*dt
 	elif fish.mode==Fish.STUCK:
-		line.loose += maxf(0,along.dot((hand.point-line.spot).normalized())-.5)*s*.55*dt
+		line.loose += maxf(0,along.dot((hand.point-line.spot).normalized())-.5)*s*.3*dt
 	match fish.mode:
 		Fish.RUN:
 			if across>.12:
@@ -963,13 +979,15 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 					return
 				fish.life -= .1
 		Fish.STUCK:
-			# From the side it comes unstuck. From straight above it only gets heavier.
+			# From the side it comes unstuck. Straight back it does too, in the end, if
+			# the hook holds that long.
 			var toward: Vector2 = (hand.point-line.spot).normalized()
-			fish.stuck -= absf(along.cross(toward))*s*.6*dt
+			fish.stuck -= (absf(along.cross(toward))*.45+maxf(0,along.dot(toward))*.12)*s*dt
 			if fish.stuck<=0:
 				line.splashes += 1
 				line.turned = 1.3
-				fish.life -= .12
+				# That takes a lot out of a flounder.
+				fish.life -= .33 if fish.spec.will=="flat" else .12
 				fish.runs += 1
 				fish.begin(Fish.REST,fish.seconds_of_rest())
 				fish.dazed = 1.5
@@ -983,7 +1001,7 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 	elif fish.mode==Fish.SPENT and s>.2:
 		fish.clock = tuning.breath
 	# Fresh, it won't come close to somebody without a fight about it.
-	if fish.mode==Fish.REST and fish.life>.3 and fish.dazed<=0 and fish.spec.will!="flat" and line.spot.distance_to(hand.point)<3.6:
+	if fish.mode==Fish.REST and not beaten(fish) and fish.dazed<=0 and line.spot.distance_to(hand.point)<4.0:
 		fish.goal = line.spot+(line.spot-hand.point).normalized().rotated(fish.side*.5)*8
 		fish.begin(Fish.GATHER,Fish.WARNING)
 	# One more when it sees who has been pulling.
@@ -1008,12 +1026,12 @@ func word_for(line: Line,d: float) -> int:
 		return ROUND if line.rubbing and line.tension<1.1 else SINGING
 	if line.slack>.7:
 		return SLACK
+	if fish.mode==Fish.STUCK:
+		return BOTTOM
 	if line.tired:
 		return ARMS
 	if line.rubbing or fish.mode==Fish.HELD:
 		return ROUND
-	if fish.mode==Fish.STUCK:
-		return BOTTOM
 	if line.turned>0:
 		return TURNED
 	if line.free>2.6:
@@ -1026,8 +1044,12 @@ func word_for(line: Line,d: float) -> int:
 		return TURNING
 	if fish.mode==Fish.RUN:
 		return RUNNING
-	if fish.mode==Fish.SPENT:
-		return HEAVY if on_deck(line.hand.point) and fish.pounds>tuning.lift else BEATEN
+	if fish.mode==Fish.SPENT and on_deck(line.hand.point) and fish.pounds>tuning.lift:
+		return HEAVY
+	if line.stalled>.4 and not near_enough(line):
+		return EDGE
+	if fish.mode==Fish.SPENT or beaten(fish) and near_enough(line):
+		return BEATEN
 	if line.clock<1.2:
 		return ON
 	return TIRED if fish.life<.4 else COMING

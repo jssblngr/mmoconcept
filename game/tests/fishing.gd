@@ -1,7 +1,7 @@
 # M1 Fishing (docs/crafting/fishing.md): the rules, the fish, the takes, the
 # old one, company, what is sent, and simulated anglers against every kind.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/fishing.gd
-# Name parts to run only those: -- place loan quiet takes hands friend old wire measure cheats
+# Name parts to run only those: -- place loan quiet takes hands friend feet old wire measure cheats
 # measure and cheats take kinds=, styles=, delays= and seeds=, and print a table.
 extends SceneTree
 
@@ -42,7 +42,7 @@ func run():
 			given[arg.get_slice("=",0)] = arg.get_slice("=",1)
 		else:
 			wanted.append(arg)
-	for part in ["place","loan","quiet","takes","hands","friend","old","wire","measure","cheats"]:
+	for part in ["place","loan","quiet","takes","hands","friend","feet","old","wire","measure","cheats"]:
 		if wanted.is_empty() or part in wanted:
 			var start := Time.get_ticks_msec()
 			call(part)
@@ -300,6 +300,48 @@ func friend():
 	w.press(bench.making.people.Ann)
 	bench.run(.3)
 	check(ann.goods.get("pollock",0)==1 and ben.goods.get("pollock",0)==0,"and it is Ann's")
+
+# Words that say pull must be true: a fish within reach is landed or bolts, and
+# one that can't come nearer says so. And pulling for nothing is no work.
+func feet():
+	for kind in KINDS:
+		var most := 0.0          # seconds within reach, unlanded, told it is coming
+		var held := 0.0          # seconds of pulling at what can't come, told the same
+		var wasted := 0.0        # Balance that cost
+		var fights := 0
+		for style in ["careful","careless","steady"]:
+			for k in 3:
+				var bench := water(kind,k*5+2)
+				bench.hour = {"eel":22.0,"mackerel":6.0}.get(kind,14.0)
+				var river: bool = kind in ["chub","trout","eel"]
+				var id := "aroo_rocks" if river else "west_water"
+				var w = bench.work(id)
+				var who := Anglers.new(style,id,w.at,k)
+				who.still_water = not river
+				who.sea = Vector2.RIGHT if river else Vector2.LEFT
+				# From the water's edge, from up the sand and from the pier.
+				var spot: Vector2 = RIVER if river else (PIER if kind=="pollock" else BEACH+Vector2(k*2.0,0))
+				angler(bench,"Ann",spot,who.mind)
+				bench.run(1)
+				var near := 0.0
+				var stuck := 0.0
+				var before := 100.0
+				for i in 60*70:
+					bench.step()
+					var line = w.lines.values()[0] if w.lines else null
+					var told: bool = line!=null and line.phase==Fishing.FIGHT and line.word in [Fishing.COMING,Fishing.TIRED]
+					near = near+1.0/60 if told and w.near_enough(line) else 0.0
+					stuck = stuck+1.0/60 if told and line.stalled>0 else 0.0
+					most = maxf(most,near)
+					held = maxf(held,stuck)
+					if line:
+						if line.phase==Fishing.FIGHT and line.stalled>.5:
+							wasted += maxf(0,before-line.hand.player.balance)
+						before = line.hand.player.balance
+				fights += who.hooked
+		print("    %s: %d fights, told it's coming for %.1f s within reach at most, %.1f s while it couldn't" % [kind,fights,most,held])
+		check(fights>2 and most<2.0,"%s: within reach something happens" % kind)
+		check(held<1.0 and wasted<1.0,"%s: pulling for nothing is neither asked for nor paid for (%.1f s, %.1f Balance)" % [kind,held,wasted])
 
 func old():
 	# It takes the small fish somebody already has.
