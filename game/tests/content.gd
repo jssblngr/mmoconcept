@@ -233,5 +233,38 @@ func _initialize():
 	caught(hint_problems,['data/hints.json','"first_steps" is missing'],"missing hint")
 	caught(hint_problems,['hint "frist_steps"','Did you mean "first_steps"'],"misspelt hint")
 
+	# Making (docs/crafting/hands.md): somebody can walk to every work in the
+	# data and begin there, and a place where nobody could is noticed.
+	var Hands = load("res://making/hands.gd")
+	check(unreachable(Hands).is_empty(),"every work can be walked to: %s" % [unreachable(Hands)])
+	var shipped: Dictionary = Hands.KINDS
+	var Bench = load("res://tests/making/bench.gd")
+	var block: Dictionary = load("res://tests/making/post.gd").BLOCK.duplicate(true)
+	block.works["wet_post"] = {"at":[1200,3860]}
+	block.works["lost_post"] = {"at":[1656,3950],"stand":[1656,3960]}
+	Bench.use({"post":block})
+	check(unreachable(Hands)==["lost_post","wet_post"],"works nobody could begin are noticed: %s" % [unreachable(Hands)])
+	Hands.KINDS = shipped
+
 	print("Content failures ",failures)
 	quit(failures)
+
+# Works nobody could begin: no open ground to stand on, too far off from there,
+# or no way to it on foot from whichever resident lives nearest.
+func unreachable(Hands) -> Array:
+	var motion = load("res://motion.gd").new()
+	motion.index_map()
+	var people: Dictionary = load("res://residents.gd").PEOPLE
+	var out := []
+	var hands = Hands.new(motion,1)
+	for id in hands.works:
+		var w = hands.works[id]
+		var from := Vector2.INF
+		for person in people.values():
+			if person.place.distance_to(w.stand)<from.distance_to(w.stand):
+				from = person.place
+		var open: bool = motion.clear_spot(w.stand,0) and w.away(w.stand)<=w.reach
+		if not open or load("res://tests/places.gd").route(motion,motion.resume(from),w.stand).is_empty():
+			out.append(id)
+	out.sort()
+	return out

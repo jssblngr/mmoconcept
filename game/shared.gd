@@ -301,6 +301,13 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			if frame:
 				snapshot(frame)
 		return
+	if bytes[0]==Protocol.S_WORK:
+		if phase=="world" and online:
+			var works := Protocol.decode_work(bytes,coast.stage.spots)
+			if works:
+				prediction.learn(works)
+				coast.stage.receive(works)
+		return
 	var data = Protocol.read_message(bytes)
 	match bytes[0]:
 		Protocol.S_CHARACTERS:
@@ -381,6 +388,8 @@ func teardown_world():
 	selected = ""
 	if coast.murmurs:
 		coast.murmurs.clear()
+	coast.stage.clear()
+	coast.motion.made = {}
 	lobby.leave()
 	prediction = Prediction.new()
 

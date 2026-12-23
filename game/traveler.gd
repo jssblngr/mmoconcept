@@ -41,6 +41,10 @@ func mount():
 	var stone := stone_hand!=null and stone_hand.visible
 	var lit := torch_hand
 	torch_hand = ""
+	var held := tool
+	if held:
+		held.get_parent().remove_child(held)
+		tool = null
 	if model:
 		tree.free()
 		model.free()
@@ -82,6 +86,8 @@ func mount():
 	tree.active = true
 	show_stone(stone)
 	show_torch(lit)
+	if held:
+		wield(held)
 
 func blend(label: String, a: String, b: String):
 	graph.add_node(label,AnimationNodeBlend2.new())
@@ -137,8 +143,10 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.advance(0)
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
-	if torch:
+	if torch and not (tool and torch_hand=="Right"):
 		raise_torch(dt)
+	if tool:
+		raise_tool(dt)
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
 		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
@@ -494,7 +502,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			blade.skeleton = NodePath("..")
 		blade.mesh = Character.fine(body,"Sword")
 		blade.skin = outfit.skin
-		blade.visible = shirt!="npc" and torch_hand!="Right"
+		blade.visible = shirt!="npc" and torch_hand!="Right" and not tool
 		return
 	var style: String = STYLES[fern_preview]
 	var mantle: String = CUTS.get(cut,"")
@@ -535,7 +543,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		names.append("Cuffs")
 	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc" and torch_hand!="Right" and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
+	if shirt!="npc" and torch_hand!="Right" and not tool and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -546,7 +554,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	wearing = names
 	if fern_preview:
 		if not finger_motion.has("R"):
-			set_grip("Sword","Sword" in names or torch_hand=="Right",true)
+			set_grip("Sword","Sword" in names or torch_hand=="Right" or tool!=null,true)
 		outfit.mesh = Fern.build(names,palette,shirt,pants,boots,concept_preview() and not explicit_dyes,style)
 	else:
 		outfit.mesh = Character.build(body,names,palette)
@@ -668,6 +676,7 @@ func show_torch(hand: String):
 		_mount.add_child(torch)
 		seat_torch()
 		torch.scale = Vector3.ONE*lerpf(1.0,Character.HAND[rig],.7)
+		_mount.visible = hand=="Left" or not tool
 		_raised = 0.0
 	if fern_preview:
 		if hand=="Left":
@@ -682,11 +691,13 @@ func show_torch(hand: String):
 
 # Through the closed fist, where the sword's grip goes.
 func seat_torch():
-	var at: Vector3 = Character.grip(body)
+	torch.position = fist()*Vector3(-1 if torch_hand=="Left" else 1,1,1)
+
+func fist() -> Vector3:
 	if fern_preview:
 		var centre: Array = Fern.items.Sword.centre_mm
-		at = Vector3(centre[0],centre[1],0)*.001
-	torch.position = at*Vector3(-1 if torch_hand=="Left" else 1,1,1)
+		return Vector3(centre[0],centre[1],0)*.001
+	return Character.grip(body)
 
 # Its own flame would throw the bearer's shadow over half the view, so the
 # bearer is left out of what firelight casts (lamps.gd OWN).
@@ -704,7 +715,11 @@ func raise_torch(dt: float):
 		amount *= 1.0-float(tree.get("parameters/Attack/blend_amount"))
 	if amount<=.001:
 		return
-	var side := "L" if torch_hand=="Left" else "R"
+	hold_out("L" if torch_hand=="Left" else "R",REACHES,Vector3(.10,1.0,-.30),amount)
+
+# One arm held out: from the shoulder to there (out, up, ahead), with what is
+# in the fist pointing along stands. Both are in the way the traveller faces.
+func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
 	var hand := skeleton.find_bone("Hand"+side)
 	var elbow := skeleton.get_bone_parent(hand)
 	var arm := skeleton.get_bone_parent(elbow)
@@ -717,7 +732,7 @@ func raise_torch(dt: float):
 	# The way the traveller faces, in the skeleton's own space.
 	var turn := (model.transform.basis*skeleton_turn()).orthonormalized().inverse()
 	var out := -1.0 if side=="L" else 1.0
-	var goal := turn*(Vector3(REACHES.x*out,REACHES.y,REACHES.z)*((a+b)/.515))
+	var goal := turn*(Vector3(reaches.x*out,reaches.y,reaches.z)*((a+b)/.515))
 	var reach := clampf(goal.length(),absf(a-b)+.01,(a+b)*.97)
 	var along := goal.normalized()
 	# The elbow hangs below the line from shoulder to hand, a little outward.
@@ -730,8 +745,8 @@ func raise_torch(dt: float):
 	var upper_turn := first*upper.basis.get_rotation_quaternion()
 	var second := Quaternion((first*(palm.origin-lower.origin)).normalized(),(held-bent).normalized())
 	var lower_turn := second*first*lower.basis.get_rotation_quaternion()
-	# The torch stands up, leaning ahead, and the wrist follows the forearm.
-	var up := turn*Vector3(.10*out,1.0,-.30).normalized()
+	# What is held stands up, leaning ahead, and the wrist follows the forearm.
+	var up := turn*Vector3(stands.x*out,stands.y,stands.z).normalized()
 	var back := (bent-held).normalized()
 	back = (back-up*back.dot(up)).normalized()
 	var palm_turn := Basis(back.cross(-up),back,-up).orthonormalized().get_rotation_quaternion()
@@ -739,6 +754,38 @@ func raise_torch(dt: float):
 	turn_bone(arm,root.inverse()*upper_turn,amount)
 	turn_bone(elbow,upper_turn.inverse()*lower_turn,amount)
 	turn_bone(hand,lower_turn.inverse()*palm_turn,amount)
+
+# ------------------------------------------------------------ a tool at work
+# Something in the right fist in place of the sword while at a work
+# (making/stage.gd). It lies along -z with the grip at the origin, as the torch
+# does. One gesture: tool_pose is how high it is held, 0 low to 1 overhead, and
+# how far it leans ahead, 0 upright to 1 flat.
+var tool: Node3D
+var tool_pose := Vector2.ZERO
+var _tool_mount: BoneAttachment3D
+
+func wield(thing: Node3D):
+	if _tool_mount and is_instance_valid(_tool_mount):
+		_tool_mount.free()
+	_tool_mount = null
+	tool = thing
+	if thing and skeleton:
+		_tool_mount = BoneAttachment3D.new()
+		skeleton.add_child(_tool_mount)
+		_tool_mount.bone_name = "HandR"
+		_tool_mount.add_child(thing)
+		thing.position = fist()
+	if _mount and torch_hand=="Right":
+		_mount.visible = thing==null
+	redress_preview()
+
+func raise_tool(_dt: float):
+	var amount: float = (1.0-float(tree.get("parameters/Down/blend_amount")))*(1.0-float(tree.get("parameters/Attack/blend_amount")))
+	if amount<=.001:
+		return
+	var high := tool_pose.x
+	var lean := tool_pose.y*PI*.5
+	hold_out("R",Vector3(.14,lerpf(-.24,.36,high),lerpf(-.38,-.16,high)),Vector3(.05,cos(lean),-sin(lean)-.02),amount)
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))

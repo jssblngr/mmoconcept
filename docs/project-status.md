@@ -1,4 +1,4 @@
-# The Clearing · POC 0.48.0 · Growing over years
+# The Clearing · POC 0.50.0
 
 ## 0.48 · Growing over years · 22 December
 
@@ -32,7 +32,7 @@
 
 **Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
 
-- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`.
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. The groundwork is in 0.50.0 (protocol 40; host and players update together). It changes nothing you can see.
 - **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
 - **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
 - **The gate:** nothing after the first three activities is built until the creator has played them.
