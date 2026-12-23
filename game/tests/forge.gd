@@ -2,7 +2,7 @@
 # strangers, what is sent, how it stands in the yard, and the game measured
 # with simulated smiths.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/forge.gd
-# Name parts to run only those: -- metal hands company strangers yard solo smiths
+# Name parts to run only those: -- metal hands company strangers yard solo smiths learning
 extends SceneTree
 
 const World = preload("res://world.gd")
@@ -41,7 +41,7 @@ func run():
 	along = Vector2.from_angle(deg_to_rad(tuning.turn))
 	facing = Vector2(along.y,-along.x)
 	var wanted := OS.get_cmdline_user_args()
-	for part in ["metal","hands","company","strangers","yard","solo","smiths"]:
+	for part in ["metal","hands","company","strangers","yard","solo","smiths","learning"]:
 		if wanted.is_empty() or part in wanted:
 			var start := Time.get_ticks_msec()
 			await call(part)
@@ -115,7 +115,7 @@ func metal():
 			w.heat[i] = rng.randf_range(0,1.1) if w.thick[i]>0 else 0.0
 		var before := w.metal()
 		for blow in 60:
-			w.hit(rng.randf_range(0,10),rng.randf(),rng.randf_range(1,1.3))
+			w.hit(rng.randf_range(0,11),rng.randf(),rng.randf_range(1,1.3))
 			least = minf(least,w.thick.min())
 			if w.heat.any(func(v): return v<0 or v>1.2 or not is_finite(v)):
 				drift = 99
@@ -154,6 +154,18 @@ func metal():
 	for i in 30:
 		w.hit(i%7,.2)
 	check(Forge.off(w.thick)>before_*.8,"but can't shape a bar on their own (%.2f off)" % Forge.off(w.thick))
+	# Struck on the end it gets shorter, and swells where it is brightest.
+	w = bar(0)
+	w.heat[1] = .9
+	w.heat[2] = .9
+	check(w.on_end(8) and not w.on_end(6.4),"past the end is the end")
+	for i in 3:
+		w.hit(8,1)
+	check(w.thick[1]+w.thick[2]>2.4 and w.thick[4]<1.05 and absf(w.metal()-7)<1e-6 and w.thick[6]<.6,"a blow on the end swells the bright part, whatever the end is like (%s)" % [w.thick])
+	w = bar(.1)
+	for i in 6:
+		w.hit(9,1)
+	check(not w.cracked() and w.last[2]!=Forge.CRACK and absf(w.thick[6]-1)<.01,"cold all through it only clanks")
 	# Cold iron cracks, a seam closes bright.
 	w = bar(.1)
 	var fell := []
@@ -202,6 +214,10 @@ func metal():
 	check(thin.heat[6]<thin.heat[2]-.05 and thin.heat[2]>.5,"thin metal goes dark first, and a heat lasts (%.2f, %.2f)" % [thin.heat[6],thin.heat[2]])
 	# Colours are words, and the words change where the picture does.
 	check([.1,.4,.65,.9,1.05].map(func(v): return Forge.colour(v))==["dark","red","orange","yellow","white"],"every colour has its word")
+	for v in range(0,110):
+		w = bar(v*.01)
+		w.plunge()
+		check((w.quench==Forge.SOFT)==(Forge.colour(v*.01)=="dark") and (w.quench==Forge.GOOD)==(Forge.colour(v*.01) in ["red","orange"]),"the quench goes by the colour the line showed (%d)" % v)
 	# The quench, three ways, and words that come only from the shape.
 	for ending in [[.2,Forge.SOFT],[.5,Forge.GOOD],[.9,Forge.HARD]]:
 		w = bar(ending[0])
@@ -487,7 +503,7 @@ func solo():
 # The game, measured. Everyone sees the screen and has a cursor and E.
 func smiths():
 	var made := {}
-	for way in ["careful","careless","hammering","mashing","greedy","sweeping","hottest"]:
+	for way in ["careful","careless","hammering","mashing","greedy","sweeping","hottest","ramming"]:
 		for delay in ([0.0,.15] if way in ["careful","careless","hammering"] else [0.0]):
 			var near := 0.0
 			var heats := 0
@@ -499,6 +515,8 @@ func smiths():
 				var smith := Smiths.new(way,r,tuning)
 				bench.player("Ann",at-facing*1.1,smith.act,delay)
 				var w = bench.work(ID)
+				# No newcomer: every kind of bar, the lean ones and the seams too.
+				w.told["Ann"] = []
 				seconds += bench.run(120,func(): return w.state==Forge.DONE)
 				near += w.nearness()
 				heats += w.heats
@@ -510,3 +528,35 @@ func smiths():
 		if key[0]!="careful":
 			check(best>=made[key]*(1.5 if key[0] in ["careless","hammering","mashing"] else 1.3),"careful beats %s (%.2f against %.2f)" % [key[0],best,made[key]])
 	check(made[["careful",.15]]>=best*.9,"a slow connection costs a careful smith little (%.2f, %.2f)" % [best,made[["careful",.15]]])
+
+# Somebody with the right idea, slow eyes and an unsteady hand, who has to find
+# out how iron behaves. Their first head should look like one, and the third be
+# clearly better, because of what they were told and saw.
+func learning():
+	var near := {true:[0.0,0.0,0.0],false:[0.0,0.0,0.0]}
+	var least := 1.0
+	var spoilt := 0
+	var seconds := 0.0
+	var people := 14
+	for learns in [true,false]:
+		for r in people:
+			var bench = Bench.new(300+r)
+			var smith := Smiths.new("middling",r,tuning)
+			smith.fixed = not learns
+			var ann = bench.player("Ann",at-facing*1.1,smith.act,.08)
+			smith.ears = ann.log
+			var w = bench.work(ID)
+			for b in 3:
+				seconds += bench.run(200,func(): return w.state==Forge.DONE)
+				check(w.state==Forge.DONE,"they finish it")
+				near[learns][b] += w.nearness()/people
+				if learns:
+					spoilt += int(w.cracked() or w.burnt>.12)
+					if b==0:
+						least = minf(least,w.nearness())
+				bench.run(12,func(): return w.state!=Forge.DONE)
+	print("Middling: first %.2f (worst %.2f)  second %.2f  third %.2f  spoilt %d of %d  %.0f s a bar.  Never learning: %.2f %.2f %.2f" % [near[true][0],least,near[true][1],near[true][2],spoilt,people*3,seconds/people/6,near[false][0],near[false][1],near[false][2]])
+	check(least>=.4,"every first bar ends as something like an axe head (%.2f)" % least)
+	check(near[true][2]>=near[true][0]+.05,"the third is better than the first (%.2f, %.2f)" % [near[true][0],near[true][2]])
+	check(near[true][2]>=near[false][2]+.10,"because of what was learnt (%.2f against %.2f)" % [near[true][2],near[false][2]])
+	check(spoilt<=people*3/10,"and few are cracked or burnt (%d)" % spoilt)
