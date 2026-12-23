@@ -417,9 +417,14 @@ func draw_mark(mine: Array):
 		return
 	mark.position = bar.position
 	var x: float = want[1]*tuning.piece
+	var w: float = want[2]
+	var line := outline(thick,tuning.piece)
+	var last := line[line.size()-1]
+	if x>last.x+tuning.piece*.25:
+		mark_end(last,w)
+		return
 	var i := clampi(roundi(want[1]),0,PIECES-1)
 	var top: float = thick[i]*TALL
-	var w: float = want[2]
 	var y := top+lerpf(.05,.36,w)
 	var size := lerpf(.055,.125,w)
 	var ink := Color(CHALK,.92)
@@ -432,6 +437,21 @@ func draw_mark(mine: Array):
 	ribbon(batch,Vector2(x,y),Vector2(x,top),.010,z,Color(ink,.75))
 	var reach := lerpf(tuning.piece*1.4,tuning.piece*.55,smoothstep(.3,.65,w))
 	ribbon(batch,Vector2(x-reach,top+.012),Vector2(x+reach,top+.012),.016,z,ink)
+	batch.commit(mark.mesh)
+
+# The same hammer on its side, when it is meant for the end of the bar.
+func mark_end(end: Vector2,w: float):
+	var size := lerpf(.055,.125,w)
+	var x := end.x+lerpf(.05,.36,w)
+	var y := maxf(end.y*.5,.05)
+	var ink := Color(CHALK,.92)
+	var batch := SurfaceTool.new()
+	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var z := NEAR+.02
+	ribbon(batch,Vector2(x+size*.8,y-size*.62),Vector2(x+size*.8,y+size*.62),size*1.6,z,ink)
+	ribbon(batch,Vector2(x+size*.8,y+size*.62),Vector2(x+size*.8,y+size*2.4),size*.42,z,ink)
+	ribbon(batch,Vector2(end.x,y),Vector2(x,y),.010,z,Color(ink,.75))
+	ribbon(batch,Vector2(end.x+.012,-.01),Vector2(end.x+.012,maxf(end.y,.08)+.03),.016,z,ink)
 	batch.commit(mark.mesh)
 
 # ---------------------------------------------------------------- light and air
@@ -528,6 +548,9 @@ func puff(batch: SurfaceTool,at_: Vector3,right: Vector3,up: Vector3,size: float
 
 func land_blow(place: float,weight: float,fell: int,together: int):
 	var i := clampi(roundi(place),0,PIECES-1)
+	while i>0 and thick[i]<=.06:
+		i -= 1
+	place = minf(place,i+.5)
 	var hot: float = heat[i]
 	var from := Vector3((place-Rules.CENTRE)*tuning.piece,FACE+thick[i]*TALL,.05)
 	jolt = lerpf(.25,1,weight)
