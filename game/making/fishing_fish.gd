@@ -159,7 +159,7 @@ func choose(angler: Vector2,water):
 		"dart":
 			# Everywhere at once, and now and then straight at you.
 			var at_them: bool = runs>1 and rng.randf()<.3
-			goal = angler if at_them else spot+from.rotated(side*rng.randf_range(.15,1.15))*6
+			goal = angler if at_them else spot+from.rotated(side*rng.randf_range(.1,.85))*6
 			begin(GATHER,WARNING*.8)
 		"flat":
 			if life<.62 and stuck<=0 and runs<1:

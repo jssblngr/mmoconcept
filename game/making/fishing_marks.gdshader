@@ -27,6 +27,7 @@ void fragment() {
 	p.y = -p.y;
 	float r = length(p);
 	float a = 0.;
+	float paint_line = 1.;
 	if (mark.x < .5) {
 		// A fish under the water. y how fast it beats its tail.
 		float sway = .26 * sin(TIME * (3. + mark.y * 16.) + mark.z * 6.) * (.35 + mark.y);
@@ -56,8 +57,11 @@ void fragment() {
 	} else {
 		// Where a cast would land.
 		float turn = fract((atan(p.y, p.x) / 6.28318 + TIME * .05) * 8.);
-		a = smoothstep(.09, .02, abs(r - .78)) * step(.35, turn) + smoothstep(.16, .06, r);
+		float line = smoothstep(.10, .04, abs(r - .74)) * step(.35, turn) + smoothstep(.17, .09, r);
+		// A dark edge, or it is lost among the foam.
+		a = max(line, .55 * max(smoothstep(.26, .10, abs(r - .74)), smoothstep(.34, .16, r)));
+		paint_line = clamp(line, 0., 1.);
 	}
-	ALBEDO = paint.rgb;
+	ALBEDO = paint.rgb * mix(.06, 1., paint_line);
 	ALPHA = clamp(a, 0., 1.) * paint.a;
 }

@@ -85,7 +85,7 @@ var decks := []              # and the water they hide
 func build():
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for d in tuning.decks:
-		decks.append(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1]).grow(.35).expand(Vector2(d[0],d[3]+Fishing.HIDDEN)))
+		decks.append(Fishing.shaded(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1])))
 	var flat := QuadMesh.new()
 	flat.orientation = PlaneMesh.FACE_Y
 	flat.size = Vector2(2,2)
@@ -697,7 +697,7 @@ func draw_aim(n: int) -> int:
 	var far: float = Fishing.reach_of(from,heading,tuning,wet)
 	if far<=1.5:
 		return n
-	return mark(n,AIM,from+heading.normalized()*far,Vector2.RIGHT,.55,0,0,Color(1,.96,.78,.85))
+	return mark(n,AIM,from+heading.normalized()*far,Vector2.RIGHT,.72,0,0,Color(1,.86,.38,.95))
 
 # As the rules see it, near enough to aim by.
 func wet(p: Vector2) -> bool:

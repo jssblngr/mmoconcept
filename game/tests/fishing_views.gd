@@ -2,7 +2,7 @@
 # solo game with a simulated angler's hand on the mouse, so what is seen is
 # what the rules said. Needs a display:
 #   xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-driver opengl3 -s tests/fishing_views.gd
-# out=folder, only=name,name, and big=1 for the full size. Not a pass/fail suite.
+# out=folder, only=film,film, moments=7_run,8_turned, far=east,north. Not a pass/fail suite.
 extends SceneTree
 
 const Bench = preload("res://tests/making/bench.gd")
@@ -39,6 +39,7 @@ var MOMENTS := {
 	"9_landed":func(l,_f): return l.phase==Fishing.HOLDING and l.clock>1.2,
 }
 var folder := "user://"
+var far := Vector2.ZERO      # far=east,north looks on from that many metres away
 var scene
 var after := {"3_tease":6,"4_take":16,"5_on":0,"8_turned":0}
 
@@ -54,6 +55,8 @@ func run():
 			folder = arg.trim_prefix("out=")+"/"
 		elif arg.begins_with("only="):
 			only = arg.trim_prefix("only=").split(",")
+		elif arg.begins_with("far="):
+			far = Vector2(float(arg.get_slice("=",1).get_slice(",",0)),float(arg.get_slice(",",1)))
 		elif arg.begins_with("style="):
 			style = arg.trim_prefix("style=")
 		elif arg.begins_with("moments="):
@@ -150,8 +153,17 @@ func take(name: String,heading: Vector2):
 	Input.warp_mouse(size*.5+off)
 	scene.hint.hide()
 	scene.hud.visible = true
+	if far!=Vector2.ZERO:
+		# As somebody that far off would see it.
+		scene.set_process(false)
+		scene.zoom = 22
+		scene.hud.visible = false
+		scene.dock.visible = false
+		scene.action.visible = false
+		scene.place_camera(scene.hero.position+Vector3(far.x,0,-far.y))
 	for i in 3:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_jpg(folder+name+".jpg",.9)
+	scene.set_process(true)
 	print(name,"  draws ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))

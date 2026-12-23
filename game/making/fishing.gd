@@ -190,12 +190,14 @@ func rubs(a: Vector2,b: Vector2) -> bool:
 	return false
 
 # Out from under the boards. A fight nobody can see is no fight, so a fish on a
-# line keeps to the posts along the edge. Every view looks from the south, so
-# the boards also hide the water just north of them (HIDDEN).
-const HIDDEN := 2.5
+# line keeps to the posts along the edge. The views look north and northwest
+# (coast.gd VIEWS), so the boards also hide the water just past them (HIDDEN).
+const HIDDEN := Vector2(1.9,2.5)
+static func shaded(d: Rect2) -> Rect2:
+	return d.grow(.35).expand(Vector2(d.position.x-HIDDEN.x,d.end.y+HIDDEN.y))
 func beside(p: Vector2) -> Vector2:
 	for d: Rect2 in decks:
-		var box := d.grow(.35).expand(Vector2(d.position.x,d.end.y+HIDDEN))
+		var box := shaded(d)
 		if box.has_point(p):
 			var best := INF
 			var found := p
@@ -211,7 +213,7 @@ func beside(p: Vector2) -> Vector2:
 func slide(from: Vector2,next: Vector2,angler: Vector2) -> Vector2:
 	for turn_ in 2:
 		for d: Rect2 in decks:
-			var box := d.grow(.35).expand(Vector2(d.position.x,d.end.y+HIDDEN))
+			var box := shaded(d)
 			if not box.has_point(next):
 				continue
 			var gaps := [from.x-box.position.x,box.end.x-from.x,from.y-box.position.y,box.end.y-from.y]
@@ -1056,7 +1058,7 @@ func thieve(dt: float):
 			var small = mark.fish
 			small.leave(60)
 			hooked(mark,old)
-			mark.hand.say("Something much bigger has taken your %s." % name_of(small))
+			mark.hand.say("Something bigger took your %s." % name_of(small))
 
 # ------------------------------------------------------------- what is told
 
