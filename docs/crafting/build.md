@@ -100,13 +100,14 @@ Shared files are where parallel work collides, so each has one owner.
 Every package, before it reports:
 
 1. The seven core suites and `sh tools/life.sh` pass **before and after**, `tests/content.gd` passes, and `sh tools/shared.sh` passes for anything that runs in shared play.
-2. Its own suite, `game/tests/<package>.gd`, passes. For an activity it includes three simulated players:
+2. Its own suite, `game/tests/<package>.gd`, passes. For an activity it includes four simulated players:
    - **careful**, who reads the state and answers it;
    - **careless**, who answers late and too hard;
-   - **hammering**, who presses and pulls flat out.
+   - **hammering**, who presses and pulls flat out;
+   - **middling**, who stands in for a person's first evening: the right idea, but half a second slow, somewhat off in aim, and surprised now and then.
 
-   Careful must do at least **1.5 times** as well as either of the others, and lose no more than a tenth of that at 150 ms delay. Report the measured numbers.
-3. **Real pictures** at play zoom of every state a person has to read, looked at before reporting, and kept under `docs/art/making/`, a few at most.
+   Careful must do at least **1.5 times** as well as careless or hammering, and lose no more than a tenth of that at 150 ms delay. Middling must succeed more often than not at the first and easiest thing the activity offers, and whenever it fails the screen must have said why. Where it falls short, reward the right idea rather than making everything softer. Report the measured numbers.
+3. **A film** of a whole round in the running game, at a player's distance ([films](hands.md#films)), watched before reporting. And **real pictures** at play zoom of every state a person has to read, looked at before reporting, and kept under `docs/art/making/`, a few at most.
 4. No new errors in the logs. Script `.uid` files are committed. No editor caches, saves, keys or passwords.
 5. Cost: a busy scene adds under 0.3 ms a tick on the server here. The M1 Air has little to spare, so say how many extra draw calls and lights a view uses.
 6. Its own page is written, says plainly what was *not* tested, and gives a Mac route of a few minutes with F3 coordinates.

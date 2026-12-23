@@ -25,7 +25,7 @@ Nothing here has a bar to fill. What you need to know is in the world: a float, 
 5. **A friend makes it better.** Never required, always welcome.
 6. **It is fair on a slow connection.** Every moment lasts a second or longer, and at 150 ms delay you lose almost nothing.
 
-Tests 2, 3 and 6 are measured with simulated players: one careful, one careless, one hammering. Whether it is *fun* only you can say. The question to ask is: **would you do it a tenth time if you didn't need the goods?**
+Tests 2, 3 and 6 are measured with simulated players: one careful, one careless, one hammering, and one middling, with the right idea and slow hands, for a person's first try. Whether it is *fun* only you can say. The question to ask is: **would you do it a tenth time if you didn't need the goods?**
 
 **Not everything is a game.** Picking a flower is picking a flower. For small things the game is finding them. The bigger or rarer the thing, the more there is to do. Once a pattern has nothing left to teach you, [batches](making.md#keeping-it-from-becoming-a-chore) take over.
 
