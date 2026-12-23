@@ -11,6 +11,7 @@ const Plan = preload("res://voyage/plan.gd")
 const World = preload("res://world.gd")
 const Painted = preload("res://painted.gd")
 const Voyage = preload("res://voyage/voyage.gd")
+const Soundscape = preload("res://audio/soundscape.gd")
 # Through each door, aboard.
 const LOBBY := Vector2(0,-10.4)
 const OUT := {"cabin": [Vector2(-3.0,-13.2),Vector2(-3.0,-11.1)],"men": [Vector2(.6,-13.2),Vector2(.6,-11.1)],"women": [Vector2(3.8,-13.2),Vector2(3.8,-11.1)]}
@@ -24,6 +25,7 @@ const HOLD := Vector2(2.65,9.6)
 var failures := 0
 var scene
 var v
+var ears     # what is heard, which headless runs otherwise go without
 
 func _initialize():
 	run.call_deferred()
@@ -160,6 +162,8 @@ func step(q: Vector2):
 	scene.following = true
 	# Slower as they come up to it, as with the pointer nearer.
 	v.advance(here.direction_to(q)*clampf(here.distance_to(q)/1.4,.3,1),DT)
+	if ears:
+		ears.observe(DT)
 
 func go(points: Array,label: String,budget:=600) -> bool:
 	for q in points:
@@ -204,9 +208,11 @@ func solo():
 	check(not FileAccess.file_exists(Wardrobe.SAVE),"run this with its own XDG_DATA_HOME")
 	Engine.time_scale = 6
 	# Nothing saved: the game itself starts at sea.
+	Soundscape.force = true
 	change_scene_to_file("res://coast.tscn")
 	await scene_changed
 	scene = current_scene
+	ears = scene.get_node("Soundscape")
 	scene.set_physics_process(false)
 	scene.clock.running = false
 	scene.clock.hour = 12.0
@@ -392,6 +398,9 @@ func solo():
 	check(v.at_hand()=="gangway","the gangway is at hand")
 	for i in 60: step(Vector2(8,-6.2))
 	check(v.motion.storey==Plan.ABOVE and v.plan.local(v.motion.point).x<Plan.BEAM and scene.voyage,"nobody wanders ashore without being asked")
+	var steps: Array = ears.trace.map(func(t): return t[1]).filter(func(id): return id.begins_with("step_"))
+	check(steps.size()>50 and steps.all(func(id): return id=="step_wood"),"every step aboard is on timber: %d" % steps.size())
+	check(ears.map==v.plan,"and heard aboard")
 	scene.interact()
 	check(v.parley.page.warning!="" and keys()==["yes"],"told that it is for good")
 	v.answer("leave")
@@ -413,6 +422,9 @@ func solo():
 	scene.set_physics_process(true)
 	for i in 30: await physics_frame
 	check(scene.motion==home and scene.fight.player.health>0,"and off they go")
+	check(ears.map==home.map,"hearing the shore, not the ship")
+	ears = null
+	Soundscape.force = false
 	# And the next time the game starts, it starts there.
 	change_scene_to_file("res://coast.tscn")
 	await scene_changed

@@ -286,6 +286,10 @@ func blocked(p: Vector2) -> bool:
 func kind_at(p: Vector2) -> int:
 	return Ground.DECK if covers(p) else shore.kind_at(p)
 
+# All of her is timber underfoot.
+func on_boards(p: Vector2) -> bool:
+	return covers(p) or shore.on_boards(p)
+
 func keep(origin_point: Vector2,next: Vector2) -> Vector2:
 	return next if covers(next) else origin_point
 
