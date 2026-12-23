@@ -23,6 +23,9 @@ var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
 const World = preload("res://world.gd")
+const Draw = preload("res://server/draw.gd")
+const Ground = preload("res://world/ground.gd")
+const Hollow = preload("res://world/hollow.gd")
 var book := Wardrobe.new()
 var panel := preload("res://satchel.gd").new()
 var bundles := []
@@ -35,6 +38,7 @@ var mend := Button.new()
 var stone := Button.new()
 var dock := preload("res://dock.gd").new()
 var placing := 0.0   # shared play: what was just set down is about to appear
+var reaching := 0.0  # seconds before another press counts at a rare find
 var burden := 0      # spaces in use when last looked at
 
 const Services = preload("res://services.gd")
@@ -265,6 +269,12 @@ func _ready():
 	stone.hide()
 	action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	action.size = Vector2(300,36)
+	# Longer words widen it both ways (0.49.1).
+	action.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	for style in ["normal","hover","pressed","disabled"]:
+		var edge: StyleBox = action.get_theme_stylebox(style)
+		edge.content_margin_left = 16
+		edge.content_margin_right = 16
 	action.position -= Vector2(150,100)
 	action.pressed.connect(interact)
 	action.hide()
@@ -825,19 +835,53 @@ func _process(dt: float):
 		if stream:
 			for deep in stream.roofs.values():
 				roof = maxf(roof,deep)
+		go_under(Ground.under(motion.point))
+		if below:
+			roof = 1.0
+			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
+		# Toward a way down, or back up, it grows too dark to see (0.49).
+		light.env.adjustment_brightness = smoothstep(SEAM_DARK[0],SEAM_DARK[1],motion.map.seam_near(motion.point))
 		lamps.shelter = light.shelter
 		light.advance(clock.hour,dt)
+		if below:
+			# Each deck of the hive has its own light about it (world/hollow.gd).
+			var earth: Array = Hollow.EARTHS[Hollow.deck(motion.map.key_at(motion.point))]
+			light.env.ambient_light_color = Color(earth[2])
+			light.env.ambient_light_energy = earth[3]*1.15
+			light.env.fog_depth_end = light.back+42.0
+			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.advance(clock.hour,hero.position,dt)
-		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
-		sea.advance(clock.hour,dt)
+		if not below:
+			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
 		if net and net.get("prediction"):
 			at += net.prediction.offset
 		vista.update(at,dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
+
+# Under the ground there is no sky, sea or grass, only what is dug out.
+var below := false
+var motes: Node3D            # the dust in the air down there
+const SEAM_DARK := [.4,5.8]
+func go_under(now: bool):
+	if now==below:
+		return
+	below = now
+	light.hour = -1.0
+	for thing in [vista,meadow,camera.get_node_or_null("Sky")]:
+		if thing:
+			thing.visible = not now
+	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR
+	light.env.background_color = Color.BLACK
+	if now and not motes:
+		motes = preload("res://world/motes.gd").new()
+		add_child(motes)
+	if motes:
+		motes.visible = now
 
 func play_as(body: String):
 	hero.set_body(body)
@@ -950,6 +994,9 @@ func reward(kind: Dictionary, point: Vector2):
 	mark_bundle(point,items)
 
 func mark_bundle(point,items):
+	if items.any(Draw.rare):
+		mark_find(point,items,items.filter(Draw.rare)[0])
+		return
 	var marker := Node3D.new()
 	add_child(marker)
 	marker.position = land.at(point.x,point.y)
@@ -958,7 +1005,60 @@ func mark_bundle(point,items):
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0,"mine":false,"passed":false})
+	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0,"mine":false,"passed":false,"find":[]})
+
+# Something rare lies by itself and gives its own light (lamps.gd).
+func mark_find(point,items,id: String):
+	var paint: String = Wardrobe.ITEMS[id].color
+	var marker := Node3D.new()
+	add_child(marker)
+	marker.position = land.at(point.x,point.y)
+	# A clear lump, broken clean on one side, with something dark held in it
+	# that turns over slowly (art/hive_piece.gdshader).
+	var Piece = preload("res://world/pieces/hive.gd")
+	var lump := MeshInstance3D.new()
+	lump.name = "Lump"
+	lump.mesh = Piece.model("find",1)
+	var look: ShaderMaterial = Piece.skin("find").duplicate()
+	look.set_shader_parameter("shine",Color(paint))
+	look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
+	lump.material_override = look
+	marker.add_child(lump)
+	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.95,Vector3(.13,.13,.13),"fff2c0")
+	glint.rotation.z = PI*.25
+	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	marker.set_meta("glow",Color(paint))
+	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0,"mine":false,"passed":false,"find":[]})
+
+# What the server says of each rare find in sight (server/draw.gd shown).
+func settle_finds(finds: Dictionary):
+	for b in bundles.duplicate():
+		var told: Array = finds.get(b.get("serial",-1),[])
+		if told and not b.marker.has_meta("glow"):
+			# A pile is first drawn before it is known for what it is.
+			b.marker.queue_free()
+			bundles.erase(b)
+			mark_find(b.point,b.items,told[0])
+			bundles.back().serial = b.serial
+			b = bundles.back()
+		b.find = told
+
+# The find at hand that is still being drawn for, or null.
+func find_here():
+	for b in bundles:
+		if nearby(b) and b.find and b.find[1]!=Draw.YOURS:
+			return b
+	return null
+
+func find_prompt(b) -> String:
+	var title: String = Wardrobe.ITEMS[b.find[0]].title
+	var hands: int = b.find[3]
+	var count := "%d reaching   ·   " % hands if hands else ""
+	match b.find[1]:
+		Draw.MAY: return "E    Reach for %s   ·   %s%d s" % [title,count,b.find[2]]
+		Draw.REACHING: return "E    Step back   ·   %s%d s" % [count,b.find[2]]
+		Draw.KEPT: return "%s   ·   it waits for whoever it came to" % title
+	return "%s   ·   for those who fought   ·   %d s" % [title,b.find[2]]
 
 func nearby_resident() -> String:
 	return Residents.nearest(motion.point) if motion.storey==0 else ""
@@ -973,7 +1073,11 @@ func nearby(b) -> bool:
 # A pile here that has not been tried since there was last room for it. One
 # that was, or that you set down yourself, waits behind anything else E does.
 func waiting(b) -> bool:
-	return nearby(b) and not b.passed
+	return loose(b) and not b.passed
+
+# Here, and nothing that has to be drawn for first.
+func loose(b) -> bool:
+	return nearby(b) and (b.find.is_empty() or b.find[1]==Draw.YOURS)
 
 func collect():
 	var haul := {}
@@ -1044,10 +1148,16 @@ func interact():
 			net.send("return")
 		elif talk.visible:
 			talk.hide()
-		elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
-			net.send("gather")
-			for b in bundles:
-				b.passed = b.passed or nearby(b)
+		elif bundles.any(waiting):
+			gather()
+		elif find_here():
+			# A second press just after the first would take the hand back.
+			var b = find_here()
+			if b.find[1] in [Draw.MAY,Draw.REACHING] and reaching<=0:
+				reaching = 1.0
+				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
+		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
+			gather()
 		elif nearby_resident():
 			converse(nearby_resident())
 		elif stage.offered():
@@ -1078,11 +1188,17 @@ func interact():
 		stop()
 		tending = true
 
+func gather():
+	net.send("gather")
+	for b in bundles:
+		b.passed = b.passed or loose(b)
+
 func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
 
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
+	reaching = maxf(0,reaching-dt)
 	hud.healer = book.profession=="Healer"
 	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
@@ -1094,7 +1210,8 @@ func update_actions(dt: float):
 		b.life -= dt
 		if b.passed and not nearby(b):
 			b.passed = false
-		b.marker.get_child(2).position.y = .59+.082*sin(age*4)
+		var glint: Node3D = b.marker.get_child(-1)
+		glint.position.y = (.95 if b.marker.has_node("Lump") else .59)+.082*sin(age*4)
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)
@@ -1108,11 +1225,13 @@ func update_actions(dt: float):
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
+	elif find_here():
+		prompt = find_prompt(find_here())
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
 		prompt = "E    "+stage.words
-	elif bundles.any(nearby):
+	elif bundles.any(loose):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"

@@ -490,6 +490,14 @@
 				"You’re bleeding and you walked here cross. Good. That’s the feeling I mean. Now go and have it seen to."
 			]
 		},
+		"holewatch": {
+			"any": ["Four out, four in. You see? They match.", "I used to know every stone in this field. Now it’s got rooms.", "Go in with a way out in your head. The hill’s got the barley, it needn’t have you."],
+			"dawn": ["They sweep the doorstep first thing. Every morning. I respect that and nothing else."],
+			"day": ["That one’s been carrying the same bit of leaf since breakfast. Walk round it. It’ll never know."],
+			"dusk": ["More go in than come out, this time of day. That’s the red ones. I don’t count you lot after supper."],
+			"night": ["Put your ear to the ground. No? I wouldn’t either, the first time."],
+			"hurt": ["Something shrieked, didn’t it? It’s always the thin one. Sit down. It doesn’t follow anyone up here."]
+		},
 		"houndwife": {
 			"any": [
 				"Walk slower. They’re watching your hands. So am I.",
@@ -588,6 +596,22 @@
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
 				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is."
+			],
+			"May I borrow a rod?": [
+				"You’ve got the ash one. I only have the ash one. I had two, and then I had visitors.",
+				"It’s yours until I remember to ask for it back. I’ve put a knot in my cuff. I’ve eleven knots in this cuff.",
+				"Same rod, same rules. Walk softly, strike late, and pull across a run."
+			],
+			"What’s biting?": [
+				"High water’s at three, twice a day, and that’s when the pollock come in under the boards. Mackerel prefer the edges of the day. So do I.",
+				"If the float shivers, leave it be. Everybody strikes at the shiver. The fish have a word for us.",
+				"Sand for flounder, while the tide’s rising. Rocks for trout, over at {wend}. Eels in the dark, and no torch, they hate a torch.",
+				"Run down the beach and you’ll catch nothing but breath. Give the water a minute and it forgets you."
+			],
+			"Who owes you money?": [
+				"Old Arrears, off the end of the pier, high water. It’ll come for any small fish on your hook out there. Then it’s your problem, and good luck to the pair of you.",
+				"Six glints and a thimble. I’ve kept the account. It’s all written on the underside of a sail somewhere.",
+				"If you do land it, put it back. A debt like that is worth more alive."
 			]
 		},
 		"ash": {
@@ -688,6 +712,7 @@
 		"ringkeeper": ["Yes, yes. You next.", "That’s two. Who’s doing the third?"],
 		"hollow": ["Evening, Bernard.", "Knees. It’s all in the knees.", "Hah."],
 			"mauler": ["Same spot.", "Nearly.", "Good stone."],
+		"holewatch": ["Nine. Ten. That’s the one with the limp.", "Barley. It was barley."],
 		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
 		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
 		"tidekeeper": ["Not there. There.", "In a mood, are we?"],
@@ -859,6 +884,14 @@
 		]}
 	],
 	"news": {
+		"tree_bedded": [
+			"{who} laid an ash down on the brushwood bed behind the tavern, neat as a sleeping cat.",
+			"Did you hear it? That was {who}, putting a tree exactly where {who} meant to."
+		],
+		"under_tree": [
+			"{who} was standing under the tree when it came down. It had creaked and everything.",
+			"They say {who} felled an ash and the ash returned the favour."
+		],
 		"joined": [
 			"{who} is a Fighter now. Varn has told everyone twice.",
 			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",
@@ -885,6 +918,15 @@
 		"tide": [
 			"The way across the lagoon opened. Somebody was standing on both stones at once. Well, several somebodies.",
 			"The sea stood back at the lagoon today. Even the gulls went quiet for an hour."
+		],
+		"landed": [
+			"{who} had {fish} out of the water at the pier. All of it. Tarn asked about the purse before asking about {who}.",
+			"Did you hear? {who} landed {fish}. And then put it back! Tarn had to sit down.",
+			"They say {who} and {fish} looked at each other for a good long while. Neither of them paid."
+		],
+		"helped": [
+			"{who} caught {fish}, and {helper} went in to the knees and lifted it out. It took both of them, and it nearly took both of them.",
+			"{fish} came ashore. {who} had the rod and {helper} had the wet end. It’s back in the sea now, and so is Tarn’s purse."
 		]
 	}
 }

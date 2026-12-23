@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 // The wind's waves, worked out afresh each frame into one small picture that
-// every water surface reads (0.48, sea.gd). Each wave runs at the speed its
+// every water surface reads (0.54, sea.gd). Each wave runs at the speed its
 // length gives it on real water: long ones overtake short ones, so the
 // surface gathers, crosses and never repeats itself the way two sliding
 // pictures do. The waves go a whole number of times across, so the picture is

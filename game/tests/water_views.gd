@@ -1,4 +1,4 @@
-# 0.48: water renders for review. Any place, hour and zoom, still or moving.
+# 0.54: water renders for review. Any place, hour and zoom, still or moving.
 # Needs a display (Xvfb works). Not a pass/fail suite.
 # xvfb-run -a -s "-screen 0 2560x1440x24" godot --path game --audio-driver Dummy \
 #   --rendering-driver opengl3 -s tests/water_views.gd -- out=/tmp/water size=2560x1440 \

@@ -26,7 +26,7 @@ const WADE := .34            # how deep a traveller stands in open water
 # Where a sandbar carries the way across instead: Seren's causeway. x, n, radius.
 const BAR := Vector3(1440,6020,34)
 const MAP := Rect2(384,1728,2112,4800)
-# The wind's waves (0.48, art/waves.gdshader): how many, the metres one picture
+# The wind's waves (0.54, art/waves.gdshader): how many, the metres one picture
 # of them covers, their longest and shortest, and how steep they are together.
 const SIZE := 256
 const LONG := {"count":18,"tile":17.0,"from":17.0,"to":1.5,"steep":.30,"spread":1.25}
@@ -138,6 +138,7 @@ func moor(node: Node):
 
 # Two small pictures drawn afresh each frame that every water surface reads:
 # how the waves slope, and how they gather light on the bed.
+var pictures := []
 func raise_wind():
 	if DisplayServer.get_name()=="headless":
 		return
@@ -156,7 +157,8 @@ func painted(name_: String,glare: bool) -> Texture2D:
 	view.size = Vector2i(SIZE,SIZE)
 	view.disable_3d = true
 	view.transparent_bg = true
-	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	pictures.append(view)
 	var paper := ColorRect.new()
 	paper.size = Vector2(SIZE,SIZE)
 	var mat := ShaderMaterial.new()
@@ -202,14 +204,26 @@ func advance(hour: float,dt: float):
 	# The wind gets up a little toward evening.
 	swell = .88+.18*sin((hour-13.0)*TAU/24.0)
 	RenderingServer.global_shader_parameter_set("sea_state",Vector4(seconds,tide,swell,0))
+	# Painted afresh each time and never otherwise, so under the ground, where
+	# nobody calls this, they cost nothing.
+	for picture in pictures:
+		picture.render_target_update_mode = SubViewport.UPDATE_ONCE
 	for boat in boats:
 		if is_instance_valid(boat[0]):
 			ride(boat[0],boat[1],dt)
 	fish.advance(hour,dt)
+	hush = move_toward(hush,float(angling()),dt*.9)
 	if ripples:
 		wash(dt)
 		ripples.advance(coast.motion.point,FLOOD*tide,dt)
 		light_up(hour)
+
+# While this player's own line is out the moon in the water dims: the rings and
+# the wake an angler reads (making/fishing_view.gd) are as pale as it is.
+var hush := 0.0
+func angling() -> bool:
+	var stage = coast.get("stage")
+	return stage!=null and stage.at_it and stage.about>=0 and stage.places[stage.about].kind=="fishing"
 
 # The swell climbs and falls round every pile, and sends a ring out from it.
 func wash(dt: float):
@@ -247,7 +261,9 @@ func moon_seen(hour: float) -> Vector4:
 
 func light_up(hour: float):
 	var skin := Ground.surface()
-	RenderingServer.global_shader_parameter_set("air_moon",moon_seen(hour))
+	var moon := moon_seen(hour)
+	moon.w *= 1.0-.72*hush
+	RenderingServer.global_shader_parameter_set("air_moon",moon)
 	RenderingServer.global_shader_parameter_set("air_age",coast.clock.moon/Clock.MONTH*TAU)
 	var near := []
 	if coast.lamps:

@@ -97,7 +97,7 @@ float surf_foam(float to_shore, vec2 p, float open) {
 	return clamp((front * .95 + left * .62) * breaking * sets * smoothstep(.0, .5, open + .1), 0., 1.) * min(sea_state.z, 1.05);
 }
 
-// ------------------------------------------------------------ the bed (0.48)
+// ------------------------------------------------------------ the bed (0.54)
 
 // How far the bed lies under the painted ground, which is where the surface
 // of a pond or river is. Drawing only: nobody's feet go by it. Beaches shelve
@@ -113,7 +113,7 @@ float bed_drop(vec4 w) {
 // deep teal out to sea, darker where a river runs.
 vec3 water_body(float depth, vec4 w) {
 	float tide = tidal(w.w);
-	return mix(mix(GREEN, BROOK, smoothstep(.15, .6, length(w.xy)) * (1. - tide)), DEEP, smoothstep(.8, 4.2, depth) * mix(.45, 1., tide));
+	return mix(mix(GREEN, BROOK, smoothstep(.15, .6, length(w.xy)) * (1. - tide)), deep_water(), smoothstep(.8, 4.2, depth) * mix(.45, 1., tide));
 }
 
 // Where someone has painted a new pond, or filled one in, since the map was

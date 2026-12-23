@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
-// A tank of real ripples round the traveller (0.48, ripples.gd): the wave
+// A tank of real ripples round the traveller (0.54, ripples.gd): the wave
 // equation on a grid. Each step a point's height carries on as it was going,
 // pulled toward the height of its neighbours. Rings spread, cross, and come
 // back off the bank.

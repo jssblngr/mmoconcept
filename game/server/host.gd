@@ -48,6 +48,7 @@ var cert_pem := ""
 var dev := false
 var stop_file := ""
 var gates := {}        # peer -> {"ip","hello","busy","account","since"}
+var refused := {}   # peer -> address, until it has read why and gone
 var sessions := {}     # peer -> Session in the world or choosing a character
 var by_character := {} # character -> peer
 var tokens := {}       # sha256(token) -> {"account": name, "expires": unix}
@@ -245,6 +246,7 @@ static func address_key(ip: String) -> String:
 
 func unlink(peer: int):
 	gates.erase(peer)
+	refused.erase(peer)
 	drops.erase(peer)
 	links.erase(peer)
 
@@ -256,6 +258,7 @@ func arrive(peer: int):
 		same += int(g.ip==ip)
 	for s in sessions.values():
 		same += int(s.ip==ip)
+	same += refused.values().count(ip)
 	if closing>=0 or (same>=6 and not ip in ["127.0.0.1","::1"]):
 		drop(peer,0)
 		return
@@ -266,9 +269,13 @@ func reply(peer: int,message: Dictionary):
 
 func deny(peer: int,code: String,text: String):
 	reply(peer,{"op":"denied","code":code,"text":text})
-	# Each attempt uses a fresh connection. The reply flushes before the drop.
+	# Each attempt uses a fresh connection, and a client hangs up once it has
+	# read the reply. A reply not yet read is lost with the connection, so one
+	# long frame on the player's side must fit in before the drop.
+	if gates.has(peer):
+		refused[peer] = gates[peer].ip
 	gates.erase(peer)
-	drop(peer,30)
+	drop(peer,120)
 
 # The earliest deadline wins, so further messages cannot postpone a drop.
 func drop(peer: int,ticks: int):

@@ -173,7 +173,8 @@ func run():
 	w.leave("Mara")
 	for s in w.habitat.actors:
 		s.health = 0
-		s.dead_time = s.definition.respawn-.01
+		# The Queen's timer runs over by up to its spread (0.49).
+		s.dead_time = s.definition.respawn*(1+s.definition.get("respawn_spread",0.0))-.01
 	w.step()
 	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
 	for ms in [0,50,100,150,225]:

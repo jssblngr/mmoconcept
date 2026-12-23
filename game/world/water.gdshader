@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_always, cull_disabled, shadows_disabled;
-// The water's surface (0.48), a clear skin over the bed that ground.gdshader
+// The water's surface (0.54), a clear skin over the bed that ground.gdshader
 // draws. It adds only what a surface has: the sky it mirrors, sparks of the
 // sun, foam, and light through the top of a breaking wave. What is seen
 // through it (sand, piles, fish) is drawn beneath and has already lost its

@@ -5,6 +5,8 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
+const Fishing = preload("res://making/fishing.gd")
+const ROD_TOPIC := "May I borrow a rod?"
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
@@ -257,6 +259,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		if "root" not in book.visits:
 			book.visits.append("root")
 		result.message = person.topics[key]
+	elif id=="quay" and key==ROD_TOPIC and Fishing.ROD not in book.visits:
+		# The loan is a mark on the traveller, not a thing in the satchel. The
+		# rod is in their hand only while they fish (making/fishing.gd).
+		book.visits.append(Fishing.ROD)
+		result.message = Voices.topic(book,id,key,person.topics[key],chance)
+		fight.log_event("Tarn lends you a rod. Press E by the water.")
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":

@@ -72,6 +72,8 @@ You start with eight spaces. Five of one good share a space. Each spare garment 
 
 Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
+Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
+
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
@@ -95,6 +97,13 @@ Nights are dark, and how dark depends on the moon. It goes from new to full and 
 In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
 
 There is a cave north of Pebblewick. Bring your torch.
+
+Something has been digging under the North Farms, too. Corrie, who used to farm there, will tell you what they have seen. Around a hundred ranks is a fair time to look in. Remember these before you go far:
+
+- Where a tunnel goes black ahead of you, keep walking. You come out on the next floor, and turning round takes you back. Nothing that lives there follows you through.
+- Creatures notice you at different distances. Learn how close you can pass before you try to pass many.
+- One that is chasing you may not be alone. Know which way is out.
+- Deeper is harder, every time. The lowest floor is for an organised group.
 
 In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
@@ -151,6 +160,17 @@ These five are not the only teachers. Others teach elsewhere in town, and some l
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
 It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
+
+Fishing and making
+------------------
+
+Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
+
+- **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
+- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
+- **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
+
+Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
 
 Creatures
 ---------

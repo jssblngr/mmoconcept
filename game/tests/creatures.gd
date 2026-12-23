@@ -386,11 +386,12 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==9,"nine kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==10,"ten kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
-		check(ids.size()>=2 and ids.size()<=3,"%s has two or three variants" % kind_id)
+		# A hive is a people of its own: nine castes of redjaw (0.49).
+		check(ids.size()==9 if kind_id=="redjaw" else ids.size()>=2 and ids.size()<=3,"%s has two or three variants" % kind_id)
 		var first: Dictionary = Encounter.FORMS[ids[0]]
 		for v in ids:
 			total += 1
@@ -421,7 +422,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==23,"23 distinct creatures (%d)" % total)
+	check(total==32,"32 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)
@@ -576,7 +577,7 @@ func fading():
 	var learning: Array = Encounter.FORMS.values().filter(func(f): return veteran.gain_for(f)>0)
 	check(teachers.size()>=2 and learning.size()>=3,"a traveller at the old cap still learns from %d variants, %d in full" % [learning.size(),teachers.size()])
 	var strongest: Dictionary = Encounter.FORMS.values().reduce(func(a,b): return a if a.lesson>=b.lesson else b)
-	check(strongest.id=="elder_mossback" and strongest.lesson>veteran.standing()+rule.fade_over,"the elder mossback stands beyond anyone today")
+	check(strongest.id=="redjaw_queen" and strongest.lesson>veteran.standing()+rule.fade_over,"the Redjaw Queen stands beyond anyone alone today")
 	# Experience is never lost or created by the rule: practice still counts it.
 	var before: int = fresh.practice
 	var got: int = fresh.learn(bristle)

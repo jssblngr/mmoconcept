@@ -1,4 +1,4 @@
-# How the world looks · review for 0.43, updated for 0.48
+# How the world looks · review for 0.43, updated for 0.54
 
 22 December. The creator asked why the world feels lacking beside the new character models, and whether the fixed camera is still the right choice. This compares renders of the game at play zoom with the character models and with [The Tidal Gate](art/concepts/README.md). "Done" is in 0.43 or 0.44 as marked. Everything under "Next" and "Ideas" is a proposal.
 
@@ -62,7 +62,7 @@ No downloaded assets were added. What building the cliffs taught us:
 
 No downloaded assets were added.
 
-## Done in 0.48
+## Done in 0.54
 
 | Change | Costs, in the software renderer |
 | --- | --- |
@@ -107,7 +107,7 @@ The catch: the server only tells each player about creatures within 50 m, partly
 2. **Rock on other coasts.** The three viewpoints have cliffs. The rest of the coast is still grassy slope, which is fine where nobody stops to look.
 3. **Ground things in place.** Trodden earth at doors, longer grass against walls and fences, leaves under trees. The meadow can do most of this.
 4. **More kinds of tree.** One broad old oak and one dead tree would break the repetition more than twenty new small props.
-5. **More that moves.** Gulls over the pier, a turning sign, moths round lanterns. *(Fish came in 0.48, under the water.)*
+5. **More that moves.** Gulls over the pier, a turning sign, moths round lanterns. *(Fish came in 0.54, under the water.)*
 6. **The font's water** is a flat cyan. A darker pool with a soft glow would suit the most-seen object in the game. Left alone because the healing glow was approved as it is.
 7. **Weather.** Mist at dawn is nearly free. Rain is not.
 

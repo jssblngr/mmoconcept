@@ -99,6 +99,11 @@ VILLAGE_LANES = [
 TRAIL_BLUFF = [(1700,4935),(1572,5070),(1460,5240),(1230,5320),(997,5380)]
 # A path off the North Road to a dark mouth in a knoll (0.46).
 CAVE = (1400, 4112)
+# The mouth of the Redjaw Hive (0.49), and the crack behind South Farms. What
+# lies under them is build_hive.py's.
+HIVE = (1752, 4968)
+HIVE_PATH = [(1720,4950),(1741,4938),(1756,4942),(1760,4950)]
+HIVE_CRACK = (1846, 2960)
 CAVE_PATH = [(1454.5,4077),(1437,4080),(1421,4084),(1411,4090),(1407.5,4097)]
 TRAIL_RIVER = [(1460,5240),(1590,5390),(1770,5565),(1880,5510)]
 ALL_ROADS = [
@@ -114,6 +119,7 @@ ALL_ROADS = [
     ([(1830,4790),(1752,4880),(1720,4920),(1640,4936)],2.2),
     (TRAIL_RIVER,2.1),
     (CAVE_PATH,1.5),
+    (HIVE_PATH,1.7),
     (ROAD_NORTH, 4.5),
     (ROAD_EAST, 5.0),
     (ROAD_SOUTH, 4.5),
@@ -532,7 +538,28 @@ def populate_world(builders, land):
         prop("res://props/rocks/redjaw.tscn", bx, by, idx * 53, bsc, f"RedjawBurrow{idx}")
         prop("res://props/rocks/mossy_rock_b.tscn", bx + 3.5, by - 1.5, idx * 37, 0.9)
     prop("res://props/village/signpost.tscn", 1720.0, 4920.0, 15, 1.0, "RedjawWarningSign")
-    marker("den", 1730.0, 4950.0, "HighNorth", 0, {"creature": "bristleback", "count": 2, "variant": "pale_bristleback"})
+    # The way in (0.49): the Wickless's kind of cave, dug in red clay. At its
+    # dark end the seam leads down to the Runs.
+    prop("res://props/caves/hive_mouth.tscn", *HIVE, name="HiveMouth")
+    marker("resident", 1733.0, 4947.0, "Corrie", 0, {"resident": "holewatch"})
+    marker("seam", HIVE[0]-4, HIVE[1]+7, "MouthAbove", 0, {"to": "MouthBelow", "width": 4.4})
+    # Glowworms along the passage that goes down, so that nobody needs a torch
+    # to find it, and only one by the hall that goes nowhere.
+    for i,(x,n) in enumerate([(-1.0,-4.2),(-1.6,.6),(-6.2,3.4),(-1.9,6.6),(10.5,8.6)]):
+        prop("res://props/hive/glowworms.tscn", HIVE[0]+x, HIVE[1]+n, name=f"HiveMouthWorms{i+1}")
+    # Foragers out in the open, a few to a patch: slow, short-sighted and never
+    # calling, so this is where to learn how near is too near. Two workers by
+    # the mouth, which do look up.
+    for name,x,n,variant,count in [
+            ("RedjawForage1",1704,4932,"redjaw_forager",2),("RedjawForage2",1688,4958,"redjaw_forager",2),
+            ("RedjawForage3",1784,4934,"redjaw_forager",3),("RedjawForage4",1766,4906,"redjaw_forager",2),
+            ("RedjawForage5",1712,4902,"redjaw_forager",2),("RedjawForage6",1822,4932,"redjaw_forager",3),
+            ("RedjawForage7",1852,4946,"redjaw_forager",2),("RedjawForage8",1796,4974,"redjaw_forager",2),
+            ("RedjawDoor",1748,4930,"redjaw_worker",1),("RedjawDiggers",1838,4950,"redjaw_worker",2),
+            ("RedjawHall",HIVE[0]+10.6,HIVE[1]+5.4,"redjaw_forager",1)]:
+        marker("den", x, n, name, 0, {"creature": "redjaw", "count": count, "variant": variant})
+    # Off the path to the hive, where the first thing met should be a forager.
+    marker("den", 1640.0, 4890.0, "HighNorth", 0, {"creature": "bristleback", "count": 2, "variant": "pale_bristleback"})
 
     # ------------------------------------------------------------------
     # 3. SOUTH FARMS (7_14..10_17) + HIDDEN REDJAW ROCKY CRACK
@@ -541,12 +568,24 @@ def populate_world(builders, land):
     prop("res://props/buildings/cottage_a.tscn", 1750.0, 3210.0, -140, 1.55, "SouthFarmhouse2")
     prop("res://props/village/well.tscn",        1534.0, 3446.0, 0)
     prop("res://props/village/cart.tscn",        1738.0, 3200.0, -30)
-    # Hidden narrow rocky crack between two fields in South Farms (9_15)
-    prop("res://props/rocks/rock_face_a.tscn",  1843.0, 2948.0, 20, 1.1, "HiddenCrackRockW")
-    prop("res://props/rocks/rock_face_a.tscn",  1849.0, 2944.0, -155, 1.1, "HiddenCrackRockE")
-    prop("res://props/rocks/redjaw.tscn", 1846.0, 2946.0, 45, 0.51, "SouthFarmsCrack")
-    prop("res://props/plants/shrub_a.tscn",     1844.0, 2944.0, 10, 1.85)
-    prop("res://props/plants/fern_a.tscn",      1846.0, 2943.5, 70, 2.0)
+    # A knoll of broken rock between two fields (9_15). Its south face has a
+    # crack (Pathfinding 2) and a hollow behind it, where somebody once dug
+    # toward the hive (0.49). To anyone else it is a heap of stones.
+    cx,cn = HIVE_CRACK
+    rng = random.Random(2946)
+    heap = []
+    for x,n,w,d,h in [(-7.4,-6.4,2.3,2.0,3.2),(-4.8,-8.8,2.0,1.6,2.5),(-1.9,-9.2,1.25,1.2,1.9),(1.8,-9.0,1.2,1.2,2.2),(4.7,-8.8,2.0,1.6,2.4),(7.4,-6.4,2.4,2.1,3.4),
+                      (-7.8,-1,2.5,2.6,4.6),(-3.3,-6,1.8,1.7,3.0),(3.2,-6.2,1.8,1.7,2.8),(-3.2,-2.6,1.7,2.0,3.5),(3.3,-2.8,1.7,2.0,3.3),(8.0,-1,2.5,2.6,4.8),
+                      (-6.8,4,2.8,2.6,5.2),(7.0,4,2.7,2.6,5.0),(-3.3,1.4,1.7,2.2,3.9),(3.3,1.2,1.7,2.2,3.8),(-4,8.6,2.8,2.2,5.6),(0,10,2.9,2.1,6.0),
+                      (4,8.8,2.8,2.2,5.4),(-3.4,5.4,1.7,2.0,4.5),(3.4,5.2,1.7,2.0,4.3)]:
+        heap += [x,land.elevation(cx+x,cn+n)-.8,-n,w,d,h+.8,rng.uniform(0,360)]
+    prop("res://props/rocks/crags.tscn",cx,cn,name="HiveCrackRocks",y=0.0,
+         extras={"walk_through":True,"rocks":"PackedFloat32Array("+", ".join(f"{v:.2f}" for v in heap)+")","number":46})
+    marker("way", cx, cn-8.5, "HiveCrack", 90, {"rank": 2, "length": 9.0, "width": 3.4})
+    marker("seam", cx, cn+1, "CrackAbove", 0, {"to": "CrackBelow", "width": 4.4})
+    prop("res://props/rocks/redjaw.tscn", cx+13, cn-9, 45, 0.51, "SouthFarmsCrack")
+    prop("res://props/plants/shrub_a.tscn",     cx-2.6, cn-11.4, 10, 1.85)
+    prop("res://props/plants/fern_a.tscn",      cx+1.9, cn-11.0, 70, 2.0, extras={"walk_through":True})
 
     # South Farms & East Crossroads dens (keep stable den ids FarmEdge, ReedSouth, ReedPond)
     marker("den", 1780.0, 3860.0, "FarmEdge",        0, {"creature": "bristleback", "count": 1, "variant": "bristleback"})
@@ -702,6 +741,7 @@ def populate_world(builders, land):
         ("wickless",    1409, 4090, "RegWickless"),
         ("north_farms", 1660, 4560, "RegNorthFarms"),
         ("north_farms", 1740, 4920, "RegNorthFarmsBurrows"),
+        ("hive_mouth",  1757, 4953, "RegHiveMouth"),
         ("south_farms", 1680, 3260, "RegSouthFarms"),
         ("south_farms", 1840, 2950, "RegSouthFarmsCrack"),
         ("north_shore", 1180, 4580, "RegNorthBeachS"),
@@ -733,11 +773,11 @@ def populate_world(builders, land):
     # Boulder spits and tree groups frame the river banks and the stone ring.
     for x,n in [(1797,5590),(1776,5606),(1759,5606),(1901,5528),(1839,5542),
                 (1996,3734),(2073,3735),(1467,5274),(1446,5268),(1436,5254),
-                (799,2028),(827,2054),(928,2058),(1858,2960),(1637,4960)]:
+                (799,2028),(827,2054),(928,2058),(1864,2958),(1637,4960)]:
         grove(x,n,"spruce_b" if x%2 else "birch_a",1.3)
     for x,n in [(1788,5603),(1792,5604),(1806,5595),(1817,5589),(2023,3738),
                 (2058,3710),(2063,3744),(1398,6009),(1487,6008),(1481,6016),
-                (1457,5251),(1469,5271),(1853,2947),(1839,2948),(842,2049),
+                (1457,5251),(1469,5271),(1859,2946),(1833,2950),(842,2049),
                 (841,2053),(831,2026),(829,2022),(794,2050),(805,2042)]:
         prop("res://props/rocks/coast_rock.tscn", x, n, x%180, 1.4)
         prop("res://props/rocks/mossy_rock_b.tscn", x+2, n-1.6, n%180, 1.3)
@@ -808,7 +848,8 @@ def add_wildlife(builders, land):
         (182,-5,hare),(390,-3,stoats),(585,1,nest),(765,-2,reeds),(935,2,web),
         (1090,0,hunt),(1245,-2,runner),(1395,1,dark),(1515,2,pair)])
     trail("EastLane", ROAD_EAST, [(312,-3,stoats),(485,2,nest),(625,-1,reeds),(815,1,hunt)])
-    trail("NorthOrchard", ROAD_NORTH_FARM_SPUR, [(135,2,stoats),(356,-1,nest),(575,2,reeds),(815,0,hunt)])
+    # The lane up to the hive is for travellers of about a hundred ranks.
+    trail("NorthOrchard", ROAD_NORTH_FARM_SPUR, [(135,2,stoats),(356,-1,nest),(575,2,reeds),(815,0,("redjaw","redjaw_worker",2))])
     trail("SouthOrchard", ROAD_SOUTH_FARM_SPUR, [(148,-2,nest),(340,2,reeds),(561,0,hunt)])
     trail("Bluff", TRAIL_BLUFF, [(145,-1,runner),(324,1,dark),(535,-2,hunt),(690,0,runner)])
     trail("River", TRAIL_RIVER, [(140,1,hunt),(300,-1,dark),(465,0,runner)])
@@ -911,7 +952,7 @@ def scatter(builders, land):
         draw.polygon(pts,fill=1)
     for x,n,r in [(1440,3936,100),(1655,3995,113),(1780,3860,45),
                   (1440,6020,65),(2039,3720,45),(874,2038,39),
-                  (1680,2910,65),(1308,3928,52),(1460,5260,25),(*CAVE,29),
+                  (1680,2910,65),(1308,3928,52),(1460,5260,25),(*CAVE,29),(*HIVE,27),(*HIVE_CRACK,17),
                   *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)]]:
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():

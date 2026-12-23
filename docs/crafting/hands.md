@@ -142,6 +142,15 @@ cd game && xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --r
 | --- | --- | --- |
 | ![](../art/making/hands_offered.jpg) | ![](../art/making/hands_high.jpg) | ![](../art/making/hands_falling.jpg) |
 
+## Films
+
+`tools/film.sh` films a simulated player at a work in the real game, through the real cursor and the **E** key, with the sounds. Always watch one before calling a view finished: the forge's film showed a white flash and text running out of its box, which no picture had. `mind` is a script in `game/tests/making/`, or a path to one anywhere.
+
+```sh
+sh tools/film.sh /tmp/forge.avi work=yard_anvil mind=smiths way=careful seconds=50
+ffmpeg -i /tmp/forge.avi -vf "select='not(mod(n,12))',scale=480:-1,tile=5x6" -frames:v 1 /tmp/sheet.jpg   # one picture a second
+```
+
 ## How it works
 
 `hands.gd` keeps the works and the people at them. `world.gd` has one for shared play and `coast.gd` one for solo play. Solo packs and unpacks the same messages a client gets, so what works alone works together. `stage.gd` makes and frees the views and plays them a little behind the newest message.

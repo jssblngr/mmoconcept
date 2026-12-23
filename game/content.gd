@@ -68,18 +68,19 @@ static var HABITS := {
 	"ambusher":CHASES+BITES,
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
+	"swarm":CHASES+["patrol_speed","patrol_reach","call_radius","scream_radius","scream_delay","stir_every","stir_for","surge_radius","surge_reach","lies_low","brood_calls","sweep"]+BITES,
 }
 # How each kind is drawn (beast.gd).
-const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback"]
+const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback","ant"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
 const VARIANT := ["weight","tint","scale"]
-const VARIANT_BONUSES := ["evade","accuracy","training_ranks"]
+const VARIANT_BONUSES := ["evade","accuracy","training_ranks","respawn_spread"]
 # How far a creature can notice or keep after a traveller. Under 50 m: what
 # a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
 # from everyone sleep (encounter.gd SLEEP) without looking for anyone.
-const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius"]
+const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius","surge_radius","scream_radius"]
 
 static var _raw := {}
 static var _built := {}
@@ -763,7 +764,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color"],where)
+		c.only(d,["title","slot","note","color","rare"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -773,6 +774,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
 			c.say('%s: color "%s" is not a hex colour such as "31888b".' % [where,d.color])
+		# Drawn for among those who fought, never first come (server/draw.gd).
+		if d.has("rare"):
+			if d.rare is bool:
+				item["rare"] = d.rare
+			else:
+				c.wrong(where,"rare","true or false",d.rare)
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
@@ -945,6 +952,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 				form.training_ranks = c.number(e,"training_ranks",there,1,1000)
 			if e.has("evade"):
 				form.evade = c.number(e,"evade",there,0.0,.5)
+			if e.has("respawn_spread"):
+				form.respawn_spread = c.number(e,"respawn_spread",there,0.0,3.0)
 			form["id"] = v
 			form["index"] = forms.size()
 			form["tint"] = Color(tint) if Color.html_is_valid(tint) else Color.WHITE

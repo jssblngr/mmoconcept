@@ -16,6 +16,7 @@ const HELP := """Commands
   disable ACCOUNT / enable ACCOUNT
   kick NAME                    Sign a traveler out (they can return)
   say MESSAGE                  Notice to everyone online
+  practice [NAME]              Set down a practice amber by a traveler, to try the draw
   backup                       Save everyone and write a backup now
   legacy                       Find 0.32–0.35 travelers on this computer
   import FILE ACCOUNT [Name]   Copy a legacy traveler onto an account
@@ -139,6 +140,12 @@ static func run(host,vault,line: String) -> String:
 			for s in host.sessions.values():
 				host.send(s.peer,Protocol.S_NOTICE,["host",text])
 			return "Sent."
+		"practice":
+			if not live:
+				return "Server not running."
+			if host.world.people.is_empty():
+				return "Nobody is in the world."
+			return host.world.draw.practice(rest[0].capitalize() if rest else host.world.people.keys()[0])
 		"backup":
 			if live:
 				var name: String = host.backup("manual")

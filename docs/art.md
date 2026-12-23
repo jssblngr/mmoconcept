@@ -26,6 +26,12 @@ This generated study illustrates layout and mood. Its extra shield icon is a ren
 
 The cave and woodland are visual studies outside the first build. Develop original creature designs separately. Both PNGs are generated pre-production illustrations, not measured engine output.
 
+## The hive (0.49)
+
+[Before and after](art/hive/before-after.jpg). `python3 tools/hive_art.py models` sculpts every piece again (about 25 seconds; it needs numpy, scipy, scikit-image, Pillow and fast-simplification), and `surfaces` rebuilds the three surface pictures from their CC0 scans. Name kinds after `models` to do only some. Change a shape there, never in the .glb.
+
+What made it work, for the next place: cool light everywhere and warm light only from things that glow; relief on every surface, lit from the side; the middle of a floor quiet and its edges full; and nothing floating in front of a wall.
+
 ## POC 0.26 production trial
 
 Approved by the creator. Environment review comes before character production.

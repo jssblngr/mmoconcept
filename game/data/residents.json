@@ -7,7 +7,10 @@
 			"size": [1, 1, 1],
 			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
 			"topics": {
-				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others."
+				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
+				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
+				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
+				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
 			}
 		},
 		"ash": {
@@ -209,6 +212,20 @@
 			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
 			"topics": {
 				"How do you grow a stone?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep."
+			}
+		},
+		"holewatch": {
+			"title": "Corrie  ·  Whose field this was",
+			"cut": "loom",
+			"size": [1.02, 0.97, 1.02],
+			"look": {"body": "human", "wool": "8a7a3c", "hair": "6b4a2c", "skin": "bd8560"},
+			"hello": "That was barley, that hill. I come up and count what goes in and what comes out. The red ones always match. The travellers don’t.",
+			"topics": {
+				"Can I walk past them?": "The little ones, easily. They hardly see beyond their own jaws, and you’re quicker. Get close and they’ll take it personally. The further down you go, the further off they see you, and then you’re not quicker.",
+				"What do I watch for?": "The thin one on long legs. It sees you, it draws a breath, and then it shrieks and you’ve met everybody. Get to it before the breath is out. Or be somewhere else.",
+				"The ground was humming.": "Then get out of the middle of the room. When a den hums, all of it is about to come out at once, and I’ve never once guessed which way. It passes. They go home again, like anyone.",
+				"What’s at the bottom?": "Her. And now and then, when she falls, a lump of something warm that glows. The quick ones get nothing by being quick. You put your hand out with everyone else who fought, and it comes away in one of them. If you’d rather a friend had it, keep your hands to yourself.",
+				"How deep is it?": "Four floors, going by the noise. Yellow light, then green, then red, then a colour like honey. Nobody goes as far as the honey with fewer than five friends. Something down there is laying."
 			}
 		},
 		"tidekeeper": {

@@ -62,7 +62,7 @@ func build(map,ground):
 	spring.add_child(glow)
 	# The causeway: the concealed way that belongs to the lagoon. Where it
 	# crosses water a sandbar lies in the bed, with stepping stones on it, and
-	# both rise as the water draws back. The water is clear (0.48), so while
+	# both rise as the water draws back. The water is clear (0.54), so while
 	# the way is shut they are under the bed and not drawn: nobody should be
 	# able to find it by looking down.
 	for way in map.ways:

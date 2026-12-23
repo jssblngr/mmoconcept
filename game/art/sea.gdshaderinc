@@ -1,7 +1,7 @@
 // How water looks, the same near (world/water.gdshader), under it
 // (world/ground.gdshader) and far away (art/vista.gdshader, art/beyond.gdshader).
 //
-// Three things make up the look (0.48): the surface mirrors the sky, more so at
+// Three things make up the look (0.54): the surface mirrors the sky, more so at
 // a slant; below it light is lost with depth, red first; and what remains is
 // the water's own colour. daylight.gd and sea.gd set the shared values.
 global uniform vec3 air_haze;    // the sky at the horizon
@@ -29,6 +29,12 @@ const mat2 ASKEW = mat2(vec2(.829, .559), vec2(-.559, .829));
 // strength counts by its 2.2nd root (daylight.gd has taken the lamps' already).
 vec3 daylit(vec3 up) {
 	return air_dim + air_lamp * pow(max(dot(up, air_toward), 0.), .4545);
+}
+
+// The colour of deep water. After dark it is lighter for its light, or the
+// dark shapes of fish (making/fishing_marks.gdshader) would be lost in it.
+vec3 deep_water() {
+	return mix(vec3(.045, .365, .365), DEEP, smoothstep(.30, .48, air_dim.g));
 }
 
 // Slopes of the surface, east and south. x scales the longer waves, y the
@@ -142,7 +148,7 @@ vec3 deep_sea(vec2 p, vec3 from, float span, float swell) {
 	// see once the waves are too far off.
 	float gust = texture(foam, p * .0021 + sea_state.x * .0006).a * .6 + texture(foam, p * .0093 - sea_state.x * .0011).a * .4;
 	float sky = mirror(leaning(slope * .7), from, 1.) * mix(1.1, .70, gust);
-	vec3 body = mix(DEEP, GREEN, .10 + .10 * gust) * daylit(up);
+	vec3 body = mix(deep_water(), GREEN, .10 + .10 * gust) * daylit(up);
 	vec3 seen = mix(body, mirrored_sky(reflect(from, leaning(slope * .30)), 2.), sky);
 	return seen + glitter(slope, from) * .5 + sea_road(slope, from, span);
 }

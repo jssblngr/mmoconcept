@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 40
+const PROTOCOL := 45
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -162,7 +162,8 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 },
-# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags }.
+# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
+# u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
 # A row keeps the 29-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
 # byte and what is in the left and right hands (0.46). Creatures
@@ -220,6 +221,13 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_float(r[1].y)
 		s.put_u8(roundi(fposmod(r[2].angle(),TAU)/TAU*256.0)%256)
 		s.put_u8(int(r[3])|int(r[4])<<1)
+	var finds: Dictionary = frame[10] if frame.size()>10 else {}
+	s.put_u8(finds.size())
+	for n in finds:
+		s.put_u32(n)
+		s.put_u8(item_ids().find(finds[n][0]))
+		for k in [1,2,3]:
+			s.put_u8(finds[n][k])
 	return s.data_array
 
 # Both sides hold the same residents.json (their versions match).
@@ -229,6 +237,13 @@ static func resident_ids() -> Array:
 		_ids = preload("res://residents.gd").PEOPLE.keys()
 		_ids.sort()
 	return _ids
+
+static var _items: Array = []
+static func item_ids() -> Array:
+	if _items.is_empty():
+		_items = preload("res://wardrobe.gd").ITEMS.keys()
+		_items.sort()
+	return _items
 
 # roster is the client's own creature list (or its id -> place lookup from
 # Encounter.index_of_ids). An id it does not know is skipped.
@@ -278,9 +293,16 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var marks := s.get_u8()
 		if n<ids.size():
 			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0])
+	var finds := {}
+	for i in s.get_u8():
+		var n := s.get_u32()
+		var item := s.get_u8()
+		var told := [s.get_u8(),s.get_u8(),s.get_u8()]
+		if item<item_ids().size() and piles.has(n):
+			finds[n] = [item_ids()[item]]+told
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:

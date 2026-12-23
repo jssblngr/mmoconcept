@@ -23,6 +23,7 @@
 		"wickless": "the Wickless",
 		"smugglers": "Smuggler's Rest",
 		"ebbrock": "Ebbrock",
+		"hive": "the Redjaw Hive",
 		"font": "the font"
 	},
 	"regions": {
@@ -48,7 +49,13 @@
 		"highsward": "on {highsward}",
 		"reedsward": "in {reedsward}",
 		"wend": "beside {wend}",
-		"gloamholt": "at {gloamholt}"
+		"gloamholt": "at {gloamholt}",
+		"hive_mouth": "at the mouth of {hive}, beyond {ryebarrow}",
+		"hive_runs": "in the Upper Runs of {hive}",
+		"hive_gardens": "in the Gardens of {hive}",
+		"hive_warrens": "in the Warrens of {hive}",
+		"hive_brood": "in the Brood Deep of {hive}",
+		"hive_cut": "in the Old Cut, under {sorrelmead}"
 	},
 	"peoples": {
 		"human": "human",
@@ -83,6 +90,15 @@
 		"surf_hound": "surf hound",
 		"mossback": "mossback",
 		"lichen_mossback": "lichen mossback",
-		"elder_mossback": "elder mossback"
+		"elder_mossback": "elder mossback",
+		"redjaw_forager": "redjaw forager",
+		"redjaw_worker": "redjaw worker",
+		"redjaw_scout": "redjaw scout",
+		"redjaw_warrior": "redjaw warrior",
+		"redjaw_maw": "redjaw maw",
+		"redjaw_guard": "redjaw guard",
+		"redjaw_broodling": "redjaw broodling",
+		"redjaw_warden": "Queen’s warden",
+		"redjaw_queen": "Redjaw Queen"
 	}
 }

@@ -259,7 +259,7 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 **Protocol 18** marks the changed world only: two tiles gained boulders and a third the new pier. Messages, archive 11 and bake version 7 are unchanged.
 
-**Why no live fluid simulation of the coast.** It would take most of the M1 Air's time, and each player would see different water. (A small one for ripples round the traveller came with [clear water](#048--clear-water).) The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
+**Why no live fluid simulation of the coast.** It would take most of the M1 Air's time, and each player would see different water. (A small one for ripples round the traveller came with [clear water](#054--clear-water).) The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
 
 **Solved ahead of time.** [water.py](../tools/penobay/water.py) reads the painted ground and writes `game/world/water.png`, one pixel every 2 m. Run it again after painting water (about 17 seconds). It holds:
 
@@ -269,7 +269,7 @@ Protocol 15 adds one signed byte at snapshot row index 26. Clients still send st
 
 The speeds are scaled so that quick water runs at about 3 m a second. The pattern is solved; the overall pace is chosen.
 
-**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. How the surface and the bed are drawn changed in 0.48: see [clear water](#048--clear-water).
+**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. How the surface and the bed are drawn changed in 0.48: see [clear water](#054--clear-water).
 
 **The client's sea.** [sea.gd](../game/sea.gd) sets one global shader value, `sea_state` (seconds, tide, swell), floats the rowboats, and draws waders at the right height with ripples. It repeats the shader's height formula. `tests/water.gd` fails if their numbers part. The server never loads it: water decides nothing about where anyone can stand.
 
@@ -316,7 +316,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
-## 0.48 · Clear water
+## 0.54 · Clear water
 
 The picture only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.
 
@@ -339,8 +339,38 @@ Only the drawing of the ground is lowered. Height, collision and footing are as 
 
 **foam.png** is data in four channels ([water_textures.py](../tools/water_textures.py)). Its import settings matter: mipmaps on, no compression, and `detect_3d` off, or the editor recompresses it into visible blocks. `tests/water.gd` fails if they change.
 
-**Fish** ([fish.gd](../game/fish.gd)) come from hashing 21 m squares of the chart, so the same places always have the same shoals. At most 7 shoals and 72 fish are awake, within 31 m. They are decoration. When [fishing](crafting/build.md#m1--fishing) arrives, `kind_at` is the one place that says which fish live where: return `""` inside a fishing water and only the real ones are left there.
+**Fish** ([fish.gd](../game/fish.gd)) come from hashing 21 m squares of the chart, so the same places always have the same shoals. At most 7 shoals and 72 fish are awake, within 31 m. They are decoration, and `fished` keeps them farther off than anyone can cast. It reads the banks, decks and stock of every fishing water in `data/making.json`, so a new water clears itself.
+
+**What fishing needs of the water.** Its marks lie on the surface and are drawn after it, so nothing here may be drawn later or stand higher. Its shadows are dark and its rings and wakes pale. So deep water is a lighter colour after dark (`deep_water`), and the moon dims to about a quarter while this player's own line is out (`Sea.angling`).
+
+**Under the ground** there is no sea: those tiles build no surface, and the wave pictures are only painted when `Sea.advance` is called.
 
 **Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
 
 **Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.
+
+## 0.49.1 · The draw
+
+[server/draw.gd](../game/server/draw.gd) owns it; [the rules](decisions.md#0491--the-draw) are in decisions. `world.gd` calls `note` wherever somebody strikes, is bitten, mends or raises, and `open` when a kill leaves something marked rare. Only creatures that can leave such a thing keep a record, so everything else costs nothing. The record is cleared with the rest of the fight when the creature goes home whole.
+
+A find is a pile in `drops` with a `draw` entry: who may reach, who has, who won. `gather` skips it unless you won it. The action `reach` names the pile and `on` or `off`; the server checks that you stand by it, are on your feet and took part. Changes of mind are limited to eight, 0.75 seconds apart. Snapshots end with the finds in sight (8 bytes each): the item, what it is to this viewer, the seconds left and how many reach. Nobody is told over the wire who else may reach. The winner is chosen by the server's own dice, seeded afresh at each start.
+
+The host's `practice` command makes a find with a `practice` mark. It is open to anyone within hearing, takes every step of a real one, and is erased when it is settled.
+
+Solo play has no draw: the amber lies in the traveller's own bundle.
+
+## 0.49 · Under the ground
+
+**A second set of tiles, not a second world.** Tiles in column 64 and beyond (`Ground.DEEP`) are underground. They use the same pictures, bake, streaming, collision, creatures and network as the surface, 12 km east of the coast where nobody can walk. So a floor costs nothing to anyone who isn't near it, and shared play and saved positions needed no new code. There are 17 such tiles.
+
+- **[ground.gd](../game/world/ground.gd)** says which tiles are deep. There rock is solid and what lies beyond the last tile is solid too.
+- **[hollow.gd](../game/world/hollow.gd)** draws a tile: floor, walls and the lip where the earth was cut away, from the ground picture alone. It runs on a worker thread, 0.9 to 1.5 s a tile here, and starts 60 m before a doorway is reached. `EARTHS` holds each floor’s colour and dimness, `LITTER` what lies along its walls.
+- **How the hive is drawn.** [hive_art.py](../tools/hive_art.py) sculpts every piece in code from smooth solids and writes `game/art/hive/`. Each corner says what it is made of, how thin it is, how open to the light and how much it glows, so one shader ([hive_piece.gdshader](../game/art/hive_piece.gdshader)) draws wax, honey, eggs, fungus, shell, root and clay, and each piece is one draw. What glows is worked once into the walls and floor, with the direction it comes from, so relief shows without a real light. Litter along the walls is a few batches for every 48 m. All of it is client only: positions, footprints, version, protocol and tile check are unchanged.
+- **Seams.** A [seam marker](workshop.md) is half a doorway. [motion.gd](../game/motion.gd) moves whoever crosses the line by the difference between the two, in the same step. Because movement is shared code, the player's own machine predicts the crossing exactly as the server decides it. A client can't ask to be moved. The screen dims over the last few metres (`SEAM_DARK` in coast.gd).
+- **[scent.gd](../game/world/scent.gd)** is walking distance along the tunnels: a flood over 2 m squares, out to 56 m, one for each square that matters, remembered and shared by every creature. About 2 ms for a new one and at worst about 20 to 30 ms for a very large room.
+- **The `swarm` habit** in [encounter.gd](../game/encounter.gd) adds to each den a shared mood (quiet, humming, out), a shriek with a delay, lying low, eggs and the Queen's call. Everything a caste does is a number in creatures.json. All of it runs on the server. Clients are told only what can be seen or heard.
+- **`tools/penobay/build_hive.py`** holds the plans: chambers, tunnels, dens and doorways of each floor, and writes the tiles. `--look` and `--map` draw them.
+
+**Cost, measured on Linux.** Ten travellers running through the Warrens with 18 creatures after them: 2.1 ms a world step at the middle, 3.0 ms at the 95th percentile and 19 ms at worst, against a budget of 16.7. The worst is a new scent field in a large room and happens now and then; if it is ever felt, the cure is to spread one flood over several steps.
+
+**Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.

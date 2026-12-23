@@ -679,7 +679,7 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 
 | Country | Lesson | For a group of about | Compared with today |
 |---|---:|---:|---|
-| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback |
+| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback *(replaced: [the hive](#049--the-redjaw-hive) starts at about 100 ranks and its depths reach 16 to 24)* |
 | The Blackspruce, deep | 18 to 21 | 1,000 to 1,800 | about the elder mossback |
 | Beyond the passes | 22 to 25 | 2,000 to 5,000 | nothing yet |
 
@@ -687,7 +687,7 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
-## 0.48 · Clear water
+## 0.54 · Clear water
 
 ### Creator direction: water like water
 
@@ -699,5 +699,46 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **The moon is moved into view.** A true reflection would never appear in the play camera, because the painted moon keeps low. The one in the water follows the same clock and phase but crosses the ordinary view. *If this feels wrong when you turn the camera with **V** (it turns with you), the alternative is a moon that stays put and is often out of view.*
 - **No true reflections of buildings, boats or people.** They would need the whole scene drawn twice. The sky, the moon and lamps are worked out instead, at almost no cost.
 - **A small live simulation, only for ripples.** The coast is still solved ahead of time. The 32 m round the player is simulated, on the graphics card.
-- **These fish are scenery.** No catching, no skill, nothing on the server. The fish of the [fishing design](crafting/play.md#fishing) will be separate, and must be easy to tell from these or replace them.
+- **These fish are scenery.** No catching, no skill, nothing on the server. They keep out of every fishing water, where [the fish are real](crafting/fishing.md). The other way, telling the two apart by their looks, would have asked players to learn a rule to know what they can catch.
 - **Secrets under water stay hidden** until they are earned. This applies to anything later put under the surface.
+
+## 0.49.1 · The draw
+
+**Creator decision, 23 December.** Something as rare as the Queen's amber should not go to the quickest hand. The creator asked for a way to draw lots without parties in the game, perhaps only for exceedingly rare things, and chose the draw below.
+
+**How it works.** The amber lies glowing beside the ordinary bundle. For 90 seconds whoever took part may press **E** to reach for it and press again to step back. Everyone near reads who reaches. Then one of those who reached is drawn at even odds and everyone reads who.
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **The fight is the party.** The server keeps the fight in beats of five seconds. A beat counts for whoever struck, was bitten, mended or raised somebody in it, or lay felled near her. Fighting her brood counts as much as fighting her. Whoever has a fifth of the beats may reach.
+- **Never weighed by damage.** Weighing would teach Healers and guards to chase numbers. One late blow gives nothing.
+- **Leaving it alone is an answer.** A group can agree in the chat that it goes to a friend, so there are no need or greed buttons.
+- **It ends early** five seconds after everyone still there has reached, or at once for somebody alone. The fallen are waited for. Whoever keeps their hands to themselves makes the group wait the full time.
+- **No room?** It waits three minutes for the winner. After that, or if nobody reaches, it is an ordinary bundle for anyone.
+- **Only what is marked rare** in items.json. Today that is the amber.
+- **Practice amber crumbles.** The host can set one down to try the draw (the creator asked for this). It never reaches a satchel, so no command makes something rare.
+
+**Possible later step, not built: quiet luck.** With eight people each wins about once in 32 Queens. Each time you reach and miss you could have one more lot next time, until you win. It must be remembered with each traveller, so it needs a new save version.
+
+## 0.49 · The Redjaw Hive
+
+**Creator direction, 23 December.** A sprawling maze of hives. The main entrance is in the North Farms and works like the Wickless; a second in the South Farms is for pathfinders only. Tunnels run in several directions. Difficulty rises with depth, with special chambers on the way and an egg chamber and the Queen at the deepest part. Easier redjaws wander outside. About 100 ranks can begin in the shallow parts. The Queen needs a coordinated group of five to ten at 500 to 600 ranks or more. The weakest have low aggro range and speed; harder ones raise both and swarm unpredictably. The Queen returns slowly and may drop a rare crafting material. "Expand on this as you see fit."
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **One shared place, not a private copy.** Everyone is in the same hive, as [planned](penobay-reach.md#underground-redjaw-hive-built-in-049). Rescues and rivals both work.
+- **Doorways instead of stairs.** Floors lie side by side in the world's far east, where nobody can walk, and a doorway moves you between them mid-step. Real stacked floors would have put four mazes under the farms at once, for the eye, the collision and the network.
+- **No creature crosses a doorway.** It gives a new player one simple rule for getting away. The cost is that a group can retreat through one whenever it likes.
+- **Creatures notice along the tunnel.** Measured straight, a worker would wake through two metres of clay and the maze would feel unfair.
+- **The Queen's call grows with the group.** Five face about five new broodlings each time, ten about twenty. Without that, ten people found her easy or five found her hopeless.
+- **The floors warn you honestly.** Colour, light and size change before the danger does.
+- **Corrie is a teacher of nothing.** One person at the hole says in words what the first floor shows.
+- **An older den moved.** Two pale bristlebacks lived exactly on the path to the mouth. They now live 110 m to the southwest, so that a forager is the first thing met.
+
+**Where the Queen stands.** In the scripted fights five people at 600 ranks beat her two times in three, with few coming home. Seven at 500 do about the same, and eight or more win. Eight at 400 or ten at 300 lose. Fighting without a plan costs a small group most: the same five, going for whatever is nearest, win one in three. Large groups have it easiest, so the first thing to raise if she falls too often is how much her calls grow with the group.
+
+**Questions for the creator.**
+1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
+2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
+3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
+4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?

@@ -226,8 +226,11 @@ func step(heading: Vector2, active: bool, dt: float):
 	move_to(constrain(point, point + velocity*dt))
 
 # Re-evaluate the landing on every accepted step, including a rollback
-# when another traveller is standing across the middle of the flight.
+# when another traveller is standing across the middle of the flight. A step
+# over a seam (0.49) comes out on its other side, with the same heading.
 func move_to(p: Vector2):
+	if map.seams:
+		p = map.through(point,p)
 	point = p
 	var plan = map.building_at(p)
 	if plan:

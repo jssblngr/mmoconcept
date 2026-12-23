@@ -320,6 +320,12 @@ func run():
 	await until(func():return spoken().any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
 	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
 	mark(net.who+"cross")
+	# 0.49.1: a rare find, reached for with the ordinary key by both.
+	await until(func():return coast.find_here()!=null and coast.find_here().find[1]==1,"a find to reach for")
+	coast.interact()
+	await until(func():return coast.bundles.is_empty(),"drawn")
+	await until(func():return coast.book.bag.has("queens_amber") or coast.fight.events.any(func(l):return str(l).contains("comes to "+buddy)),"one of us has it")
+	mark(net.who+("won" if coast.book.bag.has("queens_amber") else "lost"))
 	await until(func():return coast.fight.player.health<=0 if lead else buddy in net.others and net.others[buddy].state.health<=0,"light fall")
 	if not lead:
 		await until(func():return coast.fight.player.spirit>=32,"ready to raise")
@@ -453,5 +459,11 @@ func stage_hunt():
 	await settle()
 	a.halt()
 	b.halt()
+	s.point = (m.point+b.fight.motion.point)*.5
+	s.began = w.draw.beat(w.tick)
+	s.part = {"Mara":[1,s.began],"Thorn":[1,s.began]}
+	w.draw.open(s,"queens_amber","Mara")
+	await until(func():return (seen("Marawon") and seen("Thornlost")) or (seen("Maralost") and seen("Thornwon")),"exactly one was drawn")
+	s.forget_fight()
 	a.fight.player.health = 0
 	a.fight.player.blow = 10

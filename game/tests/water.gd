@@ -194,7 +194,7 @@ func pier(scene):
 	check(scene.motion.clear_spot(Vector2(1289,3931)) and scene.motion.clear_spot(Vector2(1289,3925)),"both ends of the landing can be stood on")
 	check(not scene.motion.clear_spot(Vector2(1319.2,3930.3)) and not scene.motion.clear_spot(Vector2(1320.4,3925.8)),"nobody climbs its sides from the beach")
 
-# 0.48: a clear skin over a bed. One material for all of it, only where there is
+# 0.54: a clear skin over a bed. One material for all of it, only where there is
 # water, and the pictures it reads come in as they were painted.
 func surface(scene):
 	var skins := 0
@@ -258,7 +258,7 @@ func fish(scene):
 	var sea = scene.sea
 	var life = sea.fish
 	var most := 0
-	for place in [["the pier",Vector2(1297,3913),"smelt"],["the Wend",Vector2(2080,3640),"trout"],["Moonpool",Vector2(1240,5941),"carp"]]:
+	for place in [["the beach",Vector2(1301,3880),"smelt"],["the Wend",Vector2(2080,3640),"trout"],["Moonpool",Vector2(1240,5941),"carp"]]:
 		scene.motion.point = place[1]
 		scene.motion.ensure_at(place[1])
 		life.shoals.clear()
@@ -292,4 +292,25 @@ func fish(scene):
 	for i in 45:
 		life.advance(15.0,1.0/30)
 	check(shoal.at.distance_to(scene.motion.point)>3.0,"they make off from a traveller (%.1f m)" % shoal.at.distance_to(scene.motion.point))
+	# Where people fish, every fish they see is one they can catch.
+	var Hands = load("res://making/hands.gd")
+	var waters: Array = Hands.listed().filter(func(place): return place.kind=="fishing")
+	check(waters.size()>1,"there are places to fish (%d)" % waters.size())
+	var strays := 0
+	for place in waters:
+		var stand := Vector2(place.stand[0],place.stand[1])
+		for x in range(-60,61,2):
+			for y in range(-60,61,2):
+				var p := stand+Vector2(x,y)
+				if life.kind_at(p)=="" and not life.fits("smelt",p) and not life.fits("trout",p):
+					continue
+				for bank in place.tuning.banks:
+					for post in bank:
+						strays += int(p.distance_to(Vector2(post[0],post[1]))<=place.tuning.far+2)
+				for d in place.tuning.decks:
+					strays += int(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1]).grow(place.tuning.far+2).has_point(p) and p.distance_to(Vector2(clampf(p.x,d[0],d[2]),clampf(p.y,d[1],d[3])))<=place.tuning.far+2)
+				for stock in place.tuning.stock:
+					for post in stock.get("path",[])+stock.get("homes",[]):
+						strays += int(p.distance_to(Vector2(post[0],post[1]))<=5)
+	check(strays==0,"and none of these fish within a cast of them (%d)" % strays)
 	check(life.kind_at(Vector2(2047,3657))=="" and life.kind_at(Vector2(1441,3932))=="","none in the rapids or on land")

@@ -1,6 +1,6 @@
 extends Node3D
 
-# Fish under the surface (0.48). Client only: they are part of the look of the
+# Fish under the surface (0.54). Client only: they are part of the look of the
 # water, cannot be caught, touch nothing and mean nothing to the server.
 #
 # Where they live follows from the water itself (sea.gd's chart): little silver
@@ -12,13 +12,18 @@ extends Node3D
 # Each shoal has a place it keeps to and wanders about it. Every fish swims
 # after its own spot in the shoal, so the shoal stretches as it goes and bunches
 # as it turns. Someone coming close sends them off into deeper water.
+#
+# Where people fish (making/fishing.gd) there are none of these at all: every
+# fish an angler can see there is one they can catch.
 
+const Hands = preload("res://making/hands.gd")
 const MOST := 72             # fish drawn at once
 const SHOALS := 7            # and shoals
 const CELL := 21.0           # at most one shoal in each square of this many metres
 const NEAR := 31.0           # shoals within this of the traveller are awake
 const SCARE := 4.2           # how near a traveller may come
 const BOLT := 1.3            # seconds they flee for
+const SHY := 4.0             # how far past the longest cast they keep
 # many, length in metres, pace in metres a second, room between them, how deep
 # they like it, back colour with how silver the sides are in its alpha
 const KINDS := {
@@ -55,8 +60,40 @@ func build(sea_):
 	body.material_override = look
 	add_child(body)
 
+# The lines anglers stand along and the ways their fish keep to, from
+# data/making.json, so a new fishing water clears itself: [from, to, how far].
+static var _waters := []
+static var _known := {}
+static func fished(p: Vector2) -> bool:
+	if not is_same(_known,Hands.KINDS):
+		_known = Hands.KINDS
+		_waters = []
+		for place in Hands.listed():
+			if place.kind!="fishing":
+				continue
+			var far: float = place.tuning.far+SHY
+			for bank in place.tuning.banks:
+				fence(bank,far)
+			for d in place.tuning.decks:
+				fence([[d[0],d[1]],[d[2],d[1]],[d[2],d[3]],[d[0],d[3]],[d[0],d[1]]],far)
+			for stock in place.tuning.stock:
+				fence(stock.get("path",[]),far*.5)
+				for home in stock.get("homes",[]):
+					fence([home],far*.5)
+	for w in _waters:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,w[0],w[1]))<w[2]:
+			return true
+	return false
+
+static func fence(points: Array,far: float):
+	for i in points.size():
+		var next: Array = points[mini(i+1,points.size()-1)]
+		_waters.append([Vector2(points[i][0],points[i][1]),Vector2(next[0],next[1]),far])
+
 # What lives in the water here, or "" for nothing.
 func kind_at(p: Vector2) -> String:
+	if fished(p):
+		return ""
 	var w: Vector4 = sea.chart_at(p)
 	var speed := Vector2(w.x,w.y).length()
 	if w.z<4.0 or w.w<-.10:
@@ -176,7 +213,7 @@ func lead(shoal: Dictionary,frights: Array,dt: float):
 
 func fits(kind: String,p: Vector2) -> bool:
 	var w: Vector4 = sea.chart_at(p)
-	return w.z>3.2 and w.w>-.14 and (w.z<36 if w.w>.02 else true) and (kind in ["trout","carp"])==(w.w<=.02)
+	return w.z>3.2 and w.w>-.14 and (w.z<36 if w.w>.02 else true) and (kind in ["trout","carp"])==(w.w<=.02) and not fished(p)
 
 func outward(p: Vector2) -> Vector2:
 	var out := Vector2(sea.chart_at(p+Vector2(3,0)).z-sea.chart_at(p-Vector2(3,0)).z,sea.chart_at(p+Vector2(0,3)).z-sea.chart_at(p-Vector2(0,3)).z)

@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
-// Fish (0.48, fish.gd), seen through the water over them. The nose points along
+// Fish (0.54, fish.gd), seen through the water over them. The nose points along
 // -z. Instance colour: the back, and in alpha how silver the sides are.
 // Custom data: where the tail is in its beat, how hard it beats, how far the
 // fish leans to one side, and how much of it is there at all.

@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.48
+# Bestiary · for the creator · numbers from 0.49
 
 ## Spoilers
 
@@ -18,6 +18,7 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
   - *pack*: like territorial, but den-mates nearby join when one wakes or is struck.
   - *ambusher*: lies still, half sunk and the colour of the ground. It rushes out only at close range and gives up quickly.
   - *roamer*: walks a long round of stops across several tiles. It chases far but not forever, then goes back to the round.
+  - *swarm* (0.49): a hive. Den-mates join in, scouts shriek, warrior dens boil over, some lie low in the floor or in eggs. It hunts along the tunnels. [Below](#the-redjaw-hive).
   - *sentinel*: does not leave its spot. It turns to watch you from far off, wakes only up close and hits very hard.
 - **Hits** is how many blows it takes. **Bite** is the health one bite takes from a traveller who isn't guarding (a fresh traveller has 100).
 - **Lesson** is how much it has to teach, on the same hidden scale as a traveller's combat standing ([economy](economy.md#039--what-a-kill-teaches)). It teaches in full while you are at or below it, fades as you outgrow it, and teaches nothing 3 levels past it. From 6 to 10 levels above you it teaches only as far as your own blows reach.
@@ -52,6 +53,37 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
+
+## The Redjaw Hive
+
+![Every chamber, creature and doorway](art/hive/plan.jpg)
+
+Coloured dots are creatures, green squares are doorways and what they lead to. `python3 tools/penobay/build_hive.py --map` draws it again.
+
+| Caste | What it teaches | Look | Hits | Bite | Notices | Chases | xp | Lesson | Drops |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| forager | You can walk past it. | small, orange | 2 | 7 | 2.4 m | 2.5 m/s | 22 | 4.5 | chitin 10% |
+| worker | It calls the ones beside it (4 m). | larger, clay-coloured | 4 | 12 | 3.8 m | 3.3 | 34 | 7 | chitin 18%, ichor 4% |
+| scout | It shrieks 2.4 s after noticing. Every redjaw within 24 m of tunnel comes. Fell it first. | thin, pale orange, long legs | 3 | 8 | 9 m | 5.7 | 40 | 8 | both 12% |
+| warrior | Its den hums, then boils out for 12 s, every 75 s on average, noticing at 12 m. | dark red | 12 | 23 | 6.5 m | 5.0 | 95 | 12.5 | chitin 28%, ichor 8% |
+| maw | It lies half buried until you are on it. | broad, brown | 14 | 36 | 2.8 m | 4.6 | 105 | 13 | chitin 35%, ichor 12% |
+| guard | It stands in the way and calls the rest (12 m). | very large, near black | 34 | 46 | 6 m | 3.6 | 230 | 16 | chitin 50%, ichor 18% |
+| broodling | It waits in an egg and hatches as you pass. | tiny, honey-coloured | 2 | 9 | 2.2 m | 5.4 | 26 | 10 | ichor 12% |
+| Queen’s warden | Three: the Throat and two beside her. Back after 7 minutes. | huge, purple-black | 40 | 44 | 8 m | 4.0 | 310 | 18 | chitin 80%, ichor 40% |
+| **Redjaw Queen** | Each blow reaches everyone in front of her. Calls her brood four times as she weakens. Back after 90 to 144 minutes. | three times the size, crimson | 230 | 46 | 10 m | 2.8 | 1,500 | 24 | chitin and ichor always, **Queen’s amber 25%**, [drawn for](decisions.md#0491--the-draw) |
+
+Distances to notice and to call are walked along the tunnels.
+
+| Floor | Light | Creatures | Worth finding |
+| --- | --- | ---: | --- |
+| Outside, North Farms | the day | 24 | Corrie at (1733, 4947). The mouth at (1757, 4946). |
+| The Runs | yellow glowworms | 57 | The Root Hall. The three scouts are at the far end. Three ways down. |
+| The Gardens | green fungus | 66 | The Great Garden, round a column. The Rookery, all scouts. The Cellar has the back of the old cut. Two ways down. |
+| The Warrens | red resin | 70 | The Muster: ten warriors, two guards and two scouts. The Moults, where they shed. The Bonepit hides the second way down. |
+| The Brood | honey-coloured amber | 93 | The Cradles, the Egg Chamber, the Throat, the Side Door that goes round it, the Queen’s Chamber. |
+| The old cut | almost none | 2 | Reached from the crack in the South Farms (1846, 2945) at Pathfinding rank 2. Somebody camped here. It comes out in the Gardens past a second fall, also rank 2. |
+
+**Ways round.** Someone who can find the crack skips the Runs and arrives in the Gardens by the back. In the Brood the Royal Larder and the Side Door avoid the Throat’s warden.
 
 ## Where they live
 

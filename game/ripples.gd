@@ -1,6 +1,6 @@
 extends Node
 
-# Ripples that something made (0.48): a wading traveller, a boat riding a wave,
+# Ripples that something made (0.54): a wading traveller, a boat riding a wave,
 # a pile the swell washes round, a fish taking a fly. A small tank of water, 32
 # metres across, goes with the traveller, and the graphics card works out how
 # its surface moves (art/ripples.gdshader), so rings spread, cross and come back

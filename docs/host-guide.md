@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.48.0. The server uses protocol 21 and should report tile check `d9be37906ffb`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 13 from then on, so **back up world-data first**: 0.47 cannot read a traveler saved by 0.48. Keep your world-data folder when updating.
+Update players and host together to 0.54.0. The server uses protocol 45 and should report tile check `b503c7563fbc`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -39,7 +39,7 @@ The server is light. With ten players it spends under a millisecond per update a
 
 ## 2. Try it on your Mac first
 
-From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's.
+From the repository, double-click Kettlewick.command. It starts a private development server and two windows, Mara and Thorn, who sign in automatically. Nothing is reachable from outside your Mac. Development accounts and travelers are kept apart from the real server's. Type 3 in its Terminal window to set down a practice amber by Mara and try the draw with both windows.
 
 To try the real server on your Mac, double-click Host Kettlewick.command, or use the Mac server package. The Terminal window that opens is the server console: type `invite`, `status` or `stop` there. It keeps its world in:
 
@@ -216,6 +216,7 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
 | `kick NAME` | Sign a traveler out. They can return. |
 | `say MESSAGE` | A notice to everyone online |
+| `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
 | `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
 | `restore FILE` | Replace the world from a backup (server stopped) |
@@ -298,6 +299,12 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.54.0 build uses protocol 45, so the server and every player must update together. It brings the Redjaw Hive to the version with fishing, felling and the forge (0.50 to 0.53). Saves stay at archive 13, but 0.53 does not know the hive's goods, so back up world-data before updating in case you want to go back.
+
+The 0.49.1 build, never on `main`, used protocol 23. The Queen's amber is now drawn for among those who fought her. `practice` in the server window sets down one to try it with. A refused sign-in now stays connected for up to two seconds, so that a slow computer still reads why. A draw that is still open when the server stops is lost, like anything else lying on the ground.
+
+The 0.49.0 build, never on `main`, used protocol 22. It adds the Redjaw Hive under the North Farms, with about 310 more creatures. Saves stay at archive 13, but 0.48 does not know the new goods, so back up world-data before updating in case you want to go back. The Queen is always in her chamber after a restart.
 
 The 0.48.0 build uses protocol 21 and traveler archive 13, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Travelers keep every rank and possession, but each rank now gives less, so tell your players that they will feel weaker at first and that the forest is harder. Rolling back needs the backup, because 0.47 refuses archive 13.
 

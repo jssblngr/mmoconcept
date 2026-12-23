@@ -24,7 +24,9 @@ func _ready():
 	set_process(false)
 	var map = Map.shared()
 	var tile = map.ensure_chunk(key)
-	if tile:
+	if tile and Ground.deep(key):
+		add_child(preload("res://world/hollow.gd").new())
+	elif tile:
 		add_child(Ground.node(tile.posts,tile.kinds,1.0,key))
 		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
@@ -90,7 +92,7 @@ static func source(k: Vector2i) -> Variant:
 		kinds = Ground.classify(painted)
 	var raised := read(base+"_height.png")
 	if raised and raised.get_width()==Ground.PIXELS and raised.get_height()==Ground.PIXELS:
-		heights = Ground.elevations(raised)
+		heights = Ground.elevations(raised,Ground.deep(k))
 	return [kinds,heights]
 
 func preview():
