@@ -348,6 +348,12 @@ func solo():
 	check(v.trip.rats==5 and v.stage()==Voyage.REPORT,"five down")
 	for i in 30: v.advance(Vector2.ZERO,DT)
 	check(v.trip.rats==5,"and no more")
+	# Each of them heard and seen to be struck, down here and not on the sea bed.
+	var struck: Array = ears.trace.filter(func(t): return t[1]=="strike")
+	check(struck.size()>=5 and struck.all(func(t): return absf(t[2].y-Plan.BILGE-1.0)<.05),"every blow is heard in the hold: %d" % struck.size())
+	check(ears.trace.filter(func(t): return t[1]=="rat_die").size()==5,"and so is every rat")
+	var stains: Array = scene.blows.stains
+	check(stains.size()>5 and stains.all(func(m): return absf(m[0].origin.y-Plan.BILGE)<.1),"marks on the planks: %d" % stains.size())
 	check(scene.book.glints==0 and scene.book.practice==0 if "practice" in scene.book else true,"nothing is earned from rats aboard")
 
 	# Paid, and to bed.
@@ -545,9 +551,13 @@ func hunt(want: int):
 			break
 		scene.following = true
 		v.advance(here.direction_to(best.point),DT)
+		if ears:
+			ears.observe(DT)
 		taken = i
 		if i%600==599: await process_frame
 	scene.stop()
+	if ears:
+		for i in 12: ears.observe(DT)      # the last blow is still on its way
 	check(v.trip.rats>=goal,"caught %d of %d" % [v.trip.rats,goal])
 	print("Rats: %d in %.1f s" % [want,taken*DT])
 	check(v.fight.player.health>0,"and none the worse")

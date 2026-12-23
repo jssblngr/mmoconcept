@@ -597,6 +597,7 @@ func present(travel: Vector2,dt: float):
 	hero.show_arc(coast.streak,fight.player)
 	ship.show_from(motion.point,floor_,motion.storey,coast.light.now.get("dark",0.0),dt)
 	show_people(dt)
+	coast.blows.advance(dt)
 	show_rats(dt)
 	coast.neighbors.animate(motion.point,dt)
 	if ported() and coast.folk and coast.folk.active and not coast.net:

@@ -764,6 +764,19 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## Blows that land
+
+**Creator direction (23 December).** A hit should sound like the weapon connecting, with "a blood splatter. or some kind of feedback that your hit connected".
+
+**Choices made in answering it (prototype tuning).**
+
+- **Blood does not say how much a blow took.** Creatures' Health is kept from players online, so every blow looks alike except the last.
+- **Sight and sound wait 0.12 s for the blade.** The rules still settle a swing as it begins, so timing, Balance and results are unchanged.
+- **Blood is red for beasts, blue for spiders and crabs, amber for redjaws.** The colours are in `blows.gd`.
+- **No screen shake, no pause on impact.** Both change how movement feels, which the creator has approved. Either can be tried later, by itself.
+
+**To decide.** Whether players need a setting to turn blood off. Drops and marks would be simple to leave out while the sound and the flinch stay.
+
 ## 0.58 · The passage to Pebblewick
 
 ### Creator direction

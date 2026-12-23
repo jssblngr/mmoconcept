@@ -337,6 +337,8 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
 
+**Blows that land.** [blows.gd](../game/blows.gd) is a client-only node under the coast. It watches creatures' hit flashes, which solo play and the server both tell, and draws drops and marks in two batches. `landing()` says whose blade it was and how long until it arrives. The soundscape and [beast.gd](../game/beast.gd) wait the same time. It decides nothing, sends nothing and has its own random stream.
+
 ## 0.57 · The bow online
 
 **The server shoots.** Every guest's `Encounter` has an `archery` ([world.gd](../game/world.gd)). A client sends what the hand does: aiming or not, a direction, a pull from 0 to 1, and `let_go`, a count of shots let go of. The server draws the bow at the traveller's own pace, and takes the arrow, the Balance and the Health. Claiming the longest pull at once gains nothing, as it has still to be drawn.

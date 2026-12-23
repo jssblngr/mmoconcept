@@ -81,6 +81,11 @@ func arrive(goal: Vector2,where: String):
 func since(mark: int) -> Array:
 	return sound.trace.filter(func(t): return t[0]>mark).map(func(t): return t[1])
 
+# How loud a sound is at the traveller's ear, as the engine works it out.
+func loudness(t: Array,ear: Vector3) -> float:
+	var voice: AudioStreamPlayer3D = sound.voices[0]
+	return minf(sound.library[t[1]].volume_db+linear_to_db(voice.unit_size/maxf(ear.distance_to(t[2]),.1)),voice.max_db)
+
 func voiced(ids: Array) -> Array:
 	return ids.filter(func(id): return not id.begins_with("step") and id!="bird" and not id.begins_with("town"))
 
@@ -151,8 +156,8 @@ func run():
 	scene.book.file = "user://trace-%s.json"%Time.get_ticks_usec()
 	scene.fight.rng.seed = 123
 	check(not sound.library.is_empty(),"manifest and streams load (%d sounds)"%sound.library.size())
-	for id in ["bed_country","bed_coast","bed_town","bird","step_grass","step_stone","step_wood","swing","miss","hit",
-			"glance","fall","rat_hurt","rat_die","bristle_stir","bristle_bite","bristle_die","care","raise","lesson",
+	for id in ["bed_country","bed_coast","bed_town","bird","step_grass","step_stone","step_wood","swing","miss","strike","hit",
+			"glance","fall","rat_hurt","rat_die","bristle_stir","bristle_bite","bristle_die","bear_growl","bear_die","care","raise","lesson",
 			"ui_satchel","ui_ledger_open","ui_ledger_close","ui_page","town_hammer","town_creak"]:
 		check(sound.library.has(id),"library has "+id)
 	check(sound.library.bed_country.streams[0].loop and not sound.library.swing.streams[0].loop,"loop flags applied")
@@ -190,7 +195,7 @@ func run():
 		"Moonpool's beach":marked(map.regions,"region","moonpool"),
 		"the east meadow":meadow,
 		"the Wend bank":Vector2(2013,3768),
-		"the Aroo bank":Vector2(1852,5576),
+		"the Aroo bank":Vector2(1854,5576),
 		"the east frontier":marked(map.regions,"region","frontier_e"),
 		"North Farms":marked(map.regions,"region","north_farms"),
 		"North Beach, 190 m from the pier":marked(map.dens,"name","NorthTide188"),
@@ -252,11 +257,19 @@ func run():
 	var heard := since(hunt_mark)
 	print("rat hunt: ",voiced(heard))
 	check(heard.count("rat_die")==rats.size(),"%d rats, %d death squeaks" % [rats.size(),heard.count("rat_die")])
-	check(heard.count("hit")>=rats.size(),"each kill lands a hit")
+	check(heard.count("strike")>=rats.size() and not heard.has("hit"),"each kill is heard as a blade going in")
 	check(heard.count("swing")+heard.count("miss")>=rats.size(),"each attack swings")
 	check(not heard.has("bristle_die") and not heard.has("bristle_stir"),"rats never sound like bristlebacks")
-	var hits: Array = sound.trace.filter(func(t): return t[0]>hunt_mark and t[1]=="hit")
-	check(hits.size()>0 and sound.trace.any(func(t): return t[1]=="swing" and t[0]==hits[0][0]),"the swing sounds on the same step as the hit")
+	# The swing first, then the blow as the blade comes round (blows.gd LANDS).
+	var struck: Array = sound.trace.filter(func(t): return t[0]>hunt_mark and t[1]=="strike")
+	var late: Array = struck.map(func(b): return b[0]-sound.trace.filter(func(t): return t[1]=="swing" and t[0]<=b[0])[-1][0])
+	check(struck.size()>0 and late.all(func(n): return n in [7,8]),"each blow follows its swing as the blade does: %s steps" % [late])
+	# And is the louder of the two by far. Every file is as loud as the next, so
+	# what counts is its volume and how near it is.
+	for b in struck:
+		var swung: Array = sound.trace.filter(func(t): return t[1]=="swing" and t[0]<=b[0])[-1]
+		var ear: Vector3 = swung[2]+Vector3.UP*.5     # soundscape.gd resolve, place_listener
+		check(loudness(b,ear)>loudness(swung,ear)+4,"a blow stands out from its swing: %.1f dB against %.1f" % [loudness(b,ear),loudness(swung,ear)])
 
 	# A mill rat from the burrow by the grain sheds has the rats' voice.
 	var burrow := marked(map.dens,"name","EastMillBurrow")

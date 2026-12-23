@@ -63,6 +63,7 @@ var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
+var blows        # blows.gd, what a blow that lands looks like
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -224,6 +225,9 @@ func _ready():
 	sights = preload("res://archery_view.gd").new()
 	sights.name = "Sights"
 	add_child(sights)
+	blows = preload("res://blows.gd").new()
+	blows.coast = self
+	add_child(blows)
 	if not serving:
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
@@ -1104,6 +1108,7 @@ func present(travel: Vector2, dt: float):
 		helper.visible = helper_level==motion.storey
 		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
+	blows.advance(dt)
 	show_creatures(dt)
 	if motion.map.gates:
 		work_bars(dt)

@@ -1,5 +1,31 @@
 # The Clearing · POC 0.58.0
 
+## Blows that land · 23 December
+
+**Creator direction.** "Add feedback when you hit an enemy, so it sounds like the weapon connecting. Currently every swing sounds like it wiffs and misses. Also a blood splatter."
+
+**On branch `claude/bold-euler-8twr2l`, not yet on `main`.** Still `0.58.0` and protocol 49. Only what a player sees and hears changes, so it plays with any other 0.58.0 and the server needs no update.
+
+![A hit, the drops, the last blow, and what is left on the ground](art/blow-lands.jpg)
+
+- **A hit has its own sound,** a heavy, wet blow with an edge to it, louder than the swing under it. A miss is only air.
+- **Blood** flies the way the blade was going and marks the ground for nine seconds. The last blow spills more and leaves a pool. Spiders and crabs bleed blue, redjaws amber. A marsh light only flares. Blunt arrows draw none.
+- **The creature flinches as the blade arrives.** It used to happen before the blade got there. A creature killed by a blade falls after the blow, not before it.
+- **Friends' blows** are seen and heard the same way.
+- **Wolves, bears, foxes and marmots have voices.** The other eleven kinds without one are now marked as silent on purpose.
+- **Sound aboard the Marigold works.** Every footstep raised an error and cut off other sounds, and the ship's map stayed in use after landing (the fix is `0abeca70` from `character-quality-pass`).
+
+**Mac playtest route (about 5 minutes, solo).** Sound on. **F3** shows position and frame rate, **K** keeps creatures from hurting you.
+1. In GitHub Desktop fetch, choose `claude/bold-euler-8twr2l`, let Godot import, press **F5**.
+2. Press **N** to sail in again. Walk about below: footsteps on boards. Go down to the hold and fight the rats.
+3. Ashore, the mill rats at the grain sheds, (1519, 3995). Swing at one, then at the air beside it. Shut your eyes: can you tell which is which?
+4. Something bigger: the bristlebacks northwest of the village, (1192, 3669). The crabs on the shore, (1230, 4265), bleed blue.
+5. Fight several at once and watch the frame rate. With a friend online, watch and listen to *their* blows.
+
+**To judge.** Is the blow too wet, too heavy or too loud after the twentieth? Is there too much blood, or too little? Does it stay too long?
+
+[Why](decisions.md#blows-that-land) · [Sound](sound.md#choices-and-their-reasons) · [Checks](playtesting.md#blows-that-land)
+
 ## 0.58 · The passage to Pebblewick · 23 December
 
 **Creator direction.** A newcomer's area inside a ship sailing from the mainland. You wake hooded, with nobody able to tell who you are, and find that out room by room: washroom, mess, barber, captain, five rats, sleep, and ashore at Pebblewick for good. Two washrooms, "the washroom of the gender they were choosing", with door pictures instead of words. A cloak in the closet to change people. NPCs who peer under the hood, regret losing you and joke about your height. Then: "it feels like a lot is cramped together", with room to learn to steer, and "a second below deck where the food stores and rats are that's a large open area". The hooded figure may be used for GMs. The old human model goes.

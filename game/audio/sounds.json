@@ -222,9 +222,9 @@
    "id": "swing",
    "kind": "combat",
    "loop": false,
-   "volume_db": -17,
+   "volume_db": -26,
    "pitch_semitones": 1.5,
-   "describe": "The blade's swing when it meets a creature (the hit plays with it).",
+   "describe": "The blade's swing when it meets a creature: a breath of air before the strike, which comes as the blade does.",
    "files": [
     "res://audio/swing_1.ogg",
     "res://audio/swing_2.ogg",
@@ -249,7 +249,7 @@
    "id": "miss",
    "kind": "combat",
    "loop": false,
-   "volume_db": -18,
+   "volume_db": -21,
    "pitch_semitones": 1.5,
    "describe": "A swing that meets only air: longer and airier than the swing.",
    "files": [
@@ -272,12 +272,59 @@
    "changes": "Three longer unclipped takes, high-passed at 200 Hz, low-passed at 7 kHz, normalised."
   },
   {
+   "id": "strike",
+   "kind": "combat",
+   "loop": false,
+   "volume_db": -10,
+   "pitch_semitones": 1.5,
+   "describe": "A traveller's blade goes into a creature. It leads: the swing under it is kept well down.",
+   "files": [
+    "res://audio/strike_1.ogg",
+    "res://audio/strike_2.ogg",
+    "res://audio/strike_3.ogg",
+    "res://audio/strike_4.ogg"
+   ],
+   "provenance": [
+    {
+     "source": "punches",
+     "title": "Punch",
+     "author": "qubodup, from his own freesound 53985",
+     "page": "https://opengameart.org/content/punch",
+     "url": "https://opengameart.org/sites/default/files/qubodupPunch.7z",
+     "licence": "CC0 1.0",
+     "sha256": "757795e8778acc377abacea902052c2dc707583c69d00b8baa2e76b670a02398",
+     "fetched": "2026-12-23"
+    },
+    {
+     "source": "impacts",
+     "title": "Impact",
+     "author": "qubodup, from his own freesound 54849 and 127449",
+     "page": "https://opengameart.org/content/impact",
+     "url": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+     "licence": "CC0 1.0",
+     "sha256": "98d72b55d6f78a32072439ed4d052fc43fdd80b8b409d18a9bb3150fc2ccd97b",
+     "fetched": "2026-12-23"
+    },
+    {
+     "source": "kenney_rpg",
+     "title": "50 RPG sound effects (RPG Audio)",
+     "author": "Kenney",
+     "page": "https://opengameart.org/content/50-rpg-sound-effects",
+     "url": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+     "licence": "CC0 1.0",
+     "sha256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231",
+     "fetched": "2026-12-17"
+    }
+   ],
+   "changes": "Four takes, each three recordings begun together: a punch for the weight, a blow on meat for the wet of it (high-passed at 350 Hz, two of them pitched down and one up by about a semitone or two) and the first 50 ms of a chop for the edge. Low-passed at 8.5 kHz, peaks held down so that it can stand above the swing, faded out by a third of a second, normalised."
+  },
+  {
    "id": "hit",
    "kind": "combat",
    "loop": false,
    "volume_db": -17,
    "pitch_semitones": 1.5,
-   "describe": "A blow that lands, on a creature or on a traveller.",
+   "describe": "A bite that lands on a traveller, or an arrow in a creature or in straw.",
    "files": [
     "res://audio/hit_1.ogg",
     "res://audio/hit_2.ogg",
@@ -393,6 +440,55 @@
     }
    ],
    "changes": "Low-passed at 9 kHz, normalised."
+  },
+  {
+   "id": "bear_growl",
+   "kind": "creature",
+   "loop": false,
+   "volume_db": -16,
+   "pitch_semitones": 1.5,
+   "describe": "A bear notices you, or strikes.",
+   "files": [
+    "res://audio/bear_growl_1.ogg",
+    "res://audio/bear_growl_2.ogg"
+   ],
+   "provenance": [
+    {
+     "source": "bear",
+     "title": "Bear Growls",
+     "author": "U.S. Fish & Wildlife Service, published by AntumDeluge (Jordan Irwin)",
+     "page": "https://opengameart.org/content/bear-growls",
+     "url": "https://opengameart.org/sites/default/files/bear.zip",
+     "licence": "CC0 1.0",
+     "sha256": "7fbcc09b292019926e00a460831267fc55ae658e3265bb3c1d4e806920699723",
+     "fetched": "2026-12-23"
+    }
+   ],
+   "changes": "Low-passed at 6 kHz, normalised."
+  },
+  {
+   "id": "bear_die",
+   "kind": "creature",
+   "loop": false,
+   "volume_db": -16,
+   "pitch_semitones": 1.0,
+   "describe": "A bear falls.",
+   "files": [
+    "res://audio/bear_die.ogg"
+   ],
+   "provenance": [
+    {
+     "source": "bear",
+     "title": "Bear Growls",
+     "author": "U.S. Fish & Wildlife Service, published by AntumDeluge (Jordan Irwin)",
+     "page": "https://opengameart.org/content/bear-growls",
+     "url": "https://opengameart.org/sites/default/files/bear.zip",
+     "licence": "CC0 1.0",
+     "sha256": "7fbcc09b292019926e00a460831267fc55ae658e3265bb3c1d4e806920699723",
+     "fetched": "2026-12-23"
+    }
+   ],
+   "changes": "Pitched down about four semitones, low-passed at 4 kHz, faded out, normalised."
   },
   {
    "id": "bristle_stir",

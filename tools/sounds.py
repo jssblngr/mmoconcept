@@ -337,7 +337,7 @@ def main():
             s = sources[key]
             provenance.append({"source": key, "title": s["title"], "author": s["author"], "page": s["page"],
                                "url": s["url"], "licence": s["licence"], "sha256": s["sha256"],
-                               "fetched": recipe["fetched"]})
+                               "fetched": s.get("fetched", recipe["fetched"])})
         if not provenance:
             provenance.append({"source": "synthesised", "title": "Synthesised for this game",
                                "author": "tools/sounds.py", "licence": "original work, no outside recording"})

@@ -161,6 +161,7 @@ const FORMS := {
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
 }
 const FALLBACK := "weaver"
+const JOLT := .24        # seconds a creature takes to get over a blade
 # What sets the castes of a hive apart (0.49), by variant: how big the head and
 # jaws are, and how long the body behind. Anyone else has neither changed.
 const CASTES := {
@@ -229,6 +230,9 @@ var moving := 0.0
 var collapse := 0.0
 var lunging := 0.0
 var struck := 0.0
+var due := 0.0           # seconds until a blade gets here (blows.gd), below 0 since it did
+var braced := false
+var cut_down := false    # it fell to a blade, so not before the blade was here
 var mud := 0.0
 var risen := 0.0
 var slope := 0.0
@@ -429,6 +433,15 @@ func show_state(s,land,dt:=0.0):
 	lie_on(land,s.point,dt)
 	collapse = smoothstep(.02,.57,s.dead_time) if s.health<=0 else 0.0
 	struck = .65*maxf(0,s.flash-(s.dead_time if s.health<=0 else 0.0))/.16
+	if braced:
+		# Not before the blade is here, and then for a little longer.
+		due -= dt
+		struck = .7*clampf(1+due/JOLT,0,1) if due<=0 else 0.0
+		braced = due>-JOLT
+	if s.health>0:
+		cut_down = false
+	elif cut_down:
+		collapse = smoothstep(.14,.60,s.dead_time)
 	lunging = sin(PI*s.lunge/.28)*(1-collapse)
 	if form=="ant":
 		restless = s.restless
@@ -456,6 +469,12 @@ func show_state(s,land,dt:=0.0):
 		position.y += float_
 	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 else 0.0))
 	colour(s)
+
+# A blade is on its way round and will be here in a moment.
+func brace(wait: float,last:=false):
+	due = wait
+	braced = true
+	cut_down = last
 
 # Start in the pose, not moving into it, when an animal first comes in sight.
 func settle(s):

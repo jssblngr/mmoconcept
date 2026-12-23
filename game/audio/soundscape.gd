@@ -22,6 +22,7 @@ const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
 const Content = preload("res://content.gd")
 const Profile = preload("res://client/profile.gd")
+const Blows = preload("res://blows.gd")
 # Regions (data/names.json) with a sound of their own; the rest is open
 # country. Markers stand far apart in the Reach and the nearest one to a
 # meadow can be a village 400 m away, so a settlement reaches only so far from
@@ -50,8 +51,10 @@ const SPOTS := [
 # Creature voices by kind (the "kind" of data/creatures.json, whatever the
 # variant or its display name). Small creatures squeal when struck and when
 # they fall; the large ones hiss when they notice you, snarl as they lunge
-# and groan as they fall. Crabs have no voice in the library, only the blows.
-# A kind not listed here is silent but for the blows.
+# and groan as they fall. Bears are recordings of bears. Those with nothing
+# beside them have no voice that fits in the library, only the blows: better
+# silent than wrong. Every kind is listed, so that a new one is noticed
+# (audio/trace.gd).
 const VOICES := {
 	"rat":{"hurt":"rat_hurt","die":"rat_die"},
 	"mill_rat":{"hurt":"rat_hurt","die":"rat_die"},
@@ -62,6 +65,12 @@ const VOICES := {
 	"bristleback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
 	"hound":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
 	"mossback":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"wolf":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"bear":{"stir":"bear_growl","bite":"bear_growl","die":"bear_die"},
+	"fox":{"hurt":"rat_hurt","die":"rat_die"},
+	"marmot":{"hurt":"rat_hurt","die":"rat_die"},
+	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
+	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
 }
 # Log lines (fight.log_event, solo and from the server) that carry a cue.
 const LESSON_LINE := " lesson completed."
@@ -103,6 +112,7 @@ var heard_time := 0.0
 var walkers := {}
 var animals := {}
 var swings := []
+var blows := []          # blades on their way round to a creature
 var bites := []
 var panel_open := false
 var panel_ledger := false
@@ -235,8 +245,9 @@ func pick_player(pool: Array):
 			best = p
 	return best
 
+# The hold of a ship has a floor of its own, metres above the bed of the sea.
 func at(p: Vector2, height := .4) -> Vector3:
-	return coast.land.at(p.x,p.y,height)
+	return (coast.voyage if coast.voyage else coast.land).at(p.x,p.y,height)
 
 # ------------------------------------------------------------ where am I
 
@@ -339,6 +350,7 @@ func baseline():
 	for pair in travellers():
 		remember(pair[0],pair[1])
 	swings.clear()
+	blows.clear()
 	bites.clear()
 	book_id = coast.book.get_instance_id()
 	heard = f.events.duplicate()
@@ -409,6 +421,7 @@ func observe(dt: float):
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
 	arrows(f)
 	resolve(f)
+	arrive(dt)
 	interface()
 	update_care(dt)
 	birds(point,dt)
@@ -450,13 +463,24 @@ func creatures(f):
 			var spot := at(s.point,.3)
 			# By kind, not by name or variant: names live in data/names.json.
 			var voice: Dictionary = VOICES.get(s.definition.get("kind",""),{})
+			var cry: String = ""
+			if s.health<=0 and was.health>0:
+				cry = voice.get("die","")
+			elif s.flash>was.flash+.05 and s.health>0:
+				cry = voice.get("hurt","")
 			if s.flash>was.flash+.05:
-				play("hit",spot)
-				was.struck = frame
-				if s.health>0 and voice.has("hurt"):
-					play(voice.hurt,spot)
-			if s.health<=0 and was.health>0 and voice.has("die"):
-				play(voice.die,spot)
+				# The blade is heard when it is seen to get there (blows.gd),
+				# and the creature cries out then. An arrow is there already.
+				var by: Dictionary = Blows.landing(coast,s)
+				if by:
+					blows.append({"in":by.wait,"at":meeting(by.from,s.point),"spot":spot,"cry":cry,"gain":0.0 if by.who==coast.hero else -4.0})
+					was.struck = frame
+					was.by = by.who
+					cry = ""
+				else:
+					play("hit",spot)
+			if cry:
+				play(cry,spot)
 			if s.alert and not was.alert and voice.has("stir"):
 				play(voice.stir,spot)
 			if s.lunge>was.lunge+.1:
@@ -509,8 +533,27 @@ static func crossed(before: float, after: float, landing: float) -> bool:
 		return before<landing and landing<=after
 	return landing>before or landing<=after   # wrapped past 1.0
 
+# Where a blade and a creature meet: within arm's length, and at that height. At
+# the creature's own feet a blow was lost under the swing, which is made beside
+# the listener's ear (0.58).
+func meeting(from: Vector2,to: Vector2) -> Vector3:
+	return at(from.move_toward(to,1.0),1.0)
+
+# Blades that have come round.
+func arrive(dt: float):
+	for blow in blows.duplicate():
+		blow.in -= dt
+		if blow.in<=0:
+			play("strike",blow.at,blow.gain)
+			if blow.cry:
+				play(blow.cry,blow.spot)
+			blows.erase(blow)
+
 # A swing becomes "swing" (it met a creature this step or the next three) or
-# "miss" (it met only air). A bite that draws no flash on the hero is evaded.
+# "miss" (it met only air). Others are drawn a moment behind the creatures
+# (companion.gd), so theirs may have met it a little before it is seen to start.
+# A bite that draws no flash on the hero is evaded.
+const BEHIND := 15
 func resolve(f):
 	for swing in swings.duplicate():
 		var actor = swing.actor
@@ -519,7 +562,7 @@ func resolve(f):
 			continue
 		var landed := false
 		for i in animals:
-			if animals[i].get("struck",-99)>=swing.at-1 and f.actors[i].point.distance_to(position_of(actor))<2.4:
+			if animals[i].get("struck",-99)>=swing.at-(1 if actor==coast.hero else BEHIND) and is_same(animals[i].by,actor):
 				landed = true
 		if landed or frame>=swing.until:
 			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,0.0 if actor==coast.hero else -4.0)

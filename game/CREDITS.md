@@ -172,9 +172,12 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 | [Beach Ocean Waves](https://opengameart.org/content/beach-ocean-waves) | qubodup, extracted from jasinski (freesound 18363, CC0) | bed_coast |
 | [Ambient Bird Sounds](https://opengameart.org/content/ambient-bird-sounds) | isaiah658 | bird |
 | [Fantozzi's Footsteps (Grass/Sand & Stone)](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup, sliced from Fantozzi (freesound pack 10338, CC0) | step_grass, step_stone |
-| [50 RPG sound effects (RPG Audio)](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | fall, glance, step_wood, town_creak, ui_ledger_close, ui_ledger_open, ui_page, ui_satchel |
+| [50 RPG sound effects (RPG Audio)](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | fall, glance, step_wood, strike, town_creak, ui_ledger_close, ui_ledger_open, ui_page, ui_satchel |
 | [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | qubodup | miss, swing |
 | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) | AntumDeluge (Jordan Irwin) | hit |
+| [Punch](https://opengameart.org/content/punch) | qubodup | strike |
+| [Impact](https://opengameart.org/content/impact) | qubodup | strike |
+| [Bear Growls](https://opengameart.org/content/bear-growls) | U.S. Fish & Wildlife Service, published by AntumDeluge (Jordan Irwin) | bear_die, bear_growl |
 | [Squeaky Rat](https://opengameart.org/content/squeaky-rat) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | rat_die, rat_hurt |
 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | bristle_bite, bristle_stir |
 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) | rubberduck | bristle_die |

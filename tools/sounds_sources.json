@@ -123,6 +123,35 @@
    "url": "https://opengameart.org/sites/default/files/ding_-_starninjas.zip",
    "sha256": "2da62025a7eb90c91a62f68b6b25a7c54e632ccb82bca9446f6eda7110a6ebe2",
    "licence": "CC0 1.0"
+  },
+  "impacts": {
+   "title": "Impact",
+   "author": "qubodup, from his own freesound 54849 and 127449",
+   "page": "https://opengameart.org/content/impact",
+   "url": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+   "sha256": "98d72b55d6f78a32072439ed4d052fc43fdd80b8b409d18a9bb3150fc2ccd97b",
+   "licence": "CC0 1.0",
+   "fetched": "2026-12-23",
+   "note": "Blows on meat, wood, stone and metal, made for a sword game (Lips of Suna)."
+  },
+  "punches": {
+   "title": "Punch",
+   "author": "qubodup, from his own freesound 53985",
+   "page": "https://opengameart.org/content/punch",
+   "url": "https://opengameart.org/sites/default/files/qubodupPunch.7z",
+   "sha256": "757795e8778acc377abacea902052c2dc707583c69d00b8baa2e76b670a02398",
+   "licence": "CC0 1.0",
+   "fetched": "2026-12-23"
+  },
+  "bear": {
+   "title": "Bear Growls",
+   "author": "U.S. Fish & Wildlife Service, published by AntumDeluge (Jordan Irwin)",
+   "page": "https://opengameart.org/content/bear-growls",
+   "url": "https://opengameart.org/sites/default/files/bear.zip",
+   "sha256": "7fbcc09b292019926e00a460831267fc55ae658e3265bb3c1d4e806920699723",
+   "licence": "CC0 1.0",
+   "fetched": "2026-12-23",
+   "note": "Recordings of real bears."
   }
  },
  "sounds": [
@@ -727,9 +756,9 @@
    "kind": "combat",
    "loop": false,
    "channels": 1,
-   "volume_db": -17,
+   "volume_db": -26,
    "pitch": 1.5,
-   "describe": "The blade's swing when it meets a creature (the hit plays with it).",
+   "describe": "The blade's swing when it meets a creature: a breath of air before the strike, which comes as the blade does.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -765,7 +794,7 @@
    "kind": "combat",
    "loop": false,
    "channels": 1,
-   "volume_db": -18,
+   "volume_db": -21,
    "pitch": 1.5,
    "describe": "A swing that meets only air: longer and airier than the swing.",
    "loudness": "momentary",
@@ -793,13 +822,139 @@
    "changes": "Three longer unclipped takes, high-passed at 200 Hz, low-passed at 7 kHz, normalised."
   },
   {
+   "id": "strike",
+   "kind": "combat",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -10,
+   "pitch": 1.5,
+   "describe": "A traveller's blade goes into a creature. It leads: the swing under it is kept well down.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "sequence",
+     "length": 0.34,
+     "wrap": false,
+     "filters": "lowpass=f=8500,alimiter=limit=0.7:attack=1:release=30:level=false,afade=t=out:st=0.2:d=0.14",
+     "items": [
+      {
+       "source": "punches",
+       "member": "qubodupPunch/qubodupPunch01.flac",
+       "at": 0,
+       "filters": "highpass=f=70,lowpass=f=2500"
+      },
+      {
+       "source": "impacts",
+       "member": "qubodupImpact/qubodupImpactMeat02.flac",
+       "at": 0,
+       "gain_db": -1,
+       "filters": "highpass=f=350"
+      },
+      {
+       "source": "kenney_rpg",
+       "member": "OGG/chop.ogg",
+       "at": 0,
+       "gain_db": -5,
+       "filters": "atrim=start=0.047,asetpts=PTS-STARTPTS"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "length": 0.34,
+     "wrap": false,
+     "filters": "lowpass=f=8500,alimiter=limit=0.7:attack=1:release=30:level=false,afade=t=out:st=0.2:d=0.14",
+     "items": [
+      {
+       "source": "punches",
+       "member": "qubodupPunch/qubodupPunch02.flac",
+       "at": 0,
+       "filters": "highpass=f=70,lowpass=f=2500"
+      },
+      {
+       "source": "impacts",
+       "member": "qubodupImpact/qubodupImpactMeat01.flac",
+       "at": 0,
+       "gain_db": 1,
+       "filters": "asetrate=44100*0.92,aresample=44100,highpass=f=350"
+      },
+      {
+       "source": "kenney_rpg",
+       "member": "OGG/chop.ogg",
+       "at": 0,
+       "gain_db": -4,
+       "filters": "atrim=start=0.047,asetpts=PTS-STARTPTS"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "length": 0.34,
+     "wrap": false,
+     "filters": "lowpass=f=8500,alimiter=limit=0.7:attack=1:release=30:level=false,afade=t=out:st=0.2:d=0.14",
+     "items": [
+      {
+       "source": "punches",
+       "member": "qubodupPunch/qubodupPunch04.flac",
+       "at": 0,
+       "filters": "highpass=f=70,lowpass=f=2500"
+      },
+      {
+       "source": "impacts",
+       "member": "qubodupImpact/qubodupImpactMeat02.flac",
+       "at": 0,
+       "gain_db": 0,
+       "filters": "asetrate=44100*0.88,aresample=44100,highpass=f=350"
+      },
+      {
+       "source": "kenney_rpg",
+       "member": "OGG/chop.ogg",
+       "at": 0,
+       "gain_db": -6,
+       "filters": "atrim=start=0.047,asetpts=PTS-STARTPTS"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "length": 0.34,
+     "wrap": false,
+     "filters": "lowpass=f=8500,alimiter=limit=0.7:attack=1:release=30:level=false,afade=t=out:st=0.2:d=0.14",
+     "items": [
+      {
+       "source": "punches",
+       "member": "qubodupPunch/qubodupPunch05.flac",
+       "at": 0,
+       "filters": "highpass=f=70,lowpass=f=2500"
+      },
+      {
+       "source": "impacts",
+       "member": "qubodupImpact/qubodupImpactMeat01.flac",
+       "at": 0,
+       "gain_db": 1,
+       "filters": "asetrate=44100*1.06,aresample=44100,highpass=f=350"
+      },
+      {
+       "source": "kenney_rpg",
+       "member": "OGG/chop.ogg",
+       "at": 0,
+       "gain_db": -4,
+       "filters": "atrim=start=0.047,asetpts=PTS-STARTPTS"
+      }
+     ]
+    }
+   ],
+   "changes": "Four takes, each three recordings begun together: a punch for the weight, a blow on meat for the wet of it (high-passed at 350 Hz, two of them pitched down and one up by about a semitone or two) and the first 50 ms of a chop for the edge. Low-passed at 8.5 kHz, peaks held down so that it can stand above the swing, faded out by a third of a second, normalised."
+  },
+  {
    "id": "hit",
    "kind": "combat",
    "loop": false,
    "channels": 1,
    "volume_db": -17,
    "pitch": 1.5,
-   "describe": "A blow that lands, on a creature or on a traveller.",
+   "describe": "A bite that lands on a traveller, or an arrow in a creature or in straw.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [
@@ -909,6 +1064,52 @@
     }
    ],
    "changes": "Low-passed at 9 kHz, normalised."
+  },
+  {
+   "id": "bear_growl",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -16,
+   "pitch": 1.5,
+   "describe": "A bear notices you, or strikes.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "bear",
+     "member": "flac/bear_01.flac",
+     "filters": "lowpass=f=6000"
+    },
+    {
+     "type": "clip",
+     "source": "bear",
+     "member": "flac/bear_02.flac",
+     "filters": "lowpass=f=6000"
+    }
+   ],
+   "changes": "Low-passed at 6 kHz, normalised."
+  },
+  {
+   "id": "bear_die",
+   "kind": "creature",
+   "loop": false,
+   "channels": 1,
+   "volume_db": -16,
+   "pitch": 1.0,
+   "describe": "A bear falls.",
+   "loudness": "momentary",
+   "target_lufs": -16,
+   "files": [
+    {
+     "type": "clip",
+     "source": "bear",
+     "member": "flac/bear_02.flac",
+     "filters": "asetrate=44100*0.78,aresample=44100,lowpass=f=4000,afade=t=out:st=0.9:d=0.6"
+    }
+   ],
+   "changes": "Pitched down about four semitones, low-passed at 4 kHz, faded out, normalised."
   },
   {
    "id": "bristle_stir",

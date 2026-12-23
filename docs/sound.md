@@ -4,6 +4,8 @@
 
 **The first pass.** Merged into 0.40.1 and [re-fitted to the Penobay Reach](#what-was-verified-linux-godot-472) on 22 December: the beds, surf, place sounds, footfalls and creature voices follow the current map (below). Everything below was chosen, cut and mixed by reading descriptions, spectra and loudness meters in a Linux container with no speakers. The wiring is tested; the mix needs your ears on the Mac before it is trusted. Use the [listening route](#mac-listening-route) and the listening room (`game/audio/audition.tscn`, F6 in the editor).
 
+**Second feedback (23 December).** "Every swing sounds like it wiffs and misses." It did: a hit and a miss measured almost the same. A hit now has a [blow of its own](#choices-and-their-reasons). It too was measured and not heard.
+
 **Creator direction (17 December).** Add sounds now if assets fit the game and vision, with freedom for creative choices. Sound should make the world feel inhabited and help players read what happened without a HUD. Restraint over coverage: if a sound does not clearly fit, leave it out. The [0.36 review](review-0.36.md) noted that much of the remembered atmosphere of games like this comes from sound.
 
 ## What you should hear
@@ -18,11 +20,13 @@
 | Seren's islet in Moonpool | Country wind and fewer birds | Within about 34 m of the lagoon's centre marker |
 | The Wickless | Near silence: every bed drops to a tenth and no bird calls. Your own steps and any fight stay as loud as outside | The rock overhead that darkens the cave (0.46), growing over the first several steps in |
 | Walking and running | Footfalls on soft ground (grass, earth, sand), on cobbles (stone) and on the pier and any other boards laid over water (wood) | The stride phase of your traveller passing each foot's landing, and the painted ground under that foot; louder when running. Companions' footfalls are 6 dB quieter |
-| Swinging | `swing` when the blow meets a creature, `miss` (longer, airier) when it meets air | Your Balance cooldown starting a new swing; whether a creature flashes within three steps |
-| A blow lands | `hit` on the creature, and on you when bitten | A creature's or traveller's hit flash |
-| Rats, mill rats, hares and stoats | A squeak when struck, a smaller one when one falls | The creature's kind (`rat`, `mill_rat`, `hare`, `stoat` in `data/creatures.json`), its flash and health |
-| Striders, bristlebacks, hounds and mossbacks | A low hiss when one notices you, a snarl on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Kind, alert, lunge, health; a lunge that draws no flash on you |
-| Crabs | Only the blows: no voice in the library fits a crab | |
+| Swinging | `swing`, a breath of air, when the blow meets a creature. `miss` (longer, airier, louder) when it meets nothing | Your Balance cooldown starting a new swing; whether that swing struck a creature |
+| Your blade lands | `strike` on the creature, 0.12 s into the swing, when the blade is in front of you. A friend's blade too | A creature's hit flash and who is nearest behind it (`landing` in `blows.gd`) |
+| A bite or an arrow lands | `hit`, at once | A traveller's hit flash, or a creature's when no blade was near |
+| Rats, mill rats, hares, stoats, foxes and marmots | A squeak when struck, a smaller one when one falls | The creature's kind in `data/creatures.json`, its flash and health |
+| Striders, bristlebacks, hounds, mossbacks and wolves | A low hiss when one notices you, a snarl on each lunge, a collapse when it falls. An evaded bite gives a quick scuff of cloth (`glance`) | Kind, alert, lunge, health; a lunge that draws no flash on you |
+| Bears | A real bear's growl when one notices you and on each lunge, a lower one when it falls | Kind, alert, lunge, health |
+| Crabs, redjaws, boar, deer, moose, seals, toads, grouse, pipers, gulls, herons and marsh lights | Only the blows. Nothing in the library fits them | Each is written down as silent in `VOICES`, so that `audio/trace.gd` fails on a new kind nobody has thought about |
 | Falling | A soft body thud | Health reaching zero |
 | Moonstone care | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
 | A traveller rises by moonstone | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
@@ -42,11 +46,13 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 - **A settlement needs a reach.** Until 22 December the bed followed the *nearest* marker. The Reach has few markers, so Pebblewick's walled wind covered the meadows for 330 to 520 m around. A new town is open country until its region id and reach are added to `TOWN` at the top of `soundscape.gd`.
 - **Surf is built from four recorded waves.** The longer coastal recordings on OpenGameArt are either non-commercial, river water, or city-park ambience. Four clean single waves are layered at irregular intervals with a quieter, slowed, low-passed layer underneath, so the wash never drops out. Listen for repetition.
 - **Footsteps follow the painted ground.** Cobbles sound as stone; deck (piers, bridges, logs and stepping stones, which the bake lays over water) as wood; grass, earth and sand as soft ground (the grass takes were recorded on sand). In Pebblewick only the green is cobbled, so the earth lanes are soft. The floors of the tavern and the mayor's house also sound soft, because the ground painted under them is; they should be boards.
-- **Creature voices are the weakest part, and now stretched over nine kinds.** The squeaky rat is a real rat recording edited by qubodup; it also stands in for mill rats, hares and stoats. The bristleback's hiss, lunge and collapse are from rubberduck's creature pack, pitched down; they now also voice striders, hounds and mossbacks, by kind, so a hound sounds like a bristleback. Crabs are silent apart from the blows. These are the first sounds to replace, or to give a pitch per kind, once you have heard them. Voices go by the kind in `data/creatures.json`, never by display name or variant, and a new kind is silent until it is added to `VOICES`.
+- **A hit has to be the loudest thing in the swing.** The whoosh plays at your ear and the blow a step away at the creature's feet, about 10 dB quieter, so a hit and a miss came out within 2 dB of each other with nearly the same tone. The whoosh of a hit is now 9 dB lower, a miss 3 dB lower, and `strike` layers a punch, a blow on meat and the edge of a chop. In the game's own output a hit is now about 2 dB louder than a miss, with about 10 dB more of the low thump and of the bite above 800 Hz.
+- **A blow is heard when the blade gets there.** The rules settle a swing as it begins, but the blade needs 0.12 s to come round. Sound, blood and the creature's flinch all wait for it.
+- **Creature voices are the weakest part, and now stretched over eleven kinds.** The squeaky rat is a real rat recording edited by qubodup; it also stands in for mill rats, hares, stoats, foxes and marmots. The bristleback's hiss, lunge and collapse are from rubberduck's creature pack, pitched down; they now also voice striders, hounds, mossbacks and wolves, by kind, so a hound or a wolf sounds like a bristleback. Bears are real recordings of bears. Twelve kinds are silent apart from the blows. These are the first sounds to replace, or to give a pitch per kind, once you have heard them. Voices go by the kind in `data/creatures.json`, never by display name or variant, and a new kind is silent until it is added to `VOICES`.
 
 ## Library and provenance
 
-26 sounds, 55 Ogg Vorbis files (mono for positional sounds, stereo for the three beds), 2,404,056 bytes. The whole `game/audio` folder, with import files, scripts, the manifest and the listening room, is 2.49 MB. `care` and `raise` are original to this project. Every other source is CC0 1.0 as shown on its own OpenGameArt page, checked on 17 December 2026, the date fetched. Kenney asks for optional credit; nobody requires it. The manifest `game/audio/sounds.json` carries the same fields per sound (title, author, page, URL, licence, SHA-256, date fetched, changes).
+29 sounds, 62 Ogg Vorbis files (mono for positional sounds, stereo for the three beds), 2,469,996 bytes. `care` and `raise` are original to this project. Every other source is CC0 1.0 as shown on its own OpenGameArt page, checked on 17 December 2026, the date fetched (23 December for the blows and the bear). Kenney asks for optional credit; nobody requires it. The manifest `game/audio/sounds.json` carries the same fields per sound (title, author, page, URL, licence, SHA-256, date fetched, changes).
 
 | Sound | Takes | Source | Changes |
 | --- | ---: | --- | --- |
@@ -59,6 +65,7 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 | `step_wood` | 5 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Low-passed at 6 kHz, mono, normalised. |
 | `swing` | 4 | [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) · qubodup | Four unclipped takes, high-passed at 160 Hz to remove breath on the microphone, low-passed at 8 kHz, normalised. |
 | `miss` | 3 | [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) · qubodup | Three longer unclipped takes, high-passed at 200 Hz, low-passed at 7 kHz, normalised. |
+| `strike` | 4 | [Punch](https://opengameart.org/content/punch) and [Impact](https://opengameart.org/content/impact) · qubodup, [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Four takes, each three recordings begun together: a punch for the weight, a blow on meat (high-passed at 350 Hz, three of them re-pitched) and the first 50 ms of a chop for the edge. Low-passed at 8.5 kHz, peaks held down, faded out by a third of a second, normalised. |
 | `hit` | 3 | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) · AntumDeluge (Jordan Irwin) | Low-passed at 5 kHz to soften the slap, normalised. |
 | `glance` | 2 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | High-passed at 120 Hz, normalised. |
 | `fall` | 1 | [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) · Kenney | Dropped leather pitched down three semitones and low-passed at 4 kHz so it reads as a body settling, normalised. |
@@ -67,6 +74,8 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 | `bristle_stir` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about four semitones, low-passed at 6 kHz, normalised. |
 | `bristle_bite` | 1 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) · rubberduck | Pitched down about three semitones, low-passed at 6.5 kHz, normalised. |
 | `bristle_die` | 1 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) · rubberduck | Pitched down about three and a half semitones, low-passed at 5 kHz, normalised. |
+| `bear_growl` | 2 | [Bear Growls](https://opengameart.org/content/bear-growls) · U.S. Fish & Wildlife Service, published by AntumDeluge | Low-passed at 6 kHz, normalised. |
+| `bear_die` | 1 | [Bear Growls](https://opengameart.org/content/bear-growls) · U.S. Fish & Wildlife Service, published by AntumDeluge | Pitched down about four semitones, low-passed at 4 kHz, faded out, normalised. |
 | `care` | 1 | Synthesised for this game by `tools/sounds.py` | Three slightly detuned hums on a low D (73 Hz) through a filter that opens and closes 18 times in 16 s, gentle overdrive, two far voices drifting by a semitone in a 3.5 s echo, seamless by construction, loudness normalised. |
 | `raise` | 1 | Synthesised for this game by `tools/sounds.py` | The care voice, one wub each on the root, fifth and octave, the filter opening a little wider each time, the far voices rising behind, 2.2 s fade, normalised. |
 | `lesson` | 1 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) · StarNinjas | Pitched down a fifth, strike softened with a 40 ms fade-in, low-passed at 3.5 kHz, faded out, normalised. |
@@ -92,6 +101,9 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 | rat | [qubodupSqueakyRat.7z](https://opengameart.org/sites/default/files/qubodupSqueakyRat.7z) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | `966649ba0e136ec2d473623e15d11710b7fcc8f73a30897758453e8d43bb75a7` |
 | creature1 | [80-CC0-creature-SFX_0.zip](https://opengameart.org/sites/default/files/80-CC0-creature-SFX_0.zip) | rubberduck | `5d4002eea42f278e76543bb36e8ddd2cb978588a13271984191d8228f5d26768` |
 | creature2 | [80-CC0-creature-sfx-2.zip](https://opengameart.org/sites/default/files/80-CC0-creature-sfx-2.zip) | rubberduck | `6d251aeaaaa9c2fffed8fc2f64bab3104725ceabf9259a8441994e7a20cfe22f` |
+| impacts | [qubodupImpact.7z](https://opengameart.org/sites/default/files/qubodupImpact.7z) | qubodup, from his own freesound 54849 and 127449 | `98d72b55d6f78a32072439ed4d052fc43fdd80b8b409d18a9bb3150fc2ccd97b` |
+| punches | [qubodupPunch.7z](https://opengameart.org/sites/default/files/qubodupPunch.7z) | qubodup, from his own freesound 53985 | `757795e8778acc377abacea902052c2dc707583c69d00b8baa2e76b670a02398` |
+| bear | [bear.zip](https://opengameart.org/sites/default/files/bear.zip) | U.S. Fish & Wildlife Service, published by AntumDeluge (Jordan Irwin) | `7fbcc09b292019926e00a460831267fc55ae658e3265bb3c1d4e806920699723` |
 | hammer | [blacksmithhammer.wav](https://opengameart.org/sites/default/files/blacksmithhammer.wav) | VishwaJai | `a26c2e964e468fb7e68c8adf2b1c1d6e6778fe6e5ef4842463ae211e55ec7ae2` |
 | dings | [ding_-_starninjas.zip](https://opengameart.org/sites/default/files/ding_-_starninjas.zip) | StarNinjas | `2da62025a7eb90c91a62f68b6b25a7c54e632ccb82bca9446f6eda7110a6ebe2` |
 
@@ -137,6 +149,10 @@ swing            swing_4.ogg               0.38    -3.19  -21.8  -16.1
 miss             miss_1.ogg                0.71    -2.67  -21.3  -16.0         
 miss             miss_2.ogg                0.74    -5.35  -21.7  -16.0         
 miss             miss_3.ogg                0.49    -7.24  -21.0  -16.0         
+strike           strike_1.ogg              0.34    -3.93  -20.8  -16.2         
+strike           strike_2.ogg              0.34    -3.93  -19.8  -16.3         
+strike           strike_3.ogg              0.34    -4.76  -20.5  -16.2         
+strike           strike_4.ogg              0.34    -3.90  -20.1  -16.3         
 hit              hit_1.ogg                 0.21    -1.50  -25.4  -19.4         
 hit              hit_2.ogg                 0.35    -1.40  -21.7  -16.0         
 hit              hit_3.ogg                 0.41    -0.78  -22.1  -16.8         
@@ -148,6 +164,9 @@ rat_die          rat_die.ogg               0.40    -9.89  -18.5  -16.1
 bristle_stir     bristle_stir.ogg          0.83    -3.95  -23.2  -16.1         
 bristle_bite     bristle_bite.ogg          0.42    -2.04  -22.2  -16.3         
 bristle_die      bristle_die.ogg           0.97    -6.18  -22.3  -16.3         
+bear_growl       bear_growl_1.ogg          1.07   -10.81  -19.2  -16.0         
+bear_growl       bear_growl_2.ogg          1.19    -7.25  -18.3  -16.0         
+bear_die         bear_die.ogg              1.52    -7.26  -18.9  -16.0         
 care             care.ogg                 16.00    -8.00  -20.0  -16.2     0.75
 raise            raise.ogg                 4.80    -7.21  -20.2  -16.0         
 lesson           lesson.ogg                3.25    -6.06  -24.7  -16.0         
@@ -160,7 +179,7 @@ town_hammer      town_hammer.ogg           0.59    -7.43  -21.1  -16.0
 town_creak       town_creak_1.ogg          0.66    -7.59  -21.9  -16.0         
 town_creak       town_creak_2.ogg          0.83    -6.70  -22.6  -16.1         
 
-55 Ogg files, 2.40 MB
+62 Ogg files, 2.47 MB
 ```
 
 ## Rebuild
@@ -189,6 +208,22 @@ It reads eleven names from `coast.gd` (`fight`, `hero`, `motion`, `land`, `camer
 `game/CREDITS.md` and the Oggs are in every export (`include_filter` adds `CREDITS.md`; the Oggs and `sounds.json` are resources). Optionally, the three server presets could add `audio/*` to `exclude_filter` to leave 2.4 MB of sound out of server downloads.
 
 ## What was verified (Linux, Godot 4.7.2)
+
+**Blows and voices (23 December, on 0.58.0).** `audio/trace.gd` reported 16 failures on 0.58 and reports none now.
+
+| What the 16 failures were | Count | What was done |
+| --- | ---: | --- |
+| Kinds nobody had given a voice, or marked as silent | 15 | Four have voices (wolf, bear, fox, marmot). Eleven are written down as silent |
+| A listening place by the Aroo that is no longer dry ground | 1 | Moved two metres |
+
+Measured from the game's own output, loudest moment of a swing, before and after:
+
+| | Hit | Miss |
+| --- | ---: | ---: |
+| Before | −12.6 to −13.2 LUFS | −14.0 to −14.5 LUFS |
+| After | −14.3 to −15.0 LUFS | −16.6 to −17.3 LUFS |
+
+Two faults made some hits play as misses outright, and are fixed: any blow on the largest creatures and, from reading the code, any landed blow of a friend online. The trace now checks that a strike follows its swing and is the louder of the two. `tests/blows.gd` covers the timing, and `tests/voyage.gd` hears a whole rat hunt aboard ship.
 
 **Re-fit to the Penobay Reach (22 December, on 0.45.0).** `godot --headless -s audio/trace.gd` (from `game/`, with `XDG_DATA_HOME` set to a fresh folder): 134 checks, 0 failures. Before the change it reported 13 failures. With the old faults put back in a scratch copy, the new trace fails 12 checks.
 
@@ -224,7 +259,7 @@ Pull `main` in GitHub Desktop and press **F5**. About 12 minutes, solo. Headphon
 1. **By the font, half a minute.** The walled wind, a sign creaking now and then, hardly a bird. Walk across the cobbles: stone underfoot. Is the wind steady, without hiss?
 2. **East to the Fighter's Yard**, (1487, 3927). A hammer in short bursts, up to 50 seconds apart. Too often? Too loud? Press **T** until about 20: it should stop. Go on to the next morning.
 3. **On east along the road to the meadow**, (1650, 3936). The wind should open out as you pass the last fence, and birds begin. Is the change gradual, and in the right place?
-4. **Back to the grain sheds**, (1519, 3995). Press **K**, then strike a mill rat: it squeaks when hit and when it falls. Is a rat's squeak too small for it?
+4. **Back to the grain sheds**, (1519, 3995). Press **K**, then swing at a mill rat, and at the air beside it. Can you tell a hit from a miss with your eyes shut? Is the blow too wet, too heavy, too loud after the twentieth? It squeaks when hit and when it falls. Is a rat's squeak too small for it?
 5. **West to the pier**, (1330, 3928), and out to its end at (1289, 3928). The surf rises over the village's wind, the boards sound as wood, ropes creak. Is this surf too lively for a harbour? Stay a minute: can you hear the four waves repeating?
 6. **F9, Moonpool Basin.** Still water, so no surf, only wind and birds. Is that right, or does the shore want a quiet lapping of its own?
 7. **F9, the Wickless, the cave mouth.** Press **F** for the torch and walk in. The wind should die away over the first several steps, with no birds inside, and come back as you leave. Is near silence right, or does the cave want a sound of its own?

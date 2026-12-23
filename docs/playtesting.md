@@ -30,6 +30,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
 | 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
+| 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 
 ## Automated baseline
 
@@ -1334,6 +1335,29 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## Blows that land
+
+**Change.** A sound, drops and a flinch when a blade lands, voices for four creatures, and the ship's sound fault. Clients only. [Status](project-status.md#blows-that-land--23-december) · [Sound measurements](sound.md#what-was-verified-linux-godot-472).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, care, creatures, archery, system, `tools/life.sh` | Pass before and after. The seeded replay still matches 1440734, so no fight plays out differently |
+| `tests/blows.gd` (new) | Pass. A blow is seen and heard when the blade gets there, a miss draws nothing, each kind has its colour, the largest creatures count at full reach, arrows are blunt, a friend's blow counts online, and marks fade and stay within their limits. It fails with the old sound code put back |
+| `tests/voyage.gd` | Pass, now with sound on through the whole rat hunt |
+| `audio/trace.gd` | 16 failures before, none after |
+| `tools/shared.sh` | Pass. Both clients see the Fighter's blow land |
+| fauna_art, hive, muse, respawn, wild | Pass |
+
+**Not run:** `tools/online.sh`, accounts, sharing, select, wire and the rest. Nothing in networking, accounts or storage changed.
+
+**Cost on this Linux container.** 1 µs a frame when nothing is bleeding. With every drop and mark in use, 0.33 ms median and 0.50 ms at the 95th percentile.
+
+**Looked at in real renders** (software drawing, not the Mac), at play zoom: a boar struck and killed, a wolf killed, a rat in the ship's hold.
+
+**Needs the Mac.** Nobody has heard these sounds. They were chosen by description and measured. Whether a hit feels like a hit, whether the blood is too much, and the frame rate in a crowded fight.
 
 ## 0.58 · The passage
 

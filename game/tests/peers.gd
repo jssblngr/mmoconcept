@@ -269,6 +269,7 @@ func run():
 	var started := false
 	var confirmed := false
 	var saw_pair := false
+	var saw_blow := false      # the Fighter's, on both their screens (blows.gd)
 	for i in 700:
 		if not lead and not started and coast.fight.player.spirit<99:
 			var key := InputEventKey.new()
@@ -286,10 +287,16 @@ func run():
 			# The Healer approaches the Fighter from the west in this yard.
 			if -sin(healer.rotation.y)>.99:
 				saw_pair = true
+		var hitter = coast.hero if lead else net.others[buddy]
+		saw_blow = saw_blow or coast.blows.coming.any(func(b): return b.who==hitter)
 		await physics_frame
 		if spider.health==0:
 			break
 	coast.stop()
+	if not saw_blow:
+		printerr("FAIL the Fighter's blows shown to ",net.who)
+		quit(1)
+		return
 	if not saw_pair:
 		printerr("FAIL facing and shared glow on ",net.who)
 		quit(1)
