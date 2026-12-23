@@ -146,10 +146,14 @@ func says(hand) -> String:
 	if state==STANDING:
 		if d.push:
 			return "Take up the axe"
-		return "Put your shoulder to it" if load_>=.5 else "Knock on the trunk"
+		return "Put your shoulder to it" if half_through() else "Knock on the trunk"
 	if state==LYING and not d.split:
 		return "Split this log"
 	return ""
+
+# Once it has ticked it stays so, though the load comes and goes with the wind.
+func half_through() -> bool:
+	return told>=1
 
 func doings(hand) -> Dictionary:
 	if not doing.has(hand.who):
@@ -175,12 +179,12 @@ func keeps(hand) -> bool:
 func press(hand):
 	var d := doings(hand)
 	if state==STANDING:
-		if (load_>=.5 or d.push) and age>=d.swap and d.wind<=0:
+		if (half_through() or d.push) and age>=d.swap and d.wind<=0:
 			d.push = not d.push
 			d.swap = age+.7
 			d.wind = 0.0
 			hand.say("You put your shoulder to the trunk." if d.push else "You take up the axe again.")
-		elif load_<.5:
+		elif not half_through():
 			knock(hand)
 	elif state==LYING and not d.split:
 		if away(hand.point)>reach:

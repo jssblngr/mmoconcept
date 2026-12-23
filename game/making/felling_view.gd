@@ -55,6 +55,7 @@ var age := 0.0
 var opened := 0.0            # how far the trunk has faded above the cut
 var glow := 0.0
 var zoomed := 0.0            # where the camera is while this view has it, else 0
+var woken := 0               # the most it has stirred while they were at it
 var kept := 18.0             # their own zoom, given back afterwards
 var thinned := 0.0           # how much of the crown is out of the way
 var wind := Vector2.ZERO
@@ -93,6 +94,13 @@ func build():
 	edge.material_override.cull_mode = BaseMaterial3D.CULL_FRONT
 	edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	chip.add_child(edge)
+	chip.material_override.cull_mode = BaseMaterial3D.CULL_BACK
+	# Never hidden, not even by whoever is standing in front of it.
+	for item in [edge,chip]:
+		var m: StandardMaterial3D = item.material_override
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.no_depth_test = true
+		m.render_priority = 11 if item==chip else 10
 	chip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	chip.hide()
 	litter = MultiMeshInstance3D.new()
@@ -366,21 +374,25 @@ func see_through(now: int,mine: Array,dt: float):
 		var ray := (chest-eye).normalized()
 		var far := (middle-eye).dot(ray)
 		if far<eye.distance_to(chest)-1.0:
-			gone = 1.0-smoothstep(2.4,3.6,(eye+ray*far).distance_to(middle))
+			gone = 1.0-smoothstep(3.2,4.8,(eye+ray*far).distance_to(middle))
 	thinned = lerpf(thinned,gone*.88,.15)
 	crown.set_instance_shader_parameter("ghost",thinned)
 
 # The camera comes near while you are at the cut or the split, draws back by
-# steps as the tree wakes, and is itself again by the time it goes, so the fall
-# is seen whole. The angle never changes, so the cursor means what it meant.
-const NEAR := [7.0,8.5,10.5]
+# steps as the tree wakes, and all the way once it goes, so the fall is seen
+# whole. The angle never changes, so the cursor means what it meant.
+const NEAR := [7.0,8.5,10.5,13.0]
 func closer(shown: Array,mine: Array,dt: float):
 	var want := 0.0
 	if not mine.is_empty():
-		if shown[0]==Felling.STANDING and shown[12]<3:
-			want = NEAR[shown[12]]
+		if shown[0]==Felling.STANDING:
+			# Never back in again: what stirs it comes and goes.
+			woken = maxi(woken,shown[12])
+			want = NEAR[woken]
 		elif shown[0]==Felling.LYING and shown[10]>0.0:
 			want = 8.5
+	if want<=0:
+		woken = 0
 	if want>0 and zoomed<=0:
 		kept = coast.zoom
 		zoomed = kept

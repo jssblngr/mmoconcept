@@ -36,7 +36,14 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 | – | Brushwood beds | Something to aim for, so the plan has a prize |
 | – | The cut closes on the blade | The second half needed something moving |
 
-The trunk turns to a sieve, and crowns thin, when they hide you. That goes against [opaque scenery](../movement.md#experimental-camera-and-terrain), but only for these four trees: from the north side you could not see your own cut.
+**What you see at the cut.** Nearly everything about this game is in a cut half a metre wide, in the shade, half the time on the far side. So for whoever is cutting, and nobody else:
+
+- the camera comes near, draws back by steps as the tree wakes, and all the way as it goes. It comes near again for the split;
+- the trunk above the cut fades, so you look down on the face: pale where wood still holds, darker where your bites are. Higher up it stays faintly, for the lean;
+- the loose chip is bright, and drawn over anybody standing in front of it;
+- the crown throws no shade on the work, and neighbouring crowns thin when they hang in the way.
+
+That goes against [opaque scenery](../movement.md#experimental-camera-and-terrain), for these four trees only.
 
 ## Measured
 
@@ -82,10 +89,16 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/fellin
 godot --headless -s tests/felling.gd -- 24 careful:0 careful:150 blind:0               # only the table
 ```
 
-It covers the table, harm and escape, hanging, dominoes, rocks, logs across logs, regrowth, walking off, dropping out and random input at every stage, and the view through every state. Before and after: the seven core suites, life, content and `shared.sh` passed, and `hands.sh` after.
+Films, with the simulated player `tests/making/woodcutter.gd`. `:north` puts the front cut on the far side:
+
+```sh
+sh tools/film.sh /tmp/ash.avi work=ash_left mind=woodcutter way=careful:north seconds=40
+```
+
+The suite covers the table, harm and escape, hanging, dominoes, rocks, logs across logs, regrowth, walking off, dropping out and random input at every stage, and the view through every state. Before and after: the seven core suites, life, content and `shared.sh` passed, and `hands.sh` after.
 
 - `shared.sh` failed once in three runs, on "authority patrols away from players". That check fails about 6 times in 400 on `main` without this package, because creatures wander at random.
-- `tests/hands.gd` fails one check, because it tests `voices.json` without the news that shipped activities declare. Its file belongs to the planning session, which has been told. On this machine it needs `SLOW=1`.
+- `tests/hands.gd` passes since the planning session's fix.
 
 **Not tested:** anything on a Mac, anybody's hands, the sounds by ear, two real clients at one tree, an exported build.
 
