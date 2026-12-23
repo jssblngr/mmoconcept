@@ -50,31 +50,18 @@ game/data/making.json   where the works are, and their tuning
 
 A **work** is a thing in the world that anyone near can see and several people can have their hands on: one tree, one anvil, one stretch of water. It is not a private window.
 
-```gdscript
-# work.gd
-var id := ""                 # stable, from making.json
-var kind := ""
-var at := Vector2.ZERO       # east, north
-var rng: RandomNumberGenerator    # seeded by whoever runs it, so tests repeat
+**The exact calls are in [M0 · Hands](hands.md#the-calls)**, with a complete small example that the tests run. That page is the contract now. In short:
 
-func refuses(hand) -> String      # "" when this person may start, else why not, in words
-func join(hand)                   # they begin
-func press(hand)                  # E
-func part(hand, why: String)      # they stop: "left", "walked", "threatened", "fell", "gone"
-func step(dt: float, hands: Array, air: Dictionary)    # every tick, everyone at it
-func solids() -> Array            # circles that block walking now, Vector3(east, north, radius)
-func shown() -> Array             # what anyone near may see
-func mine(hand) -> Array          # what only this person is told
-```
-
-- **A hand** is one person at a work: `who`, `point`, `heading` (direction, with length 0 to 1), `active`, `player` (for Balance and Health), and `lines` and `goods`, which the runner empties into their log and satchel.
-- **`air`** is the world just now: `hour`, `moon`, `tide` (0 out, 1 in) and the callables `current(point)` and `water(point)`.
+- A **work** says what E would do (`offer`, `says`), who may start (`refuses`), takes presses, steps every tick with everyone at it, says which circles block walking (`solids`), what anyone may see (`shown`) and what only one person is told (`mine`).
+- A **hand** is one person: where they are, where the cursor pulls and how hard, whether they are walking, their Balance and Health. A work changes a person only through its calls: `say`, `give`, `spend`, `hurt`, `turn`, `tell`, `tow`.
+- **`air`** is the world just now: hour, moon, tide, the current and depth of water, and everyone near a place.
 - **`heading` arrives even when the person is standing still.** Steering packets already carry it with its length. That is how aim and strength reach the server with no new messages.
+- **Once somebody is at a work, E belongs to it.** Before that, piles and residents come first.
 
 ### The wire
 
 - Client to server: the existing request, `verb = "work"`, `id` = the work, `key` = `begin`, `press` or `leave`. Nothing else, and no positions, results or timings from the client.
-- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** Together with the snapshot it must stay under one network fragment in a busy place.
+- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** Together with the snapshot it must stay under one network fragment in a busy place, so a work stays under 200 bytes.
 - A moment that needs an answer stays open for at least 1.0 s on the server, plus the person's measured delay up to 0.25 s.
 - Works end cleanly when someone walks off, is attacked, falls, disconnects or the server restarts.
 
@@ -130,6 +117,8 @@ Every package, before it reports:
 ---
 
 ## M0 · Hands
+
+*Built, and on `main` as 0.50.0: [what was built and how to use it](hands.md).*
 
 **Goal.** The seam above, and nothing more, with one tiny test work so it can be proven.
 
