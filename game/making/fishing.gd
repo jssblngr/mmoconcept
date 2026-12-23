@@ -340,7 +340,10 @@ func says(hand) -> String:
 		WAITING: return "Strike"
 		FIGHT:
 			if near_enough(line) and beaten(line.fish):
-				return "Haul it up" if on_deck(hand.point) and line.fish.pounds>tuning.lift else "Land it"
+				if not on_deck(hand.point) or line.fish.pounds<=tuning.lift:
+					return "Land it"
+				# They can try. It is no use, and until it is done for it will run.
+				return "Haul it up" if line.fish.mode==Fish.SPENT else ""
 		HOLDING:
 			if line.fish.kind=="old":
 				return "Let it go"
@@ -1107,11 +1110,12 @@ func word_for(line: Line,d: float) -> int:
 		return TURNING
 	if fish.mode==Fish.RUN:
 		return FAR if fish.far else RUNNING
-	if fish.mode==Fish.SPENT and on_deck(line.hand.point) and fish.pounds>tuning.lift:
+	var done: bool = fish.mode==Fish.SPENT or beaten(fish) and near_enough(line)
+	if done and on_deck(line.hand.point) and fish.pounds>tuning.lift:
 		return HEAVY
 	if line.stalled>.4 and not near_enough(line):
 		return EDGE
-	if fish.mode==Fish.SPENT or beaten(fish) and near_enough(line):
+	if done:
 		return BEATEN
 	if line.clock<1.2:
 		return ON
