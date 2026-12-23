@@ -82,6 +82,11 @@ func mine(hand) -> Array          # what only this person is told
 
 Works stand where `making.json` puts them. **Don't edit world tiles**: other sessions are changing them, and a changed tile changes the digest that clients and server must agree on. Check that every place is reachable in `tests/content.gd`.
 
+### Goods
+
+- **One tree, patch, catch or batch gives one grade.** Creatures drop sound goods. Measured in M4: with every good in three grades, a satchel of eight holds a third of what it does today.
+- **Fishing, felling and the forge add plain goods only.** Grades, leanings and makers arrive with M4.
+
 ### Numbers
 
 | Belongs to the planning session | |
@@ -172,6 +177,8 @@ Every package, before it reports:
 - Measure: nearness to the outline, heats used and cracks, for each simulated player.
 
 ## M4 · Goods that remember
+
+*Built and accepted, waiting on its branch. An older build can't open its saves, and the hive is being tested on one, so it goes to `main` when M5 needs it. For M5: crafts get a curve of their own, and a haft is an ordinary stacking good with one id for each lean.*
 
 **Goal.** A satchel can hold *this* axe, made by *these* people, and not only "2 × silk".
 
