@@ -17,18 +17,18 @@ const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 const Wild = preload("res://wild.gd")
 
-# Prototype tuning (docs/decisions.md). Nothing a traveller learns moves any
-# of these: training makes an arrow surer and heavier, never longer.
+# Prototype tuning (docs/decisions.md). Training draws the bow sooner and
+# makes an arrow surer and heavier. It never sends one further.
 const NEAREST := 2.5         # metres, the shortest shot
 const FARTHEST := 9.0        # about what a creature of open country notices from
-const NOCK := .45            # seconds before an arrow can fly at all
-const DRAW := 1.2            # seconds until the bow is fully drawn
+const DRAW := 1.5            # seconds for the whole of it, before any training
+const STANCE := 6.0          # seconds after aiming that the view stays level
 const SPEED := 22.0          # metres a second
 const QUIVER := 20
 const WIDTH := .22           # how near a creature's side counts as meeting it
 const SMALLEST := .3         # and no creature is a smaller mark than this
-const SLACK := .03           # cursor to traveller, in heights of the screen
-const FULL := .38
+const SLACK := .03           # cursor to traveller, in heights of the screen:
+const FULL := .38            # nothing nearer than this, everything beyond that
 const HAND := 1.25           # metres above the ground an arrow leaves from
 const ARCH := .13            # how high it climbs, by how far it goes
 const STEP := .25            # how finely its way is looked over
@@ -39,8 +39,9 @@ var bow := false             # in hand, in place of the sword
 var arrows := QUIVER
 var toward := false          # the trial's other way: shoot at the cursor
 var aiming := false
-var held := 0.0              # seconds the string has been pulled
-var pull := 0.0              # how far back, 0 to 1
+var pull := 0.0              # how far off the cursor is, 0 to 1
+var drawn := 0.0             # metres the bow would send an arrow by now
+var stance := 0.0
 var loosed := 0              # shots so far, for whoever draws or sounds them
 var flights: Array[Dictionary] = []
 var spent: Array[Dictionary] = []
@@ -56,17 +57,18 @@ func begin(e):
 	if aiming or e.player.health<=0:
 		return
 	aiming = true
-	held = 0.0
 	pull = 0.0
+	drawn = 0.0
 	e.motion.velocity = Vector2.ZERO
 
 func lower():
 	aiming = false
-	held = 0.0
 	pull = 0.0
+	drawn = 0.0
 
 # way: from the traveller toward the cursor over the ground. far: how far off
-# it is on the screen, in heights of the screen, so that zoom changes nothing.
+# it is from them on the screen, in heights of the screen, so that zoom changes
+# nothing. Where the button went down never matters, only where the cursor is.
 func point(e,way: Vector2,far: float):
 	if not aiming:
 		return
@@ -74,20 +76,25 @@ func point(e,way: Vector2,far: float):
 	if not way.is_zero_approx():
 		e.player.facing = (way if toward else -way).normalized()
 
-# How far a shot is asked to go, and how far the bow could send it by now.
+# How far a shot is asked to go. The bow is drawn toward that, so a long shot
+# takes longer than a short one, and asking for more takes more drawing.
 func asked() -> float:
-	return lerpf(NEAREST,FARTHEST,pull)
+	return lerpf(NEAREST,FARTHEST,pull) if pull>0 else 0.0
 
-func drawn() -> float:
-	return lerpf(NEAREST,FARTHEST,clampf((held-NOCK)/(DRAW-NOCK),0,1))
+# Metres of it a second. Aim quickens it (training.gd apply).
+static func pace(player) -> float:
+	return FARTHEST*(1.0+player.quick)/DRAW
 
 func reach() -> float:
-	return minf(asked(),drawn())
+	return minf(asked(),drawn)
 
 # Whether letting go now would send an arrow. Back at the traveller, the
 # cursor takes the pull off the string and nothing flies.
 func ready(e) -> bool:
-	return aiming and bow and arrows>0 and held>=NOCK and pull>0 and e.player.balance>=e.player.swing_cost
+	return nocked() and arrows>0 and e.player.balance>=e.player.swing_cost
+
+func nocked() -> bool:
+	return aiming and bow and reach()>=NEAREST
 
 func release(e):
 	if not aiming:
@@ -100,15 +107,16 @@ func release(e):
 		shot.id = loosed
 		shot.gone = 0.0
 		flights.append(shot)
-	elif bow and arrows<=0 and held>=NOCK:
+	elif nocked() and arrows<=0:
 		e.log_event("You are out of arrows. Press Q twice for more.")
-	elif bow and held>=NOCK and pull>0:
+	elif nocked():
 		e.log_event("Too winded to draw. Let your Balance recover.")
 	lower()
 
 func advance(e,dt: float):
+	stance = STANCE if aiming else maxf(0,stance-dt)
 	if aiming:
-		held += dt
+		drawn = minf(asked(),drawn+pace(e.player)*dt)
 	if bow:
 		e.player.exhausted = aiming and arrows>0 and e.player.balance<e.player.swing_cost
 	for shot in flights.duplicate():
@@ -203,6 +211,10 @@ static func first_met(e,shot: Dictionary,from: float,to: float):
 
 # What the line on the ground shows: where it would go if let go of now.
 func sight(e) -> Dictionary:
-	var shot := trace(e.motion,e.motion.point,e.player.facing,reach())
+	var shot := trace(e.motion,e.motion.point,e.player.facing,maxf(STEP,reach()))
 	shot.met = first_met(e,shot,0.0,shot.reach)
 	return shot
+
+# And where it would go once drawn as far as the cursor asks.
+func hoped(e) -> Dictionary:
+	return trace(e.motion,e.motion.point,e.player.facing,maxf(STEP,asked()))

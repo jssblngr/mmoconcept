@@ -7,7 +7,14 @@ const Encounter = preload("res://encounter.gd")
 const Archery = preload("res://archery.gd")
 const Motion = preload("res://motion.gd")
 const Wild = preload("res://wild.gd")
+const Training = preload("res://training.gd")
 const DT := 1.0/60
+# The game with a cursor the test can move: a headless one stays in the corner.
+class Pointed extends "res://coast.gd":
+	var at := Vector2.ZERO
+	func cursor() -> Vector2:
+		return at
+
 var world = Motion.new()
 var fight
 var failures := 0
@@ -68,7 +75,7 @@ func clear_way(from: Vector2,far: float) -> Vector2:
 	return Vector2.LEFT
 
 # Pull straight back from a target, for so long, and let go.
-func shoot(at: Vector2,seconds:=1.3,far:=1.0):
+func shoot(at: Vector2,seconds:=1.6,far:=1.0):
 	fight.archery.begin(fight)
 	fight.archery.point(fight,at.direction_to(world.point),far)
 	for i in roundi(seconds/DT):
@@ -112,7 +119,7 @@ func shots():
 	tick(10)
 	fight.archery.release(fight)
 	check(fight.archery.flights.is_empty() and fight.archery.arrows==Archery.QUIVER and fight.player.balance==fight.player.capacity,"let go too soon and the arrow stays on the string")
-	shoot(world.point+way,1.3,.02)
+	shoot(world.point+way,1.6,.02)
 	check(fight.archery.arrows==Archery.QUIVER,"the cursor back on the traveller takes the shot back")
 	# What the line shows is where it goes.
 	fight.archery.begin(fight)
@@ -126,16 +133,7 @@ func shots():
 	check(fight.archery.flights.is_empty() and fight.archery.spent.size()==1 and is_equal_approx(fight.archery.spent[0].reach,shown.reach),"it comes down where the line said")
 	tick(roundi(Archery.LIES/DT)+2)
 	check(fight.archery.spent.is_empty(),"and is gone in a while")
-	# How far, by how long and how far back.
-	fight.archery.begin(fight)
-	fight.archery.held = Archery.NOCK
-	fight.archery.pull = 1.0
-	check(is_equal_approx(fight.archery.reach(),Archery.NEAREST),"a snap shot barely carries")
-	fight.archery.held = 60.0
-	check(is_equal_approx(fight.archery.reach(),Archery.FARTHEST),"however long it is held, no further than the bow sends it")
-	fight.archery.pull = 0.0
-	check(is_equal_approx(fight.archery.reach(),Archery.NEAREST),"a short pull is a short shot")
-	fight.archery.lower()
+	drawing(way)
 	# Winded, and out of arrows.
 	fight.player.balance = 0.0
 	shoot(world.point+way,.6)
@@ -148,6 +146,53 @@ func shots():
 	s = reset("ReedSouth",1.3)
 	tick(120,world.point.direction_to(s.point),true)
 	check(s.health==s.definition.health,"no swinging a sword that is put away")
+
+# How far, by where the cursor is and how long the bow has been drawn.
+func drawing(way: Vector2):
+	var bow = fight.archery
+	fight.player.quick = 0.0
+	bow.begin(fight)
+	bow.point(fight,way,.5)
+	check(bow.asked()==Archery.FARTHEST and bow.reach()==0,"far off at once asks for all of it, before any drawing")
+	var grew := true
+	var last := 0.0
+	var ticks := 0
+	while bow.reach()<Archery.FARTHEST and ticks<600:
+		bow.point(fight,way,.5)
+		tick()
+		grew = grew and bow.reach()>last
+		last = bow.reach()
+		ticks += 1
+	check(grew and absf(ticks*DT-Archery.DRAW)<.05,"and it grows all the way there (%.2f s)" % (ticks*DT))
+	tick(300)
+	check(bow.reach()==Archery.FARTHEST,"however long it is held, no further than the bow sends it")
+	# Nearer is less, whatever was drawn before, and drawn sooner.
+	bow.point(fight,way,.2)
+	tick()
+	var near: float = bow.reach()
+	check(near<6.5 and near>Archery.NEAREST and near==bow.asked(),"the cursor nearer is a shorter shot (%.1f m)" % near)
+	bow.lower()
+	bow.begin(fight)
+	bow.point(fight,way,.2)
+	check(bow.asked()==near,"the same place asks for the same shot every time")
+	tick(ceili(Archery.DRAW*near/Archery.FARTHEST/DT)+1)
+	check(bow.reach()==near,"and is drawn sooner")
+	# A little drawn and then a lot asked for: the rest has still to be drawn.
+	bow.point(fight,way,.5)
+	tick()
+	check(bow.reach()<near+.2,"flicking the cursor away does not draw the bow")
+	bow.point(fight,way,.01)
+	tick()
+	check(bow.reach()==0 and not bow.ready(fight),"back on the traveller, there is no shot")
+	bow.lower()
+	# Training draws it sooner and sends it no further.
+	var least := INF
+	for ranks in [0,10,50,100,1000]:
+		var p = preload("res://player.gd").new()
+		Training.apply(p,"Fighter",{"Aim":Training.threshold(ranks)})
+		var seconds: float = Archery.FARTHEST/Archery.pace(p)
+		check(seconds<least and seconds>Archery.DRAW/2,"%d ranks of Aim draw it in %.2f s" % [ranks,seconds])
+		least = seconds
 
 func obstacles():
 	reset("ReedSouth",20)
@@ -264,7 +309,7 @@ func limits():
 	var trained := Archery.new()
 	trained.aiming = true
 	trained.pull = 1.0
-	trained.held = 99.0
+	trained.drawn = 99.0
 	check(trained.reach()==Archery.FARTHEST and Archery.FARTHEST<=9.0,"nobody shoots further than nine metres")
 
 func quiet_without_one():
@@ -277,7 +322,10 @@ func quiet_without_one():
 # ------------------------------------------------------------ the scene
 
 func scene():
-	var game = load("res://coast.tscn").instantiate()
+	var game := Pointed.new()         # as coast.tscn puts it together
+	var ears: Node = load("res://audio/soundscape.gd").new()
+	ears.name = "Soundscape"
+	game.add_child(ears)
 	root.add_child(game)
 	await process_frame
 	var bow = game.fight.archery
@@ -300,7 +348,7 @@ func scene():
 	for i in 70:
 		game._physics_process(DT)
 	press(game,MOUSE_BUTTON_RIGHT,true)
-	for i in 80:
+	for i in 100:
 		bow.pull = 1.0
 		game.fight.step(Vector2.ZERO,false,DT)
 		game.present(Vector2.ZERO,DT)
@@ -318,14 +366,12 @@ func scene():
 	game.fight.player.balance = game.fight.player.capacity
 	bow.flights.clear()
 	var size: Vector2 = game.get_viewport().get_visible_rect().size
-	var cursor := InputEventMouseMotion.new()
-	cursor.position = size*.5+Vector2(size.y*.3,0)
-	root.push_input(cursor)
+	game.at = size*.5+Vector2(size.y*.3,0)
 	game.following = true
 	for i in 40:
 		game._physics_process(DT)
 	var ahead: Vector2 = game.motion.velocity.normalized()
-	check(game.motion.velocity.length()>5.0,"running with the cursor ahead (%.1f m/s)" % game.motion.velocity.length())
+	check(game.motion.velocity.length()>5.0 and ahead.dot(game.screen_heading(game.at-size*.5,size.y).normalized())>.99,"running with the cursor ahead (%.1f m/s)" % game.motion.velocity.length())
 	press(game,MOUSE_BUTTON_RIGHT,true)
 	var stood: Vector2 = game.motion.point
 	for i in 80:
@@ -337,6 +383,7 @@ func scene():
 		game._physics_process(DT)
 	check((game.motion.point-stood).dot(ahead)>2.0,"then runs on without another click")
 	game.following = false
+	measured(game,size)
 	# On other figures too: a painted one, a concept one, and back.
 	for look in ["fen_m",1,""]:
 		if look is int:
@@ -360,6 +407,31 @@ func scene():
 	check(not bow.bow and game.hero.bow==null and "Sword" in game.hero.wearing,"Q again, and the sword is back")
 	game.queue_free()
 	await process_frame
+
+# The pull is from the traveller to the cursor, wherever they are on screen
+# and wherever the button went down.
+func measured(game,size: Vector2):
+	var bow = game.fight.archery
+	for lift in [0.0,1.0]:
+		for far in [.15,.45]:
+			for start in [.1,.45]:
+				game.stop()
+				game.vista.lift = lift
+				game.place_camera(game.hero.position)
+				var body: Vector2 = game.camera.unproject_position(game.hero.position+Vector3.UP*.85)
+				game.at = body+Vector2(size.y*start,0)
+				press(game,MOUSE_BUTTON_RIGHT,true)
+				game._physics_process(DT)
+				if start!=far:
+					game.at = body+Vector2(size.y*far,0)
+					game._physics_process(DT)
+				check(absf(bow.asked()-clampf(remap(far,Archery.SLACK,Archery.FULL,Archery.NEAREST,Archery.FARTHEST),0,Archery.FARTHEST))<.1,"lift %.0f, the cursor %.2f off after a click at %.2f asks for %.1f m" % [lift,far,start,bow.asked()])
+	# And a lifted view comes level for an archer, and stays while they stand.
+	for i in 240:
+		game.vista.update(game.motion.point,DT)
+	check(game.vista.lift<.05 and not game.vista.resting(),"the view levels out for an aim (%.2f)" % game.vista.lift)
+	game.stop()
+	game.vista.lift = 0.0
 
 func press(game,button: int,down: bool):
 	var event := InputEventMouseButton.new()

@@ -774,12 +774,17 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - Creatures do not ignore distant hits: that breaks immersion. They notice from further off instead.
 - Weapon ranges stay manageable even with training, and ranged weapons do less damage.
 - A newcomer sniping some enemies at the cost of ammo is fine.
+- After playing it: strength comes from the distance between the character and the cursor, never from where the button went down, so that ranges can be learned.
+- The curve takes time to grow to the distance asked for, and training shortens that time.
 
 **Choices made in building it,** open to change.
 
 - **Range 2.5 to 9 metres.** Nothing trained moves it. Training still makes arrows surer against stronger creatures, and lucky ones heavier.
 - **Aim decides hits.** There is no roll to miss, as a swing has. An arrow still glances off a creature well beyond you, as often as a swing goes wide of one.
-- **Half a blow for the Balance of a whole one,** 31. A full draw takes 1.2 seconds, standing still.
+- **Half a blow for the Balance of a whole one,** 31. The longest shot takes 1.5 seconds to draw untrained, standing still, and shorter ones less in proportion.
+- **Aim shortens the draw,** for now: 1.3 seconds at 10 ranks, 1.0 at 50, 0.9 at 100, and never as little as 0.75. A lesson of its own would be saved with the traveller, and `main` would then refuse that traveller. It would also be sold online, where there is no bow. It can follow when bows are real items.
+- **Asking for more takes more drawing.** Holding a short pull and flicking the cursor away no longer gives a long shot at once.
+- **The view levels out while you aim,** and for six seconds after, as it does in a sword fight. The same pull is then the same distance on the screen everywhere.
 - **It comes for you up to 12 metres past its usual limits,** then gives up, goes home and heals.
 - **No rule against sniping what can't reach you,** as decided. It costs arrows.
 - **Space as well as the right button.** Steering was meant never to need a held button on a trackpad.
@@ -796,6 +801,8 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 | gloam hound | 124 s, 22 arrows, unhurt | lost all 6 |
 | mossback | 57 s, 24 arrows, unhurt | lost all 6 |
 | surf hound, faster than a runner | lost all 6 | lost all 6 |
+
+Those are from the first version. With the 1.5 second draw the bow's rows are the same within three seconds and as many arrows, still unhurt. At 100 ranks of Aim the holt hound takes 35 seconds and the gloam hound 101.
 
 So time and arrows are the whole price of the bow, and both of the hardest wins took more than one quiver. **Open:** what an arrow should cost, whether being bitten should spoil a draw, and whether a pack on real ground is a fair answer to it.
 

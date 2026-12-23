@@ -1342,7 +1342,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Suite | Checks |
 | --- | --- |
-| `tests/archery.gd` | A runner stops dead, turns from the cursor and runs on after. Empty hands only turn. The arrow comes down where the line said. Too soon, winded or out of arrows, nothing flies. Never more than 9 metres. Something solid stops it. Two arrows are one blow. A kill counts as the sword's does. Every sort of creature that is struck answers. No server or client encounter has a bow, and nothing of it is kept with the traveller. The mouse, Space, Q, Esc and R in the real scene, and the whole of a chase: running with the cursor ahead, stopping, shooting behind and running on. |
+| `tests/archery.gd` | A runner stops dead, turns from the cursor and runs on after. Empty hands only turn. The arrow comes down where the line said. The pull is measured from the traveller wherever the button went down, with the view level or lifted. The line grows all the way in the time it should, flicking the cursor away does not draw the bow, and Aim draws it sooner. Too soon, winded or out of arrows, nothing flies. Never more than 9 metres. Something solid stops it. Two arrows are one blow. A kill counts as the sword's does. Every sort of creature that is struck answers. No server or client encounter has a bow, and nothing of it is kept with the traveller. The mouse, Space, Q, Esc and R in the real scene, and the whole of a chase: running with the cursor ahead, stopping, shooting behind and running on. |
 
 **Before the change,** on an untouched copy: route, combat, traveler, hunt, settlement, replay, respawn, `life.sh`, balance, creatures, content, wild, system, danger, facing, hive and ways passed.
 
@@ -1356,7 +1356,13 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Looked at in renders:** the line, the marked creature, an arrow in flight, the bow carried, running and drawn, the grey line and the Keys page. To make the pictures again, run `tests/archery_views.gd`.
 
-**Still for the Mac:** all of how it feels.
+**First playtest on the Mac, 23 December: "feels GREAT!"** With two requests: strength measured from the character, and a draw time that training shortens. [What changed](project-status.md).
+
+**Checked after that change:** route, combat, traveler, hunt, settlement, replay, respawn, `life.sh`, archery (now 117 checks), balance, content, training, teachers, outlook, system, danger, care, satchel, moonstone, creatures, wild, facing, forge, select, `shared.sh` and `online.sh` pass. All but creatures, wild, facing, danger, care, satchel, moonstone, forge, system, select, `shared.sh` and `online.sh` were also run just before it. Putting the two old faults back makes three of the new checks fail, as they should.
+
+**A mistake in the first round, put right.** A headless window has no cursor: it always answers from the top left corner. The chase check therefore ran with the cursor there, and not ahead of the runner as this page implied. It now uses a cursor the test moves (`cursor` in [coast.gd](../game/coast.gd)), and passes.
+
+**Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
 ## 0.56 · The System window
 

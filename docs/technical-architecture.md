@@ -323,6 +323,8 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **It is told three things:** a direction, how far back the string is, and when to let go. That is what a client would send, so the rules can move to the server as they are. Going online needs room for them in the steering packet, and so a new protocol.
 
+**The draw.** `pull` is how far off the cursor is, 0 to 1, and `asked()` turns it into metres. `drawn` grows toward that at `pace(player)`, and `reach()` is what would fly now. `player.quick` comes from Aim in [training.gd](../game/training.gd). The cursor is measured from the traveller on the screen (`from_hero` in [coast.gd](../game/coast.gd)), not from its middle: they differ where [vista.gd](../game/vista.gd) lifts the view.
+
 **What an arrow does** is in [encounter.gd](../game/encounter.gd): `pierce` for the wound and `provoke` for the answer, with the wild creatures' own answers in `Wild.provoke`. Health is counted in whole blows, so half blows wait in `pierced`. `Creature.hurt()` counts them; use it rather than comparing Health.
 
 **What is seen** is in [archery_view.gd](../game/archery_view.gd) (the line and arrows) and [bow.gd](../game/bow.gd). There is no clip for drawing a bow: `raise_bow` in [traveler.gd](../game/traveler.gd) holds both arms out in code, as the torch does.

@@ -29,7 +29,7 @@ const RANKS := {
 	"Endurance":["health","health_limit"],
 	"Poise":["balance","balance_limit"],
 	"Footwork":["balance_per_second","balance_per_second_limit"],
-	"Aim":["accuracy"],
+	"Aim":["accuracy","draw","draw_limit"],
 	"Dodge":["evasion","evasion_limit"],
 	"Force":["extra_damage","extra_damage_limit"],
 	"Renewal":["health_per_second","health_per_second_limit"],

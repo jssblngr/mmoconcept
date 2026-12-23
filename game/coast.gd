@@ -773,10 +773,19 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 			heading = lifted
 	return heading
 
+# A headless window has no cursor of its own, so tests answer for it.
+func cursor() -> Vector2:
+	return get_viewport().get_mouse_position()
+
+# How far the cursor is from the traveller on the screen. They stand at its
+# middle, except where the view is lifted (vista.gd).
+func from_hero() -> float:
+	return cursor().distance_to(camera.unproject_position(hero.position+Vector3.UP*.85))
+
 func _physics_process(dt: float):
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
-	var offset := viewport.get_mouse_position()-size*.5
+	var offset := cursor()-size*.5
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
 	if net:
@@ -791,7 +800,7 @@ func _physics_process(dt: float):
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
 		if fight.archery.aiming:
-			fight.archery.point(fight,heading,offset.length()/size.y)
+			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
 		fight.step(heading,following,dt)
 		motion.carry(making.tow("")*dt)
@@ -1023,7 +1032,7 @@ func present(travel: Vector2, dt: float):
 	age += dt
 	if sights:
 		var archery = fight.archery
-		hero.bow_drawn = clampf(archery.held/archery.DRAW,0,1)*archery.pull if archery.aiming else -1.0
+		hero.bow_drawn = archery.reach()/archery.FARTHEST if archery.aiming else -1.0
 		hero.bow_loaded = archery.arrows>0
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)

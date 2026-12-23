@@ -10,6 +10,7 @@ const READY := Color("ffedb8")
 const MARKED := Color("ff9d4d")     # something is standing in its way
 const IDLE := Color("b9bbb4")       # not drawn yet, winded or out of arrows
 const SEGMENTS := 26
+const SHOWN := 1.0                  # metres drawn before its own line is seen
 const TAIL := 1.5                   # metres of streak behind an arrow
 
 var lines := ImmediateMesh.new()
@@ -56,21 +57,24 @@ func sight(fight):
 	paint.a = .95 if good else .55
 	if archery.pull<=0:
 		return
-	# Where the pull asks for, until the bow is drawn that far.
-	if archery.asked()>shot.far+.1 and archery.arrows>0:
-		var motion = fight.motion
-		var p: Vector2 = shot.from+shot.way*archery.asked()
-		ring(Vector3(p.x,motion.height_at(p),-p.y),.22,Color(IDLE,.5))
+	# The whole of the shot is there from the first moment, faint: where the
+	# cursor asks for. The bright one grows along to it as the bow is drawn.
+	if archery.asked()>archery.reach()+.05:
+		var hoped: Dictionary = archery.hoped(fight)
+		var way := along(hoped,hoped.reach)
+		var able: bool = archery.arrows>0 and not fight.player.exhausted
+		var faint := READY if able else IDLE
+		ribbon(way,Color(faint,.15),Color(faint,.55),.05)
+		ring(way[way.size()-1],.30,Color(faint,.65))
+	if archery.reach()<SHOWN:
+		return
 	var stop: float = shot.reach
 	if shot.met:
 		# Down onto its body, not to where the shot passes over its head.
 		stop = clampf((shot.met.point-shot.from).dot(shot.way),.6,shot.reach)
 		shot.far = stop
 		shot.low = fight.motion.height_at(shot.met.point)+.45
-	var first := .55                # clear of the hands
-	var points := PackedVector3Array()
-	for i in SEGMENTS+1:
-		points.append(Archery.place(shot,lerpf(minf(first,stop*.5),stop,i/float(SEGMENTS))))
+	var points := along(shot,stop)
 	ribbon(points,Color(paint,.15),paint,.055)
 	var foot := points[points.size()-1]
 	if shot.met:
@@ -81,6 +85,13 @@ func sight(fight):
 		ring(foot,.16,paint)
 	else:
 		ring(foot,.30,paint)
+
+# Its way as far as there, from just clear of the hands.
+func along(shot: Dictionary,stop: float) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	for i in SEGMENTS+1:
+		points.append(Archery.place(shot,lerpf(minf(.55,stop*.5),stop,i/float(SEGMENTS))))
+	return points
 
 func fly(archery):
 	var live := {}

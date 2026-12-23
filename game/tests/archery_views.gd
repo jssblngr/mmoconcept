@@ -31,8 +31,14 @@ func run():
 	go(3)
 	for i in 10: await process_frame
 	# in play: the line on a bristleback, at the usual distance
+	# growing out to where the cursor asks for: at once, part way and there
+	var back: Vector2 = s.point.direction_to(scene.motion.point)
 	scene.fight.archery.begin(scene.fight)
-	go(78,.95,s.point.direction_to(scene.motion.point))
+	go(2,.95,back)
+	await snap("draw_begun")
+	go(40,.95,back)
+	await snap("draw_part")
+	go(60,.95,back)
 	await snap("aim_marked")
 	scene.fight.archery.release(scene.fight)
 	go(5)
@@ -46,7 +52,7 @@ func run():
 	go(25,-1.0,Vector2.ZERO,Vector2(-.8,-.5))
 	await snap("run_front")
 	scene.fight.archery.begin(scene.fight)
-	go(90,1.0,Vector2(.6,.8))
+	go(100,1.0,Vector2(.6,.8))
 	await snap("draw_front")
 	scene.fight.archery.point(scene.fight,Vector2(-1,.3),.38)
 	go(30,1.0,Vector2(-1,.3))
