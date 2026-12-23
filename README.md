@@ -36,7 +36,7 @@ Solo Healers can ask to practise on Sella’s hand. Click past her and keep stee
 
 1. Sign into GitHub Desktop. Choose **File → Clone Repository → URL** and enter `https://github.com/jssblngr/mmoconcept.git`. Choose a new local folder such as `~/Developer/mmoconcept` outside iCloud Drive. Keep any edited ZIP copy separate until you have transferred your changes.
 2. Confirm **Current Branch** is `main`. In Godot Project Manager, import `game/project.godot` from that clone once. Check the path if another copy is listed.
-3. For each update, stop play with **F8**, save and close the project. In GitHub Desktop choose **Fetch origin**, then **Pull origin** if offered. Reopen the same Godot project and press **F5**. The standalone app and old ZIP copies stay unchanged.
+3. For each update, stop play with **F8**, save and close the project. In GitHub Desktop choose **Fetch origin**, then **Pull origin** if offered. Reopen the same Godot project, wait for the import bar to finish and press **F5**. If the game opens on a page saying Godot has not finished importing, quit Godot, open the project again and let the bar finish. The standalone app and old ZIP copies stay unchanged.
 
 For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
 

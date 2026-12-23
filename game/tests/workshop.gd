@@ -35,6 +35,7 @@ func _initialize():
 
 func run():
 	committed()
+	imports()
 	mistakes()
 	blocking()
 	heights()
@@ -106,6 +107,23 @@ func mentions(lines: Array,parts: Array) -> bool:
 		if parts.all(func(p): return p in line):
 			return true
 	return false
+
+# F5 straight after a pull: files Godot has not imported yet are named, and a
+# finished checkout is left alone.
+func imports():
+	var Boot = load("res://boot.gd")
+	check(Boot.waiting().is_empty(),"everything here is imported")
+	var folder := "user://imports/art/"
+	DirAccess.make_dir_recursive_absolute(folder)
+	for name in ["done.glb","new.glb"]:
+		FileAccess.open(folder+name,FileAccess.WRITE).store_string("model")
+		var record := ConfigFile.new()
+		record.set_value("deps","dest_files",[folder+name+".scn"])
+		record.save(folder+name+".import")
+	FileAccess.open(folder+"done.glb.scn",FileAccess.WRITE).store_string("imported")
+	# Its source has gone, so nothing asks for it.
+	DirAccess.copy_absolute(folder+"new.glb.import",folder+"gone.glb.import")
+	check(Boot.waiting("user://imports")==["user://imports/art/new.glb"],"only the file still to import is named")
 
 func mistakes():
 	var key := Vector2i(20,20)
