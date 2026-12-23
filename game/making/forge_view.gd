@@ -494,7 +494,11 @@ func fly(dt: float):
 		if s[6]:
 			s[0] += s[1]*dt
 			s[1] *= 1-dt*.9
-			puff(batch,s[0],right,up,s[5]*(1+age*2.2),Color(s[4],s[4].a*(1-age)*minf(1,age*8)),1)
+			# Hiding nothing at all would mean it is light (forge_air.gdshader), and
+			# the last wisp would flash white.
+			var hides: float = s[4].a*(1-age)*minf(1,age*8)
+			if hides>.01:
+				puff(batch,s[0],right,up,s[5]*(1+age*2.2),Color(s[4],hides),1)
 		else:
 			s[0] += s[1]*dt
 			s[1].y -= 6.5*dt
