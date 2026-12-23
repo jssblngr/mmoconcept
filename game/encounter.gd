@@ -55,6 +55,10 @@ class Creature:
 	var wasted := 0.0
 	var drew := {}
 	var nips := {}
+	# Whom it felled and how hard the blow was, until they rise, and how
+	# much each Healer has earned by raising them (world.gd credit_raise).
+	var felled := {}
+	var raisers := {}
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
@@ -118,6 +122,8 @@ class Creature:
 		wasted = 0.0
 		drew.clear()
 		nips.clear()
+		felled.clear()
+		raisers.clear()
 
 	func reset_patrol():
 		patrol_goal = home
@@ -814,5 +820,7 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 						s.bites[who] = {"tick":tick,"aid":{}}
 					s.bites[who].tick = tick
 			if player.health<=0:
+				if who:
+					s.felled[who] = player.blow
 				motion.velocity = Vector2.ZERO
 				return

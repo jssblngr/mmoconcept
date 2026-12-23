@@ -1294,6 +1294,8 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s t
 | Landing | A Fighter's training reaches every creature. A wayfarer finds each harder than the last, and never hopeless. Nothing near home is harder. |
 | Wayfarers | Never near a Fighter of the same ranks, and further from it with time. Their raising is worth more to a group than their blows. |
 | Credit | One blow beside a veteran pays for one blow. Friends a little apart lose nothing. Two newcomers who bring something down themselves learn it all. |
+| Raising | Teaches part of the creature's lesson, more for a harder blow, once it has fallen, and never more than one lesson of it. |
+| No farming | Five minutes of bites and mending, repeated falls, waiting, and newcomers behind strong friends earn nothing extra. |
 | Helping | Pays only a veteran who guards or mends a companion that shares with them, once per creature, and far less than hunting. |
 | `-- years` | Projects a life of play. The two paths stay within a quarter of each other and are still learning after five years. |
 
@@ -1318,6 +1320,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 `satchel` passes too.
 
 **All of them again on 23 December,** after making dangerous creatures harder to hit. The first version failed `combat`, `replay`, `granary` and `group`, because it was too hard on beginners. The finished one passes all four with their expectations unchanged.
+
+**And once more the same day,** after raising began to teach: the same suites and tools pass.
 
 **Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13). **Not run:** tests that need a display. Nothing visual changed.
 

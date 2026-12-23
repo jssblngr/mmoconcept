@@ -11,6 +11,7 @@ const Party = preload("res://tests/party.gd")
 const World = preload("res://world.gd")
 const Motion = preload("res://motion.gd")
 const Encounter = preload("res://encounter.gd")
+const Care = preload("res://care.gd")
 const Training = preload("res://training.gd")
 const Map = preload("res://world/map.gd")
 const Book = preload("res://wardrobe.gd")
@@ -70,6 +71,8 @@ func _initialize():
 		beyond()
 		helping()
 		nips()
+		raising()
+		no_farming()
 	print("Balance failures ",failures)
 	quit(1 if failures else 0)
 
@@ -445,6 +448,152 @@ func helping():
 	# Five newcomers at once still teach a veteran less than hunting does.
 	var hunting: float = Encounter.FORMS.lichen_mossback.xp
 	check(own*2<hunting*.5,"helping is small beside hunting (%d for a bristleback, %d for a lichen mossback)" % [own,hunting])
+
+# Lay someone out as this creature's doing, and raise them by hand.
+func lay(at: Dictionary,who: String,blow: float):
+	var p = at.w.people[who].fight.player
+	p.health = 0
+	p.blow = blow
+	p.lain = 0
+	p.hands.clear()
+	at.s.felled[who] = blow
+	at.w.people[who].last_health = 0.0
+
+func lift(at: Dictionary,healers: Array,who: String) -> bool:
+	var w = at.w
+	var down = w.people[who]
+	for g in healers:
+		g.fight.player.spirit = g.fight.player.spirit_max
+		g.fight.motion.point = down.fight.motion.point+Vector2(-.82,0)
+	for i in 60:
+		for g in healers:
+			g.direction = Vector2.RIGHT
+			g.active = true
+			w.offer(g)
+		if down.fight.player.health>0:
+			for g in healers:
+				g.fight.care.release()
+			w.up_again(down)
+			return true
+	return false
+
+# Raising after a fight teaches what the creature would have, more for a
+# harder blow, and never twice (0.48).
+func raising():
+	var kit := {"Fitness":5,"Mending":3,"Raising":6}
+	var full := 0
+	for case in ["light","deep","lain","mended","twice","two down","alive","never fell","departed","veteran"]:
+		var at := yard("bristleback",{"Kit":["Fighter",NOVICE],"Ash":["Fighter",NOVICE],"Orla":["Healer",VETERAN if case=="veteran" else kit]})
+		var w = at.w
+		var s = at.s
+		var orla = w.people.Orla
+		if case=="veteran":
+			orla.book.lessons["Raising"] = Training.threshold(6)
+			orla.book.apply_training()
+		full = orla.book.gain_for(s.definition)
+		var deep: float = Training.RAISING.learn_whole
+		if case=="mended":
+			s.contributors["Orla"] = w.tick
+		lay(at,"Kit",deep if case in ["deep","alive","twice","never fell","veteran","departed"] else Training.RAISING.light)
+		if case=="two down":
+			lay(at,"Ash",deep)
+		if case=="alive":
+			check(lift(at,[orla],"Kit") and learned(at,"Orla")==0,"a raise pays nothing while the creature stands")
+		if case=="never fell":
+			for i in 5:
+				check(lift(at,[orla],"Kit"),"raised again")
+				lay(at,"Kit",deep)
+			check(learned(at,"Orla")==0,"falling again and again to a creature nobody fells teaches nothing")
+			s.forget_fight()
+			check(lift(at,[orla],"Kit") and learned(at,"Orla")==0,"nor once it has gone home")
+			continue
+		land(at,"Ash",s.health)
+		var before := learned(at,"Orla")
+		if case=="departed":
+			w.action(w.people.Kit,1,"return","","")
+			check(w.people.Kit.fall.is_empty(),"home by the font, there is nothing left to raise")
+			continue
+		if case=="lain":
+			w.people.Kit.fight.player.lain = 240
+		if case!="alive":
+			check(lift(at,[orla],"Kit"),"raised (%s)" % case)
+		if case=="twice":
+			lay(at,"Kit",deep)
+			lift(at,[orla],"Kit")
+		if case=="two down":
+			w.people.Kit.fight.motion.point += Vector2(0,6)
+			check(lift(at,[orla],"Ash"),"and the second")
+		var got := learned(at,"Orla")
+		match case:
+			"light","lain":
+				check(absi(got-roundi(full*Training.RAISING.learn_light))<=1 and Training.RAISING.learned in orla.fight.events,"a light fall teaches part of it, however long they lay (%s: %d of %d)" % [case,got,full])
+			"veteran":
+				check(full==0 and got==0,"what I have outgrown teaches nothing by falls either")
+			"mended":
+				check(before==full and got==full,"mending and raising pay one lesson between them (%d of %d)" % [got,full])
+			_:
+				check(absi(got-full)<=1,"never more than one lesson of a creature (%s: %d of %d)" % [case,got,full])
+
+	# Far above them, a trained hand learns from the fall it reached; newcomers
+	# who only reach it together learn next to nothing.
+	for case in ["trained","newcomers","untaught"]:
+		var hand: Dictionary = {"Fitness":3,"Mending":3,"Raising":6} if case!="newcomers" else {"Fitness":1}
+		var at := yard("gloam_hound",{"Kit":["Fighter",FRIEND],"Ash":["Fighter",VETERAN if case=="untaught" else FRIEND],"Orla":["Healer",hand],"Reed":["Healer",hand],"Wren":["Healer",hand]})
+		var orla = at.w.people.Orla
+		var part: float = orla.book.grasp_of(at.s.definition)
+		var whole: int = orla.book.gain_for(at.s.definition)
+		lay(at,"Kit",28.0)
+		if case=="untaught":
+			at.w.people.Ash.book.lessons["Force"] = Training.threshold(4000)
+		land(at,"Ash",at.s.health)
+		check(part<.2,"far above them (%.2f)" % part)
+		check(lift(at,["Orla","Reed","Wren"].slice(0,3 if case=="newcomers" else 1).map(func(n): return at.w.people[n]),"Kit"),"raised (%s)" % case)
+		var got := learned(at,"Orla")
+		match case:
+			"trained":
+				check(absi(got-roundi(whole*Care.raise_worth(28)))<=1,"a trained raise is their own work (%d of %d)" % [got,whole])
+			"newcomers":
+				check(got<=whole*.2,"newcomers cannot rise on a strong friend's falls (%d of %d)" % [got,whole])
+			"untaught":
+				check(got==0,"nor can anyone when a veteran did the killing (%d)" % got)
+
+# The endless loop: a Fighter who stands and is bitten for five minutes while
+# a Healer mends. Nothing for either until it falls, then one lesson each.
+func no_farming():
+	var at := yard("bristleback",{"Kit":["Fighter",VETERAN],"Orla":["Healer",{"Fitness":5,"Mending":3,"Spirit":4,"Flow":4}]})
+	var w = at.w
+	var s = at.s
+	var kit = w.people.Kit
+	var orla = w.people.Orla
+	kit.fight.motion.point = HERE
+	var restored := 0.0
+	var wounds := 0
+	for i in 5*60*60:
+		s.point = HERE+Vector2(1.0,0)
+		s.alert = true
+		s.quarry = "Kit"
+		s.health = s.definition.health
+		orla.fight.motion.point = HERE+Vector2(-.82,0)
+		orla.fight.player.spirit = orla.fight.player.spirit_max
+		orla.fight.player.health = orla.fight.player.vitality
+		kit.fight.motion.point = HERE
+		w.steer(kit,kit.sequence+1,Vector2.ZERO,false)
+		w.steer(orla,orla.sequence+1,Vector2.RIGHT,true)
+		w.step()
+		restored += orla.fight.care.last_amount
+		if s.contributors.get("Orla",-1)==w.tick:
+			wounds += 1
+	check(restored>300 and wounds>=10,"a long loop of wounds was mended (%d Health, %d wounds)" % [restored,wounds])
+	check(learned(at,"Orla")==0 and learned(at,"Kit")==0,"and taught nobody anything")
+	w.join("Ash",9)
+	var ash = w.people.Ash
+	ash.book.file = ""
+	ash.set_meta("initial",ash.book.practice)
+	ash.fight.motion.point = s.point
+	s.contributors["Orla"] = w.tick
+	var one: int = orla.book.gain_for(s.definition)
+	land(at,"Ash",s.health)
+	check(learned(at,"Orla")<=one and learned(at,"Orla")>0,"when it falls there is one lesson of it, not %d (%d of %d)" % [wounds,learned(at,"Orla"),one])
 
 # Several small bites make a wound a Healer can earn by closing.
 func nips():

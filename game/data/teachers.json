@@ -70,7 +70,7 @@
 		"most": 0.85
 	},
 	"raising": {
-		"about": "How deep a fall a Healer can raise someone from. A fall's depth is the blow that felled them, deepening by deepen_per_minute for every minute they lie there, up to deepest. One Healer raises a fall no deeper than light plus their Raising (ranks: depth per rank) plus per_mending for each rank of Mending. Healers pressing the same fallen traveller within together seconds of each other add helpers of each other's reach beyond the strongest. A raise costs cost Spirit plus cost_per_depth for every point of depth beyond light. Lines: beyond (to a Healer who cannot reach), almost (to a Healer who nearly can: another Healer's hand would do it), wait (to the fallen when a Healer nearby could raise them), alone (to the fallen when nobody nearby could), depart (the fallen's reminder that E returns them). No numbers in lines.",
+		"about": "How deep a fall a Healer can raise someone from. A fall's depth is the blow that felled them, deepening by deepen_per_minute for every minute they lie there, up to deepest. One Healer raises a fall no deeper than light plus their Raising (ranks: depth per rank) plus per_mending for each rank of Mending. Healers pressing the same fallen traveller within together seconds of each other add helpers of each other's reach beyond the strongest. A raise costs cost Spirit plus cost_per_depth for every point of depth beyond light. Lines: beyond (to a Healer who cannot reach), almost (to a Healer who nearly can: another Healer's hand would do it), wait (to the fallen when a Healer nearby could raise them), alone (to the fallen when nobody nearby could), depart (the fallen's reminder that E returns them), learned (to a Healer who learned by raising). What a raise teaches (world.gd credit_raise): the creature that felled them pays, never the fall itself. It pays only once it has fallen too, and at most once in all to each Healer, whether for blows, mending or raising. A blow no harder than light teaches learn_light of what the creature would, one of learn_whole or more teaches all of it. Time spent lying there doesn't count. No numbers in lines.",
 		"light": 14,
 		"per_mending": 0.1,
 		"deepen_per_minute": 4,
@@ -79,6 +79,9 @@
 		"together": 0.6,
 		"cost": 32,
 		"cost_per_depth": 0.5,
+		"learn_light": 0.5,
+		"learn_whole": 34,
+		"learned": "You learn by raising them.",
 		"beyond": "Too deep for your hands. Advise them to return.",
 		"almost": "Nearly. Another healer’s hand would reach them.",
 		"wait": "A healer near could still reach you.",

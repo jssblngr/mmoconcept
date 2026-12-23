@@ -71,11 +71,43 @@ Ranks completed are added up by weight, `W`: attack skills 1, defence and Aim 0.
 ### Who learns from a kill
 
 - **Only the part fought by people it could still teach.** If a veteran deals half the blows, everyone learns half. Friends up to two steps apart never hold each other back.
-- **Far above you** (6 to 10 steps) a creature teaches only as far as your own blows reached. Half of them earns it all. A strong friend cannot carry a newcomer.
+- **Far above you** (6 to 10 steps) a creature teaches only as far as your own blows reached. Half of them earns it all. A strong friend cannot carry a newcomer. A raise you could do alone counts as your own work too, see [below](#what-raising-teaches).
 - **The helping hand.** A traveller who has outgrown a creature still learns from it if a companion who shares with them learns, they stand within 24 m, and they drew its bites or mended or raised that companion. The share then reaches them in full, plus 15% of what the companion learned, once per creature.
 - **So a veteran helps by guarding and mending, not by killing.** The log says "You learn by helping." or, at most once every five minutes, "They would learn more from their own blows."
 - **It stays smaller than hunting.** The test fails if helping with two bristlebacks pays even half of what one creature at the veteran's own level does.
 - **Many small bites count** toward the eight Health that opens a Healer's claim. Before, only one large bite did.
+
+### What raising teaches
+
+**The creature pays, never the wound.** What a Healer earns is a part of one creature's lesson. It comes only once that creature has fallen, and each Healer has at most one lesson of each creature, whether for blows, mending, raising or all three.
+
+- **During the fight** a raise counts like mending, as before, and is paid when the creature falls.
+- **After the fight** a raise is paid at once, if the creature that felled them is dead. The log says "You learn by raising them."
+- **A harder blow teaches more.** A felling blow of 14 or less is worth half the lesson, rising to all of it at 34. Time spent lying there makes a raise dearer but teaches nothing extra, so nobody gains by waiting.
+- **Mending first is never worse.** At your own level, eight Health mended in the fight already earns the whole lesson, so a Healer gains nothing by letting a friend fall.
+- **From a creature far above you** it is your own work if your hand alone could have reached the fall. Several untrained hands together learn no more than they could before.
+
+| Tried as an exploit | What it pays |
+|---|---|
+| A Fighter stands and is bitten for five minutes while a Healer mends | nothing to either, then one ordinary lesson when the creature falls |
+| A Fighter falls again and again to the same creature, raised each time | nothing while it lives, nothing if it goes home |
+| Waiting for a fall to deepen | nothing extra |
+| Raising after having mended in the same fight | nothing extra |
+| A veteran does the killing | nothing |
+| One Healer with four ranks of Raising follows two Fighters of 150 ranks to three gloam hounds | about 3,000 an hour, less than the 4,500 to 5,700 a Healer that new earns hunting alone |
+| Three new Healers do the same and press together | about 1,600 an hour each, as before. The first version paid 4,500 |
+
+The Healer's part of what a Fighter learned, 32 fights a row:
+
+| Fight | Before | Now |
+|---|---:|---:|
+| Two gloam hounds, 60 ranks, mending and raising | 19% | 42% |
+| The same, only raising | 7% | 32% |
+| The same, a wayfarer with ten ranks of Raising | 27% | 48% |
+| Three gloam hounds, 150 ranks, mending and raising | 89% | 92% |
+| Three black bristlebacks, 100 ranks, only raising | 33% | 36% |
+
+The [projected years](#ranks-over-years-of-play) did not move at all, because groups there hunt at their own level, where mending already paid in full. Values are under `raising` in teachers.json.
 
 ### Country opens slowly
 
@@ -131,9 +163,9 @@ A Fighter is still the stronger alone. A Healer is worth more to a group:
 |---|---:|---:|---:|---:|
 | Three black bristlebacks, 100 | 13% | 100% | 88% | 85% |
 | Three gloam hounds, 150 | 0% | 75% | 63% | 99% |
-| Two gloam hounds, 60 | 25% | 75% | 50% | 18% |
+| Two gloam hounds, 60 | 25% | 75% | 50% | 36% |
 
-The last row is the known weak spot. When a fight is short and the Healer mostly raises people afterwards, they learn little. Each restored point counts once (0.42.1), which I left alone.
+The last row was the weak spot, at 18%. I had blamed raising after the fight. The larger cause was that a creature far above you paid only for blows, and a Healer lands few. [Raising now counts as their own work](#what-raising-teaches). Mending there still counts only as far as they can grasp.
 
 ### Does a Healer help by fighting?
 

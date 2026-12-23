@@ -92,7 +92,7 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 - **Conditions.** `requires` can hold `company` (how many other travellers must stand within 6 m), `standing` (hidden combat standing), `carrying` (an item id that must be in the satchel), or `trained_with` (a teacher id) with `trained_ranks`. A teacher with a condition needs `lines.refuse`: what they say instead of teaching. Don't state the rule in it.
 - **Caps.** `caps` gives a skill's most ranks, for example `{"Pathfinding": 6}`.
 - **Numbers of a skill.** Under `"ranks"`, what the first rank adds and, for most skills, the `_limit` that later ranks lean toward but never pass ([curve](economy.md#every-rank-helps-each-a-little-less)). Dodge, Force, Fury and Houndlore use their limits too. Under `"standing"`, its weight.
-- **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen) and `untraining` (who unteaches, the share lost, the price, every line).
+- **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen, and since 0.48 what a raise teaches: `learn_light` is the part of the creature's lesson for a blow no harder than `light`, all of it from `learn_whole`) and `untraining` (who unteaches, the share lost, the price, every line).
 - **The ledger words.** The ledger's words (*Fresh materials, Begun, Well along, Last lesson, Spent, Mastered*) are in [wardrobe.gd](../game/wardrobe.gd) `BANDS`; changing how many there are needs a programmer.
 
 **Needs code:** a new skill name (the game must be told what it does), a new kind of condition, a new kind of rank effect, and a new concealed way's behaviour beyond "passable with Pathfinding rank N" (a way marker on a tile needs no code).

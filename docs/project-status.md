@@ -11,13 +11,14 @@
 - **Healers can grow alone** to about 650 ranks, and are worth more to a group than a third Fighter.
 - **Dangerous creatures are harder to hit** without Aim and Force. Fighters hardly notice. Healers and wayfarers miss more the farther they go, and help a group most by mending and raising. Nothing changed near Pebblewick.
 - **No carrying.** You learn from the part of a fight that people at your level fought. One blow beside a veteran no longer pays in full.
+- **Raising teaches,** more for a harder blow, once the creature that did it has fallen too. [Being hurt or felled over and over earns nothing](economy.md#what-raising-teaches).
 - **A helping hand.** If a companion shares with you, guard or mend them in country you have outgrown and you learn a little too.
 - **Travellers keep every rank and possession,** but are weaker than before with the same ranks. Varn now asks for about 50 ranks.
 - **Pace, projected:** 30 to 60 ranks on the first evening, about 630 to 840 after a year at five hours a week, 1,340 to 1,500 after five. Someone always alone reaches about 290 to 340, then 520 to 590. [All the numbers](economy.md#048--growing-over-years).
 
 **Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares). A wayfarer is [a healer, not a fighter](decisions.md#creator-direction-a-wayfarer-is-a-healer-not-a-fighter).
 
-**Two questions for you** are in [decisions](decisions.md#048--growing-over-years): Varn, and Healers in short fights.
+**One question for you** is in [decisions](decisions.md#048--growing-over-years): Varn.
 
 **Mac playtest route (about 15 minutes, by day; F3 shows your position).**
 1. In GitHub Desktop switch to the branch `claude/upbeat-keller-ry2agg`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.

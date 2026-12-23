@@ -583,10 +583,19 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 - **Helping is guarding and mending.** It pays a little, only when the companion has chosen to share with the helper, and only in country the helper has outgrown.
 - **A Healer alone can grow,** more slowly than a Fighter, and is worth more than a third Fighter in a group.
 
-**Questions for the creator.**
+**Question for the creator.**
 
 1. **Should Varn wait for about 50 ranks?** He used to teach after about six.
-2. **Should a Healer who raises people after a short fight learn from it?** Today they learn little. I suggest that raising a companion who fell in the fight, within a minute of its end, should count.
+
+### Creator direction: raising teaches as mending does
+
+**Creator direction, 23 December.** Raising should probably count for learning as much as mending does. Someone more critically hurt takes more effort and so teaches more. Be careful with both: a Fighter could keep taking damage while a Healer mends for endless experience. That is why healers in Clan Lord earned mostly through shares.
+
+**Built in 0.48.** The endless loop cannot happen, because [the creature pays, never the wound](economy.md#what-raising-teaches): only once it has fallen, and one lesson at most for each Healer. That was already so for mending, and raising now follows it. A harder felling blow teaches more, up to the whole lesson. Tests hold each exploit shut.
+
+- **I was wrong about the cause.** I had said Healers learn little from short fights because raising afterwards didn't count. Counting it alone changed nothing in the case I had shown. The cause was my own rule against carrying, which measures a person's part in blows. Raising a fall that your hand alone could reach is now your own work as well.
+- **Left alone: mending against creatures far above you.** It still counts only as far as the Healer can grasp. At one's own level mending already pays in full, and loosening this would make carrying easier.
+- **Shares keep their place.** They remain the way to thank a Healer whose friends hunt far beyond them, and for Scholars.
 
 ### Creator direction: a wayfarer is a healer, not a fighter
 

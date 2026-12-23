@@ -20,6 +20,8 @@ var self_active := false
 var flowing := false
 var last_amount := 0.0
 var raised := false
+# The fights whose hands were needed for the last raise.
+var lifted := []
 var holding := false
 var practice_patient
 
@@ -161,6 +163,7 @@ func transfer(f,patient,dt: float) -> bool:
 	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
 	if raising:
 		amount = 20
+		lifted = [f.get_instance_id()] if p.raise_depth+1e-9>=depth(ally) else ally.hands.keys()
 	var cost := cost_of_raise if raising else amount*per_hp
 	var toll := 5.0 if raising else amount*HEALTH_PER_HP
 	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
@@ -193,6 +196,12 @@ static func depth(p) -> float:
 	if p.health>0:
 		return 0.0
 	return minf(RAISING.deepest,p.blow+RAISING.deepen_per_minute*p.lain/60.0)
+
+# How much of a creature's lesson raising someone it felled is worth: the
+# harder the blow, the more. How long they lay is left out, so that nobody
+# learns by waiting.
+static func raise_worth(blow: float) -> float:
+	return clampf(remap(blow,RAISING.light,RAISING.learn_whole,RAISING.learn_light,1.0),RAISING.learn_light,1.0)
 
 static func raise_cost(d: float) -> float:
 	return RAISING.cost+RAISING.cost_per_depth*maxf(0,d-RAISING.light)

@@ -583,12 +583,14 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"raising","the file")
 	var where := "raising"
-	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth"]
-	var lines := ["beyond","almost","wait","alone","depart"]
-	c.only(d,["about"]+numbers+lines,where)
+	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
+	var lines := ["beyond","almost","wait","alone","depart","learned"]
+	c.only(d,["about","learn_light"]+numbers+lines,where)
 	var out := {}
 	for key in numbers:
 		out[key] = c.number(d,key,where,0.0,1000.0)
+	# More than one and letting friends fall would pay better than mending.
+	out.learn_light = c.number(d,"learn_light",where,0.0,1.0)
 	for key in lines:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):

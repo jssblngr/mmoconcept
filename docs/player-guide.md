@@ -180,6 +180,8 @@ Sharing gives a small part of what you learn to a companion. It takes from your 
 
 You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
 
+A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. The harder the blow that felled your companion, the more there is to learn from raising them.
+
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
 If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
