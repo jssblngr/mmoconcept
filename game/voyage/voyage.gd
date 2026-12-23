@@ -36,26 +36,28 @@ enum {WAKE,MESS,BARBER,CAPTAIN,RATS,REPORT,BUNK,PORT}
 # leaving is asked about.
 const SHUT := [["mess","passage","barber","stair","stores"],["passage","barber","stair","stores"],["stair","stores"],["stores"],[],[],[],[]]
 # Where someone finds themselves on coming back to it: place aboard.
-const RESUME := [Vector2(-1.75,-11.3),Vector2(0,-7.95),Vector2(-.3,.7),Vector2(-.5,4.4),Vector2(-.7,6.3),Vector2(-.7,6.3),Vector2(0,-7.95),Vector2(-1.75,-11.3)]
+const RESUME := [Vector2(-2.9,-17.2),Vector2(0,-10.4),Vector2(-1.6,1.9),Vector2(-.6,6.4),Vector2(.9,16.9),Vector2(.9,16.9),Vector2(0,-10.4),Vector2(-2.9,-17.2)]
 # The hour at sea, by stage. In port it is the world's.
 const HOURS := [7.4,7.9,8.8,10.0,11.2,12.6,13.4,0.0]
 # The mess at breakfast: where each stands, what they look at when nothing is
 # going on (a person, or a place), and what they have in hand.
 const TABLE := {
-	"human": [Vector2(-1.30,-4.55),"elf","mug"],
-	"elf": [Vector2(-1.30,-3.05),"human",""],
-	"dwarf": [Vector2(1.30,-4.55),"zo","mug"],
-	"zo": [Vector2(1.34,-3.00),"dwarf",""],
-	"halfling": [Vector2(2.25,-.12),"thoom","bread"],
-	"thoom": [Vector2(1.10,.28),"halfling","mug"],
-	"fen": [Vector2(-2.75,.45),Vector2(-.5,-2.6),"bread"],
+	"human": [Vector2(-2.75,-5.20),"elf","mug"],
+	"elf": [Vector2(-2.75,-3.20),"human",""],
+	"dwarf": [Vector2(2.75,-5.20),"zo","mug"],
+	"zo": [Vector2(2.80,-3.05),"dwarf",""],
+	"halfling": [Vector2(3.90,.55),"thoom","bread"],
+	"thoom": [Vector2(2.05,.75),"halfling","mug"],
+	"fen": [Vector2(-3.90,.95),Vector2(-.5,-3.2),"bread"],
 }
-const CHAIR := Vector2(2.55,5.50)
-const WHEEL := Vector2(.0,-10.42)
+const CHAIR := Vector2(3.9,7.15)
+const WHEEL := Vector2(.0,-15.27)
+const BEDSIDE := Vector2(-3.2,-18.2)
 const REACH := 1.95          # how near you speak to somebody
 const SOLID := .50
-const RATS_AT := [Vector2(-1.5,9.1),Vector2(1.7,9.0),Vector2(-1.0,11.4),Vector2(1.2,10.7),Vector2(.2,11.9),Vector2(-2.0,10.1),
-	Vector2(2.0,9.9),Vector2(.5,9.3),Vector2(-.4,10.3),Vector2(1.6,8.3),Vector2(-1.9,8.3),Vector2(.4,10.9)]
+# All down the hold, so that clearing it means crossing it.
+const RATS_AT := [Vector2(1.0,6.0),Vector2(-2.6,2.4),Vector2(3.8,-1.6),Vector2(-3.8,-5.0),Vector2(2.8,-8.0),Vector2(-1.0,12.6),
+	Vector2(-2.2,5.0),Vector2(.4,-4.6),Vector2(-2.4,-7.6),Vector2(2.6,2.4),Vector2(.2,9.0),Vector2(-3.8,8.8)]
 const KNOTS := 2.4           # metres of water a second going by
 
 # What was here before the ship, to be put back.
@@ -91,6 +93,7 @@ var next_words := 2.5
 var turn := 0
 var hushed := 0.0
 var nudged := ""
+var nap: Tween              # the sleep, while it lasts
 var ended := false           # ashore: the ship is only scenery now
 
 func stage() -> int:
@@ -163,6 +166,8 @@ func bar_doors(at_once:=false):
 	plan.shut_only(SHUT[trip.stage]+["gangway"])
 	for id in ship.doors:
 		ship.open_door(id,false,at_once)
+	for id in ship.barred:
+		ship.open_door(id,not plan.shut.has(id))
 
 # Everyone else aboard. They are who the traveller would be: the seven peoples,
 # as a man or a woman, by what was seen in the washroom glass.
@@ -177,7 +182,7 @@ func muster():
 				people[id].actor.queue_free()
 			place_person(id,body_,spot[0],Plan.BELOW,spot[1],spot[2])
 	if not people.has("barber"):
-		place_person("barber",says.barber.body,CHAIR,Plan.BELOW,Vector2(2.4,3.2),"")
+		place_person("barber",says.barber.body,CHAIR,Plan.BELOW,Vector2(3.4,4.6),"")
 		place_person("captain",says.captain.look.body,WHEEL,Plan.ABOVE,Vector2(0,4),"",says.captain.look)
 	motion.bodies = []
 
@@ -292,12 +297,12 @@ func release_rats():
 		var at := plan.place(RATS_AT[i%RATS_AT.size()])
 		fight.add(Encounter.Creature.new(kind,at))
 
-# Rats keep to the stores, whatever chases them.
+# Rats keep to the hold, whatever chases them: never up the stair.
 func pen_rats():
 	for s in fight.actors:
 		var q := plan.local(s.point)
-		if s.health>0 and q.y<Plan.STORES+.45:
-			s.point = plan.place(Vector2(q.x,Plan.STORES+.45))
+		if s.health>0 and Plan.HATCH.has_point(q):
+			s.point = plan.place(Vector2(q.x,Plan.HATCH.position.y-.05))
 
 func show_rats(dt: float):
 	for s in fight.actors:
@@ -307,13 +312,13 @@ func show_rats(dt: float):
 			add_child(model)
 			rats[s.place] = model
 		model.show_state(s,self,dt)
-		model.visible = model.visible and motion.storey==Plan.BELOW
+		model.visible = model.visible and motion.storey==Plan.HOLD
 
 # The floor under a rat, as landscape.gd would say it (beast.gd show_state).
 func at(x: float,n: float,y:=0.0) -> Vector3:
-	return Vector3(x,Plan.LOWER+.01+y,-n)
+	return Vector3(x,Plan.BILGE+.01+y,-n)
 
-# Nobody is lost to a rat: they come round sitting against the wall outside.
+# Nobody is lost to a rat: they come round at the top of the stair.
 func come_round():
 	curtain(func():
 		fight.player.health = fight.player.vitality
@@ -350,7 +355,8 @@ func sleep():
 		lines.append(label)
 	dream.modulate.a = 0
 	dream.show()
-	var tween := create_tween()
+	nap = create_tween()
+	var tween := nap
 	tween.tween_property(veil,"color:a",1.0,.9)
 	tween.tween_callback(berth)
 	tween.tween_property(dream,"modulate:a",1.0,1.1)
@@ -425,6 +431,8 @@ func stay():
 # at the pier until they have gone some way off.
 func put_back():
 	ended = true
+	if nap:
+		nap.kill()
 	busy = false
 	coast.motion = home_motion
 	coast.fight = home_fight
@@ -522,10 +530,10 @@ func watch(dt: float):
 	chatter(dt)
 
 func beside(id: String) -> bool:
-	return (motion.storey==Plan.ABOVE)==(id=="gangway") and plan.beside(motion.point,id,1.05)
+	return motion.storey==(Plan.ABOVE if id=="gangway" else Plan.BELOW) and plan.beside(motion.point,id,1.25)
 
 func opened_by(id: String) -> bool:
-	return motion.storey==Plan.BELOW and plan.beside(motion.point,id,1.7)
+	return motion.storey==Plan.BELOW and plan.beside(motion.point,id,2.0)
 
 func tell(line: String):
 	whisper.text = line
@@ -683,9 +691,9 @@ func frame(dt: float):
 
 func near(id: String,extra:=0.0) -> bool:
 	match id:
-		"men", "women": return room()==id and plan.local(motion.point).distance_to(Plan.basin(id))<1.15+extra
-		"closet": return room()=="cabin" and plan.local(motion.point).distance_to(Plan.CLOSET.get_center())<1.35+extra
-		"bunk": return room()=="cabin" and plan.local(motion.point).distance_to(Vector2(-2.3,-11.6))<1.35+extra
+		"men", "women": return room()==id and plan.local(motion.point).distance_to(Plan.basin(id))<1.35+extra
+		"closet": return room()=="cabin" and plan.local(motion.point).distance_to(Plan.CLOSET.get_center())<1.6+extra
+		"bunk": return room()=="cabin" and plan.local(motion.point).distance_to(BEDSIDE)<1.45+extra
 		"gangway": return motion.storey==Plan.ABOVE and plan.beside(motion.point,"gangway",1.7+extra)
 		"review": return room() in ["lobby","cabin","men","women"]
 	return people.has(id) and people[id].storey==motion.storey and plan.local(motion.point).distance_to(people[id].at)<REACH+extra

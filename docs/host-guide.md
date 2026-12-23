@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.56.0. The server uses protocol 47 and should report tile check `dda3985cc141`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 14 from then on, so **back up world-data first**: 0.55 and earlier cannot read a traveler saved since 0.56. Keep your world-data folder when updating.
+Update players and host together to 0.57.0. The server uses protocol 48 and should report tile check `dda3985cc141`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 15 from then on, so **back up world-data first**: 0.56 and earlier cannot read a traveler saved since 0.57. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -216,6 +216,8 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `disable ACCOUNT` / `enable ACCOUNT` | Pause an account and sign it out |
 | `kick NAME` | Sign a traveler out. They can return. |
 | `say MESSAGE` | A notice to everyone online |
+| `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are. Signs them out first. They keep everything and are not paid twice. |
+| `cloak NAME` | Gives a game master the hooded figure, or takes it off again. Only a look: it gives no powers. |
 | `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
 | `legacy` / `import FILE ACCOUNT [Name]` | Bring an older traveler across (section 9) |
@@ -299,6 +301,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.57.0 build uses protocol 48 and traveler archive 15, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.56 and earlier refuse a traveler saved by 0.57. New travelers now begin aboard a ship and appear in the world when they step ashore. Travelers you already have stay where they are and keep everything, but look like the nearest of the fourteen painted people. Use `sail NAME` for anyone who would like to choose. Players can no longer change their people with F7.
 
 The 0.56.0 build uses protocol 47 and traveler archive 14, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.55 and earlier refuse a traveler saved by 0.56. It joins the Open Frontier to everything since 0.48. The world is four times larger, with about 5,150 creatures; only those near somebody are awake, so the server still needs only a few percent of one core for four travelers. Travelers keep their places, and anyone left standing in what is now water steps to the nearest shore. The toll at Chum's bridge is in `game/data/gates.json`; change it on the server and in the downloads together.
 

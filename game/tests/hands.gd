@@ -693,7 +693,7 @@ func solo():
 	go.call(1)
 	check(scene.action.text=="E    Push","at a work E is the work's, whoever strolls by")
 	care.place = home
-	check(scene.hero.tool!=null and scene.hero.tool.get_parent() is BoneAttachment3D and not "Sword" in scene.hero.wearing,"what they hold is in their hand, and the sword is not")
+	check(scene.hero.tool!=null and scene.hero.tool.get_parent() is BoneAttachment3D and not blade_out(scene.hero),"what they hold is in their hand, and the blade is not")
 	var view = stage.views.values()[0][0] if stage.views.values()[0][0].id=="near_post" else stage.views.values()[1][0]
 	scene.following = true
 	key(scene,KEY_E)
@@ -714,7 +714,7 @@ func solo():
 	check(moves>110 and jumps<.02,"it moves every step, evenly (%d of 120, most %.3f m)" % [moves,jumps])
 	key(scene,KEY_ESCAPE)
 	go.call(20)
-	check(not stage.at_it and not scene.making.busy("") and scene.hero.tool==null and "Sword" in scene.hero.wearing,"Esc stops, and the sword is back")
+	check(not stage.at_it and not scene.making.busy("") and scene.hero.tool==null and blade_out(scene.hero),"Esc stops, and the blade is back")
 	# Another's work, seen by somebody only standing by, in shared play.
 	var actor = preload("res://companion.gd").new()
 	scene.add_child(actor)
@@ -732,6 +732,7 @@ func solo():
 	stage.advance(DT)
 	stage.advance(DT)
 	check(actor.tool!=null and stage.views.size()==1,"a companion at work is seen with it in hand")
+	check(not blade_out(actor),"and nothing else in that hand")
 	actor.set_body("dwarf_f")
 	check(actor.tool!=null and actor.tool.is_inside_tree(),"in whatever body")
 	actor.queue_free()
@@ -745,6 +746,12 @@ func solo():
 	scene.queue_free()
 	await process_frame
 	await process_frame
+
+# Whether a sword or a dagger is to be seen in their hand, whichever kind of body.
+static func blade_out(actor) -> bool:
+	if not actor.painted:
+		return "Sword" in actor.wearing
+	return actor.skeleton.get_node("Sword").visible or (is_instance_valid(actor.dagger) and actor.dagger.visible)
 
 # ---------------------------------------------------------------- the bench
 

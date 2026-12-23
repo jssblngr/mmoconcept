@@ -20,7 +20,7 @@ To run a world for friends, see the [host guide](docs/host-guide.md). To join on
 
 Take the paving south past Bram to the tide clock. Meet Tarn and look for a companion. Ask Vey in Kettlewick about the carriers before going east. Bring a description of the crossing you use. A Healer looking for you will need it.
 
-New Travellers wear a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
+New Travellers wake aboard a ship from the mainland and choose who they are on the way over ([0.57](docs/project-status.md)). They own a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
 
 ## Training Ledger · 0.36.3
 

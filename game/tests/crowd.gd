@@ -1,7 +1,7 @@
 # Cost of a crowd of dressed travellers at play zoom. Run with a display after import:
 #   godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd.gd
 # The crowd alternates human and elf unless told who stands in it:
-#   ... -s tests/crowd.gd -- who=human,elf,halfling_m,halfling_f
+#   ... -s tests/crowd.gd -- who=human_m,elf_f,halfling_m,halfling_f
 # Prints draw calls, primitives and mean frame time for 24 actors walking in place.
 extends SceneTree
 

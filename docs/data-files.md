@@ -123,6 +123,12 @@ Since 0.48 **gates.json** holds the bar at Chum's Toll. A gate marker on a tile 
 
 The server reads its own copy and decides. Changing the file on a client only changes what that player reads.
 
+## The passage
+
+Since 0.57 **voyage.json** holds everything said aboard the Marigold, how many `rats` the captain wants (1 to 12) and what she `pay`s. The `about` line at its top explains each part. `{captain}`, `{rats}` and the like are filled in. Leave `<joke>`, `<people>` and `<who>` where they are: the game fills those. `people` needs all seven, because they are the choices a traveller has.
+
+`tests/content.gd` names anything missing. `tests/voyage.gd` plays the crossing.
+
 ## The landmark list
 
 Since 0.48 **landmarks.json** is the list F9 opens in solo play. Each stop is `["what the list says", metres east, metres north]`. Add, move or rename one there. `tests/landmarks.gd` visits every stop and names any that lands in water or against a wall.

@@ -12,10 +12,15 @@ const World = preload("res://world.gd")
 const Painted = preload("res://painted.gd")
 const Voyage = preload("res://voyage/voyage.gd")
 # Through each door, aboard.
-const LOBBY := Vector2(0,-7.95)
-const OUT := {"cabin": [Vector2(-2.25,-9.75),Vector2(-2.25,-8.2)],"men": [Vector2(.20,-9.75),Vector2(.20,-8.2)],"women": [Vector2(2.50,-9.75),Vector2(2.50,-8.2)]}
-const CLOSET := Vector2(-3.05,-10.3)
-const HALL := Vector2(-.6,2.7)
+const LOBBY := Vector2(0,-10.4)
+const OUT := {"cabin": [Vector2(-3.0,-13.2),Vector2(-3.0,-11.1)],"men": [Vector2(.6,-13.2),Vector2(.6,-11.1)],"women": [Vector2(3.8,-13.2),Vector2(3.8,-11.1)]}
+const CLOSET := Vector2(-4.9,-13.8)
+const HALL := Vector2(-1.6,4.2)
+const SHOP := Vector2(2.4,6.4)
+const WHEEL := Vector2(1.3,-14.6)
+# From the barber's door to the head of the way down, and to the way up.
+const FORWARD := [Vector2(-.6,10.0),Vector2(.85,12.8),Vector2(1.0,16.4),Vector2(2.65,16.3)]
+const HOLD := Vector2(2.65,9.6)
 var failures := 0
 var scene
 var v
@@ -49,9 +54,25 @@ func plans():
 		check(Voyage.TABLE.has(id) and plan.room(plan.place(Voyage.TABLE[id][0]),Plan.BELOW)=="mess","%s is at breakfast" % id)
 		for sex in ["m","f"]:
 			check(Painted.CAST.has(id+"_"+sex) and Wardrobe.chosen(id+"_"+sex),"there is a figure for %s_%s" % [id,sex])
-	# The water never shows inside, and the deck is one storey up.
-	check(plan.height(plan.place(Vector2(0,-4)),Plan.BELOW)==Plan.LOWER and is_equal_approx(plan.height(plan.place(Vector2(0,2)),Plan.ABOVE),Plan.DECK),"two decks")
-	check(plan.height(plan.place(Vector2(0,-10)),Plan.ABOVE)>Plan.DECK+.8,"and a quarterdeck")
+	# The water never shows inside, even in the hold, and there are three floors.
+	check(plan.height(plan.place(Vector2(0,1)),Plan.HOLD)==Plan.BILGE and Plan.BILGE>.5,"a dry hold")
+	check(is_equal_approx(plan.height(plan.place(Vector2(0,-4)),Plan.BELOW),Plan.LOWER) and is_equal_approx(plan.height(plan.place(Vector2(0,1)),Plan.ABOVE),Plan.DECK),"two decks over it")
+	check(plan.height(plan.place(Vector2(1.5,-14)),Plan.ABOVE)>Plan.DECK+.8,"and a quarterdeck")
+	# Room to learn to walk in (creator): how much of each floor a traveller can
+	# stand on, in square metres, and a clear run through the hold.
+	var open := {}
+	for level in [Plan.HOLD,Plan.BELOW,Plan.ABOVE]:
+		for n in range(-84,96):
+			for e in range(-28,29):
+				var p := plan.place(Vector2(e,n)*.25)
+				if n*.25>(Plan.HOLD_AFT if level==Plan.HOLD else Plan.STERN if level==Plan.ABOVE else Plan.AFT) and n*.25<(Plan.BOW-2.0 if level==Plan.ABOVE else Plan.FORE) and absf(e*.25)<Plan.half(n*.25) and plan.decks.clear(p,level):
+					var id: String = plan.room(p,level)
+					open[id] = open.get(id,0.0)+.0625
+	for need in [["cabin",14],["men",8],["women",8],["lobby",30],["mess",75],["barber",14],["passage",45],["stores",220],["deck",200],["poop",60]]:
+		check(open.get(need[0],0.0)>=need[1],"%s has %d square metres open, not %.1f" % [need[0],need[1],open.get(need[0],0.0)])
+	print("Open floor aboard: ",open)
+	for spot in Voyage.RATS_AT:
+		check(plan.decks.clear(plan.place(spot),Plan.HOLD),"a rat fits at %s" % spot)
 	var shore = preload("res://world/map.gd").shared()
 	check(not shore.blocked(Plan.ASHORE) and shore.kind_at(Plan.ASHORE)!=shore.Ground.WATER,"the gangway comes down on the pier")
 
@@ -211,7 +232,7 @@ func solo():
 	# A washroom each. Whose they walk into is who they are, and they may think
 	# again as often as they like.
 	go([OUT.cabin[0],OUT.cabin[1]],"out of the cabin")
-	held("mess",Vector2(0,-7.7),Vector2(0,-6),"the mess is shut before a wash")
+	held("mess",Vector2(0,-9.3),Vector2(0,-7),"the mess is shut before a wash")
 	await wash("women","f","cabin")
 	check(v.trip.sex=="f" and v.stage()==Voyage.MESS and scene.hero.body=="cloaked","found out, and still hooded")
 	check(v.people.zo.body=="zo_f" and v.people.size()==9,"the seven peoples, a barber and a captain")
@@ -224,12 +245,12 @@ func solo():
 	check(not v.parley.visible,"E leaves")
 
 	# Seven at breakfast, each with a guess.
-	go([OUT.women[0],OUT.women[1],LOBBY,Vector2(0,-6.2)],"into the mess")
+	go([OUT.women[0],OUT.women[1],LOBBY,Vector2(0,-7.0)],"into the mess")
 	check(v.room()=="mess","in the mess")
 	v.next_words = 0
 	v.advance(Vector2.ZERO,DT)
 	check(v.bubbles.size()==1,"they talk among themselves")
-	held("passage",Vector2(-.6,1.2),Vector2(-.6,3),"no further until somebody knows you")
+	held("passage",Vector2(-1.6,2.1),Vector2(-1.6,4.4),"no further until somebody knows you")
 	var told := {}
 	for id in Wardrobe.PEOPLES:
 		var at: Vector2 = Voyage.TABLE[id][0]
@@ -268,8 +289,8 @@ func solo():
 	v.close()
 
 	# The barber takes the hood down.
-	v.put_at(Vector2(-.6,1.2),Plan.BELOW)
-	go([HALL,Vector2(-.3,4.5),Vector2(1.5,4.5)],"to the barber")
+	v.put_at(Vector2(-1.6,2.1),Plan.BELOW)
+	go([HALL,Vector2(-.6,6.4),SHOP],"to the barber")
 	check(v.room()=="barber" and v.at_hand()=="barber","in the barber's")
 	scene.interact()
 	var style: Dictionary = v.parley.page.rows.filter(func(r): return r.key=="style")[0]
@@ -282,23 +303,25 @@ func solo():
 	await closet_and_back()
 
 	# Up the companion stair, to the captain at the wheel.
-	go([Vector2(1.5,4.5),Vector2(-.3,4.5)],"out of the shop")
-	held("stores",Vector2(-.7,6.6),Vector2(-.7,8.5),"the stores are none of their business yet")
-	go([Vector2(-1.75,4.2),Vector2(-1.75,2.8),Vector2(-2.7,2.4),Vector2(-2.94,7.0)],"up the stair",900)
+	go([SHOP,Vector2(-.6,6.4)]+FORWARD,"out of the shop and forward",900)
+	held("stores",FORWARD[3],Vector2(2.65,13.5),"the hold is none of their business yet")
+	go([FORWARD[2],FORWARD[1],FORWARD[0],Vector2(-2.6,4.5),Vector2(-4.7,4.5),Vector2(-4.7,11.2)],"up the stair",900)
 	check(v.motion.storey==Plan.ABOVE,"on deck")
 	check(v.room()=="deck","in the open")
-	go([Vector2(1.6,6.6),Vector2(2.75,-4.5),Vector2(2.75,-8.2),Vector2(1.5,-9.6)],"up to the wheel",900)
+	go([Vector2(-2.6,11.0),Vector2(-2.6,1.0),Vector2(-4.1,-8.2),Vector2(-4.1,-11.4),Vector2(-1.5,-13.2),Vector2(1.3,-13.2),WHEEL],"up to the wheel",900)
 	check(v.room()=="poop" and v.at_hand()=="captain","by the captain")
 	scene.interact()
 	check(v.says.captain.jokes.short in v.parley.page.text,"and the captain looks down")
 	pick("yes","the captain")
 	check(v.stage()==Voyage.RATS and scene.hero.weapon=="Dagger","a dagger, and a job")
 	v.close()
-	held("gangway",Vector2(3.4,-1.2),Vector2(5.5,-1.2),"nowhere to go ashore at sea")
+	go([Vector2(4.1,-11.4),Vector2(4.1,-8.2)],"down from the wheel",900)
+	held("gangway",Vector2(5.1,-6.2),Vector2(7.5,-6.2),"nowhere to go ashore at sea")
 
-	# Down again, and forward to the stores. Five of them, with real blows.
-	go([Vector2(2.6,6.8),Vector2(-2.94,7.2),Vector2(-2.94,2.4),Vector2(-1.75,2.6),Vector2(-1.75,4.2),Vector2(-.7,6.4),Vector2(-.7,8.3)],"down to the stores",900)
-	check(v.motion.storey==Plan.BELOW and v.room()=="stores","in the stores")
+	# Down two floors to the hold. Five of them, with real blows.
+	go([Vector2(3.0,0),Vector2(2.6,6.8),Vector2(-2.6,11.0),Vector2(-4.7,11.2),Vector2(-4.7,4.5),Vector2(-2.6,4.5)]+FORWARD+[HOLD],"down to the hold",900)
+	check(v.motion.storey==Plan.HOLD and v.room()=="stores","in the hold")
+	check(v.ship.hold.visible and not v.ship.under.visible and not v.ship.above.visible,"which is all they see of her")
 	check(v.fight.actors.size()==v.says.rats,"five rats")
 	# Leaving in the middle keeps the count.
 	await hunt(2)
@@ -314,7 +337,7 @@ func solo():
 	check(v.stage()==Voyage.RATS and v.trip.rats==down and scene.hero.body=="halfling_f" and scene.hero.weapon=="Dagger","back where they were")
 	v.advance(Vector2.ZERO,DT)
 	check(v.fight.actors.size()==5-down,"with the rest to go")
-	go([Vector2(-.7,8.3)],"back to the stores")
+	go([FORWARD[3],HOLD],"back to the hold",900)
 	await hunt(5-down)
 	check(v.trip.rats==5 and v.stage()==Voyage.REPORT,"five down")
 	for i in 30: v.advance(Vector2.ZERO,DT)
@@ -322,13 +345,17 @@ func solo():
 	check(scene.book.glints==0 and scene.book.practice==0 if "practice" in scene.book else true,"nothing is earned from rats aboard")
 
 	# Paid, and to bed.
-	v.put_at(Vector2(1.5,-9.6),Plan.ABOVE)
+	# And up out of it by the same stair.
+	v.put_at(HOLD,Plan.HOLD)
+	go([FORWARD[3],FORWARD[2]],"up from the hold",900)
+	check(v.motion.storey==Plan.BELOW and v.room()=="passage","among the hammocks")
+	v.put_at(WHEEL,Plan.ABOVE)
 	v.advance(Vector2.ZERO,DT)
 	scene.interact()
 	pick("thanks","the captain")
 	check(v.stage()==Voyage.BUNK,"off to bed")
 	v.close()
-	v.put_at(Vector2(-1.75,-11.3),Plan.BELOW)
+	v.put_at(Voyage.BEDSIDE,Plan.BELOW)
 	v.advance(Vector2.ZERO,DT)
 	check(v.at_hand()=="bunk","the bunk is at hand")
 	scene.interact()
@@ -360,11 +387,11 @@ func solo():
 	check(scene.hero.body=="cloaked" and v.trip.people=="dwarf","hooded, and a dwarf underneath")
 
 	# Out on deck, and down the plank.
-	v.put_at(Vector2(2.9,-1.2),Plan.ABOVE)
+	v.put_at(Vector2(5.0,-6.2),Plan.ABOVE)
 	v.advance(Vector2.ZERO,DT)
 	check(v.at_hand()=="gangway","the gangway is at hand")
-	for i in 60: step(Vector2(6,-1.2))
-	check(v.motion.storey==Plan.ABOVE and v.plan.local(v.motion.point).x<4.4 and scene.voyage,"nobody wanders ashore without being asked")
+	for i in 60: step(Vector2(8,-6.2))
+	check(v.motion.storey==Plan.ABOVE and v.plan.local(v.motion.point).x<Plan.BEAM and scene.voyage,"nobody wanders ashore without being asked")
 	scene.interact()
 	check(v.parley.page.warning!="" and keys()==["yes"],"told that it is for good")
 	v.answer("leave")
@@ -468,11 +495,12 @@ func closet_and_back():
 	check(scene.hero.body=="zo_f" and v.trip.people=="zo","as they were")
 	await change_to("halfling")
 	check(scene.hero.body=="halfling_f","and a halfling in the end")
-	v.put_at(Vector2(1.5,4.5),Plan.BELOW)
+	v.put_at(SHOP,Plan.BELOW)
 
 # Chase the nearest until so many are down.
 func hunt(want: int):
 	var goal: int = v.trip.rats+want
+	var taken := 0
 	for i in 60*40:
 		if v.trip.rats>=goal:
 			break
@@ -485,7 +513,9 @@ func hunt(want: int):
 			break
 		scene.following = true
 		v.advance(here.direction_to(best.point),DT)
+		taken = i
 		if i%600==599: await process_frame
 	scene.stop()
 	check(v.trip.rats>=goal,"caught %d of %d" % [v.trip.rats,goal])
+	print("Rats: %d in %.1f s" % [want,taken*DT])
 	check(v.fight.player.health>0,"and none the worse")

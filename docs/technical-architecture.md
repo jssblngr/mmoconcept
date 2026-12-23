@@ -317,6 +317,26 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.57 · The passage
+
+Protocol 48, archive 15. A new traveller wakes aboard ship and is not in the shared world until they go ashore.
+
+| File | Role |
+| --- | --- |
+| [voyage.gd](../game/voyage/voyage.gd) | The crossing: stages, prompts, rats, sleep, port. While it runs, `coast.gd` asks it before the map, creatures and prompts of the coast. `put_back()` returns them |
+| [plan.gd](../game/voyage/plan.gd) | Where walls, doors, stairs and furniture are, and what may be walked on. No drawing |
+| [ship.gd](../game/voyage/ship.gd) | Builds the ship from that plan and shows one floor at a time |
+| [manners.gd](../game/voyage/manners.gd), [parley.gd](../game/voyage/parley.gd) | Who says what, and the conversations |
+| [voyage.json](../game/data/voyage.json) | Every word, the number of rats and the pay |
+
+**Three floors.** `HOLD` 0, `BELOW` 1 and `ABOVE` 2 in the plan. Creatures live on the lowest floor of any building, so the hold is the lowest. To move a wall, change the plan: the ship and `tests/voyage.gd` follow it. The test also measures the open floor of every room and fails if one becomes cramped again.
+
+**What the server believes.** `passage` carries four values: stage, sex, people, rats. `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
+
+**Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
+
+**A fault this found.** The sea bed is lowered in its shader, so the engine still judged it by its undisplaced box and dropped patches near the top of the picture. `ground.gd` now allows for it.
+
 ## 0.56 · The System window
 
 **It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.

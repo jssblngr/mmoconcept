@@ -1,4 +1,44 @@
-# The Clearing · POC 0.56.0
+# The Clearing · POC 0.57.0
+
+## 0.57 · The passage to Pebblewick · 23 December
+
+**Creator direction.** A newcomer's area inside a ship sailing from the mainland. You wake hooded, with nobody able to tell who you are, and find that out room by room: washroom, mess, barber, captain, five rats, sleep, and ashore at Pebblewick for good. Two washrooms, "the washroom of the gender they were choosing", with door pictures instead of words. A cloak in the closet to change people. NPCs who peer under the hood, regret losing you and joke about your height. Then: "it feels like a lot is cramped together", with room to learn to steer, and "a second below deck where the food stores and rats are that's a large open area". The hooded figure may be used for GMs. The old human model goes.
+
+**Implemented for playtest** on branch `claude/dreamy-brahmagupta-634kqo`, not on `main`. Version `0.57.0`, protocol 48, archive 15, tile check unchanged. Host and players update together. Once 0.57 has saved a traveller, 0.56 can't open them, so back up first.
+
+| Your cabin | The mess |
+| --- | --- |
+| ![Cabin](art/passage/cabin.jpg) | ![Mess](art/passage/mess.jpg) |
+| **The hold** | **In port** |
+| ![Hold](art/passage/hold.jpg) | ![Port](art/passage/port.jpg) |
+
+- **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
+- **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
+- **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
+- **The barber takes your hood down.** Hair and skin are listed there as *To come*.
+- **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
+- **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
+- **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.
+- **The hooded figure** is also for game masters: `cloak NAME` in the server window. `sail NAME` puts a traveller back aboard to choose again.
+
+**Mac playtest route (about 10 minutes, solo).**
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` if you want to go back to 0.56 with that traveller.
+1. In GitHub Desktop fetch, choose the branch above and pull. Open Godot, let the import finish and press **F5**.
+2. Press **N**. Your own traveller sails in again and keeps everything. Pressing **N** aboard skips to the next step.
+3. Steer about before you do anything. Is there room to learn it in the cabin, the lobby and the mess?
+4. Take one washroom, then the other. Talk to somebody in the mess who is *not* yours as well as somebody who is.
+5. After the barber, talk to the others in the mess again: the jokes about your height, and what they say about your cloak. Then try the closet.
+6. Up to the captain, down to the hold, five rats, back, sleep. In port, change your mind once, then go ashore.
+7. Watch the frame rate (**F3**) on deck and in the mess. It is the main thing to learn.
+
+**Not tested here.** The M1 Air's frame rate, how the steering feels indoors, sound, and a real newcomer who has never seen the game.
+
+**To decide.**
+1. **Painted outfits are fixed.** Shirts, dyes, the circlet and the Healer's white can still be owned and worn but no longer show on a traveller. Cutting one figure into pieces is the smallest experiment.
+2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
+3. **All names aboard are placeholders.**
+
+[Decisions](decisions.md#057--the-passage-to-pebblewick) · [How it works](technical-architecture.md#057--the-passage) · [Checks](playtesting.md#057--the-passage)
 
 ## 0.56 · A System window, 5 to mend and M for the map · 23 December
 
@@ -387,9 +427,9 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
-## Painted travellers · second pass awaiting creator review
+## Painted travellers · second pass, playable since 0.57
 
-Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **J** (**N** until 0.56) in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, began as a solo preview. Since [0.57](#057--the-passage-to-pebblewick--23-december) they are the bodies every traveller has. They have fixed outfits. [How they work and known flaws](traveler.md#painted-travellers--everyones-body-since-057) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 

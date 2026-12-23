@@ -13,12 +13,12 @@
 			"skin": "b98362"
 		},
 		"early": "Morning. You’ll have salt in your eyes and wool in your mouth, I expect. Get yourself seen to below first: washroom, breakfast, barber. Then come and find me.",
-		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and we’ll raise the islands before dark. Now. Something has got into the stores. It has whiskers and it is eating your supper. Can you use a blade?",
+		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and we’ll raise the islands before dark. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",
 		"yes": "I’ll see to them",
 		"how": "I’ve never held one",
 		"learn": "Nobody has, until they do. Walk at the thing you want to hit and keep walking. Your arm does the rest. Mind your balance: swing yourself silly and you’ll have nothing left to stand up with.",
-		"given": "Take this. It was my mother’s letter opener. {rats} of them, in the stores, forward of the galley. Come back when it’s quiet.",
-		"waiting": "Stores are at the front of the ship, below. Follow the squeaking. {rats} rats, and I’ll want to hear nothing at all when you’re done.",
+		"given": "Take this. It was my mother’s letter opener. {rats} of them, down in the hold. Go forward past the barber until you run out of ship, and take the stair down. Come back when it’s quiet.",
+		"waiting": "The hold’s right at the bottom of her. Below, forward past the barber, and down again. Follow the squeaking. {rats} rats, and I’ll want to hear nothing at all when you’re done.",
 		"done": "I heard. Or I stopped hearing, which is better. Here, {pay} glints, and keep the dagger. You’ll want both where you’re going. Now get your head down. I’ll have us alongside by the time you’re up.",
 		"thanks": "Thank you, Captain",
 		"rest": "Bunk. Below. You’re asleep on your feet, and I need this deck clear to bring her in.",
@@ -282,15 +282,15 @@
 		"passage": "They’re all looking at you. Somebody in here is one of yours.",
 		"barber": "Somebody in the mess knows you. Find out who.",
 		"stair": "You can’t go on deck looking like that. The barber’s door is open.",
-		"stores": "The stores are locked. Something in there stops chewing to listen."
+		"stores": "The hatch to the hold is barred. Something down there stops chewing to listen."
 	},
 	"steps": {
 		"wake": "Freshen up. The washrooms are next door: the men’s, then the women’s.",
 		"mess": "Find your own people in the mess.",
 		"barber": "See Plash the barber, forward of the mess.",
 		"captain": "Go up on deck and find the captain, at the wheel.",
-		"rats": "Clear {rats} rats out of the stores, forward and below.",
-		"report": "Tell the captain the stores are quiet.",
+		"rats": "Clear {rats} rats out of the hold: forward, and down.",
+		"report": "Tell the captain the hold is quiet.",
 		"bunk": "Go back to your cabin and sleep until we land.",
 		"port": "In port. Go up on deck and down the gangway when you’re ready.",
 		"cloaked": "Hood up. Speak to your own people in the mess, or hang the cloak back in your closet."

@@ -15,11 +15,20 @@ Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and p
 
 For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
 
-## Painted travellers · solo preview
+## Painted travellers · everyone's body since 0.57
+
+**Since 0.57** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#057--the-passage). They are saved and shared, and human residents wear the two human figures in their own colours. The bodies made of pieces remain only for residents of other peoples and for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
+
+**The hooded traveller** (`cloaked`) is the fifteenth: a long wool cloak with the hood up over a face in shadow, made for this project by [tools/cloaked.py](../tools/cloaked.py) in Blender. 27,020 triangles against the human man's 23,159, with the same sizes of picture and the same clips. Its cloak and hood move as the other capes do. The figure stands 1.80 m, so that short and tall peoples both come as a surprise.
+
+**A tool in the hand** ([hands](crafting/hands.md)) replaces the blade on a painted figure too, and the soldiers' helmet has its place on both human figures (`SKULL` in [kit.gd](../game/kit.gd)). A new painted figure that is to wear one needs a line there.
+
+**Colours for residents.** [painted_masks.py](../tools/painted_masks.py) marks wool, hair and skin on the two human figures. [painted_dyed.gdshader](../game/art/painted_dyed.gdshader) recolours them from each resident's `look`.
+
 
 [Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
 
-- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. After the female Fen comes the standard human. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
 - In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Sword, moonstone and hood switches work there. Clothing choices do not, because each outfit is part of the model.
 
 | | |
@@ -43,7 +52,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 ## Human character standard
 
-The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.
+The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human was removed in 0.57.
 
 ### Character review status
 
@@ -190,15 +199,9 @@ The hands and forearms come from the same CC0 MakeHuman source as the original h
 
 The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
 
-## 0.37 · Human New solo trial
+## 0.37 · Human New solo trial (removed in 0.57)
 
-Press **F7** once from the original human, or launch with `-- --human_new`. Open the satchel with **I**. The fixed outfit follows the player and mirror. Clothing choices still apply when switching back. The six human clips and movement rules are unchanged.
-
-The creator’s son supplied the Krea and AccuRIG character in `Human-20261216T210611Z-1-001.zip`. The project owner confirmed permission to share the converted model and texture on public main for this trial. No broader reuse license is asserted. The original FBX stays outside the project.
-
-To rebuild from the project root, run `blender -b --python-exit-code 1 -P tools/human_new.py -- "/path/to/Human Rigged.fbx"` with Blender 4.3.2 and reimport in Godot. The conversion fits the arms, folds the AccuRIG weights onto the human rig and reduces the texture to 2048 square. The open hand is an approximation.
-
-**Measured on the trial branch.** [Human New beside the elf trial](art/characters/trial-bodies.jpg) · [heads](art/characters/trial-heads.jpg), same script and light. He is 29,674 triangles with one 2048 px colour map and no bump or roughness map. The source FBX marks every face sharp, so the first conversion split every triangle's corners: 86,788 vertices and a faceted face up close. On the branch the script drops those marks. The branch file was converted with Blender 5.3.1 as a Python module, not 4.3.2. The same mesh is then 17,065 vertices, the GLB falls from 4.9 MB to 1.1 MB and the faceting is gone. Main still has the faceted file. His light and shadow are painted into the colour map, which is much of why he reads as a painting. The cost is that the paint doesn't turn with the sun, and the mantle's colour disagrees between front and back. The material name in the FBX shows the mesh came from Tripo. No Krea, Tripo or AccuRIG terms are recorded here yet, only the owner's permission above.
+A fixed-outfit human made from a model the creator's son supplied. It led to the painted travellers, which replaced it. The model, its script `tools/human_new.py` and its notes are in Git before 0.57.
 
 ## Trial · a male elf with painted maps (branch only)
 
@@ -322,6 +325,8 @@ Omit `--dwarves` to rebuild all six. With a display, use the review script below
 
 
 ## 0.37 · Rebuilt from one skeleton
+
+**Since 0.57** the human described here is gone. His skeleton and clips stay in `game/art/character/frame.glb` for the residents who still use them ([tools/retire_human.py](../tools/retire_human.py)).
 
 ![Old traveller, new human and new elf](art/characters/lineup.jpg)
 

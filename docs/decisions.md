@@ -764,6 +764,33 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 0.57 · The passage to Pebblewick
+
+### Creator direction
+
+- Everyone begins aboard a ship from the mainland, hooded, and leaves it as themselves. The order is washroom, mess, barber, captain, rats, sleep, port.
+- **Two washrooms.** You go into the washroom of the gender you choose, and can swap freely until you leave. The doors carry the usual pictures of a man and of a woman in a dress, not words.
+- **Changing people** means putting the cloak back on, from the closet in your cabin, and talking to somebody else in the mess.
+- **What people say.** They wonder if you are one of theirs, are sorry not to have been right, and joke about your height against the cloak.
+- **Room.** The first ship felt cramped. A newcomer needs space to learn steering by mouse. The stores and the rats are in a large open hold below.
+- **Choices are final ashore,** after a warning.
+- **The new human models replace the original one.** The hooded figure may serve game masters.
+
+### Choices made in answering it (prototype tuning)
+
+- **You sail alone, online too.** Nobody else is aboard, so nobody blocks a doorway or sees you undecided. The cost is that friends can't make the crossing together. They meet on the pier.
+- **The crossing runs on the player's computer.** The server is told how far they are, only as a bookmark, and doesn't trust it. A cheat could skip the rats and would gain nothing: everyone gets the same dagger and four glints, once. [Why that is safe](technical-architecture.md#057--the-passage).
+- **The dagger is a picture for now.** It hits like the old sword. Making it weaker would change every early fight, so it waits for a decision about weapons.
+- **Falling to the rats costs nothing aboard.** You get up again beside the hatch with full Health.
+- **Earlier travellers don't sail.** They keep everything and become the nearest painted figure. `sail NAME` lets the host offer the crossing.
+- **Human residents wear the two painted human figures in their own colours.** The host and the training master lost their beards by it.
+
+### Proposals, not built
+
+- Hair and skin at the barber. The painted figures carry both in one picture, so each needs its own mask first. One figure would show what it takes.
+- Clothes that show on painted figures. The smallest experiment is one figure with a removable cape or shirt.
+- A weaker dagger, and the first sword as something to earn.
+
 ## 0.56 · The System window and two keys
 
 **Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
@@ -773,7 +800,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
 - **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
 - **It does not pause solo play,** like every other window.
-- **N does nothing now.** It is free for something else.
+- **N does nothing now.** It is free for something else. (Since 0.57 it is a development key for solo play.)
 - **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
 
 ## 0.56 · One world

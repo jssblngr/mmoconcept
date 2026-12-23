@@ -579,6 +579,9 @@ static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0,key:
 			var stand := sub_posts(posts_,sx,sy)
 			patch.mesh = sub_mesh(posts_,sx,sy,stand)
 			patch.material_override = mat
+			# The shader lowers the sea bed, which a high deck looks down on from
+			# further off than the mesh says it can be seen.
+			patch.extra_cull_margin = 5.0
 			holder.add_child(patch)
 			var water := water_mesh(stand,kinds,key,sx,sy)
 			if water:

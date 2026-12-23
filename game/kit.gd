@@ -11,6 +11,8 @@ const DARK := Color("4a4d50")
 const ASH := Color("8a6b48")
 const RED := Color("7c2f2a")
 const LEATHER := Color("4d3626")
+# Where a helm sits on the painted figures, measured from their models.
+const SKULL := {"human_m":Vector3(.008,1.746,-.002),"human_f":Vector3(.012,1.712,-.032)}
 static var _made := {}
 
 static func made(what: String) -> ArrayMesh:
@@ -37,7 +39,18 @@ static func equip(actor,what: String):
 	var outfit: MeshInstance3D = rig.get_node_or_null("Outfit")
 	if outfit and outfit.mesh:
 		top = outfit.mesh.get_aabb().end.y
-	crown.transform = rest.affine_inverse()*Transform3D(Basis.from_scale(Vector3.ONE*(top-rest.origin.y)/.27),Vector3(rest.origin.x,top-.115*(top-rest.origin.y)/.27,rest.origin.z))
+	var at := Vector3(rest.origin.x,top-.115*(top-rest.origin.y)/.27,rest.origin.z)
+	var lean := Basis()
+	if SKULL.has(actor.body):
+		# Painted heads (0.57) stand forward of their bone, and the hair draws in
+		# as it does under a hood.
+		at = SKULL[actor.body]
+		var tuck := outfit.find_blend_shape_by_name("HoodTuck")
+		if tuck>=0:
+			outfit.set_blend_shape_value(tuck,1.0)
+		# Pushed back a little, to see out from under.
+		lean = Basis(Vector3.RIGHT,.14)
+	crown.transform = rest.affine_inverse()*Transform3D(lean.scaled(Vector3.ONE*(top-rest.origin.y)/.27),at)
 	# The shaft stands on the ground beside them; a shield hangs on the left arm.
 	var tall := top/1.8
 	var held := piece(what)

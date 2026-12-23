@@ -34,6 +34,20 @@ Then name your first traveler. Other players know you by your traveler's name. C
 
 Next time it is just: open the game, Sign in, choose your traveler, Enter. The game can remember your account name. It never saves your password.
 
+Your first steps
+----------------
+
+You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Click to walk toward the pointer, further out to go faster, and click again to stop. Press E, or click, to talk to people and use things. The line at the top of the screen says what is next.
+
+1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
+2. In the mess, talk to one of the people you would like to be, and tell them so.
+3. See the barber, then the captain on deck. She has a small job for you in the hold.
+4. Sleep in your bunk until you land.
+
+Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
+
+If you played before 0.57 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
+
 Playing together
 ----------------
 
@@ -54,9 +68,10 @@ Playing together
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
-| F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
-| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
-| J / Shift+J | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. Nothing is saved. |
+| F7 | Solo play only: step to the next body, for looking at them. It is not kept. |
+| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to your own look. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
+| J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
+| N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |

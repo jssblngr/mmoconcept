@@ -178,10 +178,12 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
 	if painted:
-		if torch:
+		if torch and not (tool and torch_hand=="Right"):
 			raise_torch(dt)
 			if torch_hand=="Left":
 				Painted.left_fist(self)
+		if tool:
+			raise_tool(dt)
 		if acting:
 			acting.act(self,dt)
 		# Tail, ears, forearms and fingers are in the painted clips. Loose cloth
@@ -349,6 +351,9 @@ func hold(item: String, holding: bool, immediate := false):
 		reach[item] = motion
 		motion.tween_method(carry.bind(item),held[item],amount,.24)
 		motion.finished.connect(func(): reach.erase(item))
+	else:
+		# The fist stays closed, but what is in it may have changed.
+		carry(amount,item)
 
 func carry(amount: float, item: String):
 	held[item] = amount
@@ -356,7 +361,7 @@ func carry(amount: float, item: String):
 		return
 	for clip in CLIPS:
 		tree.set("parameters/"+clip+item+"/blend_amount",amount)
-	var shown: bool = amount>.6 and torch_hand!=Painted.HOLDS[item]
+	var shown: bool = amount>.6 and torch_hand!=Painted.HOLDS[item] and not (item=="Sword" and tool)
 	skeleton.get_node(item).visible = shown and (item!="Sword" or weapon=="Sword")
 	if item=="Sword":
 		show_dagger(shown and weapon=="Dagger")
@@ -655,9 +660,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 	if painted:
 		wearing = ["Painted"]
 		hooded = false
-		var armed := shirt!="npc" and weapon!="" and not blade_stowed
-		# The hand that carries a blade also closes round a torch.
-		hold("Sword",armed or torch_hand=="Right",torch_hand=="Right")
+		var armed := shirt!="npc" and weapon!="" and not blade_stowed and not tool
+		# The hand that carries a blade also closes round a torch or a tool.
+		var busy: bool = torch_hand=="Right" or tool!=null
+		hold("Sword",armed or busy,busy)
 		if armed and torch_hand!="Right":
 			wearing.append(weapon)
 		skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident) if resident else null

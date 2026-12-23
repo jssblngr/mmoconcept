@@ -29,6 +29,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 6409ade · character | “Still a great improvement and definitely moving in the right direction!” |
 | 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
 | 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
+| 0.57 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1334,6 +1335,31 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.57 · The passage
+
+`tests/voyage.gd` plays the whole crossing by steering, as a player would: both washrooms, every people, the barber, the captain, five rats, sleep, port, changing sex and people there, and the gangway. It also checks every shut door, all three floors, that leaving partway and coming back works, and that each room keeps its open floor.
+
+| Open floor, m² | First build | Now |
+| --- | --- | --- |
+| Cabin | 4 | 20 |
+| Each washroom | 5 | 15 |
+| Lobby | 13 | 39 |
+| Mess | 51 | 102 |
+| Barber | 10 | 22 |
+| Passage forward | 15 | 95 |
+| Stores, now the hold | 22 | 264 |
+| Deck | 128 | 309 |
+
+**Linux results.** Godot 4.7.2, all with no failures: the seven core suites, `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh`, voyage, accounts, sharing, select, wire, system, identity, departure, content, delivery, satchel, teachers, training, untraining, creatures, wild, balance, care, danger, night, group, raising, ways, workshop, chunking, water, landscape, signs, atlas, landmarks, lagoon, granary, mayors_house, tavern, toll, muse, folk, hands, hearths, forge, felling, fishing, hive, hive_fights, pace and leaks. Tests that name the version, protocol, archive or the old human were brought up to date. The online client still reports the known shutdown warnings. `hands` has a limit of 0.3 ms that both this version and 0.56 miss now and then when the machine is busy. `crowd` needs a display and was not measured.
+
+**Renders inspected** (software drawing, not the Mac), at play zoom: each room, both stairs, the hold with rats in it, the deck at sea and in port, the gangway, the sleep picture, and the conversations.
+
+**Two faults found by looking and testing, both from painted figures becoming real bodies, both fixed.** The soldiers' helmets sat behind the painted heads. A painted traveller kept the sword in the same hand as a fishing rod, axe or hammer and did not raise the arm. `tests/hands.gd` now looks for the blade itself.
+
+**Failing before this work too,** and not touched: relief, walls, west and expedition.
+
+**Mac check.** The [route](project-status.md#057--the-passage-to-pebblewick--23-december). Frame rate on deck and in the mess, steering indoors, and going through doorways are what a Linux machine can't judge.
+
 ## 0.56 · The System window
 
 **Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).
@@ -1573,7 +1599,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 
 ## Painted travellers
 
-Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
+Linux results for the [fourteen painted characters](traveler.md#painted-travellers--everyones-body-since-057), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
 
 - **Suites.** Route, combat, traveler, hunt, replay, respawn, character studio, accounts, sharing, select, facing, leaks, moonstone, care, creatures and group report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Route now presses N through the whole cast. Character studio checks each figure's clips, sword reach, props, feet and arm layers, and that switching looks leaves nothing behind.
 - **In the real game.** All fourteen were reached with key presses. A switch took 11 to 19 ms. The scene drew about 263,000 primitives in 142 calls, against 313,000 in 150 with the previous default figure. Texture memory rose by about 8 MB and did not build up. The sword trail, healing glow and satchel mirror were inspected in renders.
