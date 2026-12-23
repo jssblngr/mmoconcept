@@ -317,9 +317,10 @@ func settle_up(who: String,spill: Callable) -> bool:
 	var got: Dictionary = hand.book.gather(hand.goods)
 	hand.goods = []
 	for id in got.taken:
-		hand.fight.log_event("+ %d  %s" % [got.taken[id],hand.book.ITEMS[id].title])
+		hand.fight.log_event("+ %d  %s" % [got.taken[id],hand.book.title_of(id)])
 	if got.left:
 		hand.book.warn_full()
+		hand.book.left_lying(got.left)
 		spill.call(got.left)
 	return true
 

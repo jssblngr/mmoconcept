@@ -183,6 +183,14 @@ func receive(t: Dictionary):
 func let_go(id: String):
 	laid = laid.filter(func(t): return t.id!=id)
 
+# Things given to them that did not fit and lie at their feet: theirs, as if
+# they had set them down.
+func left_lying(items: Array):
+	for t in items:
+		if t is Dictionary:
+			let_go(t.id)
+			laid.append(t)
+
 # Nobody took it: it is in their bag again, however full that is.
 func bring_back(id: String):
 	for t in laid:

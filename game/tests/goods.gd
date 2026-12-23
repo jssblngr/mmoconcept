@@ -48,6 +48,7 @@ func run():
 	tampered()
 	interrupted()
 	ground()
+	worked()
 	stopped()
 	brought()
 	wire()
@@ -420,6 +421,53 @@ func ground():
 		w.action(t,100+t.request,"drop",bad,"all")
 		w.action(t,100+t.request,"wear",bad,"on")
 	check(w.drops.is_empty() and t.book.made==[thing],"an unknown id does nothing")
+
+# What a work gives (making/hands.gd settle_up): graded goods and made things,
+# into the satchel or, when that is full, at their feet.
+func worked():
+	var set_ := pair("user://goods-worked/")
+	var w = set_[0]
+	var a = set_[1]
+	var t = set_[2]
+	var hand = preload("res://making/hand.gd").new()
+	hand.who = "Mara"
+	hand.fight = a.fight
+	hand.book = a.book
+	hand.player = a.fight.player
+	w.making.people["Mara"] = hand
+	var first := axe(a.book,t.book)
+	a.book.bag = {"torch":1}
+	hand.give("silk+",2)
+	hand.give_made(first)
+	hand.give_made({})
+	w.paid(a)
+	check(a.book.bag=={"torch":1,"silk+":2} and a.book.made==[first] and w.drops.is_empty(),"a work's goods arrive")
+	check("+ 2  Fine dusk silk" in a.fight.events and "+ 1  Woodcutter’s axe" in a.fight.events,"and are named (%s)" % [a.fight.events])
+	w.paid(a)
+	check(copies(w,first.id)==1,"once")
+	# No room.
+	var second := axe(a.book,t.book)
+	a.book.bag = {"grain":40}
+	hand.give("silk-")
+	hand.give_made(second)
+	w.paid(a)
+	check(w.drops.size()==1 and w.drops.values()[0].items==["silk-",second] and a.book.laid==[second] and copies(w,second.id)==1,"what does not fit lies at their feet, still theirs")
+	w.checkpoint(a)
+	check(on_disk(w,"Mara",second.id),"on disk too, if the server stops")
+	t.book.bag = {"torch":1}
+	w.action(t,1,"gather","","")
+	check(copies(w,second.id)==1 and t.book.made==[second] and a.book.laid.is_empty(),"a friend can take it up")
+	var third := axe(a.book,t.book)
+	hand.give_made(third)
+	w.paid(a)
+	w.tick = w.drops.values()[0].until-1
+	w.step()
+	check(w.drops.is_empty() and copies(w,third.id)==1 and a.book.thing(third.id)==third,"or it comes back to them")
+	# Finished in the same moment as they leave.
+	var fourth := axe(a.book,t.book)
+	hand.give_made(fourth)
+	w.leave("Mara")
+	check(w.drops.is_empty() and on_disk(w,"Mara",fourth.id),"leaving loses nothing")
 
 # The server stops between the moments. Fresh worlds read what was on disk.
 func stopped():

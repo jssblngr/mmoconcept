@@ -24,6 +24,7 @@ The rules are in [things.gd](../../game/things.gd), and the traveller's side in 
 | Count a good of any grade, and use it up | `book.holds("silk")`, then `book.use_up("silk",3)`. The roughest go first |
 | Finish a thing | `Things.make(pattern, grade, leanings, hands, name)` |
 | Put it in a satchel | `book.room_for(thing)`, then `book.receive(thing)` |
+| Give either from a work | `hand.give("silk+", 2)` or `hand.give_made(thing)` in [hand.gd](../../game/making/hand.gd). What doesn't fit lands at their feet, and a made thing there is still theirs |
 | Look at one | `book.thing(id)`, then `Things.title`, `manner`, `makers`, `care` |
 | Hand it straight over | `giver.hand_over(id, taker)`. Save the taker first, then the giver |
 | Credit its makers when it is used | `Things.use(thing, books)` with everybody present. Save the holder first, then the books it returns |
@@ -105,6 +106,8 @@ Pictures: `tests/goods_views.gd`, at 1280 × 720 and 800 × 450. At the smaller 
 **Results**, Linux, Godot 4.7.2. Before and after, with no failures: the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, accounts, sharing, select, satchel, content, wire, training, untraining, care, teachers, identity, departure, night, chunking, raising, group, chat and workshop. Five of them needed the new save version written in place of the old one, and content and wire gained checks.
 
 **Already failing before this work, and still:** `west` (223 failures), `expedition` (the same 13) and `delivery` (exits cleanly, with thousands of script errors from companion.gd).
+
+**After merging 0.50.0:** the seven core suites, goods, satchel, content, wire, hands, life, shared and `tools/hands.sh` pass.
 
 **Not tested:** anything on a Mac, two people passing a thing on over a real connection (the test runs the server's world directly), and a full disk or a real power cut.
 

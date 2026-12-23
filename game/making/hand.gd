@@ -37,6 +37,12 @@ func give(id: String,count:=1):
 	for i in count:
 		goods.append(id)
 
+# One made thing (things.gd make). Nothing happens with {}, which is what
+# make() returns when it refuses.
+func give_made(thing: Dictionary):
+	if thing:
+		goods.append(thing)
+
 # Something the whole village will talk about. The kind and its words are
 # listed under news in this activity's block of making.json.
 func tell(kind_: String,words: Dictionary):
