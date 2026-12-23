@@ -1333,6 +1333,14 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.54.0 · The hive joins the makers
+
+**Change.** The Redjaw Hive and the draw merged with fishing, felling and the forge. Eight files had changed on both sides, nearly all of them lists. The one rule to decide was what **E** does first: a bundle, then a rare find, a resident, and then a work.
+
+**Linux, Godot 4.7.2, isolated saves, on the merged code.** 0 failures in the seven gameplay suites, hive, hive_fights (runs, deep, queen), draw, hands, felling, forge, fishing, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, training, teachers, workshop, ways, identity, group, respawn, accounts, sharing, select, chat, `life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. The draw was rendered again. `relief`, `walls`, `west`, `expedition` and `delivery` failed on both sides before the merge and were not run again.
+
+**Expectations changed on purpose.** Protocol 45.
+
 ## 0.49.1 · The draw
 
 **Change.** The Queen's amber is [drawn for](decisions.md#0491--the-draw) among those who took part, instead of going to the first to gather.
