@@ -65,6 +65,7 @@ func build():
 		_leaves.shader = preload("res://making/felling_leaves.gdshader")
 		_leaves.set_shader_parameter("atlas",preload("res://art/sprays.png"))
 	stump = piece(self)
+	stump.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	upper = Node3D.new()
 	add_child(upper)
 	neck = piece(upper)
@@ -74,6 +75,8 @@ func build():
 	upper.add_child(crown)
 	chip = piece(self)
 	chip.mesh = sliver(1.7)
+	chip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	chip.hide()
 	litter = MultiMeshInstance3D.new()
 	litter.multimesh = MultiMesh.new()
 	litter.multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -82,6 +85,7 @@ func build():
 	litter.multimesh.visible_instance_count = 0
 	litter.material_override = _bark
 	litter.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	litter.hide()
 	add_child(litter)
 	for i in 2:
 		halves.append(piece(self))
@@ -167,6 +171,8 @@ func burst(count: int,life: float,mesh: Mesh,paint: Material,fast: float) -> CPU
 	p.scale_amount_min = .6
 	p.scale_amount_max = 1.3
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.hide()
+	p.finished.connect(p.hide)
 	add_child(p)
 	return p
 
@@ -353,6 +359,7 @@ func struck(theta: float,kind_: int):
 	flying.direction = (out+Vector3.UP*.9).normalized()
 	flying.amount = 14 if clean else 4
 	flying.scale_amount_max = 1.9 if clean else .7
+	flying.show()
 	flying.restart()
 	play({Felling.PLAIN:"glance",Felling.CHIP:"chop",Felling.WEDGED:"thud",Felling.PINCHED:"stuck",Felling.TOGETHER:"chop"}[kind_],2.5 if kind_==Felling.TOGETHER else 0.0,CUT)
 
@@ -375,6 +382,7 @@ func strew(theta: float):
 		litter.multimesh.set_instance_transform(strewn,Transform3D(turn.scaled(Vector3.ONE*rng.randf_range(.7,1.5)),place(at+p,.04)))
 		strewn += 1
 	litter.multimesh.visible_instance_count = strewn
+	litter.visible = strewn>0
 
 func landed(flat: Vector3):
 	bounce = 0.0
@@ -383,6 +391,7 @@ func landed(flat: Vector3):
 	dust.position = flat*Felling.TALL*.55+Vector3.UP*.3
 	dust.basis = Basis.looking_at(flat,Vector3.UP)
 	dust.spread = 80
+	dust.show()
 	dust.restart()
 	leaves_from(flat*Felling.TALL*.75+Vector3.UP*.8,3.6)
 	play("crash",0,1.0)
@@ -392,6 +401,7 @@ func leaves_from(where: Vector3,fast: float):
 	leaf.emission_sphere_radius = 1.7
 	leaf.position = where
 	leaf.initial_velocity_max = fast
+	leaf.show()
 	leaf.restart()
 
 # ---------------------------------------------------------------- the split
@@ -682,10 +692,12 @@ func brushwood():
 	heap.material_override = _leaves
 	heap.mesh = heaped()
 	heap.position = place(middle)
+	heap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(heap)
-	for i in 11:
-		var out := Vector2.from_angle(i*2.4)*(.25+.075*i)
-		model("res://art/props/wood/branches.glb",middle+out,i*1.9,1.0+.05*(i%4),.05*(i%3))
+	for i in 3:
+		var bough := model("res://art/props/wood/branches.glb",middle+Vector2.from_angle(i*2.1)*.35,i*2.0,1.25,.1)
+		for m in bough.find_children("*","MeshInstance3D",true,false):
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 static func heaped() -> ArrayMesh:
 	var r := RandomNumberGenerator.new()

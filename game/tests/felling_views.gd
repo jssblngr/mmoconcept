@@ -91,6 +91,19 @@ func play(id: String,seeded: int,plan: String,note: Callable):
 		note.call(w,p)
 		return w.state==Felling.SPLIT and w.clock>1)
 
+func hung_up():
+	var b = Bench.new(5)
+	b.hour = 12.0
+	var w = b.work("ash_left")
+	var f := Fellers.new("careful","ash_left",(b.work("ash_right").at-w.at).normalized())
+	f.fell_only = true
+	var p = b.player("Ann",w.stand,f.mind)
+	b.run(90,func():
+		if w.state==Felling.HUNG and absf(w.roll)>.5:
+			keep("8_hung",w,p)
+			keep("8_hung_turned",w,p,{"view":0})
+		return w.state==Felling.LYING)
+
 func run():
 	var folder := "user://"
 	var only := []
@@ -105,6 +118,7 @@ func run():
 				if w.hands: keep("1_look",w,p)
 				if w.blows==5: keep("2_notch",w,p)
 				if w.blows==5: keep("2_notch_near",w,p,{"zoom":11.0})
+				if w.blows==5: keep("2_notch_night",w,p,{"hour":23.0})
 				if w.alarm>=2: keep("3_back",w,p)
 				if w.alarm>=2: keep("3_back_near",w,p,{"zoom":11.0})
 				if w.alarm>=2: keep("3_back_night",w,p,{"hour":23.0})
@@ -120,6 +134,7 @@ func run():
 			Felling.SPLIT:
 				keep("7_done",w,p)
 	)
+	hung_up()
 	var picture = await Stand.open(self,folder)
 	for name in kept:
 		if only.is_empty() or name in only:
