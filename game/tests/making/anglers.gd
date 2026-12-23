@@ -14,7 +14,7 @@ var at := Vector2.ZERO
 var target := Vector2.INF    # where to cast, or at the nearest fish seen
 var rng := RandomNumberGenerator.new()
 var sea := Vector2.LEFT      # which way the water lies
-var ashore := Vector2.INF    # where to walk a big one to
+var ashore := Vector2.INF    # the middle of the pier's landward end, to walk a big one to
 var phase := -1
 var since := 0.0             # when this phase began
 var casts := 0
@@ -182,9 +182,16 @@ func fight(saw: Dictionary,now: Dictionary) -> Array:
 		pull = toward
 	if saw.word==Fishing.ARMS:
 		pull = pull*.5
-	if saw.word==Fishing.HEAVY and ashore.is_finite() and now.point.distance_to(ashore)>1.0:
-		pull = (ashore-now.point).normalized()*.55
-		walk = true
+	if ashore.is_finite() and saw.mode==Fish.SPENT and now.point.distance_to(now.spot)<14:
+		# Down the gangway, and round to the sand on the fish's side.
+		var side_of := Vector2(ashore.x,ashore.y+(5.5 if now.spot.y>ashore.y else -5.5))
+		var foot := Vector2(1327.5,ashore.y)
+		if absf(now.point.y-ashore.y)<2.6 and now.point.x<1326.8:
+			pull = (foot-now.point).normalized()*.5
+			walk = true
+		elif now.point.distance_to(side_of)>1.0:
+			pull = (side_of-now.point).normalized()*.5
+			walk = true
 	return [pull,walk,press and pressed(now)]
 
 # Answers late, pulls with everything and only ever backwards, and strikes at

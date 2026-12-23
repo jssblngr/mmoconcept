@@ -264,7 +264,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		# rod is in their hand only while they fish (making/fishing.gd).
 		book.visits.append(Fishing.ROD)
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
-		fight.log_event("Tarn lends you a rod. Stand by the water and press E.")
+		fight.log_event("Tarn lends you a rod. Press E by the water.")
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":

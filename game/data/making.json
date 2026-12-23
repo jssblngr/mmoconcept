@@ -16,7 +16,7 @@
 				"line": 19.0,
 				"spare": 2.5,
 				"drift": 0.24,
-				"gaff": 2.6,
+				"gaff": 2.9,
 				"lift": 2.6,
 				"slack": 2.6,
 				"effort": 40,
@@ -59,9 +59,9 @@
 						"shies": 0,
 						"tow": 0,
 						"shoals": false,
-						"early": "Too soon. It was only mouthing the bread. Wait until the float goes under and stays.",
-						"late": "Too late. The chub has eaten your bread.",
-						"goes": "The chub hangs there a moment, insulted, and goes."
+						"early": "Too soon. Wait until it goes under and stays.",
+						"late": "Too late. The chub has your bread.",
+						"goes": "The chub hangs there, insulted, and goes."
 					},
 					"mackerel": {
 						"title": "mackerel",
@@ -95,8 +95,8 @@
 						"shies": 0,
 						"tow": 0,
 						"shoals": true,
-						"early": "Too soon. It only bumped the float going by. Wait until it’s gone.",
-						"late": "Too late. It has your bread and it’s in the next bay.",
+						"early": "Too soon. That was only its wash.",
+						"late": "Too late. It’s in the next bay with your bread.",
 						"goes": "The mackerel is gone before it’s wet."
 					},
 					"flounder": {
@@ -131,9 +131,9 @@
 						"shies": 0,
 						"tow": 0,
 						"shoals": false,
-						"early": "Too soon. It was only shuffling. Let it set off and keep going.",
-						"late": "Too late. It has carried off your bread to eat in private.",
-						"goes": "The flounder lies down on the sand and becomes sand."
+						"early": "Too soon. Let it set off and keep going.",
+						"late": "Too late. It’s eating your bread in private.",
+						"goes": "The flounder lies down and becomes sand."
 					},
 					"pollock": {
 						"title": "pollock",
@@ -167,9 +167,9 @@
 						"shies": 1,
 						"tow": 0,
 						"shoals": false,
-						"early": "Too soon. It only bumped the float going by. Wait until it’s gone.",
-						"late": "Too late. It took the bread home, under the pier.",
-						"goes": "The pollock goes straight down, the way it came."
+						"early": "Too soon. That was only its wash.",
+						"late": "Too late. It took the bread home.",
+						"goes": "The pollock goes straight down."
 					},
 					"trout": {
 						"title": "brook trout",
@@ -203,9 +203,9 @@
 						"shies": 1,
 						"tow": 0,
 						"shoals": false,
-						"early": "Too soon. The float was still lifting. Wait until it lies flat.",
-						"late": "Too late. The trout has spat out the hook and kept the bread.",
-						"goes": "The trout rests against your hand, and then it’s only water."
+						"early": "Too soon. Wait until the float lies flat.",
+						"late": "Too late. It kept the bread and left the hook.",
+						"goes": "It rests in your hand. Then it’s only water."
 					},
 					"eel": {
 						"title": "eel",
@@ -239,8 +239,8 @@
 						"shies": 0,
 						"tow": 0,
 						"shoals": false,
-						"early": "Too soon. An eel takes its time. Wait until the float goes under and stays.",
-						"late": "Too late. The eel has finished your bread, slowly.",
+						"early": "Too soon. An eel takes its time.",
+						"late": "Too late. The eel has finished, slowly.",
 						"goes": "The eel pours itself back in."
 					},
 					"old": {
@@ -262,10 +262,10 @@
 						"hides": [6, 12],
 						"rises": false,
 						"will": "old",
-						"power": 1.75,
-						"weight": 0.55,
+						"power": 1.45,
+						"weight": 0.45,
 						"speed": 2.5,
-						"turns": 1.05,
+						"turns": 1.1,
 						"leads": 1.15,
 						"tires": 0.27,
 						"turning": 0.07,
@@ -277,8 +277,8 @@
 						"shoals": false,
 						"early": "",
 						"late": "",
-						"goes": "Old Arrears looks at you for a while, as if working out what you owe, and sinks.",
-						"lands": "There’s a sailmaker’s thimble grown into its lip, and a leather purse a long way down its throat. You can’t reach the purse."
+						"goes": "It looks at you as if you owed it something.",
+						"lands": "There’s a purse a long way down its throat."
 					}
 				}
 			},
@@ -296,9 +296,9 @@
 						"stock": [
 							{"kind": "mackerel", "n": 4, "always": 2, "hours": [[4.5, 9], [16, 21.5]], "roam": 1.6, "pace": 0.5, "path": [[1297, 3966], [1301, 3955], [1306, 3945], [1309, 3934], [1311, 3918], [1313, 3897]]},
 							{"kind": "flounder", "n": 3, "always": 1, "rising": true, "roam": 2.0, "homes": [[1306, 3948], [1311, 3910], [1302, 3956]]},
-							{"kind": "pollock", "n": 3, "always": 1, "tide": [0.5, 1], "roam": 2.0, "homes": [[1297, 3927.5], [1289, 3936], [1304, 3928.5]]},
+							{"kind": "pollock", "n": 3, "always": 1, "tide": [0.5, 1], "roam": 2.0, "homes": [[1297.5, 3924.3], [1284.8, 3929], [1311, 3933.4]]},
 							{"kind": "mackerel", "n": 2, "always": 1, "hours": [[4.5, 9], [16, 21.5]], "roam": 1.6, "pace": 0.4, "path": [[1282, 3916], [1281, 3928], [1283, 3941]]},
-							{"kind": "old", "n": 1, "tide": [0.4, 1], "roam": 1.5, "homes": [[1284, 3935]]}
+							{"kind": "old", "n": 1, "tide": [0.4, 1], "roam": 1.5, "homes": [[1283.5, 3934]]}
 						]
 					}
 				},

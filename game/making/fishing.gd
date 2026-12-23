@@ -23,7 +23,7 @@ const FIGHT := 3
 const HOLDING := 4           # the fish is out, and they decide
 
 # What the angler is told in a few words while they fish (mine).
-enum {QUIET,DRY,DRAGGED,ON,TURNED,TURNING,RUNNING,SINGING,SLACK,ROUND,BOTTOM,LEAPING,COMING,TIRED,BEATEN,HEAVY,ARMS,END,THIEF,LOOSE}
+enum {QUIET,DRY,DRAGGED,ON,TURNED,TURNING,RUNNING,SINGING,SLACK,ROUND,BOTTOM,LEAPING,COMING,TIRED,BEATEN,HEAVY,ARMS,END,THIEF,LOOSE,FREE}
 const WORDS := {
 	QUIET:"",
 	DRY:"That’s dry land",
@@ -33,7 +33,7 @@ const WORDS := {
 	TURNING:"It’s about to run",
 	RUNNING:"It’s running. Pull across",
 	SINGING:"The line is singing. Ease off!",
-	SLACK:"Slack. Pull!",
+	SLACK:"Slack. Pull it in!",
 	ROUND:"It’s round something. Ease off, or walk round",
 	BOTTOM:"It’s flat on the bottom. Pull from the side",
 	LEAPING:"It’s jumping. Ease off!",
@@ -44,6 +44,7 @@ const WORDS := {
 	ARMS:"Your arms are giving out. Rest them",
 	END:"That’s all the line there is",
 	THIEF:"Something enormous wants your fish",
+	FREE:"It’s come free. Pull it in",
 	LOOSE:"The hook is working loose. Don’t pull against it",
 }
 
@@ -80,8 +81,8 @@ class Line:
 	var tired := false
 	var turned := 0.0        # seconds since it was turned, for the words
 	var hard := 0.0          # how hard they held while it was in the air
-	var eased := 0.0         # seconds of ease behind a post
-	var easy := 1.0          # how hard they pull, smoothed
+	var eased := 0.0         # seconds of ease while it was caught on something
+	var free := 0.0          # seconds since it slipped off
 
 var lines := {}              # hand -> Line
 var shoal := []              # every fish of this water, here or not
@@ -179,6 +180,51 @@ func rubs(a: Vector2,b: Vector2) -> bool:
 			return true
 	return false
 
+# Out from under the boards. A fight nobody can see is no fight, so a fish on a
+# line keeps to the posts along the edge. Every view looks from the south, so
+# the boards also hide the water just north of them (HIDDEN).
+const HIDDEN := 2.5
+func beside(p: Vector2) -> Vector2:
+	for d: Rect2 in decks:
+		var box := d.grow(.35).expand(Vector2(d.position.x,d.end.y+HIDDEN))
+		if box.has_point(p):
+			var best := INF
+			var found := p
+			for to in [Vector2(box.position.x,p.y),Vector2(box.end.x,p.y),Vector2(p.x,box.position.y),Vector2(p.x,box.end.y)]:
+				if p.distance_to(to)<best and not decks.any(func(o): return o.has_point(to)) and out(to)>.2:
+					best = p.distance_to(to)
+					found = to
+			return found
+	return p
+
+# Pulled against the boards a fish slides along them, round the end if whoever
+# has it is on the other side.
+func slide(from: Vector2,next: Vector2,angler: Vector2) -> Vector2:
+	for turn_ in 2:
+		for d: Rect2 in decks:
+			var box := d.grow(.35).expand(Vector2(d.position.x,d.end.y+HIDDEN))
+			if not box.has_point(next):
+				continue
+			var gaps := [from.x-box.position.x,box.end.x-from.x,from.y-box.position.y,box.end.y-from.y]
+			var face := gaps.find(gaps.min())
+			var along := Vector2.DOWN if face<2 else Vector2.RIGHT
+			var off: float = absf(angler.x-from.x) if face<2 else absf(angler.y-from.y)
+			var step_ := next-from
+			var way := step_.dot(along)
+			if off>7.5:
+				# The nearer corner to where they stand.
+				var a: Vector2 = Vector2(from.x,box.position.y) if face<2 else Vector2(box.position.x,from.y)
+				var b: Vector2 = Vector2(from.x,box.end.y) if face<2 else Vector2(box.end.x,from.y)
+				way = step_.length()*signf(from.distance_to(b)+b.distance_to(angler)-from.distance_to(a)-a.distance_to(angler))*-1.0
+			var edge := from
+			match face:
+				0: edge.x = box.position.x-.02
+				1: edge.x = box.end.x+.02
+				2: edge.y = box.position.y-.02
+				3: edge.y = box.end.y+.02
+			next = edge+along*way
+	return beside(next)
+
 func water(p: Vector2) -> bool:
 	return out(p)>.4 and not on_deck(p) and not snags.any(func(s): return s.z>.8 and p.distance_to(Vector2(s.x,s.y))<s.z)
 
@@ -194,7 +240,7 @@ func refuses(hand) -> String:
 	if liftable(hand):
 		return ""
 	if ROD not in hand.book.visits:
-		return "You need a rod. Tarn, the sailmaker on the West Pier, lends them."
+		return "You need a rod. Ask Tarn at the West Pier."
 	return "There’s no room for another line here." if hands.size()>=ROOM else ""
 
 func join(hand):
@@ -211,7 +257,7 @@ func join(hand):
 	while line.slot in taken:
 		line.slot += 1
 	lines[hand] = line
-	hand.say("Point at the water and press E to cast. The farther you point, the farther it goes.")
+	hand.say("Point at the water. Farther casts farther.")
 
 func part(hand,why: String):
 	var line: Line = lines.get(hand)
@@ -220,7 +266,7 @@ func part(hand,why: String):
 	if line.phase==HOLDING:
 		decide(line,line.fish.kind!="old")
 	elif line.phase==FIGHT:
-		lose(line,{"threatened":"You drop the rod to look after yourself. The fish is gone.","walked":"You walk off, and the line goes slack behind you."}.get(why,"You let the fish go, hook and all."))
+		lose(line,{"threatened":"You drop the rod. The fish is gone.","walked":"You walk off. The hook falls out behind you."}.get(why,"You let the fish go, hook and all."))
 	elif line.fish:
 		line.fish.flee(line.spot,20)
 	lines.erase(hand)
@@ -269,7 +315,7 @@ func press(hand):
 				if on_deck(hand.point) and line.fish.pounds>tuning.lift:
 					line.strain += .4
 					line.word = HEAVY
-					hand.say("The line groans. It’s far too heavy to swing up here. Walk it to the beach, or get a friend below.")
+					hand.say("Too heavy to swing up. Walk it to the beach.")
 				else:
 					land(line,hand)
 		HOLDING:
@@ -284,10 +330,8 @@ func cast(line: Line):
 	if hand.heading.length()<.05:
 		hand.say("Point at the water first.")
 		return
-	var far := lerpf(tuning.near,tuning.far,hand.heading.length())
 	var along: Vector2 = hand.heading.normalized()
-	while far>1.5 and not water(hand.point+along*far):
-		far -= .5
+	var far := reach_of(hand.point,hand.heading,tuning,water)
 	if far<=1.5:
 		line.word = DRY
 		line.turned = 0.0
@@ -300,6 +344,14 @@ func cast(line: Line):
 	line.fish = null
 	line.word = QUIET
 	hand.turn(along)
+
+# How far a cast goes: where the cursor says, or as near to it as there is
+# water. The view asks the same thing to show where it would land.
+static func reach_of(from: Vector2,heading: Vector2,tuning_: Dictionary,wet: Callable) -> float:
+	var far := lerpf(tuning_.near,tuning_.far,minf(heading.length(),1))
+	while far>1.5 and not wet.call(from+heading.normalized()*far):
+		far -= .5
+	return far
 
 func go(line: Line,phase: int):
 	line.phase = phase
@@ -349,11 +401,14 @@ func strike(line: Line):
 func hooked(line: Line,fish):
 	go(line,FIGHT)
 	line.fish = fish
-	line.spot = fish.spot
+	line.spot = beside(fish.spot)
+	fish.spot = line.spot
 	line.tension = .3
 	line.strain = 0
 	line.slack = 0
 	line.loose = 0
+	line.free = 0
+	line.eased = 0
 	line.grace = 1.0
 	line.rubbing = false
 	line.tired = false
@@ -407,11 +462,11 @@ func land(line: Line,by):
 	var hand = line.hand
 	hand.tow = Vector2.ZERO
 	if fish.kind=="old":
-		hand.say("%s. %s You couldn’t carry it home if you wanted to." % [fish.spec.title,weight(fish)])
+		hand.say("%s. %s" % [fish.spec.title,weight(fish)])
 		hand.say(fish.spec.lands)
 		hand.tell("helped" if by!=hand else "landed",{"who":hand.who,"helper":by.who,"fish":fish.spec.title} if by!=hand else {"who":hand.who,"fish":fish.spec.title})
 	else:
-		hand.say("A %s, %s Point inland and press E to keep it, or at the water to let it go." % [fish.spec.title,weight(fish).to_lower()])
+		hand.say(("An %s. %s" if fish.kind=="eel" else "A %s. %s") % [fish.spec.title,weight(fish)])
 
 static func weight(fish) -> String:
 	if fish.pounds<1:
@@ -647,7 +702,7 @@ func come(line: Line,dt: float):
 	var to: Vector2 = line.spot-fish.spot
 	if (line.drawn>.5 and fish.spec.likes=="still" and to.length()<2.5) or fish.clock<=0:
 		if fish.clock>0:
-			line.hand.say("Something turned away. It didn’t like the bait to move.")
+			line.hand.say("It turned away. The bait moved.")
 		fish.state = Fish.HOME
 		fish.fear = .6
 		line.fish = null
@@ -791,8 +846,14 @@ func fight(line: Line,dt: float):
 		bears = s*(.55+.75*maxf(0,along.dot(toward)))
 	var reached: float = tuning.line
 	if d>reached:
-		bears += (d-reached)*.6
-	line.rubbing = rubs(hand.point,line.spot) or (fish.mode==Fish.HELD and in_hole(line.spot))
+		bears += (d-reached)*.6*minf(1,s+fish.effort)
+	line.free = maxf(0,line.free-dt)
+	line.rubbing = line.free<=0 and (rubs(hand.point,line.spot) or (fish.mode==Fish.HELD and in_hole(line.spot)))
+	# Give it line, and it sinks and slips off whatever it was caught on.
+	line.eased = line.eased+dt if line.rubbing and hand.heading.dot(toward)<.3 else 0.0
+	if line.eased>1.2:
+		line.eased = 0
+		line.free = 4
 	line.tension = lerpf(line.tension,maxf(0,bears),minf(1,dt*7))
 	if line.grace<=0:
 		if line.tension>1:
@@ -802,7 +863,7 @@ func fight(line: Line,dt: float):
 			line.strain = maxf(0,line.strain-.09*dt)
 		if line.rubbing and line.tension>.3:
 			line.strain += (.1+line.tension*.28)*dt
-	if line.tension<.1 and fish.mode not in [Fish.LEAP,Fish.HELD]:
+	if line.tension<.1 and fish.mode not in [Fish.LEAP,Fish.HELD] and not line.rubbing and line.free<3:
 		line.slack += dt
 	else:
 		line.slack = maxf(0,line.slack-dt*2)
@@ -828,17 +889,23 @@ func fight(line: Line,dt: float):
 		led = .25
 	v += along*s*float(fish.spec.leads)*led
 	v += current(line.spot)*float(tuning.drift)*.5*(1.0 if fish.mode!=Fish.RUN else .3)
-	if d>reached and v.dot(toward)<0:
-		v -= toward*v.dot(toward)
+	if d>reached:
+		if v.dot(toward)<0:
+			v -= toward*v.dot(toward)
+		v += toward*(d-reached)*2.0
 	var next := line.spot+v*dt
 	if out(next)<.25:
-		# Aground: it slides along the edge.
-		next = line.spot+deep(line.spot)*.4*dt if out(line.spot)<.25 else line.spot+(v-v.project(deep(line.spot)))*dt
+		# Aground: it slides along the edge, and never up the sand.
+		next = line.spot+(v-v.project(deep(line.spot)))*dt
+		if out(next)<.25:
+			next = line.spot+deep(line.spot)*(1.5 if out(line.spot)<.2 else 0.0)*dt
+	# A rock is in the way. A boat has water under it.
 	for snag_ in snags:
-		if snag_.z>.8:
+		if decks.is_empty():
 			var centre := Vector2(snag_.x,snag_.y)
 			if next.distance_to(centre)<snag_.z-.2:
 				next = centre+(next-centre).normalized()*(snag_.z-.2)
+	next = slide(line.spot,next,hand.point)
 	line.spot = next
 	fish.spot = next
 	mind(line,fish,along,s,across,dt)
@@ -846,13 +913,13 @@ func fight(line: Line,dt: float):
 		return
 	# What breaks it, and why, in plain words.
 	if line.strain>=1:
-		lose(line,"The line saws through where it lay against something." if line.rubbing else "The line parts. You pulled too hard against its run.")
+		lose(line,"The line sawed through. It lay against something." if line.rubbing else "The line parts. Too hard, against its run.")
 		return
 	if line.slack>tuning.slack+hand.delay:
-		lose(line,"The line was slack too long, and the hook fell out.")
+		lose(line,"Slack too long. The hook fell out.")
 		return
 	if line.loose>=1:
-		lose(line,"The hook has worked loose. It was held straight against too many runs.")
+		lose(line,"The hook worked loose. Turn it, don’t hold it.")
 		return
 	line.word = word_for(line,d)
 	hand.tow = Vector2.ZERO
@@ -882,7 +949,7 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 			if fish.clock<=dt:
 				line.splashes += 1
 				if line.hard>.6:
-					lose(line,"It shook its head in the air and threw the hook. You held too hard as it jumped.")
+					lose(line,"It threw the hook. Ease off when it jumps.")
 					return
 				fish.life -= .1
 		Fish.STUCK:
@@ -897,9 +964,7 @@ func mind(line: Line,fish,along: Vector2,s: float,across: float,dt: float):
 				fish.begin(Fish.REST,fish.seconds_of_rest())
 				fish.dazed = 1.5
 		Fish.HELD:
-			line.eased = line.eased+dt if s<.3 else 0.0
-			if line.eased>1.3 or not line.rubbing:
-				line.eased = 0
+			if not line.rubbing:
 				fish.begin(Fish.REST,1.6)
 	if fish.life<=0 and fish.mode!=Fish.SPENT:
 		fish.life = 0
@@ -941,6 +1006,8 @@ func word_for(line: Line,d: float) -> int:
 		return BOTTOM
 	if line.turned>0:
 		return TURNED
+	if line.free>2.6:
+		return FREE
 	if line.loose>.55 and fish.mode==Fish.REST:
 		return LOOSE
 	if d>tuning.line-.5:
@@ -981,7 +1048,7 @@ func thieve(dt: float):
 			var small = mark.fish
 			small.leave(60)
 			hooked(mark,old)
-			mark.hand.say("Something has taken your %s, hook and all. Something much bigger." % name_of(small))
+			mark.hand.say("Something much bigger has taken your %s." % name_of(small))
 
 # ------------------------------------------------------------- what is told
 

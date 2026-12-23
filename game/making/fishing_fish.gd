@@ -172,7 +172,7 @@ func choose(angler: Vector2,water):
 			goal = post if post.is_finite() else spot+water.deep(spot).rotated(side*.5)*8
 			begin(GATHER,WARNING)
 		"leap":
-			if runs>0 and rng.randf()<.45:
+			if runs>0 and rng.randf()<.45 and spot.distance_to(angler)>3.5:
 				goal = spot+from.rotated(side*.8)*3
 				begin(GATHER,WARNING)
 				turned = -1.0      # it's going up, not along
