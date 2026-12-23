@@ -34,6 +34,7 @@ func run():
 	boats(scene)
 	pier(scene)
 	shared_out(scene)
+	seated(scene.sea)
 	surface(scene)
 	secret(scene)
 	moon(scene)
@@ -58,6 +59,16 @@ func shared_out(scene):
 	for path in ["res://art/sunken.gdshader","res://art/footing.gdshader"]:
 		check(not FileAccess.get_file_as_string(path).contains("instance uniform"),"%s holds no value for each thing" % path.get_file())
 	check(scene.sea._sunk.size()<=20,"what stands in the water shares %d materials" % scene.sea._sunk.size())
+
+# A stone set on a lake's surface is let down to its bed (0.55). What was laid
+# deep, stands in the sea or on land, or floats, stays where it was put.
+func seated(sea):
+	var stone := "res://props/rocks/standing_stone_a.tscn"
+	var lake := Vector2(3080.83,5194.31)
+	check(sea.seat(stone,0,lake)>.8,"Saint Jonn's stones stand on the bed (%.2f m down)" % sea.seat(stone,0,lake))
+	check(sea.seat(stone,-.6,lake)==0,"a stone already laid deep stays")
+	check(sea.seat(stone,0,Vector2(1440,3936))==0,"a stone on land stays")
+	check(sea.seat("res://props/coastal/rowboat_a.tscn",0,lake)==0,"a boat floats")
 
 func banks(scene):
 	var map = scene.motion.map

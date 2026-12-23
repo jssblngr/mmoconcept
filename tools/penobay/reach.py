@@ -60,15 +60,22 @@ def main():
     assert first, "the font stands on open ground"
     # The hidden fords and tide paths (ways) join what the water keeps apart.
     joined = {first}
+    size = np.bincount(parts.ravel())
     ways = [[w["a"],w["b"]] for t in tiles for w in t.get("ways",[])]
+    # So do the doorways of the hive (0.49): in at one, out at the other.
+    doors = {d["name"]:d for t in tiles for d in t.get("seams",[])}
+    ways += [[d["at"],doors[d["to"]]["at"]] for d in doors.values()]
     for _ in ways:
+        before = set(joined)
         for line in ways:
             ends = set()
             for x,n in (line[0],line[-1]):
                 i,j = int(x)-x0*TILE,int(n)-y0*TILE
                 ends |= set(np.unique(parts[max(j-14,0):j+15,max(i-14,0):i+15]))-{0}
             if ends&joined:
-                joined |= {k for k in ends if (parts==k).sum()>400}
+                joined |= {k for k in ends if size[k]>400}
+        if joined==before:
+            break
     home = np.isin(parts,list(joined))
     dry = []
     seen = 0

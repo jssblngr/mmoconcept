@@ -503,7 +503,8 @@ static func water_here(p: Vector2) -> Vector4:
 	var over := NEAR if fine else FAR
 	if not chart or not over.has_point(p):
 		return Vector4(0,0,47,1.0 if p.x<(FAR if _charts[1] else NEAR).position.x else 0.0)
-	var c := chart.get_pixel(int((p.x-over.position.x)/over.size.x*chart.get_width()),int((over.end.y-p.y)/over.size.y*chart.get_height()))
+	# The southern edge itself belongs to the last row.
+	var c := chart.get_pixel(int((p.x-over.position.x)/over.size.x*chart.get_width()),mini(int((over.end.y-p.y)/over.size.y*chart.get_height()),chart.get_height()-1))
 	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
 
 # Metres from the shore at a place (land is negative). Off the map to the west

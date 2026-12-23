@@ -1333,6 +1333,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.55 · One world
+
+**Change.** The Open Frontier merged into 0.54. [Status](project-status.md#055--one-world--23-december) · [How it works](technical-architecture.md#055--one-world) · [Decisions](decisions.md#055--one-world).
+
+**Linux, Godot 4.7.2, isolated saves.** SUITESLIST
+
+**Found by these checks and fixed.**
+
+- **Online fights would have jittered.** The client's copies of creatures started asleep, and its movement ignores sleepers. So the server held a traveller at sword's length while the screen stepped 30 cm closer and was pulled back, 20 times a second. The fault came with the Open Frontier. `tests/shared.gd` printed it but never failed on it; now it does. Off by more than 2 cm in 92 frames of 240, now 1, as on `main`.
+- **Colours and motion lost beside lakes.** Posts and stones in the water used up the renderer's room for values of their own. They share now ([why](technical-architecture.md#055--one-world)).
+- **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
+- **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
+- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#055--one-world)).
+
+**Tests changed to fit.** `draw`, `hive` and `balance` place or wake their creatures first, because creatures sleep now. `leaks` allows 5,000 more objects on its walk, from 4,000: the busiest country has more in it, and all of it goes again. `landscape` walks round the hidden crack, which it had failed on since the hive. `delivery` had printed 9,024 script errors since 0.46; its traveller is up to date again. `hive_fights` allows ten travellers of 300 ranks one lucky win in three: over 13 fights each they won once here and once on `main`. `reach.py` follows the hive's doorways: 25.0 km² to walk, 1,771 markers, none out of reach.
+
+**Sixteen pictures.** The ground shader reads twelve and the engine two more, and a Mac allows sixteen. With the driver here made to report sixteen, the toll and the ford drew the same and without errors.
+
+**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. SERVERCOST
+
+**Still failing as before:** `relief`, `walls`, `west` and `expedition`, which describe retired maps. **Need a display, so not run headless:** `first_steps`, `homecoming`, `characters`, `roles` and the picture scripts.
+
+**Needs the Mac:** frame rate, above all in the Blackspruce and at the toll after dark, and everything about how it feels.
+
 ## 0.54 · Clear water
 
 **Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: the version, protocol and tile check `b503c7563fbc` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#054--clear-water).

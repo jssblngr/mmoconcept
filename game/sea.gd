@@ -93,10 +93,21 @@ func soak(node: Node):
 				continue
 			for part in ([child] if child is GeometryInstance3D else [])+child.find_children("*","GeometryInstance3D",true,false):
 				sink(part,child,p)
+			child.position.y -= seat(child.scene_file_path,child.global_position.y,p)
 			if child.get("above")!=null and child.get("style")=="pier":
 				stand(child)
 		elif not child is GeometryInstance3D:
 			soak(child)
+
+# How far to let a stone down in a lake or a river, so that it stands on the
+# bed and not on the water. Those already laid deep stay where they are, and so
+# does everything that floats or has legs of its own. Only drawn: the ground a
+# traveller walks round is the same.
+func seat(path: String,y: float,p: Vector2) -> float:
+	var w := chart_at(p)
+	if not "/rocks/" in path or "/crags" in path or y<-.1 or w.z<=0 or tidal(w.w)>0:
+		return 0.0
+	return bed(w)
 
 func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
 	var box: AABB = part.global_transform*part.get_aabb()
