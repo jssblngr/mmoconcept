@@ -103,6 +103,7 @@ var heard_time := 0.0
 var walkers := {}
 var animals := {}
 var swings := []
+var loosed := 0              # arrows let go of so far (archery.gd)
 var bites := []
 var panel_open := false
 var panel_ledger := false
@@ -405,6 +406,10 @@ func observe(dt: float):
 	creatures(f)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
+	if f.archery and f.archery.loosed!=loosed:
+		if f.archery.loosed>loosed:
+			play("miss",coast.hero.global_position+Vector3.UP*1.1)
+		loosed = f.archery.loosed
 	resolve(f)
 	interface()
 	update_care(dt)

@@ -41,6 +41,8 @@ func mount():
 	var stone := holding_stone()
 	var lit := torch_hand
 	torch_hand = ""
+	var strung := bow!=null
+	bow = null
 	var in_hand := tool
 	if in_hand:
 		in_hand.get_parent().remove_child(in_hand)
@@ -101,6 +103,7 @@ func mount():
 			carry(held[item],item)
 	show_stone(stone)
 	show_torch(lit)
+	show_bow(strung)
 	if in_hand:
 		wield(in_hand)
 
@@ -161,6 +164,9 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			raise_torch(dt)
 			if torch_hand=="Left":
 				Painted.left_fist(self)
+		if bow:
+			raise_bow(dt)
+			Painted.left_fist(self)
 		# Tail, ears, forearms and fingers are in the painted clips. Loose cloth
 		# is worked out here, so it answers to real steps, turns and stops.
 		if cape_cloth:
@@ -174,6 +180,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		raise_torch(dt)
 	if tool:
 		raise_tool(dt)
+	if bow:
+		raise_bow(dt)
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
 		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
@@ -539,6 +547,9 @@ func preview_fern(mode: int):
 		var lit := torch_hand
 		show_torch("")
 		show_torch(lit)
+	if bow:
+		show_bow(false)
+		show_bow(true)
 
 # What the character is wearing, by piece. Tests and the healing glow read this.
 var wearing: Array = []
@@ -586,8 +597,8 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		hooded = false
 		var armed := shirt!="npc" and not blade_stowed
 		# The hand that carries a sword also closes round a torch.
-		hold("Sword",armed or torch_hand=="Right",torch_hand=="Right")
-		if armed and torch_hand!="Right":
+		hold("Sword",(armed and not bow) or torch_hand=="Right",torch_hand=="Right")
+		if armed and torch_hand!="Right" and not bow:
 			wearing.append("Sword")
 		return
 	var resident: Array = look if look and cut!="" else RESIDENTS.get(cut,[])
@@ -619,7 +630,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			blade.skeleton = NodePath("..")
 		blade.mesh = Character.fine(body,"Sword")
 		blade.skin = outfit.skin
-		blade.visible = shirt!="npc" and torch_hand!="Right" and not tool
+		blade.visible = shirt!="npc" and torch_hand!="Right" and not tool and not bow
 		return
 	var style: String = STYLES[fern_preview]
 	var mantle: String = CUTS.get(cut,"")
@@ -633,7 +644,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		outfit_motion.set_cut(mantle if fitted else "")
 	# Ember and Dusk reach past the knee. Short shoulder cuts carry less swing.
 	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust","Aster"] else .38 if mantle else 0.0)
-	var names := ["Skin","Fists" if torch_hand=="Left" and Character.has_piece(body,"Fists") else "Hands","Eyes","Lashes","Brows"]
+	var names := ["Skin","Fists" if (torch_hand=="Left" or bow) and Character.has_piece(body,"Fists") else "Hands","Eyes","Lashes","Brows"]
 	var palette: Dictionary = LOOKS[body].duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
 	names.append("Linen" if shirt=="white" else "Tunic")
@@ -660,7 +671,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		names.append("Cuffs")
 	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc" and torch_hand!="Right" and not tool and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
+	if shirt!="npc" and torch_hand!="Right" and not tool and not bow and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -847,7 +858,8 @@ func raise_torch(dt: float):
 
 # One arm held out: from the shoulder to there (out, up, ahead), with what is
 # in the fist pointing along stands. Both are in the way the traveller faces.
-func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
+# The elbow goes toward sags.
+func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float,sags:=Vector3(.35,-1,.15)):
 	var hand := skeleton.find_bone("Hand"+side)
 	var elbow := skeleton.get_bone_parent(hand)
 	var arm := skeleton.get_bone_parent(elbow)
@@ -864,7 +876,7 @@ func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
 	var reach := clampf(goal.length(),absf(a-b)+.01,(a+b)*.97)
 	var along := goal.normalized()
 	# The elbow hangs below the line from shoulder to hand, a little outward.
-	var hang := turn*Vector3(.35*out,-1,.15)
+	var hang := turn*Vector3(sags.x*out,sags.y,sags.z)
 	hang = (hang-along*hang.dot(along)).normalized()
 	var cosine := clampf((a*a+reach*reach-b*b)/(2.0*a*reach),-1,1)
 	var bent := upper.origin+(along*cosine+hang*sqrt(1.0-cosine*cosine))*a
@@ -914,6 +926,54 @@ func raise_tool(_dt: float):
 	var high := tool_pose.x
 	var lean := tool_pose.y*PI*.5
 	hold_out("R",Vector3(.14,lerpf(-.24,.36,high),lerpf(-.38,-.16,high)),Vector3(.05,cos(lean),-sin(lean)-.02),amount)
+
+# ------------------------------------------------------------ a bow
+# In the left hand in place of the sword (bow.gd, archery.gd). There is no clip
+# for drawing one: the arms are held out in code over whatever the body does.
+var bow: Node3D
+var bow_drawn := -1.0        # how far the string is back, 0 to 1; below 0 at rest
+var bow_loaded := false
+var _bow_mount: BoneAttachment3D
+var _bow_up := 0.0
+
+func show_bow(out: bool):
+	if out==(bow!=null):
+		return
+	if _bow_mount and is_instance_valid(_bow_mount):
+		_bow_mount.free()
+	_bow_mount = null
+	bow = null
+	if out and skeleton:
+		_bow_mount = BoneAttachment3D.new()
+		skeleton.add_child(_bow_mount)
+		_bow_mount.bone_name = "HandL"
+		bow = preload("res://bow.gd").new()
+		_bow_mount.add_child(bow)
+		bow.position = fist()*Vector3(-1,1,1)
+		bow.scale = Vector3.ONE*lerpf(1.0,Painted.CAST[painted].hand if painted else Character.HAND[rig],.7)
+		_bow_up = 0.0
+	if fern_preview and not painted:
+		grip.L = 1.0 if bow else 0.0
+		if bow:
+			Fern.left_fist(skeleton)
+		else:
+			set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
+	redress_preview()
+
+# Up quickly, down in its own time, so the end of a shot is seen.
+func raise_bow(dt: float):
+	_bow_up = move_toward(_bow_up,1.0 if bow_drawn>=0 else 0.0,dt*(7.0 if bow_drawn>=0 else 3.0)) if dt>0 else float(bow_drawn>=0)
+	var amount: float = smoothstep(0,1,_bow_up)*(1.0-float(tree.get("parameters/Down/blend_amount")))
+	if amount<=.001:
+		bow.draw_to(Vector3.ZERO,0,false)
+		return
+	var back := maxf(0,bow_drawn)
+	hold_out("L",Vector3(-.10,.03,-.50),Vector3(-.16,1,0),amount)
+	hold_out("R",Vector3(-.16,.06,lerpf(-.33,-.10,back)),Vector3(0,.3,-1),amount,Vector3(1,.05,.5))
+	var left := skeleton.get_bone_global_pose(skeleton.find_bone("HandL"))
+	var right := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
+	var fingers: Vector3 = (left*bow.transform).affine_inverse()*(right*fist())
+	bow.draw_to(fingers,amount if bow_drawn>=0 else 0.0,bow_loaded)
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))

@@ -62,6 +62,7 @@ var helper
 var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
+var sights       # archery_view.gd, a bow's line and arrows; solo play only
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -215,6 +216,11 @@ func _ready():
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
 	fight.defeated.connect(reward)
+	if not net:
+		fight.archery = preload("res://archery.gd").new()
+		sights = preload("res://archery_view.gd").new()
+		sights.name = "Sights"
+		add_child(sights)
 	if not serving:
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
@@ -324,7 +330,8 @@ func toggle_stone():
 	if net:
 		net.send("stone","","off" if book.stone else "on")
 	else:
-		book.show_stone(not book.stone)
+		if book.show_stone(not book.stone) and book.stone:
+			fight.archery.take_up(false)
 		refresh()
 		persist()
 
@@ -345,13 +352,50 @@ func take_torch(hand: String):
 		return
 	var ready_: bool = book.stone
 	if book.hold(book.TORCH,hand):
+		if hand:
+			fight.archery.take_up(false)
 		if ready_ and not book.stone:
 			stop()
 		refresh()
 		fight.log_event(book.torch_line())
 		persist()
 
+# The bow is a trial (0.56): solo only, never saved, and not yet an item. Q
+# takes it up with a full quiver, in both hands, or puts it away. With Shift,
+# shots go the other way, to feel which is right.
+func toggle_bow(other: bool):
+	if net or fight.player.health<=0:
+		return
+	var archery = fight.archery
+	if other:
+		archery.toward = not archery.toward
+		fight.log_event("Trial · Shots go toward the cursor" if archery.toward else "Trial · Shots go away from the cursor")
+		return
+	if not archery.bow:
+		if book.holding(book.TORCH):
+			take_torch("")
+		if book.stone:
+			toggle_stone()
+	archery.take_up(not archery.bow)
+	refresh()
+	fight.log_event("You take up a bow. Hold the right button to aim, and let go." if archery.bow else "You put the bow away.")
+
+# The right button or Space, held: stop dead and turn away from the cursor.
+# Steering stays on, so whoever was running runs on when it is let go.
+func take_aim():
+	if net or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible):
+		return
+	tending = false
+	fight.care.release()
+	fight.archery.begin(fight)
+
+func let_go():
+	if fight.archery:
+		fight.archery.release(fight)
+
 func stop():
+	if fight.archery:
+		fight.archery.lower()
 	if net and net.online and fight.care.self_active:
 		net.send("halt")
 	fight.care.release()
@@ -404,8 +448,11 @@ func _unhandled_input(event):
 						return
 				following = not following and fight.player.health>0
 				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
+			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
+	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT or event is InputEventKey and event.keycode==KEY_SPACE) and not event.pressed:
+		let_go()
 	if event is InputEventMagnifyGesture:
 		zoom /= event.factor
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -414,7 +461,8 @@ func _unhandled_input(event):
 				# Whatever is open or under way ends. With nothing left to end,
 				# it is the way to the System window.
 				var idle: bool = not (stage.at_it or talk.visible or panel.visible or system.visible or following
-					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3)
+					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3
+					or (fight.archery and fight.archery.aiming))
 				if stage.at_it and not talk.visible and not panel.visible and not system.visible:
 					work("leave")
 				talk.hide()
@@ -438,6 +486,10 @@ func _unhandled_input(event):
 				else:
 					talk.pick(event.keycode-KEY_0)
 			KEY_E: interact()
+			KEY_SPACE: take_aim()
+			KEY_Q:
+				if not event.is_command_or_control_pressed():
+					toggle_bow(event.shift_pressed)
 			KEY_V: set_view((view_index+1)%VIEWS.size())
 			KEY_F:
 				if not event.is_command_or_control_pressed():
@@ -738,6 +790,9 @@ func _physics_process(dt: float):
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
+		if fight.archery.aiming:
+			fight.archery.point(fight,heading,offset.length()/size.y)
+			heading = Vector2.ZERO
 		fight.step(heading,following,dt)
 		motion.carry(making.tow("")*dt)
 		make(heading)
@@ -966,6 +1021,10 @@ func present(travel: Vector2, dt: float):
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
+	if sights:
+		var archery = fight.archery
+		hero.bow_drawn = clampf(archery.held/archery.DRAW,0,1)*archery.pull if archery.aiming else -1.0
+		hero.bow_loaded = archery.arrows>0
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()
@@ -1005,6 +1064,8 @@ func sync_view():
 		# Arriving, respawning or travelling: appear there rather than slide.
 		hero.reset_physics_interpolation()
 	place_camera(hero.position)
+	if sights:
+		sights.advance(fight,camera,zoom)
 
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
@@ -1124,6 +1185,7 @@ func refresh():
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
+	hero.show_bow(fight.archery!=null and fight.archery.bow)
 	panel.refresh(book)
 	dock.queue_redraw()
 	# Room again: what was left behind may be worth another try.
@@ -1195,7 +1257,13 @@ func reset(wipe: bool):
 	bundles.clear()
 	motion.storey = 0
 	motion.point = motion.START
+	var archery = fight.archery
 	fight = Encounter.new(motion)
+	if archery:
+		archery.flights.clear()
+		archery.spent.clear()
+		archery.take_up(archery.bow)
+		fight.archery = archery
 	if get_tree().current_scene==self:
 		fight.populate()
 	fight.defeated.connect(reward)

@@ -70,12 +70,12 @@ func check_wildlife():
 	check(fight.player.health==100 and fight.rng.state==rolls and fight.events.is_empty(),"quiet rat yard")
 	reset()
 	var spider = fight.at_den("ReedSouth")
-	world.point = spider.home + Vector2.LEFT*6.1
+	world.point = spider.home + Vector2.LEFT*8.6
 	tick()
 	check(not spider.alert,"outside expanded spider range")
-	world.point = spider.home + Vector2.LEFT*5.9
+	world.point = spider.home + Vector2.LEFT*8.4
 	tick()
-	check(spider.alert and spider.point!=spider.home,"spider pursues from just under six metres")
+	check(spider.alert and spider.point!=spider.home,"spider pursues from just under eight and a half metres")
 	reset()
 	world.point = roadside()
 	for i in 180:

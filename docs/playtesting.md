@@ -1334,6 +1334,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.56 · A bow to try
+
+**Change.** A solo trial of a bow, turning on the spot, and longer notice distances for some creatures. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--a-bow-to-try) · [Decisions](decisions.md#056--a-bow-to-try).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/archery.gd` | A runner stops dead, turns from the cursor and runs on after. Empty hands only turn. The arrow comes down where the line said. Too soon, winded or out of arrows, nothing flies. Never more than 9 metres. Something solid stops it. Two arrows are one blow. A kill counts as the sword's does. Every sort of creature that is struck answers. No server or client encounter has a bow, and nothing of it is kept with the traveller. The mouse, Space, Q, Esc and R in the real scene, and the whole of a chase: running with the cursor ahead, stopping, shooting behind and running on. |
+
+**Before the change,** on an untouched copy: route, combat, traveler, hunt, settlement, replay, respawn, `life.sh`, balance, creatures, content, wild, system, danger, facing, hive and ways passed.
+
+**All passing after it:** those, with care, satchel, moonstone, night, landmarks, training, hands, hive_fights, select, `shared.sh` and `online.sh`.
+
+**Two checks were changed on purpose.** `combat` looked for a bristleback waking at 6 metres, and now looks at 8.5. In `replay` the trace that uses today's notice distance has a new digest; the two older traces are identical. The new code with the old creature numbers gives all three old digests, so fighting with a sword is unchanged.
+
+**`tests/west.gd` fails, and did before this change,** with the same failures on an untouched copy but for one count inside one message. It expects 361 tiles and finds 9.
+
+**Roads.** `tests/danger.gd` runs four roads without fighting. One more den notices you on the way to Moonpool and one more in South Farms. Bites on the way come to about what they did.
+
+**Looked at in renders:** the line, the marked creature, an arrow in flight, the bow carried, running and drawn, the grey line and the Keys page. To make the pictures again, run `tests/archery_views.gd`.
+
+**Still for the Mac:** all of how it feels.
+
 ## 0.56 · The System window
 
 **Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).

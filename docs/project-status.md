@@ -1,5 +1,38 @@
 # The Clearing · POC 0.56.0
 
+## 0.56 · A bow to try, and creatures that notice sooner · 23 December
+
+**Creator direction.** Ranged combat by right click, hold and drag, and release. It stops a runner dead and turns them round, to aim behind them. A curved line shows how far the shot goes. Without a ranged weapon it only turns you. Creatures should notice from further off rather than ignore distant hits, ranges should stay manageable "even with training", and arrows should do less damage. "If a newbie is able to snipe some enemies at the expense of ammo, that's ok too."
+
+**Implemented for playtest, on the branch `claude/focused-gauss-u70u7a`, not on `main`.** The bow is solo only and a trial: it is not an item, and it is never saved. The version, protocol 47, tile check and archive 14 are unchanged. **The new notice distances are not solo only:** they apply online too, wherever the host runs this branch.
+
+- **Q takes up a bow** with 20 arrows, and puts it away again. It needs both hands, so the sword, torch or moonstone goes away.
+- **Hold the right button to aim, and let go to shoot.** You stop, turn away from the cursor and stay put. Pull the cursor further from you for a longer shot. **Space** does the same, for a trackpad.
+- **Steering stays on.** If you were running, you run on when you let go.
+- **The line is the shot.** It lengthens as you draw, about 1.2 seconds for a full one, and turns orange when something is in the way. Let go early, or bring the cursor back onto yourself, and you keep the arrow.
+- **Nine metres at most,** whatever you have trained.
+- **An arrow does half what a blow does** and costs the same Balance.
+- **Whatever you hit knows it.** What fights comes for you, further than it would normally follow. What runs, runs.
+- **Out of arrows,** the line is grey and the log says so. Press **Q** twice for more.
+- **With no bow,** the right button only stops you and turns you round. Bites from behind hurt more, so that is worth something.
+- **Bristlebacks, stoats, striders, hounds, mossbacks and vicious rats notice you from further off.** [The numbers](bestiary.md#noticing-from-further-off).
+
+| In play | Drawn |
+| --- | --- |
+| ![Aiming at a bristleback](art/bow/aim.jpg) | ![The bow drawn](art/bow/draw.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).**
+1. In GitHub Desktop switch to `claude/focused-gauss-u70u7a`, pull, let the import finish, and press **F5**.
+2. Before taking the bow, run, then hold the right button. Do you turn the way you expect?
+3. **Q**, then shoot at nothing for a minute. Try short pulls, long pulls and letting go early.
+4. Find a bristleback. Shoot it, run, and hold the right button while it chases you. This is the moment the whole idea is for.
+5. **Shift+Q** makes shots go *toward* the cursor instead. Do step 4 again both ways.
+6. Try **Space** on the trackpad.
+7. Shoot a hare or a deer, then something in a pack.
+8. Walk a road you know without the bow. Do creatures wake too soon now?
+
+**Not tested here.** How it feels, two-finger holds on a Mac trackpad, the sound of a shot, and the frame rate on the M1 Air. **Worth knowing:** on open ground a perfect archer is never touched by anything slower than a runner. [What that looked like](decisions.md#056--a-bow-to-try). [Checks](playtesting.md#056--a-bow-to-try).
+
 ## 0.56 · A System window, 5 to mend and M for the map · 23 December
 
 **Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".

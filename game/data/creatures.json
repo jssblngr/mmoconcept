@@ -375,10 +375,10 @@
 					"training_ranks": 80,
 					"accuracy": 0.055,
 					"bite_interval": 1.1,
-					"aggro_radius": 6.2,
-					"wake_leash": 7.2,
-					"give_up_distance": 8.5,
-					"leash": 9.0
+					"aggro_radius": 8.0,
+					"wake_leash": 9.0,
+					"give_up_distance": 10.5,
+					"leash": 11.0
 				}
 			}
 		},
@@ -487,8 +487,8 @@
 			"lesson": 4.5,
 			"drops": {"stoat_fur": 0.2},
 			"return_speed": 3.2,
-			"aggro_radius": 5.0,
-			"wake_leash": 10.0,
+			"aggro_radius": 7.5,
+			"wake_leash": 12.0,
 			"chase_speed": 4.4,
 			"give_up_distance": 12.0,
 			"leash": 14.0,
@@ -511,7 +511,7 @@
 					"damage": 11.0,
 					"guard_reduction": 4.0,
 					"chase_speed": 4.8,
-					"aggro_radius": 6.0,
+					"aggro_radius": 8.5,
 					"call_radius": 12.0,
 					"give_up_distance": 14.0,
 					"leash": 18.0
@@ -530,7 +530,7 @@
 			"lesson": 6.5,
 			"drops": {"quill": 0.25},
 			"return_speed": 2.6,
-			"aggro_radius": 6.5,
+			"aggro_radius": 9.0,
 			"wake_leash": 14.0,
 			"chase_speed": 5.0,
 			"give_up_distance": 16.0,
@@ -575,12 +575,12 @@
 			"wake_delay": 0.6,
 			"bite_interval": 1.45,
 			"chase_speed": 2.45,
-			"aggro_radius": 6.0,
+			"aggro_radius": 8.5,
 			"patrol_speed": 1.15,
 			"patrol_reach": 5.4,
-			"leash": 11.0,
-			"give_up_distance": 7.0,
-			"wake_leash": 10.0,
+			"leash": 14.0,
+			"give_up_distance": 11.0,
+			"wake_leash": 12.0,
 			"damage": 16.0,
 			"guard_reduction": 7.0,
 			"variants": {
@@ -595,7 +595,7 @@
 					"damage": 19.0,
 					"guard_reduction": 8.0,
 					"chase_speed": 2.6,
-					"aggro_radius": 6.5
+					"aggro_radius": 9.0
 				},
 				"black_bristleback": {
 					"weight": 0.0,
@@ -607,9 +607,9 @@
 					"damage": 24.0,
 					"guard_reduction": 9.0,
 					"chase_speed": 2.8,
-					"aggro_radius": 7.0,
+					"aggro_radius": 9.5,
 					"bite_interval": 1.3,
-					"leash": 13.0
+					"leash": 16.0
 				}
 			}
 		},
@@ -625,7 +625,7 @@
 			"lesson": 10.0,
 			"drops": {"hound_hide": 0.25},
 			"return_speed": 3.4,
-			"aggro_radius": 7.0,
+			"aggro_radius": 9.5,
 			"wake_leash": 14.0,
 			"chase_speed": 5.2,
 			"give_up_distance": 18.0,
@@ -684,11 +684,11 @@
 			"drops": {"scute": 0.3},
 			"return_speed": 1.2,
 			"watch_radius": 10.0,
-			"aggro_radius": 3.4,
-			"wake_leash": 6.0,
+			"aggro_radius": 6.0,
+			"wake_leash": 8.0,
 			"chase_speed": 1.6,
-			"give_up_distance": 5.0,
-			"leash": 5.0,
+			"give_up_distance": 8.5,
+			"leash": 9.0,
 			"damage": 30.0,
 			"guard_reduction": 10.0,
 			"bite_interval": 2.4,
@@ -717,7 +717,7 @@
 					"damage": 60.0,
 					"guard_reduction": 15.0,
 					"bite_interval": 2.8,
-					"aggro_radius": 4.2,
+					"aggro_radius": 6.5,
 					"watch_radius": 13.0
 				}
 			}

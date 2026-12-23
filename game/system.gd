@@ -28,6 +28,8 @@ const COLUMNS := [
 			["1 – 9","Choose, in a conversation"],
 			["F","Light your torch, or not"],
 			["Shift + F","Torch to the other hand"],
+			["Right click","Hold to turn, or aim a bow","solo"],
+			["Space","The same","solo"],
 			["B","Where am I?"],
 		]],
 		["Windows",[
@@ -58,6 +60,8 @@ const COLUMNS := [
 			["F3","Frame rate and position"],
 			["F7","Next body"],
 			["K","Invincible","solo"],
+			["Q","A bow, or the sword","solo"],
+			["Shift + Q","Shoot the other way","solo"],
 			["R","Restart at full strength","solo"],
 			["Ctrl + Shift + R","Erase all and start fresh","solo"],
 			["T","An hour on. Shift: back","solo"],
@@ -72,7 +76,7 @@ const COLUMNS := [
 		]],
 	],
 ]
-const LINE := 21.0           # one key
+const LINE := 20.0           # one key
 const CAPS := 96.0           # room for the key itself
 var coast
 var page := "settings"

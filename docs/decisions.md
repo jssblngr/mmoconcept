@@ -764,6 +764,43 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 0.56 · A bow to try
+
+**Creator decisions, 23 December.**
+
+- Right click, hold and drag shows the shot; letting go looses it. It stops a runner and turns them to aim behind.
+- Aim goes opposite the cursor, with a curved line for the distance. The creator finds this more intuitive than Claude expected.
+- Out of ammo you can still aim, and nothing happens. With no ranged weapon you only turn.
+- Creatures do not ignore distant hits: that breaks immersion. They notice from further off instead.
+- Weapon ranges stay manageable even with training, and ranged weapons do less damage.
+- A newcomer sniping some enemies at the cost of ammo is fine.
+
+**Choices made in building it,** open to change.
+
+- **Range 2.5 to 9 metres.** Nothing trained moves it. Training still makes arrows surer against stronger creatures, and lucky ones heavier.
+- **Aim decides hits.** There is no roll to miss, as a swing has. An arrow still glances off a creature well beyond you, as often as a swing goes wide of one.
+- **Half a blow for the Balance of a whole one,** 31. A full draw takes 1.2 seconds, standing still.
+- **It comes for you up to 12 metres past its usual limits,** then gives up, goes home and heals.
+- **No rule against sniping what can't reach you,** as decided. It costs arrows.
+- **Space as well as the right button.** Steering was meant never to need a held button on a trackpad.
+- **Trees, fences and walls stop an arrow** at any height, and the line ends there. Water does not. Residents are never hit.
+- **Left as they were:** ambushers, lures, the hive, granary, barn and mill rats, wolves, bears, moose, boar and toads.
+
+**What a perfect archer can do.** A scripted archer against one creature at a time, untrained, on endless flat ground, six fights each. The hands of both were as good as the creature needs, so nothing glanced off. No real ground or player is this kind, so read it as the limit.
+
+| Creature | Bow | Sword, standing still |
+| --- | --- | --- |
+| bristleback | 20 s, 10 arrows, unhurt | 7 s, lost 59 Health |
+| grey strider | 30 s, 10 arrows, unhurt | 7 s, lost 56 |
+| holt hound | 43 s, 12 arrows, unhurt | 9 s, lost 82, won 4 of 6 |
+| gloam hound | 124 s, 22 arrows, unhurt | lost all 6 |
+| mossback | 57 s, 24 arrows, unhurt | lost all 6 |
+| surf hound, faster than a runner | lost all 6 | lost all 6 |
+
+So time and arrows are the whole price of the bow, and both of the hardest wins took more than one quiver. **Open:** what an arrow should cost, whether being bitten should spoil a draw, and whether a pack on real ground is a fair answer to it.
+
+**Later, if the trial holds:** real bows and arrows as items, darts, Ranger training and online play. Online also needs the 9 metre limit for learning from a kill to reach a little further than a bow.
+
 ## 0.56 · The System window and two keys
 
 **Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".

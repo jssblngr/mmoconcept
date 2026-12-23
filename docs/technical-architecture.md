@@ -317,6 +317,16 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.56 · A bow to try
+
+**The rules** are in [archery.gd](../game/archery.gd): aiming, drawing, an arrow's way and what stops it. `Encounter.archery` holds one. Only solo play makes it ([coast.gd](../game/coast.gd)); on the server, in clients and in tests that don't ask, it is null and nothing changes.
+
+**It is told three things:** a direction, how far back the string is, and when to let go. That is what a client would send, so the rules can move to the server as they are. Going online needs room for them in the steering packet, and so a new protocol.
+
+**What an arrow does** is in [encounter.gd](../game/encounter.gd): `pierce` for the wound and `provoke` for the answer, with the wild creatures' own answers in `Wild.provoke`. Health is counted in whole blows, so half blows wait in `pierced`. `Creature.hurt()` counts them; use it rather than comparing Health.
+
+**What is seen** is in [archery_view.gd](../game/archery_view.gd) (the line and arrows) and [bow.gd](../game/bow.gd). There is no clip for drawing a bow: `raise_bow` in [traveler.gd](../game/traveler.gd) holds both arms out in code, as the torch does.
+
 ## 0.56 · The System window
 
 **It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.

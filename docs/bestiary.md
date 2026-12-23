@@ -41,16 +41,31 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 | **grey strider** | roamer | tall, long-legged, blue-grey | 5 | 14 | 30 | 6.5 | quill 25% |
 | crested strider | roamer | orange-crested, larger. Chases even further | 9 | 22 | 50 | 9.5 | quill 25% |
 | **bristleback** | territorial | the 0.38 bristleback | 5 | 16 | 40 | 5 | dusk silk 22% |
-| pale bristleback | territorial | pale, a little larger. Notices from 6.5 m | 7 | 19 | 52 | 7.5 | dusk silk 22% |
-| black bristleback | territorial | black and large. Notices from 7 m, bites faster | 10 | 24 | 75 | 11 | dusk silk 22% |
+| pale bristleback | territorial | pale, a little larger. Notices from 9 m | 7 | 19 | 52 | 7.5 | dusk silk 22% |
+| black bristleback | territorial | black and large. Notices from 9.5 m, bites faster | 10 | 24 | 75 | 11 | dusk silk 22% |
 | **holt hound** | pack | tan, deer-legged | 6 | 14 | 55 | 10 | hound hide 25% |
 | surf hound | pack | the beaches’ hound. Sidesteps for a moment after biting; Aim helps | 9 | 26 | 64 | 11 | hound hide 25% |
 | gloam hound | pack | blue-black and larger. Faster, chases further | 11 | 28 | 100 | 13.5 | hound hide 25% |
 | **mossback** | sentinel | green shell with moss, as big as a cart | 12 | 30 | 90 | 9 | scute 30% |
 | lichen mossback | sentinel | pale lichen colour, larger. Watches from 12 m | 32 | 50 | 180 | 14 | scute 30% |
-| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 100 | 60 | 400 | 25 | scute 30% |
+| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 6.5 m | 100 | 60 | 400 | 25 | scute 30% |
 
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
+
+### Noticing from further off
+
+Changed with the [bow trial](decisions.md#056--a-bow-to-try), online as well as solo. A bow reaches 9 metres.
+
+| Creature | Notices from | Before |
+| --- | ---: | ---: |
+| vicious rat | 8 m | 6.2 m |
+| reed stoat, dusk stoat | 7.5, 8.5 m | 5, 6 m |
+| both striders | 9 m | 6.5 m |
+| bristleback, pale, black | 8.5, 9, 9.5 m | 6, 6.5, 7 m |
+| holt and gloam hound | 9.5 m | 7 m |
+| mossback, lichen, elder | 6, 6, 6.5 m | 3.4, 3.4, 4.2 m |
+
+Bristlebacks, mossbacks and vicious rats also follow a little further than they did, so that none gives up before it has begun. Everything else is as it was: what lies in wait should still surprise you, and the first rats should still let you pass.
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
