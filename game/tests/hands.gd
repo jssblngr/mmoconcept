@@ -108,7 +108,8 @@ func data():
 	for words in [['"raech" is not a setting','Did you mean "reach"'],['work "near_post"','"at" is missing'],['work "far_post"','"turn"'],['kind "nothing"','making/nothing.gd']]:
 		check(problems.any(func(line): return words.all(func(w): return w in line)),"a mistake in making.json is told: %s in %s" % [words,problems])
 	var voices: Dictionary = Content.raw("voices",{},[] as Array[String]).duplicate(true)
-	var talk: Dictionary = {"kinds":{"post":{"news":{"felled":["who"]},"works":{}}}}
+	# Beside the activities the game ships, whose news voices.json has words for.
+	var talk: Dictionary = {"kinds":shipped.kinds.merged({"post":{"news":{"felled":["who"]},"works":{}}})}
 	check(Content.problems_in("voices",voices,{"making":talk}).any(func(line): return "felled" in line),"news an activity declares needs words in voices.json")
 	voices.news["felled"] = ["{who} brought the old post down."]
 	check(Content.problems_in("voices",voices,{"making":talk}).is_empty(),"and is sound once it has them")

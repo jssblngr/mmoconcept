@@ -2,9 +2,9 @@
 // the colour is how much bark: 1 is furrowed, 0 is bare wood with its rings.
 shader_type spatial;
 render_mode cull_disabled;
-// While you stand behind the trunk with your axe, it thins to a sieve so you
-// can see the cut, your feet and the loose chip.
-instance uniform float ghost = 0.0;
+// For whoever is at the cut, bare wood shows by its own light: the work is
+// done in the shade of the tree.
+instance uniform float lit = 0.0;
 varying vec3 here;
 
 void vertex() {
@@ -22,16 +22,14 @@ float soft(vec2 p) {
 }
 
 void fragment() {
-	if (ghost > 0.) {
-		vec2 cell = mod(floor(FRAGCOORD.xy), 4.);
-		float order = mod(cell.x * 5. + cell.y * 7. + cell.x * cell.y * 3., 16.) / 16.;
-		if (order < ghost) discard;
-	}
 	float round_ = atan(here.z, here.x);
 	float furrow = soft(vec2(round_ * 7. + soft(here.xy * 3.) * 1.5, here.y * 2.2));
 	float ring = .5 + .5 * sin(length(here.xz) * 95.);
 	float rough = mix(.9 + .1 * ring, .62 + .62 * furrow, COLOR.a);
 	ALBEDO = COLOR.rgb * rough;
+	float own = (1. - COLOR.a) * lit;
+	EMISSION = ALBEDO * own;
+	ALBEDO *= 1. - .7 * own;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
 }

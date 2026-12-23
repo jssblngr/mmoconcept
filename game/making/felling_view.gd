@@ -19,6 +19,7 @@ const CHIPS := 90
 
 static var _bark: ShaderMaterial
 static var _leaves: ShaderMaterial
+static var _veil: ShaderMaterial
 static var _crowns := {}
 static var _boles := {}
 
@@ -51,6 +52,10 @@ var jolt := 9.0              # seconds since a blow
 var jolt_way := Vector3.ZERO
 var split_drawn := -1.0
 var age := 0.0
+var opened := 0.0            # how far the trunk has faded above the cut
+var glow := 0.0
+var zoomed := 0.0            # where the camera is while this view has it, else 0
+var kept := 18.0             # their own zoom, given back afterwards
 var thinned := 0.0           # how much of the crown is out of the way
 var wind := Vector2.ZERO
 var rng := RandomNumberGenerator.new()
@@ -61,6 +66,8 @@ func build():
 	if not _bark:
 		_bark = ShaderMaterial.new()
 		_bark.shader = preload("res://making/felling_bark.gdshader")
+		_veil = ShaderMaterial.new()
+		_veil.shader = preload("res://making/felling_veil.gdshader")
 		_leaves = ShaderMaterial.new()
 		_leaves.shader = preload("res://making/felling_leaves.gdshader")
 		_leaves.set_shader_parameter("atlas",preload("res://art/sprays.png"))
@@ -74,13 +81,24 @@ func build():
 	crown.material_override = _leaves
 	upper.add_child(crown)
 	chip = piece(self)
-	chip.mesh = sliver(1.7)
+	chip.mesh = sliver(2.1)
+	chip.material_override = plain("fff0b0")
+	chip.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	# A dark edge, so it stands out from the wood and the grass alike.
+	var edge := MeshInstance3D.new()
+	edge.mesh = sliver(2.1)
+	edge.scale = Vector3(1.22,2.0,1.12)
+	edge.material_override = plain("4a2a12")
+	edge.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	edge.material_override.cull_mode = BaseMaterial3D.CULL_FRONT
+	edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	chip.add_child(edge)
 	chip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	chip.hide()
 	litter = MultiMeshInstance3D.new()
 	litter.multimesh = MultiMesh.new()
 	litter.multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	litter.multimesh.mesh = sliver(.75)
+	litter.multimesh.mesh = sliver(.7,"c9a566")
 	litter.multimesh.instance_count = CHIPS
 	litter.multimesh.visible_instance_count = 0
 	litter.material_override = _bark
@@ -195,7 +213,8 @@ func show_state(shown: Array,mine: Array,dt: float):
 		if state>=0:
 			changed(now,shown)
 		state = now
-	see_through(now,mine)
+	see_through(now,mine,dt)
+	closer(shown,mine,dt)
 	if rag:
 		fly(dt)
 
@@ -247,8 +266,10 @@ func standing(shown: Array,_mine: Array):
 	if chip.visible:
 		var out := Vector3(cos(theta),0,-sin(theta))
 		var in_ := depth(theta)
-		chip.position = out*(GIRTH*(1.0-in_)+.22)+Vector3.UP*(CUT+.02)
-		chip.basis = Basis.looking_at(-out,Vector3.UP)*Basis(Vector3.RIGHT,-.75+.10*sin(age*9.0))
+		# It starts up as the blow frees it, then trembles there.
+		var fresh := exp(-jolt*6.0)
+		chip.position = out*(GIRTH*(1.0-in_*.6)+.30)+Vector3.UP*(CUT+.16+.10*fresh)
+		chip.basis = (Basis.looking_at(-out,Vector3.UP)*Basis(Vector3.RIGHT,-.55+.12*sin(age*9.0))).scaled(Vector3.ONE*(1.0+.35*fresh))
 
 func hang_over(tilt: Vector2,shake:=Vector3.ZERO):
 	var over := Vector3(tilt.x,0,-tilt.y)/Felling.TALL+shake
@@ -322,17 +343,20 @@ func depth(theta: float) -> float:
 	var i := fposmod(theta,TAU)/Felling.STEP
 	return lerpf(deep[int(i)%RING],deep[(int(i)+1)%RING],i-floorf(i))
 
-# The trunk thins to a sieve in front of whoever is cutting behind it.
-func see_through(now: int,mine: Array):
-	var thin := 0.0
-	if now==Felling.STANDING and mine and coast.camera and coast.hero:
-		var from: Vector3 = coast.hero.global_position-global_position
-		var look_: Vector3 = -coast.camera.global_basis.z
-		look_.y = 0
-		look_ = look_.normalized()
-		var behind := from.dot(look_)
-		var beside := absf(from.cross(look_).y)
-		thin = .6*smoothstep(.3,.7,behind)*(1.0-smoothstep(.5,.8,beside))
+# For whoever is at the cut the trunk above it fades, the wood shows by its own
+# light and the crown throws no shade on the work.
+func see_through(now: int,mine: Array,dt: float):
+	var cutting := now==Felling.STANDING and not mine.is_empty()
+	opened = move_toward(opened,float(cutting),dt/(.5 if cutting else .25))
+	for item in [neck,bole]:
+		item.material_override = _veil if opened>0 else _bark
+		item.set_instance_shader_parameter("open" if opened>0 else "lit",smoothstep(0,1,opened))
+	for item in [crown,bole,neck]:
+		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if cutting else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var near := cutting or (now==Felling.LYING and not mine.is_empty())
+	glow = move_toward(glow,(.75 if coast.clock.hour>6.5 and coast.clock.hour<18.5 else .38) if near else 0.0,dt*1.5)
+	for item in [stump]+halves:
+		item.set_instance_shader_parameter("lit",glow)
 	# And leaves thin out where they hang between the camera and its traveller.
 	var gone := 0.0
 	if coast.camera and coast.hero and crown.visible:
@@ -345,8 +369,41 @@ func see_through(now: int,mine: Array):
 			gone = 1.0-smoothstep(2.4,3.6,(eye+ray*far).distance_to(middle))
 	thinned = lerpf(thinned,gone*.88,.15)
 	crown.set_instance_shader_parameter("ghost",thinned)
-	for item in [neck,bole,stump]:
-		item.set_instance_shader_parameter("ghost",thin if item!=stump else thin*.5)
+
+# The camera comes near while you are at the cut or the split, draws back by
+# steps as the tree wakes, and is itself again by the time it goes, so the fall
+# is seen whole. The angle never changes, so the cursor means what it meant.
+const NEAR := [7.0,8.5,10.5]
+func closer(shown: Array,mine: Array,dt: float):
+	var want := 0.0
+	if not mine.is_empty():
+		if shown[0]==Felling.STANDING and shown[12]<3:
+			want = NEAR[shown[12]]
+		elif shown[0]==Felling.LYING and shown[10]>0.0:
+			want = 8.5
+	if want>0 and zoomed<=0:
+		kept = coast.zoom
+		zoomed = kept
+	if zoomed>0:
+		var goal := minf(want,kept) if want>0 else kept
+		zoomed = lerpf(zoomed,goal,1.0-exp(-dt*(2.6 if want>0 else 3.4)))
+		if want<=0 and absf(zoomed-kept)<.05:
+			coast.zoom = kept
+			zoomed = 0.0
+	draw_near()
+
+func draw_near():
+	if zoomed>0:
+		coast.zoom = zoomed
+
+# Before the camera is placed: a turn of the wheel would show for a moment.
+func _process(_dt: float):
+	draw_near()
+
+func _exit_tree():
+	if zoomed>0 and is_instance_valid(coast):
+		coast.zoom = kept
+		zoomed = 0.0
 
 # ---------------------------------------------------------------- blows and falls
 
@@ -526,7 +583,7 @@ static func bare(paint: String) -> Color:
 static func barked(paint: String) -> Color:
 	return Color(paint).srgb_to_linear()
 
-func sliver(size:=1.0) -> ArrayMesh:
+func sliver(size:=1.0,paint:="f6e0ac") -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var w := .085*size
@@ -535,7 +592,7 @@ func sliver(size:=1.0) -> ArrayMesh:
 	var p := [Vector3(-w,-t,l),Vector3(w,-t,l),Vector3(w*.8,-t*.3,-l),Vector3(-w*.8,-t*.3,-l),Vector3(-w,t,l),Vector3(w,t,l),Vector3(w*.8,t*.3,-l),Vector3(-w*.8,t*.3,-l)]
 	for f in [[4,5,6,7],[3,2,1,0],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]:
 		for k in [0,2,1,0,3,2]:
-			st.set_color(bare("f6e0ac"))
+			st.set_color(bare(paint))
 			st.add_vertex(p[f[k]])
 	st.generate_normals()
 	return st.commit()
@@ -568,9 +625,9 @@ func carve(hollow: float):
 			var b1: Vector3 = b.out*GIRTH+Vector3.UP*(base+up*b.mouth)
 			var a2: Vector3 = a.out*a["in"]+Vector3.UP*base
 			var b2: Vector3 = b.out*b["in"]+Vector3.UP*base
-			quad(st,a1,b1,a2,b2,bare(WOOD))
+			quad(st,a1,b1,a2,b2,bare("b97b3e"),bare("d79c58"))
 			for v in [a2,b2,Vector3.UP*base]:
-				st.set_color(bare(HEART if v.x==0 and v.z==0 else WOOD))
+				st.set_color(bare(HEART if v.x==0 and v.z==0 else "fbe6b4"))
 				st.add_vertex(v)
 	if hollow>=0:
 		# Bracket fungus grows on the hollow side.
