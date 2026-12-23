@@ -1,5 +1,15 @@
 # The Clearing · POC 0.47.0 · A new interface
 
+## Design · Makers, the crafting specification · 23 December
+
+**Creator direction.** A specification and plan for the crafting guilds: gathered materials, how the crafts depend on each other, and an engaging, complicated system that can carry an MMO economy. No code. Later sessions take one guild at a time.
+
+**Written, not built or played:** [Makers](crafting/README.md). The game, its version and its saves are unchanged.
+
+- **Read first:** [eight decisions for you](crafting/README.md#decisions-for-you). The first three shape everything else.
+- **Next session:** [Woodworking](crafting/guilds.md#1-woodworking), using the [guild session checklist](crafting/guilds.md#how-to-run-a-guild-session).
+- **Checked:** a script followed every recipe back to its raw goods. Each good has a use, no chain loops back on itself, and every guild sells to and buys from at least four others. Times, prices and player numbers are calculations on paper.
+
 ## 0.47 · A new interface · 22 December
 
 **Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
