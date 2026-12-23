@@ -361,7 +361,14 @@ func _unhandled_input(event):
 				stop()
 				if panel.visible:
 					panel.toggle()
-			KEY_I: open_page("satchel")
+			KEY_I:
+				if event.shift_pressed and not net:
+					# Development: one of each kind of made thing, or none.
+					fight.log_event("Examples to look at. Shift+I takes them away." if book.sample() else "The examples are gone.")
+					refresh()
+					persist()
+				else:
+					open_page("satchel")
 			KEY_L: open_page("ledger")
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
 				talk.pick(event.keycode-KEY_0)
@@ -842,6 +849,7 @@ func reset(wipe: bool):
 	for b in bundles:
 		b.marker.queue_free()
 	bundles.clear()
+	book.bring_all_back()
 	motion.storey = 0
 	motion.point = motion.START
 	fight = Encounter.new(motion)
@@ -923,7 +931,7 @@ func collect():
 				b.marker.queue_free()
 				bundles.erase(b)
 	for id in haul:
-		fight.log_event("+ %d  %s"%[haul[id],Wardrobe.ITEMS[id].title])
+		fight.log_event("+ %d  %s"%[haul[id],book.title_of(id)])
 	if full:
 		book.warn_full()
 	refresh()
@@ -952,7 +960,7 @@ func set_down(id: String,every: bool):
 		mark_bundle(motion.point,items)
 		bundles.back().mine = true
 		bundles.back().passed = true
-	fight.log_event("Set down %d  %s" % [items.size(),Wardrobe.ITEMS[id].title])
+	fight.log_event("Set down %d  %s" % [items.size(),book.title_of(items[0])])
 	refresh()
 	persist()
 
@@ -1020,6 +1028,11 @@ func update_actions(dt: float):
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)
+			for item in b.items:
+				if item is Dictionary:
+					book.bring_back(item.id)
+					refresh()
+					persist()
 	var id := nearby_resident()
 	if talk.visible and (not in_talk(talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()

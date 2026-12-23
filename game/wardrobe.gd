@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Content = preload("res://content.gd")
+const Things = preload("res://things.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -13,6 +14,8 @@ static var FIRST_PAY: int = GOODS.first_pay
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
 static var FIRST_BAG: String = GOODS.first_bag
+# What can be made and kept one by one (things.gd).
+static var PATTERNS: Dictionary = GOODS.patterns
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -38,8 +41,17 @@ var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Bo
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
+# Things kept one by one (things.gd): those carried, and those set down that
+# nobody has taken up yet. The second stay in this traveller's record until
+# somebody else's has them, so nothing is lost with a pile or a server.
+var made := []
+var laid := []
+# Practice at each craft. Apart from practice below, which is combat's.
+var crafts := {}
 var practice := 0
 var file := ""
+# This traveller's name, for what they make. Empty in the solo game.
+var who := ""
 # Server only. The account that owns this character. Never sent to clients.
 var owner := ""
 var rolls := RandomNumberGenerator.new()
@@ -91,7 +103,7 @@ func spaces() -> int:
 # Garments take a space each. Goods share one, STACK at a time. Things for the
 # hand hang at the belt and take none, so a torch can always be put away.
 static func spaces_for(id: String,count: int) -> int:
-	match ITEMS[id].slot:
+	match Things.item(id).slot:
 		"Hand": return 0
 		"": return ceili(float(count)/STACK)
 	return count
@@ -100,12 +112,41 @@ func used() -> int:
 	var total := 0
 	for id in bag:
 		total += spaces_for(id,bag[id])
-	return total
+	return total+made.size()
 
-func room_for(id: String) -> bool:
+# id: an item, or a made thing or its id. Each made thing takes a space.
+func room_for(id) -> bool:
+	if id is Dictionary or Things.is_id(id):
+		return used()<spaces()
 	var held: int = bag.get(id,0)
 	var more := spaces_for(id,held+1)-spaces_for(id,held)
 	return more==0 or used()+more<=spaces()
+
+# How many of a good they carry, whatever its grades.
+func holds(id: String) -> int:
+	var total := 0
+	for stack in Things.stacks(id):
+		total += bag.get(stack,0)
+	return total
+
+# Use up goods of any grade, the roughest first. The caller checks holds().
+func use_up(id: String,count: int):
+	var stacks := Things.stacks(id)
+	stacks.reverse()
+	for stack in stacks:
+		var some := mini(count,bag.get(stack,0))
+		if some>0:
+			spend(stack,some)
+			count -= some
+
+func carries(id: String) -> bool:
+	return bag.has(id) or not thing(id).is_empty()
+
+# What to call an item, a made thing carried, or a made thing itself.
+func title_of(id) -> String:
+	if id is Dictionary:
+		return Things.title(id)
+	return Things.title(thing(id)) if Things.is_id(id) and thing(id) else Things.titled(id)
 
 func larger_bag() -> bool:
 	return BAGS.values().any(func(b): return b.spaces>spaces())
@@ -117,13 +158,117 @@ func warn_full():
 	if fight:
 		fight.log_event(full_line())
 
+# ---- things kept one by one (things.gd)
+
+# The one they carry by that id, or {}.
+func thing(id: String) -> Dictionary:
+	for t in made:
+		if t.id==id:
+			return t
+	return {}
+
+# Never refuses, like add(). A server that stopped at the wrong moment can
+# leave one thing in two records (docs/crafting/goods-records.md). When both
+# reach one traveller they are one again, owing no more than either did.
+func receive(t: Dictionary):
+	let_go(t.id)
+	var twin := thing(t.id)
+	if twin:
+		for i in mini(twin.makers.size(),t.makers.size()):
+			twin.makers[i].owed = mini(twin.makers[i].owed,t.makers[i].owed)
+	else:
+		made.append(t)
+
+# Somebody else has it now.
+func let_go(id: String):
+	laid = laid.filter(func(t): return t.id!=id)
+
+# Nobody took it: it is in their bag again, however full that is.
+func bring_back(id: String):
+	for t in laid:
+		if t.id==id:
+			receive(t)
+			if fight:
+				fight.log_event("Nobody took it. You have it again: "+Things.title(t))
+			return
+
+func bring_all_back():
+	for t in laid.duplicate():
+		receive(t)
+
+# Straight into another's keeping. The caller checks that both are there and
+# willing, then saves the other before this one.
+func hand_over(id: String,to) -> bool:
+	var t := thing(id)
+	if t.is_empty() or to==self or not to.room_for(t):
+		return false
+	made.erase(t)
+	to.receive(t)
+	return true
+
+# Learn something of a craft (things.gd make and use).
+func practise(craft: String,amount: int):
+	if amount<=0 or craft not in Things.CRAFTS:
+		return
+	var before := Things.depth(crafts.get(craft,0))
+	crafts[craft] = crafts.get(craft,0)+amount
+	var now := Things.depth(crafts[craft])
+	if now!=before and fight:
+		fight.log_event("%s: the others would call you a %s now." % [craft,now.to_lower()])
+
+# How far they have come in each craft they have tried, in a word.
+func craft_words() -> Dictionary:
+	if viewing:
+		return seen.get("crafts",{})
+	var words := {}
+	for craft in Things.CRAFTS:
+		if crafts.get(craft,0)>0:
+			words[craft] = Things.depth(crafts[craft])
+	return words
+
+# Development, solo only: some of each to look at, or away with them again.
+# Practice at the crafts is lent the same way. Returns whether they are here.
+const SAMPLES := ["#000000000001","#000000000002","#000000000003"]
+const SAMPLE_GOODS := {"grain+":3,"grain":4,"silk-":2}
+func sample() -> bool:
+	bring_all_back()
+	var lent := {"Woodworking":Training.threshold(20),"Blacksmithing":Training.threshold(3)}
+	if made.any(func(t): return t.id in SAMPLES):
+		made = made.filter(func(t): return t.id not in SAMPLES)
+		for id in SAMPLE_GOODS:
+			if bag.has(id):
+				spend(id,SAMPLE_GOODS[id])
+		if crafts==lent:
+			crafts = {}
+		return false
+	for id in SAMPLE_GOODS:
+		bag[id] = bag.get(id,0)+SAMPLE_GOODS[id]
+	if crafts.is_empty():
+		crafts = lent
+	var by := func(name,part,craft): return {"who":name,"account":"","part":part,"craft":craft,"owed":0}
+	made.append({"id":SAMPLES[0],"pattern":"axe","grade":"","leanings":["stout","supple"],"care":"true","name":"",
+		"makers":[by.call("Mara","head","Blacksmithing"),by.call("Thorn","haft","Woodworking")]})
+	made.append({"id":SAMPLES[1],"pattern":"axe","grade":"+","leanings":["keen"],"care":"settled","name":"Long Patience",
+		"makers":[by.call("","head","Blacksmithing"),by.call("Thorn","haft","Woodworking")]})
+	made.append({"id":SAMPLES[2],"pattern":"lantern","grade":"-","leanings":[],"care":"tired","name":"",
+		"makers":[by.call("Wren","","Blacksmithing")]})
+	return true
+
 # Take what fits from a pile. Returns {"taken": {id: count}, "left": [ids]}.
-# A garment they already have stays where it is: nobody carries two.
+# A garment they already have stays where it is: nobody carries two. A made
+# thing lies there whole and is told by its id once taken.
 func gather(items: Array) -> Dictionary:
 	var taken := {}
 	var left := []
 	for id in items:
-		var second: bool = ITEMS[id].slot!="" and (bag.has(id) or worn.values().has(id))
+		if id is Dictionary:
+			if room_for(id):
+				receive(id)
+				taken[id.id] = 1
+			else:
+				left.append(id)
+			continue
+		var second: bool = Things.item(id).slot!="" and (bag.has(id) or worn.values().has(id))
 		if second or not room_for(id):
 			left.append(id)
 			continue
@@ -131,9 +276,15 @@ func gather(items: Array) -> Dictionary:
 		taken[id] = taken.get(id,0)+1
 	return {"taken":taken,"left":left}
 
-# Goods to leave on the ground: one, or all of a kind. Clothing stays.
+# Goods to leave on the ground: one, or all of a kind. Clothing stays. A
+# made thing leaves the bag but not the record (laid, above).
 func set_down(id: String,every: bool) -> Array:
-	if not ITEMS.has(id) or ITEMS[id].slot or bag.get(id,0)<=0:
+	var t := thing(id)
+	if t:
+		made.erase(t)
+		laid.append(t)
+		return [t]
+	if Things.item(id).get("slot","none") or bag.get(id,0)<=0:
 		return []
 	var items := []
 	items.resize(bag[id] if every else 1)
@@ -148,7 +299,7 @@ func bag_wants(id: String) -> String:
 	if b.spaces<=spaces():
 		return "small"
 	for item in b.needs:
-		if bag.get(item,0)<b.needs[item]:
+		if holds(item)<b.needs[item]:
 			return item
 	return "glints" if glints<b.price else ""
 
@@ -157,7 +308,7 @@ func buy_bag(who: String,id: String) -> bool:
 		return false
 	glints -= BAGS[id].price
 	for item in BAGS[id].needs:
-		spend(item,BAGS[id].needs[item])
+		use_up(item,BAGS[id].needs[item])
 	pack = id
 	return true
 
@@ -244,9 +395,13 @@ var fight
 var checkpoint := {}
 var archive = preload("res://archive.gd").new()
 
+# What Nib gives for one, or -1. He pays the same for every grade.
+static func price_of(id: String) -> int:
+	return PRICES.get(Things.plain(id),-1) if Things.item(id) else -1
+
 func trade(who: String,id: String,count:=1) -> bool:
-	if who=="factor" and PRICES.has(id) and count>0 and bag.get(id,0)>=count:
-		glints += PRICES[id]*count
+	if who=="factor" and price_of(id)>=0 and count>0 and bag.get(id,0)>=count:
+		glints += price_of(id)*count
 		spend(id,count)
 		return true
 	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
@@ -667,6 +822,7 @@ func view() -> Dictionary:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
 	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+		"made":made.map(Things.shown),"crafts":craft_words(),
 		"pack":pack,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
@@ -683,6 +839,7 @@ func restore_view(data: Dictionary):
 	bag = data.get("bag",{}).duplicate()
 	for id in bag:
 		bag[id] = int(bag[id])
+	made = data.get("made",[]).duplicate(true)
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
@@ -696,7 +853,7 @@ func restore_view(data: Dictionary):
 
 # The saved record (also kept by tests). Never sent to a client since 0.40.
 func public_record() -> Dictionary:
-	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"practice":practice,
+	return {"version":archive.NEWEST,"unlearned":unlearned,"seasoned":seasoned,"body":body,"starts":starts,"exhausted":exhausted,"materials":materials,"reserve":reserve,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,"made":made,"laid":laid,"crafts":crafts,"practice":practice,
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
@@ -719,6 +876,16 @@ func restore_record(data):
 	body = data.get("body","human") if data.get("body") in BODIES else "human"
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
+	# Before 14 nothing was kept one by one, goods had no grades and there
+	# were no crafts. What was lying about when the game last closed is theirs.
+	made = []
+	laid = []
+	crafts = {}
+	if data.get("version",1)>=14:
+		for t in data.made+data.laid:
+			made.append(Things.tidy(t))
+		for craft in data.crafts:
+			crafts[craft] = int(data.crafts[craft])
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	if data.get("version",1)<4:
 		worn.merge(BASICS)

@@ -175,6 +175,7 @@ func join(who: String,peer: int,owner:="") -> String:
 		make_room(f.motion,g)
 		people[who] = g
 	g.who = who
+	g.book.who = who
 	g.peer = peer
 	g.request = 0
 	g.sequence = 0
@@ -225,6 +226,9 @@ func leave(who: String):
 	g.spring_ticks = 0
 	g.tending = false
 	g.expires = tick+480
+	for n in drops.keys():
+		if drops[n].get("who","")==who:
+			bring_back(n)
 	checkpoint(g)
 	if not g.threatened():
 		people.erase(who)
@@ -321,6 +325,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="gather":
 		var haul := {}
 		var full := false
+		var givers := {}
 		for n in drops.keys():
 			var b = drops[n]
 			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
@@ -330,12 +335,16 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 				var got: Dictionary = g.book.gather(b.items)
 				for item in got.taken:
 					haul[item] = haul.get(item,0)+got.taken[item]
+					if Wardrobe.Things.is_id(item) and b.get("who","")!=g.who:
+						givers[item] = b.get("who","")
 				full = full or got.left.any(func(item): return not g.book.room_for(item))
 				b.items = got.left
 				if b.items.is_empty():
 					drops.erase(n)
 		for item in haul:
-			f.log_event("+ %d  %s" % [haul[item],g.book.ITEMS[item].title])
+			f.log_event("+ %d  %s" % [haul[item],g.book.title_of(item)])
+		if givers:
+			passed_on(g,givers)
 		if full:
 			g.book.warn_full()
 		if haul.is_empty():
@@ -360,7 +369,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		else:
 			serial += 1
 			drops[serial] = {"point":f.motion.point,"items":items,"until":tick+PILE_TICKS,"who":g.who}
-		f.log_event("Set down %d  %s" % [items.size(),g.book.ITEMS[id].title])
+		f.log_event("Set down %d  %s" % [items.size(),g.book.title_of(items[0])])
 	elif verb in ["meet","answer"] and id and in_talk(g,id) and not g.threatened():
 		g.halt()
 		var path: String = g.book.profession
@@ -383,6 +392,33 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	g.dirty = true
 	checkpoint(g)
 	return result
+
+# Made things that changed hands by the ground. The taker's record is written
+# before the giver's lets go: a server that stops in between leaves the thing
+# in both, which can be found by its id, and never in neither.
+func passed_on(g: Guest,givers: Dictionary):
+	g.dirty = true
+	checkpoint(g)
+	for id in givers:
+		var giver: Guest = people.get(givers[id])
+		if giver:
+			giver.book.let_go(id)
+			giver.fight.log_event("%s has your %s now." % [g.who,g.book.title_of(id)])
+			giver.dirty = true
+			checkpoint(giver)
+
+# A pile's time is up, or whoever left it is leaving. Goods lie on or are
+# gone, as before. What was made goes back to them.
+func bring_back(n: int):
+	for item in drops[n].items:
+		if item is Dictionary and people.has(drops[n].who):
+			var g: Guest = people[drops[n].who]
+			g.book.bring_back(item.id)
+			g.changed = true
+			g.dirty = true
+	drops[n].items = drops[n].items.filter(func(item): return not item is Dictionary)
+	if drops[n].items.is_empty():
+		drops.erase(n)
 
 # What a resident may consider about who stands near (services.gd allowed):
 # other living, connected travellers within COMPANY metres.
@@ -665,6 +701,7 @@ func step():
 	live()
 	for n in drops.keys():
 		if tick>=drops[n].until:
+			bring_back(n)
 			drops.erase(n)
 	for who in people.keys():
 		var g: Guest = people[who]

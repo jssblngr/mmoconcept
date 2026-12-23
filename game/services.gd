@@ -5,6 +5,7 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
+const Things = preload("res://things.gd")
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
@@ -113,7 +114,7 @@ static func allowed(book,id: String,context:={}) -> bool:
 		return false
 	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
 		return false
-	if r.has("carrying") and book.bag.get(r.carrying,0)<=0:
+	if r.has("carrying") and book.holds(r.carrying)<=0:
 		return false
 	if r.has("trained_with") and Training.ranks_with(book.lessons,r.trained_with)<r.trained_ranks:
 		return false
@@ -297,11 +298,11 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		book.apply_training()
 	elif id=="host" and key=="pay" and book.wages():
 		result.message = "Three glints. And if anyone asks, those were very large rats."
-	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
+	elif id=="factor" and Wardrobe.price_of(key.trim_prefix(ALL))>=0:
 		var good := key.trim_prefix(ALL)
 		var count: int = book.bag.get(good,0) if key.begins_with(ALL) else 1
 		if book.trade(id,good,count):
-			var earned: int = Wardrobe.PRICES[good]*count
+			var earned: int = Wardrobe.price_of(good)*count
 			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count),glints(earned)]
 		else:
 			result.message = "Bring some along next time."

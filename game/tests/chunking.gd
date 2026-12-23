@@ -144,7 +144,7 @@ func migration_v10_to_v11():
 	# Rewrite saved file as a 0.41 (version 10) save standing in old Tallowquay (300, 608).
 	var file := ProjectSettings.globalize_path(path+"Maren.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Maren.json"))
-	check(saved.version==13.0,"new saves are archive version 13")
+	check(saved.version==14.0,"new saves are archive version 14")
 	saved.version = 10.0
 	# Nobody had hands to hold things in then, or a torch.
 	preload("res://tests/places.gd").before_hands(saved)

@@ -704,13 +704,15 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","patterns"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
 	var catalogue := {}
 	for id in items:
 		var where := 'item "%s"' % id
+		if id.right(1) in ["+","-"] or id.begins_with("#"):
+			c.say('%s: an id cannot start with # or end in + or -. The game uses those for grades and made things.' % where)
 		var d = items[id]
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
@@ -782,7 +784,26 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 	out["prices"] = prices
 	out["first_pay"] = c.whole(source,"first_pay","the file",0)
 	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
+	build_patterns(c,source,out)
 	return out
+
+# What can be made and kept one by one (things.gd). How it is made is for
+# the crafts to say.
+static func build_patterns(c: Checker,source: Dictionary,out: Dictionary):
+	var patterns: Dictionary = c.group(source,"patterns","the file")
+	out["patterns"] = {}
+	for id in patterns:
+		var where := 'pattern "%s"' % id
+		var d = patterns[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","note","color"],where)
+		if out.items.has(id) or out.bags.has(id) or id.right(1) in ["+","-"] or id.begins_with("#"):
+			c.say('%s: an item or bag has this id, or it starts with # or ends in + or -. Give the pattern another.' % where)
+		out.patterns[id] = {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"color":c.text(d,"color",where)}
+		if d.get("color") is String and not Color.html_is_valid(d.color):
+			c.say('%s: color "%s" is not a hex colour such as "31888b".' % [where,d.color])
 
 # 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
 const MOST_SPACES := 30    # what the satchel page shows at once

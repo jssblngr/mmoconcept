@@ -92,6 +92,17 @@ func _initialize():
 	caught(item_problems,['bag "silk"','already has this id'],"a bag named like an item")
 	caught(item_problems,['first_bag','"sachel"','Did you mean "satchel"'],"an unknown first bag")
 
+	# Made things (things.gd): ids that cannot be mistaken for anything else.
+	items = raw("items")
+	items.items["silk+"] = items.items.silk
+	items.patterns["grain"] = {"title":"Grain","note":"Grain.","color":"nope"}
+	items.patterns.axe["maker"] = "Mara"
+	item_problems = Content.problems_in("items",items)
+	caught(item_problems,['item "silk+"','end in + or -'],"an item that looks graded")
+	caught(item_problems,['pattern "grain"','has this id'],"a pattern named like an item")
+	caught(item_problems,['pattern "grain"','"nope"','hex colour'],"a pattern without a colour")
+	caught(item_problems,['pattern "axe"','"maker"'],"an unknown setting of a pattern")
+
 	# A misspelt creature setting.
 	var creatures := raw("creatures")
 	creatures.creatures.rat["helth"] = creatures.creatures.rat.health

@@ -1,9 +1,10 @@
 extends RefCounted
 
 const Training = preload("res://training.gd")
+const Things = preload("res://things.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-const NEWEST := 13
+const NEWEST := 14
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -52,6 +53,21 @@ func valid_ledger(d) -> bool:
 	return d.focus=="" or (d.focus in d.materials and not d.reserve and Training.eligible(d.profession,d.focus,d.lessons) and d.materials[d.focus]>Training.rank(d.lessons[d.focus]))
 
 
+# Things kept one by one and practice at the crafts, from version 14. "laid"
+# are those set down and not yet taken up by anybody.
+func valid_goods(d) -> bool:
+	if not d.get("made") is Array or not d.get("laid") is Array or not d.get("crafts") is Dictionary:
+		return false
+	var seen := {}
+	for t in d.made+d.laid:
+		if not Things.proper(t) or seen.has(t.id):
+			return false
+		seen[t.id] = true
+	for craft in d.crafts:
+		if craft not in Things.CRAFTS or not count(d.crafts[craft]):
+			return false
+	return true
+
 # A closed temporary is the newest candidate. Never rotate corrupt data over a good copy.
 var primary_ok := false
 
@@ -65,7 +81,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -88,15 +104,23 @@ func valid(d,items,subjects) -> bool:
 		var id = d.worn.get(slot)
 		if id!="" and (not items.has(id) or items[id].slot!=("Hand" if slot in ["Left","Right"] else slot)):
 			return false
+	# Goods have grades from version 14. No earlier game wrote a marked id.
+	var remembers: bool = d.get("version") is float and d.version>=14
 	for id in d.bag:
 		var n = d.bag[id]
+		if remembers and Things.mark(id):
+			if not items.has(Things.plain(id)) or items[Things.plain(id)].slot or not count(n) or n<1:
+				return false
+			continue
 		if not items.has(id) or not count(n) or n<1:
 			return false
 		if items[id].slot and ((items[id].slot not in slots and not (items[id].slot=="Hand" and "Left" in slots)) or n>1 or d.worn.values().has(id)):
 			return false
+	if remembers and not valid_goods(d):
+		return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -188,8 +212,15 @@ static func put_checked(base: String,text: String) -> bool:
 		DirAccess.remove_absolute(base+".new")
 	return ok
 
+# If the last step of an earlier save failed, the newest whole record is still
+# under its temporary name. Put it in place before anything writes over it.
+func settle(base: String):
+	if not primary_ok and not FileAccess.file_exists(base) and FileAccess.file_exists(base+".new"):
+		DirAccess.rename_absolute(base+".new",base)
+
 func write(path,data) -> bool:
 	var base := ProjectSettings.globalize_path(path)
+	settle(base)
 	if not put_checked(base,JSON.stringify(data,"",true,true)):
 		return false
 	if primary_ok and DirAccess.rename_absolute(base,base+".bak")!=OK:

@@ -457,6 +457,7 @@ func import_character(source: String,account_name: String,rename:="") -> String:
 		return "That archive already belongs to another account."
 	if not data.has("version"):
 		return "Very old profiles have no position. Open them once in 0.35 solo before importing."
+	Wardrobe.Things.sign(data,who,account.id)
 	data.owner = account.id
 	data.imported = source.get_file()+" "+Time.get_datetime_string_from_system(true)
 	var writer := Archive.new()
