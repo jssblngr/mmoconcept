@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://a2viltze9amo1"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://s522jtasj3" path="res://props/village/market_stall.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://ctcqp1u6r86jb" path="res://props/village/stool.tscn" id="4_r4"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="5_r5"]
+
+[node name="Tile" type="Node3D" unique_id=643296994]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1577859691]
+
+[node name="MarketStall1" type="Node3D" parent="Props" unique_id=43879922 instance=ExtResource("2_r2")]
+transform = Transform3D(-1.22160, 0, 0.44463, 0, 1.30000, 0, -0.44463, 0, -1.22160, 12.00, 0.03, -191.00)
+
+[node name="StumpA1" type="Node3D" parent="Props" unique_id=1868018918 instance=ExtResource("3_r3")]
+transform = Transform3D(0.27362, 0, 0.75175, 0, 0.80000, 0, -0.75175, 0, 0.27362, 31.17, 0.00, -191.35)
+
+[node name="Stool1" type="Node3D" parent="Props" unique_id=1370131948 instance=ExtResource("4_r4")]
+transform = Transform3D(-0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, -0.84265, 34.94, 0.00, -190.34)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1861780329 instance=ExtResource("5_r5")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "plants/shrub_b")
+things = PackedFloat32Array(3, -86.5, -0.04, -24.4, 22, 1.19, 2, -90.1, -0.04, 16.1, 200, 1.05, 1, -89.1, -0.04, 2.1, 249, 1.08, 0, -59.8, -0.04, -56.2, 303, 1.22, 1, -60.7, -0.04, -62.5, 167, 1.05, 2, -58.5, -0.04, -63.4, 206, 0.87)

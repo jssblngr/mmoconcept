@@ -48,6 +48,10 @@ var lost_until := 0.0
 var retry_in := 0.0
 var probing := false
 var auto_enter := ""
+var sailing := {}      # a passage under way: what the server was last told
+var told := 0.0        # and how long ago
+var dev: bool:         # a development server, which lets F7 change bodies
+	get: return welcome.get("dev",false)==true
 
 func start(args):
 	coast = get_parent()
@@ -230,7 +234,7 @@ func on_lost():
 	var code: String = closed[0] if closed else ""
 	var text: String = closed[1] if closed else ""
 	closed = []
-	if code in FINAL or not token or phase not in ["world","select"]:
+	if code in FINAL or not token or phase not in ["world","select","voyage"]:
 		token = token if code not in ["logout","elsewhere","disabled"] else ""
 		return fail(text if text else "The connection to %s closed." % server_name(),code not in ["logout"])
 	lose()
@@ -238,7 +242,7 @@ func on_lost():
 # Keep the world on screen and retry with the session token.
 func lose():
 	close_peer()
-	if phase=="world":
+	if phase in ["world","voyage"]:
 		auto_enter = character
 	phase = "lost"
 	online = false
@@ -261,12 +265,29 @@ func linked() -> bool:
 
 func send_json(message: Array):
 	if linked() and phase in ["select","world"]:
+		transmit(message)
+
+func transmit(message: Array):
+	if linked():
 		multiplayer.send_bytes(Protocol.json_bytes(message),1,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
 
 func send(verb: String,id:="",key:=""):
 	if online:
 		request += 1
 		send_json(["act",request,verb,id,key])
+
+# A new traveller's passage (voyage/voyage.gd) runs here, not on the server.
+func tell_passage(trip: Dictionary):
+	if linked() and phase=="voyage":
+		sailing = trip
+		told = 0.0
+		transmit(["passage",trip.stage,trip.sex,trip.people,trip.rats])
+
+func land(body: String):
+	if phase=="voyage" and linked():
+		transmit(["land",body])
+	elif coast.voyage:
+		coast.voyage.stay()
 
 func enter_character(name_tag: String):
 	if name_tag:
@@ -285,6 +306,13 @@ func sign_out():
 	gate.show_login("Signed out.")
 
 func return_to_select():
+	if phase=="voyage":
+		# Coming back to the gate signs in afresh; the bookmark is kept.
+		transmit(["leave"])
+		teardown_world()
+		phase = "select"
+		gate.show_busy("Returning to your travelers…")
+		return
 	if phase!="world":
 		return
 	send_json(["leave"])
@@ -297,7 +325,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		return
 	if bytes[0]==Protocol.S_SNAPSHOT:
 		if phase=="world":
-			var frame := Protocol.decode_snapshot(bytes,coast.fight.actors)
+			var frame := Protocol.decode_snapshot(bytes,coast.fight.roster.places)
 			if frame:
 				snapshot(frame)
 		return
@@ -329,7 +357,25 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				auto_enter = ""
 				return
 			gate.show_characters(data)
+		Protocol.S_VOYAGE:
+			character = data.name
+			phase = "voyage"
+			timeout = 0
+			sailing = data.voyage
+			told = 0.0
+			gate.hide_gate()
+			lobby.status("")
+			if quick and not "aboard" in OS.get_cmdline_user_args():
+				# The development shortcut has no time for breakfast.
+				land(coast.Wardrobe.PERSON)
+			elif coast.voyage:
+				# Back after a lost connection, further on than the server knew.
+				tell_passage(coast.voyage.trip)
+			else:
+				get_window().title = character+"  ·  "+server_name()
+				coast.sail(coast.Wardrobe.passage(sailing))
 		Protocol.S_ENTERED:
+			coast.disembark()
 			who = data.name
 			character = who
 			phase = "world"
@@ -358,6 +404,8 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		Protocol.S_NOTICE:
 			var kind: String = data[0]
 			if kind in ["create","enter"]:
+				coast.disembark()
+				phase = "select"
 				gate.show_characters(characters,data[1],true)
 			elif kind=="host":
 				lobby.note("Host · "+data[1])
@@ -369,6 +417,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				lobby.note(data[1])
 
 func teardown_world():
+	coast.disembark()
 	coast.survey(false)
 	online = false
 	coast.stop()
@@ -376,6 +425,7 @@ func teardown_world():
 	coast.talk.hide()
 	if coast.panel.visible:
 		coast.panel.toggle()
+	coast.system.hide()
 	coast.action.hide()
 	coast.stone.hide()
 	coast.mend.hide()
@@ -518,6 +568,11 @@ func _process(dt):
 				begin({"op":"resume","token":token},true)
 
 func _physics_process(dt):
+	if phase=="voyage":
+		# So the server knows there is still somebody there.
+		told += dt
+		if told>60:
+			tell_passage(sailing)
 	if timeout>0:
 		timeout -= dt
 		if timeout<=0:
@@ -557,6 +612,7 @@ func snapshot(frame: Array):
 		coast.clock.hour = frame[7]
 		coast.clock.moon = frame[9]
 		coast.settle_folk(frame[8])
+	coast.hero.show_bow(f.archery.bow)
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:
@@ -593,12 +649,17 @@ func play(heading: Vector2,dt: float):
 	if not online:
 		return
 	var f = coast.fight
-	prediction.predict(f,heading,coast.following)
+	var bow = f.archery
+	if bow.aiming:
+		bow.point(f,heading,coast.from_hero()/coast.get_viewport().get_visible_rect().size.y)
+	var walking: bool = coast.following and not bow.aiming
+	prediction.predict(f,heading,walking,bow.aiming)
 	if linked():
-		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,coast.following),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
+		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,walking,bow.aiming,bow.pull,bow.let_go),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
+	bow.advance(f,dt)
 	f.message_time -= dt
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
-	for s in f.actors:
+	for s in f.roster.list:
 		s.clock += dt
 	# The step may have led through a doorway of the hive.
 	if coast.doorway:

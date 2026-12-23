@@ -5,7 +5,7 @@ const Traveler = preload("res://traveler.gd")
 const Character = preload("res://character.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
-const FaceShapes = preload("res://face_shapes.gd")
+const Looks = preload("res://looks.gd")
 const Player = preload("res://player.gd")
 const Map = preload("res://world/map.gd")
 const Motion = preload("res://motion.gd")
@@ -14,7 +14,7 @@ const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Elf M","Rust":"Elf F
 	"Cairn":"Zo F","Ripple":"Thoom F"}
 const NAMES := {"Zo":"Flint","Thoom":"Reed"}
 var studies := []
-const ORIGINAL := {"human":"Human","elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
+const ORIGINAL := {"elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
 	"halfling_m":"Halfling M","halfling_f":"Halfling F","elf_m":"Elf M"}
 const ACTIONS := ["Idle","Walk","Run","Swing","Hit","Fall"]
 const DT := 1.0/60.0
@@ -199,11 +199,11 @@ func layout_controls():
 	for id in studies.size():
 		titles[id] = studies[id]
 	for body in ORIGINAL:
-		titles[studies.size()+Wardrobe.BODIES.find(body)] = ORIGINAL[body]+"  /  Original"
+		titles[studies.size()+ORIGINAL.keys().find(body)] = ORIGINAL[body]+"  /  Original"
 	# Painted travellers take IDs after both catalogs, first within their race.
 	var painted := {}
 	for id in Painted.CAST:
-		painted[studies.size()+Wardrobe.BODIES.size()+painted.size()] = Painted.CAST[id].title+"  /  Painted"
+		painted[studies.size()+ORIGINAL.size()+painted.size()] = Painted.CAST[id].title+"  /  Painted"
 	painted.merge(titles)
 	titles = painted
 	var races := {}
@@ -321,20 +321,21 @@ func choose_model(index: int):
 	viewport.add_child(actor)
 	var model_id := model.get_item_id(index)
 	study = model_id*2+1 if model_id<studies.size() else 0
-	var figure := model_id-studies.size()-Wardrobe.BODIES.size()
+	var figure := model_id-studies.size()-ORIGINAL.size()
 	if figure>=0:
-		actor.preview_painted(Painted.CAST.keys()[figure])
+		actor.set_body(Painted.CAST.keys()[figure])
 	elif study:
 		actor.preview_fern(study)
 	else:
-		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
-	fixed = Character.FINE.has(actor.body) and actor.painted==""
+		actor.set_body(ORIGINAL.keys()[model_id-studies.size()],true)
+	# The hooded traveller has no other clothes.
+	fixed = not Painted.LIGHT.has(actor.painted) if actor.painted else Character.FINE.has(actor.body)
 	for part in shades:
 		var field: OptionButton = shades[part]
 		var kept := field.get_item_text(field.selected) if field.item_count else ""
 		var names := []
 		if actor.painted:
-			names = (FaceShapes.choices(actor.painted) if part=="Face" else Painted.shades(actor.painted,part)).keys()
+			names = Looks.choices(actor.painted,part)
 		field.clear()
 		for shade in [part]+names:
 			field.add_item(shade)
@@ -432,7 +433,7 @@ func dress():
 		actor.show_stone(stone.button_pressed)
 	if study:
 		actor.set_grip("Moonstone",stone.button_pressed,true)
-	note.text = "Fixed outfit on this original model." if fixed else ("Lower the hood to view headwear." if raised else "As painted, until a slot is changed." if actor.painted and not actor.geared else "Switch models to compare the same gear.")
+	note.text = ("The hooded traveler wears only the cloak." if actor.painted else "Fixed outfit on this original model.") if fixed else ("Lower the hood to view headwear." if raised else "As painted, until a slot is changed." if actor.painted and not actor.geared else "Switch models to compare the same gear.")
 	if actor.is_inside_tree():
 		sample_pose(0.0)
 		update_camera()

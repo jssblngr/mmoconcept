@@ -153,7 +153,7 @@ func shared_play():
 	w.action(a,2,"wear","torch","off")
 	check(a.book.bag.get("torch",0)==1,"and it can be put out")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a.book.file))
-	check(saved.version==13.0 and saved.worn.has("Left"),"and is kept with the traveller")
+	check(saved.version==16.0 and saved.worn.has("Left"),"and is kept with the traveller")
 
 # Stands in for the client's stream round one cave.
 class Viewer extends Node3D:
@@ -254,7 +254,7 @@ func cave():
 		check(den.at.distance_to(CAVE)>24,"nobody lives in it yet")
 
 func bodies():
-	for body in ["human","elf","halfling_m","halfling_f","dwarf_m","dwarf_f"]:
+	for body in ["elf","halfling_m","halfling_f","dwarf_m","dwarf_f"]:
 		var lib: Dictionary = Character.pieces(body)
 		check(lib.has("Fists"),"%s can close both hands" % body)
 		var points: PackedVector3Array = lib.Fists[Mesh.ARRAY_VERTEX]
@@ -289,10 +289,10 @@ func bodies():
 		scene.free()
 
 func bearers():
-	for body in ["human","dwarf_f","halfling_m"]:
+	for body in ["elf","dwarf_f","halfling_m"]:
 		var actor = preload("res://traveler.gd").new()
 		root.add_child(actor)
-		actor.set_body(body)
+		actor.set_body(body,true)
 		actor.dress("","","flax","slate","hide")
 		var state = preload("res://player.gd").new()
 		for hand in ["Left","Right"]:
@@ -310,15 +310,45 @@ func bearers():
 		actor.show_torch("")
 		check(actor.torch==null and "Sword" in actor.wearing and "Hands" in actor.wearing,"%s puts it away" % body)
 		actor.queue_free()
+	# The painted travellers have their own hands and props (0.48).
+	for id in preload("res://painted.gd").CAST:
+		var actor = preload("res://traveler.gd").new()
+		root.add_child(actor)
+		actor.dress("","","flax","slate","hide")
+		actor.set_body(id)
+		var state = preload("res://player.gd").new()
+		var rig: Skeleton3D = actor.skeleton
+		var open := {}
+		actor.preview_blade(true)
+		actor.hold("Sword",false,true)
+		actor.pose(Vector2.ZERO,1/60.0,state,false)
+		for side in ["L","R"]:
+			open[side] = rig.get_bone_pose_rotation(rig.find_bone("Index2"+side))
+		actor.preview_blade(false)
+		for hand in ["Left","Right"]:
+			actor.show_torch(hand)
+			for i in 40:
+				actor.pose(Vector2.ZERO,1/60.0,state,false)
+			await process_frame
+			var side := "L" if hand=="Left" else "R"
+			var wrist: Vector3 = (rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Hand"+side))).origin
+			var chest: Vector3 = (rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Chest"))).origin
+			check(actor.torch.light_point().y>wrist.y+.2 and wrist.z<chest.z-.06,"%s holds it up and ahead in the %s" % [id,hand])
+			check(rig.get_bone_pose_rotation(rig.find_bone("Index2"+side)).angle_to(open[side])>.15,"%s closes the %s hand on it" % [id,hand])
+			check(rig.get_node("Sword").visible==(hand=="Left") or actor.reach.has("Sword"),"%s: the right hand gives up the sword" % id)
+			check(not rig.get_node("Moonstone").visible,"%s holds no stone as well" % id)
+		actor.show_torch("")
+		check(actor.torch==null and "Sword" in actor.wearing,"%s puts it away" % id)
+		actor.queue_free()
 	await painted_bearers()
 
-# The painted previews hold it too, in a fist that closes round the stick.
+# Painted travellers hold it too, in a fist that closes round the stick.
 func painted_bearers():
 	const Painted = preload("res://painted.gd")
 	for id in Painted.CAST:
 		var actor = preload("res://traveler.gd").new()
 		root.add_child(actor)
-		actor.preview_painted(id)
+		actor.set_body(id)
 		actor.dress("","","flax","slate","hide")
 		await create_timer(.35).timeout   # the hand closes on the sword over time
 		var state = preload("res://player.gd").new()
@@ -358,8 +388,8 @@ func painted_bearers():
 		check(open.angle_to(rig.get_bone_pose_rotation(rig.find_bone("Index2L")))<.1,"%s opens the left hand again" % id)
 		# A torch in hand follows from one figure to another and back to the old bodies.
 		actor.show_torch("Left")
-		actor.preview_painted("elf_m" if id!="elf_m" else "zo_f")
+		actor.set_body("elf_m" if id!="elf_m" else "zo_f")
 		check(actor.torch!=null and actor.torch_hand=="Left","%s hands the torch on" % id)
-		actor.set_body("human")
-		check(actor.torch!=null and actor.torch_hand=="Left","and back to a standard body from %s" % id)
+		actor.set_body("elf",true)
+		check(actor.torch!=null and actor.torch_hand=="Left","and on to a body made of pieces from %s" % id)
 		actor.queue_free()

@@ -762,4 +762,197 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
-4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?
+4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
+
+## 0.59 · Clothes, skin, hair and faces
+
+### Creator direction
+
+- Outfits should swap, and alchemists can make clothing dyes. Skin and hair next, face shapes last.
+- Slightly larger Fen heads and slightly smaller Thoom heads.
+- Join it with 0.58. Leave the ship's barber alone for now.
+
+### Choices made in answering it (prototype tuning)
+
+- **Two looks, one switch.** The painted outfit is kept whole, and gear is a second figure. Shift+G changes between them, and changing a garment shows it. The alternative, gear always, would have hidden the approved paintings from anyone who owns a shirt, which is everyone.
+- **Clothes are free to change, a face is not.** Skin, hair and face follow the 0.58 rule that who you are is final ashore. Solo play can change them for trying out.
+- **Names, not colours.** A traveller picks from a list. A free colour picker would let people break the painted look and would trust the client with more.
+
+## 0.58 · The passage to Pebblewick
+
+### Creator direction
+
+- Everyone begins aboard a ship from the mainland, hooded, and leaves it as themselves. The order is washroom, mess, barber, captain, rats, sleep, port.
+- **Two washrooms.** You go into the washroom of the gender you choose, and can swap freely until you leave. The doors carry the usual pictures of a man and of a woman in a dress, not words.
+- **Changing people** means putting the cloak back on, from the closet in your cabin, and talking to somebody else in the mess.
+- **What people say.** They wonder if you are one of theirs, are sorry not to have been right, and joke about your height against the cloak.
+- **Room.** The first ship felt cramped. A newcomer needs space to learn steering by mouse. The stores and the rats are in a large open hold below.
+- **Choices are final ashore,** after a warning.
+- **The new human models replace the original one.** The hooded figure may serve game masters.
+
+### Choices made in answering it (prototype tuning)
+
+- **You sail alone, online too.** Nobody else is aboard, so nobody blocks a doorway or sees you undecided. The cost is that friends can't make the crossing together. They meet on the pier.
+- **The crossing runs on the player's computer.** The server is told how far they are, only as a bookmark, and doesn't trust it. A cheat could skip the rats and would gain nothing: everyone gets the same dagger and four glints, once. [Why that is safe](technical-architecture.md#058--the-passage).
+- **The dagger is a picture for now.** It hits like the old sword. Making it weaker would change every early fight, so it waits for a decision about weapons.
+- **Falling to the rats costs nothing aboard.** You get up again beside the hatch with full Health.
+- **Earlier travellers don't sail.** They keep everything and become the nearest painted figure. `sail NAME` lets the host offer the crossing.
+- **Human residents wear the two painted human figures in their own colours.** The host and the training master lost their beards by it.
+
+### Proposals, not built
+
+- Hair and skin at the barber. The painted figures carry both in one picture, so each needs its own mask first. One figure would show what it takes.
+- Clothes that show on painted figures. The smallest experiment is one figure with a removable cape or shirt.
+- A weaker dagger, and the first sword as something to earn.
+
+## 0.57 · The archery yard
+
+**Creator decisions, 23 December.**
+
+- Training targets stand in the fighters' yard, and somebody there gives a training bow and free ammo.
+- Anyone can use the training bow. It does nearly no damage to a real creature.
+- A target in reach gets the circle that creatures get.
+- How real bows and equipment are come by is specified later.
+- Merge once the yard is in, for players to try.
+
+**Choices made in building it,** open to change.
+
+- **One twentieth of a blow an arrow.** A whole quiver is one sword blow, for twenty swings' worth of Balance. It can fell a rat, slowly, and nothing worth hunting.
+- **A creature hit by a blunt arrow still comes.** So the bow can get you hurt, and can pull a creature about. It never draws one off somebody it is already after, so that nobody is robbed of a fight, or saved from one, by a toy.
+- **It is a loan, not an item.** The traveller is remembered as having been lent one, in the same list as places visited, so saves stay at archive 14. It can't be sold, dropped or lost.
+- **Arrows are free and refill on a greeting.** With nothing to gain from the arrows, a price would only be a chore. They are not saved, so signing in again fills the quiver too.
+- **The targets teach nothing.** No practice for shooting straw: standing still at a target would be the best way to train.
+- **The bow is lowered by whatever else you do:** a torch, a moonstone, work, a rescue, or falling.
+- **Learning from a kill reaches 12 metres,** not 9. The bow reaches 9, and the creature or the archer may move between the hit and the fall.
+
+**Still open:** should being bitten spoil a draw; should drawing sooner be a lesson of its own when bows are real, and not part of Aim (recommended, so that being an archer is a choice); what a real arrow costs.
+
+## 0.56 · A bow to try
+
+**Creator decisions, 23 December.**
+
+- Right click, hold and drag shows the shot; letting go looses it. It stops a runner and turns them to aim behind.
+- Aim goes opposite the cursor, with a curved line for the distance. The creator finds this more intuitive than Claude expected.
+- Out of ammo you can still aim, and nothing happens. With no ranged weapon you only turn.
+- Creatures do not ignore distant hits: that breaks immersion. They notice from further off instead.
+- Weapon ranges stay manageable even with training, and ranged weapons do less damage.
+- A newcomer sniping some enemies at the cost of ammo is fine.
+- After playing it: strength comes from the distance between the character and the cursor, never from where the button went down, so that ranges can be learned.
+- The curve takes time to grow to the distance asked for, and training shortens that time.
+
+**Choices made in building it,** open to change.
+
+- **Range 2.5 to 9 metres.** Nothing trained moves it. Training still makes arrows surer against stronger creatures, and lucky ones heavier.
+- **Aim decides hits.** There is no roll to miss, as a swing has. An arrow still glances off a creature well beyond you, as often as a swing goes wide of one.
+- **Half a blow for the Balance of a whole one,** 31. The longest shot takes 1.5 seconds to draw untrained, standing still, and shorter ones less in proportion.
+- **Aim shortens the draw,** for now: 1.3 seconds at 10 ranks, 1.0 at 50, 0.9 at 100, and never as little as 0.75. A lesson of its own would be saved with the traveller, and `main` would then refuse that traveller. It would also be sold online, where there is no bow. It can follow when bows are real items.
+- **Asking for more takes more drawing.** Holding a short pull and flicking the cursor away no longer gives a long shot at once.
+- **The view levels out while you aim,** and for six seconds after, as it does in a sword fight. The same pull is then the same distance on the screen everywhere.
+- **It comes for you up to 12 metres past its usual limits,** then gives up, goes home and heals.
+- **No rule against sniping what can't reach you,** as decided. It costs arrows.
+- **Space as well as the right button.** Steering was meant never to need a held button on a trackpad.
+- **Trees, fences and walls stop an arrow** at any height, and the line ends there. Water does not. Residents are never hit.
+- **Left as they were:** ambushers, lures, the hive, granary, barn and mill rats, wolves, bears, moose, boar and toads.
+
+**What a perfect archer can do.** A scripted archer against one creature at a time, untrained, on endless flat ground, six fights each. The hands of both were as good as the creature needs, so nothing glanced off. No real ground or player is this kind, so read it as the limit.
+
+| Creature | Bow | Sword, standing still |
+| --- | --- | --- |
+| bristleback | 20 s, 10 arrows, unhurt | 7 s, lost 59 Health |
+| grey strider | 30 s, 10 arrows, unhurt | 7 s, lost 56 |
+| holt hound | 43 s, 12 arrows, unhurt | 9 s, lost 82, won 4 of 6 |
+| gloam hound | 124 s, 22 arrows, unhurt | lost all 6 |
+| mossback | 57 s, 24 arrows, unhurt | lost all 6 |
+| surf hound, faster than a runner | lost all 6 | lost all 6 |
+
+Those are from the first version. With the 1.5 second draw the bow's rows are the same within three seconds and as many arrows, still unhurt. At 100 ranks of Aim the holt hound takes 35 seconds and the gloam hound 101.
+
+So time and arrows are the whole price of the bow, and both of the hardest wins took more than one quiver. **Open:** what an arrow should cost, whether being bitten should spoil a draw, and whether a pack on real ground is a fair answer to it.
+
+**Later:** real bows and arrows as items, darts and Ranger training. Online play came with [0.57](#057--the-archery-yard).
+
+## 0.56 · The System window and two keys
+
+**Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
+
+**Choices made in answering it:**
+
+- **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
+- **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
+- **It does not pause solo play,** like every other window.
+- **N does nothing now.** It is free for something else. (Since 0.58 it is a development key for solo play.)
+- **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
+
+## 0.56 · One world
+
+**Creator decision, 23 December.** Merge the whole Open Frontier into the current game, first on a branch. Later the same day the creator asked for it on `main`. The plan the creator approved:
+
+- **Redjaws.** The hive's castes, numbers and swarming stay. They wear the scout and warrior bodies made for the frontier. The frontier's own three dens by the burrows are gone. Its colony in the Blackspruce stays, now as the hive's scouts and warriors.
+- **Water.** `main`'s clear water everywhere, including the frontier's rivers and lakes, with the frontier's painted ground and trees.
+- **The toll stays at 500 ranks and 12 glints.** The creator confirmed it after seeing how long that takes now, below.
+
+**Prototype tuning made while joining them,** open to change.
+
+- **The new predators were strengthened as `main`'s were.** Both versions began from the same creatures, but `main` made the dangerous ones tougher after the frontier's were set. Wolves, moose, bears and Old Marrow moved by about as much as the hounds and mossbacks had. [Bestiary](bestiary.md#the-wild-things-of-048).
+- **The rolled dens are kept in a file,** [dens.json](../tools/penobay/dens.json). The generator scattered 1,400 dens by dice, so adding one person or place moved every animal in the region. Now only a den that something new would crowd is left out.
+- **F9 lists the hive too,** a floor at a time.
+
+**Questions for the creator.**
+
+1. ~~May the four hardest creatures go back down?~~ **No, the creator's raise stands** (23 December): Old Marrow and the elder mossback at 25, the old bear and the bull moose at 24. `main` uses the same number for how hard a creature is to hit, so the last two are as hard to hit as the Redjaw Queen. In scripted fights of three tries each:
+
+   | Who | Against | Before | Now |
+   | --- | --- | --- | --- |
+   | A regular three, 170 ranks each | old bear | won 2 of 3 | won none |
+   | The same, 420 ranks each | old bear | won in 13 s | won in 23 s |
+   | The same, 420 ranks each | elder mossback | won all | won none |
+   | The same, 650 ranks each | Old Marrow | won all | won none |
+   | A lone Fighter, 650 ranks | bull moose | won all | won 2 of 3 |
+
+   Even a Fighter of 700 ranks lands only 68% of swings on the elder mossback, where it was 99%. None of the four becomes the quickest way to learn, for one or for three, so the projections below hold. Old bears live only in spruce woods, the nearest 2.4 km from Pebblewick. An elder mossback stands 940 m from it, south of the East Road, but it is slow and wakes only to someone close by.
+2. ~~Is 500 ranks still the right price at the toll?~~ **Yes, it stays** (23 December). Free passage, projected at five hours of play a week ([table](economy.md#ranks-over-years-of-play)):
+
+   | How they play | Hours to 500 ranks | About |
+   | --- | ---: | --- |
+   | In a regular three | 67 to 85 | 3 to 4 months |
+   | A third alone, the rest in company | 111 to 118 | 5 to 6 months |
+   | Healer, always alone | 308 | 14 months |
+   | Fighter, always alone | 500 | almost 2 years |
+
+   `main` without the frontier gives a lone Fighter 516 hours and a lone Healer 303, so the merge is not what makes it long. Anyone can pay 12 glints for a crossing, and the timber road goes round.
+
+## 0.48 · The open frontier
+
+**Creator decisions, 22 December.**
+
+| Decision | In the creator's words, or close to them |
+| --- | --- |
+| Distance | "I don't feel like settlements should be within a couple minutes walking distance of each other." The [Reach page](penobay-reach.md#5-world-scale--architecture-creator-direction) asks for 10 to 15 minutes. |
+| The lakes are settled | "Lakes should be quite large", and Crosswind keeps "that specific shape from the mock up image". Mudpool and Longreach moved north to make room. Approved as "perfect!" Don't redraw them without asking. |
+| The timber mill | It stands on the right bank by Chum's Toll. Logs floated down from the logging camp were landed and sawn there to build Fort Rostock's blockhouses and high fences. |
+| Chum's Toll is guarded | Soldiers turn away anyone under "500-700 ranks" as too weak to help the fort, unless they pay. Anyone who meets it passes freely. |
+| F9 | A list of landmarks to teleport to. |
+| Fighters and the toll | "Raise the limit on the 4 hardest creatures", so that 500 ranks can be reached. |
+| The timber road | The way round the toll "was by design". |
+
+**Prototype choices, open to change.**
+
+- **500 ranks and 12 glints.** 500 is the low end of the creator's range. Both are one number each in gates.json.
+- **What counts as ranks.** Every completed rank in every skill, together. Players never see the number, so Edda gives her opinion in words that change as they near it.
+- **One payment, one crossing.** Coming back is free, so nobody is stranded on the far side.
+- **Cattail Shallows now needs the crossing lesson** (Pathfinding 1), as the Reach page asks. That also closes the southern way round the toll to the untrained.
+- **Animals keep to their country.** Outside Pebblewick, nothing that fights has a den within 100 m of a settlement's spring. The fort has the closest neighbours, as the front should.
+- **Sleeping creatures.** Those further than 60 m from any traveller stand still and cost almost nothing. Nobody is ever sent them.
+- **The farms stay close.** North and South Farms are 1 to 2 minutes from Pebblewick. They are its fields, not settlements.
+- **Six kit models were replaced** by original ones: log cabin, stilt hut, watchtower, two tents and the signpost. The CC0 originals are in the Git history before this version.
+
+### Open questions from 0.48
+
+1. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.
+2. **Is about 2,000 kills the right price for free passage?** At one a minute that is over 30 hours. The toll is there for everybody else. The number in gates.json is the quickest thing to change.
+
+**Settled on 23 December.**
+
+- **Fighters can reach 500 ranks** (the raise described here [was confirmed for 0.56](#056--one-world)). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
+- **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

@@ -27,10 +27,17 @@ static func pose(p,row):
 		p.fall = int(row[19])
 		p.mending = row[20]
 
-# tick is the one on which the server will take this step.
-func move(f,heading: Vector2,active: bool,tick:=-1):
+# tick is the one on which the server will take this step. planted: aiming a
+# bow or only turning on the spot (archery.gd), away from the cursor.
+func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 	if f.player.health<=0:
 		return
+	if planted:
+		f.motion.velocity = Vector2.ZERO
+		if not heading.is_zero_approx():
+			f.player.facing = -heading.normalized()
+		heading = Vector2.ZERO
+		active = false
 	if tick>=0:
 		f.motion.made = solids.on(tick)
 	var origin: Vector2 = f.motion.point
@@ -41,15 +48,15 @@ func move(f,heading: Vector2,active: bool,tick:=-1):
 		if f.motion.map.connected(f.motion.point,f.motion.storey,row[0],row[26]):
 			near.append(row[0])
 	f.motion.block(origin,near)
-	f.contact(f.orient(heading,active),DT)
+	f.contact(f.orient(heading,active),DT,false,f.roster.list)
 	f.motion.block(origin,near)
 
-func predict(f,heading: Vector2,active: bool):
+func predict(f,heading: Vector2,active: bool,planted:=false):
 	sequence += 1
-	history.append([sequence,heading,active])
+	history.append([sequence,heading,active,planted])
 	if history.size()>60:
 		history.pop_front()
-	move(f,heading,active,last_tick+history.size())
+	move(f,heading,active,last_tick+history.size(),planted)
 	offset = offset.move_toward(Vector2.ZERO,minf(.075,offset.length()*.22))
 
 func accept(f,frame,who) -> bool:
@@ -63,15 +70,26 @@ func accept(f,frame,who) -> bool:
 	var before: Vector2 = f.motion.point
 	var previous_level: int = f.motion.storey
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
-	for i in f.actors.size():
+	# Only those sent are looked at. The rest are far beyond reach and view:
+	# hidden, and absent for prediction.
+	var shown: Array = frame[11] if frame.size()>11 else range(f.actors.size()).filter(func(i): return present.is_empty() or present[i])
+	if last_tick<0:
+		f.roster.list.assign(f.actors)
+	for s in f.roster.list:
+		s.hidden = true
+		s.health = 0
+	f.roster.list.clear()
+	for i in shown:
 		var s = f.actors[i]
-		s.hidden = not present.is_empty() and not present[i]
-		if s.hidden:
-			# Far beyond reach and view. Treat as absent for prediction.
-			s.health = 0
-			continue
+		s.hidden = false
+		# Whatever is told of is awake here, and stands in the way.
+		s.asleep = false
 		s.read_from(frame[2],i*s.WIDTH)
+		f.roster.list.append(s)
 	pose(f.player,row)
+	if f.archery and row.size()>=33:
+		f.archery.take_up(row[29])
+		f.archery.arrows = row[31]
 	f.motion.point = row[0]
 	f.motion.storey = row[26]
 	f.motion.velocity = row[1]
@@ -79,7 +97,7 @@ func accept(f,frame,who) -> bool:
 	while history and history[0][0]<=row[11]:
 		history.pop_front()
 	for i in history.size():
-		move(f,history[i][1],history[i][2],frame[0]+1+i)
+		move(f,history[i][1],history[i][2],frame[0]+1+i,history[i][3])
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
 	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or f.player.health<=0:

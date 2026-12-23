@@ -1,4 +1,190 @@
-# The Clearing · POC 0.55.0
+# The Clearing · POC 0.59.0
+
+## 0.59 · Clothes, skin, hair and faces that stay · 23 December
+
+**Creator direction.** Outfits that swap, clothing dyes, then skin and hair, with face shapes last. Slightly larger Fen heads and slightly smaller Thoom heads. Join it with 0.58, and leave the ship's barber as it is.
+
+**Built, not yet on `main`.** Version `0.59.0`, protocol 50, archive 16. Host and players update together. Once 0.59 has saved a traveller, 0.58 can't open them, so back up first.
+
+- **What you wear shows again.** All fourteen people can show [their gear](art/painted-gear.jpg): dyed shirt, trousers and boots, four live cloaks, the circlet and the Healer's white. **Shift+G** changes between that and their people's painted outfit, solo and online. Changing a garment shows it by itself. This settles "Painted outfits are fixed" under 0.58.
+- **[Skin and hair](art/painted-shades.jpg), and [face shapes](art/painted-faces.jpg),** are saved with the traveller and seen by others. In solo play **[**, **]** and **`\`** step through them.
+- **Online, a face is settled as the body is.** The server refuses a change unless it is a development server. Nobody can choose skin, hair or face online yet, because nothing aboard offers it.
+- **The barber is unchanged.** Hair and skin are still listed there as *To come*. `choose_look` in [wardrobe.gd](../game/wardrobe.gd) and the names in [looks.gd](../game/looks.gd) are ready for that scene. `land` would also have to carry the choice to the server.
+- **Everybody starts as painted,** including travellers from before.
+
+**Mac playtest route (about 5 minutes, solo).** Pull, let the longer import finish, and press **F5**.
+1. **Shift+G**, then **I**: change shirt, trousers, boots and cloak. Run, turn hard, stop, and swing at a rat in a long cloak.
+2. **[**, **]** and **`\`** a few times. Close the game, start it again: are you the same person?
+3. **J** to a Fen and a Thoom. Are the heads the right size?
+4. **F3** in the square, with the gear on. Frame rate with several geared travellers online is the main thing to learn.
+
+**Not tested here.** The M1 Air, and exports.
+
+[How it works](technical-architecture.md#059--how-a-traveller-looks) · [Painted travellers](traveler.md#painted-travellers--everyones-body-since-058) · [Checks](playtesting.md#059--clothes-skin-hair-and-faces-that-stay)
+
+## 0.58 · The passage to Pebblewick · 23 December
+
+**Creator direction.** A newcomer's area inside a ship sailing from the mainland. You wake hooded, with nobody able to tell who you are, and find that out room by room: washroom, mess, barber, captain, five rats, sleep, and ashore at Pebblewick for good. Two washrooms, "the washroom of the gender they were choosing", with door pictures instead of words. A cloak in the closet to change people. NPCs who peer under the hood, regret losing you and joke about your height. Then: "it feels like a lot is cramped together", with room to learn to steer, and "a second below deck where the food stores and rats are that's a large open area". The hooded figure may be used for GMs. The old human model goes.
+
+**On `main` for playtest** since 23 December, at the creator's word, to be tried on the live world. Version `0.58.0`, protocol 49, archive 15, tile check `0c6bdbd8ccd5`. It includes the archery yard below. Host and players update together. Once 0.58 has saved a traveller, 0.57 can't open them, so back up first.
+
+| Your cabin | The mess |
+| --- | --- |
+| ![Cabin](art/passage/cabin.jpg) | ![Mess](art/passage/mess.jpg) |
+| **The hold** | **In port** |
+| ![Hold](art/passage/hold.jpg) | ![Port](art/passage/port.jpg) |
+
+- **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
+- **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
+- **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
+- **The barber takes your hood down.** Hair and skin are listed there as *To come*.
+- **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
+- **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
+- **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.
+- **The hooded figure** is also for game masters: `cloak NAME` in the server window. `sail NAME` puts a traveller back aboard to choose again.
+
+**Mac playtest route (about 10 minutes, solo).**
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` if you want to go back to 0.57 with that traveller.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
+2. Press **N**. Your own traveller sails in again and keeps everything. Pressing **N** aboard skips to the next step.
+3. Steer about before you do anything. Is there room to learn it in the cabin, the lobby and the mess?
+4. Take one washroom, then the other. Talk to somebody in the mess who is *not* yours as well as somebody who is.
+5. After the barber, talk to the others in the mess again: the jokes about your height, and what they say about your cloak. Then try the closet.
+6. Up to the captain, down to the hold, five rats, back, sleep. In port, change your mind once, then go ashore.
+7. Watch the frame rate (**F3**) on deck and in the mess. It is the main thing to learn.
+
+**On the live world.** Back up world-data, update the server first ([host guide, section 10](host-guide.md#10-update-to-a-new-version)), then every player. A new traveler starts aboard; `sail NAME` in the server window puts an existing one there.
+
+**Not tested here.** The M1 Air's frame rate, how the steering feels indoors, sound, and a real newcomer who has never seen the game.
+
+**To decide.**
+1. **Painted outfits are fixed.** (Settled in 0.59.) Shirts, dyes, the circlet and the Healer's white can still be owned and worn but no longer show on a traveller. Cutting one figure into pieces is the smallest experiment.
+2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
+3. **All names aboard are placeholders.**
+
+[Decisions](decisions.md#058--the-passage-to-pebblewick) · [How it works](technical-architecture.md#058--the-passage) · [Checks](playtesting.md#058--the-passage)
+
+## 0.57 · The archery yard, and the bow online · 23 December
+
+**Creator direction.** Training targets in the fighters' yard, and somebody there who gives you a training bow and some free ammo. Anyone can use it, "but it does nearly zero damage to any real creature". Targets get the same circle as creatures when the shot would hit them. Real bows and equipment are specified later. Then merge, to hear from players.
+
+**Implemented for playtest** (`0.57.0`, protocol 48, tile check `0c6bdbd8ccd5`, archive 14). **Host and players update together.** Saves carry forward.
+
+- **Linnet, a fletcher, stands in the Fighter's Yard** and lends a bow to anybody, of any calling. Ask "May I borrow a bow?" Saying hello fills your quiver to 20 arrows, free, as often as you like.
+- **Four straw targets** stand 4, 6, 7.5 and 9 metres north of the open ground beside Linnet. The last needs almost the whole draw.
+- **The orange ring** lies round the feet of whatever the arrow would hit if you let go now, straw or creature. It is bolder than in the trial, to show on bare earth. A pale ring shows where the shot will reach once it is drawn.
+- **The straw answers.** It shakes, it thuds, and the log says "Dead centre.", "A good hit." or "The edge of the straw."
+- **Blunt arrows.** Twenty make one sword blow. A creature still notices, and still comes for you.
+- **It works online,** and the server decides every shot. Others see you draw and see your arrows fly.
+- **Q** takes up the bow once you have been lent one, and puts it away. Before that, Q says who to ask.
+- **Gone:** Shift+Q, which switched the trial's direction. Shots go away from the cursor.
+- **Learning from a kill reaches 12 metres,** up from 9, so that an archer at full range is counted. This applies to swords and healers too.
+
+| The ring | Linnet |
+| --- | --- |
+| ![A target ringed in orange in the Fighter's Yard](art/bow/yard.jpg) | ![Linnet lending a bow](art/bow/linnet.jpg) |
+
+**Playtest route (about 5 minutes, solo or online).**
+1. Pull `main`, let the import finish, and press **F5**. Go to the Fighter's Yard in Pebblewick. In solo play press **F9** and choose it from the list.
+2. Ask Linnet for a bow. Is it clear what to do next without anybody telling you?
+3. Stand beside Linnet and hit all four targets. Does the ring tell you when to let go?
+4. Walk about and shoot from other places. Can you begin to judge the distance without the ring?
+5. Leave the yard and shoot a bristleback. Is it clear why it isn't hurt?
+6. Online, stand beside somebody who is shooting. Do their arrows look right?
+
+**Worth asking players:** did you turn the way you expected? Was the wait for a long shot tense or only slow? What would you want a real bow for?
+
+**Not tested here.** Play over a real internet link, the sounds, two-finger holds on a Mac trackpad, and the frame rate on the M1 Air. **Not kept:** whether the bow is in your hand and how many arrows are left. After signing in again, press Q, and the quiver is full. [Decisions](decisions.md#057--the-archery-yard) · [Checks](playtesting.md#057--the-archery-yard).
+
+## 0.56 · A bow to try, and creatures that notice sooner · 23 December
+
+**Creator direction.** Ranged combat by right click, hold and drag, and release. It stops a runner dead and turns them round, to aim behind them. A curved line shows how far the shot goes. Without a ranged weapon it only turns you. Creatures should notice from further off rather than ignore distant hits, ranges should stay manageable "even with training", and arrows should do less damage. "If a newbie is able to snipe some enemies at the expense of ammo, that's ok too."
+
+**First playtest, 23 December: "feels GREAT!"** Two changes asked for, both in now:
+- **The pull is measured from your character, not from where you clicked,** so that ranges can be learned with practice. The strength already was, on level ground, but the line hid it: every shot began at its shortest. Now the whole shot shows faintly at once. On high ground, where the camera lifts, it was measured from the middle of the screen; that is mended, and the view levels out while you aim.
+- **A draw time, which training shortens.** The bright line grows along to where the cursor asks. The longest shot takes 1.5 seconds untrained (it was 1.2), and nearer ones less. **Aim** quickens it, toward half that and never quite there. It never sends an arrow further.
+
+**This was the solo trial, on a branch.** It reached `main` with [0.57](#057--the-archery-yard-and-the-bow-online--23-december), which changed how you get a bow, what it does to creatures, and where it can be used. What follows is the trial as it was played.
+
+- **Q takes up a bow** with 20 arrows, and puts it away again. It needs both hands, so the sword, torch or moonstone goes away.
+- **Hold the right button to aim, and let go to shoot.** You stop, turn away from the cursor and stay put. Pull the cursor further from you for a longer shot. **Space** does the same, for a trackpad.
+- **Steering stays on.** If you were running, you run on when you let go.
+- **The bright line is the shot you would get now.** It turns orange when something is in the way. Let go early for a shorter shot. Let go at once, or bring the cursor back onto yourself, and you keep the arrow.
+- **Nine metres at most,** whatever you have trained.
+- **An arrow does half what a blow does** and costs the same Balance.
+- **Whatever you hit knows it.** What fights comes for you, further than it would normally follow. What runs, runs.
+- **Out of arrows,** the line is grey and the log says so. Press **Q** twice for more.
+- **With no bow,** the right button only stops you and turns you round. Bites from behind hurt more, so that is worth something.
+- **Bristlebacks, stoats, striders, hounds, mossbacks and vicious rats notice you from further off.** [The numbers](bestiary.md#noticing-from-further-off).
+
+| At once, part way, and there | Drawn |
+| --- | --- |
+| ![The line growing toward a bristleback](art/bow/grow.jpg) | ![The bow drawn](art/bow/draw.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).**
+1. In GitHub Desktop switch to `claude/focused-gauss-u70u7a`, pull, let the import finish, and press **F5**.
+2. Before taking the bow, run, then hold the right button. Do you turn the way you expect?
+3. **Q**, then shoot at nothing for a minute. Click near yourself, then far off, without dragging. Does the same place on the screen always give the same shot? Is 1.5 seconds a good wait for the longest?
+4. Find a bristleback. Shoot it, run, and hold the right button while it chases you. This is the moment the whole idea is for.
+5. **Shift+Q** makes shots go *toward* the cursor instead. Do step 4 again both ways.
+6. Try **Space** on the trackpad.
+7. Shoot a hare or a deer, then something in a pack.
+8. On a hilltop, aim and watch the view level out. Does that get in the way?
+9. Walk a road you know without the bow. Do creatures wake too soon now?
+
+**Not tested here.** How it feels, two-finger holds on a Mac trackpad, the sound of a shot, and the frame rate on the M1 Air. **Worth knowing:** on open ground a perfect archer is never touched by anything slower than a runner. [What that looked like](decisions.md#056--a-bow-to-try). [Checks](playtesting.md#056--a-bow-to-try).
+
+## 0.56 · A System window, 5 to mend and M for the map · 23 December
+
+**Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.56.0`, protocol 47, the tile check and archive 14 are unchanged, so it plays with any other 0.56.0.
+
+- **5 mends you** as a Healer, and stops it. In a conversation 5 is still the fifth choice.
+- **M opens the map.** **N** does nothing now.
+- **Esc opens System,** once there is nothing left for it to stop or close. So does the cog at the lower right.
+- **Settings:** sound, volume, full screen, camera angle, frame rate and position, and quit. Online, also back to your travelers. They are remembered on your computer. Before this, only sound was.
+- **Keys:** every key, development ones included. The ones that do nothing where you are, solo or online, are grey.
+
+| Settings | Keys |
+| --- | --- |
+| ![Settings](art/system/settings.jpg) | ![Keys](art/system/keys.jpg) |
+
+**Mac playtest route (about 5 minutes, solo).**
+1. In GitHub Desktop switch to `main`, pull, let the import finish, and press **F5**. If your traveler has not been in 0.56 yet, copy the save first, as [One world](#056--one-world--23-december) says.
+2. Walk, then press **Esc** twice: once to stop, once for System. Is that second press ever a surprise?
+3. Change the volume, the camera angle and full screen. Quit from the window, press **F5** again and see that they stayed.
+4. Open **Keys** and try a few with it open.
+5. **M** for the map. As a Healer with the moonstone in hand and some Health missing, **5**.
+
+**Not tested here.** Hearing the volume change, and full screen on a Mac. If Godot shows the game inside its own editor window, Full screen is greyed out and says so. [Checks](playtesting.md#056--the-system-window) · [Decision](decisions.md#056--the-system-window-and-two-keys).
+
+## 0.56 · One world · 23 December
+
+**Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The creator asked for it on `main` on 23 December. [The numbers for the toll](decisions.md#056--one-world) are in; its price is unchanged.
+
+**Implemented for playtest** (`0.56.0`, protocol 47, tile check `dda3985cc141`, archive 14; host and players update together). It is on `main`. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
+
+- **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
+- **Everything `main` had is still there:** the hive and the doorways you can see through, clear water, the draw, fishing, felling and the forge.
+- **Clear water everywhere,** on the frontier's lakes, rivers and marsh too.
+- **The redjaws have new bodies.** All nine castes, told apart by size and colour. [The Queen before and after](art/hive/queen-0.56.jpg).
+- **The map and the signposts of 0.55 reach the frontier.** You are in the right spot on the painting out there too, still under fog: nobody sells maps of it yet. Nine new signposts point the way, and the old ones no longer call those roads shut.
+- **The painted travellers moved from N to J,** because **N** opened the map then. The map has since moved to **M**.
+- **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
+- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest have the raise you asked for, and are as hard to hit as the Queen or harder. [What that means in a fight](decisions.md#056--one-world).
+
+**Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
+0. Your traveller carries over. To be able to return to an older version with them, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing`.
+1. Quit Godot. In GitHub Desktop choose `main` and pull. Open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
+2. **F9**, *The mouth, North Farms*. Walk in. Do the new redjaws read as well in a fight as the old ones?
+3. **F9**, *The Queen's Chamber*, with **K** for safety. Look at her, then leave.
+4. **F9**, *The Blackspruce*. This is the heaviest view in the game. Run through it for a minute.
+5. **F9**, *Chum's Toll, at the bar*. Look at the water under the bridge, then press **T** until it is dark.
+6. **F9**, *Tamarak* and *Fort Rostock, west gate*. Do the ground and water look like one world with Pebblewick?
+7. Fish from the West Pier for a minute, to see that nothing there changed.
+
+**Not tested here.** The M1 Air's frame rate, how it feels to play, and a real group in the new country. [Checks](playtesting.md#056--one-world).
 
 ## 0.55 · A map with fog on it, and signposts that point · 23 December
 
@@ -6,7 +192,7 @@
 
 **Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
 
-- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **The map is the concept painting.** Press **M** (it was **N** at first) or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
 - **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
 - **Four parts, each its own map:**
 
@@ -30,7 +216,7 @@
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
 1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
-2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+2. Press **M** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
 3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
 4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
 5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?
@@ -105,7 +291,7 @@
 3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
 4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
 
-**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#054-art-pass).
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. The redjaws were then the plainest thing in the hive; they have new bodies [since 0.56](#056--one-world--23-december). [Checks](playtesting.md#054-art-pass).
 
 ## 0.49 · The Redjaw Hive · 23 December
 
@@ -174,6 +360,36 @@
 - **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
 - **The gate:** nothing after the first three activities is built until the creator has played them.
 
+## 0.48 · The open frontier · 22 December
+
+**Creator direction.** The world should feel large and immersive without being boring, and settlements a couple of minutes apart make no sense. Bring the environments up to the standard of the newer characters. Add many more animals and monsters, right for their country, that act with some intelligence. Then, while it was being built: much larger north-east lakes, Crosswind in the shape on the concept map, a timber mill east of Chum's Toll, soldiers at the toll who turn away the weak, and a list of landmarks on F9.
+
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3b5a470c6e06`, archive 12; host and players update together). It was built on the branch `claude/gracious-noether-rtqzey` and joined the rest [in 0.56](#056--one-world--23-december). Play that instead.
+
+- **The size of it.** [Four times the land](art/frontier/map.jpg): 934 tiles from 236, 25 km² to walk. The old roadblocks are open. Walked at full speed, Pebblewick is 11.3 minutes from Fort Rostock, 11.3 from Cedarhearth and 10.5 from Tamarak.
+- **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
+- **Settlements.** [Cedarhearth](art/frontier/cedarhearth.jpg) on its cleared hill, the logging camp on Talon Bend, [Tamarak](art/frontier/tamarak.jpg) on stilts, [Fort Rostock](art/frontier/fort.jpg) behind its timber walls, and the [mill](art/frontier/mill.jpg) that sawed its logs. Each of the first, third and fourth has a spring where the fallen of that country wake.
+- **Chum's Toll is guarded.** [Captain Edda and three soldiers](art/frontier/toll-night.jpg) hold a bar across the bridge. Travellers with 500 ranks or more, over every skill together, walk through. Anyone else is turned back or pays 12 glints for one crossing. Coming back is free. The server decides. Both numbers are in [gates.json](data-files.md#guarded-gates).
+- **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map, but the land around them isn't open yet.
+- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,860 creatures in 1,597 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
+- **The look.** New painted ground for each region, undergrowth, eight new kinds of tree, and butterflies, drifting leaves and fireflies. Log cabins, stilt huts, tents, watchtowers and signposts are now original models in the game's own style.
+- **F9 lists landmarks** in solo play: [30 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.
+
+- **Fitted to 0.46 and 0.47.** The painted travellers can carry the torch in either hand. The toll's choices and the eleven new trade goods have icons in the new windows, and the cave is on the landmark list. The new goods also fill a satchel sooner.
+
+**Mac playtest route (about 15 minutes, solo).** **F3** shows your position, **T** skips an hour ahead.
+1. Start as in [0.56](#056--one-world--23-december).
+2. Press **F9** and choose *Chum's Toll, at the bar*. Try to walk through, then press **E** at Captain Edda. Press **T** until it is dark.
+3. **F9**: *Fort Rostock, west gate*, *Cedarhearth*, *Tamarak*. Walk round each for a minute.
+4. **F9**: *The Long Downs*. Run at some deer, then walk at them. Stand still if wolves find you.
+5. Walk one road all the way, Pebblewick to Chum's Toll (about 8 minutes). Is it long and interesting, or only long?
+
+**Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
+
+**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [confirmed](decisions.md#056--one-world). The timber road round the toll is by design.
+
+**Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
+
 ## 0.47 · A new interface · 22 December
 
 **Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
@@ -229,7 +445,7 @@
 - **Rivers.** The Wend and the Aroo [run at speeds worked out from their real banks](art/alive/wend-rapids.jpg): quick in the narrows (almost 4 m a second), slack where they widen. Fifteen boulders stand in the Wend, and the current splits and turns white round them.
 - **Surf.** Swell comes in from the west, slows, closes up and turns to face the beach, breaks, runs up the sand and drains back. Harbours and coves are calmer than open beaches.
 - **Tides.** [High at 3 and 15, low at 9 and 21](art/alive/tide-low-high.jpg) by the world's hour, so everyone sees the same tide. The whole surface rises and falls 0.57 m, which moves the shoreline about 6 m. Wet sand and a line of weed mark how far it came, and the boats at the pier rise and fall with it.
-- **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.55, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
+- **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.56, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
@@ -307,7 +523,7 @@ Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. 
 
 ## Painted travellers · gear, dyes, skin, hair and faces
 
-Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **J** in solo play to step through them, or run `sh tools/character-studio.sh`. They stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, began as a solo preview. Since [0.58](#058--the-passage-to-pebblewick--23-december) they are the bodies every traveller has. Since [0.59](#059--clothes-skin-hair-and-faces-that-stay--23-december) their clothes and looks change too. [How they work and known flaws](traveler.md#painted-travellers--everyones-body-since-058) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 
@@ -317,7 +533,7 @@ Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen
 
 **Third pass, 23 December.** The creator asked for outfits that swap and for the small flaws to be fixed, then for clothing dyes and changes of skin and hair, with face shapes last. All fourteen can now wear [equipped gear](art/painted-gear.jpg) (**Shift+G**) with dyed shirts, trousers and boots, four cloaks and the circlet, take [other skin and hair](art/painted-shades.jpg) (**[** and **]**), and have five [face shapes](art/painted-faces.jpg) each (**`\`**). Fen heads are slightly larger and Thoom heads slightly smaller, as the creator asked after seeing the renders. The painted outfit is still there and is the first thing shown.
 
-Still open: the creator's view of gear, shades and faces, frame pacing on the M1 Air, and how a chosen look is saved and shown to others. That last part belongs with the newcomer's walk. `main` has since become 0.58, where the painted travellers are everyone's saved and shared body and a barber sails on the Marigold. This work is built on 0.55 and still has to be joined with it.
+Still open: the creator's view of gear, shades and faces in play, and frame pacing on the M1 Air.
 
 ## 0.42.2 · The grain sheds and the Healer trial
 

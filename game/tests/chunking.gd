@@ -37,11 +37,11 @@ func lazy_boot():
 	Map.reread()
 	var map = Map.shared()
 	check(map.lazy,"Map.shared() boots in lazy index-first mode")
-	check(map.tile_keys.size()==253,"253 authored tiles, 17 of them underground, indexed (%d)" % map.tile_keys.size())
+	check(map.tile_keys.size()==951,"951 authored tiles, 17 of them underground, indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==46,"protocol 46")
-	check(Protocol.version()=="0.55.0","version 0.55.0")
+	check(Protocol.PROTOCOL==50,"protocol 50")
+	check(Protocol.version()=="0.59.0","version 0.59.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -52,7 +52,7 @@ func server_chunk_lifecycle():
 	var home_key: Vector2i = m.map.key_at(m.map.start_point())
 	check(home_key==Vector2i(7,20),"Pebblewick font is in tile 7_20 (%s)" % home_key)
 	check(m.indexed_chunks.has(home_key),"home chunk 7_20 is indexed")
-	check(m.indexed_chunks.size()<40,"only home + den chunks indexed at join (%d/253)" % m.indexed_chunks.size())
+	check(m.indexed_chunks.size()<40,"only home + den chunks indexed at join (%d/951)" % m.indexed_chunks.size())
 
 	# Move Rory north to Moonpool Basin (7_31) and step 30 ticks to wake it.
 	var g = w.people.Rory
@@ -113,10 +113,17 @@ func geography_and_travel_times():
 	check(moon_d>=1950.0 and moon_d<=2600.0,"Moonpool Basin straight-line %.0f m (coastal ~6.2 min)" % moon_d)
 	check(smug_d>=1850.0 and smug_d<=2500.0,"Smuggler's Rest straight-line %.0f m (coastal ~5.8 min)" % smug_d)
 	check(absf(ebb_d-1992.0)<1.0,"Ebbrock landing straight-line %.0f m" % ebb_d)
-	# Verify frontier gates are blocked (cliff)
-	check(map.blocked(Vector2(2430,3900)),"East frontier roadblock is closed")
-	check(map.blocked(Vector2(2320,5100)),"NE frontier roadblock is closed")
-	check(map.blocked(Vector2(2380,2600)),"SE frontier roadblock is closed")
+	# The three roadblocks of the old frontier are open roads since 0.48.
+	for gate in [Vector2(2430,3900),Vector2(2320,5100),Vector2(2380,2600)]:
+		var way := 0
+		for dy in range(-14,15):
+			if not map.blocked(gate+Vector2(0,dy)): way += 1
+		check(way>=4,"the old roadblock at %s is open (%d m)" % [gate,way])
+	# Settlements are a real walk apart (creator, 0.48): six and a half minutes
+	# at full speed even as the crow flies, and longer by any road.
+	for a in map.fonts:
+		for b in map.fonts:
+			check(a==b or a.at.distance_to(b.at)>6.5*60*6.5,"%s and %s are too close" % [a.at,b.at])
 	# Verify relief altitude gradient (sea ~0 m < Pebblewick ~4 m < North Bluff ~37 m)
 	check(map.height(Vector2(1260,3928))<0.1,"sea lies at/below 0 m")
 	var peb_h: float = map.height(font)
@@ -144,7 +151,7 @@ func migration_v10_to_v11():
 	# Rewrite saved file as a 0.41 (version 10) save standing in old Tallowquay (300, 608).
 	var file := ProjectSettings.globalize_path(path+"Maren.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Maren.json"))
-	check(saved.version==13.0,"new saves are archive version 13")
+	check(saved.version==16.0,"new saves are archive version 16")
 	saved.version = 10.0
 	# Nobody had hands to hold things in then, or a torch.
 	preload("res://tests/places.gd").before_hands(saved)

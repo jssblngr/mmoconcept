@@ -20,7 +20,7 @@ func _initialize():
 	yard.populate()
 	for prefix in ["EastMill","UpperMill"]:
 		for suffix in ["Rats","Burrow"]:
-			var group := Encounter.from_den(yard.actors,prefix+suffix)
+			var group := yard.den(prefix+suffix)
 			check(group.size()==(3 if suffix=="Rats" else 1),"shed population")
 			for rat in group:
 				check(m.clear_spot(rat.point) and rat.point.distance_to(m.START)<160,"near, open den")
@@ -41,7 +41,7 @@ func duels(m: Motion,id: String):
 		var f := Encounter.new(m,false)
 		f.rng.seed = roll
 		var rat := Encounter.Creature.new(form,Places.OPEN)
-		f.actors.append(rat)
+		f.add(rat)
 		m.point = Places.OPEN+Vector2.LEFT*5.5
 		m.velocity = Vector2.ZERO
 		check(Encounter.heeds(rat,m.point)==(id=="vicious_rat"),"only vicious rats charge on sight")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bvoi8gdvqx5kd"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_lukgg"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_b0i6e"]
+[ext_resource type="PackedScene" uid="uid://c8pobqlspq5sd" path="res://art/props/trees/snag_b.glb" id="3_3fnpj"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_vlk30"]
+
+[node name="SnagB" type="Node3D" unique_id=1258125997]
+script = ExtResource("1_lukgg")
+surface = ExtResource("2_b0i6e")
+
+[node name="Model" parent="." unique_id=326203517 instance=ExtResource("3_3fnpj")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_vlk30")]
+radius = 0.36

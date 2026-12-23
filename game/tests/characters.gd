@@ -1,7 +1,7 @@
 # Character review renders. Run with a display after import:
 #   godot --audio-driver Dummy --resolution 1280x720 -s tests/characters.gd -- <folder> <mode> [looks] [who=a,b]
 # Modes: heads, bodies, motion, lineup, healer, residents, dwarves, dwarf_reel. `who` names the bodies,
-# human and elf unless given, for example who=halfling_m,halfling_f. The camera
+# elf and dwarf unless given, for example who=halfling_m,halfling_f. The camera
 # frames each body by its own height. tools/sheet.py tiles the frames.
 # Saves frames into user://<folder>/ under the game's sun, sky and grading.
 extends SceneTree
@@ -24,12 +24,12 @@ func _initialize():
 	run.call_deferred()
 
 # Review looks: skin and hair as the game dresses each body.
-const LOOKS := {"human":{},"elf":{"hair":"aaa49a","skin":"d9a98a"},
+const LOOKS := {"elf":{"hair":"aaa49a","skin":"d9a98a"},
 	"dwarf_m":{"hair":"78361e","skin":"c48a68"},"dwarf_f":{"hair":"472330","skin":"b87656"},
 	"halfling_m":{"hair":"7a4a26","skin":"d39a76"},"halfling_f":{"hair":"a8552a","skin":"e0ab8c"}}
 # Standing height in the game, for framing.
-const TALL := {"human":1.76,"elf":1.82,"dwarf_m":1.37,"dwarf_f":1.37,"halfling_m":1.12,"halfling_f":1.07}
-var who: Array = ["human","elf"]
+const TALL := {"elf":1.82,"dwarf_m":1.37,"dwarf_f":1.37,"halfling_m":1.12,"halfling_f":1.07}
+var who: Array = ["elf","dwarf_m"]
 
 func figure(body: String, names: Array, palette := {}) -> Node3D:
 	var model: Node3D = Character.BODIES[Character.RIGS[body]].instantiate()
@@ -102,7 +102,7 @@ func run():
 			p.free()
 		var Traveler = load("res://traveler.gd")
 		var row := []
-		for body in ["human","dwarf_m","dwarf_f","elf"]:
+		for body in ["halfling_m","dwarf_m","dwarf_f","elf"]:
 			var t = Traveler.new()
 			root.add_child(t)
 			t.set_body(body)

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORLD = ROOT / "game" / "world"
 PALETTE = np.array([(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)], float)
 WATER = 4
-TILE, GRID_W, GRID_H = 192, 36, 44
+TILE, GRID_W, GRID_H = 192, 40, 56
 STEP = 2
 # The part of the Reach that has water and can be walked, in metres.
 WEST, EAST, SOUTH, NORTH = 384, 2496, 1728, 6528
@@ -75,22 +75,24 @@ def ease(a, b, v):
     return t*t*(3-2*t)
 
 
-def current(wet, river):
+def current(wet, river, step=STEP):
     """Steady flow by the diffusive form of the shallow water equations:
     div(K grad level) = 0, where K = depth^(5/3) / (roughness sqrt(slope))."""
     x0,n0,x1,n1 = river["box"]
-    n,x = np.mgrid[n0+STEP/2:n1:STEP,x0+STEP/2:x1:STEP]
+    n,x = np.mgrid[n0+step/2:n1:step,x0+step/2:x1:step]
     # A cell is water when most of it is.
-    part = wet[n0:n1,x0:x1].reshape(len(n),STEP,-1,STEP).mean((1,3))>.5
+    part = wet[n0:n1,x0:x1].reshape(len(n),step,-1,step).mean((1,3))>.5
     for a,b,r,_ in RAPIDS:
         part &= np.hypot(x-a,n-b)>r
-    rise = np.hypot(x-river["rise"][0],n-river["rise"][1])<river["rise"][2]
+    # Several rivers may rise in one system, each with its share of the water.
+    springs = [(np.hypot(x-a,n-b)<r,share) for a,b,r,share in river.get("rises",[river["rise"]+(1.,)] if "rise" in river else [])]
+    rise = np.any([s for s,_ in springs],0)
     leave = np.hypot(x-river["leave"][0],n-river["leave"][1])<river["leave"][2]
     pools,_ = label(part)
     pool = np.bincount(pools[rise & part]).argmax()
     here = pools==pool
     assert (here & leave).any(), river["name"]+" does not reach where it should leave"
-    bank = distance_transform_edt(here)*STEP
+    bank = distance_transform_edt(here)*step
     depth = .15+np.minimum(bank*.13,2.6)
     for a,b,r,edge,deep in river.get("pools",[]):
         depth += deep*(1-ease(r-edge,r,np.hypot(x-a,n-b)))*ease(0,40,bank)
@@ -100,8 +102,7 @@ def current(wet, river):
     index = np.full(here.shape,-1)
     index[here] = np.arange(here.sum())
     size = here.sum()
-    give = np.where(rise & here,1.,0.)
-    give /= give.sum()
+    give = sum(np.where(s & here,share/max(1,(s & here).sum()),0.) for s,share in springs)
     take = leave & here
     K = depth**(5/3)
     for _ in range(5):
@@ -120,9 +121,9 @@ def current(wet, river):
         level[here] = spsolve(A,give[here])
         # Slopes across the cell walls, never through a bank.
         east = np.zeros(here.shape); north = np.zeros(here.shape); ways = np.zeros(here.shape); up = np.zeros(here.shape)
-        e = here[:,:-1] & here[:,1:]; d = np.where(e,level[:,:-1]-level[:,1:],0)/STEP
+        e = here[:,:-1] & here[:,1:]; d = np.where(e,level[:,:-1]-level[:,1:],0)/step
         east[:,:-1] += d*.5; east[:,1:] += d*.5
-        e = here[:-1] & here[1:]; d = np.where(e,level[:-1]-level[1:],0)/STEP
+        e = here[:-1] & here[1:]; d = np.where(e,level[:-1]-level[1:],0)/step
         north[:-1] += d*.5; north[1:] += d*.5
         slope = np.hypot(east,north)
         fresh = depth**(5/3)/np.sqrt(np.maximum(slope,slope[here].mean()*.02))
@@ -137,7 +138,7 @@ def current(wet, river):
     u,v,speed = u/top,v/top,speed/top
     # Where the water tears past a rock or a bank it breaks, and the broken
     # water is carried off downstream, fading as it goes.
-    shear = np.hypot(np.hypot(*np.gradient(u,STEP)),np.hypot(*np.gradient(v,STEP)))
+    shear = np.hypot(np.hypot(*np.gradient(u,step)),np.hypot(*np.gradient(v,step)))
     near = np.zeros(here.shape)
     for a,b,r,_ in RAPIDS:
         near = np.maximum(near,1-ease(r,r+5,np.hypot(x-a,n-b)))
@@ -146,7 +147,7 @@ def current(wet, river):
     row,col = np.mgrid[:here.shape[0],:here.shape[1]].astype(float)
     dt = .5
     for _ in range(26):
-        broken = np.maximum(source,.945*map_coordinates(broken,[row-v*dt/STEP,col-u*dt/STEP],order=1)*here)
+        broken = np.maximum(source,.945*map_coordinates(broken,[row-v*dt/step,col-u*dt/step],order=1)*here)
     broken = gaussian_filter(broken,.7)
     # Carry the current on under the rocks and banks, so that reading between
     # pixels never finds a hole in it.
@@ -179,6 +180,58 @@ def openness(wet):
             far += clear
         total += w*np.clip(far/45,0,1); weight += w
     return total/weight
+
+
+# The whole region at four metres (0.48): the rivers past the old frontier are
+# one system, which rises at Moonpool and in Talon Bend and leaves to the south
+# through Tamarak's marsh. The lakes above are still.
+FAR = 4
+SYSTEM = dict(name="Aroo and Saint Jonn's",rises=[(1010,6215,60,.4),(5120,5700,90,.6)],leave=(5740,330,150),
+    box=(940,300,6200,6420),quick=2.6,pools=[(1420,6060,330,90,9.)],bar=(1440,6020,34))
+
+
+def region(wet, near):
+    """game/world/water_far.png, the same four things as water.png."""
+    high,wide = GRID_H*TILE,GRID_W*TILE
+    shape = (high//FAR,wide//FAR)
+    n,x = np.mgrid[FAR/2:high:FAR,FAR/2:wide:FAR]
+    flow = np.zeros(shape+(2,),np.float32); broken = np.zeros(shape,np.float32)
+    x0,n0,x1,n1 = SYSTEM["box"]
+    a,b,u,v,t,here,by = current(wet,SYSTEM,FAR)
+    # As quick as the finer picture says where both know the river.
+    row,col = np.mgrid[0:near.shape[0]:2,0:near.shape[1]:2]
+    old = np.hypot(near[...,0].astype(float)-128,near[...,1].astype(float)-128)[::2,::2]*FASTEST/127
+    same = (WEST+col*STEP>2150)&(WEST+col*STEP<2440)&(SOUTH+row*STEP>5000)&(SOUTH+row*STEP<6000)&(old>.2)
+    here_too = np.hypot(u,v)[((SOUTH+row[same]*STEP-n0)//FAR).astype(int),((WEST+col[same]*STEP-x0)//FAR).astype(int)]
+    match = np.median(old[same])/max(.05,np.median(here_too))
+    print("matched to the finer picture by %.2f" % match)
+    u,v = u*match,v*match
+    top = np.maximum(np.hypot(u,v)/(FASTEST*.97),1)
+    box = (slice(n0//FAR,n1//FAR),slice(x0//FAR,x1//FAR))
+    flow[box] = np.stack([u/top,v/top],-1)*by[...,None]
+    broken[box] = t
+    half = wet[:high,:wide].reshape(high//2,2,-1,2).mean((1,3))>.5
+    signed = np.where(half,distance_transform_edt(half)-.5,.5-distance_transform_edt(~half))*2
+    signed = gaussian_filter(signed.reshape(shape[0],2,-1,2).mean((1,3)),.6)
+    pools,_ = label(half[::2,::2])
+    ocean = pools==pools[4000//4,8]
+    reach = distance_transform_edt(~ocean)*4<34
+    open_ = map_coordinates(gaussian_filter(openness(wet),1.2),[n/16-.5,x/16-.5],order=1)
+    open_ = np.clip(open_*1.45,.16,1)*reach
+    for a,b,r,edge in CALM:
+        open_ *= ease(r,r+edge,np.hypot(x-a,n-b))
+    open_ *= 1-ease(1180,1330,x)*(n>5700)*(n<6420)
+    # Only the west has an ocean. North of the moor its coast leans east.
+    open_ *= 1-ease(0,80,x-np.interp(n,[0,6420,6900,7700,10752],[1560,1560,2300,2750,2950]))
+    quiet = 1-ease(.0,.25,open_)
+    flow *= quiet[...,None]; broken *= quiet
+    out = np.zeros(shape+(4,),np.uint8)
+    out[...,0] = np.clip(np.round(128+flow[...,0]*127/FASTEST),0,255)
+    out[...,1] = np.clip(np.round(128+flow[...,1]*127/FASTEST),0,255)
+    out[...,2] = np.clip(np.round((np.clip(signed,-UP,OUT)+UP)*4),0,255)
+    out[...,3] = np.clip(np.round(128+open_*127-broken*127),1,255)
+    Image.fromarray(out[::-1]).save(WORLD/"water_far.png",optimize=True)
+    print("water_far.png %d x %d, %.0f KB" % (shape[1],shape[0],(WORLD/"water_far.png").stat().st_size/1024))
 
 
 def main():
@@ -223,6 +276,7 @@ def main():
     out[...,3] = np.clip(np.round(128+open_*127-broken*127),1,255)
     Image.fromarray(out[::-1]).save(WORLD/"water.png",optimize=True)
     print("water.png %d x %d, %.0f KB" % (shape[1],shape[0],(WORLD/"water.png").stat().st_size/1024))
+    region(wet,out)
 
 
 if __name__ == "__main__":

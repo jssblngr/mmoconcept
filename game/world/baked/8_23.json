@@ -306,7 +306,10 @@
 	],
 	"groups": [1,1,1,1,3],
 	"dens": [
-		{"name":"NorthLane590","creature":"bristleback","count":1,"at":[1657.5,4514.5],"variant":"bristleback"}
+		{"name":"NorthLane590","creature":"bristleback","count":1,"at":[1657.5,4514.5],"variant":"bristleback"},
+		{"name":"Meadow8_23c","creature":"grouse","count":4,"at":[1581.5,4422.5],"variant":"meadow_grouse"},
+		{"name":"Meadow8_23h","creature":"deer","count":6,"at":[1667.5,4434.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Meadow8_23j","creature":"deer","count":5,"at":[1556.5,4553.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [

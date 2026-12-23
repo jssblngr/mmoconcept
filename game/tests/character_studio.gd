@@ -40,7 +40,10 @@ func painted(studio):
 		studio.hood.button_pressed = false
 		check(not piece.visible and not actor.hood_up,actor.painted+" hood lowered")
 	cloth(actor)
-	equipped(studio)
+	if studio.Painted.LIGHT.has(actor.painted):
+		equipped(studio)
+	else:
+		check(studio.fixed and studio.shades.values().all(func(field): return field.disabled),"nothing to choose under a hood")
 	rig = actor.skeleton
 	studio.pose_at(1,.3)
 	for item in ["Sword","Moonstone"]:
@@ -96,15 +99,15 @@ func equipped(studio):
 		for piece in actor.cloak_cloth:
 			hang(actor,piece,"%s %s"%[id,item])
 	for part in ["Skin","Hair"]:
-		for shade in studio.Painted.shades(id,part):
+		for shade in studio.Looks.shades(id,part):
 			actor.wear_shades(shade if part=="Skin" else "",shade if part=="Hair" else "")
 			var c: Color = actor.skeleton.get_node("Outfit").get_surface_override_material(0).get_shader_parameter(part.to_lower())
-			check(c.a==1. and c.is_equal_approx(Color(studio.Painted.shades(id,part)[shade])),"%s %s %s"%[id,part,shade])
-	check(studio.shades.Skin.item_count==studio.Painted.shades(id,"Skin").size()+1,id+" skin list")
-	check(studio.shades.Hair.disabled==studio.Painted.shades(id,"Hair").is_empty(),id+" hair list")
+			check(c.a==1. and c.is_equal_approx(Color(studio.Looks.shades(id,part)[shade])),"%s %s %s"%[id,part,shade])
+	check(studio.shades.Skin.item_count==studio.Looks.shades(id,"Skin").size()+1,id+" skin list")
+	check(studio.shades.Hair.disabled==studio.Looks.shades(id,"Hair").is_empty(),id+" hair list")
 	actor.wear_shades("","")
 	faces(actor,id+" gear")
-	check(studio.shades.Face.item_count==studio.FaceShapes.choices(id).size()+1,id+" face list")
+	check(studio.shades.Face.item_count==studio.Looks.choices(id,"Face").size()+1,id+" face list")
 	studio.reset_outfit()
 	body = actor.skeleton.get_node("Outfit")
 	check(body.mesh==own_mesh and body.get_surface_override_material(0) is StandardMaterial3D and actor.cloak_cloth.is_empty() and not actor.skeleton.has_node("Crown"),id+" painting restored")
@@ -122,6 +125,7 @@ func faces(actor, label: String):
 	var face: Dictionary = actor.FaceShapes.FACES[actor.painted]
 	var joint: Vector3 = actor.skeleton.get_bone_global_rest(actor.skeleton.find_bone("Head")).origin
 	var seen := {}
+	check(actor.FaceShapes.choices(actor.painted).keys()==actor.Looks.choices(actor.painted,"Face"),label+" face names")
 	for shape in actor.FaceShapes.choices(actor.painted):
 		actor.wear_face(shape)
 		var after: Array = body.mesh.surface_get_arrays(0)
@@ -198,7 +202,7 @@ func run():
 	var studio = preload("res://character_studio.tscn").instantiate()
 	root.add_child(studio)
 	await process_frame
-	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1+studio.Painted.CAST.size(),"model list")
+	check(studio.model.item_count==studio.studies.size()+studio.ORIGINAL.size()+studio.Painted.CAST.size(),"model list")
 	var groups := []
 	for index in studio.model.item_count:
 		studio.reset_outfit()  # Gear carries over between models, so start each one clean.
@@ -219,7 +223,7 @@ func run():
 			var style: String = studio.Traveler.STYLES[studio.study]
 			check(studio.model.text.ends_with({"Zo":"Flint","Thoom":"Reed"}.get(style,style)),"study matches label")
 		else:
-			check(actor.body!="human_new","retired human hidden")
+			check(not actor.body.begins_with("human"),"retired humans gone")
 			if actor.body=="elf":
 				check(studio.model.text=="Elf F  /  Original","female elf label")
 			check(studio.model.text==studio.ORIGINAL.get(actor.body,"")+"  /  Original","original matches label")
@@ -325,10 +329,10 @@ func run():
 	studio.viewport.add_child(walker)
 	walker.dress("","","white")
 	walker.show_stone(true)
-	for step in ["fen_f",studio.Traveler.TIDE_CONCEPT,"dwarf_m","elf_f","halfling_m*","zo_m","human*"]:
+	for step in ["fen_f",studio.Traveler.TIDE_CONCEPT,"dwarf_m","elf_f","halfling_m*","zo_m","elf*"]:
 		if step is int: walker.preview_fern(step)
-		elif step.ends_with("*"): walker.set_body(step.trim_suffix("*"))
-		else: walker.preview_painted(step)
+		elif step.ends_with("*"): walker.set_body(step.trim_suffix("*"),true)
+		else: walker.set_body(step)
 		check(walker.painted==(step if step is String and not step.ends_with("*") else ""),"painted state %s"%step)
 		check(walker.holding_stone(),"stone kept through %s"%step)
 		check("Sword" in walker.wearing,"sword kept through %s"%step)

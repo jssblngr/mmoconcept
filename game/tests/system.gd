@@ -1,0 +1,297 @@
+# The System window (system.gd): Esc and the cog, the settings and how they are
+# kept, a list of keys that is complete, 5 to mend and M for the map.
+# XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/system.gd
+extends SceneTree
+
+const System = preload("res://system.gd")
+const Profile = preload("res://client/profile.gd")
+const Soundscape = preload("res://audio/soundscape.gd")
+var failures := 0
+var scene
+var system
+
+func check(ok,label):
+	if not ok:
+		printerr("FAIL ",label)
+		failures += 1
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func key(code: int,command:=false):
+	var event := InputEventKey.new()
+	event.pressed = true
+	event.keycode = code
+	if OS.get_name()=="macOS":
+		event.meta_pressed = command
+	else:
+		event.ctrl_pressed = command
+	scene._unhandled_input(event)
+
+func click(at: Vector2,pressed:=true):
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.position = at
+	system._gui_input(event)
+
+# Presses what is drawn for this, a frame later.
+func choose(verb: String,value=null):
+	await process_frame
+	await process_frame
+	var rect = system.controls.find_key([verb,value])
+	check(rect!=null,"%s %s can be pressed" % [verb,value])
+	if rect!=null:
+		click(rect.get_center())
+		click(rect.get_center(),false)
+
+func run():
+	listed()
+	kept()
+	Soundscape.force = true
+	scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	system = scene.system
+	await process_frame
+	await escape()
+	await numbers()
+	await settings()
+	await fits()
+	scene.queue_free()
+	# Sounds still playing are let go of a moment later.
+	await create_timer(.5).timeout
+	print("System failures ",failures)
+	quit(1 if failures else 0)
+
+# Every key the game listens for is on the Keys page.
+func listed():
+	var shown := []
+	for column in System.COLUMNS:
+		for group in column:
+			for entry in group[1]:
+				check(entry.size()<3 or entry[2] in ["solo","online"],"%s says where it works" % entry[0])
+				for part in entry[0].replace(" + "," ").replace(" / "," ").replace(","," ").split(" ",false):
+					shown.append(part)
+	var spelled := {"ESCAPE":"Esc","ENTER":"Enter","KP_ENTER":"Enter","SPACE":"Space","EQUAL":"+","PLUS":"+","MINUS":"−","BRACKETLEFT":"[","BRACKETRIGHT":"]","BACKSLASH":"\\"}
+	var pattern := RegEx.create_from_string("KEY_([A-Z0-9_]+)")
+	var found := 0
+	for path in ["res://coast.gd","res://audio/soundscape.gd","res://hearth.gd"]:
+		for hit in pattern.search_all(FileAccess.get_file_as_string(path)):
+			var name_: String = hit.get_string(1)
+			if name_ in ["0","2","3","4","6","7","8"]:
+				continue          # 1 – 9
+			found += 1
+			check(spelled.get(name_,name_) in shown,"%s in %s is on the Keys page" % [name_,path])
+	check(found>40,"the keys were found (%d)" % found)
+
+# What one part of the game keeps, another does not lose.
+func kept():
+	var profile := Profile.new()
+	profile.remember("mara",true)
+	var net := {"profile":profile}
+	Profile.keep(net,"picture",{"view":45})
+	Profile.keep(net,"sound",{"muted":true})
+	profile.save()
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	check(file.get_value("picture","view",0)==45 and file.get_value("sound","muted",false) and file.get_value("account","name","")=="mara","settings outlast the profile's own save")
+	DirAccess.remove_absolute(Profile.FILE)
+
+func escape():
+	scene.following = true
+	key(KEY_ESCAPE)
+	check(not scene.following and not system.visible,"Esc first stops you")
+	scene.motion.velocity = Vector2(2,0)
+	key(KEY_ESCAPE)
+	check(scene.motion.velocity==Vector2.ZERO and not system.visible,"or brakes, when you coast")
+	key(KEY_ESCAPE)
+	check(system.visible and system.page=="settings","then opens the System window")
+	key(KEY_ESCAPE)
+	check(not system.visible,"and closes it")
+	key(KEY_I)
+	key(KEY_ESCAPE)
+	check(not scene.panel.visible and not system.visible,"Esc closes a page and no more")
+	scene.dock.open.emit("system")
+	check(system.visible and scene.dock.showing("system"),"the cog opens it")
+	key(KEY_O)
+	check(system.visible,"O does nothing alone")
+	key(KEY_C)
+	check(scene.panel.visible and not system.visible,"a page takes its place")
+	scene.dock.open.emit("system")
+	check(system.visible and not scene.panel.visible,"and gives it back")
+	scene.dock.open.emit("system")
+	check(not system.visible,"the cog closes it")
+	# The solo list of places (landmarks.gd) stands alone as well.
+	system.open()
+	key(KEY_F9)
+	check(scene.landmarks.visible and not system.visible,"the list of places takes its place")
+	key(KEY_ESCAPE)
+	check(not scene.landmarks.visible and not system.visible,"Esc closes that and no more")
+	key(KEY_F9)
+	scene.dock.open.emit("system")
+	check(system.visible and not scene.landmarks.visible,"and System takes it back")
+	key(KEY_ESCAPE)
+	aboard()
+	key(KEY_M,true)
+	check(not scene.panel.visible,"Command-M is not the map")
+	key(KEY_M)
+	check(scene.panel.visible and scene.panel.page=="map","M is")
+	key(KEY_M)
+	scene.system.open()
+	scene.survey(true)
+	check(not system.visible,"nothing is left over a picture")
+	scene.survey(false)
+
+# N sails in again (0.58), and System is the one window there is aboard.
+func aboard():
+	key(KEY_N)
+	check(scene.voyage!=null and not scene.panel.visible,"N sails")
+	check(scene.dock.visible and scene.dock.pages()==["system"],"with only the cog to press")
+	key(KEY_M)
+	key(KEY_I)
+	check(not scene.panel.visible,"no map or satchel at sea")
+	scene.following = true
+	key(KEY_ESCAPE)
+	check(not scene.following and not system.visible,"Esc first stops you aboard")
+	scene.voyage.talk("closet")
+	key(KEY_ESCAPE)
+	check(not scene.voyage.parley.visible and not system.visible,"then ends a conversation")
+	key(KEY_ESCAPE)
+	check(system.visible and not scene.hud.visible,"then opens the System window")
+	scene.voyage.talk("closet")
+	check(not system.visible and scene.voyage.parley.visible,"which makes way for whoever is spoken to")
+	key(KEY_ESCAPE)
+	scene.dock.open.emit("system")
+	check(system.visible,"the cog opens it aboard")
+	scene.disembark()
+	scene.book.voyage = {}
+	check(scene.dock.pages().size()>3 and not system.visible,"and ashore the rest are back")
+
+func numbers():
+	var player = scene.fight.player
+	player.health = 40
+	key(KEY_5)
+	check(not scene.fight.care.self_active,"5 is nothing to a Traveller")
+	scene.book.profession = "Healer"
+	scene.book.stone = true
+	key(KEY_M)
+	key(KEY_M)
+	check(not scene.fight.care.self_active,"M no longer mends")
+	key(KEY_4)
+	check(not scene.fight.care.self_active,"nor 4")
+	key(KEY_5)
+	check(scene.fight.care.self_active,"5 mends a Healer")
+	scene.update_actions(0)
+	check(scene.mend.text=="5 · Stop","and the button says so")
+	key(KEY_5)
+	check(not scene.fight.care.self_active,"5 again stops")
+	key(KEY_5)
+	key(KEY_ESCAPE)
+	check(not scene.fight.care.self_active and not system.visible,"so does Esc, first")
+	# In a conversation 5 is the fifth choice.
+	scene.book.bag = {"grain":3,"silk":3,"quill":3,"shell":3,"scute":3}
+	scene.talk.begin("factor",scene.book)
+	await process_frame
+	await process_frame
+	var chosen := []
+	var listen := func(what): chosen.append(what)
+	scene.talk.choose.disconnect(scene.respond)
+	scene.talk.choose.connect(listen)
+	check(scene.talk.picks.size()>=5,"five things to choose")
+	key(KEY_5)
+	check(chosen.size()==1 and scene.talk.visible and not scene.fight.care.self_active,"5 answers, and does not mend (%s)" % [chosen])
+	scene.talk.choose.disconnect(listen)
+	scene.talk.choose.connect(scene.respond)
+	scene.talk.hide()
+	scene.book.profession = "Traveller"
+	scene.book.stone = false
+
+func settings():
+	system.open("settings")
+	await choose("view",2)
+	check(scene.view_index==2,"camera angle")
+	await choose("readout",true)
+	check(scene.debug,"frame rate and position")
+	key(KEY_V)
+	key(KEY_F3)
+	check(scene.view_index==0 and not scene.debug,"and their keys")
+	await process_frame
+	await process_frame
+	check(system.controls.find_key(["view",0])==null and system.controls.find_key(["view",2])!=null,"the window follows the keys")
+	check(not FileAccess.file_exists(Profile.FILE),"a test's scene keeps nothing")
+	# The scene the game itself runs does.
+	current_scene = scene
+	scene.set_view(2)
+	scene.set_readout(true)
+	scene.set_view(0)
+	scene.view_index = 1
+	scene.debug = false
+	scene.recall_settings()
+	check(scene.view_index==0 and scene.debug,"remembered next time")
+	Profile.keep(null,"picture",{"view":77,"readout":"yes"})
+	scene.recall_settings()
+	check(scene.view_index==0 and not scene.debug,"nonsense in the file is ignored")
+	current_scene = null
+	scene.set_readout(false)
+	scene.set_view(1)
+	# Sound.
+	var heard = system.sound()
+	check(heard!=null,"something to hear")
+	await choose("sound",false)
+	check(heard.muted and AudioServer.is_bus_mute(0),"sound off")
+	await process_frame
+	var bar: Rect2 = system.bar()
+	click(bar.position+Vector2(bar.size.x*.5,8))
+	check(not heard.muted and is_equal_approx(heard.volume_db,-12) and is_equal_approx(AudioServer.get_bus_volume_db(0),-12),"halfway, and heard again (%s)" % heard.volume_db)
+	var move := InputEventMouseMotion.new()
+	move.position = bar.position+Vector2(-80,8)
+	system._gui_input(move)
+	check(is_equal_approx(heard.volume_db,-30),"drag it down")
+	move.position = bar.end+Vector2(80,0)
+	system._gui_input(move)
+	check(is_equal_approx(heard.volume_db,6),"and up")
+	click(bar.end,false)
+	move.position = bar.position
+	system._gui_input(move)
+	check(is_equal_approx(heard.volume_db,6),"until you let go")
+	var again = Soundscape.new()
+	again.load_prefs()
+	check(is_equal_approx(again.volume_db,6) and not again.muted,"kept")
+	again.free()
+	# Quitting asks first.
+	await choose("quit")
+	check(system.asked,"are you sure")
+	await choose("stay")
+	check(not system.asked,"stay")
+	await process_frame
+	await process_frame
+	check(system.controls.find_key(["travelers",null])==null,"no other travelers alone")
+	click(system.tab(1).get_center())
+	check(system.page=="keys","the other tab")
+	click(system.CLOSE.get_center())
+	check(not system.visible,"the cross closes it")
+
+# Every line fits its column at a size that can be read.
+func fits():
+	system.open("keys")
+	await process_frame
+	var wide: float = (system.ACROSS-24)*.5
+	for column in System.COLUMNS:
+		var y := 72.0
+		for group in column:
+			y += 26+system.LINE*group[1].size()
+			for entry in group[1]:
+				check(system.measure(System.spelled(entry[0]),12)+12<=system.CAPS,"room for the key %s" % entry[0])
+				check(system.measure(entry[1],12)<=wide-system.CAPS-6,"room for “%s”" % entry[1])
+		check(y-21<=system.HIGH-28,"a column ends above the last line (%d)" % (y-21))
+	for size in [Vector2(1280,720),Vector2(1280,800),Vector2(1720,720)]:
+		scene.get_window().size = size
+		await process_frame
+		var view: Vector2 = scene.get_viewport().get_visible_rect().size
+		var window := Rect2(system.position,system.size)
+		check(Rect2(Vector2.ZERO,view).encloses(window) and not window.intersects(Rect2(scene.dock.position,scene.dock.size)),"inside the screen, clear of the dock, at %s" % size)
+	system.hide()

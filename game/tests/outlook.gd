@@ -134,6 +134,7 @@ func low(scene):
 	var field = scene.meadow
 	var den: Vector2 = scene.motion.map.dens[0].at
 	var c = scene.fight.actors[0]
+	scene.fight.waken([c.point])
 	field._look_again = 0
 	field.lie_low(c.point)
 	var spots: PackedVector4Array = field.look.get_shader_parameter("low")

@@ -287,8 +287,13 @@ func _draw():
 	draw_line(Vector2(10,y),Vector2(WIDE-10,y),Color("615638"),1)
 	glyph("map",Vector2(27,y+22),20,GOLD)
 	words(coast.whereabouts(),Vector2(46,y+28),WIDE-60,16,PAPER)
-	var drawable: bool = Wardrobe.CHARTS.keys().all(coast.book.has_chart)
-	snug(Content.hint("map_all" if drawable else "map_fog"),Vector2(46,y+48),WIDE-60,13,MUTED)
+	snug(Content.hint(fog_note()),Vector2(46,y+48),WIDE-60,13,MUTED)
+
+# What to say about the fog. Out where no map reaches, Ula has none to sell.
+func fog_note() -> String:
+	if Wardrobe.CHARTS.keys().all(coast.book.has_chart):
+		return "map_all"
+	return "map_beyond" if part_at(lay(traveller()))=="" else "map_fog"
 
 func draw_sheet():
 	sheet.draw_texture_rect(painting,Rect2(on_view(Vector2.ZERO),PAINTING*zoom),false)

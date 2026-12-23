@@ -8,9 +8,14 @@ from PIL import Image, ImageDraw
 from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
+if __package__:
+    from . import frontier
+else:
+    import frontier
+
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
 PALETTE = [(90,140,50), (140,95,55), (160,160,160), (230,210,140), (40,80,200), (60,55,50)]
-WIDTH, HEIGHT = 6912, 8448
+WIDTH, HEIGHT = frontier.WIDTH, frontier.HEIGHT
 
 # Trace the major capes first. The narrow beach at the pier and the
 # LowTide landing are survey points, kept independent of shore roughness.
@@ -26,6 +31,7 @@ COAST = [
     (5480,928),(5690,843),(5790,881),(5880,938),(6040,977),
     (6190,1045),(6360,1350),(6480,1570),(6710,1780),(6890,1940),
     (7000,1910),(7280,2270),(7520,2190),(7960,2470),(8448,2650),
+    (9100,2570),(9900,2880),(10752,2760),
 ]
 # Gentle bends with distinctly different widths at confluences and narrows.
 AROO = [(1600,5920,254),(1790,5730,219),(1970,5650,231),(2150,5480,192),
@@ -192,19 +198,13 @@ def water_mask():
                 [(1960,3150),(1990,3200),(2060,3150),(1990,3110)],
                 [(2220,2870),(2288,2930),(2370,2890),(2320,2830)]]:
         shore(draw,pts)
-    # Connected headwaters on the distant canvas. These are not playable tiles.
-    channel(draw,[(5120,5780,54),(5360,6300,48),(4990,6880,54),(5400,7350,45),(5680,7870,55)])
-    for pts in [
-        [(4860,5720),(4910,5910),(5240,5830),(5490,5900),(5450,5670),(5130,5710)],
-        [(5050,6240),(5130,6410),(5380,6480),(5620,6340),(5470,6080),(5260,6160)],
-        [(4870,6750),(4800,6980),(4980,7070),(5170,6930),(5110,6760)],
-        [(5230,7270),(5320,7440),(5560,7490),(5590,7320),(5400,7220)],
-        [(5540,7790),(5390,7970),(4890,8160),(5200,8150),(5460,8110),(5620,8310),
-         (5710,8080),(5940,7950),(6360,8250),(6180,7950),(5820,7830),(5660,7650)],
-        [(4020,1850),(4240,2200),(4500,2140),(4310,1850),(4480,1570),(4260,1430),(4200,1690)]
-    ]:
-        shore(draw,pts)
+    frontier.lakes(draw,channel)
+    # The still water round Tamarak.
+    shore(draw,[(4020,1850),(4240,2200),(4500,2140),(4310,1850),(4480,1570),(4260,1430),(4200,1690)])
     channel(draw,[(4660,2140,65),(4540,1920,76),(4600,1640,48),(4800,1470,64)])
+    for x,y,w,h in frontier.BARS:
+        shore(draw,[(x+w*math.cos(a*math.tau/9),y+h*math.sin(a*math.tau/9)) for a in range(9)],False)
+    frontier.pools(lambda x,y,r: oval(draw,x,y,r,1))
     return mask
 
 
@@ -278,6 +278,7 @@ def relief(water):
     z += 8*hill(1445,6125,50,39)*ease(15,55,distance)
     z *= ease(40,85,np.hypot(x-1440,n-6020))
     z *= ease(45,110,np.hypot(x-912,n-2038))
+    z = frontier.hills(z,distance)
     level = sculpt(z,x,n)
     return np.round(np.clip(z,0,63)*65535/64).astype(np.uint16),level
 
@@ -285,6 +286,7 @@ def relief(water):
 class Landscape:
     def __init__(self, roads, keys):
         water = water_mask()
+        self.water = water
         self.height,level = relief(water)
         self.posts = self.height.astype(float)*(64/65535)
         self.level = level
@@ -327,6 +329,8 @@ class Landscape:
         for line,r in roads:
             path(draw,line,r,EARTH)
             path(crops,line,r+3,0)
+        for x,y,r,kind in frontier.YARDS:
+            oval(draw,x,y,r,kind)
         # Bare earth under the cave, a little inside its knoll's outline.
         for x,y,r in [(1400,4112,14.5),(1390,4111,7),(1410,4112,7),(1410,4118,6.5),(1405,4101,4)]:
             oval(draw,x,y,r,EARTH)
@@ -356,21 +360,29 @@ class Landscape:
         for site in CLIFFS:
             self.face(site,draw)
         # Distant mountain silhouettes rather than a rectangular cliff wall.
-        peaks = Image.fromarray(np.uint8((self.posts>39) & (np.arange(WIDTH//8)*8>5150))*255).resize((WIDTH,HEIGHT),0)
+        peaks = Image.fromarray(np.uint8((self.posts>39) & frontier.bare_rock())*255).resize((WIDTH,HEIGHT),0)
         self.ground.paste(CLIFF,mask=peaks)
         wet = water.point(lambda k: 255 if k else 0)
         self.ground.paste(WATER,mask=wet)
         self.macro = self.ground.resize((WIDTH//4,HEIGHT//4),0)
-        # Stage limits are collision only on authored tiles. Never dam a river.
+        # Past the border the land is broken rock and tangle, along a line that
+        # wanders. The regional picture keeps its turf, so the woods and hills
+        # beyond still look like woods and hills from a distance.
+        _,signed = frontier.walkable()
+        fresh,_ = frontier.near_old()
+        signed = np.where(fresh>0,signed,40.).astype(np.float32)
+        line = np.asarray(Image.fromarray(signed).resize((WIDTH,HEIGHT),Image.Resampling.BILINEAR))
+        row,col = np.mgrid[0:HEIGHT,0:WIDTH].astype(np.float32)
+        ragged = 3.2*np.sin(col/6.1+1.9*np.sin(row/8.3))+2.6*np.sin(row/5.2+2*np.sin(col/11.))
+        self.ground.paste(CLIFF,mask=Image.fromarray(np.uint8(line+ragged<0)*255))
+        del row,col,line,ragged
+        # Whatever a tile's edge does, nobody walks off the last one.
         for gx,gy in keys:
             x,y = gx*192,gy*192
             for dx,dy in [(0,1),(0,-1),(1,0),(-1,0)]:
                 if (gx+dx,gy+dy) not in keys:
                     draw.rectangle((x+max(dx,0)*177,y+max(dy,0)*177,
                                     x+191+min(dx,0)*177,y+191+min(dy,0)*177),fill=CLIFF)
-        for box in [(2418,1750,2688,5150),(1980,5070,2688,5400),
-                    (1880,1700,2688,2640),(768,6480,2112,6528),(384,1728,2688,1870)]:
-            draw.rectangle(box,fill=CLIFF)
         self.ground.paste(WATER,mask=wet)
         self.crops.paste(0,mask=wet)
 
@@ -454,5 +466,6 @@ class Landscape:
         macro.save(world/"macro_ground.png")
         z = self.height[::-1]
         Image.fromarray(np.stack([z>>8,z&255,z>>8],axis=2).astype(np.uint8)).save(world/"relief.png")
+        frontier.biome_picture().save(world/"biome.png",optimize=True)
         self.crops.crop((1152,2688,2112,4992)).transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(world/"crops.png")
         return macro

@@ -75,7 +75,12 @@ func run():
 	net.on_packet(1,net.Protocol.message(net.Protocol.S_ROSTER,{"names":["Ash","Fennel","Mara","Pike","Thorn","Wren"],"out":["Thorn"],"in":["Wren"],"friends":["Bracken","Thorn","Wren"]}))
 	net.select("Thorn")
 	await page("travelers")
+	scene.system.open("settings")
 	scene.panel.hide()
+	await shot("system-settings")
+	scene.system.open("keys")
+	await shot("system-keys")
+	scene.system.hide()
 	scene.hint.hide()
 	b.bag = {"grain":23,"shell":4,"hound_hide":2,"quill":3,"silk":2}
 	b.profession = "Traveller"

@@ -1,0 +1,51 @@
+{
+	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
+	"groups": [
+		{"title": "The frontier", "stops": [
+			["{tollboard}, at the bar", 4648, 3850],
+			["The Rostock timber mill", 4868, 3944],
+			["{fort_rostock}, west gate", 5462, 4180],
+			["{fort_rostock}, inside", 5514, 4174],
+			["{cedarhearth}", 3860, 6712],
+			["The logging camp", 4640, 6166],
+			["{tamarak}", 4412, 1776],
+			["{shingle_ford}, the ford", 4608, 1712],
+			["{heron_steps}", 3090, 5176],
+			["The halfway fire", 3768, 3885]
+		]},
+		{"title": "Lakes and wild country", "stops": [
+			["{talon}", 5236, 5722],
+			["{keg}", 5576, 6708],
+			["The Long Downs", 3420, 3740],
+			["The Low Meads", 3600, 2560],
+			["The North Moor", 2300, 6500],
+			["The Northern Forest", 4100, 7100],
+			["The Southern Forest", 2050, 1500],
+			["The Blackspruce", 5560, 3120],
+			["{moonpool}", 1440, 5990]
+		]},
+		{"title": "{pebblewick} and the coast", "stops": [
+			["{pebblewick}, the font", 1438, 3934],
+			["{threadmarket}, beside Linnet", 1490.5, 3927],
+			["{kilnside}", 1468, 3904],
+			["{netting}", 1334, 3928],
+			["{bellward}", 1441, 3884],
+			["{ryebarrow}", 1660, 4560],
+			["{sorrelmead}", 1680, 3260],
+			["{wickless}, the cave mouth", 1406, 4096],
+			["North Beach", 1180, 4580],
+			["South Beach", 1160, 3220],
+			["{smugglers}", 914, 2038],
+			["{ebbrock}", 838, 2038]
+		]},
+		{"title": "Under the farms", "stops": [
+			["The mouth, {ryebarrow}", 1757, 4940],
+			["The crack, {sorrelmead}", 1846, 2944],
+			["The Upper Runs", 12486, 3881],
+			["The Gardens", 12942, 3882],
+			["The Warrens", 13536, 3882],
+			["The Brood Deep", 14206, 3882],
+			["The Queen's Chamber", 14206, 4136]
+		]}
+	]
+}

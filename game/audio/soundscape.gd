@@ -15,13 +15,13 @@ extends Node
 # centre marker and the villagers' named spots (data/routines.json).
 #
 # Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
-# development jump and helper). The choice is kept in user://client.cfg
+# development jump and helper), or the System window. The choice is kept in user://client.cfg
 # under [sound]. docs/sound.md explains the palette.
 
 const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
 const Content = preload("res://content.gd")
-const PREFS := "user://client.cfg"
+const Profile = preload("res://client/profile.gd")
 # Regions (data/names.json) with a sound of their own; the rest is open
 # country. Markers stand far apart in the Reach and the nearest one to a
 # meadow can be a village 400 m away, so a settlement reaches only so far from
@@ -101,7 +101,7 @@ var book_id := 0
 var heard: Array = []
 var heard_time := 0.0
 var walkers := {}
-var animals := []
+var animals := {}
 var swings := []
 var bites := []
 var panel_open := false
@@ -326,12 +326,15 @@ func travellers() -> Array:
 				list.append([actor,actor.state])
 	return list
 
+func notice(s) -> Dictionary:
+	return {"flash":s.flash,"lunge":s.lunge,"health":s.health,"alert":s.alert,"hidden":s.hidden,"pose":s.pose}
+
 func baseline():
 	var f = coast.fight
 	fight_id = f.get_instance_id()
 	animals.clear()
-	for s in f.actors:
-		animals.append({"flash":s.flash,"lunge":s.lunge,"health":s.health,"alert":s.alert,"hidden":s.hidden})
+	for s in f.roster.list:
+		animals[s.place] = notice(s)
 	walkers.clear()
 	for pair in travellers():
 		remember(pair[0],pair[1])
@@ -402,6 +405,7 @@ func observe(dt: float):
 	creatures(f)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
+	arrows(f)
 	resolve(f)
 	interface()
 	update_care(dt)
@@ -415,12 +419,30 @@ func update_beds(dt: float):
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
 		bed.player.volume_db = library[id].volume_db+linear_to_db(maxf(bed.gain,.0001))
 
+# A string let go, and an arrow going into straw (archery.gd noise).
+func arrows(f):
+	if settle<=0:
+		for sound in f.archery.noises:
+			if sound[0]=="loose":
+				play("miss",at(sound[1],1.1))
+			else:
+				play("hit",at(sound[1],1.1),-9.0)
+	f.archery.noises.clear()
+
 func creatures(f):
-	if animals.size()!=f.actors.size():
-		baseline()
-	for i in f.actors.size():
-		var s = f.actors[i]
-		var was: Dictionary = animals[i]
+	# Only those that are up (0.48). One that has just come in sight makes no
+	# sound for what it did before.
+	var here := {}
+	for s in f.roster.list:
+		here[s.place] = true
+		if not animals.has(s.place):
+			animals[s.place] = notice(s)
+			animals[s.place].hidden = true
+	for place in animals.keys():
+		if not here.has(place):
+			animals.erase(place)
+	for s in f.roster.list:
+		var was: Dictionary = animals[s.place]
 		var near: bool = not s.hidden and coast.motion.point.distance_to(s.point)<40
 		if near and not was.hidden and settle<=0:
 			var spot := at(s.point,.3)
@@ -494,7 +516,7 @@ func resolve(f):
 			swings.erase(swing)
 			continue
 		var landed := false
-		for i in f.actors.size():
+		for i in animals:
 			if animals[i].get("struck",-99)>=swing.at-1 and f.actors[i].point.distance_to(position_of(actor))<2.4:
 				landed = true
 		if landed or frame>=swing.until:
@@ -602,28 +624,37 @@ func _unhandled_input(event):
 		return
 	match event.keycode:
 		KEY_F8:
-			muted = not muted
+			set_muted(not muted)
 			say("Sound off" if muted else "Sound on")
 		KEY_F1:
-			volume_db = maxf(-30.0,volume_db-3.0)
-			muted = false
+			set_volume(volume_db-3.0)
 			say("Sound quieter")
 		KEY_F2:
-			volume_db = minf(6.0,volume_db+3.0)
-			muted = false
+			set_volume(volume_db+3.0)
 			say("Sound louder")
 		_:
 			return
+	get_viewport().set_input_as_handled()
+
+# From the keys above and the System window (system.gd).
+func set_muted(on: bool):
+	muted = on
 	apply_prefs()
 	save_prefs()
-	get_viewport().set_input_as_handled()
+
+func set_volume(db: float):
+	db = clampf(db,-30.0,6.0)
+	if db==volume_db and not muted:
+		return
+	volume_db = db
+	set_muted(false)
 
 func say(text: String):
 	coast.fight.log_event(text)
 
 func load_prefs():
 	var cfg := ConfigFile.new()
-	cfg.load(PREFS)
+	cfg.load(Profile.FILE)
 	volume_db = clampf(float(cfg.get_value("sound","volume_db",0.0)),-30.0,6.0)
 	muted = bool(cfg.get_value("sound","muted",false))
 	apply_prefs()
@@ -633,13 +664,4 @@ func apply_prefs():
 	AudioServer.set_bus_mute(0,muted)
 
 func save_prefs():
-	var cfg := ConfigFile.new()
-	cfg.load(PREFS)
-	cfg.set_value("sound","volume_db",volume_db)
-	cfg.set_value("sound","muted",muted)
-	cfg.save(PREFS)
-	# The client profile keeps its own copy of this file and saves it later;
-	# give it the same values so that save does not undo this one.
-	if coast.net and coast.net.get("profile"):
-		coast.net.profile.cfg.set_value("sound","volume_db",volume_db)
-		coast.net.profile.cfg.set_value("sound","muted",muted)
+	Profile.keep(coast.net,"sound",{"volume_db":volume_db,"muted":muted})

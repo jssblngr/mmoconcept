@@ -22,10 +22,13 @@ func _initialize():
 	# 0.42 changed all three on purpose: the world moved to The Penobay Reach
 	# (Stage 1) with new relief, 192 m tiles, and the traced bristleback pair
 	# in SouthEdgeBeasts (tile 8_15). Verified identical across two runs.
+	# The bow trial changed only the last, on purpose: bristlebacks notice
+	# from 8.5 m rather than 6 (docs/decisions.md). The same code with the
+	# earlier creatures.json gives all three as they were.
 	var legacy := replay(scene.motion,3.1)
 	var wider := replay(scene.motion,5.25)
 	var current := replay(scene.motion)
-	if legacy!="0b4384d00aaae15bfd5fdbf5a9f9c57dbcd1ab0b5d69e28db76924072921753c" or current!="07c2a10469f6841bca705bc04c68a606315dda2b7a33671903ea9f5c5c4ed519" or wider!="f33cae46184c966e5d89cae600b86c9966bf11a65c68987cf8b5994d2da2b71d":
+	if legacy!="0b4384d00aaae15bfd5fdbf5a9f9c57dbcd1ab0b5d69e28db76924072921753c" or current!="26cd6f692d6206666c9d228736590f03256ea2390a036bffae036a101b0f574a" or wider!="f33cae46184c966e5d89cae600b86c9966bf11a65c68987cf8b5994d2da2b71d":
 		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return

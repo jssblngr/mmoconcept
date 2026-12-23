@@ -3,7 +3,7 @@ extends RefCounted
 const Training = preload("res://training.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-const NEWEST := 13
+const NEWEST := 16
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -65,7 +65,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -77,6 +77,19 @@ func valid(d,items,subjects) -> bool:
 			if d.worn.get("Left") and d.worn.get("Left")==d.worn.get("Right"):
 				return false
 	if d.has("body") and not d.body is String:
+		return false
+	# Still aboard ship, what they carry, and who a hooded one is (0.58). Missing
+	# means ashore, a sword and nobody. What a passage says is read with care
+	# (wardrobe.gd passage), so a spoiled one never loses the traveller.
+	if d.has("voyage") and not d.voyage is Dictionary:
+		return false
+	if d.has("sailed") and not d.sailed is bool:
+		return false
+	if (d.has("blade") and not d.blade is String) or (d.has("under") and not d.under is String):
+		return false
+	# Their skin, hair and face, and whether their clothes show (0.59). Missing
+	# means as painted. A name that no longer exists is simply left out.
+	if (d.has("look") and not d.look is Dictionary) or (d.has("geared") and not d.geared is bool):
 		return false
 	# The larger bag (0.47). Missing means the one everyone starts with. How
 	# full it is never makes a save invalid.
@@ -99,7 +112,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -113,6 +126,9 @@ func valid(d,items,subjects) -> bool:
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false
 	if d.has("former_ranks") and not count(d.former_ranks):
+		return false
+	# Tolls paid but not yet used (0.48).
+	if d.has("tolls") and (not d.tolls is Array or d.tolls.size()>16 or not d.tolls.all(func(id): return id is String)):
 		return false
 	if not d.get("focus") is String:
 		return false

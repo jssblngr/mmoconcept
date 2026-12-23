@@ -34,6 +34,20 @@ Then name your first traveler. Other players know you by your traveler's name. C
 
 Next time it is just: open the game, Sign in, choose your traveler, Enter. The game can remember your account name. It never saves your password.
 
+Your first steps
+----------------
+
+You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Click to walk toward the pointer, further out to go faster, and click again to stop. Press E, or click, to talk to people and use things. The line at the top of the screen says what is next.
+
+1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
+2. In the mess, talk to one of the people you would like to be, and tell them so.
+3. See the barber, then the captain on deck. She has a small job for you in the hold.
+4. Sleep in your bunk until you land.
+
+Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
+
+If you played before 0.58 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
+
 Playing together
 ----------------
 
@@ -45,33 +59,41 @@ Playing together
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
-| M | Mend yourself (Healers) |
+| 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
-| N | Open your map. You are the gold arrowhead. |
+| M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
-| F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
-| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
-| J / Shift+J | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. F lights their torch as usual. Nothing is saved. |
-| Shift+G, [, ] and \ | On a painted traveller in solo play: change between the painted outfit and your equipped gear, or try the next skin shade, hair shade or face shape. Nothing is saved. |
+| F7 | Solo play only: step to the next body, for looking at them. It is not kept. |
+| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to your own look. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
+| J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
+| Shift+G | Show the clothes you wear, or your people's own outfit. Everyone sees it and it is kept. Changing a garment in the satchel shows your clothes by itself. Halflings and Thoom go barefoot, so boots don't show on them. |
+| [, ] and \ | In solo play, the next skin, hair or face for your traveler. It is kept. On a body you are only trying on with J or F7, it is not. |
+| N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
-| F9 | Solo play only: jump to the world workshop's test tiles and back (for building, see [the workshop guide](workshop.md)) |
+| F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
+| F8, F1, F2 | Sound on or off, quieter, louder |
+| Esc | Stop, or close what is open. With nothing left to close, it opens System. |
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
+**System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle and the frame rate readout, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
+
 Finding your way
 ----------------
 
-**Your map (N)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
+**Your map (M)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
 
 - Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
 - You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
@@ -187,6 +209,15 @@ Some things are done with your hands. Walk up and press **E** to begin. Then the
 
 Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
 
+Beyond Pebblewick
+-----------------
+
+The old roadblocks are gone and three roads lead out: north to the loggers of Cedarhearth, east to Fort Rostock and south to the marsh folk of Tamarak. Each is a walk of ten minutes or more. Signposts name the way. Travel in the morning, or carry company.
+
+Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
+
+Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Chum takes a toll from anyone who means to try all the same. Coming back is free.
+
 Creatures
 ---------
 
@@ -197,6 +228,8 @@ Start with the harmless rats at the malt yard northeast of the font. A little fa
 Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 
 In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
+
+Watch animals before you walk up to them. Many hear a runner long before they hear a walker. Some give you a warning first, and mean it. A few would rather be followed.
 
 When a creature falls, the log tells you how much it taught you:
 

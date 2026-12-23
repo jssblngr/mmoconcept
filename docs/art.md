@@ -149,3 +149,16 @@ The pass moves toward the [Clearing study](art/clearing.png) without new models:
 **Open art questions.** Sleeves fold sharply at a full elbow bend. The weave is projected, so it can bend oddly where a sleeve turns; it only shows close up. Hair is a sculpted shell, so it doesn't move. The residents' hats, which were squashed spheres and discs, were removed at the creator's request. Vey, Nib, Ula and Sella are now told apart by clothes, hair and build alone; real hats would be new pieces from the character generator.
 
 Provenance, rebuild and cost are in the [character record](traveler.md).
+
+## 0.48 · Country by country
+
+The painted travellers set the standard. The ground and trees around them were made to match it, in the same brush: large soft shapes first, a few sharp accents, no photographic noise.
+
+- **Ground.** Each kind of country has its own painted floor: meadow, broadleaf litter, spruce needles, marsh, heath, felled ground. They blend where they meet. [biome.png](../game/world/biome.png) says which is where, and the distant land is tinted by the same picture.
+- **Trees.** Oak, birch, alder, willow, tall pine and spruce, dead snags and saplings, each with a near, a middle and a far form. They grow where they should: willow and alder by water, birch at the edges, spruce to the east.
+- **Undergrowth** by country: fern and bramble in the woods, heather and bilberry on the moor, reed, sedge and bulrush in the marsh, small spruces in the Blackspruce.
+- **Small life that isn't in the game.** Butterflies over meadows, drifting leaves in the woods, fireflies at night. They are drawn only, by [ambient.gd](../game/ambient.gd), and decide nothing.
+- **Timber.** [homestead.gd](../game/world/pieces/homestead.gd) builds log cabins, stilt huts, tents, pavilions, lookouts and signposts from the same worked timber as the pier and the fort.
+- **Animals.** Original low-poly models with painted colour, each with its own poses. The Redjaw are the only bright red in the woods, so they are seen first.
+
+At zoom 18 to 22 the fixed camera is far enough away that shape and colour tell a kind apart, not detail. Judge changes there.

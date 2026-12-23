@@ -10,24 +10,11 @@ extends RefCounted
 
 const Ground = preload("res://world/ground.gd")
 const Sea = preload("res://sea.gd")
-static var _chart: Image
-
-static func chart() -> Image:
-	if not _chart:
-		_chart = Ground.water_map().get_image()
-		if _chart.is_compressed():
-			_chart.decompress()
-	return _chart
 
 # x, y the current (east, north, metres a second), z metres out from the shore
 # (land is below 0), w how open to the ocean, or below 0 how broken the river.
-# Whoever changes sea.gd chart_at changes this. tests/hands.gd compares them.
 static func at(p: Vector2) -> Vector4:
-	if not Sea.MAP.has_point(p):
-		return Vector4(0,0,47,1.0 if p.x<Sea.MAP.position.x else 0.0)
-	var picture := chart()
-	var c := picture.get_pixel(int((p.x-Sea.MAP.position.x)/Sea.MAP.size.x*picture.get_width()),int((Sea.MAP.end.y-p.y)/Sea.MAP.size.y*picture.get_height()))
-	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
+	return Ground.water_here(p)
 
 static func current(p: Vector2) -> Vector2:
 	var w := at(p)

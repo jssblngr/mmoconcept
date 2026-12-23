@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.49
+# Bestiary · for the creator · numbers from 0.56
 
 ## Spoilers
 
@@ -41,16 +41,31 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 | **grey strider** | roamer | tall, long-legged, blue-grey | 5 | 14 | 30 | 6.5 | quill 25% |
 | crested strider | roamer | orange-crested, larger. Chases even further | 9 | 22 | 50 | 9.5 | quill 25% |
 | **bristleback** | territorial | the 0.38 bristleback | 5 | 16 | 40 | 5 | dusk silk 22% |
-| pale bristleback | territorial | pale, a little larger. Notices from 6.5 m | 7 | 19 | 52 | 7.5 | dusk silk 22% |
-| black bristleback | territorial | black and large. Notices from 7 m, bites faster | 10 | 24 | 75 | 11 | dusk silk 22% |
+| pale bristleback | territorial | pale, a little larger. Notices from 9 m | 7 | 19 | 52 | 7.5 | dusk silk 22% |
+| black bristleback | territorial | black and large. Notices from 9.5 m, bites faster | 10 | 24 | 75 | 11 | dusk silk 22% |
 | **holt hound** | pack | tan, deer-legged | 6 | 14 | 55 | 10 | hound hide 25% |
 | surf hound | pack | the beaches’ hound. Sidesteps for a moment after biting; Aim helps | 9 | 26 | 64 | 11 | hound hide 25% |
 | gloam hound | pack | blue-black and larger. Faster, chases further | 11 | 28 | 100 | 13.5 | hound hide 25% |
 | **mossback** | sentinel | green shell with moss, as big as a cart | 12 | 30 | 90 | 9 | scute 30% |
 | lichen mossback | sentinel | pale lichen colour, larger. Watches from 12 m | 32 | 50 | 180 | 14 | scute 30% |
-| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 100 | 60 | 400 | 20 | scute 30% |
+| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 6.5 m | 100 | 60 | 400 | 25 | scute 30% |
 
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
+
+### Noticing from further off
+
+Changed with the [bow trial](decisions.md#056--a-bow-to-try), online as well as solo. A bow reaches 9 metres.
+
+| Creature | Notices from | Before |
+| --- | ---: | ---: |
+| vicious rat | 8 m | 6.2 m |
+| reed stoat, dusk stoat | 7.5, 8.5 m | 5, 6 m |
+| both striders | 9 m | 6.5 m |
+| bristleback, pale, black | 8.5, 9, 9.5 m | 6, 6.5, 7 m |
+| holt and gloam hound | 9.5 m | 7 m |
+| mossback, lichen, elder | 6, 6, 6.5 m | 3.4, 3.4, 4.2 m |
+
+Bristlebacks, mossbacks and vicious rats also follow a little further than they did, so that none gives up before it has begun. Everything else is as it was: what lies in wait should still surprise you, and the first rats should still let you pass.
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
@@ -85,7 +100,95 @@ Distances to notice and to call are walked along the tunnels.
 
 **Ways round.** Someone who can find the crack skips the Runs and arrives in the Gardens by the back. In the Brood the Royal Larder and the Side Door avoid the Throat’s warden.
 
-## Where they live
+
+## The wild things of 0.48
+
+![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
+
+The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. With the hive, 5,151 creatures live in 1,719 dens. Only those within 60 m of somebody are awake.
+
+**How the new habits think.** This is what players are meant to work out for themselves.
+
+- *herd* (deer): one head is always up. A runner is heard from much further than a walker, so a quiet approach works. When one bolts they all bolt, stop to look back, and drift home. A cornered stag turns.
+- *flock* (grouse, pipers, gulls, herons): feeds on the ground and goes up together. Nothing reaches it in the air. Its going up makes other animals look round, so birds give you away.
+- *wary* (marmots, seals): one keeps watch and whistles. All of them make for the burrow or the water and stay hidden a while.
+- *prowler* (foxes): stalks small animals and pounces. Follows a traveller at a distance out of curiosity, and runs from one who comes near.
+- *guardian* (boar, moose, bears): watches, then warns. Back away and it lets you go. Stay and it charges in a straight line it can't turn. Step aside and it is dazed at the end. Some bluff the first time.
+- *stalker* (wolves): follows, closes a ring and goes in one or two at a time. Hunts deer when nobody is about. Loses heart when enough of the pack has fallen.
+- *lunger* (toads): lies hidden in the mud, crouches, leaps in a straight line, and sits dazed where it lands.
+- *lure* (marsh wisps): a light that keeps just ahead of you, toward bad ground, and waits if you stop. Hidden by day.
+
+| Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **doe** | herd | 3 | 0 | 14 | 1 | venison 35% |
+| stag | herd | 6 | 12 | 40 | 6 | venison 40%, antler 30% |
+| **red fox** | prowler | 3 | 4 | 18 | 2.5 | fox pelt 30% |
+| moor fox | prowler | 3 | 4 | 22 | 3 | fox pelt 30% |
+| **meadow grouse** | flock | 1 | 0 | 6 | 0 | feather 35% |
+| wood grouse | flock | 1 | 0 | 8 | 0.4 | feather 35% |
+| moor grouse | flock | 1 | 0 | 9 | 0.6 | feather 35% |
+| **shore piper** | flock | 1 | 0 | 5 | 0 | feather 20% |
+| grey piper | flock | 1 | 0 | 6 | 0.2 | feather 20% |
+| **herring gull** | flock | 1 | 0 | 5 | 0 | feather 25% |
+| great gull | flock | 1 | 0 | 7 | 0.3 | feather 25% |
+| **grey heron** | flock | 2 | 0 | 10 | 0.5 | feather 40% |
+| night heron | flock | 2 | 0 | 13 | 0.8 | feather 40% |
+| **moor marmot** | wary | 2 | 0 | 8 | 0.5 | none |
+| hoary marmot | wary | 2 | 0 | 11 | 0.9 | none |
+| **grey seal** | wary | 5 | 8 | 20 | 2 | seal oil 35% |
+| dark seal | wary | 5 | 8 | 26 | 2.6 | seal oil 35% |
+| **wild sow** | guardian | 7 | 16 | 50 | 8 | tusk 25%, venison 30% |
+| old tusker | guardian | 10 | 22 | 75 | 11.5 | tusk 45%, venison 35% |
+| **cow moose** | guardian | 18 | 30 | 125 | 12 | venison 60% |
+| bull moose | guardian | 34 | 42 | 205 | 24 | venison 60%, antler 50% |
+| **brown bear** | guardian | 30 | 44 | 190 | 15 | bear hide 35%, venison 20% |
+| old bear | guardian | 42 | 50 | 265 | 24 | bear hide 35%, venison 20% |
+| Old Marrow | guardian | 100 | 62 | 420 | 25 | bear hide 100% |
+| **grey wolf** | stalker | 6 | 12 | 48 | 9 | wolf pelt 28% |
+| black wolf | stalker | 9 | 17 | 78 | 12 | wolf pelt 28% |
+| **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
+| king toad | lunger | 8 | 20 | 60 | 10 | toad gland 30% |
+| **marsh wisp** | lure | 2 | 9 | 44 | 7 | wisplight 25% |
+| blue wisp | lure | 2 | 9 | 54 | 8.5 | wisplight 25% |
+
+Old Marrow is one bear with one den. It appears only there.
+
+**Strengthened in 0.56.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The four hardest (Old Marrow, the elder mossback, the old bear and the bull moose) keep the lessons of 24 and 25 the creator chose, which also makes them as hard to hit as the Redjaw Queen or harder. [What that means in a fight](decisions.md#056--one-world).
+
+**Where they live, and how many.**
+
+| Kind | Creatures | Dens | Country |
+| --- | ---: | ---: | --- |
+| deer | 1,099 | 243 | fields, woods and the felled hill |
+| grouse | 1,094 | 228 | fields, woods and moor |
+| hare | 644 | 188 | fields, dunes and moor |
+| boar | 251 | 102 | broadleaf woods, some fields |
+| wolf | 251 | 66 | the Blackspruce, the downs and the moor |
+| bristleback | 225 | 116 | fields and woods |
+| hound | 192 | 100 | woods and far fields |
+| fox | 183 | 183 | fields, woods and moor |
+| piper | 182 | 33 | beaches and river sand |
+| marmot | 114 | 24 | the North Moor |
+| stoat | 97 | 38 | reeds and field edges |
+| strider | 97 | 67 | far fields, marsh and moor |
+| gull | 76 | 21 | beaches and river mouths |
+| toad | 59 | 20 | the marsh |
+| heron | 61 | 39 | marsh and river banks |
+| mossback | 43 | 43 | one here and there, by water and stone |
+| seal | 41 | 10 | quiet beaches |
+| moose | 30 | 21 | marsh and spruce clearings |
+| bear | 25 | 25 | deep woods |
+| crab | 24 | 8 | beaches |
+| rat | 19 | 5 | the farms and the malt yard |
+| redjaw | 32 | 14 | the North Farms by the hive, and the Blackspruce. 288 more live [in the hive](#the-redjaw-hive) |
+| wisp | 16 | 4 | the marsh, after dark |
+| mill rat | 8 | 4 | the grain sheds |
+
+Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py).
+
+## Where they lived in 0.39
+
+*The rest of this section describes the map before the Penobay Reach. It is kept for the numbers.*
 
 91 creatures in 44 dens. Distances are straight-line from the font. A mix such as "rat 1, barn rat 2" means each creature of that den rolls its variant again whenever it comes back.
 

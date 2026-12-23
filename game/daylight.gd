@@ -243,20 +243,22 @@ static func toward(degrees: Vector3,h: float) -> Vector3:
 
 # Contact shade: the sun's shadow falls to one side, so without this a figure
 # standing in shade or under the sun's own shadow seems to hover.
-static var footing_material: ShaderMaterial
+static var _shades := {}      # how dark -> its material, shared by all as dark
+
+static func shade_of(depth: float) -> ShaderMaterial:
+	if not _shades.has(depth):
+		_shades[depth] = ShaderMaterial.new()
+		_shades[depth].shader = preload("res://art/footing.gdshader")
+		_shades[depth].set_shader_parameter("depth",depth)
+	return _shades[depth]
 
 static func footing(parent: Node3D, width: float, depth := .5) -> MeshInstance3D:
-	if not footing_material:
-		footing_material = ShaderMaterial.new()
-		footing_material.shader = preload("res://art/footing.gdshader")
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(width,width)
 	var shade := MeshInstance3D.new()
 	shade.mesh = plane
 	shade.position.y = .025
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	shade.material_override = footing_material
-	if depth != .5:
-		shade.set_instance_shader_parameter("depth",depth)
+	shade.material_override = shade_of(depth)
 	parent.add_child(shade)
 	return shade

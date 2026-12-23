@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjxf1fdodrdew"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_chffj"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_00huo"]
+[ext_resource type="PackedScene" uid="uid://dpqmvedqxvhh5" path="res://art/props/trees/sapling_a.glb" id="3_yka0s"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_7n7ew"]
+
+[node name="SaplingA" type="Node3D" unique_id=1077268776]
+script = ExtResource("1_chffj")
+surface = ExtResource("2_00huo")
+
+[node name="Model" parent="." unique_id=1128450921 instance=ExtResource("3_yka0s")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_7n7ew")]
+radius = 0.14

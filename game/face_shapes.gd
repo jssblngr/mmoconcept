@@ -22,7 +22,7 @@ const FACES := {
 	"fen_m": {"mid": .5, "eyes": 6.1, "nose": Vector2(1.8,15), "mouth": -.5, "chin": -3., "fade": Vector2(2.2,5.2), "muzzle": Vector2(0,1)},
 	"fen_f": {"mid": 0., "eyes": 11.8, "nose": Vector2(7.5,16), "mouth": 5., "chin": 2.5, "fade": Vector2(10,14), "muzzle": Vector2(0,1)},
 }
-# How much each shape changes. Widths are shares; the rest are hundredths of
+# How much each shape changes. Their names are listed in looks.gd as well. Widths are shares; the rest are hundredths of
 # body scale on a face the size of a human one.
 const PEOPLE := {
 	"Slim": {"jaw": -.12, "cheeks": -.08, "drop": .5, "nostrils": -.12},
@@ -42,7 +42,7 @@ const MUZZLES := {
 static var made := {}
 
 static func choices(id: String) -> Dictionary:
-	return MUZZLES if FACES[id].has("muzzle") else PEOPLE
+	return {} if not FACES.has(id) else MUZZLES if FACES[id].has("muzzle") else PEOPLE
 
 # "" is the face they were painted with.
 static func wear(body: MeshInstance3D, skeleton: Skeleton3D, id: String, geared: bool, shape: String):

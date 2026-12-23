@@ -7,11 +7,12 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","maps"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
+const KITS := ["spear","shield","bow"]
 const CUTS := ["","host","factor","care","loom","reed"]
 # The madder-root errand starts from this question to Iri (services.gd).
 const ERRAND_TOPIC := "What makes that red?"
@@ -21,14 +22,14 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","map_fog","map_all"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
 	"Endurance":["health","health_limit"],
 	"Poise":["balance","balance_limit"],
 	"Footwork":["balance_per_second","balance_per_second_limit"],
-	"Aim":["accuracy"],
+	"Aim":["accuracy","draw","draw_limit"],
 	"Dodge":["evasion","evasion_limit"],
 	"Force":["extra_damage","extra_damage_limit"],
 	"Renewal":["health_per_second","health_per_second_limit"],
@@ -51,14 +52,17 @@ const RANKS := {
 	"Houndlore":["evasion","evasion_limit","extra_damage","extra_damage_limit"],
 	"Tidewalking":["Footwork","Renewal","Endurance","Pathfinding"],
 }
-# Bodies a resident may have (traveler.gd LOOKS) and what a look sets.
-const RESIDENT_BODIES := ["human","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
+# Bodies a resident may have and what a look sets: the two painted humans
+# (painted.gd dyed), and those made of pieces (traveler.gd LOOKS).
+const RESIDENT_BODIES := ["human_m","human_f","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
 # themselves are code (encounter.gd); creatures.json explains each setting.
 const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
-const CREATURE_CHOICES := ["underfoot","errand"]
+const CREATURE_CHOICES := ["underfoot","errand","nocturnal","diurnal"]
+# Optional lists of other creatures, by id (0.48): what it hunts.
+const CREATURE_LISTS := ["hunts"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
 static var HABITS := {
@@ -69,9 +73,19 @@ static var HABITS := {
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
 	"swarm":CHASES+["patrol_speed","patrol_reach","call_radius","scream_radius","scream_delay","stir_every","stir_for","surge_radius","surge_reach","lies_low","brood_calls","sweep"]+BITES,
+	# 0.56, from the open frontier (wild.gd)
+	"herd":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach"]+BITES,
+	"flock":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach","shore"]+BITES,
+	"wary":["watch_radius","flee_radius","flee_speed","flee_leash","hide_for","patrol_speed","patrol_reach","shore"]+BITES,
+	"prowler":["watch_radius","flee_radius","flee_speed","flee_leash","patrol_speed","patrol_reach","hunt_radius","chase_speed"]+BITES,
+	"guardian":["watch_radius","warn_radius","aggro_radius","warn_for","bluffs","charge_speed","charge_reach","daze","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
+	"stalker":["watch_radius","aggro_radius","circle_radius","chase_speed","call_radius","courage","hunt_radius","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
+	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
+	"lure":["watch_radius","lead_radius","aggro_radius","chase_speed","leash","hide_for","patrol_speed"]+BITES,
 }
 # How each kind is drawn (beast.gd).
-const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback","ant"]
+const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -80,7 +94,7 @@ const VARIANT_BONUSES := ["evade","accuracy","training_ranks","respawn_spread"]
 # How far a creature can notice or keep after a traveller. Under 50 m: what
 # a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
 # from everyone sleep (encounter.gd SLEEP) without looking for anyone.
-const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius","surge_radius","scream_radius"]
+const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius","surge_radius","scream_radius","warn_radius","hunt_radius"]
 
 static var _raw := {}
 static var _built := {}
@@ -168,9 +182,84 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
+		"gates": return build_gates(c,source,raw("residents",sources),raw("names",sources))
+		"landmarks": return build_landmarks(c,source,raw("names",sources))
 		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
+		"voyage": return build_voyage(c,source,raw("names",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
+
+# The passage from the mainland (0.58): words, how many rats and what the
+# captain pays. Everything the game says must be there; names are filled in.
+const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","rest","port","hooded","jokes","asks"],
+	"barber":["name","title","body","early","hello","trim","style","later","done","again","hooded","jokes","asks"],
+	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
+	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
+	"bunk":["title","hello","sleep","stay","early"],"review":["title","hello","yes","change","how"],
+	"gangway":["title","hello","yes","no","warning","early","wait"],"doors":["mess","passage","barber","stair","stores"],
+	"steps":["wake","mess","barber","captain","rats","report","bunk","port","cloaked"]}
+const ABOARD := ["one","build","name","title","hello","sure","knew","again","jokes","wish","back","talk","asks"]
+# How somebody turns out against the cloak they came in, which all wear alike.
+const BUILDS := ["short","even","tall"]
+const VOYAGERS := ["human","elf","dwarf","halfling","zo","thoom","fen"]
+const NUMBERS := ["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"]
+
+static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","ship","rats","pay","people","sleep","welcome"]+VOYAGE.keys(),"the file")
+	var out := {"ship":c.text(source,"ship","the file"),"rats":clampi(c.whole(source,"rats","the file",1),1,12),"pay":c.whole(source,"pay","the file",0)}
+	if source.get("rats") is float and source.rats>12:
+		c.say("rats: twelve is plenty.")
+	var known := section(names,"places").duplicate()
+	known.merge({"ship":out.ship,"rats":NUMBERS[out.rats],"pay":NUMBERS[out.pay] if out.pay<NUMBERS.size() else str(out.pay)},true)
+	for who in ["captain","barber"]:
+		known[who] = c.text(c.group(source,who,"the file"),"name",who)
+	for part in VOYAGE:
+		var group: Dictionary = c.group(source,part,"the file")
+		c.only(group,VOYAGE[part],part)
+		for key in VOYAGE[part]:
+			c.missing(group,key,part)
+		out[part] = filled(c,group,known,part)
+	var aboard: Dictionary = c.group(source,"people","the file")
+	c.only(aboard,VOYAGERS,"people")
+	out["people"] = {}
+	for id in VOYAGERS:
+		var person: Dictionary = c.group(aboard,id,"people")
+		c.only(person,ABOARD,"people "+id)
+		for key in ABOARD:
+			c.missing(person,key,"people "+id)
+		if not person.get("build") in BUILDS:
+			c.say('people %s: build should be one of %s.' % [id,", ".join(BUILDS)])
+		var own: Dictionary = known.duplicate()
+		own["people"] = person.get("one","")
+		out.people[id] = filled(c,person,own,"people "+id)
+	for part in [out.captain,out.barber]+out.people.values():
+		var jokes = part.get("jokes")
+		if not jokes is Dictionary or not BUILDS.all(func(build): return jokes.get(build) is String):
+			c.say("%s: jokes needs a line each for %s." % [part.get("name","someone"),", ".join(BUILDS)])
+	out["sleep"] = filled(c,source.get("sleep",[]),known,"sleep")
+	out["welcome"] = filled(c,c.text(source,"welcome","the file"),known,"welcome")
+	return out
+
+# Every text in there with its names filled in, and a capital to start with.
+static func filled(c: Checker,thing,known: Dictionary,where: String):
+	if thing is String:
+		var line: String = c.fill(thing,known,where)
+		if line:
+			line = line if where.get_slice(" ",where.get_slice_count(" ")-1) in ["one","look","body","build"] else line[0].to_upper()+line.substr(1)
+		for stop in [". ","? ","! "]:
+			var at := line.find(stop)
+			while at>=0 and at+2<line.length():
+				line = line.substr(0,at+2)+line[at+2].to_upper()+line.substr(at+3)
+				at = line.find(stop,at+2)
+		return line
+	if thing is Array:
+		return thing.map(func(t): return filled(c,t,known,where))
+	if thing is Dictionary:
+		var out := {}
+		for key in thing:
+			out[key] = filled(c,thing[key],known,where+" "+key) if key!="look" else thing[key]
+		return out
+	return thing
 
 # Other files are only consulted when they could be read. Their own
 # problems are reported against them, not repeated here.
@@ -230,7 +319,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look","wears"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -247,6 +336,11 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		for topic in topics:
 			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
 		person["topics"] = filled
+		# 0.48: what they carry, for those who stand guard (kit.gd).
+		if d.has("kit"):
+			person["kit"] = c.text(d,"kit",where)
+			if person.kit not in KITS:
+				c.say('%s: kit "%s" is not something they can carry. Use one of %s.' % [where,person.kit,", ".join(KITS)])
 		# 0.40: an optional look so new residents differ without new models.
 		if d.has("look"):
 			var look: Dictionary = c.group(d,"look",where)
@@ -279,6 +373,65 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if out.has("ash") and source.residents.ash.get("topics") is Dictionary and ERRAND_TOPIC not in out.ash.topics:
 			c.say('resident "ash": keep the topic "%s". The madder-root errand starts there; change its answer freely.' % ERRAND_TOPIC)
 	return out
+
+# 0.48: guarded gates (toll.gd).
+static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","gates"],"the file")
+	var people := section(residents,"residents")
+	var places := section(names,"places")
+	var gates: Dictionary = c.group(source,"gates","the file")
+	var out := {}
+	for id in gates:
+		var where := 'gate "%s"' % id
+		var d = gates[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		var lines := ["wave","halt","paid","used","ask","offer","thanks","poor"]
+		c.only(d,["ranks","toll","keeper","takes","judged"]+lines,where)
+		var gate := {"ranks":c.whole(d,"ranks",where),"toll":c.whole(d,"toll",where),"keeper":c.text(d,"keeper",where),"takes":[],"judged":[]}
+		for who in [gate.keeper]+(d.takes if d.get("takes") is Array else []):
+			if not people.has(who):
+				c.say('%s: "%s" is not in data/residents.json.' % [where,who])
+		if d.get("takes") is Array:
+			gate.takes = d.takes
+		for key in lines:
+			gate[key] = c.fill(c.text(d,key,where).replace("{toll}",str(gate.toll)),places,where+" "+key)
+		var last := -1.0
+		for pair in (d.judged if d.get("judged") is Array else []):
+			if not (pair is Array and pair.size()==2 and pair[0] is float and pair[1] is String) or pair[0]<=last:
+				c.say('%s judged: each line is [share, "words"], with the shares rising from 0.' % where)
+				continue
+			if RegEx.create_from_string("\\d").search(pair[1]):
+				c.say('%s judged: say it without numbers. Players are never told their ranks.' % where)
+			last = pair[0]
+			gate.judged.append([pair[0],c.fill(pair[1],places,where+" judged")])
+		if gate.judged.is_empty() or gate.judged[0][0]>0:
+			c.say('%s judged: the first line should start at 0.' % where)
+		out[id] = gate
+	return out
+
+# 0.48: the places F9 lists in solo play (landmarks.gd).
+static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","groups"],"the file")
+	var places := section(names,"places")
+	var groups := []
+	for d in (source.groups if source.get("groups") is Array else []):
+		if not (d is Dictionary and d.get("title") is String and d.get("stops") is Array):
+			c.say('each group needs a "title" and its "stops".')
+			continue
+		c.only(d,["title","stops"],'group "%s"' % d.title)
+		var stops := []
+		for stop in d.stops:
+			if not (stop is Array and stop.size()==3 and stop[0] is String and stop[1] is float and stop[2] is float):
+				c.say('group "%s": each stop is ["what the list says", metres east, metres north].' % d.title)
+				continue
+			var label: String = c.fill(stop[0],places,'landmark "%s"' % stop[0])
+			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2])])
+		groups.append({"title":c.fill(d.title,places,'group "%s"' % d.title),"stops":stops})
+	if groups.is_empty():
+		c.say('"groups" needs at least one group.')
+	return {"groups":groups}
 
 # 0.43: where residents go through the day (folk.gd).
 static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionary:
@@ -978,7 +1131,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			c.say('%s: shape "%s" is not one the game can draw (%s). A new shape needs a programmer.%s' % [where,shape,", ".join(SHAPES),c.guess(shape,SHAPES)])
 		var settings: Array = HABITS.get(habit,[])
 		var numbers: Array = CREATURE.filter(func(k): return k not in ["habit","shape","drops","variants"])+settings
-		c.only(d,CREATURE+CREATURE_CHOICES+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
+		c.only(d,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
 		var base := {"habit":habit,"shape":shape,"kind":id}
 		for key in CREATURE_CHOICES:
 			base[key] = false
@@ -989,6 +1142,14 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 					c.wrong(where,key,"true or false",d[key])
 		for key in numbers:
 			base[key] = creature_number(c,d,key,where)
+		if d.has("hunts"):
+			var prey: Array = d.hunts if d.hunts is Array else []
+			if not d.hunts is Array:
+				c.wrong(where,"hunts","a list of creature ids in [ ]",d.hunts)
+			for other in prey:
+				if not creatures.has(other):
+					c.say('%s hunts "%s", but there is no creature with that id.%s' % [where,other,c.guess(str(other),creatures.keys())])
+			base["hunts"] = prey
 		base["drops"] = creature_drops(c,d,where,items,catalogue)
 		if settings.has("loop_points") and d.get("loop_points") is float and (d.loop_points<2 or d.loop_points>12):
 			c.say('%s: "loop_points" should be 2 to 12.' % where)
@@ -1053,8 +1214,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 # The habits and settings the file explains must be the ones the game has.
 static func explain_creatures(c: Checker,source: Dictionary):
 	var settings: Dictionary = c.texts(source,"settings","the file")
-	c.only(settings,CREATURE+CREATURE_CHOICES+VARIANT_BONUSES,"settings")
-	for key in CREATURE+CREATURE_CHOICES:
+	c.only(settings,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+VARIANT_BONUSES,"settings")
+	for key in CREATURE+CREATURE_CHOICES+CREATURE_LISTS:
 		if source.get("settings") is Dictionary and not settings.has(key):
 			c.say('settings: "%s" is not explained.' % key)
 	var habits: Dictionary = c.group(source,"habits","the file")

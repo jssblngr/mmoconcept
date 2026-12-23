@@ -20,7 +20,7 @@ To run a world for friends, see the [host guide](docs/host-guide.md). To join on
 
 Take the paving south past Bram to the tide clock. Meet Tarn and look for a companion. Ask Vey in Kettlewick about the carriers before going east. Bring a description of the crossing you use. A Healer looking for you will need it.
 
-New Travellers wear a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
+New Travellers wake aboard a ship from the mainland and choose who they are on the way over ([0.58](docs/project-status.md)). They own a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
 
 ## Training Ledger · 0.36.3
 
@@ -28,7 +28,7 @@ Collect training materials from Bram west of the well. Press **L** to train or s
 
 ## Choose a path
 
-Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Toggle **Mend self** with the mouse or **M**. You can mend yourself while helping a companion. The two Spirit costs add together and the Health drain doubles while both run.
+Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Toggle **Mend self** with the mouse or **5**. You can mend yourself while helping a companion. The two Spirit costs add together and the Health drain doubles while both run.
 
 Solo Healers can ask to practise on Sella’s hand. Click past her and keep steering toward her until she flexes her hand. See the [Mac walkthrough](docs/project-status.md) for a shared hunt and rescue.
 
@@ -56,14 +56,14 @@ Most creatures leave nothing. Bring occasional finds to town. Ask about work at 
 | --- | --- |
 | V | Stop and cycle from the default 30° to 45°, north-up and back. F3 shows the angle. |
 | Wheel, pinch or + / − | Zoom |
-| Escape | Close conversation or bag and stop |
+| Escape or the cog | Close a conversation or window and stop. With nothing left to close, open **System**: settings, every key, and quit |
 | E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
-| M or Mend self | Toggle continuous self-care with the moonstone equipped. Press M again to stop while keeping contact. |
+| 5 or Mend self | Toggle continuous self-care with the moonstone equipped. Press 5 again to stop while keeping contact. |
 | C, I, L, O or the lower-right buttons | Character, Satchel, Ledger and (shared play) Travelers. One page at a time. The world keeps moving. |
 | 1 to 9 | Make that numbered choice in a conversation |
 | R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
 | Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
-| N | The map. Fog covers what you have no map of, and the gold arrowhead is you |
+| M | The map. Fog covers what you have no map of, and the gold arrowhead is you |
 | B | Brief local bearings relative to the current camera, and the nearest signpost |
 | F4 | Hide or restore the interface for screenshots. Time keeps moving. |
 | F3 | Toggle performance and position readout |

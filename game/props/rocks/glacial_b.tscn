@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dva30wsgraan2"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_7pt1i"]
+[ext_resource type="Material" path="res://props/stone.tres" id="2_ybdaj"]
+[ext_resource type="PackedScene" uid="uid://vwlyjj8bc7cf" path="res://art/props/rocks/glacial_b.glb" id="3_6tvyr"]
+
+[node name="GlacialB" type="Node3D" unique_id=184232857]
+script = ExtResource("1_7pt1i")
+surface = ExtResource("2_ybdaj")
+
+[node name="Model" parent="." unique_id=1155046738 instance=ExtResource("3_6tvyr")]

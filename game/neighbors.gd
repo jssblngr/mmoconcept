@@ -1,6 +1,7 @@
 extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
+const Kit = preload("res://kit.gd")
 var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
@@ -18,6 +19,12 @@ const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
 
+# Whose body it is, before the actor joins the tree.
+static func likeness(actor,id: String):
+	var person: Dictionary = Residents.PEOPLE[id]
+	actor.look = person.get("look",[])
+	actor.suit(person.cut)
+
 # How a resident looks, here and in the conversation window alike. The actor
 # must already be in the tree.
 static func figure(actor,id: String):
@@ -26,6 +33,8 @@ static func figure(actor,id: String):
 	actor.look = person.get("look",[])
 	var wears: Dictionary = person.get("wears",{})
 	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
+	if person.get("kit",""):
+		Kit.equip(actor,person.kit)
 	actor.scale = person.size
 	if id=="unweaver":
 		head_mirror(actor)
@@ -60,6 +69,7 @@ func populate(land,visuals:=true):
 		var person = Residents.PEOPLE[id]
 		var p: Vector2 = person.place
 		var actor := Traveler.new()
+		likeness(actor,id)
 		add_child(actor)
 		figure(actor,id)
 		actor.position = land.at(p.x,p.y)

@@ -58,10 +58,7 @@ func run():
 
 # Only these creatures take part; the rest stay down for the whole test.
 func alone(e: Encounter,keep: Array):
-	for s in e.actors:
-		if not s in keep:
-			s.health = 0
-			s.dead_time = -1e9
+	e.only(keep)
 
 # One tick with the traveller standing at p.
 func tick(e: Encounter,p: Vector2):
@@ -158,7 +155,7 @@ func territorial():
 
 func pack():
 	var e := Encounter.new(motion)
-	var stoats: Array = Encounter.from_den(e.actors,"SouthFarmStoats")
+	var stoats: Array = e.den("SouthFarmStoats")
 	check(stoats.size()==3 and stoats.all(func(x): return x.definition.habit=="pack"),"SouthFarmStoats is a pack of three")
 	alone(e,stoats)
 	var centre := Vector2.ZERO
@@ -173,7 +170,7 @@ func pack():
 	check(stoats.all(func(x): return x.alert),"its den-mates join the chase")
 	# A territorial den does not.
 	var e2 := Encounter.new(motion)
-	var pair: Array = Encounter.from_den(e2.actors,"EastMillRats")
+	var pair: Array = e2.den("EastMillRats")
 	alone(e2,pair)
 	var mid: Vector2 = (pair[0].point+pair[1].point)/2
 	var q: Vector2 = pair[0].point+mid.direction_to(pair[0].point)*(pair[0].definition.aggro_radius-.2)
@@ -349,7 +346,7 @@ func danger():
 	var e := Encounter.new(motion)
 	var book := Book.new()
 	book.bind(e)
-	var rats: Array = Encounter.from_den(e.actors,"MaltYardRats")
+	var rats: Array = e.den("MaltYardRats")
 	alone(e,rats)
 	e.motion.point = motion.resume(rats[0].home+Vector2(-2,0))
 	check(brawl(e,rats,90.0)==INF and rats.all(func(r): return r.health==0) and e.player.health==e.player.vitality,"a new traveller clears the malt yard unharmed")
@@ -357,7 +354,7 @@ func danger():
 	e = Encounter.new(motion)
 	book = Book.new()
 	book.bind(e)
-	var hounds: Array = Encounter.from_den(e.actors,"HoltEast")
+	var hounds: Array = e.den("HoltEast")
 	alone(e,hounds)
 	e.motion.point = motion.resume(hounds[0].home+Vector2(-6,0))
 	var fell := brawl(e,hounds,90.0)
@@ -386,7 +383,7 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==10,"ten kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==24,"twenty-four kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
@@ -422,7 +419,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==32,"32 distinct creatures (%d)" % total)
+	check(total==62,"62 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)
@@ -440,7 +437,7 @@ func mixes():
 		only = only and pale.definition.id=="pale_bristleback"
 	check(only,"HighNorth raises only pale bristlebacks")
 	# A weighted den raises its mix in proportion: rat 2, barn rat 1.
-	var granary: Array = Encounter.from_den(a.actors,"MaltYardRats")
+	var granary: Array = a.den("MaltYardRats")
 	var barn := 0
 	var n := 0
 	for s in granary:
@@ -577,7 +574,11 @@ func fading():
 	var learning: Array = Encounter.FORMS.values().filter(func(f): return veteran.gain_for(f)>0)
 	check(teachers.size()>=2 and learning.size()>=3,"a traveller at the old cap still learns from %d variants, %d in full" % [learning.size(),teachers.size()])
 	var strongest: Dictionary = Encounter.FORMS.values().reduce(func(a,b): return a if a.lesson>=b.lesson else b)
-	check(strongest.id=="redjaw_queen" and strongest.lesson>veteran.standing()+rule.fade_over,"the Redjaw Queen stands beyond anyone alone today")
+	var queen: Dictionary = Encounter.FORMS.redjaw_queen
+	check(queen.lesson>veteran.standing()+rule.fade_over,"the Redjaw Queen stands beyond anyone alone today")
+	# The creator raised the four hardest animals to stand with her (0.56).
+	check(strongest.id in ["old_marrow","elder_mossback"],"Old Marrow and the elder mossback top the scale, not the "+strongest.id)
+	check(Encounter.FORMS.old_bear.lesson==queen.lesson and Encounter.FORMS.bull_moose.lesson==queen.lesson,"an old bear and a bull moose are as hard to hit as the Queen")
 	# Experience is never lost or created by the rule: practice still counts it.
 	var before: int = fresh.practice
 	var got: int = fresh.learn(bristle)
@@ -697,4 +698,12 @@ func payloads():
 		var alive: float = beasts[i*width+4]
 		counts = counts and (alive==0.0 or alive==1.0)
 	check(counts,"a snapshot says only whether each creature stands, never how many hits it has left")
-	check(beasts.size()==w.habitat.actors.size()*width and width==10,"a snapshot carries nothing else about creatures")
+	# Packed small (0.56), and still what was seen.
+	var seen: Array = w.snapshot(g)
+	var near := 0.0
+	for i in seen[11]:
+		check(beasts[i*width]==seen[2][i*width] and beasts[i*width+1]==seen[2][i*width+1] and beasts[i*width+5]==seen[2][i*width+5],"where it is and what it is about arrive exactly")
+		for k in [2,3,6,7,8,9,10]:
+			near = maxf(near,absf(beasts[i*width+k]-seen[2][i*width+k]))
+	check(seen[11].size()>0 and near<.002,"and the rest to a thousandth (%d creatures, %.4f)" % [seen[11].size(),near])
+	check(beasts.size()==w.habitat.actors.size()*width and width==11,"a snapshot carries nothing else about creatures")

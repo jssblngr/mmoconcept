@@ -2,8 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_7jbdk"]
 [ext_resource type="PackedScene" uid="uid://dodprqtciyhrl" path="res://art/props/plants/shrub_b.glb" id="2_c80os"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="3_flora"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_foot"]
 
 [node name="ShrubB" type="Node3D" unique_id=865582365]
 script = ExtResource("1_7jbdk")
+surface = ExtResource("3_flora")
 
 [node name="Model" parent="." unique_id=2044277202 instance=ExtResource("2_c80os")]
+
+[node name="Footprint" parent="." instance=ExtResource("4_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0.17)
+radius = 0.37

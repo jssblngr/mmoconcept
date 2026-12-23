@@ -133,6 +133,40 @@ func sign_in(account: String,password: String) -> Conn:
 	await wait(func(): return c.of(Protocol.S_CHARACTERS).size()>0)
 	return c
 
+# The way over from the mainland (0.58), as a client that cannot be trusted.
+func passage(c: Conn):
+	# Not aboard yet: nothing to say and nowhere to land.
+	c.json(["land","zo_f"])
+	c.json(["passage",7,"f","zo",5])
+	c.json(["enter","Ember"])
+	await wait(func(): return c.of(Protocol.S_VOYAGE).size()>0)
+	var berth: Dictionary = c.of(Protocol.S_VOYAGE).back()
+	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0},"a new traveler starts at sea")
+	await create_timer(.4).timeout
+	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
+	# Neither nobody, nor the hood, nor something else.
+	for body in ["cloaked","giant"]:
+		c.json(["land",body])
+		await create_timer(.2).timeout
+	c.json(["passage",7,"","zo",5])
+	c.json(["passage",3,"f","zo",0])
+	# Written down at once, and there when they come back.
+	await wait(func(): return saved("Ember").get("voyage",{}).get("stage",0)==3)
+	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
+	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
+	c.json(["land","zo_f"])
+	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
+	c.json(["land","elf_m"])
+	c.json(["passage",0,"","",0])
+	await wait(func(): return c.of(Protocol.S_RECORD).size()>0)
+	await create_timer(.4).timeout
+	var after := saved("Ember")
+	check(after.body=="zo_f" and not after.has("voyage") and after.blade=="Dagger" and after.glints==4 and after.sailed,"landed once, with a dagger and four glints: %s" % [[after.body,after.get("voyage"),after.get("blade"),after.glints]])
+
+func saved(who: String) -> Dictionary:
+	var found = JSON.parse_string(FileAccess.get_file_as_string("%s/characters/%s.json" % [data,who]))
+	return found if found is Dictionary else {}
+
 func code_from(file: String) -> String:
 	return FileAccess.get_file_as_string(data+"/"+file).strip_edges() if FileAccess.file_exists(data+"/"+file) else ""
 
@@ -290,8 +324,8 @@ func first():
 	ash.json(["create","Ember"])
 	await wait(func(): return ash.of(Protocol.S_CHARACTERS).size()>1)
 	check(ash.of(Protocol.S_CHARACTERS).back().characters.map(func(c): return c.name)==["Ember"],"create traveler")
-	ash.json(["enter","Ember"])
-	await wait(func(): return ash.of(Protocol.S_ENTERED).size()>0)
+	check(ash.of(Protocol.S_CHARACTERS).back().characters[0].aboard,"who is still at sea")
+	await passage(ash)
 	check(ash.of(Protocol.S_ENTERED).size()==1,"enter owned traveler")
 	await wait(func(): return ash.of(Protocol.S_SNAPSHOT).size()>3)
 	check(ash.of(Protocol.S_SNAPSHOT).size()>3,"snapshots flow")
@@ -334,6 +368,9 @@ func first():
 			ash2.json(["friend","Fennel"])
 			await wait(func(): return ash2.of(Protocol.S_ROSTER).any(func(e): return e.friends==["Fennel"]))
 			birch.json(["enter","Fennel"])
+			await wait(func(): return birch.of(Protocol.S_VOYAGE).size()>0)
+			check(ash2.of(Protocol.S_NOTICE).all(func(n): return not "Fennel has arrived" in n[1]),"nobody has arrived who is at sea")
+			birch.json(["land","fen_m"])
 			await wait(func(): return birch.of(Protocol.S_ENTERED).size()>0)
 			await wait(func(): return ash2.of(Protocol.S_NOTICE).any(func(n): return "Fennel has arrived" in n[1]))
 			check(ash2.of(Protocol.S_NOTICE).filter(func(n): return "Fennel has arrived" in n[1]).size()==1,"a friend's arrival is told")
@@ -425,32 +462,36 @@ func first():
 
 # Open questions (0.43): the server asks a pretend service on this computer
 # and only the traveller in the conversation hears the answer.
+# Sella: she never leaves the font, and it is a straight walk from the pier.
+const WHO := "care"
+
 func ask(c: Conn):
 	var service := TCPServer.new()
 	check(service.listen(port+1,"127.0.0.1")==OK,"a pretend service listens")
 	check(c.of(Protocol.S_ENTERED)[0].get("asking")==true,"the client is told that questions are open")
-	c.json(["act",1.0,"ask","care","Who are you?"])
+	c.json(["act",1.0,"ask",WHO,"Who are you?"])
 	await create_timer(.4).timeout
 	check(not service.is_connection_available(),"no question outside a conversation")
-	# Walk to her: travelers arrive a little apart, so steer by the snapshot.
+	# Walk to them from the pier: travelers arrive a little apart, so steer by the
+	# snapshot.
 	var number := 1.0
-	for i in 240:
-		var away: Vector2 = Residents.PEOPLE.care.place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
+	for i in 1800:
+		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
 		if away.length()<Residents.REACH-.4:
 			break
 		c.raw(Protocol.steer_bytes(i+1,away.normalized(),true),Protocol.CH_STEER)
 		await physics_frame
 	for verb in ["halt","meet"]:
 		number += 1
-		c.json(["act",number,verb,"care",""])
-	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]=="care"))
-	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]=="care"),"Sella greets")
-	c.json(["act",number+1,"ask","care","Is Ember a good name?"])
+		c.json(["act",number,verb,WHO,""])
+	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO))
+	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO),"Sella greets")
+	c.json(["act",number+1,"ask",WHO,"Is Ember a good name?"])
 	await wait(func(): return service.is_connection_available())
 	var body := await answer(service,"It keeps a night warm.")
 	check("a traveller" in body and not "Ember" in body,"the traveller's name stays home")
 	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm."))
-	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm." and r[3]=="care"),"and the answer comes back")
+	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].get("message")=="It keeps a night warm." and r[3]==WHO),"and the answer comes back")
 	c.json(["act",number+2,"bye","",""])
 	service.stop()
 

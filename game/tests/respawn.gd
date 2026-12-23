@@ -25,33 +25,40 @@ func run():
 	var part := int(share[0]) if share.size()==2 else 0
 	var parts := int(share[1]) if share.size()==2 else 1
 	fight.spawn_rng.seed = 98
-	var widest: float = fight.actors.reduce(func(w,s): return maxf(w,s.definition.radius),0.0)*2
-	for i in (128 if part==0 else 1):
+	# Thirty rounds of every fortieth creature and its neighbours: the region
+	# holds thousands since 0.48.
+	for i in range(part,30,parts):
 		fight.populate()
-		# Only creatures in neighbouring squares can touch (653 of them, 0.49).
-		var squares := {}
-		for s in fight.actors:
-			var key := Vector2i((s.point/widest).floor())
-			if not squares.has(key):
-				squares[key] = []
-			squares[key].append(s)
-		for s in fight.actors:
+		var some: Array = range(i,fight.actors.size(),40).map(func(k): return fight.actors[k])
+		for s in some:
+			fight.settle(s)
+			for k in s.near:
+				fight.settle(fight.actors[k])
+		for s in some:
 			check(world.clear_spot(s.point),"walkable spawn")
 			# Two steps of a 32-bit coordinate 14 km out, where the hive lies.
 			check(s.point.distance_to(s.habitat)<=s.definition.spread+.002,"no habitat drift")
-			var key := Vector2i((s.point/widest).floor())
-			for x in 3:
-				for y in 3:
-					for other in squares.get(key+Vector2i(x-1,y-1),[]):
-						if s!=other:
-							check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation")
+			for k in s.near:
+				var other = fight.actors[k]
+				if s!=other:
+					check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation")
 	check(fight.rng.state==rolls,"spawns do not consume combat rolls")
-	for index in range(part,fight.actors.size(),parts):
+	# One of each kind and count of den.
+	var kinds := {}
+	for s in fight.actors:
+		kinds.get_or_add("%s %d" % [s.definition.id,s.mates.size()],s.place)
+	var each: Array = kinds.values()
+	for index in range(part,each.size(),parts).map(func(k): return each[k]):
 		var points := []
 		for mode in ["camp","away","fallen"]:
 			var test := Encounter.new(world)
 			test.spawn_rng.seed = 400+index
 			var actor = test.actors[index]
+			# Neighbours who are up may stand on the spot first. Leave them out.
+			test.settle(actor)
+			for i in actor.near:
+				test.actors[i].health = 0
+				test.actors[i].dead_time = -1e6
 			world.point = world.START if mode=="away" else actor.den
 			if mode=="fallen":
 				test.player.health = 0
@@ -64,6 +71,6 @@ func run():
 			check(actor.home==actor.point and actor.den==actor.point,"new home")
 			check(actor.point!=actor.habitat,"randomized position")
 			points.append(actor.point)
-		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player")
+		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player (%s, %s)" % [fight.actors[index].definition.id,points])
 	print("Respawn failures ", failures)
 	quit(failures)

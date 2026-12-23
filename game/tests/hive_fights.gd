@@ -251,7 +251,9 @@ func deep():
 
 # The parties who should bring her down, and those who should not.
 var finds := 0
-const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",600,.3,1.0],["FFFFFFHHHH",300,0.0,.2],["FFFHH",400,0.0,.2]]
+# Ten of 300 bring her down about once in thirteen tries, so one win in three
+# is luck and two are not.
+const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",600,.3,1.0],["FFFFFFHHHH",300,0.0,.34],["FFFHH",400,0.0,.2]]
 func queen():
 	heading()
 	# Always there, to see who may reach for it. It changes no fight.

@@ -168,7 +168,7 @@ Every creature has a lesson, which is also how dangerous it is. A traveller has 
 | Holt hound, 100 ranks | 96% | 75% |
 | Gloam hound, 150 ranks | 97% | 49% |
 | Lichen mossback, 300 ranks | 98% | 46% |
-| Elder mossback, 700 ranks | 99% | 27% |
+| Elder mossback, 700 ranks (raised in 0.56) | 68% | 22% |
 
 Healers only get what Fitness gives, and Fitness ends at seven lessons, so their hand stops growing while the country gets harder. Near Pebblewick nothing changed for anyone. It also gives Aim, which was used up within a few ranks, a longer life.
 
@@ -226,29 +226,31 @@ Damage a minute against an easy creature that stands still, evenly trained. Fart
 
 ### Ranks over years of play
 
-A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year.
+A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.56, with every creature of the joined world.
 
 | Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fighter, always alone | 35 | 89 | 121 | 156 | 242 | 336 | 428 | 489 | 589 | 773 |
-| Healer, always alone | 39 | 96 | 129 | 170 | 242 | 289 | 365 | 435 | 524 | 616 |
-| Fighter, a third alone, a third with a Healer, a third in three | 47 | 121 | 210 | 309 | 499 | 695 | 955 | 1,127 | 1,337 | 1,635 |
-| Healer, the same | 29 | 107 | 188 | 271 | 435 | 633 | 928 | 1,128 | 1,369 | 1,689 |
-| Fighter in a regular three | 62 | 161 | 282 | 403 | 626 | 842 | 1,124 | 1,291 | 1,500 | 1,804 |
-| Healer in a regular three | 34 | 121 | 223 | 311 | 488 | 742 | 1,076 | 1,247 | 1,418 | 1,696 |
+| Fighter, always alone | 55 | 100 | 135 | 183 | 289 | 388 | 507 | 594 | 722 | 947 |
+| Healer, always alone | 54 | 113 | 177 | 241 | 350 | 469 | 590 | 651 | 726 | 840 |
+| Fighter, a third alone, a third with a Healer, a third in three | 68 | 146 | 229 | 331 | 543 | 777 | 1,106 | 1,354 | 1,723 | 2,352 |
+| Healer, the same | 37 | 101 | 185 | 296 | 525 | 737 | 1,028 | 1,233 | 1,528 | 2,069 |
+| Fighter in a regular three | 73 | 166 | 288 | 427 | 707 | 1,002 | 1,402 | 1,688 | 2,106 | 2,883 |
+| Healer in a regular three | 16 | 53 | 181 | 339 | 628 | 867 | 1,199 | 1,448 | 1,837 | 2,545 |
 
-- **The first evening** still brings 30 to 60 ranks near home.
-- **Two years at five hours a week** is about 930 to 950 ranks in mixed company. Someone always alone is near 430 as a Fighter and 365 as a Healer, so company is worth more than twice as much without solo play ever stopping.
-- **The two paths keep pace** within about 13% in mixed company from the first ten hours on. In a regular three the Healer trails by about a fifth for the first half year, then stays within about 12%.
-- **The land we have lasts to about 1,500 to 2,000 ranks.** Only the elder teaches by then. New regions with lessons from 15 up are needed before anyone gets there.
-- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to six years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
+- **These are higher than the table before, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
+- **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 here.
+- **The first evening** brings 40 to 70 ranks near home, but only about 16 to a Healer in a regular three, who has little to mend yet.
+- **Two years at five hours a week** is about 1,030 to 1,110 ranks in mixed company. Someone always alone is near 510 as a Fighter and 590 as a Healer, so company is worth about twice as much without solo play ever stopping.
+- **The two paths keep pace** within about 12% in mixed company from the first fifty hours on. In a regular three the Healer trails by a fifth at fifty hours, then by 11 to 14%.
+- **The land we have lasts a group past 2,000 ranks,** thanks to the redjaw guards. A Healer always alone learns almost nothing after about 1,000.
+- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about one to three years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
 - **Sharing is not in the projection** and would not change a group's total. It moves experience between people.
 
 ## Instruction
 
 **Until 0.38:** practice included invested and saved experience. A kill earned ceil(base × max(0, 1 − practice / teaching limit)). Base and limit were 12 and 180 for rats, 40 and 2,400 for bristlebacks. **Since 0.39** the limit is gone; see [what a kill teaches](#039--what-a-kill-teaches). Practice is still counted but only as a record. Rank r costs a cumulative 20 × r × (r + 1) per skill. Removing materials discards only unfinished progress and subtracts it so it can be earned again. Practice before choosing training is saved. Excess experience at the end of a set and all gains after exhaustion are discarded until activation. That waste does not advance diminishing returns.
 
-See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Aim reduces misses, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
+See the [teacher list](player-guide.md#training) and [coefficients](../game/data/teachers.json). Fitness divides one rank evenly among the six physical skills and caps at seven lessons (1,120 practice). Vanguard divides 1.05 across the same skills. Aim reduces misses and draws the trial bow sooner, Dodge increases evasion and Force increases the chance of an extra point on a hit. Capacity gains do not refill resources.
 
 The [community RankCounter adaptation credited to Gorvin](https://github.com/maxtraxv3/Macros/blob/200606f0a7c3e3a3025c0ce742488afab0e4298b/clanlord%20apps/RankCounter/RankCounter31/main.py#L1622-L1646) splits Eva among several attributes and Anan between healing speed and Spirit recovery. Our own Stewardship weights are 0.35 Spirit, 0.35 Flow, 0.20 Mending and 0.15 Endurance. What a rank adds is in the [0.48 table](#every-rank-helps-each-a-little-less).
 
@@ -319,7 +321,7 @@ Over three full runs while tuning, the Healer with Raising brought the whole gro
 Prototype tuning, replacing the fixed practice limit with the creator's original rule. Implemented in [training.gd](../game/training.gd) (`standing`, `teaching`, `reaching`) and [wardrobe.gd](../game/wardrobe.gd) (`gain_for`, `kill_line`, `share_of`). Values in [teachers.json](../game/data/teachers.json) `standing`.
 
 - **Combat standing** (hidden, server only; [replaced in 0.48](#one-measure-of-standing)) = the sum over skills of completed rank × weight, plus the rank that saved, untrained experience would buy. Weights: Fitness, Vanguard, Aim and Force 1; Poise 0.6; Footwork, Dodge and Endurance 0.5; Renewal and Stewardship 0.2; Spirit, Flow, Mending and Solace 0.15. A fighter outgrows creatures fastest, a guard more slowly, a Healer slowest.
-- **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 20 for the elder mossback.
+- **Lesson level** (hidden) is set for each creature variant in [creatures.json](../game/data/creatures.json): 0 for the granary rat up to 25 for the elder mossback and Old Marrow (20 for the elder before 0.56). The Redjaw Queen, the old bear and the bull moose stand at 24.
 - **Gain** = the creature's xp × teaching, rounded. The gap is standing − lesson.
   - At or below the creature (gap ≤ 0): full, plus 5% for each level the creature is above you, at most 25% more (`above_per_rank`, `above_most`).
   - Above it: fading smoothly (smoothstep) to nothing at 3 levels past it (`fade_over`).
@@ -344,6 +346,13 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 | Healer of a hundred ranks → Mending 15 | — | — | — | 55 | 19 | 11 | 20 | 10 | 6 | 5 | 3 | 2 |
 | Fighter of three hundred → Force 43 | — | — | — | — | — | — | — | 33 | 34 | 15 | 9 | 4 |
 | Fighter of a thousand → Force 141 | — | — | — | — | — | — | — | — | — | 76 | 34 | 12 |
+
+**The way to the fort**, same script (0.48, measured again for 0.56). Total ranks over every skill, for somebody who always trains the cheapest skill next and hunts whatever teaches them most, among creatures with ten or more dens on the Pebblewick side of Chum's Toll, the hive included. The test fails if either path stops before the toll's number. It counts kills only. It doesn't fight them, and it leaves out walking, waiting, falling and shared practice, so [the projected years](#ranks-over-years-of-play) are the better guide to how long it takes.
+
+| Kills to this many ranks | 100 | 200 | 300 | 400 | 500 | 700 |
+|---|---|---|---|---|---|---|
+| Fighter | 59 | 249 | 595 | 1,119 | 1,827 | 3,867 |
+| Healer | 53 | 207 | 506 | 974 | 1,618 | 3,466 |
 
 **The first hour**, same script: a fresh traveller who kills rats until they stop teaching well and then bristlebacks, against the 0.38 rule. The test fails if the first rank or three takes more than 30% more or less effort. Since 0.48 granary rats teach through the first three ranks instead of running out during them, so a newcomer moves on when they choose to.
 
@@ -374,7 +383,7 @@ The [server](multiplayer.md) reuses these prices and lessons. Each eligible part
 
 ## 0.34 · Continuous moonstone care
 
-These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press M to independently toggle self-care until full or out of Spirit.
+These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press 5 to independently toggle self-care until full or out of Spirit.
 
 | Per second at full flow | Companion Health | Healer Health, net | Spirit spent |
 | --- | ---: | ---: | ---: |

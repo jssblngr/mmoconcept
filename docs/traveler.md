@@ -15,12 +15,21 @@ Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and p
 
 For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
 
-## Painted travellers · solo preview
+## Painted travellers · everyone's body since 0.58
 
-[Fourteen characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.
+**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and human residents wear the two human figures in their own colours. The bodies made of pieces remain only for residents of other peoples and for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
 
-- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. (It was N until the map took that key.) After the female Fen comes the standard human. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
-- **Shift+G** changes between the outfit they were painted in and [your equipped gear](art/painted-gear.jpg). Putting something on or taking it off in the satchel also shows the gear. **[** steps through skin, scale or fur shades and **]** through hair or crest shades. **`\`** steps through [face shapes](art/painted-faces.jpg). All three work on either look.
+**The hooded traveller** (`cloaked`) is the fifteenth: a long wool cloak with the hood up over a face in shadow, made for this project by [tools/cloaked.py](../tools/cloaked.py) in Blender. 27,020 triangles against the human man's 23,159, with the same sizes of picture and the same clips. Its cloak and hood move as the other capes do. The figure stands 1.80 m, so that short and tall peoples both come as a surprise.
+
+**A tool in the hand** ([hands](crafting/hands.md)) replaces the blade on a painted figure too, and the soldiers' helmet has its place on both human figures (`SKULL` in [kit.gd](../game/kit.gd)). A new painted figure that is to wear one needs a line there.
+
+**Colours for residents.** [painted_masks.py](../tools/painted_masks.py) marks wool, hair and skin on the two human figures. [painted_dyed.gdshader](../game/art/painted_dyed.gdshader) recolours them from each resident's `look`.
+
+
+[Fourteen characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. Until 0.58 they were a solo preview and nothing about them was saved or shared.
+
+- In solo play press **J** for the next painted traveller and **Shift+J** for the previous one. **G** hides or draws the sword. **H** raises or lowers the hood on the Humans, Elves, Dwarves and Halflings. **I** shows the same figure in the satchel mirror. The moonstone appears once your traveller owns one.
+- **Shift+G**, solo and online, changes between the outfit they were painted in and [the gear they wear](art/painted-gear.jpg). Changing a garment in the satchel also shows the gear. In solo play and on a development server, **[** steps through skin, scale or fur shades, **]** through hair or crest shades, and **`\`** through [face shapes](art/painted-faces.jpg). All of it is saved and others see it.
 - In [Character studio](#character-studio) they are listed first under each people, marked **Painted**. Every slot starts at **As painted**. Choose anything else in one slot and the figure changes into gear. **Looks** sets skin, hair and face. Sword, moonstone and hood switches work there too.
 
 | | |
@@ -31,7 +40,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 | Gear | A second body in shirt, trousers and boots, a mask of which cloth is which, four cloaks cut for that figure, and a circlet. Loaded only when gear is shown |
 | Clips | Idle, Walk, Run, Swing, Hit and Fall, plus `_Sword` and `_Stone` versions that only drive the right or left arm |
 | Arms | The forearm takes up part of the wrist's turn, so the wrist does not pinch |
-| Cloth | [drape_cloth.gd](../game/drape_cloth.gd) drives the capes of nine figures and the eight [raised hoods](art/painted-hoods.jpg). It adds 44 to 98 bones to those figures and costs at most 0.25 ms per frame on the Linux PC. Only the player's own previews use it |
+| Cloth | [drape_cloth.gd](../game/drape_cloth.gd) drives the capes of nine figures and the eight [raised hoods](art/painted-hoods.jpg). It adds 44 to 98 bones to those figures and costs at most 0.25 ms per frame on the Linux PC. |
 
 **Weight in the cloth.** The long capes (both Elves, female Dwarf) hang as a loose net held at the collar. They fall under gravity, trail in a run, swing wide in a turn, rest against arms and legs, and settle at a stop. The shorter capes (Humans, male Dwarf, Halflings, female Thoom) keep their painted cut and add the same trailing and settling on top, because a fully loose net tore them apart in a sword swing. A raised hood is a separate piece. The brim is held at the brow and the slack grows toward the collar, so it does not flap or slip back. Hair and ears draw in underneath. The female Thoom has no hood because of her crest and eyes. The Zo, male Thoom and Fen wear cloth fixed to the body and have no live cape or hood.
 
@@ -41,9 +50,9 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 **Dyes.** [painted_dye.gdshader](../game/painted_dye.gdshader) recolours only the masked cloth and keeps the painted folds, wear and stitching. Belts, pouches, sashes and trim keep their own colour. Halflings and Thoom go barefoot, so boots do not show on them. A dye an alchemist makes only needs a colour.
 
-**Skin and hair.** The same shader shifts [skin and hair](art/painted-shades.jpg) from the colour they were painted in to the chosen one, so blushes, freckles, stripes and strands stay. People have seven skin and eight hair shades, Thoom six scale and five crest shades, Fen six furs. Fen and the male Thoom have no hair to change. The shades are named in [painted.gd](../game/painted.gd). A baked texture for every colour was rejected: it would multiply the art and could not take a new dye.
+**Skin and hair.** The same shader shifts [skin and hair](art/painted-shades.jpg) from the colour they were painted in to the chosen one, so blushes, freckles, stripes and strands stay. People have seven skin and eight hair shades, Thoom six scale and five crest shades, Fen six furs. Fen and the male Thoom have no hair to change. The shades are named in [looks.gd](../game/looks.gd), which the server uses to check a choice without loading any art. A baked texture for every colour was rejected: it would multiply the art and could not take a new dye.
 
-**Face shapes.** People can be Slim, Broad, Round, Sharp or Strong. Thoom and Fen can be Slim, Broad, Long, Short or Strong. [face_shapes.gd](../game/face_shapes.gd) moves the points of the lower face once, when a shape is chosen (15 to 50 ms on the Linux PC), and the figure then draws like any other. The change fades out above the eyes, so hoods, hair and the circlet still fit. Blend shapes were rejected because they enlarge every file and cost time on each frame, and extra face bones because every body would need new weights and clips. A new shape is one line of numbers.
+**Face shapes.** People can be Slim, Broad, Round, Sharp or Strong. Thoom and Fen can be Slim, Broad, Long, Short or Strong. [face_shapes.gd](../game/face_shapes.gd) moves the points of the lower face once, when a shape is chosen (15 to 50 ms on the Linux PC), and the figure then draws like any other. The change fades out above the eyes, so hoods, hair and the circlet still fit. Blend shapes were rejected because they enlarge every file and cost time on each frame, and extra face bones because every body would need new weights and clips. A new shape is one line of numbers and its name in looks.gd.
 
 **Head sizes.** On 23 December the creator asked for slightly larger Fen heads and slightly smaller Thoom heads. They are drawn at 118% (male Fen), 114% (female Fen), 90% (male Thoom) and 93% (female Thoom). The numbers are in [painted.gd](../game/painted.gd). The [cast picture](art/painted-cast.jpg) still shows the earlier sizes.
 
@@ -57,7 +66,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 ## Human character standard
 
-The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human remains the default.
+The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human was removed in 0.58.
 
 ### Character review status
 
@@ -204,15 +213,9 @@ The hands and forearms come from the same CC0 MakeHuman source as the original h
 
 The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
 
-## 0.37 · Human New solo trial
+## 0.37 · Human New solo trial (removed in 0.58)
 
-Press **F7** once from the original human, or launch with `-- --human_new`. Open the satchel with **I**. The fixed outfit follows the player and mirror. Clothing choices still apply when switching back. The six human clips and movement rules are unchanged.
-
-The creator’s son supplied the Krea and AccuRIG character in `Human-20261216T210611Z-1-001.zip`. The project owner confirmed permission to share the converted model and texture on public main for this trial. No broader reuse license is asserted. The original FBX stays outside the project.
-
-To rebuild from the project root, run `blender -b --python-exit-code 1 -P tools/human_new.py -- "/path/to/Human Rigged.fbx"` with Blender 4.3.2 and reimport in Godot. The conversion fits the arms, folds the AccuRIG weights onto the human rig and reduces the texture to 2048 square. The open hand is an approximation.
-
-**Measured on the trial branch.** [Human New beside the elf trial](art/characters/trial-bodies.jpg) · [heads](art/characters/trial-heads.jpg), same script and light. He is 29,674 triangles with one 2048 px colour map and no bump or roughness map. The source FBX marks every face sharp, so the first conversion split every triangle's corners: 86,788 vertices and a faceted face up close. On the branch the script drops those marks. The branch file was converted with Blender 5.3.1 as a Python module, not 4.3.2. The same mesh is then 17,065 vertices, the GLB falls from 4.9 MB to 1.1 MB and the faceting is gone. Main still has the faceted file. His light and shadow are painted into the colour map, which is much of why he reads as a painting. The cost is that the paint doesn't turn with the sun, and the mantle's colour disagrees between front and back. The material name in the FBX shows the mesh came from Tripo. No Krea, Tripo or AccuRIG terms are recorded here yet, only the owner's permission above.
+A fixed-outfit human made from a model the creator's son supplied. It led to the painted travellers, which replaced it. The model, its script `tools/human_new.py` and its notes are in Git before 0.58.
 
 ## Trial · a male elf with painted maps (branch only)
 
@@ -336,6 +339,8 @@ Omit `--dwarves` to rebuild all six. With a display, use the review script below
 
 
 ## 0.37 · Rebuilt from one skeleton
+
+**Since 0.58** the human described here is gone. His skeleton and clips stay in `game/art/character/frame.glb` for the residents who still use them ([tools/retire_human.py](../tools/retire_human.py)).
 
 ![Old traveller, new human and new elf](art/characters/lineup.jpg)
 

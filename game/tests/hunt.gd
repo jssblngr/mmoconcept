@@ -78,8 +78,8 @@ func run():
 	# thing now comes from the baked tiles.
 	check(scene.motion.obstacles.is_empty() and scene.motion.walls.is_empty() and (scene.motion.map.circles.size()>1000 or scene.motion.indexed_chunks.size()>0),"terrain collision count")
 	var rats := yard(fight)
-	var outfit = scene.hero.skeleton.get_node("Outfit")
-	var original = outfit.mesh
+	var original = scene.hero.skeleton.get_node("Outfit").mesh
+	check(not scene.hero.geared,"in the painted outfit to begin with")
 	check(not book.change("tide",false),"cannot equip an absent cape")
 	check(not book.change("grain",true),"cannot wear food")
 	for i in 140:
@@ -104,7 +104,7 @@ func run():
 	fight.player.health = 87 # Exercise field and font recovery independently.
 	for i in 60:
 		tick(Vector2.ZERO)
-	check(not scene.creatures[fight.actors.find(rats[-1])].visible,"death completes")
+	check(not scene.creatures.has(rats[-1].place),"death completes")
 	scene.open_bag()
 	check(scene.panel.position.x>0 and scene.panel.position.y>0,"satchel inside viewport")
 	check(scene.action.position.y>0,"context prompt inside viewport")
@@ -116,7 +116,9 @@ func run():
 	# The buttons are those last drawn.
 	await process_frame
 	scene.panel._gui_input(click)
-	check(outfit.mesh!=original and book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps skins")
+	check(book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps mantles")
+	for figure in [scene.hero,scene.panel.actor]:
+		check(figure.skeleton.get_node("Outfit").mesh!=original and "Tide" in figure.wearing,"a cape put on shows")
 	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
@@ -145,7 +147,7 @@ func run():
 	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.trade("factor","crown") and book.change("crown",false),"buy circlet")
 	scene.equip()
-	check("Circlet" in scene.hero.wearing,"attachment")
+	check(book.worn.Head=="crown","circlet worn")
 	var restored := Wardrobe.new()
 	check(restored.restore(path) and restored.worn==book.worn and restored.bag==book.bag and restored.practice==book.practice,"save round trip")
 	walk(roadside(fight))

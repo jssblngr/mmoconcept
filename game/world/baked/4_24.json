@@ -303,7 +303,9 @@
 		[899.095,4772.013,1.799]
 	],
 	"groups": [5],
-	"dens": [],
+	"dens": [
+		{"name":"Beach4_24c","creature":"piper","count":6,"at":[921.5,4756.5],"variant":"shore_piper"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

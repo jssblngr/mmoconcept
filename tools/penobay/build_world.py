@@ -4,8 +4,8 @@ Stage 1 world generator for The Penobay Reach (0.42).
 
 Requires Pillow, NumPy and SciPy. Generates:
   - game/world/crops.png         (1 m/px planting mask for the farms)
-  - game/world/macro_ground.png  (1728 x 2112 px, 4 m/px, full 36 x 44 tile canvas)
-  - game/world/relief.png        (864 x 1056 px, 8 m/px, 16-bit RG-encoded heights)
+  - game/world/macro_ground.png  (1920 x 2688 px, 4 m/px, full 40 x 56 tile canvas)
+  - game/world/relief.png        (960 x 1344 px, 8 m/px, 16-bit RG-encoded heights)
   - game/world/tiles/blank_ground.png & blank_height.png (192 x 192 px)
   - Stage 1 authored 192 m tiles (<gx>_<gy>.tscn, _ground.png, _height.png)
     covering Pebblewick, North/South Farms, North Beach -> Moonpool Basin,
@@ -17,6 +17,7 @@ only when intentionally regenerating Stage 1 from the written plan.
 """
 
 import hashlib
+import json
 import math
 import random
 import re
@@ -25,9 +26,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from .landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    from . import frontier, places, wilds
+    from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
-    from landscape import Landscape, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
+    import frontier
+    import places
+    import wilds
+    from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -35,12 +40,12 @@ WORLD = GAME / "world"
 TILES = WORLD / "tiles"
 BAKED = WORLD / "baked"
 
-# Regional grid: 36 x 44 tiles @ 192 m = 6,912 m E x 8,448 m N
+# Regional grid: 40 x 56 tiles @ 192 m = 7,680 m E x 10,752 m N
 TILE = 192
-GRID_W = 36
-GRID_H = 44
-WORLD_W = GRID_W * TILE  # 6912 m
-WORLD_H = GRID_H * TILE  # 8448 m
+GRID_W = 40
+GRID_H = 56
+WORLD_W = GRID_W * TILE  # 7680 m
+WORLD_H = GRID_H * TILE  # 10752 m
 
 FONT_POS = (1440.0, 3936.0)
 
@@ -48,20 +53,24 @@ FONT_POS = (1440.0, 3936.0)
 ROAD_NORTH = [
     (1440, 3972), (1460, 4120), (1560, 4340), (1680, 4560), (1712,4618), (1748,4669),
     (1850, 4780), (2080, 4940), (2320, 5060),  # NE Gate @ 11_26
-    (2750, 5140), (3260, 5180),                # Saint Jonn's Bridge
-    (3600, 5650), (3780, 6250), (3860, 6720),  # Cedarhearth
 ]
+# On past the old frontier (frontier.py): Saint Jonn's Bridge, Cedarhearth.
+ROAD_NORTH += frontier.laid([ROAD_NORTH[-1]]+frontier.NORTH,61)[1:]
 ROAD_EAST = [
     (1498, 3952), (1523, 3949), (1580, 3936), (1760, 3930), (2000, 3915),
     (2240, 3905), (2420, 3900),                # East Gate @ 12_20
-    (3100, 3880), (3900, 3860), (4750, 3840),  # Chum's Toll
-    (5280, 3840),                              # Fort Rostock
 ]
+# Chum's Toll, then Fort Rostock.
+ROAD_EAST += frontier.laid([ROAD_EAST[-1]]+frontier.EAST,62)[1:]
 ROAD_SOUTH = [
     (1440, 3900), (1465, 3720), (1560, 3480), (1680, 3220),
     (1840, 2980), (2100, 2800), (2350, 2680),  # SE Gate @ 12_13
-    (2950, 2380), (3650, 2060), (4380, 1760),  # Tamarak
 ]
+# Down through the marsh to Tamarak.
+ROAD_SOUTH += frontier.laid([ROAD_SOUTH[-1]]+frontier.SOUTH,63)[1:]
+ROAD_RIM = frontier.laid(frontier.RIM,64)
+ROAD_TIMBER = frontier.laid(frontier.TIMBER,65)
+FOOTPATHS = [frontier.wind(line,70+i,1.6) for i,(line,_) in enumerate(frontier.TRAILS)]
 TRAIL_NORTH_BEACH = [
     (1408,3955),(1345,4050),(1250,4200),(1209,4342),(1130,4475),
     (1101,4598),(1026,4720),(972,4845),(945,5008),(1009,5210),
@@ -127,34 +136,18 @@ ALL_ROADS = [
     (TRAIL_SOUTH_BEACH, 3.8),
     (ROAD_NORTH_FARM_SPUR, 3.5),
     (ROAD_SOUTH_FARM_SPUR, 3.5),
+    (ROAD_RIM, 3.0),
+    (ROAD_TIMBER, 3.6),
+    *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
 ]
 
-# Stage 1 playable tile set (x, y) — 236 tiles covering all Stage 1 POIs + 1-tile closure border
-def stage1_tiles():
-    keys = set()
-    # South Beach, Smuggler's Rest (4_10), Ebbrock (3_10 and 4_10), SE Gate (12_13)
-    for y in range(9, 14):
-        for x in range(2, 14):
-            keys.add((x, y))
-    # South Farms (7_14..10_17) & South Beach
-    for y in range(14, 19):
-        for x in range(4, 14):
-            keys.add((x, y))
-    # Pebblewick (6_20..7_20), Open Meadow (8_20), East Gate (12_20)
-    for y in range(19, 22):
-        for x in range(5, 14):
-            keys.add((x, y))
-    # North Farms (7_22..10_25), Redjaw burrows (8_25..9_25), NE Gate (11_26)
-    for y in range(22, 27):
-        for x in range(4, 14):
-            keys.add((x, y))
-    # North Beach & Moonpool Basin (7_31)
-    for y in range(27, 34):
-        for x in range(4, 11):
-            keys.add((x, y))
-    return sorted(keys, key=lambda k: (k[1], k[0]))
-
-STAGE1_SET = set(stage1_tiles())
+# Width and depth of each stand in the first corner. Deciduous shelter belts
+# dominate by South Farms, with denser spruce across the southern ridges.
+WOODS = [(1250,3270,188,191),(1360,3380,139,143),(1550,2730,260,176),
+         (1280,2160,264,243),(1660,2090,288,241),(1500,2460,198,190),
+         (2065,4280,163,216),(2290,3740,139,231),(1870,5660,135,138),
+         (1190,5170,165,120),(1370,4500,125,203),(1790,4140,92,120),
+         (1100,4220,117,117),(1920,3330,76,147),(1720,4750,85,97)]
 
 # Godot .tscn Writer Helpers
 # ---------------------------------------------------------------------------
@@ -213,17 +206,23 @@ class TileBuilder:
         lx = e - self.ox
         ln = n - self.oy
         if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
-            return
+            # On a tile seam. Growing things there are simply left out. Anything
+            # somebody put there on purpose moves up to half a metre inside.
+            if not name and res_path.split("/props/")[-1].split("/")[0] in ("trees","plants","rocks","wood"):
+                return
+            lx, ln = self.inside(lx), self.inside(ln)
         y = self.land.elevation(e, n) if y_override is None else y_override
         stem = Path(res_path).stem.title().replace("_", "")
         nm = name if name else self._uniq(stem)
         self.props.append((nm, res_path, lx, y, ln, yaw_deg, scale, extras or {}))
 
+    @staticmethod
+    def inside(v):
+        return min(max(v, 0.5), TILE - 0.5)
+
     def add_marker(self, kind, e, n, name, yaw_deg=0.0, extras=None):
-        lx = e - self.ox
-        ln = n - self.oy
-        if not (0.5 <= lx <= TILE - 0.5 and 0.5 <= ln <= TILE - 0.5):
-            return
+        lx = self.inside(e - self.ox)
+        ln = self.inside(n - self.oy)
         y = self.land.elevation(e, n)
         res_path = f"res://world/markers/{kind}.tscn"
         self.markers.append((name, res_path, lx, y, ln, yaw_deg, extras or {}))
@@ -307,6 +306,8 @@ def populate_world(builders, land):
         b = get_b(e, n)
         if b:
             b.add_marker(kind, e, n, name, yaw, extras)
+        else:
+            print(f"  marker {name} has no tile at {e:.0f}, {n:.0f}")
 
     # ------------------------------------------------------------------
     # 1. PEBBLEWICK (faithful to docs/art/concepts/maps/pebblewick.jpg)
@@ -402,6 +403,13 @@ def populate_world(builders, land):
     marker("resident", 1484.0, 3931.0, "Kest", 0, {"resident": "guard"})
     marker("resident", 1484.0, 3926.0, "Orla", 0, {"resident": "captain"})
     marker("resident", 1491.0, 3921.0, "Hale", 0, {"resident": "drillmaster"})
+    # Straw to shoot at, each within a bow's nine metres of the open ground
+    # beside the fletcher and turned to face it (world/markers/target.gd).
+    marker("resident", 1492.6, 3928.2, "Linnet", 0, {"resident": "fletcher"})
+    marker("target", 1488.00, 3930.15, "StrawNear", 38.4)
+    marker("target", 1491.70, 3932.60, "StrawTower", -12.1)
+    marker("target", 1487.70, 3933.95, "StrawFar", 21.9)
+    marker("target", 1489.70, 3935.90, "StrawFarthest", 5.1)
     # The champion, who makes Fighters, stands on the lane from the font.
     marker("resident", 1471.5, 3933.0, "Varn", 0, {"resident": "hollow"})
 
@@ -674,19 +682,14 @@ def populate_world(builders, land):
     prop("res://props/goods/lantern.tscn",          839.0, 2040.0, 0)
 
     # ------------------------------------------------------------------
-    # 6. WENDFORD CONCEALED WAY (Pathfinding 1) & 3 BLOCKED FRONTIER GATES
+    # 6. WENDFORD CONCEALED WAY (Pathfinding 1) & THE THREE OLD FRONTIER GATES
     # ------------------------------------------------------------------
     marker("way", 2039.0, 3720.0, "WendFord", 0, {"rank": 1, "length": 40.0, "width": 4.2})
     for ry in (3710, 3714, 3726, 3730):
         prop("res://props/plants/marsh_reeds.tscn", 2018.0, ry, ry * 7)
         prop("res://props/plants/marsh_reeds.tscn", 2061.0, ry, ry * 11)
 
-    # East Road Gate (12_20, ~2406 E, 3900 N) — toward Chum's Toll & Fort Rostock
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3900.0, 90, 1.0, "EastFrontierGate")
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3910.0, 90, 1.0)
-    prop("res://props/buildings/palisade_wall.tscn", 2406.0, 3890.0, 90, 1.0)
-    prop("res://props/village/signpost.tscn",        2396.0, 3906.0, -90, 1.0, "EastRoadSign")
-    prop("res://props/wood/log_fallen.tscn",         2398.0, 3892.0, 15)
+    # East Road Gate (12_20, ~2406 E, 3900 N) — toward Chum's Toll & Fort Rostock (places.py)
     marker("resident", 2260.0, 3912.0, "Wenna", 0, {"resident": "warden"})
     # Temporary Stage 1 pocket for Grell (houndwife) & frontier dens
     marker("resident", 2320.0, 3820.0, "Grell", 0, {"resident": "houndwife"})
@@ -700,9 +703,6 @@ def populate_world(builders, land):
     marker("den", 2340.0, 3660.0, "ElderMossback",  0, {"creature": "mossback", "count": 1, "variant": "elder_mossback"})
 
     # NE Road Gate (11_26, ~2290 E, 5055 N) — toward Saint Jonn's Bridge & Cedarhearth
-    prop("res://props/wood/log_fallen.tscn",         2295.0, 5055.0, -25, 1.2, "NEFrontierBarricade")
-    prop("res://props/buildings/palisade_wall.tscn", 2305.0, 5060.0, -30, 1.0)
-    prop("res://props/village/signpost.tscn",        2280.0, 5046.0, -45, 1.0, "NERoadSign")
     # Temporary Stage 1 pockets for Iri (ash) & Hesk (raiser)
     marker("resident", 2180.0, 4960.0, "Iri", 0, {"resident": "ash"})
     prop("res://props/village/tent_a.tscn", 2174.0, 4966.0, 30)
@@ -710,11 +710,6 @@ def populate_world(builders, land):
     marker("resident", 1960.0, 4422.0, "Hesk", 0, {"resident": "raiser"})
 
     # SE Road Gate (12_13, ~2340 E, 2675 N) — toward Cattail Shallows & Tamarak
-    prop("res://props/coastal/pier_planks.tscn",     2345.0, 2672.0, 25, 1.2, "BrokenBoardwalk")
-    prop("res://props/buildings/palisade_wall.tscn", 2358.0, 2668.0, 25, 1.0)
-    prop("res://props/village/signpost.tscn",        2330.0, 2684.0, 45, 1.0, "SERoadSign")
-    for k in range(6):
-        prop("res://props/plants/marsh_reeds.tscn", 2338.0 + k * 4.0, 2660.0 + (k % 2) * 5.0, k * 40)
     # Temporary Stage 1 pockets for Brunna (mauler) & Oda (ringkeeper)
     marker("resident", 1980.0, 2860.0, "Brunna", 0, {"resident": "mauler"})
     prop("res://props/rocks/mossy_rock_a.tscn", 1972.0, 2866.0, 25)
@@ -790,9 +785,25 @@ def populate_world(builders, land):
     for i,(x,n,r,kind) in enumerate(RAPIDS):
         broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
+    places.place(prop, marker, land, land.water)
+    write_roads()
     crags(prop, land)
-    scatter(builders, land)
-    add_wildlife(builders, land)
+    old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
+    scatter(old, land)
+    add_wildlife(old, land)
+    wilds.settle(builders, land, ALL_ROADS)
+    wilds.grow(builders, land, ALL_ROADS)
+
+
+def write_roads():
+    """For tests/roads.gd, which walks every one of them, as they are painted."""
+    lines = {"NorthRoad":ROAD_NORTH,"EastRoad":ROAD_EAST,"SouthRoad":ROAD_SOUTH,"RimRoad":ROAD_RIM,"TimberRoad":ROAD_TIMBER,
+             "NorthBeach":TRAIL_NORTH_BEACH,"SouthBeach":TRAIL_SOUTH_BEACH}
+    names = {id(v):n.title() for n,v in vars(frontier).items() if n.isupper()}
+    for (line,_),path in zip(frontier.TRAILS,FOOTPATHS):
+        lines[names[id(line)]] = path
+    out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
+    (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
 
 
 def add_wildlife(builders, land):
@@ -858,7 +869,7 @@ def add_wildlife(builders, land):
     # around every resident, gate, puzzle and existing den clear. Independent
     # tile seeds keep edits local. Use dry open ground away from the shore.
     for (gx,gy),b in builders.items():
-        rng = random.Random(8301+gy*GRID_W+gx)
+        rng = random.Random(8301+gy*36+gx)
         for _ in range(12):
             p = x,n = b.ox+rng.randrange(18,174),b.oy+rng.randrange(18,174)
             d = math.dist(p,FONT_POS)
@@ -961,13 +972,6 @@ def scatter(builders, land):
             r = 21 if "/markers/" in rp else 8 if "buildings/" in rp else 4
             draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
 
-    # Width and depth of each stand. Deciduous shelter belts dominate by
-    # South Farms, with denser spruce across the southern and eastern ridges.
-    woods = [(1250,3270,188,191),(1360,3380,139,143),(1550,2730,260,176),
-             (1280,2160,264,243),(1660,2090,288,241),(1500,2460,198,190),
-             (2065,4280,163,216),(2290,3740,139,231),(1870,5660,135,138),
-             (1190,5170,165,120),(1370,4500,125,203),(1790,4140,92,120),
-             (1100,4220,117,117),(1920,3330,76,147),(1720,4750,85,97)]
     # Broken hedgerows echo the slanted plot edges, leaving gaps to turn in.
     for j,pts in enumerate(FIELDS):
         for a,b in zip(pts,pts[1:]):
@@ -1000,7 +1004,7 @@ def scatter(builders, land):
                 if rng.random()<.55:
                     place("rocks/shore_rocks_a",x,n,rng.uniform(.6,1.5))
                 continue
-            forest = max(math.exp(-((x-e)/w)**2-((n-y)/h)**2) for e,y,w,h in woods)
+            forest = max(math.exp(-((x-e)/w)**2-((n-y)/h)**2) for e,y,w,h in WOODS)
             if rng.random()<.062+.9*forest:
                 for _ in range(rng.randint(3,6)):
                     tree = "birch_a" if rng.random()<(.62 if 2750<n<3800 else .23) else rng.choice(["spruce_a","spruce_b","spruce_c"])
@@ -1017,9 +1021,47 @@ def scatter(builders, land):
                         place("plants/marsh_reeds",x+rng.uniform(-4,4),n+rng.uniform(-4,4),rng.uniform(1,2),True)
 
 
+def overview(land, keys):
+    """A labelled chart of the whole Reach, 4 m a pixel, with every authored
+    tile outlined and a scale bar, for judging sizes and distances."""
+    import numpy as np
+    img = np.asarray(land.rgb(land.macro)).astype(float)
+    grown = lambda a: np.asarray(Image.fromarray(np.float32(a)).resize((WORLD_W//4,WORLD_H//4),Image.Resampling.BILINEAR))
+    turf = (img[...,1]>img[...,0]) & (img[...,1]>img[...,2])
+    for name,tint in (("broad",(48,96,32)),("spruce",(22,66,56)),("marsh",(98,116,66)),("heath",(142,112,112)),("felled",(164,136,90))):
+        a = grown(frontier.country()[name])[::-1,:,None]*.7*turf[...,None]
+        img = img*(1-a)+np.array(tint)*a
+    gn,gx = np.gradient(grown(land.posts))
+    lit = np.clip(1+(gx-gn)*.35,.45,1.35)[::-1,:,None]
+    img = np.where((img[...,2]>img[...,0]*1.8)[...,None],img,img*lit)
+    chart = Image.fromarray(np.uint8(np.clip(img,0,255)))
+    draw = ImageDraw.Draw(chart,"RGBA")
+    at = lambda x,n: (x/4,(WORLD_H-n)/4)
+    for gx,gy in keys:
+        x,y = at(gx*TILE,(gy+1)*TILE)
+        draw.rectangle((x,y,x+TILE//4-1,y+TILE//4-1),outline=(255,220,80,60))
+    from PIL import ImageFont
+    font = lambda size: ImageFont.load_default(size)
+    for name,x,n in [("Pebblewick",*FONT_POS),("Cedarhearth",*frontier.CEDARHEARTH),("Fort Rostock",*frontier.ROSTOCK),
+                     ("Tamarak",*frontier.TAMARAK),("Chum's Toll",*frontier.TOLL),("Saint Jonn's Bridge",*frontier.JONNS),
+                     ("Logging camp",*frontier.CAMP)]:
+        x,y = at(x,n)
+        draw.ellipse((x-7,y-7,x+7,y+7),fill=(255,244,214),outline=(40,30,20))
+        draw.text((x,y+10),name,font=font(26),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="ma")
+    for name,pts in frontier.LAKES.items():
+        xs,ns = [min(max(p[0],0),WORLD_W) for p in pts],[min(max(p[1],0),WORLD_H) for p in pts]
+        x,y = at((min(xs)+max(xs))/2,(min(ns)+max(ns))/2)
+        draw.text((x,y),f"{name}\n{(max(xs)-min(xs))/1000:.1f} x {(max(ns)-min(ns))/1000:.1f} km",font=font(24),
+                  fill=(226,240,255),stroke_width=3,stroke_fill=(16,30,70),anchor="mm",align="center")
+    x,y = 60,WORLD_H//4-60
+    draw.rectangle((x,y,x+250,y+8),fill=(255,248,226),outline=(30,24,18))
+    draw.text((x+125,y-8),"1 km, about 2 min 34 s on foot",font=font(22),fill=(255,248,226),stroke_width=3,stroke_fill=(30,24,18),anchor="mb")
+    return chart
+
+
 def main():
     if "--force" not in sys.argv:
-        sys.exit("Pass --force to regenerate the 236 authored tiles, replacing manual edits.")
+        sys.exit("Pass --force to regenerate every authored tile, replacing manual edits.")
     print(f"Building The Penobay Reach Stage 1 ({GRID_W}x{GRID_H} grid @ {TILE}m = {WORLD_W}x{WORLD_H}m)...", flush=True)
 
     TILES.mkdir(parents=True, exist_ok=True)
@@ -1029,12 +1071,12 @@ def main():
     Image.new("RGB", (TILE, TILE), PALETTE[GRASS]).save(TILES / "blank_ground.png")
     Image.new("RGB", (TILE, TILE), (0, 0, 0)).save(TILES / "blank_height.png")
 
-    land = Landscape(ALL_ROADS, STAGE1_SET)
+    keys = sorted(frontier.tiles(water_mask()))
+    land = Landscape(ALL_ROADS, set(keys))
     macro_img = land.save(WORLD)
 
-    # Stage 1 authored tiles (192x192 ground/height PNG + .tscn)
-    keys = stage1_tiles()
-    print(f"Authoring {len(keys)} Stage 1 tiles (192m each)...", flush=True)
+    # Authored tiles (192x192 ground/height PNG + .tscn)
+    print(f"Authoring {len(keys)} tiles (192m each)...", flush=True)
     builders = {(gx, gy): TileBuilder(gx, gy, land) for (gx, gy) in keys}
     populate_world(builders, land)
 
@@ -1054,17 +1096,7 @@ def main():
     import signs
     signs.write(signs.plan())
 
-    # Save overview image in docs/art/penobay-overview.png
-    ov = macro_img.resize((864, 1056), Image.Resampling.NEAREST)
-    draw = ImageDraw.Draw(ov)
-    for (gx, gy) in keys:
-        x0 = gx * (TILE // 8)
-        y0 = 1056 - (gy + 1) * (TILE // 8)
-        draw.rectangle([x0, y0, x0 + 23, y0 + 23], outline=(255, 220, 80))
-    fx = int(FONT_POS[0] / 8)
-    fy = 1056 - int(FONT_POS[1] / 8)
-    draw.ellipse([fx - 5, fy - 5, fx + 5, fy + 5], fill=(0, 240, 255))
-    ov.save(ROOT / "docs" / "art" / "penobay-overview.png")
+    overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)
     print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)
 
 if __name__ == "__main__":

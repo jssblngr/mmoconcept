@@ -6,9 +6,12 @@ extends RefCounted
 const Ground = preload("res://world/ground.gd")
 const ORIGIN := Vector2i(6,14)
 const PATCH := 48
-const COLORS := [Color("ebbd53"), Color("adb346"), Color("d98e38")]
+const COLORS := [Color("f0cf86"), Color("aebb6c"), Color("e2a860")]
 static var mask: Image
-static var sheaf: ArrayMesh
+# Standing corn is drawn like the meadow's plants (art/meadow.gdshader): it
+# faces the camera, stirs in the wind and parts for whoever walks through.
+# meadow.gd keeps this material told where the traveller is.
+static var look: ShaderMaterial
 
 static func plant(tile: Node3D, key: Vector2i, posts: PackedFloat32Array, kinds: PackedByteArray):
 	if not Rect2i(ORIGIN,Vector2i(5,12)).has_point(key) or DisplayServer.get_name()=="headless":
@@ -19,14 +22,16 @@ static func plant(tile: Node3D, key: Vector2i, posts: PackedFloat32Array, kinds:
 			mask = null
 			push_error("Missing Penobay crop mask")
 			return
-		sheaf = grain()
+		look = ShaderMaterial.new()
+		look.shader = preload("res://art/meadow.gdshader")
+		look.set_shader_parameter("atlas",load("res://art/flora/trees.png"))
+		look.set_shader_parameter("reach",105.0)
 	var corner := (key-ORIGIN)*Ground.PIXELS
 	var rng := RandomNumberGenerator.new()
 	rng.seed = key.y*100+key.x
 	for i in range(0,Ground.PIXELS,PATCH):
 		for j in range(0,Ground.PIXELS,PATCH):
-			var transforms: Array[Transform3D] = []
-			var colors: Array[Color] = []
+			var sheaves := PackedFloat32Array()
 			for n in range(j,j+PATCH):
 				for x in range(i,i+PATCH):
 					if kinds[(Ground.PIXELS-1-n)*Ground.PIXELS+x]!=Ground.GRASS:
@@ -37,41 +42,33 @@ static func plant(tile: Node3D, key: Vector2i, posts: PackedFloat32Array, kinds:
 					var e := x+rng.randf_range(.28,.72)
 					var y := n+rng.randf_range(.28,.72)
 					var point := Vector3(e,Ground.height(posts,e,y)-.08,-y)
-					var basis := Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(1,rng.randf_range(.72,1.14),1))
-					transforms.append(Transform3D(basis,point))
-					colors.append(COLORS[crop-1].darkened(rng.randf()*.21))
-			if transforms.is_empty():
+					var tall := rng.randf_range(.86,1.18)
+					var tint: Color = COLORS[crop-1].darkened(rng.randf()*.16)
+					# As in meadow.gd: size, tint, then which card and its spread.
+					sheaves.append_array([tall*.86,0,0,point.x, 0,tall,0,point.y, 0,0,0,point.z,
+						tint.r,tint.g,tint.b,1, 7,2.0 if rng.randf()<.5 else 3.0,-1.0 if rng.randf()<.5 else 1.0,.34])
+			if sheaves.is_empty():
 				continue
 			var batch := MultiMesh.new()
 			batch.transform_format = MultiMesh.TRANSFORM_3D
 			batch.use_colors = true
-			batch.mesh = sheaf
-			batch.instance_count = transforms.size()
-			for k in transforms.size():
-				batch.set_instance_transform(k,transforms[k])
-				batch.set_instance_color(k,colors[k])
+			batch.use_custom_data = true
+			batch.mesh = load("res://meadow.gd").tuft()
+			batch.instance_count = sheaves.size()/20
+			batch.buffer = sheaves
 			var patch := MultiMeshInstance3D.new()
 			patch.multimesh = batch
+			patch.material_override = look
+			patch.extra_cull_margin = 1.5
 			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			patch.visibility_range_end = 105
 			patch.visibility_range_end_margin = 8
 			tile.add_child(patch)
 
-static func grain() -> ArrayMesh:
-	var mesh := SurfaceTool.new()
-	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 11:
-		var angle := i*2.4
-		var stem := Vector3(cos(angle),0,sin(angle))
-		var foot := stem*(i*.061)
-		var ear := foot+stem*.11+Vector3.UP*(.86-i*.026)
-		var side := stem.cross(Vector3.UP)
-		for p in [foot-side*.086,foot+side*.086,ear,ear-side*.085,ear+side*.085,ear+Vector3.UP*.23]:
-			mesh.set_color(Color.WHITE if p.y>.4 else Color("796339"))
-			mesh.add_vertex(p)
-	mesh.generate_normals()
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mesh.set_material(mat)
-	return mesh.commit()
+# Which crop stands at a place east and north, or 0.
+static func crop_at(p: Vector2) -> int:
+	if not mask:
+		return 0
+	var x := int(p.x)-ORIGIN.x*Ground.PIXELS
+	var y := mask.get_height()-1-(int(p.y)-ORIGIN.y*Ground.PIXELS)
+	return mask.get_pixel(x,y).r8 if x>=0 and y>=0 and x<mask.get_width() and y<mask.get_height() else 0

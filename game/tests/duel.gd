@@ -57,7 +57,7 @@ static func fight(role: String,xp: Dictionary,id: String,count: int,seed: int,li
 		var s := Encounter.Creature.new(form,at)
 		s.health = form.health
 		s.cooldown = form.wake_delay
-		e.actors.append(s)
+		e.add(s)
 		if form.get("damage",0.0)>0:
 			e.spiders.append(s)
 	for i in count:

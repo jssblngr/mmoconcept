@@ -68,6 +68,10 @@ func _draw():
 	if fight.player.exhausted:
 		panel(Rect2(20,174,204,30))
 		text_at(Vector2(32,194),"Recovering balance…",GOLD)
+	if fight.archery and fight.archery.bow:
+		var left: int = fight.archery.arrows
+		panel(Rect2(20,210,204,30))
+		text_at(Vector2(32,230),"%d arrow%s" % [left,"" if left==1 else "s"] if left else "No arrows left",PAPER if left else GOLD)
 	if fight.message_time>0:
 		log_box()
 	if fight.player.health<=0:

@@ -86,7 +86,7 @@ func owning():
 	check(not b.buy_chart("quay","south_farms"),"only from Ula")
 	said = Services.answer(b,"reed","south_farms",true)
 	check(b.has_chart("south_farms") and b.glints==1 and "South Farms" in said.message,"bought (%s)" % said.message)
-	check(b.fight.events.any(func(line): return "N opens it" in line),"the log says how to look at it")
+	check(b.fight.events.any(func(line): return "M opens it" in line),"the log says how to look at it")
 	b.glints = 9
 	said = Services.answer(b,"reed","south_farms",true)
 	check(b.glints==9 and b.charts==["south_farms"] and "already" in said.message,"nobody buys it twice")
@@ -175,15 +175,19 @@ func page():
 	await process_frame
 	var panel = scene.panel
 	var atlas = panel.atlas
-	check(panel.tabs()==["character","satchel","ledger","map"] and scene.dock.pages().size()==4,"a button and a tab for it")
+	check(panel.tabs()==["character","satchel","ledger","map"] and scene.dock.pages()==panel.tabs()+["system"],"a button and a tab for it")
 	scene.following = true
-	key(scene,KEY_N)
+	key(scene,KEY_M)
 	await process_frame
-	check(panel.visible and panel.page=="map" and atlas.is_visible_in_tree() and scene.following,"N opens it without breaking your stride")
+	check(panel.visible and panel.page=="map" and atlas.is_visible_in_tree() and scene.following,"M opens it without breaking your stride")
 	check(atlas.on_view(Atlas.lay(scene.motion.point)).distance_to(atlas.VIEW.size*.5)<1,"you are in the middle")
 	scene.motion.point = Vector2(1660,4560)
 	await process_frame
 	check(Rect2(Vector2.ZERO,atlas.VIEW.size).grow(-60).has_point(atlas.on_view(Atlas.lay(scene.motion.point))),"and in sight as you go")
+	check(atlas.fog_note()=="map_fog","who draws the rest")
+	scene.motion.point = Vector2(4400,1764)
+	check(atlas.fog_note()=="map_beyond","but nobody has drawn Tamarak")
+	scene.motion.point = Vector2(1660,4560)
 	# A wheel over the map is for the map.
 	var wheel := InputEventMouseButton.new()
 	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
@@ -208,19 +212,19 @@ func page():
 		check(panel.tab(i).position.x>=right-.01 and panel.tab(i).size.x>=panel.measure(panel.TABS[panel.tabs()[i]],14),"room for the word %s" % panel.tabs()[i])
 		right = panel.tab(i).end.x
 	check(right<=panel.CLOSE.position.x,"tabs stop short of the close button")
-	key(scene,KEY_N)
-	check(not panel.visible,"N closes it")
+	key(scene,KEY_M)
+	check(not panel.visible,"M closes it")
 	# A new map is marked until it is looked at, then lifts its fog.
 	check(not atlas.fresh(),"nothing new yet")
 	scene.book.charts.append("north_farms")
 	scene.refresh()
 	check(atlas.fresh(),"something new")
-	key(scene,KEY_N)
+	key(scene,KEY_M)
 	check(atlas.lifting==0 and not atlas.fresh() and Atlas.part_at(atlas.middle)=="north_farms","it opens on the new part as the fog lifts")
 	atlas._process(9.0)
 	check(atlas.lifting==1,"which ends")
-	key(scene,KEY_N)
-	key(scene,KEY_N)
+	key(scene,KEY_M)
+	key(scene,KEY_M)
 	check(atlas.lifting==1 and atlas.following,"and does not happen again")
 	key(scene,KEY_ESCAPE)
 	check(not panel.visible,"Escape closes it")

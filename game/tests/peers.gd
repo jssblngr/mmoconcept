@@ -2,6 +2,10 @@ extends SceneTree
 
 const Places = preload("res://tests/places.gd")
 const Residents = preload("res://residents.gd")
+const Archery = preload("res://archery.gd")
+const Services = preload("res://services.gd")
+# Open ground beside Linnet in the Fighter's Yard, for a bow (0.57).
+const SPOT := Vector2(1490.5,3927.0)
 var coast
 var net
 var lead := false
@@ -134,7 +138,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m" and Archery.LOAN in coast.book.visits and not coast.fight.archery.bow,"resume after restart")
 		else:
 			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
@@ -152,15 +156,15 @@ func run():
 		f7.keycode = KEY_F7
 		f7.pressed = true
 		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="human_new" and coast.hero.body=="human_new","F7 online human_new")
+		await until(func():return coast.book.body=="human_f" and coast.hero.body=="human_f","F7 online human_f")
 		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="elf" and coast.hero.body=="elf" and coast.panel.actor.body=="elf","F7 online elf")
+		await until(func():return coast.book.body=="elf_m" and coast.hero.body=="elf_m" and coast.panel.actor.body=="elf_m","F7 online elf_m")
 	else:
-		await until(func():return net.others[buddy].body=="elf","companion body")
+		await until(func():return net.others[buddy].body=="elf_m","companion body")
 		net.send("body","","giant")
 		net.send("body","","dwarf_f")
 		await until(func():return coast.book.body=="dwarf_f" and coast.hero.body=="dwarf_f","unknown body refused, dwarf kept")
-	await until(func():return net.others[buddy].body==("dwarf_f" if lead else "elf"),"both bodies seen")
+	await until(func():return net.others[buddy].body==("dwarf_f" if lead else "elf_m"),"both bodies seen")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -187,7 +191,7 @@ func run():
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"host"))<.3,"inn")
 		coast.interact()
 		coast.respond("pay")
-		await until(func():return coast.book.glints==3,"inn wages")
+		await until(func():return coast.book.glints==7,"inn wages")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"loom"))<.3,"shop")
 		coast.converse("loom")
 		sent = Time.get_ticks_usec()
@@ -207,7 +211,7 @@ func run():
 		await until(func():return coast.book.bag.has("grain"),"gather")
 		coast.converse("factor")
 		coast.respond("grain")
-		await until(func():return coast.book.glints==2,"sale")
+		await until(func():return coast.book.glints==6,"sale")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<.3,"well")
 		coast.converse("care")
 		coast.respond("aid")
@@ -268,7 +272,7 @@ func run():
 	for i in 700:
 		if not lead and not started and coast.fight.player.spirit<99:
 			var key := InputEventKey.new()
-			key.keycode = KEY_M
+			key.keycode = KEY_5
 			key.pressed = true
 			coast._unhandled_input(key)
 			started = true
@@ -320,6 +324,7 @@ func run():
 	await until(func():return spoken().any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
 	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
 	mark(net.who+"cross")
+	await yard_bow()
 	# 0.49.1: a rare find, reached for with the ordinary key by both.
 	await until(func():return coast.find_here()!=null and coast.find_here().find[1]==1,"a find to reach for")
 	coast.interact()
@@ -345,13 +350,60 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf_m","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
 		await until(func():return net.others.has(buddy),"return")
 		await until(func():return seen("returned"),"state restored")
 	quit()
+
+# 0.57: Mara borrows a bow from Linnet and sends an arrow into the farthest
+# straw. Thorn, who has none, watches it drawn and sees where it goes.
+func yard_bow():
+	await until(func():return coast.motion.point.distance_to(SPOT)<2.5 and net.others.has(buddy) and net.others[buddy].point.distance_to(SPOT)<2.5,"the archery yard")
+	var bow = coast.fight.archery
+	press(KEY_Q,true)
+	await until(func():return coast.fight.events.any(func(l):return "Linnet" in str(l)),"told who lends a bow")
+	var straw: Vector2 = coast.motion.map.targets.filter(func(b):return b.name=="StrawFarthest")[0].at
+	if lead:
+		coast.converse(Services.ARCHER)
+		coast.respond(Services.BOW_TOPIC)
+		await until(func():return bow.bow and bow.arrows==Archery.QUIVER and coast.hero.bow!=null,"lent a bow")
+		coast.talk.hide()
+		await until(func():return seen("Thornwatching"),"somebody watching")
+		press(KEY_SPACE,true)
+		# The arrow leaves a little after the hand lets go, as the server has it.
+		for i in 115:
+			net.play(straw.direction_to(coast.motion.point),1./60)
+			await physics_frame
+		if not bow.aiming or bow.reach()<Archery.FARTHEST-.01:
+			printerr("FAIL the bow is drawn on the client (%.1f m)" % bow.reach())
+			quit(1)
+			return
+		press(KEY_SPACE,false)
+		await until(func():return bow.arrows==Archery.QUIVER-1 and coast.fight.events.any(func(l):return "Dead centre." in str(l)),"an arrow in the straw, by the server's word")
+		await until(func():return seen("Thornsaw"),"and Thorn saw it")
+		press(KEY_Q,true)
+		await until(func():return not bow.bow and coast.hero.bow==null,"the bow put away")
+	else:
+		await until(func():return net.others[buddy].bow!=null,"a bow in Mara's hands")
+		mark("Thornwatching")
+		await until(func():return net.others[buddy].bow_drawn>.5,"seen to be drawn")
+		await until(func():return bow.spent.any(func(shot):return shot.end==Archery.BUTT and shot.butt.at==straw),"seen to hit the same straw")
+		if bow.bow or bow.arrows!=Archery.QUIVER:
+			printerr("FAIL watching gives nobody a bow")
+			quit(1)
+			return
+		mark("Thornsaw")
+		await until(func():return net.others[buddy].bow==null,"seen put away")
+	mark(net.who+"bow")
+
+func press(code: int,down: bool):
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = down
+	coast._unhandled_input(event)
 
 # Staged teleports must not race inputs still crossing a slow link
 # (tools/shared.sh with NETEM). Real play never teleports.
@@ -400,7 +452,7 @@ func stage_hunt():
 	await until(func():return a.book.focus=="Renewal","enrolled")
 	m.point = beside(m,"factor")
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
-	await until(func():return a.book.glints==2,"paid for grain")
+	await until(func():return a.book.glints==6,"paid for grain")
 	m.point = beside(m,"care")
 	a.fight.player.health = 93
 	w.people.Thorn.fight.motion.point = m.resume(WAIT)
@@ -459,6 +511,15 @@ func stage_hunt():
 	await settle()
 	a.halt()
 	b.halt()
+	var banks := [m.point,b.fight.motion.point]
+	m.point = SPOT
+	b.fight.motion.point = SPOT+Vector2(-1.4,-.9)
+	await until(func():return seen("Marabow") and seen("Thornbow"),"a bow borrowed, drawn and seen")
+	await settle()
+	a.halt()
+	b.halt()
+	m.point = banks[0]
+	b.fight.motion.point = banks[1]
 	s.point = (m.point+b.fight.motion.point)*.5
 	s.began = w.draw.beat(w.tick)
 	s.part = {"Mara":[1,s.began],"Thorn":[1,s.began]}

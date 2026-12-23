@@ -85,11 +85,11 @@ PINS = [
     # Aroo's River and its crossings
     ((1790, 5600), (296, 478)),
     ((2300, 5290), (322, 514)),
-    ((3260, 5180), (342, 535)),    # Saint Jonn's Bridge
+    ((3090, 5176), (342, 535)),    # Saint Jonn's Bridge
     ((3650, 4550), (376, 598)),
     ((4290, 4340), (420, 640)),
-    ((4750, 3840), (418, 694)),    # Chum's Toll
-    ((5280, 3840), (480, 674)),    # Fort Rostock
+    ((4640, 3850), (418, 694)),    # Chum's Toll
+    ((5520, 4180), (480, 674)),    # Fort Rostock
     ((5040, 2920), (512, 800)),
     # South Farms
     ((1428, 3600), (222, 822)),
@@ -121,10 +121,16 @@ PINS = [
     ((2400, 3900), (350, 700)),
     ((2300, 5055), (308, 562)),
     ((2350, 2680), (378, 868)),
-    ((4380, 1760), (438, 880)),    # Tamarak
+    ((4418, 1762), (438, 880)),    # Tamarak
     ((3860, 6720), (440, 440)),    # Cedarhearth
-    ((5130, 5780), (566, 480)),
-    ((5230, 6300), (598, 402)),
+    # The frontier's own (0.56): the logging camp, the log bridge, five lakes
+    ((4640, 6170), (505, 508)),
+    ((5100, 5420), (556, 545)),
+    ((5330, 6180), (566, 476)),    # Talon Bend
+    ((5770, 7100), (598, 402)),    # Keg Lake
+    ((5166, 8240), (568, 315)),    # Crosswind
+    ((5900, 9150), (608, 255)),    # Mudpool
+    ((6170, 10380), (653, 175)),   # Longreach
 ]
 
 # The first draft of regions.png, corners in the painting's pixels. White is
@@ -162,8 +168,10 @@ def main():
     # As the game reads it: straight between posts, so look inside each cell.
     east, north = np.gradient(posts, axis=1), np.gradient(posts, axis=0)
     turn = east[..., 0] * -north[..., 1] + east[..., 1] * north[..., 0]
+    # Every tile there is, but for the hive's, far to the east (0.56).
+    tiles = {tuple(map(int, f.stem.split("_"))) for f in (ROOT / "game/world/baked").glob("*_*.json")}
     built = [(j, i) for j in range(len(n)) for i in range(len(e))
-             if 480 <= e[i] <= 2304 and 1728 <= n[j] <= 6432]
+             if (int(e[i]) // 192, int(n[j]) // 192) in tiles]
     folds = [(int(e[i]), int(n[j])) for j, i in built if turn[j, i] <= 0]
     print("folded posts in the built land:", folds or "none")
     posts = np.clip(posts, (30, 60), (SIZE[0] - 30, SIZE[1] - 60))

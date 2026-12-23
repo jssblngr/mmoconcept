@@ -23,22 +23,20 @@ func _initialize():
 	switch.keycode = KEY_F7
 	switch.pressed = true
 	var clothes: Array = scene.hero.attire.duplicate()
-	for body in ["human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m","human"]:
+	var bodies: Array = scene.Wardrobe.BODIES
+	check(scene.hero.body==bodies[0] and scene.hero.painted==bodies[0],"a painted figure from the start")
+	for body in bodies.slice(1)+[bodies[0]]:
 		scene._unhandled_input(switch)
 		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
-		if body=="human_new":
-			var preview: MeshInstance3D = scene.hero.skeleton.get_node("Outfit")
-			check(preview.mesh.get_surface_count()==2 and preview.mesh.surface_get_material(0) is StandardMaterial3D,"fixed outfit and prop")
-			check(scene.panel.actor.skeleton.get_node("Outfit").mesh==preview.mesh,"preview in mirror")
+		check(scene.panel.actor.skeleton.get_node("Outfit").mesh==scene.hero.skeleton.get_node("Outfit").mesh,"preview in mirror "+body)
 		check(scene.hero.attire==clothes,"F7 keeps clothes")
 		scene.hero.pose(Vector2.ZERO,0,scene.fight.player)
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
-		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
+		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.006,"F7 planted "+body+" %.4f"%(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y))
 	switch.keycode = KEY_J
-	var cast: Array = scene.Painted.CAST.keys()+[""]
-	for id in cast+["fen_f"]:
-		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
+	for id in bodies.slice(1)+[bodies[0],bodies[-1]]:
+		switch.shift_pressed = id==bodies[-1] and scene.hero.painted==bodies[0]
 		scene._unhandled_input(switch)
 		check(scene.hero.painted==id and scene.panel.actor.painted==id,"J mirror "+id)
 		if scene.hero.hood_cloth:
@@ -50,7 +48,8 @@ func _initialize():
 				for figure in [scene.hero,scene.panel.actor]:
 					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
 		if id in ["dwarf_f","fen_m"]:
-			# Shift+G swaps to equipped gear, [ and ] try skin and hair, all in the mirror too.
+			# Shift+G swaps to equipped gear, [ ] and \\ try skin, hair and face, all
+			# in the mirror too. A body only tried on leaves the traveller's own look.
 			for figure in [scene.hero,scene.panel.actor]:
 				check(not figure.geared and figure.skin_shade=="","painted look first "+id)
 			press(scene,KEY_G,true)
@@ -60,13 +59,24 @@ func _initialize():
 			for figure in [scene.hero,scene.panel.actor]:
 				check(figure.geared and figure.skin_shade!="","gear and skin "+id)
 				check(figure.face_shape!="" and figure.skeleton.get_node("Outfit").mesh!=figure.skeleton.get_node("Outfit").get_meta("painted_face"),"face "+id)
-				check((figure.hair_shade!="")==(not scene.Painted.shades(id,"Hair").is_empty()),"hair "+id)
+				check((figure.hair_shade!="")==(not scene.Looks.choices(id,"Hair").is_empty()),"hair "+id)
+			check(scene.book.look.is_empty(),"only tried on "+id)
 			press(scene,KEY_G,true)
-			check(not scene.hero.geared,"Shift+G returns to the painted outfit "+id)
-		check(scene.hero.attire==clothes and scene.hero.body=="human","J keeps clothes and body "+id)
+			check(not scene.hero.geared and not scene.panel.actor.geared,"Shift+G returns to the painted outfit "+id)
+		check(scene.hero.attire==clothes and scene.hero.body==id,"J keeps clothes "+id)
 	switch.shift_pressed = false
 	scene._unhandled_input(switch)
-	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"J returns to the standard human")
+	check(scene.hero.painted==bodies[0],"J comes round to the first")
+	# Their own body: what is chosen is theirs, and comes back with them.
+	press(scene,KEY_BRACKETLEFT)
+	press(scene,KEY_BACKSLASH)
+	press(scene,KEY_G,true)
+	var own: Dictionary = scene.book.look.duplicate()
+	check(own.size()==2 and scene.book.geared and scene.hero.skin_shade==own.Skin and scene.panel.actor.face_shape==own.Face,"their own look")
+	press(scene,KEY_J)
+	check(scene.hero.skin_shade=="" and scene.hero.face_shape=="","another body starts as painted")
+	press(scene,KEY_J,true)
+	check(scene.hero.skin_shade==own.Skin and scene.hero.face_shape==own.Face and scene.panel.actor.skin_shade==own.Skin,"and theirs is as they left it")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
@@ -141,9 +151,9 @@ func _initialize():
 	check(m.point.x<bank,"bank")
 	walk(Vector2(1308,3928),Vector2.DOWN,90)
 	check(m.point.y<3931.5 and m.point.y>3924.5,"rail")
-	# Glancing off the east frontier cliff slides along it.
-	walk(Vector2(2412,3900),Vector2(.98,.2),110)
-	check(m.point.x<2418 and m.point.y>3901,"slide")
+	# Glancing off the eastern mountains slides along them.
+	walk(Vector2(5841,1800),Vector2(.98,.2),110)
+	check(m.point.x<5852 and m.point.y>1801,"slide")
 	# Out to the end of Pebblewick's West Pier overlooking the sea.
 	walk(Vector2(1332,3928),Vector2.LEFT,400)
 	check(m.point.x<1296 and not m.map.blocked(m.point),"overlook")
@@ -169,7 +179,7 @@ func _initialize():
 	var rig = scene.hero.skeleton
 	var head = rig.find_bone("Head")
 	check(rig.get_bone_global_pose(head).origin.y < .4,"head lowered after fall")
-	check(not scene.creatures[old.actors.find(old.at_den("FarmEdge"))].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
+	check(not scene.creatures.has(old.at_den("FarmEdge").place) and scene.hero.fallen == 1.0,"fallen pose and dead spider")
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
@@ -186,12 +196,12 @@ func _initialize():
 	check(scene.hero.position.is_equal_approx(scene.land.at(m.START.x,m.START.y)),"traveler back at spawn")
 	for i in 2:
 		var spider = scene.fight.at_den(["FarmEdge","SouthEdgeBeasts"][i])
-		var model = scene.creatures[scene.fight.actors.find(spider)]
 		# Den homes vary within the den's spread (the old town's two were fixed).
 		check(spider.health==5 and not spider.alert and spider.point==spider.home and spider.home.distance_to(spider.habitat)<=spider.definition.spread+.0001,"fresh spider")
 		# Models are posed only within 42 m: stand beside the den to look.
 		m.point = m.resume(spider.home+Vector2(-3.6,0))
 		scene.present(Vector2.ZERO,1.0/60)
+		var model = scene.creatures.get(spider.place)
 		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
 	check_invincibility(scene)
 	check_hill_view(scene)

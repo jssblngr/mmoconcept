@@ -13,6 +13,7 @@ const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
 const Hands = preload("res://making/hands.gd")
 const Tides = preload("res://sea.gd")
+const Toll = preload("res://toll.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -21,6 +22,10 @@ const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
+const Archery = preload("res://archery.gd")
+# How near whoever fought a creature must be when it falls to learn from it:
+# as far as a bow reaches, and a few steps more.
+const CREDIT := 12.0
 # Replicate travelers, creatures and bundles only within this distance of a
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
 # and keeps exact positions of distant travelers off other clients.
@@ -35,6 +40,7 @@ var draw
 var notices := []
 var habitat
 var people := {}
+var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
 var serial := 0
 var tick := 0
@@ -69,6 +75,7 @@ class Guest:
 	var speech := -60
 	var direction := Vector2.ZERO
 	var active := false
+	var let_go := 0       # times they have let a string go, as they count it
 	var tending := false
 	var step_origin := Vector2.ZERO
 	var moved_tick := -1
@@ -92,8 +99,12 @@ class Guest:
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
 
+	func _init():
+		fight.archery = preload("res://archery.gd").new()
+
 	func halt():
 		fight.care.release()
+		fight.archery.lower()
 		active = false
 		direction = Vector2.ZERO
 		fight.motion.velocity = Vector2.ZERO
@@ -101,13 +112,14 @@ class Guest:
 	func threatened() -> bool:
 		if fight.motion.storey!=0:
 			return false
-		for s in fight.spiders:
-			if s.alert and s.health>0 and s.point.distance_to(fight.motion.point)<8:
+		for i in fight.about(fight.motion.point,8.0):
+			var s = fight.actors[i]
+			if s.alert and s.health>0 and s.definition.bites and s.point.distance_to(fight.motion.point)<8:
 				return true
 		return false
 
 	func safe() -> bool:
-		return fight.motion.storey==0 and fight.motion.point.distance_to(fight.motion.map.font_point())<=REST and not threatened()
+		return fight.motion.storey==0 and fight.motion.point.distance_to(fight.motion.map.near_font(fight.motion.point))<=REST and not threatened()
 
 # The second argument is either the legacy friends flag or a directory path.
 func _init(map,place=false):
@@ -119,12 +131,6 @@ func _init(map,place=false):
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
 	draw = Draw.new(self)
-	# Sampling spawn positions reads distant collision tiles. Drop the
-	# temporary index and let the normal idle timer retire cached bakes.
-	if map.map.lazy:
-		for k in map.map.tiles:
-			active_chunks[k] = tick
-		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
 	making = Hands.new(habitat.motion)
@@ -150,12 +156,14 @@ func guest() -> Guest:
 	var f = g.fight
 	f.actors = habitat.actors
 	f.spiders = habitat.spiders
+	f.roster = habitat.roster
 	f.motion.share_map(habitat.motion)
 	f.motion.point = f.motion.resume(f.motion.map.guest_point(people.size()))
 	g.book.bind(f)
 	return g
 
-# Write a fresh traveler owned by an account. Fails if the name is taken.
+# Write a fresh traveler owned by an account, aboard ship (0.58). Fails if the
+# name is taken.
 func create(who: String,owner: String) -> bool:
 	if not valid_name(who) or FileAccess.file_exists(path_for(who)) or FileAccess.file_exists(path_for(who)+".new"):
 		return false
@@ -163,6 +171,37 @@ func create(who: String,owner: String) -> bool:
 	if not g.book.restore(path_for(who)):
 		return false
 	g.book.owner = owner
+	g.book.voyage = Wardrobe.embark()
+	return g.book.save()
+
+# Someone who has not landed yet, read from their save, or null when they are
+# ashore or in the world. They are kept by their session (server/host.gd) and
+# are nowhere in the world: no creature, no traveller and no snapshot sees them.
+func passenger(who: String,owner: String) -> Guest:
+	if people.has(who):
+		return null
+	var g := guest()
+	if not g.book.restore(path_for(who)) or g.book.owner!=owner or not g.book.voyage:
+		return null
+	g.who = who
+	return g
+
+# How far they say they have come, to carry on from next time. It is a bookmark
+# and earns nothing: what they are given ashore is fixed (wardrobe.gd land).
+func sail_on(g: Guest,at: Dictionary) -> bool:
+	if not at or not g.book.voyage or at==g.book.voyage or not passenger(g.who,g.book.owner):
+		return false
+	g.book.voyage = at
+	return g.book.save()
+
+# Down the gangway and into the world, once.
+func land(g: Guest,body: String) -> bool:
+	# What they are saved as decides, not what this session remembers: landing
+	# from an old session would bring back everything they had when it began.
+	if not passenger(g.who,g.book.owner) or not g.book.land(body):
+		return false
+	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
+	g.fight.motion.point = g.fight.motion.resume(spot)
 	return g.book.save()
 
 # Owner is empty only for trusted local fixtures. Online play always passes
@@ -244,19 +283,20 @@ func leave(who: String):
 	if not g.threatened():
 		people.erase(who)
 
-func steer(g: Guest,seq: int,direction: Vector2,active: bool):
+# aim: [aiming, pull, times let go] (protocol.gd steer_bytes), or nothing.
+func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[]):
 	if not g.peer or seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
 		return
-	if active!=g.active or ((active or making.busy(g.who)) and direction.distance_squared_to(g.direction)>.0004):
+	var aiming: bool = aim.size()>0 and (aim[0] or aim[2]!=g.let_go)
+	if active!=g.active or aiming or ((active or making.busy(g.who)) and direction.distance_squared_to(g.direction)>.0004):
 		g.idle_tick = tick
 	g.sequence = seq
 	g.received = tick
 	if seq<=g.simulated:
 		# Late: its tick already ran on a guess. Steer the next guesses instead.
-		g.direction = direction.limit_length()
-		g.active = active
+		heed(g,[direction.limit_length(),active,aim])
 	else:
-		g.pending[seq] = [direction.limit_length(),active]
+		g.pending[seq] = [direction.limit_length(),active,aim]
 		while g.pending.size()>MAX_PENDING:
 			g.pending.erase(g.pending.keys().min())
 
@@ -279,8 +319,32 @@ func consume(g: Guest):
 	var input: Array = g.pending[next]
 	g.pending.erase(next)
 	g.simulated = next
+	heed(g,input)
+
+# What they ask for on this tick. Whoever is aiming stands where they are.
+# How far the bow is drawn by now is counted here, never taken from them.
+func heed(g: Guest,input: Array):
 	g.direction = input[0]
 	g.active = input[1]
+	var aim: Array = input[2]
+	if aim.is_empty():
+		return
+	var f = g.fight
+	var bow = f.archery
+	if aim[2]!=g.let_go:
+		g.let_go = aim[2]
+		bow.release(f)
+	elif not aim[0]:
+		bow.lower()
+	if not aim[0]:
+		return
+	if not bow.aiming and f.player.health>0 and not making.busy(g.who):
+		g.tending = false
+		f.care.release()
+		bow.begin(f)
+	bow.aim(f,g.direction,aim[1])
+	g.direction = Vector2.ZERO
+	g.active = false
 
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
 	if not g.peer or number<=g.request:
@@ -309,10 +373,23 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
+	elif verb=="bow" and key in ["on","off"]:
+		if making.busy(g.who):
+			return {}
+		if key=="on" and Archery.LOAN not in g.book.visits:
+			f.log_event(Services.Residents.Content.hint("no_bow"))
+			return {}
+		var ready_: bool = g.book.stone
+		if not g.book.take_bow(key=="on"):
+			return {}
+		if ready_ and not g.book.stone:
+			f.care.release()
+		f.log_event(g.book.bow_line())
 	elif verb=="work":
 		# What comes of it is told by S_WORK and the log (making/hands.gd).
 		if making.ask(g.who,id,key):
 			g.halt()
+			g.book.stow_bow()
 			g.tending = false
 			g.speaker = ""
 			g.book.reviewing = ""
@@ -336,8 +413,17 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
-	elif verb=="body" and key in Wardrobe.BODIES and key!=g.book.body:
+	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
+		# Who somebody is was settled aboard ship (0.58). Only a development
+		# server lets them change it here.
 		g.book.body = key
+		g.book.look = {}
+	elif verb=="look" and dev and g.book.choose_look(id,key):
+		# Skin, hair and face go with the body, so the same rule holds.
+		pass
+	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
+		g.book.geared = key=="gear"
+		f.log_event(Wardrobe.outfit_line(g.book.geared))
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
 		g.halt()
@@ -477,13 +563,14 @@ func advance(s):
 		# Nothing notices or keeps after anyone this far (content.gd NOTICING).
 		if d>Encounter.SLEEP:
 			continue
-		if who==s.quarry and s.alert and Encounter.keeps(s,p):
+		# Struck from afar, it minds who did it, noticed or not (0.57).
+		if who==s.quarry and (s.fright>0 or s.alert and Encounter.keeps(s,p)):
 			choice = who
 			closest = 0
 			break
 		# Challenge (0.40): a challenger counts as nearer than they are.
 		var seems: float = d-f.player.challenge
-		if seems<nearest and Encounter.heeds(s,p):
+		if seems<nearest and Encounter.heeds(s,p,f.motion.velocity.length()):
 			nearest = seems
 			choice = who
 	# Far from every traveller (or with none in the world): asleep.
@@ -554,7 +641,7 @@ func award(s,finisher):
 		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
-		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>9:
+		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>CREDIT:
 			continue
 		var own: float = 2*s.efforts.get(who,0)/total if total>0 else 0.0
 		had[who] = maxf(g.book.grasp_of(s.definition),minf(1.0,own))
@@ -694,7 +781,7 @@ func sync_chunks():
 	var keep := {}
 	for d in drops.values():
 		keep[m.map.key_at(d.point)] = true
-	for s in habitat.actors:
+	for s in habitat.roster.list:
 		if not s.asleep and s.health>0:
 			keep[m.map.key_at(s.point)] = true
 	for k in active_chunks.keys():
@@ -723,38 +810,37 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
-		if tick-g.received>20 and (g.active or g.fight.care.self_active):
+		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
+			g.fight.archery.lower()
 		if g.fight.player.health<=0:
 			g.active = false
+			g.fight.archery.drop()
 			g.fight.player.lain += DT
 		if g.fight.player.health>0:
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
 			g.step_level = m.storey
+			if g.fight.archery.aiming:
+				m.velocity = Vector2.ZERO
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
 			m.carry(making.tow(who)*DT)
 			m.block(origin,neighbors(g,true))
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
+				if m.map.gates and Toll.watch(g.book):
+					g.changed = true
+					g.dirty = true
 	tide()
-	# Skip distant idle creatures without comparing every den to every
-	# player. Keep the precise distance check in advance and the roster order.
-	var occupied := {}
-	for g in people.values():
-		var cell := Vector2i((g.fight.motion.point/Encounter.SLEEP).floor())
-		for x in range(-1,2):
-			for y in range(-1,2):
-				occupied[cell+Vector2i(x,y)] = true
+	# Only creatures near somebody are up (encounter.gd waken). Keep the
+	# precise distance check in advance and the roster order.
+	habitat.roster.hour = clock.hour
+	habitat.roster.clock += DT
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
-	for s in habitat.actors:
-		if s.health>0 and not s.alert and not s.returning and not occupied.has(Vector2i((s.point/Encounter.SLEEP).floor())):
-			s.asleep = true
-			s.quarry = ""
-			continue
+	for s in habitat.waken(people.values().map(func(g): return g.fight.motion.point)):
 		advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)
@@ -771,11 +857,14 @@ func step():
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
 		var stood: int = target.health if target else 0
+		var struck: Array = f.archery.advance(f,DT,who,tick)
 		f.strike(who,tick)
 		if target and target.health<stood:
-			tally(target,g,stood-target.health)
-			if target.health==0:
-				award(target,g)
+			struck.append([target,stood-target.health])
+		for hit in struck:
+			tally(hit[0],g,hit[1])
+			if hit[0].health==0:
+				award(hit[0],g)
 				if f.cries:
 					pass_on(f)
 	for who in people:
@@ -948,7 +1037,7 @@ func credit_aid(helper: Guest,patient: Guest,amount: float):
 		note[1] = 0.0
 	helper.mended[patient.who] = [tick,note[1]+amount]
 	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
-	for s in helper.fight.spiders:
+	for s in habitat.roster.list:
 		var wound = s.bites.get(patient.who)
 		if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
 			continue
@@ -984,11 +1073,21 @@ func snapshot(viewer: Guest = null) -> Array:
 	# By a doorway of the hive also what is on its other side, which can be
 	# seen from here (world/doorway.gd).
 	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer else []
-	for i in habitat.actors.size():
-		var s = habitat.actors[i]
-		if not viewer or s.point.distance_squared_to(centre)<=reach or beyond and near_any(s.point,beyond):
-			s.pack_into(beasts,i*width)
-			present[i] = 1
+	var shown := []
+	if viewer:
+		# Whoever is about to be seen has to be settled first.
+		for place: Vector2 in [centre]+beyond:
+			for i in habitat.about(place,INTEREST):
+				var s = habitat.actors[i]
+				if s.bedded and (not s.settled or s.unplaced):
+					habitat.settle(s)
+				if s.point.distance_squared_to(place)<=reach:
+					shown.append(i)
+	else:
+		shown = range(habitat.actors.size())
+	for i in shown:
+		habitat.actors[i].pack_into(beasts,i*width)
+		present[i] = 1
 	var players := {}
 	var sella_glow := 0.0
 	for who in people:
@@ -1001,8 +1100,15 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown()]
 		if viewer and g!=viewer:
+			# Only whether there is an arrow on the string, and their last
+			# shot, which their own client has shown them already.
+			row[31] = mini(1,f.archery.arrows)
+			var shot: Dictionary = f.archery.latest
+			if shot:
+				row[32] = [shot.number&255,shot.from,shot.way,shot.far]
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).
 			row[3] = 100.0*p.health/p.vitality
@@ -1025,7 +1131,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds]
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown]
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:
@@ -1052,7 +1158,7 @@ func make_room(m,guest):
 	for ring in range(1,12):
 		for i in 24:
 			var spot: Vector2 = m.point+Vector2.from_angle(i*TAU/24)*ring*.82
-			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot):
+			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot) and m.hold_gates(m.point,spot)==spot:
 				m.point = spot
 				return
 
@@ -1069,6 +1175,9 @@ func pull(g: Guest):
 		g.fight.log_event("Stand close, then try again.")
 		return
 	var dest = partner.fight.motion
+	# Neither of them is handed over a barred gate.
+	if m.hold_gates(m.point,dest.point)!=dest.point or dest.hold_gates(dest.point,m.point)!=m.point:
+		return
 	for i in range(1,16):
 		var spot: Vector2 = m.point.lerp(dest.point,i/16.0)
 		if not m.clear_spot(spot):

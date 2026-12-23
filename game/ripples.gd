@@ -31,6 +31,7 @@ func build():
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/ripples.gdshader")
 		mat.set_shader_parameter("water_map",Ground.water_map())
+		mat.set_shader_parameter("water_far",Ground.water_far())
 		mat.set_shader_parameter("cells",float(CELLS))
 		mat.set_shader_parameter("showing",i==2)
 		paper.material = mat

@@ -2,7 +2,7 @@
 // beneath, so it darkens grass, stone and water alike without its own colour.
 shader_type spatial;
 render_mode unshaded, blend_mul, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-instance uniform float depth = .5;
+uniform float depth = .5;
 
 void fragment() {
 	float r = length(UV * 2. - 1.);

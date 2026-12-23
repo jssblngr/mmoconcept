@@ -3,12 +3,17 @@ extends Node3D
 const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
 const FaceShapes = preload("res://face_shapes.gd")
+const Looks = preload("res://looks.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
-# A body is bound to one skeleton, and the model of that skeleton carries its
-# clips (Character.RIGS). An elf is the human rig drawn taller; halflings have
-# their own rig and their own clips.
+# Two kinds of figure. Travellers, and residents who are human, are painted
+# (painted.gd): one figure each, body and clothes together, with its own clips.
+# The other residents are dressed from pieces (character.gd): a body is bound to
+# one skeleton, and the model of that skeleton carries its clips (RIGS). An elf
+# is that rig drawn taller; halflings and dwarves have their own.
+const PERSON := "human_m"    # who a figure is until told otherwise
 var model: Node3D
-var body := "human"
+var body := PERSON
+var painted := PERSON        # the painted figure, or "" for one made of pieces
 var rig := ""
 var player: AnimationPlayer
 var skeleton: Skeleton3D
@@ -28,6 +33,18 @@ var cape_bone := -1
 var cape_amount := 0.0
 var cape_yaw := 0.0
 
+# The engine complains if a figure's paint goes before the figure does, as it
+# would when the last one wearing it leaves.
+func _notification(what: int):
+	if what==NOTIFICATION_PREDELETE:
+		strip()
+
+func strip():
+	if is_instance_valid(skeleton):
+		for piece in skeleton.get_children():
+			if piece is MeshInstance3D:
+				piece.mesh = null
+
 func _ready():
 	shade = preload("res://daylight.gd").footing(self,.95)
 	mount()
@@ -42,19 +59,23 @@ func mount():
 	var stone := holding_stone()
 	var lit := torch_hand
 	torch_hand = ""
-	var working := tool
-	if working:
-		working.get_parent().remove_child(working)
+	var strung := bow!=null
+	bow = null
+	var in_hand := tool
+	if in_hand:
+		in_hand.get_parent().remove_child(in_hand)
 		tool = null
 	if model:
+		strip()
 		tree.free()
 		model.free()
 		stone_hand = null
+		dagger = null
 		torch = null
 		glow_strength = 0.0
 	rig = "" if painted else Character.RIGS[body]
 	if painted:
-		model = Painted.figure(painted,geared)
+		model = Painted.figure(painted,in_gear())
 	else:
 		model = Character.BODIES[rig].instantiate()
 		model.scale = Vector3.ONE*Character.DRAW[body]
@@ -64,14 +85,14 @@ func mount():
 	cape_bone = skeleton.find_bone("Cape")
 	cape_cloth = null
 	hood_cloth = null
+	mantle_cloth = null
 	crown = null
 	cloak_worn = ""
 	cloak_cloth = []
-	if painted and (geared or skin_shade or hair_shade):
-		Painted.tone(model,painted,geared,skin_shade,hair_shade)
-	if painted and face_shape:
-		FaceShapes.wear(skeleton.get_node("Outfit"),skeleton,painted,geared,face_shape)
-	if painted and geared:
+	if painted:
+		Painted.tone(model,painted,in_gear(),skin_shade,hair_shade)
+		FaceShapes.wear(skeleton.get_node("Outfit"),skeleton,painted,in_gear(),face_shape)
+	if in_gear():
 		var cut: String = attire[0] if attire else ""
 		if Painted.CLOAKS.has(cut):
 			cloak_cloth = Painted.cloak(painted,cut,skeleton)
@@ -81,6 +102,8 @@ func mount():
 			cape_cloth = Painted.cape(painted,skeleton)
 		if Painted.has_hood(painted):
 			hood_cloth = Painted.hood(painted,skeleton)
+		if Painted.has_mantle(painted):
+			mantle_cloth = Painted.mantle(painted,skeleton)
 		raise_hood(hood_up)
 	if not painted:
 		# The imported pieces are a library. One merged, dyed mesh is what draws.
@@ -114,8 +137,9 @@ func mount():
 			carry(held[item],item)
 	show_stone(stone)
 	show_torch(lit)
-	if working:
-		wield(working)
+	show_bow(strung)
+	if in_hand:
+		wield(in_hand)
 
 func blend(label: String, a: String, b: String):
 	graph.add_node(label,AnimationNodeBlend2.new())
@@ -172,12 +196,21 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	if painted:
 		if torch and not (tool and torch_hand=="Right"):
 			raise_torch(dt)
+			if torch_hand=="Left":
+				Painted.left_fist(self)
 		if tool:
 			raise_tool(dt)
+		if bow:
+			raise_bow(dt)
+			Painted.left_fist(self)
+		if acting:
+			acting.act(self,dt)
 		# Tail, ears, forearms and fingers are in the painted clips. Loose cloth
 		# is worked out here, so it answers to real steps, turns and stops.
 		if cape_cloth:
 			cape_cloth.advance(travel,rotation.y,dt)
+		if mantle_cloth:
+			mantle_cloth.advance(travel,rotation.y,dt)
 		for piece in cloak_cloth:
 			piece.advance(travel,rotation.y,dt)
 		if hood_cloth and hood_cloth.piece.visible:
@@ -189,6 +222,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		raise_torch(dt)
 	if tool:
 		raise_tool(dt)
+	if bow:
+		raise_bow(dt)
 	if cape_amount>0 and cape_bone>=0:
 		pose_mantle(travel,dt)
 		drape.apply(skeleton.get_node("Outfit"),skeleton,dt if fallen<=0 else 0.,cape_amount)
@@ -295,9 +330,6 @@ func arc_anchor() -> Vector3:
 	var hand := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
 	return model.transform * (hand * (Painted.tip(painted) if painted else Character.TIP[rig]))
 
-# A painted traveller stands in for body and clothes together, here and in the
-# studio only. Empty means the usual dressed body.
-var painted := ""
 var held := {"Sword":0.0,"Moonstone":0.0}
 var reach := {}
 
@@ -310,61 +342,74 @@ func strides() -> Array:
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
 
-func preview_painted(id: String):
-	if id==painted:
-		return
-	var stone := holding_stone()
-	var again := attire
-	attire = []
-	set_body("human")
-	clear_grip()
-	fern_preview = STANDARD
-	painted = id
-	skin_shade = ""
-	hair_shade = ""
-	face_shape = ""
-	stone_wanted = stone
-	rig = ""
-	attire = again
-	mount()
-	fit_stone()
-	redress_preview()
-
-# Painted travellers only: the outfit they were painted in, or the gear they carry.
-func wear_gear(on: bool):
-	if on==geared:
-		return
-	geared = on
-	if painted:
-		mount()
-		fit_stone()
-		redress_preview()
-
-# Painted travellers only: a shade of skin, scales or fur, and of hair or crest,
-# by name. An empty name is the way they were painted.
-func wear_shades(skin: String, hair: String):
-	skin_shade = skin
-	hair_shade = hair
-	if painted:
-		Painted.tone(model,painted,geared,skin,hair)
-
-# Painted travellers only: one of the face shapes, by name, or "" as painted.
-func wear_face(shape: String):
-	face_shape = shape
-	if painted:
-		FaceShapes.wear(skeleton.get_node("Outfit"),skeleton,painted,geared,shape)
-
-var face_shape := ""
-var skin_shade := ""
-var hair_shade := ""
+# Painted travellers have two looks: the outfit they were painted in, and the
+# gear they wear, which is the same person in shirt sleeves with dyes, a cloak
+# and a crown put on. The hooded traveller has only the one.
 var geared := false
 var crown: Node3D
 var cloak_worn := ""
 var cloak_cloth: Array[Painted.Cloth] = []  # The cloak they put on, and its long back.
+# What they chose about themselves (looks.gd), by name. "" is as painted.
+var skin_shade := ""
+var hair_shade := ""
+var face_shape := ""
+
+func in_gear() -> bool:
+	return geared and Painted.LIGHT.has(painted)
+
+func wear_gear(on: bool):
+	if on==geared:
+		return
+	var before := in_gear()
+	geared = on
+	if in_gear()!=before and is_inside_tree():
+		mount()
+		redress_preview()
+
+func wear_shades(skin: String, hair: String):
+	if skin==skin_shade and hair==hair_shade:
+		return
+	skin_shade = skin
+	hair_shade = hair
+	if painted and model:
+		Painted.tone(model,painted,in_gear(),skin,hair)
+
+func wear_face(shape: String):
+	if shape==face_shape:
+		return
+	face_shape = shape
+	if painted and model:
+		FaceShapes.wear(skeleton.get_node("Outfit"),skeleton,painted,in_gear(),shape)
+
+func wear_look(chosen: Dictionary):
+	wear_shades(chosen.get("Skin",""),chosen.get("Hair",""))
+	wear_face(chosen.get("Face",""))
+
+func own_choice(part: String) -> String:
+	return {"Skin":skin_shade,"Hair":hair_shade,"Face":face_shape}[part]
+
+# Shirt, trousers, boots, cloak and crown over the geared figure.
+func fit_gear(cut: String, head: String, shirt: String, pants: String, boots: String):
+	if cloak_worn!=(cut if Painted.CLOAKS.has(cut) else ""):
+		mount()
+	Painted.dye(model,shirt,pants,boots,.028*stature() if cloak_worn else 0.)
+	if (head!="")!=(crown!=null):
+		if crown:
+			crown.free()
+			crown = null
+		else:
+			crown = Painted.crown(painted,skeleton)
+	wearing.append("Gear")
+	if cloak_worn:
+		wearing.append(CUTS[cloak_worn])
+	if crown:
+		wearing.append("Circlet")
 
 var stone_wanted := false
+var acting                     # voyage/manners.gd, for people with something to do
 var cape_cloth: Painted.Cloth  # The cape that is part of a painted figure.
 var hood_cloth: Painted.Cloth  # Its raised hood, hidden while the hood is down.
+var mantle_cloth: Painted.Cloth  # A shoulder mantle worn over the cape.
 var hood_up := false
 
 func raise_hood(raised: bool):
@@ -392,6 +437,9 @@ func hold(item: String, holding: bool, immediate := false):
 		reach[item] = motion
 		motion.tween_method(carry.bind(item),held[item],amount,.24)
 		motion.finished.connect(func(): reach.erase(item))
+	else:
+		# The fist stays closed, but what is in it may have changed.
+		carry(amount,item)
 
 func carry(amount: float, item: String):
 	held[item] = amount
@@ -399,8 +447,38 @@ func carry(amount: float, item: String):
 		return
 	for clip in CLIPS:
 		tree.set("parameters/"+clip+item+"/blend_amount",amount)
-	# A torch in the right hand takes the sword's place in the same closed fist.
-	skeleton.get_node(item).visible = amount>.6 and not (item=="Sword" and torch_hand=="Right")
+	var shown: bool = amount>.6 and torch_hand!=Painted.HOLDS[item] and not (item=="Sword" and tool)
+	skeleton.get_node(item).visible = shown and (item!="Sword" or weapon=="Sword")
+	if item=="Sword":
+		show_dagger(shown and weapon=="Dagger")
+
+# What a painted traveller carries in the right hand: Sword, Dagger or nothing.
+# Only a picture; what a swing does is the same (encounter.gd).
+var weapon := "Sword"
+var dagger: BoneAttachment3D
+
+func arm(next: String):
+	if next!=weapon:
+		weapon = next
+		redress_preview()
+		carry(held.Sword,"Sword")
+
+func show_dagger(shown: bool):
+	if not shown and not is_instance_valid(dagger):
+		return
+	if not is_instance_valid(dagger):
+		dagger = BoneAttachment3D.new()
+		dagger.name = "Dagger"
+		skeleton.add_child(dagger)
+		dagger.bone_name = "HandR"
+		var blade := MeshInstance3D.new()
+		blade.mesh = preload("res://voyage/dagger.gd").model()
+		dagger.add_child(blade)
+		blade.position = Painted.grip(painted)
+		blade.scale = Vector3.ONE*Painted.CAST[painted].hand
+		if torch_hand:
+			blade.layers = 2
+	dagger.visible = shown
 
 # Wearable cuts by mantle id. Residents' own cuts keep their names for the map.
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
@@ -415,10 +493,10 @@ const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
 # The Healer's white is unbleached well linen: pale, never paper white.
 const LINEN := "eee7d6"
 # Residents: wool, hair, skin, and body.
-const RESIDENTS = {"host": ["994229","dbb384","a55836","human"], "loom": ["974160","332023","864528","human"],
-	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human"],
-	"care": ["d4c990","c5bda4","ad6241","human"]}
-const LOOKS = {"human": {"skin":"c98a68","hair":"3b2418"}, "elf": {"skin":"d9a98a","hair":"aaa49a"},
+const RESIDENTS = {"host": ["994229","dbb384","a55836","human_m"], "loom": ["974160","332023","864528","human_f"],
+	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human_m"],
+	"care": ["d4c990","c5bda4","ad6241","human_f"]}
+const LOOKS = {"elf": {"skin":"d9a98a","hair":"aaa49a"},
 	"halfling_m": {"skin":"d39a76","hair":"7a4a26"}, "halfling_f": {"skin":"e0ab8c","hair":"a8552a"},
 	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
 const Tailoring = preload("res://tailoring.gd")
@@ -562,26 +640,35 @@ func clear_grip():
 	drawing_blade = false
 	trial_hood = false
 
+# Who was there before a wardrobe preview, to go back to: [body, plain].
+var beneath := []
+
 func preview_fern(mode: int):
+	if mode==STANDARD:
+		if fern_preview:
+			set_body(beneath[0],beneath[1])
+		return
+	if not fern_preview:
+		beneath = [body,painted==""]
 	var again := attire
 	attire = []
-	set_body("human")
+	if painted or body!=Character.FRAME:
+		shape(Character.FRAME,true)
 	clear_grip()
 	fern_preview = mode
 	model.scale = Vector3.ONE*preview_scale()
 	shade.scale = Vector3.ONE*lerpf(1.0,preview_scale(),.6)
-	if mode:
-		Fern.bind_fingers(skeleton)
-		var fit := Fern.variant(STYLES[mode])
-		# Tide's loose curls and ribbon use shorter sections of the same spring chains.
-		if fit.parts.has("DrapedPlaits") or mode in [TIDE_CONCEPT,TIDE_GEAR]:
-			braids = BraidMotion.new(skeleton)
-		if paired_preview():
-			outfit_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
-		for bone in fit.arms:
-			arm_offsets[skeleton.find_bone(bone)] = fit.arms[bone]
-		fit_arms()
-		set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
+	Fern.bind_fingers(skeleton)
+	var fit := Fern.variant(STYLES[mode])
+	# Tide's loose curls and ribbon use shorter sections of the same spring chains.
+	if fit.parts.has("DrapedPlaits") or mode in [TIDE_CONCEPT,TIDE_GEAR]:
+		braids = BraidMotion.new(skeleton)
+	if paired_preview():
+		outfit_motion = preload("res://elf_motion.gd").new(skeleton,fit.skin)
+	for bone in fit.arms:
+		arm_offsets[skeleton.find_bone(bone)] = fit.arms[bone]
+	fit_arms()
+	set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
 	fit_stone()
 	if again:
 		dress.callv(again)
@@ -590,6 +677,9 @@ func preview_fern(mode: int):
 		var lit := torch_hand
 		show_torch("")
 		show_torch(lit)
+	if bow:
+		show_bow(false)
+		show_bow(true)
 
 # What the character is wearing, by piece. Tests and the healing glow read this.
 var wearing: Array = []
@@ -602,80 +692,85 @@ var look: Array = []
 
 func outfit_from(book):
 	var w = book.worn
+	# A body tried on for a while (coast.gd J) has a look of its own.
+	if body==book.body:
+		wear_look(book.look)
+	wear_gear(book.geared)
 	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood)
 
-# Development and residents: change the body under the same clothes.
-func set_body(next: String):
-	if (next==body and not painted) or not Character.BODIES.has(next):
+# Another body, keeping what is worn and held: a painted figure, or one made of
+# pieces for a name only those have. plain asks for the one made of pieces.
+func set_body(next: String,plain := false):
+	var pieces: bool = Character.BODIES.has(next) and (plain or not Painted.CAST.has(next))
+	if (next==body and pieces==(painted=="") and not fern_preview) or not (pieces or Painted.CAST.has(next)):
 		return
-	shape(next)
+	shape(next,pieces)
 	var again := attire
 	attire = []
 	if again.size():
 		dress.callv(again)
 
-func shape(next: String):
+func shape(next: String,plain := false):
 	var stone := holding_stone()
-	var leaving := painted!=""
-	body = next
-	painted = ""
+	var other := painted!="" or not plain
 	clear_grip()
-	fern_preview = 0
-	fit_stone()
+	if next!=body:
+		skin_shade = ""
+		hair_shade = ""
+		face_shape = ""
+	body = next
+	painted = "" if plain else next
+	fern_preview = STANDARD
+	stone_wanted = stone
+	if not plain:
+		rig = ""
 	if is_inside_tree():
+		if not other:
+			fit_stone()
 		mount()
-		if leaving:
+		if other:
 			show_stone(stone)
+			fit_stone()
+
+func own_look(cut: String) -> Array:
+	return look if look and cut!="" else RESIDENTS.get(cut,[])
+
+# The body a resident's cut calls for. Before they are in the tree this saves
+# bringing in a model only to change it. Those who are not human are still made
+# of pieces.
+func suit(cut: String):
+	var resident := own_look(cut)
+	if not resident:
+		return
+	var plain: bool = Character.BODIES.has(resident[3])
+	if body!=resident[3] or plain!=(painted==""):
+		shape(resident[3],plain)
 
 func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false):
 	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes]
 	if attire==next:
 		return
-	var changed := attire.size()>0 and attire.slice(0,5)!=next.slice(0,5)
 	attire = next
+	var resident := own_look(cut)
+	if resident and not fern_preview:
+		suit(cut)
 	if painted:
-		# Putting something on or taking it off shows the gear rather than the painting.
-		if changed and not geared:
-			geared = true
-			mount()
-			fit_stone()
 		wearing = ["Painted"]
 		hooded = false
-		if geared:
-			if cloak_worn!=(cut if Painted.CLOAKS.has(cut) else ""):
-				mount()
-				fit_stone()
-			Painted.dye(model,shirt,pants,boots,.028*stature() if cloak_worn else 0.)
-			if (head!="")!=(crown!=null):
-				if crown:
-					crown.free()
-					crown = null
-				else:
-					crown = Painted.crown(painted,skeleton)
-			wearing.append("Gear")
-			if cloak_worn:
-				wearing.append(CUTS[cloak_worn])
-			if crown:
-				wearing.append("Circlet")
-		var armed := shirt!="npc" and not blade_stowed
-		hold("Sword",armed or torch_hand=="Right")
+		if in_gear():
+			fit_gear(cut,head,shirt,pants,boots)
+		var armed := shirt!="npc" and weapon!="" and not blade_stowed and not tool and not bow
+		# The hand that carries a blade also closes round a torch or a tool.
+		var busy: bool = torch_hand=="Right" or tool!=null
+		hold("Sword",armed or busy,busy)
 		if armed and torch_hand!="Right":
-			wearing.append("Sword")
+			wearing.append(weapon)
+		skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident) if resident else null
 		return
-	var resident: Array = look if look and cut!="" else RESIDENTS.get(cut,[])
-	if resident and body!=resident[3]:
-		shape(resident[3])
 	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	if not Character.FINE.has(body) and skeleton.has_node("Blade"):
 		skeleton.get_node("Blade").free()
-	if body=="human_new":
-		hooded = false
-		fit_mantle(0)
-		wearing = ["HumanNew", "Sword"]
-		outfit.mesh = Character.fixed_human()
-		outfit.skin = Character.skin("human")
-		return
 	if Character.FINE.has(body):
 		# A fine-detail trial body is one fixed outfit; only the sword comes and goes.
 		fit_mantle(1)
@@ -691,7 +786,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 			blade.skeleton = NodePath("..")
 		blade.mesh = Character.fine(body,"Sword")
 		blade.skin = outfit.skin
-		blade.visible = shirt!="npc" and torch_hand!="Right" and not tool
+		blade.visible = shirt!="npc" and torch_hand!="Right" and not tool and not bow
 		return
 	var style: String = STYLES[fern_preview]
 	var mantle: String = CUTS.get(cut,"")
@@ -705,8 +800,8 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		outfit_motion.set_cut(mantle if fitted else "")
 	# Ember and Dusk reach past the knee. Short shoulder cuts carry less swing.
 	fit_mantle(1.0 if mantle in ["Ember","Dusk","Stars","Rust","Aster"] else .38 if mantle else 0.0)
-	var names := ["Skin","Fists" if torch_hand=="Left" and Character.has_piece(body,"Fists") else "Hands","Eyes","Lashes","Brows"]
-	var palette: Dictionary = LOOKS[body].duplicate()
+	var names := ["Skin","Fists" if (torch_hand=="Left" or bow) and Character.has_piece(body,"Fists") else "Hands","Eyes","Lashes","Brows"]
+	var palette: Dictionary = LOOKS.get(body,{}).duplicate()
 	var top: Color = Tailoring.DYES.get(shirt,Color("8e7652"))
 	names.append("Linen" if shirt=="white" else "Tunic")
 	if shirt=="white":
@@ -732,7 +827,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		names.append("Cuffs")
 	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
 		names.append("Beard")
-	if shirt!="npc" and torch_hand!="Right" and not tool and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
+	if shirt!="npc" and torch_hand!="Right" and not tool and not bow and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")
 	if head!="" and not hooded:
 		names.append("Circlet")
@@ -854,7 +949,6 @@ var _mount: BoneAttachment3D
 var _raised := 0.0
 const REACHES := Vector3(.15,-.02,-.33)   # from the shoulder: out, up, ahead
 const RAISE := 5.0
-var left_fist := {}        # painted: the left fingers closed, by bone
 
 func show_torch(hand: String):
 	if hand==torch_hand:
@@ -875,7 +969,7 @@ func show_torch(hand: String):
 		torch.scale = Vector3.ONE*lerpf(1.0,Painted.CAST[painted].hand if painted else Character.HAND[rig],.7)
 		_mount.visible = hand=="Left" or not tool
 		_raised = 0.0
-	if fern_preview:
+	if fern_preview and not painted:
 		if hand=="Left":
 			grip.L = 1.0
 			Fern.left_fist(skeleton)
@@ -883,15 +977,14 @@ func show_torch(hand: String):
 			grip.L = 0.0
 			set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
 			set_grip("Sword",true,true)
-	if painted:
-		# Put by with the sword stowed, the hand opens at once: no blade between.
-		if before=="Right" and blade_stowed:
-			hold("Sword",false,true)
-		carry(held.Sword,"Sword")
-		if hand=="Left":
-			left_fist = Painted.left_fist(player,skeleton)
+	# Put by with the sword stowed, the hand opens at once: no blade between.
+	if painted and before=="Right" and blade_stowed:
+		hold("Sword",false,true)
 	shade_from_fire(hand!="")
 	redress_preview()
+	if painted and tree:
+		for item in held:
+			carry(held[item],item)
 
 # Through the closed fist, where the sword's grip goes.
 func seat_torch():
@@ -925,7 +1018,8 @@ func raise_torch(dt: float):
 
 # One arm held out: from the shoulder to there (out, up, ahead), with what is
 # in the fist pointing along stands. Both are in the way the traveller faces.
-func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
+# The elbow goes toward sags.
+func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float,sags:=Vector3(.35,-1,.15)):
 	var hand := skeleton.find_bone("Hand"+side)
 	var elbow := skeleton.get_bone_parent(hand)
 	var arm := skeleton.get_bone_parent(elbow)
@@ -942,7 +1036,7 @@ func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
 	var reach := clampf(goal.length(),absf(a-b)+.01,(a+b)*.97)
 	var along := goal.normalized()
 	# The elbow hangs below the line from shoulder to hand, a little outward.
-	var hang := turn*Vector3(.35*out,-1,.15)
+	var hang := turn*Vector3(sags.x*out,sags.y,sags.z)
 	hang = (hang-along*hang.dot(along)).normalized()
 	var cosine := clampf((a*a+reach*reach-b*b)/(2.0*a*reach),-1,1)
 	var bent := upper.origin+(along*cosine+hang*sqrt(1.0-cosine*cosine))*a
@@ -961,9 +1055,6 @@ func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float):
 	turn_bone(elbow,upper_turn.inverse()*lower_turn,amount)
 	turn_bone(hand,lower_turn.inverse()*palm_turn,amount)
 	if painted:
-		if side=="L":
-			for bone in left_fist:
-				turn_bone(bone,left_fist[bone],amount)
 		Painted.twist(skeleton,side)
 
 # ------------------------------------------------------------ a tool at work
@@ -997,6 +1088,54 @@ func raise_tool(_dt: float):
 	var high := tool_pose.x
 	var lean := tool_pose.y*PI*.5
 	hold_out("R",Vector3(.14,lerpf(-.24,.36,high),lerpf(-.38,-.16,high)),Vector3(.05,cos(lean),-sin(lean)-.02),amount)
+
+# ------------------------------------------------------------ a bow
+# In the left hand in place of the sword (bow.gd, archery.gd). There is no clip
+# for drawing one: the arms are held out in code over whatever the body does.
+var bow: Node3D
+var bow_drawn := -1.0        # how far the string is back, 0 to 1; below 0 at rest
+var bow_loaded := false
+var _bow_mount: BoneAttachment3D
+var _bow_up := 0.0
+
+func show_bow(out: bool):
+	if out==(bow!=null):
+		return
+	if _bow_mount and is_instance_valid(_bow_mount):
+		_bow_mount.free()
+	_bow_mount = null
+	bow = null
+	if out and skeleton:
+		_bow_mount = BoneAttachment3D.new()
+		skeleton.add_child(_bow_mount)
+		_bow_mount.bone_name = "HandL"
+		bow = preload("res://bow.gd").new()
+		_bow_mount.add_child(bow)
+		bow.position = fist()*Vector3(-1,1,1)
+		bow.scale = Vector3.ONE*lerpf(1.0,Painted.CAST[painted].hand if painted else Character.HAND[rig],.7)
+		_bow_up = 0.0
+	if fern_preview and not painted:
+		grip.L = 1.0 if bow else 0.0
+		if bow:
+			Fern.left_fist(skeleton)
+		else:
+			set_grip("Moonstone",stone_hand!=null and stone_hand.visible,true)
+	redress_preview()
+
+# Up quickly, down in its own time, so the end of a shot is seen.
+func raise_bow(dt: float):
+	_bow_up = move_toward(_bow_up,1.0 if bow_drawn>=0 else 0.0,dt*(7.0 if bow_drawn>=0 else 3.0)) if dt>0 else float(bow_drawn>=0)
+	var amount: float = smoothstep(0,1,_bow_up)*(1.0-float(tree.get("parameters/Down/blend_amount")))
+	if amount<=.001:
+		bow.draw_to(Vector3.ZERO,0,false)
+		return
+	var back := maxf(0,bow_drawn)
+	hold_out("L",Vector3(-.10,.03,-.50),Vector3(-.16,1,0),amount)
+	hold_out("R",Vector3(-.16,.06,lerpf(-.33,-.10,back)),Vector3(0,.3,-1),amount,Vector3(1,.05,.5))
+	var left := skeleton.get_bone_global_pose(skeleton.find_bone("HandL"))
+	var right := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
+	var fingers: Vector3 = (left*bow.transform).affine_inverse()*(right*fist())
+	bow.draw_to(fingers,amount if bow_drawn>=0 else 0.0,bow_loaded)
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))

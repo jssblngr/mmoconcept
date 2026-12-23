@@ -37,6 +37,10 @@ class Session:
 	var command_budget := 20.0
 	var strikes := 0
 	var befriended := -FRIEND_GAP
+	# Their traveller who has not landed yet (world.gd passenger), and when the
+	# passage was last written down.
+	var passenger
+	var logged := -FRIEND_GAP
 
 var coast
 var world
@@ -132,6 +136,7 @@ func start(args):
 			vault.prune_backups(settings.values.backup_keep)
 	last_backup = Time.get_ticks_msec()
 	world = World.new(coast.motion,vault.characters_dir())
+	world.dev = dev
 	world.clock.start(args)
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -524,6 +529,7 @@ func depart(peer: int):
 		log_line("Signed out %s #%d" % [s.account.name,peer])
 
 func release(s: Session):
+	disembark(s)
 	if s.who and by_character.get(s.who)==s.peer:
 		log_line("Depart "+s.who)
 		by_character.erase(s.who)
@@ -561,7 +567,8 @@ func send_characters(s: Session):
 		if world.people.has(who):
 			data = world.people[who].book.record()
 		if data:
-			list.append({"name":who,"profession":data.get("profession","Traveller"),"worn":data.get("worn",{}),"hood":data.get("hood",false)})
+			list.append({"name":who,"profession":data.get("profession","Traveller"),"worn":data.get("worn",{}),"hood":data.get("hood",false),
+				"aboard":not World.Wardrobe.passage(data.get("voyage",{})).is_empty()})
 	send(s.peer,Protocol.S_CHARACTERS,{"account":s.account.display,"characters":list,"limit":settings.values.characters_per_account,"server":settings.values.name})
 
 func receive(peer: int,bytes: PackedByteArray):
@@ -579,7 +586,7 @@ func receive(peer: int,bytes: PackedByteArray):
 		if steer.is_empty():
 			return strike(s)
 		if s.who and world.people.has(s.who):
-			world.steer(world.people[s.who],steer[0],steer[1],steer[2])
+			world.steer(world.people[s.who],steer[0],steer[1],steer[2],steer[3])
 		return
 	if bytes[0]!=Protocol.C_JSON or s.command_budget<1:
 		return strike(s)
@@ -627,6 +634,10 @@ func handle(s: Session,msg: Array):
 			send_characters(s)
 		"enter":
 			enter(s,text_arg(msg,1))
+		"passage":
+			sailed(s,msg)
+		"land":
+			land(s,text_arg(msg,1))
 		"leave":
 			release(s)
 			s.gate_tick = world.tick
@@ -662,7 +673,7 @@ func handle(s: Session,msg: Array):
 			strike(s)
 
 func enter(s: Session,who: String):
-	if s.who:
+	if s.who or s.passenger:
 		return
 	if vault.owners.get(who,"")!=s.account.id:
 		send(s.peer,Protocol.S_NOTICE,["enter","That traveler is not on this account."])
@@ -672,6 +683,19 @@ func enter(s: Session,who: String):
 		if other:
 			close(other.peer,"elsewhere","You signed in from another place.")
 			release(other)
+	for other in sessions.values():
+		if other!=s and other.passenger and other.passenger.who==who:
+			close(other.peer,"elsewhere","You signed in from another place.")
+			release(other)
+	# Someone new is still at sea (0.58), on their own machine and not in the
+	# world, so they take up no place in it.
+	var newcomer = world.passenger(who,s.account.id)
+	if newcomer:
+		s.passenger = newcomer
+		s.gate_tick = world.tick
+		log_line("Aboard %s (%s) #%d" % [who,s.account.name,s.peer])
+		send(s.peer,Protocol.S_VOYAGE,{"name":who,"voyage":newcomer.book.voyage})
+		return
 	if by_character.size()>=settings.values.max_players:
 		send(s.peer,Protocol.S_NOTICE,["enter","The world is full right now. Try again soon."])
 		return
@@ -686,6 +710,41 @@ func enter(s: Session,who: String):
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	herald(who)
 	roster_dirty = true
+
+# How far a newcomer's passage has got: a bookmark for next time and a sign that
+# somebody is there. Nothing aboard is worth anything ashore, so what it says is
+# only checked for sense (wardrobe.gd passage).
+func sailed(s: Session,msg: Array):
+	if not s.passenger:
+		return
+	var at := {}
+	if msg.size()==5:
+		at = World.Wardrobe.passage({"stage":msg[1],"sex":msg[2],"people":msg[3],"rats":msg[4]})
+	if not at:
+		return strike(s)
+	s.gate_tick = world.tick
+	if world.tick-s.logged>=FRIEND_GAP and world.sail_on(s.passenger,at):
+		s.logged = world.tick
+
+# Down the gangway. Who they are is one of the bodies a traveller may have, once
+# and for good; what they carry ashore is the same for everyone.
+func land(s: Session,body: String):
+	if not s.passenger:
+		return
+	var who: String = s.passenger.who
+	if not World.Wardrobe.chosen(body):
+		return strike(s)
+	if not world.land(s.passenger,body):
+		send(s.peer,Protocol.S_NOTICE,["enter","The server could not save that traveler."])
+		return disembark(s)
+	log_line("Landed %s, %s" % [who,body])
+	disembark(s)
+	enter(s,who)
+
+func disembark(s: Session):
+	if s.passenger:
+		s.passenger = null
+		s.gate_tick = world.tick
 
 func act(s: Session,g,number: int,verb: String,id: String,key: String):
 	if number<=g.request:

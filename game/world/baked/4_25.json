@@ -313,11 +313,13 @@
 		[914.445,4842.162,1.004],
 		[913.692,4843.135,0.944],
 		[912.627,4843.686,1.17],
-		[911.444,4844.068,0.99]
+		[911.444,4844.068,0.99],
+		[908.0,4927.26,0.755]
 	],
-	"groups": [5,3,1,1,1,2,5],
+	"groups": [5,3,1,1,1,2,5,1],
 	"dens": [
-		{"name":"NorthBeachCrabs2","creature":"crab","count":3,"at":[904.0,4910.0],"variant":"shingle_crab: 4, cove_crab: 1"}
+		{"name":"NorthBeachCrabs2","creature":"crab","count":3,"at":[904.0,4910.0],"variant":"shingle_crab: 4, cove_crab: 1"},
+		{"name":"Beach4_25f","creature":"piper","count":7,"at":[899.5,4836.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [],

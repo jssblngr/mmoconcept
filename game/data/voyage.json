@@ -1,0 +1,304 @@
+{
+	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage.",
+	"ship": "Marigold",
+	"rats": 5,
+	"pay": 4,
+	"captain": {
+		"name": "Hesper Rudd",
+		"title": "Master of the {ship}",
+		"look": {
+			"body": "human_f",
+			"wool": "2f4358",
+			"hair": "a9a39a",
+			"skin": "b98362"
+		},
+		"early": "Morning. You’ll have salt in your eyes and wool in your mouth, I expect. Get yourself seen to below first: washroom, breakfast, barber. Then come and find me.",
+		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and we’ll raise the islands before dark. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",
+		"yes": "I’ll see to them",
+		"how": "I’ve never held one",
+		"learn": "Nobody has, until they do. Walk at the thing you want to hit and keep walking. Your arm does the rest. Mind your balance: swing yourself silly and you’ll have nothing left to stand up with.",
+		"given": "Take this. It was my mother’s letter opener. {rats} of them, down in the hold. Go forward past the barber until you run out of ship, and take the stair down. Come back when it’s quiet.",
+		"waiting": "The hold’s right at the bottom of her. Below, forward past the barber, and down again. Follow the squeaking. {rats} rats, and I’ll want to hear nothing at all when you’re done.",
+		"done": "I heard. Or I stopped hearing, which is better. Here, {pay} glints, and keep the dagger. You’ll want both where you’re going. Now get your head down. I’ll have us alongside by the time you’re up.",
+		"thanks": "Thank you, Captain",
+		"rest": "Bunk. Below. You’re asleep on your feet, and I need this deck clear to bring her in.",
+		"port": "{netting}, as promised. Mind the plank, it’s older than I am. And look at yourself in a glass before you go. What the islands see when you step off is what they’ll remember.",
+		"hooded": "Hood down on my deck, whoever you are this time. I like to see who I’m giving orders to. Settle on a face and bring it up here.",
+		"jokes": {
+			"short": "I’d been feeding somebody a good deal taller, going by the cloak. Stilts, was it?",
+			"even": "About the size I’d guessed, too.",
+			"tall": "And that cloak hid how tall you were. Mind the rigging."
+		},
+		"asks": {
+			"What are the islands like?": "Small, green, and fuller than they look. Start in the town. Talk to people. Somebody will teach you something, and somebody will feed you, and it’s often the same somebody."
+		}
+	},
+	"barber": {
+		"name": "Plash",
+		"title": "Barber",
+		"body": "thoom_f",
+		"early": "Not yet, dear. I cut what’s there, and you haven’t decided what’s there. Go and have your breakfast.",
+		"hello": "Sit, sit. The islands by evening, and you with a head like a gull’s nest. I assume. Hood down, please. I’ve never had a hair in my life, which is why I’m so careful with other people’s.",
+		"trim": "Tidy me up",
+		"style": "Choose hair and skin",
+		"later": "To come",
+		"done": "There. Look at that. You’ve been in there the whole time. <joke> Now, up on deck with you. The captain likes to see who she’s been feeding, and she’s asked for you twice.",
+		"again": "Back again? It hasn’t grown. I checked.",
+		"hooded": "Oh, you’ve gone back in. And after all that work. Well, whoever comes out next, I expect it’ll suit them as well.",
+		"jokes": {
+			"short": "But where did the rest of you go? Were you on stilts under that? I’ll lower the chair.",
+			"even": "And just the size I’d thought, which never happens.",
+			"tall": "And that cloak hid how tall you were. I shall need a box to stand on."
+		},
+		"asks": {
+			"You cut hair?": "And beards, and the odd ear, once. I put it back. You’d never know, unless you talked to him from the left."
+		}
+	},
+	"people": {
+		"human": {
+			"one": "a human",
+			"build": "even",
+			"name": "Wren Tolley",
+			"title": "Going out to family",
+			"hello": "Hold still, the light’s poor. That’s a human chin, or it’s a very good copy. I’ve had one myself for years. Are you one of us, under there?",
+			"sure": "Thought so. It’s the way you looked at the porridge.",
+			"knew": "Go and get that hair seen to. Plash is through the door forward, on the right. You’ll be fine. We usually are.",
+			"again": "Well, there you are. I was right about the chin.",
+			"jokes": {
+				"short": "Hang on. Were you on stilts under that cloak?",
+				"even": "You’re exactly as tall as your cloak. I don’t know why I was expecting a surprise.",
+				"tall": "Wow. That cloak sure hid how tall you were!"
+			},
+			"wish": "It’s a shame you can’t put it back on. I was almost sure there was a human under there. I’d have bet my porridge.",
+			"back": "Oh, the hood’s up again. Are we starting over? I’d like another go at the chin, if we’re starting over. Are you one of us?",
+			"talk": [
+				"Whoever it is, they walk like they’re late for something. Human. I’d put a spoon on it.",
+				"My cousin says there’s work on the islands. My cousin says a lot of things."
+			],
+			"asks": {
+				"What are your people like?": "Curious, mostly. We’ll live anywhere and complain about the weather there. Nobody expects anything in particular of us, and that’s the best part."
+			}
+		},
+		"elf": {
+			"one": "an elf",
+			"build": "tall",
+			"name": "Ilen",
+			"title": "Going out to listen",
+			"hello": "You stood in the door and listened before you came in. Hardly anybody does. Turn your head a little. Is that the point of an ear, holding the wool up? Are you an elf?",
+			"sure": "I hoped so. I’ve had nobody to be quiet with since the harbour.",
+			"knew": "The barber is forward, on the right. Sit still for her. She talks so that you will.",
+			"again": "You look more like yourself. It suits you.",
+			"jokes": {
+				"short": "Your voice came from so high up, under the hood. What were you standing on?",
+				"even": "The same height with the hood or without it. That’s rare. People mostly shrink when you look at them.",
+				"tall": "So that cloak was hiding how tall you were. It must have been tired by evening."
+			},
+			"wish": "I’m sorry it’s back on its peg. If you could only put it on again. I was almost certain I’d heard ears under there, and I’m not often wrong about ears.",
+			"back": "Hood up. Good. I listen better when there’s less to see. Say something, and I’ll tell you if it’s an elf who said it.",
+			"talk": [
+				"The one in the hood is listening to us. Good evening, one in the hood.",
+				"Hear that? The ship has stopped arguing with the wind."
+			],
+			"asks": {
+				"What are your people like?": "Patient, until we aren’t. We remember songs, and where the path used to go. We’re not as tall as we stand."
+			}
+		},
+		"dwarf": {
+			"one": "a dwarf",
+			"build": "short",
+			"name": "Keth Undermantle",
+			"title": "Going out to dig",
+			"hello": "Low beam, that door. Everybody hits it. You didn’t. So either you’re careful or you’re built sensibly. Let’s have a look in there. Dwarf, are you?",
+			"sure": "Ha! I said so. I said so before you sat down.",
+			"knew": "Go on forward and get a trim. Not too much off. It took you years.",
+			"again": "There’s the face. Good solid work, that.",
+			"jokes": {
+				"short": "Stilts! You were on stilts in there! It’s a good height, mind. Nothing wrong with that height.",
+				"even": "Same size out as in. That’s honest packing, that is.",
+				"tall": "Stone and timber, where were you keeping the rest of you? That cloak hid a whole upstairs."
+			},
+			"wish": "Pity you can’t put it back on. I’d have sworn there was a dwarf in there. I did swear it, out loud, for money.",
+			"back": "Cloak’s back on! Nobody touch the wager. The wager’s live. Now then. Dwarf, are you?",
+			"talk": [
+				"Look at the boots on that one. You can’t hide boots. That’s a dwarf, that is.",
+				"Bread’s stale. I like it stale. You know where you are with it."
+			],
+			"asks": {
+				"What are your people like?": "We finish things. It’s not a gift, it’s just that we can’t sleep otherwise. You’ll never want for a wall, or an opinion."
+			}
+		},
+		"halfling": {
+			"one": "a halfling",
+			"build": "short",
+			"name": "Tansy Pell",
+			"title": "Going out for the food",
+			"hello": "That is a great deal of cloak. There could be one of anybody in there, or two of us, one on the other’s shoulders. I’m only asking because there’s cheese. Are you a halfling?",
+			"sure": "Oh, good. Shove up. I’ll save you the end piece.",
+			"knew": "The barber’s through there, on the right. Take some cheese. Take some for her as well.",
+			"again": "I knew it wasn’t two of us. I had a bun on it, too.",
+			"jokes": {
+				"short": "Who was holding up the top half of that cloak? Was it stilts? Can I have a go?",
+				"even": "Just the one of you, and you fit your cloak. Well. I suppose somebody has to.",
+				"tall": "Oh, you go on for ages! That cloak never said. What’s on the high shelf? Is it buns?"
+			},
+			"wish": "It’s too bad you can’t put your cloak back on. I was almost sure there was a halfling under there! I’d saved you the end piece and everything.",
+			"back": "It’s the cloak again! Don’t tell me. Don’t tell me. There’s cheese riding on this. Halfling?",
+			"talk": [
+				"If it goes for the cheese first, it’s one of ours.",
+				"They say there’s an inn. They say there’s an inn with a cook."
+			],
+			"asks": {
+				"What are your people like?": "Small, quick and hard to keep out of a kitchen. We’ve never started a war. We’ve sat out several, with sandwiches."
+			}
+		},
+		"zo": {
+			"one": "a Zo",
+			"build": "tall",
+			"name": "Oru",
+			"title": "Going out to walk",
+			"hello": "The deck creaks when I cross it. It creaked for you as well, a little. Nobody else noticed. Stand up straight in there and let me see how much of you there is. Are you {people}?",
+			"sure": "Then there are two of us to hold the table down. Good.",
+			"knew": "Forward, on the right. Mind your head. Then mind it again.",
+			"again": "Now I can see your eyes. That’s better manners all round.",
+			"jokes": {
+				"short": "There was a great deal of cloak, and very little of you. Were you on stilts? You balanced well.",
+				"even": "You and the cloak are the same length. It was cut for you, or you were cut for it.",
+				"tall": "That cloak hid how tall you are. You may stop bending your knees now."
+			},
+			"wish": "It is a pity you cannot put it back on. I was nearly certain there was {people} under there. I had made room on the bench. It was a lot of room.",
+			"back": "You have gone back in. I will guess again, slowly. There is no hurry. Are you {people}?",
+			"talk": [
+				"The stranger does not stoop. I like that. It may be one of mine.",
+				"I am told the islands have hills. I will be the judge of that."
+			],
+			"asks": {
+				"What are your people like?": "Large. After that, all different, but nobody waits to find out. We walk a long way and carry the ones who can’t."
+			}
+		},
+		"thoom": {
+			"one": "a Thoom",
+			"build": "short",
+			"name": "Rill",
+			"title": "Going out for the ponds",
+			"hello": "You haven’t blinked since you came in. Nor have I. It’s restful, isn’t it? And there’s a damp sort of shine on you, or that’s the lamp. Are you {people}?",
+			"sure": "I thought I heard rain in your voice. Welcome.",
+			"knew": "Plash is one of ours as well. Forward, on the right. She’ll say she isn’t pleased to see you. She is.",
+			"again": "Ah. Yes. That’s the face I heard.",
+			"jokes": {
+				"short": "You came up to there, and now you come up to here. Was it stilts? I was going to ask, but you never blinked.",
+				"even": "The same height wet or dry, hood or no hood. How tidy.",
+				"tall": "Look how far up you go. That cloak kept it very quiet. Is it drier up there?"
+			},
+			"wish": "It’s too bad you can’t put the cloak back on. I was almost sure there was {people} under it, and I’d have been so pleased with myself.",
+			"back": "Hood’s up. Don’t blink. Let me see if I can do this again. Are you {people}?",
+			"talk": [
+				"Somebody new. Hold your breath and count. If they can do it longer, they’re ours.",
+				"I can smell fresh water already. A day off yet. Reeds, too."
+			],
+			"asks": {
+				"What are your people like?": "We like the edge of things. Banks, dusk, the end of a pier. We sing when it rains, and we’re usually right about when."
+			}
+		},
+		"fen": {
+			"one": "a Fen",
+			"build": "even",
+			"name": "Sedge",
+			"title": "Going out, that’s all",
+			"hello": "Soap. Wool. Somebody trying hard not to be looked at. And your eyes caught the lamp just now, both at once, the way mine do. Don’t bristle. Are you {people}?",
+			"sure": "Of course you are. I wasn’t asking for my own sake.",
+			"knew": "The barber’s forward, on the right. Let her do the ears. She’s good with ears.",
+			"again": "So that’s what goes with the smell. I approve.",
+			"jokes": {
+				"short": "So that’s all of you. What were you standing on under that cloak? Who were you standing on?",
+				"even": "You’re just as big as you looked. I don’t trust it.",
+				"tall": "You were sitting on a lot of height in there. I’d have used it to get at the shelves."
+			},
+			"wish": "Shame you can’t get back in that cloak. I was almost sure it was one of mine under there. It sat still like one of mine.",
+			"back": "Back in the wool. Now I can’t smell anything but wool. That’s cheating. Go on, then. Are you {people}?",
+			"talk": [
+				"The hood is watching me watch it. I could do this all day.",
+				"There were rats in the wall last night. I counted five. I was comfortable, so I left them."
+			],
+			"asks": {
+				"What are your people like?": "Quiet, warm, and nobody’s. We’ll sit with you as long as you like, provided you don’t point it out."
+			}
+		}
+	},
+	"choices": {
+		"yes": "Yes. I’m <people>",
+		"switch": "I’m <people> too, as it happens",
+		"sure": "That’s settled",
+		"unsure": "On second thoughts…",
+		"wonder": "What if I did put it back on?",
+		"closet": "Could you? It’s only hanging in the closet, back in your cabin. Come in with the hood up and we’ll say no more about it.",
+		"bye": "Leave them to it"
+	},
+	"washroom": {
+		"men": "The men’s washroom",
+		"women": "The women’s washroom",
+		"hello": "Cold water, with salt round the edges. The glass has steamed over. You push your hood back an inch and wipe it with your sleeve.",
+		"wash": "Freshen up",
+		"done": "That’s right. That’s who it was. You smell of soap now, and of somebody’s breakfast, coming through the wall.",
+		"again": "The glass is clear this morning. Still you. If it ever isn’t, there’s another washroom next door.",
+		"other": "This glass has steamed over as well. Wipe it, and somebody a little different might look back.",
+		"leave": "Dry your hands"
+	},
+	"closet": {
+		"title": "The closet",
+		"empty": "One peg, and nothing on it. What hangs here is on you.",
+		"hello": "Your travelling cloak, on its peg, with the hood up as if somebody were still in there. Under that, nobody could say who you were. You could be anyone again.",
+		"wear": "Put it back on",
+		"on": "Hood up. You might be anybody. Go and let them guess in the mess.",
+		"worn": "There’s the peg. You could stop being nobody, and go back to who you were.",
+		"hang": "Hang it up",
+		"off": "There you are again.",
+		"leave": "Shut the closet"
+	},
+	"bunk": {
+		"title": "Your bunk",
+		"hello": "The blanket is still warm. Up on deck they’re shortening sail.",
+		"sleep": "Sleep until we land",
+		"stay": "Not yet",
+		"early": "You’ve only just got up."
+	},
+	"review": {
+		"title": "In the cabin glass",
+		"hello": "Quiet. No creak, no roll. We’re in. Before you go out there: this is who the islands will meet. Is it you?",
+		"yes": "That’s me",
+		"change": "Not quite. I’ll change something",
+		"how": "Then nothing’s settled yet. Use the other washroom, if that’s the part that’s wrong. For the rest, your cloak is in the closet in your cabin: put it on, and go and be guessed at in the mess. The gangway will wait."
+	},
+	"gangway": {
+		"title": "The gangway",
+		"hello": "One plank, and then the island. Once you step off the {ship} this is who you are, for good. It can’t be changed afterwards.",
+		"yes": "Go ashore as <who>",
+		"no": "Stay aboard a little longer",
+		"warning": "This cannot be undone",
+		"early": "There’s nothing over the side but water.",
+		"wait": "They’re still tying up. Try the plank again in a moment."
+	},
+	"doors": {
+		"mess": "The mess is that way, but you’re hardly awake. Wash first.",
+		"passage": "They’re all looking at you. Somebody in here is one of yours.",
+		"barber": "Somebody in the mess knows you. Find out who.",
+		"stair": "You can’t go on deck looking like that. The barber’s door is open.",
+		"stores": "The hatch to the hold is barred. Something down there stops chewing to listen."
+	},
+	"steps": {
+		"wake": "Freshen up. The washrooms are next door: the men’s, then the women’s.",
+		"mess": "Find your own people in the mess.",
+		"barber": "See Plash the barber, forward of the mess.",
+		"captain": "Go up on deck and find the captain, at the wheel.",
+		"rats": "Clear {rats} rats out of the hold: forward, and down.",
+		"report": "Tell the captain the hold is quiet.",
+		"bunk": "Go back to your cabin and sleep until we land.",
+		"port": "In port. Go up on deck and down the gangway when you’re ready.",
+		"cloaked": "Hood up. Speak to your own people in the mess, or hang the cloak back in your closet."
+	},
+	"sleep": [
+		"You sleep, and the {ship} doesn’t.",
+		"Ropes. Voices. A bump, very gentle, like somebody setting down a cup.",
+		"{netting}"
+	],
+	"welcome": "You step off the {ship} at {netting}. The town is up the shore."
+}

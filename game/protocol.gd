@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 46
+const PROTOCOL := 50
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -30,6 +30,9 @@ const S_ENTERED := 108
 const S_MURMUR := 109
 # What is being done nearby (making/hands.gd): works in sight and one's own.
 const S_WORK := 110
+# This traveller is still at sea (0.58): {name, voyage}. The passage is played on
+# their own machine; "passage" messages say how far they are and "land" ends it.
+const S_VOYAGE := 111
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
@@ -54,26 +57,33 @@ static func pem(cert: X509Certificate) -> String:
 
 # Item and profession tables for packed rows. Append only.
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
+const Looks = preload("res://looks.gd")
 const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
 
-static func steer_bytes(seq: int,heading: Vector2,active: bool) -> PackedByteArray:
+# While the right button or Space is held (archery.gd) the heading is where the
+# cursor is, and pull how far off, 0 to 1. let_go counts the times the string
+# was let go, so that a shot is never lost with the one packet that told of it.
+static func steer_bytes(seq: int,heading: Vector2,active: bool,aiming:=false,pull:=0.0,let_go:=0) -> PackedByteArray:
 	var b := PackedByteArray()
-	b.resize(14)
+	b.resize(16)
 	b.encode_u8(0,C_STEER)
 	b.encode_u32(1,seq)
 	b.encode_float(5,heading.x)
 	b.encode_float(9,heading.y)
-	b.encode_u8(13,1 if active else 0)
+	b.encode_u8(13,int(active)|int(aiming)<<1)
+	b.encode_u8(14,roundi(clampf(pull,0,1)*255))
+	b.encode_u8(15,let_go&255)
 	return b
 
-# Returns [seq, heading, active] or [] when malformed.
+# Returns [seq, heading, active, [aiming, pull, times let go]] or [] when
+# malformed.
 static func read_steer(b: PackedByteArray) -> Array:
-	if b.size()!=14:
+	if b.size()!=16:
 		return []
 	var heading := Vector2(b.decode_float(5),b.decode_float(9))
-	if not heading.is_finite() or heading.length_squared()>1.001 or b[13]>1:
+	if not heading.is_finite() or heading.length_squared()>1.001 or b[13]>3:
 		return []
-	return [b.decode_u32(1),heading,b[13]==1]
+	return [b.decode_u32(1),heading,b[13]&1!=0,[b[13]&2!=0,b[14]/255.0,int(b[15])]]
 
 static func json_bytes(message: Array) -> PackedByteArray:
 	var b := PackedByteArray([C_JSON])
@@ -161,16 +171,20 @@ static func token(code: String) -> int:
 
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
-# u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 },
+# u16 creatures { u32 creature id, 21 bytes (put_beast) }, u8 piles { u32 serial, 2 × f32 },
 # the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
 # u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
-# A row keeps the 29-field array contract used by Prediction and Companion.
+# A row keeps the 35-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
-# byte and what is in the left and right hands (0.46). Creatures
+# byte and what is in the left and right hands (0.46), then (0.57) how far a
+# bow is drawn, the arrows left, and for a moment after a shot where it left
+# from, which way and how far it was sent. Then whether they carry a dagger
+# rather than a sword (0.58), a bit of the flags. The last field is how they
+# look (0.59), two bytes after the body (looks.gd pack). Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
-# Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
-const BEAST := 10
+# Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
+const BEAST := 11
 
 static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
@@ -186,15 +200,15 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	var beasts: PackedFloat32Array = frame[2]
 	var count := beasts.size()/BEAST
-	var shown := []
-	for i in count:
-		if present.is_empty() or present[i]:
-			shown.append(i)
+	var shown: Array = frame[11] if frame.size()>11 else []
+	if frame.size()<=11:
+		for i in count:
+			if present.is_empty() or present[i]:
+				shown.append(i)
 	s.put_u16(shown.size())
 	for i in shown:
 		s.put_u32(roster[i].id)
-		for k in BEAST:
-			s.put_float(beasts[i*BEAST+k])
+		put_beast(s,beasts,i*BEAST)
 	s.put_u8(frame[3].size())
 	for n in frame[3]:
 		s.put_u32(n)
@@ -230,6 +244,32 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 			s.put_u8(finds[n][k])
 	return s.data_array
 
+# One creature in 21 bytes instead of 44 (0.56): more of them live near any
+# one place now, and a busy moment still has to fit one datagram. Where it is
+# stays exact. Which way it faces and its short timers are halves, which are
+# good to a thousandth. What it is about is one of four words (encounter.gd
+# Creature.pack_into).
+const BEARINGS := [0.0,.25,.5,1.0]
+static func put_beast(s: StreamPeerBuffer,from: PackedFloat32Array,at: int):
+	s.put_float(from[at])
+	s.put_float(from[at+1])
+	s.put_half(from[at+2])
+	s.put_half(from[at+3])
+	s.put_u8(int(from[at+4]>0)|BEARINGS.find(from[at+5])<<1)
+	s.put_half(from[at+6])
+	s.put_half(from[at+7])
+	s.put_half(clampf(from[at+8],-60000.0,60000.0))
+	s.put_u8(int(from[at+9]))
+	s.put_u8(int(from[at+10]))
+
+static func get_beast(s: StreamPeerBuffer) -> Array:
+	var out := [s.get_float(),s.get_float(),s.get_half(),s.get_half()]
+	var marks := s.get_u8()
+	out.append(float(marks&1))
+	out.append(BEARINGS[marks>>1&3])
+	out.append_array([s.get_half(),s.get_half(),s.get_half(),float(s.get_u8()),float(s.get_u8())])
+	return out
+
 # Both sides hold the same residents.json (their versions match).
 static var _ids: Array = []
 static func resident_ids() -> Array:
@@ -264,14 +304,15 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	beasts.resize(count*BEAST)
 	var present := PackedByteArray()
 	present.resize(count)
+	var shown := []
 	for i in s.get_u16():
 		var index: int = places.get(s.get_u32(),-1)
-		for k in BEAST:
-			var value := s.get_float()
-			if index>=0:
-				beasts[index*BEAST+k] = value
+		var row := get_beast(s)
 		if index>=0:
+			for k in BEAST:
+				beasts[index*BEAST+k] = row[k]
 			present[index] = 1
+			shown.append(index)
 	var piles := {}
 	for i in s.get_u8():
 		var n := s.get_u32()
@@ -302,7 +343,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 			finds[n] = [item_ids()[item]]+told
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
@@ -314,7 +355,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_float(row[6].y)
 	for k in [7,14,17,19,20]:
 		s.put_float(row[k])
-	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4
+	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
 	s.put_u8(flags)
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k]))
@@ -322,13 +363,23 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
 	s.put_u8(maxi(0,BODIES.find(row[25])))
+	s.put_u16(row[34] if row.size()>34 else 0)
 	s.put_8(row[26])
 	s.put_u8(token(row[27]))
 	s.put_u8(token(row[28]))
+	s.put_u8(0 if row[30]<0 else 1+roundi(clampf(row[30],0,1)*254))
+	s.put_u8(clampi(row[31],0,255))
+	if row[32]:
+		var shot: Array = row[32]
+		s.put_u8(shot[0])
+		s.put_float(shot[1].x)
+		s.put_float(shot[1].y)
+		s.put_u16(roundi(fposmod(shot[2].angle(),TAU)/TAU*65536.0)%65536)
+		s.put_u16(roundi(shot[3]*1000))
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(29)
+	row.resize(35)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -343,17 +394,26 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[16] = flags&4!=0
 	row[18] = flags&8!=0
 	row[24] = flags&16!=0
+	row[29] = flags&32!=0
+	row[33] = flags&128!=0
 	for k in [9,10,15,21,22,23]:
 		var n := s.get_u8()
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
-	row[25] = BODIES[body] if body<BODIES.size() else "human"
+	row[25] = BODIES[body] if body<BODIES.size() else BODIES[0]
+	row[34] = s.get_u16()
 	row[26] = s.get_8()
 	for k in [27,28]:
 		var n := s.get_u8()
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
+	var draw := s.get_u8()
+	row[30] = (draw-1)/254.0 if draw else -1.0
+	row[31] = s.get_u8()
+	row[32] = []
+	if flags&64:
+		row[32] = [s.get_u8(),Vector2(s.get_float(),s.get_float()),Vector2.from_angle(s.get_u16()/65536.0*TAU),s.get_u16()/1000.0]
 	return row
 
 # ---------------------------------------------------------------- works

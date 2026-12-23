@@ -110,22 +110,31 @@ func run():
 	w.action(a,12,"wear","fern","on")
 	check(a.book.glints==2 and w.snapshot()[1].Mara[9]=="fern","wages and equipment")
 	w.action(a,13,"body","","halfling_f")
-	w.action(a,14,"body","","giant")
+	check(a.book.body==Wardrobe.PERSON,"who you are is settled aboard ship, not here")
+	w.dev = true
+	w.action(a,14,"body","","halfling_f")
+	w.action(a,15,"body","","giant")
 	var row: Array = w.snapshot()[1].Mara
 	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(),w.habitat.actors),w.habitat.actors)
 	check(a.book.body=="halfling_f" and row[25]=="halfling_f" and wire[1].Mara[25]=="halfling_f","body chosen, unknown refused, sent")
-	check(Wardrobe.BODIES==preload("res://character.gd").BODIES.keys(),"server body list matches the models")
+	var figures: Array = preload("res://painted.gd").CAST.keys()
+	check(Wardrobe.BODIES.all(func(id): return id in figures) and figures.size()==Wardrobe.BODIES.size(),"server body list matches the models")
 	var copy := Wardrobe.new()
 	copy.restore_record(a.book.public_record())
 	check(copy.body=="halfling_f","body kept in the record")
 	var legacy: Dictionary = a.book.public_record()
 	legacy.erase("body")
 	copy.restore_record(legacy)
-	check(copy.body=="human","older records are human")
-	w.action(a,15,"body","","human")
+	check(copy.body=="human_m","older records are human")
+	for old in Wardrobe.FORMER:
+		legacy.body = old
+		copy.restore_record(legacy)
+		check(copy.body==Wardrobe.FORMER[old],"a body no longer made finds its nearest: "+old)
+	w.action(a,16,"body","","human_m")
+	w.dev = false
 	m.point = beside("care")
 	a.fight.player.health = 40
-	w.action(a,16,"rest","","")
+	w.action(a,17,"rest","","")
 	for i in 60:
 		w.step()
 	check(abs(a.fight.player.health-50)<.01,"care")
@@ -168,15 +177,17 @@ func run():
 	check(w.people.has("Mara") and not a.peer,"danger grace")
 	check(w.join("Mara",9)=="" and w.people.Mara==a,"resume same body")
 	a.fight.player.health = 0
-	w.action(a,1,"return","","")
+	w.action(a,2,"return","","")
 	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
 	w.leave("Mara")
-	for s in w.habitat.actors:
+	# Every fortieth of the region's thousands (0.48).
+	var fallen: Array = range(0,w.habitat.actors.size(),40).map(func(i): return w.habitat.actors[i])
+	for s in fallen:
 		s.health = 0
 		# The Queen's timer runs over by up to its spread (0.49).
 		s.dead_time = s.definition.respawn*(1+s.definition.get("respawn_spread",0.0))-.01
 	w.step()
-	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
+	check(fallen.size()>50 and fallen.all(func(s):return s.health>0),"empty world respawns")
 	for ms in [0,50,100,150,225]:
 		latency(ms)
 	for population in [2,5,10,20,50,100]:
@@ -204,7 +215,7 @@ func latency(ms):
 	var f = preload("res://encounter.gd").new()
 	f.motion.share_map(map)
 	var pred = Prediction.new()
-	pred.accept(f,w.snapshot(),"Trial")
+	pred.accept(f,w.snapshot(g),"Trial")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 44
 	var packets := []
@@ -230,7 +241,7 @@ func latency(ms):
 				packets.erase(packet)
 		w.step()
 		if t%3==0 and (ms==0 or rng.randf()>.03):
-			packets.append([t+delay(ms,rng),w.snapshot()])
+			packets.append([t+delay(ms,rng),w.snapshot(g)])
 		for packet in packets.duplicate():
 			if packet.size()==2 and packet[0]<=t:
 				if pred.accept(f,packet[1],"Trial"):
@@ -244,6 +255,10 @@ func latency(ms):
 	errors.sort()
 	distances.sort()
 	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
+	if ms==0:
+		# With nothing on the way, the client is where the server puts it,
+		# in a fight as much as on the road (0.56).
+		check(corrections<=5,"the client walks as the server does (%d of %d frames off)" % [corrections,errors.size()])
 	check(w.habitat.at_den("ReedSouth").health==0 and g.book.practice==Wardrobe.new().gain_for(w.habitat.at_den("ReedSouth").definition) and distances.back()<2,"latency "+str(ms))
 
 func delay(ms,rng):

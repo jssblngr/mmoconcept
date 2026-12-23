@@ -13,7 +13,7 @@ global uniform vec3 air_sun;     // the low sun or moon painted in the sky
 global uniform vec3 air_road;    // its road across the water
 global uniform vec4 air_moon;    // the moon as the water mirrors it, and how bright
 global uniform float air_age;    // its phase: 0 new, PI full, TAU new again
-global uniform vec4 sea_state;   // seconds, tide (0 to 1), swell, 0
+global uniform vec4 sea_state;   // seconds, tide (0 to 1), swell, metres it runs south past a ship under way
 uniform sampler2D waves : repeat_enable, filter_linear;          // art/waves.gdshader
 uniform sampler2D foam : repeat_enable, filter_linear_mipmap;    // tools/water_textures.py
 
@@ -42,6 +42,7 @@ vec3 deep_water() {
 // width in metres.
 vec2 wave_slopes(vec2 p, vec2 strength, float span) {
 	vec2 s = vec2(0.);
+	p.y -= sea_state.w;
 	strength *= vec2(1. - smoothstep(.3, 1.6, span), 1. - smoothstep(.05, .30, span));
 	if (strength.x > .003) {
 		s += (texture(waves, p / LONG_TILE).rg - .5) * strength.x;
@@ -146,6 +147,7 @@ vec3 deep_sea(vec2 p, vec3 from, float span, float swell) {
 	vec3 up = leaning(slope);
 	// Gusts darken the water in broad patches, which is all that is left to
 	// see once the waves are too far off.
+	p.y -= sea_state.w;
 	float gust = texture(foam, p * .0021 + sea_state.x * .0006).a * .6 + texture(foam, p * .0093 - sea_state.x * .0011).a * .4;
 	float sky = mirror(leaning(slope * .7), from, 1.) * mix(1.1, .70, gust);
 	vec3 body = mix(deep_water(), GREEN, .10 + .10 * gust) * daylit(up);

@@ -53,7 +53,7 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tile_keys.size()==253,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
+	check(map.tile_keys.size()==951,"the frontier (0.48) and the hive (0.49) (%d tiles)" % map.tile_keys.size())
 	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
@@ -72,7 +72,8 @@ func committed():
 		if e.is_empty():
 			continue
 		check(str(e.get("source","")).length()>0 and str(e.get("licence","")).length()>0,"provenance for "+path)
-		check(e.get("walk_through",false) or not Bake.circles_from_entry(e).is_empty(),"footprint for "+path)
+		# A stand has nothing in it until a tile says what grows there.
+		check(e.get("walk_through",false) or not Bake.circles_from_entry(e).is_empty() or path.ends_with("/stand.tscn"),"footprint for "+path)
 	# Same files, same bytes: Pebblewick green (7_20) and West Pier (6_20).
 	for key in [Vector2i(7,20),Vector2i(6,20)]:
 		var near: Array[Vector2i] = []
@@ -153,7 +154,7 @@ func mistakes():
 	var welled = Map.new()
 	welled.add(key,fonts.data)
 	var said: Array[String] = welled.check()
-	check(mentions(said,["2 font markers",'"Well"','"Spring"',"Keep one"]),"two fonts")
+	check(mentions(said,["font markers",'"Well"','"Spring"',"one font"]),"two fonts in one settlement")
 	check(mentions(said,[here,'arrival marker "Step"',"10.0 m from the font","within 2.5 m"]),"arrival far from the font")
 	var lone = Map.new()
 	lone.add(key,fixture(key,[marker("font","Well",Vector2(10,10)),marker("region","Yard",Vector2(30,30),{"region":"square"})]).data)
@@ -272,10 +273,10 @@ func blocking():
 		var wet := [false]
 		walk(m,start,-side,4.0,func(p): wet[0] = wet[0] or map.blocked(p))
 		check(not wet[0],"water blocks from %s" % side)
-	# A cliff with open ground nine metres west of it (East Frontier cliff).
+	# A cliff with open ground nine metres west of it (the mountains' foot).
 	var ridge := Vector2.INF
-	for n in range(3840,4000,4):
-		for x in range(2390,2450,2):
+	for n in range(3000,4600,8):
+		for x in range(5560,5960,2):
 			var p := Vector2(x,n)
 			if map.kind_at(p)==Ground.CLIFF and m.clear_spot(p+Vector2(-9,0)) and range(1,9).all(func(d): return not map.blocked(p+Vector2(-d,0))):
 				ridge = p
@@ -311,11 +312,12 @@ func heights():
 	var map = Map.shared()
 	var worst := 0.0
 	var size := 19*64
-	for seam in range(64,size,64):
-		for t in range(0,size+1):
+	# Every tile of the region, three metres apart along each edge.
+	for seam in range(Map.TILE,56*Map.TILE,Map.TILE):
+		for t in range(0,56*Map.TILE,3):
 			for p in [[Vector2(seam-.001,t),Vector2(seam,t)],[Vector2(t,seam-.001),Vector2(t,seam)]]:
 				# Bridges and piers stand above the water: not ground.
-				if map.kind_at(p[0])!=Ground.DECK and map.kind_at(p[1])!=Ground.DECK:
+				if map.covers(p[0]) and map.covers(p[1]) and map.kind_at(p[0])!=Ground.DECK and map.kind_at(p[1])!=Ground.DECK:
 					worst = maxf(worst,absf(map.height(p[0])-map.height(p[1])))
 	check(worst<.01,"ground height is continuous across tile edges (worst step %.4f m)" % worst)
 	var lowest := INF
@@ -355,7 +357,7 @@ func removed_tile():
 	gone.join("Hollis",4)
 	var p: Vector2 = gone.people.Hollis.fight.motion.point
 	check(not less.covers(Places.OPEN) and p.distance_to(Motion.START)<.01 and bare.clear_spot(p),"a save on a removed tile falls back to a safe spawn (%s)" % p)
-	check(bare.resume(Vector2(1500,1500))==Motion.START,"resume far outside goes to the start")
+	check(bare.resume(Vector2(300,9600))==Motion.START,"resume far outside goes to the start")
 
 # ------------------------------------------------------------ dens and residents
 
@@ -369,9 +371,10 @@ func dens_and_residents():
 	for d in map.dens:
 		expected += d.count
 	var placed: Array = e.actors
-	# The Reach has enough dens for field and coastal routes, and the hive
-	# under it about as many again (0.49).
-	check(placed.size()==expected and expected>=600 and expected<=720,"den markers add %d creatures" % placed.size())
+	# Sleepers take their places when somebody comes near. Wake them all.
+	e.settle_all()
+	# The Reach has enough dens for every country (0.48), and the hive (0.49).
+	check(placed.size()==expected and expected>=4000 and expected<=7000,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")

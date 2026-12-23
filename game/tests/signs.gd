@@ -14,15 +14,15 @@ const GOALS := {
 	"pebblewick":Vector2(1440,3916),"netting":Vector2(1345,3928),"kilnside":Vector2(1471,3963),"threadmarket":Vector2(1480,3928),
 	"ryebarrow":Vector2(1680,4560),"sorrelmead":Vector2(1560,3480),"north_beach":Vector2(1101,4598),"south_beach":Vector2(1200,3420),
 	"moonpool":Vector2(1412,5844),
-	# Shut: as near as anyone can get.
-	"heron_steps":Vector2(2280,5040),"cedarhearth":Vector2(2280,5040),
-	"tollboard":Vector2(2388,3900),"fort_rostock":Vector2(2388,3900),"tamarak":Vector2(2320,2690)}
+	# Past the old roadblocks (0.56).
+	"heron_steps":Vector2(3090,5176),"cedarhearth":Vector2(3860,6700),
+	"tollboard":Vector2(4636,3850),"fort_rostock":Vector2(5476,4180),"tamarak":Vector2(4400,1764)}
 # Found, never signed.
 const SECRET := ["smugglers","ebbrock","hive","wend","shingle_ford","gloamholt","highsward","reedsward","moonpool_isle"]
 const CELL := 6.0
-const LOW := Vector2(540,1900)
-const ACROSS := 310
-const UP := 740
+const LOW := Vector2(540,1600)
+const ACROSS := 860
+const UP := 890
 var failures := 0
 var motion
 var open := PackedByteArray()
@@ -110,7 +110,9 @@ func run():
 			# A few strides along the arm should bring it nearer.
 			var ahead: Vector2 = at+Post.heading(arm.turn)*minf(24,here)
 			var there := far[cell(ahead)]*CELL*.1
-			check(here<20 or there<here-4,name+": the arm leads there (%d m, then %d m)" % [here,there])
+			# To somewhere far off the road may set out a little aside from the
+			# straightest way over open country (0.56).
+			check(here<20 or there<here-4 or here>600 and there<here+12,name+": the arm leads there (%d m, then %d m)" % [here,there])
 			if not arm.shut:
 				var run_for: float = here/motion.max_speed/60
 				# By road can be the long way round, but never twice as long.

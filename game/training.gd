@@ -220,6 +220,7 @@ static func apply(p,role: String,xp: Dictionary):
 	p.precision = at.Aim
 	p.hand = hand(role,at.Aim,at.Force)
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
+	p.quick = mellow(e.Aim.draw,e.Aim.draw_limit,at.Aim)
 	p.dodge = mellow(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))

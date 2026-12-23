@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cyhe8rt5gfcq3"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_wef6c"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_12rbb"]
+[ext_resource type="PackedScene" uid="uid://wqmueycekaf5" path="res://art/props/trees/spruce_tall_b.glb" id="3_g5jer"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_d20xd"]
+
+[node name="SpruceTallB" type="Node3D" unique_id=77486276]
+script = ExtResource("1_wef6c")
+surface = ExtResource("2_12rbb")
+
+[node name="Model" parent="." unique_id=944180510 instance=ExtResource("3_g5jer")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_d20xd")]
