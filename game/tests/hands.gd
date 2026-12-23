@@ -201,6 +201,22 @@ func rules():
 	g.fight.motion.point = spot
 	steps(w,20)
 	check(hands.works.near_post.state==Post.STANDING,"woken, it has caught up")
+	# A work lets go of somebody it is through with, from join or from a press.
+	for once in [1,2]:
+		post({"once":once})
+		w = world()
+		spare(w)
+		g = join(w,"Aster",AT+Vector2(-2,0))
+		steps(w,20)
+		ask(w,g,"near_post","begin")
+		for i in 3:
+			ask(w,g,"near_post","press")
+		steps(w,1,{g:[Vector2.RIGHT,false]})
+		var one = w.making.works.near_post
+		check(not w.making.busy("Aster") and one.hands.is_empty() and one.parted==["done"] and one.pushes==once-1,"done: it lets them go within the tick, once (%s, %d)" % [one.parted,one.pushes])
+		check(not told(w,g).at_it,"and they are told")
+		ask(w,g,"near_post","begin")
+		check(w.making.busy("Aster"),"and may begin again")
 	# Held to the spot: aiming is free, setting off ends it.
 	post({"keeps":true,"tow":9.0})
 	w = world()

@@ -13,6 +13,8 @@
 
 ## Log
 
+**23 December.** M4 brought up to date with 0.50.0 (`c049399c`), still held. Its builder found that a made thing a work handed to somebody with a full satchel would have been lost with the pile. It now comes back to them if nobody takes it. Before it merges at M5: run online, accounts, sharing and select again, test solo's side of a full satchel, and raise the protocol.
+
 **23 December.** M0 merged as 0.50.0, protocol 40. Nothing new to see: `making.json` is empty until the first activity. Passed on the merged code: the seven core suites, life, content, lagoon, wire, night, satchel, its own suite, `shared.sh`, and `hands.sh` with a real server and two clients. A separate test had five people do random and nonsensical things at two works for 90,000 ticks without a fault. M1, M2 and M3 started, each in its own session.
 **Already failing before any of this, and still:** the `relief`, `walls`, `west`, `expedition` and `delivery` suites, as both builders found on untouched code.
 

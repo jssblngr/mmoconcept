@@ -28,6 +28,7 @@ var goods := []
 var news := []
 var presses := 0
 var rested := false          # has stood still since they began
+var finished := false        # the work is through with them
 
 func say(line: String):
 	lines.append(line)
@@ -41,6 +42,11 @@ func give(id: String,count:=1):
 # listed under news in this activity's block of making.json.
 func tell(kind_: String,words: Dictionary):
 	news.append([kind_,words])
+
+# There is nothing more for them to do here: the fish is in, the blade is
+# quenched. They leave it within this tick, and part() hears "done".
+func done():
+	finished = true
 
 # How long a moment that needs an answer stays open for this person.
 func patience(seconds:=1.0) -> float:
