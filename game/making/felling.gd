@@ -493,7 +493,7 @@ func rest_angle(other: String) -> float:
 
 func fall(dt: float,air: Dictionary):
 	# Slowly at first, while the last of the wood lets go.
-	speed += tuning.weight*sin(angle)*lerpf(.12,1.0,smoothstep(0.0,2.6,clock))*dt
+	speed += tuning.weight*sin(angle)*lerpf(.08,1.0,smoothstep(0.0,3.6,clock))*dt
 	angle += speed*dt
 	var other := in_the_way(way)
 	var stop := rest_angle(other)
@@ -694,6 +694,7 @@ func finish(at_log: Array):
 		line += [" Plain, honest ash."," You went with the grain, and they are supple: they would bend and spring back."," Straight down the middle, and stiff as a rule."][feel]
 	for hand in at_log:
 		hand.say(line)
+		hand.done()
 	set_state(SPLIT)
 
 # ---------------------------------------------------------------- what is told
@@ -736,14 +737,11 @@ static func turn_byte(theta: float) -> int:
 
 func shown() -> Array:
 	if state==STANDING:
-		return [state,look,tilt,wind]+pack(deep)+[turn_byte(loose) if blows and begun_here() else -1,blows,turn_byte(last),blow_kind,alarm,-1 if hollow<0 else hollow,knocks,int(dull)]
+		return [state,look,tilt,wind]+pack(deep)+[turn_byte(loose),blows,turn_byte(last),blow_kind,alarm,-1 if hollow<0 else hollow,knocks,int(dull)]
 	var halves := PackedFloat32Array()
 	for y in path:
 		halves.append((y+1)*.5)
 	return [state,look,way,wind]+pack(halves)+[angle,roll,along,off,whole,crashes,billets,feel,int(bedded),int(flip),clampi(int(100*since/tuning.regrow),0,100),path.size()]
-
-func begun_here() -> bool:
-	return not is_nan(loose)
 
 func mine(hand) -> Array:
 	var d := doings(hand)

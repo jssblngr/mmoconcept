@@ -16,7 +16,7 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 
 **Front, then back.** The deepest cut decides, and the last blows count for most. Lean, wind and a hollow side pull at it too. As the back cut goes in, the tree starts to rock. The cut gapes and closes: strike as it opens, breathe while it closes, or it grips the blade. Without a back cut the tree drags off toward its lean, and the trunk tears.
 
-**It tells you.** A tick, a creak with the direction in words, a shivering crown, then it goes, for about three and a half seconds. The trunk takes 45 Health and the branches 20, but nobody with more than 10 falls below 10.
+**It tells you.** A tick, a creak with the direction in words, a shivering crown, then it goes, slowly at first, and is down in a little over three seconds. The trunk takes 45 Health and the branches 20, but nobody with more than 10 falls below 10.
 
 **Hung up.** Push the way the trunk is rolling and again as it comes back, and it swings wider until it rolls off to that side. Leaning flat out does nothing. Felling the tree that holds it works too. A neighbour already cut more than half through goes over with it.
 
@@ -31,7 +31,7 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 | Design | Built | Why |
 | --- | --- | --- |
 | Steer into the trunk with ordinary walking | You stand at the tree, and pointing beside it shuffles you round | Walking into a round trunk slides you off it at 6.5 m/s |
-| Step to one side and back | Step to the loose chip | Swaying by habit worked as well as looking. Now it is a third worse at chopping and misses the mark half the time |
+| Step to one side and back | Step to the loose chip | Swaying by habit worked as well as looking. Now somebody who never looks needs more blows and misses the mark half the time |
 | Same Balance cost as a sword | 22 instead of 31, and about half back for a good blow | At 31 the good rhythm stalled after four blows |
 | – | Brushwood beds | Something to aim for, so the plan has a prize |
 | – | The cut closes on the blade | The second half needed something moving |
@@ -44,15 +44,15 @@ Simulated players, 24 trees each. "On the mark" is a sound log within 15° of wh
 
 | | Tree felled in | Off by | On the mark | Torn or cracked | Not down in 150 s | Split into two true |
 | --- | --- | --- | --- | --- | --- | --- |
-| Careful | 22 s | 8° | 21 | 0 | 0 | 24 |
+| Careful | 23 s | 8° | 21 | 0 | 0 | 24 |
 | Careful, 150 ms | 22 s | 8° | 22 | 0 | 0 | 24 |
 | Careless | 77 s | 38° | 2 | 0 | 3 | 2 |
-| Hammering | 79 s | 45° | 0 | 20 | 4 | 0 |
+| Hammering | 80 s | 45° | 0 | 20 | 4 | 0 |
 | Sways by habit, never looks at the lean | 25 s | 46° | 12 | 1 | 0 | 23 |
 
-Trees counted as not down in time are left out of the first two columns. Other lazy plans, 16 trees each: never moving took 60 s and tore every one, with four not down. Never walking round the back took 21 s, tore every one, and five were hit by their own tree. Two careful people took 18 s over 32 trees. These players react in a fixed way and never dawdle: expect a person to take two or three times as long.
+Trees counted as not down in time are left out of the first two columns. Other lazy plans, 16 trees each: never moving took 60 s and tore every one, with four not down. Never walking round the back took 22 s, tore every one, and five were hit by their own tree. Two careful people took 18 s over 32 trees. These players react in a fixed way and never dawdle: expect a person to take two or three times as long.
 
-Hung up: 12 s alone, 6 s with two. Falls: 3.4 to 3.7 s from the first movement. Eight people at four trees: 0.16 ms a tick on average here, messages included. A tree with two people at it is 127 bytes, and the most anybody was sent at once was 464.
+Hung up: 12 s alone, 6 s with two. A fall takes 3.3 s from the first movement, and somebody under it who starts running 1.5 s late gets clear. Eight people at four trees: 0.16 ms a tick on average here, messages included. A tree with two people at it is 127 bytes, and the most anybody was sent at once was 464.
 
 **Drawing.** The whole stand adds 40 to 50 draw calls and about 20,000 triangles, and no lights.
 
@@ -82,7 +82,10 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/fellin
 godot --headless -s tests/felling.gd -- 24 careful:0 careful:150 blind:0               # only the table
 ```
 
-It covers the table, harm and escape, hanging, dominoes, rocks, logs across logs, regrowth, walking off, dropping out and random input at every stage, and the view through every state. Before and after: the seven core suites, life, content and `shared.sh` passed. `hands.sh` passed after. `tests/hands.gd` fails one check, because it tests `voices.json` without the news that shipped activities declare. Its file belongs to the planning session, which has been told.
+It covers the table, harm and escape, hanging, dominoes, rocks, logs across logs, regrowth, walking off, dropping out and random input at every stage, and the view through every state. Before and after: the seven core suites, life, content and `shared.sh` passed, and `hands.sh` after.
+
+- `shared.sh` failed once in three runs, on "authority patrols away from players". That check fails about 6 times in 400 on `main` without this package, because creatures wander at random.
+- `tests/hands.gd` fails one check, because it tests `voices.json` without the news that shipped activities declare. Its file belongs to the planning session, which has been told. On this machine it needs `SLOW=1`.
 
 **Not tested:** anything on a Mac, anybody's hands, the sounds by ear, two real clients at one tree, an exported build.
 
