@@ -31,7 +31,11 @@ func run():
 	if asked.has("view"):
 		scene.view_index = int(asked.view)
 	var here: Array = Hands.listed().filter(func(p): return p.id==asked.work)
-	var mind = load("res://tests/making/%s.gd" % asked.mind).new(asked.way,int(asked.seed),here[0].tuning)
+	if here.is_empty():
+		printerr("There is no work \"%s\". There are: %s" % [asked.work,", ".join(Hands.listed().map(func(p): return p.id))])
+		quit(2)
+		return
+	var mind = load(asked.mind if "/" in asked.mind else "res://tests/making/%s.gd" % asked.mind).new(asked.way,int(asked.seed),here[0].tuning)
 	# A player may want something set out first: a rod, a place to stand.
 	if mind.has_method("prepare"):
 		mind.prepare(scene,asked)

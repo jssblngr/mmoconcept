@@ -5,13 +5,20 @@
 | Package | State | Branch | On `main` |
 | --- | --- | --- | --- |
 | **M0** Hands | Built, reviewed | `claude/making-hands` | 0.50.0 |
-| **M1** Fishing | Being built | `claude/making-fishing` | |
-| **M2** Felling and splitting | Being built | `claude/making-felling` | |
+| **M1** [Fishing](fishing.md) | Built, reviewed. To be played | `claude/making-fishing` | 0.52.0 |
+| **M2** Felling and splitting | Built. Back with its builder: the cut has to be easier to see | `claude/making-felling` | |
 | **M3** [The forge](forge.md) | Built, reviewed. To be played | `claude/making-forge` | 0.51.0 |
 | **M4** Goods that remember | Built, reviewed, accepted. Held for M5 | `claude/making-goods` | Not yet, on purpose |
 | **M5** and later | Wait for [the gate](build.md#the-gate) | | |
 
 ## Log
+
+**23 December.** M1 Fishing merged as 0.52.0, protocol 42. Three waters, six kinds of fish with four ways of biting, and one old one with habits to find out. The rule of the fight is that the fish goes where you pull, and you can only pull: straight against a run the line frays, across it the fish turns. Its builder's simulated anglers landed 99 fish playing carefully, 29 playing carelessly and none by hammering, and 96 carefully with 150 ms of delay.
+Checked again by the planning session on the merged code: the seven core suites, life, content, wire, night, chunking, folk, satchel, training, accounts, sharing, `hands`, `forge`, `fishing`, `shared.sh`, `online.sh`, `hands.sh`, and `fishing.sh` with a real server and two clients. Five people did nonsense at both waters for 68,000 ticks, a quarter of them with a fish on, without a fault. Two catches were filmed in the running game: a mackerel from the beach, and the old one from the pier head.
+**Accepted changes to the design:** pier and beach are one water, so that a fish can be walked ashore and a friend below can lift it out. The river spot is on the west bank. Holding straight against a run works the hook loose, because without that the dull way won. The old one takes a small fish you have hooked, not bread, and isn't yet a little wiser each time.
+**Known:** a full pier costs the server more than anything else so far, 0.18 to 0.27 ms a tick with six fighting at once. That is fine for now, and the first place to look if a busy server slows. A save that holds one of the new fish can't be opened by the hive branch, which doesn't know them. Sell the fish to Nib before switching.
+
+**23 December.** M2 Felling went back to its builder for one more round. The rules are accepted. Filmed at the distance a player is really at, the cut was hard to see: from the far side the trunk turned into a sieve in front of it, and the tree's own shadow hid the rest.
 
 **23 December.** M3 The forge merged as 0.51.0, protocol 41. One bar, one axe head, nothing saved. Its builder measured careful smiths at 0.79 of the way to the chalk, careless ones at 0.25 and hammering at 0.
 Checked again by the planning session on the merged code: the seven core suites, life, content, wire, night, chunking, satchel, `hands`, `forge`, `shared.sh`, and `forge.sh` with a real server and two clients, also with 75 ms each way and 3% lost. Five people did nonsense at it for 55,000 ticks without a fault. A whole bar was also filmed in the running game, played through a real cursor and the E key.
