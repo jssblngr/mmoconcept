@@ -495,8 +495,8 @@ func populate():
 	for s in actors:
 		place_creature(s)
 
-func advance_respawn(s: Creature,dt: float):
-	s.dead_time += dt
+# How long it stays away this time.
+func away_for(s: Creature) -> float:
 	var due: float = s.definition.respawn
 	if s.definition.has("respawn_spread"):
 		# Nobody can set a clock by it. A roll on its id and how often it has
@@ -504,7 +504,11 @@ func advance_respawn(s: Creature,dt: float):
 		var dice := RandomNumberGenerator.new()
 		dice.seed = ("%d:%d:back" % [s.id,s.generation]).hash()
 		due *= 1.0+s.definition.respawn_spread*dice.randf()
-	if s.dead_time+1e-8>=due:
+	return due
+
+func advance_respawn(s: Creature,dt: float):
+	s.dead_time += dt
+	if s.dead_time+1e-8>=away_for(s):
 		place_creature(s)
 		s.just_spawned = true
 

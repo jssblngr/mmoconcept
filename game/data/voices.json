@@ -490,6 +490,14 @@
 				"You’re bleeding and you walked here cross. Good. That’s the feeling I mean. Now go and have it seen to."
 			]
 		},
+		"holewatch": {
+			"any": ["Four out, four in. You see? They match.", "I used to know every stone in this field. Now it’s got rooms.", "Go in with a way out in your head. The hill’s got the barley, it needn’t have you."],
+			"dawn": ["They sweep the doorstep first thing. Every morning. I respect that and nothing else."],
+			"day": ["That one’s been carrying the same bit of leaf since breakfast. Walk round it. It’ll never know."],
+			"dusk": ["More go in than come out, this time of day. That’s the red ones. I don’t count you lot after supper."],
+			"night": ["Put your ear to the ground. No? I wouldn’t either, the first time."],
+			"hurt": ["Something shrieked, didn’t it? It’s always the thin one. Sit down. It doesn’t follow anyone up here."]
+		},
 		"houndwife": {
 			"any": [
 				"Walk slower. They’re watching your hands. So am I.",
@@ -688,6 +696,7 @@
 		"ringkeeper": ["Yes, yes. You next.", "That’s two. Who’s doing the third?"],
 		"hollow": ["Evening, Bernard.", "Knees. It’s all in the knees.", "Hah."],
 			"mauler": ["Same spot.", "Nearly.", "Good stone."],
+		"holewatch": ["Nine. Ten. That’s the one with the limp.", "Barley. It was barley."],
 		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
 		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
 		"tidekeeper": ["Not there. There.", "In a mood, are we?"],

@@ -3557,17 +3557,17 @@
 		},
 		{
 			"at": [
-				1581.0,
-				4878.0
+				1640.0,
+				4890.0
 			],
-			"count": 3.0,
-			"creature": "stoat",
-			"name": "Wild8_25",
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "HighNorth",
 			"tile": [
 				8,
 				25
 			],
-			"variant": "dusk_stoat"
+			"variant": "pale_bristleback"
 		},
 		{
 			"at": [
@@ -3680,20 +3680,6 @@
 				25
 			],
 			"variant": "redjaw_forager"
-		},
-		{
-			"at": [
-				1730.0,
-				4950.0
-			],
-			"count": 2.0,
-			"creature": "bristleback",
-			"name": "HighNorth",
-			"tile": [
-				9,
-				25
-			],
-			"variant": "pale_bristleback"
 		},
 		{
 			"at": [
@@ -4298,7 +4284,7 @@
 			"variant": "surf_hound"
 		}
 	],
-	"digest": "8ec022814b36eab7189764b6e9963ff0d695cbc42b8772226d3da8bd1829819d",
+	"digest": "b503c7563fbccabfd5c18aadc5e701978019fa6a557b7ac8a553bef4d6f965fd",
 	"extent": [
 		384.0,
 		1728.0,
@@ -4980,6 +4966,18 @@
 			"tile": [
 				10,
 				23
+			]
+		},
+		{
+			"at": [
+				1733.0,
+				4947.0
+			],
+			"name": "Corrie",
+			"resident": "holewatch",
+			"tile": [
+				9,
+				25
 			]
 		},
 		{

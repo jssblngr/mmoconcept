@@ -134,6 +134,9 @@
 		"mauler": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
 		],
+		"holewatch": [
+			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}
+		],
 		"houndwife": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}
 		],

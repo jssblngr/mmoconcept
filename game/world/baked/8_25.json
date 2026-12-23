@@ -337,7 +337,7 @@
 		{"name":"RedjawForage1","creature":"redjaw","count":2,"at":[1704.0,4932.0],"variant":"redjaw_forager"},
 		{"name":"RedjawForage2","creature":"redjaw","count":2,"at":[1688.0,4958.0],"variant":"redjaw_forager"},
 		{"name":"RedjawForage5","creature":"redjaw","count":2,"at":[1712.0,4902.0],"variant":"redjaw_forager"},
-		{"name":"Wild8_25","creature":"stoat","count":3,"at":[1581.0,4878.0],"variant":"dusk_stoat"}
+		{"name":"HighNorth","creature":"bristleback","count":2,"at":[1640.0,4890.0],"variant":"pale_bristleback"}
 	],
 	"residents": [],
 	"regions": [],

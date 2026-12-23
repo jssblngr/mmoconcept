@@ -8,7 +8,7 @@ const Ground = preload("res://world/ground.gd")
 # Name, where (or a den or seam and how far from it), zoom, view.
 const SHOTS := [
 	["mouth_outside",Vector2(1757,4946),20.0,0],["mouth_inside",Vector2(1755.5,4963.4),15.0,0],["mouth_hall",Vector2(1750.5,4969.0),17.0,0],["foragers","RedjawForage3",16.0,0],
-	["crack_outside",Vector2(1846.5,2945.5),16.0,0],["crack_inside",Vector2(1846,2956.6),14.0,0],
+	["corrie",Vector2(1735,4944.5),14.0,0],["crack_outside",Vector2(1846.5,2945.5),16.0,0],["crack_inside",Vector2(1846,2956.6),14.0,0],
 	["threshold","RunsThreshold",18.0,0],["crossing","RunsCrossing",20.0,0],["root_hall","RunsRootHall",21.0,1],
 	["way_down","RunsWestDrop",18.0,0],["terrace","GardensTerrace",20.0,0],["great_garden","GardensGreatGarden",22.0,0],
 	["old_cut","OldCutShaft",16.0,0],["old_cut_end",Vector2(67*192+148,18*192+128),16.0,0],

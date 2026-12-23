@@ -701,10 +701,11 @@
 		{"name":"RedjawDoor","creature":"redjaw","count":1,"at":[1748.0,4930.0],"variant":"redjaw_worker"},
 		{"name":"RedjawDiggers","creature":"redjaw","count":2,"at":[1838.0,4950.0],"variant":"redjaw_worker"},
 		{"name":"RedjawHall","creature":"redjaw","count":1,"at":[1762.6,4973.4],"variant":"redjaw_forager"},
-		{"name":"HighNorth","creature":"bristleback","count":2,"at":[1730.0,4950.0],"variant":"pale_bristleback"},
 		{"name":"NorthOrchard815","creature":"redjaw","count":2,"at":[1838.5,4891.5],"variant":"redjaw_worker"}
 	],
-	"residents": [],
+	"residents": [
+		{"name":"Corrie","resident":"holewatch","at":[1733.0,4947.0]}
+	],
 	"regions": [
 		{"name":"RegNorthFarmsBurrows","region":"north_farms","at":[1740.0,4920.0]},
 		{"name":"RegHiveMouth","region":"hive_mouth","at":[1757.0,4953.0]}

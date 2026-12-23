@@ -12,6 +12,7 @@ const Training = preload("res://training.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Scent = preload("res://world/scent.gd")
+const Prediction = preload("res://prediction.gd")
 const DT := 1.0/60
 const DECKS := ["Runs","Gardens","Warrens","Brood"]
 
@@ -42,6 +43,8 @@ func run():
 	lying_low()
 	queen()
 	told()
+	approach()
+	together()
 	print("Hive failures ",failures)
 	quit(1 if failures else 0)
 
@@ -412,3 +415,61 @@ func told():
 		var twin = there.actors[0]
 		twin.read_from(row,0)
 		check([twin.alert,twin.restless,twin.in_egg()]==[egg.alert,egg.restless,egg.in_egg()],"clients see the same %s" % [mode])
+
+# The walk from the farm road to the mouth is where a newcomer learns to
+# keep clear of things, so only the gentlest castes may live along it.
+func approach():
+	var corrie: Vector2 = preload("res://residents.gd").PEOPLE.holewatch.place
+	var mouth: Vector2 = seam("MouthAbove").at
+	check(corrie.distance_to(mouth)<45,"Corrie watches the hole")
+	for d in map.dens:
+		var near: float = minf(d.at.distance_to(corrie),d.at.distance_to(mouth))
+		if near<75:
+			check(d.creature=="redjaw" and d.variant in ["redjaw_forager","redjaw_worker"],"only gentle redjaws by the mouth, not %s %s at %.0f m" % [d.name,d.creature,near])
+	var walker := Motion.new()
+	walker.index_map()
+	check(walker.clear_spot(corrie+Vector2(1.2,0)),"there is room to talk to Corrie")
+
+# Down and up again on a server, with a client who predicts their own steps a
+# fifth of a second ahead of it. Nobody can be put below by asking to be.
+func together():
+	Map.reread()
+	map = Map.shared()
+	var server := Motion.new()
+	server.index_map()
+	var w := World.new(server,"user://hive-shared")
+	w.join("Mara",2)
+	var g = w.people.Mara
+	var door := seam("MouthAbove")
+	g.fight.motion.point = server.resume(door.at-door["in"]*3)
+	var f := Encounter.new(Motion.new())
+	f.motion.point = g.fight.motion.point
+	f.player.health = g.fight.player.health
+	var mine := Prediction.new()
+	mine.accept(f,w.snapshot(g),"Mara")
+	var late := []
+	var jumps := 0
+	var worst := 0.0
+	var below := 0
+	for i in 360:
+		var way: Vector2 = door["in"]*(1 if i<150 else -1)
+		var before: Vector2 = f.motion.point
+		mine.predict(f,way,true)
+		jumps += int(before.distance_to(f.motion.point)>100)
+		late.append([i+1,way])
+		if late.size()>6:
+			var input: Array = late.pop_front()
+			w.steer(g,input[0],input[1],true)
+		w.step()
+		if i%3==0:
+			var frame = w.snapshot(g)
+			before = f.motion.point
+			mine.accept(f,frame,"Mara")
+			worst = maxf(worst,before.distance_to(f.motion.point))
+		below += int(Ground.under(g.fight.motion.point))
+		if i==149:
+			check(Ground.under(g.fight.motion.point) and Ground.under(f.motion.point),"both agree they are below")
+			check(w.habitat.actors.any(func(s): return s.habitat.x>Ground.DEEP*Map.TILE and not s.asleep),"and the hive is awake about them")
+	check(jumps==2,"one step down and one back up, no flicker (%d)" % jumps)
+	check(worst<1.0,"the server never pulls them back at the door (%.2f m)" % worst)
+	check(below>100 and not Ground.under(g.fight.motion.point),"and out again (%d ticks below)" % below)

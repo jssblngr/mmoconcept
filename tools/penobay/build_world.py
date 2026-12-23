@@ -541,6 +541,7 @@ def populate_world(builders, land):
     # The way in (0.49): the Wickless's kind of cave, dug in red clay. At its
     # dark end the seam leads down to the Runs.
     prop("res://props/caves/hive_mouth.tscn", *HIVE, name="HiveMouth")
+    marker("resident", 1733.0, 4947.0, "Corrie", 0, {"resident": "holewatch"})
     marker("seam", HIVE[0]-4, HIVE[1]+7, "MouthAbove", 0, {"to": "MouthBelow", "width": 4.4})
     # Glowworms along the passage that goes down, so that nobody needs a torch
     # to find it, and only one by the hall that goes nowhere.
@@ -557,7 +558,8 @@ def populate_world(builders, land):
             ("RedjawDoor",1748,4930,"redjaw_worker",1),("RedjawDiggers",1838,4950,"redjaw_worker",2),
             ("RedjawHall",HIVE[0]+10.6,HIVE[1]+5.4,"redjaw_forager",1)]:
         marker("den", x, n, name, 0, {"creature": "redjaw", "count": count, "variant": variant})
-    marker("den", 1730.0, 4950.0, "HighNorth", 0, {"creature": "bristleback", "count": 2, "variant": "pale_bristleback"})
+    # Off the path to the hive, where the first thing met should be a forager.
+    marker("den", 1640.0, 4890.0, "HighNorth", 0, {"creature": "bristleback", "count": 2, "variant": "pale_bristleback"})
 
     # ------------------------------------------------------------------
     # 3. SOUTH FARMS (7_14..10_17) + HIDDEN REDJAW ROCKY CRACK

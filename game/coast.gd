@@ -789,7 +789,7 @@ func _process(dt: float):
 
 # Under the ground there is no sky, sea or grass, only what is dug out.
 var below := false
-const SEAM_DARK := [.6,7.5]
+const SEAM_DARK := [.4,5.8]
 func go_under(now: bool):
 	if now==below:
 		return
