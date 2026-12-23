@@ -618,8 +618,8 @@
 			"What makes that red?": [
 				"Madder. Only roots and patience. Vey won’t believe it until you say it out loud in {tallowquay}. Go home by the twin white stones, and keep south of the nests."
 			],
-			"The hounds east of here?": [
-				"They’ve a friend further in. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
+			"The hounds out here?": [
+				"They’ve a friend, away south by the end of the East Road. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
 			]
 		},
 		"care": {
@@ -652,7 +652,7 @@
 		},
 		"host": {
 			"Any work?": [
-				"Rats, my friend. Always rats. The old grain sheds, east past the malt yard. The grey ones mind their business. The brown ones will make you theirs."
+				"Rats, my friend. Always rats. The old grain sheds, north-east past the malt yard. The grey ones mind their business. The brown ones will make you theirs."
 			],
 			"Why the empty malt house?": [
 				"It sank a bit. Then a bell rang under it. We’ve no cellar, you understand. So we moved the brewing up here and stopped talking about it, except when people ask."
@@ -670,7 +670,10 @@
 			"The bell below the kiln": [
 				"Orris thinks it’s under the floor. It isn’t. Sound travels oddly through wet ground. It’s out there, and it’s ringing for somebody else."
 			],
-			"The west lagoon": [
+			"How do you make a map?": [
+				"With onion skin, sea water, and a grudge against whoever drew the last one. Press N when you’ve got one of mine. The gold speck is you. I put everyone in. It saves arguments."
+			],
+			"The northern lagoon": [
 				"Two flat stones, far apart, and one of them is no use without the other. I went alone once and stood there like a post. Bring friends."
 			]
 		},

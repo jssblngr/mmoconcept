@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.54.0. The server uses protocol 45 and should report tile check `b503c7563fbc`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
+Update players and host together to 0.55.0. The server uses protocol 46 and should report tile check `7d1fdda5303c`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -300,7 +300,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.54.0 build uses protocol 45, so the server and every player must update together. It brings the Redjaw Hive to the version with fishing, felling and the forge (0.50 to 0.53). Saves stay at archive 13, but 0.53 does not know the hive's goods, so back up world-data before updating in case you want to go back.
+The 0.55.0 build uses protocol 46, so the server and every player must update together. It adds the world map and new signposts. Saves stay at archive 13. A traveler taken back to 0.54 keeps everything but the maps they bought or earned.
+
+The 0.54.0 build used protocol 45. It brings the Redjaw Hive to the version with fishing, felling and the forge (0.50 to 0.53). Saves stay at archive 13, but 0.53 does not know the hive's goods, so back up world-data before updating in case you want to go back.
 
 The 0.49.1 build, never on `main`, used protocol 23. The Queen's amber is now drawn for among those who fought her. `practice` in the server window sets down one to try it with. A refused sign-in now stays connected for up to two seconds, so that a slow computer still reads why. A draw that is still open when the server stops is lost, like anything else lying on the ground.
 

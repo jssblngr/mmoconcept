@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://bpu3rbckemy40" path="res://props/village/campfire.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="7_r7"]
@@ -15,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="13_r13"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="14_r14"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="15_r15"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=104283694]
 script = ExtResource("1_r1")
@@ -26,9 +26,6 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 
 [node name="StumpA1" type="Node3D" parent="Props" unique_id=1101650767 instance=ExtResource("3_r3")]
 transform = Transform3D(0.93969, 0, 0.34202, 0, 1.00000, 0, -0.34202, 0, 0.93969, 59.00, 1.94, -173.00)
-
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=1199493164 instance=ExtResource("4_r4")]
-transform = Transform3D(0.96593, 0, -0.25882, 0, 1.00000, 0, 0.25882, 0, 0.96593, 68.00, 3.61, -182.00)
 
 [node name="PittedBoulder1" type="Node3D" parent="Props" unique_id=1444629501 instance=ExtResource("5_r5")]
 transform = Transform3D(1.39692, 0, -0.56439, 0, 1.50662, 0, 0.56439, 0, 1.39692, 128.63, 14.36, -182.26)
@@ -210,6 +207,11 @@ walk_through = true
 
 [node name="ShoreRocksA8" type="Node3D" parent="Props" unique_id=1814776739 instance=ExtResource("12_r12")]
 transform = Transform3D(-1.32236, 0, 0.53427, 0, 1.42621, 0, -0.53427, 0, -1.32236, 20.35, 0.00, -135.01)
+
+[node name="LastSign" type="Node3D" parent="Props" unique_id=1261234199 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 79.00, 4.61, -160.00)
+arms = Array[String](["south_beach 327 3", "pebblewick 327 4"])
+note = "The path goes on. Nobody says where."
 
 [node name="Markers" type="Node3D" parent="." unique_id=763357859]
 

@@ -687,6 +687,26 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
+## 0.55 · A map with fog on it
+
+### Creator direction
+
+Lost players need help that works. The creator chose "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", on which "a small gold marker" always shows your own character. It should keep the game true to the concept map. This replaces the older line that there is no world map. Signposts stay beside it, from the same request.
+
+### Kept from before
+
+- No quest markers. Other players are never shown on the map: finding someone still takes a friend, a bearing or a Mystic.
+- Finding your way costs nothing: everyone has the first map, the marker, the signposts and **B**.
+- Hidden places are not named on any sign, label or resident’s map.
+
+### Choices made in answering it (prototype tuning)
+
+- **The painting is the map, not a drawing of the tiles.** The land was laid out from it but does not match it metre for metre, so 74 pairs of points bend one onto the other. Where the painting and the land disagree the marker follows the painting: it may move a little faster in one field than another. *The alternative, a map drawn from the tiles, would be exact and would stop being the concept.*
+- **The marker shows in the fog.** You always know roughly where you are. What you buy is knowing what is around you.
+- **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
+- **Signs give minutes, not metres,** at a steady run by road.
+- **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+
 ## 0.54 · Clear water
 
 ### Creator direction: water like water

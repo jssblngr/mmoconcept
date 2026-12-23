@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","maps"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -21,7 +21,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","map_fog","map_all"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -168,6 +168,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
+		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
@@ -872,6 +873,78 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
+
+# 0.55: the maps a traveller can own and the names written on them (atlas.gd).
+static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> Dictionary:
+	c.only(source,["about","charts","labels"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var resolved := {}
+	for id in places:
+		resolved[id] = str(places[id]).format(places)
+	var charts: Dictionary = c.group(source,"charts","the file")
+	var out := {"charts":{},"labels":[]}
+	var colors := {}
+	for id in charts:
+		var where := 'chart "%s"' % id
+		var d = charts[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","note","color","start","seller","price","given_by","handed"],where)
+		var chart := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"color":c.text(d,"color",where),"start":false,"seller":"","price":0,"given_by":"","handed":""}
+		if chart.color and not (chart.color.begins_with("#") and chart.color.length()==7 and Color.html_is_valid(chart.color)):
+			c.say('%s: "color" should be a colour like "#6fa04a", not "%s".' % [where,chart.color])
+		elif Color(chart.color) in [Color.WHITE,Color.BLACK]:
+			c.say('%s: white and black already mean something on regions.png. Choose another colour.' % where)
+		elif colors.has(Color(chart.color)):
+			c.say('%s has the same colour as "%s". Each chart needs its own.' % [where,colors[Color(chart.color)]])
+		colors[Color(chart.color)] = id
+		if section(items,"items").has(id) or section(items,"bags").has(id):
+			c.say('%s: something in items.json already has this id. Give the chart another.' % where)
+		var ways := ["start","seller","given_by"].filter(func(key): return d.has(key))
+		if ways.size()!=1:
+			c.say('%s needs exactly one of "start", "seller" or "given_by", so there is one way to come by it.' % where)
+		if d.has("start"):
+			chart.start = d.start is bool and d.start
+			if not chart.start:
+				c.wrong(where,"start","true, or left out",d.start)
+		for key in ["seller","given_by"]:
+			if d.has(key):
+				chart[key] = c.text(d,key,where)
+				if known and chart[key] and not known.has(chart[key]):
+					c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,chart[key],c.guess(chart[key],known.keys())])
+		if d.has("seller"):
+			chart.price = c.whole(d,"price",where,0)
+		elif d.has("price"):
+			c.say('%s has a price but no seller.' % where)
+		if not chart.start:
+			chart.handed = c.fill(c.text(d,"handed",where),places,where)
+		out.charts[id] = chart
+	if source.get("charts") is Dictionary and not out.charts.values().any(func(chart): return chart.start):
+		c.say('charts: at least one needs "start": true, or a new traveller has nothing but fog.')
+	var labels = source.get("labels",[])
+	if not labels is Array:
+		c.wrong("the file","labels","a list in [ ]",labels)
+		return out
+	for i in labels.size():
+		var where := "label %d" % (i+1)
+		var d = labels[i]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["chart","place","at","size","water","turn"],where)
+		var label := {"chart":c.text(d,"chart",where),"at":c.point(d,"at",where),"size":c.whole(d,"size",where,8),"water":d.get("water",false)==true,"turn":c.number(d,"turn",where,-90,90) if d.has("turn") else 0.0}
+		var place: String = c.text(d,"place",where)
+		if place and not places.has(place):
+			c.say('%s: "%s" is not a place in names.json.%s' % [where,place,c.guess(place,places.keys())])
+		if label.chart and not out.charts.has(label.chart):
+			c.say('%s: there is no chart called "%s".%s' % [where,label.chart,c.guess(label.chart,out.charts.keys())])
+		# On a map it is "East Road", not "the East Road".
+		var words: String = resolved.get(place,place)
+		label["words"] = words.trim_prefix("the ").trim_prefix("The ")
+		out.labels.append(label)
+	return out
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
 	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")

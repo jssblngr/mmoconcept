@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=19460902]
 script = ExtResource("1_r1")
@@ -84,6 +85,10 @@ transform = Transform3D(0.60471, 0, 0.93117, 0, 1.11030, 0, -0.93117, 0, 0.60471
 [node name="ShrubB3" type="Node3D" parent="Props" unique_id=1450302185 instance=ExtResource("6_r6")]
 transform = Transform3D(1.70193, 0, -0.58602, 0, 1.80000, 0, 0.58602, 0, 1.70193, 41.13, 7.64, -138.75)
 walk_through = true
+
+[node name="EastRoadFarSign" type="Node3D" parent="Props" unique_id=1477788108 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 79.00, 5.57, -81.00)
+arms = Array[String](["pebblewick 274 1", "tollboard 92 shut"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1010072015]
 

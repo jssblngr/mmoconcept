@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1345530908]
 script = ExtResource("1_r1")
@@ -235,6 +236,10 @@ transform = Transform3D(0.87245, 0, 0.20142, 0, 0.89540, 0, -0.20142, 0, 0.87245
 
 [node name="SpruceC7" type="Node3D" parent="Props" unique_id=930369402 instance=ExtResource("3_r3")]
 transform = Transform3D(-0.08393, 0, 1.20032, 0, 1.20325, 0, -1.20032, 0, -0.08393, 171.67, 10.99, -183.65)
+
+[node name="LongShoreSign" type="Node3D" parent="Props" unique_id=1150216222 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 17.00, 5.47, -67.00)
+arms = Array[String](["south_beach 34 1", "pebblewick 34 2"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=23383350]
 

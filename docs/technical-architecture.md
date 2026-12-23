@@ -316,6 +316,16 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.55 · The map and the signposts
+
+**What the server decides.** Which maps a traveller owns: `charts` in [wardrobe.gd](../game/wardrobe.gd), a list of ids from [maps.json](../game/data/maps.json). Buying and earning go through the ordinary conversation (`services.gd`), so a client can only ask, and only of whoever it is standing with. The list travels with the traveller’s own view and is saved as an optional field. An older game leaves it out and a map taken out of the file shows nothing. The marker is the traveller’s own position, which their client already has. The painting ships with every client, so the fog keeps nothing from someone who opens the files.
+
+**From land to painting.** [atlas.py](../tools/atlas.py) runs a smooth spline through pairs of points and writes it as a grid of posts 96 m apart (`warp.json`). The game reads straight between posts. The land must never fold over on itself, or the marker would walk backwards: `tests/atlas.gd` walks the built land and checks.
+
+**The fog** is one shader ([fog.gdshader](../game/art/map/fog.gdshader)) over the painting. `regions.png` gives each part its colour, and the game turns the owned ones into a mask. Underground the marker waits at the way in.
+
+**Signposts** are props whose `arms` are lines of text on the tile ([fingerpost.gd](../game/world/pieces/fingerpost.gd)). [signs.py](../tools/penobay/signs.py) works them out along the roads in `build_world.py`, which calls it last. It edits tile scenes in place. `tests/signs.gd` checks them another way: it finds the shortest walk over open ground from the baked tiles and asks that a few strides along each arm bring you nearer. [waymark.gd](../game/waymark.gd) draws the card on the client.
+
 ## 0.54 · Clear water
 
 The picture only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.

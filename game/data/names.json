@@ -24,7 +24,12 @@
 		"smugglers": "Smuggler's Rest",
 		"ebbrock": "Ebbrock",
 		"hive": "the Redjaw Hive",
-		"font": "the font"
+		"font": "the font",
+		"north_beach": "North Beach",
+		"south_beach": "South Beach",
+		"fort_rostock": "Fort Rostock",
+		"cedarhearth": "Cedarhearth",
+		"tamarak": "Tamarak"
 	},
 	"regions": {
 		"square": "on {brassring}, by {font} of {pebblewick}",
@@ -38,9 +43,9 @@
 		"lowfold": "along {east_gate}, east of {pebblewick}",
 		"sorrelmead": "among {sorrelmead}, south of {pebblewick}",
 		"south_farms": "among {sorrelmead}, south of {pebblewick}",
-		"north_shore": "along North Beach",
+		"north_shore": "along {north_beach}",
 		"moonpool": "at {moonpool}",
-		"south_shore": "along South Beach",
+		"south_shore": "along {south_beach}",
 		"smugglers": "in {smugglers}",
 		"ebbrock": "on {ebbrock}",
 		"frontier_e": "near the east frontier roadblock",

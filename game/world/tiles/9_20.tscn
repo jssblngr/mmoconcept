@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1845099646]
 script = ExtResource("1_r1")
@@ -142,6 +143,10 @@ walk_through = true
 
 [node name="MossyRockB4" type="Node3D" parent="Props" unique_id=16162040 instance=ExtResource("3_r3")]
 transform = Transform3D(0.08342, 0, 1.59181, 0, 1.59400, 0, -1.59181, 0, 0.08342, 116.53, 9.55, -9.96)
+
+[node name="EastRoadHalfwaySign" type="Node3D" parent="Props" unique_id=620182630 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 31.00, 7.71, -96.00)
+arms = Array[String](["pebblewick 272 1", "tollboard 94 shut", "fort_rostock 94 shut"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1624584710]
 

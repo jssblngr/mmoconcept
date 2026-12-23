@@ -1,4 +1,41 @@
-# The Clearing · POC 0.54.0
+# The Clearing · POC 0.55.0
+
+## 0.55 · A map with fog on it, and signposts that point · 23 December
+
+**Creator direction.** Lost players need signposts or directions that work, or a way to get to know where they are. Then: "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", with "a small gold marker of where your character is", which "will also help us stay true to the concept map". The creator asked for a trial of it.
+
+**Implemented for playtest, on the branch `claude/eager-hopper-9gqac2`, not on `main`.** Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
+
+- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
+- **Four parts, each its own map:**
+
+| Map | How you get it |
+| --- | --- |
+| Pebblewick | Everyone starts with it |
+| North Farms | Orris gives it with the pay for three rats. Someone paid before 0.55 can ask |
+| South Farms | Ula sells it, 4 glints |
+| North Beach, to Moonpool | Ula sells it, 8 glints |
+
+- **Everything else stays fog,** including Cedarhearth, Tamarak and Fort Rostock, which are painted but not built. Ula is the salt dyer on the shore south of the pier.
+- **Twenty-five signposts** stand where roads part, with arms that lead where they say. Come near and a card gives each place, an arrow the way to steer, and the minutes to run there. Shut roads say so. They replace the old posts, which pointed nowhere in particular.
+- **B** now also says how far off the nearest signpost is, and which way.
+- **Hidden places stay hidden.** No sign or label names them. *The painting itself does show the redjaw burrows and the crack in South Farms to anyone who has those maps.*
+- **Wrong directions put right.** Orris, Sella, Iri, Vey and Ula each gave a direction that no longer matched the land.
+- **Also fixed:** Tarn’s goods had grown so many that his window ran off the screen and hid the question about the rod. Goods now turn by the page.
+
+| The map, seen from inside the hive | A signpost and its card |
+| --- | --- |
+| ![The map page](art/map/page.jpg) | ![A signpost](art/map/signpost.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
+1. In GitHub Desktop switch to `claude/eager-hopper-9gqac2`, pull, and press **F5**. The first start imports the painting and takes a little longer.
+2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
+4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
+5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?
+
+**Not tested here.** The trackpad gestures, the lettering in the Mac’s own font, and the frame rate on the M1 Air. Prices and the shapes of the four parts are first guesses. [Checks](playtesting.md#055--a-map-and-signposts) · [Decision](decisions.md#055--a-map-with-fog-on-it).
 
 ## 0.54 · Clear water · 23 December
 

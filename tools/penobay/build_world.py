@@ -1049,6 +1049,11 @@ def main():
         land.tile_height(gx, gy).save(h_path)
         builders[(gx, gy)].write_tscn(s_path)
 
+    # Signposts (0.55): the plain ones placed above only keep their spots
+    # clear of trees. These know where the roads go.
+    import signs
+    signs.write(signs.plan())
+
     # Save overview image in docs/art/penobay-overview.png
     ov = macro_img.resize((864, 1056), Image.Resampling.NEAREST)
     draw = ImageDraw.Draw(ov)

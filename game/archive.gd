@@ -82,6 +82,9 @@ func valid(d,items,subjects) -> bool:
 	# full it is never makes a save invalid.
 	if d.has("pack") and not d.pack is String:
 		return false
+	# Maps bought or earned (0.55). Missing means only what everyone has.
+	if d.has("charts") and (not d.charts is Array or d.charts.any(func(id): return not id is String)):
+		return false
 	if not count(d.get("practice")) or d.worn.size()!=slots.size():
 		return false
 	for slot in slots:

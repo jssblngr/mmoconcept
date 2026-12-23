@@ -10,6 +10,7 @@ const ROD_TOPIC := "May I borrow a rod?"
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
+const ASK_MAP := "Did you say something about a map?"
 
 static func glints(count: int) -> String:
 	return "1 glint" if count==1 else "%d glints" % count
@@ -154,6 +155,8 @@ static func offers(book,id: String,context:={}) -> Array:
 		if book.reviewing=="unlearn":
 			return [["unlearn confirm",Training.UNTRAINING.confirm],["keep",Training.UNTRAINING.decline]]
 		return [["unlearn",Training.UNTRAINING.ask]]
+	if book.charts_due(id):
+		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
 		return list
 	var course = Wardrobe.Training.COURSES[id]
@@ -211,6 +214,17 @@ static func unpick(book,key: String) -> Dictionary:
 	else:
 		result.message = u.kept
 	return result
+
+# Give a traveller the maps that come with this resident's pay. Returns what
+# is said with each.
+const MAP_LINE := "%s is in your hands. N opens it."
+static func hand_over(book,id: String) -> Array:
+	var said := []
+	for chart in book.charts_due(id):
+		book.charts.append(chart)
+		said.append(Wardrobe.CHARTS[chart].handed)
+		book.fight.log_event(MAP_LINE % Wardrobe.CHARTS[chart].title)
+	return said
 
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
@@ -304,7 +318,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "Hit at almost full Balance for a heavy opening blow. Every swing costs more, even a miss. Bring it back whenever you like."
 		book.apply_training()
 	elif id=="host" and key=="pay" and book.wages():
-		result.message = "Three glints. And if anyone asks, those were very large rats."
+		result.message = " ".join(["Three glints. And if anyone asks, those were very large rats."]+hand_over(book,id))
+	elif key=="map" and book.charts_due(id):
+		result.message = " ".join(hand_over(book,id))
+	elif Wardrobe.CHARTS.has(key) and Wardrobe.CHARTS[key].seller==id:
+		if book.buy_chart(id,key):
+			result.message = Wardrobe.CHARTS[key].handed
+			fight.log_event(MAP_LINE % Wardrobe.CHARTS[key].title)
+		else:
+			result.message = "You already have that one." if book.has_chart(key) else "A few glints short, I’m afraid."
 	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
 		var good := key.trim_prefix(ALL)
 		var count: int = book.bag.get(good,0) if key.begins_with(ALL) else 1

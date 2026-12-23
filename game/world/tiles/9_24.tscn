@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="18_r18"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="19_r19"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="20_r20"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1363789146]
 script = ExtResource("1_r1")
@@ -256,6 +257,10 @@ transform = Transform3D(-1.23037, 0, 0.99633, 0, 1.58319, 0, -0.99633, 0, -1.230
 [node name="ShrubB19" type="Node3D" parent="Props" unique_id=38128650 instance=ExtResource("11_r11")]
 transform = Transform3D(1.64438, 0, 0.73213, 0, 1.80000, 0, -0.73213, 0, 1.64438, 90.35, 11.95, -117.81)
 walk_through = true
+
+[node name="NorthRoadSign" type="Node3D" parent="Props" unique_id=956781230 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 120.00, 13.07, -177.00)
+arms = Array[String](["pebblewick 223 2", "heron_steps 55 shut", "cedarhearth 55 shut"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1913012585]
 

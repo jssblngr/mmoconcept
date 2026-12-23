@@ -7,7 +7,7 @@
 			"size": [1, 1, 1],
 			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
 			"topics": {
-				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
+				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
 				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
 				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
 				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
@@ -20,7 +20,7 @@
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
 				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests.",
-				"The hounds east of here?": "Leave them be. Deeper in, a woman keeps their company. She won’t speak to anyone who smells only of town."
+				"The hounds out here?": "Leave them be. A long way south, where the East Road gives up, a woman keeps their company. She won’t speak to anyone who smells only of town."
 			}
 		},
 		"care": {
@@ -29,7 +29,7 @@
 			"size": [0.96, 0.94, 0.96],
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
-				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}.",
+				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches beside {threadmarket}, straight east of here. Or ask a signpost. They never change the subject.",
 				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Varn makes Fighters at the yard gate, and Hale shouts at them inside it. Others keep to themselves."
 			}
 		},
@@ -82,7 +82,7 @@
 			"size": [1.29, 0.97, 1.24],
 			"hello": "Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 			"topics": {
-				"Any work?": "Three rats for three glints, once. East of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
+				"Any work?": "Three rats for three glints, once. I’ll throw in a map. North-east of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
 				"Why the empty malt house?": "When the kiln sank, we heard a bell under the floor. There’s no cellar. We brew in copper up here now.",
 				"Who stitched that hem?": "Someone who likes the sound of the surf more than the sound of my customers. Look for purple thread."
 			}
@@ -98,7 +98,7 @@
 			"title": "Vey  ·  Clothier",
 			"cut": "loom",
 			"size": [0.94, 1.05, 0.94],
-			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. The East Road leads out through {east_gate} to {tollboard}.",
+			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. Follow {east_gate} far enough and you’d come to {tollboard}, if it weren’t shut.",
 			"topics": {
 				"What’s a glint?": "A brass flake stamped with the font’s ring. Orris pays in them. So does Nib, if you have barley or silk."
 			}
@@ -110,7 +110,8 @@
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
-				"The west lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
+				"How do you make a map?": "I walk until I’m lost, then I go home and draw the last place I was sure of. The rest is fog, and I leave it as fog. A map that guesses is a story. I sell stories too, but not to people with boots on.",
+				"The northern lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
 			}
 		},
 		"warden": {

@@ -13,6 +13,8 @@ static var FIRST_PAY: int = GOODS.first_pay
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
 static var FIRST_BAG: String = GOODS.first_bag
+# The parts of the world map a traveller can own (0.55, data/maps.json).
+static var CHARTS: Dictionary = Content.data("maps").charts
 const SAVE := "user://clearing-v1.json"
 # Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
 # the choice and shows it to others but never reads it for play. Matches the
@@ -38,6 +40,8 @@ var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Bo
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
+# Maps bought or earned, by id, besides those everyone starts with.
+var charts := []
 var practice := 0
 var file := ""
 # Server only. The account that owns this character. Never sent to clients.
@@ -160,6 +164,27 @@ func buy_bag(who: String,id: String) -> bool:
 		spend(item,BAGS[id].needs[item])
 	pack = id
 	return true
+
+# ---------------------------------------------------------------- maps
+
+func has_chart(id: String) -> bool:
+	return CHARTS.has(id) and (CHARTS[id].start or id in charts)
+
+# Every map they own, in the order of maps.json.
+func owned_charts() -> Array:
+	return CHARTS.keys().filter(has_chart)
+
+func buy_chart(who: String,id: String) -> bool:
+	if not CHARTS.has(id) or CHARTS[id].seller!=who or has_chart(id) or glints<CHARTS[id].price:
+		return false
+	glints -= CHARTS[id].price
+	charts.append(id)
+	return true
+
+# Maps that come with someone's pay and have not been handed over. Anyone
+# paid before 0.55 can still ask for theirs.
+func charts_due(who: String) -> Array:
+	return CHARTS.keys().filter(func(id): return CHARTS[id].given_by==who and not has_chart(id)) if paid else []
 
 # Take something in the Left or Right hand, or put it away with "". False when
 # they have none or it is already so. One pair of hands: the left cannot hold
@@ -609,6 +634,8 @@ func record() -> Dictionary:
 	# Likewise only once it has been replaced (0.47).
 	if pack!=FIRST_BAG:
 		data["pack"] = pack
+	if charts:
+		data["charts"] = charts
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -667,7 +694,7 @@ func view() -> Dictionary:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
 	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
-		"pack":pack,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 
@@ -684,6 +711,7 @@ func restore_view(data: Dictionary):
 	for id in bag:
 		bag[id] = int(bag[id])
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
+	charts = data.get("charts",[])
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
 	focus = data.get("focus","")
@@ -720,6 +748,7 @@ func restore_record(data):
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
+	charts = data.get("charts",[]).duplicate()
 	if data.get("version",1)<4:
 		worn.merge(BASICS)
 		if profession=="Healer":
