@@ -112,6 +112,8 @@ func place():
 	for g in goals:
 		check(seen.has(Vector2i((goals[g]/2).round())),"%s can be walked to" % g)
 
+	check(Fishing.fished(BEACH) and Fishing.fished(RIVER) and not Fishing.fished(start),"other fish can tell where these live")
+
 func loan():
 	var bench := water()
 	var p = bench.player("Ann",BEACH,still)
@@ -283,6 +285,7 @@ func friend():
 	line.spot = Vector2(1317,3921.8)
 	line.fish.spot = line.spot
 	bench.making.ask("Ben","west_water","begin")
+	bench.run(.05)
 	check(line.phase==Fishing.HOLDING and not bench.making.busy("Ben"),"Ben lifts it out, without a rod, and is free again")
 	line.clock = 2
 	w.press(bench.making.people.Ann)

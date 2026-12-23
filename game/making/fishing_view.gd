@@ -80,12 +80,12 @@ var voices := {}
 var hum: AudioStreamPlayer
 var click: AudioStreamPlayer
 var rng := RandomNumberGenerator.new()
-var decks := []
+var decks := []              # and the water they hide
 
 func build():
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for d in tuning.decks:
-		decks.append(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1]))
+		decks.append(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1]).grow(.35).expand(Vector2(d[0],d[3]+Fishing.HIDDEN)))
 	var flat := QuadMesh.new()
 	flat.orientation = PlaneMesh.FACE_Y
 	flat.size = Vector2(2,2)
@@ -454,8 +454,8 @@ func draw_rod(rod: Rod,n: int,dark: float) -> int:
 	var points := PackedVector3Array()
 	var widths := PackedFloat32Array()
 	var paints := PackedColorArray()
-	var wood := Color("7a4c22")*bright
-	var tip_wood := Color("e8c98a")*bright
+	var wood := Color("8a5828")*lerpf(1.0,bright,.6)
+	var tip_wood := Color("e8c98a")*lerpf(1.0,bright,.6)
 	wood.a = 1
 	tip_wood.a = 1
 	var curl := 1.0-exp(-load_*1.5)
@@ -567,7 +567,7 @@ func draw_fight(rod: Rod,n: int,end: Vector3,dark: float) -> int:
 	var pale := PALE*lerpf(1.0,.66,dark)
 	var beat: float = clampf(rod.effort+(.5 if line.mode==Fish.GATHER else 0.0),0,1)
 	if line.mode in [Fish.LEAP,Fish.SPENT]:
-		show_fish(rod,end,long,line.mode==Fish.SPENT)
+		show_fish(rod,end,long*.72,line.mode==Fish.SPENT)
 		if line.mode==Fish.SPENT:
 			n = mark(n,FOAM,rod.spot,rod.way,long*.75,.45+.1*sin(clock*5),0,Color(pale.r,pale.g,pale.b,.5),.3)
 		return n
@@ -590,13 +590,13 @@ func draw_catch(rod: Rod,n: int) -> int:
 	if rod.float_:
 		rod.float_.visible = false
 	var line := rod.now
-	var long: float = .75+line.size*1.4
+	var long: float = .40+line.size*.70
 	if line.kind==6:
 		# Nobody lifts this one. It lies in the shallows at their feet.
 		var one := actor(line.slot)
 		if one:
 			var facing: Vector2 = one.get("facing") if one.get("facing") is Vector2 else Vector2.DOWN
-			show_fish(rod,one.position-position+Vector3(facing.x,.12,-facing.y)*1.5,long*1.25,true)
+			show_fish(rod,one.position-position+Vector3(facing.x,.12,-facing.y)*1.5,long*1.35,true)
 		return n
 	var hang := rod.tip+Vector3(0,-.45-long*.5,0)
 	var points := PackedVector3Array([rod.tip,rod.tip+Vector3(0,-.45,0)])
@@ -625,7 +625,7 @@ func show_fish(rod: Rod,where: Vector3,long: float,flat: bool):
 		turn = turn*Basis(Vector3.BACK,lerpf(.9,-.9,clampf(rod.clock_leap(),0,1)))*Basis(Vector3.RIGHT,sin(clock*22)*.5)
 	rod.fish.basis = turn*Basis.from_scale(Vector3.ONE*long)
 
-# A fish along x, nose first, two metres long at scale 1 and coloured by kind.
+# A fish along x, nose first, 1.9 m long at scale 1 and coloured by kind.
 static var _bodies := {}
 static func body(kind_: String) -> ArrayMesh:
 	if _bodies.has(kind_):

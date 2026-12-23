@@ -119,6 +119,15 @@ func ready():
 
 # ------------------------------------------------------------- the place
 
+# Whether fish that can be caught live near here, so that fish drawn only for
+# their looks can leave these waters to them.
+static func fished(p: Vector2) -> bool:
+	for w in preload("res://content.gd").data("making").get("kinds",{}).get("fishing",{}).get("works",{}).values():
+		var off: Vector2 = (p-w.at).abs()
+		if off.x<NEAR.x and off.y<NEAR.y:
+			return true
+	return false
+
 func on_deck(p: Vector2) -> bool:
 	return decks.any(func(d): return d.has_point(p))
 
@@ -226,7 +235,7 @@ func slide(from: Vector2,next: Vector2,angler: Vector2) -> Vector2:
 	return beside(next)
 
 func water(p: Vector2) -> bool:
-	return out(p)>.4 and not on_deck(p) and not snags.any(func(s): return s.z>.8 and p.distance_to(Vector2(s.x,s.y))<s.z)
+	return out(p)>.4 and beside(p)==p and not snags.any(func(s): return s.z>.8 and p.distance_to(Vector2(s.x,s.y))<s.z)
 
 # ------------------------------------------------------------- the people
 
@@ -248,8 +257,7 @@ func join(hand):
 	if friend:
 		lift(friend,hand)
 		# Only a helping hand: they came for the fish, not to fish.
-		hands.erase(hand)
-		hand.work = null
+		hand.done()
 		return
 	var line := Line.new()
 	line.hand = hand
