@@ -6,8 +6,12 @@ Four libraries from a survey of free asset sources (17 December), merged into 0.
 | --- | --- | --- | --- | --- |
 | Props, 36 | Workshop scenes in `game/props/{rocks,wood,plants,goods}/`, models in `game/art/props/` | Poly Haven, CC0 | Placeable in the world workshop like any prop; no tile uses them yet. Browse with `game/props/_shelf.tscn` and F6 | [props](props.md) |
 | Sounds, 26 | `game/audio/` | OpenGameArt, CC0 | Yes. One node in `coast.tscn`, following the Reach's markers, water, ground and creature kinds. F8 mutes, F1 and F2 change volume | [sound](sound.md) |
+| Fishing sounds, 10 | `game/audio/fishing/` | Original, made in code from noise and sine waves by `tools/fishing_sounds.py` (NumPy, ffmpeg). No recording used | Yes, while fishing and near somebody who is | [fishing](crafting/fishing.md) |
+| Felling sounds, 13 | `game/making/felling_*.ogg` | OpenGameArt, CC0: [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) by kheetor, [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) by rubberduck. The creaks, knocks and leaves are original. Built by `tools/felling_sounds.py` | Yes, near somebody felling or splitting | [felling](crafting/felling.md) |
 | Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn` | [icons and textures](icons-and-textures.md) |
 | Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn` | [icons and textures](icons-and-textures.md) |
+
+The forge's nine sounds in `game/making/forge/` are original, written by `tools/forge_sounds.py` ([the forge](crafting/forge.md#sounds-and-models)).
 
 **Rules followed.** Only CC0 and CC BY are accepted, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
 

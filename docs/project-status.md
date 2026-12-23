@@ -1,10 +1,10 @@
-# The Clearing · POC 0.49.1 · The Redjaw Hive
+# The Clearing · POC 0.54.0
 
-## 0.49 art pass · The hive, redrawn · 23 December
+## 0.54 art pass · The hive, redrawn · 23 December
 
 **Creator direction.** Bring the hive up to the new player models. The cells and eggs looked low quality, and this first dungeon should make a great impression.
 
-**Implemented for playtest.** Looks only: version 0.49.1, protocol 23, tile check `b503c7563fbc`, archive 13, footprints and positions are all unchanged. It is on the branch `claude/busy-babbage-te67sb`, which also holds the whole hive from `claude/upbeat-cray-gc2x9a`. Neither is on `main`.
+**Implemented for playtest.** It is on `main`. The creator asked for that on 23 December, before playing it. Looks only: version `0.54.0`, protocol 45, tile check `b503c7563fbc`, archive 13, footprints and positions are all unchanged, so it plays with any other 0.54.0.
 
 ![Before and after](art/hive/before-after.jpg)
 
@@ -14,18 +14,18 @@
 - **A little brighter** between the lights, and cooler, so honey and resin look warm and creatures are easier to see. The Old Cut is as dark as before.
 
 **Mac playtest route (about 10 minutes).**
-1. In GitHub Desktop switch to `claude/busy-babbage-te67sb`, pull, and press **F5**. The first start imports the new models and takes a little longer.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the new models and takes a little longer.
 2. Go in at (1757, 4946) and walk down to the yellow floor. Stop in the first big chamber: does it feel like a place? Watch the frame rate.
 3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
 4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
 
-**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#049-art-pass).
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#054-art-pass).
 
 ## 0.49 · The Redjaw Hive · 23 December
 
 **Creator direction.** The first large hunting dungeon: a sprawling maze under the North Farms, with a second way in from the South Farms that only pathfinders can use. It gets harder the deeper you go, down to an egg chamber and the Queen. About 100 ranks can start in the shallow parts. The Queen needs an organised group of five to ten at 500 to 600 ranks or more. It should teach new players how creatures notice them.
 
-**Implemented for playtest** (`0.49.1`, protocol 23, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together). It is on the branch `claude/upbeat-cray-gc2x9a`, not yet on `main`, and includes everything in 0.48.
+**Implemented for playtest.** It is on `main` since `0.54.0` (protocol 45, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together), where it joined fishing, felling and the forge. The creator put it there on 23 December before playing it. The branch called it 0.49.
 
 - **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk into the dark and come out one floor down, still walking. [Map, with spoilers](art/hive/plan.jpg).
 - **Each floor has its own light and its own lesson.** Yellow Runs, green Gardens, red Warrens, honey-coloured Brood. [Pictures](art/hive).
@@ -37,7 +37,7 @@
 - **312 redjaws in nine castes,** 24 of them outside. They drop chitin and ichor, which Nib buys at 3 glints each.
 
 **Mac playtest route (about 20 minutes, by day; F3 shows your position).**
-1. In GitHub Desktop switch to `claude/upbeat-cray-gc2x9a`, pull, and press **F5**. Save aside your solo traveller first if you will go back to `main`.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**.
 2. Walk to the North Farms and find Corrie at (1733, 4947). Ask about walking past them. Then do it: how close can you pass a forager?
 3. Follow the path to the mouth at (1757, 4946) and go in. Is the walk into the dark clear, or does it feel like a fault? Watch the frame rate at the bottom of the way in and in the first big chamber.
 4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
@@ -75,6 +75,18 @@
 5. With a new traveller, hunt a rat, then walk east from the font to Varn, in the red cloak at (1471, 3933). Train with Bram and Ena until he will take you. Is half an hour right, and is he someone you’d want to be? With a Fighter of 50 or more ranks, talk to him twice and then find Brunna at (1980, 2860).
 
 **Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
+
+## Makers · building has begun · 23 December
+
+**Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
+
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. `main` is at 0.54.0 (protocol 45; host and players update together), with [the Redjaw Hive](#049--the-redjaw-hive--23-december) in it.
+- **To play: [fishing](crafting/fishing.md)** (0.52). Borrow a rod from Tarn at the West Pier, East 1333, North 3930, and start on the beach just north of it. Six kinds, one old fish, and a rule to find. [Eight-minute Mac route](crafting/fishing.md#mac-route).
+- **To play: [felling and splitting](crafting/felling.md)** (0.53), four ash trees in the meadow behind the tavern, East 1473, North 4011. Lay a tree where you want it, then open the log along its grain. [Five-minute Mac route](crafting/felling.md#mac-route).
+- **To play: [the forge](crafting/forge.md)** (0.51), at East 1496, North 3922 in the Fighter's Yard. Beat a bar into an axe head. It teaches itself as you go. [Five-minute Mac route](crafting/forge.md#mac-route).
+- **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
+- **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
+- **The gate:** nothing after the first three activities is built until the creator has played them.
 
 ## 0.47 · A new interface · 22 December
 

@@ -72,6 +72,13 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
+# What people are doing nearby. Solo play runs the works (making/hands.gd); a
+# client only shows what the server tells it. The stage is not on the server.
+const Hands = preload("res://making/hands.gd")
+const Protocol = preload("res://protocol.gd")
+var making
+var stage
+var steps := 0
 # The region marker the development jump last went to.
 var jumped := -1
 
@@ -126,7 +133,14 @@ func _ready():
 		lagoon_view = preload("res://lagoon_view.gd").new()
 		add_child(lagoon_view)
 		lagoon_view.build(motion.map,land)
+	if not net:
+		making = Hands.new(motion)
+		making.threat = func(_who): return threatened()
 	if not serving:
+		stage = preload("res://making/stage.gd").new()
+		stage.name = "Making"
+		add_child(stage)
+		stage.build(self)
 		stream = preload("res://world/stream.gd").new()
 		stream.name = "Workshop"
 		stream.coast = self
@@ -225,6 +239,9 @@ func _ready():
 		for arg in OS.get_cmdline_user_args()+OS.get_cmdline_args():
 			if arg.begins_with("--at="):
 				jump.call_deferred(arg.trim_prefix("--at="))
+			# Development: start at a work from data/making.json, -- --work=id.
+			if arg.begins_with("--work="):
+				visit.call_deferred(arg.trim_prefix("--work="))
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
@@ -352,7 +369,7 @@ func _unhandled_input(event):
 				if talk.visible and not typing:
 					talk.hide()
 					return
-				var id := nearby_resident()
+				var id := "" if stage.at_it else nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
@@ -367,6 +384,8 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
+				if stage.at_it and not talk.visible and not panel.visible:
+					work("leave")
 				talk.hide()
 				stop()
 				if panel.visible:
@@ -519,6 +538,21 @@ func jump(region: String):
 	persist()
 	present(Vector2.ZERO,0.0)
 
+# Development, solo only: to a work by its id.
+func visit(id: String):
+	var found: Array = stage.places.filter(func(p): return p.id==id)
+	if net or found.is_empty() or fight.player.health<=0:
+		fight.log_event("No work called “%s” in making.json." % id)
+		return
+	talk.hide()
+	stop()
+	motion.point = motion.resume(found[0].stand)
+	fight.engaged = null
+	if stream:
+		stream.update(motion.point)
+	persist()
+	present(Vector2.ZERO,0.0)
+
 func survey(enabled: bool):
 	surveying = enabled
 	hud.visible = not enabled
@@ -566,12 +600,16 @@ func _physics_process(dt: float):
 	if net:
 		net.play(heading,dt)
 		return
+	steps += 1
+	making.settle(steps)
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
 		fight.step(heading,following,dt)
+		motion.carry(making.tow("")*dt)
+		make(heading)
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or fight.care.practice_patient:
 			var patient = fight.care.practice_patient
@@ -585,9 +623,36 @@ func _physics_process(dt: float):
 			stop()
 	else:
 		fight.step(Vector2.ZERO,false,dt)
+		make(Vector2.ZERO)
 	tide(heading,dt)
 	live(dt)
 	present(motion.point-before,dt)
+
+# Solo: whatever the hero has their hands on. Told to the stage as a client
+# would be told, so what works here works there.
+func make(heading: Vector2):
+	if making.works.is_empty():
+		return
+	making.know("",fight,book,heading,following)
+	making.step(Hands.DT,{"hour":clock.hour,"moon":clock.moon,"tide":preload("res://sea.gd").tide_at(clock.hour)})
+	making.gossip("")
+	if making.settle_up("",func(items): mark_bundle(motion.point,items)):
+		refresh()
+		persist()
+	if steps%Hands.EVERY==0 or making.hurried:
+		making.hurried = false
+		var told: PackedByteArray = making.message("")
+		if told:
+			stage.receive(Protocol.decode_work(told,stage.spots))
+
+# E or Esc at a work: begin, press or leave.
+func work(key: String):
+	if key=="press":
+		stage.pressed()
+	if net:
+		net.send("work",stage.id(),key)
+	elif making.ask("",stage.id(),key):
+		tending = false
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
@@ -686,6 +751,8 @@ func present(travel: Vector2, dt: float):
 		else:
 			creatures[i].show_state(animal,land,dt)
 	hud.queue_redraw()
+	if dt>0:
+		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
 	hero.pose(travel,dt,fight.player)
@@ -1073,6 +1140,9 @@ func interact():
 	if net:
 		if not net.online or net.lobby.input.visible:
 			return
+		if stage.at_it and fight.player.health>0 and not talk.visible:
+			work("press")
+			return
 		stop()
 		if fight.player.health<=0:
 			net.send("return")
@@ -1086,12 +1156,17 @@ func interact():
 			if b.find[1] in [Draw.MAY,Draw.REACHING] and reaching<=0:
 				reaching = 1.0
 				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
-		elif bundles.any(loose) and not nearby_resident():
+		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
 		elif nearby_resident():
 			converse(nearby_resident())
+		elif stage.offered():
+			work("begin")
 		else:
 			net.send("rest")
+		return
+	if stage.at_it and fight.player.health>0 and not talk.visible:
+		work("press")
 		return
 	if fight.player.health<=0:
 		stop()
@@ -1101,11 +1176,14 @@ func interact():
 		present(Vector2.ZERO,0)
 	elif talk.visible:
 		talk.hide()
-	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident()):
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
 		stop()
 		collect()
 	elif nearby_resident():
 		converse(nearby_resident())
+	elif stage.offered():
+		stop()
+		work("begin")
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
@@ -1143,12 +1221,16 @@ func update_actions(dt: float):
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = "E    Return to the font"
+	elif stage.at_it:
+		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
 	elif find_here():
 		prompt = find_prompt(find_here())
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
+	elif stage.offered():
+		prompt = "E    "+stage.words
 	elif bundles.any(loose):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:

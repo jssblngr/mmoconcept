@@ -1333,25 +1333,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.49.1 · The draw
-
-**Change.** The Queen's amber is [drawn for](decisions.md#0491--the-draw) among those who took part, instead of going to the first to gather.
-
-**New suite,** `tests/draw.gd -- client` (5 s, isolated storage as below): who has taken part, through made-up fights and through real blows, bites and mending; one late blow and standing by give nothing; the fallen count and are waited for; gathering never takes it; strangers, the far away, the fallen and nonsense requests are refused; stepping back; ending early; even odds over 4,000 draws; a full satchel; nobody reaching; leaving the world; the host's practice amber, which nobody ever keeps; what each viewer is told over the wire; and the prompts and presses on the client. `tests/hive_fights.gd -- queen` now also checks that everyone in a group that beats the Queen may reach. `tests/draw_views.gd` renders it. In `tools/shared.sh` two real clients now both press **E** for one find over the network and exactly one gets it; it was also run once with 40 ms delay and 1% loss.
-
-**Linux, Godot 4.7.2, isolated saves.** 0 failures in draw, hive_fights (queen), the seven gameplay suites, hive, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, shared, group, respawn, ways, teachers, identity, accounts, sharing, select, chat, `life.sh`, `shared.sh` and `online.sh`. `relief`, `walls`, `west` and `expedition` were already failing and were not run again.
-
-**The practice amber,** tried through Kettlewick.command itself on Linux with a virtual screen: both windows signed in, 3 set it down, E in each window reached for it, Mara got it and it crumbled.
-
-**An older fault found on the way.** On a new development world the two windows failed to sign in when a single frame took longer than half a second, because the server hung up before the refusal was read. A mistyped password could show "The connection closed" for the same reason. The server now waits up to two seconds. Checked at 1 and 60 frames a second.
-
-**Expectations changed on purpose.** Protocol 23.
-
-**Renders inspected** (software drawing, not the Mac): the real client in the Queen's Chamber, before, during and after a draw. **Changed after looking:** the amber looked like a campfire, the prompt ran off its box, and the lines were too long for the event log.
-
-**Needs people.** No group of real players has done this. Is 90 seconds right? Do people understand that not reaching is a choice? Is the wait too long when somebody leaves it for a friend?
-
-## 0.49 art pass
+## 0.54 art pass
 
 **Change.** The hive’s models, walls, floors and light, on the client only. [Status](project-status.md) · [How it is drawn](technical-architecture.md#049--under-the-ground).
 
@@ -1370,6 +1352,32 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0.9 s, and starts 60 m before a doorway is reached.
 
 **Needs the Mac.** Frame rate in those rooms. Whether the floors are still dark enough, and whether creatures stand out on the comb.
+
+## 0.54.0 · The hive joins the makers
+
+**Change.** The Redjaw Hive and the draw merged with fishing, felling and the forge. Eight files had changed on both sides, nearly all of them lists. The one rule to decide was what **E** does first: a bundle, then a rare find, a resident, and then a work.
+
+**Linux, Godot 4.7.2, isolated saves, on the merged code.** 0 failures in the seven gameplay suites, hive, hive_fights (runs, deep, queen), draw, hands, felling, forge, fishing, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, training, teachers, workshop, ways, identity, group, respawn, accounts, sharing, select, chat, `life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. The draw was rendered again. `relief`, `walls`, `west`, `expedition` and `delivery` failed on both sides before the merge and were not run again.
+
+**Expectations changed on purpose.** Protocol 45.
+
+## 0.49.1 · The draw
+
+**Change.** The Queen's amber is [drawn for](decisions.md#0491--the-draw) among those who took part, instead of going to the first to gather.
+
+**New suite,** `tests/draw.gd -- client` (5 s, isolated storage as below): who has taken part, through made-up fights and through real blows, bites and mending; one late blow and standing by give nothing; the fallen count and are waited for; gathering never takes it; strangers, the far away, the fallen and nonsense requests are refused; stepping back; ending early; even odds over 4,000 draws; a full satchel; nobody reaching; leaving the world; the host's practice amber, which nobody ever keeps; what each viewer is told over the wire; and the prompts and presses on the client. `tests/hive_fights.gd -- queen` now also checks that everyone in a group that beats the Queen may reach. `tests/draw_views.gd` renders it. In `tools/shared.sh` two real clients now both press **E** for one find over the network and exactly one gets it; it was also run once with 40 ms delay and 1% loss.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in draw, hive_fights (queen), the seven gameplay suites, hive, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, shared, group, respawn, ways, teachers, identity, accounts, sharing, select, chat, `life.sh`, `shared.sh` and `online.sh`. `relief`, `walls`, `west` and `expedition` were already failing and were not run again.
+
+**The practice amber,** tried through Kettlewick.command itself on Linux with a virtual screen: both windows signed in, 3 set it down, E in each window reached for it, Mara got it and it crumbled.
+
+**An older fault found on the way.** On a new development world the two windows failed to sign in when a single frame took longer than half a second, because the server hung up before the refusal was read. A mistyped password could show "The connection closed" for the same reason. The server now waits up to two seconds. Checked at 1 and 60 frames a second.
+
+**Expectations changed on purpose.** Protocol 23.
+
+**Renders inspected** (software drawing, not the Mac): the real client in the Queen's Chamber, before, during and after a draw. **Changed after looking:** the amber looked like a campfire, the prompt ran off its box, and the lines were too long for the event log.
+
+**Needs people.** No group of real players has done this. Is 90 seconds right? Do people understand that not reaching is a choice? Is the wait too long when somebody leaves it for a friend?
 
 ## 0.49 · The Redjaw Hive
 

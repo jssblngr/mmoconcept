@@ -35,6 +35,9 @@ var fallback: Array = []
 # as they come and go, so it is never baked or indexed). One list is shared
 # by everyone in the world, and a client holds the same one for prediction.
 var bodies: Array = []
+# What works put in the way (making/solids.gd), by cell: a standing tree, a
+# log. Shared by everyone in the world, like bodies.
+var made := {}
 
 func cell_at(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x/CELL),floori(p.y/CELL))
@@ -127,12 +130,15 @@ func _unindex_line(s: AABB):
 					lines.erase(key)
 
 func index_circle(o: Vector3,into:=circles):
+	index_into(o,into)
+
+static func index_into(o: Vector3,into: Dictionary):
 	var center := Vector2(o.x,o.y)
 	var reach := Vector2.ONE*(o.z+3)
-	var lo := cell_at(center-reach)
-	var hi := cell_at(center+reach)
-	for x in range(lo.x,hi.x+1):
-		for n in range(lo.y,hi.y+1):
+	var lo := ((center-reach)/CELL).floor()
+	var hi := ((center+reach)/CELL).floor()
+	for x in range(int(lo.x),int(hi.x)+1):
+		for n in range(int(lo.y),int(hi.y)+1):
 			var key := Vector2i(x,n)
 			if not into.has(key):
 				into[key] = []
@@ -159,6 +165,7 @@ func share_map(other):
 	map = other.map
 	fallback = other.fallback
 	bodies = other.bodies
+	made = other.made
 
 func near(p: Vector2) -> Array:
 	ensure_at(p)
@@ -279,6 +286,41 @@ func resolve_bodies(next: Vector2) -> Vector2:
 			next += diff.normalized()*(o.z-diff.length())
 	return next
 
+# Round what a work put in the way. Whoever is already inside one, because a
+# tree came down on them or grew back, is not held or thrown out: it lets them
+# walk any way they like until they are clear. SUNK keeps rounding from
+# counting as inside.
+const SUNK := .02
+func resolve_made(next: Vector2,origin: Vector2) -> Vector2:
+	if made.is_empty() or (storey!=0 and map.building_at(next)):
+		return next
+	var candidates: Array = made.get(cell_at(next),[])
+	var met := false
+	for o: Vector3 in candidates:
+		if next.distance_squared_to(Vector2(o.x,o.y))<o.z*o.z:
+			met = true
+			break
+	if not met:
+		return next
+	for o: Vector3 in candidates:
+		if origin.distance_to(Vector2(o.x,o.y))<o.z-SUNK:
+			return next
+	for turn in 2:
+		for o: Vector3 in candidates:
+			var diff := next-Vector2(o.x,o.y)
+			if diff.length_squared()<o.z*o.z:
+				next += diff.normalized()*(o.z-diff.length())
+	# Between two circles there may be no way round: then stay put.
+	for o: Vector3 in candidates:
+		if next.distance_to(Vector2(o.x,o.y))<o.z-SUNK*.5:
+			return origin
+	return next
+
+# Dragged along (making/hand.gd tow), as far as the ground allows.
+func carry(by: Vector2):
+	if by!=Vector2.ZERO:
+		move_to(constrain(point,point+by))
+
 # Concealed ways (map.gd ways) this walker knows, by name: set from the
 # traveller's Pathfinding by the server (wardrobe.gd apply_training) and
 # told to their own client for prediction. Creatures never pass.
@@ -335,7 +377,7 @@ func along_way(origin: Vector2,next: Vector2) -> Vector2:
 		var diff := next-Vector2(o.x,o.y)
 		if diff.length_squared()<o.z*o.z:
 			next += diff.normalized()*(o.z-diff.length())
-	next = resolve_bodies(next)
+	next = resolve_made(resolve_bodies(next),origin)
 	for wall in walls:
 		if wall.has_point(next):
 			return origin
@@ -357,7 +399,7 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 	if not lines.is_empty():
 		next = resolve_lines(next,lines.get(cell_at(next),[]),origin)
 	next = resolve_circles(next,near(next))
-	next = resolve_bodies(next)
+	next = resolve_made(resolve_bodies(next),origin)
 	for wall in walls:
 		if wall.has_point(next):
 			if origin.x<=wall.position.x:

@@ -785,6 +785,8 @@ func _physics_process(_dt):
 		for s in sessions.values():
 			if s.who:
 				send_roster(s)
+	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
+	world.making.hurried = false
 	for s in sessions.values():
 		if not s.who or not world.people.has(s.who):
 			continue
@@ -792,7 +794,12 @@ func _physics_process(_dt):
 		if g.changed or g.fight.events:
 			send(s.peer,Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
-			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			var picture := Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors)
+			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			# The works in sight, in what room the snapshot leaves in one datagram.
+			var works: PackedByteArray = world.making.message(s.who,World.Hands.ROOM-picture.size()) if telling else PackedByteArray()
+			if works:
+				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
 	for g in world.people.values():
 		g.fight.events.clear()
 		g.changed = false
@@ -809,6 +816,10 @@ func housekeeping():
 	for peer in gates.keys():
 		if now-gates[peer].since>40000 and not drops.has(peer):
 			drop(peer,0)
+	for s in sessions.values():
+		if s.who and world.people.has(s.who) and reachable(s.peer):
+			var link: ENetPacketPeer = multiplayer.multiplayer_peer.get_peer(s.peer)
+			world.people[s.who].delay = link.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME)/1000.0
 	var idle_ticks: int = settings.values.idle_minutes*3600
 	for s in sessions.values():
 		if drops.has(s.peer):
@@ -856,6 +867,9 @@ func shutdown(reason: String):
 	log_line("Closing: "+reason)
 	for s in sessions.values():
 		send(s.peer,Protocol.S_CLOSE,["shutdown",reason])
+	world.making.close()
+	for g in world.people.values():
+		world.paid(g)
 	save_all()
 	backup("stop")
 	closing = 45

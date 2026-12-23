@@ -24,7 +24,13 @@
 		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"},
 		"chitin": {"title": "Redjaw chitin", "slot": "", "note": "A curved red plate, light and hard as horn.", "color": "a8452c"},
 		"ichor": {"title": "Redjaw ichor", "slot": "", "note": "Thick, amber and sour. It never quite dries.", "color": "d89a34"},
-		"queens_amber": {"title": "Queen’s amber", "slot": "", "note": "Warm to the touch. Something in it still moves.", "color": "ffb43a", "rare": true}
+		"queens_amber": {"title": "Queen’s amber", "slot": "", "note": "Warm to the touch. Something in it still moves.", "color": "ffb43a", "rare": true},
+		"chub": {"title": "Chub", "slot": "", "note": "Broad, brassy and full of small bones.", "color": "b59a5c"},
+		"mackerel": {"title": "Mackerel", "slot": "", "note": "Striped like the water it came from. Best today.", "color": "4f8fa6"},
+		"flounder": {"title": "Flounder", "slot": "", "note": "Flat, sandy, with both eyes on the one side.", "color": "a08a63"},
+		"pollock": {"title": "Pollock", "slot": "", "note": "A heavy bronze fish from under the pier.", "color": "8c7a45"},
+		"brook_trout": {"title": "Brook trout", "slot": "", "note": "Olive, spotted red and gold, with white-edged fins.", "color": "7f8a4a"},
+		"eel": {"title": "Eel", "slot": "", "note": "Difficult to hold, even now.", "color": "5a5a48"}
 	},
 	"starting_bag": ["torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
@@ -34,7 +40,7 @@
 		"reed": {"dusk": 9},
 		"factor": {"crown": 5}
 	},
-	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "chitin": 3, "ichor": 3},
+	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 2, "pollock": 3, "brook_trout": 3, "eel": 2},
 	"first_pay": 3,
 	"stack": 5,
 	"first_bag": "satchel",

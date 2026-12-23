@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -163,7 +163,8 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"residents": return build_residents(c,source,raw("names",sources))
 		"teachers": return build_teachers(c,source,raw("residents",sources),raw("names",sources))
 		"routines": return build_routines(c,source,raw("residents",sources))
-		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources))
+		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
+		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
@@ -337,7 +338,7 @@ const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
-static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+static func build_voices(c: Checker,source: Dictionary,residents,names,making) -> Dictionary:
 	c.only(source,["about","soon","unsure","greetings","topics","asides","exchanges","news"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
@@ -397,15 +398,62 @@ static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dicti
 				lines.append([pair[0],c.fill(pair[1],places,where)])
 			out.exchanges.append({"when":when,"lines":lines})
 	var news: Dictionary = c.group(source,"news","the file")
-	c.only(news,NEWS.keys(),"news")
-	for kind in NEWS:
+	# And what an activity says is worth talking about (making.json news).
+	var told: Dictionary = NEWS.duplicate()
+	for activity in section(making,"kinds").values():
+		told.merge(section(activity,"news"))
+	c.only(news,told.keys(),"news")
+	for kind in told:
 		var words := places.duplicate()
-		for word in NEWS[kind]:
+		for word in told[kind]:
 			words[word] = "<"+word+">"
 		out.news[kind] = c.lines(news,kind,"news",LINE-30,words).map(func(line):
-			for word in NEWS[kind]:
+			for word in told[kind]:
 				line = line.replace("<"+word+">","{"+word+"}")
 			return line)
+	return out
+
+# Where things are made, and each activity's numbers (making/hands.gd). An
+# activity checks its own tuning: static func problems(tuning) -> Array of
+# lines, in its script.
+static func build_making(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","kinds"],"the file")
+	var kinds: Dictionary = c.group(source,"kinds","the file")
+	var out := {"kinds":{}}
+	var used := {}
+	for kind in kinds:
+		var where := 'kind "%s"' % kind
+		var k: Dictionary = c.group(kinds,kind,"kinds")
+		c.only(k,["about","reach","leash","sight","news","tuning","works","script"],where)
+		var script := str(k.get("script","res://making/"+kind))
+		for part in [".gd","_view.gd"]:
+			if not ResourceLoader.exists(script+part):
+				c.say('%s: there is no %s, so nothing can be done there.' % [where,script+part])
+		var made := {"reach":c.number(k,"reach",where,.5,20) if k.has("reach") else 3.0,
+			"leash":c.number(k,"leash",where,1,40) if k.has("leash") else 6.0,
+			"sight":c.number(k,"sight",where,10,50) if k.has("sight") else 40.0,
+			"news":section(k,"news"),"tuning":section(k,"tuning"),"works":{}}
+		if k.has("script"):
+			made["script"] = script
+		if made.leash<=made.reach:
+			c.say('%s: "leash" is how far off counts as walking away. It should be more than "reach".' % where)
+		var works: Dictionary = c.group(k,"works",where)
+		for id in works:
+			var spot := '%s work "%s"' % [where,id]
+			if used.has(id):
+				c.say('%s: another work already has this id.' % spot)
+			used[id] = true
+			var d: Dictionary = c.group(works,id,where)
+			c.only(d,["about","at","stand","tuning"],spot)
+			var place := {"at":c.point(d,"at",spot),"tuning":section(d,"tuning")}
+			place["stand"] = c.point(d,"stand",spot) if d.has("stand") else place.at
+			made.works[id] = place
+			if ResourceLoader.exists(script+".gd"):
+				var rules = load(script+".gd")
+				if rules.has_method("problems"):
+					for line in rules.problems(made.tuning.merged(place.tuning,true)):
+						c.say('%s: %s' % [spot,line])
+		out.kinds[kind] = made
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:

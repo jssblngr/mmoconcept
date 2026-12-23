@@ -5,6 +5,7 @@ Start with [current status](docs/project-status.md). Check the checkout, recent 
 For character, environment, interface and encounter work, consult [The Tidal Gate and the concept gallery](docs/art/concepts/README.md). Use the current sheets for likeness and The Tidal Gate for cooperative discovery. Check changes against the relevant painting at play zoom. Keep proposed mechanics separate from implemented behaviour.
 
 - For class, healing, rescue or training design, read [creator decisions and Puddleopedia research](docs/puddleopedia.md). Distinguish verified sources, creator decisions and proposals. Check for a private reading copy when researching the reference.
+- For anything made, gathered, fished or traded, read [the build spec](docs/crafting/build.md) and [the game in each craft](docs/crafting/play.md) first.
 - Challenge expensive or fragile choices. Explain the trade-off in plain language and suggest the smallest experiment that could resolve it. Protect discovery, character identity and movement feel. Distinguish creator decisions, prototype tuning and future proposals.
 - Work within the requested milestone. Keep the zero-budget M1 Air target in mind. Record provenance and redistribution terms before adding third-party assets. Use original worldbuilding.
 - Use the standard Godot 4.7.2 editor with GDScript in `game/`. Keep editor caches and export archives out of Git. Preserve tracked script UIDs.

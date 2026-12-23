@@ -11,6 +11,8 @@ static var HELPING: Dictionary = Care.Training.HELPING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
+const Hands = preload("res://making/hands.gd")
+const Tides = preload("res://sea.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -86,6 +88,8 @@ class Guest:
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
 	var hinted := -36000
+	# Seconds there and back to them, as the server measures it (host.gd).
+	var delay := 0.0
 
 	func halt():
 		fight.care.release()
@@ -122,6 +126,10 @@ func _init(map,place=false):
 		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
+	making = Hands.new(habitat.motion)
+	# Not self: the runner holding the world that holds it would leak both.
+	var here: WeakRef = weakref(self)
+	making.threat = func(who): return here.get_ref().hunted(who)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
@@ -224,6 +232,9 @@ func leave(who: String):
 	var g: Guest = people[who]
 	sharing.leave(who)
 	interrupt(g)
+	making.stop(who,"gone")
+	paid(g)
+	making.forget(who)
 	g.peer = 0
 	g.spring_ticks = 0
 	g.tending = false
@@ -235,7 +246,7 @@ func leave(who: String):
 func steer(g: Guest,seq: int,direction: Vector2,active: bool):
 	if not g.peer or seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
 		return
-	if active!=g.active or (active and direction.distance_squared_to(g.direction)>.0004):
+	if active!=g.active or ((active or making.busy(g.who)) and direction.distance_squared_to(g.direction)>.0004):
 		g.idle_tick = tick
 	g.sequence = seq
 	g.received = tick
@@ -297,6 +308,14 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
+	elif verb=="work":
+		# What comes of it is told by S_WORK and the log (making/hands.gd).
+		if making.ask(g.who,id,key):
+			g.halt()
+			g.tending = false
+			g.speaker = ""
+			g.book.reviewing = ""
+		return {}
 	elif verb=="pull":
 		pull(g)
 		return {}
@@ -319,6 +338,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="body" and key in Wardrobe.BODIES and key!=g.book.body:
 		g.book.body = key
 	elif verb=="rest" and g.safe():
+		making.stop(g.who,"left")
 		g.halt()
 		g.tending = true
 	elif verb=="gather":
@@ -369,6 +389,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			drops[serial] = {"point":f.motion.point,"items":items,"until":tick+PILE_TICKS,"who":g.who}
 		f.log_event("Set down %d  %s" % [items.size(),g.book.ITEMS[id].title])
 	elif verb in ["meet","answer"] and id and in_talk(g,id) and not g.threatened():
+		making.stop(g.who,"left")
 		g.halt()
 		var path: String = g.book.profession
 		if verb=="meet":
@@ -683,6 +704,7 @@ func sync_chunks():
 
 func step():
 	tick += 1
+	making.settle(tick)
 	if tick%30==0:
 		sync_chunks()
 	live()
@@ -711,6 +733,7 @@ func step():
 			var origin: Vector2 = m.point
 			g.step_level = m.storey
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
+			m.carry(making.tow(who)*DT)
 			m.block(origin,neighbors(g,true))
 			if m.point!=origin:
 				g.step_origin = origin
@@ -725,6 +748,7 @@ func step():
 			for y in range(-1,2):
 				occupied[cell+Vector2i(x,y)] = true
 	var awake: Array[Encounter.Creature] = []
+	alarmed.clear()
 	for s in habitat.actors:
 		if s.health>0 and not s.alert and not s.returning and not occupied.has(Vector2i((s.point/Encounter.SLEEP).floor())):
 			s.asleep = true
@@ -733,6 +757,8 @@ func step():
 		advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)
+			if s.alert:
+				alarmed.append(s)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
@@ -770,6 +796,7 @@ func step():
 				people[who].dirty = true
 				if people[who].fight.player.health<hp:
 					draw.note(who,s.point)
+	make()
 	helpers()
 	for g in people.values():
 		if g.peer and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
@@ -791,6 +818,34 @@ func step():
 		var f = g.fight
 		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
 			checkpoint(g)
+
+# What people are doing with their hands (making/hands.gd).
+var making
+func make():
+	if making.works.is_empty():
+		return
+	for who in people:
+		var g: Guest = people[who]
+		making.know(who,g.fight,g.book,g.direction,g.active,g.peer!=0,g.delay)
+	making.step(DT,{"hour":clock.hour,"moon":clock.moon,"tide":Tides.tide_at(clock.hour)})
+	for g in people.values():
+		paid(g)
+
+# As Guest.threatened, from the few creatures that are after anybody.
+var alarmed: Array[Encounter.Creature] = []
+func hunted(who: String) -> bool:
+	var m = people[who].fight.motion
+	return m.storey==0 and alarmed.any(func(s): return s.alert and s.health>0 and s.point.distance_to(m.point)<8)
+
+# Lines, goods and gossip from a work to the traveller who earned them.
+func paid(g: Guest):
+	for said in making.gossip(g.who):
+		remember(said[0],said[1])
+	if making.settle_up(g.who,func(items):
+			serial += 1
+			drops[serial] = {"point":g.fight.motion.point,"items":items,"until":tick+PILE_TICKS,"who":g.who}):
+		g.changed = true
+		g.dirty = true
 
 # The lagoon (0.40, lagoon.gd): only living, connected travellers press its
 # stones or touch its spring; the server alone decides when the way opens.
