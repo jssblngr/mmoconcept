@@ -1,4 +1,4 @@
-# The Clearing · POC 0.53.0
+# The Clearing · POC 0.53.1
 
 ## 0.48 · Growing over years · 22 December
 
@@ -32,7 +32,7 @@
 
 **Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
 
-- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. `main` is at 0.53.0 (protocol 43; host and players update together).
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. `main` is at 0.53.1 (protocol 44; host and players update together).
 - **To play: [fishing](crafting/fishing.md)** (0.52). Borrow a rod from Tarn at the West Pier, East 1333, North 3930, and start on the beach just north of it. Six kinds, one old fish, and a rule to find. [Eight-minute Mac route](crafting/fishing.md#mac-route).
 - **To play: [felling and splitting](crafting/felling.md)** (0.53), four ash trees in the meadow behind the tavern, East 1473, North 4011. Lay a tree where you want it, then open the log along its grain. [Five-minute Mac route](crafting/felling.md#mac-route).
 - **To play: [the forge](crafting/forge.md)** (0.51), at East 1496, North 3922 in the Fighter's Yard. Beat a bar into an axe head. It teaches itself as you go. [Five-minute Mac route](crafting/forge.md#mac-route).

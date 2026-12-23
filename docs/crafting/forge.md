@@ -143,7 +143,7 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-dr
 - From every side they are walked to their place. Residents through a day: none enters it.
 - The real clients passed on loopback and with 75 ms each way, 20 ms of jitter and 3% lost, with the smith's line dropping in the middle.
 
-**Not tested.** Whether it is fun, or whether a person learns as the middling smith does: their habits are guesses. Any person's hands on a real mouse or trackpad. The sounds: nobody has heard them. The Mac, its frame rate, and moving pictures of any kind. An exported build.
+**Not tested.** Whether it is fun, or whether a person learns as the middling smith does: their habits are guesses. Any person's hands on a real mouse or trackpad. The sounds: nobody has heard them. The Mac and its frame rate. An exported build.
 
 ## The weakest part
 

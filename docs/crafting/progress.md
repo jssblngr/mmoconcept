@@ -5,18 +5,18 @@
 | Package | State | Branch | On `main` |
 | --- | --- | --- | --- |
 | **M0** Hands | Built, reviewed | `claude/making-hands` | 0.50.0 |
-| **M1** [Fishing](fishing.md) | Built, reviewed. To be played. Two repairs under way (see the log) | `claude/making-fishing` | 0.52.0 |
-| **M2** [Felling and splitting](felling.md) | Built, reviewed. To be played | `claude/making-felling` | 0.53.0 |
-| **M3** [The forge](forge.md) | Built, reviewed. To be played | `claude/making-forge` | 0.51.0 |
+| **M1** [Fishing](fishing.md) | Built, reviewed. To be played | `claude/making-fishing` | 0.52.0, 0.53.1 |
+| **M2** [Felling and splitting](felling.md) | Built, reviewed. To be played | `claude/making-felling` | 0.53.0, 0.53.1 |
+| **M3** [The forge](forge.md) | Built, reviewed. To be played | `claude/making-forge` | 0.51.0, 0.53.1 |
 | **M4** Goods that remember | Built, reviewed, accepted. Held for M5 | `claude/making-goods` | Not yet, on purpose |
 | **M5** and later | Wait for [the gate](build.md#the-gate) | | |
 
 ## Log
 
-**23 December.** A new test for every activity: the **middling** player, with the right idea, half a second slow, a little off in aim and surprised now and then. The careful and careless robots had both looked fine in fishing, but this one lost four in five of the mackerel it hooked, nearly always because one surprised second worked the hook loose. It is the best guess there is at a person's first try, so it is now [part of what finished means](build.md#finished-means), with a film of a whole round. The forge and felling are being measured with it too.
+**23 December.** A new test for every activity: the **middling** player, with the right idea, half a second slow, a little off in aim and surprised now and then. The careful and careless robots had both looked fine in fishing, but this one lost four in five of the mackerel it hooked, nearly always because one surprised second worked the hook loose. It is the best guess there is at a person's first try, so it is now [part of what finished means](build.md#finished-means), with a film of a whole round. The forge and felling were then measured with it, and it found a real fault in each.
 
 **23 December.** M2 Felling and splitting merged as 0.53.0, protocol 43. Four ash trees behind the tavern. Chase the loose chip round the notch, cut the back while the tree leans away, get clear, then open the log along its grain. Its builder's simulated players, 24 trees each: careful ones took 23 s, laid the tree 8° off and split all 24 true. Careless ones took 77 s, were 38° off and split two. With 150 ms of delay careful ones did as well.
-Checked again by the planning session on the merged code: the seven core suites, life, content, wire, night, chunking, folk, satchel, training, accounts, sharing, `hands`, `forge`, `felling`, `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. The `fishing` suite was not run again. Five people did nonsense in the stand for 84,000 ticks over the two versions without a fault. A whole tree was filmed twice, before and after the changes below.
+Checked again by the planning session on the merged code: the seven core suites, life, content, wire, night, chunking, folk, satchel, training, accounts, sharing, `hands`, `forge`, `felling`, `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. The `fishing` suite was run on it afterwards and passed. Five people did nonsense in the stand for 84,000 ticks over the two versions without a fault. A whole tree was filmed twice, before and after the changes below.
 **What the first film changed.** At the distance a player is really at, the cut could hardly be seen. Now the camera comes near for whoever is cutting and draws back as the tree wakes, the trunk fades above the cut so you look down on the face of it, and the loose chip is bright and never hidden.
 **Accepted changes to the design:** you stand at the tree and shuffle round it, the loose chip gives the rhythm, the back cut gapes and closes on the blade, and heaps of brushwood give you something to aim for.
 **For the creator to judge:** those four trees fade and thin when they are in the way, which goes against [opaque scenery](../movement.md#experimental-camera-and-terrain). The chip is large and bright, more like a game piece than a splinter. During the split a neighbouring trunk can still cover you for a moment.
