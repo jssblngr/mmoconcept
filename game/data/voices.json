@@ -875,6 +875,14 @@
 		]}
 	],
 	"news": {
+		"tree_bedded": [
+			"{who} laid an ash down on the brushwood bed behind the tavern, neat as a sleeping cat.",
+			"Did you hear it? That was {who}, putting a tree exactly where {who} meant to."
+		],
+		"under_tree": [
+			"{who} was standing under the tree when it came down. It had creaked and everything.",
+			"They say {who} felled an ash and the ash returned the favour."
+		],
 		"joined": [
 			"{who} is a Fighter now. Varn has told everyone twice.",
 			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",

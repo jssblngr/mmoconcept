@@ -136,7 +136,8 @@ Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zer
 and need no attribution. Trimmed, filtered, levelled and encoded as Ogg Vorbis
 by tools/sounds.py; per-sound changes are in game/audio/sounds.json. The two
 moonstone sounds (care, raise) are synthesised for this game and use no recording,
-and so are the ten fishing sounds (tools/fishing_sounds.py).
+and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the forge
+(tools/forge_sounds.py) and the creaks, knocks and leaves of felling.
 
 | Source | Author | Sounds |
 | --- | --- | --- |
@@ -151,6 +152,8 @@ and so are the ten fishing sounds (tools/fishing_sounds.py).
 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | bristle_bite, bristle_stir |
 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) | rubberduck | bristle_die |
 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
+| [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) | kheetor | felling (tools/felling_sounds.py) |
+| [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | felling and splitting (tools/felling_sounds.py) |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
 ## Engine

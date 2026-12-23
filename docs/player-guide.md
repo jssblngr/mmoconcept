@@ -158,9 +158,10 @@ Fishing and making
 Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
 
 - **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
+- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
 - **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
 
-Others can watch, and often help. You can’t fail in a way that costs you anything but time.
+Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
 
 Creatures
 ---------
