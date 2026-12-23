@@ -782,7 +782,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 - **Redjaws.** The hive's castes, numbers and swarming stay. They wear the scout and warrior bodies made for the frontier. The frontier's own three dens by the burrows are gone. Its colony in the Blackspruce stays, now as the hive's scouts and warriors.
 - **Water.** `main`'s clear water everywhere, including the frontier's rivers and lakes, with the frontier's painted ground and trees.
-- **The toll stays at 500 ranks and 12 glints** until the creator has seen how long that takes now. See the question below.
+- **The toll stays at 500 ranks and 12 glints.** The creator confirmed it after seeing how long that takes now, below.
 
 **Prototype tuning made while joining them,** open to change.
 
@@ -792,8 +792,18 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 **Questions for the creator.**
 
-1. **May the four hardest creatures go back down?** In the frontier you chose to "raise the limit on the 4 hardest creatures" (Old Marrow and the elder mossback to 25, the old bear and the bull moose to 24), so that a Fighter could reach 500 ranks at all. `main` has since replaced the measure that stopped Fighters, and it uses the same number for how hard a creature is to hit. At 24, a lone old bear would be as hard to hit as the Redjaw Queen and would teach for ever. The merge therefore has them at 20.5, 20, 16.5 and 15.5. Fighters still pass 500 ranks without the raise. Say so if you would rather have yours.
-2. **Is 500 ranks still the right price at the toll?** Free passage, projected at five hours of play a week ([table](economy.md#ranks-over-years-of-play)):
+1. ~~May the four hardest creatures go back down?~~ **No, the creator's raise stands** (23 December): Old Marrow and the elder mossback at 25, the old bear and the bull moose at 24. `main` uses the same number for how hard a creature is to hit, so the last two are as hard to hit as the Redjaw Queen. In scripted fights of three tries each:
+
+   | Who | Against | Before | Now |
+   | --- | --- | --- | --- |
+   | A regular three, 170 ranks each | old bear | won 2 of 3 | won none |
+   | The same, 420 ranks each | old bear | won in 13 s | won in 23 s |
+   | The same, 420 ranks each | elder mossback | won all | won none |
+   | The same, 650 ranks each | Old Marrow | won all | won none |
+   | A lone Fighter, 650 ranks | bull moose | won all | won 2 of 3 |
+
+   Even a Fighter of 700 ranks lands only 68% of swings on the elder mossback, where it was 99%. None of the four becomes the quickest way to learn, for one or for three, so the projections below hold. Old bears live only in spruce woods, the nearest 2.4 km from Pebblewick. An elder mossback stands 940 m from it, south of the East Road, but it is slow and wakes only to someone close by.
+2. ~~Is 500 ranks still the right price at the toll?~~ **Yes, it stays** (23 December). Free passage, projected at five hours of play a week ([table](economy.md#ranks-over-years-of-play)):
 
    | How they play | Hours to 500 ranks | About |
    | --- | ---: | --- |
@@ -802,7 +812,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
    | Healer, always alone | 308 | 14 months |
    | Fighter, always alone | 500 | almost 2 years |
 
-   `main` without the frontier gives a lone Fighter 516 hours and a lone Healer 303, so the merge is not what makes it long. **Recommendation: keep it.** Anyone can pay 12 glints for a crossing, and the timber road goes round. If a lone Fighter should get there in about a year, 400 ranks would do it.
+   `main` without the frontier gives a lone Fighter 516 hours and a lone Healer 303, so the merge is not what makes it long. Anyone can pay 12 glints for a crossing, and the timber road goes round.
 
 ## 0.48 · The open frontier
 
@@ -836,6 +846,6 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 **Settled on 23 December.**
 
-- **Fighters can reach 500 ranks** (the raise described here is [set aside for now in 0.56](#056--one-world), because `main` solved it another way). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **Fighters can reach 500 ranks** (the raise described here [was confirmed for 0.56](#056--one-world)). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

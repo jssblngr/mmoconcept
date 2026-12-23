@@ -288,7 +288,9 @@ func landing():
 			Training.apply(e.player,role,Duel.experience(spread(role,"even" if role=="Fighter" else "wayfarer",row[1])))
 			hits.append(1-e.miss_chance(Encounter.Creature.new(Encounter.FORMS[row[0]],Vector2(0,2))))
 		print("| %s, %d ranks | %d%% | %d%% |" % [row[0].replace("_"," "),row[1],roundi(hits[0]*100),roundi(hits[1]*100)])
-		check(hits[0]>=.9,"a Fighter's training reaches a %s (%.2f)" % [row[0],hits[0]])
+		# But for the four the creator chose to raise (0.56, docs/decisions.md):
+		# those stay hard to hit for years, though not hopeless.
+		check(hits[0]>=(.6 if row[0]=="elder_mossback" else .9),"a Fighter's training reaches a %s (%.2f)" % [row[0],hits[0]])
 		check(hits[1]<last and hits[1]>=.15,"a wayfarer finds each harder, never hopeless (%s: %.2f)" % [row[0],hits[1]])
 		last = hits[1]
 	var e := Encounter.new(Duel.arena(),false)

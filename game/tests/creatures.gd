@@ -574,7 +574,11 @@ func fading():
 	var learning: Array = Encounter.FORMS.values().filter(func(f): return veteran.gain_for(f)>0)
 	check(teachers.size()>=2 and learning.size()>=3,"a traveller at the old cap still learns from %d variants, %d in full" % [learning.size(),teachers.size()])
 	var strongest: Dictionary = Encounter.FORMS.values().reduce(func(a,b): return a if a.lesson>=b.lesson else b)
-	check(strongest.id=="redjaw_queen" and strongest.lesson>veteran.standing()+rule.fade_over,"the Redjaw Queen stands beyond anyone alone today")
+	var queen: Dictionary = Encounter.FORMS.redjaw_queen
+	check(queen.lesson>veteran.standing()+rule.fade_over,"the Redjaw Queen stands beyond anyone alone today")
+	# The creator raised the four hardest animals to stand with her (0.56).
+	check(strongest.id in ["old_marrow","elder_mossback"],"Old Marrow and the elder mossback top the scale, not the "+strongest.id)
+	check(Encounter.FORMS.old_bear.lesson==queen.lesson and Encounter.FORMS.bull_moose.lesson==queen.lesson,"an old bear and a bull moose are as hard to hit as the Queen")
 	# Experience is never lost or created by the rule: practice still counts it.
 	var before: int = fresh.practice
 	var got: int = fresh.learn(bristle)

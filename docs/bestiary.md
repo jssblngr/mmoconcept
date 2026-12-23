@@ -48,7 +48,7 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 | gloam hound | pack | blue-black and larger. Faster, chases further | 11 | 28 | 100 | 13.5 | hound hide 25% |
 | **mossback** | sentinel | green shell with moss, as big as a cart | 12 | 30 | 90 | 9 | scute 30% |
 | lichen mossback | sentinel | pale lichen colour, larger. Watches from 12 m | 32 | 50 | 180 | 14 | scute 30% |
-| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 100 | 60 | 400 | 20 | scute 30% |
+| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 100 | 60 | 400 | 25 | scute 30% |
 
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
 
@@ -125,10 +125,10 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 | **wild sow** | guardian | 7 | 16 | 50 | 8 | tusk 25%, venison 30% |
 | old tusker | guardian | 10 | 22 | 75 | 11.5 | tusk 45%, venison 35% |
 | **cow moose** | guardian | 18 | 30 | 125 | 12 | venison 60% |
-| bull moose | guardian | 34 | 42 | 205 | 15.5 | venison 60%, antler 50% |
+| bull moose | guardian | 34 | 42 | 205 | 24 | venison 60%, antler 50% |
 | **brown bear** | guardian | 30 | 44 | 190 | 15 | bear hide 35%, venison 20% |
-| old bear | guardian | 42 | 50 | 265 | 16.5 | bear hide 35%, venison 20% |
-| Old Marrow | guardian | 100 | 62 | 420 | 20.5 | bear hide 100% |
+| old bear | guardian | 42 | 50 | 265 | 24 | bear hide 35%, venison 20% |
+| Old Marrow | guardian | 100 | 62 | 420 | 25 | bear hide 100% |
 | **grey wolf** | stalker | 6 | 12 | 48 | 9 | wolf pelt 28% |
 | black wolf | stalker | 9 | 17 | 78 | 12 | wolf pelt 28% |
 | **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
@@ -138,7 +138,7 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 
 Old Marrow is one bear with one den. It appears only there.
 
-**Strengthened in 0.56.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The lessons of the four hardest came down from 24 and 25. [Why, and the question that leaves open](decisions.md#056--one-world).
+**Strengthened in 0.56.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The four hardest (Old Marrow, the elder mossback, the old bear and the bull moose) keep the lessons of 24 and 25 the creator chose, which also makes them as hard to hit as the Redjaw Queen or harder. [What that means in a fight](decisions.md#056--one-world).
 
 **Where they live, and how many.**
 
