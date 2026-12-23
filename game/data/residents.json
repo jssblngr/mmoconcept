@@ -7,7 +7,10 @@
 			"size": [1, 1, 1],
 			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
 			"topics": {
-				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others."
+				"Anywhere worth seeing?": "South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
+				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
+				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
+				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
 			}
 		},
 		"ash": {
