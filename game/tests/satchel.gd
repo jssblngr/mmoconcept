@@ -269,7 +269,7 @@ func windows():
 	b.visits.append("pattern")
 	b.bag = {"grain":23,"dusk":1,"ember":1}
 	scene.refresh()
-	check(not "travelers" in panel.tabs() and scene.dock.pages().size()==3,"no travelers page alone")
+	check(not "travelers" in panel.tabs() and scene.dock.pages().size()==4,"no travelers page alone")
 	key(scene,KEY_O)
 	check(not panel.visible,"O does nothing alone")
 	key(scene,KEY_C)

@@ -19,6 +19,14 @@ extends RefCounted
 # own height, so the tile pictures keep their small detail and hills/valleys
 # are painted once at regional scale.
 #
+# Underground (0.49): tiles from column DEEP on lie far off to the side of the
+# map and are the inside of a hive or a mine (world/hollow.gd draws them).
+# Cliff there is solid earth and everything else is dug out, so painting earth
+# digs a tunnel. No relief is added, and since tunnels go down a long way their
+# height picture is read like relief.png: red is the coarse part and green the
+# fine, black is 0 m and white is 64 m. Travellers cross to and from the
+# surface, and from one depth to the next, at seam markers.
+#
 # Client rendering splits each 192 m tile into a 3 x 3 grid of 64 m x 64 m
 # sub-meshes so Godot frustum-culls offscreen patches cleanly on the M1 Air.
 
@@ -46,6 +54,14 @@ const SAND := 3
 const WATER := 4
 const CLIFF := 5
 const DECK := 6
+const DEEP := 64
+
+# Whether a tile, or a place on the map, is under the ground.
+static func deep(key: Vector2i) -> bool:
+	return key.x>=DEEP
+
+static func under(p: Vector2) -> bool:
+	return p.x>=DEEP*TILE
 
 static func blocking(kind: int) -> bool:
 	return kind==WATER or kind==CLIFF
@@ -85,7 +101,9 @@ static func rgba(image: Image) -> Image:
 	picture.convert(Image.FORMAT_RGBA8)
 	return picture
 
-static func elevations(image: Image) -> PackedFloat32Array:
+static func elevations(image: Image,buried:=false) -> PackedFloat32Array:
+	if buried:
+		return relief_heights(image)
 	var heights := PackedFloat32Array()
 	heights.resize(PIXELS*PIXELS)
 	var picture := rgba(image)
@@ -102,7 +120,7 @@ static func elevations(image: Image) -> PackedFloat32Array:
 
 # The height this tile alone gives a post (i east, j south from the north
 # edge, both 0..96): the four pixels around it (2 pixels per post), clamped.
-static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: int) -> float:
+static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: int,rise:=CLIFF_RISE) -> float:
 	var total := 0.0
 	for row in [j*2-1,j*2]:
 		for col in [i*2-1,i*2]:
@@ -111,7 +129,7 @@ static func post(kinds: PackedByteArray,heights: PackedFloat32Array,i: int,j: in
 			if kinds[index]==WATER or kinds[index]==DECK:
 				total -= WATER_DIP
 			elif kinds[index]==CLIFF:
-				total += CLIFF_RISE
+				total += rise
 	return total*.25
 
 # ------------------------------------------------------------ the lie of the land
@@ -196,9 +214,11 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 	var out := PackedFloat32Array()
 	out.resize(POSTS*POSTS)
 	var own: Array = sources[key]
+	var buried := deep(key)
+	var rise := 0.0 if buried else CLIFF_RISE
 	for j in POSTS:
 		for i in POSTS:
-			var total: float = post(own[0],own[1],i,j)
+			var total: float = post(own[0],own[1],i,j,rise)
 			var count := 1
 			var dx := [0]
 			var dy := [0]
@@ -214,9 +234,10 @@ static func posts(key: Vector2i,sources: Dictionary) -> PackedFloat32Array:
 					if not sources.has(other):
 						continue
 					var them: Array = sources[other]
-					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1))
+					total += post(them[0],them[1],i-x*(POSTS-1),j+y*(POSTS-1),rise)
 					count += 1
-			out[j*POSTS+i] = snappedf(total/count+relief_at(key.x*TILE+i*POST_STEP,(key.y+1)*TILE-j*POST_STEP),.001)
+			var lie := 0.0 if buried else relief_at(key.x*TILE+i*POST_STEP,(key.y+1)*TILE-j*POST_STEP)
+			out[j*POSTS+i] = snappedf(total/count+lie,.001)
 	return out
 
 # Height inside a tile from its posts. lx east and ln north of the tile's
@@ -238,31 +259,31 @@ static func height(posts_: PackedFloat32Array,lx: float,ln: float) -> float:
 
 # One 64 m x 64 m sub-mesh of a 192 m tile (sx, sy in 0..2), with a 1 m skirt
 # so neighbouring patches never show sky cracks and Godot frustum-culls cleanly.
-static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int) -> ArrayMesh:
-	var step := SUB_POSTS-1
-	var i0 := sx*step
-	var j0 := sy*step
-	var vertices := PackedVector3Array()
-	var normals := PackedVector3Array()
+# Where a patch's posts stand, row by row from its north-west corner.
+static func sub_posts(posts_: PackedFloat32Array,sx: int,sy: int) -> PackedVector3Array:
+	var i0 := sx*(SUB_POSTS-1)
+	var j0 := sy*(SUB_POSTS-1)
+	var out := PackedVector3Array()
+	out.resize(SUB_POSTS*SUB_POSTS)
+	var k := 0
+	for j in range(j0,j0+SUB_POSTS):
+		for i in range(i0,i0+SUB_POSTS):
+			out[k] = Vector3(i*POST_STEP,posts_[j*POSTS+i],j*POST_STEP-TILE)
+			k += 1
+	return out
+
+# What is the same for this patch in every tile: its uvs, and how its posts
+# are joined, skirts included. Worked out once (0.54).
+static var _weave := {}
+static func weave(sx: int,sy: int) -> Array:
+	var key := Vector2i(sx,sy)
+	if _weave.has(key):
+		return _weave[key]
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
-	vertices.resize(SUB_POSTS*SUB_POSTS)
-	normals.resize(SUB_POSTS*SUB_POSTS)
-	uvs.resize(SUB_POSTS*SUB_POSTS)
 	for lj in SUB_POSTS:
-		var j := j0+lj
 		for li in SUB_POSTS:
-			var i := i0+li
-			var k := lj*SUB_POSTS+li
-			var px := i*POST_STEP
-			var pz := j*POST_STEP
-			vertices[k] = Vector3(px,posts_[j*POSTS+i],pz-TILE)
-			uvs[k] = Vector2(px,pz)
-			var west := posts_[j*POSTS+maxi(i-1,0)]
-			var east := posts_[j*POSTS+mini(i+1,POSTS-1)]
-			var north := posts_[maxi(j-1,0)*POSTS+i]
-			var south := posts_[mini(j+1,POSTS-1)*POSTS+i]
-			normals[k] = Vector3(west-east,2.0*POST_STEP,north-south).normalized()
+			uvs.append(Vector2((sx*(SUB_POSTS-1)+li)*POST_STEP,(sy*(SUB_POSTS-1)+lj)*POST_STEP))
 	for lj in SUB_POSTS-1:
 		for li in SUB_POSTS-1:
 			var a := lj*SUB_POSTS+li
@@ -271,31 +292,52 @@ static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int) -> ArrayMesh:
 			var c := d+1
 			indices.append_array([a,b,c,a,c,d])
 	# Skirts around the sub-patch outer edges.
-	var edges := [[],[],[],[]]
+	var rim := PackedInt32Array()
 	for t in SUB_POSTS:
-		edges[0].append(t)
-		edges[1].append(t*SUB_POSTS+SUB_POSTS-1)
-		edges[2].append((SUB_POSTS-1)*SUB_POSTS+SUB_POSTS-1-t)
-		edges[3].append((SUB_POSTS-1-t)*SUB_POSTS)
-	for edge in edges:
-		var start := vertices.size()
-		for k in edge:
-			var top: Vector3 = vertices[k]
-			vertices.append(top)
-			vertices.append(Vector3(top.x,top.y-1.0,top.z))
-			normals.append(Vector3.UP)
-			normals.append(Vector3.UP)
-			uvs.append(uvs[k])
-			uvs.append(uvs[k])
-		for t in edge.size()-1:
-			var a: int = start+t*2
+		rim.append(t)
+	for t in SUB_POSTS:
+		rim.append(t*SUB_POSTS+SUB_POSTS-1)
+	for t in SUB_POSTS:
+		rim.append((SUB_POSTS-1)*SUB_POSTS+SUB_POSTS-1-t)
+	for t in SUB_POSTS:
+		rim.append((SUB_POSTS-1-t)*SUB_POSTS)
+	for r in rim.size():
+		uvs.append(uvs[rim[r]])
+		uvs.append(uvs[rim[r]])
+		if r%SUB_POSTS<SUB_POSTS-1:
+			var a := SUB_POSTS*SUB_POSTS+r*2
 			indices.append_array([a,a+2,a+1,a+1,a+2,a+3])
+	_weave[key] = [uvs,indices,rim]
+	return _weave[key]
+
+static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int,vertices:=PackedVector3Array()) -> ArrayMesh:
+	if vertices.is_empty():
+		vertices = sub_posts(posts_,sx,sy)
+	vertices = vertices.duplicate()   # the skirts below are this mesh's own
+	var same := weave(sx,sy)
+	var i0 := sx*(SUB_POSTS-1)
+	var j0 := sy*(SUB_POSTS-1)
+	var normals := PackedVector3Array()
+	normals.resize(SUB_POSTS*SUB_POSTS)
+	var k := 0
+	for j in range(j0,j0+SUB_POSTS):
+		var up := maxi(j-1,0)*POSTS
+		var down := mini(j+1,POSTS-1)*POSTS
+		for i in range(i0,i0+SUB_POSTS):
+			normals[k] = Vector3(posts_[j*POSTS+maxi(i-1,0)]-posts_[j*POSTS+mini(i+1,POSTS-1)],2.0*POST_STEP,posts_[up+i]-posts_[down+i]).normalized()
+			k += 1
+	for r in same[2]:
+		var top: Vector3 = vertices[r]
+		vertices.append(top)
+		vertices.append(Vector3(top.x,top.y-1.0,top.z))
+		normals.append(Vector3.UP)
+		normals.append(Vector3.UP)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = indices
+	arrays[Mesh.ARRAY_TEX_UV] = same[0]
+	arrays[Mesh.ARRAY_INDEX] = same[1]
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	return out
@@ -356,22 +398,126 @@ static func water_map() -> Texture2D:
 	return ImageTexture.create_from_image(still)
 
 static var _material: ShaderMaterial
+static var _surface: ShaderMaterial
+static var _chart := PackedByteArray()
+static var _chart_size := Vector2i.ZERO
+static var _still: ImageTexture
+
+# What every water shader reads. sea.gd paints the moving pictures; in the
+# editor there is no sea, and the water lies level.
+static func wet(mat: ShaderMaterial):
+	if not _still:
+		var level := Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
+		level.set_pixel(0,0,Color(.5,.5,.5,.5))
+		_still = ImageTexture.create_from_image(level)
+	mat.set_shader_parameter("water_map",water_map())
+	mat.set_shader_parameter("foam",load("res://art/foam.png"))
+	mat.set_shader_parameter("waves",_still)
+	mat.set_shader_parameter("glare",_still)
+
+# The one material of all water's surface (world/water.gdshader).
+static func surface() -> ShaderMaterial:
+	if not _surface:
+		_surface = ShaderMaterial.new()
+		_surface.shader = load("res://world/water.gdshader")
+		# Under every other clear thing: flames, glows, contact shades.
+		_surface.render_priority = -100
+		wet(_surface)
+	return _surface
+
+# The moving pictures, for everything made from now on as well.
+static func stir(waves: Texture2D,glare: Texture2D):
+	material_base().set_shader_parameter("waves",waves)
+	material_base().set_shader_parameter("glare",glare)
+	surface().set_shader_parameter("waves",waves)
 
 static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
-	if not _material:
-		_material = ShaderMaterial.new()
-		_material.shader = load("res://world/ground.gdshader")
-		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
-		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
-		_material.set_shader_parameter("water_map",water_map())
-	var mat := _material.duplicate() as ShaderMaterial
+	var mat := material_base().duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
 	mat.set_shader_parameter("dim",dim)
 	mat.set_shader_parameter("pixel_size",PIXEL)
 	return mat
 
-# Returns a Node3D holding a 3 x 3 grid of 64 m x 64 m ground sub-meshes.
-static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0) -> Node3D:
+static func material_base() -> ShaderMaterial:
+	if not _material:
+		_material = ShaderMaterial.new()
+		_material.shader = load("res://world/ground.gdshader")
+		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
+		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
+		_material.set_shader_parameter("shingle",load("res://art/textures/shingle/color.jpg"))
+		wet(_material)
+	return _material
+
+# Metres from the shore at a place (land is negative), read from water_map.
+static func from_shore(east: float,north: float) -> float:
+	if _chart.is_empty():
+		var image := water_map().get_image()
+		if image.is_compressed():
+			image.decompress()
+		image.convert(Image.FORMAT_RGBA8)
+		_chart = image.get_data()
+		_chart_size = image.get_size()
+	var x := int((east-384.0)*.5)
+	var y := int((6528.0-north)*.5)
+	if x<0 or y<0 or x>=_chart_size.x or y>=_chart_size.y:
+		return -16.0 if _chart_size.x<2 or x>=0 else 47.0
+	return _chart[(y*_chart_size.x+x)*4+2]*.25-16.0
+
+# The water's surface over one patch, or null where it is dry. Only squares
+# that water, tide or surf can reach, so dry land pays nothing for it.
+const REACH := 13.0
+static var _squares := []
+static var _paint := PackedColorArray()
+static func water_mesh(vertices: PackedVector3Array,kinds: PackedByteArray,key: Vector2i,sx: int,sy: int) -> ArrayMesh:
+	var step := SUB_POSTS-1
+	if _squares.is_empty():
+		# The posts of each square four metres wide, and each kind's colour.
+		for j in range(0,step,2):
+			for i in range(0,step,2):
+				var square := PackedInt32Array()
+				for corner in [0,1,SUB_POSTS,SUB_POSTS+1]:
+					var a: int = j*SUB_POSTS+i+corner
+					square.append_array([a,a+1,a+SUB_POSTS+1,a,a+SUB_POSTS+1,a+SUB_POSTS])
+				_squares.append(square)
+		for kind in NAMES.size():
+			_paint.append(Color(1.0 if kind==WATER or kind==DECK else 0.0,1.0 if kind==CLIFF else 0.0,0))
+	var west := key.x*TILE+sx*step*POST_STEP
+	var north := (key.y+1)*TILE-sy*step*POST_STEP
+	var indices := PackedInt32Array()
+	var n := 0
+	for j in range(0,step,2):
+		for i in range(0,step,2):
+			var reached := from_shore(west+i*2+2,north-j*2-2)>-REACH
+			if not reached:
+				var at := ((sy*step+j)*2+2)*PIXELS+(sx*step+i)*2
+				for d in 4:
+					var k := kinds[at-PIXELS*(d&1)+d]
+					reached = reached or k==WATER or k==DECK
+			if reached:
+				indices.append_array(_squares[n])
+			n += 1
+	if indices.is_empty():
+		return null
+	var colours := PackedColorArray()
+	colours.resize(vertices.size())
+	n = 0
+	for b in SUB_POSTS:
+		var row := mini((sy*step+b)*2,PIXELS-1)*PIXELS
+		for a in SUB_POSTS:
+			colours[n] = _paint[kinds[row+mini((sx*step+a)*2,PIXELS-1)]]
+			n += 1
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_COLOR] = colours
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return out
+
+# Returns a Node3D holding a 3 x 3 grid of 64 m x 64 m ground sub-meshes, and
+# the water's surface over those that have any.
+static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0,key:=Vector2i(-1,-1)) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "Ground"
 	var mat := material(kinds,dim)
@@ -379,9 +525,18 @@ static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0) -> 
 		for sx in SUB_TILES:
 			var patch := MeshInstance3D.new()
 			patch.name = "Patch_%d_%d" % [sx,sy]
-			patch.mesh = sub_mesh(posts_,sx,sy)
+			var stand := sub_posts(posts_,sx,sy)
+			patch.mesh = sub_mesh(posts_,sx,sy,stand)
 			patch.material_override = mat
 			holder.add_child(patch)
+			var water := water_mesh(stand,kinds,key,sx,sy)
+			if water:
+				var skin := MeshInstance3D.new()
+				skin.name = "Water_%d_%d" % [sx,sy]
+				skin.mesh = water
+				skin.material_override = surface()
+				skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(skin)
 	return holder
 
 # Baked rows of letters, north row first, back to kinds.

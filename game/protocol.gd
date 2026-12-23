@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 20
+const PROTOCOL := 46
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -28,10 +28,13 @@ const S_NOTICE := 107
 const S_ENTERED := 108
 # A resident speaking aloud nearby (0.43): [resident id, line].
 const S_MURMUR := 109
+# What is being done nearby (making/hands.gd): works in sight and one's own.
+const S_WORK := 110
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
 const CH_SNAPSHOT := 2
+const CH_WORK := 3
 
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.
@@ -159,7 +162,8 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 },
-# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags }.
+# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
+# u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
 # A row keeps the 29-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
 # byte and what is in the left and right hands (0.46). Creatures
@@ -217,6 +221,13 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_float(r[1].y)
 		s.put_u8(roundi(fposmod(r[2].angle(),TAU)/TAU*256.0)%256)
 		s.put_u8(int(r[3])|int(r[4])<<1)
+	var finds: Dictionary = frame[10] if frame.size()>10 else {}
+	s.put_u8(finds.size())
+	for n in finds:
+		s.put_u32(n)
+		s.put_u8(item_ids().find(finds[n][0]))
+		for k in [1,2,3]:
+			s.put_u8(finds[n][k])
 	return s.data_array
 
 # Both sides hold the same residents.json (their versions match).
@@ -226,6 +237,13 @@ static func resident_ids() -> Array:
 		_ids = preload("res://residents.gd").PEOPLE.keys()
 		_ids.sort()
 	return _ids
+
+static var _items: Array = []
+static func item_ids() -> Array:
+	if _items.is_empty():
+		_items = preload("res://wardrobe.gd").ITEMS.keys()
+		_items.sort()
+	return _items
 
 # roster is the client's own creature list (or its id -> place lookup from
 # Encounter.index_of_ids). An id it does not know is skipped.
@@ -275,9 +293,16 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var marks := s.get_u8()
 		if n<ids.size():
 			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0])
+	var finds := {}
+	for i in s.get_u8():
+		var n := s.get_u32()
+		var item := s.get_u8()
+		var told := [s.get_u8(),s.get_u8(),s.get_u8()]
+		if item<item_ids().size() and piles.has(n):
+			finds[n] = [item_ids()[item]]+told
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
@@ -330,3 +355,173 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 		var n := s.get_u8()
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	return row
+
+# ---------------------------------------------------------------- works
+
+# S_WORK layout, little endian, ten a second to whoever has a work in sight:
+# u8 kind, u32 tick, i16 the work this is about (or -1), u8 whether they are at
+# it, u8 length and the words for E, 2 x f32 tow, mine, u8 works, then for each
+# work_block: i16 its place in Hands.listed(), u8 shapes { u32 from tick,
+# u8 circles { 3 x i16 centimetres: east and north of the work, radius } },
+# u8 people { u8 length, name, pose }, shown. Last, a u8 that says it is whole.
+# mine, pose and shown are lists, packed by put_value.
+
+const WHOLE := 0x2E
+
+static func work_head(tick: int,about: int,at_it: bool,words: String,tow: Vector2,mine: Array) -> PackedByteArray:
+	var s := StreamPeerBuffer.new()
+	s.put_u8(S_WORK)
+	s.put_u32(tick)
+	s.put_16(about)
+	s.put_u8(int(at_it))
+	put_text(s,words)
+	s.put_float(tow.x)
+	s.put_float(tow.y)
+	put_value(s,mine)
+	return s.data_array
+
+static func work_block(place: int,at: Vector2,shapes: Array,people: Array,shown: Array) -> PackedByteArray:
+	var s := StreamPeerBuffer.new()
+	s.put_16(place)
+	s.put_u8(shapes.size())
+	for shape in shapes:
+		s.put_u32(shape[0])
+		s.put_u8(shape[1].size())
+		for o: Vector3 in shape[1]:
+			s.put_16(roundi((o.x-at.x)*100))
+			s.put_16(roundi((o.y-at.y)*100))
+			s.put_16(roundi(o.z*100))
+	s.put_u8(people.size())
+	for person in people:
+		put_text(s,person[0])
+		put_value(s,person[1])
+	put_value(s,shown)
+	return s.data_array
+
+# spots: where each work is, as Hands.listed() orders them. Empty when the
+# message is not whole.
+static func decode_work(bytes: PackedByteArray,spots: Array) -> Dictionary:
+	var s := StreamPeerBuffer.new()
+	s.data_array = bytes
+	if s.get_u8()!=S_WORK:
+		return {}
+	var out := {"tick":s.get_u32(),"about":s.get_16(),"at_it":s.get_u8()==1,"words":get_text(s),
+		"tow":Vector2(s.get_float(),s.get_float()),"mine":get_value(s),"works":[]}
+	for i in s.get_u8():
+		var place := s.get_16()
+		if place<0 or place>=spots.size():
+			return {}
+		var at: Vector2 = spots[place]
+		var shapes := []
+		for j in s.get_u8():
+			var from := s.get_u32()
+			var circles := []
+			for k in s.get_u8():
+				var x := s.get_16()
+				var n := s.get_16()
+				circles.append(Vector3(at.x+x*.01,at.y+n*.01,s.get_16()*.01))
+			shapes.append([from,circles])
+		var people := []
+		for j in s.get_u8():
+			var who := get_text(s)
+			people.append([who,get_value(s)])
+		out.works.append({"place":place,"shapes":shapes,"people":people,"shown":get_value(s)})
+	if s.get_u8()!=WHOLE or s.get_position()!=s.get_size() or not out.mine is Array or out.works.any(func(w): return not w.shown is Array):
+		return {}
+	return out
+
+static func put_text(s: StreamPeerBuffer,text: String):
+	var bytes := text.to_utf8_buffer()
+	while bytes.size()>255:
+		text = text.left(-1)
+		bytes = text.to_utf8_buffer()
+	s.put_u8(bytes.size())
+	s.put_data(bytes)
+
+static func get_text(s: StreamPeerBuffer) -> String:
+	var length := s.get_u8()
+	return s.get_data(length)[1].get_string_from_utf8() if length>0 and length<=s.get_available_bytes() else ""
+
+# What a work may put in shown, mine and pose, a byte for the kind and then
+# as little as holds it. Floats keep 32 bits.
+const V_NULL := 0
+const V_FALSE := 1
+const V_TRUE := 2
+const V_BYTE := 3
+const V_SHORT := 4
+const V_INT := 5
+const V_FLOAT := 6
+const V_FLAT := 7
+const V_VECTOR := 8
+const V_TEXT := 9
+const V_LIST := 10
+const V_FLOATS := 11
+
+static func put_value(s: StreamPeerBuffer,value):
+	match typeof(value):
+		TYPE_NIL:
+			s.put_u8(V_NULL)
+		TYPE_BOOL:
+			s.put_u8(V_TRUE if value else V_FALSE)
+		TYPE_INT:
+			if value>=0 and value<256:
+				s.put_u8(V_BYTE)
+				s.put_u8(value)
+			elif value>=-32768 and value<32768:
+				s.put_u8(V_SHORT)
+				s.put_16(value)
+			else:
+				s.put_u8(V_INT)
+				s.put_64(value)
+		TYPE_FLOAT:
+			s.put_u8(V_FLOAT)
+			s.put_float(value)
+		TYPE_VECTOR2:
+			s.put_u8(V_FLAT)
+			s.put_float(value.x)
+			s.put_float(value.y)
+		TYPE_VECTOR3:
+			s.put_u8(V_VECTOR)
+			for k in 3:
+				s.put_float(value[k])
+		TYPE_STRING, TYPE_STRING_NAME:
+			s.put_u8(V_TEXT)
+			put_text(s,value)
+		TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY:
+			s.put_u8(V_FLOATS)
+			s.put_u16(value.size())
+			for v in value:
+				s.put_float(v)
+		TYPE_ARRAY:
+			s.put_u8(V_LIST)
+			s.put_u16(value.size())
+			for v in value:
+				put_value(s,v)
+		_:
+			push_error("A work cannot send %s. Use numbers, words, vectors and lists of them." % type_string(typeof(value)))
+			s.put_u8(V_NULL)
+
+static func get_value(s: StreamPeerBuffer,depth:=0):
+	if s.get_available_bytes()<1 or depth>8:
+		return null
+	match s.get_u8():
+		V_FALSE: return false
+		V_TRUE: return true
+		V_BYTE: return s.get_u8()
+		V_SHORT: return s.get_16()
+		V_INT: return s.get_64()
+		V_FLOAT: return s.get_float()
+		V_FLAT: return Vector2(s.get_float(),s.get_float())
+		V_VECTOR: return Vector3(s.get_float(),s.get_float(),s.get_float())
+		V_TEXT: return get_text(s)
+		V_FLOATS:
+			var out := PackedFloat32Array()
+			for i in mini(s.get_u16(),s.get_available_bytes()/4):
+				out.append(s.get_float())
+			return out
+		V_LIST:
+			var out := []
+			for i in mini(s.get_u16(),s.get_available_bytes()):
+				out.append(get_value(s,depth+1))
+			return out
+	return null

@@ -441,26 +441,62 @@
 		},
 		"hollow": {
 			"any": [
-				"Still upright. Pity. You learn faster on one knee.",
-				"I don’t get visitors. I get people who’ve run out of better ideas.",
-				"Everything that ever bit me taught me something. I’ve had an excellent schooling."
+				"Everything that ever bit me taught me something. I’ve had an excellent schooling.",
+				"I was telling someone about you. I said, that one gets back up.",
+				"Shake this hand. No, this one. The other one’s Bernard’s, and he’s shy."
 			],
 			"dawn": [
-				"Another morning. I keep waking up. It’s spite, mostly."
+				"I run to the farms and back before breakfast. Something usually chases me. It helps."
 			],
 			"day": [
-				"Sun gets down here for an hour. Then we’re back to normal, thank goodness."
+				"People wave at me all day. I wave back with whichever arm is working."
 			],
 			"dusk": [
-				"The reeds go red about now. I approve."
+				"This is the good hour. They all come limping back through this gate, grinning. I wouldn’t miss it for supper."
 			],
 			"night": [
-				"You came in the dark. Good. Now you’re interesting.",
-				"There’s a thing out there that breathes when I do. We’ve reached an understanding."
+				"You came out in the dark. Good. Now you’re interesting."
 			],
 			"hurt": [
-				"There it is. That’s the look. Don’t you dare mend it before we’ve talked."
+				"There it is. That’s a fine one. Who gave it to you? Go and see Sella, then come back and we’ll name it."
+			],
+			"Fighter": [
+				"Stand up straight. Someone small is watching you, and they’ll copy whatever your knees do.",
+				"Somebody asked me today how to be like me. I said, start with rats, and be bad at ducking."
+			],
+			"Healer": [
+				"Nine Healers put me back together, one time and another. I send every one of them a turnip."
 			]
+		},
+		"mauler": {
+			"any": [
+				"Mind where you stand. The stone doesn’t like its light taken.",
+				"I hit it once today already. It took it very well.",
+				"People think it’s anger. It isn’t anger. It’s a question, and I’m asking it firmly."
+			],
+			"dawn": [
+				"You’re early. We’ve just said good morning. I said it, anyway. With this hand."
+			],
+			"day": [
+				"Sun gets down here for an hour. The stone turns quite pink. Don’t mention it."
+			],
+			"dusk": [
+				"The reeds go red about now. We stop work and look at them. Both of us."
+			],
+			"night": [
+				"Listen. No, lower. That’s not frogs."
+			],
+			"hurt": [
+				"You’re bleeding and you walked here cross. Good. That’s the feeling I mean. Now go and have it seen to."
+			]
+		},
+		"holewatch": {
+			"any": ["Four out, four in. You see? They match.", "I used to know every stone in this field. Now it’s got rooms.", "Go in with a way out in your head. The hill’s got the barley, it needn’t have you."],
+			"dawn": ["They sweep the doorstep first thing. Every morning. I respect that and nothing else."],
+			"day": ["That one’s been carrying the same bit of leaf since breakfast. Walk round it. It’ll never know."],
+			"dusk": ["More go in than come out, this time of day. That’s the red ones. I don’t count you lot after supper."],
+			"night": ["Put your ear to the ground. No? I wouldn’t either, the first time."],
+			"hurt": ["Something shrieked, didn’t it? It’s always the thin one. Sit down. It doesn’t follow anyone up here."]
 		},
 		"houndwife": {
 			"any": [
@@ -560,14 +596,30 @@
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
 				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is."
+			],
+			"May I borrow a rod?": [
+				"You’ve got the ash one. I only have the ash one. I had two, and then I had visitors.",
+				"It’s yours until I remember to ask for it back. I’ve put a knot in my cuff. I’ve eleven knots in this cuff.",
+				"Same rod, same rules. Walk softly, strike late, and pull across a run."
+			],
+			"What’s biting?": [
+				"High water’s at three, twice a day, and that’s when the pollock come in under the boards. Mackerel prefer the edges of the day. So do I.",
+				"If the float shivers, leave it be. Everybody strikes at the shiver. The fish have a word for us.",
+				"Sand for flounder, while the tide’s rising. Rocks for trout, over at {wend}. Eels in the dark, and no torch, they hate a torch.",
+				"Run down the beach and you’ll catch nothing but breath. Give the water a minute and it forgets you."
+			],
+			"Who owes you money?": [
+				"Old Arrears, off the end of the pier, high water. It’ll come for any small fish on your hook out there. Then it’s your problem, and good luck to the pair of you.",
+				"Six glints and a thimble. I’ve kept the account. It’s all written on the underside of a sail somewhere.",
+				"If you do land it, put it back. A debt like that is worth more alive."
 			]
 		},
 		"ash": {
 			"What makes that red?": [
 				"Madder. Only roots and patience. Vey won’t believe it until you say it out loud in {tallowquay}. Go home by the twin white stones, and keep south of the nests."
 			],
-			"The hounds east of here?": [
-				"They’ve a friend further in. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
+			"The hounds out here?": [
+				"They’ve a friend, away south by the end of the East Road. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
 			]
 		},
 		"care": {
@@ -575,7 +627,7 @@
 				"Tarn sews by {netting}. Orris keeps the inn and Vey the scissors. Bram’s near the yard most of the day. After dark, try the fires first. They all drift to one or the other."
 			],
 			"Who else teaches?": [
-				"Maud, if you can stand being told off. Hale, if you can stand the shouting. There are others further out. They don’t put up signs."
+				"Maud, if you can stand being told off. Hale, if you can stand the shouting. Varn, if you mean to be a Fighter about it. There are others further out. They don’t put up signs."
 			]
 		},
 		"master": {
@@ -585,7 +637,7 @@
 		},
 		"guard": {
 			"Is there harder training?": [
-				"Out on {reedsward} there’s a hollow with a man in it. Go when you’ve been properly hurt a few times. He’ll know if you haven’t."
+				"Ask Varn if you’re ready for Brunna. He’ll say not yet, and he’ll be right. He’s been wrong about nobody but himself, and that was about ducking."
 			]
 		},
 		"spring": {
@@ -600,7 +652,7 @@
 		},
 		"host": {
 			"Any work?": [
-				"Rats, my friend. Always rats. The old grain sheds, east past the malt yard. The grey ones mind their business. The brown ones will make you theirs."
+				"Rats, my friend. Always rats. The old grain sheds, north-east past the malt yard. The grey ones mind their business. The brown ones will make you theirs."
 			],
 			"Why the empty malt house?": [
 				"It sank a bit. Then a bell rang under it. We’ve no cellar, you understand. So we moved the brewing up here and stopped talking about it, except when people ask."
@@ -618,7 +670,10 @@
 			"The bell below the kiln": [
 				"Orris thinks it’s under the floor. It isn’t. Sound travels oddly through wet ground. It’s out there, and it’s ringing for somebody else."
 			],
-			"The west lagoon": [
+			"How do you make a map?": [
+				"With onion skin, sea water, and a grudge against whoever drew the last one. Press N when you’ve got one of mine. The gold speck is you. I put everyone in. It saves arguments."
+			],
+			"The northern lagoon": [
 				"Two flat stones, far apart, and one of them is no use without the other. I went alone once and stood there like a post. Bring friends."
 			]
 		},
@@ -658,13 +713,21 @@
 		"pathfinder": ["Left. No. The other left.", "Hello, draught."],
 		"raiser": ["Still lit. Good."],
 		"ringkeeper": ["Yes, yes. You next.", "That’s two. Who’s doing the third?"],
-		"hollow": ["Go on, then. Bite.", "Hah."],
+		"hollow": ["Evening, Bernard.", "Knees. It’s all in the knees.", "Hah."],
+			"mauler": ["Same spot.", "Nearly.", "Good stone."],
+		"holewatch": ["Nine. Ten. That’s the one with the limp.", "Barley. It was barley."],
 		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
 		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
 		"tidekeeper": ["Not there. There.", "In a mood, are we?"],
 		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"]
 	},
 	"exchanges": [
+		{"lines": [["hollow", "This one’s Bernard."], ["drillmaster", "HELLO, BERNARD."], ["hollow", "He’s shy, Hale."]]},
+		{"lines": [["captain", "You’re blocking the gate again."], ["hollow", "They like to look."], ["captain", "I know they do."]]},
+		{"lines": [["guard", "How are my knees today?"], ["hollow", "Cleaner than ever."], ["guard", "I fell on purpose."], ["hollow", "I can tell."]]},
+		{"lines": [["host", "This one’s on the house, Varn."], ["hollow", "I’ll owe you."], ["host", "You owe me a door."]]},
+		{"lines": [["hollow", "And THEN the mossback sat down."], ["factor", "On you?"], ["hollow", "Mostly."]]},
+		{"lines": [["bonesetter", "Let me set that elbow."], ["hollow", "Not Agatha."], ["bonesetter", "It’s an elbow, Varn."]]},
 		{"lines": [
 			["host", "Another?"],
 			["factor", "Is it my barley?"],
@@ -824,6 +887,19 @@
 		]}
 	],
 	"news": {
+		"tree_bedded": [
+			"{who} laid an ash down on the brushwood bed behind the tavern, neat as a sleeping cat.",
+			"Did you hear it? That was {who}, putting a tree exactly where {who} meant to."
+		],
+		"under_tree": [
+			"{who} was standing under the tree when it came down. It had creaked and everything.",
+			"They say {who} felled an ash and the ash returned the favour."
+		],
+		"joined": [
+			"{who} is a Fighter now. Varn has told everyone twice.",
+			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",
+			"{who} shook hands with Varn today. I had a feeling. He says it was the knees."
+		],
 		"raised": [
 			"They say {helper} brought {who} back from a bad fall. I’d like to have seen that.",
 			"Did you hear? {who} went down, and {helper} wouldn’t have it.",
@@ -845,6 +921,15 @@
 		"tide": [
 			"The way across the lagoon opened. Somebody was standing on both stones at once. Well, several somebodies.",
 			"The sea stood back at the lagoon today. Even the gulls went quiet for an hour."
+		],
+		"landed": [
+			"{who} had {fish} out of the water at the pier. All of it. Tarn asked about the purse before asking about {who}.",
+			"Did you hear? {who} landed {fish}. And then put it back! Tarn had to sit down.",
+			"They say {who} and {fish} looked at each other for a good long while. Neither of them paid."
+		],
+		"helped": [
+			"{who} caught {fish}, and {helper} went in to the knees and lifted it out. It took both of them, and it nearly took both of them.",
+			"{fish} came ashore. {who} had the rod and {helper} had the wet end. It’s back in the sea now, and so is Tarn’s purse."
 		]
 	}
 }

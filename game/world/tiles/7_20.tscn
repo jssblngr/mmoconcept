@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="51_r51"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="52_r52"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="53_r53"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1090396558]
 script = ExtResource("1_r1")
@@ -466,21 +467,6 @@ walk_through = true
 transform = Transform3D(0.71175, 0, -1.76165, 0, 1.90000, 0, 1.76165, 0, 0.71175, 38.90, 3.01, -80.30)
 walk_through = true
 
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=821637703 instance=ExtResource("14_r14")]
-transform = Transform3D(1.26859, 0, 0.46173, 0, 1.35000, 0, -0.46173, 0, 1.26859, 92.00, 3.94, -112.00)
-
-[node name="Signpost2" type="Node3D" parent="Props" unique_id=118429783 instance=ExtResource("14_r14")]
-transform = Transform3D(0.00000, 0, 1.35000, 0, 1.35000, 0, -1.35000, 0, 0.00000, 112.00, 4.24, -101.00)
-
-[node name="Signpost3" type="Node3D" parent="Props" unique_id=585440683 instance=ExtResource("14_r14")]
-transform = Transform3D(0.46173, 0, -1.26859, 0, 1.35000, 0, 1.26859, 0, 0.46173, 80.00, 3.76, -98.00)
-
-[node name="Signpost4" type="Node3D" parent="Props" unique_id=286292274 instance=ExtResource("14_r14")]
-transform = Transform3D(-1.26859, 0, 0.46173, 0, 1.35000, 0, -0.46173, 0, -1.26859, 96.00, 4.00, -80.00)
-
-[node name="Signpost5" type="Node3D" parent="Props" unique_id=1982297456 instance=ExtResource("14_r14")]
-transform = Transform3D(1.10586, 0, 0.77433, 0, 1.35000, 0, -0.77433, 0, 1.10586, 134.00, 4.57, -109.00)
-
 [node name="SaltAndLantern" type="Node3D" parent="Props" unique_id=1958976022 instance=ExtResource("15_r15")]
 transform = Transform3D(1.59378, 0, -0.42705, 0, 1.65000, 0, 0.42705, 0, 1.59378, 130.00, 4.95, -138.00)
 
@@ -873,6 +859,9 @@ transform = Transform3D(-0.45399, 0, -0.89101, 0, 1.00000, 0, 0.89101, 0, -0.453
 [node name="Torch11" type="Node3D" parent="Props" unique_id=1394577302 instance=ExtResource("32_r32")]
 transform = Transform3D(0.64279, 0, -0.76604, 0, 1.00000, 0, 0.76604, 0, 0.64279, 55.00, 3.38, -89.60)
 
+[node name="Torch12" type="Node3D" parent="Props" unique_id=1713305562 instance=ExtResource("32_r32")]
+transform = Transform3D(0.95630, 0, 0.29237, 0, 1.00000, 0, -0.29237, 0, 0.95630, 129.60, 4.51, -94.80)
+
 [node name="WestCottageNorth" type="Node3D" parent="Props" unique_id=22405296 instance=ExtResource("33_r33")]
 transform = Transform3D(0.42705, 0, 1.59378, 0, 1.65000, 0, -1.59378, 0, 0.42705, 52.00, 3.33, -115.00)
 
@@ -972,6 +961,26 @@ transform = Transform3D(0.95795, 0, 0.03345, 0, 0.95854, 0, -0.03345, 0, 0.95795
 [node name="MossyRockB1" type="Node3D" parent="Props" unique_id=959910721 instance=ExtResource("48_r48")]
 transform = Transform3D(-0.15565, 0, -1.26770, 0, 1.27722, 0, 1.26770, 0, -0.15565, 168.93, 4.79, -14.61)
 
+[node name="GreenNorthSign" type="Node3D" parent="Props" unique_id=1384394384 instance=ExtResource("sign")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 92.00, 3.94, -112.00)
+arms = Array[String](["ryebarrow 11 2", "north_beach 274 2", "moonpool 274 6"])
+
+[node name="GreenEastSign" type="Node3D" parent="Props" unique_id=1835699451 instance=ExtResource("sign")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 112.00, 4.24, -101.00)
+arms = Array[String](["threadmarket 121 0", "kilnside 33 0", "fort_rostock 56 shut"])
+
+[node name="GreenWestSign" type="Node3D" parent="Props" unique_id=457027136 instance=ExtResource("sign")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 80.00, 3.76, -98.00)
+arms = Array[String](["netting 259 0", "south_beach 211 1", "north_beach 317 2"])
+
+[node name="GreenSouthSign" type="Node3D" parent="Props" unique_id=1220128551 instance=ExtResource("sign")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 96.00, 4.00, -80.00)
+arms = Array[String](["sorrelmead 178 1", "south_beach 270 1", "tamarak 178 shut"])
+
+[node name="EastLaneSign" type="Node3D" parent="Props" unique_id=219092712 instance=ExtResource("sign")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 134.00, 4.57, -109.00)
+arms = Array[String](["kilnside 338 0", "pebblewick 273 0", "tollboard 84 shut"])
+
 [node name="Markers" type="Node3D" parent="." unique_id=302013290]
 
 [node name="PebblewickFont" type="Node3D" parent="Markers" unique_id=839071266 instance=ExtResource("49_r49")]
@@ -1012,6 +1021,10 @@ resident = "captain"
 [node name="Hale" type="Node3D" parent="Markers" unique_id=1337024006 instance=ExtResource("51_r51")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 147.00, 4.80, -81.00)
 resident = "drillmaster"
+
+[node name="Varn" type="Node3D" parent="Markers" unique_id=479387008 instance=ExtResource("51_r51")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 127.50, 4.48, -93.00)
+resident = "hollow"
 
 [node name="Bram" type="Node3D" parent="Markers" unique_id=395159101 instance=ExtResource("51_r51")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 4.42, -61.00)

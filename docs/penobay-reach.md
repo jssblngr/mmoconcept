@@ -60,7 +60,8 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 - **Northern 5-Lake Chain *(Future Region 2)*:** Far north and northeast of Cedarhearth and The Blackspruce, modeled on the silhouettes of Aroostook County's Fish River chain and linked by narrow thoroughfares: **Longreach** *(largest, sprawling forked headwater)* → **Mudpool** → **Crosswind** → **Keg Lake** → **Talon Bend** *(draining south into Saint Jonn's River)*.
 - **Southern Forest *(Future Expansion)*:** Broad wild woodland stretching south of Tamarak marsh off the southern edge of the map.
 
-### Underground Redjaw Hive *(Engineering Direction)*
+### Underground Redjaw Hive *(built in 0.49)*
+- **Built 23 December** as four floors and an old cut: [status](project-status.md), [map](art/hive/plan.jpg), [castes](bestiary.md#the-redjaw-hive). It is one shared place on its own tiles, as planned below. It does not lie under Cedarhearth on any map, because its floors have coordinates of their own; nothing stops a later doorway from coming up there.
 - The **Redjaw** tunnel network begins at the northern edge of the **North Farms**, includes an unfinished Pathfinder-only back exit tucked between two fields in the **South Farms**, and extends beneath **Aroo's River** to a deep **Queen's Hive** directly underground **Cedarhearth**.
 - **Shared Sub-Region Layer (not private instancing):** To prevent surface players in Cedarhearth from interacting with, hearing, or colliding with players or monsters directly beneath them—while preserving shared-world multiplayer rescues—the Hive will be engineered as a **separate shared map layer / sub-region** with its own tile grid and zone transitions at the entrances.
 
@@ -103,5 +104,5 @@ The full 18-node class web, **24 granular core attributes**, **Active Discipline
 1. **Trainer, Skill & Progression Sheet (Next Design Step):** Map out specific trainers, skills, lesson-book sizes, and rank curves across Pebblewick, Cedarhearth, Tamarak, Fort Rostock, and hidden spots.
 2. **Free Asset Pass & Macro World Pipeline:** Gather matching CC0 / CC BY wilderness/frontier props, and establish the ~192 m authoring tile + macro painted terrain + on-demand server chunking pipeline.
 3. **Stage 1 — Surface Redesign (West Frontier):** Build Pebblewick, North/South Farms (with stubbed Redjaw Hive entrances), Cedarhearth (clearcut + eastern logging camp), Tamarak, Fort Rostock, Aroo's River's three crossings, The Blackspruce edge, and the 10–15 minute wilderness routes linking them.
-4. **Stage 2 — Shared Sub-Region Layer:** Build the underground **Redjaw Hive** (North Farms → under Aroo's River → Queen's Hive under Cedarhearth, plus the South Farms Pathfinder exit) as the first multi-layer zone transition.
+4. **Stage 2 — Shared Sub-Region Layer** *(built in 0.49)*: Build the underground **Redjaw Hive** (North Farms → under Aroo's River → Queen's Hive under Cedarhearth, plus the South Farms Pathfinder exit) as the first multi-layer zone transition.
 5. **Stage 3 — Outer Regions (Post-Alpha):** Expand north to the **5-Lake Chain** (*Talon Bend → Keg Lake → Crosswind → Mudpool → Longreach*) and south into the **Southern Forest**.

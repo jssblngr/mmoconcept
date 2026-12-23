@@ -37,11 +37,11 @@ func lazy_boot():
 	Map.reread()
 	var map = Map.shared()
 	check(map.lazy,"Map.shared() boots in lazy index-first mode")
-	check(map.tile_keys.size()==236,"236 Stage 1 authored tiles indexed (%d)" % map.tile_keys.size())
+	check(map.tile_keys.size()==253,"253 authored tiles, 17 of them underground, indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==20,"protocol 20")
-	check(Protocol.version()=="0.47.0","version 0.47.0")
+	check(Protocol.PROTOCOL==46,"protocol 46")
+	check(Protocol.version()=="0.55.0","version 0.55.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -52,7 +52,7 @@ func server_chunk_lifecycle():
 	var home_key: Vector2i = m.map.key_at(m.map.start_point())
 	check(home_key==Vector2i(7,20),"Pebblewick font is in tile 7_20 (%s)" % home_key)
 	check(m.indexed_chunks.has(home_key),"home chunk 7_20 is indexed")
-	check(m.indexed_chunks.size()<40,"only home + den chunks indexed at join (%d/236)" % m.indexed_chunks.size())
+	check(m.indexed_chunks.size()<40,"only home + den chunks indexed at join (%d/253)" % m.indexed_chunks.size())
 
 	# Move Rory north to Moonpool Basin (7_31) and step 30 ticks to wake it.
 	var g = w.people.Rory
@@ -144,7 +144,7 @@ func migration_v10_to_v11():
 	# Rewrite saved file as a 0.41 (version 10) save standing in old Tallowquay (300, 608).
 	var file := ProjectSettings.globalize_path(path+"Maren.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Maren.json"))
-	check(saved.version==12.0,"new saves are archive version 12")
+	check(saved.version==13.0,"new saves are archive version 13")
 	saved.version = 10.0
 	# Nobody had hands to hold things in then, or a torch.
 	preload("res://tests/places.gd").before_hands(saved)
@@ -158,7 +158,7 @@ func migration_v10_to_v11():
 	check(again.join("Maren",3)=="","v10 Tallowquay save opens cleanly")
 	var m = again.people.Maren
 	check(m.fight.motion.point.distance_to(Map.shared().start_point())<1.5,"v10 traveller relocates to Pebblewick font (%s)" % m.fight.motion.point)
-	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and m.book.seasoned==4.5 and m.book.bag.get("silk",0)==1 and m.book.bag.get("torch",0)==1,"all v10 traveller state preserved")
+	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and absf(m.book.seasoned-preload("res://training.gd").measure(4.5))<.01 and m.book.bag.get("silk",0)==1 and m.book.bag.get("torch",0)==1,"all v10 traveller state preserved")
 	# Solo wardrobe migration check
 	var fight := Encounter.new(Motion.new())
 	var solo := Wardrobe.new()

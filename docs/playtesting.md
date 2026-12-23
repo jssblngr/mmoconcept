@@ -28,6 +28,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | d559b49 · M1 Air | “stable 60fps always.” Resolution, zoom, run length and separate minute 1 and 30 readings unspecified. |
 | 6409ade · character | “Still a great improvement and definitely moving in the right direction!” |
 | 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
+| 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
 
 ## Automated baseline
 
@@ -1278,6 +1279,221 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s t
 
 **Needs the Mac.** Whether text and icons read well on a Retina screen, dark clothes on dark sockets above all. Frame rate with the character page open. Whether eight spaces feels right. A friend arriving while you are busy.
 
+## 0.48 · Growing over years
+
+**Change.** New rank curves, one measure of standing, harder country farther out, credit for one's own part of a fight, and learning by helping. [Status](project-status.md) · [Numbers](economy.md#048--growing-over-years).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite `tests/balance.gd`, 0 failures. It fights real creatures with the real combat and server code:
+
+| Part | Checks |
+| --- | --- |
+| Builds | For the same experience no build found is more than 1.35 times an even spread, and no sensible one falls under 0.6. |
+| Growth | 100, 300, 1,000 and 3,000 ranks each matter and none outgrows the world. A young Healer holds their own alone. |
+| Limits | No skill is ever finished. The heavy hilt never carries a whole fight. |
+| Country | Each den is too much too soon and possible later, alone and in company. |
+| Company | A Healer brings home groups that fail without one. |
+| Landing | A Fighter's training reaches every creature. A wayfarer finds each harder than the last, and never hopeless. Nothing near home is harder. |
+| Wayfarers | Never near a Fighter of the same ranks, and further from it with time. Their raising is worth more to a group than their blows. |
+| Credit | One blow beside a veteran pays for one blow. Friends a little apart lose nothing. Two newcomers who bring something down themselves learn it all. |
+| Raising | Teaches part of the creature's lesson, more for a harder blow, once it has fallen, and never more than one lesson of it. |
+| No farming | Five minutes of bites and mending, repeated falls, waiting, and newcomers behind strong friends earn nothing extra. |
+| Helping | Pays only a veteran who guards or mends a companion that shares with them, once per creature, and far less than hunting. |
+| `-- years` | Projects a life of play. The two paths stay within a quarter of each other and are still learning after five years. |
+
+Run it from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd`. It takes about a minute, the projection a few. `-- alone` and `-- company` are its two halves, to run side by side.
+
+**Small groups at the forest edge,** `tests/group.gd`:
+
+| Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
+|---|---|---:|---:|---:|---:|---:|
+| Two Fighters | the Holt hounds | 4 | 7 | 29 | 0 | 4 |
+| Two Fighters | a plain mossback | 1 | 39 | 0 | 0 | 0 |
+| Two Fighters and a Healer without Raising | the Holt hounds | 36 | 2 | 2 | 17 | 36 |
+| Two Fighters and a Healer without Raising | a plain mossback | 5 | 35 | 0 | 0 | 0 |
+| Two Fighters and a Healer with Raising | the Holt hounds | 37 | 1 | 2 | 18 | 37 |
+| Two Fighters and a Healer with Raising | a plain mossback | 39 | 1 | 0 | 32 | 29 |
+| Two Fighters and a Healer with Raising | the gloam hounds | 0 | 0 | 40 | 3 | 0 |
+
+The last row is there to stay lost: the gloam hounds are for later. Two den markers have each other's names: `GloamHounds` holds Holt hounds and `HoltEast` holds gloam hounds. That was so before, and I left the map alone.
+
+**All passing after joining 0.46, and again after joining 0.47:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, content, training, teachers, untraining, creatures, sharing, departure, raising, group, pace, balance, identity, wire, first_ranks, moonstone, danger, ways, accounts, select, lagoon, granary, folk, night, chunking, workshop, water, tavern, mayors_house, hearths, delivery, leaks, cost, server_cost, `life.sh`, `shared.sh` and `online.sh`.
+
+`satchel` passes too.
+
+**All of them again on 23 December,** after making dangerous creatures harder to hit. The first version failed `combat`, `replay`, `granary` and `group`, because it was too hard on beginners. The finished one passes all four with their expectations unchanged.
+
+**And once more the same day,** after raising began to teach: the same suites and tools pass.
+
+**A third time that day,** after Varn became the one who makes Fighters: the same suites and tools pass, and so does `muse`. `teachers` follows him from the first greeting: he stands near the font, introduces himself, has words for each path, takes nobody before ten ranks and by no way round, and Sella no longer makes Fighters nor he Healers. His words grow with a Fighter and he names Brunna exactly when she will teach them. `shared.sh` has one traveller join Varn while the other joins Sella. `muse` and `folk` check the words and the day.
+
+**Looked at in real renders** (software drawing, not the Mac): Varn on the lane at play zoom, his conversations from first question to handshake, Brunna, and both hints.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `west` was written for the retired map and says no resident can be reached; Brunna is one more resident for it to miscount. A walk with the real movement rules reaches her from the font in about 1,285 m. **Not run:** the other tests that need a display.
+
+**Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
+
+**Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.55 · A map and signposts
+
+**Change.** A world map with fog, cleared by maps that are bought or earned, and signposts that lead where they say. Version 0.55.0, protocol 46, tile check `7d1fdda5303c`, archive 13. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-map-and-the-signposts).
+
+**Linux, Godot 4.7.2, isolated saves, joined with the hive’s doorways.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **N**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
+| `tests/signs.gd` | Every arm of every signpost: the place exists and may be named, walking along the arm brings you nearer over open ground, the minutes are fair, and the post stands on the ground. No road is far from a sign. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, workshop, wire, satchel, chunking, accounts, sharing, select, training, teachers, folk, care, ways, doorway, hive, hive_fights, creatures, balance, hands, felling, fishing, forge, water, lagoon, night, outlook, leaks, smooth, group, raising, hearths, tavern, moonstone, identity and others, with `life.sh` (also before the change), `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. `shared.sh` failed once while five other suites ran beside it, because a sign-in did not get through. By itself it passes.
+
+**A packed build** holds the new map files. It was not started.
+
+**Failing on `main` too, with the same lines:** `relief` (18), `walls` (5), `west` (234), `expedition` (10), `landscape` (1) and `delivery`. They were written for the older map.
+
+**Looked at in renders:** the whole map, each part, the fog, the fog lifting, the marker underground, the three shop windows, and six signposts by day, dusk and torchlight. To make them again: `VIEWS=folder godot -s tests/atlas_views.gd -- whole farms sign-green`.
+
+**Still for the Mac:** pinch and two-finger drag, the lettering, the frame rate with the map open, and whether it helps someone who is lost.
+
+## 0.54 · Clear water
+
+**Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: the version, protocol and tile check `b503c7563fbc` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#054--clear-water).
+
+**Linux, Godot 4.7.2, isolated saves.** `tests/water.gd` keeps all its 0.45 checks and gains these, 0 failures:
+
+| Part | Checks |
+| --- | --- |
+| Surface | Built only where there is water. The bed is lowered in the drawing alone. The game and the shader agree on its depth. |
+| Pictures | `foam.png` keeps its import settings (mipmaps, no compression). |
+| The moon | The water shows it in the ordinary view through the night, and not by day. |
+| Fish | The same places have the same fish. They keep to water deep enough for them. |
+| The causeway | Can't be seen in Moonpool while it is shut. |
+
+**All passing on the finished change, joined with 0.54.0:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, water, lagoon, content, chunking, wire, leaks, night, outlook, ways, folk, teachers, training, satchel, accounts, sharing, select, `hands`, `fishing`, `felling`, `forge`, `hive`, `life.sh`, `shared.sh`, `hands.sh`, `fishing.sh`, `forge.sh` and `online.sh`. `fishing` takes longer than nine minutes in one go here, so its last part (`cheats`) was run on its own, split by kind of fish.
+
+**Failing on `main` too:** `landscape` finds South Farms blocked at (1849, 2973), with or without the water. `hands` has a stopwatch check that failed once here at 0.50 ms and passed later on. `main` failed it as well.
+
+**Fishing, before and after.** One seeded angler was played on `main` and on the new water, and the rounds came out the same. Pictures were compared at the look, the wait, the nibble, the float going, the float gone, the fish about to run, the run and the catch: a mackerel from the beach at 17, a chub in the river at 15, an eel at 22 under a full moon, and the old one from the pier head at 22. Every sign reads at least as well. Three faults were found that way and mended:
+
+| Found | Now |
+| --- | --- |
+| Scenery fish swam among the ones you can catch | None within a cast of a fishing water (`tests/water.gd` checks each one) |
+| Dark fish were lost in deep water at night, which was nearly black | Deep water is lighter after dark. By day it is as it was |
+| Pale rings vanished over the reflected moon | The moon dims while your own line is out |
+
+**Passing before joining `main`,** and not repeated since: workshop, hearths, mayors_house, moonstone, tavern, granary, identity, raising, untraining, facing, departure, danger, muse, smooth, pace.
+
+**Failing as before:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `delivery` reports no result and prints 9,024 script errors from `companion.gd:56`, exactly as it does without this change. **Not run to an end:** `crowd`, and `first_steps`, `journey`, `outing` and `homecoming`, which are for recording films.
+
+**Looked at in real renders** (software drawing, not the Mac), up to 2560 × 1440: the West Pier at high and low tide, surf by day and night, the Wend's rapids and calm water, Moonpool by day, by night and with the causeway shut, half up and open, wading, all four kinds of fish, the bluff at noon and dusk, a full and a crescent moon. Land and the cave look as they did. To make more, from `game/` with a display: `godot -s tests/water_views.gd -- out=/some/folder size=1280x720 pier:1300,3928:16`. A shot is `name:east,north:hour`, then optionally zoom and view; more options are at the top of the file.
+
+**Measured** in the software renderer, for comparison only. Time to draw one frame at 1280 × 720, two passes each:
+
+| View | Before | After |
+| --- | ---: | ---: |
+| West Pier | 1,212 and 1,215 ms | 1,500 and 1,605 ms |
+| Surf | 1,019 and 1,016 ms | 1,368 and 1,368 ms |
+| Inland | 1,273 and 1,329 ms | 1,244 and 1,377 ms |
+
+Putting a tile of ground into the world while walking takes about 10 ms, water included, where it took 13 ms without. The ground meshes are the same, vertex for vertex, in the four tiles compared.
+
+**Found on the way.** A server's first start on a cold disk took 46 seconds here, with or without this change. `online.sh` gives up after 40, so run it again if it stops at once.
+
+**Needs the Mac.** Frame rate at the pier, in the surf and beside the Wend, above all. Whether the waves and ripples move at a pace that feels right. Whether the moon in the water feels natural when you turn the camera. Whether the fish are easy enough to notice, and shy enough. Whether fishing at night still reads well to a person.
+
+## 0.54 · Doorways
+
+**Change.** The next floor of the hive is drawn through each doorway, in place of the dark ([status](project-status.md) · [how](technical-architecture.md#049--under-the-ground)). By a doorway the server also sends what is just beyond it. Tunnel walls that run along the line of sight are no longer cut to teeth.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in route, combat, traveler, hunt, replay, settlement, respawn (four shares), `doorway` (new), hive, hive_fights, draw, content, chunking, wire, creatures, night, workshop, hearths, care, cost, leaks, smooth, lagoon, water, folk, ways, outlook, accounts, sharing, select, `life.sh`, `shared.sh` and `online.sh`. After those, only how the cave closes behind someone leaving changed, and doorway, hive, workshop, hearths, night, content, smooth, cost, leaks, combat and route were run again. The fishing, felling and forge suites were not run: nothing they cover was touched.
+
+| Check | What it covers |
+| --- | --- |
+| `tests/doorway.gd` (20 s) | At all twenty sides: the doorway is seen coming, it does not go dark, a place beyond it is drawn further on, and nothing changes place in the step across. Afterwards every tile is back where it was. Leaving the mouth brings back the fields. A friend just beyond a doorway is sent, one further off is not. With a display it also checks that what was cut at the line is made whole. |
+
+**Pictures compared** (software drawing), 8 cm before the line and 8 cm after it, at 0°, 30° and 45°. At the eighteen sides that join, crossing changed the picture as much as any other step of 8 cm: 1.1 to 2.8 levels out of 255 on average, against 1.1 to 3.7. Before, both sides were black.
+
+| View, 6 m before the line | Draws, one floor | both | Triangles, one floor | both | Time a frame, one floor | both |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mouth | 78 (with the fields) | 94 | 201,000 | 170,000 | 437 ms | 216 ms |
+| Foot of the way in | 74 | 108 | 110,000 | 209,000 | 134 ms | 193 ms |
+| West Fall | 62 | 106 | 97,000 | 158,000 | 128 ms | 173 ms |
+| East Sink | 53 | 125 | 79,000 | 147,000 | 120 ms | 172 ms |
+
+Software times say which is slower, not how fast a Mac is.
+
+**Needs the Mac.** Frame rate within 25 m of a doorway: the creator's screenshots read 53 FPS in the mouth before this. Whether crossing feels like one tunnel in motion, alone and online.
+
+## 0.54 art pass
+
+**Change.** The hive’s models, walls, floors and light, on the client only. [Status](project-status.md) · [How it is drawn](technical-architecture.md#049--under-the-ground).
+
+**Linux, Godot 4.7.2, isolated saves.** Before: route, combat, traveler, hunt, replay, settlement, care, hive, night, content, chunking, creatures, workshop, cost, draw and `life.sh`, 0 failures. After: the same, and respawn (in four shares), leaks, smooth and `shared.sh`, 0 failures. `workshop` failed once on the way, because a new function was called `deck` and [bake.gd](../game/world/bake.gd) takes any prop with a `deck` for a bridge. It was renamed, and `hive` now checks for that and that every sculpted piece is whole.
+
+**Again on the merge with 0.54.0,** 0 failures in the seven gameplay suites, hive, hive_fights (runs), draw, hands, felling, forge, fishing, content, chunking, creatures, night, workshop, care, cost, leaks, smooth, `life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. `tests/fishing.gd` takes more than five minutes in one go here; in seven parts side by side, about two. Accounts, sharing and select were not run: nothing they cover was touched.
+
+**Renders inspected** (software drawing, not the Mac), at play zoom: all of `tests/hive_views.gd`, the draw, and a throwaway merge with the painted travellers, which merges cleanly but for one conflict in this page.
+
+| View | Draws before | after | Triangles before | after |
+| --- | --- | --- | --- | --- |
+| Root hall | 50 | 95 | 62,000 | 146,000 |
+| Great Garden | 71 | 124 | 79,000 | 169,000 |
+| Muster | 85 | 127 | 104,000 | 177,000 |
+| Egg chamber | 88 | 126 | 74,000 | 170,000 |
+| Queen | 76 | 100 | 63,000 | 191,000 |
+
+Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0.9 s, and starts 60 m before a doorway is reached.
+
+**Needs the Mac.** Frame rate in those rooms. Whether the floors are still dark enough, and whether creatures stand out on the comb.
+
+## 0.54.0 · The hive joins the makers
+
+**Change.** The Redjaw Hive and the draw merged with fishing, felling and the forge. Eight files had changed on both sides, nearly all of them lists. The one rule to decide was what **E** does first: a bundle, then a rare find, a resident, and then a work.
+
+**Linux, Godot 4.7.2, isolated saves, on the merged code.** 0 failures in the seven gameplay suites, hive, hive_fights (runs, deep, queen), draw, hands, felling, forge, fishing, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, training, teachers, workshop, ways, identity, group, respawn, accounts, sharing, select, chat, `life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. The draw was rendered again. `relief`, `walls`, `west`, `expedition` and `delivery` failed on both sides before the merge and were not run again.
+
+**Expectations changed on purpose.** Protocol 45.
+
+## 0.49.1 · The draw
+
+**Change.** The Queen's amber is [drawn for](decisions.md#0491--the-draw) among those who took part, instead of going to the first to gather.
+
+**New suite,** `tests/draw.gd -- client` (5 s, isolated storage as below): who has taken part, through made-up fights and through real blows, bites and mending; one late blow and standing by give nothing; the fallen count and are waited for; gathering never takes it; strangers, the far away, the fallen and nonsense requests are refused; stepping back; ending early; even odds over 4,000 draws; a full satchel; nobody reaching; leaving the world; the host's practice amber, which nobody ever keeps; what each viewer is told over the wire; and the prompts and presses on the client. `tests/hive_fights.gd -- queen` now also checks that everyone in a group that beats the Queen may reach. `tests/draw_views.gd` renders it. In `tools/shared.sh` two real clients now both press **E** for one find over the network and exactly one gets it; it was also run once with 40 ms delay and 1% loss.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in draw, hive_fights (queen), the seven gameplay suites, hive, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, shared, group, respawn, ways, teachers, identity, accounts, sharing, select, chat, `life.sh`, `shared.sh` and `online.sh`. `relief`, `walls`, `west` and `expedition` were already failing and were not run again.
+
+**The practice amber,** tried through Kettlewick.command itself on Linux with a virtual screen: both windows signed in, 3 set it down, E in each window reached for it, Mara got it and it crumbled.
+
+**An older fault found on the way.** On a new development world the two windows failed to sign in when a single frame took longer than half a second, because the server hung up before the refusal was read. A mistyped password could show "The connection closed" for the same reason. The server now waits up to two seconds. Checked at 1 and 60 frames a second.
+
+**Expectations changed on purpose.** Protocol 23.
+
+**Renders inspected** (software drawing, not the Mac): the real client in the Queen's Chamber, before, during and after a draw. **Changed after looking:** the amber looked like a campfire, the prompt ran off its box, and the lines were too long for the event log.
+
+**Needs people.** No group of real players has done this. Is 90 seconds right? Do people understand that not reaching is a choice? Is the wait too long when somebody leaves it for a friend?
+
+## 0.49 · The Redjaw Hive
+
+**Change.** Four floors and an old cut under the farms, nine castes of redjaw, doorways between floors, creatures that hunt along tunnels, and Corrie. [Status](project-status.md) · [Numbers](economy.md#049--the-redjaw-hive) · [How it works](technical-architecture.md#049--under-the-ground).
+
+**New suites,** all run from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/hive.gd` (5 s) | Doorways come in pairs and lead back. Every den can be walked to from the mouth, and each floor is deeper and harder than the one above. The crack and the fall stop anyone below Pathfinding 2. Noticing goes by the tunnels and grows from caste to caste. A shriek can be prevented. A den boils over at uneven times and goes home. Broodlings hatch, the Queen calls her brood, and only she has amber. Only gentle redjaws live by the mouth. A player on a delayed connection goes down and up again without a flicker, and the hive is awake around them. |
+| `tests/hive_fights.gd -- runs`, `-- deep`, `-- queen` (10 to 80 s each, side by side) | The [table of parties](economy.md#049--the-redjaw-hive): who can hunt where, and who must not beat the Queen. |
+| `tests/hive_views.gd -- mouth_outside queen …` (needs a display) | Writes the [pictures](art/hive). |
+
+**Linux, Godot 4.7.2, isolated saves, after merging 0.48.** 0 failures in: the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), hive, hive_fights, creatures, content, workshop, chunking, night, ways, respawn, wire, identity, satchel, leaks, cost, server_cost, shared, group, teachers, training, untraining, folk, muse, chat, facing, lagoon, smooth, departure, raising, pace, balance, first_ranks, moonstone, danger, granary, water, tavern, hearths, mayors_house, accounts, sharing, select, `life.sh`, `shared.sh` and `online.sh`. A walk with the real movement rules goes from the font to Corrie, the mouth and the farthest foragers, and from Brunna to the crack.
+
+**Expectations changed on purpose.** Counts of tiles and creatures, protocol 22. `respawn` and `shared` now know that the Queen’s return is uneven. `respawn` allows two millimetres for how exact a number can be 14 km out; it had failed on a stoat by a tenth of a millimetre. It has grown to several minutes with the number of creatures, so run it in four shares side by side: `-- 0 4`, `-- 1 4`, `-- 2 4`, `-- 3 4` (about a minute).
+
+**Still failing as on `main`:** `relief`, `walls`, `west` and `expedition`. The first two fail on exactly the same lines as before. `west` was written for the retired map and cannot reach anything new, so its count grew with the hive’s outdoor dens and Corrie. `delivery` ends well but prints script errors, because its made-up traveller predates stacked floors; that is so on `main` too. **Not run:** `roles` and the other tests that need a display.
+
+**Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
+
+**Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+
 ## Painted travellers
 
 Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
@@ -1316,3 +1532,17 @@ Linux, Godot 4.7.2, 22 December 2026, after merging the living village, water, d
 - **Noticed.** Dark cloaks are nearly black from behind at night. The male Thoom's pale face is close to white beside a torch.
 
 **Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Light a torch with F at night and in the cave. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
+
+### Third pass · gear, dyes, skin, hair and faces
+
+Linux, Godot 4.7.2, 23 December 2026, on 0.55.0. The map took **N**, so the painted travellers are now on **J**.
+
+- **New checks.** Route presses Shift+G, **[**, **]** and **`\`** on two figures and looks for the change on the traveler and in the mirror. Character studio puts all four cloaks on all fourteen figures, runs, stops and waits for the cloth to settle, checks that dyes, every skin and hair shade and the circlet arrive, and that taking everything off gives the painting back untouched. It also tries every face shape on both looks: each must differ, move the face by 0.2 to 4% of body height, and leave the body, the top of the head and the bone weights alone.
+- **Suites.** On the final version, character studio, route, traveler, combat, hunt, replay, settlement, respawn, accounts, sharing, select, facing, leaks, night, satchel, care, group, wire and outlook report no failures, as do `life.sh`, `shared.sh` and `online.sh`. The other headless suites passed before face shapes and head sizes were added. `landscape` reports one blocked place at South Farms, as on `main`. `expedition` also fails as on `main`. `relief`, `walls` and `west` were not run. No export was built.
+- **Colour.** An undyed figure drawn by the new dye shader matches the standard material to within 1 part in 255.
+- **Cost.** A cloak with its long back takes about 0.21 ms per frame, median on the Linux PC processor, and 125 to 138 bones. The M1 Air has not been measured.
+- **Dye masks.** Graphics compression was smearing the masks and left specks of old colour. They are now stored uncompressed, which adds about 1 to 2 MB of graphics memory for a figure in gear.
+- **Size.** The painted art grows from 48 MB to 116 MB in the repository. The first start after pulling imports it and takes longer.
+- **Renders inspected.** All fourteen in both looks, standing, walking, running and turning, with and without cloaks, with other skin and hair, every face shape, and raised hoods and circlets on the widest faces. The studio was inspected at 1280 × 720.
+
+**Not confirmed.** Mac appearance and frame pacing. On the Mac, press **J** to a Human, then **Shift+G**. Open the satchel with **I** and change shirt, trousers, boots and cloak. Run, turn hard, stop, and swing at a rat in a long cloak. Then step through **[**, **]** and **`\`**. Repeat with a Dwarf, a male Thoom and a Fen. Do the colours still look painted, does anything poke through, and are the Fen and Thoom heads the right size?

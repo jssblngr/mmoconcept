@@ -40,6 +40,8 @@ func painted(studio):
 		studio.hood.button_pressed = false
 		check(not piece.visible and not actor.hood_up,actor.painted+" hood lowered")
 	cloth(actor)
+	equipped(studio)
+	rig = actor.skeleton
 	studio.pose_at(1,.3)
 	for item in ["Sword","Moonstone"]:
 		var side: String = studio.Painted.ARMS[item]
@@ -69,6 +71,99 @@ func painted(studio):
 				low = minf(low,rig.get_bone_global_pose(rig.find_bone(bone)).origin.y)
 			var tall: float = studio.Painted.CAST[actor.painted].height
 			check(low>0. and low<tall*.17,"%s feet %s %d at %.3f"%[actor.painted,studio.clip.text,frame,low])
+
+# The same traveller in equipped gear: every cloak hangs and settles, dyes and
+# shades reach the paint, and clearing it all gives the painting back untouched.
+func equipped(studio):
+	var actor = studio.actor
+	var id: String = actor.painted
+	var body: MeshInstance3D = actor.skeleton.get_node("Outfit")
+	var own_mesh := body.mesh
+	check(body.get_surface_override_material(0) is StandardMaterial3D and not actor.geared,id+" starts as painted")
+	for item in studio.Painted.CLOAKS:
+		actor.wear_gear(true)
+		actor.attire = []
+		actor.dress(item,"crown","rust","slate","surf",false,true)
+		var tall: Skeleton3D = actor.skeleton
+		body = tall.get_node("Outfit")
+		check(actor.geared and body.mesh!=own_mesh,id+" shirt body")
+		var paint: ShaderMaterial = body.get_surface_override_material(0)
+		for part in ["shirt","trousers","boots"]:
+			check(paint.get_shader_parameter(part).a==1.,"%s dyes %s"%[id,part])
+		check(paint.get_shader_parameter("garments")!=null and paint.get_shader_parameter("features")!=null,id+" masks")
+		check(tall.has_node("Crown"),id+" crown")
+		check(actor.cloak_cloth.size()==(1 if studio.Painted.CLOAKS[item]=="short" else 2),"%s %s pieces"%[id,item])
+		for piece in actor.cloak_cloth:
+			hang(actor,piece,"%s %s"%[id,item])
+	for part in ["Skin","Hair"]:
+		for shade in studio.Painted.shades(id,part):
+			actor.wear_shades(shade if part=="Skin" else "",shade if part=="Hair" else "")
+			var c: Color = actor.skeleton.get_node("Outfit").get_surface_override_material(0).get_shader_parameter(part.to_lower())
+			check(c.a==1. and c.is_equal_approx(Color(studio.Painted.shades(id,part)[shade])),"%s %s %s"%[id,part,shade])
+	check(studio.shades.Skin.item_count==studio.Painted.shades(id,"Skin").size()+1,id+" skin list")
+	check(studio.shades.Hair.disabled==studio.Painted.shades(id,"Hair").is_empty(),id+" hair list")
+	actor.wear_shades("","")
+	faces(actor,id+" gear")
+	check(studio.shades.Face.item_count==studio.FaceShapes.choices(id).size()+1,id+" face list")
+	studio.reset_outfit()
+	body = actor.skeleton.get_node("Outfit")
+	check(body.mesh==own_mesh and body.get_surface_override_material(0) is StandardMaterial3D and actor.cloak_cloth.is_empty() and not actor.skeleton.has_node("Crown"),id+" painting restored")
+	faces(actor,id)
+	check(actor.skeleton.get_node("Outfit").mesh==own_mesh,id+" painted face restored")
+
+# Each face shape moves the lower face a little and leaves everything else alone:
+# the body, the crown of the head, the eyes, the triangles and the bone weights.
+func faces(actor, label: String):
+	var body: MeshInstance3D = actor.skeleton.get_node("Outfit")
+	var plain: ArrayMesh = body.mesh
+	var before := plain.surface_get_arrays(0)
+	var old: PackedVector3Array = before[Mesh.ARRAY_VERTEX]
+	var tall := plain.get_aabb().size.y
+	var face: Dictionary = actor.FaceShapes.FACES[actor.painted]
+	var joint: Vector3 = actor.skeleton.get_bone_global_rest(actor.skeleton.find_bone("Head")).origin
+	var seen := {}
+	for shape in actor.FaceShapes.choices(actor.painted):
+		actor.wear_face(shape)
+		var after: Array = body.mesh.surface_get_arrays(0)
+		var now: PackedVector3Array = after[Mesh.ARRAY_VERTEX]
+		var most := 0.
+		var stray := 0
+		for i in old.size():
+			var far := now[i].distance_to(old[i])
+			most = maxf(most,far)
+			var up := (old[i].y-joint.y)/tall*180.
+			if far>.0002 and (up>face.fade.y+1. or up<face.chin-16.):
+				stray += 1
+		check(most>.002*tall and most<.04*tall,"%s %s moves %.4f"%[label,shape,most/tall])
+		check(stray==0,"%s %s strays %d"%[label,shape,stray])
+		check(after[Mesh.ARRAY_INDEX]==before[Mesh.ARRAY_INDEX] and after[Mesh.ARRAY_BONES]==before[Mesh.ARRAY_BONES],"%s %s same build"%[label,shape])
+		check(body.mesh.get_blend_shape_count()==plain.get_blend_shape_count(),"%s %s hood pose"%[label,shape])
+		seen[hash(now)] = true
+	check(seen.size()==actor.FaceShapes.choices(actor.painted).size(),label+" faces differ")
+	actor.wear_face("")
+	check(body.mesh==plain,label+" face restored")
+
+func hang(actor, piece, label: String):
+	piece.reset()
+	var rig: Skeleton3D = actor.skeleton
+	var home := PackedVector3Array()
+	var last := PackedVector3Array()
+	var moved := 0.0
+	for tick in 330:
+		piece.advance(Vector2(0,-4.) if tick<90 else Vector2.ZERO,actor.rotation.y,1./60)
+		moved = 0.0
+		for i in piece.bones.size():
+			var at := rig.get_bone_global_pose(piece.bones[i]).origin
+			if tick==0:
+				home.append(at)
+				last.append(at)
+			if not at.is_finite() or at.distance_to(home[i])>1.2:
+				check(false,label+" stays on the body")
+				return
+			moved = maxf(moved,at.distance_to(last[i]))
+			last[i] = at
+	check(moved<.004,"%s settles (%.4f)"%[label,moved])
+	piece.reset()
 
 # Live cloth trails a run, never leaves the body, and comes to rest.
 func cloth(actor):
@@ -106,8 +201,11 @@ func run():
 	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1+studio.Painted.CAST.size(),"model list")
 	var groups := []
 	for index in studio.model.item_count:
+		studio.reset_outfit()  # Gear carries over between models, so start each one clean.
 		studio.model.select(index)
 		studio.choose_model(index)
+		if studio.actor.painted:
+			check(not studio.actor.geared,"opens as painted "+studio.model.text)
 		studio.reset_outfit()
 		var actor = studio.actor
 		var race: String = studio.model.text.get_slice(" ",0)
@@ -195,7 +293,7 @@ func run():
 				check(actor.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"mesh "+field.text)
 				if slot=="Mantle" and not studio.hood.disabled:
 					studio.hood.button_pressed = true
-					check(actor.hooded,"hood "+field.text)
+					check(actor.hood_up if actor.painted else actor.hooded,"hood "+field.text)
 					studio.hood.button_pressed = false
 		for item in [studio.sword,studio.stone]:
 			item.button_pressed = false

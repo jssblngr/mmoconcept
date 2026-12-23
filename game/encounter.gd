@@ -6,7 +6,10 @@ const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
+const Training = preload("res://training.gd")
 const Map = preload("res://world/map.gd")
+const Ground = preload("res://world/ground.gd")
+const Scent = preload("res://world/scent.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
@@ -27,6 +30,40 @@ const CRUMBS := 160
 # sees one stand still. The same rule on the server and in solo play.
 const SLEEP := 60.0
 
+# What a den of the swarm habit does as one (0.49). Most of the time nothing.
+# Then, after a wait nobody can count on, it grows restless: a few seconds in
+# which anyone near is told the walls are humming. Then all of it pours out
+# along the tunnels to somewhere it has not chosen before, noticing travellers
+# from much further off than it does at rest, and goes home. Holds no
+# creatures, only what they share, so nothing keeps anything else alive.
+enum {CALM,RESTLESS,SURGE}
+const HUM := 3.5            # seconds of warning
+const HEARD := 34.0         # metres along the tunnels it is heard
+
+class Nest:
+	var id := 0
+	var every := 0.0        # average wait in seconds, 0 for never
+	var lasts := 0.0
+	var reach := 0.0
+	var phase := CALM
+	var left := 0.0
+	var turn := 0
+	var goal := Vector2.ZERO
+	# The den-mate whose steps count its time, so it passes once a tick
+	# however many are awake. Another takes over if that one falls.
+	var leader := 0
+	var idle := 0
+
+	# Its own dice: the same rolls on every machine, and none taken from the
+	# spawn or combat dice.
+	func roll(salt: int) -> float:
+		var dice := RandomNumberGenerator.new()
+		dice.seed = ("%d:%d:%d" % [id,turn,salt]).hash()
+		return dice.randf()
+
+	func wait() -> float:
+		return every*(.35+1.3*roll(1))
+
 class Creature:
 	var home: Vector2
 	var point: Vector2
@@ -46,6 +83,22 @@ class Creature:
 	var intercept_until := 0
 	var contributors := {}
 	var bites := {}
+	# Since it last stood whole at home (0.48, world.gd award): the Health
+	# each traveller's blows took, how much of that came from travellers it
+	# has nothing left to teach, whom it bit at, and the Health its small
+	# bites have cost each since a Healer last had a wound to close.
+	var efforts := {}
+	var wasted := 0.0
+	var drew := {}
+	var nips := {}
+	# Whom it felled and how hard the blow was, until they rise, and how
+	# much each Healer has earned by raising them (world.gd credit_raise).
+	var felled := {}
+	var raisers := {}
+	# Who has taken part, in beats of the fight, and the beat it began
+	# (server/draw.gd). Only kept for what can leave something rare.
+	var part := {}
+	var began := -1
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
@@ -88,6 +141,21 @@ class Creature:
 	# bump into (set once, from the dens, the same on every peer), by place
 	# in the roster, like mates.
 	var near := PackedInt32Array()
+	# The swarm habit (0.49). Its den; whether the den is restless; whether it
+	# is out of its egg; how much further than usual it follows because it was
+	# called or was already far out; the shriek it is drawing breath for, or
+	# INF once given; how often it has called its brood; and where it is
+	# heading just now on the way to somewhere behind a corner.
+	var nest: Nest
+	var restless := false
+	var hatched := false
+	var stretch := 0.0
+	var breath := 0.0
+	var calls := 0
+	var step_goal := Vector2.INF
+	var step_left := 0.0
+	# It struck this tick with a blow wide enough for whoever stands beside.
+	var swept := false
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -101,6 +169,23 @@ class Creature:
 		den = start
 		point = home
 		reset_patrol()
+
+	func forget_fight():
+		contributors.clear()
+		bites.clear()
+		efforts.clear()
+		wasted = 0.0
+		drew.clear()
+		nips.clear()
+		felled.clear()
+		raisers.clear()
+		part.clear()
+		began = -1
+		calls = 0
+		stretch = 0.0
+
+	func in_egg() -> bool:
+		return not hatched and definition.get("lies_low",0.0)==2
 
 	func reset_patrol():
 		patrol_goal = home
@@ -119,7 +204,8 @@ class Creature:
 		data[offset+3] = facing.y
 		# Only standing or fallen: how many hits are left is hidden (0.39).
 		data[offset+4] = 1.0 if health>0 else 0.0
-		data[offset+5] = float(alert)
+		# After someone, or restless, or still in its egg, or none of these.
+		data[offset+5] = 1.0 if alert else .5 if restless else .25 if in_egg() else 0.0
 		data[offset+6] = flash
 		data[offset+7] = lunge
 		data[offset+8] = dead_time
@@ -129,7 +215,9 @@ class Creature:
 		point = Vector2(data[offset],data[offset+1])
 		facing = Vector2(data[offset+2],data[offset+3])
 		health = int(data[offset+4])
-		alert = data[offset+5]!=0
+		alert = data[offset+5]==1
+		restless = data[offset+5]==.5
+		hatched = data[offset+5]!=.25
 		flash = data[offset+6]
 		lunge = data[offset+7]
 		dead_time = data[offset+8]
@@ -149,6 +237,10 @@ var invincible := false
 var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
+# Things heard by everyone about, not only whoever a creature is after:
+# [where, how far along the tunnels, what the log says]. world.gd passes them
+# on; in solo play they go to the one traveller there is.
+var cries := []
 var message_time := 0.0
 # Set by the traveller's book (wardrobe.gd bind): the line for a kill, which
 # depends on hidden standing the encounter does not know.
@@ -196,8 +288,19 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			actors.append(creature)
 			if kind.bites:
 				spiders.append(creature)
+		var nest: Nest
+		if kind.habit=="swarm":
+			nest = Nest.new()
+			nest.id = actors[pack[0]].id
+			for f in kind.forms.size():
+				if mix[f]>0:
+					nest.every = maxf(nest.every,kind.forms[f].stir_every)
+					nest.lasts = maxf(nest.lasts,kind.forms[f].stir_for)
+					nest.reach = maxf(nest.reach,kind.forms[f].surge_reach)
+			nest.left = nest.wait()
 		for i in pack:
 			actors[i].mates = pack
+			actors[i].nest = nest
 	# Bucket homes by the greatest possible overlap. Check neighbouring
 	# cells only and keep the original collision order for seeded replays.
 	var reach := PackedFloat32Array()
@@ -224,7 +327,7 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 static func ground(s: Creature) -> float:
 	var most := 0.0
 	for f in s.forms if not s.forms.is_empty() else [s.definition]:
-		var d: float = f.get("loop_radius",0.0)+maxf(f.get("leash",0.0),f.get("flee_leash",0.0))+f.get("patrol_reach",0.0)+f.get("forage_reach",0.0)+f.spread+f.radius
+		var d: float = f.get("loop_radius",0.0)+maxf(f.get("leash",0.0),f.get("flee_leash",0.0))+f.get("patrol_reach",0.0)+f.get("forage_reach",0.0)+f.get("surge_reach",0.0)+f.spread+f.radius
 		most = maxf(most,d)
 	return most
 
@@ -348,6 +451,9 @@ func spawn_point(s: Creature) -> Vector2:
 		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
 		if not motion.clear_spot(p,0):
 			continue
+		# Never on the far side of a wall from its den.
+		if Ground.under(p) and not Scent.clear(s.habitat,p):
+			continue
 		var occupied := false
 		for other in actors:
 			if other!=s and other.health>0 and p.distance_to(other.point)<s.definition.radius+other.definition.radius+.25:
@@ -362,8 +468,7 @@ func place_creature(s: Creature):
 	if not s.forms.is_empty():
 		choose_form(s)
 	s.generation += 1
-	s.bites.clear()
-	s.contributors.clear()
+	s.forget_fight()
 	s.intercept = ""
 	s.quarry = ""
 	s.den = spawn_point(s)
@@ -376,6 +481,11 @@ func place_creature(s: Creature):
 	s.pinned = 0
 	s.stop = 0
 	s.stop_step = 1
+	s.restless = false
+	s.hatched = false
+	s.breath = 0
+	s.step_left = 0
+	s.swept = false
 	s.point = s.den
 	s.health = s.definition.health
 	s.alert = false
@@ -391,9 +501,20 @@ func populate():
 	for s in actors:
 		place_creature(s)
 
+# How long it stays away this time.
+func away_for(s: Creature) -> float:
+	var due: float = s.definition.respawn
+	if s.definition.has("respawn_spread"):
+		# Nobody can set a clock by it. A roll on its id and how often it has
+		# been placed, as for its variant.
+		var dice := RandomNumberGenerator.new()
+		dice.seed = ("%d:%d:back" % [s.id,s.generation]).hash()
+		due *= 1.0+s.definition.respawn_spread*dice.randf()
+	return due
+
 func advance_respawn(s: Creature,dt: float):
 	s.dead_time += dt
-	if s.dead_time+1e-8>=s.definition.respawn:
+	if s.dead_time+1e-8>=away_for(s):
 		place_creature(s)
 		s.just_spawned = true
 
@@ -401,7 +522,8 @@ func log_event(message: String):
 	events.append(message)
 	if events.size()>3:
 		events.pop_front()
-	message_time = 4
+	# Long enough to read it.
+	message_time = maxf(message_time,clampf(message.length()*.065,4,9))
 
 # Patrol by short out-and-back forays. Sample an open segment before
 # committing, so a creature never plans to walk through a hedge or river.
@@ -465,6 +587,9 @@ func roam(s: Creature,dt: float):
 static func heeds(s: Creature,p: Vector2) -> bool:
 	var k := s.definition
 	var d := p.distance_to(s.point)
+	if k.habit=="swarm":
+		var reach := notice(s)
+		return d<reach and p.distance_to(s.home)<maxf(k.wake_leash,reach)+roaming(s) and away(s,p)<reach
 	match k.habit:
 		"skittish": return d<k.flee_radius
 		"sentinel": return d<maxf(k.watch_radius,k.aggro_radius) and p.distance_to(s.home)<k.wake_leash
@@ -475,7 +600,25 @@ static func keeps(s: Creature,p: Vector2) -> bool:
 	var k := s.definition
 	if k.habit=="skittish":
 		return p.distance_to(s.point)<k.flee_radius
+	if k.habit=="swarm":
+		return p.distance_to(s.point)<=k.give_up_distance+s.stretch and p.distance_to(s.home)<=k.leash+s.stretch and away(s,p)<=k.give_up_distance*1.4+s.stretch
 	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
+
+# How far off a traveller is to a creature: along the tunnels underground.
+static func away(s: Creature,p: Vector2) -> float:
+	return Scent.distance(s.point,p) if Ground.under(s.point) else p.distance_to(s.point)
+
+# How near a traveller must come to be noticed by one of a swarm just now.
+static func notice(s: Creature) -> float:
+	var k := s.definition
+	return maxf(k.aggro_radius,k.surge_radius) if surging(s) else k.aggro_radius
+
+static func surging(s: Creature) -> bool:
+	return s.nest!=null and s.nest.phase==SURGE and not s.in_egg()
+
+# How far out its den has taken it.
+static func roaming(s: Creature) -> float:
+	return s.nest.reach if surging(s) else 0.0
 
 # Whether a creature this far from the nearest traveller may sleep.
 static func sleeps(s: Creature,nearest: float) -> bool:
@@ -488,6 +631,8 @@ func advance_creature(s: Creature, dt: float):
 	s.clock += dt
 	if s.definition.habit=="skittish":
 		skitter(s,dt)
+	elif s.definition.habit=="swarm":
+		swarm(s,dt)
 	else:
 		hunt(s,dt)
 
@@ -557,10 +702,7 @@ func hunt(s: Creature,dt: float):
 	if s.alert:
 		s.cooldown = maxf(0,s.cooldown-dt)
 		s.facing = s.point.direction_to(goal)
-		if s.trail.is_empty() or s.trail[s.trail.size()-1].distance_to(s.point)>CRUMB:
-			s.trail.append(s.point)
-			if s.trail.size()>CRUMBS:
-				s.trail.remove_at(0)
+		leave_crumb(s)
 	if not s.alert or distance>kind.hold_off:
 		if s.alert:
 			move_creature(s,goal,minf(kind.chase_speed*dt,maxf(0,distance-kind.hold_off)))
@@ -571,8 +713,13 @@ func hunt(s: Creature,dt: float):
 		s.returning = false
 		s.retracing = false
 		s.trail.clear()
-		s.bites.clear()
-		s.contributors.clear()
+		s.forget_fight()
+
+func leave_crumb(s: Creature):
+	if s.trail.is_empty() or s.trail[s.trail.size()-1].distance_to(s.point)>CRUMB:
+		s.trail.append(s.point)
+		if s.trail.size()>CRUMBS:
+			s.trail.remove_at(0)
 
 # Straight home, unless that way is blocked (a river between, a bridge or
 # ford behind): then back along the chase's own trail.
@@ -601,10 +748,168 @@ func rally(s: Creature):
 	for i in s.mates:
 		var m := actors[i]
 		if m!=s and not m.just_spawned and m.health>0 and not m.alert and not m.returning and m.point.distance_to(s.point)<=s.definition.call_radius and keeps(m,motion.point):
+			if m.nest:
+				rouse(m,s.quarry,s.stretch)
+				continue
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
 			m.quarry = s.quarry
 			m.trail.clear()
+
+# ------------------------------------------------------------ the swarm
+
+# The creatures of a hive (0.49), from the forager that barely looks up to the
+# Queen. One habit, told apart by its numbers: how far each notices, how fast it
+# is, whether it shrieks for the others, whether its den boils over, whether it
+# lies low until someone is on top of it, and whether it can call its eggs.
+func swarm(s: Creature,dt: float):
+	var kind := s.definition
+	stir(s,dt)
+	var here := motion.storey==0
+	var distance := away(s,motion.point) if here and s.point.distance_squared_to(motion.point)<SLEEP*SLEEP else INF
+	if s.alert and (not here or not keeps(s,motion.point)):
+		calm(s)
+		log_event("The %s gives up the chase." % kind.name)
+	elif not s.alert and here and distance<notice(s) and heeds(s,motion.point):
+		log_event("The %s breaks open." % EGG if s.in_egg() else "A %s has noticed you." % kind.name)
+		rouse(s,s.quarry)
+	if s.alert:
+		s.cooldown = maxf(0,s.cooldown-dt)
+		s.facing = s.point.direction_to(motion.point)
+		if not Ground.under(s.point):
+			leave_crumb(s)
+		rally(s)
+		# It needs a moment to draw breath. Fell it before then and nobody comes.
+		if kind.scream_radius>0 and kind.brood_calls<=0 and s.breath<INF:
+			s.breath += dt
+			if s.breath>=kind.scream_delay:
+				s.breath = INF
+				cries.append([s.point,HEARD,"The %s shrieks!" % kind.name])
+				summon(s)
+		if kind.brood_calls>0 and s.calls<kind.brood_calls and s.health<=kind.health*(1.0-(s.calls+1.0)/(kind.brood_calls+1.0)):
+			s.calls += 1
+			cries.append([s.point,HEARD*1.5,"The %s calls, and her brood answers." % kind.name])
+			summon(s,true)
+		if distance>kind.hold_off:
+			tread(s,motion.point,minf(kind.chase_speed*dt,maxf(0,distance-kind.hold_off)),dt)
+		return
+	if s.nest.phase==SURGE and s.nest.every>0 and not s.in_egg() and kind.surge_reach>0:
+		# Out with the rest of them, each to its own place in the throng.
+		s.returning = true
+		s.restless = false
+		var place := s.nest.goal+(s.den-s.habitat)*.7
+		if s.point.distance_to(place)>.6:
+			tread(s,place if Scent.clear(s.nest.goal,place) or not Ground.under(place) else s.nest.goal,kind.chase_speed*.85*dt,dt)
+		return
+	s.restless = s.nest.phase==RESTLESS and not s.in_egg()
+	if s.returning or s.health<kind.health or s.point.distance_to(s.home)>kind.patrol_reach+1.5:
+		if Ground.under(s.point):
+			tread(s,s.home,kind.return_speed*dt,dt)
+		else:
+			go_home(s,kind.return_speed*dt)
+		if s.point.distance_to(s.home)<.15:
+			s.health = kind.health
+			s.returning = false
+			s.retracing = false
+			s.trail.clear()
+			s.reset_patrol()
+			s.forget_fight()
+		return
+	if not s.restless and kind.lies_low==0 and kind.patrol_speed>0:
+		patrol(s,dt)
+
+const EGG := "egg beside you"
+
+# After somebody, from now on.
+func rouse(s: Creature,quarry: String,further:=0.0):
+	s.alert = true
+	s.quarry = quarry
+	s.stretch = maxf(further,roaming(s))
+	s.cooldown = s.definition.wake_delay+(HATCHING if s.in_egg() else 0.0)
+	s.hatched = true
+	s.restless = false
+	s.returning = false
+	s.breath = 0
+	s.step_left = 0
+	s.trail.clear()
+const HATCHING := .5
+
+func calm(s: Creature):
+	s.alert = false
+	s.returning = true
+	s.step_left = 0
+	s.reset_patrol()
+
+# A den's time, passed on by one of its own.
+func stir(s: Creature,dt: float):
+	var nest := s.nest
+	if nest.every<=0:
+		return
+	if nest.leader!=s.id:
+		nest.idle += 1
+		if nest.idle<40:
+			return
+		nest.leader = s.id
+	nest.idle = 0
+	nest.left -= dt
+	if nest.left>0:
+		return
+	match nest.phase:
+		CALM:
+			nest.phase = RESTLESS
+			nest.left = HUM
+			cries.append([s.habitat,HEARD,"The walls begin to hum…" if Ground.under(s.point) else "The clay begins to hum…"])
+		RESTLESS:
+			nest.turn += 1
+			nest.phase = SURGE
+			nest.left = nest.lasts
+			var far := nest.reach*(.6+.4*nest.roll(2))
+			nest.goal = Scent.along(s.habitat,far*.6,far,nest.roll(3)) if Ground.under(s.point) else s.habitat+Vector2.from_angle(nest.roll(3)*TAU)*far*.8
+			cries.append([s.habitat,HEARD,"The nest boils over!"])
+		SURGE:
+			nest.phase = CALM
+			nest.left = nest.wait()
+
+# Every one of its kind in hearing comes, from other dens too. A Queen's call
+# also hatches eggs, those nearest her first, even where one was broken before,
+# and sends them at everybody who has struck her in turn. The number grows with
+# the square of how many that is, so a crowd is no answer to her: five for five
+# travellers, thirteen for eight, all twenty for ten.
+const CLUTCH := .2
+func summon(s: Creature,brood:=false):
+	var reach: float = s.definition.scream_radius
+	var after: Array = s.contributors.keys()
+	if after.is_empty():
+		after = [s.quarry]
+	var eggs := []
+	var n := 0
+	for m in actors:
+		if m==s or m.alert or m.just_spawned or m.definition.get("kind","")!=s.definition.kind or m.habitat.distance_to(s.point)>reach:
+			continue
+		if m.forms and m.forms[m.form].lies_low==2:
+			if brood and (m.health<=0 or m.in_egg()) and Scent.distance(m.habitat,s.point)<=reach:
+				eggs.append(m)
+		elif m.health>0 and away(m,s.point)<=reach:
+			rouse(m,after[n%after.size()] if brood else s.quarry,reach)
+			n += 1
+	eggs.sort_custom(func(a,b): return a.habitat.distance_squared_to(s.point)<b.habitat.distance_squared_to(s.point) if a.habitat!=b.habitat else a.id<b.id)
+	for m in eggs.slice(0,ceili(CLUTCH*after.size()*after.size())):
+		if m.health<=0:
+			place_creature(m)
+		rouse(m,after[n%after.size()],reach)
+		n += 1
+
+# One step toward somewhere, round whatever corners lie between.
+func tread(s: Creature,goal: Vector2,step: float,dt: float):
+	if not Ground.under(s.point):
+		move_creature(s,goal,step)
+		return
+	s.step_left -= dt
+	if s.step_left<=0 or s.point.distance_squared_to(s.step_goal)<.1:
+		s.step_left = .2
+		s.step_goal = Scent.toward(s.point,goal)
+	# Straight for it once it is in sight: it may be moving.
+	move_creature(s,goal if s.step_goal.distance_squared_to(goal)<4.0 else s.step_goal,step)
 
 func move_creature(s: Creature,goal: Vector2,step: float):
 	if goal==s.point and not s.definition.underfoot:
@@ -625,7 +930,7 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 	if next != s.point:
 		s.point = motion.constrain(s.point,next,false)
 
-func bite(s: Creature, direction: Vector2):
+func bite(s: Creature, direction: Vector2,share:=1.0):
 	s.cooldown = s.definition.bite_interval
 	s.lunge = .28
 	if invincible:
@@ -636,7 +941,7 @@ func bite(s: Creature, direction: Vector2):
 	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge+(lore[0] if lore else 0.0)-s.definition.get("accuracy",0.0):
 		log_event("You evade the bite.")
 		return
-	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)
+	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)*share
 	player.health = maxf(0,player.health-damage)
 	if player.health<=0:
 		player.blow = damage
@@ -724,13 +1029,24 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=ac
 			best = score
 	engaged = target
 	player.exhausted = target!=null and player.balance<player.swing_cost
+	if advance:
+		for cry in cries:
+			if motion.storey==0 and in_hearing(cry,motion.point):
+				log_event(cry[2])
+		cries.clear()
+
+static func in_hearing(cry: Array,p: Vector2) -> bool:
+	return (Scent.distance(cry[0],p) if Ground.under(cry[0]) else p.distance_to(cry[0]))<=cry[1]
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
+# Creatures well beyond a traveller's hand are harder to hit (0.48).
 func miss_chance(target: Creature) -> float:
 	var kind := target.definition
+	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
-		return player.miss+kind.evade/(1.0+player.precision)
-	return player.miss
+		miss += kind.evade/(1.0+player.precision)
+	var wide := Training.wide(player.hand,kind.lesson)
+	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
 	var target := engaged
@@ -754,9 +1070,21 @@ func strike(who:="",tick:=0):
 				# defeat, little or slaughter (creatures.json kill_lines), by
 				# what it teaches this traveller; the plain line without a book.
 				log_event(judge.call(target.definition) if judge.is_valid() else "The %s falls." % target.definition.name)
+				if target.definition.get("brood_calls",0.0)>0:
+					hush(target)
 				defeated.emit(target.definition,target.point)
 			else:
 				log_event("You strike the %s." % target.definition.name)
+
+# With their Queen dead the rest of them have nothing to fight for just now.
+func hush(queen: Creature):
+	cries.append([queen.point,HEARD*1.5,"The humming stops. The hive falls silent."])
+	for m in actors:
+		if m!=queen and m.health>0 and m.definition.get("kind","")==queen.definition.kind and m.point.distance_to(queen.point)<=queen.definition.scream_radius:
+			calm(m)
+			m.stretch = 0
+			m.nest.phase = CALM
+			m.nest.left = m.nest.wait()+20
 
 # A second blow: Force, Vanguard and Fitness always; Fury when badly hurt
 # and a creature study against its kind (0.40). Draws from the generator only
@@ -780,15 +1108,43 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 		if s.quarry==who and s.health>0 and s.alert and s.cooldown<=0 and s.point.distance_to(motion.point)<s.definition.hold_off+.12:
 			var before := player.health
 			bite(s,motion.point.direction_to(s.point))
+			s.swept = s.definition.get("sweep",0.0)>0
 			# Challenge earns credit only when the redirected attack arrives.
 			if who and s.intercept==who and tick<=s.intercept_until:
 				s.contributors[who] = tick
 			s.intercept = ""
-			if who and before-player.health>=care.MIN_SUPPORT:
-				# Further bites may land before the first eight Health flow back.
-				if not s.bites.has(who) or tick-s.bites[who].tick>600:
-					s.bites[who] = {"tick":tick,"aid":{}}
-				s.bites[who].tick = tick
+			wounded(s,who,tick,before)
 			if player.health<=0:
-				motion.velocity = Vector2.ZERO
 				return
+
+# What a bite that has just landed is remembered for.
+func wounded(s: Creature,who: String,tick: int,before: float):
+	if who:
+		s.drew[who] = tick
+		# A wound worth a Healer's hand: eight Health in one bite, or in
+		# several small ones (0.48). Further bites may land before the
+		# first eight Health flow back.
+		s.nips[who] = s.nips.get(who,0.0)+before-player.health
+		if s.nips[who]>=care.MIN_SUPPORT:
+			s.nips.erase(who)
+			if not s.bites.has(who) or tick-s.bites[who].tick>600:
+				s.bites[who] = {"tick":tick,"aid":{}}
+			s.bites[who].tick = tick
+	if player.health<=0:
+		if who:
+			s.felled[who] = player.blow
+		motion.velocity = Vector2.ZERO
+
+# A blow wide enough for more than one (0.49): anyone else standing before a
+# creature that has just bitten takes the edge of it. Beside or behind it they
+# are safe, so who holds its eye, and where they stand, decides who is hurt.
+const EDGE := .65
+func brushed(s: Creature,who:="",tick:=0):
+	if motion.storey!=0 or player.health<=0 or s.quarry==who:
+		return
+	var there: Vector2 = motion.point-s.point
+	if there.length()>s.definition.hold_off+s.definition.sweep or s.facing.dot(there.normalized())<.35:
+		return
+	var before := player.health
+	bite(s,-there.normalized(),EDGE)
+	wounded(s,who,tick,before)

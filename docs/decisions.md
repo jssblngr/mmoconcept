@@ -17,6 +17,12 @@
 
 See [vision](vision.md) for longer-term systems and [combat](combat.md) for experimental values. Treat design proposals separately from implemented behavior.
 
+## Creator direction: making should be engaging in itself
+
+23 December. The creator's "only push back" on the [crafting specification](crafting/README.md) was to build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Each craft therefore gets [a game of its own](crafting/play.md), played with the steering everyone already knows, and must pass six tests before it ships.
+
+**Taken as agreed, not said in so many words:** the [eight suggestions](crafting/README.md#decisions) in that specification, since the creator objected to nothing else. Among them: Travellers may learn every craft, but gear kept for life needs work from three accounts; a cage lantern replaces arrows in the first proof; neglected gear gets slightly worse and never breaks.
+
 ## 0.30 experiments
 
 * Use a ruined malt house beside the road for the first hunt. Spilled grain leads to five small targets. An open southern threshold preserves the fixed camera. Keep the road peaceful for a traveler who never enters the yard. Avoid adding collision to decorative rubble.
@@ -296,7 +302,7 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 - **Whole ranks.** Not shown as numbers anywhere. A player learns about their ranks only from teachers' remarks (in uneven bands) and from how their character behaves. The individual log line "You complete a lesson in Mending." is kept; counting those lines is the one way left to tally ranks, and it takes patience.
 
 **Part 1 · teachers.**
-- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow (Fighters: Fury); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
+- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow, (Fighters: Fury; since 0.48 [Brunna](#creator-direction-varn-is-someone-to-look-up-to) teaches it there); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
 - **Hidden.** Wick, Seren and Ommet are hidden by place (a cove off the paths, the lagoon, a low-tide path). Four are hidden by a condition the server checks and never states: Hesk speaks only to a Healer with three ranks from Tovin; Oda only to someone with another living traveller beside them (within 6 m); Varn only to a Fighter of combat standing 6 or more; Grell only to someone carrying a hound hide. A teacher who will not teach says something in character that hints at why ("Your hands are too new for this…", "One voice is only an echo here…", "Soft hands. Go and get hurt a while…", "You smell of town…"). Town residents have a few oblique lines (Tarn, Iri, Sella, Tovin, Kest, Wenna, Ula, Ena). No markers, no log of where to go.
 - **Ten new skills, each with a server-side effect.** *Reach* (a Healer's touch carries up to 1.2 m further), *Surge* (much quicker healing of someone below 40% Health, at a higher Spirit price), *Circle* (others close beside the patient get part of each moment's healing, for Spirit only), *Raising* (reach deeper falls; Part 2), *Wellspring* (a blend: deeper Spirit, faster Spirit return, a little Raising), *Challenge* (a hound choosing whom to chase counts you nearer than you are, and a biting creature turns to you if you are close), *Fury* (more double blows when badly hurt, at the cost of a little Health), *Pathfinding* (concealed ways), *Houndlore* (evade hounds more often and hit them harder), *Tidewalking* (a blend: Footwork, Renewal, a little Endurance and a little Pathfinding). Numbers in teachers.json `ranks`; each is tested in `tests/teachers.gd`.
 - **Overlap on purpose.** Spirit can come from Ena (Spirit), Tovin (Stewardship) or Oda (Wellspring), in different proportions with different side effects; Pathfinding from Wick (fast, capped at six) or Seren (slowly, through Tidewalking); hound fighting from Houndlore or from plain Force. The best path isn't obvious, and every description is short, in the teacher's words, and incomplete.
@@ -569,3 +575,191 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 2. Should goods set down belong to you for a few seconds first, so that a stranger can't snatch them?
 3. Is Tarn the right person for bags, or should someone stranger make them?
 
+## 0.48 · Growing over years
+
+**Creator direction, 22 December.** Find the strongest builds a min-maxer would chase and balance Fighters and Healers. Make rank gain fun over several years, not a month or two. Let people grow slowly into further country, and gain something from helping those in easier country through sharing.
+
+**Prototype tuning or engineering choices,** open to change. The numbers are in [economy](economy.md#048--growing-over-years).
+
+- **Ranks ease off, the price of a rank doesn't change.** A steeper price would have hidden growth from players for weeks. This way there is always a next rank within reach, and each one is worth having.
+- **Nobody loses a rank.** But an existing traveller is weaker than before with the same ranks, because each one gives less. The alternative was new country at once.
+- **Danger rises with distance.** The forest creatures hit harder and last longer. Creatures near Pebblewick are as they were.
+- **One hidden measure of standing for both paths,** so a Healer meets the same steps at the same pace.
+- **Blows teach the one who strikes them.** A veteran who kills for a newcomer takes the lesson away, and a kill far above you pays only for your own part. This replaces full credit for one blow.
+- **Helping is guarding and mending.** It pays a little, only when the companion has chosen to share with the helper, and only in country the helper has outgrown.
+- **A Healer alone can grow,** more slowly than a Fighter, and is worth more than a third Fighter in a group.
+
+### Creator direction: Varn is someone to look up to
+
+**Creator direction, 23 December.** Varn shouldn't be hidden. He should be a prominent member of Pebblewick whom players want to be like, and he encourages them to get stronger if they want to join his guild. The creator then explained that they had taken Varn for the person who inducts Fighters. Only one person should bring Fighters in, and the Mauler can be someone else.
+
+**Built in 0.48.**
+
+- **Varn makes Fighters, Sella makes Healers.** Sella used to do both. Varn's guild is simply the Fighters. An earlier version of the same day had a second guild inside the path at about 50 ranks; it is gone.
+- **Always there.** He stands beside the lane from the font to the Fighter's Yard, under his own torch, day and night. The first hint on the screen, Sella, Bram and the satchel all send newcomers to him, and his neighbours come by to talk.
+- **Someone to be like.** Pebblewick's champion wears the sea-green shirt every newcomer starts in, with a red cloak, a sword and the bristle circlet, which players can buy. He names his scars and is fond of them.
+- **He keeps encouraging.** What he tells a Fighter changes as they grow, without a number. At about 50 ranks he sends them on to Brunna. Travellers and Healers get kind words of their own. Residents pass on the news of each new Fighter.
+
+**Creator decision, 23 December: keep Brunna.** She is new: a big, quiet woman in the hollow on the Reedsward where Varn used to hide, who hits the same stone every morning and thinks it is about to speak. She teaches Fury at about 50 ranks, as he did, at the same strength. When Tamarak exists she moves there and teaches the Mauler discipline, at 1,000 to 1,500 ranks like the others. Whether Fury goes with her or finds another teacher is open.
+
+**Creator decision, 23 December: ten ranks before Varn takes a Traveller.** The creator had first said 50 while thinking of this step, then "10 or 15" on seeing what 50 would cost someone with only Fitness, Endurance and Renewal to train. I chose the lower of the two:
+
+| Before joining | A Traveller hunting alone |
+|---|---:|
+| Bram's Fitness finished (seven ranks) | about 25 minutes of play |
+| **Ten ranks (built)** | **about half an hour** |
+| 15 ranks | a little under an hour |
+| 25 ranks | about 2½ hours |
+| 50 ranks | about 12 hours; a Fighter needs about 5 |
+
+Any skills count. Bram's Fitness and a little of Ena's Endurance is the short way, and Varn says so. These are projections from bot fights with 45% of the time spent hunting. The number is `ranks` under `champion` in teachers.json. Existing Fighters are not affected. A Healer still needs the journey to Moonpool and no ranks.
+
+### Creator direction: raising teaches as mending does
+
+**Creator direction, 23 December.** Raising should probably count for learning as much as mending does. Someone more critically hurt takes more effort and so teaches more. Be careful with both: a Fighter could keep taking damage while a Healer mends for endless experience. That is why healers in Clan Lord earned mostly through shares.
+
+**Built in 0.48.** The endless loop cannot happen, because [the creature pays, never the wound](economy.md#what-raising-teaches): only once it has fallen, and one lesson at most for each Healer. That was already so for mending, and raising now follows it. A harder felling blow teaches more, up to the whole lesson. Tests hold each exploit shut.
+
+- **I was wrong about the cause.** I had said Healers learn little from short fights because raising afterwards didn't count. Counting it alone changed nothing in the case I had shown. The cause was my own rule against carrying, which measures a person's part in blows. Raising a fall that your hand alone could reach is now your own work as well.
+- **Left alone: mending against creatures far above you.** It still counts only as far as the Healer can grasp. At one's own level mending already pays in full, and loosening this would make carrying easier.
+- **Shares keep their place.** They remain the way to thank a Healer whose friends hunt far beyond them, and for Scholars.
+
+### Creator direction: a wayfarer is a healer, not a fighter
+
+**Creator direction, 22 December.** Wayfarers may help a little by fighting, but landing attacks becomes difficult for them later on. They should never be as strong as Fighters at the same level.
+
+**Built in 0.48, after the creator's go-ahead on 23 December.** The further a creature is beyond your training in Aim and Force, the more often your swing misses. Fighters train those skills and hardly notice. Healers only get what Fitness gives, so they fall behind by themselves, and only farther out. It also gives Aim a longer life. [How it works and every number](economy.md#landing-a-blow).
+
+**One change from the proposal: Fighters get a head start.** I had offered one rule for everyone. The full tests showed it was too hard on beginners: two new Fighters and a Healer beat the Holt hounds in only half of their fights. So a Fighter's hand is steadier from the day they choose that path, and that same group wins as before. An unchosen Traveller and a Healer start alike.
+
+| A wayfarer's strength alone, as a part of a Fighter's | Before | Now |
+|---|---:|---:|
+| 100 ranks | 72% | 48% |
+| 300 ranks | 55% | 38% |
+| 1,000 ranks | 35% | 27% |
+
+- **Fighters keep their balance.** Every den in the [country table](economy.md#country-opens-slowly) comes out the same for them.
+- **Healers in mixed company lose almost nothing:** 633 ranks after a year at five hours a week, against 644. In a regular three they lose more later on: 1,418 after five years, against 1,560.
+- **A Healer who is always alone pays for it:** 289 ranks after a year, against 349, and 524 after five, against 582. By about 650 ranks almost nothing is left that they can hunt alone; before, that came at about 950.
+- **What a wayfarer does instead.** Raising. With two Fighters against three gloam hounds, a wayfarer with ten ranks of Raising brings everyone home in 72% of fights and deals a twentieth of the damage. Only striking, it is 41%.
+
+The test fails if a wayfarer ever comes near a Fighter of the same ranks, or if a Healer's blows are worth more to a group than their raising.
+
+### Creator decision: anyone may receive any number of shares
+
+**Creator direction, 22 December.** Leave it unlimited. Players can then give shares to people who cannot easily take an active part in earning experience, such as Healers and Scholars.
+
+It works at any distance, and each sharer still gives up a tenth of their own. The cost to keep in mind: ten people sharing with one double that person's pace, even while they stand idle in town. A Scholar who earns nothing by fighting would live on this, so it is also the first piece of how that class grows.
+
+### Creator decision: disciplines open at 1,000 to 1,500 ranks
+
+**Creator direction, 22 December.** Keep 1,000 to 1,500, not the 900 I suggested. About a year to open the advanced disciplines feels right. Players should want to return over several years. Quests, experience bonuses and resting in a library while offline may add experience later. None of those is built.
+
+**What it means with hunting alone.** Projected months from the 0.48 fights:
+
+| Player | 1,000 ranks | 1,250 | 1,500 |
+|---|---:|---:|---:|
+| 25 hours a week in a regular three, hunting 65% of the time | 2 to 3 | 5 | 8 to 10 |
+| The same, hunting 45% | 4 | 7 | 12 to 15 |
+| 10 hours a week in mixed company, 45% | 13 to 14 | 23 to 24 | 40 to 45 |
+| 4 hours a week in mixed company, 45% | 33 to 35 | 58 to 60 | 100 to 111 |
+
+**Sharing does not change these.** It moves experience and creates none: in six different fights a group's total was the same with and without it. It does move a Healer closer to the Fighters. Only the small bonus for helping adds anything new.
+
+**Suggestions, none built.**
+
+- **Leave the ranks and creatures as they are.** The midcore player reaches 1,000 in about a year, and later sources have room to work in.
+- **Give those sources a budget.** If quests and bonuses add a quarter, and the library is worth three hours of ordinary play a week, 1,250 ranks take the midcore player 14 to 15 months, and 1,000 take the casual one about 15 instead of 33.
+- **Make the library worth the same to everyone.** A flat amount each week helps most those who play least, and hardly moves those who play most. Let it fill up after a few weeks away, so returning feels good and leaving is never the better plan.
+- **Open the gentler disciplines near 1,000 and the demanding ones near 1,500.**
+
+**Suggestions, none built.**
+
+- **New country with lessons from 15 up.** The land we have teaches until about 1,500 to 2,000 ranks. It needs creatures of about these strengths:
+
+| Country | Lesson | For a group of about | Compared with today |
+|---|---:|---:|---|
+| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback *(replaced: [the hive](#049--the-redjaw-hive) starts at about 100 ranks and its depths reach 16 to 24)* |
+| The Blackspruce, deep | 18 to 21 | 1,000 to 1,800 | about the elder mossback |
+| Beyond the passes | 22 to 25 | 2,000 to 5,000 | nothing yet |
+
+- **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
+- **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
+- **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
+
+## 0.55 · A map with fog on it
+
+### Creator direction
+
+Lost players need help that works. The creator chose "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", on which "a small gold marker" always shows your own character. It should keep the game true to the concept map. This replaces the older line that there is no world map. Signposts stay beside it, from the same request.
+
+### Kept from before
+
+- No quest markers. Other players are never shown on the map: finding someone still takes a friend, a bearing or a Mystic.
+- Finding your way costs nothing: everyone has the first map, the marker, the signposts and **B**.
+- Hidden places are not named on any sign, label or resident’s map.
+
+### Choices made in answering it (prototype tuning)
+
+- **The painting is the map, not a drawing of the tiles.** The land was laid out from it but does not match it metre for metre, so 74 pairs of points bend one onto the other. Where the painting and the land disagree the marker follows the painting: it may move a little faster in one field than another. *The alternative, a map drawn from the tiles, would be exact and would stop being the concept.*
+- **The marker shows in the fog.** You always know roughly where you are. What you buy is knowing what is around you.
+- **Four parts.** Prices are 4 and 8 glints against 3 for the first job.
+- **Signs give minutes, not metres,** at a steady run by road.
+- **The fog goes by map, not by walking.** Exploring uncovers nothing by itself. *Worth asking after the playtest: should finding a hidden place draw it on your map?*
+
+## 0.54 · Clear water
+
+### Creator direction: water like water
+
+The water was painterly but "slightly low quality and pixelated". The creator wants it to look like actual water, with fluid motion, some translucency, perhaps clouds reflected, and fish swimming under it "when and where appropriate". The moon should be reflected "even when not at the horizon camera angle", for instance when directly above.
+
+### Choices made in answering it (prototype tuning)
+
+- **Clear, not glassy.** The bed shows in the shallows and is lost within about two metres of depth, where the water's own colour takes over. Real water mirrors about 2% of the sky from this angle. Here it is about 8%, or clouds would never be noticed.
+- **The moon is moved into view.** A true reflection would never appear in the play camera, because the painted moon keeps low. The one in the water follows the same clock and phase but crosses the ordinary view. *If this feels wrong when you turn the camera with **V** (it turns with you), the alternative is a moon that stays put and is often out of view.*
+- **No true reflections of buildings, boats or people.** They would need the whole scene drawn twice. The sky, the moon and lamps are worked out instead, at almost no cost.
+- **A small live simulation, only for ripples.** The coast is still solved ahead of time. The 32 m round the player is simulated, on the graphics card.
+- **These fish are scenery.** No catching, no skill, nothing on the server. They keep out of every fishing water, where [the fish are real](crafting/fishing.md). The other way, telling the two apart by their looks, would have asked players to learn a rule to know what they can catch.
+- **Secrets under water stay hidden** until they are earned. This applies to anything later put under the surface.
+
+## 0.49.1 · The draw
+
+**Creator decision, 23 December.** Something as rare as the Queen's amber should not go to the quickest hand. The creator asked for a way to draw lots without parties in the game, perhaps only for exceedingly rare things, and chose the draw below.
+
+**How it works.** The amber lies glowing beside the ordinary bundle. For 90 seconds whoever took part may press **E** to reach for it and press again to step back. Everyone near reads who reaches. Then one of those who reached is drawn at even odds and everyone reads who.
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **The fight is the party.** The server keeps the fight in beats of five seconds. A beat counts for whoever struck, was bitten, mended or raised somebody in it, or lay felled near her. Fighting her brood counts as much as fighting her. Whoever has a fifth of the beats may reach.
+- **Never weighed by damage.** Weighing would teach Healers and guards to chase numbers. One late blow gives nothing.
+- **Leaving it alone is an answer.** A group can agree in the chat that it goes to a friend, so there are no need or greed buttons.
+- **It ends early** five seconds after everyone still there has reached, or at once for somebody alone. The fallen are waited for. Whoever keeps their hands to themselves makes the group wait the full time.
+- **No room?** It waits three minutes for the winner. After that, or if nobody reaches, it is an ordinary bundle for anyone.
+- **Only what is marked rare** in items.json. Today that is the amber.
+- **Practice amber crumbles.** The host can set one down to try the draw (the creator asked for this). It never reaches a satchel, so no command makes something rare.
+
+**Possible later step, not built: quiet luck.** With eight people each wins about once in 32 Queens. Each time you reach and miss you could have one more lot next time, until you win. It must be remembered with each traveller, so it needs a new save version.
+
+## 0.49 · The Redjaw Hive
+
+**Creator direction, 23 December.** A sprawling maze of hives. The main entrance is in the North Farms and works like the Wickless; a second in the South Farms is for pathfinders only. Tunnels run in several directions. Difficulty rises with depth, with special chambers on the way and an egg chamber and the Queen at the deepest part. Easier redjaws wander outside. About 100 ranks can begin in the shallow parts. The Queen needs a coordinated group of five to ten at 500 to 600 ranks or more. The weakest have low aggro range and speed; harder ones raise both and swarm unpredictably. The Queen returns slowly and may drop a rare crafting material. "Expand on this as you see fit."
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **One shared place, not a private copy.** Everyone is in the same hive, as [planned](penobay-reach.md#underground-redjaw-hive-built-in-049). Rescues and rivals both work.
+- **Doorways instead of stairs.** Floors lie side by side in the world's far east, where nobody can walk, and a doorway moves you between them mid-step. Real stacked floors would have put four mazes under the farms at once, for the eye, the collision and the network.
+- **You see through a doorway** (added on 23 December). At first the screen went dark near each one, to hide the move. The creator took that for a bug: disorienting, with a torch in hand. Now the next floor is drawn beyond the line and your torch stays lit. The cost is that both floors are drawn there.
+- **No creature crosses a doorway.** It gives a new player one simple rule for getting away. The cost is that a group can retreat through one whenever it likes.
+- **Creatures notice along the tunnel.** Measured straight, a worker would wake through two metres of clay and the maze would feel unfair.
+- **The Queen's call grows with the group.** Five face about five new broodlings each time, ten about twenty. Without that, ten people found her easy or five found her hopeless.
+- **The floors warn you honestly.** Colour, light and size change before the danger does.
+- **Corrie is a teacher of nothing.** One person at the hole says in words what the first floor shows.
+- **An older den moved.** Two pale bristlebacks lived exactly on the path to the mouth. They now live 110 m to the southwest, so that a forager is the first thing met.
+
+**Where the Queen stands.** In the scripted fights five people at 600 ranks beat her two times in three, with few coming home. Seven at 500 do about the same, and eight or more win. Eight at 400 or ten at 300 lose. Fighting without a plan costs a small group most: the same five, going for whatever is nearest, win one in three. Large groups have it easiest, so the first thing to raise if she falls too often is how much her calls grow with the group.
+
+**Questions for the creator.**
+1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
+2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
+3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
+4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?

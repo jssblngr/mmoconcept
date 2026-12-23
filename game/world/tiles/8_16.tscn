@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1305337449]
 script = ExtResource("1_r1")
@@ -119,6 +120,10 @@ transform = Transform3D(0.44320, 0, -1.15458, 0, 1.23672, 0, 1.15458, 0, 0.44320
 [node name="ShrubB22" type="Node3D" parent="Props" unique_id=1522624132 instance=ExtResource("2_r2")]
 transform = Transform3D(0.21936, 0, -1.78658, 0, 1.80000, 0, 1.78658, 0, 0.21936, 126.61, 6.54, -144.27)
 walk_through = true
+
+[node name="SouthFieldsSign" type="Node3D" parent="Props" unique_id=1730911964 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 138.00, 6.66, -148.00)
+arms = Array[String](["sorrelmead 335 1", "pebblewick 335 2", "tamarak 146 shut"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1026308405]
 

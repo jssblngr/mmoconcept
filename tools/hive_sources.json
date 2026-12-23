@@ -1,0 +1,88 @@
+{
+ "floor": {
+  "asset": "mud_cracked_dry_03",
+  "name": "Mud Cracked Dry 03",
+  "page": "https://polyhaven.com/a/mud_cracked_dry_03",
+  "authors": {
+   "Dario Barresi": "Processing",
+   "Dimitrios Savva": "Photography"
+  },
+  "licence": "CC0 1.0",
+  "metres": 1.5,
+  "files": {
+   "colour": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.jpg",
+    "sha256": "b49e3d76bbb142c30ce938327f42ffdfd465429dd694fb5c2b731de08d7f6310"
+   },
+   "lean": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_nor_gl_1k.jpg",
+    "sha256": "f9fc5aa9b9e9c5d67cc77f9f6e95bdddcc6abe97400300603721f1dff4171e69"
+   },
+   "height": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_disp_1k.jpg",
+    "sha256": "3f87ebedfbece4b04253b2e4f4ecec08fe06e8fdff8dff6456d14b2f201609ce"
+   },
+   "open": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_cracked_dry_03/mud_cracked_dry_03_ao_1k.jpg",
+    "sha256": "45f3733f24c1f43a6a2ed195f3d422687d84a5a58032d34e11be15da7d94b899"
+   }
+  }
+ },
+ "rubble": {
+  "asset": "brown_mud_dry",
+  "name": "Brown Mud Dry",
+  "page": "https://polyhaven.com/a/brown_mud_dry",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "licence": "CC0 1.0",
+  "metres": 1.3,
+  "files": {
+   "colour": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_diff_1k.jpg",
+    "sha256": "a56281b644de614787340f3db45e28d2f72ec32fc19a442f99002bae0ab11398"
+   },
+   "lean": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_nor_gl_1k.jpg",
+    "sha256": "4dd82ecb3e810d4de49d34c7d6cc30152129434a58b3bd786bc9952bc8874877"
+   },
+   "height": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_disp_1k.jpg",
+    "sha256": "b903d2b713606b6b5cb5c21628f40399f2be58b4a63ee7b87896138c7a486465"
+   },
+   "open": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_ao_1k.jpg",
+    "sha256": "c212423e0a5fda2c1ed514e142a8b3cae0195f5a37096c549c8ff0ed6a875f9e"
+   }
+  }
+ },
+ "wall": {
+  "asset": "rock_pitted_mossy",
+  "name": "Rock Pitted Mossy",
+  "page": "https://polyhaven.com/a/rock_pitted_mossy",
+  "authors": {
+   "Dimitrios Savva": "Photography",
+   "Rico Cilliers": "Processing"
+  },
+  "licence": "CC0 1.0",
+  "metres": 1.0,
+  "files": {
+   "colour": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_diff_1k.jpg",
+    "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+   },
+   "lean": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_nor_gl_1k.jpg",
+    "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+   },
+   "height": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_disp_1k.jpg",
+    "sha256": "c05815604bb56b9a42f8e4c5ff00c294e79787236b5e003284aabaf221528831"
+   },
+   "open": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_ao_1k.jpg",
+    "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+   }
+  }
+ }
+}

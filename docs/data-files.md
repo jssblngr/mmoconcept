@@ -7,7 +7,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
-| [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
+| [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, since 0.49.1 `"rare": true` for what is [drawn for](decisions.md#0491--the-draw) among those who fought instead of lying in the shared bundle, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
 | [creatures.json](../game/data/creatures.json) | Since 0.39, eight kinds of creature, each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 
 Each file starts with an `about` line that explains its fields.
@@ -48,7 +48,7 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 | Field | Meaning |
 | --- | --- |
-| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`. The file's `habits` section explains each one and lists its settings in plain words. |
+| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer`, `sentinel` or `swarm` (0.49, the redjaws). The file's `habits` section explains each one and lists its settings in plain words. |
 | `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
@@ -57,11 +57,17 @@ Each kind (`"rat"`, `"hound"`, …) has:
 | `drops` | Chance of each item per kill, for example `{"hare_pelt": 0.2}`. |
 | `underfoot`, `errand` | Optional. Small enough to slip past a standing traveller; counts for Orris's wage. |
 | the habit's settings | For example `aggro_radius`, `chase_speed`, `give_up_distance`, `leash`, `damage`, `bite_interval`, `flee_radius`, `call_radius`, `loop_radius`, `watch_radius`. Every distance at which it notices or chases must be under 50 m. |
-| `variants` | Two or three variants by id. The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
+| `variants` | Two or three variants by id (the redjaws have nine, their castes). The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
 
 `kill_lines` holds what the log says when a creature falls: `defeat` while it still teaches, `little` when it barely does, `slaughter` when it teaches nothing. Each needs `{name}` and may not contain digits.
 
-In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
+In teachers.json, `standing` holds how much each skill counts toward a traveller's hidden combat standing (`weights`, one for every skill), how the weighted ranks become a standing (`scale`, `knee`), how far ahead a friend can be before their blows stop teaching others (`blow_slack`), how saved experience counts (`unspent`, `unspent_split`), how fast teaching fades (`fade_over`), the bonus for creatures above you (`above_per_rank`, `above_most`), when the log says "little left to teach" (`little_below`) and how sharing fades for creatures far above a companion (`share_from`, `share_to`).
+
+`helping` (0.48) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
+
+`landing` (0.48) holds how much harder a dangerous creature is to hit: what everyone starts with (`base`), a Fighter's head start (`fighter`), what a rank of `aim` and `force` adds, the curve (`scale`, `knee`), the gap that costs half of the worst (`half`) and the worst part of swings lost (`most`, at most 0.95). A creature's `lesson` decides how dangerous it is. See [landing a blow](economy.md#landing-a-blow).
+
+A variant may also have its own `respawn`, as the elder mossback does.
 
 **Add a variant.** Under the kind's `variants`, copy an existing entry and give it a new id, for example `"marsh_hare"`. Change its `tint`, `scale` and any numbers. Add its name under `"creatures"` in names.json: `"marsh_hare": "marsh hare"`. Give it `"weight": 0` if it should appear only where a den asks for it. Press F5.
 
@@ -84,9 +90,10 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 - **A new teacher using existing skills.** Add an entry under `"teachers"` with `name`, `role` (`""` for everyone, `"Fighter"` or `"Healer"`), `lessons` per set, `skills` (each existing skill with a short description in their words), `remarks` and `lines`. Add a resident with the same id in residents.json (title, `cut`, `size`, `hello`, optional `look` with `body`, `wool`, `hair` and `skin` to dress an existing body in new colours) and drop a resident marker for them on a tile.
 - **Remarks.** `remarks` is a list of `[ranks, "words"]`: the remark a traveller hears once they have completed that many ranks with this teacher. Start at 0, use at least four steps that are not all the same size, and never write digits. `lines.fresh` (fresh materials needed) and `lines.done` (nothing more for now) are added after the remark.
 - **Conditions.** `requires` can hold `company` (how many other travellers must stand within 6 m), `standing` (hidden combat standing), `carrying` (an item id that must be in the satchel), or `trained_with` (a teacher id) with `trained_ranks`. A teacher with a condition needs `lines.refuse`: what they say instead of teaching. Don't state the rule in it.
+- **The champion (0.48).** `champion` in teachers.json names the resident who makes Fighters and holds his words: the `ranks` a Traveller completes first, `before` a first hunt, `not_yet` after it, the `terms`, the `welcome` and its log line `joined`, a line for a `healer`, `travellers`, a list of `[ranks completed, "words"]` ending at `ranks`, and `grown`, a list of `[combat standing, "words"]` from 0 up that he says to Fighters as they grow. No digits. The `joined` news in voices.json lets other residents mention a new Fighter. `wears` in residents.json dresses a resident in things from items.json; with a `Shirt` they carry a sword as travellers do.
 - **Caps.** `caps` gives a skill's most ranks, for example `{"Pathfinding": 6}`.
-- **Numbers of a skill.** Under `"ranks"`, what one rank adds (and its limit). Under `"standing"`, its weight and whether it is `gentle`.
-- **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen) and `untraining` (who unteaches, the share lost, the price, every line).
+- **Numbers of a skill.** Under `"ranks"`, what the first rank adds and, for most skills, the `_limit` that later ranks lean toward but never pass ([curve](economy.md#every-rank-helps-each-a-little-less)). Dodge, Force, Fury and Houndlore use their limits too. Under `"standing"`, its weight.
+- **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen, and since 0.48 what a raise teaches: `learn_light` is the part of the creature's lesson for a blow no harder than `light`, all of it from `learn_whole`) and `untraining` (who unteaches, the share lost, the price, every line).
 - **The ledger words.** The ledger's words (*Fresh materials, Begun, Well along, Last lesson, Spent, Mastered*) are in [wardrobe.gd](../game/wardrobe.gd) `BANDS`; changing how many there are needs a programmer.
 
 **Needs code:** a new skill name (the game must be told what it does), a new kind of condition, a new kind of rank effect, and a new concealed way's behaviour beyond "passable with Pathfinding rank N" (a way marker on a tile needs no code).
@@ -101,6 +108,17 @@ Since 0.43 two more files shape the residents. Both are checked at start like th
 - **voices.json** — `greetings` by resident, `asides` said to nobody, `exchanges` between two people, and `news` about recent events. A line may be limited to a time of day (dawn, day, dusk, night) or a mood. Spoken bubbles hold 80 characters and the talking panel 200.
 
 After changing either, run `tests/content.gd` and `tests/folk.gd`.
+
+## Maps
+
+Since 0.55 **maps.json** holds the parts of the world map a traveller can own.
+
+- **`charts`** — one entry per map: `title`, a short `note`, the `color` it has in `game/art/map/regions.png`, and `handed`, what is said as it changes hands. One of them has `"start": true`. The others have either a `seller` and a `price`, or `given_by`, the resident whose pay it comes with (only Orris pays anyone so far).
+- **`labels`** — names written on the map: a `place` from names.json, `at` in pixels on the painting, and the `chart` it appears with.
+
+**To change what a map uncovers,** repaint `game/art/map/regions.png` in that map’s colour with a hard-edged brush. Anything in no map’s colour stays fog.
+
+**To move the land under the marker,** change the pairs of points in `tools/atlas.py` (metres east and north, then the pixel on the painting) and run it with Python. It leaves your `regions.png` alone. `tests/atlas.gd` says if the land folds over itself or a label is on the wrong map.
 
 ## Online
 

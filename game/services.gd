@@ -5,9 +5,12 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
+const Fishing = preload("res://making/fishing.gd")
+const ROD_TOPIC := "May I borrow a rod?"
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
+const ASK_MAP := "Did you say something about a map?"
 
 static func glints(count: int) -> String:
 	return "1 glint" if count==1 else "%d glints" % count
@@ -55,8 +58,10 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var message: String = person.hello
 	if not allowed(book,id,context):
 		message = Training.COURSES[id].lines.refuse
+	if id==Training.CHAMPION.resident:
+		message = encourage(book)
 	if id=="care" and book.profession=="Traveller":
-		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
+		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Train with Bram, and Varn will make a Fighter of you. Healers begin with me." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 		if Wardrobe.RAW_STONE in book.visits:
 			message = "A moonstone from Pip! Ask me about becoming a Healer when you’re ready to bind it."
 		elif Wardrobe.CALLED in book.visits:
@@ -73,7 +78,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		elif role and role!=book.profession and not book.heard.has(id+"/role"):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
-			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
+			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -81,6 +86,23 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	else:
 		book.visits.append(id)
 	return {"message":message,"offers":offers(book,id,context),"review":""}
+
+# Varn (0.48) introduces himself, then says once a session what suits this
+# traveller: their path, or how far a Fighter has come. Otherwise he talks as
+# anybody does.
+static func encourage(book) -> String:
+	var varn: Dictionary = Training.CHAMPION
+	var line: String = varn.healer
+	if book.profession!="Healer":
+		var fighter: bool = book.profession=="Fighter"
+		var come: float = Training.standing(book.lessons,0) if fighter else float(Training.ranks_in(book.lessons))
+		for step in varn.grown if fighter else varn.travellers:
+			if come>=step[0]:
+				line = step[1]
+	if varn.resident not in book.visits or line in book.heard.get(varn.resident+"/grown",[]):
+		return Residents.PEOPLE[varn.resident].hello
+	book.heard[varn.resident+"/grown"] = [line]
+	return line
 
 # Whether a teacher will teach this traveller now (teachers.json requires).
 # Decided where the record lives; the client is never told the rule.
@@ -133,6 +155,8 @@ static func offers(book,id: String,context:={}) -> Array:
 		if book.reviewing=="unlearn":
 			return [["unlearn confirm",Training.UNTRAINING.confirm],["keep",Training.UNTRAINING.decline]]
 		return [["unlearn",Training.UNTRAINING.ask]]
+	if book.charts_due(id):
+		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
 		return list
 	var course = Wardrobe.Training.COURSES[id]
@@ -191,6 +215,17 @@ static func unpick(book,key: String) -> Dictionary:
 		result.message = u.kept
 	return result
 
+# Give a traveller the maps that come with this resident's pay. Returns what
+# is said with each.
+const MAP_LINE := "%s is in your hands. N opens it."
+static func hand_over(book,id: String) -> Array:
+	var said := []
+	for chart in book.charts_due(id):
+		book.charts.append(chart)
+		said.append(Wardrobe.CHARTS[chart].handed)
+		book.fight.log_event(MAP_LINE % Wardrobe.CHARTS[chart].title)
+	return said
+
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
 	result.offers = offers(book,id,context)
@@ -202,10 +237,13 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	var result := {}
 	var fight = book.fight
 	var person = Residents.PEOPLE[id]
-	if id=="care" and key in ["pledge Fighter","pledge Healer"]:
-		if book.choose(key.trim_prefix("pledge ")):
-			result.message = "A Fighter, then. Keep pressing and watch your Balance. Guard a healer while they work." if not book.stone else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
-			fight.log_event("You are a "+book.profession+".")
+	# One person for each path (0.48): Varn makes Fighters, Sella makes Healers.
+	var varn: Dictionary = Training.CHAMPION
+	var path: String = {varn.resident:"Fighter","care":"Healer"}.get(id,"")
+	if path and key=="pledge "+path:
+		if book.choose(path):
+			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
+			fight.log_event(varn.joined if path=="Fighter" else "You are a Healer.")
 		result.review = ""
 		return result
 	if id==Training.UNTRAINING.resident:
@@ -217,24 +255,30 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		book.visits.append(Wardrobe.RAW_STONE)
 		result.message = "That one chose you. Carry it back to Sella in Pebblewick. Don’t let it hear any more of my singing."
 		fight.log_event("Moonstone gathered. Return to Sella.")
-	elif id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
+	elif path and key==path and book.profession=="Traveller":
 		if key=="Healer" and Wardrobe.RAW_STONE not in book.visits:
 			result.review = "trial"
 			result.message = "Take two friends up the north beach to Moonpool. Stand at the spring as they hold one shore stone each. Cross and bring back a moonstone from Pip’s hilltop pool."
 			if Wardrobe.CALLED in book.visits:
 				result.message = "You’ve answered the spring. Find Pip at the top of the island and bring a moonstone here."
-		elif key=="Fighter" and book.practice<=0:
-			result.message = preload("res://content.gd").hint("sella_before_path")
+		elif key=="Fighter" and not book.seasoned_enough():
+			result.message = varn.not_yet if book.practice>0 else varn.before
 		else:
 			book.reviewing = key
 			result.review = key
-			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep your training and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
+			result.message = varn.terms if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:
 		if "root" not in book.visits:
 			book.visits.append("root")
 		result.message = person.topics[key]
+	elif id=="quay" and key==ROD_TOPIC and Fishing.ROD not in book.visits:
+		# The loan is a mark on the traveller, not a thing in the satchel. The
+		# rod is in their hand only while they fish (making/fishing.gd).
+		book.visits.append(Fishing.ROD)
+		result.message = Voices.topic(book,id,key,person.topics[key],chance)
+		fight.log_event("Tarn lends you a rod. Press E by the water.")
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":
@@ -243,10 +287,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.selected = "ember"
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
-	elif id=="care" and key=="drill" and book.profession=="Traveller" and book.practice>0:
+	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
 		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
 		result.drill = true
-	elif id=="care" and key in ["cover","rush"] and book.profession=="Traveller":
+	elif path=="Fighter" and key in ["cover","rush"] and book.profession=="Traveller":
 		result.message = "Stand close. A trained Challenge draws the bite. Face the hound and let Balance recover to soften it." if key=="cover" else "One more swing leaves you exposed. A trained Fighter can draw the hound close with Challenge and save Balance for the bite."
 	elif id=="care" and key=="practice" and (fight.care.equipped(book) or book.profession=="Traveller"):
 		fight.care.practice()
@@ -274,7 +318,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "Hit at almost full Balance for a heavy opening blow. Every swing costs more, even a miss. Bring it back whenever you like."
 		book.apply_training()
 	elif id=="host" and key=="pay" and book.wages():
-		result.message = "Three glints. And if anyone asks, those were very large rats."
+		result.message = " ".join(["Three glints. And if anyone asks, those were very large rats."]+hand_over(book,id))
+	elif key=="map" and book.charts_due(id):
+		result.message = " ".join(hand_over(book,id))
+	elif Wardrobe.CHARTS.has(key) and Wardrobe.CHARTS[key].seller==id:
+		if book.buy_chart(id,key):
+			result.message = Wardrobe.CHARTS[key].handed
+			fight.log_event(MAP_LINE % Wardrobe.CHARTS[key].title)
+		else:
+			result.message = "You already have that one." if book.has_chart(key) else "A few glints short, I’m afraid."
 	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
 		var good := key.trim_prefix(ALL)
 		var count: int = book.bag.get(good,0) if key.begins_with(ALL) else 1

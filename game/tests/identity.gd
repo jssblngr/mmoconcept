@@ -27,37 +27,44 @@ func run():
 		var g = w.people[role]
 		var b = g.book
 		var f = g.fight
-		f.motion.point = beside
-		w.action(g,1,"meet","care","")
-		w.action(g,2,"answer","care",role)
-		w.action(g,3,"answer","care","pledge "+role)
+		# Sella makes Healers and Varn Fighters (0.48).
+		var who := "care" if role=="Healer" else "hollow"
+		var near: Vector2 = beside if role=="Healer" else scene.Residents.PEOPLE.hollow.place+Vector2(-1.25,0)
+		f.motion.point = near
+		w.action(g,1,"meet",who,"")
+		w.action(g,2,"answer",who,role)
+		w.action(g,3,"answer",who,"pledge "+role)
 		check(b.profession=="Traveller" and not b.stone,"early refusal")
 		b.learn(f.FORMS.rat)
 		b.collect("master","Renewal")
 		b.manage("Renewal","train")
-		w.action(g,4,"answer","care","pledge "+role)
+		if role=="Fighter":
+			# Varn asks for some training first; teachers.gd tests how much.
+			b.lessons.Endurance = b.Training.threshold(int(b.Training.CHAMPION.ranks))
+			b.practice += b.lessons.Endurance
+		w.action(g,4,"answer",who,"pledge "+role)
 		check(b.profession=="Traveller","no review")
-		w.action(g,5,"answer","care",role)
-		w.action(g,6,"answer","care","later")
-		w.action(g,7,"answer","care","pledge "+role)
+		w.action(g,5,"answer",who,role)
+		w.action(g,6,"answer",who,"later")
+		w.action(g,7,"answer",who,"pledge "+role)
 		check(b.profession=="Traveller","postpone")
 		if role=="Healer":
 			# Test the pledge step with a harvested stone. The cooperative
 			# route and pickup are exercised end to end by moonstone.gd.
 			b.visits.append(b.RAW_STONE)
-		w.action(g,8,"answer","care",role)
+		w.action(g,8,"answer",who,role)
 		f.motion.point = Places.OPEN
 		w.step()
-		f.motion.point = beside
-		w.action(g,9,"answer","care","pledge "+role)
+		f.motion.point = near
+		w.action(g,9,"answer",who,"pledge "+role)
 		check(b.profession=="Traveller","stale review")
-		w.action(g,10,"meet","care","")
-		w.action(g,11,"answer","care",role)
-		w.action(g,11,"answer","care","pledge "+role)
+		w.action(g,10,"meet",who,"")
+		w.action(g,11,"answer",who,role)
+		w.action(g,11,"answer",who,"pledge "+role)
 		check(b.profession=="Traveller","stale request")
-		w.action(g,12,"answer","care","pledge "+role)
-		w.action(g,13,"answer","care","Healer")
-		w.action(g,14,"answer","care","pledge Healer")
+		w.action(g,12,"answer",who,"pledge "+role)
+		w.action(g,13,"answer",who,"Healer")
+		w.action(g,14,"answer",who,"pledge Healer")
 		b.collect("master","Fitness")
 		b.manage("Fitness","train")
 		check(b.profession==role and b.stone==(role=="Healer") and b.lessons.Renewal==12,"permanent")
@@ -69,7 +76,7 @@ func run():
 	check(fighter.recovery>healer.recovery and fighter.swing_cost<healer.swing_cost,"sustain")
 	w.people.Healer.book.lessons.Poise = 202000
 	w.people.Healer.book.apply_training()
-	check(healer.swing_cost==45,"growing tradeoff")
+	check(is_equal_approx(healer.swing_cost,34),"growing tradeoff")
 	# Solo, including full v2 ledger and real Sella collision.
 	var b = scene.book
 	var f = scene.fight
@@ -120,14 +127,14 @@ func run():
 	scene.mend.pressed.emit()
 	for i in 60:
 		scene._physics_process(w.DT)
-	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,64.6),"mouse self-care")
+	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,66.4),"mouse self-care")
 	scene.mend.pressed.emit()
 	scene._physics_process(w.DT)
 	check(not f.care.self_active and is_equal_approx(f.player.health,41.6),"stop mending")
 	scene.persist()
 	var restored = scene.Wardrobe.new()
 	restored.bind(scene.Encounter.new())
-	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,41.6) and is_equal_approx(restored.fight.player.spirit,64.6),"solo reopen")
+	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,41.6) and is_equal_approx(restored.fight.player.spirit,66.4),"solo reopen")
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(b.file))
 	for value in [-1,101,"100",null]:
 		saved.state.spirit = value

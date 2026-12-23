@@ -52,10 +52,12 @@ Playing together
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
-| B | Ask yourself which way you are facing |
+| N | Open your map. You are the gold arrowhead. |
+| B | Ask yourself where you are, and which way the nearest signpost is |
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
 | Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
-| N / Shift+N | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. F lights their torch as usual. Nothing is saved. |
+| J / Shift+J | In solo play, step forward or back through the fourteen painted travellers. After the last comes the standard human. G hides or draws the sword. H raises or lowers the hood on Humans, Elves, Dwarves and Halflings. F lights their torch as usual. Nothing is saved. |
+| Shift+G, [, ] and \ | On a painted traveller in solo play: change between the painted outfit and your equipped gear, or try the next skin shade, hair shade or face shape. Nothing is saved. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | F9 | Solo play only: jump to the world workshop's test tiles and back (for building, see [the workshop guide](workshop.md)) |
@@ -66,12 +68,26 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`,
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
+Finding your way
+----------------
+
+**Your map (N)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
+
+- Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
+- You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.
+
+**Signposts** stand where roads part. Walk up to one and a card shows where each road goes, how many minutes it takes to run there, and which way to steer. A greyed arm is a road you can’t get through yet.
+
+Not every place is on a map or a sign.
+
 Your satchel
 ------------
 
 You start with eight spaces. Five of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
 Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
+
+Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
@@ -87,7 +103,7 @@ The list belongs to your account, so all your travelers share it. Nobody is told
 The hour
 --------
 
-A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
+A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font and Varn always at the yard gate. If you are talking to someone they wait for you.
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
@@ -96,6 +112,13 @@ Nights are dark, and how dark depends on the moon. It goes from new to full and 
 In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
 
 There is a cave north of Pebblewick. Bring your torch.
+
+Something has been digging under the North Farms, too. Corrie, who used to farm there, will tell you what they have seen. Around a hundred ranks is a fair time to look in. Remember these before you go far:
+
+- Where a tunnel goes black ahead of you, keep walking. You come out on the next floor, and turning round takes you back. Nothing that lives there follows you through.
+- Creatures notice you at different distances. Learn how close you can pass before you try to pass many.
+- One that is chasing you may not be alone. Know which way is out.
+- Deeper is harder, every time. The lowest floor is for an organised group.
 
 In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
@@ -118,7 +141,7 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Ask Sella at the font about either path. Try a borrowed moonstone on her hand or talk through how to guard a friend. You can pledge as a Fighter after your first successful hunt. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed moonstone on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
 
 ### Becoming a Healer
 
@@ -145,13 +168,24 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
 These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
 It is said that somewhere off the paths someone can take out everything you have learned, so you can learn it again differently. It costs, it can't be undone, part of what you learned is lost for good, and more is lost each time. Your path stays your path. Familiar prey will still have little to teach you.
+
+Fishing and making
+------------------
+
+Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
+
+- **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
+- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
+- **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
+
+Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
 
 Creatures
 ---------
@@ -160,7 +194,7 @@ Many kinds of creature live around Pebblewick, and no two kinds behave quite ali
 
 Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
-Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
+Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 
 In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
 
@@ -178,6 +212,10 @@ Sharing
 -------
 
 Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. A companion learns from your share only as far as that creature could teach them: nothing from a creature they have outgrown, and less and less from one far beyond them. While you share with someone, you hear when they fall, rise or return home.
+
+You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
+
+A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. The harder the blow that felled your companion, the more there is to learn from raising them.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 

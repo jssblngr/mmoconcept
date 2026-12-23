@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://h670tja5dxod"]
+
+[ext_resource type="Script" path="res://world/pieces/fingerpost.gd" id="1_post"]
+
+[node name="Fingerpost" type="Node3D"]
+script = ExtResource("1_post")
+
+[node name="Frame" type="MeshInstance3D" parent="."]

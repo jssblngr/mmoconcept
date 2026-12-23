@@ -5,6 +5,7 @@ const Traveler = preload("res://traveler.gd")
 const Character = preload("res://character.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
+const FaceShapes = preload("res://face_shapes.gd")
 const Player = preload("res://player.gd")
 const Map = preload("res://world/map.gd")
 const Motion = preload("res://motion.gd")
@@ -29,6 +30,7 @@ var model := OptionButton.new()
 var slots := {}
 var hood := CheckBox.new()
 var cuffs := CheckBox.new()
+var shades := {"Skin": OptionButton.new(), "Hair": OptionButton.new(), "Face": OptionButton.new()}
 var sword := CheckBox.new()
 var stone := CheckBox.new()
 var town := CheckBox.new()
@@ -225,6 +227,13 @@ func layout_controls():
 		slots[slot] = field
 		field.size_flags_horizontal = SIZE_EXPAND_FILL
 		options(line,field,[],func(_i): dress())
+	var tones := box(left)
+	label(tones,"Looks").custom_minimum_size.x = 64
+	for part in shades:
+		shades[part].size_flags_horizontal = SIZE_EXPAND_FILL
+		shades[part].clip_text = true
+		shades[part].tooltip_text = part
+		options(tones,shades[part],[],func(_i): recolor())
 	var head := box(left)
 	toggle(head,hood,"Hood")
 	toggle(head,cuffs,"Cuffs",true)
@@ -319,11 +328,29 @@ func choose_model(index: int):
 		actor.preview_fern(study)
 	else:
 		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
-	fixed = actor.painted!="" or Character.FINE.has(actor.body)
+	fixed = Character.FINE.has(actor.body) and actor.painted==""
+	for part in shades:
+		var field: OptionButton = shades[part]
+		var kept := field.get_item_text(field.selected) if field.item_count else ""
+		var names := []
+		if actor.painted:
+			names = (FaceShapes.choices(actor.painted) if part=="Face" else Painted.shades(actor.painted,part)).keys()
+		field.clear()
+		for shade in [part]+names:
+			field.add_item(shade)
+			if shade==kept:
+				field.select(field.item_count-1)
+		field.disabled = names.is_empty()
+	recolor()
+	# Nothing chosen yet: a painted traveller opens in the outfit they were painted in.
+	var plain := slots.keys().all(func(slot): return slots[slot].item_count==0 or choice(slot) in ["","concept"])
 	for slot in slots:
 		var field: OptionButton = slots[slot]
-		var selected := choice(slot) if field.item_count else "concept"
+		var selected := choice(slot) if field.item_count and not (plain and actor.painted) else "concept"
 		field.clear()
+		if actor.painted:
+			# The outfit in the painting, until any slot asks for gear.
+			add_choice(field,"As painted","concept",selected)
 		if slot=="Mantle" and study:
 			add_choice(field,NAMES.get(Traveler.STYLES[study],Traveler.STYLES[study])+"  /  Concept","concept",selected)
 			var other := actor.alternate_cloak()
@@ -349,9 +376,19 @@ func choose_model(index: int):
 			seek(roundi(progress*(length-1)))
 		update_camera()
 
+func recolor():
+	if actor.painted:
+		var names := []
+		for part in shades:
+			names.append(shades[part].get_item_text(shades[part].selected) if shades[part].selected>0 else "")
+		actor.wear_shades(names[0],names[1])
+		actor.wear_face(names[2])
+
 func reset_outfit():
-	for field in slots.values():
-		field.select(0)
+	for field in slots.values()+shades.values():
+		if field.item_count:
+			field.select(0)
+	recolor()
 	hood.set_pressed_no_signal(false)
 	cuffs.set_pressed_no_signal(true)
 	sword.set_pressed_no_signal(true)
@@ -370,6 +407,12 @@ func dress():
 		if actor.fern_preview!=mode:
 			actor.preview_fern(mode)
 		actor.select_alternate_cloak(cut=="other")
+	if actor.painted:
+		var gear := false
+		for slot in slots:
+			gear = gear or choice(slot)!="concept"
+		actor.attire = []
+		actor.wear_gear(gear)
 	cuffs.visible = actor.zo_preview()
 	actor.preview_cuffs = cuffs.button_pressed
 	hood.disabled = not actor.hood_cloth if actor.painted else fixed or cut==""
@@ -377,7 +420,7 @@ func dress():
 	slots.Head.disabled = fixed or raised
 	actor.blade_stowed = not sword.button_pressed
 	actor.attire = []  # The cloak override and sword are outside the clothing cache key.
-	actor.dress("" if concept else cut,choice("Head"),choice("Shirt"),choice("Pants"),choice("Boots"),raised,true)
+	actor.dress("" if concept else cut,worn("Head"),worn("Shirt"),worn("Pants"),worn("Boots"),raised,true)
 	if actor.painted:
 		actor.raise_hood(raised)
 		actor.hold("Sword",sword.button_pressed,true)
@@ -389,10 +432,14 @@ func dress():
 		actor.show_stone(stone.button_pressed)
 	if study:
 		actor.set_grip("Moonstone",stone.button_pressed,true)
-	note.text = ("Fixed outfit from the race painting." if actor.painted else "Fixed outfit on this original model.") if fixed else ("Lower the hood to view headwear." if raised else "Switch models to compare the same gear.")
+	note.text = "Fixed outfit on this original model." if fixed else ("Lower the hood to view headwear." if raised else "As painted, until a slot is changed." if actor.painted and not actor.geared else "Switch models to compare the same gear.")
 	if actor.is_inside_tree():
 		sample_pose(0.0)
 		update_camera()
+
+# A slot left as painted puts nothing on.
+func worn(slot: String) -> String:
+	return "" if choice(slot)=="concept" else choice(slot)
 
 func set_playing(on: bool):
 	playing = on

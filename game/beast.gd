@@ -22,6 +22,20 @@ const SHAPES := {
 	"strider":{"base":1.0,"pace":3.2,"shadow":[1.0,.5],"parts":22},
 	"hound":{"base":1.0,"pace":4.2,"shadow":[1.5,.5],"parts":30},
 	"mossback":{"base":1.0,"pace":2.4,"shadow":[2.4,.6],"parts":26},
+	"ant":{"base":1.0,"pace":7.5,"shadow":[1.35,.5],"parts":72},
+}
+# What sets the castes of a hive apart (0.49), by variant: how big the head and
+# jaws are, how long the legs and feelers, how long the body behind, and how
+# many spines stand along its back. The first is anyone else's.
+const CASTES := {
+	"":[1.0,1.0,1.0,0],
+	"redjaw_scout":[.82,1.28,.85,0],
+	"redjaw_warrior":[1.25,1.0,.95,2],
+	"redjaw_maw":[1.75,.9,.85,0],
+	"redjaw_guard":[1.45,.9,1.0,3],
+	"redjaw_warden":[1.4,1.0,1.0,4],
+	"redjaw_broodling":[1.15,.85,.75,0],
+	"redjaw_queen":[.95,1.0,1.75,4],
 }
 var last := Vector2.ZERO
 var stride := 0.0
@@ -33,7 +47,16 @@ var offset := Vector3.ZERO
 # An ambusher lying in wait sinks and takes on the colour of the ground.
 var hide := 1.0
 var mud := 0.0
+var dust := Color("8c7f66")
 var lunging := 0.0
+# The hive's own (0.49): which caste, whether its den is restless, how ready its
+# jaws are, and how far it is out of its egg.
+var caste: Array = CASTES[""]
+var restless := false
+var roused := 0.0
+var egg := false
+var shell: MeshInstance3D
+var struck: ShaderMaterial
 
 func build(definition: Dictionary):
 	form = definition.shape if SHAPES.has(definition.shape) else "weaver"
@@ -74,7 +97,7 @@ func shade(color: String) -> Color:
 	if coat!=Color.WHITE:
 		c = c.lerp(coat*(.55+.9*c.get_luminance()),.6)
 	if mud>0:
-		c = c.lerp(Color("8c7f66"),mud)
+		c = c.lerp(dust,mud)
 	return c.lerp(Color("ffc082"),tint)
 
 func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
@@ -109,10 +132,15 @@ func show_state(s,land,dt:=0.0):
 	lunging = bite
 	offset = Vector3(0,.011*sin(s.clock*4)+.07*bite-.06*tint,-.32*bite+.15*tint)
 	# Clients know only whether it stands (0.39), not how hurt it is.
-	var lurking: bool = s.definition.habit=="ambusher" and not s.alert and s.flash<=0 and moving<.2
+	var lurking: bool = (s.definition.habit=="ambusher" or s.definition.get("lies_low",0.0)==1) and not s.alert and s.flash<=0 and moving<.2
 	hide = move_toward(hide,1.0 if lurking else 0.0,dt*(1.2 if lurking else 6.0))
 	mud = 0.0
 	index = 0
+	if form=="ant":
+		caste = CASTES.get(s.definition.id,CASTES[""])
+		restless = s.restless
+		roused = move_toward(roused,1.0 if s.alert or restless else 0.0,dt*5)
+		egg = s.in_egg()
 	match form:
 		"rodent": rodent(s.clock)
 		"hopper": hopper(s.clock)
@@ -121,7 +149,10 @@ func show_state(s,land,dt:=0.0):
 		"strider": strider(s.clock)
 		"hound": hound(s.clock)
 		"mossback": mossback(s.clock)
+		"ant": ant(s.clock)
 		_: weaver(s.clock)
+	if shell and shell.visible!=egg:
+		shell.visible = egg
 	multimesh.visible_instance_count = index
 	scale = Vector3.ONE*base*size*(1-.99*smoothstep(.63,.86,s.dead_time))
 
@@ -335,3 +366,91 @@ func mossback(t: float):
 			var phase: float = stride+PI*j+(PI if side>0 else 0.0)
 			var foot := body+Vector3(.62*side,-.34+.06*maxf(0,sin(phase))*moving+.2*collapse,-.55+1.1*j+.1*cos(phase)*moving)
 			oval(foot,Vector3(.3,.36,.3),"4e4e3e")
+
+# The Redjaw (0.49): three parts, six legs, two feelers and the jaws they are
+# named for. Calm, its feelers sweep the floor and its jaws are shut. One that
+# has noticed somebody, or whose den is about to boil over, lifts its head,
+# lays its feelers back and opens its jaws, so a traveller can read it.
+func ant(t: float):
+	if egg:
+		clutch(t)
+		return
+	var big: float = caste[0]
+	var long: float = caste[1]
+	var rear: float = caste[2]
+	dust = Color("4f2c22")
+	mud = .72*hide
+	var shake := .012*sin(t*61.0) if restless else 0.0
+	var body := offset+Vector3(shake,.36*long+.02*absf(sin(stride*2))*moving-.24*hide-.24*collapse,0)
+	# Thorax and the narrow waist behind it.
+	oval(body,Vector3(.27,.25,.46),"b8412a")
+	oval(body+Vector3(0,.05,-.04),Vector3(.2,.19,.32),"d2583a")
+	oval(body+Vector3(0,-.01,.27),Vector3(.1,.12,.14),"7c2a1e")
+	# The body behind, banded, longer the more it carries.
+	var rise := .06-.03*(rear-1.0)
+	var last := body+Vector3(0,rise,.36)
+	for i in 4:
+		var u := i/3.0
+		var wide: float = (.40+.10*sin(u*PI))*lerpf(1.0,1.18,(rear-1.0))*(1.0-.42*u*u)
+		var at := body+Vector3(.02*sin(t*2.1-i*.5)+.03*sin(stride-i)*moving,rise+.035*sin(u*PI),.42+.27*rear*u)
+		oval(at,Vector3(wide,wide*.88,.30*rear),"9c3020" if i%2==0 else "c65a34")
+		last = at
+	oval(last+Vector3(0,-.01,.12*rear),Vector3(.1,.1,.14),"5a1c18")
+	if rear>1.5:
+		# A Queen's is heavy with eggs: amber shows between the plates.
+		for i in 3:
+			for side in [-1,1]:
+				oval(body+Vector3(.23*side,rise+.02+.02*sin(t*3+i),.52+i*.2),Vector3(.12,.24,.12),"ffb648")
+	# Head up when roused, down when calm.
+	var head := body+Vector3(.02*sin(t*1.9)*(1-roused),.05+.09*roused-.02*(1-roused)*absf(sin(t*2.3))-.05*lunging,-.33-.06*big)
+	link(body+Vector3(0,.02,-.2),head,.12,"7c2a1e")
+	oval(head,Vector3(.27*big,.21*big,.29*big),"c4482e")
+	oval(head+Vector3(0,.045*big,.01),Vector3(.21*big,.15*big,.21*big),"dc6440")
+	var gape: float = .10+.55*maxf(roused*(.75+.25*sin(t*(23.0 if restless else 7.0))),lunging)
+	for side in [-1,1]:
+		oval(head+Vector3(.115*big*side,.05*big,-.06*big),Vector3.ONE*.062*big,"1a0d0c")
+		var root := head+Vector3(.075*big*side,-.03*big,-.11*big)
+		var elbow := root+Vector3((.05+.12*gape)*big*side,-.01,-.13*big)
+		var tip := elbow+Vector3((-.075+.10*gape)*big*side,-.012,-.12*big)
+		link(root,elbow,.075*big,"e2321c")
+		link(elbow,tip,.05*big,"ff5a34")
+		oval(tip,Vector3.ONE*.03*big,"ffd9b0")
+		# Feelers: sweeping when calm, laid back when roused.
+		var brow := head+Vector3(.06*big*side,.07*big,-.08*big)
+		var sweep := sin(t*3.1+side)*.09*(1-roused)
+		var bend := brow+Vector3((.12+sweep)*side*long,.13+.10*roused,-.12+.10*roused)
+		var end := bend+Vector3((.05+sweep)*side*long,-.13+.28*roused,-.21+.32*roused)
+		link(brow,bend,.028,"7c2a1e")
+		link(bend,end.lerp(brow,collapse*.5),.022,"9c3a26")
+		for i in 3:
+			# Legs move three and three.
+			var phase: float = stride+PI*((i+int(side>0))%2)
+			var hip := body+Vector3(.1*side,-.02,-.13+.13*i)
+			var foot := Vector3((.44+.05*(i%2))*side*long,.02+.10*maxf(0,sin(phase))*moving,(-.40+.42*i)*long+.13*cos(phase)*moving)
+			var knee := hip.lerp(foot,.45)+Vector3(.03*side,.17*long,0)
+			knee = knee.lerp(hip+Vector3(.15*side,.02,0),maxf(collapse,hide*.8))
+			foot = foot.lerp(hip+Vector3(.1*side,-.1,.05),collapse)
+			link(hip,knee,.062,"8a2f20")
+			link(knee,foot,.042,"5e2018")
+	for i in int(caste[3]):
+		var root := body+Vector3(0,.10+rise*.5,-.12+.15*i)
+		link(root,root+Vector3(0,.17,.07),.05,"3a1414")
+
+# An egg, a little taller than a boot, with something turning over in it: the
+# one creature with a sculpted model yet (world/pieces/hive.gd). It rocks, jumps
+# and flashes when it is struck, and falls in on itself when it is broken.
+func clutch(t: float):
+	var Piece = preload("res://world/pieces/hive.gd")
+	if not shell:
+		shell = MeshInstance3D.new()
+		shell.mesh = Piece.model("broodling",1+int(absf(position.x)*7)%2)
+		shell.material_override = Piece.skin("broodling","brood")
+		add_child(shell)
+	if tint>0 and not struck:
+		struck = Piece.skin("broodling","brood").duplicate()
+	if struck:
+		struck.set_shader_parameter("flash",Color(1,.76,.51,tint))
+		shell.material_override = struck
+	shell.position = offset*Vector3(.2,1,.2)-Vector3(0,.14*collapse,0)
+	shell.rotation = Vector3(.030*sin(t*1.7+position.x)+.25*tint,position.x*3,.026*sin(t*1.3+position.z))
+	shell.scale = Vector3(1+.30*collapse,1-.70*collapse,1+.30*collapse)

@@ -64,12 +64,14 @@ traveler() {
 traveler Mara 20,45
 traveler Thorn 585,340
 echo "Mara and Thorn sign in by themselves. Enter speaks. O lists who is online."
+echo "Type 3 here and press Return to set down a practice amber by Mara, and try the draw."
 echo "After closing a window, type 1 or 2 here and press Return to reopen it."
 echo "To finish, close all windows, then type q and press Return here."
 while read -r choice; do
     case "$choice" in
         1) traveler Mara 20,45 ;;
         2) traveler Thorn 585,340 ;;
+        3) "$engine" --headless -- admin dev practice 2>/dev/null | grep -Ev "^Godot|^World data|^$" || true ;;
         q|Q) break ;;
     esac
 done

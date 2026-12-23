@@ -4,8 +4,10 @@ extends "res://vellum.gd"
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
 #   ledger     training materials
+#   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)
-# Drawn here except for travelers, which is client/roster.gd placed inside.
+# Drawn here except for travelers, which is client/roster.gd placed inside,
+# and map, which is atlas.gd and reaches further left than the rest.
 # It only shows and asks. The server, or the solo game, decides.
 
 signal request_change(id: String,remove: bool)
@@ -22,8 +24,8 @@ const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
 const ACROSS := 336.0
-const TABS := {"character":"Character","satchel":"Satchel","ledger":"Ledger","travelers":"Travelers"}
-const KEYS := {"character":"C","satchel":"I","ledger":"L","travelers":"O"}
+const TABS := {"character":"Character","satchel":"Satchel","ledger":"Ledger","map":"Map","travelers":"Travelers"}
+const KEYS := {"character":"C","satchel":"I","ledger":"L","map":"N","travelers":"O"}
 const HEAD := 50.0           # below the tabs
 const STEEL := Color("d8d4c4")
 var page := "character"
@@ -34,6 +36,7 @@ var ledger: bool:
 var book
 var who := ""                # shared play: this traveller's name
 var guest: Control           # the travelers page, when there is one
+var atlas := preload("res://atlas.gd").new()
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
@@ -55,6 +58,7 @@ func _ready():
 	size = Vector2(WIDE,HIGH)
 	position = Vector2(position.x-WIDE-20,20)
 	hide()
+	add_child(atlas)
 	mirror.size = Vector2i(376,524)
 	mirror.own_world_3d = true
 	mirror.transparent_bg = true
@@ -81,6 +85,7 @@ func look():
 
 func refresh(profile):
 	book = profile
+	atlas.know(book)
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
@@ -111,6 +116,9 @@ func toggle(training:=false):
 
 func settle():
 	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and page=="character" else SubViewport.UPDATE_DISABLED
+	atlas.visible = page=="map"
+	if visible and atlas.visible:
+		atlas.opened()
 	if guest:
 		guest.visible = page=="travelers"
 		if guest.visible and visible:
@@ -168,9 +176,14 @@ var TURN: Rect2:
 func tabs() -> Array:
 	return TABS.keys().filter(func(id): return id!="travelers" or guest!=null)
 
+# As wide as its word needs, with the rest shared out evenly.
 func tab(i: int) -> Rect2:
-	var each := (WIDE-52)/tabs().size()
-	return Rect2(10+each*i,8,each-4,32)
+	var wide: Array = tabs().map(func(id): return measure(TABS[id],14))
+	var spare: float = (WIDE-52-wide.reduce(func(a,b): return a+b))/wide.size()
+	var from := 10.0
+	for before in i:
+		from += wide[before]+spare
+	return Rect2(from,8,wide[i]+spare-4,32)
 
 const CLOSE := Rect2(WIDE-40,8,32,32)
 const GLASS := Rect2(92,98,188,262)
@@ -260,7 +273,10 @@ func _draw():
 		return
 	slots.clear()
 	controls.clear()
-	frame(Rect2(Vector2.ZERO,size),INK,GOLD)
+	var over := atlas.OVER if page=="map" else 0.0
+	frame(Rect2(-over,0,WIDE+over,HIGH),INK,GOLD)
+	if over:
+		words("Penobay Reach",Vector2(14-over,31),over,20,GOLD)
 	var list := tabs()
 	for i in list.size():
 		var rect := tab(i)
@@ -269,7 +285,7 @@ func _draw():
 			frame(rect,Color("27403a"),GOLD)
 		words(TABS[list[i]],Vector2(rect.position.x,rect.position.y+21),rect.size.x,14,GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
-	draw_line(Vector2(10,44),Vector2(WIDE-10,44),Color("615638"),1)
+	draw_line(Vector2(10-over,44),Vector2(WIDE-10,44),Color("615638"),1)
 	match page:
 		"character": draw_character()
 		"satchel": draw_satchel()

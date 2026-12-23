@@ -35,6 +35,7 @@ func _initialize():
 
 func run():
 	committed()
+	imports()
 	mistakes()
 	blocking()
 	heights()
@@ -52,7 +53,7 @@ func run():
 
 func committed():
 	var map = Map.shared()
-	check(map.tile_keys.size()==236,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
+	check(map.tile_keys.size()==253,"Stage 1 Penobay Reach (%d tiles)" % map.tile_keys.size())
 	check(map.lazy and map.tiles.size()<map.tile_keys.size(),"on-demand chunking boots without loading every chunk (%d/%d)" % [map.tiles.size(),map.tile_keys.size()])
 	var stale: Array[String] = Bake.stale()
 	for line in stale:
@@ -106,6 +107,23 @@ func mentions(lines: Array,parts: Array) -> bool:
 		if parts.all(func(p): return p in line):
 			return true
 	return false
+
+# F5 straight after a pull: files Godot has not imported yet are named, and a
+# finished checkout is left alone.
+func imports():
+	var Boot = load("res://boot.gd")
+	check(Boot.waiting().is_empty(),"everything here is imported")
+	var folder := "user://imports/art/"
+	DirAccess.make_dir_recursive_absolute(folder)
+	for name in ["done.glb","new.glb"]:
+		FileAccess.open(folder+name,FileAccess.WRITE).store_string("model")
+		var record := ConfigFile.new()
+		record.set_value("deps","dest_files",[folder+name+".scn"])
+		record.save(folder+name+".import")
+	FileAccess.open(folder+"done.glb.scn",FileAccess.WRITE).store_string("imported")
+	# Its source has gone, so nothing asks for it.
+	DirAccess.copy_absolute(folder+"new.glb.import",folder+"gone.glb.import")
+	check(Boot.waiting("user://imports")==["user://imports/art/new.glb"],"only the file still to import is named")
 
 func mistakes():
 	var key := Vector2i(20,20)
@@ -351,8 +369,9 @@ func dens_and_residents():
 	for d in map.dens:
 		expected += d.count
 	var placed: Array = e.actors
-	# The Reach has enough dens for field and coastal routes.
-	check(placed.size()==expected and expected>=300 and expected<=400,"den markers add %d creatures" % placed.size())
+	# The Reach has enough dens for field and coastal routes, and the hive
+	# under it about as many again (0.49).
+	check(placed.size()==expected and expected>=600 and expected<=720,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")

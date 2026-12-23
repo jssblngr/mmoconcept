@@ -24,8 +24,10 @@ func _ready():
 	set_process(false)
 	var map = Map.shared()
 	var tile = map.ensure_chunk(key)
-	if tile:
-		add_child(Ground.node(tile.posts,tile.kinds))
+	if tile and Ground.deep(key):
+		add_child(preload("res://world/hollow.gd").new())
+	elif tile:
+		add_child(Ground.node(tile.posts,tile.kinds,1.0,key))
 		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
 # All nine patches of this tile share one material. Let the local cutaway
@@ -90,7 +92,7 @@ static func source(k: Vector2i) -> Variant:
 		kinds = Ground.classify(painted)
 	var raised := read(base+"_height.png")
 	if raised and raised.get_width()==Ground.PIXELS and raised.get_height()==Ground.PIXELS:
-		heights = Ground.elevations(raised)
+		heights = Ground.elevations(raised,Ground.deep(k))
 	return [kinds,heights]
 
 func preview():
@@ -115,7 +117,7 @@ func preview():
 				continue
 			var posts := Ground.posts(k,sources)
 			# Neighbours are shown darker, for lining up paths and slopes.
-			var land := Ground.node(posts,sources[k][0],1.0 if k==key else .5)
+			var land := Ground.node(posts,sources[k][0],1.0 if k==key else .5,k)
 			land.position = Vector3(dx*Ground.TILE,0,-dy*Ground.TILE)
 			holder.add_child(land)
 			if k==key:

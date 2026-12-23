@@ -53,6 +53,7 @@ const REACH := 150.0
 
 var coast
 var map
+var seas := []              # the materials that show far water (sea.gd)
 var prominence := 0.0
 var lift := 0.0
 var fall := 0.0             # how far the land ahead drops away, m
@@ -76,8 +77,7 @@ func build(owner_):
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://art/vista.gdshader")
 	material.set_shader_parameter("paint",paint())
-	material.set_shader_parameter("grain",preload("res://world/grain.tres"))
-	material.set_shader_parameter("water_map",Ground.water_map())
+	Ground.wet(material)
 	_coverage = Image.create_empty(ceili(_vista_extent.size.x/Map.TILE),ceili(_vista_extent.size.y/Map.TILE),false,Image.FORMAT_R8)
 	_mask = ImageTexture.create_from_image(_coverage)
 	material.set_shader_parameter("coverage",_mask)
@@ -103,7 +103,8 @@ func build(owner_):
 	outside.mesh = beyond_mesh()
 	var plain := ShaderMaterial.new()
 	plain.shader = preload("res://art/beyond.gdshader")
-	plain.set_shader_parameter("grain",preload("res://world/grain.tres"))
+	Ground.wet(plain)
+	seas = [material,edge_material,plain]
 	outside.material_override = plain
 	outside.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	outside.position.y = -SINK
@@ -232,7 +233,7 @@ func sync_ground():
 	var count := 0
 	for key in shown:
 		var tile = map.tiles.get(key)
-		if not tile:
+		if not tile or Ground.deep(key):
 			continue
 		var corner := Map.origin(key)
 		var cell := Vector2i((corner-_vista_extent.position)/Map.TILE)

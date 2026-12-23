@@ -20,6 +20,7 @@ extends Node3D
 # sees and that a torch, the moon or the day puts out.
 
 const Clock = preload("res://clock.gd")
+const Ground = preload("res://world/ground.gd")
 const Flame = preload("res://world/pieces/flame.gd")
 const POOL := 7          # and the eye makes the renderer's eight
 const NEAR := 46.0
@@ -70,6 +71,12 @@ const KINDS := {
 			["-x",1.75,1.8,6.135,"leaded"],["-x",1.75,4.8,6.135,"leaded"],["-x",5.25,1.8,6.135,"leaded"],["-x",5.25,4.8,6.135,"leaded"],["+z",0.0,5.0,7.135,"leaded"]]},
 	"res://props/buildings/cottage_c.tscn":{"lights":[[Vector3(0,1.9,2.9),LAMP,3.6,10.0,.02,0.0]]},
 	"res://props/buildings/stilt_hut.tscn":{"lights":[[Vector3(0,1.8,1.6),LAMP,2.6,9.0,.02,0.0]]},
+	# What shines in the hive (0.49) does so at every hour.
+	"res://props/hive/glowworms.tscn":{"lights":[[Vector3(0,2.0,.5),Color("c4e88c"),1.5,8.0,.04,1.0]]},
+	"res://props/hive/glowcaps.tscn":{"lights":[[Vector3(0,1.1,.3),Color("74e0d2"),1.6,7.5,.02,1.0]]},
+	"res://props/hive/resin.tscn":{"lights":[[Vector3(0,1.4,.4),Color("ff6a48"),2.0,8.5,.06,1.0]]},
+	"res://props/hive/amber.tscn":{"lights":[[Vector3(0,1.5,.7),Color("ffb858"),2.2,9.5,.02,1.0]]},
+	"res://props/hive/throne.tscn":{"lights":[[Vector3(0,4.4,3.0),Color("ffbe60"),4.6,20.0,.03,1.0]]},
 	"res://props/buildings/smithy.tscn":{"lights":[[Vector3(0,1.4,.6),EMBER,3.0,9.0,.12,.2]]},
 }
 # Half width, height below the middle, height above it, rounding.
@@ -156,7 +163,7 @@ func gather():
 				if frame:
 					frame.layers = OWN
 			for look in kind.get("lights",[]):
-				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit})
+				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.deep(tile.key)})
 			if kind.has("panes") and not prop.has_meta("glazed"):
 				prop.set_meta("glazed",true)
 				glaze(prop,kind.panes)
@@ -173,6 +180,15 @@ func gather():
 				slot.leaving = false
 				slot.lamp.visible = false
 	_clock = 1.0
+
+# The traveller stepped through a doorway (world/doorway.gd) and all that is
+# drawn went along: the lamps that are lit go too, and stay lit.
+func carry(by: Vector3):
+	for slot in slots:
+		slot.lamp.global_position += by
+		if slot.place!=null and not slot.place.has("by"):
+			slot.place = slot.place.duplicate()
+			slot.place.at += by
 
 # Props stand on the tile itself or in the plain folders under it.
 func props(node: Node) -> Array:
@@ -258,7 +274,8 @@ func advance(hour: float,point: Vector3,dt: float):
 		var goal := 0.0
 		if place!=null and not slot.get("leaving",false):
 			goal = burning(place.lit) if place.lit>0 else maxf(dark,place.look[5])
-			if place.has("by"):
+			# Under the ground a lantern is lit at noon as well.
+			if place.has("by") or place.get("under",false):
 				goal = maxf(goal,shelter)
 		slot.level = move_toward(slot.level,goal,dt*1.6)
 		var lamp: OmniLight3D = slot.lamp
@@ -295,6 +312,15 @@ func follow():
 			_clock = 1.0
 		place.at = actor.torch.light_point()
 		held.append(place)
+	# Something rare lying on the ground gives its own light (0.49.1).
+	for b in coast.bundles:
+		if not b.marker.has_meta("glow"):
+			continue
+		var known := carried.filter(func(p): return p.by==b.marker.get_instance_id())
+		if not known:
+			_clock = 1.0
+		held.append(known[0] if known else {"look":[Vector3.ZERO,b.marker.get_meta("glow"),2.3,7.0,.02,1.0],"fire":false,"lit":0.0,
+			"by":b.marker.get_instance_id(),"own":false,"at":b.marker.global_position+Vector3(0,1.1,0)})
 	for slot in slots:
 		if slot.place!=null and slot.place.has("by") and not held.any(func(p): return is_same(p,slot.place)):
 			slot.leaving = true
@@ -337,7 +363,7 @@ func burning(lit: float) -> float:
 	return smoothstep(lit,lit+.14,dark) if lit>0 else 1.0
 
 func choose(point: Vector3):
-	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01)
+	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (p.get("under",false) or (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01))
 	ranked.append_array(carried.filter(func(p): return not p.own and p.at.distance_to(point)<NEAR))
 	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
 	ranked = carried.filter(func(p): return p.own)+ranked

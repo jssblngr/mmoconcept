@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","maps"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -21,21 +21,21 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path","satchel_full","satchel_full_largest"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","map_fog","map_all"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
-	"Endurance":["health"],
-	"Poise":["balance"],
-	"Footwork":["balance_per_second"],
+	"Endurance":["health","health_limit"],
+	"Poise":["balance","balance_limit"],
+	"Footwork":["balance_per_second","balance_per_second_limit"],
 	"Aim":["accuracy"],
 	"Dodge":["evasion","evasion_limit"],
-	"Force":["extra_damage"],
+	"Force":["extra_damage","extra_damage_limit"],
 	"Renewal":["health_per_second","health_per_second_limit"],
-	"Spirit":["spirit"],
-	"Flow":["spirit_per_second"],
+	"Spirit":["spirit","spirit_limit"],
+	"Flow":["spirit_per_second","spirit_per_second_limit"],
 	"Mending":["heal_others","heal_others_limit"],
-	"Solace":["heal_self"],
+	"Solace":["heal_self","heal_self_limit"],
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
@@ -68,18 +68,19 @@ static var HABITS := {
 	"ambusher":CHASES+BITES,
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
+	"swarm":CHASES+["patrol_speed","patrol_reach","call_radius","scream_radius","scream_delay","stir_every","stir_for","surge_radius","surge_reach","lies_low","brood_calls","sweep"]+BITES,
 }
 # How each kind is drawn (beast.gd).
-const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback"]
+const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback","ant"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
 const VARIANT := ["weight","tint","scale"]
-const VARIANT_BONUSES := ["evade","accuracy","training_ranks"]
+const VARIANT_BONUSES := ["evade","accuracy","training_ranks","respawn_spread"]
 # How far a creature can notice or keep after a traveller. Under 50 m: what
 # a traveller is sent (world.gd INTEREST), and creatures farther than 60 m
 # from everyone sleep (encounter.gd SLEEP) without looking for anyone.
-const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius"]
+const NOTICING := ["aggro_radius","watch_radius","flee_radius","give_up_distance","call_radius","surge_radius","scream_radius"]
 
 static var _raw := {}
 static var _built := {}
@@ -160,12 +161,14 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 	match file:
 		"names": return build_names(c,source)
 		"residents": return build_residents(c,source,raw("names",sources))
-		"teachers": return build_teachers(c,source,raw("residents",sources))
+		"teachers": return build_teachers(c,source,raw("residents",sources),raw("names",sources))
 		"routines": return build_routines(c,source,raw("residents",sources))
-		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources))
+		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
+		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
+		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
@@ -227,7 +230,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","wears"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -258,6 +261,16 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			if body and body not in RESIDENT_BODIES:
 				c.say('%s look: body "%s" should be one of %s.' % [where,body,", ".join(RESIDENT_BODIES)])
 			person["look"] = colours+[body]
+		# 0.48: things a traveller can own too. Whoever wears a shirt of their
+		# own also carries a sword, as travellers do (traveler.gd dress).
+		if d.has("wears"):
+			var wears: Dictionary = c.texts(d,"wears",where)
+			c.only(wears,["Head","Shirt","Pants","Boots"],where+" wears")
+			var items := section(raw("items",{}),"items")
+			for slot in wears:
+				if not items.has(wears[slot]) or items[wears[slot]].get("slot")!=slot:
+					c.say('%s wears "%s", which is not something for %s in items.json.%s' % [where,wears[slot],slot,c.guess(wears[slot],items.keys())])
+			person["wears"] = wears
 		out[id] = person
 	if source.get("residents") is Dictionary:
 		for id in NEEDED.residents:
@@ -322,11 +335,11 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
+const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
-static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+static func build_voices(c: Checker,source: Dictionary,residents,names,making) -> Dictionary:
 	c.only(source,["about","soon","unsure","greetings","topics","asides","exchanges","news"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
@@ -386,19 +399,66 @@ static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dicti
 				lines.append([pair[0],c.fill(pair[1],places,where)])
 			out.exchanges.append({"when":when,"lines":lines})
 	var news: Dictionary = c.group(source,"news","the file")
-	c.only(news,NEWS.keys(),"news")
-	for kind in NEWS:
+	# And what an activity says is worth talking about (making.json news).
+	var told: Dictionary = NEWS.duplicate()
+	for activity in section(making,"kinds").values():
+		told.merge(section(activity,"news"))
+	c.only(news,told.keys(),"news")
+	for kind in told:
 		var words := places.duplicate()
-		for word in NEWS[kind]:
+		for word in told[kind]:
 			words[word] = "<"+word+">"
 		out.news[kind] = c.lines(news,kind,"news",LINE-30,words).map(func(line):
-			for word in NEWS[kind]:
+			for word in told[kind]:
 				line = line.replace("<"+word+">","{"+word+"}")
 			return line)
 	return out
 
-static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","raising","untraining","progress","teachers","ranks"],"the file")
+# Where things are made, and each activity's numbers (making/hands.gd). An
+# activity checks its own tuning: static func problems(tuning) -> Array of
+# lines, in its script.
+static func build_making(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","kinds"],"the file")
+	var kinds: Dictionary = c.group(source,"kinds","the file")
+	var out := {"kinds":{}}
+	var used := {}
+	for kind in kinds:
+		var where := 'kind "%s"' % kind
+		var k: Dictionary = c.group(kinds,kind,"kinds")
+		c.only(k,["about","reach","leash","sight","news","tuning","works","script"],where)
+		var script := str(k.get("script","res://making/"+kind))
+		for part in [".gd","_view.gd"]:
+			if not ResourceLoader.exists(script+part):
+				c.say('%s: there is no %s, so nothing can be done there.' % [where,script+part])
+		var made := {"reach":c.number(k,"reach",where,.5,20) if k.has("reach") else 3.0,
+			"leash":c.number(k,"leash",where,1,40) if k.has("leash") else 6.0,
+			"sight":c.number(k,"sight",where,10,50) if k.has("sight") else 40.0,
+			"news":section(k,"news"),"tuning":section(k,"tuning"),"works":{}}
+		if k.has("script"):
+			made["script"] = script
+		if made.leash<=made.reach:
+			c.say('%s: "leash" is how far off counts as walking away. It should be more than "reach".' % where)
+		var works: Dictionary = c.group(k,"works",where)
+		for id in works:
+			var spot := '%s work "%s"' % [where,id]
+			if used.has(id):
+				c.say('%s: another work already has this id.' % spot)
+			used[id] = true
+			var d: Dictionary = c.group(works,id,where)
+			c.only(d,["about","at","stand","tuning"],spot)
+			var place := {"at":c.point(d,"at",spot),"tuning":section(d,"tuning")}
+			place["stand"] = c.point(d,"stand",spot) if d.has("stand") else place.at
+			made.works[id] = place
+			if ResourceLoader.exists(script+".gd"):
+				var rules = load(script+".gd")
+				if rules.has_method("problems"):
+					for line in rules.problems(made.tuning.merged(place.tuning,true)):
+						c.say('%s: %s' % [spot,line])
+		out.kinds[kind] = made
+	return out
+
+static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -416,8 +476,11 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
+	out["helping"] = build_helping(c,source)
+	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
+	out["champion"] = build_champion(c,source,known,section(names,"places"))
 	out["progress"] = c.text(source,"progress","the file")
 	var ranks: Dictionary = c.group(source,"ranks","the file")
 	var effects := {}
@@ -497,6 +560,46 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 static var digits := RegEx.create_from_string("[0-9]")
 
 # What a hidden teacher asks before they will teach (services.gd allowed()).
+# The champion (0.48): the one resident who makes Fighters, and what he says to
+# each as they grow, by combat standing. In words only.
+static func build_champion(c: Checker,source: Dictionary,known: Dictionary,places: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"champion","the file")
+	var where := "champion"
+	var said := ["before","not_yet","terms","welcome","joined","healer"]
+	c.only(d,["about","resident","ranks","travellers","grown"]+said,where)
+	var out := {}
+	out.resident = c.text(d,"resident",where)
+	if known and out.resident not in known:
+		c.say('champion: there is no resident "%s".%s' % [out.resident,c.guess(out.resident,known.keys())])
+	out.ranks = c.whole(d,"ranks",where,0)
+	var words := func(line,what: String) -> String:
+		if not line is String or line.strip_edges()=="":
+			c.say('champion %s: this needs words in quotes.' % what)
+			return ""
+		if digits.search(line):
+			c.say('champion %s: "%s" should not show numbers. Progress stays hidden.' % [what,line])
+		if line.length()>LINE:
+			c.say('champion %s: "%s…" is too long to fit. Keep it under %d letters.' % [what,line.left(24),LINE])
+		return c.fill(line,places,"champion "+what)
+	for key in said:
+		out[key] = words.call(d.get(key),key)
+	for key in ["travellers","grown"]:
+		out[key] = []
+		var last := -1.0
+		for step in (d[key] if d.get(key) is Array else []):
+			if not step is Array or step.size()!=2 or not (step[0] is float or step[0] is int):
+				c.say('champion %s: each step should be like [2, "words"].' % key)
+				continue
+			if step[0]<=last or (out[key].is_empty() and step[0]!=0):
+				c.say('champion %s: the steps should start at 0 and rise.' % key)
+			last = step[0]
+			out[key].append([float(step[0]),words.call(step[1],key)])
+		if out[key].is_empty():
+			c.say('champion %s should be a list of steps like [0, "words"].' % key)
+	if out.travellers and out.travellers[-1][0]!=out.ranks:
+		c.say('champion travellers: the last step tells them they are ready, so it should be at the ranks he asks for (%d).' % out.ranks)
+	return out
+
 static func build_requires(c: Checker,d: Dictionary,where: String,known: Dictionary,teachers: Dictionary) -> Dictionary:
 	if not d.has("requires"):
 		return {}
@@ -548,16 +651,47 @@ static func build_remarks(c: Checker,d: Dictionary,where: String) -> Array:
 		c.say('%s remarks: make the steps uneven, so nobody can count ranks from the words.' % where)
 	return out
 
+# What a traveller learns by helping in easier country (0.48, world.gd).
+static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"helping","the file")
+	var where := "helping"
+	c.only(d,["about","part","near","lately","learned","wasted"],where)
+	var out := {}
+	# More than half and helping would pay better than hunting.
+	out.part = c.number(d,"part",where,0.0,0.5)
+	out.near = c.number(d,"near",where,0.0,50.0)
+	out.lately = c.number(d,"lately",where,0.0,600.0)
+	for key in ["learned","wasted"]:
+		out[key] = c.text(d,key,where)
+		if digits.search(out[key]):
+			c.say('helping: "%s" should not show numbers.' % key)
+	return out
+
+# How much harder a dangerous creature is to hit (0.48, encounter.gd).
+static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"landing","the file")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most"],"landing")
+	var out := {}
+	for key in ["base","fighter","aim","force"]:
+		out[key] = c.number(d,key,"landing",0.0,100.0)
+	for key in ["scale","knee","half"]:
+		out[key] = c.number(d,key,"landing",0.1,100.0)
+	# At one, some creatures could never be hit at all.
+	out.most = c.number(d,"most","landing",0.0,0.95)
+	return out
+
 # Raising the fallen (0.40, care.gd).
 static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"raising","the file")
 	var where := "raising"
-	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth"]
-	var lines := ["beyond","almost","wait","alone","depart"]
-	c.only(d,["about"]+numbers+lines,where)
+	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
+	var lines := ["beyond","almost","wait","alone","depart","learned"]
+	c.only(d,["about","learn_light"]+numbers+lines,where)
 	var out := {}
 	for key in numbers:
 		out[key] = c.number(d,key,where,0.0,1000.0)
+	# More than one and letting friends fall would pay better than mending.
+	out.learn_light = c.number(d,"learn_light",where,0.0,1.0)
 	for key in lines:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
@@ -590,7 +724,7 @@ static func build_untraining(c: Checker,source: Dictionary,known: Dictionary) ->
 static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"standing","the file")
 	var where := "standing"
-	c.only(d,["about","weights","unspent","unspent_split","fade_over","above_per_rank","above_most","little_below","share_from","share_to","gentle","gentle_from","gentle_scale"],where)
+	c.only(d,["about","weights","unspent","unspent_split","fade_over","above_per_rank","above_most","little_below","share_from","share_to","scale","knee","blow_slack"],where)
 	var out := {}
 	var weights: Dictionary = c.group(d,"weights",where)
 	var w := {}
@@ -612,13 +746,9 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	out["little_below"] = c.number(d,"little_below",where,0.0,1.0)
 	out["share_from"] = c.number(d,"share_from",where,0.0,100.0)
 	out["share_to"] = c.number(d,"share_to",where,0.0,100.0)
-	var gentle = d.get("gentle",[])
-	if not gentle is Array or gentle.any(func(k): return not k is String or k not in RANKS):
-		c.wrong(where,"gentle","a list of skill names",gentle)
-		gentle = []
-	out["gentle"] = gentle
-	out["gentle_from"] = c.number(d,"gentle_from",where,0.0,100.0)
-	out["gentle_scale"] = c.number(d,"gentle_scale",where,0.0,100.0)
+	out["scale"] = c.number(d,"scale",where,0.1,100.0)
+	out["knee"] = c.number(d,"knee",where,0.1,1000.0)
+	out["blow_slack"] = c.number(d,"blow_slack",where,0.0,100.0)
 	if out.share_to<=out.share_from and d.has("share_to") and d.has("share_from"):
 		c.say('standing: "share_to" should be more than "share_from".')
 	return out
@@ -635,7 +765,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color"],where)
+		c.only(d,["title","slot","note","color","rare"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -645,6 +775,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
 			c.say('%s: color "%s" is not a hex colour such as "31888b".' % [where,d.color])
+		# Drawn for among those who fought, never first come (server/draw.gd).
+		if d.has("rare"):
+			if d.rare is bool:
+				item["rare"] = d.rare
+			else:
+				c.wrong(where,"rare","true or false",d.rare)
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
@@ -738,6 +874,78 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
 
+# 0.55: the maps a traveller can own and the names written on them (atlas.gd).
+static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> Dictionary:
+	c.only(source,["about","charts","labels"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var resolved := {}
+	for id in places:
+		resolved[id] = str(places[id]).format(places)
+	var charts: Dictionary = c.group(source,"charts","the file")
+	var out := {"charts":{},"labels":[]}
+	var colors := {}
+	for id in charts:
+		var where := 'chart "%s"' % id
+		var d = charts[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","note","color","start","seller","price","given_by","handed"],where)
+		var chart := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"color":c.text(d,"color",where),"start":false,"seller":"","price":0,"given_by":"","handed":""}
+		if chart.color and not (chart.color.begins_with("#") and chart.color.length()==7 and Color.html_is_valid(chart.color)):
+			c.say('%s: "color" should be a colour like "#6fa04a", not "%s".' % [where,chart.color])
+		elif Color(chart.color) in [Color.WHITE,Color.BLACK]:
+			c.say('%s: white and black already mean something on regions.png. Choose another colour.' % where)
+		elif colors.has(Color(chart.color)):
+			c.say('%s has the same colour as "%s". Each chart needs its own.' % [where,colors[Color(chart.color)]])
+		colors[Color(chart.color)] = id
+		if section(items,"items").has(id) or section(items,"bags").has(id):
+			c.say('%s: something in items.json already has this id. Give the chart another.' % where)
+		var ways := ["start","seller","given_by"].filter(func(key): return d.has(key))
+		if ways.size()!=1:
+			c.say('%s needs exactly one of "start", "seller" or "given_by", so there is one way to come by it.' % where)
+		if d.has("start"):
+			chart.start = d.start is bool and d.start
+			if not chart.start:
+				c.wrong(where,"start","true, or left out",d.start)
+		for key in ["seller","given_by"]:
+			if d.has(key):
+				chart[key] = c.text(d,key,where)
+				if known and chart[key] and not known.has(chart[key]):
+					c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,chart[key],c.guess(chart[key],known.keys())])
+		if d.has("seller"):
+			chart.price = c.whole(d,"price",where,0)
+		elif d.has("price"):
+			c.say('%s has a price but no seller.' % where)
+		if not chart.start:
+			chart.handed = c.fill(c.text(d,"handed",where),places,where)
+		out.charts[id] = chart
+	if source.get("charts") is Dictionary and not out.charts.values().any(func(chart): return chart.start):
+		c.say('charts: at least one needs "start": true, or a new traveller has nothing but fog.')
+	var labels = source.get("labels",[])
+	if not labels is Array:
+		c.wrong("the file","labels","a list in [ ]",labels)
+		return out
+	for i in labels.size():
+		var where := "label %d" % (i+1)
+		var d = labels[i]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["chart","place","at","size","water","turn"],where)
+		var label := {"chart":c.text(d,"chart",where),"at":c.point(d,"at",where),"size":c.whole(d,"size",where,8),"water":d.get("water",false)==true,"turn":c.number(d,"turn",where,-90,90) if d.has("turn") else 0.0}
+		var place: String = c.text(d,"place",where)
+		if place and not places.has(place):
+			c.say('%s: "%s" is not a place in names.json.%s' % [where,place,c.guess(place,places.keys())])
+		if label.chart and not out.charts.has(label.chart):
+			c.say('%s: there is no chart called "%s".%s' % [where,label.chart,c.guess(label.chart,out.charts.keys())])
+		# On a map it is "East Road", not "the East Road".
+		var words: String = resolved.get(place,place)
+		label["words"] = words.trim_prefix("the ").trim_prefix("The ")
+		out.labels.append(label)
+	return out
+
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
 	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")
 	var called := section(names,"creatures")
@@ -817,6 +1025,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 				form.training_ranks = c.number(e,"training_ranks",there,1,1000)
 			if e.has("evade"):
 				form.evade = c.number(e,"evade",there,0.0,.5)
+			if e.has("respawn_spread"):
+				form.respawn_spread = c.number(e,"respawn_spread",there,0.0,3.0)
 			form["id"] = v
 			form["index"] = forms.size()
 			form["tint"] = Color(tint) if Color.html_is_valid(tint) else Color.WHITE

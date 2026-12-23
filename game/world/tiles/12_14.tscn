@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://odlmylftcedh" path="res://props/plants/marsh_reeds.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1446420162]
 script = ExtResource("1_r1")
@@ -210,3 +211,7 @@ walk_through = true
 [node name="MarshReeds30" type="Node3D" parent="Props" unique_id=1081894973 instance=ExtResource("10_r10")]
 transform = Transform3D(-1.78781, 0, -0.65071, 0, 1.90255, 0, 0.65071, 0, -1.78781, 38.34, 0.00, -146.63)
 walk_through = true
+
+[node name="SERoadSign" type="Node3D" parent="Props" unique_id=173813763 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 23.00, 6.23, -9.00)
+arms = Array[String](["pebblewick 295 4", "tamarak 117 shut"])

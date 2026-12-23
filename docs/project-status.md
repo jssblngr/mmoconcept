@@ -1,4 +1,178 @@
-# The Clearing · POC 0.47.0 · A new interface
+# The Clearing · POC 0.55.0
+
+## 0.55 · A map with fog on it, and signposts that point · 23 December
+
+**Creator direction.** Lost players need signposts or directions that work, or a way to get to know where they are. Then: "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", with "a small gold marker of where your character is", which "will also help us stay true to the concept map". The creator asked for a trial of it.
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
+
+- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
+- **Four parts, each its own map:**
+
+| Map | How you get it |
+| --- | --- |
+| Pebblewick | Everyone starts with it |
+| North Farms | Orris gives it with the pay for three rats. Someone paid before 0.55 can ask |
+| South Farms | Ula sells it, 4 glints |
+| North Beach, to Moonpool | Ula sells it, 8 glints |
+
+- **Everything else stays fog,** including Cedarhearth, Tamarak and Fort Rostock, which are painted but not built. Ula is the salt dyer on the shore south of the pier.
+- **Twenty-five signposts** stand where roads part, with arms that lead where they say. Come near and a card gives each place, an arrow the way to steer, and the minutes to run there. Shut roads say so. They replace the old posts, which pointed nowhere in particular.
+- **B** now also says how far off the nearest signpost is, and which way.
+- **Hidden places stay hidden.** No sign or label names them. *The painting itself does show the redjaw burrows and the crack in South Farms to anyone who has those maps.*
+- **Wrong directions put right.** Orris, Sella, Iri, Vey and Ula each gave a direction that no longer matched the land.
+- **Also fixed:** Tarn’s goods had grown so many that his window ran off the screen and hid the question about the rod. Goods now turn by the page.
+
+| The map on your first day | A signpost and its card |
+| --- | --- |
+| ![The map page](art/map/page.jpg) | ![A signpost](art/map/signpost.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
+2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
+4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
+5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?
+
+**Not tested here.** The trackpad gestures, the lettering in the Mac’s own font, and the frame rate on the M1 Air. Prices and the shapes of the four parts are first guesses. [Checks](playtesting.md#055--a-map-and-signposts) · [Decision](decisions.md#055--a-map-with-fog-on-it).
+
+## 0.54 · Doorways you can see through · 23 December
+
+**Creator feedback.** Walking from the hive's entrance into the hive, the whole screen went black despite a torch, until inside the next zone, and the same at the deeper ones: "disorienting and confusing. I thought it was a bug." The creator also asked for a full map of the hive in the style of the concept maps.
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.54.0`, protocol 45 and the tile check are unchanged, so it plays with any other 0.54.0.
+
+![Before and after](art/hive/doorway.jpg)
+
+- **Nothing goes dark.** The black was put there on purpose, to hide the jump between floors. It is gone at all ten doorways. Now you see the next floor ahead, with its own light and whatever is waiting in it, and the one you left behind you. Your torch stays lit and the picture doesn't jump as you cross.
+- **The crack in the South Farms** leads from daylight straight into the dark, so there the one view melts into the other in half a second.
+- **Online,** friends and creatures just beyond a doorway can be seen from this side. That part needs the host to run this build too.
+- **Walls no longer break into black teeth** in tunnels that run north and south, which showed most at the 30° view.
+- **[A map of the whole hive](art/concepts/maps/redjaw-hive.jpg)** (spoilers), kept with the concept maps and not in the game.
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. Take a torch.
+2. Go in at (1757, 4946) and walk down through the first doorway, then back up. Does it feel like one tunnel?
+3. Go on to the Gardens, and to the Warrens if you can. Try the 30° and 45° views.
+4. Watch the frame rate (**F3**) within 25 m of a doorway.
+
+**Not tested here.** The M1 Air's frame rate. Both floors are drawn near a doorway: about 60,000 to 100,000 more triangles in the tunnels, and a third to a half longer a frame in software. That is about as many triangles as the biggest rooms. At the mouth it is the other way about, half the time it took, because the fields outside are no longer drawn. [Checks](playtesting.md#054--doorways).
+
+## 0.54 · Clear water · 23 December
+
+**Creator direction.** Another pass at the water: it looked painterly but "slightly low quality and pixelated". Make it look like real water, with fluid motion, some translucency, clouds reflected, and fish under the surface where they belong. And "it would be cool to see the moon reflected in the water also", even when it is directly overhead.
+
+**Implemented for playtest.** It is on `main`: the creator called it beautiful and asked for the merge, with the fishing work in mind. Only the picture changed. Version `0.54.0`, protocol 45 and the tile check are as they were, so it plays with anyone on 0.54.0.
+
+- **You can see into it.** Water is now a clear surface over a real bed: sand and shingle, sunlight playing over them in nets, shadows of piles, boats and people. Colour comes from depth, green in the shallows, teal out to sea, darker in rivers.
+- **It moves like water.** Forty-four waves of different lengths, each at its true speed, so the surface gathers and crosses without repeating. The tides, surf and currents of 0.45 are the same underneath.
+- **Things disturb it.** Wading, boats and the swell round the pier's piles send out rings that spread, cross and come back off the bank.
+- **It mirrors the sky:** haze, drifting clouds, nearby lamps, and the moon in its real phase.
+- **[The moon](art/alive/water-moon.jpg)** lies in the water in the ordinary view. It comes up on the right, is nearest you at its highest, and leaves on the left. This is a small cheat: the moon painted in the sky keeps low over the horizon, and a true reflection of it would never be in view.
+- **[Fish](art/alive/water-fish.jpg).** Silver shoals along the beach, bass further out, trout holding against the river’s current, slow carp in Moonpool. They dart away when you wade close. The same places always have them. They are scenery and can’t be caught.
+- **[Fishing](crafting/fishing.md) comes first where people fish.** Within a cast of the pier, the beach beside it and the rocks in Aroo’s River there are none of the scenery fish, so every fish you see there can be caught. The moon in the water dims while your line is out, because the rings and the wake you have to read are as pale as it is.
+- **Moonpool keeps its secret.** Clear water would have shown the hidden causeway to anyone who looked down. While it is shut it now lies under the bed, and you see it rise through the water when it opens.
+- **Also fixed:** a straight seam in the clouds, due north. It is now due south, where the camera never looks.
+
+![Before and after](art/alive/water-before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour, **Y** moves the moon on.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. Watch the frame rate from here on: this is the main thing to learn.
+2. Walk out on the West Pier to (1300, 3928). Look at the bed under the piles, then fish (Tarn lends the rod): does the float, its rings and the fish’s shadow read as well as before?
+3. Walk south along the beach to (1318, 3885) and stand in the surf for a minute. A silver shoal lives just beyond it.
+4. Press **T** until about 23, with a full moon (**Y**). Find the moon in the water, from the pier and from the beach.
+5. Walk to the Wend at (2041, 3720), wade across and look at your wake and the white water.
+
+**Not tested here.** Frame rate on the M1 Air: with the software renderer here, a view full of sea takes a quarter to a third longer than before, and land no longer. How it feels in motion: I judged single frames and short sequences. [Checks](playtesting.md#054--clear-water).
+
+## 0.54 art pass · The hive, redrawn · 23 December
+
+**Creator direction.** Bring the hive up to the new player models. The cells and eggs looked low quality, and this first dungeon should make a great impression.
+
+**Implemented for playtest.** It is on `main`. The creator asked for that on 23 December, before playing it. Looks only: version `0.54.0`, protocol 45, tile check `b503c7563fbc`, archive 13, footprints and positions are all unchanged, so it plays with any other 0.54.0.
+
+![Before and after](art/hive/before-after.jpg)
+
+- **Comb and eggs.** Real six-sided cells with depth: honey, capped, empty, and here and there a grub. Eggs let light through and something curled up in them stirs. The eggs that hatch, the Queen’s comb and [Queen’s amber](art/hive/amber.jpg) match.
+- **Everything else that stands about** was sculpted again: resin, fungus, glowworms, roots, pillars, larders, shed skins and spoil. Comb, resin, roots and worms now sit against the walls instead of floating before them.
+- **Walls and floors.** Lumpy worked clay that glowing things light from the side, cracked and damp floors, comb underfoot in the Brood, still pools, and rubble, roots and stray comb along the walls. Dust hangs in the air.
+- **A little brighter** between the lights, and cooler, so honey and resin look warm and creatures are easier to see. The Old Cut is as dark as before.
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the new models and takes a little longer.
+2. Go in at (1757, 4946) and walk down to the yellow floor. Stop in the first big chamber: does it feel like a place? Watch the frame rate.
+3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
+4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
+
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#054-art-pass).
+
+## 0.49 · The Redjaw Hive · 23 December
+
+**Creator direction.** The first large hunting dungeon: a sprawling maze under the North Farms, with a second way in from the South Farms that only pathfinders can use. It gets harder the deeper you go, down to an egg chamber and the Queen. About 100 ranks can start in the shallow parts. The Queen needs an organised group of five to ten at 500 to 600 ranks or more. It should teach new players how creatures notice them.
+
+**Implemented for playtest.** It is on `main` since `0.54.0` (protocol 45, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together), where it joined fishing, felling and the forge. The creator put it there on 23 December before playing it. The branch called it 0.49.
+
+- **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk down a tunnel and are one floor down, still walking. [Map, with spoilers](art/concepts/maps/redjaw-hive.jpg) · [who is where](art/hive/plan.jpg).
+- **Each floor has its own light and its own lesson.** Yellow Runs, green Gardens, red Warrens, honey-coloured Brood. [Pictures](art/hive).
+- **Noticing is the lesson.** Foragers outside see barely past their jaws and walk slower than you. Workers call their neighbours. Scouts see far, draw a breath and shriek. Warriors’ dens hum, then boil out along the tunnels at a time nobody can predict. Others lie half buried until you step on them. No creature follows through a doorway, so there is always a way to safety.
+- **They hunt by the tunnels, not through the earth.** One on the far side of a wall doesn’t know you are there.
+- **The egg chamber** hatches around you as you walk. **The Queen** calls her brood four times as she weakens, more of them for a larger group. She returns 90 to 144 minutes after she falls and leaves Queen’s amber one time in four. Nothing uses it yet.
+- **The amber is drawn for** (0.49.1). It [lies glowing](art/hive/amber.jpg) where she fell. Whoever took part in the fight has 90 seconds to reach for it with **E**, or to leave it for a friend, and one of those who reached gets it at even odds. No party is needed: [the fight is the party](decisions.md#0491--the-draw).
+- **Corrie,** whose field it was, stands on the path to the hole and explains the rules in their own way.
+- **312 redjaws in nine castes,** 24 of them outside. They drop chitin and ichor, which Nib buys at 3 glints each.
+
+**Mac playtest route (about 20 minutes, by day; F3 shows your position).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**.
+2. Walk to the North Farms and find Corrie at (1733, 4947). Ask about walking past them. Then do it: how close can you pass a forager?
+3. Follow the path to the mouth at (1757, 4946) and go in. (The walk into the dark felt like a fault. It is [changed](#054--doorways-you-can-see-through--23-december).) Watch the frame rate at the bottom of the way in and in the first big chamber.
+4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
+5. With a Pathfinder of rank 2 or more, look for the crack at (1846, 2945) in the South Farms.
+6. When friends are on: go down to the red floor and stand in a barrack until it hums.
+7. **Try the draw without the Queen.** Double-click Kettlewick.command, wait for both windows, then type **3** in its Terminal window and press Return. Practice amber appears beside Mara. Press **E** in each window, or in only one. It crumbles once it is drawn.
+8. If a group ever brings the Queen down and she leaves amber: did everyone understand what to do, and was 90 seconds enough to raise the fallen? Alone it simply lies in her bundle.
+
+**Not tested here.** How any of it feels, and the M1 Air’s frame rate underground. The difficulty comes from [scripted parties](economy.md#049--the-redjaw-hive), which follow orders better than people do and are worse at improvising. [Checks](playtesting.md#049--the-redjaw-hive) · [Decisions and open questions](decisions.md#049--the-redjaw-hive).
+
+## 0.48 · Growing over years · 22 December
+
+**Creator direction.** Review the progression, find the strongest builds, balance Fighters and Healers, and pace ranks over several years. People should grow slowly into further country and gain something from helping others in easier country.
+
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `d9be37906ffb`, archive 13; host and players update together). It is on `main`. The creator put it there on 23 December before playing it, so nothing here has been felt by a person yet. 0.47 cannot read saves made by 0.48: back up shared worlds first.
+
+- **Every rank helps, each a little less.** No skill runs straight up for ever or stops dead after a few ranks. The strongest Fighter build found is now worth about the same as sensible, even training; it was nearly twice as strong.
+- **Slower country.** The forest, the surf hounds and the mossbacks are harder. The elder mossback needs a practised group. Near Pebblewick nothing changed.
+- **Healers can grow alone** to about 650 ranks, and are worth more to a group than a third Fighter.
+- **Dangerous creatures are harder to hit** without Aim and Force. Fighters hardly notice. Healers and wayfarers miss more the farther they go, and help a group most by mending and raising. Nothing changed near Pebblewick.
+- **No carrying.** You learn from the part of a fight that people at your level fought. One blow beside a veteran no longer pays in full.
+- **Raising teaches,** more for a harder blow, once the creature that did it has fallen too. [Being hurt or felled over and over earns nothing](economy.md#what-raising-teaches).
+- **A helping hand.** If a companion shares with you, guard or mend them in country you have outgrown and you learn a little too.
+- **Travellers keep every rank and possession,** but are weaker than before with the same ranks.
+- **Varn makes Fighters.** Pebblewick’s champion stands at the yard gate day and night, takes Travellers into his guild once they have ten ranks (about half an hour), and cheers everyone on as they grow. Sella now makes only Healers. Brunna, new in the hollow on the Reedsward, teaches Fury at about 50 ranks.
+- **Pace, projected:** 30 to 60 ranks on the first evening, about 630 to 840 after a year at five hours a week, 1,340 to 1,500 after five. Someone always alone reaches about 290 to 340, then 520 to 590. [All the numbers](economy.md#048--growing-over-years).
+
+**Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares). A wayfarer is [a healer, not a fighter](decisions.md#creator-direction-a-wayfarer-is-a-healer-not-a-fighter).
+
+**Mac playtest route (about 15 minutes, by day; F3 shows your position).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
+2. With your usual traveller, try the three dusk stoats at (2122, 3910), then the two Holt hounds at (2312, 3904). Do they feel like the next step or like a wall?
+3. With a friend on the same version: have them share with you (**S**). At the mill rats let them strike while you draw bites or mend. The log should say "You learn by helping." Then kill one yourself and see what it says.
+4. Take a Fighter and a Healer to the Holt hounds together. The Healer should see "Your swing misses" more often than the Fighter. Does it feel like a healer out of their depth, or just unlucky?
+5. With a new traveller, hunt a rat, then walk east from the font to Varn, in the red cloak at (1471, 3933). Train with Bram and Ena until he will take you. Is half an hour right, and is he someone you’d want to be? With a Fighter of 50 or more ranks, talk to him twice and then find Brunna at (1980, 2860).
+
+**Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
+
+## Makers · building has begun · 23 December
+
+**Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
+
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. `main` is at 0.54.0 (protocol 45; host and players update together), with [the Redjaw Hive](#049--the-redjaw-hive--23-december) in it.
+- **To play: [fishing](crafting/fishing.md)** (0.52). Borrow a rod from Tarn at the West Pier, East 1333, North 3930, and start on the beach just north of it. Six kinds, one old fish, and a rule to find. [Eight-minute Mac route](crafting/fishing.md#mac-route).
+- **To play: [felling and splitting](crafting/felling.md)** (0.53), four ash trees in the meadow behind the tavern, East 1473, North 4011. Lay a tree where you want it, then open the log along its grain. [Five-minute Mac route](crafting/felling.md#mac-route).
+- **To play: [the forge](crafting/forge.md)** (0.51), at East 1496, North 3922 in the Fighter's Yard. Beat a bar into an axe head. It teaches itself as you go. [Five-minute Mac route](crafting/forge.md#mac-route).
+- **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
+- **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
+- **The gate:** nothing after the first three activities is built until the creator has played them.
 
 ## 0.47 · A new interface · 22 December
 
@@ -131,9 +305,9 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
-## Painted travellers · second pass, combined with 0.47
+## Painted travellers · gear, dyes, skin, hair and faces
 
-Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **N** in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **J** in solo play to step through them, or run `sh tools/character-studio.sh`. They stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 
@@ -141,7 +315,9 @@ Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen
 
 **With 0.47.** All fourteen can hold the [torch](art/painted-torches.jpg) in either hand. A cloak seen from behind is close to a silhouette on a dark night, as on the standard bodies.
 
-Still open: the creator's view of the cloth, frame pacing on the M1 Air, the small flaws listed with the models, and whether outfits stay fixed or become wardrobe pieces.
+**Third pass, 23 December.** The creator asked for outfits that swap and for the small flaws to be fixed, then for clothing dyes and changes of skin and hair, with face shapes last. All fourteen can now wear [equipped gear](art/painted-gear.jpg) (**Shift+G**) with dyed shirts, trousers and boots, four cloaks and the circlet, take [other skin and hair](art/painted-shades.jpg) (**[** and **]**), and have five [face shapes](art/painted-faces.jpg) each (**`\`**). Fen heads are slightly larger and Thoom heads slightly smaller, as the creator asked after seeing the renders. The painted outfit is still there and is the first thing shown.
+
+Still open: the creator's view of gear, shades and faces, frame pacing on the M1 Air, and how a chosen look is saved and shown to others. That last part belongs with the newcomer's walk. `main` has since become 0.58, where the painted travellers are everyone's saved and shared body and a barber sails on the Marigold. This work is built on 0.55 and still has to be joined with it.
 
 ## 0.42.2 · The grain sheds and the Healer trial
 
@@ -199,7 +375,7 @@ Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake v
 - **North Farms & South Farms** (`7–9`, `15–25`, ~1.6–2.0 min from Pebblewick): Cultivated fields, wooden fences, barns/cottages, farm tracks, starter dens, and stubbed surface **Redjaw Hive** entrances (red clay mound at the north edge of North Farms + hidden rocky crack in South Farms).
 - **North Beach → Moonpool Basin (NW, ~2.36 km, ~6.2 min):** Coastal route with landmarks every ~1.2–1.5 min leading to the two-stone tidal lagoon (`7_31`, south-to-north rising causeway and Seren).
 - **South Beach → Smuggler's Rest (SW, ~2.20 km, ~5.8 min) & Ebbrock (offshore W):** Coastal route to Wick's hidden sea cove and the `LowTide` (Pathfinding 2) path out to Ommet on Ebbrock (`4_10`).
-- **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Varn, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
+- **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Brunna, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
 
 **Explicitly skipped in Stage 1:** No new creature or character models, no 18-node Class Web / new skills / crafting / underground Redjaw Hive layer, and no hand-dressing of Cedarhearth, Fort Rostock, Tamarak, or the 5-lake chain.
 

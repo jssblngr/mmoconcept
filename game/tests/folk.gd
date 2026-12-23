@@ -229,7 +229,9 @@ func words():
 			check(l[0] in ["host","factor","quay"],"only those present speak")
 	for id in Residents.PEOPLE:
 		check(Voices.VOICES.greetings.has(id),"%s has more to say" % id)
-	var bad := Content.problems_in("voices",{"soon":["Hm."],"unsure":["Hm."],"greetings":{"qauy":{"any":["Hello."]}},"topics":{},"asides":{"host":["x".repeat(90)]},"exchanges":[],"news":{"raised":["{whom}"],"fell":["a"],"hunt":["a"],"pledge":["a"],"tide":["a"]}})
+	var bad := Content.problems_in("voices",{"soon":["Hm."],"unsure":["Hm."],"greetings":{"qauy":{"any":["Hello."]}},"topics":{},"asides":{"host":["x".repeat(90)]},"exchanges":[],"news":{"raised":["{whom}"],"fell":["a"],"hunt":["a"],"pledge":["a"],"joined":["a"],"tide":["a"]}})
+	# What activities have to tell (making.json news) is not this fixture's business.
+	bad = bad.filter(func(l): return not "is missing" in l)
 	check(bad.size()==3 and bad.any(func(l): return "quay" in l) and bad.any(func(l): return "too long" in l),"mistakes are explained: %s" % [bad])
 	bad = Content.problems_in("routines",{"spots":{"well":[1,2]},"residents":{"host":[{"from":9,"at":["wel"]},{"from":8,"at":["home"]}]}})
 	check(bad.size()==2 and bad.any(func(l): return 'mean "well"' in l),"routine mistakes too: %s" % [bad])

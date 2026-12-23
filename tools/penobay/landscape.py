@@ -330,11 +330,19 @@ class Landscape:
         # Bare earth under the cave, a little inside its knoll's outline.
         for x,y,r in [(1400,4112,14.5),(1390,4111,7),(1410,4112,7),(1410,4118,6.5),(1405,4101,4)]:
             oval(draw,x,y,r,EARTH)
+        # Trodden clay in and before the mouth of the hive (0.49).
+        for x,y,r in [(1752,4968,14.5),(1744,4967,8),(1761,4968,7.5),(1758,4957,5),(1760,4949,5)]:
+            oval(draw,x,y,r,EARTH)
+        # The knoll with a crack in it: rock all round a hollow no wider than
+        # a tunnel, closed to the south by three metres of it.
+        rock = [(1836,2953),(1841,2949.5),(1851,2949.5),(1856.5,2953),(1857,2963),(1853,2971),(1846,2973.5),(1839,2971),(1835.5,2963)]
+        draw.polygon(rock,fill=CLIFF)
+        draw.rectangle((1844,2953,1847,2968),fill=EARTH)
         for x,y in [(1510,4370),(1740,4620),(1520,3450),(1750,3210)]:
             oval(draw,x,y,12,EARTH)
             oval(crops,x,y,19,0)
         for x,y in [(1640,4945),(1652,4952),(1665,4938),(1810,4960),
-                    (1825,4950),(1838,4966),(1846,2946)]:
+                    (1825,4950),(1838,4966),(1859,2951)]:
             oval(draw,x,y,5,EARTH)
             oval(crops,x,y,6,0)
         # Rocky arms of the cove, with the path entering from the northeast.

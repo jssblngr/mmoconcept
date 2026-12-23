@@ -1,0 +1,43 @@
+{
+	"about": "The traveller's map (0.55). The picture is the concept painting of Penobay Reach, and fog covers whatever no map of theirs shows. charts: each map someone can own clears one part. The id on the left is used by saves, so never rename one. title and note are what a shop shows. handed is what is said as it changes hands. color is the flat colour that marks its part on art/map/regions.png, which can be repainted in any paint program: white is never fogged and black always is. Each chart has exactly one way to come by it: \"start\": true for what everyone begins with, seller (a resident id) with a price in glints, or given_by (a resident id) for one that comes with their pay. labels: names written on the painting once that chart is owned. place is an id from names.json, at is where the middle of the name goes in the painting's own pixels from its top left, size its letters, water true for blue and slanted, turn degrees to tilt it.",
+	"charts": {
+		"pebblewick": {
+			"title": "Map of Pebblewick",
+			"note": "The village, its bay and the road out.",
+			"color": "#d8a13c",
+			"start": true
+		},
+		"north_farms": {
+			"title": "Orris’s map of North Farms",
+			"note": "Drawn on the back of a bill. The ring is from a mug.",
+			"color": "#6fa04a",
+			"given_by": "host",
+			"handed": "And take this. It’s {ryebarrow}, on the back of a bill. The ring is from a mug. It isn’t a lake. Press N to look at it."
+		},
+		"south_farms": {
+			"title": "Map of South Farms",
+			"note": "The fields south of the village, dyed in onion skin.",
+			"color": "#a8553a",
+			"seller": "reed",
+			"price": 4,
+			"handed": "{sorrelmead}. I walked every lane of it and was shouted at in most. Press N to unfold it."
+		},
+		"moonpool": {
+			"title": "Map of the North Beach",
+			"note": "The long beach, and Moonpool Basin at the end of it.",
+			"color": "#3f7fa6",
+			"seller": "reed",
+			"price": 8,
+			"handed": "{north_beach}, all the way up to {moonpool}. I drew it with sea water, so it’s a little damp at high tide. Press N to unfold it."
+		}
+	},
+	"labels": [
+		{ "chart": "pebblewick", "place": "pebblewick", "at": [178, 688], "size": 21 },
+		{ "chart": "pebblewick", "place": "east_gate", "at": [349, 713], "size": 13 },
+		{ "chart": "north_farms", "place": "ryebarrow", "at": [212, 560], "size": 18 },
+		{ "chart": "north_farms", "place": "heron_steps", "at": [356, 556], "size": 13 },
+		{ "chart": "south_farms", "place": "sorrelmead", "at": [259, 830], "size": 18 },
+		{ "chart": "moonpool", "place": "moonpool", "at": [254, 434], "size": 18, "water": true, "turn": -24 },
+		{ "chart": "moonpool", "place": "north_beach", "at": [176, 474], "size": 13 }
+	]
+}

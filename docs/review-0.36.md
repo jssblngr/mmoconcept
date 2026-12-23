@@ -81,7 +81,7 @@ Do 1 and 2 now. Do 3 *before* drawing the final world, because every hour spent 
 
 **Matches the vision (verified):**
 
-- No markers, minimap or world map. The fall region is coarse and delayed, and finer location is reserved for a Mystic.
+- No markers, minimap or world map. *(Since 0.55 there is [a world map](decisions.md#055--a-map-with-fog-on-it), by the creator’s decision.)* The fall region is coarse and delayed, and finer location is reserved for a Mystic.
 - The healer's contact, Spirit and Health costs, the visible glow on both sides, and the S U S U distress signal arising from sharing.
 - A permanent profession choice. Sharing pays nothing on its own, and veterans can't be fed by shares from rat-killers.
 - A persistent world on the server, with the earlier saves carried over.

@@ -18,7 +18,8 @@ Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props
 | `coastal/` | `pier_section`, `pier_planks`, `rowboat_a`, `rowboat_b`, `fish_rack`, `bridge_wood`, `bridge_stone` |
 | `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `lit_campfire`, `torch`, `wall_torch`, `loom`, `drying_line` (last four 0.44), `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
 | `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound`, `crags` (0.44, laid by the world generator) |
-| `caves/` | `wickless` (0.46, a cave you walk into, built in code; keep it unturned) |
+| `caves/` | `wickless` (0.46, a cave you walk into, built in code; keep it unturned), `hive_mouth` (0.49, the same idea for the hive; keep it unturned) |
+| `hive/` (0.49, our own, sculpted by `tools/hive_art.py` and placed by `game/world/pieces/hive.gd`) | glowworms, fungus, resin, amber, eggs, pillars, husks, roots, spoil and the Queen’s throne. What grows on a wall turns to face away from the nearest one by itself |
 | `wood/` | `stump_a`, `stump_b`, `stump_tall`, `log_thin`, `log_fallen`, `log_stack`, `branches`, `axe_a`, `axe_b`, `hammer` |
 | `trees/` (beside `pine`, `fir`) | `spruce_a`, `spruce_b`, `spruce_c`, `birch_a` |
 | `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `shrub_b`, `seed_spikes`, `dandelions`, `celandine`, `marsh_reeds`, `lily_pad` |

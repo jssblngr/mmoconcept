@@ -301,6 +301,13 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			if frame:
 				snapshot(frame)
 		return
+	if bytes[0]==Protocol.S_WORK:
+		if phase=="world" and online:
+			var works := Protocol.decode_work(bytes,coast.stage.spots)
+			if works:
+				prediction.learn(works)
+				coast.stage.receive(works)
+		return
 	var data = Protocol.read_message(bytes)
 	match bytes[0]:
 		Protocol.S_CHARACTERS:
@@ -381,6 +388,8 @@ func teardown_world():
 	selected = ""
 	if coast.murmurs:
 		coast.murmurs.clear()
+	coast.stage.clear()
+	coast.motion.made = {}
 	lobby.leave()
 	prediction = Prediction.new()
 
@@ -563,6 +572,7 @@ func snapshot(frame: Array):
 			coast.mark_bundle(frame[3][n],[])
 			coast.bundles.back().serial = n
 			coast.placed(coast.bundles.back())
+	coast.settle_finds(frame[10] if frame.size()>10 else {})
 	for name_tag in others.keys():
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()
@@ -590,6 +600,9 @@ func play(heading: Vector2,dt: float):
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
 	for s in f.actors:
 		s.clock += dt
+	# The step may have led through a doorway of the hive.
+	if coast.doorway:
+		coast.doorway.look(coast.seen_at())
 	for other in others.values():
 		other.animate(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset

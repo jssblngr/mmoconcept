@@ -48,6 +48,7 @@ var cert_pem := ""
 var dev := false
 var stop_file := ""
 var gates := {}        # peer -> {"ip","hello","busy","account","since"}
+var refused := {}   # peer -> address, until it has read why and gone
 var sessions := {}     # peer -> Session in the world or choosing a character
 var by_character := {} # character -> peer
 var tokens := {}       # sha256(token) -> {"account": name, "expires": unix}
@@ -245,6 +246,7 @@ static func address_key(ip: String) -> String:
 
 func unlink(peer: int):
 	gates.erase(peer)
+	refused.erase(peer)
 	drops.erase(peer)
 	links.erase(peer)
 
@@ -256,6 +258,7 @@ func arrive(peer: int):
 		same += int(g.ip==ip)
 	for s in sessions.values():
 		same += int(s.ip==ip)
+	same += refused.values().count(ip)
 	if closing>=0 or (same>=6 and not ip in ["127.0.0.1","::1"]):
 		drop(peer,0)
 		return
@@ -266,9 +269,13 @@ func reply(peer: int,message: Dictionary):
 
 func deny(peer: int,code: String,text: String):
 	reply(peer,{"op":"denied","code":code,"text":text})
-	# Each attempt uses a fresh connection. The reply flushes before the drop.
+	# Each attempt uses a fresh connection, and a client hangs up once it has
+	# read the reply. A reply not yet read is lost with the connection, so one
+	# long frame on the player's side must fit in before the drop.
+	if gates.has(peer):
+		refused[peer] = gates[peer].ip
 	gates.erase(peer)
-	drop(peer,30)
+	drop(peer,120)
 
 # The earliest deadline wins, so further messages cannot postpone a drop.
 func drop(peer: int,ticks: int):
@@ -778,6 +785,8 @@ func _physics_process(_dt):
 		for s in sessions.values():
 			if s.who:
 				send_roster(s)
+	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
+	world.making.hurried = false
 	for s in sessions.values():
 		if not s.who or not world.people.has(s.who):
 			continue
@@ -785,7 +794,12 @@ func _physics_process(_dt):
 		if g.changed or g.fight.events:
 			send(s.peer,Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
-			multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			var picture := Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors)
+			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			# The works in sight, in what room the snapshot leaves in one datagram.
+			var works: PackedByteArray = world.making.message(s.who,World.Hands.ROOM-picture.size()) if telling else PackedByteArray()
+			if works:
+				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
 	for g in world.people.values():
 		g.fight.events.clear()
 		g.changed = false
@@ -802,6 +816,10 @@ func housekeeping():
 	for peer in gates.keys():
 		if now-gates[peer].since>40000 and not drops.has(peer):
 			drop(peer,0)
+	for s in sessions.values():
+		if s.who and world.people.has(s.who) and reachable(s.peer):
+			var link: ENetPacketPeer = multiplayer.multiplayer_peer.get_peer(s.peer)
+			world.people[s.who].delay = link.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME)/1000.0
 	var idle_ticks: int = settings.values.idle_minutes*3600
 	for s in sessions.values():
 		if drops.has(s.peer):
@@ -849,6 +867,9 @@ func shutdown(reason: String):
 	log_line("Closing: "+reason)
 	for s in sessions.values():
 		send(s.peer,Protocol.S_CLOSE,["shutdown",reason])
+	world.making.close()
+	for g in world.people.values():
+		world.paid(g)
 	save_all()
 	backup("stop")
 	closing = 45

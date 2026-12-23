@@ -40,7 +40,8 @@ void fragment() {
 	air += vec3(1., .72, .42) * glow * pow(near_sun, 220.) * .55;
 	air = mix(air, vec3(1., .93, .74), smoothstep(.99968, .9998, near_sun) * (1. - night) * step(0., d.y));
 	// Long thin clouds low over the horizon, lit from beneath by a low sun.
-	vec2 c = vec2(atan(d.x, d.z) * 9. + TIME * .004, d.y * 95.);
+	// The angle starts over due south, where the camera never looks.
+	vec2 c = vec2(atan(d.x, -d.z) * 9. + TIME * .004, d.y * 95.);
 	float cloud = drift(c) * .5 + drift(c * vec2(2.3, 1.9) + 11.) * .3 + drift(c * vec2(5.1, 3.7) + 5.) * .2;
 	cloud = smoothstep(.50, .78, cloud) * smoothstep(.004, .03, d.y) * (1. - smoothstep(.16, .40, d.y));
 	vec3 lit = mix(vec3(.93, .94, .95), mix(vec3(.62, .34, .38), vec3(1., .62, .38), pow(near_sun, 14.)), glow);

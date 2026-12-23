@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://qdg0zc8q2q8m0"]
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
-[ext_resource type="PackedScene" uid="uid://kwm6po0gmgpa" path="res://props/village/signpost.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://bqgu8m2r4we2s" path="res://props/trees/birch_a.tscn" id="5_r5"]
@@ -11,14 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="10_r10"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1878513664]
 script = ExtResource("1_r1")
 
 [node name="Props" type="Node3D" parent="." unique_id=314060422]
-
-[node name="Signpost1" type="Node3D" parent="Props" unique_id=1653714016 instance=ExtResource("2_r2")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 32.00, 8.25, -124.00)
 
 [node name="ShrubB1" type="Node3D" parent="Props" unique_id=1837538101 instance=ExtResource("3_r3")]
 transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, 63.62, 6.62, -32.57)
@@ -220,6 +217,10 @@ transform = Transform3D(0.24494, 0, -1.06096, 0, 1.08887, 0, 1.06096, 0, 0.24494
 
 [node name="PittedBoulder2" type="Node3D" parent="Props" unique_id=1313851083 instance=ExtResource("9_r9")]
 transform = Transform3D(0.59331, 0, 0.75941, 0, 0.96370, 0, -0.75941, 0, 0.59331, 69.21, 9.12, -145.07)
+
+[node name="NorthFarmsSign" type="Node3D" parent="Props" unique_id=892348660 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 21.00, 8.28, -122.00)
+arms = Array[String](["pebblewick 204 1", "north_beach 219 2", "heron_steps 29 shut"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=1706918470]
 

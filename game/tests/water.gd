@@ -33,6 +33,10 @@ func run():
 	feet(scene)
 	boats(scene)
 	pier(scene)
+	surface(scene)
+	secret(scene)
+	moon(scene)
+	fish(scene)
 	scene.queue_free()
 	await process_frame
 	print("Water failures ",failures)
@@ -41,6 +45,7 @@ func run():
 # sea.gd repeats the shader's surface. Its numbers must be the shader's.
 func same_numbers():
 	var text := FileAccess.get_file_as_string("res://art/water.gdshaderinc")
+	check("min(out_ * .078 + out_ * out_ * .0009, 4.2)" in text and "1.35 * (1. - exp(-out_ * .22))" in text,"the bed is laid the same in sea.gd and the shader")
 	for name in ["OMEGA","LOW","RANGE","FLOOD","SHELF","RUNUP"]:
 		var find := RegEx.create_from_string("const float %s = (-?[0-9.]+);" % name).search(text)
 		check(find!=null and is_equal_approx(find.get_string(1).to_float(),(Sea as Script).get_script_constant_map()[name]),"%s is the same in sea.gd and the shader" % name)
@@ -188,3 +193,124 @@ func pier(scene):
 	check(is_equal_approx(last,deck),"the landing is level with the pier")
 	check(scene.motion.clear_spot(Vector2(1289,3931)) and scene.motion.clear_spot(Vector2(1289,3925)),"both ends of the landing can be stood on")
 	check(not scene.motion.clear_spot(Vector2(1319.2,3930.3)) and not scene.motion.clear_spot(Vector2(1320.4,3925.8)),"nobody climbs its sides from the beach")
+
+# 0.54: a clear skin over a bed. One material for all of it, only where there is
+# water, and the pictures it reads come in as they were painted.
+func surface(scene):
+	var skins := 0
+	var dry := 0
+	var patches := 0
+	for tile in scene.stream.shown.values():
+		for skin in tile.find_children("Water_*","MeshInstance3D",true,false):
+			skins += 1
+			check(skin.material_override==Ground.surface(),"all water shares one material")
+			check(skin.mesh.get_surface_count()==1 and skin.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,"and casts no shadow")
+		patches += tile.find_children("Patch_*","MeshInstance3D",true,false).size()
+	dry = patches-skins
+	print("Water lies over %d of %d patches round the pier" % [skins,patches])
+	check(skins>0 and dry>0,"there is a surface where there is water, and only there (%d wet, %d dry)" % [skins,dry])
+	var foam: Image = load("res://art/foam.png").get_image()
+	check(foam.has_mipmaps() and not foam.is_compressed(),"foam.png keeps its mipmaps and is never compressed into blocks")
+	var wet := 0
+	for tile in scene.stream.shown.values():
+		for node in tile.find_children("WestPier*","Node3D",true,false):
+			wet += int(node.get_node("Built").material_overlay!=null)
+	check(wet==2,"the pier's piles fade with depth (%d)" % wet)
+
+# The water is clear now, and Moonpool's causeway must still be a secret.
+func secret(scene):
+	var view = scene.lagoon_view
+	view.show_state([0,0.0,false,false],.1)
+	var parts: Array = [view.bar]+view.steps
+	check(parts.all(func(part): return not part.visible),"a shut causeway cannot be seen by looking down")
+	view.show_state([3,.1,false,false],.1)
+	var top: float = view.bar.position.y+.2
+	check(view.bar.visible and top<view.surface-1.25,"it starts from under the bed (%.2f m down)" % (view.surface-top))
+	view.show_state([3,1.0,true,false],.1)
+	check(absf(view.bar.position.y+.02-view.surface)<.001,"and stands where it always stood once open")
+	view.show_state([0,0.0,false,false],.1)
+
+# The moon in the water is inside the ordinary view at its highest, whichever
+# way the view is turned, and follows the clock.
+func moon(scene):
+	var sea = scene.sea
+	scene.clock.moon = 14.0
+	scene.vista.lift = 0.0
+	scene.light.shelter = 0.0
+	for view in scene.VIEWS.size():
+		scene.view_index = view
+		var ahead := Basis.from_euler(Vector3(deg_to_rad(-scene.motion.PITCH),deg_to_rad(scene.VIEWS[view]),0))
+		for hour in [22.0,0.0,2.0]:
+			var m: Vector4 = sea.moon_seen(hour)
+			# What the eye must look along to see it in flat water.
+			var look: Vector3 = ahead.inverse()*Vector3(m.x,-m.y,m.z)
+			var up := rad_to_deg(atan2(look.y,-look.z))
+			var side := rad_to_deg(atan2(look.x,-look.z))
+			check(m.w>.5 and absf(up)<11 and absf(side)<19,"a full moon shows in the water at %d, view %d (%.0f up, %.0f across)" % [hour,view,up,side])
+	check(sea.moon_seen(12.0).w<.01,"and not at noon")
+	scene.clock.moon = 0.0
+	check(sea.moon_seen(0.0).w<.01,"nor a new moon at midnight, which is under the world")
+	scene.clock.moon = 14.0
+
+# Fish keep to water that suits them, under the surface and over the bed, and
+# make off when someone comes.
+func fish(scene):
+	var sea = scene.sea
+	var life = sea.fish
+	var most := 0
+	for place in [["the beach",Vector2(1301,3880),"smelt"],["the Wend",Vector2(2080,3640),"trout"],["Moonpool",Vector2(1240,5941),"carp"]]:
+		scene.motion.point = place[1]
+		scene.motion.ensure_at(place[1])
+		life.shoals.clear()
+		life._clock = 9.0
+		var kinds := {}
+		var out := 0
+		var high := 0
+		for i in 900:
+			sea.seconds = i/30.0
+			life.advance(15.0,1.0/30)
+			most = maxi(most,life.school.visible_instance_count)
+			if i%30:
+				continue
+			for shoal in life.shoals.values():
+				if shoal==null:
+					continue
+				kinds[shoal.kind] = true
+				for one in shoal.fish:
+					var w: Vector4 = sea.chart_at(one.at)
+					out += int(w.z<1.0 or w.w<-.2)
+					var level: float = sea.height(one.at) if w.w>.02 else scene.motion.map.height(one.at)
+					high += int(one.y>level-.04 or one.y<level-sea.bed(w)-1.2)
+		check(kinds.has(place[2]),"%s live at %s (%s)" % [place[2],place[1],kinds.keys()])
+		check(out==0,"no fish at %s strays aground or into the rapids (%d)" % [place[0],out])
+		check(high==0,"and none leaves the water (%d)" % high)
+	check(most>8 and most<=life.MOST,"a few at a time (%d)" % most)
+	# Walk up to one.
+	var shoal = life.shoals.values().filter(func(s): return s!=null)[0]
+	var was: Vector2 = shoal.at
+	scene.motion.point = was+Vector2(1.5,0)
+	for i in 45:
+		life.advance(15.0,1.0/30)
+	check(shoal.at.distance_to(scene.motion.point)>3.0,"they make off from a traveller (%.1f m)" % shoal.at.distance_to(scene.motion.point))
+	# Where people fish, every fish they see is one they can catch.
+	var Hands = load("res://making/hands.gd")
+	var waters: Array = Hands.listed().filter(func(place): return place.kind=="fishing")
+	check(waters.size()>1,"there are places to fish (%d)" % waters.size())
+	var strays := 0
+	for place in waters:
+		var stand := Vector2(place.stand[0],place.stand[1])
+		for x in range(-60,61,2):
+			for y in range(-60,61,2):
+				var p := stand+Vector2(x,y)
+				if life.kind_at(p)=="" and not life.fits("smelt",p) and not life.fits("trout",p):
+					continue
+				for bank in place.tuning.banks:
+					for post in bank:
+						strays += int(p.distance_to(Vector2(post[0],post[1]))<=place.tuning.far+2)
+				for d in place.tuning.decks:
+					strays += int(Rect2(d[0],d[1],d[2]-d[0],d[3]-d[1]).grow(place.tuning.far+2).has_point(p) and p.distance_to(Vector2(clampf(p.x,d[0],d[2]),clampf(p.y,d[1],d[3])))<=place.tuning.far+2)
+				for stock in place.tuning.stock:
+					for post in stock.get("path",[])+stock.get("homes",[]):
+						strays += int(p.distance_to(Vector2(post[0],post[1]))<=5)
+	check(strays==0,"and none of these fish within a cast of them (%d)" % strays)
+	check(life.kind_at(Vector2(2047,3657))=="" and life.kind_at(Vector2(1441,3932))=="","none in the rapids or on land")

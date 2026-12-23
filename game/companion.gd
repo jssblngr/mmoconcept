@@ -54,7 +54,8 @@ func animate(coast,dt):
 	if samples.size()>1:
 		point = point.lerp(samples[1][1][0],elapsed/(samples[1][0]-samples[0][0]))
 	var storey: int = row[26]
-	visible = point.distance_to(coast.motion.point)<35 and coast.motion.map.connected(point,storey,coast.motion.point,coast.motion.storey)
+	var place: Vector2 = coast.doorway.seen(point) if coast.doorway else point
+	visible = place.distance_to(coast.motion.point)<35 and coast.motion.map.connected(point,storey,coast.motion.point,coast.motion.storey)
 	if not visible:
 		return
 	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
@@ -62,6 +63,8 @@ func animate(coast,dt):
 		var ground := spot.y
 		spot.y += coast.sea.footing(point,ground)
 		coast.sea.wade(self,point,ground)
+	if coast.doorway:
+		spot += coast.doorway.lift(point)
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:

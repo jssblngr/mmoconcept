@@ -147,7 +147,7 @@ func run():
 	# bonus for a creature above them: 50).
 	var fresh_gain: int = Wardrobe.new().gain_for(spider.definition)
 	check(not spider.health and a.book.practice==fresh_gain and b.book.practice==fresh_gain and c.book.practice==0,"contributors")
-	check(a.book.lessons.Endurance==fresh_gain and a.fight.player.vitality==108,"advancement")
+	check(a.book.lessons.Endurance==fresh_gain and absf(a.fight.player.vitality-102.98)<.01,"advancement")
 	w.leave("Mara")
 	var path = a.book.file
 	var saved = FileAccess.get_file_as_string(path)
@@ -173,7 +173,8 @@ func run():
 	w.leave("Mara")
 	for s in w.habitat.actors:
 		s.health = 0
-		s.dead_time = s.definition.respawn-.01
+		# The Queen's timer runs over by up to its spread (0.49).
+		s.dead_time = s.definition.respawn*(1+s.definition.get("respawn_spread",0.0))-.01
 	w.step()
 	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
 	for ms in [0,50,100,150,225]:

@@ -35,12 +35,12 @@ func _initialize():
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
 		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
-	switch.keycode = KEY_N
+	switch.keycode = KEY_J
 	var cast: Array = scene.Painted.CAST.keys()+[""]
 	for id in cast+["fen_f"]:
 		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
 		scene._unhandled_input(switch)
-		check(scene.hero.painted==id and scene.panel.actor.painted==id,"N mirror "+id)
+		check(scene.hero.painted==id and scene.panel.actor.painted==id,"J mirror "+id)
 		if scene.hero.hood_cloth:
 			var lift := InputEventKey.new()
 			lift.keycode = KEY_H
@@ -49,10 +49,24 @@ func _initialize():
 				scene._unhandled_input(lift)
 				for figure in [scene.hero,scene.panel.actor]:
 					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
-		check(scene.hero.attire==clothes and scene.hero.body=="human","N keeps clothes and body "+id)
+		if id in ["dwarf_f","fen_m"]:
+			# Shift+G swaps to equipped gear, [ and ] try skin and hair, all in the mirror too.
+			for figure in [scene.hero,scene.panel.actor]:
+				check(not figure.geared and figure.skin_shade=="","painted look first "+id)
+			press(scene,KEY_G,true)
+			press(scene,KEY_BRACKETLEFT)
+			press(scene,KEY_BRACKETRIGHT)
+			press(scene,KEY_BACKSLASH)
+			for figure in [scene.hero,scene.panel.actor]:
+				check(figure.geared and figure.skin_shade!="","gear and skin "+id)
+				check(figure.face_shape!="" and figure.skeleton.get_node("Outfit").mesh!=figure.skeleton.get_node("Outfit").get_meta("painted_face"),"face "+id)
+				check((figure.hair_shade!="")==(not scene.Painted.shades(id,"Hair").is_empty()),"hair "+id)
+			press(scene,KEY_G,true)
+			check(not scene.hero.geared,"Shift+G returns to the painted outfit "+id)
+		check(scene.hero.attire==clothes and scene.hero.body=="human","J keeps clothes and body "+id)
 	switch.shift_pressed = false
 	scene._unhandled_input(switch)
-	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"N returns to the standard human")
+	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"J returns to the standard human")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
@@ -224,3 +238,10 @@ func check_hill_view(scene):
 	check(scene.vista._edges.mesh!=null,"streamed perimeter meets distant ground")
 	scene.stream.update(Vector2(1440,3936))
 	check(not scene.stream.shown.has(key) and mask.get_pixel(key.x,row).r==0,"evicted beach returns to distant terrain")
+
+func press(scene, code: int, shifted := false):
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.pressed = true
+	key.shift_pressed = shifted
+	scene._unhandled_input(key)

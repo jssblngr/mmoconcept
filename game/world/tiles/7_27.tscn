@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="15_r15"]
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="16_r16"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="17_r17"]
+[ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=1592225099]
 script = ExtResource("1_r1")
@@ -202,6 +203,10 @@ transform = Transform3D(-0.71865, 0, -0.64707, 0, 0.96703, 0, 0.64707, 0, -0.718
 
 [node name="PittedBoulder4" type="Node3D" parent="Props" unique_id=70553957 instance=ExtResource("13_r13")]
 transform = Transform3D(-0.70789, 0, 1.13285, 0, 1.33584, 0, -1.13285, 0, -0.70789, 172.92, 37.02, -54.45)
+
+[node name="BluffSign" type="Node3D" parent="Props" unique_id=827172018 instance=ExtResource("sign")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 115.00, 37.46, -60.00)
+arms = Array[String](["ryebarrow 147 2", "moonpool 289 3", "pebblewick 147 4"])
 
 [node name="Markers" type="Node3D" parent="." unique_id=519683226]
 
