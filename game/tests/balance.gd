@@ -142,7 +142,7 @@ func stand(role: String,ranks: Dictionary,seeds:=6,lesson:=11.0) -> float:
 			p.balance = p.capacity
 			e.rng.seed = i*7+3
 			var s := Encounter.Creature.new(form,Vector2(0,2))
-			e.actors.append(s)
+			e.add(s)
 			e.spiders.append(s)
 			for t in 60*600:
 				e.step(e.motion.point.direction_to(s.point),true,DT)
@@ -601,6 +601,8 @@ func nips():
 	var w = at.w
 	var s = at.s
 	var kit = w.people.Kit
+	# Up and about, as anything that bites is.
+	w.habitat.waken([s.point])
 	s.alert = true
 	var bites := 0
 	while not s.bites.has("Kit") and bites<30:
@@ -640,7 +642,7 @@ func years():
 	for d in map.dens:
 		if d.get("variant",""):
 			# A mixed den ("field_hare: 5, jack_hare: 1") counts as its usual one.
-			dens.get_or_add(d.variant.get_slice(",",0).get_slice(":",0).strip_edges(),[]).append([d.at.distance_to(map.font_point()),d.count])
+			dens.get_or_add(d.variant.get_slice(",",0).get_slice(":",0).strip_edges(),[]).append([way_to(d.at,map.font_point()),d.count])
 	var hourly := {}
 	print("| Ranks | "+" | ".join(COMPANIES.keys())+" | (experience an hour while hunting, and where) |")
 	print("|---:|"+"---:|".repeat(COMPANIES.size())+"---|")
@@ -676,9 +678,21 @@ func years():
 		check(healing[i]>=typical[i]*.75 and healing[i]<=typical[i]*1.25,"the two paths keep pace (%d and %d after %d hours)" % [typical[i],healing[i],HOURS[i]])
 	check(typical[8]>=typical[5]*1.25,"five years on they're still learning (%d)" % typical[8])
 
+# Metres from the font to a den. The hive's floors lie far to the east on the
+# map, but the way there is by its mouth in the North Farms (0.56).
+const MOUTH := Vector2(1757,4946)
+const FLOOR := Vector2(12486,3874)
+
+func way_to(at: Vector2,font: Vector2) -> float:
+	if at.x>12000:
+		return font.distance_to(MOUTH)+FLOOR.distance_to(at)
+	return font.distance_to(at)
+
 func hunt(roles: Array,total: int,id: String,where: Array) -> Dictionary:
 	where.sort()
-	var middle: Array = where[where.size()/2]
+	# A round goes to the eight nearest (0.56). Before, one more den at the far
+	# end of the region made every hunt of its kind a longer walk.
+	var middle: Array = where[mini(8,where.size())/2]
 	var form: Dictionary = Encounter.FORMS[id]
 	var members := roles.map(func(r): return [r,spread(r,"wayfarer" if roles==["Healer"] else "even",total)])
 	var worth := 0.0

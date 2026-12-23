@@ -297,7 +297,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"Beach5_19m","creature":"seal","count":4,"at":[1119.5,3680.5],"variant":"grey_seal"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

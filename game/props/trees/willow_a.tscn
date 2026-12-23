@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c1d5tpuxc02t3"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_co5x8"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_5u083"]
+[ext_resource type="PackedScene" uid="uid://7ft2evq5w2nc" path="res://art/props/trees/willow_a.glb" id="3_bxdul"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_8ugsq"]
+
+[node name="WillowA" type="Node3D" unique_id=840425287]
+script = ExtResource("1_co5x8")
+surface = ExtResource("2_5u083")
+
+[node name="Model" parent="." unique_id=1825590761 instance=ExtResource("3_bxdul")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_8ugsq")]
+radius = 0.72

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ml7utj9f0jbd3"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" uid="uid://cf830ssrgyofn" path="res://props/grey/bridge.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://lg12z7gwr5f00" path="res://props/village/torch.tscn" id="3_r3"]
+[ext_resource type="PackedScene" uid="uid://bpu3rbckemy40" path="res://props/village/campfire.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://ctcqp1u6r86jb" path="res://props/village/stool.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="6_r6"]
+[ext_resource type="PackedScene" uid="uid://btkx55mj4kyhh" path="res://props/village/tent_a.tscn" id="7_r7"]
+[ext_resource type="PackedScene" uid="uid://d2tvaq3lwqmf5" path="res://props/village/tent_b.tscn" id="8_r8"]
+[ext_resource type="PackedScene" uid="uid://b4s7jpqja3wib" path="res://props/goods/crate_a.tscn" id="9_r9"]
+[ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="10_r10"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="12_r12"]
+
+[node name="Tile" type="Node3D" unique_id=49510539]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1144541765]
+
+[node name="SaintJonnsBridge5" type="Node3D" parent="Props" unique_id=258536758 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 19.00, 0.50, -184.00)
+length = 37.97
+width = 5.6
+
+[node name="SaintJonnsBridge6" type="Node3D" parent="Props" unique_id=873352805 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 57.00, 0.50, -184.00)
+length = 37.97
+width = 5.6
+
+[node name="SaintJonnsBridge7" type="Node3D" parent="Props" unique_id=1708686752 instance=ExtResource("2_r2")]
+transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000, 95.00, 0.50, -184.00)
+length = 37.97
+width = 5.6
+
+[node name="Torch1" type="Node3D" parent="Props" unique_id=515881807 instance=ExtResource("3_r3")]
+transform = Transform3D(0.82708, 0, -0.56208, 0, 1.00000, 0, 0.56208, 0, 0.82708, 118.00, 0.01, -189.40)
+
+[node name="Torch2" type="Node3D" parent="Props" unique_id=125448841 instance=ExtResource("3_r3")]
+transform = Transform3D(-0.79016, 0, 0.61291, 0, 1.00000, 0, -0.61291, 0, -0.79016, 118.00, 0.00, -178.60)
+
+[node name="Campfire1" type="Node3D" parent="Props" unique_id=1671222955 instance=ExtResource("4_r4")]
+transform = Transform3D(1.30000, 0, 0.00000, 0, 1.30000, 0, -0.00000, 0, 1.30000, 140.00, 0.03, -164.00)
+
+[node name="Stool1" type="Node3D" parent="Props" unique_id=1241883745 instance=ExtResource("5_r5")]
+transform = Transform3D(1.10000, 0, 0.00000, 0, 1.10000, 0, -0.00000, 0, 1.10000, 139.16, 0.04, -166.46)
+
+[node name="StumpA1" type="Node3D" parent="Props" unique_id=265269327 instance=ExtResource("6_r6")]
+transform = Transform3D(0.27362, 0, 0.75175, 0, 0.80000, 0, -0.75175, 0, 0.27362, 137.67, 0.02, -162.85)
+
+[node name="Stool2" type="Node3D" parent="Props" unique_id=392974720 instance=ExtResource("5_r5")]
+transform = Transform3D(-0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, -0.84265, 141.44, 0.04, -161.84)
+
+[node name="TentA1" type="Node3D" parent="Props" unique_id=1112415170 instance=ExtResource("7_r7")]
+transform = Transform3D(0.99632, 0, 1.18737, 0, 1.55000, 0, -1.18737, 0, 0.99632, 135.25, 0.02, -167.99)
+
+[node name="TentB1" type="Node3D" parent="Props" unique_id=861307878 instance=ExtResource("8_r8")]
+transform = Transform3D(-0.58064, 0, 1.43713, 0, 1.55000, 0, -1.43713, 0, -0.58064, 134.25, 0.01, -161.68)
+
+[node name="CrateA1" type="Node3D" parent="Props" unique_id=1820123488 instance=ExtResource("9_r9")]
+transform = Transform3D(1.12763, 0, 0.41042, 0, 1.20000, 0, -0.41042, 0, 1.12763, 144.40, 0.08, -165.20)
+
+[node name="BarrelA1" type="Node3D" parent="Props" unique_id=1486543069 instance=ExtResource("10_r10")]
+transform = Transform3D(0.77135, 0, 0.91925, 0, 1.20000, 0, -0.91925, 0, 0.77135, 144.90, 0.09, -166.60)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=12924490 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bramble_a", "plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "plants/seed_spikes", "plants/shrub_b", "rocks/mossy_rock_e", "trees/alder_a", "trees/birch_b", "trees/oak_a", "trees/oak_b", "trees/snag_b", "trees/willow_a")
+things = PackedFloat32Array(7, 90.0, -0.04, 59.1, 233, 1.17, 7, 85.5, -0.04, 37.6, 306, 0.84, 8, 86.4, -0.03, 27.4, 93, 0.94, 12, 69.0, -0.04, 4.3, 154, 0.91, 7, 78.7, -0.01, 5.4, 326, 1.10, 7, 64.8, -0.03, -7.5, 117, 1.11, 11, 65.0, -0.03, -12.7, 199, 0.85, 11, 72.5, 0.01, -12.6, 316, 1.03, 8, 86.5, 0.50, -31.2, 106, 0.83, 11, 52.0, -0.02, -45.2, 24, 0.82, 11, 53.9, 0.05, -58.7, 2, 1.08, 10, 93.9, 2.26, -74.3, 27, 1.01, 9, 92.0, 2.25, -78.8, 119, 1.04, 4, 93.6, -0.04, 53.0, 234, 1.11, 5, 84.5, 0.17, -11.5, 177, 1.39, 0, 84.6, 0.90, -50.4, 214, 0.99, 5, 55.5, 0.21, -75.5, 88, 1.24, 0, 84.9, 1.58, -74.9, 30, 1.05, 6, 89.9, -0.04, 90.9, 77, 0.95, 2, 78.3, -0.04, 54.3, 45, 1.31, 1, 72.6, -0.04, 35.7, 245, 0.91, 2, 69.3, -0.04, 17.5, 186, 0.89, 1, 65.8, -0.04, 10.1, 61, 1.37, 2, 68.1, -0.04, 9.1, 86, 0.87, 1, 67.7, -0.04, 4.4, 139, 1.24, 3, 54.9, -0.04, -24.3, 45, 1.02, 1, 46.3, -0.04, -34.2, 262, 1.27, 6, 47.0, -0.04, -39.0, 337, 1.16)
+
+[node name="Markers" type="Node3D" parent="." unique_id=832747224]
+
+[node name="RegJonnsBridge2" type="Node3D" parent="Markers" unique_id=812108610 instance=ExtResource("12_r12")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 126.00, 0.02, -184.00)
+region = "jonns_bridge"

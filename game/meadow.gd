@@ -1,60 +1,109 @@
 extends Node3D
 
-# Grass, flowers and leafy sprigs on the open ground around the traveller
-# (0.43). Client only and only for show: nothing here blocks, hides loot or
-# is known to the server. The same ground always grows the same plants.
+# What grows on open ground around the traveller: turf and flowers in the
+# meadows, ferns and saplings in broadleaf woods, moss and mushrooms under
+# spruce, sedge and cattails in the marsh, heather on the heath, marram by the
+# sea. Client only and only for show: nothing here blocks, hides loot or is
+# known to the server. The same ground always grows the same plants.
 #
 # Plants are laid a cell at a time in the background, a few milliseconds a
-# frame, and drawn as one batch per cell: a dozen or so in view. They use the painted sprays the pines around the old
-# Kettlewick used (art/sprays.png).
+# frame, and drawn as one batch per cell. Each plant is a tuft of up to three
+# painted cards (art/flora/undergrowth.png, tools/flora/paint_undergrowth.py).
+# Which region a place belongs to comes from world/biome.png, as in the
+# ground's own shader.
 
 const Ground = preload("res://world/ground.gd")
-const CELL := 20.0
+const Harvest = preload("res://world/harvest.gd")
+const CELL := 16.0           # a twelfth of a tile, so a cell lies in one tile
 const REACH := 60.0
-const PER_CELL := 760        # places tried in each cell
+const PER_CELL := 900        # places tried in each cell
 const WORN := 9.0            # m round a den where creatures have trodden it down
 const LOW := 16              # what plants lie down round, at once
 const LOW_WIDE := 1.7        # m
 const BUDGET := 2200         # microseconds a frame spent laying plants
 const RUSH := 9000           # while the ground right here is still bare
-# Atlas columns and rows (art.md): blades, white, violet and gold flowers;
-# then russet and bright leaves (the ivy and dark ones read as holes here).
-const BLADES := Vector2i(0,0)
-const FLOWERS := [Vector2i(1,0),Vector2i(2,0),Vector2i(3,0)]
-const LEAVES := [Vector2i(2,1),Vector2i(0,1),Vector2i(2,1)]
+const POSTS := 9             # heights along a cell, one every 2 m
+# Each plant: column and row on the sheet, lowest and highest (m), width to
+# height, how far its three cards spread (m, 0 for a single card), and how
+# often it comes up beside its neighbours in the list.
+const TURF := [[0,0,.34,.58,1.15,.34,6.0],[1,0,.28,.48,1.35,.38,6.0],[3,0,.16,.26,1.6,.26,.8]]
+const FLOWERS := [[4,0,.46,.66,1.0,.30,1.0],[5,0,.52,.78,1.0,.26,1.0],[6,0,.42,.62,1.0,.30,1.0],[7,0,.50,.74,1.0,.28,1.0],[0,1,.44,.64,1.0,.28,1.0],[2,1,.36,.52,1.0,.30,1.0],[1,1,.46,.64,1.0,.24,1.0]]
+const HAY := [[2,0,.60,.88,.95,.30,1.0]]
+const BROADLEAF := [[3,1,.50,.92,1.35,.0,3.4],[4,1,.46,.86,1.35,.0,3.0],[5,1,.55,1.15,1.0,.0,1.7],[6,1,.24,.42,1.45,.22,2.4],[1,0,.22,.40,1.4,.36,4.6],[7,1,.20,.34,1.1,.0,.35],[4,0,.36,.50,1.0,.24,.5]]
+const SPRUCE := [[0,2,.30,.52,2.0,.0,4.4],[1,2,.34,.50,1.7,.0,1.8],[3,1,.40,.74,1.35,.0,1.5],[2,2,.55,1.30,.82,.0,.55],[3,2,.18,.30,1.1,.0,.30],[7,1,.18,.32,1.1,.0,.40],[2,3,.30,.50,1.25,.22,1.3],[5,3,.22,.38,1.3,.30,1.0]]
+const MARSH := [[4,2,.60,1.02,1.0,.38,5.4],[5,2,.44,.78,1.2,.42,4.2],[7,2,.52,.80,1.0,.30,.9],[6,0,.40,.58,1.0,.26,.35],[0,2,.26,.40,2.0,.0,.8]]
+const REEDS := [[6,2,1.10,1.60,.80,.30,1.0],[4,2,.80,1.15,.9,.34,.7]]
+const HEATH := [[0,3,.34,.58,1.35,.30,3.8],[1,3,.30,.50,1.35,.30,1.6],[2,3,.26,.44,1.3,.26,1.2],[5,3,.32,.54,1.2,.34,2.8],[7,3,.24,.36,1.6,.0,.5],[6,3,.48,.80,.95,.0,.18]]
+const DUNE := [[3,3,.60,.98,1.0,.34,3.0],[4,3,.44,.74,1.15,.36,2.4]]
+const LANE := [[1,0,.16,.30,1.5,.26,3.0],[3,0,.12,.20,1.6,.18,1.0],[7,3,.20,.32,1.6,.0,.6]]
+const STONY := [[7,3,.26,.42,1.6,.0,1.0]]
 
 var coast
 var cells := {}              # Vector2i -> MultiMeshInstance3D
 var waiting: Array[Vector2i] = []
 var job := {}
 var look := ShaderMaterial.new()
-var card := ArrayMesh.new()
+var card := tuft()
 var drift := FastNoiseLite.new()
 var patchy := FastNoiseLite.new()
+var biome: Image             # which region each 8 m belongs to
+var trees: ShaderMaterial    # thins whatever stands before the traveller
 var near_by := []            # creatures close enough to clear plants for
 var _look_again := 0
 var rooms := []              # building footprints: [inverse transform, half size]
 var idle := DisplayServer.get_name()=="headless"    # nothing to see; tests wake it
 var _here := Vector2i(1<<20,0)
+var _odds := {}
 
 func build(owner_coast):
 	coast = owner_coast
 	look.shader = preload("res://art/meadow.gdshader")
-	look.set_shader_parameter("atlas",preload("res://art/sprays.png"))
+	look.set_shader_parameter("atlas",preload("res://art/flora/undergrowth.png"))
 	look.set_shader_parameter("reach",REACH-3.0)
-	# A card standing on its lower edge.
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3(-.5,0,0),Vector3(.5,0,0),Vector3(.5,1,0),Vector3(-.5,1,0)])
-	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([Vector2(0,.94),Vector2(1,.94),Vector2(1,0),Vector2(0,0)])
-	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0,1,2,0,2,3])
-	card.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	for list in [TURF,FLOWERS,HAY,BROADLEAF,SPRUCE,MARSH,REEDS,HEATH,DUNE,LANE,STONY]:
+		var total := 0.0
+		for plant in list:
+			total += plant[6]
+		_odds[list] = total
 	drift.seed = 41
 	drift.frequency = .035
 	patchy.seed = 97
 	patchy.frequency = .11
 	coast.stream.coverage_changed.connect(gather)
 	gather()
+
+# Three cards, each standing on its lower edge. UV2 tells them apart.
+static var _tuft: ArrayMesh
+static func tuft() -> ArrayMesh:
+	if _tuft:
+		return _tuft
+	_tuft = ArrayMesh.new()
+	var points := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var which := PackedVector2Array()
+	var index := PackedInt32Array()
+	for k in 3:
+		for corner: Vector2 in [Vector2(-.5,0),Vector2(.5,0),Vector2(.5,1),Vector2(-.5,1)]:
+			points.append(Vector3(corner.x,corner.y,0))
+			uvs.append(Vector2(corner.x+.5,1.0-corner.y))
+			which.append(Vector2(k,0))
+		for i in [0,1,2,0,2,3]:
+			index.append(k*4+i)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = which
+	arrays[Mesh.ARRAY_INDEX] = index
+	_tuft.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return _tuft
+
+# What only a seen meadow needs, read when it first grows.
+func wake():
+	biome = Ground.biome_map().get_image()
+	if biome.is_compressed():
+		biome.decompress()
+	trees = load("res://art/flora/trees.tres")
 
 # Where floors are laid, so nothing grows through them.
 func gather():
@@ -86,7 +135,12 @@ func indoors(p: Vector3) -> bool:
 func advance(point: Vector2,standing: Vector3):
 	if idle:
 		return
+	if not biome:
+		wake()
 	look.set_shader_parameter("walker",standing)
+	trees.set_shader_parameter("walker",standing)
+	if Harvest.look:
+		Harvest.look.set_shader_parameter("walker",standing)
 	lie_low(point)
 	var here := Vector2i((point/CELL).floor())
 	if here!=_here:
@@ -109,7 +163,7 @@ func lie_low(point: Vector2):
 	_look_again -= 1
 	if _look_again<=0:
 		_look_again = 15
-		near_by = coast.fight.actors.filter(func(c): return c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
+		near_by = coast.fight.roster.list.filter(func(c): return c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
 		near_by.sort_custom(func(a,b): return a.point.distance_squared_to(point)<b.point.distance_squared_to(point))
 	var spots := PackedVector4Array()
 	for b in coast.bundles:
@@ -120,6 +174,8 @@ func lie_low(point: Vector2):
 			spots.append(Vector4(c.point.x,-c.point.y,LOW_WIDE,0))
 	spots.resize(LOW)
 	look.set_shader_parameter("low",spots)
+	if Harvest.look:
+		Harvest.look.set_shader_parameter("low",spots)
 
 # The nearest waiting cell whose tiles are placed: before that there is no
 # telling where its houses stand.
@@ -159,25 +215,114 @@ func begin(cell: Vector2i):
 	rng.seed = hash(cell)
 	var centre := (Vector2(cell)+Vector2.ONE*.5)*CELL
 	var worn: Array = coast.motion.map.dens.map(func(d): return d.at).filter(func(at): return at.distance_to(centre)<CELL+WORN)
-	job = {"cell":cell,"rng":rng,"tried":0,"plants":[],"worn":worn}
+	var key: Vector2i = coast.motion.map.key_at(centre)
+	var tile = coast.motion.map.ensure_chunk(key)
+	# Heights every 2 m; between them the ground is as good as flat.
+	var heights := PackedFloat32Array()
+	if tile:
+		for y in POSTS:
+			for x in POSTS:
+				heights.append(coast.land.ground((cell.x*CELL)+x*2.0,(cell.y*CELL)+y*2.0))
+	job = {"cell":cell,"rng":rng,"tried":0 if tile else PER_CELL,"plants":PackedFloat32Array(),"worn":worn,"heights":heights,
+		"kinds":tile.kinds if tile else PackedByteArray(),"corner":coast.motion.map.origin(key),"shut":shut(cell,tile) if tile else PackedByteArray(),"wild":false,"tidal":false}
+	# Most cells are plain meadow or well inland, and need not ask each time.
+	for y in 5:
+		for x in 5:
+			var p := Vector2(cell)*CELL+Vector2(x,y)*4.0
+			if x%2==0 and y%2==0 and region_at(p)!=Color(0,0,0,0):
+				job.wild = true
+			if not job.tidal and coast.sea and coast.sea.floods(p):
+				job.tidal = true
+
+# Where something solid stands in a cell, half a metre to a byte, so that
+# laying a plant takes one look instead of a search.
+const SHUT := 32
+func shut(cell: Vector2i,tile) -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(SHUT*SHUT)
+	var motion = coast.motion
+	var corner := Vector2(cell)*CELL
+	motion.ensure_at(corner+Vector2.ONE)
+	var seen := {}
+	var span := 4.0
+	for y in range(0,int(CELL/span)+1):
+		for x in range(0,int(CELL/span)+1):
+			var p := corner+Vector2(x,y)*span
+			for o: Vector3 in motion.near(p):
+				seen[o] = Rect2(o.x-o.z,o.y-o.z,o.z*2,o.z*2)
+			for s: AABB in motion.lines.get(motion.cell_at(p),[]):
+				var a := Vector2(s.position.x,s.position.y)
+				seen[s] = Rect2(a,Vector2.ZERO).expand(Vector2(s.size.x,s.size.y)).grow(s.position.z)
+	for wall: Rect2 in motion.walls:
+		if wall.intersects(Rect2(corner,Vector2.ONE*CELL)):
+			seen[wall] = wall
+	for plan in tile.buildings:
+		if plan.bounds.intersects(Rect2(corner,Vector2.ONE*CELL)):
+			seen[plan] = plan.bounds
+	for thing in seen:
+		var area: Rect2 = seen[thing]
+		var lo := ((area.position-corner)*2.0).floor()
+		var hi := ((area.end-corner)*2.0).floor()
+		for y in range(maxi(int(lo.y),0),mini(int(hi.y),SHUT-1)+1):
+			for x in range(maxi(int(lo.x),0),mini(int(hi.x),SHUT-1)+1):
+				var p := corner+Vector2(x+.5,y+.5)*.5
+				var hit := true
+				if thing is Vector3:
+					hit = p.distance_squared_to(Vector2(thing.x,thing.y))<thing.z*thing.z
+				elif thing is AABB:
+					hit = p.distance_to(Geometry2D.get_closest_point_to_segment(p,Vector2(thing.position.x,thing.position.y),Vector2(thing.size.x,thing.size.y)))<thing.position.z
+				elif not thing is Rect2:
+					hit = not thing.clear(p,0)
+				if hit:
+					out[y*SHUT+x] = 1
+	return out
+
+func region_at(p: Vector2) -> Color:
+	return biome.get_pixel(clampi(int(p.x/8.0),0,biome.get_width()-1),clampi(biome.get_height()-1-int(p.y/8.0),0,biome.get_height()-1))
+
+# The region at a place, with a soft edge: near a border some plants belong
+# to one side and some to the other.
+func region(p: Vector2,rng: RandomNumberGenerator) -> Color:
+	return region_at(p+Vector2(rng.randf_range(-7,7),rng.randf_range(-7,7)))
+
+func pick(list: Array,roll: float) -> Array:
+	var left: float = roll*_odds[list]
+	for plant in list:
+		left -= plant[6]
+		if left<=0:
+			return plant
+	return list[0]
 
 # Try the next few places. True when the cell is done.
 func lay(count: int) -> bool:
 	var rng: RandomNumberGenerator = job.rng
 	var corner := Vector2(job.cell)*CELL
+	var kinds: PackedByteArray = job.kinds
+	var heights: PackedFloat32Array = job.heights
+	var inset: Vector2 = corner-job.corner
+	var wide := Ground.PIXELS
+	var taken: PackedByteArray = job.shut
+	var wild: bool = job.wild
+	var tidal: bool = job.tidal
 	for i in count:
 		if job.tried>=PER_CELL:
 			return true
 		job.tried += 1
-		var p := corner+Vector2(rng.randf(),rng.randf())*CELL
+		var spot := Vector2(rng.randf(),rng.randf())*CELL
+		var p := corner+spot
 		var dice := rng.randf()
+		var roll := rng.randf()
 		var size := rng.randf()
 		var tone := rng.randf()
-		var kind: int = coast.motion.map.kind_at(p)
-		if kind not in [Ground.GRASS,Ground.SAND,Ground.CLIFF]:
+		var col := int(inset.x+spot.x)
+		var row := wide-1-int(inset.y+spot.y)
+		var kind: int = kinds[row*wide+col]
+		if kind!=Ground.GRASS and kind!=Ground.SAND and kind!=Ground.CLIFF and kind!=Ground.EARTH:
 			continue
 		# Nothing roots where the tide comes in.
-		if kind!=Ground.CLIFF and coast.sea and coast.sea.floods(p):
+		if tidal and kind!=Ground.CLIFF and coast.sea.floods(p):
+			continue
+		if taken[int(spot.y*2.0)*SHUT+int(spot.x*2.0)] and kind!=Ground.CLIFF:
 			continue
 		var trodden := 0.0
 		for at: Vector2 in job.worn:
@@ -186,54 +331,102 @@ func lay(count: int) -> bool:
 			continue
 		var broad := drift.get_noise_2dv(p)
 		var close := patchy.get_noise_2dv(p)
-		var cell := BLADES
-		var tall := lerpf(.40,.74,size*size)*(1.0+clampf(close,-.3,.4))
-		var wide := tall*1.3
-		var light := lerpf(.80,1.06,tone)
-		var tint := Color(light*1.22,light*1.55,light*1.25)
+		var plant: Array
+		var grown := 1.0
+		var light := lerpf(.84,1.10,tone)
+		var tint := Color(light,light,light)
 		if kind==Ground.GRASS:
-			# Thicker along a path or a wall, where feet and scythes miss.
-			var verge := edge(p)
-			if dice>clampf(.34+close*1.7+(.45 if verge else 0.0),.04,.95):
+			var b := region(p,rng) if wild else Color(0,0,0,0)
+			var side := rng.randf()
+			# A sown strip keeps only a few weeds and poppies.
+			if Harvest.mask and dice>.10 and Harvest.crop_at(p)>0:
 				continue
-			if verge:
-				tall *= 1.2
-			elif dice<.055+maxf(0.0,broad-.12)*.42 and close>-.1:
-				cell = FLOWERS[int(absf(drift.get_noise_2d(p.x*.4+900,p.y*.4))*9.0)%3]
-				tall = lerpf(.60,.85,size)
-				wide = tall*1.1
-				tint = Color(light*1.3,light*1.35,light*1.4)
-			elif dice<.085+maxf(0.0,-broad-.2)*.25:
-				cell = LEAVES[int(tone*3)%3]
-				tall = lerpf(.42,.66,size)
-				wide = tall*1.3
-				tint = Color(light*1.5,light*1.6,light*1.3)
+			# Thicker along a path or a wall, where feet and scythes miss.
+			var verge := beside(kinds,col,row)
+			if side<b.r:
+				if dice>.44+close*.9+(.2 if verge else 0.0):
+					continue
+				plant = pick(BROADLEAF,roll)
+				tint = Color(light*.84,light*.80,light*.78)
+			elif side<b.r+b.g:
+				if dice>.30+close*.7+(.15 if verge else 0.0):
+					continue
+				plant = pick(SPRUCE,roll)
+				tint = Color(light*.84,light*.78,light*.76)
+			elif side<b.r+b.g+b.b:
+				if dice>.72+close*.8:
+					continue
+				plant = pick(REEDS if broad>.16 and close>-.05 else MARSH,roll)
+			elif side<b.r+b.g+b.b+b.a:
+				if dice>.58+close*1.0:
+					continue
+				plant = pick(HEATH,roll)
+			else:
+				if dice>clampf(.66+close*.8+(.3 if verge else 0.0),.10,1.0):
+					continue
+				# Flowers come in drifts of one or two kinds, hay in swathes.
+				var bloom := drift.get_noise_2d(p.x*1.7+900,p.y*1.7)
+				if roll<.045+maxf(0.0,bloom-.08)*.95:
+					plant = FLOWERS[(int(absf(drift.get_noise_2d(p.x*.35+400,p.y*.35))*17.0)+(1 if tone>.72 else 0))%FLOWERS.size()]
+				elif roll>1.0-maxf(0.0,-broad-.10)*1.1:
+					plant = HAY[0]
+				else:
+					plant = pick(TURF,rng.randf())
+					grown = 1.0+clampf(close,-.35,.45)+(.18 if verge else 0.0)
+				tint = Color(light*lerpf(.94,1.12,clampf(.5-broad,0,1)),light,light*.95)
 		elif kind==Ground.SAND:
 			# Dune grass where sand meets turf.
-			if dice>(.5 if near(p,Ground.GRASS,2.5) else .012):
+			if dice<(.42 if near(p,Ground.GRASS,2.5) else .010+maxf(0.0,close-.28)*.5):
+				plant = pick(DUNE,roll)
+			elif dice>.994:
+				plant = STONY[0]
+			else:
 				continue
-			tint = Color(light*1.6,light*1.6,light*1.4)
-			tall *= 1.15
-		elif dice>.10:
+		elif kind==Ground.EARTH:
+			# A lane frays into the grass beside it.
+			if dice>(.26 if beside(kinds,col,row,Ground.GRASS,Ground.GRASS) else .006):
+				continue
+			plant = pick(LANE,roll)
+		elif dice>.16:
 			continue
 		else:
-			cell = LEAVES[int(tone*3)%3]
-		if not coast.motion.clear_spot(p,0):
-			if kind!=Ground.CLIFF:
-				continue
-		var at: Vector3 = coast.land.at(p.x,p.y,-.02)
+			plant = pick(HEATH,roll)
+		var gx := mini(int(spot.x*.5),POSTS-2)
+		var gy := mini(int(spot.y*.5),POSTS-2)
+		var tx := spot.x*.5-gx
+		var ty := spot.y*.5-gy
+		var a := gy*POSTS+gx
+		var west := lerpf(heights[a],heights[a+POSTS],ty)
+		var east := lerpf(heights[a+1],heights[a+POSTS+1],ty)
+		var up := lerpf(west,east,tx)-.02
+		var at := Vector3(p.x,up,-p.y)
 		if indoors(at):
 			continue
+		var tall: float = lerpf(plant[2],plant[3],size)*grown
 		if trodden>0:
 			tall *= 1.0-.45*trodden
-		job.plants.append([Transform3D(Basis.from_scale(Vector3(wide,tall,1)),at),tint,Color(cell.x,cell.y,-1.0 if rng.randf()<.5 else 1.0)])
+		# The third column of the transform carries the slope to the shader,
+		# so the outer cards of a tuft stand on the ground too.
+		var rise := (east-west)*.5
+		var climb := (lerpf(heights[a+POSTS],heights[a+POSTS+1],tx)-lerpf(heights[a],heights[a+1],tx))*.5
+		job.plants.append_array([tall*plant[4],0,rise,at.x, 0,tall,0,at.y, 0,0,-climb,at.z,
+			tint.r,tint.g,tint.b,1, plant[0],plant[1],-1.0 if rng.randf()<.5 else 1.0,plant[5]])
 	return false
 
-func edge(p: Vector2) -> bool:
-	for way: Vector2 in [Vector2(.9,0),Vector2(-.9,0),Vector2(0,.9),Vector2(0,-.9)]:
-		if coast.motion.map.kind_at(p+way) in [Ground.EARTH,Ground.COBBLES]:
-			return true
-	return false
+# Whether bare or paved ground (or `low` to `high`) lies within a metre.
+static func beside(kinds: PackedByteArray,col: int,row: int,low:=Ground.EARTH,high:=Ground.COBBLES) -> bool:
+	var last := Ground.PIXELS-1
+	var k := kinds[row*Ground.PIXELS+mini(col+1,last)]
+	if k>=low and k<=high:
+		return true
+	k = kinds[row*Ground.PIXELS+maxi(col-1,0)]
+	if k>=low and k<=high:
+		return true
+	k = kinds[mini(row+1,last)*Ground.PIXELS+col]
+	if k>=low and k<=high:
+		return true
+	k = kinds[maxi(row-1,0)*Ground.PIXELS+col]
+	return k>=low and k<=high
 
 func near(p: Vector2,kind: int,reach: float) -> bool:
 	for i in 6:
@@ -242,7 +435,7 @@ func near(p: Vector2,kind: int,reach: float) -> bool:
 	return false
 
 func finish():
-	var plants: Array = job.plants
+	var plants: PackedFloat32Array = job.plants
 	var cell: Vector2i = job.cell
 	job = {}
 	cells[cell] = null
@@ -253,16 +446,13 @@ func finish():
 	field.use_colors = true
 	field.use_custom_data = true
 	field.mesh = card
-	field.instance_count = plants.size()
-	for i in plants.size():
-		field.set_instance_transform(i,plants[i][0])
-		field.set_instance_color(i,plants[i][1])
-		field.set_instance_custom_data(i,plants[i][2])
+	field.instance_count = plants.size()/20
+	field.buffer = plants
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = field
 	node.material_override = look
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	node.extra_cull_margin = 1.0
+	node.extra_cull_margin = 1.5
 	add_child(node)
 	cells[cell] = node

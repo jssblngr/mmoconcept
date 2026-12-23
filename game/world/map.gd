@@ -18,6 +18,8 @@ const SHORE := .71
 const FORMAT := 2
 # Travellers rest at the font within this distance.
 const REST := 2.75
+# Fonts stand in settlements, and settlements are a real walk apart (0.48).
+const FONTS_APART := 600.0
 
 class Tile:
 	var key: Vector2i
@@ -53,6 +55,7 @@ var ways := []           # concealed ways: {tile, name, rank, a, b, r, site}
 var sites := []          # parts of shared discoveries: {tile, name, site, part, at}
 var seams := []          # ways down and back up: {tile, name, to, at, in, r, shift}
 var open_sites := {}
+var gates := []          # guarded gates (toll.gd): {tile, name, gate, at, along, half}
 const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -181,6 +184,8 @@ func _load_index(path: String) -> bool:
 	for d in idx.get("seams",[]):
 		seams.append(read_seam(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
 	join_seams()
+	for d in idx.get("gates",[]):
+		gates.append(gate_from(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
 	return true
 
 # ------------------------------------------------------------ under the ground
@@ -272,7 +277,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -280,6 +285,9 @@ static func point(v) -> Vector2:
 	if v is Array and v.size()==2 and (v[0] is float or v[0] is int) and (v[1] is float or v[1] is int):
 		return Vector2(v[0],v[1])
 	return Vector2(INF,INF)
+
+static func gate_from(key: Vector2i,d: Dictionary) -> Dictionary:
+	return {"tile":key,"name":str(d.get("name","")),"gate":str(d.get("gate","")),"at":point(d.get("at")),"along":point(d.get("along")),"half":float(d.get("half",4.0))}
 
 func say(key: Vector2i,line: String):
 	problems.append("%s, %s" % [label(key),line])
@@ -361,6 +369,8 @@ func add(key: Vector2i,data: Dictionary):
 		sites.append({"tile":key,"name":str(d.get("name","")),"site":str(d.get("site","")),"part":str(d.get("part","")),"at":point(d.get("at"))})
 	for d in data.get("seams",[]):
 		seams.append(read_seam(key,d))
+	for d in data.get("gates",[]):
+		gates.append(gate_from(key,d))
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
 func _build_tile_collision(tile: Tile):
@@ -725,12 +735,25 @@ func arrival() -> Variant:
 func tiled() -> bool:
 	return not fonts.is_empty()
 
+# Since 0.48 there are several fonts. Home is the one beside the arrival
+# marker: where a new traveller wakes.
 func font_point() -> Vector2:
 	if fonts:
-		return fonts[0].at
+		return near_font(arrivals[0].at if arrivals else fonts[0].at)
 	if arrivals:
 		return arrivals[0].at
 	return extent.get_center()
+
+# The font nearest a place: where someone who falls there comes back to.
+func near_font(p: Vector2) -> Vector2:
+	var best := font_point() if fonts.is_empty() else Vector2.ZERO
+	var least := INF
+	for f in fonts:
+		var d: float = p.distance_squared_to(f.at)
+		if d<least:
+			least = d
+			best = f.at
+	return best
 
 func start_point() -> Vector2:
 	return arrivals[0].at if arrivals else font_point()
@@ -804,11 +827,10 @@ func check() -> Array[String]:
 	for a in arrivals:
 		if blocked(a.at):
 			found.append('%s, arrival marker "%s" stands on water or cliff. Move it onto open ground.' % [label(a.tile),a.name])
-	if fonts.size()>1:
-		var spots := []
-		for f in fonts:
-			spots.append('"%s" in %s' % [f.name,label(f.tile)])
-		found.append("world/tiles: there are %d font markers (%s). Keep one: it is where everyone rests and returns." % [fonts.size(),", ".join(spots)])
+	for i in fonts.size():
+		for j in i:
+			if fonts[i].at.distance_to(fonts[j].at)<FONTS_APART:
+				found.append('world/tiles: font markers "%s" in %s and "%s" in %s are %.0f m apart. Give each settlement one font, at least %d m from the next.' % [fonts[j].name,label(fonts[j].tile),fonts[i].name,label(fonts[i].tile),fonts[i].at.distance_to(fonts[j].at),FONTS_APART])
 	for f in fonts:
 		if blocked(f.at):
 			found.append('%s, font marker "%s" stands on water or cliff. Move it onto open ground.' % [label(f.tile),f.name])
@@ -830,13 +852,24 @@ func check() -> Array[String]:
 			found.append('%s, %s leads to "%s", but there should be exactly one seam of that name and it should lead back.%s' % [label(seam.tile),where,seam.to,guess(Checker,seam.to,seams.map(func(o): return o.name))])
 		elif seam["in"].dot(other[0]["in"])>-.999 or not is_equal_approx(seam.r,other[0].r):
 			found.append('%s, %s and "%s" should be as wide as each other and turned opposite ways, so whoever walks through keeps walking straight on.' % [label(seam.tile),where,seam.to])
+	var known: Dictionary = preload("res://content.gd").data("gates")
+	for g in gates:
+		var where := '%s, guarded gate "%s"' % [label(g.tile),g.name]
+		if not known.has(g.gate):
+			found.append('%s: "%s" is not in data/gates.json. Use one of %s.' % [where,g.gate,", ".join(known.keys())])
+		if blocked(g.at):
+			found.append('%s stands on water or cliff. Put it on the road it guards.' % where)
+		var across: Vector2 = g.along.orthogonal()
+		for side in [-1,1]:
+			if not blocked(g.at+across*side*g.half):
+				found.append('%s can be walked round: its %s end is on open ground. Make it wider, or move it to where the road is narrow.' % [where,"left" if side>0 else "right"])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:
 		if arrivals.is_empty():
 			found.append('world/tiles: there is a font marker ("%s" in %s) but no arrival marker, so nobody would know where to appear. Put one arrival marker beside the font.' % [fonts[0].name,label(fonts[0].tile)])
-		elif arrivals[0].at.distance_to(fonts[0].at)>REST-.25:
-			found.append('%s, arrival marker "%s" is %.1f m from the font. Travellers who return to the font appear there, so put it within %.1f m of the font marker, where they can rest at once.' % [label(arrivals[0].tile),arrivals[0].name,arrivals[0].at.distance_to(fonts[0].at),REST-.25])
+		elif arrivals[0].at.distance_to(font_point())>REST-.25:
+			found.append('%s, arrival marker "%s" is %.1f m from the font. Travellers who return to the font appear there, so put it within %.1f m of the font marker, where they can rest at once.' % [label(arrivals[0].tile),arrivals[0].name,arrivals[0].at.distance_to(font_point()),REST-.25])
 	return found
 
 static func guess(Checker,word: String,options: Array) -> String:

@@ -2,9 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_oeybk"]
 [ext_resource type="PackedScene" uid="uid://bj1in3482gs1l" path="res://art/props/plants/marsh_reeds.glb" id="2_ehp0q"]
+[ext_resource type="Material" path="res://art/flora/undergrowth.tres" id="3_flora"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_foot"]
 
 [node name="MarshReeds" type="Node3D" unique_id=1533821406]
 script = ExtResource("1_oeybk")
+surface = ExtResource("3_flora")
 walk_through = true
 
 [node name="Model" parent="." unique_id=1378907613 instance=ExtResource("2_ehp0q")]
+
+[node name="Footprint" parent="." instance=ExtResource("4_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0, 0.03)
+radius = 0.39

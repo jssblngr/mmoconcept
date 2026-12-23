@@ -9,6 +9,7 @@ render_mode unshaded, blend_disabled;
 // the height now, blue and alpha the height a step ago.
 uniform sampler2D before : filter_nearest, repeat_disable;
 uniform sampler2D water_map : filter_linear, repeat_disable;
+uniform sampler2D water_far : filter_linear, repeat_disable; // past the edges of water_map
 uniform vec4 area;             // west and north corner in metres, metres across
 uniform vec2 moved = vec2(0.); // how many cells the tank moved since the last step
 uniform vec4 drops[16];        // place in the tank (0 to 1), radius in cells, push
@@ -37,7 +38,8 @@ vec4 cell(vec2 at) {
 bool dry(vec2 at) {
 	vec2 p = area.xy + at / cells * area.z;
 	vec2 uv = vec2((p.x - 384.) / 2112., 1. - (-p.y - 1728.) / 4800.);
-	vec4 m = textureLod(water_map, uv, 0.) * 255.;
+	vec2 rim = min(uv, 1. - uv) * vec2(2112., 4800.);
+	vec4 m = (min(rim.x, rim.y) > 12. ? textureLod(water_map, uv, 0.) : textureLod(water_far, vec2(p.x / 7680., 1. + p.y / 10752.), 0.)) * 255.;
 	return m.b * .25 - 16. + (m.a > 140. ? tide_out : 0.) < .1;
 }
 

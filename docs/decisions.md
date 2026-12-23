@@ -687,18 +687,6 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
-## 0.55 · The System window and two keys
-
-**Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
-
-**Choices made in answering it:**
-
-- **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
-- **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
-- **It does not pause solo play,** like every other window.
-- **N does nothing now.** It is free for something else.
-- **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
-
 ## 0.55 · A map with fog on it
 
 ### Creator direction
@@ -774,4 +762,80 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
-4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?
+4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
+
+## 0.56 · The System window and two keys
+
+**Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
+
+**Choices made in answering it:**
+
+- **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
+- **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
+- **It does not pause solo play,** like every other window.
+- **N does nothing now.** It is free for something else.
+- **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
+
+## 0.56 · One world
+
+**Creator decision, 23 December.** Merge the whole Open Frontier into the current game, first on a branch. Later the same day the creator asked for it on `main`. The plan the creator approved:
+
+- **Redjaws.** The hive's castes, numbers and swarming stay. They wear the scout and warrior bodies made for the frontier. The frontier's own three dens by the burrows are gone. Its colony in the Blackspruce stays, now as the hive's scouts and warriors.
+- **Water.** `main`'s clear water everywhere, including the frontier's rivers and lakes, with the frontier's painted ground and trees.
+- **The toll stays at 500 ranks and 12 glints** until the creator has seen how long that takes now. See the question below.
+
+**Prototype tuning made while joining them,** open to change.
+
+- **The new predators were strengthened as `main`'s were.** Both versions began from the same creatures, but `main` made the dangerous ones tougher after the frontier's were set. Wolves, moose, bears and Old Marrow moved by about as much as the hounds and mossbacks had. [Bestiary](bestiary.md#the-wild-things-of-048).
+- **The rolled dens are kept in a file,** [dens.json](../tools/penobay/dens.json). The generator scattered 1,400 dens by dice, so adding one person or place moved every animal in the region. Now only a den that something new would crowd is left out.
+- **F9 lists the hive too,** a floor at a time.
+
+**Questions for the creator.**
+
+1. **May the four hardest creatures go back down?** In the frontier you chose to "raise the limit on the 4 hardest creatures" (Old Marrow and the elder mossback to 25, the old bear and the bull moose to 24), so that a Fighter could reach 500 ranks at all. `main` has since replaced the measure that stopped Fighters, and it uses the same number for how hard a creature is to hit. At 24, a lone old bear would be as hard to hit as the Redjaw Queen and would teach for ever. The merge therefore has them at 20.5, 20, 16.5 and 15.5. Fighters still pass 500 ranks without the raise. Say so if you would rather have yours.
+2. **Is 500 ranks still the right price at the toll?** Free passage, projected at five hours of play a week ([table](economy.md#ranks-over-years-of-play)):
+
+   | How they play | Hours to 500 ranks | About |
+   | --- | ---: | --- |
+   | In a regular three | 67 to 85 | 3 to 4 months |
+   | A third alone, the rest in company | 111 to 118 | 5 to 6 months |
+   | Healer, always alone | 308 | 14 months |
+   | Fighter, always alone | 500 | almost 2 years |
+
+   `main` without the frontier gives a lone Fighter 516 hours and a lone Healer 303, so the merge is not what makes it long. **Recommendation: keep it.** Anyone can pay 12 glints for a crossing, and the timber road goes round. If a lone Fighter should get there in about a year, 400 ranks would do it.
+
+## 0.48 · The open frontier
+
+**Creator decisions, 22 December.**
+
+| Decision | In the creator's words, or close to them |
+| --- | --- |
+| Distance | "I don't feel like settlements should be within a couple minutes walking distance of each other." The [Reach page](penobay-reach.md#5-world-scale--architecture-creator-direction) asks for 10 to 15 minutes. |
+| The lakes are settled | "Lakes should be quite large", and Crosswind keeps "that specific shape from the mock up image". Mudpool and Longreach moved north to make room. Approved as "perfect!" Don't redraw them without asking. |
+| The timber mill | It stands on the right bank by Chum's Toll. Logs floated down from the logging camp were landed and sawn there to build Fort Rostock's blockhouses and high fences. |
+| Chum's Toll is guarded | Soldiers turn away anyone under "500-700 ranks" as too weak to help the fort, unless they pay. Anyone who meets it passes freely. |
+| F9 | A list of landmarks to teleport to. |
+| Fighters and the toll | "Raise the limit on the 4 hardest creatures", so that 500 ranks can be reached. |
+| The timber road | The way round the toll "was by design". |
+
+**Prototype choices, open to change.**
+
+- **500 ranks and 12 glints.** 500 is the low end of the creator's range. Both are one number each in gates.json.
+- **What counts as ranks.** Every completed rank in every skill, together. Players never see the number, so Edda gives her opinion in words that change as they near it.
+- **One payment, one crossing.** Coming back is free, so nobody is stranded on the far side.
+- **Cattail Shallows now needs the crossing lesson** (Pathfinding 1), as the Reach page asks. That also closes the southern way round the toll to the untrained.
+- **Animals keep to their country.** Outside Pebblewick, nothing that fights has a den within 100 m of a settlement's spring. The fort has the closest neighbours, as the front should.
+- **Sleeping creatures.** Those further than 60 m from any traveller stand still and cost almost nothing. Nobody is ever sent them.
+- **The farms stay close.** North and South Farms are 1 to 2 minutes from Pebblewick. They are its fields, not settlements.
+- **Six kit models were replaced** by original ones: log cabin, stilt hut, watchtower, two tents and the signpost. The CC0 originals are in the Git history before this version.
+
+### Open questions from 0.48
+
+1. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.
+2. **Is about 2,000 kills the right price for free passage?** At one a minute that is over 30 hours. The toll is there for everybody else. The number in gates.json is the quickest thing to change.
+
+**Settled on 23 December.**
+
+- **Fighters can reach 500 ranks** (the raise described here is [set aside for now in 0.56](#056--one-world), because `main` solved it another way). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
+- **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

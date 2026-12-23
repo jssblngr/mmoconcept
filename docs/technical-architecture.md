@@ -51,7 +51,7 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
 | [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
-| [system.gd](../game/system.gd) | The System window: settings, the list of keys, leaving and quitting. [How it works](#055--the-system-window) |
+| [system.gd](../game/system.gd) | The System window: settings, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -317,13 +317,27 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
-## 0.55 · The System window
+## 0.56 · The System window
 
 **It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
 
 **What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
+
+## 0.56 · One world
+
+The Open Frontier (0.48 on its branch) and `main` (0.55) joined. Protocol 47, archive 14.
+
+**Creatures.** The frontier's beds of sleeping creatures and the hive's dens share one roster. `Encounter.waken` opens the beds round each traveller, and `disturb` wakes one that a den-mate's alarm, a shriek or the Queen's call concerns, however far it lies from anyone. Anything touched while asleep (struck, shown, set by a test) is put in `roster.stirred` and is awake from the next tick. A test that touches all 5,151 of them keeps them all awake and runs ten times slower.
+
+**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot with a works message has to fit one datagram (`Hands.ROOM`). Places stay exact; the rest is good to a thousandth.
+
+**Rolled dens are data.** [wilds.py](../tools/penobay/wilds.py) reads the frontier's scattered dens from [dens.json](../tools/penobay/dens.json), so a new clearing removes the dens it crowds and moves no others. `build_world.py --force --roll` throws the dice again.
+
+**Room for about 250 values.** A shader's `instance uniform` gives one thing a value of its own, and the Compatibility renderer has 4,096 slots, 16 for each such thing. Past that the engine prints "Too many instances using shader instance variables" and the thing is drawn wrong. Contact shades and whatever stands in water used one each and overflowed it beside the frontier's lakes. They now share a few materials (`shade_of` in [daylight.gd](../game/daylight.gd), `sink` in [sea.gd](../game/sea.gd)). Travellers, creatures and flames still use them: about 80 at the busiest places. Don't give one to anything there are many of. `tests/water.gd` guards the two that were changed.
+
+**Pictures in the ground shader.** Twelve, and the engine adds two, of the sixteen a Mac allows. Checked here by making the driver report sixteen: the same picture, no errors.
 
 ## 0.55 · The map and the signposts
 
@@ -366,7 +380,7 @@ Only the drawing of the ground is lowered. Height, collision and footing are as 
 
 **Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
 
-**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.
+**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples twelve pictures (0.56: eight here, four more for the painted floors), and the engine adds two, its sky and the sun's shadow. Mac OpenGL allows sixteen in all, so there is room for two more at most. A reflection probe or an area light would take units the ground already uses.
 
 ## 0.49.1 · The draw
 
@@ -395,3 +409,21 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Cost, measured on Linux.** Ten travellers running through the Warrens with 18 creatures after them: 2.1 ms a world step at the middle, 3.0 ms at the 95th percentile and 19 ms at worst, against a budget of 16.7. The worst is a new scent field in a large room and happens now and then; if it is ever felt, the cure is to spread one flood over several steps.
 
 **Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.
+## 0.48 · The open frontier
+
+**Protocol 21 on its branch, 47 since [0.56](#056--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.
+
+**How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
+
+**A thousand trees, a few numbers.** Trees are not scene nodes. Each tile has one [Stand](../game/world/pieces/stand.gd) with a row of numbers for each tree. It draws them in batches, thins them with distance and gives each a trunk to walk round.
+
+**Sleeping creatures.** The world holds 4,860. Every tick used to look at all of them. Now they lie in beds, squares of 60 m, and only the beds round each traveller are opened ([encounter.gd](../game/encounter.gd), `waken`). A creature gets its exact place when somebody first comes near. Measured on the server with four travellers: median 0.56 ms a tick, 2.0 ms at the 95th percentile, 3.3% of a core and 67 MB. With nobody about, 5 microseconds.
+
+**Behaviour.** [wild.gd](../game/wild.gd) holds the nine new habits. They run only on the server, like the old ones; clients are sent a place, a facing and a pose. Every number they use is in creatures.json.
+
+**Gates.** [toll.gd](../game/toll.gd) decides on the server who may pass: enough ranks, a paid crossing, or already on the far side. The client is told only which gates are open to its own traveller, so it can predict its steps. The rank total itself is never sent.
+
+**Landmarks.** [landmarks.gd](../game/landmarks.gd) is created only when there is no network. There is no message for it, so a client can't ask a server to move it.
+
+**Light that fades in colour.** Beside a fire that throws shadows, the Compatibility renderer draws an added (`blend_add`) surface once more without its alpha. Fireflies became bright squares. Additive shaders here now fade their colour and leave alpha at 1.
+

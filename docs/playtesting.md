@@ -1334,23 +1334,52 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.55 · The System window
+## 0.56 · The System window
 
-**Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-system-window).
+**Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).
 
 **Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
 
 | Suite | Checks |
 | --- | --- |
-| `tests/system.gd` | Esc stops, brakes or closes before it opens System. System and the other windows never overlap. 5 mends only a Healer and still answers in a conversation. N does nothing. Every setting agrees with its key and is remembered, and nonsense in the file is ignored. Quitting asks first. Every key found in the source is in the list, and every line of it fits. |
+| `tests/system.gd` | Esc stops, brakes or closes before it opens System. System, the other windows and the F9 list never overlap. 5 mends only a Healer and still answers in a conversation. N does nothing. Every setting agrees with its key and is remembered, and nonsense in the file is ignored. Quitting asks first. Every key found in the source is in the list, and every line of it fits. |
 
-**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, satchel, atlas, signs, select, chat, identity, content, wire, training, teachers, moonstone, leaks, accounts, sharing, folk, forge, felling and fishing, with `life.sh`, `online.sh` and `shared.sh`. In `shared.sh` the Healer now mends with 5. The gameplay suites, `life.sh` and `shared.sh` also passed before the change.
+**All passing on the finished change, joined with 0.56:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, satchel, atlas, signs, landmarks, select, chat, identity, content, wire, training, moonstone, accounts, sharing and hands, with `life.sh`, `online.sh` and `shared.sh`. In `shared.sh` the Healer now mends with 5. The gameplay suites, `life.sh` and `shared.sh` also passed on 0.55 before the change. **Passing on 0.55 with the change, and not run again after joining:** leaks, folk, teachers, forge, felling and fishing.
 
-**Failing before the change too:** one line of `hands`, a limit of 0.3 ms a tick for a busy scene. By itself on this machine it took 0.50 ms before and 0.41 ms after. Everything else in it passes.
+**A limit that depends on the machine:** on 0.55 one line of `hands`, 0.3 ms a tick for a busy scene, failed here before the change (0.50 ms) and after it (0.41 ms). On 0.56 it passes.
 
-**Looked at in renders:** both pages, solo and online, and a Healer mending. A real solo session changed the camera angle, the readout and full screen, was closed and started again with all three as they were left, and quit from the window. To make the pictures again, run `tests/interface_views.gd`.
+**Looked at in renders:** both pages, solo and online, and a Healer mending. On 0.55, a real solo session changed the camera angle, the readout and full screen, was closed and started again with all three as they were left, and quit from the window. To make the pictures again, run `tests/interface_views.gd`.
 
 **Still for the Mac:** hearing the volume, full screen, and whether Esc ever opens the window when you did not want it.
+
+## 0.56 · One world
+
+**Change.** The Open Frontier merged into 0.55. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
+
+**Linux, Godot 4.7.2, isolated saves.** **All passing on the finished change:** the seven gameplay suites, accounts, atlas, balance (alone and in company), care, character_studio, chat, chunking, content, creatures, danger, delivery, departure, doorway, draw, facing, fauna_art, felling, first_ranks, fishing, folk, forge, granary, group, hands, hearths, hive, hive_fights (runs, deep, queen), identity, lagoon, landmarks, landscape, leaks, mayors_house, moonstone, muse, night, outlook, pace, raising, roads, satchel, select, server_cost, shared, sharing, signs, smooth, tavern, teachers, toll, training, untraining, water, ways, wild, wire and workshop. So do `tools/life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. `tools/penobay/reach.py` finds every one of 1,771 markers within reach.
+
+**Found by these checks and fixed.**
+
+- **Online fights would have jittered.** The client's copies of creatures started asleep, and its movement ignores sleepers. So the server held a traveller at sword's length while the screen stepped 30 cm closer and was pulled back, 20 times a second. The fault came with the Open Frontier. `tests/shared.gd` printed it but never failed on it; now it does. Off by more than 2 cm in 92 frames of 240, now 1, as on `main`.
+- **Colours and motion lost beside lakes.** Posts and stones in the water used up the renderer's room for values of their own. They share now ([why](technical-architecture.md#056--one-world)).
+- **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
+- **Stones hung over the lake bed** by Saint Jonn's shrine, set there when water was flat. They are let down to the bed when drawn.
+- **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
+- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#056--one-world)).
+
+**Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
+
+**Joined with the map and the signposts of 0.55,** which reached `main` during the merge too. The signs had called the toll, Fort Rostock, Cedarhearth, Tamarak and Saint Jonn’s Bridge shut. They now give the minutes there. **N** had two uses, so the painted travellers of solo play moved to **J**. Out on the frontier the map page no longer sends you to Ula for a map she doesn’t have. And nine posts past the old roadblocks have working arms. `tests/signs.gd` walks every arm of all 34. The painting's lakes, camp and log bridge are pinned to where they were built, and no part of the land folds over.
+
+**Tests changed to fit.** `draw`, `hive` and `balance` place or wake their creatures first, because creatures sleep now. `leaks` allows 5,000 more objects on its walk, from 4,000: the busiest country has more in it, and all of it goes again. `landscape` walks round the hidden crack, which it had failed on since the hive. `delivery` had printed 9,024 script errors since 0.46; its traveller is up to date again. `hive_fights` allows ten travellers of 300 ranks one lucky win in three: over 13 fights each they won once here and once on `main`. `reach.py` follows the hive's doorways: 25.0 km² to walk, 1,771 markers, none out of reach.
+
+**Sixteen pictures.** The ground shader reads twelve and the engine two more, and a Mac allows sixteen. With the driver here made to report sixteen, the toll and the ford drew the same and without errors.
+
+**Measured, software renderer:** the Blackspruce 131 draws and 353,000 triangles, the toll 114 and 310,000 by day and 180 and 410,000 after dark, Tamarak 136 and 275,000, the Queen's Chamber 101 and 182,000. **A server** starts in about 14 seconds here, against 9 on `main`. Four travellers cost it 1.1 to 1.2 ms a step, 6 to 7% of a core, against 1.4 ms and 8% on `main`; an idle world 0.01 ms against 0.56, because everything sleeps.
+
+**Still failing as before:** `relief`, `walls`, `west` and `expedition`, which describe retired maps. **Need a display, so not run headless:** `first_steps`, `homecoming`, `characters`, `roles` and the picture scripts.
+
+**Needs the Mac:** frame rate, above all in the Blackspruce and at the toll after dark, and everything about how it feels.
 
 ## 0.55 · A map and signposts
 
@@ -1511,3 +1540,59 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 **Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
 
 **Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.
+## 0.48 · The open frontier
+
+**Change.** Four times the land with true distances, settlements, a guarded toll, fifteen new kinds of animal and monster, new ground and trees, and F9's landmark list. Then merged with 0.47 and checked again as a whole. [Status](project-status.md) · [How it works](technical-architecture.md#048--the-open-frontier).
+
+**Linux, Godot 4.7.2, isolated saves.** New checks, 0 failures:
+
+| Check | What it does |
+| --- | --- |
+| `tests/roads.gd` | Walks all sixteen roads and trails from end to end and back, steering as a player does, and times them. Pebblewick to Fort Rostock 11.3 minutes, Cedarhearth 11.3, Tamarak 10.5. Fort to Tamarak 9.1. Cedarhearth to the fort 9.1. |
+| `tools/penobay/reach.py` | Floods the finished map from the font: 25.0 km² to walk, 1,647 markers, none out of reach. |
+| `tests/toll.gd` | At 499 ranks the bar holds and at 500 it doesn't. A toll buys one crossing and survives saving. Coming back is free. Friends can't swap places through the bar. The client predicts exactly what the server decides. Edda never says a number. |
+| `tests/wild.gd` | Each new habit does what the [bestiary](bestiary.md#the-wild-things-of-048) says: soft feet get closer to deer, one bolts and all bolt, a boar backs down, a pack loses heart, a scout cut off brings nobody. |
+| `tests/pace.gd` | Also counts the kills to the toll's 500 ranks: about 2,000 for a Fighter and 1,600 for a Healer. It fails if either path stops short. |
+| `tests/landmarks.gd` | Every stop on F9's list lands on open ground where it says. Nothing of it exists in shared play. |
+| `tests/server_cost.gd` | Four travellers among 4,860 creatures: median 0.65 ms a tick, 3.9% of a core, 66 MB. |
+| `tests/fauna_art.gd` | Every new animal has its poses and stays within its triangle budget. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), wild, toll, landmarks, creatures, ways, water, content, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, chunking, lagoon, leaks, wire, teachers, identity, accounts, sharing, shared, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, pace, smooth, 0.46's night, 0.47's satchel, select, `life.sh`, `shared.sh` and `online.sh`.
+
+**Tests changed to fit the new world.** `life` places the animals before it looks at them, because they are now placed when somebody comes near. `ways` expects the second ford. `respawn` settles its creature first. `wild` stands near enough to the herd that all of it is awake. `night` also puts the torch in both hands of all fourteen painted travellers, and `satchel` asks that everything Nib buys has a picture.
+
+**Still failing as before:** `relief` (18), `walls` (5) and `expedition`. They describe the world before the Penobay Reach. `west` tests that retired map tile by tile and now reports more (1,713, from 220). `roads.gd` and `reach.py` do its work. `smooth` measures real time between frames and failed once while pictures were being rendered beside it; alone it passed three times in three.
+
+**Faults found by these checks and fixed.** Invisible blocks at the joints of the long bridges. Cedarhearth's spring, lost on a tile seam. A stuck corner at the fort's gate. Dens on rocks nobody could reach. Fireflies drawn as squares beside a fire.
+
+**Measured** in the software renderer, so for comparison only. At zoom 22 the toll at night draws 181 calls and 443,000 triangles. The heaviest view found, in the Blackspruce, is 263 calls and 622,000. The targets are 1,500 and 700,000.
+
+**Renders inspected:** the toll by day and night, the fort, Cedarhearth by day and night, Tamarak, the mill, the logging camp, the ford, each country, nine kinds of animal where they live, and the landmark list. After the merge: the toll conversation in the new window, a torch in painted hands, the cave mouth, and the toll, fort, Cedarhearth and marsh under a new moon.
+
+**Needs the Mac.** Frame rate, above all in the Blackspruce and at the toll after dark. The first import of the new pictures. How a long walk feels, and whether the animals read as clever.
+
+## Painted travellers
+
+Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
+
+- **Suites.** Route, combat, traveler, hunt, replay, respawn, character studio, accounts, sharing, select, facing, leaks, moonstone, care, creatures and group report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Route now presses N through the whole cast. Character studio checks each figure's clips, sword reach, props, feet and arm layers, and that switching looks leaves nothing behind.
+- **In the real game.** All fourteen were reached with key presses. A switch took 11 to 19 ms. The scene drew about 263,000 primitives in 142 calls, against 313,000 in 150 with the previous default figure. Texture memory rose by about 8 MB and did not build up. The sword trail, healing glow and satchel mirror were inspected in renders.
+- **Feet.** Sliding is 0.01 to 0.04 m/s at a walk and 0.05 to 0.19 m/s at a run. Existing bodies measured 0.07 to 0.14 m/s at a run.
+
+- **First open.** A fresh copy imports and passes the studio, route and traveler suites. Godot itself crashed during 1 of 32 first imports with these files and 1 of 31 without them, at different points. Opening the project again completed the import.
+
+**Feedback, 22 December 2026.** Accepted as “a solid pass” after a run on the Linux PC. Jesse said they look good. No device, frame rate or combat notes were given.
+
+**Not confirmed.** Mac appearance and M1 Air frame pacing. How they feel in a fight. On the Mac, press N through the cast at zoom 11 and 18, run and turn with a Zo and a Halfling, then fight one rat as a Fen.
+
+### Second pass · cloth and hoods
+
+Linux, Godot 4.7.2, 22 December 2026.
+
+- **Suites.** Route, combat, traveler, hunt, replay, settlement, respawn and character studio report no failures, as do `life.sh` and `shared.sh`. Route now raises and lowers each hood with H on the traveler and in the mirror. Character studio checks the hood switch, and that cloth stays on the body and settles after a run.
+- **Cost.** 0.07 to 0.19 ms per frame for a cape and up to 0.24 ms with the hood as well, median on the Linux PC processor. The M1 Air has not been measured.
+- **Export.** A Windows pack loaded all fourteen figures with nine capes and eight hoods. The export presets now include `art/painted/*.json`, which holds the cloth.
+- **Renders.** All fourteen were compared with the first pass in a run and a sword swing from several sides.
+
+**Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
+

@@ -10,6 +10,8 @@ func run():
 	scene.set_physics_process(false)
 	scene.motion.point = Vector2(31,21)
 	var row := [Vector2(22,21),Vector2.RIGHT*6,Vector2.RIGHT,100,100,0,Vector2.RIGHT,0,false,"fern",""]
+	# The rest of a row as it is now (protocol.gd get_row), all of it plain.
+	row.append_array([0,-1,false,0.0,"",false,0.0,false,0.0,0.0,"","","",false,"human",0,"",""])
 	for ms in [0,50,100,150,225]:
 		var actor = preload("res://companion.gd").new()
 		scene.add_child(actor)

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://clcd4pa34qvg7" path="res://props/trees/spruce_b.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://dw07xxr6jb582" path="res://props/plants/shrub_b.tscn" id="5_r5"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="6_r6"]
 
 [node name="Tile" type="Node3D" unique_id=1887092240]
 script = ExtResource("1_r1")
@@ -54,3 +55,8 @@ transform = Transform3D(0.21739, 0, 1.54682, 0, 1.56203, 0, -1.54682, 0, 0.21739
 [node name="ShrubB2" type="Node3D" parent="Props" unique_id=575360698 instance=ExtResource("5_r5")]
 transform = Transform3D(0.76071, 0, -1.63135, 0, 1.80000, 0, 1.63135, 0, 0.76071, 151.44, 4.15, -10.65)
 walk_through = true
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1621985439 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bracken_a", "plants/bramble_a", "trees/birch_b", "trees/birch_c", "trees/oak_a", "trees/oak_b", "trees/sapling_a", "trees/snag_a", "wood/stump_mossy")
+things = PackedFloat32Array(2, 44.7, 3.27, 90.5, 184, 1.05, 6, 86.9, 9.34, 84.1, 248, 0.96, 4, 93.0, 10.01, 82.9, 46, 1.23, 4, 47.4, 2.03, 76.3, 354, 0.94, 3, 84.8, 7.63, 77.4, 227, 0.95, 7, 46.9, 1.51, 71.1, 253, 0.91, 7, 50.3, 1.77, 70.3, 312, 1.09, 4, 83.6, 6.01, 70.1, 157, 0.83, 6, 58.4, 2.17, 65.1, 112, 1.15, 6, 77.8, 4.12, 63.3, 149, 0.86, 5, 87.7, 4.94, 62.2, 85, 0.84, 5, 66.1, 2.52, 61.2, 113, 1.18, 3, 88.6, 4.07, 56.7, 172, 1.21, 6, 66.7, 1.73, 53.5, 143, 1.14, 5, 83.3, 2.50, 49.8, 343, 1.11, 6, 70.4, 1.05, 44.2, 138, 1.25, 6, 94.4, 3.31, 47.2, 319, 0.99, 5, 72.1, 0.72, 39.6, 205, 0.90, 5, 94.0, 1.26, 28.5, 72, 0.95, 8, 67.3, 4.15, 72.2, 243, 1.14, 0, 51.0, 1.49, 66.0, 266, 0.84, 1, 58.6, 1.79, 61.3, 168, 1.39, 1, 72.2, 3.68, 64.7, 164, 0.99, 0, 68.6, 2.44, 58.3, 263, 0.90, 1, 85.6, 4.04, 58.3, 93, 1.43)

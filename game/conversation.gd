@@ -197,7 +197,7 @@ func groups() -> Array:
 		elif offer[0]=="hilt":
 			lessons.append(row("lesson",offer[0],parts[0],"sword",aside))
 		else:
-			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","map":"map"}.get(offer[0],"speak")))
+			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:

@@ -219,16 +219,16 @@ Two passes gave: 13 stone footfalls across the green; the hammer 4 and 6 times i
 
 ## Mac listening route
 
-Pull `main` in GitHub Desktop and press **F5**. About 12 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** jumps to the next named region, **Shift+F9** to the one before, and **K** keeps creatures from hurting you. Start by day.
+Pull `main` in GitHub Desktop and press **F5**. About 12 minutes, solo. Headphones first, then the laptop speakers. **F3** shows your position, **T** skips an hour ahead, **F9** opens a list of landmarks to go to, and **K** keeps creatures from hurting you. Start by day.
 
 1. **By the font, half a minute.** The walled wind, a sign creaking now and then, hardly a bird. Walk across the cobbles: stone underfoot. Is the wind steady, without hiss?
 2. **East to the Fighter's Yard**, (1487, 3927). A hammer in short bursts, up to 50 seconds apart. Too often? Too loud? Press **T** until about 20: it should stop. Go on to the next morning.
 3. **On east along the road to the meadow**, (1650, 3936). The wind should open out as you pass the last fence, and birds begin. Is the change gradual, and in the right place?
 4. **Back to the grain sheds**, (1519, 3995). Press **K**, then strike a mill rat: it squeaks when hit and when it falls. Is a rat's squeak too small for it?
 5. **West to the pier**, (1330, 3928), and out to its end at (1289, 3928). The surf rises over the village's wind, the boards sound as wood, ropes creak. Is this surf too lively for a harbour? Stay a minute: can you hear the four waves repeating?
-6. **Shift+F9 once, to Moonpool.** Still water, so no surf, only wind and birds. Is that right, or does the shore want a quiet lapping of its own?
-7. **F9 three times, to the Wickless.** Press **F** for the torch and walk in. The wind should die away over the first several steps, with no birds inside, and come back as you leave. Is near silence right, or does the cave want a sound of its own?
-8. **F9 three times more, to the east frontier**, (2260, 3910). With **K** still on, walk east to the hounds at (2311, 3904). They still have the bristleback's voice. Acceptable or wrong?
+6. **F9, Moonpool Basin.** Still water, so no surf, only wind and birds. Is that right, or does the shore want a quiet lapping of its own?
+7. **F9, the Wickless, the cave mouth.** Press **F** for the torch and walk in. The wind should die away over the first several steps, with no birds inside, and come back as you leave. Is near silence right, or does the cave want a sound of its own?
+8. **On foot, the east road beyond the fields**, (2260, 3910). With **K** still on, walk east to the hounds at (2311, 3904). They still have the bristleback's voice. Acceptable or wrong?
 9. **F8, F1, F2**, then restart. The setting should survive.
 
 **If you have longer.** Become a Healer at Sella and press **5**. The low wub should swell and fade with the glow. Is it slow and low enough? Eerie, or just gloomy? Can you still hear it on the laptop's own speakers, and does it wear on you over a long heal? Finish a lesson: does the ring feel like the ledger, or like a game reward? Online, let a Healer friend raise you, alone and then two together: the raise should sound once, climbing in three wubs.

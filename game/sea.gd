@@ -25,7 +25,6 @@ const SHELF := .03
 const WADE := .34            # how deep a traveller stands in open water
 # Where a sandbar carries the way across instead: Seren's causeway. x, n, radius.
 const BAR := Vector3(1440,6020,34)
-const MAP := Rect2(384,1728,2112,4800)
 # The wind's waves (0.54, art/waves.gdshader): how many, the metres one picture
 # of them covers, their longest and shortest, and how steep they are together.
 const SIZE := 256
@@ -38,13 +37,12 @@ var coast
 var seconds := 0.0
 var tide := .9
 var swell := 1.0
-var chart: Image
 var boats := []              # [node, where it was put]
 var ripples                  # ripples.gd
 var fish                     # fish.gd
 var piles := []              # [place, how the water stood there last]
 var _strides := {}           # traveller -> where they last pushed the water
-var _sunk: ShaderMaterial
+var _sunk := {}               # how the ground lies there -> what is laid over it
 var _pile := 0
 
 # How far in the tide is at an hour of the world's day, 0 (out) to 1 (in).
@@ -53,9 +51,6 @@ static func tide_at(hour: float) -> float:
 
 func build(owner_):
 	coast = owner_
-	chart = Ground.water_map().get_image()
-	if chart.is_compressed():
-		chart.decompress()
 	if coast.stream:
 		coast.stream.coverage_changed.connect(gather)
 		gather()
@@ -98,22 +93,38 @@ func soak(node: Node):
 				continue
 			for part in ([child] if child is GeometryInstance3D else [])+child.find_children("*","GeometryInstance3D",true,false):
 				sink(part,child,p)
+			child.position.y -= seat(child.scene_file_path,child.global_position.y,p)
 			if child.get("above")!=null and child.get("style")=="pier":
 				stand(child)
 		elif not child is GeometryInstance3D:
 			soak(child)
 
+# How far to let a stone down in a lake or a river, so that it stands on the
+# bed and not on the water. Those already laid deep stay where they are, and so
+# does everything that floats or has legs of its own. Only drawn: the ground a
+# traveller walks round is the same.
+func seat(path: String,y: float,p: Vector2) -> float:
+	var w := chart_at(p)
+	if not "/rocks/" in path or "/crags" in path or y<-.1 or w.z<=0 or tidal(w.w)>0:
+		return 0.0
+	return bed(w)
+
 func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
 	var box: AABB = part.global_transform*part.get_aabb()
 	if box.position.y>.2 or part.material_overlay:
 		return
-	if not _sunk:
-		_sunk = ShaderMaterial.new()
-		_sunk.shader = load("res://art/sunken.gdshader")
-		_sunk.render_priority = -110
-		Ground.wet(_sunk)
-	part.material_overlay = _sunk
-	part.set_instance_shader_parameter("laid",clampf(prop.global_position.y,LOW,.4) if tidal(chart_at(p).w)<=0 else LOW)
+	# Shared, to the nearest five centimetres. There is room for only about 250
+	# things with a value of their own (docs/technical-architecture.md, 0.56),
+	# and 150 posts, stones and hulls stand in the water by some lakes.
+	var laid := snappedf(clampf(prop.global_position.y,LOW,.4),.05) if tidal(chart_at(p).w)<=0 else LOW
+	if not _sunk.has(laid):
+		var over := ShaderMaterial.new()
+		over.shader = load("res://art/sunken.gdshader")
+		over.render_priority = -110
+		over.set_shader_parameter("laid",laid)
+		Ground.wet(over)
+		_sunk[laid] = over
+	part.material_overlay = _sunk[laid]
 
 # Where a pier's piles meet the water (world/pieces/jetty.gd).
 func stand(pier: Node3D):
@@ -305,10 +316,7 @@ func ride(boat: Node3D,moored: Transform3D,dt:=0.0):
 # x, y the current (east, north, metres a second), z metres out from the shore,
 # w how open to the ocean, or below 0 how broken the river is.
 func chart_at(p: Vector2) -> Vector4:
-	if not MAP.has_point(p):
-		return Vector4(0,0,47,1.0 if p.x<MAP.position.x else 0.0)
-	var c := chart.get_pixel(int((p.x-MAP.position.x)/MAP.size.x*chart.get_width()),int((MAP.end.y-p.y)/MAP.size.y*chart.get_height()))
-	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
+	return Ground.water_here(p)
 
 static func tidal(open: float) -> float:
 	return smoothstep(0.0,.12,open)

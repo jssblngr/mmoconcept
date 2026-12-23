@@ -13,7 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="12_r12"]
 [ext_resource type="PackedScene" uid="uid://c3l64cbue150p" path="res://props/trees/spruce_a.tscn" id="13_r13"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="14_r14"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="15_r15"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="15_r15"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="16_r16"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 
 [node name="Tile" type="Node3D" unique_id=327990929]
@@ -201,6 +202,11 @@ transform = Transform3D(0.92358, 0, 0.45046, 0, 1.02757, 0, -0.45046, 0, 0.92358
 transform = Transform3D(-1.20444, 0, -1.33766, 0, 1.80000, 0, 1.33766, 0, -1.20444, 116.86, 15.54, -124.75)
 walk_through = true
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=361848326 instance=ExtResource("15_r15")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bramble_a", "plants/fern_b", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b")
+things = PackedFloat32Array(5, 33.6, 9.77, 67.8, 251, 1.03, 7, 37.9, 9.87, 64.5, 347, 1.22, 8, 64.3, 10.52, 52.2, 359, 0.94, 6, 76.1, 10.87, 46.9, 222, 0.89, 2, -9.1, 9.96, 74.5, 159, 1.26, 0, 21.6, 9.67, 71.9, 259, 1.09, 1, 84.4, 10.68, 59.8, 32, 0.94, 2, -46.8, 11.79, 41.8, 33, 1.30, 3, -14.1, 11.07, 38.0, 338, 1.13, 0, 85.5, 11.22, 40.4, 294, 1.08, 4, -55.8, 13.95, -5.5, 123, 1.17, 2, -11.8, 19.59, -71.1, 357, 1.29, 3, -87.5, 20.04, -88.0, 119, 0.85, 3, 41.6, 21.51, -82.1, 324, 1.19)
+
 [node name="RedjawWarningSign" type="Node3D" parent="Props" unique_id=1063105769 instance=ExtResource("sign")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 184.00, 15.04, -123.00)
 arms = Array[String](["ryebarrow 141 1", "pebblewick 141 3"])
@@ -208,26 +214,32 @@ note = "Red clay past here. Don’t put your hand in it."
 
 [node name="Markers" type="Node3D" parent="." unique_id=106802975]
 
-[node name="RedjawForage1" type="Node3D" parent="Markers" unique_id=1770079169 instance=ExtResource("15_r15")]
+[node name="RedjawForage1" type="Node3D" parent="Markers" unique_id=1770079169 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 168.00, 16.05, -132.00)
 creature = "redjaw"
 count = 2
 variant = "redjaw_forager"
 
-[node name="RedjawForage2" type="Node3D" parent="Markers" unique_id=1988356702 instance=ExtResource("15_r15")]
+[node name="RedjawForage2" type="Node3D" parent="Markers" unique_id=1988356702 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 152.00, 19.04, -158.00)
 creature = "redjaw"
 count = 2
 variant = "redjaw_forager"
 
-[node name="RedjawForage5" type="Node3D" parent="Markers" unique_id=1973646565 instance=ExtResource("15_r15")]
+[node name="RedjawForage5" type="Node3D" parent="Markers" unique_id=1973646565 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 176.00, 13.50, -102.00)
 creature = "redjaw"
 count = 2
 variant = "redjaw_forager"
 
-[node name="HighNorth" type="Node3D" parent="Markers" unique_id=1578069161 instance=ExtResource("15_r15")]
+[node name="HighNorth" type="Node3D" parent="Markers" unique_id=1578069161 instance=ExtResource("16_r16")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 104.00, 12.69, -90.00)
 creature = "bristleback"
 count = 2
 variant = "pale_bristleback"
+
+[node name="Meadow8_25g" type="Node3D" parent="Markers" unique_id=363141261 instance=ExtResource("16_r16")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 17.97, -159.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4

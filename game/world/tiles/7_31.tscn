@@ -17,10 +17,12 @@
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="15_r15"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="16_r16"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="17_r17"]
-[ext_resource type="PackedScene" path="res://world/markers/site.tscn" id="18_r18"]
-[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="19_r19"]
-[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="20_r20"]
-[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="21_r21"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="18_r18"]
+[ext_resource type="PackedScene" path="res://world/markers/site.tscn" id="19_r19"]
+[ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="20_r20"]
+[ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="21_r21"]
+[ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="22_r22"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="23_r23"]
 
 [node name="Tile" type="Node3D" unique_id=621953767]
 script = ExtResource("1_r1")
@@ -211,43 +213,72 @@ transform = Transform3D(-0.50663, 0, -1.39195, 0, 1.48129, 0, 1.39195, 0, -0.506
 [node name="MossyRockE2" type="Node3D" parent="Props" unique_id=1379193072 instance=ExtResource("16_r16")]
 transform = Transform3D(-0.50668, 0, -1.03885, 0, 1.15583, 0, 1.03885, 0, -0.50668, 147.59, 1.04, -183.11)
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=1408618835 instance=ExtResource("18_r18")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/shrub_b", "rocks/pitted_boulder")
+things = PackedFloat32Array(0, -60.2, 0.04, 84.2, 355, 1.49, 1, -3.8, 6.59, -54.1, 184, 1.33)
+
 [node name="Markers" type="Node3D" parent="." unique_id=423650286]
 
-[node name="LagoonCentre" type="Node3D" parent="Markers" unique_id=1488800233 instance=ExtResource("18_r18")]
+[node name="LagoonCentre" type="Node3D" parent="Markers" unique_id=1488800233 instance=ExtResource("19_r19")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 site = "lagoon"
 part = "centre"
 
-[node name="WestStone" type="Node3D" parent="Markers" unique_id=1754343121 instance=ExtResource("18_r18")]
+[node name="WestStone" type="Node3D" parent="Markers" unique_id=1754343121 instance=ExtResource("19_r19")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.00, 0.00, -56.00)
 site = "lagoon"
 part = "stone"
 
-[node name="EastStone" type="Node3D" parent="Markers" unique_id=71351476 instance=ExtResource("18_r18")]
+[node name="EastStone" type="Node3D" parent="Markers" unique_id=71351476 instance=ExtResource("19_r19")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 0.00, -56.00)
 site = "lagoon"
 part = "stone"
 
-[node name="LagoonSpring" type="Node3D" parent="Markers" unique_id=35381165 instance=ExtResource("18_r18")]
+[node name="LagoonSpring" type="Node3D" parent="Markers" unique_id=35381165 instance=ExtResource("19_r19")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -42.00)
 site = "lagoon"
 part = "spring"
 
-[node name="Causeway" type="Node3D" parent="Markers" unique_id=583187869 instance=ExtResource("19_r19")]
+[node name="Causeway" type="Node3D" parent="Markers" unique_id=583187869 instance=ExtResource("20_r20")]
 transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, 96.00, 0.00, -68.00)
 site = "lagoon"
 rank = 1
 length = 40.0
 width = 4.2
 
-[node name="Seren" type="Node3D" parent="Markers" unique_id=285638720 instance=ExtResource("20_r20")]
+[node name="Seren" type="Node3D" parent="Markers" unique_id=285638720 instance=ExtResource("21_r21")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -93.00)
 resident = "tidekeeper"
 
-[node name="Pip" type="Node3D" parent="Markers" unique_id=1727718504 instance=ExtResource("20_r20")]
+[node name="Pip" type="Node3D" parent="Markers" unique_id=1727718504 instance=ExtResource("21_r21")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.00, 9.55, -172.00)
 resident = "moonwright"
 
-[node name="RegMoonpoolBasin" type="Node3D" parent="Markers" unique_id=810352320 instance=ExtResource("21_r21")]
+[node name="RegMoonpoolBasin" type="Node3D" parent="Markers" unique_id=810352320 instance=ExtResource("22_r22")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -40.00)
 region = "moonpool"
+
+[node name="Beach7_31b" type="Node3D" parent="Markers" unique_id=961338513 instance=ExtResource("23_r23")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 44.50, 0.00, -110.50)
+creature = "piper"
+variant = "shore_piper"
+count = 7
+
+[node name="Beach7_31e" type="Node3D" parent="Markers" unique_id=832376718 instance=ExtResource("23_r23")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 0.00, -11.50)
+creature = "piper"
+variant = "shore_piper"
+count = 6
+
+[node name="Beach7_31q" type="Node3D" parent="Markers" unique_id=394166498 instance=ExtResource("23_r23")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 171.50, 0.03, -174.50)
+creature = "piper"
+variant = "shore_piper"
+count = 7
+
+[node name="Beach7_31w" type="Node3D" parent="Markers" unique_id=832289424 instance=ExtResource("23_r23")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 142.50, 0.00, -107.50)
+creature = "seal"
+variant = "grey_seal"
+count = 4

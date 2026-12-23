@@ -16,6 +16,8 @@ var failures := 0
 var map
 var scene
 
+var beyond := 0
+
 func check(ok,label):
 	if not ok:
 		failures += 1
@@ -37,6 +39,7 @@ func run():
 	scene.fight.player.vitality = 1e6
 	for s in map.seams:
 		await through(s)
+	check(beyond>=10,"creatures live within sight of the doorways (%d)" % beyond)
 	await put_back()
 	await out_again()
 	print("Doorway failures ",failures)
@@ -93,6 +96,14 @@ func through(s: Dictionary):
 	var drawn: Vector3 = scene.land.at(there.x,there.y)
 	check(Vector2(drawn.x,-drawn.z).distance_to(here)<.01 and absf(drawn.y-map.height(s.at))<1.5,"%s: and drawn there (%s)" % [s.name,drawn])
 	check(door.seen(s.at-on*6)==s.at-on*6,"%s: what is on this side stays" % s.name)
+	# Nobody is near enough to wake whoever lives beyond, and still they are
+	# seen: in their places, and drawn this side of the jump (0.56).
+	for animal in scene.fight.actors:
+		if animal.health<=0 or animal.hidden or not door.past(animal.point) or door.seen(animal.point).distance_to(scene.motion.point)>40:
+			continue
+		beyond += 1
+		var model = scene.creatures.get(animal.place)
+		check(animal.settled and not animal.unplaced and model!=null and model.visible and Vector2(model.position.x,-model.position.z).distance_to(door.seen(animal.point))<2,"%s: %s is seen beyond it" % [s.name,animal.id])
 	# The step across.
 	stand(s.at-on*.02)
 	await beat()
@@ -169,6 +180,13 @@ func sent():
 	mara.fight.motion.point = s.at-s["in"]*8
 	check(w.snapshot(mara)[1].has("Tam"),"a friend just beyond the doorway is sent")
 	check(w.snapshot(tam)[1].has("Mara"),"and the other way about")
+	var told: PackedByteArray = w.snapshot(mara)[5]
+	var near := 0
+	for i in w.habitat.actors.size():
+		if w.habitat.actors[i].point.distance_to(mara.fight.motion.point+s.shift)<World.INTEREST:
+			near += 1
+			check(told[i]==1 and w.habitat.actors[i].settled,"and %s, in its place" % w.habitat.actors[i].id)
+	check(near>0,"creatures live beyond that doorway")
 	mara.fight.motion.point = s.at-s["in"]*(World.DOORWAY+2)
 	check(not w.snapshot(mara)[1].has("Tam"),"but not to someone further off")
 	mara.fight.motion.point = s.at-s["in"]*8

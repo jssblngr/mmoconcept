@@ -1,10 +1,10 @@
-# The Clearing · POC 0.55.0
+# The Clearing · POC 0.56.0
 
-## 0.55 · A System window, 5 to mend and M for the map · 23 December
+## 0.56 · A System window, 5 to mend and M for the map · 23 December
 
 **Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".
 
-**Implemented for playtest.** It is on the branch `claude/vigilant-curie-3vyfa8`, not on `main`. Version `0.55.0`, protocol 46, the tile check and archive 13 are unchanged, so it plays with any other 0.55.0.
+**Implemented for playtest.** It is on the branch `claude/vigilant-curie-3vyfa8`, not on `main`. Version `0.56.0`, protocol 47, the tile check and archive 14 are unchanged, so it plays with any other 0.56.0.
 
 - **5 mends you** as a Healer, and stops it. In a conversation 5 is still the fifth choice.
 - **M opens the map.** **N** does nothing now.
@@ -17,13 +17,40 @@
 | ![Settings](art/system/settings.jpg) | ![Keys](art/system/keys.jpg) |
 
 **Mac playtest route (about 5 minutes, solo).**
-1. In GitHub Desktop switch to `claude/vigilant-curie-3vyfa8`, pull, and press **F5**.
+1. In GitHub Desktop switch to `claude/vigilant-curie-3vyfa8`, pull, let the import finish, and press **F5**. If your traveler has not been in 0.56 yet, copy the save first, as [One world](#056--one-world--23-december) says.
 2. Walk, then press **Esc** twice: once to stop, once for System. Is that second press ever a surprise?
 3. Change the volume, the camera angle and full screen. Quit from the window, press **F5** again and see that they stayed.
 4. Open **Keys** and try a few with it open.
 5. **M** for the map. As a Healer with the moonstone in hand and some Health missing, **5**.
 
-**Not tested here.** Hearing the volume change, and full screen on a Mac. If Godot shows the game inside its own editor window, Full screen is greyed out and says so. [Checks](playtesting.md#055--the-system-window) · [Decision](decisions.md#055--the-system-window-and-two-keys).
+**Not tested here.** Hearing the volume change, and full screen on a Mac. If Godot shows the game inside its own editor window, Full screen is greyed out and says so. [Checks](playtesting.md#056--the-system-window) · [Decision](decisions.md#056--the-system-window-and-two-keys).
+
+## 0.56 · One world · 23 December
+
+**Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The creator asked for it on `main` on 23 December. [The numbers for the toll](decisions.md#056--one-world) are in; its price is unchanged.
+
+**Implemented for playtest** (`0.56.0`, protocol 47, tile check `dda3985cc141`, archive 14; host and players update together). It is on `main`. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
+
+- **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
+- **Everything `main` had is still there:** the hive and the doorways you can see through, clear water, the draw, fishing, felling and the forge.
+- **Clear water everywhere,** on the frontier's lakes, rivers and marsh too.
+- **The redjaws have new bodies.** All nine castes, told apart by size and colour. [The Queen before and after](art/hive/queen-0.56.jpg).
+- **The map and the signposts of 0.55 reach the frontier.** You are in the right spot on the painting out there too, still under fog: nobody sells maps of it yet. Nine new signposts point the way, and the old ones no longer call those roads shut.
+- **The painted travellers moved from N to J,** because **N** opened the map then. The map has since moved to **M**.
+- **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
+- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#056--one-world).
+
+**Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
+0. Your traveller carries over. To be able to return to an older version with them, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing`.
+1. Quit Godot. In GitHub Desktop choose `main` and pull. Open Godot and let the import finish. It takes several minutes the first time. Press **F5**.
+2. **F9**, *The mouth, North Farms*. Walk in. Do the new redjaws read as well in a fight as the old ones?
+3. **F9**, *The Queen's Chamber*, with **K** for safety. Look at her, then leave.
+4. **F9**, *The Blackspruce*. This is the heaviest view in the game. Run through it for a minute.
+5. **F9**, *Chum's Toll, at the bar*. Look at the water under the bridge, then press **T** until it is dark.
+6. **F9**, *Tamarak* and *Fort Rostock, west gate*. Do the ground and water look like one world with Pebblewick?
+7. Fish from the West Pier for a minute, to see that nothing there changed.
+
+**Not tested here.** The M1 Air's frame rate, how it feels to play, and a real group in the new country. [Checks](playtesting.md#056--one-world).
 
 ## 0.55 · A map with fog on it, and signposts that point · 23 December
 
@@ -130,7 +157,7 @@
 3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
 4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
 
-**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#054-art-pass).
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. The redjaws were then the plainest thing in the hive; they have new bodies [since 0.56](#056--one-world--23-december). [Checks](playtesting.md#054-art-pass).
 
 ## 0.49 · The Redjaw Hive · 23 December
 
@@ -199,6 +226,36 @@
 - **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
 - **The gate:** nothing after the first three activities is built until the creator has played them.
 
+## 0.48 · The open frontier · 22 December
+
+**Creator direction.** The world should feel large and immersive without being boring, and settlements a couple of minutes apart make no sense. Bring the environments up to the standard of the newer characters. Add many more animals and monsters, right for their country, that act with some intelligence. Then, while it was being built: much larger north-east lakes, Crosswind in the shape on the concept map, a timber mill east of Chum's Toll, soldiers at the toll who turn away the weak, and a list of landmarks on F9.
+
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `3b5a470c6e06`, archive 12; host and players update together). It was built on the branch `claude/gracious-noether-rtqzey` and joined the rest [in 0.56](#056--one-world--23-december). Play that instead.
+
+- **The size of it.** [Four times the land](art/frontier/map.jpg): 934 tiles from 236, 25 km² to walk. The old roadblocks are open. Walked at full speed, Pebblewick is 11.3 minutes from Fort Rostock, 11.3 from Cedarhearth and 10.5 from Tamarak.
+- **Something on the way.** Three main roads, a rim road, a timber road and eleven side trails, with camps, ruins, cairns, mileposts and people along them.
+- **Settlements.** [Cedarhearth](art/frontier/cedarhearth.jpg) on its cleared hill, the logging camp on Talon Bend, [Tamarak](art/frontier/tamarak.jpg) on stilts, [Fort Rostock](art/frontier/fort.jpg) behind its timber walls, and the [mill](art/frontier/mill.jpg) that sawed its logs. Each of the first, third and fourth has a spring where the fallen of that country wake.
+- **Chum's Toll is guarded.** [Captain Edda and three soldiers](art/frontier/toll-night.jpg) hold a bar across the bridge. Travellers with 500 ranks or more, over every skill together, walk through. Anyone else is turned back or pays 12 glints for one crossing. Coming back is free. The server decides. Both numbers are in [gates.json](data-files.md#guarded-gates).
+- **Lakes.** Talon Bend and Keg Lake are about a kilometre across and can be walked to. Crosswind, Mudpool and Longreach are drawn at full size on the distant map, but the land around them isn't open yet.
+- **Wildlife.** [Fifteen new kinds](art/frontier/wild.jpg), nine new ways of behaving and 4,860 creatures in 1,597 dens (343 before), each in its own country: seals and pipers on the shore, herons, toads and wisps in the marsh, deer and foxes in the fields, wolves on the downs, moose, boar and bears in the woods, marmots on the moor, Redjaw near their burrows. [How they behave](bestiary.md#the-wild-things-of-048) (spoilers).
+- **The look.** New painted ground for each region, undergrowth, eight new kinds of tree, and butterflies, drifting leaves and fireflies. Log cabins, stilt huts, tents, watchtowers and signposts are now original models in the game's own style.
+- **F9 lists landmarks** in solo play: [30 places](art/frontier/landmarks.jpg), new ones first. Click one to go there. **Shift+F9** still steps through every region.
+
+- **Fitted to 0.46 and 0.47.** The painted travellers can carry the torch in either hand. The toll's choices and the eleven new trade goods have icons in the new windows, and the cave is on the landmark list. The new goods also fill a satchel sooner.
+
+**Mac playtest route (about 15 minutes, solo).** **F3** shows your position, **T** skips an hour ahead.
+1. Start as in [0.56](#056--one-world--23-december).
+2. Press **F9** and choose *Chum's Toll, at the bar*. Try to walk through, then press **E** at Captain Edda. Press **T** until it is dark.
+3. **F9**: *Fort Rostock, west gate*, *Cedarhearth*, *Tamarak*. Walk round each for a minute.
+4. **F9**: *The Long Downs*. Run at some deer, then walk at them. Stand still if wolves find you.
+5. Walk one road all the way, Pebblewick to Chum's Toll (about 8 minutes). Is it long and interesting, or only long?
+
+**Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
+
+**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [set aside in 0.56](decisions.md#056--one-world), pending your word. The timber road round the toll is by design.
+
+**Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
+
 ## 0.47 · A new interface · 22 December
 
 **Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
@@ -254,7 +311,7 @@
 - **Rivers.** The Wend and the Aroo [run at speeds worked out from their real banks](art/alive/wend-rapids.jpg): quick in the narrows (almost 4 m a second), slack where they widen. Fifteen boulders stand in the Wend, and the current splits and turns white round them.
 - **Surf.** Swell comes in from the west, slows, closes up and turns to face the beach, breaks, runs up the sand and drains back. Harbours and coves are calmer than open beaches.
 - **Tides.** [High at 3 and 15, low at 9 and 21](art/alive/tide-low-high.jpg) by the world's hour, so everyone sees the same tide. The whole surface rises and falls 0.57 m, which moves the shoreline about 6 m. Wet sand and a line of weed mark how far it came, and the boats at the pier rise and fall with it.
-- **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.55, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
+- **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.56, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
 - **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
 - **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
 - **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
@@ -329,6 +386,16 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 **First walk.** Take the northwest lane from the Font past the notice board to the [mayor’s house](art/penobay/mayor_lane.jpg). In the [hall](art/penobay/mayor_hall.jpg), walk behind the benches. Take the [west stairs](art/penobay/mayor_stairs.jpg) to the [study](art/penobay/mayor_study.jpg) and come back the same way. Take the east stairs down to the [cellar](art/penobay/mayor_cellar.jpg). Try standing in the centre of each room while a friend stays on the runner below or above you.
 
 Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
+
+## Painted travellers · second pass awaiting creator review
+
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **J** (**N** until 0.56) in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
+
+**Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
+
+**Second pass.** Nine capes now move with weight and eight figures have a [raised hood](art/painted-hoods.jpg) on **H**. The approved models are otherwise unchanged apart from paint repairs on four of them.
+
+Still open: the creator's view of the cloth, frame pacing on the M1 Air, the small flaws listed with the models, and whether outfits stay fixed or become wardrobe pieces.
 
 ## 0.42.2 · The grain sheds and the Healer trial
 

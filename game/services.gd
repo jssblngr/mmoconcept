@@ -7,6 +7,7 @@ const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const ROD_TOPIC := "May I borrow a rod?"
+const Toll = preload("res://toll.gd")
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
@@ -20,8 +21,9 @@ static func glints(count: int) -> String:
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	# The font nearest to where they fell (0.48), not always the first.
 	motion.storey = 0
-	motion.point = motion.START
+	motion.point = motion.return_point(motion.point)
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit
@@ -158,7 +160,7 @@ static func offers(book,id: String,context:={}) -> Array:
 	if book.charts_due(id):
 		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
-		return list
+		return Toll.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
 	if not allowed(book,id,context):
 		return list
@@ -250,6 +252,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
+	var gate := Toll.answer(book,id,key)
+	if gate:
+		result.merge(gate)
+		return result
 	if id=="moonwright" and key=="harvest" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
 		book.visits.erase(Wardrobe.CALLED)
 		book.visits.append(Wardrobe.RAW_STONE)

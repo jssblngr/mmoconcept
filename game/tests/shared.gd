@@ -171,12 +171,14 @@ func run():
 	w.action(a,1,"return","","")
 	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
 	w.leave("Mara")
-	for s in w.habitat.actors:
+	# Every fortieth of the region's thousands (0.48).
+	var fallen: Array = range(0,w.habitat.actors.size(),40).map(func(i): return w.habitat.actors[i])
+	for s in fallen:
 		s.health = 0
 		# The Queen's timer runs over by up to its spread (0.49).
 		s.dead_time = s.definition.respawn*(1+s.definition.get("respawn_spread",0.0))-.01
 	w.step()
-	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
+	check(fallen.size()>50 and fallen.all(func(s):return s.health>0),"empty world respawns")
 	for ms in [0,50,100,150,225]:
 		latency(ms)
 	for population in [2,5,10,20,50,100]:
@@ -204,7 +206,7 @@ func latency(ms):
 	var f = preload("res://encounter.gd").new()
 	f.motion.share_map(map)
 	var pred = Prediction.new()
-	pred.accept(f,w.snapshot(),"Trial")
+	pred.accept(f,w.snapshot(g),"Trial")
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 44
 	var packets := []
@@ -230,7 +232,7 @@ func latency(ms):
 				packets.erase(packet)
 		w.step()
 		if t%3==0 and (ms==0 or rng.randf()>.03):
-			packets.append([t+delay(ms,rng),w.snapshot()])
+			packets.append([t+delay(ms,rng),w.snapshot(g)])
 		for packet in packets.duplicate():
 			if packet.size()==2 and packet[0]<=t:
 				if pred.accept(f,packet[1],"Trial"):
@@ -244,6 +246,10 @@ func latency(ms):
 	errors.sort()
 	distances.sort()
 	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
+	if ms==0:
+		# With nothing on the way, the client is where the server puts it,
+		# in a fight as much as on the road (0.56).
+		check(corrections<=5,"the client walks as the server does (%d of %d frames off)" % [corrections,errors.size()])
 	check(w.habitat.at_den("ReedSouth").health==0 and g.book.practice==Wardrobe.new().gain_for(w.habitat.at_den("ReedSouth").definition) and distances.back()<2,"latency "+str(ms))
 
 func delay(ms,rng):

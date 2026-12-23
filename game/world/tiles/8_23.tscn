@@ -188,3 +188,21 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 121.
 creature = "bristleback"
 variant = "bristleback"
 count = 1
+
+[node name="Meadow8_23c" type="Node3D" parent="Markers" unique_id=262720446 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 45.50, 10.27, -6.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 4
+
+[node name="Meadow8_23h" type="Node3D" parent="Markers" unique_id=112608136 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 131.50, 12.49, -18.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6
+
+[node name="Meadow8_23j" type="Node3D" parent="Markers" unique_id=1034391930 instance=ExtResource("8_r8")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 12.10, -137.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 5

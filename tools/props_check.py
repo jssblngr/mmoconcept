@@ -187,6 +187,9 @@ def main():
         fail(f"duplicate prop name {dup}")
     seen = set()
     tris = [t for t in (check_prop(p, sources["assets"], listed, seen) for p in sources["props"]) if t]
+    # Grown here rather than fetched (tools/flora/trees.py): no source to match.
+    seen |= {MODELS / e["path"].removeprefix("props/").replace(".tscn", ".glb")
+             for e in listed.values() if "tools/flora/" in e.get("source", "")}
     for path in sorted(MODELS.rglob("*")):
         if path.suffix in (".glb", ".gltf", ".webp", ".png", ".jpg") and path not in seen:
             fail(f"{path.relative_to(ROOT)} is not recorded in tools/props_sources.json")

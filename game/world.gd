@@ -13,6 +13,7 @@ const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
 const Hands = preload("res://making/hands.gd")
 const Tides = preload("res://sea.gd")
+const Toll = preload("res://toll.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -101,13 +102,14 @@ class Guest:
 	func threatened() -> bool:
 		if fight.motion.storey!=0:
 			return false
-		for s in fight.spiders:
-			if s.alert and s.health>0 and s.point.distance_to(fight.motion.point)<8:
+		for i in fight.about(fight.motion.point,8.0):
+			var s = fight.actors[i]
+			if s.alert and s.health>0 and s.definition.bites and s.point.distance_to(fight.motion.point)<8:
 				return true
 		return false
 
 	func safe() -> bool:
-		return fight.motion.storey==0 and fight.motion.point.distance_to(fight.motion.map.font_point())<=REST and not threatened()
+		return fight.motion.storey==0 and fight.motion.point.distance_to(fight.motion.map.near_font(fight.motion.point))<=REST and not threatened()
 
 # The second argument is either the legacy friends flag or a directory path.
 func _init(map,place=false):
@@ -119,12 +121,6 @@ func _init(map,place=false):
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
 	draw = Draw.new(self)
-	# Sampling spawn positions reads distant collision tiles. Drop the
-	# temporary index and let the normal idle timer retire cached bakes.
-	if map.map.lazy:
-		for k in map.map.tiles:
-			active_chunks[k] = tick
-		map.index_map()
 	lagoon = Lagoon.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
 	making = Hands.new(habitat.motion)
@@ -150,6 +146,7 @@ func guest() -> Guest:
 	var f = g.fight
 	f.actors = habitat.actors
 	f.spiders = habitat.spiders
+	f.roster = habitat.roster
 	f.motion.share_map(habitat.motion)
 	f.motion.point = f.motion.resume(f.motion.map.guest_point(people.size()))
 	g.book.bind(f)
@@ -483,7 +480,7 @@ func advance(s):
 			break
 		# Challenge (0.40): a challenger counts as nearer than they are.
 		var seems: float = d-f.player.challenge
-		if seems<nearest and Encounter.heeds(s,p):
+		if seems<nearest and Encounter.heeds(s,p,f.motion.velocity.length()):
 			nearest = seems
 			choice = who
 	# Far from every traveller (or with none in the world): asleep.
@@ -694,7 +691,7 @@ func sync_chunks():
 	var keep := {}
 	for d in drops.values():
 		keep[m.map.key_at(d.point)] = true
-	for s in habitat.actors:
+	for s in habitat.roster.list:
 		if not s.asleep and s.health>0:
 			keep[m.map.key_at(s.point)] = true
 	for k in active_chunks.keys():
@@ -739,22 +736,17 @@ func step():
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
+				if m.map.gates and Toll.watch(g.book):
+					g.changed = true
+					g.dirty = true
 	tide()
-	# Skip distant idle creatures without comparing every den to every
-	# player. Keep the precise distance check in advance and the roster order.
-	var occupied := {}
-	for g in people.values():
-		var cell := Vector2i((g.fight.motion.point/Encounter.SLEEP).floor())
-		for x in range(-1,2):
-			for y in range(-1,2):
-				occupied[cell+Vector2i(x,y)] = true
+	# Only creatures near somebody are up (encounter.gd waken). Keep the
+	# precise distance check in advance and the roster order.
+	habitat.roster.hour = clock.hour
+	habitat.roster.clock += DT
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
-	for s in habitat.actors:
-		if s.health>0 and not s.alert and not s.returning and not occupied.has(Vector2i((s.point/Encounter.SLEEP).floor())):
-			s.asleep = true
-			s.quarry = ""
-			continue
+	for s in habitat.waken(people.values().map(func(g): return g.fight.motion.point)):
 		advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)
@@ -948,7 +940,7 @@ func credit_aid(helper: Guest,patient: Guest,amount: float):
 		note[1] = 0.0
 	helper.mended[patient.who] = [tick,note[1]+amount]
 	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
-	for s in helper.fight.spiders:
+	for s in habitat.roster.list:
 		var wound = s.bites.get(patient.who)
 		if not wound or not s.alert or s.health<=0 or tick-wound.tick>600:
 			continue
@@ -984,11 +976,21 @@ func snapshot(viewer: Guest = null) -> Array:
 	# By a doorway of the hive also what is on its other side, which can be
 	# seen from here (world/doorway.gd).
 	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer else []
-	for i in habitat.actors.size():
-		var s = habitat.actors[i]
-		if not viewer or s.point.distance_squared_to(centre)<=reach or beyond and near_any(s.point,beyond):
-			s.pack_into(beasts,i*width)
-			present[i] = 1
+	var shown := []
+	if viewer:
+		# Whoever is about to be seen has to be settled first.
+		for place: Vector2 in [centre]+beyond:
+			for i in habitat.about(place,INTEREST):
+				var s = habitat.actors[i]
+				if s.bedded and (not s.settled or s.unplaced):
+					habitat.settle(s)
+				if s.point.distance_squared_to(place)<=reach:
+					shown.append(i)
+	else:
+		shown = range(habitat.actors.size())
+	for i in shown:
+		habitat.actors[i].pack_into(beasts,i*width)
+		present[i] = 1
 	var players := {}
 	var sella_glow := 0.0
 	for who in people:
@@ -1025,7 +1027,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds]
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown]
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:
@@ -1052,7 +1054,7 @@ func make_room(m,guest):
 	for ring in range(1,12):
 		for i in 24:
 			var spot: Vector2 = m.point+Vector2.from_angle(i*TAU/24)*ring*.82
-			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot):
+			if not points.any(func(p): return p.distance_to(spot)<m.BODY) and m.clear_spot(spot) and m.hold_gates(m.point,spot)==spot:
 				m.point = spot
 				return
 
@@ -1069,6 +1071,9 @@ func pull(g: Guest):
 		g.fight.log_event("Stand close, then try again.")
 		return
 	var dest = partner.fight.motion
+	# Neither of them is handed over a barred gate.
+	if m.hold_gates(m.point,dest.point)!=dest.point or dest.hold_gates(dest.point,m.point)!=m.point:
+		return
 	for i in range(1,16):
 		var spot: Vector2 = m.point.lerp(dest.point,i/16.0)
 		if not m.clear_spot(spot):

@@ -7,6 +7,8 @@ extends SceneTree
 const Training = preload("res://training.gd")
 const Encounter = preload("res://encounter.gd")
 const Content = preload("res://content.gd")
+const Toll = preload("res://toll.gd")
+const Ground = preload("res://world/ground.gd")
 
 # 0.38's numbers, for comparison only: a kill taught its full xp until the
 # traveller's practice reached the kind's limit, then nothing.
@@ -53,6 +55,8 @@ func _initialize():
 		print("| %s → %s %d | %s |" % [build[0],build[3],build[2].get(build[3],0)+1," | ".join(cells)])
 	print("")
 	first_hour()
+	print("")
+	to_the_fort()
 	print("Pace failures ",failures)
 	quit(1 if failures else 0)
 
@@ -117,3 +121,65 @@ func walk(rat: Callable,bristle: Callable,marks: Array,old: bool) -> Array:
 				r.blows += health.bristleback
 		out.append(r.duplicate())
 	return out
+
+# Everybody must be able to earn free passage at the toll on this side of it
+# (0.48). A traveller who trains whichever skill is cheapest next and hunts
+# whatever teaches them most, among creatures with ten or more dens short of
+# the bridge. Real play is slower: this only shows that nothing stops them.
+func to_the_fort():
+	var need: int = Toll.GATES.chums_toll.ranks
+	var map = preload("res://motion.gd").new().map
+	var bar: Vector2 = map.gates.filter(func(g): return g.gate=="chums_toll")[0].at
+	var dens := {}
+	# A mixed den counts for each kind by its share. The hive is on this side.
+	for den in map.dens:
+		if den.at.x<bar.x or Ground.under(den.at):
+			var parts: Array = Array(den.variant.split(",",false)).map(func(part): return [part.get_slice(":",0).strip_edges(),float(part.get_slice(":",1)) if ":" in part else 1.0])
+			var whole: float = parts.reduce(func(sum,part): return sum+part[1],0.0)
+			for part in parts:
+				dens[part[0]] = dens.get(part[0],0.0)+part[1]/whole
+	var prey := dens.keys().filter(func(id): return dens[id]>=10)
+	var marks := [100,200,300,400,need,700]
+	print("| Kills to this many ranks | "+" | ".join(marks.map(func(m): return str(m)))+" | mostly |")
+	print("|---|"+"---|".repeat(marks.size()+1))
+	for role in ["Fighter","Healer"]:
+		var xp := {"Fitness":0}
+		var ranks := 0
+		var kills := 0
+		var hunted := {}
+		var out := []
+		while out.size()<marks.size() and kills<20000:
+			var skill := cheapest(role,xp)
+			var most := 0
+			var best := ""
+			for id in prey:
+				var gain := roundi(Encounter.FORMS[id].xp*Training.teaching(Training.standing(xp,0),Encounter.FORMS[id].lesson))
+				if gain>most:
+					most = gain
+					best = id
+			if most<1:
+				break
+			var before := Training.rank(xp.get(skill,0))
+			xp[skill] = xp.get(skill,0)+most
+			kills += 1
+			hunted[best] = hunted.get(best,0)+1
+			ranks += Training.rank(xp[skill])-before
+			while out.size()<marks.size() and ranks>=marks[out.size()]:
+				out.append(kills)
+		var usual := hunted.keys()
+		usual.sort_custom(func(a,b): return hunted[a]>hunted[b])
+		print("| %s | %s | %s |" % [role," | ".join(marks.map(func(m): return str(out[marks.find(m)]) if marks.find(m)<out.size() else "never")),", ".join(usual.slice(0,3).map(func(id): return "%s %d" % [id,hunted[id]]))])
+		check(out.size()>marks.find(need),"a %s can earn free passage at the toll (stopped at %d of %d ranks)" % [role,ranks,need])
+
+func cheapest(role: String,xp: Dictionary) -> String:
+	var least := ""
+	for id in Training.COURSES:
+		var course: Dictionary = Training.COURSES[id]
+		if course.role not in ["",role]:
+			continue
+		for skill in course.skills:
+			if not Training.eligible(role,skill,xp) or Training.remaining(skill,xp)==0:
+				continue
+			if least=="" or Training.rank(xp.get(skill,0))<Training.rank(xp.get(least,0)):
+				least = skill
+	return least

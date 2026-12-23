@@ -388,6 +388,12 @@ static func texture(kinds: PackedByteArray) -> ImageTexture:
 		data[k] = kinds[k]*40
 	return ImageTexture.create_from_image(Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data))
 
+# The picture below for the whole region, at four metres a pixel (0.48).
+static func water_far() -> Texture2D:
+	if ResourceLoader.exists("res://world/water_far.png"):
+		return load("res://world/water_far.png")
+	return null
+
 # How the water moves (tools/penobay/water.py). A world without the picture
 # gets still ponds wherever water is painted.
 static func water_map() -> Texture2D:
@@ -397,10 +403,31 @@ static func water_map() -> Texture2D:
 	still.set_pixel(0,0,Color8(128,128,0,128))
 	return ImageTexture.create_from_image(still)
 
+# What grows where: red broadleaf litter, green spruce needles, blue marsh,
+# alpha heath, 8 m a pixel. A world without the picture is open meadow.
+const BIOME := "res://world/biome.png"
+static func biome_map() -> Texture2D:
+	if ResourceLoader.exists(BIOME):
+		return load(BIOME)
+	return ImageTexture.create_from_image(Image.create_empty(1,1,false,Image.FORMAT_RGBA8))
+
+# The bare earth of a tile, blurred over about 3 m. The shader finds the
+# middle of a lane in it, for wheel ruts and the grass between them.
+static func lanes(kinds: PackedByteArray) -> ImageTexture:
+	var data := PackedByteArray()
+	data.resize(kinds.size())
+	var at := kinds.find(EARTH)
+	while at>=0:
+		data[at] = 255
+		at = kinds.find(EARTH,at+1)
+	var image := Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data)
+	image.resize(PIXELS/3,PIXELS/3,Image.INTERPOLATE_LANCZOS)
+	image.resize(PIXELS,PIXELS,Image.INTERPOLATE_CUBIC)
+	return ImageTexture.create_from_image(image)
+
 static var _material: ShaderMaterial
 static var _surface: ShaderMaterial
-static var _chart := PackedByteArray()
-static var _chart_size := Vector2i.ZERO
+static var _charts := []
 static var _still: ImageTexture
 
 # What every water shader reads. sea.gd paints the moving pictures; in the
@@ -411,6 +438,7 @@ static func wet(mat: ShaderMaterial):
 		level.set_pixel(0,0,Color(.5,.5,.5,.5))
 		_still = ImageTexture.create_from_image(level)
 	mat.set_shader_parameter("water_map",water_map())
+	mat.set_shader_parameter("water_far",water_far())
 	mat.set_shader_parameter("foam",load("res://art/foam.png"))
 	mat.set_shader_parameter("waves",_still)
 	mat.set_shader_parameter("glare",_still)
@@ -434,6 +462,7 @@ static func stir(waves: Texture2D,glare: Texture2D):
 static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 	var mat := material_base().duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
+	mat.set_shader_parameter("lanes",lanes(kinds))
 	mat.set_shader_parameter("dim",dim)
 	mat.set_shader_parameter("pixel_size",PIXEL)
 	return mat
@@ -445,23 +474,45 @@ static func material_base() -> ShaderMaterial:
 		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
 		_material.set_shader_parameter("shingle",load("res://art/textures/shingle/color.jpg"))
+		_material.set_shader_parameter("biome",biome_map())
+		_material.set_shader_parameter("floors",load("res://art/flora/floors.webp"))
 		wet(_material)
 	return _material
 
-# Metres from the shore at a place (land is negative), read from water_map.
+# The ground each picture of the water covers, the finer one first.
+const NEAR := Rect2(384,1728,2112,4800)
+const FAR := Rect2(0,0,7680,10752)
+const SEAM := 12.0            # they trade places this far inside the finer one
+
+# x, y the current (east, north, metres a second), z metres out from the shore
+# (land is negative), w how open to the ocean, or below 0 how broken the river
+# is. water_at in art/water.gdshaderinc reads the same pictures the same way.
+static func water_here(p: Vector2) -> Vector4:
+	if _charts.is_empty():
+		for picture in [water_map(),water_far()]:
+			var image: Image = picture.get_image() if picture else null
+			if image and image.get_width()>1:
+				if image.is_compressed():
+					image.decompress()
+				image.convert(Image.FORMAT_RGBA8)
+			else:
+				image = null
+			_charts.append(image)
+	var fine: bool = _charts[0]!=null and NEAR.grow(-SEAM if _charts[1] else 0.0).has_point(p)
+	var chart: Image = _charts[0 if fine else 1]
+	var over := NEAR if fine else FAR
+	if not chart or not over.has_point(p):
+		return Vector4(0,0,47,1.0 if p.x<(FAR if _charts[1] else NEAR).position.x else 0.0)
+	# The southern edge itself belongs to the last row.
+	var c := chart.get_pixel(int((p.x-over.position.x)/over.size.x*chart.get_width()),mini(int((over.end.y-p.y)/over.size.y*chart.get_height()),chart.get_height()-1))
+	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
+
+# Metres from the shore at a place (land is negative). Off the map to the west
+# is the ocean; off it anywhere else, only what is painted counts.
 static func from_shore(east: float,north: float) -> float:
-	if _chart.is_empty():
-		var image := water_map().get_image()
-		if image.is_compressed():
-			image.decompress()
-		image.convert(Image.FORMAT_RGBA8)
-		_chart = image.get_data()
-		_chart_size = image.get_size()
-	var x := int((east-384.0)*.5)
-	var y := int((6528.0-north)*.5)
-	if x<0 or y<0 or x>=_chart_size.x or y>=_chart_size.y:
-		return -16.0 if _chart_size.x<2 or x>=0 else 47.0
-	return _chart[(y*_chart_size.x+x)*4+2]*.25-16.0
+	var here := water_here(Vector2(east,north))
+	var charted: bool = _charts[0]!=null and (FAR if _charts[1] else NEAR).has_point(Vector2(east,north))
+	return here.z if charted or here.w>0 else -16.0
 
 # The water's surface over one patch, or null where it is dry. Only squares
 # that water, tide or surf can reach, so dry land pays nothing for it.

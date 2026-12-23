@@ -101,7 +101,7 @@ var book_id := 0
 var heard: Array = []
 var heard_time := 0.0
 var walkers := {}
-var animals := []
+var animals := {}
 var swings := []
 var bites := []
 var panel_open := false
@@ -326,12 +326,15 @@ func travellers() -> Array:
 				list.append([actor,actor.state])
 	return list
 
+func notice(s) -> Dictionary:
+	return {"flash":s.flash,"lunge":s.lunge,"health":s.health,"alert":s.alert,"hidden":s.hidden,"pose":s.pose}
+
 func baseline():
 	var f = coast.fight
 	fight_id = f.get_instance_id()
 	animals.clear()
-	for s in f.actors:
-		animals.append({"flash":s.flash,"lunge":s.lunge,"health":s.health,"alert":s.alert,"hidden":s.hidden})
+	for s in f.roster.list:
+		animals[s.place] = notice(s)
 	walkers.clear()
 	for pair in travellers():
 		remember(pair[0],pair[1])
@@ -416,11 +419,19 @@ func update_beds(dt: float):
 		bed.player.volume_db = library[id].volume_db+linear_to_db(maxf(bed.gain,.0001))
 
 func creatures(f):
-	if animals.size()!=f.actors.size():
-		baseline()
-	for i in f.actors.size():
-		var s = f.actors[i]
-		var was: Dictionary = animals[i]
+	# Only those that are up (0.48). One that has just come in sight makes no
+	# sound for what it did before.
+	var here := {}
+	for s in f.roster.list:
+		here[s.place] = true
+		if not animals.has(s.place):
+			animals[s.place] = notice(s)
+			animals[s.place].hidden = true
+	for place in animals.keys():
+		if not here.has(place):
+			animals.erase(place)
+	for s in f.roster.list:
+		var was: Dictionary = animals[s.place]
 		var near: bool = not s.hidden and coast.motion.point.distance_to(s.point)<40
 		if near and not was.hidden and settle<=0:
 			var spot := at(s.point,.3)
@@ -494,7 +505,7 @@ func resolve(f):
 			swings.erase(swing)
 			continue
 		var landed := false
-		for i in f.actors.size():
+		for i in animals:
 			if animals[i].get("struck",-99)>=swing.at-1 and f.actors[i].point.distance_to(position_of(actor))<2.4:
 				landed = true
 		if landed or frame>=swing.until:

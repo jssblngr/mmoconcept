@@ -116,7 +116,11 @@ func run():
 	check(frame[1].has("Wren") and frame[1].Wren[0].distance_to(a.fight.motion.point)<.01,"and is seen where they are")
 	# Their own client is told which ways it may predict, and nothing more.
 	var view: Dictionary = a.book.view()
-	check(view.ways==["WendFord"] and b.book.view().ways.is_empty(),"the view names known ways only")
+	var open: Array = a.fight.motion.map.ways.filter(func(way): return way.rank<=1 and not way.site).map(func(way): return way.name)
+	var told: Array = view.ways.duplicate()
+	open.sort()
+	told.sort()
+	check("WendFord" in told and "Causeway" not in told and told==open and b.book.view().ways.is_empty(),"the view names known ways only (%s of %s)" % [told,open])
 	var client := Book.new()
 	client.bind(Encounter.new())
 	client.restore_view(Protocol.read_message(Protocol.message(Protocol.S_RECORD,[view,[],{},""]))[0])

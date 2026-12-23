@@ -25,13 +25,15 @@ from scipy.ndimage import map_coordinates
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_world as world  # noqa: E402
+import frontier  # noqa: E402
 
 PACE = 6.5 * 60     # metres a minute at an easy run (motion.gd max_speed)
 OLD = "res://props/village/signpost.tscn"
 NEW = "res://props/village/fingerpost.tscn"
 KEPT = {"NoticeBoard"}
 
-# Where the road to each place ends. True: the way is shut for now.
+# Where the road to each place ends. True: the way is shut for now. None is
+# since 0.56, when the land beyond the old roadblocks was joined on.
 PLACES = {
     "pebblewick": ((1440, 3955), False),
     "netting": ((1333, 3928), False),
@@ -42,11 +44,11 @@ PLACES = {
     "north_beach": ((1101, 4598), False),
     "south_beach": ((1200, 3420), False),
     "moonpool": ((1412, 5844), False),
-    "heron_steps": ((3260, 5180), True),
-    "cedarhearth": ((3860, 6720), True),
-    "tollboard": ((4750, 3840), True),
-    "fort_rostock": ((5280, 3840), True),
-    "tamarak": ((4380, 1760), True),
+    "heron_steps": (frontier.JONNS, False),
+    "cedarhearth": ((3862, 6690), False),
+    "tollboard": (frontier.TOLL, False),
+    "fort_rostock": ((5462, 4180), False),
+    "tamarak": ((4400, 1764), False),
 }
 # name, where, scale, arms, note. Where is the spot itself for the village
 # signs; the others find the clear verge nearest a point on the road.
@@ -78,6 +80,17 @@ SIGNS = [
     ("LongShoreSign", (980, 3135), 1.1, "south_beach pebblewick", ""),
     ("LastSign", (1036, 2460), 1.1, "south_beach pebblewick",
      "The path goes on. Nobody says where."),
+    # Past the old roadblocks (0.56).
+    ("JonnsBridgeSign", (3064, 5169), 1.1, "pebblewick cedarhearth", ""),
+    ("DownsSign", (3836, 6010), 1.1, "cedarhearth heron_steps pebblewick", ""),
+    ("CedarhearthSign", (3862, 6690), 1.1, "heron_steps pebblewick fort_rostock", ""),
+    ("TollSign", (4590, 3835), 1.1, "tollboard fort_rostock pebblewick", ""),
+    ("MillSign", (4909, 3825), 1.1, "tollboard fort_rostock", ""),
+    # Not the way round by the ford: people only hint at that one.
+    ("RostockSign", (5454, 4184), 1.1, "tollboard pebblewick cedarhearth", ""),
+    ("SouthwoodSign", (2760, 2380), 1.1, "tamarak pebblewick", ""),
+    ("ShallowsSign", (4010, 1790), 1.1, "tamarak pebblewick", ""),
+    ("TamarakSign", (4098, 1769), 1.1, "sorrelmead pebblewick", ""),
 ]
 
 
@@ -87,7 +100,9 @@ class Roads:
     def __init__(self):
         # Travellers cross the green freely: a ring stands in for it.
         ring = [(1440 + 20 * math.sin(a * math.tau / 24), 3936 + 20 * math.cos(a * math.tau / 24)) for a in range(25)]
-        self.lines = [(ring, 1.0), *world.ALL_ROADS]
+        # So does a line across Cedarhearth, to where the timber road sets out.
+        across = [frontier.NORTH[-1], frontier.TIMBER[0]]
+        self.lines = [(ring, 1.0), (across, 1.0), *world.ALL_ROADS]
         self.at, self.links, owner = [], [], []
         for k, (line, _) in enumerate(self.lines):
             last = None
@@ -148,13 +163,12 @@ class Roads:
 
     def verge(self, p):
         """Metres outside the edge of the nearest road, negative when on one."""
-        out = 1e9
-        for line, r in self.lines:
-            for a, b in zip(line, line[1:]):
-                d = np.subtract(b, a)
-                f = np.clip(np.dot(np.subtract(p, a), d) / max(np.dot(d, d), 1e-9), 0, 1)
-                out = min(out, math.dist(p, np.add(a, d * f)) - r)
-        return out
+        if not hasattr(self, "edges"):
+            self.edges = np.array([(*a, *b, r) for line, r in self.lines for a, b in zip(line, line[1:])], float)
+        a, d, r = self.edges[:, :2], self.edges[:, 2:4] - self.edges[:, :2], self.edges[:, 4]
+        off = np.subtract(p, a)
+        f = np.clip((off * d).sum(1) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
+        return float((np.hypot(*(off - d * f[:, None]).T) - r).min())
 
 
 def bearing(a, b):

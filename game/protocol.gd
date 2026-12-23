@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 46
+const PROTOCOL := 47
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -161,7 +161,7 @@ static func token(code: String) -> int:
 
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
-# u16 creatures { u32 creature id, BEAST × f32 }, u8 piles { u32 serial, 2 × f32 },
+# u16 creatures { u32 creature id, 21 bytes (put_beast) }, u8 piles { u32 serial, 2 × f32 },
 # the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
 # u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
 # A row keeps the 29-field array contract used by Prediction and Companion.
@@ -169,8 +169,8 @@ static func token(code: String) -> int:
 # byte and what is in the left and right hands (0.46). Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
-# Floats per creature: Encounter.Creature.WIDTH (the last is its variant).
-const BEAST := 10
+# Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
+const BEAST := 11
 
 static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
@@ -186,15 +186,15 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	var beasts: PackedFloat32Array = frame[2]
 	var count := beasts.size()/BEAST
-	var shown := []
-	for i in count:
-		if present.is_empty() or present[i]:
-			shown.append(i)
+	var shown: Array = frame[11] if frame.size()>11 else []
+	if frame.size()<=11:
+		for i in count:
+			if present.is_empty() or present[i]:
+				shown.append(i)
 	s.put_u16(shown.size())
 	for i in shown:
 		s.put_u32(roster[i].id)
-		for k in BEAST:
-			s.put_float(beasts[i*BEAST+k])
+		put_beast(s,beasts,i*BEAST)
 	s.put_u8(frame[3].size())
 	for n in frame[3]:
 		s.put_u32(n)
@@ -230,6 +230,32 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 			s.put_u8(finds[n][k])
 	return s.data_array
 
+# One creature in 21 bytes instead of 44 (0.56): more of them live near any
+# one place now, and a busy moment still has to fit one datagram. Where it is
+# stays exact. Which way it faces and its short timers are halves, which are
+# good to a thousandth. What it is about is one of four words (encounter.gd
+# Creature.pack_into).
+const BEARINGS := [0.0,.25,.5,1.0]
+static func put_beast(s: StreamPeerBuffer,from: PackedFloat32Array,at: int):
+	s.put_float(from[at])
+	s.put_float(from[at+1])
+	s.put_half(from[at+2])
+	s.put_half(from[at+3])
+	s.put_u8(int(from[at+4]>0)|BEARINGS.find(from[at+5])<<1)
+	s.put_half(from[at+6])
+	s.put_half(from[at+7])
+	s.put_half(clampf(from[at+8],-60000.0,60000.0))
+	s.put_u8(int(from[at+9]))
+	s.put_u8(int(from[at+10]))
+
+static func get_beast(s: StreamPeerBuffer) -> Array:
+	var out := [s.get_float(),s.get_float(),s.get_half(),s.get_half()]
+	var marks := s.get_u8()
+	out.append(float(marks&1))
+	out.append(BEARINGS[marks>>1&3])
+	out.append_array([s.get_half(),s.get_half(),s.get_half(),float(s.get_u8()),float(s.get_u8())])
+	return out
+
 # Both sides hold the same residents.json (their versions match).
 static var _ids: Array = []
 static func resident_ids() -> Array:
@@ -264,14 +290,15 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	beasts.resize(count*BEAST)
 	var present := PackedByteArray()
 	present.resize(count)
+	var shown := []
 	for i in s.get_u16():
 		var index: int = places.get(s.get_u32(),-1)
-		for k in BEAST:
-			var value := s.get_float()
-			if index>=0:
-				beasts[index*BEAST+k] = value
+		var row := get_beast(s)
 		if index>=0:
+			for k in BEAST:
+				beasts[index*BEAST+k] = row[k]
 			present[index] = 1
+			shown.append(index)
 	var piles := {}
 	for i in s.get_u8():
 		var n := s.get_u32()
@@ -302,7 +329,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 			finds[n] = [item_ids()[item]]+told
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
