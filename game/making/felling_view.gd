@@ -461,6 +461,11 @@ func leaves_from(where: Vector3,fast: float):
 	leaf.show()
 	leaf.restart()
 
+# Walking up to the log and pressing E is meant to stop there.
+func pressed():
+	if state==Felling.LYING:
+		coast.stop()
+
 # ---------------------------------------------------------------- the split
 
 func show_split(shown: Array,flat: Vector3,now: int):

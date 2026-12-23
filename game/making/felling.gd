@@ -153,7 +153,7 @@ func says(hand) -> String:
 
 func doings(hand) -> Dictionary:
 	if not doing.has(hand.who):
-		doing[hand.who] = {"cool":.5,"wind":0.0,"power":0.0,"stuck":0.0,"vel":0.0,"was":NAN,"travel":0.0,"wedges":0,"push":false,"swap":0.0,"split":false,"side":0.0,"lean":0.0,"told":false}
+		doing[hand.who] = {"cool":.5,"wind":0.0,"power":0.0,"stuck":0.0,"vel":0.0,"was":NAN,"travel":0.0,"wedges":0,"push":false,"swap":0.0,"split":false,"side":0.0,"lean":0.0}
 	return doing[hand.who]
 
 func join(hand):
@@ -621,8 +621,12 @@ func begin_split(hand,d: Dictionary):
 		if whole<2:
 			off = (.3 if whole else .5)*(1.0 if look%2 else -1.0)
 	d.side = 1.0 if way.cross(hand.point-at)>=0 else -1.0
-	hand.say("You open the end. The split runs to the thinner side: point where you want it to go." if hands.size()<2 or not d.told else "You take the other half.")
-	d.told = true
+	# Whoever comes walking up is not walking off: they stand first.
+	hand.rested = false
+	if hands.any(func(h): return h!=hand and doings(h).split):
+		hand.say("You take the other half.")
+	else:
+		hand.say("The split runs to the thinner side. Point where you want it to go.")
 
 func split_way() -> Vector2:
 	return -way if flip else way
@@ -685,13 +689,13 @@ func finish(at_log: Array):
 	feel = 1 if curved>.15 and followed<.13 else 2 if middle<.15 else 0
 	var line := ""
 	if not through:
-		line = "The split runs out through the side%s" % (" and leaves one billet and some firewood." if billets else ". Firewood.")
+		line = "The split runs out through the side%s" % (" and leaves one billet." if billets else ". Firewood.")
 	elif billets==2:
 		line = "Two true billets."
 	else:
-		line = "One billet comes out of it true. The rest was cracked already."
+		line = "One true billet. The rest was cracked."
 	if billets:
-		line += [" Plain, honest ash."," You went with the grain, and they are supple: they would bend and spring back."," Straight down the middle, and stiff as a rule."][feel]
+		line += [" Plain, honest ash."," Split with the grain: supple, and they spring back."," Straight down the middle, and stiff as a rule."][feel]
 	for hand in at_log:
 		hand.say(line)
 		hand.done()

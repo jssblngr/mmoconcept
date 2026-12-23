@@ -271,6 +271,25 @@ func behaves():
 	c.run(2)
 	check(eve.fight.motion.point.distance_to(v.at)>2,"and shuts nobody in")
 
+	# Up to the log and E, still walking: once is enough.
+	var g = Bench.new(10)
+	var x = g.work("ash_east")
+	var pressed := [0.0]
+	var gus = g.player("Gus",x.stand,func(sees):
+		if x.state==Felling.STANDING:
+			return [STILL,false,not sees.get("at_it",false) and fmod(sees.time,.5)<.02]
+		var to: Vector2 = x.log_from().lerp(x.log_to(),.4)-sees.point
+		if x.state==Felling.LYING and to.length()<1.6 and pressed[0]==0:
+			pressed[0] = sees.time
+			return [to.normalized(),true,true]
+		return [to.normalized()*.8,pressed[0]==0 or sees.time<pressed[0]+.3,false])
+	g.run(2)
+	fell(g,x,0.0)
+	g.run(12,func(): return x.along>.1)
+	check(x.along>.1 and gus.log.filter(func(l): return "thinner side" in l).size()==1,"walking up and pressing E once opens the log (%s)" % [gus.log])
+	for line in FileAccess.get_file_as_string("res://making/felling.gd").split('"'):
+		check(line.length()<90 or "\n" in line,"short enough for the message box: "+line)
+
 func company():
 	# Two on one notch strike by turns, and meet the chip oftener than one can.
 	var b = Bench.new(12)
