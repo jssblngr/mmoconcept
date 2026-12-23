@@ -4,7 +4,7 @@
 
 **Creator direction.** Review the progression, find the strongest builds, balance Fighters and Healers, and pace ranks over several years. People should grow slowly into further country and gain something from helping others in easier country.
 
-**Implemented for playtest** (`0.48.0`, protocol 21, tile check `d9be37906ffb`, archive 13; host and players update together). It is on `claude/upbeat-keller-ry2agg`, which includes everything on `main` up to 0.47, the new interface.
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `d9be37906ffb`, archive 13; host and players update together). It is on `main`. The creator put it there on 23 December before playing it, so nothing here has been felt by a person yet. 0.47 cannot read saves made by 0.48: back up shared worlds first.
 
 - **Every rank helps, each a little less.** No skill runs straight up for ever or stops dead after a few ranks. The strongest Fighter build found is now worth about the same as sensible, even training; it was nearly twice as strong.
 - **Slower country.** The forest, the surf hounds and the mossbacks are harder. The elder mossback needs a practised group. Near Pebblewick nothing changed.
@@ -20,7 +20,7 @@
 **Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares). A wayfarer is [a healer, not a fighter](decisions.md#creator-direction-a-wayfarer-is-a-healer-not-a-fighter).
 
 **Mac playtest route (about 15 minutes, by day; F3 shows your position).**
-1. In GitHub Desktop switch to the branch `claude/upbeat-keller-ry2agg`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
 2. With your usual traveller, try the three dusk stoats at (2122, 3910), then the two Holt hounds at (2312, 3904). Do they feel like the next step or like a wall?
 3. With a friend on the same version: have them share with you (**S**). At the mill rats let them strike while you draw bites or mend. The log should say "You learn by helping." Then kill one yourself and see what it says.
 4. Take a Fighter and a Healer to the Holt hounds together. The Healer should see "Your swing misses" more often than the Fighter. Does it feel like a healer out of their depth, or just unlucky?
