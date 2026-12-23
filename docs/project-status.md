@@ -1,4 +1,4 @@
-# The Clearing · POC 0.48.0 · Growing over years
+# The Clearing · POC 0.50.0
 
 ## 0.48 · Clear water · 23 December
 
@@ -53,6 +53,15 @@
 5. With a new traveller, hunt a rat, then walk east from the font to Varn, in the red cloak at (1471, 3933). Train with Bram and Ena until he will take you. Is half an hour right, and is he someone you’d want to be? With a Fighter of 50 or more ranks, talk to him twice and then find Brunna at (1980, 2860).
 
 **Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
+
+## Makers · building has begun · 23 December
+
+**Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
+
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`. The groundwork is in 0.50.0 (protocol 40; host and players update together). It changes nothing you can see.
+- **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
+- **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
+- **The gate:** nothing after the first three activities is built until the creator has played them.
 
 ## 0.47 · A new interface · 22 December
 

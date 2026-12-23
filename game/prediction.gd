@@ -7,6 +7,11 @@ var history := []
 var last_tick := -1
 var offset := Vector2.ZERO
 var correction := 0.0
+# What works put in the way, and what drags this traveller (S_WORK).
+var solids := preload("res://making/solids.gd").new()
+var tow := Vector2.ZERO
+var heard := {}      # work -> the tick it was last told of
+const FORGET := 90   # ticks without a word, and it is out of sight
 
 static func pose(p,row):
 	p.facing = row[2]
@@ -22,11 +27,15 @@ static func pose(p,row):
 		p.fall = int(row[19])
 		p.mending = row[20]
 
-func move(f,heading: Vector2,active: bool):
+# tick is the one on which the server will take this step.
+func move(f,heading: Vector2,active: bool,tick:=-1):
 	if f.player.health<=0:
 		return
+	if tick>=0:
+		f.motion.made = solids.on(tick)
 	var origin: Vector2 = f.motion.point
 	f._move(heading,active,DT)
+	f.motion.carry(tow*DT)
 	var near := []
 	for row in neighbors:
 		if f.motion.map.connected(f.motion.point,f.motion.storey,row[0],row[26]):
@@ -40,7 +49,7 @@ func predict(f,heading: Vector2,active: bool):
 	history.append([sequence,heading,active])
 	if history.size()>60:
 		history.pop_front()
-	move(f,heading,active)
+	move(f,heading,active,last_tick+history.size())
 	offset = offset.move_toward(Vector2.ZERO,minf(.075,offset.length()*.22))
 
 func accept(f,frame,who) -> bool:
@@ -69,8 +78,8 @@ func accept(f,frame,who) -> bool:
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
 	while history and history[0][0]<=row[11]:
 		history.pop_front()
-	for input in history:
-		move(f,input[1],input[2])
+	for i in history.size():
+		move(f,history[i][1],history[i][2],frame[0]+1+i)
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
 	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or f.player.health<=0:
@@ -79,3 +88,14 @@ func accept(f,frame,who) -> bool:
 		offset = (offset+before-f.motion.point).limit_length(2.5)
 	last_tick = frame[0]
 	return true
+
+# A message about the works in sight (protocol.gd decode_work).
+func learn(frame: Dictionary):
+	tow = frame.tow
+	for w in frame.works:
+		solids.learn(w.place,w.shapes)
+		heard[w.place] = frame.tick
+	for place in heard.keys():
+		if frame.tick-heard[place]>FORGET:
+			heard.erase(place)
+			solids.forget(place)
