@@ -274,6 +274,12 @@ func feet(hand,d: Dictionary,inward: Vector2,dt: float):
 	var want: float = signf(beside)*smoothstep(deg_to_rad(12),deg_to_rad(60),absf(beside))*tuning.shuffle*minf(1.0,hand.heading.length()*1.5)
 	if absf(beside)>deg_to_rad(80):
 		want *= 1.5
+	# They find their place rather than slide past it: by the chip, and across
+	# from the way it means to go, where a back cut belongs.
+	var place_ := absf(angle_difference(out.angle(),loose)) if not is_nan(loose) else PI
+	if load_>.4:
+		place_ = minf(place_,absf(angle_difference(out.angle(),pull.angle()+PI)))
+	want *= lerpf(.35,1.0,smoothstep(deg_to_rad(6),deg_to_rad(24),place_))
 	if d.wind>0:
 		want = 0.0
 		# Feet settle under the blow.
@@ -343,7 +349,7 @@ func blow(hand,d: Dictionary):
 	var bite: float = tuning.bite
 	var from := depth(theta)
 	var beat := age-blow_at
-	var other: bool = blow_by!=hand.who and beat<1.0
+	var other: bool = blow_by!=hand.who and beat<tuning.rhythm*1.2
 	blow_kind = PLAIN
 	if begun and not is_nan(loose) and absf(angle_difference(loose,theta))<deg_to_rad(tuning.near):
 		blow_kind = CHIP
@@ -663,15 +669,16 @@ func split(dt: float,at_it: Array):
 	if not ready_:
 		return
 	var length := log_from().distance_to(log_to())
-	var pace: float = lerpf(tuning.creep,tuning.run,clampf(drive,0,1))
 	bend = move_toward(bend,clampf(want/at_log.size()*(1.0 if at_log.size()<2 else 1.1),-1.1,1.1),dt*5.0)
+	# Leaning takes from the driving: it slows, and there is time to answer.
+	var pace: float = lerpf(tuning.creep,tuning.run,clampf(drive,0,1)*(1.0-.75*minf(absf(bend),1.0)))
 	var run := pace*dt/length
 	var slope := (grain(look,minf(along+.01,1))-grain(look,along))/.01
 	var wild: float = tuning.wild*(.75 if bedded else 1.0)*(1.25 if whole==0 else 1.0)
 	if at_log.size()>1:
 		# Each holds a half, and the log lies steadier for it.
 		wild *= .65
-	off += slope*run+wild*off*run*length+bend*tuning.lever*dt
+	off += slope*run+wild*off*run*length+bend*tuning.lever*run*length
 	along += run
 	var g := grain(look,minf(along,1))
 	from_middle += off*off

@@ -328,12 +328,12 @@
 			"tuning": {
 				"bed": [1475, 4012],
 				"lean": [0.06, 0.24], "hollow": 0.35, "hang": 2.4, "wind": 0.09, "push": 0.22,
-				"shuffle": 1.35, "effort": 22, "rhythm": 0.85, "windup": 0.34,
+				"shuffle": 1.35, "effort": 22, "rhythm": 1.2, "windup": 0.34,
 				"bite": 0.034, "chip": 0.084, "near": 13, "turnabout": 0.5,
 				"sway": 4.6, "stands": 1.05,
 				"weight": 1.9, "catch": 1.3, "crush": 45, "swipe": 20,
-				"roll": 2.6, "heave": 1.3, "hangs": 150,
-				"creep": 0.2, "run": 0.62, "wild": 1.85, "lever": 0.85,
+				"roll": 4.2, "heave": 0.6, "hangs": 150,
+				"creep": 0.2, "run": 0.62, "wild": 1.85, "lever": 2.0,
 				"lies": 240, "regrow": 600
 			},
 			"works": {
