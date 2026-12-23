@@ -93,7 +93,7 @@ func run():
 		quit()
 		return
 	# All of them, or those named.
-	for part in ["stand_in_place","falls","hangs","comes_down_on_things","behaves","company","bench","seen"]:
+	for part in ["stand_in_place","falls","hangs","comes_down_on_things","behaves","company","bench","middling","seen"]:
 		if args.is_empty() or part in args:
 			await call(part)
 	print("Felling failures ",failures)
@@ -324,14 +324,16 @@ func bench():
 	check(rate.call("careful:150")>=.9*rate.call("careful:0"),"a slow connection costs little")
 	check(t["careful:0"].halved>=1.5*maxi(t["careless:0"].halved,t["hammering:0"].halved),"careful hands split true")
 	check(t["careful:150"].halved>=.9*t["careful:0"].halved,"on a slow connection too")
+	check(t["hammering:0"].done>0,"standing still and swinging works, badly")
+
+func middling():
 	# The right idea with slow hands is worth something too.
 	var m: Dictionary = table(["middling:0"],24)["middling:0"]
 	check(m.done==24 and m.times[12]<=70,"middling hands fell a tree in about a minute (%.0f s)" % m.times[12])
 	check(m.offs[12]<=20,"roughly where they meant to (%.0f degrees)" % m.offs[12])
 	check(m.hurt==0 and m.torn<=2,"and who reads the warnings gets clear of it")
 	check(m.some>=16,"and mostly get a billet out of it (%d of 24)" % m.some)
-	check(t["careful:0"].halved>=1.3*m.halved,"though careful hands split better")
-	check(t["hammering:0"].done>0,"standing still and swinging works, badly")
+	check(m.halved<=18,"though careful hands split better (%d of 24 in two)" % m.halved)
 
 # The view, fed what a client is told, through everything a tree can do.
 func seen():

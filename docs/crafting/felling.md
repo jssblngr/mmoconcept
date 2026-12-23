@@ -20,7 +20,7 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 
 **Hung up.** Push the way the trunk is rolling and again as it comes back, and it swings wider until it rolls off to that side. Leaning flat out does nothing. Felling the tree that holds it works too. A neighbour already cut more than half through goes over with it.
 
-**Splitting.** **E** opens the nearer end. Point along the log to drive the split, and to the side to lean it that way. It runs off toward the thinner side by itself. The dark line is the heart of the grain: follow it and the billets are *supple*, hold the middle and they are *stiff*, neither and they are *plain*.
+**Splitting.** **E** opens the nearer end. Point along the log to drive the split, and to the side to lean it that way. It runs off toward the thinner side by itself. Leaning slows it, so ease off when it gets away from you. The dark line is the heart of the grain: follow it and the billets are *supple*, hold the middle and they are *stiff*, neither and they are *plain*.
 
 **Company.** Two on one notch strike by turns and leave each other the chip, so neither has to step, and a blow in time bites a quarter deeper. Or one puts a shoulder to the trunk (**E**, once it is half cut): that holds the back cut open and pushes the fall. Two on a log each hold a half, and it lies steadier.
 
@@ -32,6 +32,7 @@ Four ash trees stand in the meadow behind the tavern, about (1476, 4012), 85 m n
 | --- | --- | --- |
 | Steer into the trunk with ordinary walking | You stand at the tree, and pointing beside it shuffles you round | Walking into a round trunk slides you off it at 6.5 m/s |
 | Step to one side and back | Step to the loose chip | Swaying by habit worked as well as looking. Now somebody who never looks needs more blows and misses the mark half the time |
+| The sword's rhythm, 0.85 s | 1.2 s | See [slow hands](#the-right-idea-and-slow-hands) |
 | Same Balance cost as a sword | 22 instead of 31, and about half back for a good blow | At 31 the good rhythm stalled after four blows |
 | – | Brushwood beds | Something to aim for, so the plan has a prize |
 | – | The cut closes on the blade | The second half needed something moving |
@@ -51,15 +52,39 @@ Simulated players, 24 trees each. "On the mark" is a sound log within 15° of wh
 
 | | Tree felled in | Off by | On the mark | Torn or cracked | Not down in 150 s | Split into two true |
 | --- | --- | --- | --- | --- | --- | --- |
-| Careful | 23 s | 8° | 21 | 0 | 0 | 24 |
-| Careful, 150 ms | 22 s | 8° | 22 | 0 | 0 | 24 |
-| Careless | 77 s | 38° | 2 | 0 | 3 | 2 |
-| Hammering | 78 s | 45° | 0 | 20 | 4 | 0 |
-| Sways by habit, never looks at the lean | 25 s | 46° | 12 | 1 | 0 | 23 |
+| Careful | 27 s | 11° | 21 | 1 | 0 | 23 |
+| Careful, 150 ms | 27 s | 9° | 20 | 0 | 0 | 24 |
+| Middling | 51 s | 26° | 12 | 2 | 0 | 17 |
+| Careless | 93 s | 25° | 2 | 0 | 6 | 11 |
+| Hammering | 74 s | 45° | 0 | 20 | 4 | 0 |
+| Sways by habit, never looks at the lean | 32 s | 44° | 10 | 1 | 0 | 23 |
 
-Trees counted as not down in time are left out of the first two columns. Other lazy plans, 16 trees each: never moving took 60 s and tore every one, with four not down. Never walking round the back took 22 s, tore every one, and five were hit by their own tree. Two careful people took 18 s over 32 trees. These players react in a fixed way and never dawdle: expect a person to take two or three times as long.
+Seconds and degrees are averages of the trees that came down in time. Other lazy plans, 16 trees each: never moving took 60 s and tore every one, with four not down. Never walking round the back took 26 s, tore every one, and six were hit by their own tree. Two careful people take 22 s, land no more accurately, and split 24 of 24 true.
 
-Hung up: 12 s alone, 6 s with two. A fall takes 3.3 s from the first movement, and somebody under it who starts running 1.5 s late gets clear. Eight people at four trees: 0.16 ms a tick on average here, messages included. A tree with two people at it is 127 bytes, and the most anybody was sent at once was 464.
+### The right idea and slow hands
+
+*Middling* knows the rules and reads the screen right, but answers half a second late, points 10 to 20° off, dawdles after a blow, forgets one time in four to wait for the cut to open, and judges the lean only when the tree creaks. It follows the grain late and corrects too far. Over 64 trees:
+
+| | At first | Now | Now, at 150 ms |
+| --- | --- | --- | --- |
+| Seconds for a tree, the middle one | 82 | 50 | 54 |
+| Degrees off, the middle one | not kept, 26 on average | 14 | 15 |
+| Down in 150 s | 29 of 32 | 64 of 64 | 64 of 64 |
+| Torn, or came down on the feller | 0 | 0 | 0 |
+| Hung up first | not counted | 8 | 10 |
+| At least one true billet | 18 of 32 | 54 of 64 | 41 of 64 |
+| Two | 6 of 32 | 34 of 64 | 25 of 64 |
+
+Four things in the game were in the way, and none of them was a matter of being too hard:
+
+- **The axe was ready before anybody could see the new chip.** Only one blow in four met it. Blows are now at least 1.2 s apart instead of 0.85. Careful hands took 1.13 s already.
+- **Feet slid past the place they were going to.** They slow by the chip, and across from the way the tree means to go.
+- **The log split on at full pace however hard you leaned,** so a late answer was always too big. Leaning now takes from the driving. Going fast is the risk.
+- **A hung trunk rolled every 2.6 s,** too quick to push in time with. Now 4.2 s.
+
+What still goes wrong is trees that lean hard the other way, which middling doesn't notice until they creak. A few of those fall backwards. That is the puzzle, so it stays.
+
+Hung up: 9 s alone, 6.5 s with two. A fall takes 3.3 s from the first movement, and somebody under it who starts running 1.5 s late gets clear. Eight people at four trees: 0.16 ms a tick on average here, messages included. A tree with two people at it is 127 bytes, and the most anybody was sent at once was 464.
 
 **Drawing.** The whole stand adds 40 to 50 draw calls and about 20,000 triangles, and no lights.
 
@@ -74,7 +99,7 @@ In the `felling` block of [making.json](../../game/data/making.json).
 | `shuffle`, `rhythm`, `effort` | Feet, seconds between blows, Balance |
 | `lean`, `wind`, `hollow`, `push` | What else decides the fall |
 | `stands`, `weight`, `sway` | How much cutting it takes, how fast it falls, the rocking |
-| `wild`, `lever`, `run` | How the split runs away, how well you hold it, how fast it goes |
+| `wild`, `lever`, `run` | How the split runs away and how well you hold it, both for each metre, and how fast it goes |
 
 ## Assets
 
