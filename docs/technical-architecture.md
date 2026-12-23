@@ -376,13 +376,13 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.
 ## 0.48 · The open frontier
 
-**Protocol 21.** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. Archive 12 is unchanged. `gates` is a new list in each baked tile.
+**Protocol 21 on its branch, 46 since [0.55](#055--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.
 
 **How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
 
 **A thousand trees, a few numbers.** Trees are not scene nodes. Each tile has one [Stand](../game/world/pieces/stand.gd) with a row of numbers for each tree. It draws them in batches, thins them with distance and gives each a trunk to walk round.
 
-**Sleeping creatures.** The world holds 4,860. Every tick used to look at all of them. Now they lie in beds, squares of 60 m, and only the beds round each traveller are opened ([encounter.gd](../game/encounter.gd), `rouse`). A creature gets its exact place when somebody first comes near. Measured on the server with four travellers: median 0.55 ms a tick, 2.0 ms at the 95th percentile, 3.3% of a core and 67 MB. With nobody about, 5 microseconds.
+**Sleeping creatures.** The world holds 4,860. Every tick used to look at all of them. Now they lie in beds, squares of 60 m, and only the beds round each traveller are opened ([encounter.gd](../game/encounter.gd), `waken`). A creature gets its exact place when somebody first comes near. Measured on the server with four travellers: median 0.55 ms a tick, 2.0 ms at the 95th percentile, 3.3% of a core and 67 MB. With nobody about, 5 microseconds.
 
 **Behaviour.** [wild.gd](../game/wild.gd) holds the nine new habits. They run only on the server, like the old ones; clients are sent a place, a facing and a pose. Every number they use is in creatures.json.
 

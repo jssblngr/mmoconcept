@@ -172,6 +172,7 @@ Some things are done with your hands. Walk up and press **E** to begin. Then the
 - **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
 
 Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
+
 Beyond Pebblewick
 -----------------
 

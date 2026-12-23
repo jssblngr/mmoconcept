@@ -32,6 +32,10 @@ class State:
 	var lunge := 0.0
 	var clock := 0.0
 	var alert := false
+	var restless := false
+	var broken := true
+	func in_egg() -> bool:
+		return not broken
 	var pose := 0
 
 # What the simulation sends when it knows nothing of poses.
@@ -45,6 +49,10 @@ class Plain:
 	var lunge := 0.0
 	var clock := 0.0
 	var alert := false
+	var restless := false
+	var broken := true
+	func in_egg() -> bool:
+		return not broken
 
 var failed := 0
 
@@ -133,6 +141,7 @@ func run():
 	still_feet()
 	handed_on(land)
 	as_before(land)
+	castes(land)
 	cost(land)
 	print("fauna art: %d forms, %d triangles, %s" % [KINDS.size(),total,"ok" if failed==0 else "%d failed" % failed])
 	quit(1 if failed else 0)
@@ -205,6 +214,33 @@ func as_before(land):
 			check(b.visible and b.form==form.shape and is_equal_approx(b.scale.x,form.scale),"%s stands as before" % form.id)
 			check(advance(b,s,land,30,Vector2(.03,.02)),"%s walks without a pose" % form.id)
 			b.free()
+
+# The nine castes of the hive (0.49) in the bodies of 0.48: told apart by size,
+# and a brood that waits in its eggs shows no legs until they break.
+func castes(land):
+	var tall := {}
+	for form in Encounter.KINDS.redjaw.forms:
+		var s := State.new()
+		s.definition = form
+		var b := Beast.new()
+		root.add_child(b)
+		b.show_state(s,land,1/60.0)
+		check(advance(b,s,land,30,Vector2(.02,.02)),"%s walks" % form.id)
+		s.restless = true
+		check(advance(b,s,land,30),"%s is restless" % form.id)
+		s.restless = false
+		tall[form.id] = b.scale.x*b.CASTES.get(form.id,[1.0])[0]
+		if form.lies_low==2:
+			s.broken = false
+			b.free()
+			b = Beast.new()
+			root.add_child(b)
+			b.show_state(s,land,1/60.0)
+			check(advance(b,s,land,10) and b.shell and b.shell.visible and not b.skeleton.is_visible_in_tree(),"%s waits in its egg" % form.id)
+			s.broken = true
+			check(advance(b,s,land,10) and not b.shell.visible and b.skeleton.is_visible_in_tree(),"and is out of it once it breaks")
+		b.free()
+	check(tall.redjaw_queen==tall.values().max() and tall.redjaw_broodling==tall.values().min(),"the Queen is the largest and a broodling the smallest %s" % tall)
 
 func cost(land):
 	var crowd := []

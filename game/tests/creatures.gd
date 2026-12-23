@@ -694,4 +694,12 @@ func payloads():
 		var alive: float = beasts[i*width+4]
 		counts = counts and (alive==0.0 or alive==1.0)
 	check(counts,"a snapshot says only whether each creature stands, never how many hits it has left")
+	# Packed small (0.55), and still what was seen.
+	var seen: Array = w.snapshot(g)
+	var near := 0.0
+	for i in seen[11]:
+		check(beasts[i*width]==seen[2][i*width] and beasts[i*width+1]==seen[2][i*width+1] and beasts[i*width+5]==seen[2][i*width+5],"where it is and what it is about arrive exactly")
+		for k in [2,3,6,7,8,9,10]:
+			near = maxf(near,absf(beasts[i*width+k]-seen[2][i*width+k]))
+	check(seen[11].size()>0 and near<.002,"and the rest to a thousandth (%d creatures, %.4f)" % [seen[11].size(),near])
 	check(beasts.size()==w.habitat.actors.size()*width and width==11,"a snapshot carries nothing else about creatures")

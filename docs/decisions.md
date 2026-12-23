@@ -741,7 +741,27 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
-4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?
+4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.55](#055--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
+
+## 0.55 · One world
+
+**Creator decision, 23 December.** Merge the whole Open Frontier into the current game, on a branch, to be played before it goes to `main`. The plan the creator approved:
+
+- **Redjaws.** The hive's castes, numbers and swarming stay. They wear the scout and warrior bodies made for the frontier. The frontier's own three dens by the burrows are gone. Its colony in the Blackspruce stays, now as the hive's scouts and warriors.
+- **Water.** `main`'s clear water everywhere, including the frontier's rivers and lakes, with the frontier's painted ground and trees.
+- **The toll stays at 500 ranks and 12 glints** until the creator has seen how long that takes now. See the question below.
+
+**Prototype tuning made while joining them,** open to change.
+
+- **The new predators were strengthened as `main`'s were.** Both versions began from the same creatures, but `main` made the dangerous ones tougher after the frontier's were set. Wolves, moose, bears and Old Marrow moved by about as much as the hounds and mossbacks had. [Bestiary](bestiary.md#the-wild-things-of-048).
+- **The rolled dens are kept in a file,** [dens.json](../tools/penobay/dens.json). The generator scattered 1,400 dens by dice, so adding one person or place moved every animal in the region. Now only a den that something new would crowd is left out.
+- **F9 lists the hive too,** a floor at a time.
+
+**Questions for the creator.**
+
+1. **May the four hardest creatures go back down?** In the frontier you chose to "raise the limit on the 4 hardest creatures" (Old Marrow and the elder mossback to 25, the old bear and the bull moose to 24), so that a Fighter could reach 500 ranks at all. `main` has since replaced the measure that stopped Fighters, and it uses the same number for how hard a creature is to hit. At 24, a lone old bear would be as hard to hit as the Redjaw Queen and would teach for ever. The merge therefore has them at 20.5, 20, 16.5 and 15.5. Fighters still pass 500 ranks without the raise. Say so if you would rather have yours.
+2. **Is 500 ranks still the right price at the toll?** TOLLNUMBERS
+
 ## 0.48 · The open frontier
 
 **Creator decisions, 22 December.**
@@ -774,6 +794,6 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 **Settled on 23 December.**
 
-- **Fighters can reach 500 ranks.** They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **Fighters can reach 500 ranks** (the raise described here is [set aside for now in 0.55](#055--one-world), because `main` solved it another way). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

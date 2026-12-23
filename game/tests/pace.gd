@@ -8,6 +8,7 @@ const Training = preload("res://training.gd")
 const Encounter = preload("res://encounter.gd")
 const Content = preload("res://content.gd")
 const Toll = preload("res://toll.gd")
+const Ground = preload("res://world/ground.gd")
 
 # 0.38's numbers, for comparison only: a kill taught its full xp until the
 # traveller's practice reached the kind's limit, then nothing.
@@ -130,11 +131,13 @@ func to_the_fort():
 	var map = preload("res://motion.gd").new().map
 	var bar: Vector2 = map.gates.filter(func(g): return g.gate=="chums_toll")[0].at
 	var dens := {}
+	# A mixed den counts for each kind by its share. The hive is on this side.
 	for den in map.dens:
-		if den.at.x<bar.x:
-			for part in den.variant.split(",",false):
-				var id: String = part.get_slice(":",0).strip_edges()
-				dens[id] = dens.get(id,0)+1
+		if den.at.x<bar.x or Ground.under(den.at):
+			var parts: Array = Array(den.variant.split(",",false)).map(func(part): return [part.get_slice(":",0).strip_edges(),float(part.get_slice(":",1)) if ":" in part else 1.0])
+			var whole: float = parts.reduce(func(sum,part): return sum+part[1],0.0)
+			for part in parts:
+				dens[part[0]] = dens.get(part[0],0.0)+part[1]/whole
 	var prey := dens.keys().filter(func(id): return dens[id]>=10)
 	var marks := [100,200,300,400,need,700]
 	print("| Kills to this many ranks | "+" | ".join(marks.map(func(m): return str(m)))+" | mostly |")

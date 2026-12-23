@@ -1,5 +1,4 @@
-# Bestiary · for the creator · numbers from 0.49
-# Bestiary · 0.48 · for the creator
+# Bestiary · for the creator · numbers from 0.55
 
 ## Spoilers
 
@@ -86,11 +85,6 @@ Distances to notice and to call are walked along the tunnels.
 
 **Ways round.** Someone who can find the crack skips the Runs and arrives in the Gardens by the back. In the Brood the Royal Larder and the Side Door avoid the Throat’s warden.
 
-## Where they live
-| lichen mossback | sentinel | pale lichen colour, larger. Watches from 12 m | 18 | 38 | 130 | 14 | scute 30% |
-| elder mossback | sentinel | dark and huge. Watches from 13 m, wakes from 4.2 m | 34 | 60 | 240 | 25 | scute 30% |
-
-The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
 ## The wild things of 0.48
 
@@ -107,7 +101,6 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 - *guardian* (boar, moose, bears): watches, then warns. Back away and it lets you go. Stay and it charges in a straight line it can't turn. Step aside and it is dazed at the end. Some bluff the first time.
 - *stalker* (wolves): follows, closes a ring and goes in one or two at a time. Hunts deer when nobody is about. Loses heart when enough of the pack has fallen.
 - *lunger* (toads): lies hidden in the mud, crouches, leaps in a straight line, and sits dazed where it lands.
-- *hive* (Redjaw): a scout who sees you runs home and brings the nest to where it saw you. Cut the scout off and nobody comes.
 - *lure* (marsh wisps): a light that keeps just ahead of you, toward bad ground, and waits if you stop. Hidden by day.
 
 | Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
@@ -140,8 +133,6 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 | black wolf | stalker | 7 | 13 | 66 | 12 | wolf pelt 28% |
 | **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
 | king toad | lunger | 8 | 20 | 60 | 10 | toad gland 30% |
-| **Redjaw scout** | hive | 3 | 8 | 30 | 6 | chitin 20% |
-| Redjaw warrior | hive | 7 | 15 | 62 | 11 | chitin 40% |
 | **marsh wisp** | lure | 2 | 9 | 44 | 7 | wisplight 25% |
 | blue wisp | lure | 2 | 9 | 54 | 8.5 | wisplight 25% |
 

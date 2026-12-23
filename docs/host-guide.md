@@ -3,8 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.54.0. The server uses protocol 45 and should report tile check `b503c7563fbc`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
-Update players and host together to 0.48.0. The server uses protocol 21 and should report tile check `3b5a470c6e06`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 12 from then on, so **back up world-data first**: 0.45 cannot read a traveler saved since 0.46. Keep your world-data folder when updating.
+Update players and host together to 0.55.0. The server uses protocol 46 and should report tile check `TILECHECK`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 14 from then on, so **back up world-data first**: 0.54 and earlier cannot read a traveler saved since 0.55. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -301,6 +300,8 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
+The 0.55.0 build uses protocol 46 and traveler archive 14, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.54 refuses a traveler saved by 0.55. It joins the Open Frontier to everything since 0.48. The world is four times larger, with about 5,150 creatures; only those near somebody are awake, so the server still needs only a few percent of one core for four travelers. Travelers keep their places, and anyone left standing in what is now water steps to the nearest shore. The toll at Chum's bridge is in `game/data/gates.json`; change it on the server and in the downloads together.
+
 The 0.54.0 build uses protocol 45, so the server and every player must update together. It brings the Redjaw Hive to the version with fishing, felling and the forge (0.50 to 0.53). Saves stay at archive 13, but 0.53 does not know the hive's goods, so back up world-data before updating in case you want to go back.
 
 The 0.49.1 build, never on `main`, used protocol 23. The Queen's amber is now drawn for among those who fought her. `practice` in the server window sets down one to try it with. A refused sign-in now stays connected for up to two seconds, so that a slow computer still reads why. A draw that is still open when the server stops is lost, like anything else lying on the ground.
@@ -308,7 +309,8 @@ The 0.49.1 build, never on `main`, used protocol 23. The Queen's amber is now dr
 The 0.49.0 build, never on `main`, used protocol 22. It adds the Redjaw Hive under the North Farms, with about 310 more creatures. Saves stay at archive 13, but 0.48 does not know the new goods, so back up world-data before updating in case you want to go back. The Queen is always in her chamber after a restart.
 
 The 0.48.0 build uses protocol 21 and traveler archive 13, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Travelers keep every rank and possession, but each rank now gives less, so tell your players that they will feel weaker at first and that the forest is harder. Rolling back needs the backup, because 0.47 refuses archive 13.
-The 0.48.0 build uses protocol 21, so the server and every player must update together. The world is four times larger and the server does more, but still a few percent of one core with four travelers. Saves stay at archive 12. Travelers keep their places, and anyone left standing in what is now water steps to the nearest shore. The toll at Chum's bridge is in `game/data/gates.json`; change it on the server and in the downloads together.
+
+A second 0.48.0, the Open Frontier, was never on `main`. It also used protocol 21, but archive 12, and is part of 0.55.0. Its saves load in 0.55.0.
 
 The 0.47.0 build uses protocol 20, so the server and every player must update together. Saves stay at archive 12. Each account file gains a friends list and a traveler with a larger pack remembers it. Travelers who carry more than the new satchel holds keep everything. Rolling back to 0.46 works, but forgets larger packs.
 

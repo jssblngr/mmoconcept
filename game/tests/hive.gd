@@ -249,7 +249,10 @@ func castes():
 		if f[id].get("kind","")=="redjaw" and id!="redjaw_queen":
 			check(f[id].lesson<f.redjaw_queen.lesson and f[id].respawn<f.redjaw_queen.respawn*.2,"%s is less than the Queen" % id)
 	var above: Array = map.dens.filter(func(d): return d.creature=="redjaw" and not Ground.under(d.at))
-	check(above.size()>=8 and above.all(func(d): return d.variant in ["redjaw_forager","redjaw_worker"]),"only the easier ones walk in the fields (%d dens)" % above.size())
+	# The colony in the Blackspruce (0.48) is another matter, and a long way off.
+	var fields: Array = above.filter(func(d): return d.at.x<1920)
+	check(fields.size()>=8 and fields.all(func(d): return d.variant in ["redjaw_forager","redjaw_worker"]),"only the easier ones walk in the fields (%d dens)" % fields.size())
+	check(above.size()==fields.size()+2,"two more dens above ground, in the Blackspruce (%d)" % (above.size()-fields.size()))
 
 # A solo encounter with only these dens in it, and the traveller far away.
 func alone(names: Array) -> Encounter:
@@ -260,6 +263,7 @@ func alone(names: Array) -> Encounter:
 	var e := Encounter.new(m)
 	m.map.dens = all
 	e.populate()
+	e.settle_all()
 	e.invincible = true
 	m.point = Vector2(1438,3934)
 	for s in e.actors:

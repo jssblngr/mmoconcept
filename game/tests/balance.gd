@@ -142,7 +142,7 @@ func stand(role: String,ranks: Dictionary,seeds:=6,lesson:=11.0) -> float:
 			p.balance = p.capacity
 			e.rng.seed = i*7+3
 			var s := Encounter.Creature.new(form,Vector2(0,2))
-			e.actors.append(s)
+			e.add(s)
 			e.spiders.append(s)
 			for t in 60*600:
 				e.step(e.motion.point.direction_to(s.point),true,DT)
@@ -601,6 +601,8 @@ func nips():
 	var w = at.w
 	var s = at.s
 	var kit = w.people.Kit
+	# Up and about, as anything that bites is.
+	w.habitat.waken([s.point])
 	s.alert = true
 	var bites := 0
 	while not s.bites.has("Kit") and bites<30:
