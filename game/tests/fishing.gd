@@ -384,6 +384,7 @@ func old():
 			bench.step()
 			if line.phase!=Fishing.FIGHT:
 				break
+			check(line.word!=Fishing.BEATEN or not w.on_deck(line.hand.point),"nothing too heavy to lift is called beaten up on the boards")
 			if beast.far and beast.mode==Fish.RUN and not set_out.is_finite():
 				set_out = beast.spot
 				far += 1

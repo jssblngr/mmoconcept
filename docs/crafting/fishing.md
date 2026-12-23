@@ -91,7 +91,7 @@ Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 
 | Eel | 12 (30) | 11 (29) | 12 (25) | 9 (27) | 3 (46) | 2 (48) | 11 | 20, 26 |
 | **All** | **113** | **107** | **86** | **82** | **38** | **47** | | |
 
-*Middling* is the best guess at somebody's first evening: the right idea, answered after half a second, up to 25 degrees off, and surprised by every run for a second. Of those hooked and played out it lands 88% of the chub, 69% of the mackerel, 100% of the flounder, 67% of the pollock, 69% of the trout and 100% of the eels. It lands Old Arrears too, seven or eight times in eight.
+*Middling* is the best guess at somebody's first evening: the right idea, answered after half a second, up to 25 degrees off, and surprised by every run for a second. Of those hooked and played out it lands 88% of the chub, 69% of the mackerel, 100% of the flounder, 67% of the pollock, 69% of the trout and 100% of the eels. It lands Old Arrears too, eight times in eight.
 
 Hammering lands nothing, because it never lets a bait lie. Careful lands 3 times as many as careless, 2.3 times when both have the delay, and loses 5% at 150 ms. The narrowest is flounder, 1.8 times. **Pollock misses the target of losing no more than a tenth:** 8 to 6 here. None that were played out got away, but each took longer. Careful hands land every fish they hook here because they never misread the screen. A person will. These rows have only one kind in the water. In the real water, at five hours of the day, a careful angler hooks something 9 to 12 s after the cast, 20 at the longest.
 
@@ -134,12 +134,12 @@ sh tools/film.sh /tmp/trout.avi work=aroo_rocks mind=fishers fish=trout hour=15 
 
 | | |
 | --- | --- |
-| Before and after | The seven core suites, `content`, `life.sh`, `shared.sh`: passed |
-| After | `tests/fishing.gd`, `hands` with `SLOW=1`, `folk`, `satchel`, `training`, `fishing.sh`, and `fishing.sh` with 75 to 95 ms each way and 3% lost: passed |
-| `tests/hands.gd` | Passes but for *under 0.3 ms a tick*, which fails on this machine without fishing too (0.59 ms before, 0.39 after). `SLOW=1` lets it pass |
-| With the new water | Merged in a scratch copy with `claude/awesome-heisenberg-bcl8bh` at 528ca61 and filmed: float, line, fish and wakes read as well or better. No suites were run on that merge |
+| On `main` at 0.53.0 merged in | The seven core suites, `content`, `hands` with `SLOW=1`, `folk`, `satchel`, `training`, `life.sh`, `shared.sh`, `fishing.sh`, and `fishing.sh` with 75 to 95 ms each way and 3% lost: passed |
+| After that | One line of words and the prompt for a fish too heavy to lift changed. `tests/fishing.gd` without its tables, `content` and `fishing.sh` passed again |
+| Films, a frame a second looked at | By day a flounder from cast to landing, a mackerel lost and another hooked by the middling angler, the old one from the theft to the sand (a frame each three seconds). By night an eel to its landing. Earlier, chub and trout by day |
+| With the new water | An earlier state, merged in a scratch copy with `claude/awesome-heisenberg-bcl8bh` at 528ca61 and photographed: float, line, fish and wakes read as well or better. No suites were run on that merge |
 
-`tests/hands.gd` and `tests/folk.gd` each had a check that assumed no activity has news of its own. Both now allow for it.
+`tests/folk.gd` had a check that assumed no activity has news of its own. It now allows for it.
 
 **Not tested:** anything on a Mac. Whether it is fun. A real hand on a trackpad. The sounds, which nobody has heard: they were made in code and only checked for running. More than two real clients at once.
 
