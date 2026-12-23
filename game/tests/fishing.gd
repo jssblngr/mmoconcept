@@ -309,6 +309,8 @@ func feet():
 		var held := 0.0          # seconds of pulling at what can't come, told the same
 		var wasted := 0.0        # Balance that cost
 		var fights := 0
+		var leapt := 0.0         # metres in one tick
+		var under := 0           # ticks beneath the boards
 		for style in ["careful","careless","steady"]:
 			for k in 3:
 				var bench := water(kind,k*5+2)
@@ -326,9 +328,18 @@ func feet():
 				var near := 0.0
 				var stuck := 0.0
 				var before := 100.0
+				var was := Vector2.INF
 				for i in 60*70:
 					bench.step()
 					var line = w.lines.values()[0] if w.lines else null
+					if line and line.phase==Fishing.FIGHT:
+						if was.is_finite():
+							leapt = maxf(leapt,was.distance_to(line.spot))
+						was = line.spot
+						if w.on_deck(line.spot):
+							under += 1
+					else:
+						was = Vector2.INF
 					var told: bool = line!=null and line.phase==Fishing.FIGHT and line.word in [Fishing.COMING,Fishing.TIRED]
 					near = near+1.0/60 if told and w.near_enough(line) else 0.0
 					stuck = stuck+1.0/60 if told and line.stalled>0 else 0.0
@@ -341,6 +352,7 @@ func feet():
 				fights += who.hooked
 		print("    %s: %d fights, told it's coming for %.1f s within reach at most, %.1f s while it couldn't" % [kind,fights,most,held])
 		check(fights>2 and most<2.0,"%s: within reach something happens" % kind)
+		check(leapt<.35 and under==0,"%s: it swims, never jumps (%.2f m in a tick) nor goes under the boards" % [kind,leapt])
 		check(held<1.0 and wasted<1.0,"%s: pulling for nothing is neither asked for nor paid for (%.1f s, %.1f Balance)" % [kind,held,wasted])
 
 func old():
@@ -365,10 +377,23 @@ func old():
 		bench.run(12,func(): return line.fish and line.fish.kind=="old")
 		stolen += int(line.fish!=null and line.fish.kind=="old")
 		from = bench.tick
-		bench.run(400,func(): return line.phase!=Fishing.FIGHT)
+		var far := 0
+		var farthest := 0.0
+		var set_out := Vector2.INF
+		while line.phase==Fishing.FIGHT and bench.tick-from<60*400:
+			bench.step()
+			if line.phase!=Fishing.FIGHT:
+				break
+			if beast.far and beast.mode==Fish.RUN and not set_out.is_finite():
+				set_out = beast.spot
+				far += 1
+			elif not beast.far and set_out.is_finite():
+				farthest = maxf(farthest,set_out.distance_to(beast.spot))
+				set_out = Vector2.INF
 		if line.phase==Fishing.HOLDING:
 			landed += 1
 			lengths.append((bench.tick-from)/60)
+			check(far>=1 and farthest>7,"it goes for open water: %d long runs, %.0f m" % [far,farthest])
 			check(w.says(line.hand)=="Let it go","it can only be let go")
 			line.clock = 2
 			w.press(line.hand)

@@ -53,7 +53,7 @@ var runs := 0
 var age := 0.0
 var side := 1.0
 var saw := false             # it has seen who is holding the rod
-var last := false            # the run it is on was the one at sight of them
+var far := false             # the run it is on is the long one, for open water
 
 # How large it looks: 1 is the old one under the pier.
 func size() -> float:
@@ -135,7 +135,7 @@ func hook():
 	age = 0.0
 	dazed = 0.0
 	saw = false
-	last = false
+	far = false
 	side = 1.0 if rng.randf()<.5 else -1.0
 	begin(REST,.7)
 
@@ -144,10 +144,12 @@ func begin(what: int,seconds: float):
 	clock = seconds
 	effort = {REST:.12,GATHER:.05,RUN:1.0,LEAP:.4,STUCK:0.0,HELD:.35,SPENT:0.0}[what]
 	turned = 0.0
+	if what!=RUN and what!=GATHER:
+		far = false
 
 # What it does next. angler is who has it, water answers what is out there:
 # water.snag(point, from) the post it could get behind, water.deep(point) the
-# way out, water.current(point), water.hole(point).
+# way out, water.open_water(point, from, metres) the end of a run that hits nothing, water.current(point), water.hole(point).
 func choose(angler: Vector2,water):
 	var from := (spot-angler).normalized()
 	side = -side
@@ -168,8 +170,9 @@ func choose(angler: Vector2,water):
 			else:
 				begin(REST,2.0)
 		"posts":
+			# For open water first, then for something to get round.
 			var post: Vector2 = water.snag(spot,angler)
-			goal = post if post.is_finite() else spot+water.deep(spot).rotated(side*.5)*8
+			goal = post if post.is_finite() and runs%3!=0 else water.open_water(spot,angler,8.0)
 			begin(GATHER,WARNING)
 		"leap":
 			if runs>0 and rng.randf()<.45 and spot.distance_to(angler)>3.5:
@@ -186,17 +189,30 @@ func choose(angler: Vector2,water):
 				goal = spot+from*4
 			begin(GATHER,WARNING*.8)
 		"old":
-			# Everything the others do, with nothing hurried.
-			var what := runs%4
-			if what==2:
+			# It has seen who has it, and it goes. After that it has to be won
+			# back, and lies on the bottom or gets round a post on the way.
+			# Brought near, it goes again (go).
+			if runs==0:
+				go(angler,water)
+				return
+			if runs%2==1:
 				stuck = 1.0
 				begin(STUCK,30)
 				return
 			var post: Vector2 = water.snag(spot,angler)
-			goal = post if what!=3 and post.is_finite() else spot+water.deep(spot).rotated(side*.6)*12
+			goal = post if post.is_finite() else water.open_water(spot,angler,8.0)
 			begin(GATHER,WARNING*1.3)
 
+# Away from whoever has it, to where there is water to run in. The old one goes
+# a long way, and there is no turning it, only leaning on it.
+func go(angler: Vector2,water):
+	far = str(spec.will)=="old"
+	goal = water.open_water(spot,angler,15.0 if far else 8.0)
+	begin(GATHER,WARNING*(1.3 if far else 1.0))
+
 func seconds_of_run() -> float:
+	if far:
+		return rng.randf_range(5.0,6.0)
 	return rng.randf_range(spec.run[0],spec.run[1])*(.6+.4*life)
 
 func seconds_of_rest() -> float:
@@ -221,6 +237,13 @@ func think(dt: float,angler: Vector2,water):
 					begin(RUN,seconds_of_run())
 				runs += 1
 		RUN:
+			if far:
+				# Pulled aside, it comes back to where it was going.
+				face(goal-spot,.8*dt)
+				if clock<=0 or goal.distance_to(spot)<1.0:
+					# It lies out there and gets its breath: win it back.
+					begin(REST,rng.randf_range(7,9))
+				return
 			if str(spec.will)=="hole":
 				# Not fast. Heavy, slow heaves, and it doesn't stop for breath.
 				effort = .72+.28*sin(age*5.0)

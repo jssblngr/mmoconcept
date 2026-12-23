@@ -186,7 +186,11 @@ func fight(saw: Dictionary,now: Dictionary) -> Array:
 		# Down the gangway, and round to the sand on the fish's side.
 		var side_of := Vector2(ashore.x,ashore.y+(5.5 if now.spot.y>ashore.y else -5.5))
 		var foot := Vector2(1327.5,ashore.y)
-		if absf(now.point.y-ashore.y)<2.6 and now.point.x<1326.8:
+		if now.point.x<ashore.x-29.5 and absf(now.point.y-ashore.y)>1.2:
+			# Off the pier's head first.
+			pull = Vector2(0,signf(ashore.y-now.point.y))*.5
+			walk = true
+		elif absf(now.point.y-ashore.y)<2.6 and now.point.x<1326.8:
 			pull = (foot-now.point).normalized()*.5
 			walk = true
 		elif now.point.distance_to(side_of)>1.0:
