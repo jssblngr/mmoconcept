@@ -99,6 +99,10 @@ func stage() -> int:
 func revealed() -> bool:
 	return trip.stage>=CAPTAIN
 
+# Health and Balance are worth showing while there are rats about.
+func armed() -> bool:
+	return trip.stage>=RATS and trip.stage<=REPORT
+
 func ported() -> bool:
 	return trip.stage==PORT
 
@@ -147,7 +151,8 @@ func begin(owner_coast,at: Dictionary):
 	coast.stream.update(motion.point)
 	for thing in [coast.hint,coast.info,coast.stone,coast.mend]:
 		thing.hide()
-	coast.dock.hide()
+	coast.dock.fit()
+	coast.dock.show()
 	coast.waymark.hide()
 	coast.hero.show()
 	coast.hero.pose(Vector2.ZERO,0,fight.player)
@@ -218,7 +223,7 @@ func show_self():
 	if hero.hood_cloth:
 		hero.raise_hood(body()==Wardrobe.HOODED)
 	ship.hang_cloak(not hooded())
-	coast.hud.visible = trip.stage>=RATS and trip.stage<=REPORT and not coast.surveying
+	coast.hud.visible = armed() and not coast.surveying
 
 # ---------------------------------------------------------------- the story
 
@@ -438,6 +443,8 @@ func put_back():
 		bubbles[id].queue_free()
 	bubbles.clear()
 	coast.action.hide()
+	coast.system.hide()
+	coast.dock.fit()
 	coast.waymark.show()
 	if ported():
 		ship.show_from(Plan.ASHORE+Vector2(400,0),Plan.DECK,Plan.ABOVE,0.0,0.0)
@@ -586,7 +593,12 @@ func present(travel: Vector2,dt: float):
 	coast.action.visible = word!="" and not parley.visible and not busy and not coast.surveying
 	coast.action.text = "E    "+word
 	banner.text = "Aboard the %s\n%s" % [says.ship,errand()]
-	banner.visible = not coast.surveying and not parley.visible and not busy
+	banner.visible = not coast.surveying and not parley.visible and not busy and not coast.system.visible
+	coast.info.visible = coast.debug
+	if coast.debug:
+		var at := plan.local(motion.point)
+		coast.info.position.y = 112
+		coast.info.text = "%d FPS    Aboard %.1f, %.1f    %s    Zoom %.1f    %05.2f h" % [Engine.get_frames_per_second(),at.x,at.y,room(),coast.zoom,hour]
 	coast.place_camera(hero.position)
 
 func errand() -> String:
@@ -758,6 +770,7 @@ func asks(d: Dictionary) -> Array:
 func talk(id: String,text:=""):
 	speaking = id
 	coast.stop()
+	coast.system.hide()
 	for speaker in bubbles:
 		bubbles[speaker].remaining = 0.0
 	match id:
@@ -966,17 +979,23 @@ func input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
+				# As ashore: whatever is open or under way ends, then System.
+				var idle: bool = not (parley.visible or coast.system.visible or coast.following or busy or motion.velocity.length()>.3)
 				close()
 				coast.stop()
+				coast.system.hide()
+				if idle:
+					coast.open_page("system")
 			KEY_E: interact()
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
 				if not busy:
 					parley.pick(event.keycode-KEY_0)
 			KEY_V:
 				coast.turn_view()
-			KEY_F2:
+			KEY_N:
 				if coast.dev_bodies() and not busy:
 					skip()
+			KEY_F3: coast.set_readout(not coast.debug)
 			KEY_F4: coast.survey(not coast.surveying)
 			KEY_F6:
 				if coast.net:

@@ -47,12 +47,12 @@ Playing together
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
-| M | Mend yourself (Healers) |
+| 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
 | V | Change the camera angle |
-| N | Open your map. You are the gold arrowhead. |
+| M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
 | F7 | Change your traveler's people: human, Human New, elf, dwarf (man or woman), halfling (man or woman), male elf. Everyone sees it and it is kept. |
 | Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to standard. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
@@ -62,15 +62,19 @@ Playing together
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
+| F8, F1, F2 | Sound on or off, quieter, louder |
+| Esc | Stop, or close what is open. With nothing left to close, it opens System. |
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
+**System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle and the frame rate readout, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
+
 Finding your way
 ----------------
 
-**Your map (N)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
+**Your map (M)** shows the whole country, but only the parts you have a map of. The rest is fog. The gold arrowhead is you, even in the fog, and it points the way you face. Other players are never shown.
 
 - Scroll or pinch to zoom, drag to look round, and press the arrowhead button to come back to yourself. You can keep walking while it is open.
 - You start with Pebblewick. Ula, on the shore south of the pier, sells two more. Another comes with the pay for a small job at the inn. If you were paid for it long ago, ask.

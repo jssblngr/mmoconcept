@@ -707,7 +707,6 @@ const SLATE := [Color("6f8494"),Color("677b8b"),Color("788d9c")]
 const ROSE := [Color("c49a88"),Color("bb917f"),Color("cda593")]
 # The two washrooms are told apart by their doors, their mats and their walls.
 const LEAVES := {"men": Color("2c5068"), "women": Color("8a4660")}
-const SIGNS := {"men": "MEN", "women": "WOMEN"}
 
 func below_decks():
 	var f = forge(51)
@@ -872,20 +871,36 @@ func leaf(id: String,part: Dictionary,across: bool):
 			part.high.append(m)
 	# Whose washroom it is, painted on the lower half: the door is seen from the
 	# lobby over a wall cut down to its knees, and a sign any higher would go with it.
-	if SIGNS.has(id):
-		var sign_ := Label3D.new()
-		sign_.name = "Sign"
-		sign_.text = SIGNS[id]
-		sign_.font_size = 96
-		sign_.pixel_size = .0037
-		sign_.scale.x = .74
-		sign_.outline_size = 0
-		sign_.modulate = CREAM.lightened(.35)
-		sign_.shaded = true
-		sign_.position = Vector3(wide*.5,.57,.045)
-		hinge.add_child(sign_)
+	if LEAVES.has(id):
+		var f = forge(67)
+		f.grain = 0.0
+		pictogram(f,Vector3(wide*.5,.045,.058),.75,id=="women")
+		put(f,hinge,null,"Sign")
 	var rest := hinge.rotation.y
 	doors[id] = {"hinge":hinge,"rest":rest,"open":0.0,"turn":1.62 if across else -1.62}
+
+# The figure on a washroom door (creator, in place of the words): plain, or in a
+# dress. p is between the feet, high how tall it is.
+static func pictogram(f,p: Vector3,high: float,dress: bool):
+	var paint := CREAM.lightened(.45)
+	var flat := func(points: Array):
+		var c: Array = points.map(func(q): return p+Vector3(q[0],q[1],0)*high)
+		f.plate(c[0],c[1],c[2],c[3],Vector3(0,0,1),paint)
+	var head := Vector2(0,.90)
+	for i in 14:
+		var a := i*TAU/14
+		var b := (i+1)*TAU/14
+		flat.call([[head.x,head.y],[head.x,head.y],[head.x+cos(a)*.098,head.y+sin(a)*.098],[head.x+cos(b)*.098,head.y+sin(b)*.098]])
+	for s in [-1,1]:
+		if dress:
+			flat.call([[0,.30],[s*.30,.30],[s*.10,.78],[0,.78]])
+			flat.call([[s*.335,.44],[s*.395,.47],[s*.185,.78],[s*.125,.78]])
+			flat.call([[s*.035,0],[s*.115,0],[s*.115,.31],[s*.035,.31]])
+		else:
+			flat.call([[0,.42],[s*.135,.42],[s*.135,.78],[0,.78]])
+			flat.call([[s*.170,.42],[s*.235,.42],[s*.235,.74],[s*.170,.78]])
+			flat.call([[s*.130,.70],[s*.200,.70],[s*.200,.78],[s*.130,.78]])
+			flat.call([[s*.020,0],[s*.125,0],[s*.125,.43],[s*.020,.43]])
 
 # ---------------------------------------------------------------- rooms
 

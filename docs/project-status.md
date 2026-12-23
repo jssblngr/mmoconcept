@@ -1,5 +1,30 @@
 # The Clearing · POC 0.56.0
 
+## 0.56 · A System window, 5 to mend and M for the map · 23 December
+
+**Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.56.0`, protocol 47, the tile check and archive 14 are unchanged, so it plays with any other 0.56.0.
+
+- **5 mends you** as a Healer, and stops it. In a conversation 5 is still the fifth choice.
+- **M opens the map.** **N** does nothing now.
+- **Esc opens System,** once there is nothing left for it to stop or close. So does the cog at the lower right.
+- **Settings:** sound, volume, full screen, camera angle, frame rate and position, and quit. Online, also back to your travelers. They are remembered on your computer. Before this, only sound was.
+- **Keys:** every key, development ones included. The ones that do nothing where you are, solo or online, are grey.
+
+| Settings | Keys |
+| --- | --- |
+| ![Settings](art/system/settings.jpg) | ![Keys](art/system/keys.jpg) |
+
+**Mac playtest route (about 5 minutes, solo).**
+1. In GitHub Desktop switch to `main`, pull, let the import finish, and press **F5**. If your traveler has not been in 0.56 yet, copy the save first, as [One world](#056--one-world--23-december) says.
+2. Walk, then press **Esc** twice: once to stop, once for System. Is that second press ever a surprise?
+3. Change the volume, the camera angle and full screen. Quit from the window, press **F5** again and see that they stayed.
+4. Open **Keys** and try a few with it open.
+5. **M** for the map. As a Healer with the moonstone in hand and some Health missing, **5**.
+
+**Not tested here.** Hearing the volume change, and full screen on a Mac. If Godot shows the game inside its own editor window, Full screen is greyed out and says so. [Checks](playtesting.md#056--the-system-window) · [Decision](decisions.md#056--the-system-window-and-two-keys).
+
 ## 0.56 · One world · 23 December
 
 **Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The creator asked for it on `main` on 23 December. [The numbers for the toll](decisions.md#056--one-world) are in; its price is unchanged.
@@ -11,9 +36,9 @@
 - **Clear water everywhere,** on the frontier's lakes, rivers and marsh too.
 - **The redjaws have new bodies.** All nine castes, told apart by size and colour. [The Queen before and after](art/hive/queen-0.56.jpg).
 - **The map and the signposts of 0.55 reach the frontier.** You are in the right spot on the painting out there too, still under fog: nobody sells maps of it yet. Nine new signposts point the way, and the old ones no longer call those roads shut.
-- **The painted travellers moved from N to J,** because **N** now opens the map.
+- **The painted travellers moved from N to J,** because **N** opened the map then. The map has since moved to **M**.
 - **F9 opens the list of places,** now with seven stops *Under the farms*. **Shift+F9** steps through them.
-- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest teach less than you had asked for. [Please read why](decisions.md#056--one-world).
+- **Wolves, moose and bears are tougher** than on the frontier branch, to match how `main` made dangerous creatures. The four hardest have the raise you asked for, and are as hard to hit as the Queen or harder. [What that means in a fight](decisions.md#056--one-world).
 
 **Mac playtest route (about 20 minutes, solo).** **F3** shows your position, **T** skips an hour. Watch the frame rate throughout: it is the main thing to learn.
 0. Your traveller carries over. To be able to return to an older version with them, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing`.
@@ -33,7 +58,7 @@
 
 **Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
 
-- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **The map is the concept painting.** Press **M** (it was **N** at first) or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
 - **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
 - **Four parts, each its own map:**
 
@@ -57,7 +82,7 @@
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
 1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
-2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+2. Press **M** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
 3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
 4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
 5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?
@@ -227,7 +252,7 @@
 
 **Not tested here.** Frame rate on the M1 Air, first of all in the Blackspruce and at the toll after dark. Whether eleven minutes feels right on foot. Whether the animals read as clever or as busy. [Checks](playtesting.md#048--the-open-frontier).
 
-**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [set aside in 0.56](decisions.md#056--one-world), pending your word. The timber road round the toll is by design.
+**Settled since.** A Fighter can reach 500 ranks (about 2,000 kills). The raise for the four hardest creatures is [confirmed](decisions.md#056--one-world). The timber road round the toll is by design.
 
 **Open for you.** [Two questions](decisions.md#open-questions-from-048): whether 11 minutes on foot feels right, and whether 2,000 kills is a fair price for free passage.
 

@@ -42,6 +42,7 @@ var action := Button.new()
 var mend := Button.new()
 var stone := Button.new()
 var dock := preload("res://dock.gd").new()
+var system := preload("res://system.gd").new()   # settings and keys
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
 var burden := 0      # spaces in use when last looked at
@@ -88,6 +89,7 @@ var voyage
 # client only shows what the server tells it. The stage is not on the server.
 const Hands = preload("res://making/hands.gd")
 const Protocol = preload("res://protocol.gd")
+const Profile = preload("res://client/profile.gd")
 var making
 var stage
 var steps := 0
@@ -119,6 +121,7 @@ func _ready():
 	if not (net and net.name=="Host"):
 		get_tree().physics_interpolation = true
 		Engine.physics_jitter_fix = 0.0
+		recall_settings()
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
@@ -239,11 +242,14 @@ func _ready():
 		landmarks.chosen.connect(go_see)
 	panel.request_drop.connect(set_down)
 	panel.request_stone.connect(toggle_stone)
+	system.coast = self
+	add_child(system)
 	add_child(dock)
 	dock.build(self)
 	dock.open.connect(open_page)
 	panel.visibility_changed.connect(dock.queue_redraw)
 	panel.turned.connect(dock.queue_redraw)
+	system.turned.connect(dock.queue_redraw)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
 		save_path = Wardrobe.SAVE
@@ -287,7 +293,7 @@ func _ready():
 			button.add_theme_stylebox_override(style,edge)
 	mend.position = Vector2(20,125)
 	mend.size = Vector2(126,32)
-	mend.tooltip_text = "M · Mend until well or toggle off. Both heals together double Health drain."
+	mend.tooltip_text = "5 · Mend until well or toggle off. Both heals together double Health drain."
 	mend.pressed.connect(mend_self)
 	stone.position = Vector2(152,125)
 	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
@@ -321,6 +327,7 @@ func sail(trip: Dictionary):
 		return
 	talk.hide()
 	stop()
+	system.hide()
 	if panel.visible:
 		panel.toggle()
 	if landmarks:
@@ -477,7 +484,11 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
-				if stage.at_it and not talk.visible and not panel.visible:
+				# Whatever is open or under way ends. With nothing left to end,
+				# it is the way to the System window.
+				var idle: bool = not (stage.at_it or talk.visible or panel.visible or system.visible or following
+					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3)
+				if stage.at_it and not talk.visible and not panel.visible and not system.visible:
 					work("leave")
 				talk.hide()
 				stop()
@@ -485,22 +496,26 @@ func _unhandled_input(event):
 					panel.toggle()
 				if landmarks:
 					landmarks.hide()
+				system.hide()
+				if idle:
+					open_page("system")
 			KEY_I: open_page("satchel")
 			KEY_L: open_page("ledger")
-			KEY_N:
+			KEY_M:
 				if not event.is_command_or_control_pressed():
 					open_page("map")
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
-				talk.pick(event.keycode-KEY_0)
-			KEY_M: mend_self()
+				# 5 is also a Healer's own care, when nobody is being answered.
+				if event.keycode==KEY_5 and not talk.visible:
+					mend_self()
+				else:
+					talk.pick(event.keycode-KEY_0)
 			KEY_E: interact()
-			KEY_V:
-				turn_view()
-				sync_view()
+			KEY_V: turn_view()
 			KEY_F:
 				if not event.is_command_or_control_pressed():
 					toggle_torch(event.shift_pressed)
-			KEY_F3: debug = not debug
+			KEY_F3: set_readout(not debug)
 			KEY_F4: survey(not surveying)
 			KEY_H:
 				if not net and hero.hood_cloth:
@@ -608,7 +623,7 @@ func _unhandled_input(event):
 			KEY_MINUS: zoom += 1
 			KEY_F11:
 				toggle_fullscreen()
-			KEY_F2:
+			KEY_N:
 				# Development, solo only: over from the mainland again, to choose
 				# again. What they have and know stays; they are paid once.
 				if not net and fight.player.health>0:
@@ -618,20 +633,65 @@ func _unhandled_input(event):
 					sail(book.voyage)
 	zoom = clampf(zoom,11,22)
 
+# ---------------------------------------------------------------- settings
+# From the keys above and the System window, which must agree. Kept on this
+# computer beside the sound's, for solo and online play alike, and never by a
+# test's own scene.
+
 func turn_view():
-	stop()
-	view_index = (view_index+1)%VIEWS.size()
-	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+	set_view((view_index+1)%VIEWS.size())
 
 func toggle_fullscreen():
 	stop()
-	var win := get_window()
-	win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
+	set_full_screen(not full_screen())
+
+func set_view(index: int):
+	stop()
+	view_index = index
+	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+	sync_view()
+	keep_setting("view",VIEWS[view_index])
+
+func set_readout(on: bool):
+	debug = on
+	keep_setting("readout",on)
+
+# A game shown inside the editor's own window cannot fill the screen.
+func may_fill_screen() -> bool:
+	return not Engine.is_embedded_in_editor()
+
+func full_screen() -> bool:
+	return get_window().mode in [Window.MODE_FULLSCREEN,Window.MODE_EXCLUSIVE_FULLSCREEN]
+
+func set_full_screen(on: bool):
+	if not may_fill_screen():
+		return
+	get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
+	keep_setting("full_screen",on)
+
+func keep_setting(key: String,value):
+	if get_tree().current_scene==self:
+		Profile.keep(net,"picture",{key:value})
+
+func recall_settings():
+	if get_tree().current_scene!=self:
+		return
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
+	debug = str(file.get_value("picture","readout",false))=="true"
+	if str(file.get_value("picture","full_screen",false))=="true" and may_fill_screen():
+		get_window().mode = Window.MODE_FULLSCREEN
+
+func quit():
+	persist()
+	get_tree().quit()
 
 # F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
 func open_landmarks():
 	if not landmarks.visible:
 		talk.hide()
+		system.hide()
 		if panel.visible:
 			panel.toggle()
 		stop()
@@ -694,12 +754,13 @@ func visit(id: String):
 
 func survey(enabled: bool):
 	surveying = enabled
-	hud.visible = not enabled
+	hud.visible = not enabled and (not voyage or voyage.armed())
 	dock.visible = not enabled
 	if net:
 		net.lobby.visible = not enabled
 	if enabled:
 		talk.hide()
+		system.hide()
 		if panel.visible:
 			panel.toggle()
 
@@ -1004,7 +1065,7 @@ func present(travel: Vector2, dt: float):
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
 			info.text += "    Above the land around %.1f m" % vista.prominence
-	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
+	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
 		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Equip your moonstone to offer care"
@@ -1188,14 +1249,25 @@ func manage_lesson(skill: String,verb: String):
 		refresh()
 		persist()
 
-# The traveller's window (satchel.gd). The page already showing closes it.
+# The traveller's window (satchel.gd). The page already showing closes it. The
+# System window (system.gd) takes its place, and gives it back.
 func open_page(page: String):
-	if page not in panel.tabs():
+	if page!="system" and (voyage or page not in panel.tabs()):
 		return
 	survey(false)
 	if landmarks:
 		landmarks.hide()
 	talk.hide()
+	if page=="system":
+		stop()
+		if panel.visible:
+			panel.toggle()
+		if system.visible:
+			system.hide()
+		else:
+			system.open()
+		return
+	system.hide()
 	# Neither a friend nor the map need break your stride.
 	if page not in ["map","travelers"]:
 		stop()
@@ -1211,6 +1283,7 @@ func reset(wipe: bool):
 	disembark()
 	talk.hide()
 	stop()
+	system.hide()
 	if panel.visible:
 		panel.toggle()
 	for b in bundles:
@@ -1474,7 +1547,7 @@ func update_actions(dt: float):
 	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
 	mend.visible = stone.visible and book.stone
-	mend.text = "M · Stop" if fight.care.self_active else "M · Mend self"
+	mend.text = "5 · Stop" if fight.care.self_active else "5 · Mend self"
 	mend.disabled = fight.player.health>=fight.player.vitality
 	stone.text = "Stow stone" if book.stone else "Equip moonstone"
 	for b in bundles.duplicate():
@@ -1519,6 +1592,7 @@ func converse(id: String):
 	stop()
 	if panel.visible:
 		panel.toggle()
+	system.hide()
 	talk.begin(id,book,context())
 	if net:
 		net.send("meet",id)

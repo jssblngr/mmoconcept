@@ -55,6 +55,8 @@ func _draw():
 	var most := size.x-16-WIDE
 	if coast.panel.visible:
 		most = minf(most,coast.panel.position.x-(coast.panel.atlas.OVER if coast.panel.page=="map" else 0.0)-WIDE-12)
+	elif coast.system.visible:
+		most = minf(most,coast.system.position.x-WIDE-12)
 	var at := Vector2(clampf(top.x-WIDE*.5,16,maxf(16,most)),clampf(top.y-tall-8,100 if top.x<420 else 16,size.y-tall-150)).round()
 	draw_set_transform(at)
 	modulate.a = showing

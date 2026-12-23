@@ -34,6 +34,20 @@ static func bundle_paths() -> Array:
 func save():
 	cfg.save(FILE)
 
+# Settings that belong to the whole game, solo too (sound, picture). An online
+# session has its own copy of the file, here, and saves it later: give that the
+# same values, or it would undo them.
+static func keep(net,section: String,values: Dictionary):
+	var file := ConfigFile.new()
+	file.load(FILE)
+	var copies := [file]
+	if net and net.get("profile"):
+		copies.append(net.profile.cfg)
+	for copy in copies:
+		for key_ in values:
+			copy.set_value(section,key_,values[key_])
+	file.save(FILE)
+
 func server() -> Dictionary:
 	var address := str(cfg.get_value("server","address",""))
 	if address:

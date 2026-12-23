@@ -219,7 +219,7 @@ static func unpick(book,key: String) -> Dictionary:
 
 # Give a traveller the maps that come with this resident's pay. Returns what
 # is said with each.
-const MAP_LINE := "%s is in your hands. N opens it."
+const MAP_LINE := "%s is in your hands. M opens it."
 static func hand_over(book,id: String) -> Array:
 	var said := []
 	for chart in book.charts_due(id):

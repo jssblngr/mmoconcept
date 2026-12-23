@@ -15,13 +15,13 @@ extends Node
 # centre marker and the villagers' named spots (data/routines.json).
 #
 # Keys: F8 sound on/off, F1 quieter, F2 louder (F9 and F10 are the solo
-# development jump and helper). The choice is kept in user://client.cfg
+# development jump and helper), or the System window. The choice is kept in user://client.cfg
 # under [sound]. docs/sound.md explains the palette.
 
 const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
 const Content = preload("res://content.gd")
-const PREFS := "user://client.cfg"
+const Profile = preload("res://client/profile.gd")
 # Regions (data/names.json) with a sound of their own; the rest is open
 # country. Markers stand far apart in the Reach and the nearest one to a
 # meadow can be a village 400 m away, so a settlement reaches only so far from
@@ -613,28 +613,37 @@ func _unhandled_input(event):
 		return
 	match event.keycode:
 		KEY_F8:
-			muted = not muted
+			set_muted(not muted)
 			say("Sound off" if muted else "Sound on")
 		KEY_F1:
-			volume_db = maxf(-30.0,volume_db-3.0)
-			muted = false
+			set_volume(volume_db-3.0)
 			say("Sound quieter")
 		KEY_F2:
-			volume_db = minf(6.0,volume_db+3.0)
-			muted = false
+			set_volume(volume_db+3.0)
 			say("Sound louder")
 		_:
 			return
+	get_viewport().set_input_as_handled()
+
+# From the keys above and the System window (system.gd).
+func set_muted(on: bool):
+	muted = on
 	apply_prefs()
 	save_prefs()
-	get_viewport().set_input_as_handled()
+
+func set_volume(db: float):
+	db = clampf(db,-30.0,6.0)
+	if db==volume_db and not muted:
+		return
+	volume_db = db
+	set_muted(false)
 
 func say(text: String):
 	coast.fight.log_event(text)
 
 func load_prefs():
 	var cfg := ConfigFile.new()
-	cfg.load(PREFS)
+	cfg.load(Profile.FILE)
 	volume_db = clampf(float(cfg.get_value("sound","volume_db",0.0)),-30.0,6.0)
 	muted = bool(cfg.get_value("sound","muted",false))
 	apply_prefs()
@@ -644,13 +653,4 @@ func apply_prefs():
 	AudioServer.set_bus_mute(0,muted)
 
 func save_prefs():
-	var cfg := ConfigFile.new()
-	cfg.load(PREFS)
-	cfg.set_value("sound","volume_db",volume_db)
-	cfg.set_value("sound","muted",muted)
-	cfg.save(PREFS)
-	# The client profile keeps its own copy of this file and saves it later;
-	# give it the same values so that save does not undo this one.
-	if coast.net and coast.net.get("profile"):
-		coast.net.profile.cfg.set_value("sound","volume_db",volume_db)
-		coast.net.profile.cfg.set_value("sound","muted",muted)
+	Profile.keep(coast.net,"sound",{"volume_db":volume_db,"muted":muted})

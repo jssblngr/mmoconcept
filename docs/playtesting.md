@@ -1334,6 +1334,24 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.56 · The System window
+
+**Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/system.gd` | Esc stops, brakes or closes before it opens System. System, the other windows and the F9 list never overlap. 5 mends only a Healer and still answers in a conversation. N does nothing. Every setting agrees with its key and is remembered, and nonsense in the file is ignored. Quitting asks first. Every key found in the source is in the list, and every line of it fits. |
+
+**All passing on the finished change, joined with 0.56:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, satchel, atlas, signs, landmarks, select, chat, identity, content, wire, training, moonstone, accounts, sharing and hands, with `life.sh`, `online.sh` and `shared.sh`. In `shared.sh` the Healer now mends with 5. The gameplay suites, `life.sh` and `shared.sh` also passed on 0.55 before the change. **Passing on 0.55 with the change, and not run again after joining:** leaks, folk, teachers, forge, felling and fishing.
+
+**A limit that depends on the machine:** on 0.55 one line of `hands`, 0.3 ms a tick for a busy scene, failed here before the change (0.50 ms) and after it (0.41 ms). On 0.56 it passes.
+
+**Looked at in renders:** both pages, solo and online, and a Healer mending. On 0.55, a real solo session changed the camera angle, the readout and full screen, was closed and started again with all three as they were left, and quit from the window. To make the pictures again, run `tests/interface_views.gd`.
+
+**Still for the Mac:** hearing the volume, full screen, and whether Esc ever opens the window when you did not want it.
+
 ## 0.56 · One world
 
 **Change.** The Open Frontier merged into 0.55. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
@@ -1347,7 +1365,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 - **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
 - **Stones hung over the lake bed** by Saint Jonn's shrine, set there when water was flat. They are let down to the bed when drawn.
 - **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
-- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#056--one-world)).
+- **The four hardest creatures** taught as if they were the Queen. The creator has since [confirmed that raise](decisions.md#056--one-world), so they do again. After it, the seven gameplay suites, creatures, danger, wild, content, care, fauna_art, group, balance, `tools/life.sh` and `tools/shared.sh` pass.
 
 **Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
 
@@ -1371,7 +1389,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Suite | Checks |
 | --- | --- |
-| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **N**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
+| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **M**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
 | `tests/signs.gd` | Every arm of every signpost: the place exists and may be named, walking along the arm brings you nearer over open ground, the minutes are fair, and the post stands on the ground. No road is far from a sign. |
 
 **All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, workshop, wire, satchel, chunking, accounts, sharing, select, training, teachers, folk, care, ways, doorway, hive, hive_fights, creatures, balance, hands, felling, fishing, forge, water, lagoon, night, outlook, leaks, smooth, group, raising, hearths, tavern, moonstone, identity and others, with `life.sh` (also before the change), `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. `shared.sh` failed once while five other suites ran beside it, because a sign-in did not get through. By itself it passes.
