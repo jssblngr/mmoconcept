@@ -57,7 +57,7 @@ func press(rect: Rect2,label: String,hot: bool,live:=true,font_size:=14):
 const PICTURES := {
 	"flax":"garments/shirt","white":"garments/shirt","rust":"garments/shirt","slate":"garments/trousers","oat":"garments/trousers",
 	"hide":"garments/boots","surf":"garments/boots","ember":"garments/mantle","fern":"garments/mantle","dusk":"garments/mantle-tails",
-	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","hood":"garments/hood",
+	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","axe":"tools/hatchet","lantern":"tools/lantern","hood":"garments/hood",
 	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
 	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
 	"glints":"goods/glints","stone":"goods/moonstone","sword":"goods/sword","shield":"goods/shield",
@@ -107,8 +107,10 @@ static func lit(color: Color) -> Color:
 	return color.lerp(Color.WHITE,(.34-glow)*.9) if glow<.34 else color
 
 func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
-	if Wardrobe.ITEMS.has(id):
-		var tint := lit(Color(Wardrobe.ITEMS[id].color))
+	# Grades share a picture. Made things go by their pattern (things.gd).
+	id = Wardrobe.Things.plain(id)
+	if Wardrobe.ITEMS.has(id) or Wardrobe.PATTERNS.has(id):
+		var tint := lit(Color(Wardrobe.ITEMS.get(id,Wardrobe.PATTERNS.get(id)).color))
 		tint.a = fade
 		if not glyph(id,center,across,tint):
 			sketch(id,center)
@@ -119,7 +121,7 @@ const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
 
 # Drawn by hand, for anything the library has no picture of.
 func sketch(id: String, center: Vector2):
-	var color := Color(Wardrobe.ITEMS[id].color)
+	var color := Color(Wardrobe.ITEMS.get(id,Wardrobe.PATTERNS.get(id)).color)
 	draw_set_transform(center)
 	match id:
 		"flax","rust","white":

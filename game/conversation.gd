@@ -226,12 +226,13 @@ func groups() -> Array:
 	if wares:
 		out.append(["For sale",wares])
 	if speaker=="factor":
-		for id in Wardrobe.PRICES:
-			if book.bag.get(id,0)>0 and id not in stall:
-				stall.append(id)
+		for good in Wardrobe.PRICES:
+			for id in Wardrobe.Things.stacks(good):
+				if book.bag.get(id,0)>0 and id not in stall:
+					stall.append(id)
 		var pages := maxi(1,ceili(float(stall.size())/ON_STALL))
 		sale_page %= pages
-		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
+		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.Things.titled(id)))
 		if goods:
 			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,pages>1])
 		else:
@@ -354,7 +355,7 @@ func ware(r: Dictionary,rect: Rect2):
 		if r.key==book.pack:
 			refused = "Yours"
 		for item in thing.needs:
-			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
+			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.holds(item)]
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
 		refused = "Owned"
 	elif thing.slot=="Mantle" and "pattern" not in book.visits:
@@ -374,7 +375,7 @@ func ware(r: Dictionary,rect: Rect2):
 
 func sale(r: Dictionary,rect: Rect2):
 	var held: int = book.bag.get(r.key,0)
-	var price: int = Wardrobe.PRICES[r.key]
+	var price: int = Wardrobe.price_of(r.key)
 	frame(rect,Color("1a2e29"),Color("4b553f"))
 	picks.append(r.key)
 	hint(str(picks.size()),rect)

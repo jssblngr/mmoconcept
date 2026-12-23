@@ -18,6 +18,7 @@ signal changed
 signal dismissed
 signal turned                # another page is showing
 const Content = preload("res://content.gd")
+const Things = preload("res://things.gd")
 const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
@@ -85,7 +86,7 @@ func refresh(profile):
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
 	actor.show_torch(book.holding(book.TORCH))
-	if not book.bag.has(selected) and not book.worn.values().has(selected):
+	if not book.carries(selected) and not book.worn.values().has(selected):
 		var held := cells()
 		selected = held[0].id if held else book.worn.Shirt
 	worn = book.worn.values().has(selected)
@@ -129,20 +130,36 @@ func _process(dt):
 
 # ---------------------------------------------------------------- what the bag holds
 
-# One entry for every space in use: garments first, then goods in stacks,
-# always in the order of data/items.json so nothing wanders.
+# One entry for every space in use: garments first, then made things as they
+# came, then goods in stacks, always in the order of data/items.json and the
+# finest first, so nothing wanders.
 func cells() -> Array:
 	var out := []
-	for goods in [false,true]:
-		for id in Wardrobe.ITEMS:
-			if not book.bag.has(id) or Wardrobe.ITEMS[id].slot=="Hand" or (Wardrobe.ITEMS[id].slot=="")!=goods:
-				continue
-			var left: int = book.bag[id]
-			var most: int = Wardrobe.STACK if goods else 1
+	for id in Wardrobe.ITEMS:
+		if book.bag.has(id) and Wardrobe.ITEMS[id].slot not in ["","Hand"]:
+			for i in book.bag[id]:
+				out.append({"id":id,"count":1})
+	for t in book.made:
+		out.append({"id":t.id,"count":1})
+	for good in Wardrobe.ITEMS:
+		if Wardrobe.ITEMS[good].slot:
+			continue
+		for id in Things.stacks(good):
+			var left: int = book.bag.get(id,0)
 			while left>0:
-				out.append({"id":id,"count":mini(left,most)})
-				left -= most
+				out.append({"id":id,"count":mini(left,Wardrobe.STACK)})
+				left -= Wardrobe.STACK
 	return out
+
+# What there is to say of anything here, by its id: an item, a graded good or
+# one made thing. tag is the word on its corner, art the picture to draw.
+func about(id: String) -> Dictionary:
+	var t: Dictionary = book.thing(id)
+	if t:
+		return {"title":Things.title(t),"note":Things.manner(t),"slot":"","art":t.pattern,"tag":Things.GRADES[t.grade] if t.grade else "",
+			"by":Things.makers(t),"care":Things.care(t)}
+	var item := Things.item(id)
+	return {"title":Things.titled(id),"note":item.note,"slot":item.slot,"art":id,"tag":Things.GRADES[Things.mark(id)] if Things.mark(id) else ""} if item else {}
 
 # The grid always has room for the largest bag there is.
 static func rows() -> int:
@@ -156,10 +173,10 @@ func grid(i: int) -> Rect2:
 	return Rect2(LEFT+57*(i%6),116+tall*int(i/6.0),51,tall-6)
 
 func card() -> Rect2:
-	return Rect2(LEFT,grid(rows()*6-1).end.y+12,ACROSS,124)
+	return Rect2(LEFT,grid(rows()*6-1).end.y+12,ACROSS,140)
 
 var ACTION: Rect2:
-	get: return Rect2(card().position+Vector2(10,82),Vector2(ACROSS-20,32))
+	get: return Rect2(card().position+Vector2(10,98),Vector2(ACROSS-20,32))
 var TURN: Rect2:
 	get: return Rect2(LEFT+ACROSS-78,90,78,22)
 
@@ -210,9 +227,9 @@ func _gui_input(event):
 				if rect.has_point(p):
 					selected = slots[rect][0]
 					worn = slots[rect][1]
-					if event.double_click and Wardrobe.ITEMS[selected].slot=="Hand":
+					if event.double_click and about(selected).slot=="Hand":
 						request_hold.emit("" if worn else book.free_hand())
-					elif event.double_click and Wardrobe.ITEMS[selected].slot:
+					elif event.double_click and about(selected).slot:
 						ask(selected,worn)
 					break
 	queue_redraw()
@@ -249,8 +266,8 @@ func ask(id: String,remove: bool):
 func _get_tooltip(at: Vector2) -> String:
 	for rect in slots:
 		if rect.has_point(at):
-			var item: Dictionary = Wardrobe.ITEMS[slots[rect][0]]
-			return item.title+"\n"+item.note
+			var item := about(slots[rect][0])
+			return "\n".join([item.title,item.note]+([item.by,item.care] if item.has("by") else []))
 	return ""
 
 # ---------------------------------------------------------------- drawing
@@ -417,7 +434,26 @@ func draw_learning(y: float):
 		button(Rect2(LEFT+ACROSS-88,y,88,26),"ledger","page","Ledger")
 	var names: Array = book.known()
 	var gist := "Learned so far: "+", ".join(names)+"." if names else "No lessons finished yet."
-	passage(gist,Vector2(LEFT,y+44),ACROSS,12,MUTED,2)
+	# Crafts are apart from lessons (things.gd): how far, in a word for each.
+	var words_for: Dictionary = book.craft_words()
+	if words_for:
+		var at := []
+		for word in Things.DEPTHS:
+			var in_it: Array = words_for.keys().filter(func(craft): return words_for[craft]==word)
+			if in_it:
+				at.push_front(word+" in "+", ".join(in_it))
+		snug(gist,Vector2(LEFT,y+38),ACROSS,12,MUTED)
+		# Two lines. Crafts barely begun give way first, then the size.
+		var line := "Crafts: "+"; ".join(at)+"."
+		var points := 12
+		var lines := func(): return ThemeDB.fallback_font.get_multiline_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,ACROSS,points).y/ThemeDB.fallback_font.get_height(points)
+		if lines.call()>2.5 and at.size()>1 and "Newcomer" in words_for.values():
+			line = "Crafts: "+"; ".join(at.slice(0,-1))+"."
+		while points>10 and lines.call()>2.5:
+			points -= 1
+		passage(line,Vector2(LEFT,y+53),ACROSS,points,PAPER,2)
+	else:
+		passage(gist,Vector2(LEFT,y+44),ACROSS,12,MUTED,2)
 
 # ---- satchel
 
@@ -449,8 +485,14 @@ func draw_satchel():
 		var cell: Dictionary = held[at]
 		slots[rect] = [cell.id,false]
 		socket(rect,cell.id==selected and not worn,DARK,Color("786440") if at<room else Color("d0673f"))
-		icon(cell.id,rect.get_center()-Vector2(0,1),36 if rows()<=4 else 30)
-		if not Wardrobe.ITEMS[cell.id].slot:
+		var item := about(cell.id)
+		if item.tag:
+			# Room above for the word.
+			icon(item.art,rect.get_center()+Vector2(-2 if item.has("by") else 0,6),30 if rows()<=4 else 24)
+			tag(item.tag,rect)
+		else:
+			icon(item.art,rect.get_center()-Vector2(0,1),36 if rows()<=4 else 30)
+		if not item.slot and not item.has("by"):
 			tally(cell.count,rect)
 	draw_card(card())
 	var y := card().end.y+22
@@ -480,25 +522,44 @@ func tally(count: int,rect: Rect2):
 	draw_rect(Rect2(rect.end-Vector2(wide+2,17),Vector2(wide,15)),Color("0b1414e0"))
 	words(str(count),Vector2(rect.end.x-wide-2,rect.end.y-5),wide,12,GOLD if count==Wardrobe.STACK else PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 
+# How well it was made, when that is worth a word. Sound goods say nothing.
+func tag(word: String,rect: Rect2):
+	var wide := measure(word,11)+8
+	draw_rect(Rect2(rect.position+Vector2(2,2),Vector2(wide,14)),Color("0b1414e0"))
+	words(word,rect.position+Vector2(6,13),wide,11,GOLD if word=="fine" else Color("d99b78"))
+
 func draw_card(rect: Rect2):
 	frame(rect,Color("0c1a18"),Color("5d5637"))
-	var item: Dictionary = Wardrobe.ITEMS.get(selected,{})
+	var item := about(selected)
 	if item.is_empty():
 		words("Nothing to look at yet.",rect.position+Vector2(12,30),ACROSS-24,14,MUTED)
 		return
-	icon(selected,rect.position+Vector2(36,40),46)
-	words(item.title,rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
-	snug(item.note,rect.position+Vector2(72,46),ACROSS-80,13,MUTED)
+	icon(item.art,rect.position+Vector2(36,40),46)
+	if item.has("by"):
+		# One thing with a history: what it is like, whose work, its state.
+		var wide := ACROSS-80
+		var most := Things.MOST_MAKERS
+		while most>1 and measure(Things.makers(book.thing(selected),most),13)>wide:
+			most -= 1
+		var next := 28 if measure(item.note,13)<=wide else 22
+		words(item.title,rect.position+Vector2(72,next),wide,17,PAPER)
+		var y := passage(item.note,rect.position+Vector2(72,next+18),wide,13,PAPER,2)
+		snug(Things.makers(book.thing(selected),most),Vector2(rect.position.x+72,y),wide,13,MUTED)
+		words(item.care,Vector2(rect.position.x+72,y+17),wide,13,GOLD)
+		button(ACTION,selected,"one","Set down")
+		return
+	words(item.title,rect.position+Vector2(72,30),ACROSS-84,17,PAPER)
+	snug(item.note,rect.position+Vector2(72,50),ACROSS-80,13,MUTED)
 	if item.slot=="Hand":
 		var held: String = book.holding(selected)
 		var ways := [["Left hand","Left"],["Right hand","Right"]]
 		if held:
 			ways = [["Right hand","Right"] if held=="Left" else ["Left hand","Left"],["Put out",""]]
-		words("Lit, in your %s hand" % held.to_lower()+("  ·  Sword away" if held=="Right" else "") if held else "Either hand  ·  F lights it",rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+		words("Lit, in your %s hand" % held.to_lower()+("  ·  Sword away" if held=="Right" else "") if held else "Either hand  ·  F lights it",rect.position+Vector2(72,71),ACROSS-84,13,GOLD)
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else "Trade good  ·  %d carried" % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else "Trade good  ·  %d carried" % book.bag.get(selected,0),rect.position+Vector2(72,71),ACROSS-84,13,GOLD)
 	if item.slot:
 		button(ACTION,selected,"bare" if worn else "wear","Take off" if worn else "Wear")
 	else:
