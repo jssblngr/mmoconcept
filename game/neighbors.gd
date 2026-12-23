@@ -19,6 +19,12 @@ const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
 
+# Whose body it is, before the actor joins the tree.
+static func likeness(actor,id: String):
+	var person: Dictionary = Residents.PEOPLE[id]
+	actor.look = person.get("look",[])
+	actor.suit(person.cut)
+
 # How a resident looks, here and in the conversation window alike. The actor
 # must already be in the tree.
 static func figure(actor,id: String):
@@ -63,6 +69,7 @@ func populate(land,visuals:=true):
 		var person = Residents.PEOPLE[id]
 		var p: Vector2 = person.place
 		var actor := Traveler.new()
+		likeness(actor,id)
 		add_child(actor)
 		figure(actor,id)
 		actor.position = land.at(p.x,p.y)

@@ -134,7 +134,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m","resume after restart")
 		else:
 			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
@@ -152,15 +152,15 @@ func run():
 		f7.keycode = KEY_F7
 		f7.pressed = true
 		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="human_new" and coast.hero.body=="human_new","F7 online human_new")
+		await until(func():return coast.book.body=="human_f" and coast.hero.body=="human_f","F7 online human_f")
 		coast._unhandled_input(f7)
-		await until(func():return coast.book.body=="elf" and coast.hero.body=="elf" and coast.panel.actor.body=="elf","F7 online elf")
+		await until(func():return coast.book.body=="elf_m" and coast.hero.body=="elf_m" and coast.panel.actor.body=="elf_m","F7 online elf_m")
 	else:
-		await until(func():return net.others[buddy].body=="elf","companion body")
+		await until(func():return net.others[buddy].body=="elf_m","companion body")
 		net.send("body","","giant")
 		net.send("body","","dwarf_f")
 		await until(func():return coast.book.body=="dwarf_f" and coast.hero.body=="dwarf_f","unknown body refused, dwarf kept")
-	await until(func():return net.others[buddy].body==("dwarf_f" if lead else "elf"),"both bodies seen")
+	await until(func():return net.others[buddy].body==("dwarf_f" if lead else "elf_m"),"both bodies seen")
 	var start: Vector2 = coast.motion.point
 	for i in 28:
 		net.play(Vector2(0,-1),1./60)
@@ -187,7 +187,7 @@ func run():
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"host"))<.3,"inn")
 		coast.interact()
 		coast.respond("pay")
-		await until(func():return coast.book.glints==3,"inn wages")
+		await until(func():return coast.book.glints==7,"inn wages")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"loom"))<.3,"shop")
 		coast.converse("loom")
 		sent = Time.get_ticks_usec()
@@ -207,7 +207,7 @@ func run():
 		await until(func():return coast.book.bag.has("grain"),"gather")
 		coast.converse("factor")
 		coast.respond("grain")
-		await until(func():return coast.book.glints==2,"sale")
+		await until(func():return coast.book.glints==6,"sale")
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<.3,"well")
 		coast.converse("care")
 		coast.respond("aid")
@@ -345,7 +345,7 @@ func run():
 		net.disconnect_user("test")
 		await create_timer(1).timeout
 		net.quick_login("Mara")
-		await until(func():return net.online and net.others.has(buddy) and kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf","reconnected")
+		await until(func():return net.online and net.others.has(buddy) and kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.motion.point.x>wend(coast.motion).y+1 and coast.book.hood and coast.hero.body=="elf_m","reconnected")
 		mark("returned")
 	else:
 		await until(func():return not net.others.has(buddy),"departure")
@@ -400,7 +400,7 @@ func stage_hunt():
 	await until(func():return a.book.focus=="Renewal","enrolled")
 	m.point = beside(m,"factor")
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
-	await until(func():return a.book.glints==2,"paid for grain")
+	await until(func():return a.book.glints==6,"paid for grain")
 	m.point = beside(m,"care")
 	a.fight.player.health = 93
 	w.people.Thorn.fight.motion.point = m.resume(WAIT)

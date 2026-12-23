@@ -37,6 +37,7 @@ var coast
 var seconds := 0.0
 var tide := .9
 var swell := 1.0
+var drift := 0.0             # metres the water has run past a ship under way (voyage/)
 var boats := []              # [node, where it was put]
 var ripples                  # ripples.gd
 var fish                     # fish.gd
@@ -214,7 +215,7 @@ func advance(hour: float,dt: float):
 	tide = tide_at(hour)
 	# The wind gets up a little toward evening.
 	swell = .88+.18*sin((hour-13.0)*TAU/24.0)
-	RenderingServer.global_shader_parameter_set("sea_state",Vector4(seconds,tide,swell,0))
+	RenderingServer.global_shader_parameter_set("sea_state",Vector4(seconds,tide,swell,drift))
 	# Painted afresh each time and never otherwise, so under the ground, where
 	# nobody calls this, they cost nothing.
 	for picture in pictures:

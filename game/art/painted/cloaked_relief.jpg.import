@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnt14kpxl3ahy"
-path="res://.godot/imported/human_new.png-84f7e46be3f868c8fd6acf2c68ac3b00.ctex"
+uid="uid://dfces7iew6yso"
+path="res://.godot/imported/cloaked_relief.jpg-2a24e73dba3768bc5a1065f3452eee1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/character/human_new.png"
-dest_files=["res://.godot/imported/human_new.png-84f7e46be3f868c8fd6acf2c68ac3b00.ctex"]
+source_file="res://art/painted/cloaked_relief.jpg"
+dest_files=["res://.godot/imported/cloaked_relief.jpg-2a24e73dba3768bc5a1065f3452eee1f.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

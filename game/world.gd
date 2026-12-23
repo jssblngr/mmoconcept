@@ -36,6 +36,7 @@ var draw
 var notices := []
 var habitat
 var people := {}
+var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
 var serial := 0
 var tick := 0
@@ -152,7 +153,8 @@ func guest() -> Guest:
 	g.book.bind(f)
 	return g
 
-# Write a fresh traveler owned by an account. Fails if the name is taken.
+# Write a fresh traveler owned by an account, aboard ship (0.57). Fails if the
+# name is taken.
 func create(who: String,owner: String) -> bool:
 	if not valid_name(who) or FileAccess.file_exists(path_for(who)) or FileAccess.file_exists(path_for(who)+".new"):
 		return false
@@ -160,6 +162,37 @@ func create(who: String,owner: String) -> bool:
 	if not g.book.restore(path_for(who)):
 		return false
 	g.book.owner = owner
+	g.book.voyage = Wardrobe.embark()
+	return g.book.save()
+
+# Someone who has not landed yet, read from their save, or null when they are
+# ashore or in the world. They are kept by their session (server/host.gd) and
+# are nowhere in the world: no creature, no traveller and no snapshot sees them.
+func passenger(who: String,owner: String) -> Guest:
+	if people.has(who):
+		return null
+	var g := guest()
+	if not g.book.restore(path_for(who)) or g.book.owner!=owner or not g.book.voyage:
+		return null
+	g.who = who
+	return g
+
+# How far they say they have come, to carry on from next time. It is a bookmark
+# and earns nothing: what they are given ashore is fixed (wardrobe.gd land).
+func sail_on(g: Guest,at: Dictionary) -> bool:
+	if not at or not g.book.voyage or at==g.book.voyage or not passenger(g.who,g.book.owner):
+		return false
+	g.book.voyage = at
+	return g.book.save()
+
+# Down the gangway and into the world, once.
+func land(g: Guest,body: String) -> bool:
+	# What they are saved as decides, not what this session remembers: landing
+	# from an old session would bring back everything they had when it began.
+	if not passenger(g.who,g.book.owner) or not g.book.land(body):
+		return false
+	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
+	g.fight.motion.point = g.fight.motion.resume(spot)
 	return g.book.save()
 
 # Owner is empty only for trusted local fixtures. Online play always passes
@@ -333,7 +366,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
-	elif verb=="body" and key in Wardrobe.BODIES and key!=g.book.body:
+	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
+		# Who somebody is was settled aboard ship (0.57). Only a development
+		# server lets them change it here.
 		g.book.body = key
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
@@ -1003,7 +1038,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,g.book.blade=="Dagger"]
 		if viewer and g!=viewer:
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).

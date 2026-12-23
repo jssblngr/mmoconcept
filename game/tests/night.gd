@@ -254,7 +254,7 @@ func cave():
 		check(den.at.distance_to(CAVE)>24,"nobody lives in it yet")
 
 func bodies():
-	for body in ["human","elf","halfling_m","halfling_f","dwarf_m","dwarf_f"]:
+	for body in ["elf","halfling_m","halfling_f","dwarf_m","dwarf_f"]:
 		var lib: Dictionary = Character.pieces(body)
 		check(lib.has("Fists"),"%s can close both hands" % body)
 		var points: PackedVector3Array = lib.Fists[Mesh.ARRAY_VERTEX]
@@ -289,10 +289,10 @@ func bodies():
 		scene.free()
 
 func bearers():
-	for body in ["human","dwarf_f","halfling_m"]:
+	for body in ["elf","dwarf_f","halfling_m"]:
 		var actor = preload("res://traveler.gd").new()
 		root.add_child(actor)
-		actor.set_body(body)
+		actor.set_body(body,true)
 		actor.dress("","","flax","slate","hide")
 		var state = preload("res://player.gd").new()
 		for hand in ["Left","Right"]:
@@ -315,7 +315,7 @@ func bearers():
 		var actor = preload("res://traveler.gd").new()
 		root.add_child(actor)
 		actor.dress("","","flax","slate","hide")
-		actor.preview_painted(id)
+		actor.set_body(id)
 		var state = preload("res://player.gd").new()
 		var rig: Skeleton3D = actor.skeleton
 		var open := {}

@@ -1,5 +1,5 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
 	"residents": {
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
@@ -137,7 +137,7 @@
 			"title": "Hale  ·  Drillmaster",
 			"cut": "factor",
 			"size": [1.12, 1.04, 1.12],
-			"look": {"body": "human", "wool": "6d3b2a", "hair": "2a1c14", "skin": "a86a4a"},
+			"look": {"body": "human_m", "wool": "6d3b2a", "hair": "2a1c14", "skin": "a86a4a"},
 			"hello": "Anyone can swing. I teach you to be the one they swing at, so your friends don’t have to be.",
 			"topics": {}
 		},
@@ -161,7 +161,7 @@
 			"title": "Oda  ·  Keeper of the ring",
 			"cut": "loom",
 			"size": [0.92, 1.02, 0.92],
-			"look": {"body": "human", "wool": "7f6aa3", "hair": "5a3d2b", "skin": "c98a68"},
+			"look": {"body": "human_f", "wool": "7f6aa3", "hair": "5a3d2b", "skin": "c98a68"},
 			"hello": "Two of you. Good. The stones listen better to more than one. I teach Healers to let a touch spill over.",
 			"topics": {}
 		},
@@ -192,7 +192,7 @@
 			"title": "Grell  ·  Houndwife",
 			"cut": "host",
 			"size": [1.08, 0.98, 1.08],
-			"look": {"body": "human", "wool": "6b5a3e", "hair": "9a9a9a", "skin": "c48a68"},
+			"look": {"body": "human_f", "wool": "6b5a3e", "hair": "9a9a9a", "skin": "c48a68"},
 			"hello": "That hide. Took it yourself? Then sit. I’ll teach you how a hound thinks, which is mostly about you.",
 			"topics": {}
 		},
@@ -219,7 +219,7 @@
 			"title": "Corrie  ·  Whose field this was",
 			"cut": "loom",
 			"size": [1.02, 0.97, 1.02],
-			"look": {"body": "human", "wool": "8a7a3c", "hair": "6b4a2c", "skin": "bd8560"},
+			"look": {"body": "human_f", "wool": "8a7a3c", "hair": "6b4a2c", "skin": "bd8560"},
 			"hello": "That was barley, that hill. I come up and count what goes in and what comes out. The red ones always match. The travellers don’t.",
 			"topics": {
 				"Can I walk past them?": "The little ones, easily. They hardly see beyond their own jaws, and you’re quicker. Get close and they’ll take it personally. The further down you go, the further off they see you, and then you’re not quicker.",
@@ -249,7 +249,7 @@
 			"title": "Hob  ·  Sawyer",
 			"cut": "reed",
 			"size": [1.12, 1.02, 1.12],
-			"look": {"body": "human", "wool": "6f5a3a", "hair": "5a3420", "skin": "c48a68"},
+			"look": {"body": "human_m", "wool": "6f5a3a", "hair": "5a3420", "skin": "c48a68"},
 			"hello": "Mind the ruts. Every tree that stood on this hill went down it, one at a time, and I know where most of them ended up.",
 			"topics": {
 				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {fort_rostock} by the end of the summer.",
@@ -293,7 +293,7 @@
 			"title": "Rook  ·  Gate sergeant",
 			"cut": "factor",
 			"size": [1.14, 1.06, 1.14],
-			"look": {"body": "human", "wool": "6b2b26", "hair": "22201e", "skin": "8a5a3e"},
+			"look": {"body": "human_m", "wool": "6b2b26", "hair": "22201e", "skin": "8a5a3e"},
 			"kit": "spear",
 			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
 			"topics": {
@@ -350,7 +350,7 @@
 			"title": "Dov  ·  Eel catcher",
 			"cut": "reed",
 			"size": [1.0, 1.0, 1.0],
-			"look": {"body": "human", "wool": "4a4f58", "hair": "6a5a48", "skin": "a8734f"},
+			"look": {"body": "human_m", "wool": "4a4f58", "hair": "6a5a48", "skin": "a8734f"},
 			"hello": "Don’t mind the heron. He was here first and he’s better at it.",
 			"topics": {
 				"Any tips?": "Stand still. Then stand stiller. Walk soft and half of what lives here won’t trouble to leave.",
@@ -374,7 +374,7 @@
 			"title": "Brin  ·  East gate",
 			"cut": "factor",
 			"size": [1.04, 1.02, 1.04],
-			"look": {"body": "human", "wool": "6b2b26", "hair": "b0703a", "skin": "d6a07c"},
+			"look": {"body": "human_f", "wool": "6b2b26", "hair": "b0703a", "skin": "d6a07c"},
 			"kit": "shield",
 			"hello": "That side of the gate’s the interesting side. I’d finish your dinner first.",
 			"topics": {
@@ -396,7 +396,7 @@
 			"title": "Edda  ·  Captain of the toll",
 			"cut": "factor",
 			"size": [1.08, 1.08, 1.08],
-			"look": {"body": "human", "wool": "6b2b26", "hair": "8f8b84", "skin": "b9805c"},
+			"look": {"body": "human_f", "wool": "6b2b26", "hair": "8f8b84", "skin": "b9805c"},
 			"kit": "spear",
 			"hello": "Stop there a moment. Hands where I can see them. Good hands. Now, what have they done?",
 			"topics": {
@@ -408,7 +408,7 @@
 			"title": "Gil  ·  Soldier",
 			"cut": "factor",
 			"size": [1.02, 1.0, 1.02],
-			"look": {"body": "human", "wool": "6b2b26", "hair": "3a2415", "skin": "8f5c3f"},
+			"look": {"body": "human_m", "wool": "6b2b26", "hair": "3a2415", "skin": "8f5c3f"},
 			"kit": "spear",
 			"hello": "Talk to the captain. I just hold this up. It’s heavier than it looks and it looks heavy.",
 			"topics": {
@@ -441,7 +441,7 @@
 			"title": "Greta  ·  Millwright",
 			"cut": "reed",
 			"size": [1.06, 1.03, 1.06],
-			"look": {"body": "human", "wool": "8a5b34", "hair": "c79a55", "skin": "d3a07a"},
+			"look": {"body": "human_f", "wool": "8a5b34", "hair": "c79a55", "skin": "d3a07a"},
 			"hello": "Stand clear of the skids. We don’t lose fingers here, but only because I shout.",
 			"topics": {
 				"What was this place for?": "One thing. Brannoch’s crew sent the trees down two rivers. We pulled them out at this bend, dried them, squared them, and carted them up the road to be {fort_rostock}.",
@@ -475,7 +475,7 @@
 			"title": "Wynn  ·  Charcoal burner",
 			"cut": "reed",
 			"size": [0.92, 1.03, 0.92],
-			"look": {"body": "human", "wool": "2f2c2a", "hair": "1d1a18", "skin": "9a6a4c"},
+			"look": {"body": "human_f", "wool": "2f2c2a", "hair": "1d1a18", "skin": "9a6a4c"},
 			"hello": "Smoke keeps the wolves thinking. I don’t mind what it keeps you.",
 			"topics": {
 				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",

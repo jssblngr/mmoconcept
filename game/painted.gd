@@ -1,6 +1,8 @@
 # Painted travellers: one fixed outfit each, modelled from the race paintings.
-# They are previews for solo play and the Character Studio. Nothing here is a
-# saved or shared body, so accounts, saves and the protocol do not know them.
+# Since 0.57 these are the bodies travellers have (wardrobe.gd BODIES), saved and
+# shared. "cloaked" is the hooded traveller: who everyone is until they have
+# chosen (voyage/voyage.gd), and what the host may give a game master.
+# Human residents use the two human figures in their own colours (dyed).
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
 
@@ -24,6 +26,7 @@ const CAST := {
 	"thoom_f": {"title": "Thoom F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
 	"fen_m": {"title": "Fen M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00},
 	"fen_f": {"title": "Fen F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92},
+	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
 # The arm that carries each prop. Its clips replace only that arm.
 const ARMS := {"Sword": "R", "Moonstone": "L"}
@@ -71,6 +74,33 @@ static func figure(id: String) -> Node3D:
 	model.get_node("Traveler/Skeleton3D/Outfit").set_surface_override_material(0,skin)
 	return model
 
+# The figure's own picture with a resident's wool, hair and skin (0.57). look is
+# their row in traveler.gd RESIDENTS or their look in data/residents.json. One
+# material per person, shared by the street and the conversation window.
+const DYED := preload("res://art/painted_dyed.gdshader")
+# How bright the cloak, hair and skin are as painted (tools/painted_masks.py), as
+# the greys of a colour: the renderer then treats them as it does the picture.
+const AS_PAINTED := {"human_m": Color(0.272,0.291,0.485), "human_f": Color(0.255,0.250,0.420)}
+static var _dyed := {}
+
+static func dyed(id: String,look: Array) -> ShaderMaterial:
+	if not AS_PAINTED.has(id):
+		return null
+	var key := [id,look[0],look[1],look[2]]
+	var kept: WeakRef = _dyed.get(key)
+	if kept and kept.get_ref():
+		return kept.get_ref()
+	var m := ShaderMaterial.new()
+	m.shader = DYED
+	m.set_shader_parameter("picture",load(FOLDER+id+"_color.jpg"))
+	m.set_shader_parameter("relief",load(FOLDER+id+"_relief.jpg"))
+	m.set_shader_parameter("mask",load(FOLDER+id+"_mask.png"))
+	m.set_shader_parameter("painted",AS_PAINTED[id])
+	for i in 3:
+		m.set_shader_parameter(["wool","hair","skin"][i],Color(look[i]))
+	_dyed[key] = weakref(m)
+	return m
+
 # A raised hood is its own piece, hung on a cloth net and shown when it is up.
 static func has_hood(id: String) -> bool:
 	return ResourceLoader.exists(FOLDER+id+"_hood.glb")
@@ -98,6 +128,13 @@ static func has_cape(id: String) -> bool:
 
 static func cape(id: String, rig: Skeleton3D) -> Cloth:
 	return Cloth.new(rig,null,null,load(FOLDER+id+"_cape_net.json").data,"Drape")
+
+# A shoulder mantle over the cape, on a small net of its own.
+static func has_mantle(id: String) -> bool:
+	return ResourceLoader.exists(FOLDER+id+"_mantle_net.json")
+
+static func mantle(id: String, rig: Skeleton3D) -> Cloth:
+	return Cloth.new(rig,null,null,load(FOLDER+id+"_mantle_net.json").data,"Mantle")
 
 # One clip with the sword arm and the stone arm laid over it. Weight 0 skips a layer.
 static func layered(graph: AnimationNodeBlendTree, clip: String, skeleton: Skeleton3D) -> String:

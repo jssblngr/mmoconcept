@@ -24,11 +24,10 @@ func run():
 		check_fern(mode)
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
-		check_cut(cut)
-	for cut in ["","ember","dusk"]:
-		print("Elf garment ",cut)
-		check_cut(cut,"elf")
-	check_cut("fern","human_new")
+		if cut in ["host","loom","factor","care"]:
+			check_neighbor(cut)
+		else:
+			check_cut(cut)
 	for body in ["halfling_m","halfling_f"]:
 		for cut in ["","ember","dusk"]:
 			print(body," garment ",cut)
@@ -85,16 +84,34 @@ func check_ears(face: Array,hood: Array,dressed: Array,label: String):
 				break
 		check(covered,"cloth outside ear on "+label)
 
-func check_cut(cut: String, body := "human"):
+# A human resident is one of the two painted figures in their own colours.
+func check_neighbor(cut: String):
 	var actor := Traveler.new()
 	root.add_child(actor)
-	actor.set_body(body)
+	actor.dress(cut,"")
+	var colours: Array = Traveler.RESIDENTS[cut]
+	check(actor.painted==colours[3] and actor.wearing==["Painted"],"painted neighbor "+cut)
+	var paint = actor.skeleton.get_node("Outfit").material_override
+	check(paint is ShaderMaterial and paint.get_shader_parameter("wool").is_equal_approx(Color(colours[0])),"own colours "+cut)
+	var other := Traveler.new()
+	root.add_child(other)
+	other.dress(cut,"")
+	check(other.skeleton.get_node("Outfit").material_override==paint,"one paint between two "+cut)
+	other.free()
+	for clip in Traveler.CLIPS:
+		check(actor.player.has_animation(clip),clip)
+	actor.dress("","","flax")
+	check(actor.skeleton.get_node("Outfit").material_override==null,"a traveller keeps the painter's colours")
+	actor.free()
+
+# Residents who are not human are the only ones still dressed in pieces (0.57).
+func check_cut(cut: String, body := "elf"):
+	var actor := Traveler.new()
+	root.add_child(actor)
+	actor.set_body(body,true)
 	actor.dress(cut,"")
 	check(actor.body==("elf" if cut=="reed" else body),"body")
-	if body=="human_new":
-		actor.dress(cut,"crown","white","oat","surf",true)
-		check(not actor.hooded and actor.wearing==["HumanNew","Sword"],"fixed outfit")
-	elif cut in ["","ember","fern","tide","dusk"]:
+	if cut in ["","ember","fern","tide","dusk"]:
 		actor.dress(cut,"crown","white","oat","surf",cut!="")
 		check(("Circlet" in actor.wearing)==(cut=="") and actor.hooded==(cut!=""),"headwear")
 		check(("Hood" in actor.wearing)==(cut!="") and ("Hair" in actor.wearing)==(cut==""),"hood replaces hair")
@@ -102,7 +119,7 @@ func check_cut(cut: String, body := "human"):
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	if body.begins_with("dwarf_"):
 		check(("Beard" in actor.wearing)==(body=="dwarf_m"),"dwarf beard with headwear")
-	check(outfit.mesh.get_surface_count()==(2 if body=="human_new" else 1),"expected surfaces")
+	check(outfit.mesh.get_surface_count()==1,"expected surfaces")
 	check(outfit.skin.get_bind_count()==actor.skeleton.get_bone_count(),"all bones")
 	if actor.hooded:
 		var library := Character.pieces(body)
@@ -201,10 +218,11 @@ func check_fern(concept: int):
 	actor.dress("","","flax","slate","hide")
 	var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
 	var original := outfit.mesh
+	# A concept is dressed over the frame of pieces, whoever it was put on.
 	actor.show_stone(true)
-	var palm: Node3D = actor.stone_hand.get_child(0)
-	var standard := palm.transform
 	actor.preview_fern(concept)
+	outfit = actor.skeleton.get_node("Outfit")
+	var palm: Node3D = actor.stone_hand.get_child(0)
 	check(mantle in actor.wearing and actor.attire[0]=="","cosmetic mantle only")
 	check(outfit.mesh.get_surface_count()==1,"Fern and sword merged")
 	var data := outfit.mesh.surface_get_arrays(0)
@@ -398,21 +416,21 @@ func check_fern(concept: int):
 	for index in actor.arm_offsets:
 		check(rig.get_bone_pose_position(index).is_equal_approx(actor.arm_offsets[index]),"arm proportions "+mantle)
 	actor.preview_fern(0)
-	check(actor.model.scale.is_equal_approx(Vector3.ONE) and actor.arm_offsets.is_empty(),"standard proportions restored")
-	check(palm.transform.is_equal_approx(standard),"standard stone restored")
+	check(actor.painted=="human_m" and actor.model.scale.is_equal_approx(Vector3.ONE) and actor.arm_offsets.is_empty(),"standard proportions restored")
+	check(actor.holding_stone(),"own stone back in hand")
+	check(original==actor.skeleton.get_node("Outfit").mesh,"own figure restored")
 	actor.preview_fern(concept)
-	actor.set_body("elf")
-	check(palm.transform.is_equal_approx(standard),"plain F7 restores stone")
-	actor.set_body("human")
-	check(original==outfit.mesh,"original human restored")
+	actor.set_body("elf_f")
+	check(actor.painted=="elf_f" and actor.holding_stone(),"plain F7 leaves the preview with the stone")
 	actor.free()
 
 # Sample identical baked clips with and without the secondary motion.
 func check_mantle_motion():
 	var actor := Traveler.new()
 	var reference := Traveler.new()
-	root.add_child(actor)
-	root.add_child(reference)
+	for figure in [actor,reference]:
+		root.add_child(figure)
+		figure.set_body("elf",true)
 	var state := Player.new()
 	var bone := actor.skeleton.find_bone("Cape")
 	var peak := {}

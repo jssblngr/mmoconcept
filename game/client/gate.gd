@@ -349,7 +349,7 @@ func show_characters(data: Dictionary,message:="",warn:=false):
 	if characters:
 		stack.add_child(button("Enter the world as "+chosen,func(): net.enter_character(chosen),true))
 	if characters.size()<limit:
-		stack.add_child(label("A new traveler starts in %s as a Traveller." % preload("res://content.gd").names().places.tallowquay if characters else "Name your first traveler. Others will know you by it.",MUTED,13))
+		stack.add_child(label("A new traveler starts aboard ship, on the way to %s." % preload("res://content.gd").names().places.tallowquay if characters else "Name your first traveler. Others will know you by it.",MUTED,13))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation",8)
 		var edit := LineEdit.new()
@@ -384,7 +384,7 @@ func card(c: Dictionary) -> Button:
 	b.button_pressed = c.name==chosen
 	b.focus_mode = Control.FOCUS_NONE
 	style(b,Color("173b31") if c.name==chosen else Color("0b1a17"),GOLD if c.name==chosen else Color("5e5137"))
-	b.text = "      "+c.name+"   ·   "+c.profession
+	b.text = "      "+c.name+"   ·   "+("Aboard the "+preload("res://content.gd").data("voyage").ship if c.get("aboard",false) else c.profession)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size",17)
 	var swatches := Control.new()

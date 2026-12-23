@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cjjdu60pcxe4a"
-path="res://.godot/imported/human.glb-384e15163007f72c6e537ff66708909b.scn"
+uid="uid://c0l7hhludlwfu"
+path="res://.godot/imported/cloaked.glb-1ae1189ffbdd6a7f9714c5f9f2aa609e.scn"
 
 [deps]
 
-source_file="res://art/character/human.glb"
-dest_files=["res://.godot/imported/human.glb-384e15163007f72c6e537ff66708909b.scn"]
+source_file="res://art/painted/cloaked.glb"
+dest_files=["res://.godot/imported/cloaked.glb-1ae1189ffbdd6a7f9714c5f9f2aa609e.scn"]
 
 [params]
 

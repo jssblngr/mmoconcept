@@ -13,7 +13,7 @@ const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Elf M","Rust":"Elf F
 	"Cairn":"Zo F","Ripple":"Thoom F"}
 const NAMES := {"Zo":"Flint","Thoom":"Reed"}
 var studies := []
-const ORIGINAL := {"human":"Human","elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
+const ORIGINAL := {"elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
 	"halfling_m":"Halfling M","halfling_f":"Halfling F","elf_m":"Elf M"}
 const ACTIONS := ["Idle","Walk","Run","Swing","Hit","Fall"]
 const DT := 1.0/60.0
@@ -197,11 +197,11 @@ func layout_controls():
 	for id in studies.size():
 		titles[id] = studies[id]
 	for body in ORIGINAL:
-		titles[studies.size()+Wardrobe.BODIES.find(body)] = ORIGINAL[body]+"  /  Original"
+		titles[studies.size()+ORIGINAL.keys().find(body)] = ORIGINAL[body]+"  /  Original"
 	# Painted travellers take IDs after both catalogs, first within their race.
 	var painted := {}
 	for id in Painted.CAST:
-		painted[studies.size()+Wardrobe.BODIES.size()+painted.size()] = Painted.CAST[id].title+"  /  Painted"
+		painted[studies.size()+ORIGINAL.size()+painted.size()] = Painted.CAST[id].title+"  /  Painted"
 	painted.merge(titles)
 	titles = painted
 	var races := {}
@@ -312,13 +312,13 @@ func choose_model(index: int):
 	viewport.add_child(actor)
 	var model_id := model.get_item_id(index)
 	study = model_id*2+1 if model_id<studies.size() else 0
-	var figure := model_id-studies.size()-Wardrobe.BODIES.size()
+	var figure := model_id-studies.size()-ORIGINAL.size()
 	if figure>=0:
-		actor.preview_painted(Painted.CAST.keys()[figure])
+		actor.set_body(Painted.CAST.keys()[figure])
 	elif study:
 		actor.preview_fern(study)
 	else:
-		actor.set_body(Wardrobe.BODIES[model_id-studies.size()])
+		actor.set_body(ORIGINAL.keys()[model_id-studies.size()],true)
 	fixed = actor.painted!="" or Character.FINE.has(actor.body)
 	for slot in slots:
 		var field: OptionButton = slots[slot]

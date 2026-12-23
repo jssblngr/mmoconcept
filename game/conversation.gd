@@ -123,10 +123,11 @@ func sit(id: String):
 		sitter.queue_free()
 	var person: Dictionary = Residents.PEOPLE[id]
 	sitter = Traveler.new()
+	Neighbors.likeness(sitter,id)
 	glass.add_child(sitter)
 	Neighbors.figure(sitter,id)
 	sitter.rotation.y = 2.86
-	var tall: float = preload("res://character.gd").STATURE[sitter.body]*person.size.y
+	var tall: float = sitter.stature()*person.size.y
 	# Small people have larger heads for their height; stand back for them.
 	var near := lerpf(tall,1.0,.35)
 	lens.position = Vector3(0,1.56*tall,1.72*near)

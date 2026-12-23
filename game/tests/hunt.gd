@@ -116,7 +116,8 @@ func run():
 	# The buttons are those last drawn.
 	await process_frame
 	scene.panel._gui_input(click)
-	check(outfit.mesh!=original and book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps skins")
+	check(book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps mantles")
+	check(outfit.mesh==original,"a painted figure keeps its own clothes")
 	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")
@@ -145,7 +146,7 @@ func run():
 	print("Spider down at ",elapsed*DT," health ",fight.player.health," practice ",book.practice)
 	check(book.trade("factor","crown") and book.change("crown",false),"buy circlet")
 	scene.equip()
-	check("Circlet" in scene.hero.wearing,"attachment")
+	check(book.worn.Head=="crown","circlet worn")
 	var restored := Wardrobe.new()
 	check(restored.restore(path) and restored.worn==book.worn and restored.bag==book.bag and restored.practice==book.practice,"save round trip")
 	walk(roadside(fight))

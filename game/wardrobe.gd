@@ -16,10 +16,105 @@ static var FIRST_BAG: String = GOODS.first_bag
 # The parts of the world map a traveller can own (0.55, data/maps.json).
 static var CHARTS: Dictionary = Content.data("maps").charts
 const SAVE := "user://clearing-v1.json"
-# Bodies a traveller may wear, in F7 order. Cosmetic only: the server stores
-# the choice and shows it to others but never reads it for play. Matches the
-# keys of Character.BODIES, which the server need not load to check a name.
-const BODIES := ["human","human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m"]
+# Bodies a traveller may have: the painted figures (painted.gd CAST, which the
+# server need not load to check a name), in the order F7 steps through them.
+# Cosmetic only: the server stores the choice and shows it to others but never
+# reads it for play. Append only: snapshots send a place in this list.
+const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f",
+	"zo_m","zo_f","thoom_m","thoom_f","fen_m","fen_f","cloaked"]
+# The hooded traveller is nobody's choice: it is who everyone is aboard ship
+# until they choose (voyage/voyage.gd), and the host may put it on a game
+# master (server/admin.gd cloak).
+const HOODED := "cloaked"
+const PERSON := "human_m"
+# Before 0.57 travellers wore bodies made of pieces. Each becomes the painted
+# figure of the same people.
+const FORMER := {"human":"human_m","human_new":"human_m","elf":"elf_f"}
+
+static func body_of(saved) -> String:
+	var found: String = FORMER.get(saved,saved) if saved is String else PERSON
+	return found if found in BODIES else PERSON
+
+# Everything a traveller may choose to be.
+static func chosen(id) -> bool:
+	return id is String and id in BODIES and id!=HOODED
+
+# The passage from the mainland (0.57): how far a new traveller has come. Empty
+# once ashore, and for everyone who arrived before there was a ship.
+#   stage  a place in STAGES
+#   sex    "", "m" or "f", from the washroom
+#   people "", or human, elf, dwarf, halfling, zo, thoom, fen, from the mess
+#   rats   how many are dealt with
+const STAGES := ["wake","mess","barber","captain","rats","report","bunk","port"]
+const PEOPLES := ["human","elf","dwarf","halfling","zo","thoom","fen"]
+static var PASSAGE: Dictionary = Content.data("voyage")
+static var RATS: int = PASSAGE.rats
+static var CAPTAINS_PAY: int = PASSAGE.pay
+var voyage := {}
+# Whether the captain has already paid them off, which happens once.
+var sailed := false
+# What hangs at the right hip. Only a picture: a blow is a blow.
+var blade := "Sword"
+const BLADES := ["Sword","Dagger"]
+# Who a hooded game master is underneath.
+var under := ""
+
+static func embark() -> Dictionary:
+	return {"stage":0,"sex":"","people":"","rats":0}
+
+# A client's or a save's word for how far they have come, or nothing.
+static func passage(d) -> Dictionary:
+	if not d is Dictionary or d.size()!=4:
+		return {}
+	for key in ["stage","rats"]:
+		if not (d.get(key) is float or d.get(key) is int) or d[key]!=floorf(d[key]):
+			return {}
+	if d.stage<0 or d.stage>=STAGES.size() or d.rats<0 or d.rats>RATS:
+		return {}
+	if not d.get("sex") in ["","m","f"] or not (d.get("people") is String and (d.people=="" or d.people in PEOPLES)):
+		return {}
+	# Nobody is further on than what they have chosen allows.
+	if (d.stage>=1 and d.sex=="") or (d.stage>=2 and d.people==""):
+		return {}
+	return {"stage":int(d.stage),"sex":d.sex,"people":d.people,"rats":int(d.rats)}
+
+static func choice(v: Dictionary) -> String:
+	return v.people+"_"+v.sex if v.get("people","") and v.get("sex","") else ""
+
+# Down the gangway: who they chose to be, for good, with what the captain gave
+# them. The same for everyone, whatever a client says happened on the way.
+func land(as_body: String) -> bool:
+	if voyage.is_empty() or not chosen(as_body):
+		return false
+	body = as_body
+	under = ""
+	if not sailed:
+		blade = "Dagger"
+		glints += CAPTAINS_PAY
+	sailed = true
+	voyage = {}
+	return true
+
+# Back aboard, already in port, with every door open: the host's way to let
+# somebody choose again (server/admin.gd sail).
+func sail_again() -> bool:
+	if voyage:
+		return false
+	var now := under if chosen(under) else body if chosen(body) else PERSON
+	voyage = {"stage":STAGES.size()-1,"sex":now.right(1),"people":now.left(-2),"rats":RATS}
+	sailed = true
+	return true
+
+func cloak(on: bool) -> bool:
+	if on==(body==HOODED):
+		return false
+	if on:
+		under = body
+		body = HOODED
+	else:
+		body = under if chosen(under) else PERSON
+		under = ""
+	return true
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
 # Also session only: what residents have already said to this traveller
@@ -30,7 +125,7 @@ var told := []
 var profession := "Traveller"
 var stone := false
 var hood := false
-var body := "human"
+var body := PERSON
 # Left and Right are the hands (0.46). An item whose slot is Hand goes in
 # either. The sword is always at the right hip and is put away while something
 # else is in that hand; a Healer's moonstone needs the left.
@@ -651,6 +746,15 @@ func record() -> Dictionary:
 		data["pack"] = pack
 	if charts:
 		data["charts"] = charts
+	# And these only for someone who came by ship, or is still aboard (0.57).
+	if voyage:
+		data["voyage"] = voyage
+	if blade!="Sword":
+		data["blade"] = blade
+	if sailed:
+		data["sailed"] = true
+	if under:
+		data["under"] = under
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -708,7 +812,7 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
-	return {"body":body,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	return {"body":body,"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
@@ -720,7 +824,8 @@ func restore_view(data: Dictionary):
 	profession = data.get("profession","Traveller")
 	stone = data.get("stone",false)
 	hood = data.get("hood",false)
-	body = data.get("body","human") if data.get("body") in BODIES else "human"
+	body = body_of(data.get("body"))
+	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
 	worn = data.get("worn",worn).duplicate()
 	bag = data.get("bag",{}).duplicate()
 	for id in bag:
@@ -743,13 +848,18 @@ func public_record() -> Dictionary:
 		"focus":focus,"lessons":lessons,"glints":glints,"rats":rats,"paid":paid,
 		"visits":visits,"state":checkpoint}
 
+# Nothing was saved there: somebody new, who has yet to come over from the
+# mainland (voyage/voyage.gd).
+var fresh := false
+
 func restore(path: String) -> bool:
 	file = path
 	var data = archive.read(path,ITEMS,LESSONS)
 	if data==null:
 		file = ""
 		return false
-	if data.is_empty():
+	fresh = data.is_empty()
+	if fresh:
 		return true
 	restore_record(data)
 	return true
@@ -759,7 +869,11 @@ func restore_record(data):
 	profession = data.get("profession","Traveller")
 	stone = data.get("stone",false)
 	hood = data.get("hood",false)
-	body = data.get("body","human") if data.get("body") in BODIES else "human"
+	body = body_of(data.get("body"))
+	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
+	voyage = passage(data.get("voyage",{}))
+	sailed = data.get("sailed",false)
+	under = data.get("under","") if chosen(data.get("under")) else ""
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG

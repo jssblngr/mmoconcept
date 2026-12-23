@@ -103,7 +103,7 @@ func run():
 	var studio = preload("res://character_studio.tscn").instantiate()
 	root.add_child(studio)
 	await process_frame
-	check(studio.model.item_count==studio.studies.size()+studio.Wardrobe.BODIES.size()-1+studio.Painted.CAST.size(),"model list")
+	check(studio.model.item_count==studio.studies.size()+studio.ORIGINAL.size()+studio.Painted.CAST.size(),"model list")
 	var groups := []
 	for index in studio.model.item_count:
 		studio.model.select(index)
@@ -121,7 +121,7 @@ func run():
 			var style: String = studio.Traveler.STYLES[studio.study]
 			check(studio.model.text.ends_with({"Zo":"Flint","Thoom":"Reed"}.get(style,style)),"study matches label")
 		else:
-			check(actor.body!="human_new","retired human hidden")
+			check(not actor.body.begins_with("human"),"retired humans gone")
 			if actor.body=="elf":
 				check(studio.model.text=="Elf F  /  Original","female elf label")
 			check(studio.model.text==studio.ORIGINAL.get(actor.body,"")+"  /  Original","original matches label")
@@ -227,10 +227,10 @@ func run():
 	studio.viewport.add_child(walker)
 	walker.dress("","","white")
 	walker.show_stone(true)
-	for step in ["fen_f",studio.Traveler.TIDE_CONCEPT,"dwarf_m","elf_f","halfling_m*","zo_m","human*"]:
+	for step in ["fen_f",studio.Traveler.TIDE_CONCEPT,"dwarf_m","elf_f","halfling_m*","zo_m","elf*"]:
 		if step is int: walker.preview_fern(step)
-		elif step.ends_with("*"): walker.set_body(step.trim_suffix("*"))
-		else: walker.preview_painted(step)
+		elif step.ends_with("*"): walker.set_body(step.trim_suffix("*"),true)
+		else: walker.set_body(step)
 		check(walker.painted==(step if step is String and not step.ends_with("*") else ""),"painted state %s"%step)
 		check(walker.holding_stone(),"stone kept through %s"%step)
 		check("Sword" in walker.wearing,"sword kept through %s"%step)

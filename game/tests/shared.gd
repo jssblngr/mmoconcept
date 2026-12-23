@@ -110,22 +110,31 @@ func run():
 	w.action(a,12,"wear","fern","on")
 	check(a.book.glints==2 and w.snapshot()[1].Mara[9]=="fern","wages and equipment")
 	w.action(a,13,"body","","halfling_f")
-	w.action(a,14,"body","","giant")
+	check(a.book.body==Wardrobe.PERSON,"who you are is settled aboard ship, not here")
+	w.dev = true
+	w.action(a,14,"body","","halfling_f")
+	w.action(a,15,"body","","giant")
 	var row: Array = w.snapshot()[1].Mara
 	var wire: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(),w.habitat.actors),w.habitat.actors)
 	check(a.book.body=="halfling_f" and row[25]=="halfling_f" and wire[1].Mara[25]=="halfling_f","body chosen, unknown refused, sent")
-	check(Wardrobe.BODIES==preload("res://character.gd").BODIES.keys(),"server body list matches the models")
+	var figures: Array = preload("res://painted.gd").CAST.keys()
+	check(Wardrobe.BODIES.all(func(id): return id in figures) and figures.size()==Wardrobe.BODIES.size(),"server body list matches the models")
 	var copy := Wardrobe.new()
 	copy.restore_record(a.book.public_record())
 	check(copy.body=="halfling_f","body kept in the record")
 	var legacy: Dictionary = a.book.public_record()
 	legacy.erase("body")
 	copy.restore_record(legacy)
-	check(copy.body=="human","older records are human")
-	w.action(a,15,"body","","human")
+	check(copy.body=="human_m","older records are human")
+	for old in Wardrobe.FORMER:
+		legacy.body = old
+		copy.restore_record(legacy)
+		check(copy.body==Wardrobe.FORMER[old],"a body no longer made finds its nearest: "+old)
+	w.action(a,16,"body","","human_m")
+	w.dev = false
 	m.point = beside("care")
 	a.fight.player.health = 40
-	w.action(a,16,"rest","","")
+	w.action(a,17,"rest","","")
 	for i in 60:
 		w.step()
 	check(abs(a.fight.player.health-50)<.01,"care")
@@ -168,7 +177,7 @@ func run():
 	check(w.people.has("Mara") and not a.peer,"danger grace")
 	check(w.join("Mara",9)=="" and w.people.Mara==a,"resume same body")
 	a.fight.player.health = 0
-	w.action(a,1,"return","","")
+	w.action(a,2,"return","","")
 	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
 	w.leave("Mara")
 	# Every fortieth of the region's thousands (0.48).

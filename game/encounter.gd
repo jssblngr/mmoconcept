@@ -429,6 +429,15 @@ func add(s: Creature):
 	roster.up[s.place] = true
 	roster.list.append(s)
 
+# Nobody at all, and room to begin again: a ship's stores once the rats are
+# dealt with (voyage/voyage.gd).
+func clear():
+	only([])
+	actors.clear()
+	roster.places.clear()
+	roster.homes.clear()
+	roster.reach.clear()
+
 # Take everyone else out of the world, for good: for tests and trials that
 # want a few creatures to themselves.
 func only(keep: Array):

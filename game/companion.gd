@@ -80,12 +80,9 @@ func animate(coast,dt):
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
 	if row.size()>=26 and row[25]!=body:
 		set_body(row[25])
-		# Fixed-outfit trial bodies carry their own materials; only dye the rest.
-		if not Character.SKINS.has(body):
-			skeleton.get_node("Outfit").material_override = null
-		else:
-			dye(name_tag)
-		tag.position.y = 2.15*lerpf(Character.STATURE[body],1,.25)
+		tag.position.y = 2.15*lerpf(stature(),1,.25)
+	if row.size()>=30:
+		arm("Dagger" if row[29] else "Sword")
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))

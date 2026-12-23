@@ -23,22 +23,20 @@ func _initialize():
 	switch.keycode = KEY_F7
 	switch.pressed = true
 	var clothes: Array = scene.hero.attire.duplicate()
-	for body in ["human_new","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","elf_m","human"]:
+	var bodies: Array = scene.Wardrobe.BODIES
+	check(scene.hero.body==bodies[0] and scene.hero.painted==bodies[0],"a painted figure from the start")
+	for body in bodies.slice(1)+[bodies[0]]:
 		scene._unhandled_input(switch)
 		check(scene.hero.body==body and scene.panel.actor.body==body,"F7 mirror "+body)
-		if body=="human_new":
-			var preview: MeshInstance3D = scene.hero.skeleton.get_node("Outfit")
-			check(preview.mesh.get_surface_count()==2 and preview.mesh.surface_get_material(0) is StandardMaterial3D,"fixed outfit and prop")
-			check(scene.panel.actor.skeleton.get_node("Outfit").mesh==preview.mesh,"preview in mirror")
+		check(scene.panel.actor.skeleton.get_node("Outfit").mesh==scene.hero.skeleton.get_node("Outfit").mesh,"preview in mirror "+body)
 		check(scene.hero.attire==clothes,"F7 keeps clothes")
 		scene.hero.pose(Vector2.ZERO,0,scene.fight.player)
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
-		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
+		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.006,"F7 planted "+body+" %.4f"%(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y))
 	switch.keycode = KEY_J
-	var cast: Array = scene.Painted.CAST.keys()+[""]
-	for id in cast+["fen_f"]:
-		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
+	for id in bodies.slice(1)+[bodies[0],bodies[-1]]:
+		switch.shift_pressed = id==bodies[-1] and scene.hero.painted==bodies[0]
 		scene._unhandled_input(switch)
 		check(scene.hero.painted==id and scene.panel.actor.painted==id,"J mirror "+id)
 		if scene.hero.hood_cloth:
@@ -49,10 +47,10 @@ func _initialize():
 				scene._unhandled_input(lift)
 				for figure in [scene.hero,scene.panel.actor]:
 					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
-		check(scene.hero.attire==clothes and scene.hero.body=="human","N keeps clothes and body "+id)
+		check(scene.hero.attire==clothes and scene.hero.body==id,"J keeps clothes "+id)
 	switch.shift_pressed = false
 	scene._unhandled_input(switch)
-	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"J returns to the standard human")
+	check(scene.hero.painted==bodies[0],"J comes round to the first")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))

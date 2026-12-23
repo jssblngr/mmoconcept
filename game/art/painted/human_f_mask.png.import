@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://10p8cobpidst"
-path="res://.godot/imported/human_skin.png-ecca06f6041283b643a19f56b67c3280.ctex"
+uid="uid://cyfjaprsu3vrg"
+path.s3tc="res://.godot/imported/human_f_mask.png-261aeaf27dd0721d87a1e599246475a8.s3tc.ctex"
+path.etc2="res://.godot/imported/human_f_mask.png-261aeaf27dd0721d87a1e599246475a8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://art/character/human_skin.png"
-dest_files=["res://.godot/imported/human_skin.png-ecca06f6041283b643a19f56b67c3280.ctex"]
+source_file="res://art/painted/human_f_mask.png"
+dest_files=["res://.godot/imported/human_f_mask.png-261aeaf27dd0721d87a1e599246475a8.s3tc.ctex", "res://.godot/imported/human_f_mask.png-261aeaf27dd0721d87a1e599246475a8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

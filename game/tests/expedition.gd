@@ -187,7 +187,7 @@ func run():
 	check(b.bag.get("ember")==1 and b.change("ember",false) and b.change("hood",false),"return only once")
 	check(b.trade("loom","fern"),"carrier access")
 	var frame = bytes_to_var(var_to_bytes(world.snapshot()))
-	check(frame[1].Fighter.slice(21,25)==["rust","oat","surf",true] and frame[1].Fighter[25]=="human","authoritative clothing")
+	check(frame[1].Fighter.slice(21,25)==["rust","oat","surf",true] and frame[1].Fighter[25]=="human_m","authoritative clothing")
 	# The packed frame the fighter is sent (protocol.gd, 50 m around them):
 	# the whole-world in-process frame grows with every den since 0.39.
 	var sent: int = preload("res://protocol.gd").encode_snapshot(world.snapshot(fighter),world.habitat.actors).size()

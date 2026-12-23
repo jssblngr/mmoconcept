@@ -1,0 +1,491 @@
+# The passage from the mainland (0.57), played through from the bunk to the
+# pier on the real coast scene: every door on foot, every choice, five rats with
+# the dagger, the sleep, the review and the gangway. Then the parts that must
+# not trust anybody: what a save or a client may claim.
+# Solo saves go to user://, so run it with its own XDG_DATA_HOME.
+extends SceneTree
+
+const DT := 1.0/60
+const Wardrobe = preload("res://wardrobe.gd")
+const Plan = preload("res://voyage/plan.gd")
+const World = preload("res://world.gd")
+const Painted = preload("res://painted.gd")
+const Voyage = preload("res://voyage/voyage.gd")
+# Through each door, aboard.
+const LOBBY := Vector2(0,-7.95)
+const OUT := {"cabin": [Vector2(-2.25,-9.75),Vector2(-2.25,-8.2)],"men": [Vector2(.20,-9.75),Vector2(.20,-8.2)],"women": [Vector2(2.50,-9.75),Vector2(2.50,-8.2)]}
+const CLOSET := Vector2(-3.05,-10.3)
+const HALL := Vector2(-.6,2.7)
+var failures := 0
+var scene
+var v
+
+func _initialize():
+	run.call_deferred()
+
+func check(ok: bool,label: String):
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func run():
+	plans()
+	claims()
+	served()
+	await solo()
+	print("Voyage checks, failures = ",failures)
+	quit(1 if failures else 0)
+
+# ---------------------------------------------------------------- the ship
+
+func plans():
+	var plan := Plan.new()
+	var saw := {}
+	for stage in Voyage.RESUME.size():
+		saw[plan.room(plan.place(Voyage.RESUME[stage]),Plan.BELOW)] = true
+	check(saw.has("cabin") and saw.has("lobby"),"she is woken in a cabin")
+	check(Voyage.SHUT.size()==Wardrobe.STAGES.size() and Voyage.HOURS.size()==Wardrobe.STAGES.size() and Voyage.RESUME.size()==Wardrobe.STAGES.size(),"a line for every stage")
+	for id in Wardrobe.PEOPLES:
+		check(Voyage.TABLE.has(id) and plan.room(plan.place(Voyage.TABLE[id][0]),Plan.BELOW)=="mess","%s is at breakfast" % id)
+		for sex in ["m","f"]:
+			check(Painted.CAST.has(id+"_"+sex) and Wardrobe.chosen(id+"_"+sex),"there is a figure for %s_%s" % [id,sex])
+	# The water never shows inside, and the deck is one storey up.
+	check(plan.height(plan.place(Vector2(0,-4)),Plan.BELOW)==Plan.LOWER and is_equal_approx(plan.height(plan.place(Vector2(0,2)),Plan.ABOVE),Plan.DECK),"two decks")
+	check(plan.height(plan.place(Vector2(0,-10)),Plan.ABOVE)>Plan.DECK+.8,"and a quarterdeck")
+	var shore = preload("res://world/map.gd").shared()
+	check(not shore.blocked(Plan.ASHORE) and shore.kind_at(Plan.ASHORE)!=shore.Ground.WATER,"the gangway comes down on the pier")
+
+# ---------------------------------------------------------------- who to believe
+
+func claims():
+	var at := Wardrobe.embark()
+	check(Wardrobe.passage(at)==at,"a fresh passage")
+	for wrong in [null,[],{},{"stage":0},{"stage":-1,"sex":"","people":"","rats":0},{"stage":8,"sex":"m","people":"elf","rats":0},
+			{"stage":.5,"sex":"m","people":"elf","rats":0},{"stage":1,"sex":"","people":"","rats":0},{"stage":2,"sex":"m","people":"","rats":0},
+			{"stage":7,"sex":"x","people":"elf","rats":0},{"stage":7,"sex":"m","people":"giant","rats":0},{"stage":4,"sex":"m","people":"elf","rats":6},
+			{"stage":4,"sex":"m","people":"elf","rats":-1},{"stage":4,"sex":["m"],"people":"elf","rats":1},{"stage":"4","sex":"m","people":"elf","rats":1},
+			{"stage":4,"sex":"m","people":"elf","rats":1,"glints":900}]:
+		check(Wardrobe.passage(wrong)=={},"not a passage: %s" % [wrong])
+	for id in Wardrobe.BODIES:
+		check(Wardrobe.chosen(id)==(id!="cloaked"),"may be chosen: "+id)
+	for wrong in ["giant","","human",7,null,"cloaked"]:
+		check(not Wardrobe.chosen(wrong),"may not be chosen: %s" % [wrong])
+	# The landing: once, the same for everybody, and never without a passage.
+	var b := Wardrobe.new()
+	check(not b.land("elf_f") and b.body==Wardrobe.PERSON,"no landing for those already ashore")
+	b.voyage = Wardrobe.embark()
+	var had: int = b.glints
+	check(not b.land("cloaked") and not b.land("giant") and b.voyage,"nobody lands as nobody")
+	check(b.land("elf_f") and b.body=="elf_f" and b.voyage.is_empty() and b.blade=="Dagger","ashore as an elf with a dagger")
+	check(b.glints==had+Wardrobe.CAPTAINS_PAY and b.sailed,"paid off")
+	check(not b.land("zo_m") and b.body=="elf_f","and that is that")
+	# The host may send somebody round again, to choose again, not to be paid again.
+	check(b.sail_again() and b.voyage.stage==Wardrobe.STAGES.size()-1 and Wardrobe.choice(b.voyage)=="elf_f","in port, as they were")
+	check(b.land("zo_m") and b.body=="zo_m" and b.glints==had+Wardrobe.CAPTAINS_PAY,"another choice, no more pay")
+	# Kept in a record, and older records read well.
+	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3}
+	var copy := Wardrobe.new()
+	copy.restore_record(bytes_to_var(var_to_bytes(b.record())))
+	check(copy.voyage==b.voyage and copy.blade=="Dagger" and copy.sailed,"kept in a record")
+	var tampered: Dictionary = b.record().duplicate(true)
+	tampered.voyage = {"stage":99,"sex":"f","people":"fen","rats":3}
+	copy.restore_record(tampered)
+	check(copy.voyage.is_empty(),"a spoilt passage is no passage")
+	var older: Dictionary = b.record().duplicate(true)
+	for key in ["voyage","sailed","blade","under"]:
+		older.erase(key)
+	older.body = "human_new"
+	copy = Wardrobe.new()
+	copy.restore_record(older)
+	check(copy.voyage.is_empty() and copy.body=="human_m" and copy.blade=="Sword","an older traveller is ashore, whole, with their sword")
+	# A game master's cloak goes over who they are.
+	check(copy.cloak(true) and copy.body=="cloaked" and copy.under=="human_m" and not copy.cloak(true),"cloaked")
+	check(copy.cloak(false) and copy.body=="human_m" and copy.under=="","and themselves again")
+
+# The server's half without a socket: a newcomer is kept off the map until
+# they land.
+func served():
+	var place := "user://voyage-test/"
+	DirAccess.make_dir_recursive_absolute(place)
+	var w = World.new(preload("res://motion.gd").new(),place)
+	check(w.create("Mara","acct") and not w.create("Mara","acct"),"a berth is booked")
+	check(w.passenger("Mara","somebody else")==null,"not for other accounts")
+	var g = w.passenger("Mara","acct")
+	var stale = w.passenger("Mara","acct")
+	check(g!=null and w.people.is_empty() and w.snapshot()[1].is_empty(),"at sea they are nowhere in the world")
+	check(not w.sail_on(g,Wardrobe.passage({"stage":7,"sex":"","people":"","rats":0})),"no bookmark without its choices")
+	check(w.sail_on(g,Wardrobe.passage({"stage":4,"sex":"m","people":"zo","rats":2})),"a bookmark")
+	check(w.passenger("Mara","acct").book.voyage.rats==2,"to come back to")
+	check(not w.land(g,"cloaked") and not w.land(g,"giant"),"only as somebody")
+	check(w.land(g,"zo_m"),"landed")
+	check(w.passenger("Mara","acct")==null,"and no longer at sea")
+	# A second session of the same traveller, still at sea in its own memory,
+	# must not bring the old save back.
+	stale.book.glints = 5000
+	check(not w.land(stale,"elf_f") and not w.sail_on(stale,Wardrobe.passage({"stage":5,"sex":"m","people":"zo","rats":5})),"nobody lands twice")
+	check(w.join("Mara",2,"acct")=="","into the world")
+	var book = w.people.Mara.book
+	check(book.body=="zo_m" and book.blade=="Dagger" and book.glints==Wardrobe.CAPTAINS_PAY,"as they landed")
+	check(w.people.Mara.fight.motion.point.distance_to(Plan.ASHORE)<3,"on the pier")
+	var row: Array = w.snapshot()[1].Mara
+	check(row[25]=="zo_m" and row[29]==true,"seen as a zo with a dagger")
+	w.action(w.people.Mara,1,"body","","elf_f")
+	check(book.body=="zo_m","for good")
+
+# ---------------------------------------------------------------- played through
+
+func step(q: Vector2):
+	var here: Vector2 = v.plan.local(v.motion.point)
+	scene.following = true
+	# Slower as they come up to it, as with the pointer nearer.
+	v.advance(here.direction_to(q)*clampf(here.distance_to(q)/1.4,.3,1),DT)
+
+func go(points: Array,label: String,budget:=600) -> bool:
+	for q in points:
+		var left := budget
+		while v.plan.local(v.motion.point).distance_to(q)>.16 and left>0:
+			step(q)
+			left -= 1
+		if left<=0:
+			check(false,"%s: could not reach %s, stopped at %s on %d" % [label,q,v.plan.local(v.motion.point),v.motion.storey])
+			scene.stop()
+			return false
+	scene.stop()
+	v.advance(Vector2.ZERO,DT)
+	return true
+
+# Walk at something shut for a second. It must hold.
+func held(door: String,from: Vector2,beyond: Vector2,label: String):
+	go([from],label)
+	for i in 90:
+		step(beyond)
+	scene.stop()
+	var q: Vector2 = v.plan.local(v.motion.point)
+	check(v.plan.shut.has(door) and q.distance_to(from)<1.2 and (q-Plan.DOORS[door][0]).dot(beyond-from)<0,label)
+	check(v.whisper.text!="" and v.hushed>0,"says why: "+door)
+	go([from],label)
+
+func keys() -> Array:
+	return v.parley.page.get("rows",[]).map(func(r): return r.key)
+
+func pick(key: String,label: String):
+	check(v.parley.visible and key in keys(),"%s offers %s" % [label,key])
+	v.answer(key)
+
+func settled(label: String):
+	for i in 4000:
+		if not v or not v.busy:
+			break
+		await process_frame
+	check(not v or not v.busy,label+" ends")
+
+func solo():
+	check(not FileAccess.file_exists(Wardrobe.SAVE),"run this with its own XDG_DATA_HOME")
+	Engine.time_scale = 6
+	# Nothing saved: the game itself starts at sea.
+	change_scene_to_file("res://coast.tscn")
+	await scene_changed
+	scene = current_scene
+	scene.set_physics_process(false)
+	scene.clock.running = false
+	scene.clock.hour = 12.0
+	v = scene.voyage
+	check(v!=null,"a new traveller starts aboard")
+	if not v:
+		return
+	var home = v.home_motion
+	var fight = v.home_fight
+	var stood: Vector2 = home.point
+	check(scene.motion==v.motion and scene.fight==v.fight and scene.motion!=home,"the ship stands in for the coast")
+	check(scene.hero.body=="cloaked" and scene.hero.painted=="cloaked" and scene.hero.dagger==null or not scene.hero.dagger.visible,"hooded, empty-handed")
+	check(v.room()=="cabin" and v.motion.storey==Plan.BELOW,"in their quarters")
+	check(v.people.keys()==["barber","captain"],"the mess waits to know which mess it is")
+
+	# An empty peg, while the cloak is on.
+	check(not v.ship.cloak.visible,"nothing hangs in the closet yet")
+	go([CLOSET],"to the closet")
+	check(v.at_hand()=="closet","the closet is at hand")
+	scene.interact()
+	check(v.speaking=="closet" and keys()==[],"and nothing to be done with it")
+	v.close()
+	# A washroom each. Whose they walk into is who they are, and they may think
+	# again as often as they like.
+	go([OUT.cabin[0],OUT.cabin[1]],"out of the cabin")
+	held("mess",Vector2(0,-7.7),Vector2(0,-6),"the mess is shut before a wash")
+	await wash("women","f","cabin")
+	check(v.trip.sex=="f" and v.stage()==Voyage.MESS and scene.hero.body=="cloaked","found out, and still hooded")
+	check(v.people.zo.body=="zo_f" and v.people.size()==9,"the seven peoples, a barber and a captain")
+	await wash("men","m","women")
+	check(v.trip.sex=="m" and v.people.zo.body=="zo_m" and v.stage()==Voyage.MESS,"and the mess is who they might be")
+	await wash("women","f","men")
+	scene.interact()
+	check(v.speaking=="women" and keys()==[],"nothing to change in one's own glass")
+	scene.interact()
+	check(not v.parley.visible,"E leaves")
+
+	# Seven at breakfast, each with a guess.
+	go([OUT.women[0],OUT.women[1],LOBBY,Vector2(0,-6.2)],"into the mess")
+	check(v.room()=="mess","in the mess")
+	v.next_words = 0
+	v.advance(Vector2.ZERO,DT)
+	check(v.bubbles.size()==1,"they talk among themselves")
+	held("passage",Vector2(-.6,1.2),Vector2(-.6,3),"no further until somebody knows you")
+	var told := {}
+	for id in Wardrobe.PEOPLES:
+		var at: Vector2 = Voyage.TABLE[id][0]
+		# On the side away from whoever they are eating with.
+		var facing: Vector2 = Voyage.TABLE[Voyage.TABLE[id][1]][0] if Voyage.TABLE[id][1] is String else Vector2(-2,-2)
+		v.put_at(at-at.direction_to(facing)*.9,Plan.BELOW)
+		v.advance(Vector2.ZERO,DT)
+		v.present(Vector2.ZERO,0)
+		var middle: Vector2 = scene.camera.unproject_position(v.people[id].actor.position+Vector3.UP)
+		check(v.clicked(middle)==id,"a click on %s is for them" % id)
+		check(v.at_hand()==id,"%s is at hand, not %s" % [id,v.at_hand()])
+		scene.interact()
+		check(v.speaking==id and "claim" in keys(),"%s asks" % id)
+		told[v.parley.page.text] = true
+		v.answer("claim")
+		check(keys()==["sure","unsure"] and v.trip.people=="","%s asks twice" % id)
+		v.answer("unsure")
+		check("claim" in keys() and v.trip.people=="" and v.stage()==Voyage.MESS,"%s waits" % id)
+		v.close()
+	check(told.size()==7,"seven different guesses")
+	# Nothing can be answered that was not asked.
+	v.answer("sure")
+	v.talk("zo")
+	v.answer("sure")
+	check(v.trip.people=="","no short cuts")
+	v.close()
+	v.put_at(Voyage.TABLE.elf[0]+Vector2(.9,.5),Plan.BELOW)
+	v.talk("elf")
+	pick("claim","the elf")
+	pick("sure","the elf")
+	check(v.trip.people=="elf" and v.stage()==Voyage.BARBER and scene.hero.body=="cloaked","an elf, under a hood")
+	v.close()
+
+	v.talk("fen")
+	check("claim" in keys(),"while the hood is up they may still think again")
+	v.close()
+
+	# The barber takes the hood down.
+	v.put_at(Vector2(-.6,1.2),Plan.BELOW)
+	go([HALL,Vector2(-.3,4.5),Vector2(1.5,4.5)],"to the barber")
+	check(v.room()=="barber" and v.at_hand()=="barber","in the barber's")
+	scene.interact()
+	var style: Dictionary = v.parley.page.rows.filter(func(r): return r.key=="style")[0]
+	check(style.get("dead",false) and not "style" in v.parley.live(),"hair and skin are still to come")
+	pick("trim","the barber")
+	await settled("the haircut")
+	check(v.stage()==Voyage.CAPTAIN and scene.hero.body=="elf_f","themselves at last")
+	check(v.says.barber.jokes.tall in v.parley.page.text,"the barber looks up at them")
+	v.close()
+	await closet_and_back()
+
+	# Up the companion stair, to the captain at the wheel.
+	go([Vector2(1.5,4.5),Vector2(-.3,4.5)],"out of the shop")
+	held("stores",Vector2(-.7,6.6),Vector2(-.7,8.5),"the stores are none of their business yet")
+	go([Vector2(-1.75,4.2),Vector2(-1.75,2.8),Vector2(-2.7,2.4),Vector2(-2.94,7.0)],"up the stair",900)
+	check(v.motion.storey==Plan.ABOVE,"on deck")
+	check(v.room()=="deck","in the open")
+	go([Vector2(1.6,6.6),Vector2(2.75,-4.5),Vector2(2.75,-8.2),Vector2(1.5,-9.6)],"up to the wheel",900)
+	check(v.room()=="poop" and v.at_hand()=="captain","by the captain")
+	scene.interact()
+	check(v.says.captain.jokes.short in v.parley.page.text,"and the captain looks down")
+	pick("yes","the captain")
+	check(v.stage()==Voyage.RATS and scene.hero.weapon=="Dagger","a dagger, and a job")
+	v.close()
+	held("gangway",Vector2(3.4,-1.2),Vector2(5.5,-1.2),"nowhere to go ashore at sea")
+
+	# Down again, and forward to the stores. Five of them, with real blows.
+	go([Vector2(2.6,6.8),Vector2(-2.94,7.2),Vector2(-2.94,2.4),Vector2(-1.75,2.6),Vector2(-1.75,4.2),Vector2(-.7,6.4),Vector2(-.7,8.3)],"down to the stores",900)
+	check(v.motion.storey==Plan.BELOW and v.room()=="stores","in the stores")
+	check(v.fight.actors.size()==v.says.rats,"five rats")
+	# Leaving in the middle keeps the count.
+	await hunt(2)
+	# One good swing can take two.
+	var down: int = v.trip.rats
+	check(down in [2,3] and v.stage()==Voyage.RATS,"some down: %s" % v.trip)
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Wardrobe.SAVE))
+	check(Wardrobe.passage(saved.get("voyage"))==v.trip,"written down")
+	scene.disembark()
+	check(scene.voyage==null and scene.motion==home and scene.fight==fight and home.point==stood,"off the ship everything is as it was")
+	scene.sail(Wardrobe.passage(saved.voyage))
+	v = scene.voyage
+	check(v.stage()==Voyage.RATS and v.trip.rats==down and scene.hero.body=="halfling_f" and scene.hero.weapon=="Dagger","back where they were")
+	v.advance(Vector2.ZERO,DT)
+	check(v.fight.actors.size()==5-down,"with the rest to go")
+	go([Vector2(-.7,8.3)],"back to the stores")
+	await hunt(5-down)
+	check(v.trip.rats==5 and v.stage()==Voyage.REPORT,"five down")
+	for i in 30: v.advance(Vector2.ZERO,DT)
+	check(v.trip.rats==5,"and no more")
+	check(scene.book.glints==0 and scene.book.practice==0 if "practice" in scene.book else true,"nothing is earned from rats aboard")
+
+	# Paid, and to bed.
+	v.put_at(Vector2(1.5,-9.6),Plan.ABOVE)
+	v.advance(Vector2.ZERO,DT)
+	scene.interact()
+	pick("thanks","the captain")
+	check(v.stage()==Voyage.BUNK,"off to bed")
+	v.close()
+	v.put_at(Vector2(-1.75,-11.3),Plan.BELOW)
+	v.advance(Vector2.ZERO,DT)
+	check(v.at_hand()=="bunk","the bunk is at hand")
+	scene.interact()
+	pick("sleep","the bunk")
+	check(v.busy,"asleep")
+	await settled("the night")
+	check(v.stage()==Voyage.PORT and v.ported() and v.plan.at==Plan.IN_PORT and v.room()=="cabin","awake in port")
+
+	# Out of the door they are asked whether this is who they are.
+	go([OUT.cabin[0],OUT.cabin[1]],"out of the cabin")
+	check(v.parley.visible and v.speaking=="review" and "yes" in keys() and "change" in keys(),"asked to look again")
+	pick("change","the review")
+	v.close()
+	go([LOBBY],"the lobby")
+	check(not v.parley.visible,"asked once")
+	# Everything can still be changed: the other washroom, then the cloak.
+	await wash("men","m","cabin")
+	check(scene.hero.body=="halfling_m" and v.stage()==Voyage.PORT,"a man after all")
+	v.talk("dwarf")
+	check(not "claim" in keys(),"nobody can be talked round to a face")
+	v.close()
+	await change_to("dwarf")
+	check(scene.hero.body=="dwarf_m" and v.stage()==Voyage.PORT,"no, a dwarf")
+	# In the cloak again and on the way out: it is who they are that lands.
+	v.put_at(CLOSET,Plan.BELOW)
+	v.talk("closet")
+	pick("wear","the closet")
+	await settled("the cloak")
+	check(scene.hero.body=="cloaked" and v.trip.people=="dwarf","hooded, and a dwarf underneath")
+
+	# Out on deck, and down the plank.
+	v.put_at(Vector2(2.9,-1.2),Plan.ABOVE)
+	v.advance(Vector2.ZERO,DT)
+	check(v.at_hand()=="gangway","the gangway is at hand")
+	for i in 60: step(Vector2(6,-1.2))
+	check(v.motion.storey==Plan.ABOVE and v.plan.local(v.motion.point).x<4.4 and scene.voyage,"nobody wanders ashore without being asked")
+	scene.interact()
+	check(v.parley.page.warning!="" and keys()==["yes"],"told that it is for good")
+	v.answer("leave")
+	check(not v.busy and scene.voyage==v,"stayed aboard")
+	scene.interact()
+	pick("yes","the gangway")
+	await settled("going ashore")
+	for i in 400:
+		if scene.voyage==null: break
+		await process_frame
+	check(scene.voyage==null and scene.motion==home and scene.fight==fight,"ashore")
+	check(scene.book.body=="dwarf_m" and scene.hero.body=="dwarf_m" and scene.book.voyage.is_empty(),"as a dwarf")
+	check(scene.book.blade=="Dagger" and scene.hero.weapon=="Dagger" and scene.book.glints==Wardrobe.CAPTAINS_PAY,"with a dagger and the captain's pay")
+	check(home.point.distance_to(Plan.ASHORE)<3 and home.storey==0,"on the pier")
+	saved = JSON.parse_string(FileAccess.get_file_as_string(Wardrobe.SAVE))
+	check(saved.body=="dwarf_m" and saved.get("voyage",{}).is_empty(),"and saved")
+	v = null
+	# The first steps ashore are the ordinary game.
+	scene.set_physics_process(true)
+	for i in 30: await physics_frame
+	check(scene.motion==home and scene.fight.player.health>0,"and off they go")
+	# And the next time the game starts, it starts there.
+	change_scene_to_file("res://coast.tscn")
+	await scene_changed
+	scene = current_scene
+	check(scene.voyage==null and scene.book.body=="dwarf_m" and scene.hero.painted=="dwarf_m" and scene.hero.weapon=="Dagger","the same dwarf next time")
+	Engine.time_scale = 1
+	unload_current_scene()
+	await process_frame
+
+# Into one of the washrooms on foot, from the door of another room.
+func wash(id: String,sex: String,from: String):
+	if v.room()!="lobby":
+		go(OUT[from],"out of the "+from)
+	go([OUT[id][1],OUT[id][0],Plan.basin(id)],"to the washroom: "+id)
+	check(v.room()==id and v.at_hand()==id,"the basin is at hand: "+id)
+	scene.interact()
+	check(v.parley.visible and v.speaking==id,"at the glass: "+id)
+	pick("wash","the glass: "+id)
+	await settled("the washing")
+	check(v.trip.sex==sex,"%s is %s" % [id,sex])
+	v.close()
+
+# Out of one's face and into another: the closet, then one of the mess.
+func change_to(people: String):
+	v.put_at(CLOSET,Plan.BELOW)
+	v.advance(Vector2.ZERO,DT)
+	check(v.at_hand()=="closet" and v.ship.cloak.visible,"the cloak is in the closet")
+	scene.interact()
+	pick("wear","the closet")
+	await settled("the cloak")
+	check(scene.hero.body=="cloaked" and v.hooded() and not v.ship.cloak.visible,"nobody again")
+	check(not v.trip.has("cloaked") and Wardrobe.passage(v.trip)==v.trip,"which is between them and the closet")
+	v.put_at(Voyage.TABLE[people][0]+Vector2(-1.0,.3),Plan.BELOW)
+	v.talk(people)
+	check(v.parley.page.text==v.says.people[people].back,"%s guesses again" % people)
+	pick("claim",people)
+	pick("sure",people)
+	await settled("the change")
+	check(v.trip.people==people and not v.hooded() and v.ship.cloak.visible,"%s, and the cloak hung up" % people)
+	v.close()
+
+# With their face showing, everybody has something to say about it. Only the
+# cloak lets them be somebody else.
+func closet_and_back():
+	var said := {}
+	for people in ["halfling","elf","fen"]:
+		var build: String = v.says.people[people].build
+		v.trip.people = people
+		v.show_self()
+		for id in Wardrobe.PEOPLES:
+			v.talk(id)
+			if id==people:
+				check(v.parley.page.text==v.says.people[id].again and not "claim" in keys() and not "cloak" in keys(),"%s knows their own" % id)
+				continue
+			check(v.parley.page.text==v.says.people[id].jokes[build]+" "+v.says.people[id].wish,"%s remarks on somebody %s" % [id,build])
+			said[v.parley.page.text] = true
+			check(not "claim" in keys(),"%s will not be told" % id)
+			v.answer("claim")
+			v.answer("sure")
+			check(v.trip.people==people,"%s is not talked round" % id)
+			pick("cloak",id)
+			check(v.parley.page.text==v.says.choices.closet,"%s remembers the closet" % id)
+			v.close()
+	check(said.size()==18,"and no two of them say the same: %d" % said.size())
+	v.trip.people = "elf"
+	v.show_self()
+	await change_to("zo")
+	check(scene.hero.body=="zo_f" and v.stage()==Voyage.CAPTAIN,"a zo, and no further back")
+	# Put on and hung up again, nothing has changed. She will not talk to a hood.
+	v.put_at(CLOSET,Plan.BELOW)
+	v.talk("closet")
+	pick("wear","the closet")
+	await settled("the cloak")
+	v.talk("captain")
+	check(v.parley.page.text==v.says.captain.hooded and not "yes" in keys(),"the captain wants a face")
+	v.put_at(CLOSET,Plan.BELOW)
+	v.talk("closet")
+	pick("hang","the closet")
+	await settled("the cloak")
+	check(scene.hero.body=="zo_f" and v.trip.people=="zo","as they were")
+	await change_to("halfling")
+	check(scene.hero.body=="halfling_f","and a halfling in the end")
+	v.put_at(Vector2(1.5,4.5),Plan.BELOW)
+
+# Chase the nearest until so many are down.
+func hunt(want: int):
+	var goal: int = v.trip.rats+want
+	for i in 60*40:
+		if v.trip.rats>=goal:
+			break
+		var here: Vector2 = v.motion.point
+		var best = null
+		for s in v.fight.actors:
+			if s.health>0 and (best==null or s.point.distance_to(here)<best.point.distance_to(here)):
+				best = s
+		if best==null:
+			break
+		scene.following = true
+		v.advance(here.direction_to(best.point),DT)
+		if i%600==599: await process_frame
+	scene.stop()
+	check(v.trip.rats>=goal,"caught %d of %d" % [v.trip.rats,goal])
+	check(v.fight.player.health>0,"and none the worse")

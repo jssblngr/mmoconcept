@@ -16,6 +16,8 @@ const HELP := """Commands
   disable ACCOUNT / enable ACCOUNT
   kick NAME                    Sign a traveler out (they can return)
   say MESSAGE                  Notice to everyone online
+  sail NAME                    Put a traveler back aboard ship, to choose again who they are
+  cloak NAME                   Hood a game master as the cloaked figure, or unhood them
   practice [NAME]              Set down a practice amber by a traveler, to try the draw
   backup                       Save everyone and write a backup now
   legacy                       Find 0.32–0.35 travelers on this computer
@@ -47,6 +49,11 @@ static func split_words(line: String) -> PackedStringArray:
 
 static func quote(text: String) -> String:
 	return '"'+text+'"' if " " in text else text
+
+# A traveller's own record, while nobody is playing them.
+static func opened(vault,who: String):
+	var book = preload("res://wardrobe.gd").new()
+	return book if book.restore(vault.characters_dir()+who+".json") else null
 
 static func run(host,vault,line: String) -> String:
 	var words := split_words(line)
@@ -140,6 +147,38 @@ static func run(host,vault,line: String) -> String:
 			for s in host.sessions.values():
 				host.send(s.peer,Protocol.S_NOTICE,["host",text])
 			return "Sent."
+		"sail":
+			var who := rest[0].capitalize() if rest else ""
+			if not vault.owners.has(who):
+				return "No such traveler."
+			if live:
+				if host.by_character.has(who):
+					var s = host.sessions[host.by_character[who]]
+					host.close(s.peer,"kicked","Your host has found you a berth on the Marigold. Come back in to choose again who you are.")
+					host.release(s)
+				if host.world.people.has(who):
+					return who+" is still in danger where they left. Try again in a moment."
+				for s in host.sessions.values():
+					if s.passenger and s.passenger.who==who:
+						return who+" is aboard already."
+			var book = opened(vault,who)
+			if not book or not book.sail_again():
+				return who+" is aboard already." if book else "Could not read "+who+"."
+			return who+" is aboard, in port, and can choose again." if book.save() else "Could not save "+who+"."
+		"cloak":
+			var who := rest[0].capitalize() if rest else ""
+			if not vault.owners.has(who):
+				return "No such traveler."
+			var guest = host.world.people.get(who) if live else null
+			var book = guest.book if guest else opened(vault,who)
+			if not book:
+				return "Could not read "+who+"."
+			book.cloak(book.body!=book.HOODED)
+			if not book.save():
+				return "Could not save "+who+"."
+			if guest:
+				guest.changed = true
+			return who+(" wears the cloak." if book.body==book.HOODED else " is themselves again.")
 		"practice":
 			if not live:
 				return "Server not running."

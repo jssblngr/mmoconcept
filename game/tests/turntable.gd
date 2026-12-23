@@ -6,9 +6,9 @@ func _initialize():
 func run():
 	var actor = preload("res://traveler.gd").new()
 	root.add_child(actor)
-	if "--human_new" in OS.get_cmdline_user_args():
-		actor.set_body("human_new")
-		actor.dress("","","flax")
+	for body in preload("res://wardrobe.gd").BODIES:
+		if "--"+body in OS.get_cmdline_user_args():
+			actor.set_body(body)
 	for cut in ["fern","dusk"]:
 		if "--"+cut in OS.get_cmdline_user_args():
 			actor.dress(cut,"crown")

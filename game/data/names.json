@@ -84,14 +84,21 @@
 		"blackspruce": "deep in the Blackspruce"
 	},
 	"peoples": {
-		"human": "human",
-		"human_new": "Human New",
-		"elf": "elf",
-		"dwarf_m": "male dwarf",
-		"dwarf_f": "female dwarf",
+		"human_m": "human man",
+		"human_f": "human woman",
+		"elf_m": "elf man",
+		"elf_f": "elf woman",
+		"dwarf_m": "dwarf man",
+		"dwarf_f": "dwarf woman",
 		"halfling_m": "halfling man",
 		"halfling_f": "halfling woman",
-		"elf_m": "male elf (fine-detail trial)"
+		"zo_m": "Zo man",
+		"zo_f": "Zo woman",
+		"thoom_m": "Thoom man",
+		"thoom_f": "Thoom woman",
+		"fen_m": "Fen man",
+		"fen_f": "Fen woman",
+		"cloaked": "hooded traveller"
 	},
 	"creatures": {
 		"rat": "granary rat",

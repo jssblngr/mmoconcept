@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 47
+const PROTOCOL := 48
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -30,6 +30,9 @@ const S_ENTERED := 108
 const S_MURMUR := 109
 # What is being done nearby (making/hands.gd): works in sight and one's own.
 const S_WORK := 110
+# This traveller is still at sea (0.57): {name, voyage}. The passage is played on
+# their own machine; "passage" messages say how far they are and "land" ends it.
+const S_VOYAGE := 111
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
@@ -164,9 +167,10 @@ static func token(code: String) -> int:
 # u16 creatures { u32 creature id, 21 bytes (put_beast) }, u8 piles { u32 serial, 2 × f32 },
 # the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
 # u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
-# A row keeps the 29-field array contract used by Prediction and Companion.
+# A row keeps the 30-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
-# byte and what is in the left and right hands (0.46). Creatures
+# byte and what is in the left and right hands (0.46). The last field is whether
+# they carry a dagger rather than a sword (0.57), a bit of the flags. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
@@ -341,7 +345,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_float(row[6].y)
 	for k in [7,14,17,19,20]:
 		s.put_float(row[k])
-	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4
+	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row.size()>29 and row[29])<<5
 	s.put_u8(flags)
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k]))
@@ -355,7 +359,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(29)
+	row.resize(30)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -370,13 +374,14 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[16] = flags&4!=0
 	row[18] = flags&8!=0
 	row[24] = flags&16!=0
+	row[29] = flags&32!=0
 	for k in [9,10,15,21,22,23]:
 		var n := s.get_u8()
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
-	row[25] = BODIES[body] if body<BODIES.size() else "human"
+	row[25] = BODIES[body] if body<BODIES.size() else BODIES[0]
 	row[26] = s.get_8()
 	for k in [27,28]:
 		var n := s.get_u8()

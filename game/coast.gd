@@ -81,6 +81,9 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
+# The passage from the mainland (0.57, voyage/voyage.gd): while a new traveller
+# is aboard ship it stands in for everything below. Never on the server.
+var voyage
 # What people are doing nearby. Solo play runs the works (making/hands.gd); a
 # client only shows what the server tells it. The stage is not on the server.
 const Hands = preload("res://making/hands.gd")
@@ -246,10 +249,17 @@ func _ready():
 		save_path = Wardrobe.SAVE
 		if not book.restore(save_path):
 			fight.log_event("Unreadable save. Saving off.")
+		if "--ashore" in args+OS.get_cmdline_args():
+			book.voyage = {}
+		elif book.fresh:
+			book.voyage = Wardrobe.embark()
+		# Who they became on the way over (0.57).
+		for figure in [hero,panel.actor]:
+			figure.set_body(book.body)
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
 	# Development: start solo play in another body, for example -- --halfling_f.
 	if not net:
-		for body in Character.BODIES:
+		for body in Wardrobe.BODIES:
 			if "--"+body in OS.get_cmdline_user_args():
 				play_as.call_deferred(body)
 				break
@@ -300,6 +310,65 @@ func _ready():
 	if net:
 		add_child(net)
 		net.start(args)
+	elif book.voyage:
+		sail(book.voyage)
+
+# ---------------------------------------------------------------- the passage
+
+# Aboard, however far they have come (wardrobe.gd passage).
+func sail(trip: Dictionary):
+	if voyage or serving:
+		return
+	talk.hide()
+	stop()
+	if panel.visible:
+		panel.toggle()
+	if landmarks:
+		landmarks.hide()
+	voyage = preload("res://voyage/voyage.gd").new()
+	add_child(voyage)
+	voyage.begin(self,trip)
+
+# How far they have come has changed. Solo it is saved; online the server is
+# told, so they can come back to it.
+func passage_changed(trip: Dictionary):
+	if net:
+		net.tell_passage(trip)
+	else:
+		book.voyage = trip
+		persist()
+
+func paid_off() -> bool:
+	return book.sailed and not net
+
+# Down the gangway. Online the server decides, and answers by letting them in.
+func land_as(body: String):
+	if net:
+		net.land(body)
+		return
+	if not book.land(body):
+		return
+	disembark()
+	motion.storey = 0
+	arrive(preload("res://voyage/plan.gd").ASHORE)
+	fight.player.facing = Vector2(1,0)
+	hero.rotation.y = -atan2(1,0)
+	refresh()
+	persist()
+	hud.show()
+	dock.show()
+	age = 0
+	fight.log_event(Content.data("voyage").welcome)
+
+# Off the ship by whatever way: the coast is itself again.
+func disembark():
+	if not voyage:
+		return
+	var ship = voyage
+	voyage = null
+	ship.put_back()
+	hero.arm(book.blade)
+	hero.set_body(book.body)
 
 func mend_self():
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
@@ -364,6 +433,9 @@ func _exit_tree():
 	persist()
 
 func _unhandled_input(event):
+	if voyage:
+		voyage.input(event)
+		return
 	if net and not net.online:
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
@@ -423,9 +495,7 @@ func _unhandled_input(event):
 			KEY_M: mend_self()
 			KEY_E: interact()
 			KEY_V:
-				stop()
-				view_index = (view_index+1)%VIEWS.size()
-				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+				turn_view()
 				sync_view()
 			KEY_F:
 				if not event.is_command_or_control_pressed():
@@ -459,21 +529,14 @@ func _unhandled_input(event):
 					panel.actor.preview_blade(stow)
 					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
 			KEY_J:
-				# Development, solo only: the painted travellers, then the standard
-				# human. They were on N until the map took it (0.56).
+				# Development, solo only: the painted travellers in turn. They were
+				# on N until the map took it (0.56).
 				if not net:
-					var cast: Array = Painted.CAST.keys()+[""]
-					var id: String = cast[posmod(cast.find(hero.painted)+(-1 if event.shift_pressed else 1),cast.size())]
-					for figure in [hero,panel.actor]:
-						if id:
-							figure.preview_painted(id)
-						else:
-							figure.set_body("human")
-					panel.refresh(book)
-					fight.log_event(Painted.CAST[id].title+" • J next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
+					var cast: Array = Wardrobe.BODIES
+					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
 			KEY_F7:
 				if event.shift_pressed and not net:
-					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",
+					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
 							"Tide • G sword • H hood","Tide human • equipped gear",
 							"Zo • G sword • H hood","Zo • equipped gear",
 							"Thoom • G sword • H hood","Thoom • equipped gear",
@@ -494,6 +557,8 @@ func _unhandled_input(event):
 				# traveller and shows it to everyone once it agrees.
 				var bodies: Array = Wardrobe.BODIES
 				var next: String = bodies[(bodies.find(hero.body)+1)%bodies.size()]
+				if not dev_bodies():
+					return
 				if net:
 					net.send("body","",next)
 				else:
@@ -542,10 +607,26 @@ func _unhandled_input(event):
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
 			KEY_F11:
-				stop()
-				var win := get_window()
-				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
+				toggle_fullscreen()
+			KEY_F2:
+				# Development, solo only: over from the mainland again, to choose
+				# again. What they have and know stays; they are paid once.
+				if not net and fight.player.health>0:
+					book.voyage = Wardrobe.embark()
+					book.sailed = true
+					persist()
+					sail(book.voyage)
 	zoom = clampf(zoom,11,22)
+
+func turn_view():
+	stop()
+	view_index = (view_index+1)%VIEWS.size()
+	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+
+func toggle_fullscreen():
+	stop()
+	var win := get_window()
+	win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 
 # F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
 func open_landmarks():
@@ -662,6 +743,9 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 	return heading
 
 func _physics_process(dt: float):
+	if voyage:
+		voyage.step(dt)
+		return
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
 	var offset := viewport.get_mouse_position()-size*.5
@@ -977,6 +1061,11 @@ func place_camera(focus: Vector3):
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
+	if voyage:
+		if not net:
+			clock.advance()
+		voyage.frame(dt)
+		return
 	if light and not (net and net.name=="Host"):
 		if not net:
 			clock.advance()
@@ -1053,15 +1142,20 @@ func play_as(body: String):
 	hero.set_body(body)
 	panel.actor.set_body(body)
 	panel.refresh(book)
-	if body=="human_new":
-		fight.log_event("Human New • fixed outfit. F7 switches models.")
-		return
-	fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
+	if dev_bodies():
+		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
+
+# Who you are is settled aboard ship. Only solo play and a development server
+# let F7 change it.
+func dev_bodies() -> bool:
+	return not net or net.dev
 
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
 	hero.show_stone(book.stone)
+	hero.arm(book.blade)
+	panel.actor.arm(book.blade)
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	panel.refresh(book)
@@ -1114,6 +1208,7 @@ func open_bag(training:=false):
 	open_page("ledger" if training else "satchel")
 
 func reset(wipe: bool):
+	disembark()
 	talk.hide()
 	stop()
 	if panel.visible:
@@ -1139,6 +1234,9 @@ func reset(wipe: bool):
 		book.file = path
 		refresh()
 		persist()
+		if get_tree().current_scene==self:
+			book.voyage = Wardrobe.embark()
+			persist()
 		if path and not dirty:
 			# Replace even a pre-reset recovery copy.
 			persist()
@@ -1149,6 +1247,8 @@ func reset(wipe: bool):
 		fight.player.balance = fight.player.capacity
 		persist()
 	present(Vector2.ZERO,0.0)
+	if book.voyage:
+		sail(book.voyage)
 
 func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
@@ -1305,6 +1405,9 @@ func safe() -> bool:
 	return motion.storey==0 and motion.point.distance_to(motion.map.near_font(motion.point))<=World.REST and not threatened()
 
 func interact():
+	if voyage:
+		voyage.interact()
+		return
 	if net:
 		if not net.online or net.lobby.input.visible:
 			return

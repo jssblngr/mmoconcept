@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -52,8 +52,9 @@ const RANKS := {
 	"Houndlore":["evasion","evasion_limit","extra_damage","extra_damage_limit"],
 	"Tidewalking":["Footwork","Renewal","Endurance","Pathfinding"],
 }
-# Bodies a resident may have (traveler.gd LOOKS) and what a look sets.
-const RESIDENT_BODIES := ["human","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
+# Bodies a resident may have and what a look sets: the two painted humans
+# (painted.gd dyed), and those made of pieces (traveler.gd LOOKS).
+const RESIDENT_BODIES := ["human_m","human_f","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -184,8 +185,81 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"gates": return build_gates(c,source,raw("residents",sources),raw("names",sources))
 		"landmarks": return build_landmarks(c,source,raw("names",sources))
 		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
+		"voyage": return build_voyage(c,source,raw("names",sources))
 	problems.append("%s: no such data file." % path(file))
 	return {}
+
+# The passage from the mainland (0.57): words, how many rats and what the
+# captain pays. Everything the game says must be there; names are filled in.
+const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","rest","port","hooded","jokes","asks"],
+	"barber":["name","title","body","early","hello","trim","style","later","done","again","hooded","jokes","asks"],
+	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
+	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
+	"bunk":["title","hello","sleep","stay","early"],"review":["title","hello","yes","change","how"],
+	"gangway":["title","hello","yes","no","warning","early","wait"],"doors":["mess","passage","barber","stair","stores"],
+	"steps":["wake","mess","barber","captain","rats","report","bunk","port","cloaked"]}
+const ABOARD := ["one","build","name","title","hello","sure","knew","again","jokes","wish","back","talk","asks"]
+# How somebody turns out against the cloak they came in, which all wear alike.
+const BUILDS := ["short","even","tall"]
+const VOYAGERS := ["human","elf","dwarf","halfling","zo","thoom","fen"]
+const NUMBERS := ["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"]
+
+static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
+	c.only(source,["about","ship","rats","pay","people","sleep","welcome"]+VOYAGE.keys(),"the file")
+	var out := {"ship":c.text(source,"ship","the file"),"rats":clampi(c.whole(source,"rats","the file",1),1,12),"pay":c.whole(source,"pay","the file",0)}
+	if source.get("rats") is float and source.rats>12:
+		c.say("rats: twelve is plenty.")
+	var known := section(names,"places").duplicate()
+	known.merge({"ship":out.ship,"rats":NUMBERS[out.rats],"pay":NUMBERS[out.pay] if out.pay<NUMBERS.size() else str(out.pay)},true)
+	for who in ["captain","barber"]:
+		known[who] = c.text(c.group(source,who,"the file"),"name",who)
+	for part in VOYAGE:
+		var group: Dictionary = c.group(source,part,"the file")
+		c.only(group,VOYAGE[part],part)
+		for key in VOYAGE[part]:
+			c.missing(group,key,part)
+		out[part] = filled(c,group,known,part)
+	var aboard: Dictionary = c.group(source,"people","the file")
+	c.only(aboard,VOYAGERS,"people")
+	out["people"] = {}
+	for id in VOYAGERS:
+		var person: Dictionary = c.group(aboard,id,"people")
+		c.only(person,ABOARD,"people "+id)
+		for key in ABOARD:
+			c.missing(person,key,"people "+id)
+		if not person.get("build") in BUILDS:
+			c.say('people %s: build should be one of %s.' % [id,", ".join(BUILDS)])
+		var own: Dictionary = known.duplicate()
+		own["people"] = person.get("one","")
+		out.people[id] = filled(c,person,own,"people "+id)
+	for part in [out.captain,out.barber]+out.people.values():
+		var jokes = part.get("jokes")
+		if not jokes is Dictionary or not BUILDS.all(func(build): return jokes.get(build) is String):
+			c.say("%s: jokes needs a line each for %s." % [part.get("name","someone"),", ".join(BUILDS)])
+	out["sleep"] = filled(c,source.get("sleep",[]),known,"sleep")
+	out["welcome"] = filled(c,c.text(source,"welcome","the file"),known,"welcome")
+	return out
+
+# Every text in there with its names filled in, and a capital to start with.
+static func filled(c: Checker,thing,known: Dictionary,where: String):
+	if thing is String:
+		var line: String = c.fill(thing,known,where)
+		if line:
+			line = line if where.get_slice(" ",where.get_slice_count(" ")-1) in ["one","look","body","build"] else line[0].to_upper()+line.substr(1)
+		for stop in [". ","? ","! "]:
+			var at := line.find(stop)
+			while at>=0 and at+2<line.length():
+				line = line.substr(0,at+2)+line[at+2].to_upper()+line.substr(at+3)
+				at = line.find(stop,at+2)
+		return line
+	if thing is Array:
+		return thing.map(func(t): return filled(c,t,known,where))
+	if thing is Dictionary:
+		var out := {}
+		for key in thing:
+			out[key] = filled(c,thing[key],known,where+" "+key) if key!="look" else thing[key]
+		return out
+	return thing
 
 # Other files are only consulted when they could be read. Their own
 # problems are reported against them, not repeated here.
