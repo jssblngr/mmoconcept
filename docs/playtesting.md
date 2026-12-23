@@ -1334,6 +1334,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.57 · The archery yard
+
+**Change.** Straw targets and a fletcher in the Fighter's Yard, a practice bow that anybody may borrow, the bow online, and a bolder ring round what would be hit. Version 0.57.0, protocol 48. [Status](project-status.md) · [How it works](technical-architecture.md#057--the-bow-online) · [Decisions](decisions.md#057--the-archery-yard).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | What is new in it |
+| --- | --- |
+| `tests/archery.gd` | 199 checks, from 117. Every target can be hit from the open ground beside Linnet and is missed by a shot that falls short or goes wide. A creature in front of the straw is met first. Nineteen practice arrows take nothing off a creature and it still comes; the twentieth makes one blow. Travellers, Fighters and Healers are all lent the bow. It shares the hands with a torch and a moonstone. On the server: no loan no bow, a lost packet loses no shot, a lowered bow keeps its arrow, a link gone quiet lowers it, and claiming a full draw or hammering the button gains nothing. A blunt arrow never draws a creature off somebody else. A client's own guess agrees with the server through delay and loss. |
+| `tools/shared.sh` | Two real clients and a server. Mara borrows a bow, draws it and hits the farthest target, by the server's word. Thorn sees it drawn and sees it hit the same target. After a restart the loan is remembered. |
+| `wire`, `chunking` | The owner's view holds one more number, the pace of the draw. Protocol 48. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, settlement, replay, respawn), `life.sh`, `shared.sh`, `online.sh`, accounts, sharing, select, chat, wire, archery, balance, content, training, teachers, untraining, first_ranks, outlook, system, landmarks, danger, care, satchel, moonstone, creatures, wild, facing, forge, folk, workshop, chunking, delivery, smooth, group, roads, signs, hearths, night, doorway, landscape, felling, fishing, granary, hands, hive, hive_fights, leaks, draw, identity, lagoon, mayors_house, muse, pace, raising, tavern, toll, water, ways, departure, atlas and fauna_art. The same seven, `life.sh`, `shared.sh`, `online.sh` and select also passed just before it.
+
+**Failing as before:** `relief` (18), `walls` (5) and `expedition` (9), the same on an untouched copy, and `west`, which now counts one more resident it can't walk to, as it does for everybody: it expects a map of 19 by 19 tiles.
+
+**A poor connection.** `shared.sh` also passes through 40 ms of delay, 10 ms of jitter and 1% loss (`NETEM="40 10 0.01"`).
+
+**A fault found and mended on the way.** The targets first shared their shapes through a static variable, which kept every script alive when the game closed. `shared.sh` caught it. Each target makes its own now.
+
+**Looked at in renders:** the yard, the pale ring and the orange one by day and at night, the ring round a bristleback on grass, the arrow in the straw, somebody else drawing and shooting, Linnet's conversation, the Keys page and the F9 list. The first ring was too thin to see on bare earth at play zoom, so it was made bolder. To make most of them again, run `tests/archery_views.gd`.
+
+**Still for the Mac:** how it feels online, the sounds, and whether somebody new finds out what to do from Linnet alone.
+
 ## 0.56 · A bow to try
 
 **Change.** A solo trial of a bow, turning on the spot, and longer notice distances for some creatures. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--a-bow-to-try) · [Decisions](decisions.md#056--a-bow-to-try).

@@ -1,13 +1,20 @@
 extends SceneTree
 
-# Turning on the spot and the solo bow (0.56 trial): archery.gd, what an arrow
-# does to creatures (encounter.gd pierce, provoke), and the mouse and keys.
+# Turning on the spot and the bow (0.56, 0.57): archery.gd, what an arrow does
+# to creatures (encounter.gd pierce, provoke), the straw in the Fighters' Yard,
+# the loan (services.gd), the mouse and keys, and the same bow online: what the
+# server believes (world.gd heed), and what a client foresees and is shown.
 
 const Encounter = preload("res://encounter.gd")
 const Archery = preload("res://archery.gd")
 const Motion = preload("res://motion.gd")
 const Wild = preload("res://wild.gd")
 const Training = preload("res://training.gd")
+const World = preload("res://world.gd")
+const Services = preload("res://services.gd")
+const Protocol = preload("res://protocol.gd")
+const Prediction = preload("res://prediction.gd")
+const SPOT := Vector2(1490.5,3927.0)    # open ground beside Linnet
 const DT := 1.0/60
 # The game with a cursor the test can move: a headless one stays in the corner.
 class Pointed extends "res://coast.gd":
@@ -37,6 +44,11 @@ func run():
 	answers()
 	limits()
 	quiet_without_one()
+	straw()
+	lending()
+	online()
+	unfair()
+	foreseen()
 	await scene()
 	print("Archery checks %d, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -52,6 +64,7 @@ func reset(den:="ReedSouth",away:=6.0):
 	fight.rng.seed = 123
 	fight.archery = Archery.new()
 	fight.archery.take_up(true)
+	fight.archery.force = Archery.PROPER
 	var s = fight.at_den(den)
 	fight.only([s])
 	world.storey = 0
@@ -95,10 +108,6 @@ func aiming():
 	check(fight.player.facing.is_equal_approx(Vector2.LEFT),"and turns away from the cursor")
 	tick(30,Vector2.RIGHT,true)
 	check(world.point==from,"feet stay planted while aiming, though steering is on")
-	fight.archery.toward = true
-	fight.archery.point(fight,Vector2.RIGHT,.24)
-	check(fight.player.facing.is_equal_approx(Vector2.RIGHT),"the trial's switch turns toward the cursor")
-	fight.archery.toward = false
 	fight.archery.lower()
 	tick(30,Vector2.RIGHT,true)
 	check(world.point.distance_to(from)>1.0 and fight.player.facing.is_equal_approx(Vector2.RIGHT),"let go, and the runner runs on")
@@ -222,7 +231,7 @@ func wounds():
 	s.alert = false
 	shoot(s.point)
 	tick(40)
-	check(s.health==whole and s.pierced==1,"one arrow is half a blow")
+	check(s.health==whole and is_equal_approx(s.pierced,.5),"one arrow is half a blow")
 	shoot(s.point)
 	tick(40)
 	check(s.health==whole-1 and s.pierced==0,"two are a whole one")
@@ -237,17 +246,28 @@ func wounds():
 	var fell := []
 	fight.defeated.connect(func(kind,at): fell.append([kind.id,at]))
 	s.health = 1
-	s.pierced = 1
+	s.pierced = .5
 	shoot(s.point)
 	tick(40)
 	check(s.health==0 and fell.size()==1 and fell[0][0]==s.definition.id,"a creature felled by an arrow counts")
+	# The practice bow: twenty arrows to a blow, and it is noticed all the same.
+	s = reset()
+	fight.archery.force = Archery.new().force
+	check(fight.archery.force==Archery.BLUNT and Archery.BLUNT<=.05,"the bow that is lent is blunt")
+	var blows := 0
+	for i in 19:
+		blows += fight.pierce(s,Archery.BLUNT)
+	check(blows==0 and s.health==whole and s.alert,"nineteen blunt arrows take nothing off it, and it comes for you")
+	check("blunt" in " ".join(fight.events) or "blunt" in fight.events[-1],"the log says they are blunt")
+	blows += fight.pierce(s,Archery.BLUNT)
+	check(blows==1 and s.health==whole-1,"the twentieth makes one blow")
 	# Far beyond the archer's hand, most arrows glance off, and it still comes.
 	s = reset()
 	fight.player.hand = 0.0
 	s.definition = s.definition.duplicate()
 	s.definition.lesson = 60.0
 	for i in 40:
-		fight.pierce(s)
+		fight.pierce(s,Archery.PROPER)
 	check(s.definition.health-s.health<8 and s.alert,"most arrows glance off a creature far beyond you, and it comes all the same")
 	# Behind the traveller, or past the end of the shot, nothing is struck.
 	s = reset("ReedSouth",12)
@@ -264,7 +284,7 @@ func answers():
 		s.definition.give_up_distance = 4.0
 		s.definition.leash = 5.0
 		var before: float = s.point.distance_to(world.point)
-		fight.pierce(s)
+		fight.pierce(s,Archery.PROPER)
 		tick(90)
 		check(s.alert and s.point.distance_to(world.point)<before-1,"%s comes for whoever shot it" % den)
 		world.point = world.free_spot(s.home+Vector2(0,60))
@@ -289,7 +309,7 @@ func answers():
 		s.health = 50              # it lives
 		seen[k.id] = true
 		var was := [s.mood,s.alert,s.fright]
-		fight.pierce(s)
+		fight.pierce(s,Archery.PROPER)
 		if was==[s.mood,s.alert,s.fright]:
 			quiet.append(k.id)
 		elif k.bites and k.habit in ["territorial","pack","ambusher","roamer","sentinel","swarm","guardian","stalker","lunger"] and not s.alert:
@@ -314,10 +334,322 @@ func limits():
 
 func quiet_without_one():
 	var plain := Encounter.new(world)
-	check(plain.archery==null,"no encounter has a bow until solo play gives it one")
-	var server = preload("res://world.gd").new(Motion.new())
-	server.join("Mara",2)
-	check(server.people.Mara.fight.archery==null,"the server gives nobody one")
+	check(plain.archery==null,"an encounter of its own has no bow")
+
+# ------------------------------------------------------------ the yard
+
+func in_yard(at:=SPOT):
+	fight = Encounter.new(world)
+	fight.only([])
+	fight.archery = Archery.new()
+	fight.archery.take_up(true)
+	world.storey = 0
+	world.velocity = Vector2.ZERO
+	world.point = at
+
+func straw():
+	in_yard()
+	var butts: Array = world.map.targets
+	check(butts.size()==4,"four targets stand in the yard (%d)" % butts.size())
+	var far := []
+	for t in butts:
+		far.append(t.at.distance_to(SPOT))
+		# What the line promises is what the arrow does, for each of them.
+		var way: Vector2 = SPOT.direction_to(t.at)
+		var full := Archery.trace(world,SPOT,way,Archery.FARTHEST)
+		check(full.end==Archery.BUTT and full.butt==t and absf(full.reach-t.at.distance_to(SPOT))<.01,"%s can be hit from the spot (%.1f m)" % [t.name,t.at.distance_to(SPOT)])
+		var short := Archery.trace(world,SPOT,way,maxf(1,t.at.distance_to(SPOT)-Archery.SHORT-.1))
+		check(short.end!=Archery.BUTT,"%s is not hit by a shot that falls short" % t.name)
+		var side: Vector2 = way.orthogonal()*(Archery.FACE+.1)
+		var wide := Archery.trace(world,SPOT,SPOT.direction_to(t.at+side),Archery.FARTHEST)
+		check(wide.end!=Archery.BUTT or wide.butt!=t,"nor by one that goes wide of it")
+		check(not world.clear_spot(t.at,0),"%s is in the way of walkers" % t.name)
+		fight.archery.arrows = 5
+		fight.player.balance = fight.player.capacity
+		fight.events.clear()
+		var before: int = fight.archery.spent.size()
+		shoot(t.at,1.7)
+		tick(40)
+		check(fight.archery.spent.size()==before+1 and fight.archery.spent[-1].end==Archery.BUTT and "Dead centre." in fight.events,"an arrow sent at %s goes into it and says so" % t.name)
+	far.sort()
+	check(far[0]<4.5 and far[3]>8.5 and far[3]<Archery.FARTHEST and far[1]-far[0]>1 and far[2]-far[1]>1 and far[3]-far[2]>1,"near, far and between, all within reach (%s)" % str(far))
+	# Off to one side counts for less.
+	check(Archery.verdict({"off":0.0})!=Archery.verdict({"off":.25}) and Archery.verdict({"off":.25})!=Archery.verdict({"off":.45}),"and it says how near the middle")
+	# Something alive in front of the straw is struck first.
+	in_yard()
+	var beast = fight.actors[0]
+	fight.only([beast])
+	var t: Dictionary = butts[0]
+	beast.health = beast.definition.health
+	beast.asleep = false
+	beast.point = SPOT.lerp(t.at,.5)
+	check(fight.archery.first_met(fight,Archery.trace(world,SPOT,SPOT.direction_to(t.at),9.0),0,9)==beast,"a creature in front of the straw is met first")
+
+# ------------------------------------------------------------ the loan
+
+func lending():
+	in_yard()
+	var book = preload("res://wardrobe.gd").new()
+	book.bind(fight)
+	fight.archery.take_up(false)
+	check(not book.take_bow(true) and not fight.archery.bow,"no loan, no bow")
+	var place: Vector2 = Services.Residents.PEOPLE[Services.ARCHER].place
+	check(place.distance_to(SPOT)<2.65 and Services.Residents.nearest(SPOT)==Services.ARCHER,"Linnet can be spoken to from the spot")
+	Services.greet(book,Services.ARCHER)
+	check(Archery.LOAN not in book.visits and not fight.archery.bow,"a greeting lends nothing")
+	for path in ["Traveller","Fighter","Healer"]:
+		book.profession = path
+		book.visits.erase(Archery.LOAN)
+		fight.archery.take_up(false)
+		fight.archery.arrows = 0
+		book.stone = path=="Healer"
+		var said: Dictionary = Services.answer(book,Services.ARCHER,Services.BOW_TOPIC,true)
+		check(fight.archery.bow and fight.archery.arrows==Archery.QUIVER and Archery.LOAN in book.visits and said.message,"a %s is lent a bow and a full quiver" % path)
+		check(not book.stone,"in both hands")
+	fight.archery.arrows = 3
+	Services.greet(book,Services.ARCHER)
+	check(fight.archery.arrows==Archery.QUIVER,"saying hello fills the quiver")
+	fight.events.clear()
+	Services.greet(book,Services.ARCHER)
+	check(fight.events.is_empty(),"a full one is not remarked on")
+	Services.answer(book,Services.ARCHER,Services.BOW_TOPIC,true)
+	check(book.visits.count(Archery.LOAN)==1,"it is lent once")
+	# One pair of hands.
+	book.add(book.TORCH)
+	check(book.hold(book.TORCH,"Left") and not fight.archery.bow,"a torch puts the bow away")
+	check(book.take_bow(true) and book.holding(book.TORCH)=="" and book.bag.get(book.TORCH,0)>0,"and the bow the torch")
+	check(book.show_stone(true) and not fight.archery.bow,"a moonstone puts the bow away")
+	check(book.take_bow(true) and not book.stone,"and the bow the moonstone")
+	check(not book.take_bow(true) and book.take_bow(false) and not book.take_bow(false),"asking for what is so changes nothing")
+	var saved := JSON.stringify(book.public_record())
+	check(Archery.LOAN in saved and not "arrows" in saved,"only the loan is remembered")
+
+# ------------------------------------------------------------ online
+
+func party(names: Array):
+	var server = World.new(Motion.new(),"user://archery-%d/" % randi())
+	for i in names.size():
+		check(server.join(names[i],i+2)=="",names[i]+" joins")
+		var g = server.people[names[i]]
+		g.fight.motion.point = SPOT+Vector2(i*1.2,-i*.6)
+		g.fight.motion.storey = 0
+	return server
+
+# One tick with this input from them, through the bytes a client would send.
+func say(server,g,heading: Vector2,active:=false,aiming:=false,pull:=0.0,let_go:=0,lost:=false):
+	var input := Protocol.read_steer(Protocol.steer_bytes(g.sequence+1 if not lost else g.sequence+2,heading,active,aiming,pull,let_go))
+	server.steer(g,input[0],input[1],input[2],input[3])
+
+func online():
+	var server = party(["Mara","Oren"])
+	var g = server.people.Mara
+	var o = server.people.Oren
+	var f = g.fight
+	check(f.archery!=null and not f.archery.bow and not f.archery.foreseen,"the server keeps everybody's bow, and nobody starts with one")
+	server.step()
+	server.action(g,1,"bow","","on")
+	check(not f.archery.bow and "Linnet" in " ".join(f.events),"no loan, and it says who lends them")
+	# The right button without a bow turns them round and no more.
+	say(server,g,Vector2.UP,false,true,1.0,0)
+	server.step()
+	check(f.player.facing.is_equal_approx(Vector2.DOWN) and f.archery.aiming,"without a bow it turns them")
+	say(server,g,Vector2.ZERO,false,false,0.0,1)
+	server.step()
+	check(f.archery.flights.is_empty() and not f.archery.aiming,"and nothing flies")
+	server.action(g,2,"meet",Services.ARCHER,"")
+	var said: Dictionary = server.action(g,3,"answer",Services.ARCHER,Services.BOW_TOPIC)
+	check(said.has("message") and f.archery.bow and f.archery.arrows==Archery.QUIVER,"Linnet lends one online")
+	server.action(g,4,"bow","","off")
+	check(not f.archery.bow,"put away")
+	server.action(g,5,"bow","","on")
+	check(f.archery.bow,"and taken up")
+	# At the farthest straw, and who sees what of it.
+	var t: Dictionary = server.habitat.motion.map.targets.filter(func(b): return b.at.distance_to(SPOT)>8.5)[0]
+	var way: Vector2 = t.at.direction_to(f.motion.point)
+	f.events.clear()
+	var seen := false
+	for i in 100:
+		say(server,g,way,false,true,1.0,1)
+		server.step()
+		if i==40:
+			var row: Array = told(server,o).Mara
+			seen = row[29] and row[30]>.2 and row[30]<.6 and row[31]==1 and row[32].is_empty()
+	check(seen,"others see the bow being drawn, and not how many arrows there are")
+	check(server.tick-g.idle_tick<=2 and server.tick-o.idle_tick>90,"whoever only stands and shoots is not idle")
+	say(server,g,Vector2.ZERO,false,false,0.0,2)
+	server.step()
+	check(f.archery.flights.size()==1 and f.archery.arrows==Archery.QUIVER-1 and f.player.balance<f.player.capacity,"letting go shoots, once, and is paid for")
+	var own: Array = told(server,g).Mara
+	var theirs: Array = told(server,o).Mara
+	check(own[31]==Archery.QUIVER-1 and own[32].is_empty(),"the archer is told how many are left")
+	check(theirs[32].size()==4 and theirs[32][1].is_equal_approx(f.motion.point),"the others where it left from")
+	var again := Archery.trace(world,theirs[32][1],theirs[32][2],theirs[32][3])
+	check(again.end==Archery.BUTT and again.butt.name==t.name,"and work out for themselves that it goes into the straw")
+	for i in 50:
+		say(server,g,Vector2.ZERO,false,false,0.0,2)
+		server.step()
+	check("Dead centre." in f.events and f.archery.arrows==Archery.QUIVER-1,"the server says where it went")
+	check(told(server,o).Mara[32].is_empty(),"and in a moment no more is said of it")
+	# The packet that told of letting go is lost: the next one still tells.
+	for i in 70:
+		say(server,g,way,false,true,1.0,2)
+		server.step()
+	server.step()
+	say(server,g,Vector2.ZERO,false,false,0.0,3,true)
+	server.step()
+	check(f.archery.arrows==Archery.QUIVER-2,"a lost packet loses no shot")
+	# Lowered, not let go.
+	for i in 70:
+		say(server,g,way,false,true,1.0,3)
+		server.step()
+	say(server,g,Vector2.ZERO,false,false,0.0,3)
+	server.step()
+	check(f.archery.arrows==Archery.QUIVER-2 and not f.archery.aiming,"a bow that is lowered keeps its arrow")
+	# Gone quiet while aiming.
+	for i in 30:
+		say(server,g,way,false,true,1.0,3)
+		server.step()
+	for i in 40:
+		server.step()
+	check(not f.archery.aiming,"a link gone quiet lowers the bow")
+	g.fight.player.health = 0
+	server.step()
+	check(f.archery.flights.is_empty() and not f.archery.aiming,"whoever falls lets go of it all")
+
+# Their view, by way of the bytes.
+func told(server,viewer) -> Dictionary:
+	return Protocol.decode_snapshot(Protocol.encode_snapshot(server.snapshot(viewer),server.habitat.actors),server.habitat.actors)[1]
+
+func unfair():
+	check(Protocol.read_steer(PackedByteArray([1,0,0,0,0,0,0,0,0,0,0,0,0,1])).is_empty(),"the old steering packet is refused")
+	var odd := Protocol.steer_bytes(1,Vector2.ZERO,false)
+	odd[13] = 4
+	check(Protocol.read_steer(odd).is_empty(),"unknown flags are refused")
+	var server = party(["Mara","Oren"])
+	var g = server.people.Mara
+	var o = server.people.Oren
+	var f = g.fight
+	server.step()
+	# Asking for the bow somewhere else, or as somebody who was lent none.
+	f.motion.point = SPOT+Vector2(-40,0)
+	server.action(g,1,"meet",Services.ARCHER,"")
+	server.action(g,2,"answer",Services.ARCHER,Services.BOW_TOPIC)
+	check(Archery.LOAN not in g.book.visits and not f.archery.bow,"nobody is lent a bow from across town")
+	g.book.visits.append(Archery.LOAN)
+	server.action(g,3,"bow","","on")
+	f.archery.arrows = 0
+	server.action(g,4,"meet",Services.ARCHER,"")
+	check(f.archery.arrows==0,"nor given arrows")
+	f.motion.point = SPOT
+	f.archery.fill()
+	# Letting go every tick, claiming the longest pull each time.
+	for i in 60:
+		say(server,g,Vector2.UP,false,true,1.0,i%256)
+		server.step()
+	check(f.archery.arrows==Archery.QUIVER,"hammering the button draws nothing")
+	# Claiming to run while aiming.
+	var stood: Vector2 = f.motion.point
+	for i in 60:
+		say(server,g,Vector2.UP,true,true,1.0,59)
+		server.step()
+	check(f.motion.point==stood and f.archery.reach()<Archery.FARTHEST*.8,"nobody runs while aiming, nor draws sooner by saying so")
+	# A creature after somebody else is not drawn off them by a blunt arrow.
+	var s = server.habitat.at_den("ReedSouth")
+	server.habitat.settle(s)
+	server.habitat.get_up(s)
+	s.point = s.home
+	s.alert = true
+	s.quarry = "Oren"
+	o.fight.motion.point = s.home+Vector2(3,0)
+	f.motion.point = s.home+Vector2(-6,0)
+	f.player.hand = 99.0
+	f.pierce(s,Archery.BLUNT,"Mara",server.tick)
+	check(s.quarry=="Oren","an arrow does not draw a creature off somebody it is after")
+	# At rest, it comes for the archer, noticed or not.
+	s.alert = false
+	s.quarry = ""
+	o.fight.motion.point = s.home+Vector2(40,0)
+	s.definition = s.definition.duplicate()
+	s.definition.aggro_radius = 2.0
+	s.definition.give_up_distance = 4.0
+	f.motion.point = s.home+clear_way(s.home,9)*8.9
+	f.pierce(s,Archery.BLUNT,"Mara",server.tick)
+	var before: float = s.point.distance_to(f.motion.point)
+	for i in 60:
+		server.step()
+	check(s.quarry=="Mara" and s.alert and s.point.distance_to(f.motion.point)<before-1,"at rest, it comes for whoever shot it")
+	# What a kill teaches reaches as far as the bow does.
+	s = server.habitat.at_den("ReedSouth",1) if server.habitat.den("ReedSouth").size()>1 else s
+	server.habitat.settle(s)
+	server.habitat.get_up(s)
+	s.definition = s.definition.duplicate()
+	s.point = s.home
+	f.motion.point = s.home+clear_way(s.home,9)*8.9
+	f.player.health = f.player.vitality
+	f.player.balance = f.player.capacity
+	f.archery.force = 1.0
+	f.archery.take_up(true)
+	s.health = 1
+	var knew: int = g.book.practice
+	f.archery.launch(Archery.trace(f.motion,f.motion.point,f.motion.point.direction_to(s.point),9.0),900)
+	for i in 40:
+		server.step()
+	check(s.health==0 and g.book.practice>knew,"a creature felled from nine metres teaches its archer")
+
+# A client foresees its own aim, and agrees with the server all along.
+func foreseen():
+	var server = party(["Mara"])
+	var g = server.people.Mara
+	g.book.visits.append(Archery.LOAN)
+	server.step()
+	server.action(g,1,"bow","","on")
+	var mine := Encounter.new(Motion.new(),true)
+	mine.archery = Archery.new()
+	mine.archery.foreseen = true
+	var guess := Prediction.new()
+	var delayed := []
+	var worst := 0.0
+	var turned := 0.0
+	var way := Vector2.LEFT
+	var flew := 0
+	guess.accept(mine,through(server,g,mine),"Mara")
+	check(mine.archery.bow and mine.archery.arrows==Archery.QUIVER,"the client is told it has a bow")
+	for i in 420:
+		var aiming: bool = i%140>30 and i%140<125
+		var heading := way.rotated(.3*sin(i*.05))
+		if aiming and not mine.archery.aiming:
+			mine.archery.begin(mine)
+		elif not aiming and mine.archery.aiming:
+			mine.archery.release(mine)
+			flew += mine.archery.flights.size()
+		if mine.archery.aiming:
+			mine.archery.point(mine,heading,.5)
+		guess.predict(mine,heading,not aiming,mine.archery.aiming)
+		delayed.append([guess.sequence,heading,not aiming,mine.archery.aiming,mine.archery.pull,mine.archery.let_go])
+		mine.archery.advance(mine,DT)
+		# Six ticks each way, and one packet in nine lost.
+		if delayed.size()>6:
+			var p: Array = delayed.pop_front()
+			if p[0]%9!=4:
+				var input := Protocol.read_steer(Protocol.steer_bytes(p[0],p[1],p[2],p[3],p[4],p[5]))
+				server.steer(g,input[0],input[1],input[2],input[3])
+		server.step()
+		if i%3==0:
+			var facing: Vector2 = mine.player.facing
+			guess.accept(mine,through(server,g,mine),"Mara")
+			if i>40:
+				worst = maxf(worst,guess.correction)
+				if mine.archery.aiming:
+					turned = maxf(turned,absf(facing.angle_to(mine.player.facing)))
+		if g.fight.motion.point.distance_to(SPOT)>25:
+			way = -way
+	check(flew==3 and g.fight.archery.loosed==3 and g.fight.archery.arrows==Archery.QUIVER-3,"three shots foreseen, three shot (%d, %d)" % [flew,g.fight.archery.loosed])
+	check(mine.archery.arrows==Archery.QUIVER-3 and is_equal_approx(mine.player.balance,g.fight.player.balance) or absf(mine.player.balance-g.fight.player.balance)<3,"the client never spends an arrow of its own")
+	check(worst<.35,"stopping to aim is foreseen (worst correction %.2f m)" % worst)
+	check(turned<.02,"and so is turning round (%.3f)" % turned)
+
+func through(server,g,mine) -> Array:
+	return Protocol.decode_snapshot(Protocol.encode_snapshot(server.snapshot(g),server.habitat.actors),mine.actors)
 
 # ------------------------------------------------------------ the scene
 
@@ -329,7 +661,7 @@ func scene():
 	root.add_child(game)
 	await process_frame
 	var bow = game.fight.archery
-	check(bow!=null and not bow.bow,"solo play starts with the sword")
+	check(bow!=null and not bow.bow and not bow.foreseen,"solo play starts with the sword")
 	game.set_physics_process(false)
 	game.following = true
 	press(game,MOUSE_BUTTON_RIGHT,true)
@@ -343,6 +675,9 @@ func scene():
 	press(game,MOUSE_BUTTON_RIGHT,true)
 	key(game,KEY_ESCAPE,true)
 	check(not bow.aiming and not game.system.visible,"Esc lowers the bow and opens nothing")
+	key(game,KEY_Q,true)
+	check(not bow.bow and "Linnet" in game.fight.events[-1],"Q before the loan says who lends bows")
+	game.book.visits.append(Archery.LOAN)
 	key(game,KEY_Q,true)
 	check(bow.bow and game.hero.bow!=null and not "Sword" in game.hero.wearing,"Q puts a bow in hand in place of the sword")
 	for i in 70:
@@ -358,8 +693,12 @@ func scene():
 	check(bow.arrows==Archery.QUIVER-1,"letting go looses an arrow")
 	game.present(Vector2.ZERO,DT)
 	check(game.sights.arrows.size()==1,"and it is seen")
-	var kept := str(game.book.view())+str(game.book.worn)+str(game.book.bag)
-	check(kept.length()>100 and not "arrow" in kept and not "bow" in kept,"it is nothing the traveller owns, so nothing of it is saved")
+	var kept := str(game.book.worn)+str(game.book.bag)
+	check(not "arrow" in kept and not "bow" in kept,"it is nothing the traveller owns")
+	# The straw in the yard: a ring at its feet once the shot would reach it.
+	var butt: Node3D = game.get_tree().get_nodes_in_group("targets")[0] if game.get_tree().get_nodes_in_group("targets") else null
+	if butt:
+		check(butt.visible,"targets are drawn in play")
 	# The whole of it, as in a chase: running with the cursor ahead, the button
 	# held, and the arrow goes behind.
 	game.fight.only([])

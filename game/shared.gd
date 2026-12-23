@@ -558,6 +558,7 @@ func snapshot(frame: Array):
 		coast.clock.hour = frame[7]
 		coast.clock.moon = frame[9]
 		coast.settle_folk(frame[8])
+	coast.hero.show_bow(f.archery.bow)
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:
@@ -594,9 +595,14 @@ func play(heading: Vector2,dt: float):
 	if not online:
 		return
 	var f = coast.fight
-	prediction.predict(f,heading,coast.following)
+	var bow = f.archery
+	if bow.aiming:
+		bow.point(f,heading,coast.from_hero()/coast.get_viewport().get_visible_rect().size.y)
+	var walking: bool = coast.following and not bow.aiming
+	prediction.predict(f,heading,walking,bow.aiming)
 	if linked():
-		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,coast.following),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
+		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,walking,bow.aiming,bow.pull,bow.let_go),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
+	bow.advance(f,dt)
 	f.message_time -= dt
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
 	for s in f.roster.list:

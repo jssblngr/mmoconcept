@@ -213,9 +213,9 @@ class Creature:
 	var step_left := 0.0
 	# It struck this tick with a blow wide enough for whoever stands beside.
 	var swept := false
-	# Struck from afar (archery.gd): half blows not yet a whole one, and how
-	# long a small creature that lived through it goes on running.
-	var pierced := 0
+	# Struck from afar (archery.gd): the part of a blow not yet a whole one,
+	# and how long whatever lived through it goes on minding who did it.
+	var pierced := 0.0
 	var fright := 0.0
 	var cooldown: float
 	var lunge := 0.0
@@ -244,7 +244,7 @@ class Creature:
 		began = -1
 		calls = 0
 		stretch = 0.0
-		pierced = 0
+		pierced = 0.0
 
 	func hurt() -> bool:
 		return health<definition.health or pierced>0
@@ -303,8 +303,8 @@ var care = preload("res://care.gd").new()
 var player := Player.new()
 # Solo playtest switch. Lives only for this encounter, outside player saves.
 var invincible := false
-# Turning on the spot, and a bow (archery.gd). Solo play only for now: null on
-# the server, in a client and in tests that do not ask for one.
+# Turning on the spot, and a bow (archery.gd). Null for the habitat's own, and
+# in tests that do not ask for one.
 var archery
 var motion: Motion
 var engaged: Creature
@@ -1039,16 +1039,22 @@ func rally(s: Creature):
 # what runs, runs (wild.gd has the wild things' own answers).
 const VENGEFUL := 12.0       # metres past its usual limits
 const FRIGHT := 2.5
-func provoke(s: Creature):
+func provoke(s: Creature,who:=""):
+	# Never drawn off somebody it is already after: a few blunt arrows from
+	# across the field must not undo what Challenge is for (world.gd advance).
+	if s.alert and s.quarry and s.quarry!=who:
+		return
+	s.quarry = who
+	s.fright = FRIGHT
 	if s.wild:
 		Wild.provoke(self,s)
 	elif s.definition.habit=="skittish":
-		s.fright = FRIGHT
+		pass
 	elif s.alert:
 		s.stretch = maxf(s.stretch,VENGEFUL)
 	else:
 		if s.nest:
-			rouse(s,s.quarry,VENGEFUL)
+			rouse(s,who,VENGEFUL)
 		else:
 			s.stretch = VENGEFUL
 			s.alert = true
@@ -1277,14 +1283,14 @@ func step(heading: Vector2, active: bool, dt: float):
 		motion.velocity = Vector2.ZERO
 	if player.health<=0:
 		player.lain += dt
+		if archery:
+			archery.drop()
 		for s in waken([motion.point]):
 			if s.health<=0:
 				advance_respawn(s,dt)
 		return
 	var intent := prepare(heading,active,dt)
 	contact(intent,dt,true)
-	if archery and archery.bow:
-		engaged = null           # the sword is away
 	if archery:
 		archery.advance(self,dt)
 	strike()
@@ -1347,6 +1353,8 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 		if direction.length()<=kind.reach and score>best and not intent.is_zero_approx():
 			target = s
 			best = score
+	if archery and archery.bow:
+		target = null            # the sword is away
 	engaged = target
 	player.exhausted = target!=null and player.balance<player.swing_cost
 	if advance:
@@ -1399,25 +1407,32 @@ func fell(target: Creature):
 		hush(target)
 	defeated.emit(target.definition,target.point)
 
-# An arrow finds a creature. It does half what a blow does: two arrows, or one
-# lucky one, for each. Aim decides whether it meets anything, so there is no
+# An arrow finds a creature. force is how much of a blow it does, twice that
+# when it is a lucky one. Aim decides whether it meets anything, so there is no
 # roll to miss, but it glances off a creature well beyond the archer's hand as
-# often as a swing goes wide of one.
-func pierce(target: Creature):
+# often as a swing goes wide of one. Returns the whole blows it has made up:
+# only those take Health, and only those count toward what a kill teaches.
+const BLUNTED := .25         # below this it barely marks what it hits
+func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
 	var wide := Training.wide(player.hand,target.definition.lesson)
+	var dealt := 0
 	if wide>0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
 	else:
-		target.pierced += 2 if rng_double(target) else 1
+		target.pierced += force*(2 if rng_double(target) else 1)
 		target.flash = .16
-		if target.pierced>=2:
-			target.pierced -= 2
+		if target.pierced>=1-1e-6:
+			target.pierced = maxf(0,target.pierced-1)
 			target.health = maxi(0,target.health-1)
+			dealt = 1
+			if who:
+				target.contributors[who] = tick
 		if target.health==0:
 			fell(target)
-			return
-		log_event("Your arrow strikes the %s." % target.definition.name)
-	provoke(target)
+			return dealt
+		log_event(("Your blunt arrow bounces off the %s." if force<BLUNTED else "Your arrow strikes the %s.") % target.definition.name)
+	provoke(target,who)
+	return dealt
 
 # With their Queen dead the rest of them have nothing to fight for just now.
 func hush(queen: Creature):

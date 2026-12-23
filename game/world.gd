@@ -22,6 +22,10 @@ const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
+const Archery = preload("res://archery.gd")
+# How near whoever fought a creature must be when it falls to learn from it:
+# as far as a bow reaches, and a few steps more.
+const CREDIT := 12.0
 # Replicate travelers, creatures and bundles only within this distance of a
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
 # and keeps exact positions of distant travelers off other clients.
@@ -70,6 +74,7 @@ class Guest:
 	var speech := -60
 	var direction := Vector2.ZERO
 	var active := false
+	var let_go := 0       # times they have let a string go, as they count it
 	var tending := false
 	var step_origin := Vector2.ZERO
 	var moved_tick := -1
@@ -93,8 +98,12 @@ class Guest:
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
 
+	func _init():
+		fight.archery = preload("res://archery.gd").new()
+
 	func halt():
 		fight.care.release()
+		fight.archery.lower()
 		active = false
 		direction = Vector2.ZERO
 		fight.motion.velocity = Vector2.ZERO
@@ -241,19 +250,20 @@ func leave(who: String):
 	if not g.threatened():
 		people.erase(who)
 
-func steer(g: Guest,seq: int,direction: Vector2,active: bool):
+# aim: [aiming, pull, times let go] (protocol.gd steer_bytes), or nothing.
+func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[]):
 	if not g.peer or seq<=g.sequence or not direction.is_finite() or direction.length_squared()>1.001:
 		return
-	if active!=g.active or ((active or making.busy(g.who)) and direction.distance_squared_to(g.direction)>.0004):
+	var aiming: bool = aim.size()>0 and (aim[0] or aim[2]!=g.let_go)
+	if active!=g.active or aiming or ((active or making.busy(g.who)) and direction.distance_squared_to(g.direction)>.0004):
 		g.idle_tick = tick
 	g.sequence = seq
 	g.received = tick
 	if seq<=g.simulated:
 		# Late: its tick already ran on a guess. Steer the next guesses instead.
-		g.direction = direction.limit_length()
-		g.active = active
+		heed(g,[direction.limit_length(),active,aim])
 	else:
-		g.pending[seq] = [direction.limit_length(),active]
+		g.pending[seq] = [direction.limit_length(),active,aim]
 		while g.pending.size()>MAX_PENDING:
 			g.pending.erase(g.pending.keys().min())
 
@@ -276,8 +286,32 @@ func consume(g: Guest):
 	var input: Array = g.pending[next]
 	g.pending.erase(next)
 	g.simulated = next
+	heed(g,input)
+
+# What they ask for on this tick. Whoever is aiming stands where they are.
+# How far the bow is drawn by now is counted here, never taken from them.
+func heed(g: Guest,input: Array):
 	g.direction = input[0]
 	g.active = input[1]
+	var aim: Array = input[2]
+	if aim.is_empty():
+		return
+	var f = g.fight
+	var bow = f.archery
+	if aim[2]!=g.let_go:
+		g.let_go = aim[2]
+		bow.release(f)
+	elif not aim[0]:
+		bow.lower()
+	if not aim[0]:
+		return
+	if not bow.aiming and f.player.health>0 and not making.busy(g.who):
+		g.tending = false
+		f.care.release()
+		bow.begin(f)
+	bow.aim(f,g.direction,aim[1])
+	g.direction = Vector2.ZERO
+	g.active = false
 
 func action(g: Guest,number: int,verb: String,id: String,key: String) -> Dictionary:
 	if not g.peer or number<=g.request:
@@ -306,10 +340,23 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
+	elif verb=="bow" and key in ["on","off"]:
+		if making.busy(g.who):
+			return {}
+		if key=="on" and Archery.LOAN not in g.book.visits:
+			f.log_event(Services.Residents.Content.hint("no_bow"))
+			return {}
+		var ready_: bool = g.book.stone
+		if not g.book.take_bow(key=="on"):
+			return {}
+		if ready_ and not g.book.stone:
+			f.care.release()
+		f.log_event(g.book.bow_line())
 	elif verb=="work":
 		# What comes of it is told by S_WORK and the log (making/hands.gd).
 		if making.ask(g.who,id,key):
 			g.halt()
+			g.book.stow_bow()
 			g.tending = false
 			g.speaker = ""
 			g.book.reviewing = ""
@@ -474,7 +521,8 @@ func advance(s):
 		# Nothing notices or keeps after anyone this far (content.gd NOTICING).
 		if d>Encounter.SLEEP:
 			continue
-		if who==s.quarry and s.alert and Encounter.keeps(s,p):
+		# Struck from afar, it minds who did it, noticed or not (0.57).
+		if who==s.quarry and (s.fright>0 or s.alert and Encounter.keeps(s,p)):
 			choice = who
 			closest = 0
 			break
@@ -551,7 +599,7 @@ func award(s,finisher):
 		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
-		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>9:
+		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>CREDIT:
 			continue
 		var own: float = 2*s.efforts.get(who,0)/total if total>0 else 0.0
 		had[who] = maxf(g.book.grasp_of(s.definition),minf(1.0,own))
@@ -720,16 +768,20 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
-		if tick-g.received>20 and (g.active or g.fight.care.self_active):
+		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
+			g.fight.archery.lower()
 		if g.fight.player.health<=0:
 			g.active = false
+			g.fight.archery.drop()
 			g.fight.player.lain += DT
 		if g.fight.player.health>0:
 			var m = g.fight.motion
 			var origin: Vector2 = m.point
 			g.step_level = m.storey
+			if g.fight.archery.aiming:
+				m.velocity = Vector2.ZERO
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
 			m.carry(making.tow(who)*DT)
 			m.block(origin,neighbors(g,true))
@@ -763,11 +815,14 @@ func step():
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
 		var stood: int = target.health if target else 0
+		var struck: Array = f.archery.advance(f,DT,who,tick)
 		f.strike(who,tick)
 		if target and target.health<stood:
-			tally(target,g,stood-target.health)
-			if target.health==0:
-				award(target,g)
+			struck.append([target,stood-target.health])
+		for hit in struck:
+			tally(hit[0],g,hit[1])
+			if hit[0].health==0:
+				award(hit[0],g)
 				if f.cries:
 					pass_on(f)
 	for who in people:
@@ -1003,8 +1058,15 @@ func snapshot(viewer: Guest = null) -> Array:
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right]
+			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[]]
 		if viewer and g!=viewer:
+			# Only whether there is an arrow on the string, and their last
+			# shot, which their own client has shown them already.
+			row[31] = mini(1,f.archery.arrows)
+			var shot: Dictionary = f.archery.latest
+			if shot:
+				row[32] = [shot.number&255,shot.from,shot.way,shot.far]
 			# Others are seen in shares of their bars, never their maxima,
 			# which follow from their training (0.40, tests/wire.gd).
 			row[3] = 100.0*p.health/p.vitality

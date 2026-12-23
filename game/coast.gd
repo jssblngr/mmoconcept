@@ -62,7 +62,7 @@ var helper
 var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
-var sights       # archery_view.gd, a bow's line and arrows; solo play only
+var sights       # archery_view.gd, a bow's line and everybody's arrows
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -216,11 +216,11 @@ func _ready():
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
 	fight.defeated.connect(reward)
-	if not net:
-		fight.archery = preload("res://archery.gd").new()
-		sights = preload("res://archery_view.gd").new()
-		sights.name = "Sights"
-		add_child(sights)
+	fight.archery = preload("res://archery.gd").new()
+	fight.archery.foreseen = net!=null
+	sights = preload("res://archery_view.gd").new()
+	sights.name = "Sights"
+	add_child(sights)
 	if not serving:
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
@@ -330,8 +330,7 @@ func toggle_stone():
 	if net:
 		net.send("stone","","off" if book.stone else "on")
 	else:
-		if book.show_stone(not book.stone) and book.stone:
-			fight.archery.take_up(false)
+		book.show_stone(not book.stone)
 		refresh()
 		persist()
 
@@ -352,38 +351,36 @@ func take_torch(hand: String):
 		return
 	var ready_: bool = book.stone
 	if book.hold(book.TORCH,hand):
-		if hand:
-			fight.archery.take_up(false)
 		if ready_ and not book.stone:
 			stop()
 		refresh()
 		fight.log_event(book.torch_line())
 		persist()
 
-# The bow is a trial (0.56): solo only, never saved, and not yet an item. Q
-# takes it up with a full quiver, in both hands, or puts it away. With Shift,
-# shots go the other way, to feel which is right.
-func toggle_bow(other: bool):
-	if net or fight.player.health<=0:
+# Q takes up the practice bow, once Linnet has lent one (services.gd), or puts
+# it away. The server decides online, as it does for a torch.
+func toggle_bow():
+	if fight.player.health<=0 or stage.at_it:
 		return
-	var archery = fight.archery
-	if other:
-		archery.toward = not archery.toward
-		fight.log_event("Trial · Shots go toward the cursor" if archery.toward else "Trial · Shots go away from the cursor")
+	var out: bool = not fight.archery.bow
+	if net:
+		net.send("bow","","on" if out else "off")
 		return
-	if not archery.bow:
-		if book.holding(book.TORCH):
-			take_torch("")
-		if book.stone:
-			toggle_stone()
-	archery.take_up(not archery.bow)
-	refresh()
-	fight.log_event("You take up a bow. Hold the right button to aim, and let go." if archery.bow else "You put the bow away.")
+	if out and fight.archery.LOAN not in book.visits:
+		fight.log_event(Content.hint("no_bow"))
+		return
+	var ready_: bool = book.stone
+	if book.take_bow(out):
+		if ready_ and not book.stone:
+			stop()
+		refresh()
+		fight.log_event(book.bow_line())
+		persist()
 
 # The right button or Space, held: stop dead and turn away from the cursor.
 # Steering stays on, so whoever was running runs on when it is let go.
 func take_aim():
-	if net or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible):
+	if (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible):
 		return
 	tending = false
 	fight.care.release()
@@ -489,7 +486,7 @@ func _unhandled_input(event):
 			KEY_SPACE: take_aim()
 			KEY_Q:
 				if not event.is_command_or_control_pressed():
-					toggle_bow(event.shift_pressed)
+					toggle_bow()
 			KEY_V: set_view((view_index+1)%VIEWS.size())
 			KEY_F:
 				if not event.is_command_or_control_pressed():
@@ -850,6 +847,8 @@ func work(key: String):
 		net.send("work",stage.id(),key)
 	elif making.ask("",stage.id(),key):
 		tending = false
+		book.stow_bow()
+		hero.show_bow(false)
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
@@ -1030,10 +1029,8 @@ func present(travel: Vector2, dt: float):
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
-	if sights:
-		var archery = fight.archery
-		hero.bow_drawn = archery.reach()/archery.FARTHEST if archery.aiming else -1.0
-		hero.bow_loaded = archery.arrows>0
+	hero.bow_drawn = fight.archery.shown()
+	hero.bow_loaded = fight.archery.arrows>0
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()
@@ -1194,7 +1191,7 @@ func refresh():
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
-	hero.show_bow(fight.archery!=null and fight.archery.bow)
+	hero.show_bow(fight.archery.bow)
 	panel.refresh(book)
 	dock.queue_redraw()
 	# Room again: what was left behind may be worth another try.
@@ -1268,11 +1265,10 @@ func reset(wipe: bool):
 	motion.point = motion.START
 	var archery = fight.archery
 	fight = Encounter.new(motion)
-	if archery:
-		archery.flights.clear()
-		archery.spent.clear()
-		archery.take_up(archery.bow)
-		fight.archery = archery
+	archery.drop()
+	archery.spent.clear()
+	archery.fill()
+	fight.archery = archery
 	if get_tree().current_scene==self:
 		fight.populate()
 	fight.defeated.connect(reward)
@@ -1283,6 +1279,7 @@ func reset(wipe: bool):
 		put_away(place)
 	if wipe:
 		var path := book.file if book.file else save_path
+		book.stow_bow()
 		book = Wardrobe.new()
 		book.bind(fight)
 		book.file = path

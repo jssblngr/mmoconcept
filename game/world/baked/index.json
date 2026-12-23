@@ -24080,7 +24080,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "dda3985cc141594e44c2ef4d8e60999c0929d68eb59b7af3303445b5631c0103",
+	"digest": "0c6bdbd8ccd515b0fffce6c843350806b835bbaa3c16b2fbd3599104cc8d0a45",
 	"extent": [
 		384.0,
 		960.0,
@@ -25670,6 +25670,18 @@
 		},
 		{
 			"at": [
+				1492.6,
+				3928.2
+			],
+			"name": "Linnet",
+			"resident": "fletcher",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
 				1471.5,
 				3933.0
 			],
@@ -26398,6 +26410,52 @@
 			"tile": [
 				7,
 				31
+			]
+		}
+	],
+	"targets": [
+		{
+			"at": [
+				1488.0,
+				3930.15
+			],
+			"name": "StrawNear",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1491.7,
+				3932.6
+			],
+			"name": "StrawTower",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1487.7,
+				3933.95
+			],
+			"name": "StrawFar",
+			"tile": [
+				7,
+				20
+			]
+		},
+		{
+			"at": [
+				1489.7,
+				3935.9
+			],
+			"name": "StrawFarthest",
+			"tile": [
+				7,
+				20
 			]
 		}
 	],

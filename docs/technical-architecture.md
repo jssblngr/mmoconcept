@@ -317,15 +317,29 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.57 · The bow online
+
+**The server shoots.** Every guest's `Encounter` has an `archery` ([world.gd](../game/world.gd)). A client sends what the hand does: aiming or not, a direction, a pull from 0 to 1, and `let_go`, a count of shots let go of. The server draws the bow at the traveller's own pace, and takes the arrow, the Balance and the Health. Claiming the longest pull at once gains nothing, as it has still to be drawn.
+
+**Protocol 48.** Steering is 16 bytes: flags (walking, aiming), pull and `let_go` joined it. `let_go` is a count and not a moment, so a lost packet delays a shot and never loses it. Aiming that stops without the count moving is a bow lowered. A link gone quiet for 20 ticks lowers it too. A traveller's row has 33 fields: bow in hand, how far drawn, arrows, and the last shot as `[number, from, way, far]` for 0.75 seconds. Others are told only whether there are arrows, not how many.
+
+**A client foresees its own aim.** `Archery.foreseen` draws the line, plants the feet and lets the arrow fly at once, and never spends anything. `trace` gives the same answer everywhere, so everybody works out another player's arrow from the last shot alone ([companion.gd](../game/companion.gd)). What an arrow did is the server's to say, so the log line comes a moment later.
+
+**Targets** are markers on tiles ([target.gd](../game/world/markers/target.gd), [workshop](workshop.md#4-dens-residents-regions-ways-the-font-and-the-arrival-point)), baked to `Map.targets` and solid to walkers. `first_butt` in [archery.gd](../game/archery.gd) finds the one a shot would meet: within half a metre of its middle, and no more than 0.4 m short. A shot that meets one ends as `BUTT`. A creature in front is met first.
+
+**What a client learns.** Its own view gains `quick`, the pace of its draw, so that the line grows as fast as the server's. It says how far the traveller has come in Aim about as much as their Balance does already.
+
+**The loan** is `training_bow` in `visits`. [services.gd](../game/services.gd) lends it and fills the quiver; `take_bow` in [wardrobe.gd](../game/wardrobe.gd) refuses without it and keeps one thing in the hands. `Archery.force` is what an arrow is worth in blows: `BLUNT` for the loan, `PROPER` for a real bow to come. Parts of a blow wait in `Creature.pierced`, now a fraction, until they make a whole one.
+
 ## 0.56 · A bow to try
 
-**The rules** are in [archery.gd](../game/archery.gd): aiming, drawing, an arrow's way and what stops it. `Encounter.archery` holds one. Only solo play makes it ([coast.gd](../game/coast.gd)); on the server, in clients and in tests that don't ask, it is null and nothing changes.
+**The rules** are in [archery.gd](../game/archery.gd): aiming, drawing, an arrow's way and what stops it. `Encounter.archery` holds one, in solo play and [since 0.57](#057--the-bow-online) for every guest and client. In an encounter that isn't given one it is null and nothing changes.
 
-**It is told three things:** a direction, how far back the string is, and when to let go. That is what a client would send, so the rules can move to the server as they are. Going online needs room for them in the steering packet, and so a new protocol.
+**It is told three things:** a direction, how far back the string is, and when to let go.
 
 **The draw.** `pull` is how far off the cursor is, 0 to 1, and `asked()` turns it into metres. `drawn` grows toward that at `pace(player)`, and `reach()` is what would fly now. `player.quick` comes from Aim in [training.gd](../game/training.gd). The cursor is measured from the traveller on the screen (`from_hero` in [coast.gd](../game/coast.gd)), not from its middle: they differ where [vista.gd](../game/vista.gd) lifts the view.
 
-**What an arrow does** is in [encounter.gd](../game/encounter.gd): `pierce` for the wound and `provoke` for the answer, with the wild creatures' own answers in `Wild.provoke`. Health is counted in whole blows, so half blows wait in `pierced`. `Creature.hurt()` counts them; use it rather than comparing Health.
+**What an arrow does** is in [encounter.gd](../game/encounter.gd): `pierce` for the wound and `provoke` for the answer, with the wild creatures' own answers in `Wild.provoke`. Health is counted in whole blows, so parts of a blow wait in `pierced`. `Creature.hurt()` counts them; use it rather than comparing Health.
 
 **What is seen** is in [archery_view.gd](../game/archery_view.gd) (the line and arrows) and [bow.gd](../game/bow.gd). There is no clip for drawing a bow: `raise_bow` in [traveler.gd](../game/traveler.gd) holds both arms out in code, as the torch does.
 

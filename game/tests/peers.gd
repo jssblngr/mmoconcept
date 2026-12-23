@@ -2,6 +2,10 @@ extends SceneTree
 
 const Places = preload("res://tests/places.gd")
 const Residents = preload("res://residents.gd")
+const Archery = preload("res://archery.gd")
+const Services = preload("res://services.gd")
+# Open ground beside Linnet in the Fighter's Yard, for a bow (0.57).
+const SPOT := Vector2(1490.5,3927.0)
 var coast
 var net
 var lead := false
@@ -134,7 +138,7 @@ func run():
 	if "resume" in OS.get_cmdline_user_args():
 		await until(func():return coast.book.worn.Pants=="" and coast.book.bag.has("slate") and coast.book.worn.Boots=="hide","layer changes saved")
 		if lead:
-			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
+			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf" and Archery.LOAN in coast.book.visits and not coast.fight.archery.bow,"resume after restart")
 		else:
 			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
@@ -320,6 +324,7 @@ func run():
 	await until(func():return spoken().any(func(line):return line.begins_with(buddy) and line.ends_with("pump")),"bridge speech")
 	await until(func():return net.others[buddy].clothing.slice(3,5)==["","hide"] and coast.book.worn.Pants=="" and coast.book.worn.Boots=="hide","clothes while moving")
 	mark(net.who+"cross")
+	await yard_bow()
 	# 0.49.1: a rare find, reached for with the ordinary key by both.
 	await until(func():return coast.find_here()!=null and coast.find_here().find[1]==1,"a find to reach for")
 	coast.interact()
@@ -352,6 +357,53 @@ func run():
 		await until(func():return net.others.has(buddy),"return")
 		await until(func():return seen("returned"),"state restored")
 	quit()
+
+# 0.57: Mara borrows a bow from Linnet and sends an arrow into the farthest
+# straw. Thorn, who has none, watches it drawn and sees where it goes.
+func yard_bow():
+	await until(func():return coast.motion.point.distance_to(SPOT)<2.5 and net.others.has(buddy) and net.others[buddy].point.distance_to(SPOT)<2.5,"the archery yard")
+	var bow = coast.fight.archery
+	press(KEY_Q,true)
+	await until(func():return coast.fight.events.any(func(l):return "Linnet" in str(l)),"told who lends a bow")
+	var straw: Vector2 = coast.motion.map.targets.filter(func(b):return b.name=="StrawFarthest")[0].at
+	if lead:
+		coast.converse(Services.ARCHER)
+		coast.respond(Services.BOW_TOPIC)
+		await until(func():return bow.bow and bow.arrows==Archery.QUIVER and coast.hero.bow!=null,"lent a bow")
+		coast.talk.hide()
+		await until(func():return seen("Thornwatching"),"somebody watching")
+		press(KEY_SPACE,true)
+		# The arrow leaves a little after the hand lets go, as the server has it.
+		for i in 115:
+			net.play(straw.direction_to(coast.motion.point),1./60)
+			await physics_frame
+		if not bow.aiming or bow.reach()<Archery.FARTHEST-.01:
+			printerr("FAIL the bow is drawn on the client (%.1f m)" % bow.reach())
+			quit(1)
+			return
+		press(KEY_SPACE,false)
+		await until(func():return bow.arrows==Archery.QUIVER-1 and coast.fight.events.any(func(l):return "Dead centre." in str(l)),"an arrow in the straw, by the server's word")
+		await until(func():return seen("Thornsaw"),"and Thorn saw it")
+		press(KEY_Q,true)
+		await until(func():return not bow.bow and coast.hero.bow==null,"the bow put away")
+	else:
+		await until(func():return net.others[buddy].bow!=null,"a bow in Mara's hands")
+		mark("Thornwatching")
+		await until(func():return net.others[buddy].bow_drawn>.5,"seen to be drawn")
+		await until(func():return bow.spent.any(func(shot):return shot.end==Archery.BUTT and shot.butt.at==straw),"seen to hit the same straw")
+		if bow.bow or bow.arrows!=Archery.QUIVER:
+			printerr("FAIL watching gives nobody a bow")
+			quit(1)
+			return
+		mark("Thornsaw")
+		await until(func():return net.others[buddy].bow==null,"seen put away")
+	mark(net.who+"bow")
+
+func press(code: int,down: bool):
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = down
+	coast._unhandled_input(event)
 
 # Staged teleports must not race inputs still crossing a slow link
 # (tools/shared.sh with NETEM). Real play never teleports.
@@ -459,6 +511,15 @@ func stage_hunt():
 	await settle()
 	a.halt()
 	b.halt()
+	var banks := [m.point,b.fight.motion.point]
+	m.point = SPOT
+	b.fight.motion.point = SPOT+Vector2(-1.4,-.9)
+	await until(func():return seen("Marabow") and seen("Thornbow"),"a bow borrowed, drawn and seen")
+	await settle()
+	a.halt()
+	b.halt()
+	m.point = banks[0]
+	b.fight.motion.point = banks[1]
 	s.point = (m.point+b.fight.motion.point)*.5
 	s.began = w.draw.beat(w.tick)
 	s.part = {"Mara":[1,s.began],"Thorn":[1,s.began]}

@@ -764,6 +764,28 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 0.57 · The archery yard
+
+**Creator decisions, 23 December.**
+
+- Training targets stand in the fighters' yard, and somebody there gives a training bow and free ammo.
+- Anyone can use the training bow. It does nearly no damage to a real creature.
+- A target in reach gets the circle that creatures get.
+- How real bows and equipment are come by is specified later.
+- Merge once the yard is in, for players to try.
+
+**Choices made in building it,** open to change.
+
+- **One twentieth of a blow an arrow.** A whole quiver is one sword blow, for twenty swings' worth of Balance. It can fell a rat, slowly, and nothing worth hunting.
+- **A creature hit by a blunt arrow still comes.** So the bow can get you hurt, and can pull a creature about. It never draws one off somebody it is already after, so that nobody is robbed of a fight, or saved from one, by a toy.
+- **It is a loan, not an item.** The traveller is remembered as having been lent one, in the same list as places visited, so saves stay at archive 14. It can't be sold, dropped or lost.
+- **Arrows are free and refill on a greeting.** With nothing to gain from the arrows, a price would only be a chore. They are not saved, so signing in again fills the quiver too.
+- **The targets teach nothing.** No practice for shooting straw: standing still at a target would be the best way to train.
+- **The bow is lowered by whatever else you do:** a torch, a moonstone, work, a rescue, or falling.
+- **Learning from a kill reaches 12 metres,** not 9. The bow reaches 9, and the creature or the archer may move between the hit and the fall.
+
+**Still open:** should being bitten spoil a draw; should drawing sooner be a lesson of its own when bows are real, and not part of Aim (recommended, so that being an archer is a choice); what a real arrow costs.
+
 ## 0.56 · A bow to try
 
 **Creator decisions, 23 December.**
@@ -806,7 +828,7 @@ Those are from the first version. With the 1.5 second draw the bow's rows are th
 
 So time and arrows are the whole price of the bow, and both of the hardest wins took more than one quiver. **Open:** what an arrow should cost, whether being bitten should spoil a draw, and whether a pack on real ground is a fair answer to it.
 
-**Later, if the trial holds:** real bows and arrows as items, darts, Ranger training and online play. Online also needs the 9 metre limit for learning from a kill to reach a little further than a bow.
+**Later:** real bows and arrows as items, darts and Ranger training. Online play came with [0.57](#057--the-archery-yard).
 
 ## 0.56 · The System window and two keys
 

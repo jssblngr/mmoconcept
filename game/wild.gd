@@ -146,7 +146,7 @@ static func distance(e,s) -> float:
 # Back to health and forgetting old grudges, once it is home and quiet.
 static func mend(s):
 	s.health = s.definition.health
-	s.pierced = 0
+	s.pierced = 0.0
 	s.contributors.clear()
 	s.bites.clear()
 	s.nerve = 0

@@ -12,6 +12,7 @@ var clothing := []
 var streak: Node3D
 var selected := false
 var ring: MeshInstance3D
+var shot := -1              # the last of their arrows seen to leave (archery.gd)
 
 func setup(who,row):
 	point = row[0]
@@ -94,6 +95,11 @@ func animate(coast,dt):
 		dress.callv(outfit)
 	if row.size()>=29:
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
+	if row.size()>=33:
+		show_bow(row[29])
+		bow_drawn = row[30]
+		bow_loaded = row[31]>0
+		follow_shot(coast,row[32],storey)
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)
@@ -104,6 +110,16 @@ func animate(coast,dt):
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
 	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+
+# The server tells where an arrow left from, which way and how far it was sent.
+# Where it goes from there is worked out here, as for one's own.
+func follow_shot(coast,told: Array,storey: int):
+	if told.is_empty() or told[0]==shot:
+		return
+	shot = told[0]
+	var archery = coast.fight.archery
+	if archery and storey==coast.motion.storey:
+		archery.launch(archery.trace(coast.motion,told[1],told[2],told[3]),"%s %d" % [name_tag,shot])
 
 # A quiet ring at the feet. Selection never steers, strikes or heals.
 func set_selected(enabled: bool):

@@ -12,6 +12,8 @@
 		"map_fog": "The rest is fog. Ula, down the shore from {netting}, draws maps of these parts.",
 		"map_beyond": "Nobody has drawn this far out yet.",
 		"map_all": "Nobody has drawn the rest yet.",
+		"no_bow": "You have no bow. Linnet, in {threadmarket}, lends one to anybody.",
+		"no_arrows": "You are out of arrows. Linnet, in {threadmarket}, has more. They’re free.",
 		"satchel_full_largest": "No room left. Sell something to Nib or set it down."
 	}
 }

@@ -1,5 +1,6 @@
 # Run with a graphical display, after project import. Saves to user://.
-# The solo bow (0.56 trial) in play, carried and drawn, and the Keys page.
+# The bow in play, carried and drawn, the straw in the Fighters' Yard, somebody
+# else's bow as others see it, and the Keys page.
 #   xvfb-run -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 -s tests/archery_views.gd
 extends SceneTree
 const DT := 1.0/60
@@ -25,7 +26,8 @@ func run():
 	scene.age = 60
 	var s = scene.fight.at_den("ReedSouth")
 	scene.arrive(s.home+Vector2(-7.6,1.5))
-	scene.fight.archery.take_up(true)
+	scene.book.visits.append("training_bow")
+	scene.book.take_bow(true)
 	scene.refresh()
 	scene.hint.modulate.a = 0
 	go(3)
@@ -58,6 +60,61 @@ func run():
 	go(30,1.0,Vector2(-1,.3))
 	await snap("draw_side")
 	scene.stop()
+	await yard()
 	scene.system.open("keys")
 	await snap("keys")
 	quit()
+
+# From beside Linnet: the yard, a shot not yet long enough, the ring once it is,
+# the arrow in the straw, and a companion shooting at the next one.
+func yard():
+	var archery = scene.fight.archery
+	scene.zoom = 18.0
+	scene.arrive(Vector2(1490.5,3927.0))
+	archery.fill()
+	scene.fight.only([])
+	scene.fight.player.balance = scene.fight.player.capacity
+	go(3)
+	for i in 30: await process_frame
+	await snap("yard")
+	var butts: Array = scene.motion.map.targets.duplicate()
+	butts.sort_custom(func(a,b): return a.at.distance_to(scene.motion.point)<b.at.distance_to(scene.motion.point))
+	var back: Vector2 = butts[2].at.direction_to(scene.motion.point)
+	archery.begin(scene.fight)
+	go(36,1.0,back)
+	await snap("yard_short")
+	go(70,1.0,back)
+	await snap("yard_ring")
+	scene.zoom = 7.0
+	go(1,1.0,back)
+	await snap("yard_ring_near")
+	archery.release(scene.fight)
+	go(30)
+	await snap("yard_hit")
+	scene.zoom = 11.0
+	var pal = preload("res://companion.gd").new()
+	scene.add_child(pal)
+	var from := Vector2(1489.2,3926.0)
+	var way: Vector2 = from.direction_to(butts[0].at)
+	var row := [from,Vector2.ZERO,way,100.0,100.0,0.0,Vector2.ZERO,0.0,false,"","",1,-1,false,100.0,"Fighter",false,100.0,false,0,0.0,"flax","oat","hide",false,"human",0,"","",true,.9,1,[]]
+	pal.setup("Oren",row)
+	for i in 40:
+		pal.receive(row,i)
+		pal.animate(scene,DT)
+		go(1)
+	await snap("yard_friend_draws")
+	row = row.duplicate()
+	row[30] = -1.0
+	row[32] = [1,from,way,9.0]
+	for i in 12:
+		pal.receive(row,40+i)
+		pal.animate(scene,DT)
+		go(1)
+	await snap("yard_friend_shoots")
+	pal.queue_free()
+	scene.zoom = 18.0
+	scene.converse("fletcher")
+	scene.respond("May I borrow a bow?")
+	scene.present(Vector2.ZERO,DT)
+	await snap("yard_talk")
+	scene.talk.hide()

@@ -1,21 +1,27 @@
 extends RefCounted
 
-# Turning on the spot, and a bow (0.56 trial, solo play only). Hold the right
-# button, or Space, and the traveller stops where they stand and turns away
-# from the cursor, as if pulling a string back toward it. With a bow in hand a
-# curved line shows where the arrow will go. Letting go looses it.
+# Turning on the spot, and a bow (0.56). Hold the right button, or Space, and
+# the traveller stops where they stand and turns away from the cursor, as if
+# pulling a string back toward it. With a bow in hand a curved line shows
+# where the arrow will go. Letting go looses it.
 #
-# One of these belongs to a traveller's encounter (encounter.gd archery) and
-# nothing on the server makes one, so online play and seeded replays are as
-# they were. The bow and its arrows are not items yet and are never saved. It
+# One of these belongs to a traveller's encounter (encounter.gd archery). It
 # is told only a direction, how far back the string is pulled and when to let
-# go, which is what a client would send. It never holds its encounter: two
-# things holding each other are never let go of.
+# go. Online (0.57) the server has the one that counts, and a client sends it
+# those three things (shared.gd). The client's own only foresees, so that
+# aiming answers at once: it wounds nothing and spends nothing (foreseen).
+#
+# The one bow there is so far is lent, for practice, by the fletcher in the
+# Fighters' Yard (services.gd). The loan is a mark on the traveller. The bow
+# is not an item, and neither what is in hand nor in the quiver is saved. It
+# never holds its encounter: two things holding each other are never let go of.
 
 const Training = preload("res://training.gd")
 const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 const Wild = preload("res://wild.gd")
+const Content = preload("res://content.gd")
+const LOAN := "training_bow"  # the fletcher's mark on a traveller (services.gd)
 
 # Prototype tuning (docs/decisions.md). Training draws the bow sooner and
 # makes an arrow surer and heavier. It never sends one further.
@@ -33,25 +39,51 @@ const HAND := 1.25           # metres above the ground an arrow leaves from
 const ARCH := .13            # how high it climbs, by how far it goes
 const STEP := .25            # how finely its way is looked over
 const LIES := 20.0           # seconds a spent arrow is seen
-enum {EARTH,SOLID,WATER}     # what stops it
+const BLUNT := .05           # of a blow, from an arrow of the training bow
+const PROPER := .5           # and from a bow nobody can have yet
+const LATELY := .75          # seconds a shot is told of, to whoever sees it
+enum {EARTH,SOLID,WATER,BUTT}     # what stops it
+# A training target (world/markers/target.gd): how far to either side of its
+# middle an arrow still finds straw, how high that middle is, and how much too
+# short a shot may be and still reach it, as with a creature.
+const FACE := .5
+const HEART := 1.12
+const SHORT := .4
 
 var bow := false             # in hand, in place of the sword
 var arrows := QUIVER
-var toward := false          # the trial's other way: shoot at the cursor
+var force := BLUNT           # what an arrow does, as part of a blow
+var foreseen := false        # a client's own: the server decides
+var let_go := 0              # times the string was let go, for the server
 var aiming := false
 var pull := 0.0              # how far off the cursor is, 0 to 1
 var drawn := 0.0             # metres the bow would send an arrow by now
 var stance := 0.0
 var loosed := 0              # shots so far, for whoever draws or sounds them
+var latest := {}             # the last shot, while there is still word of it
 var flights: Array[Dictionary] = []
 var spent: Array[Dictionary] = []
+# What could be heard, for whoever plays sounds: ["loose" or "thud", place].
+var noises := []
 
 # ------------------------------------------------------------ the bow
 
 func take_up(up: bool):
-	bow = up
+	if bow!=up:
+		bow = up
+		lower()
+
+func fill():
 	arrows = QUIVER
+
+# Whoever held it has fallen, and with them whatever was in the air.
+func drop():
 	lower()
+	flights.clear()
+
+# How far back the string is, for whoever draws it: below 0 when at rest.
+func shown() -> float:
+	return reach()/FARTHEST if aiming else -1.0
 
 func begin(e):
 	if aiming or e.player.health<=0:
@@ -70,11 +102,16 @@ func lower():
 # it is from them on the screen, in heights of the screen, so that zoom changes
 # nothing. Where the button went down never matters, only where the cursor is.
 func point(e,way: Vector2,far: float):
+	aim(e,way,roundi(clampf((far-SLACK)/(FULL-SLACK),0,1)*255)/255.0)
+
+# The same, once the cursor is only a part of the whole pull. That is what a
+# client sends, in one byte.
+func aim(e,way: Vector2,part: float):
 	if not aiming:
 		return
-	pull = clampf((far-SLACK)/(FULL-SLACK),0,1)
+	pull = clampf(part,0,1)
 	if not way.is_zero_approx():
-		e.player.facing = (way if toward else -way).normalized()
+		e.player.facing = -way.normalized()
 
 # How far a shot is asked to go. The bow is drawn toward that, so a long shot
 # takes longer than a short one, and asking for more takes more drawing.
@@ -99,35 +136,64 @@ func nocked() -> bool:
 func release(e):
 	if not aiming:
 		return
+	let_go += 1
 	if ready(e):
-		arrows -= 1
 		loosed += 1
-		e.player.balance -= e.player.swing_cost
-		var shot := trace(e.motion,e.motion.point,e.player.facing,reach())
-		shot.id = loosed
-		shot.gone = 0.0
-		flights.append(shot)
+		launch(trace(e.motion,e.motion.point,e.player.facing,reach()),loosed)
+		if not foreseen:
+			arrows -= 1
+			e.player.balance -= e.player.swing_cost
+	elif foreseen:
+		pass                     # the server says why
 	elif nocked() and arrows<=0:
-		e.log_event("You are out of arrows. Press Q twice for more.")
+		e.log_event(Content.hint("no_arrows"))
 	elif nocked():
 		e.log_event("Too winded to draw. Let your Balance recover.")
 	lower()
 
-func advance(e,dt: float):
+# id: this shot's own, whoever loosed it. The view knows its arrow by it.
+func launch(shot: Dictionary,id):
+	shot.id = id
+	shot.gone = 0.0
+	flights.append(shot)
+	latest = {"number":loosed,"from":shot.from,"way":shot.way,"far":shot.asked,"left":LATELY}
+	noise("loose",shot.from)
+
+func noise(what: String,at: Vector2):
+	noises.append([what,at])
+	if noises.size()>8:
+		noises.pop_front()       # nobody is listening
+
+# A moment of the bow and of every arrow in the air. who and tick are for the
+# server's notes on who struck what. Returns [creature, whole blows] for each
+# that lost any health.
+func advance(e,dt: float,who:="",tick:=0) -> Array:
+	var struck := []
 	stance = STANCE if aiming else maxf(0,stance-dt)
 	if aiming:
 		drawn = minf(asked(),drawn+pace(e.player)*dt)
 	if bow:
 		e.player.exhausted = aiming and arrows>0 and e.player.balance<e.player.swing_cost
+	if latest:
+		latest.left -= dt
+		if latest.left<=0:
+			latest = {}
 	for shot in flights.duplicate():
 		var from: float = shot.gone
 		shot.gone = minf(shot.reach,from+SPEED*dt)
 		var met = first_met(e,shot,from,shot.gone)
 		if met:
 			flights.erase(shot)
-			e.pierce(met)
+			if not foreseen:
+				var dealt: int = e.pierce(met,force,who,tick)
+				if dealt:
+					struck.append([met,dealt])
 		elif shot.gone>=shot.reach:
 			flights.erase(shot)
+			if shot.end==BUTT:
+				noise("thud",shot.butt.at)
+				if not foreseen:
+					e.log_event(verdict(shot))
 			if shot.end!=WATER:
 				shot.left = LIES
 				spent.append(shot)
@@ -135,27 +201,58 @@ func advance(e,dt: float):
 		shot.left -= dt
 		if shot.left<=0:
 			spent.erase(shot)
+	return struck
+
+# How near the middle of a target it came, side to side. Up and down is not
+# the archer's doing.
+static func verdict(shot: Dictionary) -> String:
+	return "Dead centre." if shot.off<.12 else "A good hit." if shot.off<.32 else "The edge of the straw. It still counts."
 
 # ------------------------------------------------------------ its way
 
 # Where an arrow sent that way would go, before any creature is in it. reach
 # is where it really stops, short of far when something solid stands there.
 static func trace(motion,from: Vector2,way: Vector2,far: float) -> Dictionary:
-	var shot := {"from":from,"way":way,"far":far,"reach":far,"end":EARTH,
+	var shot := {"from":from,"way":way,"asked":far,"far":far,"reach":far,"end":EARTH,
 		"high":motion.height_at(from)+HAND,"low":motion.height_at(from+way*far)}
+	# A training target in the way: it comes down into the straw.
+	var butt := first_butt(motion,shot)
+	if butt:
+		far = butt.along
+		shot.butt = butt.target
+		shot.off = butt.off
+		shot.end = BUTT
+		shot.far = far
+		shot.reach = far
+		shot.low = motion.height_at(butt.target.at)+HEART
 	var d := STEP
-	while d<far:
+	while d<far-(.35 if butt else 0.0):
 		var p := from+way*d
 		if solid(motion,p) or motion.height_at(p)>height(shot,d)+.05:
 			shot.reach = d
 			shot.end = SOLID
 			return shot
 		d += STEP
-	if solid(motion,from+way*far):
+	if butt:
+		pass
+	elif solid(motion,from+way*far):
 		shot.end = SOLID
 	elif motion.storey==0 and motion.map.kind_at(from+way*far)==Ground.WATER:
 		shot.end = WATER
 	return shot
+
+# The first training target it would reach: {target, along, off to the side}.
+static func first_butt(motion,shot: Dictionary) -> Dictionary:
+	var found := {}
+	if motion.storey!=0:
+		return found
+	for target in motion.map.targets:
+		var there: Vector2 = target.at-shot.from
+		var along: float = there.dot(shot.way)
+		var off: float = absf(there.cross(shot.way))
+		if off<=FACE and along>STEP and along<=shot.far+SHORT and (found.is_empty() or along<found.along):
+			found = {"target":target,"along":along,"off":off}
+	return found
 
 # How high it is that far along: up a little and down again.
 static func height(shot: Dictionary,d: float) -> float:

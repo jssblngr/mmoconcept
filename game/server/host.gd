@@ -579,7 +579,7 @@ func receive(peer: int,bytes: PackedByteArray):
 		if steer.is_empty():
 			return strike(s)
 		if s.who and world.people.has(s.who):
-			world.steer(world.people[s.who],steer[0],steer[1],steer[2])
+			world.steer(world.people[s.who],steer[0],steer[1],steer[2],steer[3])
 		return
 	if bytes[0]!=Protocol.C_JSON or s.command_budget<1:
 		return strike(s)

@@ -6,7 +6,7 @@ One primary click in the world engages continuous steering. A second releases st
 
 With an appropriate weapon equipped, directing movement into a hostile creature triggers automatic attacks. **Releasing steering alone does not end engagement.** While momentum carries the character toward the creature, attacks remain eligible at their ordinary cadence until that momentum runs out. Centering the cursor on the character or steering even slightly away lets the player deliberately avoid another attack.
 
-**Turning and aiming (solo trial, 0.56).** The right button, held, stops the character dead and turns them away from the cursor. With a bow in hand it aims, and letting go shoots. Steering stays engaged throughout. Space does the same, so a trackpad needs no held click. [Decisions](decisions.md#056--a-bow-to-try).
+**Turning and aiming (0.56, online since 0.57).** The right button, held, stops the character dead and turns them away from the cursor. With a bow in hand it aims, and letting go shoots. Steering stays engaged throughout. Space does the same, so a trackpad needs no held click. [Decisions](decisions.md#056--a-bow-to-try).
 
 ## Proposed interpretation for testing
 

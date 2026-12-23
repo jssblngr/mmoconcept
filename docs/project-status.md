@@ -1,4 +1,36 @@
-# The Clearing · POC 0.56.0
+# The Clearing · POC 0.57.0
+
+## 0.57 · The archery yard, and the bow online · 23 December
+
+**Creator direction.** Training targets in the fighters' yard, and somebody there who gives you a training bow and some free ammo. Anyone can use it, "but it does nearly zero damage to any real creature". Targets get the same circle as creatures when the shot would hit them. Real bows and equipment are specified later. Then merge, to hear from players.
+
+**Implemented for playtest** (`0.57.0`, protocol 48, tile check `0c6bdbd8ccd5`, archive 14). **Host and players update together.** Saves carry forward.
+
+- **Linnet, a fletcher, stands in the Fighter's Yard** and lends a bow to anybody, of any calling. Ask "May I borrow a bow?" Saying hello fills your quiver to 20 arrows, free, as often as you like.
+- **Four straw targets** stand 4, 6, 7.5 and 9 metres north of the open ground beside Linnet. The last needs almost the whole draw.
+- **The orange ring** lies round the feet of whatever the arrow would hit if you let go now, straw or creature. It is bolder than in the trial, to show on bare earth. A pale ring shows where the shot will reach once it is drawn.
+- **The straw answers.** It shakes, it thuds, and the log says "Dead centre.", "A good hit." or "The edge of the straw."
+- **Blunt arrows.** Twenty make one sword blow. A creature still notices, and still comes for you.
+- **It works online,** and the server decides every shot. Others see you draw and see your arrows fly.
+- **Q** takes up the bow once you have been lent one, and puts it away. Before that, Q says who to ask.
+- **Gone:** Shift+Q, which switched the trial's direction. Shots go away from the cursor.
+- **Learning from a kill reaches 12 metres,** up from 9, so that an archer at full range is counted. This applies to swords and healers too.
+
+| The ring | Linnet |
+| --- | --- |
+| ![A target ringed in orange in the Fighter's Yard](art/bow/yard.jpg) | ![Linnet lending a bow](art/bow/linnet.jpg) |
+
+**Playtest route (about 5 minutes, solo or online).**
+1. Pull `main`, let the import finish, and press **F5**. Go to the Fighter's Yard in Pebblewick. In solo play press **F9** and choose it from the list.
+2. Ask Linnet for a bow. Is it clear what to do next without anybody telling you?
+3. Stand beside Linnet and hit all four targets. Does the ring tell you when to let go?
+4. Walk about and shoot from other places. Can you begin to judge the distance without the ring?
+5. Leave the yard and shoot a bristleback. Is it clear why it isn't hurt?
+6. Online, stand beside somebody who is shooting. Do their arrows look right?
+
+**Worth asking players:** did you turn the way you expected? Was the wait for a long shot tense or only slow? What would you want a real bow for?
+
+**Not tested here.** Play over a real internet link, the sounds, two-finger holds on a Mac trackpad, and the frame rate on the M1 Air. **Not kept:** whether the bow is in your hand and how many arrows are left. After signing in again, press Q, and the quiver is full. [Decisions](decisions.md#057--the-archery-yard) · [Checks](playtesting.md#057--the-archery-yard).
 
 ## 0.56 · A bow to try, and creatures that notice sooner · 23 December
 
@@ -8,7 +40,7 @@
 - **The pull is measured from your character, not from where you clicked,** so that ranges can be learned with practice. The strength already was, on level ground, but the line hid it: every shot began at its shortest. Now the whole shot shows faintly at once. On high ground, where the camera lifts, it was measured from the middle of the screen; that is mended, and the view levels out while you aim.
 - **A draw time, which training shortens.** The bright line grows along to where the cursor asks. The longest shot takes 1.5 seconds untrained (it was 1.2), and nearer ones less. **Aim** quickens it, toward half that and never quite there. It never sends an arrow further.
 
-**Implemented for playtest, on the branch `claude/focused-gauss-u70u7a`, not on `main`.** The bow is solo only and a trial: it is not an item, and it is never saved. The version, protocol 47, tile check and archive 14 are unchanged. **The new notice distances are not solo only:** they apply online too, wherever the host runs this branch.
+**This was the solo trial, on a branch.** It reached `main` with [0.57](#057--the-archery-yard-and-the-bow-online--23-december), which changed how you get a bow, what it does to creatures, and where it can be used. What follows is the trial as it was played.
 
 - **Q takes up a bow** with 20 arrows, and puts it away again. It needs both hands, so the sword, torch or moonstone goes away.
 - **Hold the right button to aim, and let go to shoot.** You stop, turn away from the cursor and stay put. Pull the cursor further from you for a longer shot. **Space** does the same, for a trackpad.

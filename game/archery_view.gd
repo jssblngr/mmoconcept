@@ -8,10 +8,12 @@ const Archery = preload("res://archery.gd")
 const Bow = preload("res://bow.gd")
 const READY := Color("ffedb8")
 const MARKED := Color("ff9d4d")     # something is standing in its way
+const SHADE := Color("241509")      # behind the bright ones, to tell on bare earth
 const IDLE := Color("b9bbb4")       # not drawn yet, winded or out of arrows
 const SEGMENTS := 26
 const SHOWN := 1.0                  # metres drawn before its own line is seen
 const TAIL := 1.5                   # metres of streak behind an arrow
+const STRAW := .74                  # the ring round a training target's feet
 
 var lines := ImmediateMesh.new()
 var arrows := {}                    # shot's number -> its arrow
@@ -53,7 +55,7 @@ func sight(fight):
 	var archery = fight.archery
 	var shot: Dictionary = archery.sight(fight)
 	var good: bool = archery.ready(fight)
-	var paint := (MARKED if shot.met else READY) if good else IDLE
+	var paint := (MARKED if shot.met or shot.end==Archery.BUTT else READY) if good else IDLE
 	paint.a = .95 if good else .55
 	if archery.pull<=0:
 		return
@@ -65,7 +67,10 @@ func sight(fight):
 		var able: bool = archery.arrows>0 and not fight.player.exhausted
 		var faint := READY if able else IDLE
 		ribbon(way,Color(faint,.15),Color(faint,.55),.05)
-		ring(way[way.size()-1],.30,Color(faint,.65))
+		if hoped.end==Archery.BUTT:
+			ring(feet(fight,hoped.butt.at),STRAW,Color(faint,.65))
+		else:
+			ring(way[way.size()-1],.30,Color(faint,.65))
 	if archery.reach()<SHOWN:
 		return
 	var stop: float = shot.reach
@@ -75,16 +80,21 @@ func sight(fight):
 		shot.far = stop
 		shot.low = fight.motion.height_at(shot.met.point)+.45
 	var points := along(shot,stop)
+	ribbon(points,Color(SHADE,.05),Color(SHADE,.38),.10)
 	ribbon(points,Color(paint,.15),paint,.055)
 	var foot := points[points.size()-1]
 	if shot.met:
-		var at: Vector2 = shot.met.point
-		foot = Vector3(at.x,fight.motion.height_at(at),-at.y)
-		ring(foot,maxf(.42,shot.met.definition.radius+.2),paint)
+		circle(feet(fight,shot.met.point),maxf(.42,shot.met.definition.radius+.2),paint)
+	elif shot.end==Archery.BUTT:
+		# The same ring a creature gets: let go now and the arrow finds it.
+		circle(feet(fight,shot.butt.at),STRAW,paint)
 	elif shot.end==Archery.SOLID:
 		ring(foot,.16,paint)
 	else:
 		ring(foot,.30,paint)
+
+func feet(fight,at: Vector2) -> Vector3:
+	return Vector3(at.x,fight.motion.height_at(at),-at.y)
 
 # Its way as far as there, from just clear of the hands.
 func along(shot: Dictionary,stop: float) -> PackedVector3Array:
@@ -109,9 +119,18 @@ func fly(archery):
 			points.append(Archery.place(shot,maxf(0,shot.gone-TAIL+TAIL*i/6.0)))
 		ribbon(points,Color(READY,0),Color(READY,.6),.05)
 	for shot in archery.spent:
+		if shot.end==Archery.BUTT and not shot.has("felt"):
+			shot.felt = true
+			shake(shot.butt.at)
 		var arrow := one(shot)
 		lay(arrow,shot,shot.reach)
 		arrow.scale = Vector3.ONE*smoothstep(0,.6,shot.left)
+
+# The straw it has just gone into trembles (world/markers/target.gd).
+func shake(at: Vector2):
+	for target in get_tree().get_nodes_in_group("targets"):
+		if Vector2(target.global_position.x,-target.global_position.z).distance_to(at)<.3:
+			target.struck()
 
 func one(shot: Dictionary) -> MeshInstance3D:
 	if arrows.has(shot.id):
@@ -160,10 +179,17 @@ func ribbon(points: PackedVector3Array,from: Color,to: Color,wide: float):
 		corner(points[i+1]+sides[i+1],b)
 		corner(points[i+1]-sides[i+1],b)
 
-func ring(at: Vector3,radius: float,paint: Color):
+# Round the feet of what would be struck: bolder than a ring on the ground, as
+# it is the one to wait for.
+func circle(at: Vector3,radius: float,paint: Color):
+	ring(at,radius,Color(paint,paint.a*.20),radius)
+	ring(at,radius+.045*zoom/18.0,Color(SHADE,paint.a*.45),.19)
+	ring(at,radius,paint,.10)
+
+func ring(at: Vector3,radius: float,paint: Color,wide:=.055):
 	begin()
 	at.y += .06
-	var inner := radius-.055*zoom/18.0
+	var inner := maxf(0,radius-wide*zoom/18.0)
 	for i in 28:
 		var a := Vector3(cos(i*TAU/28),0,sin(i*TAU/28))
 		var b := Vector3(cos((i+1)*TAU/28),0,sin((i+1)*TAU/28))

@@ -27,10 +27,17 @@ static func pose(p,row):
 		p.fall = int(row[19])
 		p.mending = row[20]
 
-# tick is the one on which the server will take this step.
-func move(f,heading: Vector2,active: bool,tick:=-1):
+# tick is the one on which the server will take this step. planted: aiming a
+# bow or only turning on the spot (archery.gd), away from the cursor.
+func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 	if f.player.health<=0:
 		return
+	if planted:
+		f.motion.velocity = Vector2.ZERO
+		if not heading.is_zero_approx():
+			f.player.facing = -heading.normalized()
+		heading = Vector2.ZERO
+		active = false
 	if tick>=0:
 		f.motion.made = solids.on(tick)
 	var origin: Vector2 = f.motion.point
@@ -44,12 +51,12 @@ func move(f,heading: Vector2,active: bool,tick:=-1):
 	f.contact(f.orient(heading,active),DT,false,f.roster.list)
 	f.motion.block(origin,near)
 
-func predict(f,heading: Vector2,active: bool):
+func predict(f,heading: Vector2,active: bool,planted:=false):
 	sequence += 1
-	history.append([sequence,heading,active])
+	history.append([sequence,heading,active,planted])
 	if history.size()>60:
 		history.pop_front()
-	move(f,heading,active,last_tick+history.size())
+	move(f,heading,active,last_tick+history.size(),planted)
 	offset = offset.move_toward(Vector2.ZERO,minf(.075,offset.length()*.22))
 
 func accept(f,frame,who) -> bool:
@@ -80,6 +87,9 @@ func accept(f,frame,who) -> bool:
 		s.read_from(frame[2],i*s.WIDTH)
 		f.roster.list.append(s)
 	pose(f.player,row)
+	if f.archery and row.size()>=33:
+		f.archery.take_up(row[29])
+		f.archery.arrows = row[31]
 	f.motion.point = row[0]
 	f.motion.storey = row[26]
 	f.motion.velocity = row[1]
@@ -87,7 +97,7 @@ func accept(f,frame,who) -> bool:
 	while history and history[0][0]<=row[11]:
 		history.pop_front()
 	for i in history.size():
-		move(f,history[i][1],history[i][2],frame[0]+1+i)
+		move(f,history[i][1],history[i][2],frame[0]+1+i,history[i][3])
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
 	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or f.player.health<=0:

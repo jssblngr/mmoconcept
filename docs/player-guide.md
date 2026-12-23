@@ -45,6 +45,8 @@ Playing together
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
 | 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |
