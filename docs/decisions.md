@@ -17,6 +17,12 @@
 
 See [vision](vision.md) for longer-term systems and [combat](combat.md) for experimental values. Treat design proposals separately from implemented behavior.
 
+## Creator direction: making should be engaging in itself
+
+23 December. The creator's "only push back" on the [crafting specification](crafting/README.md) was to build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Each craft therefore gets [a game of its own](crafting/play.md), played with the steering everyone already knows, and must pass six tests before it ships.
+
+**Taken as agreed, not said in so many words:** the [eight suggestions](crafting/README.md#decisions) in that specification, since the creator objected to nothing else. Among them: Travellers may learn every craft, but gear kept for life needs work from three accounts; a cage lantern replaces arrows in the first proof; neglected gear gets slightly worse and never breaks.
+
 ## 0.30 experiments
 
 * Use a ruined malt house beside the road for the first hunt. Spilled grain leads to five small targets. An open southern threshold preserves the fixed camera. Keep the road peaceful for a traveler who never enters the yard. Avoid adding collision to decorative rubble.

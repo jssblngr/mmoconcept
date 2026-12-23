@@ -6,7 +6,7 @@ One brief for each guild session, in the suggested order. Each says what is sett
 
 ## How to run a guild session
 
-**Read** the [overview](README.md), [how making works](making.md), and this guild's brief and rows in [materials](materials.md) and [finished goods](goods.md).
+**Read** the [overview](README.md), [the game in each craft](play.md), [how making works](making.md), and this guild's brief and rows in [materials](materials.md) and [finished goods](goods.md).
 
 **Write** `docs/crafting/<guild>.md` holding:
 
@@ -25,6 +25,7 @@ One brief for each guild session, in the suggested order. Each says what is sett
 - a newcomer can make something useful within ten minutes, alone;
 - no speciality, moon phase or second player is ever *required*;
 - every stage offers a real choice;
+- the craft's game passes the [six tests](play.md#six-tests-for-every-one-of-them), with measurements from simulated players;
 - new goods have a use outside this guild, and the overview's table of who needs whom is up to date.
 
 **Stage sheet.** One row for each stage:
@@ -59,7 +60,7 @@ One brief for each guild session, in the suggested order. Each says what is sett
 - **Head of the guild.** Has named every nail in the palisade and asks after them.
 - **Ties.** Supplies Anchor, Paladin, Mauler, Fencer and Lancer.
 - **First slice.** Building step 2, at the Fighter's Yard in Pebblewick, where a hammer already rings by day.
-- **To decide.** How many glints go into a buckle? How does the axe differ from the sword in the hand? Does the smith choose a shape, or does it follow from where they strike?
+- **To decide.** How many glints go into a buckle? How does the axe differ from the sword in the hand? (Settled: the shape [follows from where they strike](play.md#the-forge).)
 
 ## 3. Cooking
 
@@ -72,7 +73,7 @@ One brief for each guild session, in the suggested order. Each says what is sett
 - **Head of the guild.** Believes there has only ever been one stew, begun before the town, and won't let the pot be emptied.
 - **Ties.** None needed, open to all. The natural first craft.
 - **First slice.** Building step 3: one shared pot, three ingredients, salt pans on the beach.
-- **To decide.** What does a meal do that is felt but not required? Can you become known for a dish? Who keeps bees? Is fishing its own small pastime?
+- **To decide.** What does a meal do that is felt but not required? Can you become known for a dish? Who keeps bees? [Fishing](play.md#fishing) is its own pastime, built first, and open to everyone.
 
 ## 4. Stonecraft (Mining)
 

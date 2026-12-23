@@ -130,7 +130,7 @@ The server can count these without telling players:
 
 | Risk | Guard |
 | --- | --- |
-| One account makes everything | Three accounts for lifetime gear, few pieces under way, limited specialities ([decision 1](README.md#decisions-for-you)) |
+| One account makes everything | Three accounts for lifetime gear, few pieces under way, limited specialities ([decision 1](README.md#decisions)) |
 | Someone buys up all the salt | Shelves refill, patches recover, and notices have a limit per person |
 | Someone takes goods and never delivers | The board holds goods and pay until both sides are done |
 | Piles of junk made for practice | Half the practice comes only when the thing is used |

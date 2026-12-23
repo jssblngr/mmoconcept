@@ -1,6 +1,6 @@
 # How making works
 
-*Design proposal, 23 December 2026. Nothing here is built. [Back to the overview](README.md).*
+*Design, 23 December 2026. [Progress](progress.md) says what is built. [Back to the overview](README.md).*
 
 ## Gathering
 
@@ -25,7 +25,7 @@ Everyone can have three pieces under way, rising to six with skill.
 
 ## Six acts
 
-Every craft uses the same six acts in its own mix, so we build six things rather than fifty.
+Every craft uses the same six acts in its own mix, so we build six things rather than fifty. The acts are the vocabulary. [The game in each craft](play.md) is what they add up to, and it wins wherever the two disagree.
 
 | Act | What you do | Who leans on it | What it reuses |
 | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 *Design direction for **0.41 — Makers** established 20 December 2026. Records creator decisions on horizontal, forever-worn equipment, gentle cross-guild maintenance, the 7-guild crafting profession map, and the first 2-guild proof chain. Nothing here is implemented yet in the playable 0.41 build ([project status](project-status.md)).*
 
-**Fuller plan, 23 December:** [Makers: the crafting specification](crafting/README.md) builds on this page. It proposes [changes to section 3](crafting/README.md#changes-to-the-20-december-map) and a [different first proof](crafting/README.md#decisions-for-you) than section 4. Until the creator accepts them, this page is what has been decided. The equipment list in section 2 stands.
+**Fuller plan, 23 December:** [Makers: the crafting specification](crafting/README.md) builds on this page. It [changes section 3](crafting/README.md#changes-to-the-20-december-map) and has a [different first proof](crafting/README.md#decisions) from section 4. Accepted on 23 December, so where they differ, go by the newer one. The equipment list in section 2 stands.
 
 [World bible & maps](penobay-reach.md) · [Class Web & Attributes](class-web-progression.md) · [Roadmap](roadmap.md)
 

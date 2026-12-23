@@ -28,15 +28,14 @@
 
 **Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
 
-## Design · Makers, the crafting specification · 23 December
+## Makers · building has begun · 23 December
 
-**Creator direction.** A specification and plan for the crafting guilds: gathered materials, how the crafts depend on each other, and an engaging, complicated system that can carry an MMO economy. No code. Later sessions take one guild at a time.
+**Creator direction.** The [crafting specification](crafting/README.md) stands, with one push back: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". Separate sessions build the pieces, and the planning session reviews each and merges it to `main`.
 
-**Written, not built or played:** [Makers](crafting/README.md). The game, its version and its saves are unchanged.
-
-- **Read first:** [eight decisions for you](crafting/README.md#decisions-for-you). The first three shape everything else.
-- **Next session:** [Woodworking](crafting/guilds.md#1-woodworking), using the [guild session checklist](crafting/guilds.md#how-to-run-a-guild-session).
-- **Checked:** a script followed every recipe back to its raw goods. Each good has a use, no chain loops back on itself, and every guild sells to and buys from at least four others. Times, prices and player numbers are calculations on paper.
+- **Now:** [progress](crafting/progress.md) says what is built, tested and on `main`.
+- **Design:** [the game in each craft](crafting/play.md) has fishing, felling and the forge in full.
+- **For builders:** [the build spec](crafting/build.md) has the packages, the shared contracts and what finished means.
+- **The gate:** nothing after the first three activities is built until the creator has played them.
 
 ## 0.47 · A new interface · 22 December
 

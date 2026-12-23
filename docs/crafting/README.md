@@ -1,12 +1,17 @@
 # Makers: the crafting specification
 
-*Design proposal, 23 December 2026. Nothing here is built. **Spoilers:** these pages are for the creator, so don't link them from the player guide.*
+*Design, 23 December 2026. [Progress](progress.md) says what is built. **Spoilers:** these pages are for the creator, so don't link them from the player guide.*
+
+**Creator direction, 23 December.** The creator's "only push back" on this specification was to build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". [The game in each craft](play.md) answers that. The eight suggestions below are taken as agreed, because nothing else was objected to. Say so if one of them isn't.
 
 This builds on the [guild map of 20 December](../crafting-and-equipment.md). Its foundations all stand: seven guilds, gear kept for life, gentle upkeep that never destroys anything, hidden numbers, and two focus crafts for Fighters and Healers. Where I suggest a change, it is listed below for you to accept or refuse.
 
 | Page | What it holds |
 | --- | --- |
-| **This page** | Decisions for you, who needs whom, the order of work |
+| **This page** | Decisions, who needs whom, the order of work |
+| [The game in each craft](play.md) | What you actually do: fishing, felling and the forge in full, the rest in outline |
+| [Building it](build.md) | The implementation spec: packages, contracts, what finished means |
+| [Progress](progress.md) | What is built, tested and on `main` |
 | [How making works](making.md) | Gathering, making, quality, learning a craft |
 | [Materials](materials.md) | 50 raw goods and 45 worked goods: where they come from, who wants them |
 | [Finished goods and care](goods.md) | 54 finished goods, what goes into each, how gear is looked after |
@@ -21,11 +26,11 @@ This builds on the [guild map of 20 December](../crafting-and-equipment.md). Its
 - **The world keeps wanting things.** Gear that never breaks can't carry an economy. Food, light, arrows, upkeep and the towns themselves (lamps, bridges, palisades) can.
 - **It works with few players.** Residents fill every gap, but more plainly, slowly and dearly than a player would.
 
-## Decisions for you
+## Decisions
 
-The first three shape everything else. The rest can wait for the session they affect.
+Taken as agreed on 23 December. The first three shape everything else.
 
-| | Question | What I suggest | Why |
+| | Question | Decision | Why |
 | --- | --- | --- | --- |
 | 1 | **Can one person make everything?** Travellers may master all seven crafts, and an account may hold four travellers. Everyone could keep a Traveller who makes everything, and nobody would need anybody. | Keep full-pace learning for Travellers. Add three limits: everyone has the same small number of pieces under way; gear kept for life needs work from **three different accounts**, counting whoever made its parts; and a Traveller holds three [specialities](making.md#specialities), not all 21. | It keeps your promise to Travellers. They can do everything, only not all at once and not quite alone. |
 | 2 | **What is the first proof?** The plan so far is arrows and a woodcutter's axe. Nobody can use a bow yet, so arrows would have no buyer. | Keep the axe. Replace arrows with a **cage lantern** that hangs at the belt and burns pitch cakes. | Nights and the cave are already dark, and a torch costs a hand. This is worth having today, uses the same two guilds and is used up like arrows. |
@@ -98,11 +103,11 @@ I tried all 5,040 orders against the tables. Yours, Woodworking and Blacksmithin
 - **Alchemy comes fifth, not last.** Its potions wait for the Viper and the Conduit, but five guilds need its soap, flux, dyes and lacquer.
 - **Cooking comes third.** Stonecraft would save two stand-ins, but the Cooking hall is in Pebblewick, the only settlement built so far, and everyone can eat.
 
-**Building, in steps you can play.** Each step goes to `main` with a short Mac route. Stop after any step that isn't fun.
+**Building, in steps you can play.** Each step goes to `main` with a short Mac route. Stop after any step that isn't fun. [Building it](build.md#packages) splits these into packages: step 1 is M0 to M3, with fishing added, and step 2 is M4 and M5.
 
 | Step | What you can play | Done when |
 | --- | --- | --- |
-| **1. One tree, one anvil** | Fell an ash near Pebblewick, split a haft, heat and strike one iron bar. Solo, nothing saved | You have felled ten trees and would fell an eleventh |
+| **1. One tree, one anvil, one fish** | Fell an ash near Pebblewick, split a haft, heat and strike one iron bar, catch your supper. Only the fish are kept | You have felled ten trees and would fell an eleventh |
 | **2. First proof** | A woodcutter's axe from two players' work. A cage lantern and its pitch cakes. Whetstones | An axe two of you made has been used, gone dull and been sharpened |
 | **3. The hearth** | Cooking: a meal for whoever is at the fire, rations, salt, tallow | A group eats together before setting out because it helps |
 | **4. Town shelves and the board** | Residents buy and sell from real stock. Goods sell while you're away | Something you made was bought by someone you didn't meet |
@@ -133,5 +138,5 @@ Until step 4, setting goods down for a friend is enough. It works today, though 
 ## The largest risks
 
 - **It is a great deal of content.** 149 goods each need a name, a picture and a reason. The first proof needs only fourteen. Any guild session may drop goods that never find a second use.
-- **Making could turn into a chore.** Step 1 exists to find out cheaply. [Batches](making.md#keeping-it-from-becoming-a-chore) also mean a skilled maker never strikes the hundredth nail.
+- **Making could turn into a chore.** Step 1 exists to find out cheaply, and every activity has [six tests](play.md#six-tests-for-every-one-of-them) to pass. [Batches](making.md#keeping-it-from-becoming-a-chore) also mean a skilled maker never strikes the hundredth nail.
 - **The numbers are from paper.** Costs and times in these pages were worked out by calculation. No one has played them.
