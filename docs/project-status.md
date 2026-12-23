@@ -4,7 +4,7 @@
 
 **Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".
 
-**Implemented for playtest.** It is on the branch `claude/vigilant-curie-3vyfa8`, not on `main`. Version `0.56.0`, protocol 47, the tile check and archive 14 are unchanged, so it plays with any other 0.56.0.
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.56.0`, protocol 47, the tile check and archive 14 are unchanged, so it plays with any other 0.56.0.
 
 - **5 mends you** as a Healer, and stops it. In a conversation 5 is still the fifth choice.
 - **M opens the map.** **N** does nothing now.
@@ -17,7 +17,7 @@
 | ![Settings](art/system/settings.jpg) | ![Keys](art/system/keys.jpg) |
 
 **Mac playtest route (about 5 minutes, solo).**
-1. In GitHub Desktop switch to `claude/vigilant-curie-3vyfa8`, pull, let the import finish, and press **F5**. If your traveler has not been in 0.56 yet, copy the save first, as [One world](#056--one-world--23-december) says.
+1. In GitHub Desktop switch to `main`, pull, let the import finish, and press **F5**. If your traveler has not been in 0.56 yet, copy the save first, as [One world](#056--one-world--23-december) says.
 2. Walk, then press **Esc** twice: once to stop, once for System. Is that second press ever a surprise?
 3. Change the volume, the camera angle and full screen. Quit from the window, press **F5** again and see that they stayed.
 4. Open **Keys** and try a few with it open.
