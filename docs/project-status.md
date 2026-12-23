@@ -4,7 +4,7 @@
 
 **Creator direction.** "Add feedback when you hit an enemy, so it sounds like the weapon connecting. Currently every swing sounds like it wiffs and misses. Also a blood splatter."
 
-**On branch `claude/bold-euler-8twr2l`, not yet on `main`.** Still `0.58.0` and protocol 49. Only what a player sees and hears changes, so it plays with any other 0.58.0 and the server needs no update.
+**On `main` for playtest** since 23 December, at the creator's word. Still `0.58.0` and protocol 49. Only what a player sees and hears changes, so it plays with any other 0.58.0 and the server needs no update.
 
 ![A hit, the drops, the last blow, and what is left on the ground](art/blow-lands.jpg)
 
@@ -16,7 +16,7 @@
 - **Sound aboard the Marigold works.** Every footstep raised an error and cut off other sounds, and the ship's map stayed in use after landing (the fix is `0abeca70` from `character-quality-pass`).
 
 **Mac playtest route (about 5 minutes, solo).** Sound on. **F3** shows position and frame rate, **K** keeps creatures from hurting you.
-1. In GitHub Desktop fetch, choose `claude/bold-euler-8twr2l`, let Godot import, press **F5**.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
 2. Press **N** to sail in again. Walk about below: footsteps on boards. Go down to the hold and fight the rats.
 3. Ashore, the mill rats at the grain sheds, (1519, 3995). Swing at one, then at the air beside it. Shut your eyes: can you tell which is which?
 4. Something bigger: the bristlebacks northwest of the village, (1192, 3669). The crabs on the shore, (1230, 4265), bleed blue.
