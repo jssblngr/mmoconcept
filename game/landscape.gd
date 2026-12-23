@@ -7,13 +7,15 @@ extends Node3D
 # walk) was retired in 0.38c.
 
 var motion
+var doorway      # what lies beyond one is drawn elsewhere (world/doorway.gd)
 var map = preload("res://world/map.gd").shared()
 
 func ground(x: float,n: float) -> float:
 	return map.height(Vector2(x,n))
 
 func at(x: float,n: float,y:=0.0) -> Vector3:
-	return Vector3(x,ground(x,n)+y,-n)
+	var spot := Vector3(x,ground(x,n)+y,-n)
+	return spot+doorway.lift(Vector2(x,n)) if doorway else spot
 
 # A resident placed from data alone (not by a tile marker) is solid.
 func solid(x,n,r):

@@ -37,6 +37,28 @@
 
 **Not tested here.** The trackpad gestures, the lettering in the Mac’s own font, and the frame rate on the M1 Air. Prices and the shapes of the four parts are first guesses. [Checks](playtesting.md#055--a-map-and-signposts) · [Decision](decisions.md#055--a-map-with-fog-on-it).
 
+## 0.54 · Doorways you can see through · 23 December
+
+**Creator feedback.** Walking from the hive's entrance into the hive, the whole screen went black despite a torch, until inside the next zone, and the same at the deeper ones: "disorienting and confusing. I thought it was a bug." The creator also asked for a full map of the hive in the style of the concept maps.
+
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.54.0`, protocol 45 and the tile check are unchanged, so it plays with any other 0.54.0.
+
+![Before and after](art/hive/doorway.jpg)
+
+- **Nothing goes dark.** The black was put there on purpose, to hide the jump between floors. It is gone at all ten doorways. Now you see the next floor ahead, with its own light and whatever is waiting in it, and the one you left behind you. Your torch stays lit and the picture doesn't jump as you cross.
+- **The crack in the South Farms** leads from daylight straight into the dark, so there the one view melts into the other in half a second.
+- **Online,** friends and creatures just beyond a doorway can be seen from this side. That part needs the host to run this build too.
+- **Walls no longer break into black teeth** in tunnels that run north and south, which showed most at the 30° view.
+- **[A map of the whole hive](art/concepts/maps/redjaw-hive.jpg)** (spoilers), kept with the concept maps and not in the game.
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. Take a torch.
+2. Go in at (1757, 4946) and walk down through the first doorway, then back up. Does it feel like one tunnel?
+3. Go on to the Gardens, and to the Warrens if you can. Try the 30° and 45° views.
+4. Watch the frame rate (**F3**) within 25 m of a doorway.
+
+**Not tested here.** The M1 Air's frame rate. Both floors are drawn near a doorway: about 60,000 to 100,000 more triangles in the tunnels, and a third to a half longer a frame in software. That is about as many triangles as the biggest rooms. At the mouth it is the other way about, half the time it took, because the fields outside are no longer drawn. [Checks](playtesting.md#054--doorways).
+
 ## 0.54 · Clear water · 23 December
 
 **Creator direction.** Another pass at the water: it looked painterly but "slightly low quality and pixelated". Make it look like real water, with fluid motion, some translucency, clouds reflected, and fish under the surface where they belong. And "it would be cool to see the moon reflected in the water also", even when it is directly overhead.
@@ -91,7 +113,7 @@
 
 **Implemented for playtest.** It is on `main` since `0.54.0` (protocol 45, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together), where it joined fishing, felling and the forge. The creator put it there on 23 December before playing it. The branch called it 0.49.
 
-- **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk into the dark and come out one floor down, still walking. [Map, with spoilers](art/hive/plan.jpg).
+- **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk down a tunnel and are one floor down, still walking. [Map, with spoilers](art/concepts/maps/redjaw-hive.jpg) · [who is where](art/hive/plan.jpg).
 - **Each floor has its own light and its own lesson.** Yellow Runs, green Gardens, red Warrens, honey-coloured Brood. [Pictures](art/hive).
 - **Noticing is the lesson.** Foragers outside see barely past their jaws and walk slower than you. Workers call their neighbours. Scouts see far, draw a breath and shriek. Warriors’ dens hum, then boil out along the tunnels at a time nobody can predict. Others lie half buried until you step on them. No creature follows through a doorway, so there is always a way to safety.
 - **They hunt by the tunnels, not through the earth.** One on the far side of a wall doesn’t know you are there.
@@ -103,7 +125,7 @@
 **Mac playtest route (about 20 minutes, by day; F3 shows your position).**
 1. In GitHub Desktop switch to `main`, pull, and press **F5**.
 2. Walk to the North Farms and find Corrie at (1733, 4947). Ask about walking past them. Then do it: how close can you pass a forager?
-3. Follow the path to the mouth at (1757, 4946) and go in. Is the walk into the dark clear, or does it feel like a fault? Watch the frame rate at the bottom of the way in and in the first big chamber.
+3. Follow the path to the mouth at (1757, 4946) and go in. (The walk into the dark felt like a fault. It is [changed](#054--doorways-you-can-see-through--23-december).) Watch the frame rate at the bottom of the way in and in the first big chamber.
 4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
 5. With a Pathfinder of rank 2 or more, look for the crack at (1846, 2945) in the South Farms.
 6. When friends are on: go down to the red floor and stand in a barrack until it hums.

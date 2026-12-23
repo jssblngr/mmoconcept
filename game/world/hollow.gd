@@ -30,6 +30,7 @@ const NODES := 241
 const PATCH := 60               # cells to a mesh: 48 m
 const DEEPEST := 2.6            # metres of cut earth shown behind a wall
 const TALL := 3.5
+const HIDES := 1.3              # metres from a wall that floor must lie to be cleared for
 const COURSES := 6
 # How far back into the earth a wall goes at each course, from foot to head.
 const HOLLOWED := [0.0,.13,.27,.34,.31,.20,.04]
@@ -116,7 +117,8 @@ func survey() -> Dictionary:
 	var glows := []
 	for tile in get_parent().get_parent().get_children() if get_parent().get_parent() else [get_parent()]:
 		if tile.has_node("Props"):
-			var by: Vector3 = tile.position-get_parent().position
+			# By the map, not where it is drawn just now (doorway.gd).
+			var by := Vector3(tile.key.x-key.x,0,key.y-tile.key.y)*TILE
 			for prop in tile.get_node("Props").get_children():
 				var glow = GLOWS.get(prop.scene_file_path.get_file().get_basename())
 				if glow:
@@ -167,6 +169,10 @@ func scatter(laid: Dictionary):
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 
+# Whether all of it is there to be seen.
+func dug() -> bool:
+	return _task<0 and _made.is_empty()
+
 # Everything at once, for tests and pictures.
 func finish():
 	if _task>=0:
@@ -186,9 +192,9 @@ static func look(at: Vector2i) -> ShaderMaterial:
 		mat.set_shader_parameter("chewed",WALL)
 		mat.set_shader_parameter("embers",1.0 if which=="warrens" else 0.0)
 		var earth: Array = EARTHS[which]
-		mat.set_shader_parameter("clay",Color(earth[0]))
-		mat.set_shader_parameter("dark",Color(earth[1]))
-		mat.set_shader_parameter("about",Color(earth[2])*earth[3])
+		mat.set_shader_parameter("clay_here",Color(earth[0]))
+		mat.set_shader_parameter("dark_here",Color(earth[1]))
+		mat.set_shader_parameter("about_here",Color(earth[2])*earth[3])
 		_looks[which] = mat
 	return _looks[which]
 
@@ -362,16 +368,22 @@ func patch(work: Dictionary,soft: PackedFloat32Array,within: PackedFloat32Array,
 	var wax: PackedFloat32Array = work.wax
 	var kind_at := func(p: Vector2) -> Vector2:
 		return Vector2(at(mould,p.x,p.y),at(wax,p.x,p.y))
+	# A wall that runs along the line of sight hides only what lies behind its
+	# own bulges, and is left standing for that: cut at every one of them it
+	# would be all teeth. HIDES says how much floor is worth a cut there; one
+	# that stands before a floor is cut for the first step of it.
 	var top := func(p: Vector2) -> float:
 		if tops.has(p):
 			return tops[p]
 		var there := p+Vector2(key)*TILE*Vector2(1,-1)
-		var most := TALL+.5*Cave.rough(there,2.7)+.30*Cave.hashed(roundi(there.x*20),roundi(there.y*20))
+		var most := TALL+.5*Cave.rough(there,2.7)+.12*Cave.rough(there+Vector2(31,7),.9)
+		var into := Vector2(at(within,p.x+.8,p.y)-at(within,p.x-.8,p.y),at(within,p.x,p.y+.8)-at(within,p.x,p.y-.8)).normalized()
 		for v in Cave.VIEWS:
 			var back := Vector2(-sin(deg_to_rad(v)),-cos(deg_to_rad(v)))
+			var hides := HIDES*Cave.along(into,back)
 			var d := .3
 			while .25+d*Cave.SIGHT<most:
-				if at(soft,p.x+back.x*d,p.y+back.y*d)<.5:
+				if at(away,p.x+back.x*d,p.y+back.y*d)>maxf(hides,.01):
 					most = .25+d*Cave.SIGHT
 					break
 				d += .5

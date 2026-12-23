@@ -208,15 +208,6 @@ func through(from: Vector2,to: Vector2) -> Vector2:
 		return to+seam.shift
 	return to
 
-# How far a place is from the nearest seam a traveller could cross there.
-func seam_near(p: Vector2) -> float:
-	var best := INF
-	for seam in seams:
-		if seam.shift!=Vector2.ZERO and p.distance_squared_to(seam.at)<best*best:
-			var side: Vector2 = seam["in"].orthogonal()*seam.r
-			best = minf(best,p.distance_to(Geometry2D.get_closest_point_to_segment(p,seam.at-side,seam.at+side)))
-	return best
-
 # The same place seen from the far side of every seam within reach.
 func beyond_seams(p: Vector2,reach: float) -> Array:
 	var out := []
