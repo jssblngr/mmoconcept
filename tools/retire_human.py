@@ -1,11 +1,11 @@
-"""Take the first human off the frame the elves share (0.57).
+"""Take the first human off the frame the elves share (0.58).
 
     python3 tools/retire_human.py [human.glb] game/art/character/frame.glb
 
 The original human was both a person and the skeleton, clips, sword, circlet and
 mantles that the elf and the concept previews (fern.gd) borrow. Travellers and
 human residents are painted now, so the person goes and the frame stays. Reads a
-human.glb made by tools/characters.py (or taken from Git before 0.57) and writes
+human.glb made by tools/characters.py (or taken from Git before 0.58) and writes
 the same file without the person's own meshes. Standard library only.
 """
 import json, struct, sys

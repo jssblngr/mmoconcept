@@ -7,6 +7,9 @@ const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const ROD_TOPIC := "May I borrow a rod?"
+const Archery = preload("res://archery.gd")
+const ARCHER := "fletcher"      # who lends the practice bow, to anybody
+const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
@@ -29,6 +32,8 @@ static func depart(book):
 	fight.player.spirit = prior.spirit
 	fight.player.quiet = prior.quiet
 	fight.care.release()
+	if fight.archery:
+		fight.archery.lower()
 	book.bind(fight)
 	fight.player.balance = fight.player.capacity
 	fight.player.health = 25
@@ -81,6 +86,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
+	if id==ARCHER:
+		fill_quiver(book)
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -88,6 +95,13 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	else:
 		book.visits.append(id)
 	return {"message":message,"offers":offers(book,id,context),"review":""}
+
+# Whoever has the practice bow gets its arrows for nothing, by saying hello.
+static func fill_quiver(book):
+	var archery = book.fight.archery
+	if archery and Archery.LOAN in book.visits and archery.arrows<Archery.QUIVER:
+		archery.fill()
+		book.fight.log_event("Linnet fills your quiver.")
 
 # Varn (0.48) introduces himself, then says once a session what suits this
 # traveller: their path, or how far a Fighter has come. Otherwise he talks as
@@ -285,6 +299,14 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		book.visits.append(Fishing.ROD)
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 		fight.log_event("Tarn lends you a rod. Press E by the water.")
+	elif id==ARCHER and key==BOW_TOPIC and Archery.LOAN not in book.visits:
+		# A loan like Tarn's rod: a mark on the traveller, and into their hands.
+		book.visits.append(Archery.LOAN)
+		if fight.archery:
+			fight.archery.fill()
+		book.take_bow(true)
+		result.message = Voices.topic(book,id,key,person.topics[key],chance)
+		fight.log_event("Linnet lends you a practice bow. Q puts it away.")
 	elif id=="loom" and key=="root" and "root" in book.visits and "pattern" not in book.visits:
 		book.visits.append("pattern")
 		if not book.bag.has("ember") and book.worn.Mantle!="ember":

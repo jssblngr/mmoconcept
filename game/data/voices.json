@@ -347,6 +347,28 @@
 				"Stop. Don’t move. That’s how you make one job into two. Font first, then me."
 			]
 		},
+		"fletcher": {
+			"any": [
+				"Gerald came home. So did Maude, but Maude won’t say where she’s been.",
+				"Feathers on the left, points on the right. I had them the other way about once. Only once.",
+				"You’ve the look of somebody who has run out. Don’t be ashamed. That’s what they’re for."
+			],
+			"dawn": [
+				"Early light, long shadows. The straw looks taller than it is. Don’t let it bully you."
+			],
+			"day": [
+				"No wind today. I’ve told it to wait by the gate until we’re done."
+			],
+			"dusk": [
+				"I count them in at dusk. Then I count them again, because they giggle."
+			],
+			"night": [
+				"Can’t see the straw? The straw can’t see you either. It’s the fairest hour there is."
+			],
+			"hurt": [
+				"That’s a bite, not a graze. Sella first, by the font. The straw will wait. It’s very good at it."
+			]
+		},
 		"drillmaster": {
 			"any": [
 				"You’re still tidy. Come back when you’ve been useful.",
@@ -1008,6 +1030,23 @@
 		}
 	},
 	"topics": {
+		"fletcher": {
+			"May I borrow a bow?": [
+				"You’ve got one. Q takes it up. Right button or Space, pull away from the straw, wait for the bright line, let go. If it isn’t in your hands, it’s sulking on your back.",
+				"Same bow, same terms: point the good end away from the residents. Q, then hold the right button or Space, and pull."
+			],
+			"May I have more arrows?": [
+				"Full again. I put Gerald near the top. He likes to go early.",
+				"There you are. Every one of them has promised to do better this time."
+			],
+			"How do I hit the straw?": [
+				"Wait for the ring round its feet. No ring, no straw. That’s the whole of archery, and I’ll thank you not to tell the others.",
+				"Far cursor, long shot. Near cursor, short shot. Your feet stay where they are. Everybody forgets about the feet."
+			],
+			"Could I hunt with this?": [
+				"A rat, if you’ve the whole afternoon and the rat has nowhere to be. They’re blunt on purpose. So was my aunt."
+			]
+		},
 		"quay": {
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
@@ -1224,6 +1263,11 @@
 		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],
 		"warden": ["You weren’t there yesterday.", "Move if you like. I’ve written it down."],
 		"bonesetter": ["If that’s my lunch you’re sitting on.", "Click. There. Much better."],
+		"fletcher": [
+			"Welcome home, Gerald.",
+			"No, you can’t all be first.",
+			"Who bent Maude?"
+		],
 		"drillmaster": ["LOVELY day.", "Closer. They can’t hit you from over there!"],
 		"pathfinder": ["Left. No. The other left.", "Hello, draught."],
 		"raiser": ["Still lit. Good."],

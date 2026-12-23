@@ -1,5 +1,5 @@
 shader_type spatial;
-// A painted human in somebody's own colours (0.57). The figure's picture keeps
+// A painted human in somebody's own colours (0.58). The figure's picture keeps
 // its light, weave and wear; the cloak, hair and skin change hue where its mask
 // says so (tools/painted_masks.py). Everything else is as painted.
 render_mode cull_disabled;

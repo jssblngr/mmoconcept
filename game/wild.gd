@@ -146,9 +146,40 @@ static func distance(e,s) -> float:
 # Back to health and forgetting old grudges, once it is home and quiet.
 static func mend(s):
 	s.health = s.definition.health
+	s.pierced = 0.0
 	s.contributors.clear()
 	s.bites.clear()
 	s.nerve = 0
+
+# An arrow has struck it (encounter.gd provoke), perhaps from beyond where it
+# looks up. No warning now from what fights, and what runs is gone.
+static func provoke(e,s):
+	var k: Dictionary = s.definition
+	var from: Vector2 = e.motion.point
+	match k.habit:
+		"herd": startle(e,s,from)
+		"flock": flush(e,s,from)
+		"wary": bolt(e,s,from)
+		"prowler": slip_away(e,s,from)
+		"guardian","lunger":
+			s.nerve = 9
+			if s.mood not in [WIND,CHARGE,DAZED]:
+				turn_to(s,WIND)
+				s.alert = true
+				s.cooldown = k.wake_delay
+				e.log_event("The %s comes for you." % k.name)
+		"stalker":
+			if s.mood not in [RING,ROUT]:
+				var pack := mates(e,s)
+				for m in pack:
+					if m.mood in [CREEP,POUNCE,EAT]:
+						turn_to(m,LOOK)
+				close_in(e,s,pack)
+		"lure":
+			s.alert = false
+			turn_to(s,HIDDEN)
+			s.point = s.den
+			e.log_event("The light goes out.")
 
 # ------------------------------------------------------------ the day
 
@@ -222,7 +253,7 @@ static func herd(e,s,dt: float):
 	match s.mood:
 		CALM,LOOK:
 			var from = threat(e,s,k.flee_radius)
-			if k.bites and s.health<k.health and d<3.5 and s.nerve<1:
+			if k.bites and s.hurt() and d<3.5 and s.nerve<1:
 				s.nerve = 1
 				turn_to(s,WIND)
 				s.alert = true
@@ -252,7 +283,7 @@ static func herd(e,s,dt: float):
 				s.pose = Pose.EASY
 				go(e,s,s.den,k.return_speed,dt)
 				return
-			if s.since>30 and s.health<k.health:
+			if s.since>30 and s.hurt():
 				mend(s)
 			graze(e,s,dt,Pose.FEED)
 		BOLT:
@@ -444,11 +475,7 @@ static func wary(e,s,dt: float):
 					return
 			var from = threat(e,s,k.flee_radius)
 			if from!=null:
-				for m in mates(e,s):
-					if m.mood not in [BOLT,HIDDEN]:
-						turn_to(m,BOLT)
-						m.since = -roll(m)*.5 if m!=s else 0.0
-				alarm(e,s,from)
+				bolt(e,s,from)
 				return
 			if d<k.watch_radius*loud(e.motion.velocity.length()):
 				s.facing = s.point.direction_to(e.motion.point)
@@ -464,9 +491,16 @@ static func wary(e,s,dt: float):
 				if s.since>4:
 					turn_to(s,CALM)
 				return
-			if s.since>20 and s.health<k.health:
+			if s.since>20 and s.hurt():
 				mend(s)
 			graze(e,s,dt,Pose.REST if k.shore>0 else Pose.FEED)
+
+static func bolt(e,s,from: Vector2):
+	for m in mates(e,s):
+		if m.mood not in [BOLT,HIDDEN]:
+			turn_to(m,BOLT)
+			m.since = -roll(m)*.5 if m!=s else 0.0
+	alarm(e,s,from)
 
 # ------------------------------------------------------------ foxes
 
@@ -497,12 +531,7 @@ static func prowler(e,s,dt: float):
 	var d := distance(e,s)
 	var pace: float = e.motion.velocity.length()
 	if s.mood in [CALM,LOOK,CREEP,EAT] and threat(e,s,k.flee_radius)!=null:
-		var from: Vector2 = threat(e,s,k.flee_radius)
-		s.aim = way_out(e,s,from.direction_to(s.point),26,k.flee_leash)
-		s.fled = from
-		s.quarry_place = -1
-		turn_to(s,BOLT)
-		alarm(e,s,from)
+		slip_away(e,s,threat(e,s,k.flee_radius))
 	match s.mood:
 		BOLT:
 			s.pose = Pose.EASY
@@ -551,7 +580,7 @@ static func prowler(e,s,dt: float):
 				if s.since>3:
 					turn_to(s,CALM)
 				return
-			if s.since>20 and s.health<k.health:
+			if s.since>20 and s.hurt():
 				mend(s)
 			if s.since>6 and int(s.clock*2)!=int((s.clock-dt)*2):
 				var m = prey(e,s,k.hunt_radius)
@@ -560,6 +589,13 @@ static func prowler(e,s,dt: float):
 					turn_to(s,CREEP)
 					return
 			roam_about(e,s,dt)
+
+static func slip_away(e,s,from: Vector2):
+	s.aim = way_out(e,s,from.direction_to(s.point),26,s.definition.flee_leash)
+	s.fled = from
+	s.quarry_place = -1
+	turn_to(s,BOLT)
+	alarm(e,s,from)
 
 # A trot round its ground, from one far corner to another.
 static func roam_about(e,s,dt: float):
@@ -620,7 +656,7 @@ static func guardian(e,s,dt: float):
 				s.pose = Pose.EASY
 				go(e,s,s.den,k.return_speed,dt)
 				return
-			if s.since>16 and s.health<k.health:
+			if s.since>16 and s.hurt():
 				mend(s)
 				s.felt = s.health
 			graze(e,s,dt,Pose.FEED)
@@ -688,7 +724,7 @@ static func charging(e,s,dt: float):
 							s.alert = false
 							turn_to(s,CALM)
 							e.log_event("The %s has made its point." % k.name)
-						elif s.health<k.health or d<k.warn_radius:
+						elif s.hurt() or d<k.warn_radius:
 							s.facing = s.point.direction_to(e.motion.point)
 							turn_to(s,WIND)
 						else:
@@ -702,7 +738,7 @@ static func lunger(e,s,dt: float):
 	if s.mood in [WIND,CHARGE,DAZED]:
 		charging(e,s,dt)
 		return
-	if d<k.aggro_radius*loud(e.motion.velocity.length()) or (s.health<k.health and d<k.give_up_distance*.75):
+	if d<k.aggro_radius*loud(e.motion.velocity.length()) or (s.hurt() and d<k.give_up_distance*.75):
 		turn_to(s,WIND)
 		s.alert = true
 		s.cooldown = k.wake_delay
@@ -716,7 +752,7 @@ static func lunger(e,s,dt: float):
 			go(e,s,s.home,k.return_speed*2.4,dt)
 		return
 	s.pose = Pose.HIDE
-	if s.since>10 and s.health<k.health:
+	if s.since>10 and s.hurt():
 		mend(s)
 	# At night they sit up and sing to each other.
 	if by_night(e.roster.hour) and fposmod(e.roster.clock+s.id%11,8.0)<1.6:
@@ -765,7 +801,7 @@ static func stalker(e,s,dt: float):
 			var hurt: bool = e.player.health<e.player.vitality*.5
 			var gathered: int = pack.filter(func(m): return m.point.distance_to(e.motion.point)<ring*1.7).size()
 			# They try you when they are all there, or you run, stumble or bleed.
-			if s.health<k.health or d<k.aggro_radius*.6 or (gathered>=mini(3,pack.size()) and (s.since>9 or (s.since>3 and (hurt or pace>4.5)))):
+			if s.hurt() or d<k.aggro_radius*.6 or (gathered>=mini(3,pack.size()) and (s.since>9 or (s.since>3 and (hurt or pace>4.5)))):
 				close_in(e,s,pack)
 		RING:
 			s.alert = true
@@ -795,14 +831,14 @@ static func stalker(e,s,dt: float):
 		CREEP,POUNCE,EAT:
 			chase_deer(e,s,dt,d)
 		_:
-			if d<k.watch_radius*loud(pace) or (s.health<k.health and d<k.give_up_distance):
+			if d<k.watch_radius*loud(pace) or (s.hurt() and d<k.give_up_distance):
 				for m in pack:
 					if m.mood in [CALM,LOOK,CREEP,POUNCE,EAT] and m.point.distance_to(s.point)<k.call_radius:
 						turn_to(m,SHADOW)
 						m.home = m.den
 				e.log_event("Something is keeping pace with you.")
 				return
-			if s.since>18 and s.health<k.health:
+			if s.since>18 and s.hurt():
 				mend(s)
 			# A howl goes round at night.
 			if by_night(e.roster.hour):

@@ -1,4 +1,4 @@
-"""Where a painted human's cloak, hair and skin are, so residents can differ (0.57).
+"""Where a painted human's cloak, hair and skin are, so residents can differ (0.58).
 
     python3 tools/painted_masks.py game/art/painted human_m human_f
 

@@ -26,8 +26,10 @@ const COLUMNS := [
 			["Esc","Close or stop. Then this"],
 			["5","Mend yourself, as a Healer"],
 			["1 – 9","Choose, in a conversation"],
-			["F","Light your torch, or not"],
-			["Shift + F","Torch to the other hand"],
+			["F","Your torch. Shift: other hand"],
+			["Right click","Hold to turn, or aim a bow"],
+			["Space","The same"],
+			["Q","Take up your bow, or not"],
 			["B","Where am I?"],
 		]],
 		["Windows",[
@@ -73,7 +75,7 @@ const COLUMNS := [
 		]],
 	],
 ]
-const LINE := 21.0           # one key
+const LINE := 20.0           # one key
 const CAPS := 96.0           # room for the key itself
 var coast
 var page := "settings"

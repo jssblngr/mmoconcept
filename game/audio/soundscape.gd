@@ -405,6 +405,7 @@ func observe(dt: float):
 	creatures(f)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
+	arrows(f)
 	resolve(f)
 	interface()
 	update_care(dt)
@@ -417,6 +418,16 @@ func update_beds(dt: float):
 		var bed = beds[id]
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
 		bed.player.volume_db = library[id].volume_db+linear_to_db(maxf(bed.gain,.0001))
+
+# A string let go, and an arrow going into straw (archery.gd noise).
+func arrows(f):
+	if settle<=0:
+		for sound in f.archery.noises:
+			if sound[0]=="loose":
+				play("miss",at(sound[1],1.1))
+			else:
+				play("hit",at(sound[1],1.1),-9.0)
+	f.archery.noises.clear()
 
 func creatures(f):
 	# Only those that are up (0.48). One that has just come in sight makes no

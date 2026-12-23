@@ -56,6 +56,7 @@ var sites := []          # parts of shared discoveries: {tile, name, site, part,
 var seams := []          # ways down and back up: {tile, name, to, at, in, r, shift}
 var open_sites := {}
 var gates := []          # guarded gates (toll.gd): {tile, name, gate, at, along, half}
+var targets := []        # training targets (archery.gd): {tile, name, at}
 const SITES := ["lagoon"]
 var regions := []        # {tile, name, region, at}
 var arrivals := []       # {tile, name, at}
@@ -186,6 +187,8 @@ func _load_index(path: String) -> bool:
 	join_seams()
 	for d in idx.get("gates",[]):
 		gates.append(gate_from(Vector2i(int(d.tile[0]),int(d.tile[1])),d))
+	for d in idx.get("targets",[]):
+		targets.append({"tile":Vector2i(int(d.tile[0]),int(d.tile[1])),"name":str(d.get("name","")),"at":point(d.get("at"))})
 	return true
 
 # ------------------------------------------------------------ under the ground
@@ -277,7 +280,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates","targets"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -371,6 +374,8 @@ func add(key: Vector2i,data: Dictionary):
 		seams.append(read_seam(key,d))
 	for d in data.get("gates",[]):
 		gates.append(gate_from(key,d))
+	for d in data.get("targets",[]):
+		targets.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
 func _build_tile_collision(tile: Tile):
@@ -863,6 +868,9 @@ func check() -> Array[String]:
 		for side in [-1,1]:
 			if not blocked(g.at+across*side*g.half):
 				found.append('%s can be walked round: its %s end is on open ground. Make it wider, or move it to where the road is narrow.' % [where,"left" if side>0 else "right"])
+	for d in targets:
+		if blocked(d.at):
+			found.append('%s, training target "%s" stands on water or cliff. Move it onto open ground.' % [label(d.tile),d.name])
 	if not tiled():
 		found.append("world/tiles: no tile has a font marker, so there is nowhere to rest or return to. Put one font marker in the town square.")
 	else:

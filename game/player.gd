@@ -25,6 +25,7 @@ var vitality := MAX_HEALTH
 var miss := MISS_CHANCE
 var dodge := 0.0
 var bonus_hit := 0.0
+var quick := 0.0          # how much sooner than anyone they draw a bow (archery.gd)
 var regen := 0.0
 var spirit_max := 100.0
 var spirit_rate := 4.0

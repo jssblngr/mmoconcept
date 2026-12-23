@@ -1,5 +1,5 @@
 # One skinned mesh per character, merged from named pieces and dyed by palette.
-# Since 0.57 only residents who are not human are made this way: travellers, and
+# Since 0.58 only residents who are not human are made this way: travellers, and
 # human residents, are painted (painted.gd).
 # tools/characters.py builds the pieces. Each vertex carries its colour slot
 # and a shade in UV2, so skin, hair and every dye are separate colours.

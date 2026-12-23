@@ -1,4 +1,4 @@
-# The passage from the mainland (0.57), played through from the bunk to the
+# The passage from the mainland (0.58), played through from the bunk to the
 # pier on the real coast scene: every door on foot, every choice, five rats with
 # the dagger, the sleep, the review and the gangway. Then the parts that must
 # not trust anybody: what a save or a client may claim.
@@ -149,7 +149,7 @@ func served():
 	check(book.body=="zo_m" and book.blade=="Dagger" and book.glints==Wardrobe.CAPTAINS_PAY,"as they landed")
 	check(w.people.Mara.fight.motion.point.distance_to(Plan.ASHORE)<3,"on the pier")
 	var row: Array = w.snapshot()[1].Mara
-	check(row[25]=="zo_m" and row[29]==true,"seen as a zo with a dagger")
+	check(row[25]=="zo_m" and row[33]==true,"seen as a zo with a dagger")
 	w.action(w.people.Mara,1,"body","","elf_f")
 	check(book.body=="zo_m","for good")
 
@@ -418,6 +418,26 @@ func solo():
 	await scene_changed
 	scene = current_scene
 	check(scene.voyage==null and scene.book.body=="dwarf_m" and scene.hero.painted=="dwarf_m" and scene.hero.weapon=="Dagger","the same dwarf next time")
+	# Sailing in again (N) with a bow in hand: it stays ashore, and so does the
+	# captain's pay.
+	scene.book.visits.append(scene.fight.archery.LOAN)
+	scene.book.take_bow(true)
+	scene.refresh()
+	check(scene.hero.bow!=null,"a bow in hand")
+	var purse: int = scene.book.glints
+	var n := InputEventKey.new()
+	n.keycode = KEY_N
+	n.pressed = true
+	scene._unhandled_input(n)
+	v = scene.voyage
+	check(v!=null and scene.hero.bow==null and not scene.fight.archery.bow,"no bow aboard")
+	scene.refresh()
+	for i in 20: await physics_frame
+	check(scene.hero.body=="cloaked","hooded again")
+	scene.land_as("fen_f")
+	check(scene.voyage==null and scene.book.body=="fen_f" and scene.hero.painted=="fen_f" and scene.book.glints==purse,"ashore as a fen, not paid twice")
+	check(not scene.fight.archery.bow and scene.fight.archery.LOAN in scene.book.visits,"the bow still theirs to take up")
+	v = null
 	Engine.time_scale = 1
 	unload_current_scene()
 	await process_frame

@@ -1,6 +1,6 @@
 extends Node3D
 
-# The passage from the mainland (0.57): where every new traveller begins. They
+# The passage from the mainland (0.58): where every new traveller begins. They
 # wake aboard the packet Marigold in a hooded cloak that hides who they are,
 # find that out room by room, earn a dagger and a few glints, and step off at
 # Pebblewick as themselves.
@@ -133,6 +133,12 @@ func begin(owner_coast,at: Dictionary):
 	motion.map = plan
 	motion.passes = {}
 	fight = Encounter.new(motion,false)
+	# No bow aboard: whoever sails again puts theirs away.
+	fight.archery = preload("res://archery.gd").new()
+	if home_fight.archery:
+		home_fight.archery.take_up(false)
+		coast.hero.show_bow(false)
+		coast.sights.lines.clear_surfaces()
 	fight.defeated.connect(func(_kind,_at): caught())
 	fight.player.facing = Vector2(0,1)
 	coast.motion = motion

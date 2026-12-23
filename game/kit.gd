@@ -42,7 +42,7 @@ static func equip(actor,what: String):
 	var at := Vector3(rest.origin.x,top-.115*(top-rest.origin.y)/.27,rest.origin.z)
 	var lean := Basis()
 	if SKULL.has(actor.body):
-		# Painted heads (0.57) stand forward of their bone, and the hair draws in
+		# Painted heads (0.58) stand forward of their bone, and the hair draws in
 		# as it does under a hood.
 		at = SKULL[actor.body]
 		var tuck := outfit.find_blend_shape_by_name("HoodTuck")

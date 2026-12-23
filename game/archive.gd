@@ -78,7 +78,7 @@ func valid(d,items,subjects) -> bool:
 				return false
 	if d.has("body") and not d.body is String:
 		return false
-	# Still aboard ship, what they carry, and who a hooded one is (0.57). Missing
+	# Still aboard ship, what they carry, and who a hooded one is (0.58). Missing
 	# means ashore, a sword and nobody. What a passage says is read with care
 	# (wardrobe.gd passage), so a spoiled one never loses the traveller.
 	if d.has("voyage") and not d.voyage is Dictionary:

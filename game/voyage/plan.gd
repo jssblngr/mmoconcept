@@ -1,6 +1,6 @@
 extends RefCounted
 
-# The packet Marigold (0.57): her decks as somewhere to walk. It answers the
+# The packet Marigold (0.58): her decks as somewhere to walk. It answers the
 # questions motion.gd asks of a map (world/map.gd), so walking, floors and
 # walls aboard work as they do ashore.
 #
@@ -183,7 +183,7 @@ const STOOD := [Vector3(-5.4,2.5,.45),Vector3(-4.45,2.62,.42),Vector3(5.6,-.35,.
 const TRUNKS := [Vector3(-3.35,17.5,.42),Vector3(4.05,17.3,.42)]     # the crew's
 const MAIN_HATCH := Rect2(-1.8,2.4,3.6,3.3)
 const WINDLASS := Rect2(-.7,18.9,1.4,.8)
-# Which washroom somebody uses is who they are (creator, 0.57): the same things
+# Which washroom somebody uses is who they are (creator, 0.58): the same things
 # in each, this far along from its west wall.
 const WASHROOMS := {"men": "m", "women": "f"}
 const SHELVES := Rect2(2.5,9.03,3.0,.45)   # the barber's

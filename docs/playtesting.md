@@ -29,7 +29,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 6409ade · character | “Still a great improvement and definitely moving in the right direction!” |
 | 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
 | 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
-| 0.57 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
+| 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1335,7 +1335,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.57 · The passage
+## 0.58 · The passage
 
 `tests/voyage.gd` plays the whole crossing by steering, as a player would: both washrooms, every people, the barber, the captain, five rats, sleep, port, changing sex and people there, and the gangway. It also checks every shut door, all three floors, that leaving partway and coming back works, and that each room keeps its open floor.
 
@@ -1352,13 +1352,69 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Linux results.** Godot 4.7.2, all with no failures: the seven core suites, `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh`, voyage, accounts, sharing, select, wire, system, identity, departure, content, delivery, satchel, teachers, training, untraining, creatures, wild, balance, care, danger, night, group, raising, ways, workshop, chunking, water, landscape, signs, atlas, landmarks, lagoon, granary, mayors_house, tavern, toll, muse, folk, hands, hearths, forge, felling, fishing, hive, hive_fights, pace and leaks. Tests that name the version, protocol, archive or the old human were brought up to date. The online client still reports the known shutdown warnings. `hands` has a limit of 0.3 ms that both this version and 0.56 miss now and then when the machine is busy. `crowd` needs a display and was not measured.
 
+**Again on the merge with the archery yard of 0.57,** no failures in the seven core suites, `life.sh`, `shared.sh`, `online.sh`, archery, voyage, night, hands, content, chunking, select, wire, accounts, sharing, delivery, satchel, system, identity, departure, teachers, training, untraining, creatures, wild, atlas, landmarks, signs, tavern, care, danger, group, folk, raising, ways, balance, hive, toll and muse. Fishing, felling and the forge were last run just before it. The bow was looked at in a painted traveller's hands, at rest, running and drawn. Sailing in again puts it away.
+
 **Renders inspected** (software drawing, not the Mac), at play zoom: each room, both stairs, the hold with rats in it, the deck at sea and in port, the gangway, the sleep picture, and the conversations.
 
 **Two faults found by looking and testing, both from painted figures becoming real bodies, both fixed.** The soldiers' helmets sat behind the painted heads. A painted traveller kept the sword in the same hand as a fishing rod, axe or hammer and did not raise the arm. `tests/hands.gd` now looks for the blade itself.
 
 **Failing before this work too,** and not touched: relief, walls, west and expedition.
 
-**Mac check.** The [route](project-status.md#057--the-passage-to-pebblewick--23-december). Frame rate on deck and in the mess, steering indoors, and going through doorways are what a Linux machine can't judge.
+**Mac check.** The [route](project-status.md#058--the-passage-to-pebblewick--23-december). Frame rate on deck and in the mess, steering indoors, and going through doorways are what a Linux machine can't judge.
+
+## 0.57 · The archery yard
+
+**Change.** Straw targets and a fletcher in the Fighter's Yard, a practice bow that anybody may borrow, the bow online, and a bolder ring round what would be hit. Version 0.57.0, protocol 48. [Status](project-status.md) · [How it works](technical-architecture.md#057--the-bow-online) · [Decisions](decisions.md#057--the-archery-yard).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | What is new in it |
+| --- | --- |
+| `tests/archery.gd` | 199 checks, from 117. Every target can be hit from the open ground beside Linnet and is missed by a shot that falls short or goes wide. A creature in front of the straw is met first. Nineteen practice arrows take nothing off a creature and it still comes; the twentieth makes one blow. Travellers, Fighters and Healers are all lent the bow. It shares the hands with a torch and a moonstone. On the server: no loan no bow, a lost packet loses no shot, a lowered bow keeps its arrow, a link gone quiet lowers it, and claiming a full draw or hammering the button gains nothing. A blunt arrow never draws a creature off somebody else. A client's own guess agrees with the server through delay and loss. |
+| `tools/shared.sh` | Two real clients and a server. Mara borrows a bow, draws it and hits the farthest target, by the server's word. Thorn sees it drawn and sees it hit the same target. After a restart the loan is remembered. |
+| `wire`, `chunking` | The owner's view holds one more number, the pace of the draw. Protocol 48. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, settlement, replay, respawn), `life.sh`, `shared.sh`, `online.sh`, accounts, sharing, select, chat, wire, archery, balance, content, training, teachers, untraining, first_ranks, outlook, system, landmarks, danger, care, satchel, moonstone, creatures, wild, facing, forge, folk, workshop, chunking, delivery, smooth, group, roads, signs, hearths, night, doorway, landscape, felling, fishing, granary, hands, hive, hive_fights, leaks, draw, identity, lagoon, mayors_house, muse, pace, raising, tavern, toll, water, ways, departure, atlas and fauna_art. The same seven, `life.sh`, `shared.sh`, `online.sh` and select also passed just before it.
+
+**Failing as before:** `relief` (18), `walls` (5) and `expedition` (9), the same on an untouched copy, and `west`, which now counts one more resident it can't walk to, as it does for everybody: it expects a map of 19 by 19 tiles.
+
+**A poor connection.** `shared.sh` also passes through 40 ms of delay, 10 ms of jitter and 1% loss (`NETEM="40 10 0.01"`).
+
+**A fault found and mended on the way.** The targets first shared their shapes through a static variable, which kept every script alive when the game closed. `shared.sh` caught it. Each target makes its own now.
+
+**Looked at in renders:** the yard, the pale ring and the orange one by day and at night, the ring round a bristleback on grass, the arrow in the straw, somebody else drawing and shooting, Linnet's conversation, the Keys page and the F9 list. The first ring was too thin to see on bare earth at play zoom, so it was made bolder. To make most of them again, run `tests/archery_views.gd`.
+
+**Still for the Mac:** how it feels online, the sounds, and whether somebody new finds out what to do from Linnet alone.
+
+## 0.56 · A bow to try
+
+**Change.** A solo trial of a bow, turning on the spot, and longer notice distances for some creatures. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--a-bow-to-try) · [Decisions](decisions.md#056--a-bow-to-try).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/archery.gd` | A runner stops dead, turns from the cursor and runs on after. Empty hands only turn. The arrow comes down where the line said. The pull is measured from the traveller wherever the button went down, with the view level or lifted. The line grows all the way in the time it should, flicking the cursor away does not draw the bow, and Aim draws it sooner. Too soon, winded or out of arrows, nothing flies. Never more than 9 metres. Something solid stops it. Two arrows are one blow. A kill counts as the sword's does. Every sort of creature that is struck answers. No server or client encounter has a bow, and nothing of it is kept with the traveller. The mouse, Space, Q, Esc and R in the real scene, and the whole of a chase: running with the cursor ahead, stopping, shooting behind and running on. |
+
+**Before the change,** on an untouched copy: route, combat, traveler, hunt, settlement, replay, respawn, `life.sh`, balance, creatures, content, wild, system, danger, facing, hive and ways passed.
+
+**All passing after it:** those, with care, satchel, moonstone, night, landmarks, training, hands, hive_fights, select, `shared.sh` and `online.sh`.
+
+**Two checks were changed on purpose.** `combat` looked for a bristleback waking at 6 metres, and now looks at 8.5. In `replay` the trace that uses today's notice distance has a new digest; the two older traces are identical. The new code with the old creature numbers gives all three old digests, so fighting with a sword is unchanged.
+
+**`tests/west.gd` fails, and did before this change,** with the same failures on an untouched copy but for one count inside one message. It expects 361 tiles and finds 9.
+
+**Roads.** `tests/danger.gd` runs four roads without fighting. One more den notices you on the way to Moonpool and one more in South Farms. Bites on the way come to about what they did.
+
+**Looked at in renders:** the line, the marked creature, an arrow in flight, the bow carried, running and drawn, the grey line and the Keys page. To make the pictures again, run `tests/archery_views.gd`.
+
+**First playtest on the Mac, 23 December: "feels GREAT!"** With two requests: strength measured from the character, and a draw time that training shortens. [What changed](project-status.md).
+
+**Checked after that change:** route, combat, traveler, hunt, settlement, replay, respawn, `life.sh`, archery (now 117 checks), balance, content, training, teachers, outlook, system, danger, care, satchel, moonstone, creatures, wild, facing, forge, select, `shared.sh` and `online.sh` pass. All but creatures, wild, facing, danger, care, satchel, moonstone, forge, system, select, `shared.sh` and `online.sh` were also run just before it. Putting the two old faults back makes three of the new checks fail, as they should.
+
+**A mistake in the first round, put right.** A headless window has no cursor: it always answers from the top left corner. The chase check therefore ran with the cursor there, and not ahead of the runner as this page implied. It now uses a cursor the test moves (`cursor` in [coast.gd](../game/coast.gd)), and passes.
+
+**Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
 ## 0.56 · The System window
 
@@ -1599,7 +1655,7 @@ Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0
 
 ## Painted travellers
 
-Linux results for the [fourteen painted characters](traveler.md#painted-travellers--everyones-body-since-057), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
+Linux results for the [fourteen painted characters](traveler.md#painted-travellers--everyones-body-since-058), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
 
 - **Suites.** Route, combat, traveler, hunt, replay, respawn, character studio, accounts, sharing, select, facing, leaks, moonstone, care, creatures and group report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Route now presses N through the whole cast. Character studio checks each figure's clips, sword reach, props, feet and arm layers, and that switching looks leaves nothing behind.
 - **In the real game.** All fourteen were reached with key presses. A switch took 11 to 19 ms. The scene drew about 263,000 primitives in 142 calls, against 313,000 in 150 with the previous default figure. Texture memory rose by about 8 MB and did not build up. The sword trail, healing glow and satchel mirror were inspected in renders.

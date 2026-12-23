@@ -62,6 +62,7 @@ var helper
 var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
+var sights       # archery_view.gd, a bow's line and everybody's arrows
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -82,7 +83,7 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
-# The passage from the mainland (0.57, voyage/voyage.gd): while a new traveller
+# The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
 var voyage
 # What people are doing nearby. Solo play runs the works (making/hands.gd); a
@@ -218,6 +219,11 @@ func _ready():
 	hint.position.y -= 76
 	info.position = Vector2(20,132)
 	fight.defeated.connect(reward)
+	fight.archery = preload("res://archery.gd").new()
+	fight.archery.foreseen = net!=null
+	sights = preload("res://archery_view.gd").new()
+	sights.name = "Sights"
+	add_child(sights)
 	if not serving:
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
@@ -259,7 +265,7 @@ func _ready():
 			book.voyage = {}
 		elif book.fresh:
 			book.voyage = Wardrobe.embark()
-		# Who they became on the way over (0.57).
+		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
@@ -421,7 +427,42 @@ func take_torch(hand: String):
 		fight.log_event(book.torch_line())
 		persist()
 
+# Q takes up the practice bow, once Linnet has lent one (services.gd), or puts
+# it away. The server decides online, as it does for a torch.
+func toggle_bow():
+	if fight.player.health<=0 or stage.at_it:
+		return
+	var out: bool = not fight.archery.bow
+	if net:
+		net.send("bow","","on" if out else "off")
+		return
+	if out and fight.archery.LOAN not in book.visits:
+		fight.log_event(Content.hint("no_bow"))
+		return
+	var ready_: bool = book.stone
+	if book.take_bow(out):
+		if ready_ and not book.stone:
+			stop()
+		refresh()
+		fight.log_event(book.bow_line())
+		persist()
+
+# The right button or Space, held: stop dead and turn away from the cursor.
+# Steering stays on, so whoever was running runs on when it is let go.
+func take_aim():
+	if (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible):
+		return
+	tending = false
+	fight.care.release()
+	fight.archery.begin(fight)
+
+func let_go():
+	if fight.archery:
+		fight.archery.release(fight)
+
 func stop():
+	if fight.archery:
+		fight.archery.lower()
 	if net and net.online and fight.care.self_active:
 		net.send("halt")
 	fight.care.release()
@@ -477,8 +518,11 @@ func _unhandled_input(event):
 						return
 				following = not following and fight.player.health>0
 				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
+			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
+	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT or event is InputEventKey and event.keycode==KEY_SPACE) and not event.pressed:
+		let_go()
 	if event is InputEventMagnifyGesture:
 		zoom /= event.factor
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -487,7 +531,8 @@ func _unhandled_input(event):
 				# Whatever is open or under way ends. With nothing left to end,
 				# it is the way to the System window.
 				var idle: bool = not (stage.at_it or talk.visible or panel.visible or system.visible or following
-					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3)
+					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3
+					or (fight.archery and fight.archery.aiming))
 				if stage.at_it and not talk.visible and not panel.visible and not system.visible:
 					work("leave")
 				talk.hide()
@@ -511,6 +556,10 @@ func _unhandled_input(event):
 				else:
 					talk.pick(event.keycode-KEY_0)
 			KEY_E: interact()
+			KEY_SPACE: take_aim()
+			KEY_Q:
+				if not event.is_command_or_control_pressed():
+					toggle_bow()
 			KEY_V: turn_view()
 			KEY_F:
 				if not event.is_command_or_control_pressed():
@@ -803,13 +852,22 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 			heading = lifted
 	return heading
 
+# A headless window has no cursor of its own, so tests answer for it.
+func cursor() -> Vector2:
+	return get_viewport().get_mouse_position()
+
+# How far the cursor is from the traveller on the screen. They stand at its
+# middle, except where the view is lifted (vista.gd).
+func from_hero() -> float:
+	return cursor().distance_to(camera.unproject_position(hero.position+Vector3.UP*.85))
+
 func _physics_process(dt: float):
 	if voyage:
 		voyage.step(dt)
 		return
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
-	var offset := viewport.get_mouse_position()-size*.5
+	var offset := cursor()-size*.5
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
 	if net:
@@ -823,6 +881,9 @@ func _physics_process(dt: float):
 		var hp: float = fight.player.health
 		var balance: float = fight.player.balance
 		var facing: Vector2 = fight.player.facing
+		if fight.archery.aiming:
+			fight.archery.point(fight,heading,from_hero()/size.y)
+			heading = Vector2.ZERO
 		fight.step(heading,following,dt)
 		motion.carry(making.tow("")*dt)
 		make(heading)
@@ -871,6 +932,8 @@ func work(key: String):
 		net.send("work",stage.id(),key)
 	elif making.ask("",stage.id(),key):
 		tending = false
+		book.stow_bow()
+		hero.show_bow(false)
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
@@ -1051,6 +1114,8 @@ func present(travel: Vector2, dt: float):
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
 	age += dt
+	hero.bow_drawn = fight.archery.shown()
+	hero.bow_loaded = fight.archery.arrows>0
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()
@@ -1090,6 +1155,8 @@ func sync_view():
 		# Arriving, respawning or travelling: appear there rather than slide.
 		hero.reset_physics_interpolation()
 	place_camera(hero.position)
+	if sights:
+		sights.advance(fight,camera,zoom)
 
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
@@ -1219,6 +1286,7 @@ func refresh():
 	panel.actor.arm(book.blade)
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
+	hero.show_bow(fight.archery.bow)
 	panel.refresh(book)
 	dock.queue_redraw()
 	# Room again: what was left behind may be worth another try.
@@ -1291,7 +1359,12 @@ func reset(wipe: bool):
 	bundles.clear()
 	motion.storey = 0
 	motion.point = motion.START
+	var archery = fight.archery
 	fight = Encounter.new(motion)
+	archery.drop()
+	archery.spent.clear()
+	archery.fill()
+	fight.archery = archery
 	if get_tree().current_scene==self:
 		fight.populate()
 	fight.defeated.connect(reward)
@@ -1302,6 +1375,7 @@ func reset(wipe: bool):
 		put_away(place)
 	if wipe:
 		var path := book.file if book.file else save_path
+		book.stow_bow()
 		book = Wardrobe.new()
 		book.bind(fight)
 		book.file = path

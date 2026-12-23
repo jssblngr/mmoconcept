@@ -92,7 +92,7 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 - **Conditions.** `requires` can hold `company` (how many other travellers must stand within 6 m), `standing` (hidden combat standing), `carrying` (an item id that must be in the satchel), or `trained_with` (a teacher id) with `trained_ranks`. A teacher with a condition needs `lines.refuse`: what they say instead of teaching. Don't state the rule in it.
 - **The champion (0.48).** `champion` in teachers.json names the resident who makes Fighters and holds his words: the `ranks` a Traveller completes first, `before` a first hunt, `not_yet` after it, the `terms`, the `welcome` and its log line `joined`, a line for a `healer`, `travellers`, a list of `[ranks completed, "words"]` ending at `ranks`, and `grown`, a list of `[combat standing, "words"]` from 0 up that he says to Fighters as they grow. No digits. The `joined` news in voices.json lets other residents mention a new Fighter. `wears` in residents.json dresses a resident in things from items.json; with a `Shirt` they carry a sword as travellers do.
 - **Caps.** `caps` gives a skill's most ranks, for example `{"Pathfinding": 6}`.
-- **Numbers of a skill.** Under `"ranks"`, what the first rank adds and, for most skills, the `_limit` that later ranks lean toward but never pass ([curve](economy.md#every-rank-helps-each-a-little-less)). Dodge, Force, Fury and Houndlore use their limits too. Under `"standing"`, its weight.
+- **Numbers of a skill.** Under `"ranks"`, what the first rank adds and, for most skills, the `_limit` that later ranks lean toward but never pass ([curve](economy.md#every-rank-helps-each-a-little-less)). Dodge, Force, Fury and Houndlore use their limits too. Aim’s `draw` is how much sooner a rank draws a bow ([trial](decisions.md#056--a-bow-to-try)): at a `draw_limit` of 1, never twice as fast. Under `"standing"`, its weight.
 - **Raising and untraining.** `raising` (depths, Spirit cost, the words to Healer and fallen, and since 0.48 what a raise teaches: `learn_light` is the part of the creature's lesson for a blow no harder than `light`, all of it from `learn_whole`) and `untraining` (who unteaches, the share lost, the price, every line).
 - **The ledger words.** The ledger's words (*Fresh materials, Begun, Well along, Last lesson, Spent, Mastered*) are in [wardrobe.gd](../game/wardrobe.gd) `BANDS`; changing how many there are needs a programmer.
 
@@ -125,7 +125,7 @@ The server reads its own copy and decides. Changing the file on a client only ch
 
 ## The passage
 
-Since 0.57 **voyage.json** holds everything said aboard the Marigold, how many `rats` the captain wants (1 to 12) and what she `pay`s. The `about` line at its top explains each part. `{captain}`, `{rats}` and the like are filled in. Leave `<joke>`, `<people>` and `<who>` where they are: the game fills those. `people` needs all seven, because they are the choices a traveller has.
+Since 0.58 **voyage.json** holds everything said aboard the Marigold, how many `rats` the captain wants (1 to 12) and what she `pay`s. The `about` line at its top explains each part. `{captain}`, `{rats}` and the like are filled in. Leave `<joke>`, `<people>` and `<who>` where they are: the game fills those. `people` needs all seven, because they are the choices a traveller has.
 
 `tests/content.gd` names anything missing. `tests/voyage.gd` plays the crossing.
 

@@ -764,7 +764,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
-## 0.57 · The passage to Pebblewick
+## 0.58 · The passage to Pebblewick
 
 ### Creator direction
 
@@ -779,7 +779,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 ### Choices made in answering it (prototype tuning)
 
 - **You sail alone, online too.** Nobody else is aboard, so nobody blocks a doorway or sees you undecided. The cost is that friends can't make the crossing together. They meet on the pier.
-- **The crossing runs on the player's computer.** The server is told how far they are, only as a bookmark, and doesn't trust it. A cheat could skip the rats and would gain nothing: everyone gets the same dagger and four glints, once. [Why that is safe](technical-architecture.md#057--the-passage).
+- **The crossing runs on the player's computer.** The server is told how far they are, only as a bookmark, and doesn't trust it. A cheat could skip the rats and would gain nothing: everyone gets the same dagger and four glints, once. [Why that is safe](technical-architecture.md#058--the-passage).
 - **The dagger is a picture for now.** It hits like the old sword. Making it weaker would change every early fight, so it waits for a decision about weapons.
 - **Falling to the rats costs nothing aboard.** You get up again beside the hatch with full Health.
 - **Earlier travellers don't sail.** They keep everything and become the nearest painted figure. `sail NAME` lets the host offer the crossing.
@@ -791,6 +791,72 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - Clothes that show on painted figures. The smallest experiment is one figure with a removable cape or shirt.
 - A weaker dagger, and the first sword as something to earn.
 
+## 0.57 · The archery yard
+
+**Creator decisions, 23 December.**
+
+- Training targets stand in the fighters' yard, and somebody there gives a training bow and free ammo.
+- Anyone can use the training bow. It does nearly no damage to a real creature.
+- A target in reach gets the circle that creatures get.
+- How real bows and equipment are come by is specified later.
+- Merge once the yard is in, for players to try.
+
+**Choices made in building it,** open to change.
+
+- **One twentieth of a blow an arrow.** A whole quiver is one sword blow, for twenty swings' worth of Balance. It can fell a rat, slowly, and nothing worth hunting.
+- **A creature hit by a blunt arrow still comes.** So the bow can get you hurt, and can pull a creature about. It never draws one off somebody it is already after, so that nobody is robbed of a fight, or saved from one, by a toy.
+- **It is a loan, not an item.** The traveller is remembered as having been lent one, in the same list as places visited, so saves stay at archive 14. It can't be sold, dropped or lost.
+- **Arrows are free and refill on a greeting.** With nothing to gain from the arrows, a price would only be a chore. They are not saved, so signing in again fills the quiver too.
+- **The targets teach nothing.** No practice for shooting straw: standing still at a target would be the best way to train.
+- **The bow is lowered by whatever else you do:** a torch, a moonstone, work, a rescue, or falling.
+- **Learning from a kill reaches 12 metres,** not 9. The bow reaches 9, and the creature or the archer may move between the hit and the fall.
+
+**Still open:** should being bitten spoil a draw; should drawing sooner be a lesson of its own when bows are real, and not part of Aim (recommended, so that being an archer is a choice); what a real arrow costs.
+
+## 0.56 · A bow to try
+
+**Creator decisions, 23 December.**
+
+- Right click, hold and drag shows the shot; letting go looses it. It stops a runner and turns them to aim behind.
+- Aim goes opposite the cursor, with a curved line for the distance. The creator finds this more intuitive than Claude expected.
+- Out of ammo you can still aim, and nothing happens. With no ranged weapon you only turn.
+- Creatures do not ignore distant hits: that breaks immersion. They notice from further off instead.
+- Weapon ranges stay manageable even with training, and ranged weapons do less damage.
+- A newcomer sniping some enemies at the cost of ammo is fine.
+- After playing it: strength comes from the distance between the character and the cursor, never from where the button went down, so that ranges can be learned.
+- The curve takes time to grow to the distance asked for, and training shortens that time.
+
+**Choices made in building it,** open to change.
+
+- **Range 2.5 to 9 metres.** Nothing trained moves it. Training still makes arrows surer against stronger creatures, and lucky ones heavier.
+- **Aim decides hits.** There is no roll to miss, as a swing has. An arrow still glances off a creature well beyond you, as often as a swing goes wide of one.
+- **Half a blow for the Balance of a whole one,** 31. The longest shot takes 1.5 seconds to draw untrained, standing still, and shorter ones less in proportion.
+- **Aim shortens the draw,** for now: 1.3 seconds at 10 ranks, 1.0 at 50, 0.9 at 100, and never as little as 0.75. A lesson of its own would be saved with the traveller, and `main` would then refuse that traveller. It would also be sold online, where there is no bow. It can follow when bows are real items.
+- **Asking for more takes more drawing.** Holding a short pull and flicking the cursor away no longer gives a long shot at once.
+- **The view levels out while you aim,** and for six seconds after, as it does in a sword fight. The same pull is then the same distance on the screen everywhere.
+- **It comes for you up to 12 metres past its usual limits,** then gives up, goes home and heals.
+- **No rule against sniping what can't reach you,** as decided. It costs arrows.
+- **Space as well as the right button.** Steering was meant never to need a held button on a trackpad.
+- **Trees, fences and walls stop an arrow** at any height, and the line ends there. Water does not. Residents are never hit.
+- **Left as they were:** ambushers, lures, the hive, granary, barn and mill rats, wolves, bears, moose, boar and toads.
+
+**What a perfect archer can do.** A scripted archer against one creature at a time, untrained, on endless flat ground, six fights each. The hands of both were as good as the creature needs, so nothing glanced off. No real ground or player is this kind, so read it as the limit.
+
+| Creature | Bow | Sword, standing still |
+| --- | --- | --- |
+| bristleback | 20 s, 10 arrows, unhurt | 7 s, lost 59 Health |
+| grey strider | 30 s, 10 arrows, unhurt | 7 s, lost 56 |
+| holt hound | 43 s, 12 arrows, unhurt | 9 s, lost 82, won 4 of 6 |
+| gloam hound | 124 s, 22 arrows, unhurt | lost all 6 |
+| mossback | 57 s, 24 arrows, unhurt | lost all 6 |
+| surf hound, faster than a runner | lost all 6 | lost all 6 |
+
+Those are from the first version. With the 1.5 second draw the bow's rows are the same within three seconds and as many arrows, still unhurt. At 100 ranks of Aim the holt hound takes 35 seconds and the gloam hound 101.
+
+So time and arrows are the whole price of the bow, and both of the hardest wins took more than one quiver. **Open:** what an arrow should cost, whether being bitten should spoil a draw, and whether a pack on real ground is a fair answer to it.
+
+**Later:** real bows and arrows as items, darts and Ranger training. Online play came with [0.57](#057--the-archery-yard).
+
 ## 0.56 · The System window and two keys
 
 **Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
@@ -800,7 +866,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
 - **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
 - **It does not pause solo play,** like every other window.
-- **N does nothing now.** It is free for something else. (Since 0.57 it is a development key for solo play.)
+- **N does nothing now.** It is free for something else. (Since 0.58 it is a development key for solo play.)
 - **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
 
 ## 0.56 · One world

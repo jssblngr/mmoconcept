@@ -400,7 +400,7 @@
 		"Endurance": {"health": 3.0, "health_limit": 500},
 		"Poise": {"balance": 2.0, "balance_limit": 300},
 		"Footwork": {"balance_per_second": 0.12, "balance_per_second_limit": 14},
-		"Aim": {"accuracy": 0.1},
+		"Aim": {"accuracy": 0.1, "draw": 0.02, "draw_limit": 1.0},
 		"Dodge": {"evasion": 0.004, "evasion_limit": 0.3},
 		"Force": {"extra_damage": 0.012, "extra_damage_limit": 0.9},
 		"Renewal": {"health_per_second": 0.02, "health_per_second_limit": 0.5},

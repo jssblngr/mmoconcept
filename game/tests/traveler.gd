@@ -104,7 +104,7 @@ func check_neighbor(cut: String):
 	check(actor.skeleton.get_node("Outfit").material_override==null,"a traveller keeps the painter's colours")
 	actor.free()
 
-# Residents who are not human are the only ones still dressed in pieces (0.57).
+# Residents who are not human are the only ones still dressed in pieces (0.58).
 func check_cut(cut: String, body := "elf"):
 	var actor := Traveler.new()
 	root.add_child(actor)

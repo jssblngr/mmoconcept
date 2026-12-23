@@ -1,5 +1,5 @@
 # Painted travellers: one fixed outfit each, modelled from the race paintings.
-# Since 0.57 these are the bodies travellers have (wardrobe.gd BODIES), saved and
+# Since 0.58 these are the bodies travellers have (wardrobe.gd BODIES), saved and
 # shared. "cloaked" is the hooded traveller: who everyone is until they have
 # chosen (voyage/voyage.gd), and what the host may give a game master.
 # Human residents use the two human figures in their own colours (dyed).
@@ -74,7 +74,7 @@ static func figure(id: String) -> Node3D:
 	model.get_node("Traveler/Skeleton3D/Outfit").set_surface_override_material(0,skin)
 	return model
 
-# The figure's own picture with a resident's wool, hair and skin (0.57). look is
+# The figure's own picture with a resident's wool, hair and skin (0.58). look is
 # their row in traveler.gd RESIDENTS or their look in data/residents.json. One
 # material per person, shared by the street and the conversation window.
 const DYED := preload("res://art/painted_dyed.gdshader")

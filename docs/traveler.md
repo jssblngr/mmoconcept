@@ -15,9 +15,9 @@ Open [character_studio.tscn](../game/character_studio.tscn) in Godot 4.7.2 and p
 
 For a regression check run `godot --headless --path game -s tests/character_studio.gd` from the repository root.
 
-## Painted travellers · everyone's body since 0.57
+## Painted travellers · everyone's body since 0.58
 
-**Since 0.57** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#057--the-passage). They are saved and shared, and human residents wear the two human figures in their own colours. The bodies made of pieces remain only for residents of other peoples and for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
+**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and human residents wear the two human figures in their own colours. The bodies made of pieces remain only for residents of other peoples and for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
 
 **The hooded traveller** (`cloaked`) is the fifteenth: a long wool cloak with the hood up over a face in shadow, made for this project by [tools/cloaked.py](../tools/cloaked.py) in Blender. 27,020 triangles against the human man's 23,159, with the same sizes of picture and the same clips. Its cloak and hood move as the other capes do. The figure stands 1.80 m, so that short and tall peoples both come as a surprise.
 
@@ -52,7 +52,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 ## Human character standard
 
-The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human was removed in 0.57.
+The creator chose the human models as the reference for future playable character work. Fern is the first approved model, based on the [male human sheet](art/concepts/characters/human-male.png). Tide is the playable study based on the [female human sheet](art/concepts/characters/human-female.png). Both are solo previews. The original human was removed in 0.58.
 
 ### Character review status
 
@@ -199,9 +199,9 @@ The hands and forearms come from the same CC0 MakeHuman source as the original h
 
 The maps are UV crops of the [creator's male human concept](art/concepts/characters/human-male.png) and a generated portrait study based on that reference. The head uses the project's CC0 MakeHuman base described below. The project artwork is for this playtest, with no separate third-party redistribution licence asserted. No new motion library or downloaded character pack is included.
 
-## 0.37 · Human New solo trial (removed in 0.57)
+## 0.37 · Human New solo trial (removed in 0.58)
 
-A fixed-outfit human made from a model the creator's son supplied. It led to the painted travellers, which replaced it. The model, its script `tools/human_new.py` and its notes are in Git before 0.57.
+A fixed-outfit human made from a model the creator's son supplied. It led to the painted travellers, which replaced it. The model, its script `tools/human_new.py` and its notes are in Git before 0.58.
 
 ## Trial · a male elf with painted maps (branch only)
 
@@ -326,7 +326,7 @@ Omit `--dwarves` to rebuild all six. With a display, use the review script below
 
 ## 0.37 · Rebuilt from one skeleton
 
-**Since 0.57** the human described here is gone. His skeleton and clips stay in `game/art/character/frame.glb` for the residents who still use them ([tools/retire_human.py](../tools/retire_human.py)).
+**Since 0.58** the human described here is gone. His skeleton and clips stay in `game/art/character/frame.glb` for the residents who still use them ([tools/retire_human.py](../tools/retire_human.py)).
 
 ![Old traveller, new human and new elf](art/characters/lineup.jpg)
 

@@ -133,7 +133,7 @@ func sign_in(account: String,password: String) -> Conn:
 	await wait(func(): return c.of(Protocol.S_CHARACTERS).size()>0)
 	return c
 
-# The way over from the mainland (0.57), as a client that cannot be trusted.
+# The way over from the mainland (0.58), as a client that cannot be trusted.
 func passage(c: Conn):
 	# Not aboard yet: nothing to say and nowhere to land.
 	c.json(["land","zo_f"])

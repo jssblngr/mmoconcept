@@ -76,7 +76,7 @@ func listed():
 				check(entry.size()<3 or entry[2] in ["solo","online"],"%s says where it works" % entry[0])
 				for part in entry[0].replace(" + "," ").replace(" / "," ").replace(","," ").split(" ",false):
 					shown.append(part)
-	var spelled := {"ESCAPE":"Esc","ENTER":"Enter","KP_ENTER":"Enter","EQUAL":"+","PLUS":"+","MINUS":"−"}
+	var spelled := {"ESCAPE":"Esc","ENTER":"Enter","KP_ENTER":"Enter","SPACE":"Space","EQUAL":"+","PLUS":"+","MINUS":"−"}
 	var pattern := RegEx.create_from_string("KEY_([A-Z0-9_]+)")
 	var found := 0
 	for path in ["res://coast.gd","res://audio/soundscape.gd","res://hearth.gd"]:
@@ -146,7 +146,7 @@ func escape():
 	check(not system.visible,"nothing is left over a picture")
 	scene.survey(false)
 
-# N sails in again (0.57), and System is the one window there is aboard.
+# N sails in again (0.58), and System is the one window there is aboard.
 func aboard():
 	key(KEY_N)
 	check(scene.voyage!=null and not scene.panel.visible,"N sails")

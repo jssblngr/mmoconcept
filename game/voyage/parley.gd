@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# Whoever, or whatever, a new traveller is dealing with aboard ship (0.57): a
+# Whoever, or whatever, a new traveller is dealing with aboard ship (0.58): a
 # likeness, some words and what can be said back. Drawn like conversation.gd,
 # but it knows nothing of the town, its trades or a server. voyage.gd fills it
 # in, a page at a time, and is told what was picked.

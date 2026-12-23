@@ -213,6 +213,10 @@ class Creature:
 	var step_left := 0.0
 	# It struck this tick with a blow wide enough for whoever stands beside.
 	var swept := false
+	# Struck from afar (archery.gd): the part of a blow not yet a whole one,
+	# and how long whatever lived through it goes on minding who did it.
+	var pierced := 0.0
+	var fright := 0.0
 	var cooldown: float
 	var lunge := 0.0
 	var flash := 0.0
@@ -240,6 +244,10 @@ class Creature:
 		began = -1
 		calls = 0
 		stretch = 0.0
+		pierced = 0.0
+
+	func hurt() -> bool:
+		return health<definition.health or pierced>0
 
 	func in_egg() -> bool:
 		return not hatched and definition.get("lies_low",0.0)==2
@@ -295,6 +303,9 @@ var care = preload("res://care.gd").new()
 var player := Player.new()
 # Solo playtest switch. Lives only for this encounter, outside player saves.
 var invincible := false
+# Turning on the spot, and a bow (archery.gd). Null for the habitat's own, and
+# in tests that do not ask for one.
+var archery
 var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
@@ -723,6 +734,7 @@ func place_creature(s: Creature):
 	s.breath = 0
 	s.step_left = 0
 	s.swept = false
+	s.fright = 0
 	s.point = s.den
 	s.health = s.definition.health
 	s.alert = false
@@ -863,7 +875,7 @@ static func keeps(s: Creature,p: Vector2) -> bool:
 		return p.distance_to(s.point)<k.flee_radius
 	if k.habit=="swarm":
 		return p.distance_to(s.point)<=k.give_up_distance+s.stretch and p.distance_to(s.home)<=k.leash+s.stretch and away(s,p)<=k.give_up_distance*1.4+s.stretch
-	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
+	return p.distance_to(s.point)<=k.give_up_distance+s.stretch and p.distance_to(s.home)<=k.leash+s.stretch
 
 # How far off a traveller is to a creature: along the tunnels underground.
 static func away(s: Creature,p: Vector2) -> float:
@@ -889,6 +901,7 @@ func advance_creature(s: Creature, dt: float):
 	s.just_spawned = false
 	s.flash = maxf(0,s.flash-dt)
 	s.lunge = maxf(0,s.lunge-dt)
+	s.fright = maxf(0,s.fright-dt)
 	s.clock += dt
 	if s.wild:
 		Wild.advance(self,s,dt)
@@ -913,7 +926,7 @@ func skitter(s: Creature,dt: float):
 			return
 		s.chaser = -1
 	var distance := s.point.distance_to(motion.point) if motion.storey==0 else INF
-	if distance<kind.flee_radius:
+	if distance<kind.flee_radius or s.fright>0:
 		if s.alert:
 			s.cooldown = maxf(0,s.cooldown-dt)
 			s.facing = s.point.direction_to(motion.point)
@@ -961,7 +974,7 @@ func hunt(s: Creature,dt: float):
 		log_event("A %s stirs." % kind.name)
 	if s.alert and kind.habit=="pack":
 		rally(s)
-	if not s.alert and not s.returning and s.health==kind.health:
+	if not s.alert and not s.returning and not s.hurt():
 		if kind.habit=="roamer":
 			roam(s,dt)
 			return
@@ -1027,7 +1040,38 @@ func rally(s: Creature):
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
 			m.quarry = s.quarry
+			m.stretch = s.stretch
 			m.trail.clear()
+
+# Struck by an arrow: whatever it is, it knows where that came from. What
+# fights comes for the archer, further than it would follow anybody else, and
+# what runs, runs (wild.gd has the wild things' own answers).
+const VENGEFUL := 12.0       # metres past its usual limits
+const FRIGHT := 2.5
+func provoke(s: Creature,who:=""):
+	# Never drawn off somebody it is already after: a few blunt arrows from
+	# across the field must not undo what Challenge is for (world.gd advance).
+	if s.alert and s.quarry and s.quarry!=who:
+		return
+	s.quarry = who
+	s.fright = FRIGHT
+	if s.wild:
+		Wild.provoke(self,s)
+	elif s.definition.habit=="skittish":
+		pass
+	elif s.alert:
+		s.stretch = maxf(s.stretch,VENGEFUL)
+	else:
+		if s.nest:
+			rouse(s,who,VENGEFUL)
+		else:
+			s.stretch = VENGEFUL
+			s.alert = true
+			s.returning = false
+			s.retracing = false
+			s.cooldown = s.definition.wake_delay
+			s.trail.clear()
+		log_event("The %s comes for you." % s.definition.name)
 
 # ------------------------------------------------------------ the swarm
 
@@ -1075,7 +1119,7 @@ func swarm(s: Creature,dt: float):
 			tread(s,place if Scent.clear(s.nest.goal,place) or not Ground.under(place) else s.nest.goal,kind.chase_speed*.85*dt,dt)
 		return
 	s.restless = s.nest.phase==RESTLESS and not s.in_egg()
-	if s.returning or s.health<kind.health or s.point.distance_to(s.home)>kind.patrol_reach+1.5:
+	if s.returning or s.hurt() or s.point.distance_to(s.home)>kind.patrol_reach+1.5:
 		if Ground.under(s.point):
 			tread(s,s.home,kind.return_speed*dt,dt)
 		else:
@@ -1241,14 +1285,23 @@ func _move(heading: Vector2, active: bool, dt: float):
 
 func step(heading: Vector2, active: bool, dt: float):
 	roster.clock += dt
+	if archery and archery.aiming:
+		# Feet planted, whatever the cursor is doing.
+		heading = Vector2.ZERO
+		active = false
+		motion.velocity = Vector2.ZERO
 	if player.health<=0:
 		player.lain += dt
+		if archery:
+			archery.drop()
 		for s in waken([motion.point]):
 			if s.health<=0:
 				advance_respawn(s,dt)
 		return
 	var intent := prepare(heading,active,dt)
 	contact(intent,dt,true)
+	if archery:
+		archery.advance(self,dt)
 	strike()
 	retaliate()
 
@@ -1309,6 +1362,8 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 		if direction.length()<=kind.reach and score>best and not intent.is_zero_approx():
 			target = s
 			best = score
+	if archery and archery.bow:
+		target = null            # the sword is away
 	engaged = target
 	player.exhausted = target!=null and player.balance<player.swing_cost
 	if advance:
@@ -1348,15 +1403,45 @@ func strike(who:="",tick:=0):
 			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
-				engaged = null
-				# defeat, little or slaughter (creatures.json kill_lines), by
-				# what it teaches this traveller; the plain line without a book.
-				log_event(judge.call(target.definition) if judge.is_valid() else "The %s falls." % target.definition.name)
-				if target.definition.get("brood_calls",0.0)>0:
-					hush(target)
-				defeated.emit(target.definition,target.point)
+				fell(target)
 			else:
 				log_event("You strike the %s." % target.definition.name)
+
+func fell(target: Creature):
+	engaged = null
+	# defeat, little or slaughter (creatures.json kill_lines), by
+	# what it teaches this traveller; the plain line without a book.
+	log_event(judge.call(target.definition) if judge.is_valid() else "The %s falls." % target.definition.name)
+	if target.definition.get("brood_calls",0.0)>0:
+		hush(target)
+	defeated.emit(target.definition,target.point)
+
+# An arrow finds a creature. force is how much of a blow it does, twice that
+# when it is a lucky one. Aim decides whether it meets anything, so there is no
+# roll to miss, but it glances off a creature well beyond the archer's hand as
+# often as a swing goes wide of one. Returns the whole blows it has made up:
+# only those take Health, and only those count toward what a kill teaches.
+const BLUNTED := .25         # below this it barely marks what it hits
+func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
+	var wide := Training.wide(player.hand,target.definition.lesson)
+	var dealt := 0
+	if wide>0 and rng.randf()<wide:
+		log_event("Your arrow glances off the %s." % target.definition.name)
+	else:
+		target.pierced += force*(2 if rng_double(target) else 1)
+		target.flash = .16
+		if target.pierced>=1-1e-6:
+			target.pierced = maxf(0,target.pierced-1)
+			target.health = maxi(0,target.health-1)
+			dealt = 1
+			if who:
+				target.contributors[who] = tick
+		if target.health==0:
+			fell(target)
+			return dealt
+		log_event(("Your blunt arrow bounces off the %s." if force<BLUNTED else "Your arrow strikes the %s.") % target.definition.name)
+	provoke(target,who)
+	return dealt
 
 # With their Queen dead the rest of them have nothing to fight for just now.
 func hush(queen: Creature):

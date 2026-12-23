@@ -189,8 +189,13 @@ func outlook(p: Vector2) -> float:
 func resting() -> bool:
 	if coast.motion.velocity.length()>STILL:
 		return false
+	return not fighting()
+
+# The ground always looks the same in a fight, so that a stride, or the pull
+# on a bow, is the same distance on the screen every time.
+func fighting() -> bool:
 	var fight = coast.get("fight")
-	return not (fight and fight.engaged)
+	return fight!=null and (fight.engaged!=null or (fight.archery!=null and fight.archery.stance>0))
 
 func update(p: Vector2,dt: float):
 	if not map or not map.has_any_chunks():
@@ -204,9 +209,8 @@ func update(p: Vector2,dt: float):
 		_seen = p
 		fall = outlook(p)
 	var goal := smoothstep(RISE_FROM,RISE_FULL,prominence)
-	var fight = coast.get("fight")
-	if fight and fight.engaged:
-		goal = 0.0             # the ground always looks the same in a fight
+	if fighting():
+		goal = 0.0
 	if rested>PAUSE:
 		goal = maxf(goal,smoothstep(FALL_FROM,FALL_FULL,fall))
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))

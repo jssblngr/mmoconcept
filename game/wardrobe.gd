@@ -27,7 +27,7 @@ const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfli
 # master (server/admin.gd cloak).
 const HOODED := "cloaked"
 const PERSON := "human_m"
-# Before 0.57 travellers wore bodies made of pieces. Each becomes the painted
+# Before 0.58 travellers wore bodies made of pieces. Each becomes the painted
 # figure of the same people.
 const FORMER := {"human":"human_m","human_new":"human_m","elf":"elf_f"}
 
@@ -39,7 +39,7 @@ static func body_of(saved) -> String:
 static func chosen(id) -> bool:
 	return id is String and id in BODIES and id!=HOODED
 
-# The passage from the mainland (0.57): how far a new traveller has come. Empty
+# The passage from the mainland (0.58): how far a new traveller has come. Empty
 # once ashore, and for everyone who arrived before there was a ship.
 #   stage  a place in STAGES
 #   sex    "", "m" or "f", from the washroom
@@ -302,6 +302,7 @@ func hold(id: String,hand: String) -> bool:
 		worn[hand] = id
 		if hand=="Left":
 			stone = false
+		stow_bow()
 	else:
 		add(id)
 	return true
@@ -320,6 +321,8 @@ func show_stone(out: bool) -> bool:
 	if profession!="Healer":
 		return false
 	stone = out
+	if out:
+		stow_bow()
 	if out and worn.Left:
 		var held: String = worn.Left
 		worn.Left = ""
@@ -328,6 +331,31 @@ func show_stone(out: bool) -> bool:
 		else:
 			worn.Right = held
 	return true
+
+# The practice bow (archery.gd), once Linnet has lent them one. It takes both
+# hands, so a torch or a moonstone is put by, and the sword stays at the hip.
+# It is not an item: whether it is in hand is never saved.
+func take_bow(out: bool) -> bool:
+	var archery = fight.archery if fight else null
+	if not archery or archery.bow==out or (out and archery.LOAN not in visits):
+		return false
+	if out:
+		for hand in HANDS:
+			if worn[hand]:
+				hold(worn[hand],"")
+		stone = false
+	archery.take_up(out)
+	return true
+
+func stow_bow():
+	if fight and fight.archery:
+		fight.archery.take_up(false)
+
+# What the log says once the bow has been moved.
+func bow_line() -> String:
+	if not fight.archery.bow:
+		return "You put your bow away."
+	return "Practice bow in hand. Hold the right button, or Space, to aim."
 
 # What the log says once a torch has been moved.
 func torch_line() -> String:
@@ -405,6 +433,7 @@ func apply_training():
 		p.capacity = stats.get("capacity",p.capacity)
 		p.swing_cost = stats.get("swing_cost",p.swing_cost)
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
+		p.quick = stats.get("quick",p.quick)
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
 			fight.motion.passes[way] = true
@@ -746,7 +775,7 @@ func record() -> Dictionary:
 		data["pack"] = pack
 	if charts:
 		data["charts"] = charts
-	# And these only for someone who came by ship, or is still aboard (0.57).
+	# And these only for someone who came by ship, or is still aboard (0.58).
 	if voyage:
 		data["voyage"] = voyage
 	if blade!="Sword":
@@ -811,7 +840,7 @@ func view() -> Dictionary:
 	var stats := {}
 	if fight:
 		var p = fight.player
-		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max}
+		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
 	return {"body":body,"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,

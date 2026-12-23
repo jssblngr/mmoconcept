@@ -586,7 +586,7 @@ func receive(peer: int,bytes: PackedByteArray):
 		if steer.is_empty():
 			return strike(s)
 		if s.who and world.people.has(s.who):
-			world.steer(world.people[s.who],steer[0],steer[1],steer[2])
+			world.steer(world.people[s.who],steer[0],steer[1],steer[2],steer[3])
 		return
 	if bytes[0]!=Protocol.C_JSON or s.command_budget<1:
 		return strike(s)
@@ -687,7 +687,7 @@ func enter(s: Session,who: String):
 		if other!=s and other.passenger and other.passenger.who==who:
 			close(other.peer,"elsewhere","You signed in from another place.")
 			release(other)
-	# Someone new is still at sea (0.57), on their own machine and not in the
+	# Someone new is still at sea (0.58), on their own machine and not in the
 	# world, so they take up no place in it.
 	var newcomer = world.passenger(who,s.account.id)
 	if newcomer:

@@ -1,10 +1,10 @@
-# The Clearing · POC 0.57.0
+# The Clearing · POC 0.58.0
 
-## 0.57 · The passage to Pebblewick · 23 December
+## 0.58 · The passage to Pebblewick · 23 December
 
 **Creator direction.** A newcomer's area inside a ship sailing from the mainland. You wake hooded, with nobody able to tell who you are, and find that out room by room: washroom, mess, barber, captain, five rats, sleep, and ashore at Pebblewick for good. Two washrooms, "the washroom of the gender they were choosing", with door pictures instead of words. A cloak in the closet to change people. NPCs who peer under the hood, regret losing you and joke about your height. Then: "it feels like a lot is cramped together", with room to learn to steer, and "a second below deck where the food stores and rats are that's a large open area". The hooded figure may be used for GMs. The old human model goes.
 
-**Implemented for playtest** on branch `claude/dreamy-brahmagupta-634kqo`, not on `main`. Version `0.57.0`, protocol 48, archive 15, tile check unchanged. Host and players update together. Once 0.57 has saved a traveller, 0.56 can't open them, so back up first.
+**Implemented for playtest** on branch `claude/dreamy-brahmagupta-634kqo`, not on `main`. Version `0.58.0`, protocol 49, archive 15, tile check `0c6bdbd8ccd5`. It includes the archery yard below. Host and players update together. Once 0.58 has saved a traveller, 0.57 can't open them, so back up first.
 
 | Your cabin | The mess |
 | --- | --- |
@@ -22,7 +22,7 @@
 - **The hooded figure** is also for game masters: `cloak NAME` in the server window. `sail NAME` puts a traveller back aboard to choose again.
 
 **Mac playtest route (about 10 minutes, solo).**
-0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` if you want to go back to 0.56 with that traveller.
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` if you want to go back to 0.57 with that traveller.
 1. In GitHub Desktop fetch, choose the branch above and pull. Open Godot, let the import finish and press **F5**.
 2. Press **N**. Your own traveller sails in again and keeps everything. Pressing **N** aboard skips to the next step.
 3. Steer about before you do anything. Is there room to learn it in the cabin, the lobby and the mess?
@@ -38,7 +38,77 @@
 2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
 3. **All names aboard are placeholders.**
 
-[Decisions](decisions.md#057--the-passage-to-pebblewick) · [How it works](technical-architecture.md#057--the-passage) · [Checks](playtesting.md#057--the-passage)
+[Decisions](decisions.md#058--the-passage-to-pebblewick) · [How it works](technical-architecture.md#058--the-passage) · [Checks](playtesting.md#058--the-passage)
+
+## 0.57 · The archery yard, and the bow online · 23 December
+
+**Creator direction.** Training targets in the fighters' yard, and somebody there who gives you a training bow and some free ammo. Anyone can use it, "but it does nearly zero damage to any real creature". Targets get the same circle as creatures when the shot would hit them. Real bows and equipment are specified later. Then merge, to hear from players.
+
+**Implemented for playtest** (`0.57.0`, protocol 48, tile check `0c6bdbd8ccd5`, archive 14). **Host and players update together.** Saves carry forward.
+
+- **Linnet, a fletcher, stands in the Fighter's Yard** and lends a bow to anybody, of any calling. Ask "May I borrow a bow?" Saying hello fills your quiver to 20 arrows, free, as often as you like.
+- **Four straw targets** stand 4, 6, 7.5 and 9 metres north of the open ground beside Linnet. The last needs almost the whole draw.
+- **The orange ring** lies round the feet of whatever the arrow would hit if you let go now, straw or creature. It is bolder than in the trial, to show on bare earth. A pale ring shows where the shot will reach once it is drawn.
+- **The straw answers.** It shakes, it thuds, and the log says "Dead centre.", "A good hit." or "The edge of the straw."
+- **Blunt arrows.** Twenty make one sword blow. A creature still notices, and still comes for you.
+- **It works online,** and the server decides every shot. Others see you draw and see your arrows fly.
+- **Q** takes up the bow once you have been lent one, and puts it away. Before that, Q says who to ask.
+- **Gone:** Shift+Q, which switched the trial's direction. Shots go away from the cursor.
+- **Learning from a kill reaches 12 metres,** up from 9, so that an archer at full range is counted. This applies to swords and healers too.
+
+| The ring | Linnet |
+| --- | --- |
+| ![A target ringed in orange in the Fighter's Yard](art/bow/yard.jpg) | ![Linnet lending a bow](art/bow/linnet.jpg) |
+
+**Playtest route (about 5 minutes, solo or online).**
+1. Pull `main`, let the import finish, and press **F5**. Go to the Fighter's Yard in Pebblewick. In solo play press **F9** and choose it from the list.
+2. Ask Linnet for a bow. Is it clear what to do next without anybody telling you?
+3. Stand beside Linnet and hit all four targets. Does the ring tell you when to let go?
+4. Walk about and shoot from other places. Can you begin to judge the distance without the ring?
+5. Leave the yard and shoot a bristleback. Is it clear why it isn't hurt?
+6. Online, stand beside somebody who is shooting. Do their arrows look right?
+
+**Worth asking players:** did you turn the way you expected? Was the wait for a long shot tense or only slow? What would you want a real bow for?
+
+**Not tested here.** Play over a real internet link, the sounds, two-finger holds on a Mac trackpad, and the frame rate on the M1 Air. **Not kept:** whether the bow is in your hand and how many arrows are left. After signing in again, press Q, and the quiver is full. [Decisions](decisions.md#057--the-archery-yard) · [Checks](playtesting.md#057--the-archery-yard).
+
+## 0.56 · A bow to try, and creatures that notice sooner · 23 December
+
+**Creator direction.** Ranged combat by right click, hold and drag, and release. It stops a runner dead and turns them round, to aim behind them. A curved line shows how far the shot goes. Without a ranged weapon it only turns you. Creatures should notice from further off rather than ignore distant hits, ranges should stay manageable "even with training", and arrows should do less damage. "If a newbie is able to snipe some enemies at the expense of ammo, that's ok too."
+
+**First playtest, 23 December: "feels GREAT!"** Two changes asked for, both in now:
+- **The pull is measured from your character, not from where you clicked,** so that ranges can be learned with practice. The strength already was, on level ground, but the line hid it: every shot began at its shortest. Now the whole shot shows faintly at once. On high ground, where the camera lifts, it was measured from the middle of the screen; that is mended, and the view levels out while you aim.
+- **A draw time, which training shortens.** The bright line grows along to where the cursor asks. The longest shot takes 1.5 seconds untrained (it was 1.2), and nearer ones less. **Aim** quickens it, toward half that and never quite there. It never sends an arrow further.
+
+**This was the solo trial, on a branch.** It reached `main` with [0.57](#057--the-archery-yard-and-the-bow-online--23-december), which changed how you get a bow, what it does to creatures, and where it can be used. What follows is the trial as it was played.
+
+- **Q takes up a bow** with 20 arrows, and puts it away again. It needs both hands, so the sword, torch or moonstone goes away.
+- **Hold the right button to aim, and let go to shoot.** You stop, turn away from the cursor and stay put. Pull the cursor further from you for a longer shot. **Space** does the same, for a trackpad.
+- **Steering stays on.** If you were running, you run on when you let go.
+- **The bright line is the shot you would get now.** It turns orange when something is in the way. Let go early for a shorter shot. Let go at once, or bring the cursor back onto yourself, and you keep the arrow.
+- **Nine metres at most,** whatever you have trained.
+- **An arrow does half what a blow does** and costs the same Balance.
+- **Whatever you hit knows it.** What fights comes for you, further than it would normally follow. What runs, runs.
+- **Out of arrows,** the line is grey and the log says so. Press **Q** twice for more.
+- **With no bow,** the right button only stops you and turns you round. Bites from behind hurt more, so that is worth something.
+- **Bristlebacks, stoats, striders, hounds, mossbacks and vicious rats notice you from further off.** [The numbers](bestiary.md#noticing-from-further-off).
+
+| At once, part way, and there | Drawn |
+| --- | --- |
+| ![The line growing toward a bristleback](art/bow/grow.jpg) | ![The bow drawn](art/bow/draw.jpg) |
+
+**Mac playtest route (about 10 minutes, solo).**
+1. In GitHub Desktop switch to `claude/focused-gauss-u70u7a`, pull, let the import finish, and press **F5**.
+2. Before taking the bow, run, then hold the right button. Do you turn the way you expect?
+3. **Q**, then shoot at nothing for a minute. Click near yourself, then far off, without dragging. Does the same place on the screen always give the same shot? Is 1.5 seconds a good wait for the longest?
+4. Find a bristleback. Shoot it, run, and hold the right button while it chases you. This is the moment the whole idea is for.
+5. **Shift+Q** makes shots go *toward* the cursor instead. Do step 4 again both ways.
+6. Try **Space** on the trackpad.
+7. Shoot a hare or a deer, then something in a pack.
+8. On a hilltop, aim and watch the view level out. Does that get in the way?
+9. Walk a road you know without the bow. Do creatures wake too soon now?
+
+**Not tested here.** How it feels, two-finger holds on a Mac trackpad, the sound of a shot, and the frame rate on the M1 Air. **Worth knowing:** on open ground a perfect archer is never touched by anything slower than a runner. [What that looked like](decisions.md#056--a-bow-to-try). [Checks](playtesting.md#056--a-bow-to-try).
 
 ## 0.56 · A System window, 5 to mend and M for the map · 23 December
 
@@ -427,9 +497,9 @@ The mayor's house and stacked floors (0.42.3, on `main`) and the living village 
 
 Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
-## Painted travellers · second pass, playable since 0.57
+## Painted travellers · second pass, playable since 0.58
 
-Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, began as a solo preview. Since [0.57](#057--the-passage-to-pebblewick--23-december) they are the bodies every traveller has. They have fixed outfits. [How they work and known flaws](traveler.md#painted-travellers--everyones-body-since-057) · [Checks](playtesting.md#painted-travellers).
+Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, began as a solo preview. Since [0.58](#058--the-passage-to-pebblewick--23-december) they are the bodies every traveller has. They have fixed outfits. [How they work and known flaws](traveler.md#painted-travellers--everyones-body-since-058) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 

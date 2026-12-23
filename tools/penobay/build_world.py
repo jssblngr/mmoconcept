@@ -403,6 +403,13 @@ def populate_world(builders, land):
     marker("resident", 1484.0, 3931.0, "Kest", 0, {"resident": "guard"})
     marker("resident", 1484.0, 3926.0, "Orla", 0, {"resident": "captain"})
     marker("resident", 1491.0, 3921.0, "Hale", 0, {"resident": "drillmaster"})
+    # Straw to shoot at, each within a bow's nine metres of the open ground
+    # beside the fletcher and turned to face it (world/markers/target.gd).
+    marker("resident", 1492.6, 3928.2, "Linnet", 0, {"resident": "fletcher"})
+    marker("target", 1488.00, 3930.15, "StrawNear", 38.4)
+    marker("target", 1491.70, 3932.60, "StrawTower", -12.1)
+    marker("target", 1487.70, 3933.95, "StrawFar", 21.9)
+    marker("target", 1489.70, 3935.90, "StrawFarthest", 5.1)
     # The champion, who makes Fighters, stands on the lane from the font.
     marker("resident", 1471.5, 3933.0, "Varn", 0, {"resident": "hollow"})
 

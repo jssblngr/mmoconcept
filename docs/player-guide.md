@@ -46,7 +46,7 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you played before 0.57 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
+If you played before 0.58 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
 
 Playing together
 ----------------
@@ -59,6 +59,8 @@ Playing together
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
 | 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |

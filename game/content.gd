@@ -22,14 +22,14 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","map_fog","map_beyond","map_all"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
 	"Endurance":["health","health_limit"],
 	"Poise":["balance","balance_limit"],
 	"Footwork":["balance_per_second","balance_per_second_limit"],
-	"Aim":["accuracy"],
+	"Aim":["accuracy","draw","draw_limit"],
 	"Dodge":["evasion","evasion_limit"],
 	"Force":["extra_damage","extra_damage_limit"],
 	"Renewal":["health_per_second","health_per_second_limit"],
@@ -189,7 +189,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
-# The passage from the mainland (0.57): words, how many rats and what the
+# The passage from the mainland (0.58): words, how many rats and what the
 # captain pays. Everything the game says must be there; names are filled in.
 const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","rest","port","hooded","jokes","asks"],
 	"barber":["name","title","body","early","hello","trim","style","later","done","again","hooded","jokes","asks"],

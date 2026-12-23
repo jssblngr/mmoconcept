@@ -1,6 +1,6 @@
 extends Node3D
 
-# The packet Marigold (0.57), made in code from plan.gd's measures, so what is
+# The packet Marigold (0.58), made in code from plan.gd's measures, so what is
 # seen and what is walked on cannot drift apart. Timber is boards of their own
 # colours (world/pieces/forge.gd); barrels, crates and chests are the world's
 # own props.

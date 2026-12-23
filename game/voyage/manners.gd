@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What people aboard do with themselves (0.57): turn their heads to whoever
+# What people aboard do with themselves (0.58): turn their heads to whoever
 # they are talking to, bend to see under a hood, and eat and drink. Laid over
 # the painted clips by traveler.gd (acting), before the cloth is worked out, so
 # a hood or a cape follows. Only a picture.

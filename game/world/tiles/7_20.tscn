@@ -55,6 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="53_r53"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="54_r54"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://world/markers/target.tscn" id="target"]
 
 [node name="Tile" type="Node3D" unique_id=1090396558]
 script = ExtResource("1_r1")
@@ -1027,6 +1028,22 @@ resident = "captain"
 [node name="Hale" type="Node3D" parent="Markers" unique_id=1337024006 instance=ExtResource("52_r52")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 147.00, 4.80, -81.00)
 resident = "drillmaster"
+
+[node name="Linnet" type="Node3D" parent="Markers" unique_id=1169298467 instance=ExtResource("52_r52")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.60, 4.83, -88.20)
+resident = "fletcher"
+
+[node name="StrawNear" type="Node3D" parent="Markers" unique_id=750388193 instance=ExtResource("target")]
+transform = Transform3D(0.78369, 0, 0.62115, 0, 1, 0, -0.62115, 0, 0.78369, 144.00, 4.74, -90.15)
+
+[node name="StrawTower" type="Node3D" parent="Markers" unique_id=1453742232 instance=ExtResource("target")]
+transform = Transform3D(0.97778, 0, -0.20962, 0, 1, 0, 0.20962, 0, 0.97778, 147.70, 4.81, -92.60)
+
+[node name="StrawFar" type="Node3D" parent="Markers" unique_id=1004101442 instance=ExtResource("target")]
+transform = Transform3D(0.92784, 0, 0.37299, 0, 1, 0, -0.37299, 0, 0.92784, 143.70, 4.73, -93.95)
+
+[node name="StrawFarthest" type="Node3D" parent="Markers" unique_id=178018640 instance=ExtResource("target")]
+transform = Transform3D(0.99604, 0, 0.08889, 0, 1, 0, -0.08889, 0, 0.99604, 145.70, 4.77, -95.90)
 
 [node name="Varn" type="Node3D" parent="Markers" unique_id=1279273752 instance=ExtResource("52_r52")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 127.50, 4.47, -93.00)
