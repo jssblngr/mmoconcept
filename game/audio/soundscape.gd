@@ -384,6 +384,8 @@ func place_listener():
 func observe(dt: float):
 	frame += 1
 	var f = coast.fight
+	# The ship's while aboard, the world's once ashore (voyage.gd swaps them).
+	map = coast.motion.map
 	var point: Vector2 = coast.motion.point
 	var online: bool = coast.net==null or coast.net.online
 	# A new encounter (solo reset), a new traveller record, signing in or a
