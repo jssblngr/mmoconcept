@@ -699,5 +699,5 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **The moon is moved into view.** A true reflection would never appear in the play camera, because the painted moon keeps low. The one in the water follows the same clock and phase but crosses the ordinary view. *If this feels wrong when you turn the camera with **V** (it turns with you), the alternative is a moon that stays put and is often out of view.*
 - **No true reflections of buildings, boats or people.** They would need the whole scene drawn twice. The sky, the moon and lamps are worked out instead, at almost no cost.
 - **A small live simulation, only for ripples.** The coast is still solved ahead of time. The 32 m round the player is simulated, on the graphics card.
-- **Fish are scenery.** No catching, no skill, nothing on the server. Fishing would be a design decision of its own.
+- **These fish are scenery.** No catching, no skill, nothing on the server. The fish of the [fishing design](crafting/play.md#fishing) will be separate, and must be easy to tell from these or replace them.
 - **Secrets under water stay hidden** until they are earned. This applies to anything later put under the surface.

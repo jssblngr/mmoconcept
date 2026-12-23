@@ -318,7 +318,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## 0.48 · Clear water
 
-Client only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.
+The picture only. No message, save, bake or rule changed, so neither did the version, the protocol or the tile check.
 
 **Layers, back to front.** Each adds its part without copying the screen or reading its depth, which would cost the M1 Air a full-screen pass.
 
@@ -331,7 +331,7 @@ Client only. No message, save, bake or rule changed, so neither did the version,
 
 Only the drawing of the ground is lowered. Height, collision and footing are as they were.
 
-**Pictures made each frame** by [sea.gd](../game/sea.gd), 256 × 256 each. `Waves` holds the slopes of 44 waves ([waves.gdshader](../game/art/waves.gdshader)), each at the speed gravity and surface tension give its length, all repeating within an hour. `Glare` holds how those ripples focus light on the bed. [ripples.gd](../game/ripples.gd) runs the wave equation in a 32 m tank that travels with the player: two pictures take turns, a third turns heights into slopes. It sleeps when nothing has stirred for seven seconds. None of these exist on a headless client, and the server never loads sea.gd.
+**Pictures made each frame** by [sea.gd](../game/sea.gd), 256 × 256 each. `Waves` holds the slopes of 44 waves ([waves.gdshader](../game/art/waves.gdshader)), each at the speed gravity and surface tension give its length, all repeating within an hour. `Glare` holds how those ripples focus light on the bed. [ripples.gd](../game/ripples.gd) runs the wave equation in a 32 m tank that travels with the player: two pictures take turns, a third turns heights into slopes. It sleeps when nothing has stirred for seven seconds. None of these exist without a display. The server reads sea.gd for the tide and the chart ([making/water.gd](../game/making/water.gd)), so sea.gd fetches its shaders, fish and ripples with `load()` when a client builds the sea, never with `preload`.
 
 **Shared light.** daylight.gd sets `air_haze`, `air_zenith`, `air_dim`, `air_lamp` and `air_toward` in screen values, not linear ones: this renderer adds a shadowed sun on the screen, so `daylit()` has to do the same to match lit ground. sea.gd sets `air_moon` (where the water shows the moon, and how bright) and `air_age` (its phase).
 
@@ -339,8 +339,8 @@ Only the drawing of the ground is lowered. Height, collision and footing are as 
 
 **foam.png** is data in four channels ([water_textures.py](../tools/water_textures.py)). Its import settings matter: mipmaps on, no compression, and `detect_3d` off, or the editor recompresses it into visible blocks. `tests/water.gd` fails if they change.
 
-**Fish** ([fish.gd](../game/fish.gd)) come from hashing 21 m squares of the chart, so the same places always have the same shoals. At most 7 shoals and 72 fish are awake, within 31 m.
+**Fish** ([fish.gd](../game/fish.gd)) come from hashing 21 m squares of the chart, so the same places always have the same shoals. At most 7 shoals and 72 fish are awake, within 31 m. They are decoration. When [fishing](crafting/build.md#m1--fishing) arrives, `kind_at` is the one place that says which fish live where: return `""` inside a fishing water and only the real ones are left there.
 
 **Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
 
-**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.
+**Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples eight pictures plus the engine's own. Old Mac OpenGL allows sixteen in all, so don't add more lightly.

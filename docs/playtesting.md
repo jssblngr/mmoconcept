@@ -1335,7 +1335,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## 0.48 · Clear water
 
-**Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: version, protocol 21 and tile check `d9be37906ffb` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#048--clear-water).
+**Change.** The water is a clear surface over a bed, with moving waves, ripples, a mirrored sky and moon, and fish. The picture only: the version, protocol and tile check `d9be37906ffb` are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#048--clear-water).
 
 **Linux, Godot 4.7.2, isolated saves.** `tests/water.gd` keeps all its 0.45 checks and gains these, 0 failures:
 
@@ -1347,9 +1347,11 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 | Fish | The same places have the same fish. They keep to water deep enough for them. |
 | The causeway | Can't be seen in Moonpool while it is shut. |
 
-**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, water, lagoon, content, chunking, landscape, outlook, leaks, `life.sh`, `shared.sh` and `online.sh`.
+**All passing on the finished change, joined with 0.50.0:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, water, lagoon, content, chunking, wire, leaks, accounts, sharing, `life.sh`, `shared.sh`, `hands.sh` and `online.sh`.
 
-**Passing before the last small edits** (faster tile building, calmer fish near piers, a drawing fix under water) and not repeated: ways, workshop, night, hearths, mayors_house, moonstone, tavern, granary, wire, folk, identity, raising, teachers, untraining, training, facing, departure, danger, satchel, muse, smooth, pace, accounts, sharing, select.
+**One failure in `hands`, not from the water.** Its stopwatch check wants a busy scene to add under 0.3 ms a tick. This machine measures 0.50 ms, and 0.63 ms on `main` without the water.
+
+**Passing before joining 0.50.0,** and not repeated since: landscape, outlook, ways, workshop, night, hearths, mayors_house, moonstone, tavern, granary, wire, folk, identity, raising, teachers, untraining, training, facing, departure, danger, satchel, muse, smooth, pace, select.
 
 **Failing as before:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `delivery` reports no result and prints 9,024 script errors from `companion.gd:56`, exactly as it does without this change. **Not run to an end:** `crowd`, and `first_steps`, `journey`, `outing` and `homecoming`, which are for recording films.
 

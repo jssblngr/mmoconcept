@@ -1,7 +1,9 @@
 extends Node
 
-# The sea's clock, and how high the water stands (0.45). Client only: water
-# never decides where anyone can walk, so the server knows nothing of it.
+# The sea's clock, and how high the water stands (0.45). Water never decides
+# where anyone can walk. The server reads the tide and the chart here
+# (making/water.gd) and builds none of it, so whatever only a client draws is
+# fetched with load() when the sea is built, not with preload.
 #
 # Each frame this tells every water shader the time, how far the tide is in
 # and the strength of the swell. The surf_* and height functions repeat
@@ -58,11 +60,11 @@ func build(owner_):
 		coast.stream.coverage_changed.connect(gather)
 		gather()
 	if DisplayServer.get_name()!="headless":
-		ripples = preload("res://ripples.gd").new()
+		ripples = load("res://ripples.gd").new()
 		ripples.name = "Ripples"
 		add_child(ripples)
 		ripples.build()
-	fish = preload("res://fish.gd").new()
+	fish = load("res://fish.gd").new()
 	fish.name = "Fish"
 	add_child(fish)
 	fish.build(self)
@@ -107,7 +109,7 @@ func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
 		return
 	if not _sunk:
 		_sunk = ShaderMaterial.new()
-		_sunk.shader = preload("res://art/sunken.gdshader")
+		_sunk.shader = load("res://art/sunken.gdshader")
 		_sunk.render_priority = -110
 		Ground.wet(_sunk)
 	part.material_overlay = _sunk
@@ -158,7 +160,7 @@ func painted(name_: String,glare: bool) -> Texture2D:
 	var paper := ColorRect.new()
 	paper.size = Vector2(SIZE,SIZE)
 	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://art/waves.gdshader")
+	mat.shader = load("res://art/waves.gdshader")
 	mat.set_shader_parameter("glare",glare)
 	for part in [["long_",LONG],["short_",SHORT]]:
 		var made := blow(part[1])
