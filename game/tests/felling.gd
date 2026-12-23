@@ -2,7 +2,7 @@
 #   godot --headless -s tests/felling.gd                          the suite
 #   godot --headless -s tests/felling.gd -- 32 careful:0 blind:0  only the table, so many trees each
 #   godot --headless -s tests/felling.gd -- falls hangs           only these parts
-# Plans: careful, pair, careless, hammering, one spot, one side, blind. The number is milliseconds there and back.
+# Plans: careful, middling, pair, careless, hammering, one spot, one side, blind. The number is milliseconds there and back.
 extends SceneTree
 const Bench = preload("res://tests/making/bench.gd")
 const Felling = preload("res://making/felling.gd")
@@ -26,7 +26,8 @@ func round_(plan: String,seeded: int,ms: float,options:={}) -> Dictionary:
 	for i in (2 if plan=="pair" else 1):
 		var f := feller(plan,id)
 		f.side = 1.0 if i==0 else -1.0
-		f.follow = seeded%2==0
+		f.follow = seeded%2==0 or plan=="middling"
+		f.rng.seed = seeded*31+i
 		f.fell_only = options.get("fell",false)
 		people.append([f,b.player(["Ann","Bo"][i],w.stand+Vector2(i*.8,0),f.mind,ms/1000.0)])
 	var out := {"hung":false,"off":180.0,"time":0.0,"blows":0,"health":100.0,"whole":-1,"bed":false,"billets":0,"feel":0,"split":0.0}
@@ -55,7 +56,7 @@ func table(plans: Array,n: int) -> Dictionary:
 	var all := {}
 	for plan in plans:
 		var part: PackedStringArray = plan.split(":")
-		var t := {"done":0,"time":0.0,"off":0.0,"hung":0,"sound":0,"bed":0,"billets":0,"blows":0,"hurt":0,"halved":0,"split":0.0,"most":0,"well":0,"all":0.0}
+		var t := {"done":0,"time":0.0,"off":0.0,"hung":0,"sound":0,"bed":0,"billets":0,"blows":0,"hurt":0,"halved":0,"some":0,"torn":0,"times":[],"offs":[],"split":0.0,"most":0,"well":0,"all":0.0}
 		var feels := [0,0,0]
 		for i in n:
 			var r := round_(part[0],i+1,float(part[1]) if part.size()>1 else 0.0)
@@ -64,10 +65,14 @@ func table(plans: Array,n: int) -> Dictionary:
 				t.all += 150
 				continue
 			t.well += int(r.whole==2 and r.off<=15); t.all += r.time+r.split
-			t.done += 1; t.time += r.time; t.off += r.off; t.hung += int(r.hung); t.sound += int(r.whole==2); t.bed += int(r.bed); t.billets += r.billets; t.halved += int(r.billets==2); t.blows += r.blows; t.hurt += int(r.health<100); t.split += r.split
+			t.done += 1; t.time += r.time; t.off += r.off; t.hung += int(r.hung); t.sound += int(r.whole==2); t.bed += int(r.bed); t.billets += r.billets; t.halved += int(r.billets==2); t.some += int(r.billets>0); t.torn += int(r.whole==0); t.times.append(r.time); t.offs.append(r.off); t.blows += r.blows; t.hurt += int(r.health<100); t.split += r.split
 			if r.billets: feels[r.feel] += 1
 		var d := maxf(t.done,1)
 		print("%-14s WELL %d  per 10 min %.1f  billets/10 %.1f | done %d/%d  %.0fs  %.1f blows  off %.0f°  hung %d  sound %d  bed %d  both true %d  feel %s split %.0fs hurt %d  bytes %d" % [plan,t.well,t.well/t.all*600,t.billets/t.all*600,t.done,n,t.time/d,t.blows/d,t.off/d,t.hung,t.sound,t.bed,t.halved,feels,t.split/d,t.hurt,t.most])
+		t.times.sort()
+		t.offs.sort()
+		if t.times:
+			print("               torn %d  at least one billet %d  seconds: middle %.0f, slowest %.0f  degrees: middle %.0f, worst %.0f" % [t.torn,t.some,t.times[t.times.size()/2],t.times[-1],t.offs[t.offs.size()/2],t.offs[-1]])
 		all[plan] = t
 	return all
 
@@ -319,6 +324,13 @@ func bench():
 	check(rate.call("careful:150")>=.9*rate.call("careful:0"),"a slow connection costs little")
 	check(t["careful:0"].halved>=1.5*maxi(t["careless:0"].halved,t["hammering:0"].halved),"careful hands split true")
 	check(t["careful:150"].halved>=.9*t["careful:0"].halved,"on a slow connection too")
+	# The right idea with slow hands is worth something too.
+	var m: Dictionary = table(["middling:0"],24)["middling:0"]
+	check(m.done==24 and m.times[12]<=70,"middling hands fell a tree in about a minute (%.0f s)" % m.times[12])
+	check(m.offs[12]<=20,"roughly where they meant to (%.0f degrees)" % m.offs[12])
+	check(m.hurt==0 and m.torn<=2,"and who reads the warnings gets clear of it")
+	check(m.some>=16,"and mostly get a billet out of it (%d of 24)" % m.some)
+	check(t["careful:0"].halved>=1.3*m.halved,"though careful hands split better")
 	check(t["hammering:0"].done>0,"standing still and swinging works, badly")
 
 # The view, fed what a client is told, through everything a tree can do.

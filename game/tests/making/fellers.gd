@@ -1,7 +1,7 @@
 extends RefCounted
 
-# People who fell trees, for tests/felling.gd: careful, careless, hammering and
-# a few lazier plans. Each is given only what a player could see (bench.gd) and
+# People who fell trees, for tests/felling.gd: careful, middling, careless,
+# hammering and a few lazier plans. Middling has the right idea and slow hands. Each is given only what a player could see (bench.gd) and
 # answers with [heading, walking, press].
 
 const Felling = preload("res://making/felling.gd")
@@ -23,6 +23,11 @@ var runs := 0.0
 var seen_blows := 0
 var split_only := false
 var fell_only := false
+var rng := RandomNumberGenerator.new()
+var slip := 0.0              # middling: how far off it points just now, radians
+var slips := 0.0             # and until when
+var rest := 0.0              # until when it dawdles
+var forgets := false
 var side := 1.0              # company: which side of the notch is mine
 
 func _init(plan_: String,id_: String,want_:=Vector2.ZERO):
@@ -67,12 +72,31 @@ func mind(sees: Dictionary) -> Array:
 		old.at_it = s.at_it
 		old.id = s.id
 		s = old
+	if plan=="middling":
+		# Sees all of it half a second late, and points beside what it means.
+		memory.append(s)
+		if memory.size()<30:
+			return [Vector2.ZERO,false,false]
+		var old: Dictionary = memory.pop_front()
+		for key in ["at_it","id","words","time"]:
+			old[key] = s[key]
+		sees = old
+		s = old
+		if s.time>slips:
+			slips = s.time+rng.randf_range(.7,1.6)
+			slip = deg_to_rad(rng.randf_range(10,20))*(1.0 if rng.randf()<.5 else -1.0)
+	var answer := answer_to(sees,s)
+	if plan=="middling":
+		answer[0] = answer[0].rotated(slip)
+	return answer
+
+func answer_to(sees: Dictionary,s: Dictionary) -> Array:
 	var shown: Array = sees.works.get(id,[])
 	if shown.is_empty():
 		return [Vector2.ZERO,false,false]
 	var state: int = shown[0]
 	if want==Vector2.ZERO and state==Felling.STANDING:
-		want = bed if plan=="blind" else choose(shown[2])
+		want = bed if plan=="blind" else choose(Vector2.ZERO if plan=="middling" else shown[2])
 	var press := false
 	if sees.time-pressed>.6 and sees.words!="" and sees.id==id and not sees.at_it:
 		press = state==Felling.STANDING or state==Felling.HUNG or (state==Felling.LYING and not fell_only)
@@ -106,6 +130,9 @@ func toward(point: Vector2,goal: float,strength: float) -> Vector2:
 	var e := angle_difference(out.angle(),goal)
 	if absf(e)<deg_to_rad(8):
 		return -out.normalized()*strength
+	if plan=="middling":
+		# Eases up as it comes near, knowing how late its eyes are.
+		return (-out.normalized()).rotated(-signf(e)*clampf(absf(e)*1.3,deg_to_rad(22),deg_to_rad(70)))
 	return (-out.normalized()).rotated(-signf(e)*clampf(absf(e)*2.0,deg_to_rad(34),deg_to_rad(75)))
 
 func chop(s: Dictionary,shown: Array) -> Array:
@@ -139,6 +166,13 @@ func chop(s: Dictionary,shown: Array) -> Array:
 	if phase==0 and depth(ring,w)>=.56:
 		phase = 1
 	var err := angle_difference(w,tilt.angle())
+	if plan=="middling":
+		if shown[12]<2:
+			err = 0.0
+		if blows!=seen_blows:
+			seen_blows = blows
+			rest = s.time+rng.randf_range(.2,1.1)
+			forgets = rng.randf()<.25
 	var lean_by := clampf(tilt.length()/1.2,0,1)
 	var base := w-clampf(err*.8*lean_by,-.6,.6) if phase==0 else w+PI+clampf(err*1.6,-.6,.6)
 	var goal := base
@@ -158,8 +192,10 @@ func chop(s: Dictionary,shown: Array) -> Array:
 	var going := lean_out-before
 	before = lerpf(before,lean_out,.2)
 	var strength := .8
-	if s.balance<24 or (phase==1 and shown[12]>=1 and lean_out+going*4.0<mean and plan!="hasty"):
+	if s.balance<24 or (phase==1 and shown[12]>=1 and lean_out+going*4.0<mean and not forgets):
 		strength = .1
+	if plan=="middling" and s.time<rest:
+		return [(at-point).normalized()*.1,false,false]
 	return [toward(point,goal,strength),false,false]
 
 func depth(ring: PackedFloat32Array,theta: float) -> float:
@@ -212,6 +248,9 @@ func cleave(sees: Dictionary,shown: Array,press: bool) -> Array:
 		"careless","blind":
 			return [(ahead*.9-left*signf(off)*.9).limit_length(),false,false]
 	var goal := Felling.grain(shown[1],minf(x+.05,1)) if follow else 0.0
+	if plan=="middling":
+		# Late, and too far each time.
+		return [(ahead*.6+left*clampf((goal-off)*6.0,-1.0,1.0)).limit_length(),false,false]
 	if absf(goal)>.6:
 		goal = signf(goal)*.6
 	return [(ahead*.55+left*clampf((goal-off)*3.2-(1.1*off if follow else .9*off),-.85,.85)).limit_length(),false,false]
