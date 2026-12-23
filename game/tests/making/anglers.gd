@@ -64,7 +64,7 @@ func mind(sees: Dictionary) -> Array:
 		change(line.phase,sees.time)
 	# People answer what they saw a moment ago.
 	queue.append(line)
-	var late: float = react if style!="careless" else .75
+	var late: float = {"careless":.75,"middling":.5}.get(style,react)
 	while queue.size()>1 and queue[1].time<=sees.time-late:
 		queue.pop_front()
 	return call(style,queue[0],line)
@@ -186,13 +186,37 @@ func fight(saw: Dictionary,now: Dictionary) -> Array:
 		# Down the gangway, and round to the sand on the fish's side.
 		var side_of := Vector2(ashore.x,ashore.y+(5.5 if now.spot.y>ashore.y else -5.5))
 		var foot := Vector2(1327.5,ashore.y)
-		if absf(now.point.y-ashore.y)<2.6 and now.point.x<1326.8:
+		if now.point.x<ashore.x-29.5 and absf(now.point.y-ashore.y)>1.2:
+			# Off the pier's head first.
+			pull = Vector2(0,signf(ashore.y-now.point.y))*.5
+			walk = true
+		elif absf(now.point.y-ashore.y)<2.6 and now.point.x<1326.8:
 			pull = (foot-now.point).normalized()*.5
 			walk = true
 		elif now.point.distance_to(side_of)>1.0:
 			pull = (side_of-now.point).normalized()*.5
 			walk = true
 	return [pull,walk,press and pressed(now)]
+
+# Somebody on their first evening: has the right idea and reads the screen, but
+# answers after half a second, aims up to 25 degrees off, and is surprised by
+# every run: holds on at half strength for a second before leaning across.
+var mood := -1
+var mood_since := 0.0
+var astray := 0.0
+func middling(saw: Dictionary,now: Dictionary) -> Array:
+	var act := careful(saw,now)
+	if now.phase!=Fishing.FIGHT:
+		return act
+	if saw.mode!=mood:
+		mood = saw.mode
+		mood_since = now.time
+		astray = deg_to_rad(rng.randf_range(-25,25))
+	if saw.mode==Fish.GATHER or saw.mode==Fish.RUN and now.time-mood_since<1.0:
+		act[0] = (now.point-now.spot).normalized()*.5
+	if not act[1]:
+		act[0] = act[0].rotated(astray)
+	return act
 
 # Answers late, pulls with everything and only ever backwards, and strikes at
 # the first thing that moves about half the time.

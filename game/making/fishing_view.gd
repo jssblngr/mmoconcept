@@ -725,7 +725,7 @@ func draw_words():
 	var rod: Rod = rods[own]
 	label.text = said
 	label.pixel_size = coast.zoom/720.0*.44
-	var danger: bool = word in [Fishing.SINGING,Fishing.SLACK,Fishing.ROUND,Fishing.LOOSE,Fishing.LEAPING,Fishing.THIEF,Fishing.ARMS]
+	var danger: bool = word in [Fishing.SINGING,Fishing.SLACK,Fishing.ROUND,Fishing.LOOSE,Fishing.LEAPING,Fishing.THIEF,Fishing.ARMS,Fishing.FAR]
 	var good: bool = word in [Fishing.ON,Fishing.TURNED,Fishing.BEATEN,Fishing.FREE]
 	label.modulate = Color("ffb066") if danger else Color("c9f2a0") if good else Color("fff6df")
 	var up: Vector3 = coast.camera.global_basis.y
