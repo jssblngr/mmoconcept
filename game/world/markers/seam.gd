@@ -6,8 +6,11 @@ extends "res://world/marker.gd"
 ## when unturned) comes out at the seam it leads to, still walking, and by
 ## walking back over that one returns here. The two are the same doorway seen
 ## from its two sides, so they must be equally wide and turned opposite ways.
-## Dig the tunnel on for eight metres beyond the line: a traveller sees that
-## far into the dark. No creature ever crosses, so a seam is a way to safety.
+## Near one, each floor is drawn where the other leaves off, so the tunnel is
+## seen to go on (world/doorway.gd, 0.54). Keep it straight, level and equally
+## wide for eight metres on either side of the line, and dig on beyond it, or
+## the walls will not meet. No creature ever crosses, so a seam is a way to
+## safety.
 
 ## The name of the seam marker this one leads to, on whichever tile it is.
 @export var to := "":

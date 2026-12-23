@@ -12,10 +12,13 @@ uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform sampler2D trodden : repeat_enable, filter_linear_mipmap;
 uniform sampler2D rubble : repeat_enable, filter_linear_mipmap;
 uniform sampler2D chewed : repeat_enable, filter_linear_mipmap;
-uniform vec3 clay : source_color = vec3(.66, .40, .24);
-uniform vec3 dark : source_color = vec3(.29, .16, .10);
-uniform vec3 about : source_color = vec3(.3); // what light there is everywhere
+uniform vec3 clay_here : source_color = vec3(.66, .40, .24);
+uniform vec3 dark_here : source_color = vec3(.29, .16, .10);
+uniform vec3 about_here : source_color = vec3(.3); // what light there is everywhere
 uniform float embers = 0.; // resin that still smoulders down in the cracks
+#ifdef DOORWAY
+#include "res://art/doorway.gdshaderinc"
+#endif
 varying vec3 world;
 varying vec3 facing;
 varying vec3 whence;
@@ -38,6 +41,22 @@ vec3 cell(vec2 p) {
 
 void fragment() {
 	vec3 at = vec3(world.x - 12288., world.y, world.z);
+	float seen = COLOR.a;
+	vec3 clay = clay_here;
+	vec3 dark = dark_here;
+	vec3 about = about_here;
+#ifdef DOORWAY
+	float there = through_door(world);
+	if (there <= 0.) {
+		discard;
+	}
+	seen *= there;
+	at += moved;
+	float share = mingled(world);
+	clay = mix(clay, meets_clay, share);
+	dark = mix(dark, meets_dark, share);
+	about = mix(about, meets_about, share);
+#endif
 	vec3 flat_out = normalize(facing);
 	vec3 n = flat_out;
 	vec3 tone;
@@ -156,7 +175,6 @@ void fragment() {
 		tone = mix(dark * .5, mix(dark, clay, .55), rim) * (.45 + 1.1 * a.b);
 		tone *= 1. - .62 * smoothstep(1.2, 3.8, UV.y);
 	}
-	float seen = COLOR.a;
 	ALBEDO = tone * seen * (.45 + .55 * open);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.)).xyz);
 

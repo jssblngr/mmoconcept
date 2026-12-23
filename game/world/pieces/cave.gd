@@ -63,6 +63,7 @@ var room: MeshInstance3D
 var curtain: MeshInstance3D
 var reveal := 0.0
 var opened := false
+var door = null             # seen through a doorway of the hive (doorway.gd)
 
 # ------------------------------------------------------------ the shape
 
@@ -296,12 +297,27 @@ func _exit_tree():
 	if stream and is_instance_valid(stream):
 		stream.roofs.erase(get_instance_id())
 
+# While the way on into the hive is near, on either side of it, the hill is
+# open and what is past the line is not hidden: {} when it no longer is.
+func show_through(line: Dictionary):
+	door = line if line else null
+	curtain.material_override.set_shader_parameter("door",Vector4(line.at.x,line.at.y,line["in"].x,line["in"].y) if line else Vector4.ZERO)
+	curtain.material_override.set_shader_parameter("to_cave",Projection(global_transform.affine_inverse()))
+	if line:
+		_process(1.0)
+
+# Whether somebody drawn at this place stands in under the rock.
+func holds(at: Vector3) -> bool:
+	var from := to_local(Vector3(at.x,global_position.y,at.z))
+	var local := Vector2(from.x,from.z)
+	return absf(local.x)<HALF.x+4 and absf(local.y)<HALF.y+4 and beyond(local)<(.9 if opened else .35) and open_space(local,plan())<.8 and outline_at(local)<1.5
+
 func _process(dt: float):
 	var p: Vector2 = stream.focus()
 	var from := to_local(Vector3(p.x,global_position.y,-p.y))
 	var local := Vector2(from.x,from.z)
 	var within := absf(local.x)<HALF.x+4 and absf(local.y)<HALF.y+4
-	opened = within and beyond(local)<(.9 if opened else .35) and open_space(local,plan())<.8 and outline_at(local)<1.5
+	opened = door!=null or holds(Vector3(p.x,0,-p.y))
 	# How much rock is overhead, for whoever is looking.
 	stream.roofs[get_instance_id()] = smoothstep(DUSK[0],DUSK[1],local.distance_to(MOUTH)) if opened else 0.0
 	if within or reveal>0:
@@ -404,16 +420,25 @@ static func chimney(forge,foot: Vector3,tall: float,wide: float):
 
 # ------------------------------------------------------------ inside
 
+# 1 for a wall that runs along the line of sight or faces the camera, 0 for
+# one that stands before a floor: into is where its earth lies.
+static func along(into: Vector2,away: Vector2) -> float:
+	return 1.0-smoothstep(.04,.30,-into.dot(away))
+
 # As tall as the rock may stand at a post without covering floor behind it,
 # from any of the three ways the camera can be turned.
 static func inner_height(p: Vector2,plan_:=WICKLESS) -> float:
 	var s := shape(plan_)
 	var most := 4.0+.7*rough(p,2.4)
+	var into := inward(p,plan_) if plan_.clay else Vector2.ZERO
 	for v in VIEWS:
 		var away := Vector2(-sin(deg_to_rad(v)),-cos(deg_to_rad(v)))
+		# A wall that runs along the line of sight is not cut for what lies
+		# behind its own bulges (world/hollow.gd).
+		var spared := -.9*along(into,away) if plan_.clay else 0.0
 		var d := .0
 		while .30+d*SIGHT<most:
-			if sampled(s.open,p+away*d)<0 and sampled(s.rim,p+away*d)<0:
+			if sampled(s.open,p+away*d)<spared and sampled(s.rim,p+away*d)<0:
 				most = .30+d*SIGHT
 				break
 			d += CELL*.5

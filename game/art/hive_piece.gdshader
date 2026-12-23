@@ -13,7 +13,13 @@ uniform vec3 shine : source_color = vec3(1., .66, .27);         // what its ligh
 uniform float life = 1.; // how much it stirs
 uniform vec4 held = vec4(0.); // amber with something in it: where, and how big
 uniform vec4 flash : source_color = vec4(1., .76, .51, 0.); // struck
+#ifdef DOORWAY
+#include "res://art/doorway.gdshaderinc"
+#endif
 varying vec3 spot;
+#ifdef DOORWAY
+varying vec3 drawn;
+#endif
 varying vec3 out_from;
 varying flat vec3 near_glow;
 varying float made;
@@ -29,6 +35,9 @@ vec3 seen(vec3 c) {
 }
 
 void vertex() {
+#ifdef DOORWAY
+	drawn = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
+#endif
 	spot = VERTEX;
 	out_from = NORMAL;
 	near_glow = INSTANCE_CUSTOM.rgb;
@@ -37,6 +46,13 @@ void vertex() {
 }
 
 void fragment() {
+	float there = 1.;
+#ifdef DOORWAY
+	there = through_door(drawn);
+	if (there <= 0.) {
+		discard;
+	}
+#endif
 	vec3 paint = seen(COLOR.rgb);
 	float open = COLOR.a;
 	float thin = UV.y;
@@ -138,13 +154,13 @@ void fragment() {
 		tone += vec3(.30, .16, .20) * pow(edge, 3.) * open * .35;
 		through = thin * .5;
 	}
-	ALBEDO = tone * (.35 + .65 * open);
+	ALBEDO = tone * (.35 + .65 * open) * there;
 	AO = open;
 	AO_LIGHT_AFFECT = .55;
 	BACKLIGHT = vec3(through);
 	vec3 up = normalize((VIEW_MATRIX * vec4(0., 1., 0., 0.)).xyz);
 	ALBEDO = mix(ALBEDO, flash.rgb, flash.a);
-	EMISSION = lit * (.4 + .6 * open) + tone * near_glow * open * (.45 + .55 * clamp(dot(bent, normalize(up + vec3(0., 0., .8))), 0., 1.));
+	EMISSION = (lit * (.4 + .6 * open) + tone * near_glow * open * (.45 + .55 * clamp(dot(bent, normalize(up + vec3(0., 0., .8))), 0., 1.))) * there;
 }
 
 void light() {
