@@ -1334,20 +1334,20 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.55 · One world
+## 0.56 · One world
 
-**Change.** The Open Frontier merged into 0.54. [Status](project-status.md#055--one-world--23-december) · [How it works](technical-architecture.md#055--one-world) · [Decisions](decisions.md#055--one-world).
+**Change.** The Open Frontier merged into 0.54. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
 
 **Linux, Godot 4.7.2, isolated saves.** SUITESLIST
 
 **Found by these checks and fixed.**
 
 - **Online fights would have jittered.** The client's copies of creatures started asleep, and its movement ignores sleepers. So the server held a traveller at sword's length while the screen stepped 30 cm closer and was pulled back, 20 times a second. The fault came with the Open Frontier. `tests/shared.gd` printed it but never failed on it; now it does. Off by more than 2 cm in 92 frames of 240, now 1, as on `main`.
-- **Colours and motion lost beside lakes.** Posts and stones in the water used up the renderer's room for values of their own. They share now ([why](technical-architecture.md#055--one-world)).
+- **Colours and motion lost beside lakes.** Posts and stones in the water used up the renderer's room for values of their own. They share now ([why](technical-architecture.md#056--one-world)).
 - **A busy moment no longer fitted one datagram,** 1,417 bytes against 1,300. Creatures are packed smaller: 1,279.
 - **Stones hung over the lake bed** by Saint Jonn's shrine, set there when water was flat. They are let down to the bed when drawn.
 - **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
-- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#055--one-world)).
+- **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#056--one-world)).
 
 **Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
 

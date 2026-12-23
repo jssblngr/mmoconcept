@@ -694,7 +694,7 @@ func payloads():
 		var alive: float = beasts[i*width+4]
 		counts = counts and (alive==0.0 or alive==1.0)
 	check(counts,"a snapshot says only whether each creature stands, never how many hits it has left")
-	# Packed small (0.55), and still what was seen.
+	# Packed small (0.56), and still what was seen.
 	var seen: Array = w.snapshot(g)
 	var near := 0.0
 	for i in seen[11]:

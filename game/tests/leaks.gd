@@ -81,7 +81,7 @@ func run():
 			print("walk minute %d " % (frame/3600),objects()," tiles ",scene.stream.shown.size())
 	print("walk most objects %d, tiles shown at most 25" % most)
 	check(scene.stream.shown.size()<=25,"tiles are freed behind the traveller")
-	# Undergrowth and new trees make the busiest country 4,050 (0.55); it was
+	# Undergrowth and new trees make the busiest country 4,050 (0.56); it was
 	# 2,400. It all goes again: over 14 minutes the count ends below the start.
 	check(most-start_count<5000,"walking keeps objects bounded")
 	scene.queue_free()

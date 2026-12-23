@@ -248,7 +248,7 @@ func latency(ms):
 	print("RTT ",ms," frames ",errors.size()," >2cm ",corrections," p95/max ",errors[int(errors.size()*.95)]," ",errors.back()," disagreement95 ",distances[684]," gap ticks ",gaps.max()," hp ",g.fight.player.health)
 	if ms==0:
 		# With nothing on the way, the client is where the server puts it,
-		# in a fight as much as on the road (0.55).
+		# in a fight as much as on the road (0.56).
 		check(corrections<=5,"the client walks as the server does (%d of %d frames off)" % [corrections,errors.size()])
 	check(w.habitat.at_den("ReedSouth").health==0 and g.book.practice==Wardrobe.new().gain_for(w.habitat.at_den("ReedSouth").definition) and distances.back()<2,"latency "+str(ms))
 

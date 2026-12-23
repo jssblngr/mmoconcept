@@ -112,7 +112,7 @@ def settle(builders, land, roads):
         if not den(name,x,n,kind,variant,many):
             raise ValueError(f"{name} is outside the world")
     # The dens rolled for 0.48 are kept in dens.json, so that adding one place
-    # by hand does not move every animal in the region (0.55). One that a
+    # by hand does not move every animal in the region (0.56). One that a
     # place made since would crowd is left out. --roll rolls them all afresh.
     if DENS.exists() and "--roll" not in sys.argv:
         by_hand = list(taken)

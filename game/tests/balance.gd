@@ -679,7 +679,7 @@ func years():
 	check(typical[8]>=typical[5]*1.25,"five years on they're still learning (%d)" % typical[8])
 
 # Metres from the font to a den. The hive's floors lie far to the east on the
-# map, but the way there is by its mouth in the North Farms (0.55).
+# map, but the way there is by its mouth in the North Farms (0.56).
 const MOUTH := Vector2(1757,4946)
 const FLOOR := Vector2(12486,3874)
 
@@ -690,7 +690,7 @@ func way_to(at: Vector2,font: Vector2) -> float:
 
 func hunt(roles: Array,total: int,id: String,where: Array) -> Dictionary:
 	where.sort()
-	# A round goes to the eight nearest (0.55). Before, one more den at the far
+	# A round goes to the eight nearest (0.56). Before, one more den at the far
 	# end of the region made every hunt of its kind a longer walk.
 	var middle: Array = where[mini(8,where.size())/2]
 	var form: Dictionary = Encounter.FORMS[id]

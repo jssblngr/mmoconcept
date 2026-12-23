@@ -97,7 +97,7 @@ func through(s: Dictionary):
 	check(Vector2(drawn.x,-drawn.z).distance_to(here)<.01 and absf(drawn.y-map.height(s.at))<1.5,"%s: and drawn there (%s)" % [s.name,drawn])
 	check(door.seen(s.at-on*6)==s.at-on*6,"%s: what is on this side stays" % s.name)
 	# Nobody is near enough to wake whoever lives beyond, and still they are
-	# seen: in their places, and drawn this side of the jump (0.55).
+	# seen: in their places, and drawn this side of the jump (0.56).
 	for animal in scene.fight.actors:
 		if animal.health<=0 or animal.hidden or not door.past(animal.point) or door.seen(animal.point).distance_to(scene.motion.point)>40:
 			continue

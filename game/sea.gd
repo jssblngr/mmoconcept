@@ -114,7 +114,7 @@ func sink(part: GeometryInstance3D,prop: Node3D,p: Vector2):
 	if box.position.y>.2 or part.material_overlay:
 		return
 	# Shared, to the nearest five centimetres. There is room for only about 250
-	# things with a value of their own (docs/technical-architecture.md, 0.55),
+	# things with a value of their own (docs/technical-architecture.md, 0.56),
 	# and 150 posts, stones and hulls stand in the water by some lakes.
 	var laid := snappedf(clampf(prop.global_position.y,LOW,.4),.05) if tidal(chart_at(p).w)<=0 else LOW
 	if not _sunk.has(laid):

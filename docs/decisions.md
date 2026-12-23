@@ -742,9 +742,9 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
-4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.55](#055--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
+4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
-## 0.55 · One world
+## 0.56 · One world
 
 **Creator decision, 23 December.** Merge the whole Open Frontier into the current game, on a branch, to be played before it goes to `main`. The plan the creator approved:
 
@@ -795,6 +795,6 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 **Settled on 23 December.**
 
-- **Fighters can reach 500 ranks** (the raise described here is [set aside for now in 0.55](#055--one-world), because `main` solved it another way). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **Fighters can reach 500 ranks** (the raise described here is [set aside for now in 0.56](#056--one-world), because `main` solved it another way). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

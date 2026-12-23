@@ -72,7 +72,7 @@ static var HABITS := {
 	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
 	"swarm":CHASES+["patrol_speed","patrol_reach","call_radius","scream_radius","scream_delay","stir_every","stir_for","surge_radius","surge_reach","lies_low","brood_calls","sweep"]+BITES,
-	# 0.55, from the open frontier (wild.gd)
+	# 0.56, from the open frontier (wild.gd)
 	"herd":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach"]+BITES,
 	"flock":["watch_radius","flee_radius","flee_speed","flee_distance","flee_leash","patrol_speed","patrol_reach","shore"]+BITES,
 	"wary":["watch_radius","flee_radius","flee_speed","flee_leash","hide_for","patrol_speed","patrol_reach","shore"]+BITES,

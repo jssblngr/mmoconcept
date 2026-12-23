@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.55
+# Bestiary · for the creator · numbers from 0.56
 
 ## Spoilers
 
@@ -138,7 +138,7 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 
 Old Marrow is one bear with one den. It appears only there.
 
-**Strengthened in 0.55.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The lessons of the four hardest came down from 24 and 25. [Why, and the question that leaves open](decisions.md#055--one-world).
+**Strengthened in 0.56.** Wolves, moose, bears and Old Marrow now stand on the same scale as the hounds and mossbacks, which `main` had made tougher while the frontier was being built. The lessons of the four hardest came down from 24 and 25. [Why, and the question that leaves open](decisions.md#056--one-world).
 
 **Where they live, and how many.**
 

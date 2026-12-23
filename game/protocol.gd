@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 46
+const PROTOCOL := 47
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -230,7 +230,7 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 			s.put_u8(finds[n][k])
 	return s.data_array
 
-# One creature in 21 bytes instead of 44 (0.55): more of them live near any
+# One creature in 21 bytes instead of 44 (0.56): more of them live near any
 # one place now, and a busy moment still has to fit one datagram. Where it is
 # stays exact. Which way it faces and its short timers are halves, which are
 # good to a thousandth. What it is about is one of four words (encounter.gd

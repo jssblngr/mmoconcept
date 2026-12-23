@@ -345,7 +345,7 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 | Fighter of three hundred → Force 43 | — | — | — | — | — | — | — | 33 | 34 | 15 | 9 | 4 |
 | Fighter of a thousand → Force 141 | — | — | — | — | — | — | — | — | — | 76 | 34 | 12 |
 
-**The way to the fort**, same script (0.48, measured again for 0.55). Total ranks over every skill, for somebody who always trains the cheapest skill next and hunts whatever teaches them most, among creatures with ten or more dens on the Pebblewick side of Chum's Toll, the hive included. The test fails if either path stops before the toll's number. It counts kills only. It doesn't fight them, and it leaves out walking, waiting, falling and shared practice, so [the projected years](#ranks-over-years-of-play) are the better guide to how long it takes.
+**The way to the fort**, same script (0.48, measured again for 0.56). Total ranks over every skill, for somebody who always trains the cheapest skill next and hunts whatever teaches them most, among creatures with ten or more dens on the Pebblewick side of Chum's Toll, the hive included. The test fails if either path stops before the toll's number. It counts kills only. It doesn't fight them, and it leaves out walking, waiting, falling and shared practice, so [the projected years](#ranks-over-years-of-play) are the better guide to how long it takes.
 
 | Kills to this many ranks | 100 | 200 | 300 | 400 | 500 | 700 |
 |---|---|---|---|---|---|---|
