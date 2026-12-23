@@ -112,8 +112,8 @@ Always across and never pulling land nothing. Dull pulling works on **chub** and
 
 | | |
 | --- | --- |
-| Message | Bytes in the middle of the range, and at most, with eleven fish showing: one line out 80 and 107, two 126 and 153, three 168 and 195, four 205 and 241 |
-| Server | 0.18 to 0.27 ms a tick with six people fighting in one water at once. With two, 0.09 to 0.13 ms (0.12 to 0.2 at the 95th percentile), where the example post with two at it takes 0.003. Most of that is the fish and the line against the posts |
+| Message | Bytes in the middle of the range, and at most, with eleven fish showing: one line out 80 and 107, two 126 and 153, three 159 to 168 and 195, four 205 to 214 and 241 |
+| Server | 0.18 to 0.30 ms a tick with six people fighting in one water at once (0.43 at the worst 95th percentile). With two, 0.09 to 0.14 ms (0.12 to 0.21), where the example post with two at it takes 0.003. Most of that is the fish and the line against the posts |
 | Drawing | 3 to 5 extra draw calls with a line out, 0.12 to 0.23 ms of script a frame on the machine here. No lights, no shadows |
 
 ## Tested
