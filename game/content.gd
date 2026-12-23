@@ -21,7 +21,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path","satchel_full","satchel_full_largest"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -160,7 +160,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 	match file:
 		"names": return build_names(c,source)
 		"residents": return build_residents(c,source,raw("names",sources))
-		"teachers": return build_teachers(c,source,raw("residents",sources))
+		"teachers": return build_teachers(c,source,raw("residents",sources),raw("names",sources))
 		"routines": return build_routines(c,source,raw("residents",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources))
 		"items": return build_items(c,source,raw("residents",sources))
@@ -407,8 +407,8 @@ static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dicti
 			return line)
 	return out
 
-static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","landing","raising","untraining","progress","teachers","ranks"],"the file")
+static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -430,6 +430,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
+	out["champion"] = build_champion(c,source,known,section(names,"places"))
 	out["progress"] = c.text(source,"progress","the file")
 	var ranks: Dictionary = c.group(source,"ranks","the file")
 	var effects := {}
@@ -462,7 +463,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 			continue
 		if residents is Dictionary and not known.has(id):
 			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
-		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines","towards","others"],where)
+		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines"],where)
 		var course := {}
 		course["role"] = c.text(d,"role",where)
 		if d.get("role") is String and d.role not in ROLES:
@@ -483,7 +484,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["fresh","done","refuse","welcome","joined"],where+" lines")
+		c.only(lines,["fresh","done","refuse"],where+" lines")
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
@@ -492,15 +493,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 		for key in lines:
 			if digits.search(lines[key]):
 				c.say('%s lines: "%s" should not show numbers. Progress stays hidden.' % [where,key])
-		if lines.has("welcome")!=lines.has("joined"):
-			c.say('%s lines: "welcome" and "joined" belong together: what they say, and what the log says.' % where)
 		course["lines"] = lines
-		course["towards"] = build_towards(c,d,where)
-		course["others"] = c.texts(d,"others",where) if d.has("others") else {}
-		c.only(course.others,["Traveller","Fighter","Healer"],where+" others")
-		for path in course.others:
-			if digits.search(course.others[path]):
-				c.say('%s others: "%s" should not show numbers.' % [where,path])
 		courses[id] = course
 	# One teacher per skill and role, so the ledger knows whose set it is.
 	var taught := {}
@@ -517,28 +510,44 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 static var digits := RegEx.create_from_string("[0-9]")
 
 # What a hidden teacher asks before they will teach (services.gd allowed()).
-# What a teacher who asks for standing says on the way there: [part of the way,
-# words], from 0 up. In words only, so nobody learns the number.
-static func build_towards(c: Checker,d: Dictionary,where: String) -> Array:
-	var out := []
-	if not d.has("towards"):
-		return out
-	var asks = d.get("requires")
-	if not asks is Dictionary or not asks.has("standing"):
-		c.say('%s has "towards", which only suits a teacher who requires standing.' % where)
-	var last := -1.0
-	for pair in (d.towards if d.towards is Array else []):
-		if not pair is Array or pair.size()!=2 or not (pair[0] is float or pair[0] is int) or not pair[1] is String:
-			c.say('%s towards: each step should be like [0.4, "words"].' % where)
-			continue
-		if pair[0]<=last or pair[0]>=1 or (out.is_empty() and pair[0]!=0):
-			c.say('%s towards: the steps should start at 0, rise, and stay under 1.' % where)
-		if digits.search(pair[1]):
-			c.say('%s towards: "%s" should not show numbers. Progress stays hidden.' % [where,pair[1]])
-		last = pair[0]
-		out.append([float(pair[0]),pair[1]])
-	if out.is_empty():
-		c.say('%s towards should be a list of steps like [0, "words"].' % where)
+# The champion (0.48): the one resident who makes Fighters, and what he says to
+# each as they grow, by combat standing. In words only.
+static func build_champion(c: Checker,source: Dictionary,known: Dictionary,places: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"champion","the file")
+	var where := "champion"
+	var said := ["before","not_yet","terms","welcome","joined","healer"]
+	c.only(d,["about","resident","ranks","travellers","grown"]+said,where)
+	var out := {}
+	out.resident = c.text(d,"resident",where)
+	if known and out.resident not in known:
+		c.say('champion: there is no resident "%s".%s' % [out.resident,c.guess(out.resident,known.keys())])
+	out.ranks = c.whole(d,"ranks",where,0)
+	var words := func(line,what: String) -> String:
+		if not line is String or line.strip_edges()=="":
+			c.say('champion %s: this needs words in quotes.' % what)
+			return ""
+		if digits.search(line):
+			c.say('champion %s: "%s" should not show numbers. Progress stays hidden.' % [what,line])
+		if line.length()>LINE:
+			c.say('champion %s: "%s…" is too long to fit. Keep it under %d letters.' % [what,line.left(24),LINE])
+		return c.fill(line,places,"champion "+what)
+	for key in said:
+		out[key] = words.call(d.get(key),key)
+	for key in ["travellers","grown"]:
+		out[key] = []
+		var last := -1.0
+		for step in (d[key] if d.get(key) is Array else []):
+			if not step is Array or step.size()!=2 or not (step[0] is float or step[0] is int):
+				c.say('champion %s: each step should be like [2, "words"].' % key)
+				continue
+			if step[0]<=last or (out[key].is_empty() and step[0]!=0):
+				c.say('champion %s: the steps should start at 0 and rise.' % key)
+			last = step[0]
+			out[key].append([float(step[0]),words.call(step[1],key)])
+		if out[key].is_empty():
+			c.say('champion %s should be a list of steps like [0, "words"].' % key)
+	if out.travellers and out.travellers[-1][0]!=out.ranks:
+		c.say('champion travellers: the last step tells them they are ready, so it should be at the ranks he asks for (%d).' % out.ranks)
 	return out
 
 static func build_requires(c: Checker,d: Dictionary,where: String,known: Dictionary,teachers: Dictionary) -> Dictionary:

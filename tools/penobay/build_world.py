@@ -396,7 +396,7 @@ def populate_world(builders, land):
     marker("resident", 1484.0, 3931.0, "Kest", 0, {"resident": "guard"})
     marker("resident", 1484.0, 3926.0, "Orla", 0, {"resident": "captain"})
     marker("resident", 1491.0, 3921.0, "Hale", 0, {"resident": "drillmaster"})
-    # The champion stands at the gate, on the lane from the font.
+    # The champion, who makes Fighters, stands on the lane from the font.
     marker("resident", 1471.5, 3933.0, "Varn", 0, {"resident": "hollow"})
 
     # Adventurer Tents & Campfire (SE of Village Green)
@@ -676,7 +676,8 @@ def populate_world(builders, land):
     prop("res://props/village/signpost.tscn",        2330.0, 2684.0, 45, 1.0, "SERoadSign")
     for k in range(6):
         prop("res://props/plants/marsh_reeds.tscn", 2338.0 + k * 4.0, 2660.0 + (k % 2) * 5.0, k * 40)
-    # Temporary Stage 1 pocket for Oda (ringkeeper)
+    # Temporary Stage 1 pockets for Brunna (mauler) & Oda (ringkeeper)
+    marker("resident", 1980.0, 2860.0, "Brunna", 0, {"resident": "mauler"})
     prop("res://props/rocks/mossy_rock_a.tscn", 1972.0, 2866.0, 25)
     # Oda's standing stone ring on the North Beach upland bluff (7_27: 1460, 5260)
     for k in range(6):

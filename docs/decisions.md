@@ -296,7 +296,7 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 - **Whole ranks.** Not shown as numbers anywhere. A player learns about their ranks only from teachers' remarks (in uneven bands) and from how their character behaves. The individual log line "You complete a lesson in Mending." is kept; counting those lines is the one way left to tally ranks, and it takes patience.
 
 **Part 1 · teachers.**
-- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow, since 0.48 [in Pebblewick](#creator-direction-varn-is-someone-to-look-up-to) (Fighters: Fury); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
+- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow, (Fighters: Fury; since 0.48 [Brunna](#creator-direction-varn-is-someone-to-look-up-to) teaches it there); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
 - **Hidden.** Wick, Seren and Ommet are hidden by place (a cove off the paths, the lagoon, a low-tide path). Four are hidden by a condition the server checks and never states: Hesk speaks only to a Healer with three ranks from Tovin; Oda only to someone with another living traveller beside them (within 6 m); Varn only to a Fighter of combat standing 6 or more; Grell only to someone carrying a hound hide. A teacher who will not teach says something in character that hints at why ("Your hands are too new for this…", "One voice is only an echo here…", "Soft hands. Go and get hurt a while…", "You smell of town…"). Town residents have a few oblique lines (Tarn, Iri, Sella, Tovin, Kest, Wenna, Ula, Ena). No markers, no log of where to go.
 - **Ten new skills, each with a server-side effect.** *Reach* (a Healer's touch carries up to 1.2 m further), *Surge* (much quicker healing of someone below 40% Health, at a higher Spirit price), *Circle* (others close beside the patient get part of each moment's healing, for Spirit only), *Raising* (reach deeper falls; Part 2), *Wellspring* (a blend: deeper Spirit, faster Spirit return, a little Raising), *Challenge* (a hound choosing whom to chase counts you nearer than you are, and a biting creature turns to you if you are close), *Fury* (more double blows when badly hurt, at the cost of a little Health), *Pathfinding* (concealed ways), *Houndlore* (evade hounds more often and hit them harder), *Tidewalking* (a blend: Footwork, Renewal, a little Endurance and a little Pathfinding). Numbers in teachers.json `ranks`; each is tested in `tests/teachers.gd`.
 - **Overlap on purpose.** Spirit can come from Ena (Spirit), Tovin (Stewardship) or Oda (Wellspring), in different proportions with different side effects; Pathfinding from Wick (fast, capped at six) or Seren (slowly, through Tidewalking); hound fighting from Houndlore or from plain Force. The best path isn't obvious, and every description is short, in the teacher's words, and incomplete.
@@ -585,20 +585,28 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Creator direction: Varn is someone to look up to
 
-**Creator direction, 23 December.** Varn keeps his requirement of about 50 ranks, but he shouldn't be hidden. He should be a prominent member of Pebblewick whom players want to be like, and he encourages them to get stronger if they want to join his guild.
+**Creator direction, 23 December.** Varn shouldn't be hidden. He should be a prominent member of Pebblewick whom players want to be like, and he encourages them to get stronger if they want to join his guild. The creator then explained that they had taken Varn for the person who inducts Fighters. Only one person should bring Fighters in, and the Mauler can be someone else.
 
 **Built in 0.48.**
 
-- **Easy to find.** He stands beside the lane from the font to the Fighter's Yard, under his own torch, and faces whoever comes. In the evening he is at the tavern or Bram's fire. Kest, Bram and Sella all point to him.
-- **Someone to be like.** Pebblewick's champion wears the sea-green shirt every newcomer starts in, with a red cloak, a sword and the bristle circlet, which players can own too. He names his scars and is fond of them.
-- **Encouragement in three steps.** He introduces himself to everyone. Then his words change as a Fighter grows, without ever giving a number. Travellers and Healers get kind words of their own instead of "I teach Fighters".
-- **Joining is an event.** The first time a Fighter qualifies he welcomes them, and other residents pass the news on. Members stay members, even after untraining. Fury is still what he teaches, at the same strength.
+- **Varn makes Fighters, Sella makes Healers.** Sella used to do both. Varn's guild is simply the Fighters. An earlier version of the same day had a second guild inside the path at about 50 ranks; it is gone.
+- **Always there.** He stands beside the lane from the font to the Fighter's Yard, under his own torch, day and night. The first hint on the screen, Sella, Bram and the satchel all send newcomers to him, and his neighbours come by to talk.
+- **Someone to be like.** Pebblewick's champion wears the sea-green shirt every newcomer starts in, with a red cloak, a sword and the bristle circlet, which players can buy. He names his scars and is fond of them.
+- **He keeps encouraging.** What he tells a Fighter changes as they grow, without a number. At about 50 ranks he sends them on to Brunna. Travellers and Healers get kind words of their own. Residents pass on the news of each new Fighter.
 
-**This replaces** the 0.40 choice to hide him in a hollow on the Reedsward.
+**Prototype choices, open to change.** **Brunna** is new: a big, quiet woman in the hollow on the Reedsward where Varn used to hide, who hits the same stone every morning and thinks it is about to speak. She teaches Fury at about 50 ranks, as he did, at the same strength. She is meant to move to Tamarak and teach the Mauler when that exists.
 
-**Proposal, not decided.** The class plan had Varn in Tamarak teaching the Mauler discipline at 1,000 to 1,500 ranks. His guild could be where that road starts: join at about 50, and much later he sends his best to Tamarak.
+**Creator decision, 23 December: ten ranks before Varn takes a Traveller.** The creator had first said 50 while thinking of this step, then "10 or 15" on seeing what 50 would cost someone with only Fitness, Endurance and Renewal to train. I chose the lower of the two:
 
-**Question for the creator.** What is his guild called? In the game he only says "my guild".
+| Before joining | A Traveller hunting alone |
+|---|---:|
+| Bram's Fitness finished (seven ranks) | about 25 minutes of play |
+| **Ten ranks (built)** | **about half an hour** |
+| 15 ranks | a little under an hour |
+| 25 ranks | about 2½ hours |
+| 50 ranks | about 12 hours; a Fighter needs about 5 |
+
+Any skills count. Bram's Fitness and a little of Ena's Endurance is the short way, and Varn says so. These are projections from bot fights with 45% of the time spent hunting. The number is `ranks` under `champion` in teachers.json. Existing Fighters are not affected. A Healer still needs the journey to Moonpool and no ranks.
 
 ### Creator direction: raising teaches as mending does
 

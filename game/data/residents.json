@@ -27,7 +27,7 @@
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
 				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches by the yard. Go south past him for {threadmarket}.",
-				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Hale drills Fighters in the yard, and Varn stands at its gate being admired. Others keep to themselves."
+				"Who else teaches?": "Maud sets bones up in {bellward} and teaches Healers odd things. Varn makes Fighters at the yard gate, and Hale shouts at them inside it. Others keep to themselves."
 			}
 		},
 		"master": {
@@ -36,7 +36,7 @@
 			"size": [1.19, 1.08, 1.19],
 			"hello": "I teach Fitness and Renewal. Press L to train. Try the old grain sheds northeast of here. Ena teaches Endurance even before you choose a path.",
 			"topics": {
-				"Where are the specialists?": "Fighters go to the yard, just east of the font: Kest, Orla and Hale. Healers want Ena and Tovin, by the green. And the one everybody’s looking at, at the yard gate, is Varn."
+				"Where are the specialists?": "Fighters go to the yard, just east of the font: Kest, Orla and Hale. Healers want Ena and Tovin, by the green. If you’re neither yet, Varn at the yard gate makes Fighters and Sella makes Healers."
 			}
 		},
 		"guard": {
@@ -45,7 +45,7 @@
 			"size": [1, 1, 1],
 			"hello": "Keep your feet under you. Take these materials and press L to start. Come back when you finish.",
 			"topics": {
-				"Is there harder training?": "Varn’s guild. That’s him at the gate. He only takes Fighters who’ve been properly hurt and come back for more. I asked twice. He said my knees were too clean."
+				"Is there harder training?": "Brunna, in a hollow out on {reedsward}. She hits a stone. She only bothers with Fighters who’ve been flattened a few times. I asked twice. She said my knees were too clean."
 			}
 		},
 		"captain": {
@@ -170,8 +170,18 @@
 			"hello": "Varn. Yes, that one. This scar’s Agatha. A rat gave her to me when I was as new as you. Same shirt, too. Everyone in my guild began with a rat.",
 			"topics": {
 				"Why does everyone wave at you?": "I stood on the east road one night while something very large made up its mind about Pebblewick. It decided no. I’d been lying down for some of it. That’s this one. Gertrude.",
-				"What is your guild?": "Fighters who were hurt, came home, and went out again. I teach them to hit hardest when they’re nearest to falling. It costs a little Health. Nobody has ever asked for it back.",
-				"How do I join?": "Choose the Fighter’s path with Sella. Train in the yard until the rats bore you. Then go farther, farm by farm, and come home each time. I’ll know when you’re ready. I look at the knees."
+				"What is your guild?": "Fighters. Every one in this village was a nobody I shook hands with. We go out, we get bitten, we come home and we compare. That’s all it is. It’s the best thing I ever did."
+			}
+		},
+		"mauler": {
+			"title": "Brunna  ·  Of the hollow",
+			"cut": "reed",
+			"size": [1.24, 1.18, 1.24],
+			"look": {"body": "dwarf_f", "wool": "40302a", "hair": "8f8478", "skin": "a5694c"},
+			"hello": "Hush. This stone and I are talking. I hit it every morning, same spot, and it’s very close to saying something.",
+			"topics": {
+				"What does the stone say?": "Nothing yet. But it used to say nothing much louder, so we’re nearly there. Put your ear here. It’s warm, isn’t it? That’s how you know it’s listening.",
+				"Do you know Varn?": "He came and hit the stone once, a whole afternoon. Hurt his wrist and said thank you to it. The stone still asks after him. In its way."
 			}
 		},
 		"houndwife": {

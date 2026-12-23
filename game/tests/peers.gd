@@ -15,6 +15,9 @@ var heard := {}
 var digits := RegEx.create_from_string("[0-9]")
 
 func _initialize():
+	# This is about two people meeting. The training Varn asks for first is in
+	# teachers.gd.
+	preload("res://training.gd").CHAMPION.ranks = 0
 	root_path = OS.get_environment("XDG_DATA_HOME")
 	if not root_path.begins_with("/tmp/shared.") or not OS.get_user_data_dir().begins_with(root_path+"/"):
 		quit(2)
@@ -244,9 +247,11 @@ func run():
 	audit()
 	if kill_line_heard():
 		mark(net.who+"line")
-	await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<1.5,"back to Sella")
+	# Varn makes Fighters and Sella makes Healers (0.48).
 	var role := "Fighter" if lead else "Healer"
-	coast.converse("care")
+	var who := "hollow" if lead else "care"
+	await until(func():return coast.motion.point.distance_to(beside(coast.motion,who))<1.5,"back to "+who)
+	coast.converse(who)
 	coast.respond(role)
 	await until(func():return coast.talk.review==role,"informed review")
 	coast.respond("pledge "+role)
@@ -413,8 +418,8 @@ func stage_hunt():
 	b.changed = true
 	a.halt()
 	b.halt()
-	m.point = beside(m,"care")
-	b.fight.motion.point = m.resume(m.point+Vector2(-1,-.7))
+	m.point = beside(m,"hollow")
+	b.fight.motion.point = m.resume(beside(m,"care")+Vector2(-1,-.7))
 	await until(func():return a.book.profession=="Fighter" and b.book.stone,"both initiated")
 	m.point = DOOR
 	b.fight.motion.point = DOOR+Vector2(.9,0)

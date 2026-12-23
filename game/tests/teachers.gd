@@ -77,10 +77,9 @@ func roster():
 	var hidden := 0
 	for id in courses:
 		check(Residents.ON_TILES.has(id),"%s stands on a tile" % id)
-		# Varn asks for standing but stands in the middle of the village (0.48).
-		if (courses[id].requires or id in ["pathfinder","tidekeeper"]) and id!="hollow":
+		if courses[id].requires or id in ["pathfinder","tidekeeper"]:
 			hidden += 1
-	check(hidden>=5,"at least four hidden teachers (%d)" % hidden)
+	check(hidden>=6,"at least four hidden teachers (%d)" % hidden)
 	check(Training.SLOTS==5,"five ledger slots")
 	var names := {}
 	for id in courses:
@@ -94,51 +93,74 @@ func roster():
 	for skill in ["Reach","Surge","Circle","Raising","Wellspring","Challenge","Fury","Pathfinding","Houndlore","Tidewalking"]:
 		check(skills.has(skill),"%s is taught" % skill)
 
-# Varn (0.48): the village's champion. He is easy to find, says who he is,
-# encourages whoever is not ready, and takes a Fighter in once, for good.
+# Varn (0.48) makes Fighters, and nobody else does. He is easy to find, says
+# who he is, has words for each path and cheers a Fighter on as they grow.
 func champion(g):
-	var varn: Dictionary = Training.COURSES.hollow
-	var hello: String = Residents.PEOPLE.hollow.hello
-	var home: Vector2 = Residents.PEOPLE.hollow.home
-	check(home.distance_to(g.fight.motion.START)<45,"Varn stands near the font (%.0f m)" % home.distance_to(g.fight.motion.START))
-	g.fight.motion.point = beside(g.fight.motion,"hollow")
-	for path in ["Traveller","Healer"]:
+	var varn: Dictionary = Training.CHAMPION
+	var id: String = varn.resident
+	var hello: String = Residents.PEOPLE[id].hello
+	var home: Vector2 = Residents.PEOPLE[id].home
+	var font: Vector2 = g.fight.motion.START
+	check(home.distance_to(font)<45,"Varn stands near the font (%.0f m)" % home.distance_to(font))
+	check(not Training.COURSES.has(id),"he has no lessons of his own")
+	g.book.lessons = {}
+	for path in ["Healer","Traveller"]:
+		var words: String = varn.healer if path=="Healer" else varn.travellers[0][1]
+		g.fight.motion.point = beside(g.fight.motion,id)
 		g.book.profession = path
-		g.book.visits.erase("hollow")
+		g.book.visits.erase(id)
 		g.book.heard.clear()
-		check(act(g,"meet","hollow").message==hello,"he introduces himself to a "+path)
-		check(act(g,"answer","hollow","How do I join?").message==Residents.PEOPLE.hollow.topics["How do I join?"],"and answers their questions")
-		var met := act(g,"meet","hollow")
-		check(met.message.contains(varn.others[path]) and met.offers.is_empty(),"and has kind words for a "+path)
-		check(not act(g,"meet","hollow").message.contains(varn.others[path]),"said once")
-	g.book.profession = "Fighter"
-	var steps: Array = varn.towards.map(func(s): return s[1])
+		check(act(g,"meet",id).message==hello,"he introduces himself to a "+path)
+		check(act(g,"answer",id,"What is your guild?").message==Residents.PEOPLE[id].topics["What is your guild?"],"and answers their questions")
+		check(act(g,"meet",id).message.contains(words),"and has kind words for a "+path)
+		check(not act(g,"meet",id).message.contains(words),"said once")
+	# First a rat, then some training. Any skills count.
+	g.book.practice = 0
+	check(act(g,"answer",id,"Fighter").message==varn.before,"first a rat")
+	g.book.practice = 5
+	var heard := []
+	for ranks in range(0,int(varn.ranks)+1):
+		g.book.lessons = {"Fitness":Training.threshold(mini(ranks,7)),"Endurance":Training.threshold(maxi(0,ranks-7))}
+		g.book.heard.clear()
+		var line := Services.encourage(g.book)
+		if line not in heard:
+			heard.append(line)
+		if ranks<varn.ranks:
+			var early := act(g,"answer",id,"Fighter")
+			check(early.message==varn.not_yet and early.review=="","not yet at %d ranks" % ranks)
+			act(g,"answer",id,"pledge Fighter")
+			g.book.reviewing = "Fighter"
+			check(not g.book.choose("Fighter") and g.book.profession=="Traveller","and no way round it")
+			g.book.reviewing = ""
+	check(heard==varn.travellers.map(func(s): return s[1]),"he cheers a Traveller on until they are ready")
+	g.fight.motion.point = beside(g.fight.motion,"care")
+	act(g,"meet","care")
+	act(g,"answer","care","Fighter")
+	act(g,"answer","care","pledge Fighter")
+	check(g.book.profession=="Traveller" and g.book.reviewing=="","Sella makes no Fighters")
+	g.fight.motion.point = beside(g.fight.motion,id)
+	act(g,"meet",id)
+	act(g,"answer",id,"Healer")
+	act(g,"answer",id,"pledge Healer")
+	check(g.book.profession=="Traveller" and g.book.reviewing=="","and Varn no Healers")
+	var told := act(g,"answer",id,"Fighter")
+	check(told.message==varn.terms and told.review=="Fighter","he says what it means first")
+	w.news.clear()
+	var met := act(g,"answer",id,"pledge Fighter")
+	check(g.book.profession=="Fighter" and met.message==varn.welcome,"then shakes their hand")
+	check(w.news.any(func(n): return n.kind=="joined" and n.words.who==g.who),"and the village hears of it")
 	var said := []
-	for ranks in [0,1,2,4,7,10,14,20,30]:
+	for ranks in [0,1,2,4,7,10,14,20,30,60]:
 		for skill in ["Force","Aim","Poise","Footwork"]:
 			g.book.lessons[skill] = Training.threshold(ranks)
 		g.book.heard.clear()
-		if Services.allowed(g.book,"hollow"):
-			break
-		var line := Services.waiting(g.book,"hollow")
+		var line := Services.encourage(g.book)
 		if line not in said:
 			said.append(line)
-	check(said==steps,"his encouragement grows as they do (%d of %d)" % [said.size(),steps.size()])
-	check(Services.allowed(g.book,"hollow"),"until they are ready")
-	w.news.clear()
-	var met := act(g,"meet","hollow")
-	check(met.message==varn.lines.welcome and not met.offers.is_empty() and not met.has("joined"),"then he takes them in")
-	check(w.news.any(func(n): return n.kind=="joined" and n.words.who==g.who),"and the village hears of it")
-	check(act(g,"meet","hollow").message!=varn.lines.welcome,"welcomed once")
-	var saved: Dictionary = JSON.parse_string(JSON.stringify(g.book.public_record()))
-	check("hollow/joined" in saved.visits,"membership is kept in the save")
-	var b := fresh()
-	b.visits.append("hollow/joined")
-	b.file = "user://joined.json"
-	var copy := fresh()
-	check(b.save() and copy.restore(b.file) and "hollow/joined" in copy.visits,"and comes back from it")
-	g.book.lessons = {}
-	check(Services.allowed(g.book,"hollow"),"and lasts through untraining")
+	check(said==varn.grown.map(func(s): return s[1]),"his words grow as they do (%d of %d)" % [said.size(),varn.grown.size()])
+	# He sends them on when, and only when, she will have them.
+	for step in varn.grown:
+		check(("Brunna" in step[1])==(step[0]==Training.COURSES.mauler.requires.standing),"he names Brunna at the right time")
 
 # Hidden teachers answer only when their condition holds. Every check is on
 # the server; the client sends only meet and answer.
@@ -177,24 +199,23 @@ func hidden():
 	met = act(a,"meet","raiser")
 	check(not met.offers.is_empty(),"Hesk teaches after three ranks with Tovin")
 	champion(b)
-	b.book.visits.erase("hollow/joined")
 	b.book.lessons = {}
-	# Varn: standing.
+	# Brunna: standing.
 	b.book.profession = "Fighter"
-	b.fight.motion.point = beside(b.fight.motion,"hollow")
-	met = act(b,"meet","hollow")
-	check(met.offers.is_empty(),"Varn does not teach the untried")
+	b.fight.motion.point = beside(b.fight.motion,"mauler")
+	met = act(b,"meet","mauler")
+	check(met.offers.is_empty() and met.message.contains(Training.COURSES.mauler.lines.refuse),"Brunna refuses the untried")
 	b.book.reserve = 9000
 	check(b.book.standing()>=5,"savings enough to stand high")
-	check(not Services.allowed(b.book,"hollow"),"saved practice alone cannot unlock Varn")
+	check(not Services.allowed(b.book,"mauler"),"saved practice alone cannot unlock Brunna")
 	b.book.reserve = 0
 	b.book.lessons.Fitness = Training.threshold(7)
-	check(not Services.allowed(b.book,"hollow"),"Fitness alone is not yet hurt a while")
+	check(not Services.allowed(b.book,"mauler"),"Fitness alone is not yet hurt a while")
 	for skill in ["Force","Vanguard","Aim","Poise"]:
 		b.book.lessons[skill] = Training.threshold(12)
 	check(b.book.standing()>=5,"standing five")
-	met = act(b,"meet","hollow")
-	check(not met.offers.is_empty() and met.message==Training.COURSES.hollow.lines.welcome,"Varn welcomes the seasoned into his guild")
+	met = act(b,"meet","mauler")
+	check(not met.offers.is_empty() and not met.message.contains(Training.COURSES.mauler.lines.refuse),"Brunna teaches the seasoned")
 	# Grell: carrying a hound hide.
 	b.fight.motion.point = beside(b.fight.motion,"houndwife")
 	met = act(b,"meet","houndwife")
@@ -493,7 +514,7 @@ func checks():
 	var broken: Dictionary = raw.duplicate(true)
 	broken.teachers.guard.remarks[1][1] = "You have 3 ranks."
 	broken.teachers.captain.remarks[0][0] = 1
-	broken.teachers.hollow.erase("lines")
+	broken.teachers.mauler.erase("lines")
 	broken.teachers.houndwife.requires.carrying = "bone"
 	broken.teachers.spring.remarks = [[0,"a"],[2,"b"],[4,"c"],[6,"d"]]
 	broken.teachers.bonesetter.skills["Leaping"] = "Jump"

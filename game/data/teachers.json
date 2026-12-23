@@ -1,5 +1,5 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. A teacher who requires standing may have towards: what they say on the way there, as [part of the way, words], from 0 up. others: what they say to a Traveller, Fighter or Healer they do not teach. lines welcome and joined make a guild of it: the words and the log line, once, when a traveller first qualifies. They stay a member for good. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
 	"ledger_slots": 5,
 	"fitness_cap": 7,
 	"progress": "How am I doing?",
@@ -87,6 +87,29 @@
 		"wait": "A healer near could still reach you.",
 		"alone": "No one near could reach you now.",
 		"depart": "Deep fall. Use E to return."
+	},
+	"champion": {
+		"about": "The one resident who makes Fighters (Sella makes Healers). ranks: how many lessons' ranks, in any skills, a Traveller completes before he takes them. before: said when they ask and have not brought anything down yet. not_yet: said when they ask after that but are not ready. terms: what choosing means, read before the last step. welcome: what he says to a new Fighter; joined: the log line. healer: what he says to Healers. travellers: what he says to Travellers as they train, as [ranks completed, words], from 0 up to the ranks he asks for. grown: what he says to Fighters as they grow, as [combat standing, words], from 0 up. Each is said once a session, then small talk (voices.json). No numbers in the words. Write {reedsward} or another id from names.json to use a place name.",
+		"resident": "hollow",
+		"ranks": 10,
+		"before": "Everyone in my guild began with a rat, and so will you. Go to the malt yard, northeast of {font}. Steer into one until it falls. Then come back and tell me.",
+		"not_yet": "You’ve met a rat! Good. Now get stronger. Learn all the Fitness Bram has, by the yard, and some of Ena’s Endurance. Hunt between lessons. Then come and shake my hand.",
+		"terms": "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep your training and gear.",
+		"welcome": "Shake this hand. You’re one of mine now! Keep pressing, watch your Balance, and guard your healer. Kest and Orla will train you in the yard. Then come and tell me everything.",
+		"joined": "Varn takes you into his guild. You are a Fighter.",
+		"travellers": [
+			[0, "You’re looking at the scars. Everyone does. If you’d like some of your own, ask me about the Fighter. If you’d rather mend them, ask Sella, at the font. I owe her for most of me."],
+			[4, "You’re filling out that shirt! I was a month getting that far. Keep at it with Bram and Ena. There’s a place in my guild for you."],
+			[10, "Would you look at those knees! You’re ready, if you want it. Ask me about the Fighter and we’ll shake on it."]
+		],
+		"healer": "Healers are the finest people there are. My guild stands on people like you. Keep mine on their feet and they’ll keep the teeth off you.",
+		"grown": [
+			[0, "Not a mark on you yet! That’s all right, it’s only a beginning. Train in the yard, hunt by the mill, and come home. Then tell me about it. I want all of it."],
+			[2, "You’ve started a collection! Small, but there’s promise. Keep training. Go a little farther out each time, and come home to me."],
+			[4, "Look at you! I’ve started telling people your name. A little more training, a few more teeth, and I’ll send you to somebody worse than me."],
+			[5, "You’re ready for Brunna. She’s in a hollow out on {reedsward}, hitting a stone. Say I sent you. She’ll teach you to hit hardest when you’re nearly done for."],
+			[9, "The new ones ask me which stories are mine and which are yours. I’ve stopped correcting them."]
+		]
 	},
 	"untraining": {
 		"about": "The unteacher (resident) unpicks every lesson a traveller has completed or begun. Their trained experience returns as unspent experience, less a share that is lost for good: lost the first time, lost_more more for each later time, never more than lost_most. Their ledger is emptied (materials are consumed); the teachers they know stay known; departure debt stays owed. It costs price glints and needs two steps in conversation. Afterwards the font calls them home. Lines: ask (the option), warn (the first step), confirm (the second option), decline (the other option), done, poor (not enough glints), nothing (nothing to unpick), kept (on declining), home (the log line as the font calls them home). No numbers in lines.",
@@ -311,8 +334,8 @@
 				"refuse": "One voice is only an echo here. Come back when you are not alone."
 			}
 		},
-		"hollow": {
-			"name": "Varn",
+		"mauler": {
+			"name": "Brunna",
 			"role": "Fighter",
 			"lessons": 4,
 			"skills": {
@@ -321,27 +344,16 @@
 			"caps": {"Fury": 5},
 			"requires": {"standing": 5},
 			"remarks": [
-				[0, "You still flinch when you bleed."],
-				[1, "Bleeding makes you angry now. Good."],
-				[2, "Closer to falling, harder you hit. You’ve felt it."],
-				[4, "You’re frightening when you’re nearly done for."],
-				[5, "Nothing left to teach. Try not to die proving it."]
+				[0, "You hit as if you’re sorry. Don’t be. The stone isn’t."],
+				[1, "There. You got hurt and you didn’t go quiet."],
+				[2, "You hit harder when you’re nearly down. The stone heard about it."],
+				[4, "Things crack when you’re cross. I could hear you from here."],
+				[5, "I’ve nothing left to show you. Would you like to meet the stone properly?"]
 			],
 			"lines": {
-				"fresh": "Used it all up? Good. Take the next set, and go and meet something with teeth.",
-				"done": "That’s all I have. The rest you’ll have to be bitten by.",
-				"refuse": "Not yet. Get stronger, come home, and show me.",
-				"welcome": "There. Look at those knees! You’ve been bitten and flattened and you came back to tell me about it. Welcome to the guild. Now I’ll teach you to hit hardest when you’re nearly done for.",
-				"joined": "Varn takes you into his guild."
-			},
-			"towards": [
-				[0, "Not a mark on you yet! That’s all right, it’s only a beginning. Train in the yard, hunt by the mill, and come home. Then tell me about it. I want all of it."],
-				[0.4, "You’ve started a collection! Small, but there’s promise. My guild takes Fighters who’ve faced worse than rats. Keep training, go farther out, and come home to me."],
-				[0.8, "Look at you! I’ve started telling people your name. Soon. A little more training, a few more teeth, and there’s a place in my guild for you."]
-			],
-			"others": {
-				"Traveller": "You’re looking at the scars. Everyone does. My guild’s for Fighters, so begin there. Hunt a little, then ask Sella about the path. After that, come and find me.",
-				"Healer": "Healers are the finest people there are. My guild’s for Fighters, but it stands on people like you. Keep mine on their feet and they’ll keep the teeth off you."
+				"fresh": "Worn it out? Good. Take another set, and go and knock on something.",
+				"done": "That’s all of it. The rest is you and whatever’s in front of you.",
+				"refuse": "You’d only hurt your wrist. Varn sends me the ones who’ve been knocked flat and got up cross. Come back when you’re one of those."
 			}
 		},
 		"houndwife": {

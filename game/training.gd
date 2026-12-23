@@ -16,6 +16,8 @@ static var STANDING: Dictionary = DATA.standing
 static var RAISING: Dictionary = DATA.raising
 # The unteacher's price (0.40, wardrobe.gd unlearn).
 static var UNTRAINING: Dictionary = DATA.untraining
+# Who makes Fighters (0.48, services.gd). Sella makes Healers.
+static var CHAMPION: Dictionary = DATA.champion
 
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
@@ -66,6 +68,13 @@ static func example(at: float,lesson: float) -> float:
 	return minf(1.0,teaching(at-STANDING.blow_slack,lesson))
 
 # Ranks completed in the skills a teacher teaches (remarks, requires).
+# Every rank completed, in any skill.
+static func ranks_in(xp: Dictionary) -> int:
+	var total := 0
+	for skill in xp:
+		total += rank(xp[skill])
+	return total
+
 static func ranks_with(xp: Dictionary,id: String) -> int:
 	var total := 0
 	for skill in COURSES.get(id,{}).get("skills",{}):

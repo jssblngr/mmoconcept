@@ -1323,11 +1323,11 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **And once more the same day,** after raising began to teach: the same suites and tools pass.
 
-**A third time that day,** after Varn moved to Pebblewick: the same suites and tools pass, and so does `muse`. `teachers` now follows him from the first greeting to joining: he stands near the font, introduces himself, has words for each path, encourages in three steps, welcomes once, and membership survives a save and untraining. `muse` and `folk` check his words and his day.
+**A third time that day,** after Varn became the one who makes Fighters: the same suites and tools pass, and so does `muse`. `teachers` follows him from the first greeting: he stands near the font, introduces himself, has words for each path, takes nobody before ten ranks and by no way round, and Sella no longer makes Fighters nor he Healers. His words grow with a Fighter and he names Brunna exactly when she will teach them. `shared.sh` has one traveller join Varn while the other joins Sella. `muse` and `folk` check the words and the day.
 
-**Looked at in real renders** (software drawing, not the Mac): Varn on the lane at play zoom, and three of his conversations.
+**Looked at in real renders** (software drawing, not the Mac): Varn on the lane at play zoom, his conversations from first question to handshake, Brunna, and both hints.
 
-**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13). **Not run:** the other tests that need a display.
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `west` was written for the retired map and says no resident can be reached; Brunna is one more resident for it to miscount. A walk with the real movement rules reaches her from the font in about 1,285 m. **Not run:** the other tests that need a display.
 
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 

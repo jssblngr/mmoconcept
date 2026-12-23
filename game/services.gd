@@ -53,18 +53,12 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
-	var elsewhere: bool = Training.COURSES.has(id) and Training.COURSES[id].others.has(book.profession)
-	if elsewhere or not allowed(book,id,context):
-		message = nudge(book,id)
-	elif joins(book,id):
-		# Said once, whether or not they met before (0.48).
-		book.visits.append(id+JOINED)
-		if id not in book.visits:
-			book.visits.append(id)
-		book.fight.log_event(Training.COURSES[id].lines.joined)
-		return {"message":Training.COURSES[id].lines.welcome,"offers":offers(book,id,context),"review":"","joined":true}
+	if not allowed(book,id,context):
+		message = Training.COURSES[id].lines.refuse
+	if id==Training.CHAMPION.resident:
+		message = encourage(book)
 	if id=="care" and book.profession=="Traveller":
-		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Ask me about either path." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
+		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Train with Bram, and Varn will make a Fighter of you. Healers begin with me." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
 		if Wardrobe.RAW_STONE in book.visits:
 			message = "A moonstone from Pip! Ask me about becoming a Healer when you’re ready to bind it."
 		elif Wardrobe.CALLED in book.visits:
@@ -78,10 +72,10 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
 			message = "You can work on Endurance before you choose a path. It’ll help you survive the journey north."
-		elif role and role!=book.profession and not elsewhere and not book.heard.has(id+"/role"):
+		elif role and role!=book.profession and not book.heard.has(id+"/role"):
 			# Once a session is enough; after that they have other things to say.
 			book.heard[id+"/role"] = [role]
-			message = "I teach "+role+"s. Bram teaches everyone in the yard. Sella can help you choose a path."
+			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -90,35 +84,21 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		book.visits.append(id)
 	return {"message":message,"offers":offers(book,id,context),"review":""}
 
-# A guild within the path (0.48): a teacher with a welcome takes people in
-# once, for good. Kept with the places and people they know.
-const JOINED := "/joined"
-static func joins(book,id: String) -> bool:
-	var course = Training.COURSES.get(id)
-	return course!=null and course.lines.has("welcome") and course.role==book.profession and id+JOINED not in book.visits
-
-# What a teacher says to someone they won't teach yet: words for another
-# path if they have any, else how far along they are, never as a number.
-static func waiting(book,id: String) -> String:
-	var course: Dictionary = Training.COURSES[id]
-	if course.role and course.role!=book.profession:
-		return course.others.get(book.profession,course.lines.refuse)
-	var line: String = course.lines.refuse
-	for step in course.towards:
-		if Training.standing(book.lessons,0)>=step[0]*course.requires.standing:
-			line = step[1]
-	return line
-
-# Those with words for the way there introduce themselves first. After that
-# they say each once a session, and otherwise talk as anybody does.
-static func nudge(book,id: String) -> String:
-	var line := waiting(book,id)
-	var course: Dictionary = Training.COURSES[id]
-	if course.towards.is_empty() and course.others.is_empty():
-		return line
-	if id not in book.visits or line in book.heard.get(id+"/waiting",[]):
-		return Residents.PEOPLE[id].hello
-	book.heard[id+"/waiting"] = [line]
+# Varn (0.48) introduces himself, then says once a session what suits this
+# traveller: their path, or how far a Fighter has come. Otherwise he talks as
+# anybody does.
+static func encourage(book) -> String:
+	var varn: Dictionary = Training.CHAMPION
+	var line: String = varn.healer
+	if book.profession!="Healer":
+		var fighter: bool = book.profession=="Fighter"
+		var come: float = Training.standing(book.lessons,0) if fighter else float(Training.ranks_in(book.lessons))
+		for step in varn.grown if fighter else varn.travellers:
+			if come>=step[0]:
+				line = step[1]
+	if varn.resident not in book.visits or line in book.heard.get(varn.resident+"/grown",[]):
+		return Residents.PEOPLE[varn.resident].hello
+	book.heard[varn.resident+"/grown"] = [line]
 	return line
 
 # Whether a teacher will teach this traveller now (teachers.json requires).
@@ -131,7 +111,7 @@ static func allowed(book,id: String,context:={}) -> bool:
 	var r: Dictionary = course.requires
 	if r.has("company") and context.get("company",0)<r.company:
 		return false
-	if r.has("standing") and id+JOINED not in book.visits and Training.standing(book.lessons,0)<r.standing:
+	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
 		return false
 	if r.has("carrying") and book.bag.get(r.carrying,0)<=0:
 		return false
@@ -241,10 +221,13 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	var result := {}
 	var fight = book.fight
 	var person = Residents.PEOPLE[id]
-	if id=="care" and key in ["pledge Fighter","pledge Healer"]:
-		if book.choose(key.trim_prefix("pledge ")):
-			result.message = "A Fighter, then. Keep pressing and watch your Balance. Guard a healer while they work." if not book.stone else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
-			fight.log_event("You are a "+book.profession+".")
+	# One person for each path (0.48): Varn makes Fighters, Sella makes Healers.
+	var varn: Dictionary = Training.CHAMPION
+	var path: String = {varn.resident:"Fighter","care":"Healer"}.get(id,"")
+	if path and key=="pledge "+path:
+		if book.choose(path):
+			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
+			fight.log_event(varn.joined if path=="Fighter" else "You are a Healer.")
 		result.review = ""
 		return result
 	if id==Training.UNTRAINING.resident:
@@ -256,18 +239,18 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		book.visits.append(Wardrobe.RAW_STONE)
 		result.message = "That one chose you. Carry it back to Sella in Pebblewick. Don’t let it hear any more of my singing."
 		fight.log_event("Moonstone gathered. Return to Sella.")
-	elif id=="care" and key in ["Fighter","Healer"] and book.profession=="Traveller":
+	elif path and key==path and book.profession=="Traveller":
 		if key=="Healer" and Wardrobe.RAW_STONE not in book.visits:
 			result.review = "trial"
 			result.message = "Take two friends up the north beach to Moonpool. Stand at the spring as they hold one shore stone each. Cross and bring back a moonstone from Pip’s hilltop pool."
 			if Wardrobe.CALLED in book.visits:
 				result.message = "You’ve answered the spring. Find Pip at the top of the island and bring a moonstone here."
-		elif key=="Fighter" and book.practice<=0:
-			result.message = preload("res://content.gd").hint("sella_before_path")
+		elif key=="Fighter" and not book.seasoned_enough():
+			result.message = varn.not_yet if book.practice>0 else varn.before
 		else:
 			book.reviewing = key
 			result.review = key
-			result.message = "Fighters swing longer and recover Balance faster. No moonstone. Permanent even through untraining. Keep your training and gear." if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
+			result.message = varn.terms if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:
@@ -282,10 +265,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.selected = "ember"
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
-	elif id=="care" and key=="drill" and book.profession=="Traveller" and book.practice>0:
+	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
 		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
 		result.drill = true
-	elif id=="care" and key in ["cover","rush"] and book.profession=="Traveller":
+	elif path=="Fighter" and key in ["cover","rush"] and book.profession=="Traveller":
 		result.message = "Stand close. A trained Challenge draws the bite. Face the hound and let Balance recover to soften it." if key=="cover" else "One more swing leaves you exposed. A trained Fighter can draw the hound close with Challenge and save Balance for the bite."
 	elif id=="care" and key=="practice" and (fight.care.equipped(book) or book.profession=="Traveller"):
 		fight.care.practice()
@@ -299,7 +282,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
 	elif id in Training.COURSES and not allowed(book,id,context):
-		result.message = waiting(book,id)
+		result.message = Training.COURSES[id].lines.refuse
 	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:
 		result.message = remark(book,id)
 	elif id in Wardrobe.Training.COURSES and key in Wardrobe.Training.COURSES[id].skills:
