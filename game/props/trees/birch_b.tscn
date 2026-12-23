@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://5ekyt1enpjtk"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_4ns3y"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_efie1"]
+[ext_resource type="PackedScene" uid="uid://by4ethp2thf8q" path="res://art/props/trees/birch_b.glb" id="3_ci1gv"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_1rxnk"]
+
+[node name="BirchB" type="Node3D" unique_id=709270542]
+script = ExtResource("1_4ns3y")
+surface = ExtResource("2_efie1")
+
+[node name="Model" parent="." unique_id=1056279519 instance=ExtResource("3_ci1gv")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_1rxnk")]
+radius = 0.42

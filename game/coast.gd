@@ -5,7 +5,11 @@ const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
 var fight = Encounter.new(motion)
 var hud = preload("res://hud.gd").new()
-var creatures := []
+# The creatures in sight, by their place in the roster, and the models that
+# are waiting for the next one, by variant (0.48).
+var creatures := {}
+var stable := {}
+var serving := false         # the host's own scene draws nothing
 var land = preload("res://landscape.gd").new()
 var camera := Camera3D.new()
 var hero := preload("res://traveler.gd").new()
@@ -22,6 +26,7 @@ const VIEWS := [0,30,45]
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
+const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
 const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
@@ -55,6 +60,7 @@ var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
+var landmarks                    # F9's list; solo play only (landmarks.gd)
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -66,6 +72,7 @@ var clock := preload("res://clock.gd").new()
 var light        # daylight.gd, follows the hour. Not on the server.
 var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
 var meadow       # meadow.gd, plants underfoot. Not on the server.
+var ambient      # ambient.gd, butterflies, falling leaves and fireflies. Not on the server.
 var sea          # sea.gd, tide, swell and what floats. Not on the server.
 # The residents' day (0.43): solo play runs it; a client only holds the
 # places the server sends. The server has its own (world.gd).
@@ -110,7 +117,7 @@ func _ready():
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
-	var serving: bool = net!=null and net.name=="Host"
+	serving = net!=null and net.name=="Host"
 	neighbors.populate(land,not serving)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
@@ -156,15 +163,6 @@ func _ready():
 		var glint = land.part(streak,BoxMesh.new(),Vector3(-sin(a)*1.07,0,-cos(a)*1.07),Vector3(.13,.012+i*.006,.012+i*.008),"fff2b4")
 		glint.rotation.y = a
 		glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	for creature in fight.actors:
-		# The server draws nothing for creatures from workshop tiles.
-		if creature.tile and serving:
-			creatures.append(null)
-			continue
-		var model = preload("res://beast.gd").new()
-		add_child(model)
-		model.visible = false
-		creatures.append(model)
 	add_child(hud)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -192,6 +190,9 @@ func _ready():
 		meadow.name = "Meadow"
 		add_child(meadow)
 		meadow.build(self)
+		ambient = preload("res://ambient.gd").new()
+		ambient.name = "Ambient"
+		add_child(ambient)
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -216,6 +217,10 @@ func _ready():
 	panel.ledger_action.connect(manage_lesson)
 	panel.request_hold.connect(take_torch)
 	panel.dismissed.connect(panel.toggle)
+	if not net:
+		landmarks = preload("res://landmarks.gd").new()
+		add_child(landmarks)
+		landmarks.chosen.connect(go_see)
 	panel.request_drop.connect(set_down)
 	panel.request_stone.connect(toggle_stone)
 	add_child(dock)
@@ -369,6 +374,9 @@ func _unhandled_input(event):
 				if talk.visible and not typing:
 					talk.hide()
 					return
+				if landmarks and landmarks.visible:
+					landmarks.hide()
+					return
 				var id := "" if stage.at_it else nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
@@ -390,6 +398,8 @@ func _unhandled_input(event):
 				stop()
 				if panel.visible:
 					panel.toggle()
+				if landmarks:
+					landmarks.hide()
 			KEY_I: open_page("satchel")
 			KEY_L: open_page("ledger")
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
@@ -407,7 +417,12 @@ func _unhandled_input(event):
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_H:
-				if not net and hero.concept_preview() and not book.worn.Mantle:
+				if not net and hero.hood_cloth:
+					var up: bool = not hero.hood_up
+					for figure in [hero,panel.actor]:
+						figure.raise_hood(up)
+					fight.log_event("Hood raised" if up else "Hood lowered")
+				elif not net and hero.concept_preview() and not book.worn.Mantle:
 					var raised: bool = not hero.trial_hood
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
@@ -422,11 +437,23 @@ func _unhandled_input(event):
 					var pair: Array = hero.cloak_pair()
 					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
-				if not net and hero.fern_preview:
+				if not net and (hero.fern_preview or hero.painted):
 					var stow: bool = not hero.blade_stowed
 					hero.preview_blade(stow)
 					panel.actor.preview_blade(stow)
 					fight.log_event("Sword hidden for preview" if stow else "Sword drawn")
+			KEY_N:
+				# Development, solo only: the painted travellers, then the standard human.
+				if not net:
+					var cast: Array = Painted.CAST.keys()+[""]
+					var id: String = cast[posmod(cast.find(hero.painted)+(-1 if event.shift_pressed else 1),cast.size())]
+					for figure in [hero,panel.actor]:
+						if id:
+							figure.preview_painted(id)
+						else:
+							figure.set_body("human")
+					panel.refresh(book)
+					fight.log_event(Painted.CAST[id].title+" • N next • G sword"+(" • H hood" if hero.hood_cloth else "") if id else "Standard human")
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Standard human","Fern • G sword • H hood","Fern human • equipped gear",
@@ -472,9 +499,11 @@ func _unhandled_input(event):
 					clock.next_phase(event.shift_pressed)
 					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
 			KEY_F9:
-				# Development, solo only: to the next named region.
-				if not net:
-					jump("" if not event.shift_pressed else "-")
+				# Solo only: the landmark list. With Shift, the next named region.
+				if event.shift_pressed:
+					jump("")
+				elif landmarks:
+					open_landmarks()
 			KEY_F6:
 				if net:
 					net.return_to_select()
@@ -501,8 +530,23 @@ func _unhandled_input(event):
 				win.mode = Window.MODE_FULLSCREEN if win.mode == Window.MODE_WINDOWED else Window.MODE_WINDOWED
 	zoom = clampf(zoom,11,22)
 
-# Solo development jump to a region marker, for testing the world. F9 goes
-# to the next named region in turn, Shift+F9 to the previous one; `-- --at=id`
+# F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
+func open_landmarks():
+	if not landmarks.visible:
+		talk.hide()
+		if panel.visible:
+			panel.toggle()
+		stop()
+	landmarks.toggle()
+
+func go_see(title: String,at: Vector2):
+	if net or fight.player.health<=0:
+		return
+	arrive(at)
+	fight.log_event("Landmark · "+title)
+
+# Solo development jump to a region marker, for testing the world. Shift+F9
+# goes to the next named region in turn; `-- --at=id`
 # starts at the first marker of region id. Like R, it is not part of the
 # game and does nothing online.
 func jump(region: String):
@@ -525,12 +569,16 @@ func jump(region: String):
 		var step := -1 if region=="-" else 1
 		var count := list.size()
 		target = posmod(jumped+step,count) if jumped>=0 or step>0 else count-1
-	talk.hide()
-	stop()
 	jumped = target
 	var mark: Dictionary = list[target]
-	motion.point = motion.resume(mark.at)
-	fight.log_event("Development jump · %s · %s (F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+	arrive(mark.at)
+	fight.log_event("Development jump · %s · %s (Shift+F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
+
+func arrive(at: Vector2):
+	talk.hide()
+	stop()
+	motion.ensure_at(at)
+	motion.point = motion.resume(at)
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
 	if stream:
@@ -544,14 +592,7 @@ func visit(id: String):
 	if net or found.is_empty() or fight.player.health<=0:
 		fight.log_event("No work called “%s” in making.json." % id)
 		return
-	talk.hide()
-	stop()
-	motion.point = motion.resume(found[0].stand)
-	fight.engaged = null
-	if stream:
-		stream.update(motion.point)
-	persist()
-	present(Vector2.ZERO,0.0)
+	arrive(found[0].stand)
 
 func survey(enabled: bool):
 	surveying = enabled
@@ -602,6 +643,7 @@ func _physics_process(dt: float):
 		return
 	steps += 1
 	making.settle(steps)
+	fight.roster.hour = clock.hour
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -610,6 +652,8 @@ func _physics_process(dt: float):
 		fight.step(heading,following,dt)
 		motion.carry(making.tow("")*dt)
 		make(heading)
+		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
+			persist()
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or fight.care.practice_patient:
 			var patient = fight.care.practice_patient
@@ -730,6 +774,60 @@ func place_helper():
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	fight.log_event("A helper waits here. F10 beside them sends them away.")
 
+# Models only for the creatures in sight: the region holds thousands. Beyond
+# the farthest corner at full zoom they go on living without being posed.
+const SIGHT := 46.0
+func show_creatures(dt: float):
+	if serving:
+		return
+	var seen := {}
+	for animal in fight.roster.list if net else fight.waken([motion.point]):
+		if animal.hidden or motion.point.distance_squared_to(animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+			continue
+		if animal.health<=0 and animal.dead_time>=1.0:
+			continue
+		var model = creatures.get(animal.place)
+		# A new one of its kind may have come back in its place.
+		if model and model.get_meta("form")!=animal.definition.id:
+			put_away(animal.place)
+			model = null
+		if not model:
+			var idle: Array = stable.get_or_add(animal.definition.id,[])
+			model = idle.pop_back() if idle else null
+			if not model:
+				model = preload("res://beast.gd").new()
+				model.set_meta("form",animal.definition.id)
+				add_child(model)
+			creatures[animal.place] = model
+		seen[animal.place] = true
+		model.show_state(animal,land,dt)
+	for place in creatures.keys():
+		if not seen.has(place):
+			put_away(place)
+
+func put_away(place: int):
+	var model = creatures[place]
+	model.visible = false
+	model.reset_stride()
+	creatures.erase(place)
+	stable[model.get_meta("form")].append(model)
+
+# The bar at a guarded gate lifts for whoever may pass, and for anyone it is
+# already letting through (toll.gd). Only a picture of the rule.
+func work_bars(dt: float):
+	for bar in get_tree().get_nodes_in_group("toll_bars"):
+		var at := Vector2(bar.global_position.x,-bar.global_position.z)
+		if at.distance_to(motion.point)>70:
+			continue
+		var wanted := false
+		for gate in motion.map.gates:
+			if gate.at.distance_to(at)<4:
+				var ahead: float = (motion.point-gate.at).dot(gate.along)
+				wanted = at.distance_to(motion.point)<8 and (ahead>-.2 or motion.passes.has(Wardrobe.Toll.key(gate.gate)))
+		if net and not wanted:
+			wanted = net.others.values().any(func(o): return Vector2(o.position.x,-o.position.z).distance_to(at)<1.8)
+		bar.lift(wanted,dt)
+
 func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
@@ -741,15 +839,9 @@ func present(travel: Vector2, dt: float):
 		helper.visible = helper_level==motion.storey
 		helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
-	for i in creatures.size():
-		var animal = fight.actors[i]
-		# Beyond the farthest corner at max zoom, keep simulating without posing.
-		if animal.hidden or motion.point.distance_squared_to(animal.point)>42*42 or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
-			if creatures[i].visible:
-				creatures[i].visible = false
-				creatures[i].reset_stride()
-		else:
-			creatures[i].show_state(animal,land,dt)
+	show_creatures(dt)
+	if motion.map.gates:
+		work_bars(dt)
 	hud.queue_redraw()
 	if dt>0:
 		stage.advance(dt)
@@ -855,6 +947,7 @@ func _process(dt: float):
 		lamps.advance(clock.hour,hero.position,dt)
 		if not below:
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			ambient.advance(motion.point,clock.hour,dt)
 			sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
@@ -933,6 +1026,8 @@ func open_page(page: String):
 	if page not in panel.tabs():
 		return
 	survey(false)
+	if landmarks:
+		landmarks.hide()
 	talk.hide()
 	# Looking for a friend need not break your stride.
 	if page!="travelers":
@@ -962,8 +1057,8 @@ func reset(wipe: bool):
 	hud.fight = fight
 	tending = false
 	age = 0
-	for model in creatures:
-		model.reset_stride()
+	for place in creatures.keys():
+		put_away(place)
 	if wipe:
 		var path := book.file if book.file else save_path
 		book = Wardrobe.new()
@@ -1134,7 +1229,7 @@ func placed(b: Dictionary):
 		b.passed = true
 
 func safe() -> bool:
-	return motion.storey==0 and motion.point.distance_to(World.FONT)<=World.REST and not threatened()
+	return motion.storey==0 and motion.point.distance_to(motion.map.near_font(motion.point))<=World.REST and not threatened()
 
 func interact():
 	if net:
@@ -1239,7 +1334,7 @@ func update_actions(dt: float):
 	action.text = prompt
 
 func threatened() -> bool:
-	return motion.storey==0 and fight.actors.any(func(s): return s.health>0 and s.alert and (not net or motion.point.distance_to(s.point)<8))
+	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
 
 func converse(id: String):
 	survey(false)

@@ -300,12 +300,18 @@
 		[1541.71,3342.497,0.735],
 		[1541.405,3341.872,0.819],
 		[1655.353,3444.73,0.734],
-		[1655.162,3445.396,0.818]
+		[1655.162,3445.396,0.818],
+		[1726.2,3378.1,0.417],
+		[1682.375,3288.984,1.301],
+		[1722.768,3296.481,0.728],
+		[1550.454,3441.923,0.709]
 	],
-	"groups": [1,2,2],
+	"groups": [1,2,2,1,1,1,1],
 	"dens": [
 		{"name":"SouthLane585","creature":"bristleback","count":1,"at":[1622.5,3349.5],"variant":"bristleback"},
-		{"name":"SouthOrchard148","creature":"bristleback","count":1,"at":[1704.5,3445.5],"variant":"bristleback"}
+		{"name":"SouthOrchard148","creature":"bristleback","count":1,"at":[1704.5,3445.5],"variant":"bristleback"},
+		{"name":"Meadow8_17a","creature":"hare","count":4,"at":[1703.5,3319.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Meadow8_17d","creature":"fox","count":1,"at":[1618.5,3435.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

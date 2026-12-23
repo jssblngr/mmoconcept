@@ -25,7 +25,6 @@ const SHELF := .03
 const WADE := .34            # how deep a traveller stands in open water
 # Where a sandbar carries the way across instead: Seren's causeway. x, n, radius.
 const BAR := Vector3(1440,6020,34)
-const MAP := Rect2(384,1728,2112,4800)
 # The wind's waves (0.54, art/waves.gdshader): how many, the metres one picture
 # of them covers, their longest and shortest, and how steep they are together.
 const SIZE := 256
@@ -38,7 +37,6 @@ var coast
 var seconds := 0.0
 var tide := .9
 var swell := 1.0
-var chart: Image
 var boats := []              # [node, where it was put]
 var ripples                  # ripples.gd
 var fish                     # fish.gd
@@ -53,9 +51,6 @@ static func tide_at(hour: float) -> float:
 
 func build(owner_):
 	coast = owner_
-	chart = Ground.water_map().get_image()
-	if chart.is_compressed():
-		chart.decompress()
 	if coast.stream:
 		coast.stream.coverage_changed.connect(gather)
 		gather()
@@ -305,10 +300,7 @@ func ride(boat: Node3D,moored: Transform3D,dt:=0.0):
 # x, y the current (east, north, metres a second), z metres out from the shore,
 # w how open to the ocean, or below 0 how broken the river is.
 func chart_at(p: Vector2) -> Vector4:
-	if not MAP.has_point(p):
-		return Vector4(0,0,47,1.0 if p.x<MAP.position.x else 0.0)
-	var c := chart.get_pixel(int((p.x-MAP.position.x)/MAP.size.x*chart.get_width()),int((MAP.end.y-p.y)/MAP.size.y*chart.get_height()))
-	return Vector4((c.r8-128)*.0315,(c.g8-128)*.0315,c.b8*.25-16.0,(c.a8-128)/127.0)
+	return Ground.water_here(p)
 
 static func tidal(open: float) -> float:
 	return smoothstep(0.0,.12,open)

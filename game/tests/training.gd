@@ -193,7 +193,7 @@ func run():
 	panel.hide()
 	scene.talk.begin("factor",b)
 	seen.clear()
-	for page in 4:
+	for page in ceili(Book.PRICES.size()/2.0):
 		await process_frame
 		for rect in scene.talk.choices:
 			var key = scene.talk.choices[rect]

@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="25_r25"]
 [ext_resource type="PackedScene" path="res://world/markers/way.tscn" id="26_r26"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="27_r27"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="28_r28"]
 
 [node name="Tile" type="Node3D" unique_id=98014011]
 script = ExtResource("1_r1")
@@ -372,3 +373,15 @@ region = "smugglers"
 [node name="RegEbbrock" type="Node3D" parent="Markers" unique_id=107035165 instance=ExtResource("27_r27")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.00, 0.15, -118.00)
 region = "ebbrock"
+
+[node name="Meadow4_10b" type="Node3D" parent="Markers" unique_id=658785235 instance=ExtResource("28_r28")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 143.50, 0.42, -40.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4
+
+[node name="Beach4_10x" type="Node3D" parent="Markers" unique_id=247781393 instance=ExtResource("28_r28")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 40.50, 0.03, -162.50)
+creature = "gull"
+variant = "herring_gull"
+count = 5

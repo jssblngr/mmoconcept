@@ -689,9 +689,22 @@
 		[1844.979,4804.82,1.122],
 		[1856.382,4984.887,0.93],
 		[1857.171,4984.581,0.963],
-		[1858.0,4984.639,1.061]
+		[1858.0,4984.639,1.061],
+		[1758.6,4814.7,0.698],
+		[1755.0,4831.5,0.755],
+		[1775.1,4828.8,0.866],
+		[1901.1,4829.1,0.447],
+		[1730.4,4874.8,0.815],
+		[1775.503,4801.876,1.243],
+		[1755.129,4819.766,0.608],
+		[1755.341,4819.445,0.608],
+		[1755.552,4819.125,0.608],
+		[1755.774,4818.801,0.608],
+		[1755.986,4818.48,0.608],
+		[1902.57,4892.523,0.787],
+		[1840.648,4912.445,0.635]
 	],
-	"groups": [1,1,1,1,1,1,364,3,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,3],
+	"groups": [1,1,1,1,1,1,364,3,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"RedjawForage3","creature":"redjaw","count":3,"at":[1784.0,4934.0],"variant":"redjaw_forager"},
 		{"name":"RedjawForage4","creature":"redjaw","count":2,"at":[1766.0,4906.0],"variant":"redjaw_forager"},
@@ -701,7 +714,8 @@
 		{"name":"RedjawDoor","creature":"redjaw","count":1,"at":[1748.0,4930.0],"variant":"redjaw_worker"},
 		{"name":"RedjawDiggers","creature":"redjaw","count":2,"at":[1838.0,4950.0],"variant":"redjaw_worker"},
 		{"name":"RedjawHall","creature":"redjaw","count":1,"at":[1762.6,4973.4],"variant":"redjaw_forager"},
-		{"name":"NorthOrchard815","creature":"redjaw","count":2,"at":[1838.5,4891.5],"variant":"redjaw_worker"}
+		{"name":"NorthOrchard815","creature":"redjaw","count":2,"at":[1838.5,4891.5],"variant":"redjaw_worker"},
+		{"name":"Meadow9_25s","creature":"deer","count":3,"at":[1911.5,4910.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [
 		{"name":"Corrie","resident":"holewatch","at":[1733.0,4947.0]}

@@ -313,7 +313,9 @@
 		[1192.886,5776.364,1.285]
 	],
 	"groups": [5,5,5],
-	"dens": [],
+	"dens": [
+		{"name":"Beach6_30c","creature":"gull","count":3,"at":[1317.5,5810.5],"variant":"herring_gull"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

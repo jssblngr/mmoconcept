@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://p4apzmfzdyh83"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=1541794252]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=791649757]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1612560875 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bramble_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/birch_a", "trees/birch_b", "trees/oak_a", "trees/oak_b", "trees/sapling_a")
+things = PackedFloat32Array(9, -84.6, 11.94, 87.0, 143, 1.17, 9, -19.9, 10.04, 52.2, 282, 1.23, 8, 0.1, 9.06, 44.3, 60, 1.24, 7, -88.1, 11.84, 26.4, 327, 1.01, 6, -46.9, 10.15, 24.7, 286, 1.08, 8, -32.0, 9.69, 28.7, 122, 0.90, 10, -74.5, 11.26, 20.2, 290, 1.08, 8, 48.7, 6.34, 15.1, 232, 1.04, 7, 79.7, 5.70, -30.6, 203, 1.12, 8, -43.5, 9.16, -60.3, 237, 1.20, 1, -91.6, 11.93, 92.3, 16, 1.25, 1, 54.4, 8.99, 93.7, 262, 1.42, 3, -20.6, 10.73, 67.0, 305, 0.89, 5, 34.6, 8.87, 72.5, 274, 1.14, 0, 40.8, 8.51, 68.9, 186, 1.41, 3, -73.0, 11.71, 63.4, 106, 1.12, 2, -76.9, 11.64, 47.2, 202, 1.23, 5, -54.1, 10.93, 49.8, 82, 1.16, 1, 17.6, 8.41, 43.2, 27, 0.82, 1, -33.3, 9.86, 33.1, 25, 1.41, 1, -94.5, 11.96, 27.3, 113, 1.48, 4, -28.3, 9.50, 27.0, 116, 1.46, 1, 31.6, 7.05, 22.9, 164, 1.16, 3, -55.0, 10.36, 21.1, 232, 1.01, 0, -28.6, 9.37, 21.1, 357, 1.33, 2, 41.7, 6.69, 20.7, 167, 1.39, 0, -19.6, 8.75, 13.6, 212, 1.08, 1, 70.0, 5.81, 10.8, 16, 0.96, 2, -69.5, 10.77, -11.1, 139, 0.96, 1, -23.9, 8.39, -13.3, 234, 0.88, 2, 33.1, 5.77, -26.4, 269, 1.20, 3, -71.7, 10.78, -46.5, 190, 0.99, 0, 3.8, 6.48, -47.9, 5, 1.10, 1, 24.4, 5.90, -50.0, 240, 1.39, 1, -80.2, 11.25, -73.2, 253, 1.28, 5, -46.7, 9.58, -80.4, 216, 0.91, 2, -76.8, 11.25, -86.4, 161, 1.40, 5, -48.5, 9.98, -94.5, 203, 1.43)
+
+[node name="Markers" type="Node3D" parent="." unique_id=855468065]
+
+[node name="Meadow18_14a" type="Node3D" parent="Markers" unique_id=697321542 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.50, 9.63, -33.50)
+creature = "bristleback"
+variant = "bristleback: 3, pale_bristleback: 1"
+count = 1
+
+[node name="Meadow18_14b" type="Node3D" parent="Markers" unique_id=1272851278 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 67.50, 8.31, -144.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 5

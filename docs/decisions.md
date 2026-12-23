@@ -742,3 +742,38 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?
+## 0.48 · The open frontier
+
+**Creator decisions, 22 December.**
+
+| Decision | In the creator's words, or close to them |
+| --- | --- |
+| Distance | "I don't feel like settlements should be within a couple minutes walking distance of each other." The [Reach page](penobay-reach.md#5-world-scale--architecture-creator-direction) asks for 10 to 15 minutes. |
+| The lakes are settled | "Lakes should be quite large", and Crosswind keeps "that specific shape from the mock up image". Mudpool and Longreach moved north to make room. Approved as "perfect!" Don't redraw them without asking. |
+| The timber mill | It stands on the right bank by Chum's Toll. Logs floated down from the logging camp were landed and sawn there to build Fort Rostock's blockhouses and high fences. |
+| Chum's Toll is guarded | Soldiers turn away anyone under "500-700 ranks" as too weak to help the fort, unless they pay. Anyone who meets it passes freely. |
+| F9 | A list of landmarks to teleport to. |
+| Fighters and the toll | "Raise the limit on the 4 hardest creatures", so that 500 ranks can be reached. |
+| The timber road | The way round the toll "was by design". |
+
+**Prototype choices, open to change.**
+
+- **500 ranks and 12 glints.** 500 is the low end of the creator's range. Both are one number each in gates.json.
+- **What counts as ranks.** Every completed rank in every skill, together. Players never see the number, so Edda gives her opinion in words that change as they near it.
+- **One payment, one crossing.** Coming back is free, so nobody is stranded on the far side.
+- **Cattail Shallows now needs the crossing lesson** (Pathfinding 1), as the Reach page asks. That also closes the southern way round the toll to the untrained.
+- **Animals keep to their country.** Outside Pebblewick, nothing that fights has a den within 100 m of a settlement's spring. The fort has the closest neighbours, as the front should.
+- **Sleeping creatures.** Those further than 60 m from any traveller stand still and cost almost nothing. Nobody is ever sent them.
+- **The farms stay close.** North and South Farms are 1 to 2 minutes from Pebblewick. They are its fields, not settlements.
+- **Six kit models were replaced** by original ones: log cabin, stilt hut, watchtower, two tents and the signpost. The CC0 originals are in the Git history before this version.
+
+### Open questions from 0.48
+
+1. **Is 11 minutes right?** It was chosen on paper. Walk one road before anything else is built along it.
+2. **Is about 2,000 kills the right price for free passage?** At one a minute that is over 30 hours. The toll is there for everybody else. The number in gates.json is the quickest thing to change.
+
+**Settled on 23 December.**
+
+- **Fighters can reach 500 ranks.** They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
+- **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
+- **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.

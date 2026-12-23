@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/pieces/heavy_timber.gd" id="1_timber"]
+
+[node name="Stockade" type="Node3D"]
+script = ExtResource("1_timber")
+kind = "stockade"
+
+[node name="Timber" type="MeshInstance3D" parent="."]

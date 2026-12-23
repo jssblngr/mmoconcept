@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b4yp8mxscc5g2"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="3_r3"]
+
+[node name="Tile" type="Node3D" unique_id=1166781329]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=1026592548]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=184409539 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bramble_a", "plants/cattails_a", "plants/sedge_a", "plants/seed_spikes", "plants/shrub_b", "rocks/glacial_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/alder_a", "trees/birch_b", "trees/birch_c", "trees/oak_a", "trees/oak_b", "trees/snag_b", "trees/willow_a")
+things = PackedFloat32Array(12, -19.2, 0.10, 91.0, 287, 1.08, 14, 24.9, -0.04, 92.8, 9, 1.23, 12, -37.3, 0.09, 83.5, 158, 0.86, 10, -31.8, 0.07, 84.6, 220, 1.13, 9, -48.8, 0.01, 68.4, 104, 1.23, 14, 1.7, -0.04, 61.7, 276, 1.28, 13, 5.2, -0.04, 60.5, 355, 1.12, 11, -47.2, -0.02, 50.1, 209, 0.88, 8, -24.0, -0.04, 49.1, 97, 1.25, 13, -93.4, -0.04, -15.1, 136, 0.92, 14, -92.7, -0.04, -17.1, 24, 1.01, 6, -28.2, 0.17, 90.2, 85, 1.01, 4, -20.7, 0.05, 87.4, 197, 0.85, 7, 18.3, -0.04, 77.0, 160, 0.87, 5, -94.5, 1.28, 68.7, 302, 1.14, 0, -10.1, -0.03, 70.3, 29, 0.92, 3, 17.6, -0.04, 68.5, 86, 1.01, 3, -53.1, 0.01, 64.7, 142, 1.37, 3, -22.9, -0.04, 43.7, 321, 1.08, 4, -77.8, -0.03, 17.7, 197, 0.92, 1, 45.5, -0.04, 94.4, 351, 0.84, 1, 27.4, -0.04, 70.3, 137, 1.37, 2, -17.6, -0.04, 33.5, 84, 1.31)
+
+[node name="Markers" type="Node3D" parent="." unique_id=899013797]
+
+[node name="Shore23_21c" type="Node3D" parent="Markers" unique_id=1545230138 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 53.50, 0.00, -68.50)
+creature = "piper"
+variant = "shore_piper"
+count = 5

@@ -297,7 +297,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		return
 	if bytes[0]==Protocol.S_SNAPSHOT:
 		if phase=="world":
-			var frame := Protocol.decode_snapshot(bytes,coast.fight.actors)
+			var frame := Protocol.decode_snapshot(bytes,coast.fight.roster.places)
 			if frame:
 				snapshot(frame)
 		return
@@ -598,7 +598,7 @@ func play(heading: Vector2,dt: float):
 		multiplayer.send_bytes(Protocol.steer_bytes(prediction.sequence,heading,coast.following),1,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_STEER)
 	f.message_time -= dt
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
-	for s in f.actors:
+	for s in f.roster.list:
 		s.clock += dt
 	for other in others.values():
 		other.animate(coast,dt)

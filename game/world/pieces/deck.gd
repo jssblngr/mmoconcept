@@ -50,6 +50,7 @@ extends "res://world/prop.gd"
 
 const Block = preload("res://world/pieces/block.gd")
 const Jetty = preload("res://world/pieces/jetty.gd")
+const Trestle = preload("res://world/pieces/trestle.gd")
 
 func _init():
 	walk_through = true
@@ -70,7 +71,7 @@ func deck() -> Vector2:
 # How high above the prop's origin a traveller's feet rest on it.
 func deck_top() -> float:
 	match style:
-		"bridge": return .27
+		"bridge": return Jetty.TOP
 		"pier": return .3
 		"log": return .48
 		_: return .26
@@ -105,10 +106,19 @@ func build():
 	node.name = "Built"
 	if style=="pier":
 		node.mesh = pier_mesh()
+	elif style=="bridge":
+		node.mesh = bridge_mesh()
 	else:
 		node.mesh = mesh_for(style,width,length)
 		node.material_override = Block.material()
 	add_child(node)
+
+func bridge_mesh() -> ArrayMesh:
+	var key := "bridge %.2f|%.2f" % [width,length]
+	var shared := Block.cache()
+	if not shared.has(key):
+		shared[key] = Trestle.build(width,length)
+	return shared[key]
 
 func pier_mesh() -> ArrayMesh:
 	var key := "pier %.2f|%.2f|%.2f|%.1f|%d|%d|%s" % [width,length,above,gangway,posts,ropes,ladder]
@@ -124,19 +134,7 @@ static func mesh_for(kind: String,w: float,l: float) -> ArrayMesh:
 		return shared[key]
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var plank := Color("8a6440")
 	match kind:
-		"bridge":
-			Block.box(st,Vector3(0,.12,0),Vector3(w,.3,l),plank)
-			for s in [-1,1]:
-				Block.box(st,Vector3(s*(w*.5-.1),.95,0),Vector3(.12,.12,l),plank.darkened(.2))
-				var posts := maxi(2,int(ceil(l/2.5))+1)
-				for i in posts:
-					Block.box(st,Vector3(s*(w*.5-.1),.5,lerpf(-l*.5+.1,l*.5-.1,float(i)/(posts-1))),Vector3(.16,1.0,.16),plank.darkened(.3))
-			# Piles into the water at each end of the span.
-			for z in [-l*.25,l*.25]:
-				for s in [-1,1]:
-					Block.box(st,Vector3(s*(w*.5-.3),-.5,z),Vector3(.3,1.2,.3),plank.darkened(.4))
 		"log":
 			Block.box(st,Vector3(0,.2,0),Vector3(w*.7,.45,l),Color("6b5038"))
 			Block.box(st,Vector3(0,.44,0),Vector3(w*.45,.08,l*.98),Color("7d6045"))

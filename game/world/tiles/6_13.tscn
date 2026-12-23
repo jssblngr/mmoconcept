@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="8_r8"]
 [ext_resource type="PackedScene" uid="uid://daqyo1clqdc6v" path="res://props/rocks/mossy_rock_e.tscn" id="9_r9"]
-[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="10_r10"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="10_r10"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="11_r11"]
 
 [node name="Tile" type="Node3D" unique_id=1660284266]
 script = ExtResource("1_r1")
@@ -175,10 +176,33 @@ walk_through = true
 [node name="PittedBoulder2" type="Node3D" parent="Props" unique_id=1746469993 instance=ExtResource("7_r7")]
 transform = Transform3D(-0.98460, 0, -1.26022, 0, 1.59925, 0, 1.26022, 0, -0.98460, 154.84, 15.62, -187.97)
 
+[node name="Wild" type="Node3D" parent="Props" unique_id=1579752152 instance=ExtResource("10_r10")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bramble_a", "plants/fern_b", "plants/seed_spikes", "plants/shrub_b", "rocks/mossy_rock_b", "rocks/mossy_rock_e", "rocks/pitted_boulder", "trees/oak_a", "trees/pine_tall_b", "trees/snag_b", "trees/spruce_b", "trees/spruce_c", "trees/spruce_tall_a", "trees/spruce_tall_b", "wood/log_mossy_b", "wood/stump_mossy")
+things = PackedFloat32Array(8, 76.0, 25.22, 79.8, 168, 1.14, 13, 94.5, 25.45, 77.2, 32, 1.09, 13, 71.4, 24.77, 72.7, 28, 1.14, 7, -58.3, 19.33, 67.0, 203, 0.88, 11, 84.0, 24.58, 64.0, 10, 1.13, 13, 67.9, 23.96, 57.8, 282, 1.06, 9, 70.9, 22.97, 37.3, 326, 1.01, 10, 90.5, 22.83, 31.4, 205, 1.22, 7, -45.1, 16.95, -7.9, 282, 1.09, 12, -16.2, 17.88, -15.0, 350, 1.05, 9, 81.8, 18.63, -35.6, 191, 1.19, 7, -64.6, 15.93, -42.0, 118, 1.25, 9, 70.4, 17.26, -58.2, 243, 0.95, 9, 72.5, 16.90, -64.6, 214, 1.14, 13, 57.0, 16.50, -72.4, 180, 1.11, 13, 72.8, 16.49, -72.0, 334, 1.03, 12, 52.6, 16.12, -80.3, 232, 0.97, 12, -46.4, 16.18, -87.5, 124, 1.16, 8, 64.0, 15.94, -83.4, 235, 1.07, 12, 55.5, 15.69, -89.8, 304, 1.18, 3, -0.7, 22.84, 85.2, 19, 1.40, 5, -43.3, 19.23, 52.3, 290, 1.40, 5, 94.5, 24.25, 55.6, 304, 1.40, 15, 73.0, 23.51, 46.9, 280, 1.15, 0, 16.3, 21.15, 32.6, 163, 0.88, 1, 74.5, 22.90, 35.1, 280, 1.07, 5, 87.5, 22.84, 31.9, 283, 1.28, 6, -41.1, 18.08, 23.3, 182, 0.92, 3, -10.9, 19.79, 29.1, 326, 0.84, 0, -86.3, 15.69, 11.8, 210, 1.36, 3, 1.9, 19.58, 10.6, 108, 1.04, 3, -32.1, 17.53, -6.2, 133, 1.48, 5, 26.4, 19.70, -5.5, 77, 1.46, 0, 48.6, 20.46, -1.1, 160, 1.10, 5, 3.9, 18.86, -8.2, 89, 1.06, 2, 94.5, 20.23, -10.1, 235, 1.32, 0, 84.6, 19.28, -25.4, 175, 1.09, 0, -69.0, 15.83, -40.3, 116, 1.18, 0, 61.7, 18.30, -40.4, 194, 1.32, 14, 79.3, 17.61, -52.2, 273, 1.34, 4, 70.5, 17.13, -60.5, 321, 1.23)
+
 [node name="Markers" type="Node3D" parent="." unique_id=1603804416]
 
-[node name="Wild6_13" type="Node3D" parent="Markers" unique_id=273748203 instance=ExtResource("10_r10")]
+[node name="Wild6_13" type="Node3D" parent="Markers" unique_id=273748203 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 141.00, 22.60, -55.00)
 creature = "bristleback"
 variant = "black_bristleback"
 count = 2
+
+[node name="Broad6_13a" type="Node3D" parent="Markers" unique_id=723304330 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 185.50, 16.00, -176.50)
+creature = "boar"
+variant = "sow: 2, tusker: 1"
+count = 3
+
+[node name="Meadow6_13e" type="Node3D" parent="Markers" unique_id=1343036055 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 29.50, 16.10, -106.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 3
+
+[node name="Meadow6_13z" type="Node3D" parent="Markers" unique_id=979842332 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 66.50, 20.77, -27.50)
+creature = "fox"
+variant = "red_fox"
+count = 1

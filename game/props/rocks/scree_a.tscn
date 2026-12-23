@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://diri0nugg2pdy"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_f2q6k"]
+[ext_resource type="Material" path="res://props/stone.tres" id="2_5h1ae"]
+[ext_resource type="PackedScene" uid="uid://bejms1n8w2uem" path="res://art/props/rocks/scree_a.glb" id="3_7umwh"]
+
+[node name="ScreeA" type="Node3D" unique_id=1919374724]
+script = ExtResource("1_f2q6k")
+surface = ExtResource("2_5h1ae")
+
+[node name="Model" parent="." unique_id=1394028847 instance=ExtResource("3_7umwh")]

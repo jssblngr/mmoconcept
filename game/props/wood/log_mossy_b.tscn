@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cwrlw1hua84gl"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_cxp0j"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_flw4l"]
+[ext_resource type="PackedScene" uid="uid://csvs0bti3xa5w" path="res://art/props/wood/log_mossy_b.glb" id="3_3hyl6"]
+
+[node name="LogMossyB" type="Node3D" unique_id=256039344]
+script = ExtResource("1_cxp0j")
+surface = ExtResource("2_flw4l")
+
+[node name="Model" parent="." unique_id=1254128711 instance=ExtResource("3_3hyl6")]

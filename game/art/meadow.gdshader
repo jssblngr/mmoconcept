@@ -1,7 +1,10 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
-// Low plants on open ground (meadow.gd): the painted sprays, standing up to
+// Low plants on open ground (meadow.gd): tufts of painted cards standing up to
 // face the camera, stirred by the wind and parted by whoever walks through.
+// INSTANCE_CUSTOM: column and row on the sheet, mirrored or not, and how far
+// the tuft's three cards spread. The transform's columns hold the width and
+// height, and in the third the slope of the ground.
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 walker = vec3(0., -1000., 0.);
 uniform float reach = 40.;
@@ -15,8 +18,19 @@ varying float height;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
-	float wide = length(MODEL_MATRIX[0].xyz);
-	float tall = length(MODEL_MATRIX[1].xyz);
+	float wide = MODEL_MATRIX[0].x;
+	float tall = MODEL_MATRIX[1].y;
+	float own = patch_hash(root.xz * 3.7 + UV2.x * 5.3);
+	float spread = INSTANCE_CUSTOM.w;
+	if (UV2.x > .5 && spread < .01) {
+		wide = 0.;
+		tall = 0.;
+	} else if (spread > .01) {
+		float a = (UV2.x + own * .6) * 2.094 + root.x * 7.;
+		vec2 out_ = vec2(cos(a), sin(a)) * spread * mix(.6, 1.2, own);
+		root += vec3(out_.x, MODEL_MATRIX[2].x * out_.x + MODEL_MATRIX[2].z * out_.y, out_.y);
+		tall *= mix(.80, 1.12, own);
+	}
 	world_xz = root.xz;
 	height = VERTEX.y;
 	vec3 right = normalize(vec3(INV_VIEW_MATRIX[0].x, 0., INV_VIEW_MATRIX[0].z));
@@ -40,20 +54,21 @@ void vertex() {
 	float push = (1. - smoothstep(.15, .85, length(away))) * step(abs(root.y - walker.y), 1.5);
 	p.xz += normalize(away + vec2(.001)) * push * VERTEX.y * .34;
 	p.y -= push * VERTEX.y * tall * .45;
-	// Some mirrored, so the same eight sprays do not repeat too plainly.
-	if (INSTANCE_CUSTOM.z < 0.) UV.x = 1. - UV.x;
-	UV = (UV * .98 + .01 + INSTANCE_CUSTOM.xy) / vec2(4., 2.);
+	// Some mirrored, so the same cards do not repeat too plainly.
+	if (INSTANCE_CUSTOM.z * (own - .5) < 0.) UV.x = 1. - UV.x;
+	UV = (UV * .97 + .015 + INSTANCE_CUSTOM.xy) / vec2(8., 4.);
 	VERTEX = (VIEW_MATRIX * vec4(p, 1.)).xyz;
 	// Lit like the ground it grows from.
 	NORMAL = normalize((VIEW_MATRIX * vec4(0., 1., 0., 0.)).xyz);
 }
 
 void fragment() {
-	vec4 ink = texture(atlas, UV, .1);
-	// Leaves sit in the turf's own range; petals stay bright above it.
-	float petal = smoothstep(-.02, .10, max(ink.b * 1.05, ink.r * .94) - ink.g);
-	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.78, 1.22, height) * mix(.40, .62, petal);
-	ALPHA = ink.a;
+	vec4 ink = texture(atlas, UV, -.2);
+	vec2 px = UV * vec2(2048., 1024.);
+	float level = max(0., .5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));
+	// Dark at the root, where the ground is, and lit toward the tips.
+	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.66, .98, height);
+	ALPHA = ink.a * (1. + level * .28);
 	ALPHA_SCISSOR_THRESHOLD = .4;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;

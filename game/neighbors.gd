@@ -1,6 +1,7 @@
 extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
+const Kit = preload("res://kit.gd")
 var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
@@ -26,6 +27,8 @@ static func figure(actor,id: String):
 	actor.look = person.get("look",[])
 	var wears: Dictionary = person.get("wears",{})
 	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
+	if person.get("kit",""):
+		Kit.equip(actor,person.kit)
 	actor.scale = person.size
 	if id=="unweaver":
 		head_mirror(actor)

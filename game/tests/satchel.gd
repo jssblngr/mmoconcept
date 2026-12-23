@@ -53,6 +53,9 @@ func limits():
 	check(got.taken=={"grain":2} and got.left==["silk","tide"] and b.bag.grain==33,"takes what fits and leaves the rest")
 	got = b.gather(["crown"])
 	check(got.taken.is_empty() and got.left==["crown"],"nobody carries two of a garment")
+	# Everything that can be picked up and sold has a picture (0.48).
+	for id in Book.PRICES:
+		check(preload("res://vellum.gd").PICTURES.has(id),"a picture for "+id)
 	# Clothing: a full bag stops taking off, never changing over.
 	b.bag = {"grain":35,"rust":1}
 	check(b.used()==8 and not b.change("flax",true) and b.worn.Shirt=="flax","no room to take a shirt off")

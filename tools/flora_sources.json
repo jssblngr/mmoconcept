@@ -1,0 +1,54 @@
+{
+ "note": "CC0 photographs behind the bark strips in game/art/flora/trees.png. Everything else in game/art/flora is drawn by tools/flora. See game/CREDITS.md.",
+ "assets": {
+  "bark_brown_02": {
+   "used": "oak bark: a 128 px strip closed round the trunk, reduced and regraded",
+   "name": "Bark Brown 02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/bark_brown_02",
+   "licence": "CC0 1.0",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+   "size": 659592,
+   "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+  },
+  "pine_bark": {
+   "used": "pine bark: a 128 px strip closed round the trunk, reduced and regraded",
+   "name": "Pine Bark",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "page": "https://polyhaven.com/a/pine_bark",
+   "licence": "CC0 1.0",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_diff_1k.jpg",
+   "size": 837641,
+   "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab"
+  },
+  "japanese_cedar_bark": {
+   "used": "spruce bark: a 128 px strip closed round the trunk, reduced and regraded",
+   "name": "Japanese Cedar Bark",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "page": "https://polyhaven.com/a/japanese_cedar_bark",
+   "licence": "CC0 1.0",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/japanese_cedar_bark/japanese_cedar_bark_diff_1k.jpg",
+   "size": 1371666,
+   "sha256": "fa240510e9ef127a8979ebd63628950abdc048a1e091d8a1611c86bbe2c6cda4"
+  },
+  "bark_willow": {
+   "used": "willow and alder bark: a 128 px strip closed round the trunk, reduced and regraded",
+   "name": "Bark Willow",
+   "authors": [
+    "Dario Barresi",
+    "Dimitrios Savva"
+   ],
+   "page": "https://polyhaven.com/a/bark_willow",
+   "licence": "CC0 1.0",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow/bark_willow_diff_1k.jpg",
+   "size": 779438,
+   "sha256": "c7de3072c2320934a3d9f5bc6c9cb58819952c0b3bd04f4e71b24cf89dbb6ad6"
+  }
+ }
+}

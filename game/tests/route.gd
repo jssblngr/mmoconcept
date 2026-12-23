@@ -35,6 +35,24 @@ func _initialize():
 		var rig: Skeleton3D = scene.hero.skeleton
 		var foot := rig.find_bone("BootR")
 		check(absf(rig.get_bone_global_pose(foot).origin.y-rig.get_bone_global_rest(foot).origin.y)<.005,"F7 planted "+body)
+	switch.keycode = KEY_N
+	var cast: Array = scene.Painted.CAST.keys()+[""]
+	for id in cast+["fen_f"]:
+		switch.shift_pressed = id=="fen_f" and scene.hero.painted==""
+		scene._unhandled_input(switch)
+		check(scene.hero.painted==id and scene.panel.actor.painted==id,"N mirror "+id)
+		if scene.hero.hood_cloth:
+			var lift := InputEventKey.new()
+			lift.keycode = KEY_H
+			lift.pressed = true
+			for up in [true,false]:
+				scene._unhandled_input(lift)
+				for figure in [scene.hero,scene.panel.actor]:
+					check(figure.hood_up==up and figure.hood_cloth.piece.visible==up,"H hood %s %s"%[id,up])
+		check(scene.hero.attire==clothes and scene.hero.body=="human","N keeps clothes and body "+id)
+	switch.shift_pressed = false
+	scene._unhandled_input(switch)
+	check(scene.hero.painted=="" and scene.hero.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"N returns to the standard human")
 	var center: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85)
 	var heading: Vector2 = scene.screen_heading(Vector2(150,-150),720)
 	var projected: Vector2 = scene.camera.unproject_position(scene.hero.position + Vector3.UP*.85 + Vector3(heading.x,0,-heading.y))
@@ -109,9 +127,9 @@ func _initialize():
 	check(m.point.x<bank,"bank")
 	walk(Vector2(1308,3928),Vector2.DOWN,90)
 	check(m.point.y<3931.5 and m.point.y>3924.5,"rail")
-	# Glancing off the east frontier cliff slides along it.
-	walk(Vector2(2412,3900),Vector2(.98,.2),110)
-	check(m.point.x<2418 and m.point.y>3901,"slide")
+	# Glancing off the eastern mountains slides along them.
+	walk(Vector2(5841,1800),Vector2(.98,.2),110)
+	check(m.point.x<5852 and m.point.y>1801,"slide")
 	# Out to the end of Pebblewick's West Pier overlooking the sea.
 	walk(Vector2(1332,3928),Vector2.LEFT,400)
 	check(m.point.x<1296 and not m.map.blocked(m.point),"overlook")
@@ -137,7 +155,7 @@ func _initialize():
 	var rig = scene.hero.skeleton
 	var head = rig.find_bone("Head")
 	check(rig.get_bone_global_pose(head).origin.y < .4,"head lowered after fall")
-	check(not scene.creatures[old.actors.find(old.at_den("FarmEdge"))].visible and scene.hero.fallen == 1.0,"fallen pose and dead spider")
+	check(not scene.creatures.has(old.at_den("FarmEdge").place) and scene.hero.fallen == 1.0,"fallen pose and dead spider")
 	scene.streak.visible = true
 	scene.following = true
 	m.velocity = Vector2.RIGHT
@@ -154,12 +172,12 @@ func _initialize():
 	check(scene.hero.position.is_equal_approx(scene.land.at(m.START.x,m.START.y)),"traveler back at spawn")
 	for i in 2:
 		var spider = scene.fight.at_den(["FarmEdge","SouthEdgeBeasts"][i])
-		var model = scene.creatures[scene.fight.actors.find(spider)]
 		# Den homes vary within the den's spread (the old town's two were fixed).
 		check(spider.health==5 and not spider.alert and spider.point==spider.home and spider.home.distance_to(spider.habitat)<=spider.definition.spread+.0001,"fresh spider")
 		# Models are posed only within 42 m: stand beside the den to look.
 		m.point = m.resume(spider.home+Vector2(-3.6,0))
 		scene.present(Vector2.ZERO,1.0/60)
+		var model = scene.creatures.get(spider.place)
 		check(model.visible and model.position.is_equal_approx(scene.land.at(spider.home.x,spider.home.y)),"model at home")
 	check_invincibility(scene)
 	check_hill_view(scene)

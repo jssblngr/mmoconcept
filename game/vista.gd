@@ -78,6 +78,7 @@ func build(owner_):
 	material.shader = preload("res://art/vista.gdshader")
 	material.set_shader_parameter("paint",paint())
 	Ground.wet(material)
+	material.set_shader_parameter("biome",Ground.biome_map())
 	_coverage = Image.create_empty(ceili(_vista_extent.size.x/Map.TILE),ceili(_vista_extent.size.y/Map.TILE),false,Image.FORMAT_R8)
 	_mask = ImageTexture.create_from_image(_coverage)
 	material.set_shader_parameter("coverage",_mask)

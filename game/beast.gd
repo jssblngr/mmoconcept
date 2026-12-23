@@ -1,113 +1,406 @@
-extends MultiMeshInstance3D
+extends Node3D
 
-# A single batch per animal. All dimensions below are local metres, nose toward -Z.
-static var shape: SphereMesh
-# The kind's shape (creatures.json), and the size it is drawn at before a
-# variant's scale: the rat model is built large and drawn at .39.
-var form := "weaver"
-var pace := 5.6
-var base := 1.0
-var coat := Color.WHITE
-var size := 1.0
-# Shadow footprint and how many spheres each shape needs at most.
-# Pace is stride per metre walked. The rodent and weaver are the 0.38
-# models; the rest are placeholders built from the same stretched spheres
-# until creature models resume.
-const SHAPES := {
-	"rodent":{"base":.39,"pace":31.0,"shadow":[1.25,.42],"parts":48},
-	"weaver":{"base":1.0,"pace":5.6,"shadow":[1.7,.55],"parts":112},
-	"hopper":{"base":.8,"pace":7.0,"shadow":[1.1,.45],"parts":20},
-	"crab":{"base":1.0,"pace":9.0,"shadow":[1.5,.5],"parts":28},
-	"stoat":{"base":1.0,"pace":8.0,"shadow":[1.2,.45],"parts":26},
-	"strider":{"base":1.0,"pace":3.2,"shadow":[1.0,.5],"parts":22},
-	"hound":{"base":1.0,"pace":4.2,"shadow":[1.5,.5],"parts":30},
-	"mossback":{"base":1.0,"pace":2.4,"shadow":[2.4,.6],"parts":26},
-	"ant":{"base":1.0,"pace":7.5,"shadow":[1.35,.5],"parts":72},
+# How every animal is drawn (0.48). Each form is one skinned model made by
+# tools/fauna, one draw, posed here bone by bone. Feet are placed first and
+# the legs bent to reach them, so they hold the ground at any speed; the body,
+# neck, ears and tail follow what the animal is doing (pose.gd).
+#
+# A node may be handed from one creature to another: build() again.
+
+const Pose = preload("res://pose.gd")
+const FOLDER := "res://art/fauna/"
+
+# What the body can be asked to do. Angles in degrees, up and right positive;
+# the rest are shares of one unless noted.
+enum {
+	SINK,    # how far it settles toward the ground
+	PITCH,   # chest up
+	NECK,
+	HEAD,
+	JAW,     # open
+	TAIL,    # up
+	EAR,     # laid back; pricked is negative
+	LIFT,    # metres off the ground
+	WING,    # spread
+	REAR,    # forefeet off the ground, hanging from the chest
+	PAW,     # raking the ground with a forefoot
+	SWAY,    # unsteady
+	NIBBLE,  # picking at the ground
+	STIFF,   # holds still: no idling
+	SPLAY,   # feet out to the sides
+	FADE,
+	CHANNELS,
 }
+# What each pose asks for, by family. A form adds to or replaces these.
+const QUAD := {
+	Pose.FEED:{NECK:-52,HEAD:-14,NIBBLE:1,TAIL:-4},
+	Pose.WATCH:{NECK:11,HEAD:-3,EAR:-1,STIFF:1},
+	Pose.WARN:{SINK:.10,NECK:-14,HEAD:8,JAW:.45,EAR:1,TAIL:18,STIFF:1},
+	Pose.CHARGE:{NECK:-22,HEAD:4,EAR:1,TAIL:10,PITCH:-3},
+	Pose.DAZED:{NECK:-26,HEAD:-10,SWAY:1,EAR:.6,TAIL:-10,SINK:.06},
+	Pose.REST:{SINK:1,NECK:-6,HEAD:-6,TAIL:-16},
+	Pose.CALL:{NECK:38,HEAD:34,JAW:.75,EAR:.7,STIFF:1},
+	Pose.HIDE:{SINK:.95,NECK:-34,HEAD:14,EAR:1,STIFF:1},
+	Pose.STALK:{SINK:.30,NECK:-22,HEAD:15,EAR:-1,TAIL:-10},
+	Pose.FLY:{},
+}
+const BIRD := {
+	Pose.FEED:{PITCH:-26,NECK:-46,HEAD:-24,NIBBLE:1},
+	Pose.WATCH:{NECK:10,PITCH:6,STIFF:1},
+	Pose.WARN:{NECK:-14,HEAD:8,JAW:.7,WING:.75,PITCH:8,STIFF:1},
+	Pose.CHARGE:{PITCH:-14,NECK:-24,HEAD:14,JAW:.4,WING:.25},
+	Pose.DAZED:{SWAY:1,NECK:-26,SINK:.12},
+	Pose.FLY:{WING:1,LIFT:5.2,PITCH:4,NECK:-8},
+	Pose.REST:{SINK:.92,NECK:-16},
+	Pose.CALL:{NECK:22,HEAD:26,JAW:1,WING:.35,STIFF:1},
+	Pose.HIDE:{SINK:.9,NECK:-30,PITCH:-8,STIFF:1},
+	Pose.STALK:{PITCH:-10,NECK:-14,HEAD:8,STIFF:.6},
+}
+const BUG := {
+	Pose.FEED:{PITCH:-7,NIBBLE:1},
+	Pose.WATCH:{PITCH:5,STIFF:1},
+	Pose.WARN:{PITCH:19,JAW:.9,REAR:1,STIFF:1},
+	Pose.CHARGE:{PITCH:-5,JAW:.6,SINK:.12},
+	Pose.DAZED:{SWAY:1,SINK:.25},
+	Pose.REST:{SINK:.75,SPLAY:.25},
+	Pose.CALL:{PITCH:24,JAW:1,REAR:1,STIFF:1},
+	Pose.HIDE:{SINK:.92,SPLAY:.35,STIFF:1},
+	Pose.STALK:{SINK:.3},
+	Pose.FLY:{},
+}
+# kin: family. model: the file, or one for each variant id, the first being
+# the usual. shadow: width and depth of the soft shade underneath. span: how
+# long a stride is against the leg. bound: hind feet together. belly: how high
+# the hips stay lying down. dye: how far a variant's tint turns the coat.
+const FORMS := {
+	"rodent":{"kin":"quad","model":"rodent","shadow":[.5,.42],"belly":.92,"leap":.25,"stream":6.0,"poses":{
+		Pose.WATCH:{PITCH:48,REAR:1,NECK:-24,HEAD:-12,EAR:-1,STIFF:.7},
+		Pose.FEED:{PITCH:14,REAR:.5,NECK:-22,HEAD:-8,NIBBLE:1}}},
+	"hopper":{"kin":"quad","model":"hopper","shadow":[.9,.45],"belly":.66,"bound":true,"leap":.75,"flex":13.0,"span":1.7,"level":.5,"poses":{
+		Pose.WATCH:{PITCH:46,REAR:1,NECK:-22,HEAD:-14,EAR:-1,STIFF:1},
+		Pose.WARN:{PITCH:58,REAR:1,NECK:-34,HEAD:-10,EAR:1,JAW:.3},
+		Pose.FEED:{PITCH:-6,NECK:-54,HEAD:16,NIBBLE:1},
+		Pose.HIDE:{SINK:1,NECK:-26,HEAD:18,EAR:1.5,STIFF:1},
+		Pose.CHARGE:{NECK:-14,EAR:1}}},
+	"stoat":{"kin":"quad","model":"stoat","shadow":[1.1,.45],"belly":.55,"bound":true,"leap":.50,"flex":19.0,"span":2.1,"stream":8.0,"poses":{
+		Pose.WATCH:{PITCH:64,REAR:1,NECK:-24,HEAD:-34,EAR:-1,STIFF:.8},
+		Pose.WARN:{PITCH:16,NECK:14,HEAD:-18,JAW:.8,EAR:1,TAIL:34}}},
+	"hound":{"kin":"quad","model":"hound","shadow":[1.5,.5],"belly":.26,"flex":10.0,"shine":.55,"poses":{
+		Pose.CALL:{NECK:34,HEAD:46,JAW:.55,EAR:1,STIFF:1},
+		Pose.FEED:{PITCH:-9,NECK:-66,HEAD:10,NIBBLE:.7}}},
+	"wolf":{"kin":"quad","model":"wolf","shadow":[1.6,.5],"belly":.27,"flex":9.0,"shine":.35,"poses":{
+		Pose.CALL:{NECK:34,HEAD:48,JAW:.55,EAR:1,TAIL:-6,STIFF:1},
+		Pose.FEED:{PITCH:-9,NECK:-62,HEAD:10,NIBBLE:.7}}},
+	"fox":{"kin":"quad","model":"fox","shadow":[.95,.45],"belly":.30,"flex":9.0,"leap":.12,"poses":{
+		Pose.FEED:{PITCH:-10,NECK:-60,HEAD:12,NIBBLE:1},
+		Pose.CALL:{NECK:26,HEAD:26,JAW:.8,EAR:.6,STIFF:1}}},
+	"boar":{"kin":"quad","model":"boar","shadow":[1.7,.6],"belly":.46,"flex":5.0,"level":.2,"poses":{
+		Pose.FEED:{PITCH:-7,NECK:-24,HEAD:-10,NIBBLE:1},
+		Pose.WARN:{NECK:-16,HEAD:-8,PAW:1,EAR:1,TAIL:40,SINK:.05},
+		Pose.CHARGE:{NECK:-15,HEAD:-10,EAR:1,TAIL:55,PITCH:-4}}},
+	"bear":{"kin":"quad","model":"bear","shadow":[2.1,.6],"belly":.46,"flex":7.0,"poses":{
+		Pose.WARN:{PITCH:64,REAR:1,NECK:-34,HEAD:-12,JAW:.9,EAR:.6,SWAY:.12},
+		Pose.CALL:{PITCH:60,REAR:1,NECK:-14,HEAD:0,JAW:1,EAR:1,STIFF:1},
+		Pose.FEED:{PITCH:-7,NECK:-44,HEAD:4,NIBBLE:1},
+		Pose.CHARGE:{NECK:-16,HEAD:6,JAW:.6,EAR:1,PITCH:-3}}},
+	"moose":{"kin":"quad","model":"moose","shadow":[2.5,.6],"belly":.27,"flex":4.0,"poses":{
+		Pose.FEED:{PITCH:-10,NECK:-66,HEAD:20,NIBBLE:1},
+		Pose.WARN:{NECK:-30,HEAD:-22,PAW:1,EAR:1.2,SWAY:.1},
+		Pose.CHARGE:{NECK:-38,HEAD:-26,EAR:1.2},
+		Pose.CALL:{NECK:14,HEAD:22,JAW:.8,EAR:.4,STIFF:1}}},
+	"deer":{"kin":"quad","model":{"doe":"doe","stag":"stag"},"shadow":[1.5,.5],"belly":.27,"flex":8.0,"leap":.22,"poses":{
+		Pose.FEED:{PITCH:-5,NECK:-88,HEAD:22,NIBBLE:1},
+		Pose.WATCH:{NECK:12,HEAD:-6,EAR:-1,TAIL:24,STIFF:1},
+		Pose.WARN:{NECK:-34,HEAD:-34,PAW:1,EAR:1,TAIL:20},
+		Pose.CHARGE:{NECK:-52,HEAD:-34,EAR:1,TAIL:30},
+		Pose.CALL:{NECK:16,HEAD:30,JAW:.8,EAR:.6,STIFF:1}}},
+	"marmot":{"kin":"quad","model":"marmot","shadow":[.75,.5],"belly":.95,"leap":.3,"flex":10.0,"poses":{
+		Pose.WATCH:{PITCH:70,REAR:1,NECK:-34,HEAD:-34,EAR:-1,STIFF:1},
+		Pose.CALL:{PITCH:74,REAR:1,NECK:-28,HEAD:-22,JAW:1,TAIL:30,STIFF:1},
+		Pose.WARN:{NECK:4,HEAD:4,JAW:.8,EAR:1,TAIL:40},
+		Pose.FEED:{PITCH:-3,NECK:-24,HEAD:-10,NIBBLE:1}}},
+	"mossback":{"kin":"quad","model":"mossback","shadow":[2.6,.6],"belly":.52,"rigid":true,"flex":0.0,"leap":0.0,"tuck":.42,"lean":.7,"poses":{
+		Pose.WATCH:{NECK:18,HEAD:-10,STIFF:1},
+		Pose.WARN:{PITCH:5,NECK:20,HEAD:-12,JAW:1,STIFF:1},
+		Pose.FEED:{NECK:-22,HEAD:-6,NIBBLE:.6},
+		Pose.CHARGE:{NECK:-4,JAW:.7},
+		Pose.REST:{SINK:1},Pose.HIDE:{SINK:1,STIFF:1},
+		Pose.CALL:{NECK:26,HEAD:4,JAW:1,STIFF:1}}},
+	"toad":{"kin":"quad","model":"toad","shadow":[1.4,.6],"belly":.80,"rigid":true,"bound":true,"flex":0.0,"leap":1.7,"span":3.6,"lean":.6,"buries":true,"poses":{
+		Pose.WATCH:{PITCH:9,NECK:4,STIFF:1},
+		Pose.WARN:{PITCH:14,JAW:.25,SINK:-.35,STIFF:1},
+		Pose.FEED:{NECK:-5,JAW:.3,NIBBLE:.4},
+		Pose.CALL:{PITCH:12,JAW:.05,STIFF:1},
+		Pose.CHARGE:{JAW:.6,PITCH:4},
+		Pose.STALK:{SINK:.4}}},
+	"seal":{"kin":"seal","model":"seal","shadow":[1.6,.55],"poses":{
+		Pose.WATCH:{NECK:34,HEAD:-14,STIFF:1},Pose.WARN:{NECK:30,HEAD:0,JAW:.9,STIFF:1},Pose.CALL:{NECK:40,HEAD:22,JAW:.9,STIFF:1},
+		Pose.FEED:{NECK:-14,HEAD:-14,NIBBLE:1},Pose.REST:{SINK:0,NECK:-20,HEAD:4,PITCH:-1},
+		Pose.HIDE:{SINK:1,NECK:-10,STIFF:1},Pose.STALK:{SINK:.45,NECK:4},Pose.CHARGE:{NECK:14,JAW:.7},Pose.DAZED:{SWAY:1,NECK:-14}}},
+	"strider":{"kin":"bird","model":"strider","shadow":[1.2,.5],"belly":.22,"span":1.15,"beat":2.6,"dye":.42,"poses":{
+		Pose.FEED:{PITCH:-22,NECK:-84,HEAD:14,NIBBLE:1},
+		Pose.REST:{SINK:.9,NECK:-20,PITCH:-4}}},
+	"heron":{"kin":"bird","model":"heron","shadow":[.9,.5],"belly":.22,"beat":2.0,"glides":true,"poses":{
+		Pose.FEED:{PITCH:-20,NECK:-54,HEAD:4,NIBBLE:.55,STIFF:.8},
+		Pose.FLY:{WING:1,LIFT:6.2,PITCH:4,NECK:14,HEAD:-10}}},
+	"piper":{"kin":"bird","model":"piper","shadow":[.32,.4],"belly":.62,"beat":8.0,"trips":3.2,"poses":{
+		Pose.FLY:{WING:1,LIFT:4.0,PITCH:2},
+		Pose.FEED:{PITCH:-24,NECK:-34,HEAD:-10,NIBBLE:1}}},
+	"grouse":{"kin":"bird","model":"grouse","shadow":[.6,.45],"belly":.70,"beat":7.0,"fans":true,"poses":{
+		Pose.WARN:{NECK:10,HEAD:-10,TAIL:66,WING:.35,PITCH:8,STIFF:1},
+		Pose.CALL:{NECK:20,HEAD:6,TAIL:72,WING:.55,JAW:1,PITCH:12,STIFF:1},
+		Pose.FLY:{WING:1,LIFT:4.2,PITCH:6}}},
+	"gull":{"kin":"bird","model":"gull","shadow":[.6,.4],"belly":.45,"beat":2.7,"glides":true,"poses":{
+		Pose.FLY:{WING:1,LIFT:6.0,PITCH:2}}},
+	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{}},
+	"crab":{"kin":"bug","model":"crab","shadow":[1.3,.5],"belly":.50,"bury":.72,"sideways":true,"buries":true,"poses":{
+		Pose.WARN:{PITCH:12,JAW:1,STIFF:1},Pose.CALL:{PITCH:14,JAW:1},Pose.CHARGE:{PITCH:4,JAW:.8}}},
+	"ant":{"kin":"bug","model":{"scout":"scout","forager":"scout","worker":"scout","broodling":"scout",
+		"warrior":"warrior","maw":"warrior","guard":"warrior","warden":"warrior","queen":"warrior"},
+		"shadow":[1.6,.5],"belly":.62,"span":1.25,"bury":.55,"buries":true,"mire":Color("4f2c22"),"poses":{}},
+	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
+}
+const FALLBACK := "weaver"
 # What sets the castes of a hive apart (0.49), by variant: how big the head and
-# jaws are, how long the legs and feelers, how long the body behind, and how
-# many spines stand along its back. The first is anyone else's.
+# jaws are, and how long the body behind. Anyone else has neither changed.
 const CASTES := {
-	"":[1.0,1.0,1.0,0],
-	"redjaw_scout":[.82,1.28,.85,0],
-	"redjaw_warrior":[1.25,1.0,.95,2],
-	"redjaw_maw":[1.75,.9,.85,0],
-	"redjaw_guard":[1.45,.9,1.0,3],
-	"redjaw_warden":[1.4,1.0,1.0,4],
-	"redjaw_broodling":[1.15,.85,.75,0],
-	"redjaw_queen":[.95,1.0,1.75,4],
+	"redjaw_forager":[.92,1.0],
+	"redjaw_worker":[1.12,1.12],
+	"redjaw_maw":[1.35,.88],
+	"redjaw_guard":[1.18,1.0],
+	"redjaw_warden":[1.14,1.05],
+	"redjaw_broodling":[1.15,.78],
+	"redjaw_queen":[.92,1.62],
 }
+
+static var _skin: ShaderMaterial
+static var _rigs := {}     # model name -> Rig, measured once
+static var _asked := {}    # form/pose -> what the body is asked
+
+# What bending one leg needs: its joints, lengths, and how its long bones lie.
+class Leg:
+	var a := 0
+	var b := 0
+	var c := 0
+	var t := 0
+	var up := 0
+	var pair := 0
+	var side := 1.0
+	var hip := Vector3.ZERO
+	var tip := Vector3.ZERO
+	var foot := Vector3.ZERO     # ankle to tip
+	var one := 0.0
+	var two := 0.0
+	var bend := Vector3.BACK
+	var rest_one := Basis()
+	var rest_two := Basis()
+
+# One model's measurements, shared by every animal that uses it.
+class Rig:
+	var scene: PackedScene
+	var bones := {}
+	var parent := PackedInt32Array()
+	var place := PackedVector3Array()   # from the parent
+	var at := PackedVector3Array()      # from the ground
+	var limbs: Array[Leg] = []
+	var pairs := 0
+	var leg := .5      # hip to the ground
+	var belly := .2    # what lies between the hips and the ground when it lies down
+	var triangles := 0
+
+var form := ""
+var model := ""
+var size := 1.0
+var rig: Rig
+var body: Node3D
+var skeleton: Skeleton3D
+var hip_low := .35       # hips above the ground lying down, as a share of the leg
+var skin: MeshInstance3D
+var shade: MeshInstance3D
+var look := {}
+var known = null          # the definition it was last shown with
+var asked := {}
+var pose_ := -1
+
 var last := Vector2.ZERO
-var stride := 0.0
+var stride := 0.0        # how many strides it has walked
+var speed := 0.0
 var moving := 0.0
-var index := 0
 var collapse := 0.0
-var tint := 0.0
-var offset := Vector3.ZERO
-# An ambusher lying in wait sinks and takes on the colour of the ground.
-var hide := 1.0
-var mud := 0.0
-var dust := Color("8c7f66")
 var lunging := 0.0
-# The hive's own (0.49): which caste, whether its den is restless, how ready its
-# jaws are, and how far it is out of its egg.
-var caste: Array = CASTES[""]
+var struck := 0.0
+var mud := 0.0
+var risen := 0.0
+var slope := 0.0
+var felt := Vector2.INF  # where the slope was last taken
+var seed_ := 0.0
+var now := PackedFloat32Array()
+var want := PackedFloat32Array()
+var basis_of: Array[Basis] = []
+var spot_of := PackedVector3Array()
+var worn := Vector3(-1,-1,-1)
+var dyed := Color(0,0,0,-1)
+var bank := 0.0
+var turned := 0.0        # how far a crab goes sideways
+# Metres of water standing on the ground here. Whoever draws the animal may
+# set it before show_state; long legs wade, the rest swim. 0 is dry land.
+var water := 0.0
+var float_ := 0.0
+var glow: MultiMeshInstance3D
+# The hive's own (0.49): its caste, whether its den is about to boil over, and
+# whether it is still in its egg.
+var caste: Array = []
 var restless := false
-var roused := 0.0
 var egg := false
 var shell: MeshInstance3D
-var struck: ShaderMaterial
+var shell_skin: ShaderMaterial
+
+static func model_for(definition: Dictionary) -> String:
+	var known: Dictionary = FORMS.get(definition.get("shape",""),FORMS[FALLBACK])
+	if known.model is String:
+		return known.model
+	var id: String = definition.get("id","")
+	for word in known.model:
+		if word in id:
+			return known.model[word]
+	return known.model.values()[0]
+
+static func measure(name_: String) -> Rig:
+	if _rigs.has(name_):
+		return _rigs[name_]
+	var r := Rig.new()
+	r.scene = load(FOLDER+name_+".glb")
+	var made := r.scene.instantiate()
+	var bare: Skeleton3D = made.find_children("*","Skeleton3D",true,false)[0]
+	for i in bare.get_bone_count():
+		var up := bare.get_bone_parent(i)
+		r.bones[bare.get_bone_name(i)] = i
+		r.parent.append(up)
+		r.place.append(bare.get_bone_rest(i).origin)
+		r.at.append(r.place[i]+(r.at[up] if up>=0 else Vector3.ZERO))
+	while r.bones.has("leg%da_L" % r.pairs):
+		for side in ["_L","_R"]:
+			r.limbs.append(joint(r,"leg%d" % r.pairs,side))
+		r.pairs += 1
+	if r.pairs:
+		r.leg = r.at[r.limbs[-1].a].y
+	for part: MeshInstance3D in made.find_children("*","MeshInstance3D",true,false):
+		for s in part.mesh.get_surface_count():
+			r.triangles += part.mesh.surface_get_array_index_len(s)/3
+	made.free()
+	_rigs[name_] = r
+	return r
+
+static func joint(r: Rig,pair: String,side: String) -> Leg:
+	var l := Leg.new()
+	l.a = r.bones[pair+"a"+side]
+	l.b = r.bones[pair+"b"+side]
+	l.c = r.bones[pair+"c"+side]
+	l.t = r.bones[pair+"t"+side]
+	var hip: Vector3 = r.at[l.a]
+	var knee: Vector3 = r.at[l.b]
+	var ankle: Vector3 = r.at[l.c]
+	var tip: Vector3 = r.at[l.t]
+	var line := (ankle-hip).normalized()
+	var bend := (knee-hip)-line*(knee-hip).dot(line)
+	if bend.length()<.004:
+		bend = Vector3(0,0,1)
+	bend = bend.normalized()
+	var axis := bend.cross(line).normalized()
+	var one := (knee-hip).normalized()
+	var two := (ankle-knee).normalized()
+	l.up = r.parent[l.a]
+	l.hip = hip
+	l.tip = tip
+	l.foot = tip-ankle
+	l.one = hip.distance_to(knee)
+	l.two = knee.distance_to(ankle)
+	l.bend = bend
+	l.rest_one = Basis(one,axis,one.cross(axis)).transposed()
+	l.rest_two = Basis(two,axis,two.cross(axis)).transposed()
+	l.side = -1.0 if side=="_L" else 1.0
+	l.pair = int(pair.trim_prefix("leg"))
+	return l
 
 func build(definition: Dictionary):
-	form = definition.shape if SHAPES.has(definition.shape) else "weaver"
-	var look: Dictionary = SHAPES[form]
-	base = look.base
-	pace = look.pace
+	var shape: String = definition.get("shape","")
+	form = shape if FORMS.has(shape) else FALLBACK
+	look = FORMS[form]
+	hip_low = look.get("belly",.35)
+	pose_ = -1
+	known = definition
+	caste = CASTES.get(definition.get("id",""),[])
+	size = definition.get("scale",1.0)
+	if not _skin:
+		_skin = ShaderMaterial.new()
+		_skin.shader = preload("res://art/fur.gdshader")
+		_skin.set_shader_parameter("coat",load(FOLDER+"coat.png"))
 	# The footing is a child, so it grows with the variant's scale.
-	preload("res://daylight.gd").footing(self,look.shadow[0],look.shadow[1])
-	if not shape:
-		shape = SphereMesh.new()
-		shape.radial_segments = 10
-		shape.rings = 5
-		var skin := StandardMaterial3D.new()
-		skin.vertex_color_use_as_albedo = true
-		skin.roughness = .78
-		shape.material = skin
-	multimesh = MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.use_colors = true
-	multimesh.mesh = shape
-	multimesh.instance_count = look.parts
+	if not shade:
+		shade = preload("res://daylight.gd").footing(self,look.shadow[0],look.shadow[1])
+	else:
+		shade.mesh.size = Vector2.ONE*look.shadow[0]
+		shade.set_instance_shader_parameter("depth",look.shadow[1])
+	var wanted := model_for(definition)
+	if glow:
+		glow.visible = form=="wisp"
+	if form=="wisp":
+		if skeleton:
+			body.free()
+			skeleton = null
+		model = wanted
+		light_up()
+	elif wanted!=model or not skeleton:
+		if skeleton:
+			body.free()
+		model = wanted
+		rig = measure(model)
+		body = rig.scene.instantiate()
+		var made := body
+		add_child(made)
+		skeleton = made.find_children("*","Skeleton3D",true,false)[0]
+		skin = made.find_children("*","MeshInstance3D",true,false)[0]
+		skin.material_override = _skin
+		basis_of.resize(rig.parent.size())
+		spot_of.resize(rig.parent.size())
+	shade.visible = true
+	shade.scale = Vector3.ONE
+	worn = Vector3(-1,-1,-1)
+	dyed = Color(0,0,0,-1)
+	now.resize(CHANNELS)
+	now.fill(0)
+	want.resize(CHANNELS)
+	seed_ = fposmod(get_instance_id()*.6180339,1.0)*20
+	reset_stride()
 
 func reset_stride():
 	last = Vector2.ZERO
 	stride = 0
+	speed = 0
 	moving = 0
+	felt = Vector2.INF
+	bank = 0
+	turned = 0
+	risen = 0
+	float_ = 0
+	now.fill(0)
 	rotation = Vector3.ZERO
 
-func oval(p: Vector3, dims: Vector3, color: String, axis := Basis.IDENTITY):
-	multimesh.set_instance_transform(index,Transform3D(axis.scaled_local(dims),p))
-	multimesh.set_instance_color(index,shade(color))
-	index += 1
-
-# A variant's tint shades the coat toward it, keeping light parts lighter
-# than dark ones; white leaves the coat alone.
-func shade(color: String) -> Color:
-	var c := Color(color)
-	if coat!=Color.WHITE:
-		c = c.lerp(coat*(.55+.9*c.get_luminance()),.6)
-	if mud>0:
-		c = c.lerp(dust,mud)
-	return c.lerp(Color("ffc082"),tint)
-
-func link(a: Vector3,b: Vector3,r: float,c: String,overlap:=1.24):
-	oval(a.lerp(b,.5),Vector3(r,a.distance_to(b)*overlap,r),c,Basis(Quaternion(Vector3.UP,a.direction_to(b))))
+# What a pose asks of this form: the family's own, then the form's.
+func asks(pose: int) -> Dictionary:
+	var key := form+str(pose)
+	if not _asked.has(key):
+		var family: Dictionary = {"quad":QUAD,"bird":BIRD,"bug":BUG}.get(look.kin,QUAD)
+		var own: Dictionary = look.get("poses",{})
+		_asked[key] = own.get(pose,family.get(pose,{}))
+	return _asked[key]
 
 func show_state(s,land,dt:=0.0):
-	if not multimesh:
-		build(s.definition)
+	if not is_same(s.definition,known):
+		known = s.definition
+		if form!=known.get("shape","") or model_for(known)!=model or caste!=CASTES.get(known.get("id",""),[]):
+			build(known)
 	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
-	coat = s.definition.tint
 	size = s.definition.scale
 	if not visible:
 		reset_stride()
@@ -116,341 +409,576 @@ func show_state(s,land,dt:=0.0):
 	if last == Vector2.ZERO:
 		last = s.point
 		rotation.y = yaw
-	var travel := last.distance_to(s.point)
-	stride += travel*pace
-	moving = move_toward(moving,1 if travel>.001 else 0,dt*9)
+		settle(s)
+	var step: Vector2 = s.point-last
 	last = s.point
 	var spot: Vector3 = land.at(s.point.x,s.point.y)
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:
+		step = Vector2.ZERO
 		reset_physics_interpolation()
+	var travel := step.length()
+	if dt>0:
+		speed = lerpf(speed,travel/dt,1-exp(-dt*9))
+	moving = move_toward(moving,1.0 if travel>.0008 else 0.0,dt*6)
+	if dt>0:
+		bank = lerpf(bank,clampf(angle_difference(rotation.y,yaw)*4.0,-.7,.7),minf(1,dt*4))
 	rotation.y = lerp_angle(rotation.y,yaw,minf(1,dt*14))
-	collapse = smoothstep(.02,.57,s.dead_time)
-	tint = .65*maxf(0,s.flash-s.dead_time)/.16
-	var bite := sin(PI*s.lunge/.28)*(1-collapse)
-	lunging = bite
-	offset = Vector3(0,.011*sin(s.clock*4)+.07*bite-.06*tint,-.32*bite+.15*tint)
-	# Clients know only whether it stands (0.39), not how hurt it is.
-	var lurking: bool = (s.definition.habit=="ambusher" or s.definition.get("lies_low",0.0)==1) and not s.alert and s.flash<=0 and moving<.2
-	hide = move_toward(hide,1.0 if lurking else 0.0,dt*(1.2 if lurking else 6.0))
-	mud = 0.0
-	index = 0
+	clock = s.clock
+	lie_on(land,s.point,dt)
+	collapse = smoothstep(.02,.57,s.dead_time) if s.health<=0 else 0.0
+	struck = .65*maxf(0,s.flash-(s.dead_time if s.health<=0 else 0.0))/.16
+	lunging = sin(PI*s.lunge/.28)*(1-collapse)
 	if form=="ant":
-		caste = CASTES.get(s.definition.id,CASTES[""])
 		restless = s.restless
-		roused = move_toward(roused,1.0 if s.alert or restless else 0.0,dt*5)
 		egg = s.in_egg()
-	match form:
-		"rodent": rodent(s.clock)
-		"hopper": hopper(s.clock)
-		"crab": crab(s.clock)
-		"stoat": stoat(s.clock)
-		"strider": strider(s.clock)
-		"hound": hound(s.clock)
-		"mossback": mossback(s.clock)
-		"ant": ant(s.clock)
-		_: weaver(s.clock)
-	if shell and shell.visible!=egg:
-		shell.visible = egg
-	multimesh.visible_instance_count = index
-	scale = Vector3.ONE*base*size*(1-.99*smoothstep(.63,.86,s.dead_time))
+		body.visible = not egg
+		if shell:
+			shell.visible = egg
+	feel(s,dt)
+	var forward := 1.0 if step.dot(s.facing)>=-.0001 else -1.0
+	walk(travel*forward/size)
+	match look.kin:
+		"quad": quad()
+		"bird": bird()
+		"bug":
+			if egg:
+				clutch()
+			else:
+				bug(s,dt)
+		"seal": seal()
+		"wisp": wisp(s,dt)
+	if water>0 or float_>0:
+		# Feet reach the bottom until it is over their hips; then they swim.
+		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
+		float_ = lerpf(float_,maxf(0,water-deep),minf(1,dt*5))
+		position.y += float_
+	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 else 0.0))
+	colour(s)
 
-func rodent(t: float):
-	# A sloping back, heavy haunches and a low wedge of a muzzle.
-	var hip := offset*.62 + Vector3(0,.174+.018*moving*sin(stride)-.105*collapse,.12)
-	var head := hip+Vector3(.024*sin(t*6),-.043+.016*sin(t*7),-.395)
-	oval(hip,Vector3(.326,.34,.46),"635247")
-	oval(hip+Vector3(0,.014,-.135),Vector3(.278,.262,.51),"4c443e",Basis(Vector3.RIGHT,-.16))
-	oval(hip+Vector3(0,.107,-.04),Vector3(.22,.124,.422),"393330",Basis(Vector3.RIGHT,-.16))
-	oval(head,Vector3(.205,.191,.265),"6b5949")
-	var nose := head+Vector3(0,-.056,-.24)
-	link(head,nose,.116,"897260")
-	oval(nose,Vector3(.056,.039,.042),"372627")
-	for side in [-1,1]:
-		var ear := head+Vector3(.093*side,.077,.039)
-		oval(ear,Vector3(.085,.098,.054),"45372f",Basis(Vector3.BACK,-side*.52))
-		oval(ear+Vector3(0,.002,-.017),Vector3(.055,.068,.031),"987463")
-		oval(head+Vector3(.079*side,.012,-.077),Vector3.ONE*.034,"141212")
-		for j in 2:
-			link(nose+Vector3(0,0,.045),nose+Vector3(.189*side,.035*j,.06+j*.085),.006,"c2b59f")
-			var phase: float = stride+PI*j+side*PI*.5
-			var foot := Vector3(side*.114,.032+maxf(0,sin(phase))*.051*moving,.2-j*.46+.097*cos(phase)*moving)
-			link(foot,hip+Vector3(.105*side,0,.06-.34*j),.106 if j==0 else .057,"57463d")
-			oval(foot,Vector3(.055,.037,.134),"a57b6d")
-	var tail := hip+Vector3(0,-.055,.186)
-	for j in 13:
-		var end := tail+Vector3(.039*sin(t*2-j*.41+stride*.12),(.027-tail.y)*.52,.062)
-		link(tail,end,.048-.003*j,"987165",2.1)
-		tail = end
+# Start in the pose, not moving into it, when an animal first comes in sight.
+func settle(s):
+	for k in 3:
+		feel(s,10.0)
 
-func weaver(t: float):
-	var body := offset+Vector3(0,.49+.033*moving*cos(stride*2)-.31*collapse,-.21)
-	var sac := body+Vector3(0,.14+.029*sin(t*3),.69)
-	oval(sac,Vector3(.99,.92,1.23),"452435")
-	oval(body,Vector3(.82,.67,.83),"281d29")
-	oval(body+Vector3(0,.129,-.038),Vector3(.71,.513,.74),"703a31")
-	for side in [-1,1]:
-		for i in 4:
-			# Paired amber chevrons and guard hairs on the abdomen.
-			var z := -.26+i*.177
-			var top := sac+Vector3(.018*side,.462-z*z*.7,z)
-			var end := sac+Vector3(.347*side,.32-z*z*.7,z-.144)
-			link(top,end,.107,"e67c33" if i<3 else "aa4326")
-			link(end,end+Vector3(.108*side,.137,.147),.04,"b65a31")
-			var phase: float = stride+PI*((i+int(side>0))%2)+i*.26
-			var reach := Vector3(side*(1.32-.13*absf(i-1.5)),0,(i-1.52)*.727)
-			var foot := reach+Vector3(0,.042+.21*moving*maxf(0,sin(phase)),.29*moving*cos(phase))
-			var root := body+Vector3(side*.24,0,i*.116-.149)
-			var knee := reach*.66+Vector3(0,.89+.09*sin(i*2.0)+.055*sin(t*3+i)+foot.y*.5,0)
-			knee = knee.lerp(root+Vector3(.32*side,.25,.06),collapse)
-			foot = foot.lerp(root+Vector3(.08*side,.19,-.1),collapse)
-			var ankle := knee.lerp(foot,.66)+Vector3(side*.092,0,.03)
-			link(root,knee,.157,"68372c")
-			link(knee,ankle,.121,"36202c")
-			link(ankle,foot,.067,"211728")
-			oval(knee,Vector3.ONE*.148,"c56630")
-			link(knee,knee.lerp(ankle,.31),.136,"9e4425")
-			link(knee,knee+Vector3(side*.078,.157,.074),.035,"e2a054")
-		for j in 3:
-			var eye := body+Vector3(side*(.092+.088*j),.112+j*.021,-.39+.047*j)
-			oval(eye,Vector3.ONE*(.119-.024*j),"ff8128")
-			oval(eye+Vector3(0,.021,-.026),Vector3.ONE*.044,"fff09b")
-		var jaw := body+Vector3(.147*side,-.058,-.381)
-		link(jaw,jaw+Vector3(.048*side,-.053,-.182),.137,"8b3f25")
-		link(jaw+Vector3(.048*side,-.053,-.182),jaw+Vector3(0,-.191,-.201),.064,"ffcb89")
+# Nose up a hill and down the far side. Two readings, only after it has moved.
+func lie_on(land,p: Vector2,dt: float):
+	if p.distance_squared_to(felt)>.02:
+		felt = p
+		var ahead := Vector2(-sin(rotation.y),cos(rotation.y))*.5*size
+		var rise: float = land.at(p.x+ahead.x,p.y+ahead.y).y-land.at(p.x-ahead.x,p.y-ahead.y).y
+		slope = clampf(atan2(rise,size),-.5,.5)*look.get("lean",.85)
+	rotation.x = lerpf(rotation.x,slope,minf(1,dt*8)) if dt>0 else slope
 
-# Low, round and quick: long ears and big hind legs, moving in bounds.
-func hopper(t: float):
-	var bound := absf(sin(stride*.5))*moving
-	var body := offset+Vector3(0,.3+.22*bound-.2*collapse,.05)
-	oval(body+Vector3(0,0,.12),Vector3(.42,.4,.5),"8a6a4c")
-	oval(body+Vector3(0,.04,-.14),Vector3(.32,.34,.42),"94744f")
-	oval(body+Vector3(0,-.1,-.04),Vector3(.26,.16,.4),"d8c6a4")
-	var head := body+Vector3(0,.2+.03*sin(t*5),-.36)
-	oval(head,Vector3(.24,.24,.3),"9a7a55")
-	oval(head+Vector3(0,-.05,-.15),Vector3(.13,.1,.1),"c8b08c")
-	oval(body+Vector3(0,.07,.4),Vector3.ONE*.15,"f4efe6")
-	for side in [-1,1]:
-		oval(head+Vector3(.09*side,.03,-.07),Vector3.ONE*.06,"1a1410")
-		var ear := head+Vector3(.05*side,.1,.05)
-		link(ear,ear+Vector3(.06*side,.33-.12*bound-.2*collapse,.12+.14*bound),.09,"7e5e42")
-		var hip := body+Vector3(.15*side,-.05,.2)
-		var foot := Vector3(.15*side,.04+.1*bound,.2-.22*bound*sin(stride*.5))
-		foot = foot.lerp(hip+Vector3(0,-.12,0),collapse)
-		link(hip,foot,.12,"7a5a3e")
-		oval(foot,Vector3(.09,.06,.24),"6a4c36")
-		var shoulder := body+Vector3(.09*side,-.05,-.22)
-		link(shoulder,Vector3(.09*side,.03,-.27+.12*bound).lerp(shoulder,collapse*.6),.06,"8a6a4c")
+# Ease every part of the body toward what the pose asks.
+func feel(s,dt: float):
+	want.fill(0)
+	var pose = s.get("pose")
+	pose = int(pose) if pose!=null else Pose.EASY
+	# A plain ambusher at rest lies in wait, as it did before poses were sent.
+	if pose==Pose.EASY and s.definition.get("habit","")=="ambusher" and not s.alert and s.flash<=0 and moving<.2:
+		pose = Pose.HIDE
+	if s.definition.get("habit","")=="swarm":
+		pose = bearing(s)
+	if pose!=pose_:
+		pose_ = pose
+		asked = asks(pose)
+	var ask := asked
+	for k in ask:
+		want[k] = ask[k]
+	if s.alert and pose==Pose.EASY:
+		want[EAR] = .8
+		want[NECK] = -9*look.get("temper",1.0)
+		want[JAW] = .18
+	if s.health<=0:
+		want.fill(0)
+	var part := 1-exp(-dt*9)
+	for k in CHANNELS:
+		now[k] = lerpf(now[k],want[k],part)
+	# Up into the air and down again takes a second or two, not a blink.
+	now[LIFT] = lerpf(risen,want[LIFT],1-exp(-dt*1.5)) if dt<5 else want[LIFT]
+	risen = now[LIFT]
+	mud = move_toward(mud,.6 if want[SINK]>.8 and look.get("buries",false) else 0.0,dt*(1.2 if want[SINK]>.8 else 6.0))
 
-# Wide and flat with a pair of claws. Lying in wait it sinks into the
-# ground and takes its colour, eyes just showing.
-func crab(t: float):
-	mud = .6*hide
-	var body := offset+Vector3(0,.22+.02*sin(t*3)*(1-hide)+.03*moving*absf(sin(stride*2))-.15*hide-.14*collapse,0)
-	oval(body,Vector3(.86,.3,.66),"6e5e4e")
-	oval(body+Vector3(0,.07,.02),Vector3(.74,.2,.56),"8a7864")
-	oval(body+Vector3(0,-.07,0),Vector3(.7,.15,.5),"d8c0a0")
-	for side in [-1,1]:
-		for i in 3:
-			var root := body+Vector3(.3*side,-.02,-.12+i*.14)
-			var phase := stride*2+i*1.9+(PI if side>0 else 0.0)
-			var knee := root+Vector3(.26*side,.16+.04*sin(phase)*moving-.1*hide,0)
-			var tip := Vector3(.62*side,.02+.05*maxf(0,sin(phase))*moving,-.16+i*.17+.06*cos(phase)*moving)
-			knee = knee.lerp(root+Vector3(.12*side,.06,0),collapse)
-			tip = tip.lerp(root+Vector3(.2*side,-.05,0),collapse)
-			link(root,knee,.06,"6a5848")
-			link(knee,tip,.045,"5a4a3c")
-		var shoulder := body+Vector3(.26*side,0,-.24)
-		var elbow := shoulder+Vector3(.16*side,.06-.08*hide,-.16-.1*lunging)
-		var claw := elbow+Vector3(-.06*side,.02,-.2-.12*lunging)
-		link(shoulder,elbow,.09,"7a5e4c")
-		oval(claw,Vector3(.2,.14,.26),"9a6650")
-		oval(claw+Vector3(.03*side,.06+.07*lunging,-.1),Vector3(.08,.06,.16),"b07a5e")
-		var stalk := body+Vector3(.08*side,.12,-.26)
-		var eye := stalk+Vector3(0,.15-.06*hide,-.02)
-		link(stalk,eye,.035,"5a4a3c")
-		oval(eye,Vector3.ONE*.065,"141010")
+# A hive is read by its bearing, which follows from what a client is told of it
+# anyway (0.49). A maw lies half hidden in the floor. A den about to boil over
+# rears up and opens its jaws. One that has noticed somebody puts its head
+# down and comes.
+func bearing(s) -> int:
+	if s.alert:
+		return Pose.CHARGE
+	if s.restless:
+		return Pose.WARN
+	if s.definition.get("lies_low",0.0)==1 and s.flash<=0 and moving<.2:
+		return Pose.HIDE
+	return Pose.EASY
 
-# Long and low, flowing like a ribbon; a black-tipped tail.
-func stoat(t: float):
-	var lift := .17+.03*absf(sin(stride))*moving-.1*collapse
-	var spine: Array[Vector3] = []
-	for i in 5:
-		var p := offset+Vector3(.035*sin(stride+i*.9)*moving,lift+.025*sin(stride*2+i)*moving,.4-i*.2)
-		spine.append(p)
-		oval(p,Vector3(.21,.19,.3),"a8743e")
-		if i>0 and i<4:
-			oval(p+Vector3(0,-.06,0),Vector3(.16,.1,.26),"eadab8")
-	var head := spine[4]+Vector3(.02*sin(t*4),.09+.02*sin(t*5),-.2)
-	link(spine[4],head,.13,"a8743e")
-	oval(head,Vector3(.17,.15,.24),"b07a42")
-	oval(head+Vector3(0,-.03,-.13),Vector3(.1,.08,.1),"eadab8")
-	var tail := spine[0]+Vector3(.06*sin(t*3),.05,.33)
-	link(spine[0],tail,.07,"a8743e")
-	oval(tail+Vector3(0,.01,.09),Vector3(.08,.08,.14),"2a2018")
-	for side in [-1,1]:
-		oval(head+Vector3(.06*side,.04,-.06),Vector3.ONE*.045,"141010")
-		oval(head+Vector3(.07*side,.08,.04),Vector3(.06,.06,.03),"8a5a2e")
-		for j in 2:
-			var root: Vector3 = spine[3 if j==0 else 0]+Vector3(.08*side,-.04,0)
-			var phase: float = stride+PI*j+(PI*.5 if side>0 else 0.0)
-			var paw := Vector3(.09*side,.03+.06*maxf(0,sin(phase))*moving,root.z-offset.z+.08*cos(phase)*moving)
-			paw = paw.lerp(root,collapse*.7)
-			link(root,paw,.055,"8a5a2e")
-
-# Tall and narrow: a small body high on two long legs, a long neck.
-func strider(t: float):
-	var body := offset+Vector3(0,1.25+.05*absf(sin(stride))*moving-.85*collapse,0)
-	oval(body,Vector3(.36,.4,.62),"7e868e")
-	oval(body+Vector3(0,.08,.12),Vector3(.32,.28,.48),"969ca4")
-	oval(body+Vector3(0,.02,.38),Vector3(.2,.14,.3),"5a6068")
-	var head := body+Vector3(.03*sin(t*1.7),.62-.25*collapse+.03*sin(t*2.3),-.44)
-	link(body+Vector3(0,.12,-.2),head,.08,"8a9098")
-	oval(head,Vector3(.16,.16,.22),"8a9098")
-	link(head,head+Vector3(0,-.05,-.34),.05,"c8a040")
-	link(head+Vector3(0,.06,.04),head+Vector3(0,.22,.16),.07,"c8643a")
-	for side in [-1,1]:
-		oval(head+Vector3(.06*side,.03,-.04),Vector3.ONE*.04,"141010")
-		var hip := body+Vector3(.1*side,-.15,.04)
-		var phase: float = stride+(PI if side>0 else 0.0)
-		var foot := Vector3(.14*side,.03+.18*maxf(0,sin(phase))*moving,.25*cos(phase)*moving)
-		foot = foot.lerp(hip+Vector3(.1*side,-.3,0),collapse)
-		var knee := hip.lerp(foot,.5)+Vector3(0,.08,.16)
-		link(hip,knee,.07,"c8a040")
-		link(knee,foot,.045,"c8a040")
-		oval(foot,Vector3(.14,.03,.2),"a8822e")
-
-# A rangy runner on four long legs, ears up.
-func hound(t: float):
-	var body := offset+Vector3(0,.62+.04*sin(stride*2)*moving-.45*collapse,0)
-	oval(body+Vector3(0,0,-.18),Vector3(.38,.44,.5),"8a6e4e")
-	oval(body+Vector3(0,.02,.22),Vector3(.32,.34,.5),"7e6446")
-	oval(body+Vector3(0,.13,0),Vector3(.24,.14,.72),"5e4a36")
-	var head := body+Vector3(.02*sin(t*2),.28+.02*sin(t*3)-.2*collapse,-.54)
-	link(body+Vector3(0,.1,-.34),head,.15,"8a6e4e")
-	oval(head,Vector3(.24,.24,.3),"8a6e4e")
-	var nose := head+Vector3(0,-.07,-.26)
-	link(head,nose,.12,"6a5038")
-	oval(nose,Vector3(.07,.06,.06),"141010")
-	link(body+Vector3(0,.12,.44),body+Vector3(.04*sin(t*3),.32,.74),.05,"5e4a36")
-	for side in [-1,1]:
-		oval(head+Vector3(.08*side,.05,-.1),Vector3.ONE*.05,"e0a040")
-		link(head+Vector3(.08*side,.1,.04),head+Vector3(.11*side,.3-.15*collapse,.08),.06,"5e4a36")
-		for j in 2:
-			var root := body+Vector3(.12*side,-.12,-.3+.56*j)
-			var phase: float = stride+PI*j+(PI*.5 if side>0 else 0.0)
-			var paw := Vector3(.13*side,.04+.12*maxf(0,sin(phase))*moving,root.z-offset.z+.22*cos(phase)*moving)
-			paw = paw.lerp(root+Vector3(0,-.2,0),collapse)
-			var knee := root.lerp(paw,.5)+Vector3(0,0,.06 if j==0 else -.06)
-			link(root,knee,.08,"7e6446")
-			link(knee,paw,.05,"6a5038")
-
-# Broad and heavy under a mossy dome; plants itself and watches.
-func mossback(t: float):
-	var body := offset*.5+Vector3(0,.5+.012*sin(t*1.1)-.3*collapse,0)
-	oval(body+Vector3(0,-.18,0),Vector3(1.72,.26,1.82),"4a4a3a")
-	oval(body,Vector3(1.6,.9,1.7),"5e6a4a")
-	oval(body+Vector3(0,.2,0),Vector3(1.28,.6,1.38),"6e7e52")
-	for i in 6:
-		var a := i*TAU/6+.4
-		oval(body+Vector3(cos(a)*.42,.42-.06*absf(sin(a)),sin(a)*.46),Vector3(.34,.18,.34),"7a9a4a")
-	var head := body+Vector3(0,-.04+.05*sin(t*1.3)+.08*lunging,-.95-.15*lunging)
-	link(body+Vector3(0,-.1,-.6),head,.24,"5a5a44")
-	oval(head,Vector3(.36,.3,.4),"6a6a50")
-	oval(head+Vector3(0,-.06,-.2),Vector3(.2,.12,.14),"3a3a30")
-	oval(body+Vector3(0,-.12,.9),Vector3(.2,.16,.26),"5a5a44")
-	for side in [-1,1]:
-		oval(head+Vector3(.12*side,.05,-.1),Vector3.ONE*.07,"d8c060")
-		for j in 2:
-			var phase: float = stride+PI*j+(PI if side>0 else 0.0)
-			var foot := body+Vector3(.62*side,-.34+.06*maxf(0,sin(phase))*moving+.2*collapse,-.55+1.1*j+.1*cos(phase)*moving)
-			oval(foot,Vector3(.3,.36,.3),"4e4e3e")
-
-# The Redjaw (0.49): three parts, six legs, two feelers and the jaws they are
-# named for. Calm, its feelers sweep the floor and its jaws are shut. One that
-# has noticed somebody, or whose den is about to boil over, lifts its head,
-# lays its feelers back and opens its jaws, so a traveller can read it.
-func ant(t: float):
-	if egg:
-		clutch(t)
+func colour(s):
+	if not skeleton:
 		return
-	var big: float = caste[0]
-	var long: float = caste[1]
-	var rear: float = caste[2]
-	dust = Color("4f2c22")
-	mud = .72*hide
-	var shake := .012*sin(t*61.0) if restless else 0.0
-	var body := offset+Vector3(shake,.36*long+.02*absf(sin(stride*2))*moving-.24*hide-.24*collapse,0)
-	# Thorax and the narrow waist behind it.
-	oval(body,Vector3(.27,.25,.46),"b8412a")
-	oval(body+Vector3(0,.05,-.04),Vector3(.2,.19,.32),"d2583a")
-	oval(body+Vector3(0,-.01,.27),Vector3(.1,.12,.14),"7c2a1e")
-	# The body behind, banded, longer the more it carries.
-	var rise := .06-.03*(rear-1.0)
-	var last := body+Vector3(0,rise,.36)
-	for i in 4:
-		var u := i/3.0
-		var wide: float = (.40+.10*sin(u*PI))*lerpf(1.0,1.18,(rear-1.0))*(1.0-.42*u*u)
-		var at := body+Vector3(.02*sin(t*2.1-i*.5)+.03*sin(stride-i)*moving,rise+.035*sin(u*PI),.42+.27*rear*u)
-		oval(at,Vector3(wide,wide*.88,.30*rear),"9c3020" if i%2==0 else "c65a34")
-		last = at
-	oval(last+Vector3(0,-.01,.12*rear),Vector3(.1,.1,.14),"5a1c18")
-	if rear>1.5:
-		# A Queen's is heavy with eggs: amber shows between the plates.
-		for i in 3:
-			for side in [-1,1]:
-				oval(body+Vector3(.23*side,rise+.02+.02*sin(t*3+i),.52+i*.2),Vector3(.12,.24,.12),"ffb648")
-	# Head up when roused, down when calm.
-	var head := body+Vector3(.02*sin(t*1.9)*(1-roused),.05+.09*roused-.02*(1-roused)*absf(sin(t*2.3))-.05*lunging,-.33-.06*big)
-	link(body+Vector3(0,.02,-.2),head,.12,"7c2a1e")
-	oval(head,Vector3(.27*big,.21*big,.29*big),"c4482e")
-	oval(head+Vector3(0,.045*big,.01),Vector3(.21*big,.15*big,.21*big),"dc6440")
-	var gape: float = .10+.55*maxf(roused*(.75+.25*sin(t*(23.0 if restless else 7.0))),lunging)
-	for side in [-1,1]:
-		oval(head+Vector3(.115*big*side,.05*big,-.06*big),Vector3.ONE*.062*big,"1a0d0c")
-		var root := head+Vector3(.075*big*side,-.03*big,-.11*big)
-		var elbow := root+Vector3((.05+.12*gape)*big*side,-.01,-.13*big)
-		var tip := elbow+Vector3((-.075+.10*gape)*big*side,-.012,-.12*big)
-		link(root,elbow,.075*big,"e2321c")
-		link(elbow,tip,.05*big,"ff5a34")
-		oval(tip,Vector3.ONE*.03*big,"ffd9b0")
-		# Feelers: sweeping when calm, laid back when roused.
-		var brow := head+Vector3(.06*big*side,.07*big,-.08*big)
-		var sweep := sin(t*3.1+side)*.09*(1-roused)
-		var bend := brow+Vector3((.12+sweep)*side*long,.13+.10*roused,-.12+.10*roused)
-		var end := bend+Vector3((.05+sweep)*side*long,-.13+.28*roused,-.21+.32*roused)
-		link(brow,bend,.028,"7c2a1e")
-		link(bend,end.lerp(brow,collapse*.5),.022,"9c3a26")
-		for i in 3:
-			# Legs move three and three.
-			var phase: float = stride+PI*((i+int(side>0))%2)
-			var hip := body+Vector3(.1*side,-.02,-.13+.13*i)
-			var foot := Vector3((.44+.05*(i%2))*side*long,.02+.10*maxf(0,sin(phase))*moving,(-.40+.42*i)*long+.13*cos(phase)*moving)
-			var knee := hip.lerp(foot,.45)+Vector3(.03*side,.17*long,0)
-			knee = knee.lerp(hip+Vector3(.15*side,.02,0),maxf(collapse,hide*.8))
-			foot = foot.lerp(hip+Vector3(.1*side,-.1,.05),collapse)
-			link(hip,knee,.062,"8a2f20")
-			link(knee,foot,.042,"5e2018")
-	for i in int(caste[3]):
-		var root := body+Vector3(0,.10+rise*.5,-.12+.15*i)
-		link(root,root+Vector3(0,.17,.07),.05,"3a1414")
+	var coat: Color = s.definition.tint
+	var dye := Color(coat.r,coat.g,coat.b,0.0 if coat==Color.WHITE else look.get("dye",.62))
+	if dye!=dyed:
+		dyed = dye
+		skin.set_instance_shader_parameter("dye",dye)
+		var mire: Color = look.get("mire",Color(.55,.50,.40))
+		skin.set_instance_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
+	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
+	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
+	if mood!=worn:
+		worn = mood
+		skin.set_instance_shader_parameter("mood",mood)
 
-# An egg, a little taller than a boot, with something turning over in it: the
-# one creature with a sculpted model yet (world/pieces/hive.gd). It rocks, jumps
-# and flashes when it is struck, and falls in on itself when it is broken.
-func clutch(t: float):
+# ------------------------------------------------------------------ bones
+
+func turn(bone: int,by: Basis):
+	var up := rig.parent[bone]
+	basis_of[bone] = basis_of[up]*by
+	spot_of[bone] = spot_of[up]+basis_of[up]*rig.place[bone]
+	skeleton.set_bone_pose_rotation(bone,by.get_rotation_quaternion())
+
+static func tilt(pitch: float,yaw:=0.0,roll:=0.0) -> Basis:
+	return Basis.from_euler(Vector3(deg_to_rad(pitch),deg_to_rad(yaw),deg_to_rad(roll)))
+
+func hold(name_: String,by: Basis):
+	var bone: int = rig.bones.get(name_,-1)
+	if bone>=0:
+		turn(bone,by)
+
+# The hips: every other bone hangs from them.
+func seat(offset: Vector3,by: Basis):
+	basis_of[0] = by
+	spot_of[0] = rig.place[0]+offset
+	skeleton.set_bone_pose_position(0,spot_of[0])
+	skeleton.set_bone_pose_rotation(0,by.get_rotation_quaternion())
+
+# Bend a leg so its foot stands at a spot, its last bone turned by foot.
+func reach(l: Leg,tip: Vector3,foot: Basis):
+	var up: int = l.up
+	var frame := basis_of[up]
+	var hip := spot_of[up]+frame*rig.place[l.a]
+	var ankle := tip-foot*l.foot
+	var line := ankle-hip
+	var one: float = l.one
+	var two: float = l.two
+	var far := clampf(line.length(),absf(one-two)*1.06+.001,(one+two)*.998)
+	line = line.normalized() if not line.is_zero_approx() else Vector3.DOWN
+	var bend: Vector3 = frame*l.bend
+	bend = bend-line*bend.dot(line)
+	bend = bend.normalized() if bend.length_squared()>1e-6 else Vector3(0,0,1)
+	var c := clampf((one*one+far*far-two*two)/(2*one*far),-1,1)
+	var knee := line*(one*c)+bend*(one*sqrt(1-c*c))
+	var u := knee/one
+	var v := (line*far-knee)/two
+	var axis := bend.cross(line)
+	var first: Basis = Basis(u,axis,u.cross(axis))*l.rest_one
+	var second: Basis = Basis(v,axis,v.cross(axis))*l.rest_two
+	skeleton.set_bone_pose_rotation(l.a,(frame.transposed()*first).get_rotation_quaternion())
+	skeleton.set_bone_pose_rotation(l.b,(first.transposed()*second).get_rotation_quaternion())
+	skeleton.set_bone_pose_rotation(l.c,(second.transposed()*foot).get_rotation_quaternion())
+
+# ------------------------------------------------------------------ gaits
+
+var span := 1.0      # metres to a stride
+var duty := .6       # the share of a stride each foot is on the ground
+var quick := 0.0     # speed against leg length: walks under .6, gallops over 2
+
+# Longer strides at speed. A foot on the ground moves back exactly as fast as
+# the body moves on, so it never slides.
+func walk(travel: float):
+	var leg: float = rig.leg if rig else .4
+	quick = speed/size/sqrt(9.8*leg)
+	span = leg*look.get("span",1.0)*(.85+quick)
+	# A leg reaches about a third of its length to either side of the hip.
+	duty = clampf(.62*leg*look.get("reach",1.0)/span,.12,.62)
+	stride = fposmod(stride+travel/span,64.0)
+
+# Where a foot is in its stride: x is metres ahead, y how high, z how folded.
+func footfall(at: float,high: float) -> Vector3:
+	var p := fposmod(stride+at,1.0)
+	var half := span*duty*.5
+	if p<duty:
+		return Vector3(half-(p/duty)*2*half,0,0)
+	var w := (p-duty)/(1-duty)
+	var e := w*w*(3-2*w)
+	return Vector3(-half+e*2*half,high*sin(PI*w),sin(PI*minf(1,w*1.15)))
+
+func wave(rate: float,late:=0.0) -> float:
+	return sin(clock*rate+seed_+late)
+
+# A short twitch every few seconds, different for every animal and ear.
+func twitch(late: float,every:=4.3) -> float:
+	var p := fposmod(clock/every+seed_*.37+late,1.0)
+	return sin(PI*p/.05) if p<.05 else 0.0
+
+var clock := 0.0
+
+func quad():
+	var leg := rig.leg
+	var go := smoothstep(0,1,moving)
+	var gallop := smoothstep(1.5,2.3,quick)*go
+	var trot := smoothstep(.5,.85,quick)*(1-smoothstep(1.5,2.3,quick))
+	var bound: bool = look.get("bound",false)
+	var jump: float = look.get("leap",.07)
+	var supple: float = look.get("flex",7.0)
+	var rigid: bool = look.get("rigid",false)
+	if bound:
+		gallop = go*smoothstep(.12,.6,quick)
+		trot = 0
+	var beat := stride*TAU
+	var idle: float = (1-now[STIFF])*(1-go)
+	var dead := collapse
+	var alive := 1-dead
+	var rear: float = now[REAR]*alive
+	var sink: float = now[SINK]*alive
+	# Settling lowers the hips until the belly is down.
+	var low := hip_low*leg
+	var drop := (leg-low)*sink
+	# Off the ground while no foot is on it; a little lower between, so that
+	# legs at full stretch still touch.
+	var leap := jump*gallop*pow(maxf(0,cos(TAU*(stride-(.40 if bound else .77)))),4)
+	var bob := leg*(leap-.045*go*(1-leap)+.012*cos(beat*2)*go*(1-gallop)+.012*wave(1.9)*idle+.05*rear)
+	var sway: float = now[SWAY]*alive
+	var paw: float = now[PAW]*(1-go)
+	var flex := supple*gallop*sin(beat+1.2)
+	var away := Vector3(leg*.02*wave(1.1)*idle+.10*leg*sway*sin(clock*3.1),bob-drop+.03*lunging,-.30*lunging*maxf(.35,leg)/.7+.12*struck*minf(1,leg*2))
+	var pitch: float = now[PITCH]+(4.0 if not rigid else 9.0)*gallop*sin(beat)+6*lunging-5*struck
+	var roll := 7*sway*sin(clock*3.1+.8)+1.2*sin(beat)*go*(1-gallop)
+	if dead>0:
+		away = away.lerp(Vector3(0,-leg+low*.95,0),dead)
+		roll = lerpf(roll,look.get("fall",84.0 if not rigid else 24.0),dead)
+	# Rearing turns on the hips; a nod of the body is shared along the back.
+	var hips := lerpf(.35,1.0,rear) if not rigid else 1.0
+	seat(away,tilt(pitch*hips-flex,0,roll))
+	var rest := (1-hips)*pitch
+	hold("spine",tilt(flex*1.1+rest*.46,1.5*sin(beat)*go*(1-gallop)*float(not rigid)))
+	hold("chest",tilt(flex*.9+rest*.54,-1.5*sin(beat)*go*(1-gallop)*float(not rigid)))
+	if not rigid:
+		skeleton.set_bone_pose_scale(rig.bones.spine,Vector3.ONE*(1+.014*wave(2.4)*alive))
+	# Neck and head. Part of what the body pitches is taken back, so it looks
+	# where it is going.
+	var nib: float = now[NIBBLE]*alive
+	var peek := idle*(1-nib)*24*smoothstep(-.2,.8,absf(wave(.31)))*wave(.83)
+	var nod := 3.5*sin(beat*2)*go*(1-gallop)-5*gallop*sin(beat+.4)
+	var neck: float = now[NECK]*alive-pitch*.4*(1-rear)+nod+nib*3*wave(5.3)+2*wave(1.3)*idle-14*lunging-24*dead+8*struck
+	var two: bool = rig.bones.has("neck2")
+	if look.has("tuck"):
+		# Drawn back under the shell.
+		var tuck: float = look.tuck*maxf(sink,dead)
+		spot_of[rig.bones.neck] = Vector3(0,-.06,tuck)
+		skeleton.set_bone_pose_position(rig.bones.neck,rig.place[rig.bones.neck]+Vector3(0,-.10*tuck,tuck))
+	hold("neck",tilt(neck*(.55 if two else 1.0),peek*.4+6*nib*wave(.6)+9*sway*sin(clock*2.3)))
+	hold("neck2",tilt(neck*.45,peek*.3))
+	hold("head",tilt(now[HEAD]*alive-neck*look.get("level",.35)*(1-nib)*(1-rear)-pitch*.2*(1-rear)+12*lunging+2*nib*wave(7.1),peek*.5,5*wave(.47)*idle+10*sway*wave(2.9)))
+	hold("jaw",tilt(-34*clampf(now[JAW]+1.1*lunging+.25*nib*absf(wave(6.7))+.3*dead,0,1)))
+	if rig.bones.has("throat"):
+		# A toad breathes with its throat, and sings with it.
+		var full: float = maxf(0,wave(6.5))*.10+(.55+.3*wave(9.0) if want[PITCH]>=12 else 0.0)*smoothstep(4,12,now[PITCH])
+		skeleton.set_bone_pose_scale(rig.bones.throat,Vector3.ONE*(1+full*alive))
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var flick := twitch(.31*k)*alive
+		hold("ear_L" if k==0 else "ear_R",tilt(-52*maxf(0,now[EAR])+8*minf(0,now[EAR])-14*gallop-25*dead,side*(18*minf(0,now[EAR])+34*flick),side*22*flick))
+	var wag: float = (6*wave(1.7)+4*wave(.9))*(1-now[STIFF])*alive+5*sin(beat)*go
+	var stream: float = look.get("stream",20.0)*gallop
+	hold("tail1",tilt(-now[TAIL]*.6-stream*.6+3*wave(2.1)*idle,wag*.6))
+	hold("tail2",tilt(-now[TAIL]*.4-stream*.4,wag))
+	hold("tail3",tilt(-stream*.2,wag))
+	# Feet. Order: near fore, off fore, near hind, off hind.
+	var late: Array
+	if bound:
+		late = [.40,.47,.0,.05]
+	else:
+		var a := 1-trot-gallop
+		late = [.25*a+.5*trot+.55*gallop,.75*a+1.0*trot+.68*gallop,.0,.5*a+.5*trot+.12*gallop]
+	for i in rig.limbs.size():
+		var l := rig.limbs[i]
+		var fore := l.pair==0
+		var f := footfall(late[i],leg*(.13+.08*minf(2,quick)))*go
+		var tip := l.tip+Vector3(l.side*now[SPLAY]*leg*.3+leg*.05*sway*l.side,f.y+leg*leap*.8*f.z,-f.x)
+		# The lower leg leans with the whole of it, and folds as it comes forward.
+		var fold := f.z*(48.0 if fore else 42.0)-rad_to_deg(atan2(f.x,leg))*.85*(1-f.z)
+		if fore and paw>0 and l.side<0:
+			# Rake the ground: reach out, bear down, drag back.
+			var p := fposmod(clock*1.15+seed_,1.0)
+			var out := smoothstep(0,.3,p)*(1-smoothstep(.45,.9,p))
+			var lifted := sin(PI*clampf(p/.42,0,1))
+			tip += Vector3(0,leg*.20*lifted,leg*(.20-.62*out))*paw
+			fold += 35*lifted*paw
+		if sink>0:
+			# Folded under: forefeet come back, hind feet forward.
+			tip = tip.lerp(l.tip*Vector3(1.12,1,1)+Vector3(0,0,leg*(.02 if fore else -.30)*float(not rigid)),sink)
+			fold = lerpf(fold,(74.0 if fore else -16.0)*float(not rigid),sink)
+		var foot := tilt(-fold)
+		var loose: float = maxf(dead,rear if fore else 0.0)
+		if loose>0:
+			# Hanging from the body, not standing.
+			var frame := basis_of[l.up]
+			var hang := spot_of[l.up]+frame*(l.tip-rig.at[l.up]+Vector3(0,leg*(.10+.18*rear),-leg*.10*l.side*dead-leg*.22*rear))
+			tip = tip.lerp(hang,loose)
+			foot = foot.slerp((frame*tilt(-40*rear)).orthonormalized(),loose)
+		reach(l,tip,foot)
+
+# ------------------------------------------------------------------ birds
+
+func bird():
+	var leg := rig.leg
+	var air: float = smoothstep(.12,.7,now[LIFT])
+	var go := smoothstep(0,1,moving)*(1-air)
+	var run := smoothstep(1.2,2.4,quick)*go
+	var dead := collapse
+	var alive := 1-dead
+	var idle: float = (1-now[STIFF])*(1-go)*(1-air)
+	var beat := stride*TAU
+	var sink: float = now[SINK]*alive
+	var low := hip_low*leg
+	var sway: float = now[SWAY]*alive
+	var open: float = smoothstep(.04,.55,now[WING]*alive+.35*lunging)
+	# A glider beats a while, then sails.
+	var rate: float = look.get("beat",3.0)
+	var sail: float = smoothstep(.0,.5,wave(.55)) if look.get("glides",false) and now[LIFT]>.8*want[LIFT] else 0.0
+	var flap := clock*TAU*rate+seed_
+	var strong := (1-sail)*air
+	var away := Vector3(leg*.05*sway*sin(clock*3.3),leg*(.02*cos(beat*2)*go-.05*go+.012*wave(1.7)*idle)-(leg-low)*sink+risen/size-.035*strong*sin(flap)*leg,-.32*lunging*leg/.8+.10*struck*leg)
+	var pitch: float = now[PITCH]-12*lunging+6*struck-6*run-air*8
+	var roll := 8*sway*sin(clock*3.3+.7)+3*sin(beat)*go-rad_to_deg(bank)*air
+	if dead>0:
+		away = away.lerp(Vector3(0,-leg+low*.8,0),dead)
+		roll = lerpf(roll,78,dead)
+	seat(away,tilt(pitch,0,roll))
+	# The head holds its place in the air while the body walks on under it.
+	var nib: float = now[NIBBLE]*alive
+	var peck := pow(maxf(0,wave(4.6)),4)*nib*(1-smoothstep(.2,.7,wave(.7)))
+	var thrust := 9*sin(beat*2)*go
+	var peek := idle*(1-nib)*32*signf(wave(.61))*smoothstep(.1,.35,absf(wave(.61)))
+	var neck: float = now[NECK]*alive-pitch*.7*(1-nib)+thrust-26*lunging-20*peck-30*dead-air*14
+	var two: bool = rig.bones.has("neck2")
+	hold("neck",tilt(neck*(.6 if two else 1.0),peek*.35+10*nib*wave(.5)))
+	hold("neck2",tilt(neck*.4,peek*.3))
+	hold("head",tilt(now[HEAD]*alive-neck*.45*(1-nib)-thrust*.5+20*lunging-pitch*.15,peek*.6,8*sway*wave(3.1)))
+	hold("jaw",tilt(-26*clampf(now[JAW]*(.6+.4*wave(9.0) if want[JAW]>.6 else 1.0)+lunging+.5*peck,0,1)))
+	var fan := smoothstep(5,60,now[TAIL])
+	hold("tail1",tilt(-now[TAIL]+4*wave(2.3)*idle+10*air*sail,5*sin(beat)*go+3*wave(1.1)*idle))
+	if look.get("fans",false):
+		skeleton.set_bone_pose_scale(rig.bones.tail1,Vector3(lerpf(.34,1.0,maxf(fan,.7*air)),1,1))
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var tag := "_L" if k==0 else "_R"
+		var up := (36*sin(flap)-4)*strong+9*sail*air
+		var tipward := 30*sin(flap-1.0)*strong-6*strong+3*sail*air
+		# Held out over the ground, wings arch and shiver.
+		up += (1-air)*(26+5*wave(11.0))*alive
+		tipward += (1-air)*(-24+7*wave(11.0,1.0))
+		hold("wing1"+tag,tilt(-(1-air)*30-6*cos(flap)*strong,side*(-(1-air)*16),side*up))
+		hold("wing2"+tag,tilt(-8*cos(flap-.8)*strong,side*(-(1-air)*24),side*tipward))
+		skeleton.set_bone_pose_scale(rig.bones["wing1"+tag],Vector3.ONE*maxf(.001,open))
+		hold("fold"+tag,tilt(2*wave(2.0)*idle,0,side*8*twitch(.3)))
+		skeleton.set_bone_pose_scale(rig.bones["fold"+tag],Vector3.ONE*maxf(.001,1-open))
+	for i in rig.limbs.size():
+		var l := rig.limbs[i]
+		var f := footfall(0.0 if i==0 else .5,leg*(.20+.10*minf(2,quick)))*go
+		var tip := l.tip+Vector3(leg*.05*sway*l.side,f.y,-f.x)
+		var foot := tilt(-f.z*58)
+		if sink>0:
+			tip = tip.lerp(l.tip+Vector3(0,0,-leg*.10),sink)
+		var loose := maxf(dead,air)
+		if loose>0:
+			# In the air the legs trail behind, toes back.
+			var frame := basis_of[l.up]
+			var trail := Vector3(l.side*leg*.02,-leg*.03,leg*(1.05 if leg>.3 else .55))
+			var hang := spot_of[l.up]+frame*(rig.place[l.a]+trail.lerp(Vector3(0,-leg*.55,leg*(.35+.2*l.side)),dead))
+			tip = tip.lerp(hang,loose)
+			foot = foot.slerp((frame*tilt(-158)).orthonormalized(),loose)
+		reach(l,tip,foot)
+	shade.scale = Vector3.ONE*(1-.55*air)
+
+# ------------------------------------------------------------------ many legs
+
+func bug(s,dt: float):
+	var leg := rig.leg
+	var go := smoothstep(0,1,moving)
+	var dead := collapse
+	var alive := 1-dead
+	var idle: float = (1-now[STIFF])*(1-go)
+	var beat := stride*TAU
+	var sink: float = now[SINK]*alive
+	var low := hip_low*leg
+	var sway: float = now[SWAY]*alive
+	var rear: float = now[REAR]*alive
+	# Crabs go sideways, unless they have business in front of them.
+	turned = move_toward(turned,1.0 if look.get("sideways",false) and moving>.2 and not s.alert and lunging<=0 else 0.0,dt*4)
+	var aside := smoothstep(0,1,turned)*78.0
+	# Down into the sand, until little shows but the eyes.
+	var under: float = look.get("bury",0.0)*leg*smoothstep(.45,.9,sink)
+	var away := Vector3(leg*.08*sway*sin(clock*3.3),leg*(.03*sin(beat*2)*go+.03*wave(1.6)*idle+.10*rear)-(leg-low)*sink-under,-.34*lunging+.14*struck)
+	if restless:
+		away.x += .012*sin(clock*61.0)*alive
+	var pitch: float = now[PITCH]+13*lunging-7*struck
+	var roll := 8*sway*sin(clock*3.3+.7)+1.5*sin(beat)*go
+	if dead>0:
+		away = away.lerp(Vector3(0,-leg*.62,0),dead)
+		roll = lerpf(roll,22,dead)
+	seat(away,tilt(0,aside,0)*tilt(pitch,2*sin(beat)*go,roll))
+	hold("tail1",tilt(-pitch*.9+3*wave(1.4)*alive+3*sin(beat*2+1)*go-10*dead,4*wave(.8)*idle+3*sin(beat)*go))
+	hold("tail2",tilt(-pitch*.4+2*wave(1.4,1.0),0))
+	var nib: float = now[NIBBLE]*alive
+	var peek := idle*18*wave(.7)*wave(.23)
+	hold("neck",tilt(-pitch*.2,peek*.4))
+	hold("head",tilt(-pitch*.35+4*nib*wave(4.0)-8*dead,peek*.6))
+	if caste:
+		skeleton.set_bone_pose_scale(rig.bones.head,Vector3.ONE*caste[0])
+		skeleton.set_bone_pose_scale(rig.bones.tail2,Vector3(lerpf(1.0,caste[1],.45),lerpf(1.0,caste[1],.45),caste[1])*(1+.02*wave(2.1)*alive))
+	hold("eyes",tilt(6*wave(1.1)*idle,10*wave(.9)*idle))
+	var gape := clampf(now[JAW]*(.75+.25*wave(8.0))+lunging*1.2+.35*nib*absf(wave(3.1))+.06*(1+wave(2.0))*alive,0,1.1)
+	var snap := lunging*lunging
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var tag := "_L" if k==0 else "_R"
+		var open := (34*gape-40*snap)
+		hold("jaw"+tag,tilt(8*gape if form=="weaver" else 0.0,-side*open))
+		hold("ant"+tag,tilt(10*wave(3.1,k*1.7)+8*wave(1.3,k)-20*now[JAW],-side*(8+12*wave(2.2,k*2.1))))
+		# Claws: tucked at rest, wide and high in warning, scooping as it feeds.
+		var show: float = now[JAW]*alive
+		var scoop := nib*maxf(0,wave(3.4,PI*k))
+		hold("claw"+tag,tilt(show*42+6*wave(.9,k*2)*idle-30*scoop+18*lunging,-side*(show*30-30*lunging)))
+		hold("fist"+tag,tilt(show*20-14*scoop,side*(20*scoop-22*show)))
+		hold("grip"+tag,tilt(8+30*show*absf(wave(5.0,k))+22*maxf(0,wave(.7,k*3))*idle-8*snap,0))
+	var heading := tilt(0,aside,0)
+	var ahead := Vector3(0,0,-1)
+	var n := rig.pairs
+	for i in rig.limbs.size():
+		var l := rig.limbs[i]
+		var odd := (l.pair+int(l.side>0))%2
+		var f := footfall(.5*odd+.06*l.pair,leg*(.26+.10*minf(1.5,quick)))*go
+		var tip := heading*l.tip+ahead*f.x+Vector3(0,f.y-under*.7,0)
+		tip.x += tip.x*(.16*now[SPLAY]+.05*sway*wave(3.3,i))
+		tip.z += tip.z*.16*now[SPLAY]
+		if idle>.5:
+			# Now and then one foot shifts.
+			tip.y += leg*.10*twitch(.17*i,6.1)
+		var foot := heading
+		if l.pair==0 and rear>0 and n>2:
+			# The front pair goes up in threat.
+			var reared := spot_of[l.up]+basis_of[l.up]*Vector3(l.tip.x*(.72+.10*wave(4.0,i)),leg*(1.75+.18*wave(3.3,i*2)),l.tip.z*.92)
+			tip = tip.lerp(reared,rear)
+			foot = foot.slerp(tilt(150),rear*.9)
+		if dead>0:
+			# Legs draw up under a dead spider.
+			var curl := spot_of[l.up]+basis_of[l.up]*(rig.place[l.a]*1.3+Vector3(l.side*leg*.35,leg*.12+leg*.15*odd,l.tip.z*.25))
+			tip = tip.lerp(curl,dead)
+			foot = foot.slerp(tilt(0,0,-l.side*70),dead)
+		reach(l,tip,foot)
+
+# An egg, a little taller than a boot, with something turning over in it
+# (world/pieces/hive.gd). It rocks, jumps and flashes when it is struck, and
+# falls in on itself when it is broken.
+func clutch():
 	var Piece = preload("res://world/pieces/hive.gd")
 	if not shell:
 		shell = MeshInstance3D.new()
 		shell.mesh = Piece.model("broodling",1+int(absf(position.x)*7)%2)
 		shell.material_override = Piece.skin("broodling","brood")
 		add_child(shell)
-	if tint>0 and not struck:
-		struck = Piece.skin("broodling","brood").duplicate()
-	if struck:
-		struck.set_shader_parameter("flash",Color(1,.76,.51,tint))
-		shell.material_override = struck
-	shell.position = offset*Vector3(.2,1,.2)-Vector3(0,.14*collapse,0)
-	shell.rotation = Vector3(.030*sin(t*1.7+position.x)+.25*tint,position.x*3,.026*sin(t*1.3+position.z))
+	if struck>0 and not shell_skin:
+		shell_skin = Piece.skin("broodling","brood").duplicate()
+		shell.material_override = shell_skin
+	if shell_skin:
+		shell_skin.set_shader_parameter("flash",Color(1,.76,.51,struck))
+	shell.position = Vector3(0,.011*wave(4.0)+.07*lunging-.06*struck-.14*collapse,-.06*lunging+.03*struck)
+	shell.rotation = Vector3(.030*sin(clock*1.7+position.x)+.25*struck,position.x*3,.026*sin(clock*1.3+position.z))
 	shell.scale = Vector3(1+.30*collapse,1-.70*collapse,1+.30*collapse)
+
+# ------------------------------------------------------------------ seal
+
+func seal():
+	var go := smoothstep(0,1,moving)
+	var swim := smoothstep(.05,.4,float_)
+	var dead := collapse
+	var alive := 1-dead
+	var idle: float = (1-now[STIFF])*(1-go)*alive
+	# A seal ashore throws its weight forward, belly-flop by belly-flop.
+	var beat := stride*TAU*(1.6 if swim<.5 else .8)
+	var heave := go*(1-swim)
+	var hump := maxf(0,sin(beat))
+	var sway: float = now[SWAY]*alive
+	var away := Vector3(.05*sway*sin(clock*3),.09*hump*heave-.62*now[SINK]+.02*wave(1.3)*swim,-.22*lunging+.08*struck)
+	seat(away,tilt(-9*heave*sin(beat)+3*wave(2.0)*swim,6*go*swim*sin(beat),lerpf(6*sway*sin(clock*3+.8)+10*smoothstep(-14,-20,now[NECK])*alive,58,dead)))
+	hold("spine",tilt(13*heave*sin(beat)+1.2*wave(1.7)*idle,-5*go*swim*sin(beat-.6)))
+	hold("chest",tilt(now[PITCH]+now[NECK]*.28+9*heave*sin(beat-1.0)+10*lunging))
+	var peek := idle*26*smoothstep(.15,.5,absf(wave(.43)))*signf(wave(.43))
+	hold("neck",tilt(now[NECK]*.5+8*heave*sin(beat-1.4)-14*dead,peek*.5))
+	hold("head",tilt(now[HEAD]+now[NECK]*.1-6*heave*sin(beat-1.4)+4*now[NIBBLE]*wave(5.0),peek*.5,6*wave(.6)*idle))
+	hold("jaw",tilt(-30*clampf(now[JAW]*(.55+.45*wave(7.0))+lunging,0,1)))
+	hold("tail1",tilt(-10*heave*sin(beat-.7)-9*smoothstep(-14,-20,now[NECK])+3*wave(1.1)*idle,9*go*swim*sin(beat-1.2)))
+	hold("tail2",tilt(-12*heave*sin(beat-1.1)-12*smoothstep(-14,-20,now[NECK]),14*go*swim*sin(beat-1.8)))
+	for k in 2:
+		var side := -1.0 if k==0 else 1.0
+		var tag := "_L" if k==0 else "_R"
+		hold("flip"+tag,tilt(0,side*(30*heave*sin(beat+.6)+20*swim),side*(6*wave(2.1,k)*idle+16*heave*hump-20*swim*sin(clock*2+k))))
+		hold("hind"+tag,tilt(-10*heave*hump,side*(8*wave(1.3,k)*idle+10*sin(beat-2.2)*go),0))
+
+# ------------------------------------------------------------------ wisp
+
+# A marsh light has no body: a bright heart in a soft halo, with sparks that
+# trail after it. One small batch of glowing cards, no lamp.
+const SPARKS := 9
+static var _halo: StandardMaterial3D
+
+func light_up():
+	if glow:
+		return
+	if not _halo:
+		var fade := GradientTexture2D.new()
+		fade.gradient = Gradient.new()
+		fade.gradient.offsets = PackedFloat32Array([0,.10,.32,1])
+		fade.gradient.colors = PackedColorArray([Color(1,1,1),Color(.62,.62,.62),Color(.16,.16,.16),Color(0,0,0)])
+		fade.fill = GradientTexture2D.FILL_RADIAL
+		fade.fill_from = Vector2(.5,.5)
+		fade.fill_to = Vector2(1,.5)
+		_halo = StandardMaterial3D.new()
+		_halo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_halo.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		_halo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_halo.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		_halo.billboard_keep_scale = true
+		_halo.vertex_color_use_as_albedo = true
+		_halo.albedo_texture = fade
+		_halo.disable_fog = true
+	glow = MultiMeshInstance3D.new()
+	glow.multimesh = MultiMesh.new()
+	glow.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	glow.multimesh.use_colors = true
+	glow.multimesh.mesh = QuadMesh.new()
+	glow.multimesh.instance_count = SPARKS+2
+	glow.multimesh.custom_aabb = AABB(Vector3(-2,-1,-2),Vector3(4,5,4))
+	glow.material_override = _halo
+	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(glow)
+
+func spark(i: int,at: Vector3,wide: float,color: Color,bright: float):
+	glow.multimesh.set_instance_transform(i,Transform3D(Basis().scaled(Vector3.ONE*maxf(.001,wide)),at))
+	glow.multimesh.set_instance_color(i,Color(color.r*bright,color.g*bright,color.b*bright,1))
+
+func wisp(s,dt: float):
+	var pose := int(s.get("pose")) if s.get("pose")!=null else Pose.EASY
+	var gone := pose==Pose.HIDE
+	mud = move_toward(mud,1.0 if gone else 0.0,dt*2.2)
+	var seen := (1-smoothstep(0,1,mud))*(1-collapse)
+	var angry := move_toward(turned,1.0 if s.alert or pose in [Pose.WARN,Pose.CHARGE] else 0.0,dt*3)
+	turned = angry
+	var tint: Color = s.definition.tint
+	var pale := Color("8fe6c4") if tint==Color.WHITE else tint
+	var color := pale.lerp(Color("ffb35c"),angry*.75)
+	var low := now[SINK]*.45
+	var heart := Vector3(.10*wave(1.1),1.05-low+.13*wave(1.7)+.3*collapse,.10*wave(.9,2.0)-.4*lunging)
+	var pulse := .88+.12*wave(3.3)+.5*struck+.25*lunging
+	spark(0,heart,1.9*pulse+.5*angry,color,.55*seen)
+	spark(1,heart,.62*pulse,color.lerp(Color.WHITE,.45),1.0*seen)
+	for i in SPARKS:
+		# Each circles the heart at its own pace, falling behind as it moves.
+		var a := clock*(.7+.13*i)*(1+angry)+i*2.4+seed_
+		var wide := .26+.05*i+.6*collapse
+		var at := heart+Vector3(cos(a)*wide,.22*sin(a*1.3+i)-.05*i,sin(a)*wide+.11*i*moving)
+		spark(i+2,at,(.13+.05*sin(a*2.1))*(1.0 if i%2 else 1.4),color,.9*seen)
+	shade.visible = false

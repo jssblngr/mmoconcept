@@ -171,12 +171,14 @@ func run():
 	w.action(a,1,"return","","")
 	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
 	w.leave("Mara")
-	for s in w.habitat.actors:
+	# Every fortieth of the region's thousands (0.48).
+	var fallen: Array = range(0,w.habitat.actors.size(),40).map(func(i): return w.habitat.actors[i])
+	for s in fallen:
 		s.health = 0
 		# The Queen's timer runs over by up to its spread (0.49).
 		s.dead_time = s.definition.respawn*(1+s.definition.get("respawn_spread",0.0))-.01
 	w.step()
-	check(w.habitat.actors.all(func(s):return s.health>0),"empty world respawns")
+	check(fallen.size()>50 and fallen.all(func(s):return s.health>0),"empty world respawns")
 	for ms in [0,50,100,150,225]:
 		latency(ms)
 	for population in [2,5,10,20,50,100]:

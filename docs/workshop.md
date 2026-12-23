@@ -131,7 +131,7 @@ A new region needs its words first: add a line under `"regions"` in `game/data/n
 ## 5. Play it
 
 1. Press **F5**. Godot saves your tiles, the game bakes the ones that changed (under a second) and starts.
-2. You start where your solo save left you, or at the font. **F9** is a development jump to the next named region (one marker per region, nearest the font first); **Shift+F9** goes back one. It works in solo play only, is not part of the game and is never sent to a server.
+2. You start where your solo save left you, or at the font. **F9** opens a [list of landmarks](data-files.md#the-landmark-list); click one to go there. **Shift+F9** jumps to the next named region (one marker per region, nearest the font first). Both work in solo play only and are never sent to a server.
 3. Walk into the building you moved: it should stop you. Find your den: its creatures appear near it within a moment.
 
 To start straight at a region, add `--at=netting` (or any region id from `data/names.json`, such as `wend` or `gloamholt`) to **Project › Project Settings › Editor › Run › Main Run Args** (tick **Advanced Settings** to see it). Remove it to start at your save again.

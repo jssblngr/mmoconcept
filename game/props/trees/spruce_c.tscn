@@ -2,8 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_uk0et"]
 [ext_resource type="PackedScene" uid="uid://jsu2vobvugrp" path="res://art/props/trees/spruce_c.glb" id="2_106kj"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="3_flora"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_foot"]
 
 [node name="SpruceC" type="Node3D" unique_id=931977807]
 script = ExtResource("1_uk0et")
+surface = ExtResource("3_flora")
 
 [node name="Model" parent="." unique_id=2049823023 instance=ExtResource("2_106kj")]
+
+[node name="Footprint" parent="." instance=ExtResource("4_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0, 0.84)
+radius = 0.84

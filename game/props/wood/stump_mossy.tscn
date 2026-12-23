@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cb2hwkyb0i2n5"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_d4pfq"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_aqwkr"]
+[ext_resource type="PackedScene" uid="uid://cq0rt0nenikjg" path="res://art/props/wood/stump_mossy.glb" id="3_so65t"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_jvvt8"]
+
+[node name="StumpMossy" type="Node3D" unique_id=1069667002]
+script = ExtResource("1_d4pfq")
+surface = ExtResource("2_aqwkr")
+
+[node name="Model" parent="." unique_id=1154241835 instance=ExtResource("3_so65t")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_jvvt8")]
+radius = 0.55

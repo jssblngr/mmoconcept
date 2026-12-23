@@ -117,12 +117,11 @@ func data():
 # The same picture sea.gd draws from, read without a renderer.
 func water():
 	var sea := Sea.new()
-	sea.chart = preload("res://world/ground.gd").water_map().get_image()
 	var wrong := 0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for i in 4000:
-		var p := Vector2(rng.randf_range(300,2600),rng.randf_range(1600,6700))
+		var p := Vector2(rng.randf_range(-200,7900),rng.randf_range(-200,10900))
 		if Water.at(p)!=sea.chart_at(p):
 			wrong += 1
 	sea.free()

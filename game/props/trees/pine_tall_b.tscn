@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dkvj72jy5xh3o"]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_pi2lo"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="2_8vo17"]
+[ext_resource type="PackedScene" uid="uid://dwprnff7pk87p" path="res://art/props/trees/pine_tall_b.glb" id="3_8rqru"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="4_v0q8v"]
+
+[node name="PineTallB" type="Node3D" unique_id=1148512605]
+script = ExtResource("1_pi2lo")
+surface = ExtResource("2_8vo17")
+
+[node name="Model" parent="." unique_id=1927865748 instance=ExtResource("3_8rqru")]
+
+[node name="Footprint" parent="." unique_id=1142284331 instance=ExtResource("4_v0q8v")]
+radius = 0.48

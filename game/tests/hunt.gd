@@ -104,7 +104,7 @@ func run():
 	fight.player.health = 87 # Exercise field and font recovery independently.
 	for i in 60:
 		tick(Vector2.ZERO)
-	check(not scene.creatures[fight.actors.find(rats[-1])].visible,"death completes")
+	check(not scene.creatures.has(rats[-1].place),"death completes")
 	scene.open_bag()
 	check(scene.panel.position.x>0 and scene.panel.position.y>0,"satchel inside viewport")
 	check(scene.action.position.y>0,"context prompt inside viewport")
