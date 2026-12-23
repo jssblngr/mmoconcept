@@ -329,7 +329,7 @@
 		{"name":"Wild10_14","creature":"hound","count":2,"at":[1976.0,2753.0],"variant":"holt_hound"}
 	],
 	"residents": [
-		{"name":"Varn","resident":"hollow","at":[1980.0,2860.0]}
+		{"name":"Brunna","resident":"mauler","at":[1980.0,2860.0]}
 	],
 	"regions": [],
 	"arrivals": [],

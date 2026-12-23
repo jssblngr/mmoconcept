@@ -20,10 +20,12 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Wick**, cove walker | the hidden cove on the south shore, tile 2_2 | everyone | 3 | Pathfinding | 6 | nothing; finding the cove is the test |
 | **Hesk**, under the arch | the broken arch among the Ryebarrow farms, tile 9_16 | Healers | 4 | Raising | 10 | three or more ranks learned from Tovin |
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
-| **Varn**, of the hollow | the hollow on the Reedsward, tile 10_5 | Fighters | 4 | Fury | 8 | combat standing 6 or more (hidden; about Fitness 4 and Vanguard 2) |
+| **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
+
+**Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
 
 A teacher who will not teach yet says so in character, and never names the rule:
 
@@ -31,15 +33,15 @@ A teacher who will not teach yet says so in character, and never names the rule:
 |---|---|
 | Hesk | "Your hands are too new for this. Go and mend the living a while longer." |
 | Oda | "One voice is only an echo here. Come back when you are not alone." |
-| Varn | "Soft hands. Go and get hurt a while. Come back with scars." |
+| Brunna | "You’d only hurt your wrist. Varn sends me the ones who’ve been knocked flat and got up cross. Come back when you’re one of those." |
 | Grell | "You smell of town. Bring me something of theirs, and we'll talk." |
-| Hesk, Oda, Varn to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
+| Hesk, Oda, Brunna to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
 
-**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions a man in a hollow out on the Reedsward who speaks only to fighters who've bled (Varn). Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
+**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions Brunna, who hits a stone in a hollow on the Reedsward and only bothers with Fighters who've been flattened a few times. Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
 
 ## What the new skills do
 
-"Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
+Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every-rank-helps-each-a-little-less). "Per rank" values are in teachers.json `ranks`. "Effective" ranks include shares from blends (Stewardship, Wellspring, Tidewalking, Fitness, Vanguard).
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
@@ -47,16 +49,16 @@ A teacher who will not teach yet says so in character, and never names the rule:
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
 | **Raising** | Hesk | Reach deeper falls (see raising below). | +4 depth per rank |
-| **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.5 Spirit, 0.7 Flow, 0.25 Raising |
+| **Wellspring** | Oda | A blend: deeper Spirit, faster Spirit return, a little Raising. | per rank: 0.45 Spirit, 0.5 Flow, 0.06 Raising |
 | **Challenge** | Hale | A hound choosing whom to chase counts you nearer than you are; a roused creature turns to you if you stand close enough, whoever it was after. | seem nearer by 0.6 m per rank (at most 5 m); turn them within 2 m + 0.2 per rank (at most 4 m) |
-| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +12% double-blow chance per rank (at most 60%); −3 Health per rank |
+| **Fury** | Varn | More double blows when below 35% Health. Costs a little maximum Health. | +6% double-blow chance per rank (at most 30%); −3 Health per rank |
 | **Pathfinding** | Wick (fast), Seren (slowly, via Tidewalking) | Opens concealed ways. | 1 way rank per rank |
-| **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +3% per rank (at most 25%); double blow +10% per rank (at most 80%) |
-| **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.6 Footwork, 0.6 Renewal, 0.3 Endurance, 0.25 Pathfinding |
+| **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
+| **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.5 Spirit, 0.7 Flow, 0.25 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden): Reach, Surge, Circle and Raising 0.15; Wellspring 0.2; Pathfinding 0.1; Tidewalking 0.4; Challenge 0.5; Houndlore 0.6; Fury 1. The gentle skills (all healing skills, Renewal and Pathfinding) count fully to 2 together, then ever more slowly ([economy](economy.md#040--teachers-raising-and-untraining)).
+**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 
@@ -74,7 +76,7 @@ Every teacher answers "How am I doing?" from the ranks you have completed *with 
 | Wick | 1, 2, 4, 6 |
 | Hesk | 1, 3, 6, 10 |
 | Oda | 2, 3, 6, 9, 14 |
-| Varn | 1, 2, 5, 8 |
+| Brunna | 1, 2, 4, 5 |
 | Grell | 1, 3, 4, 8 |
 | Seren | 2, 5, 7, 12 |
 

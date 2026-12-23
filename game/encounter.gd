@@ -6,6 +6,7 @@ const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
+const Training = preload("res://training.gd")
 const Map = preload("res://world/map.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
@@ -46,6 +47,18 @@ class Creature:
 	var intercept_until := 0
 	var contributors := {}
 	var bites := {}
+	# Since it last stood whole at home (0.48, world.gd award): the Health
+	# each traveller's blows took, how much of that came from travellers it
+	# has nothing left to teach, whom it bit at, and the Health its small
+	# bites have cost each since a Healer last had a wound to close.
+	var efforts := {}
+	var wasted := 0.0
+	var drew := {}
+	var nips := {}
+	# Whom it felled and how hard the blow was, until they rise, and how
+	# much each Healer has earned by raising them (world.gd credit_raise).
+	var felled := {}
+	var raisers := {}
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
@@ -101,6 +114,16 @@ class Creature:
 		den = start
 		point = home
 		reset_patrol()
+
+	func forget_fight():
+		contributors.clear()
+		bites.clear()
+		efforts.clear()
+		wasted = 0.0
+		drew.clear()
+		nips.clear()
+		felled.clear()
+		raisers.clear()
 
 	func reset_patrol():
 		patrol_goal = home
@@ -362,8 +385,7 @@ func place_creature(s: Creature):
 	if not s.forms.is_empty():
 		choose_form(s)
 	s.generation += 1
-	s.bites.clear()
-	s.contributors.clear()
+	s.forget_fight()
 	s.intercept = ""
 	s.quarry = ""
 	s.den = spawn_point(s)
@@ -571,8 +593,7 @@ func hunt(s: Creature,dt: float):
 		s.returning = false
 		s.retracing = false
 		s.trail.clear()
-		s.bites.clear()
-		s.contributors.clear()
+		s.forget_fight()
 
 # Straight home, unless that way is blocked (a river between, a bridge or
 # ford behind): then back along the chase's own trail.
@@ -726,11 +747,14 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=ac
 	player.exhausted = target!=null and player.balance<player.swing_cost
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
+# Creatures well beyond a traveller's hand are harder to hit (0.48).
 func miss_chance(target: Creature) -> float:
 	var kind := target.definition
+	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
-		return player.miss+kind.evade/(1.0+player.precision)
-	return player.miss
+		miss += kind.evade/(1.0+player.precision)
+	var wide := Training.wide(player.hand,kind.lesson)
+	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
 	var target := engaged
@@ -784,11 +808,19 @@ func retaliate(who:="",tick:=0,nearby: Array[Creature]=actors):
 			if who and s.intercept==who and tick<=s.intercept_until:
 				s.contributors[who] = tick
 			s.intercept = ""
-			if who and before-player.health>=care.MIN_SUPPORT:
-				# Further bites may land before the first eight Health flow back.
-				if not s.bites.has(who) or tick-s.bites[who].tick>600:
-					s.bites[who] = {"tick":tick,"aid":{}}
-				s.bites[who].tick = tick
+			if who:
+				s.drew[who] = tick
+				# A wound worth a Healer's hand: eight Health in one bite, or in
+				# several small ones (0.48). Further bites may land before the
+				# first eight Health flow back.
+				s.nips[who] = s.nips.get(who,0.0)+before-player.health
+				if s.nips[who]>=care.MIN_SUPPORT:
+					s.nips.erase(who)
+					if not s.bites.has(who) or tick-s.bites[who].tick>600:
+						s.bites[who] = {"tick":tick,"aid":{}}
+					s.bites[who].tick = tick
 			if player.health<=0:
+				if who:
+					s.felled[who] = player.blow
 				motion.velocity = Vector2.ZERO
 				return

@@ -28,6 +28,7 @@
 ### Center Spine: Uncommitted Traveller & Hidden Scholar
 - **Traveller *(Starting Base)*:** Modest combat ceiling (roughly equal to a well-spec'd **Wayfarer**; cannot heal or train advanced Fighter skills). **Allowed to train all crafting and obscure secondary skills without penalty** (bypassing the 2-craft Guild Focus limit). The **only** path to discovering **Scholar**.
 - **Scholar *(Hidden & Exceedingly Rare)*:** Minimal combat impact; masters of world lore, mapping, puzzles, and non-combat utility.
+  - **First Scholar skill: illumination *(creator idea, 22 December; not built)*:** A spell that gives light. It adds no combat power, but a group would want one along. Since [0.46](decisions.md#046--dark-nights-the-moon-and-a-cave) nights and caves are truly dark and everyone has a torch, but a torch takes a hand: the left puts by a Healer's moonstone, the right a Fighter's sword. *Suggestion:* the spell needs no hand, lights the whole group and reaches further, so torches stay enough to get by and a Scholar makes the difference on a deep trip. *Open:* whether it also shows things others miss (*World Perception*), and what it costs.
   - **World-Gated, Per-Character Seeded Trail:** No player-council gatekeeping. Each Traveller's path to Scholar is generated deterministically from their character ID (selecting 3–4 required world mysteries, puzzles, and obscure skill milestones from a larger pool of 12–15 world secrets), so no single walkthrough can spoil everyone's path while obscure trainers still give genuine warm/cold hints.
 
 ### Fighter Wing *(11 Disciplines — Matching Party Ratios)*
@@ -110,6 +111,7 @@ Numbers remain hidden in ordinary play; players feel every attribute through mov
 ## 4. Long-Curve Progression, Lesson Books & Dungeon Pace
 
 - **Hundreds of Ranks per Skill:** Core skills scale across **100–300+ meaningful ranks** (no hard cap), with smaller per-rank increments that make balancing easier and keep every session rewarding (~12–25 ranks/session for newcomers; ~2–5 hard-won ranks/session for veterans).
+- **Measured pace *(0.48)*:** a regular three at five hours a week would reach about 850 ranks in a year and 1,000 in a year and a half. The creator [kept the range below](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), aiming at about a year.
 - **Emergent Discipline Unlock (~1,000–1,500 Ranks):** Players stay in their base class (**Fighter** only or **Healer** only) for roughly **1,000–1,500 total ranks**—allowing **months to a year of play** (or more for casual players) before disciplines begin opening up organically as emergent progression matching how they naturally built their character.
 - **Redjaw Hive (First Group Dungeon):** Designed as a **newbie-friendly group dungeon** accessible to parties with **~100–500 total ranks** working together (North Farms sinkholes → deeper tunnels → eventually Queen's Hive under Cedarhearth for stronger groups, plus the South Farms Pathfinder back exit).
 - **Variable Lesson-Book Tiers:**
@@ -123,8 +125,8 @@ Numbers remain hidden in ordinary play; players feel every attribute through mov
 
 ## 5. Settlement-by-Settlement Trainer Overview *(Working Names)*
 
-- **Pebblewick *(Tier 1 Books: 25–40)*:** **Bram** *(Adventurer Tents — Traveller basics)* · **Kest & Orla** *(Fighter's Yard — Core Fighter)* · **Ena & Tovin** *(Moonstone Shrine — Core Healer)* · **Salt & Lantern** *(Cooking Guild & early Music/Instruments)*.
+- **Pebblewick *(Tier 1 Books: 25–40)*:** **Bram** *(Adventurer Tents — Traveller basics)* · **Kest & Orla** *(Fighter's Yard — Core Fighter)* · **Varn** *(yard gate — [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to))* · **Sella** *(the font — makes Healers)* · **Ena & Tovin** *(Moonstone Shrine — Core Healer)* · **Salt & Lantern** *(Cooking Guild & early Music/Instruments)*.
 - **Fort Rostock *(Tier 2 Books: 12–18 — "The Front")*:** **Anchor** (*Hale*), **Fencer**, **Lancer**, **Paladin** *(Attuned Moonstone Shard)*, **Herald** *(via Music)*, **Lifecaller** (*Hesk* — close-range deep raising), and **Blacksmithing**.
 - **Cedarhearth *(Tier 2 Books: 12–18 — Northern Clearcut)*:** **Strider**, **Ranger**, **Warden** (*Grell* — via Skinning/Leatherworking), **Geomancer** (*Oda* at the Stone Ring — via Mining/Lumberjacking), and **Lumberjack / Woodworking + Mining**.
-- **Tamarak *(Tier 2 Books: 12–18 — Southern Marsh)*:** **Mauler** (*Varn*), **Viper** *(via Alchemy)*, **Wayfarer**, **Water Fording** *(Cattail Shallows guide)*, plus **Alchemy, Leatherworking & Tailoring**.
+- **Tamarak *(Tier 2 Books: 12–18 — Southern Marsh)*:** **Mauler** (*Brunna*, [decided](decisions.md#creator-direction-varn-is-someone-to-look-up-to); until then she teaches Fury in the hollow on the Reedsward), **Viper** *(via Alchemy)*, **Wayfarer**, **Water Fording** *(Cattail Shallows guide)*, plus **Alchemy, Leatherworking & Tailoring**.
 - **Hidden Wilds *(Tier 3 Books: 4–10)*:** **Smuggler's Rest** (*Wick* — Pathfinding) · **Moonpool Basin** (*Seren* — Tidewalking & **Beacon** far-reach healing) · **Ebbrock** (*Ommet* — Unweaving) · **Hidden Moonstone Hermit** (**Conduit** — Spirit Share / Refresh) · **Hidden Wilds** (**Blightblade** — Corrupted Moonstone Shard) · **Unknown Sanctuary** (**Scholar**).

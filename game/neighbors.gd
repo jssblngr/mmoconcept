@@ -24,7 +24,8 @@ static func figure(actor,id: String):
 	var person: Dictionary = Residents.PEOPLE[id]
 	actor.beard = id in ["host","master"]
 	actor.look = person.get("look",[])
-	actor.dress(person.cut,"")
+	var wears: Dictionary = person.get("wears",{})
+	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
 	actor.scale = person.size
 	if id=="unweaver":
 		head_mirror(actor)

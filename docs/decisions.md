@@ -296,7 +296,7 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 - **Whole ranks.** Not shown as numbers anywhere. A player learns about their ranks only from teachers' remarks (in uneven bands) and from how their character behaves. The individual log line "You complete a lesson in Mending." is kept; counting those lines is the one way left to tally ranks, and it takes patience.
 
 **Part 1 · teachers.**
-- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow (Fighters: Fury); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
+- **Thirteen teachers and one unteacher.** The five from 0.38 (Bram, Kest, Orla, Ena, Tovin) and eight new: **Maud** the bonesetter (Healers: Reach, Surge) and **Hale** the drillmaster (Fighters: Challenge) in town; **Wick** in the hidden cove (everyone: Pathfinding); **Hesk** under the arch of the southern ruin (Healers: Raising); **Oda** at the stone ring (Healers: Circle, Wellspring); **Varn** in the north hollow, (Fighters: Fury; since 0.48 [Brunna](#creator-direction-varn-is-someone-to-look-up-to) teaches it there); **Grell** beside the Holt hounds (everyone: Houndlore); **Seren** on the lagoon islet (everyone: Tidewalking); and **Ommet** the unweaver on the low-tide islet. New residents reuse existing bodies and cuts with their own colours (a new `look` in residents.json); no new models.
 - **Hidden.** Wick, Seren and Ommet are hidden by place (a cove off the paths, the lagoon, a low-tide path). Four are hidden by a condition the server checks and never states: Hesk speaks only to a Healer with three ranks from Tovin; Oda only to someone with another living traveller beside them (within 6 m); Varn only to a Fighter of combat standing 6 or more; Grell only to someone carrying a hound hide. A teacher who will not teach says something in character that hints at why ("Your hands are too new for this…", "One voice is only an echo here…", "Soft hands. Go and get hurt a while…", "You smell of town…"). Town residents have a few oblique lines (Tarn, Iri, Sella, Tovin, Kest, Wenna, Ula, Ena). No markers, no log of where to go.
 - **Ten new skills, each with a server-side effect.** *Reach* (a Healer's touch carries up to 1.2 m further), *Surge* (much quicker healing of someone below 40% Health, at a higher Spirit price), *Circle* (others close beside the patient get part of each moment's healing, for Spirit only), *Raising* (reach deeper falls; Part 2), *Wellspring* (a blend: deeper Spirit, faster Spirit return, a little Raising), *Challenge* (a hound choosing whom to chase counts you nearer than you are, and a biting creature turns to you if you are close), *Fury* (more double blows when badly hurt, at the cost of a little Health), *Pathfinding* (concealed ways), *Houndlore* (evade hounds more often and hit them harder), *Tidewalking* (a blend: Footwork, Renewal, a little Endurance and a little Pathfinding). Numbers in teachers.json `ranks`; each is tested in `tests/teachers.gd`.
 - **Overlap on purpose.** Spirit can come from Ena (Spirit), Tovin (Stewardship) or Oda (Wellspring), in different proportions with different side effects; Pathfinding from Wick (fast, capped at six) or Seren (slowly, through Tidewalking); hound fighting from Houndlore or from plain Force. The best path isn't obvious, and every description is short, in the teacher's words, and incomplete.
@@ -569,3 +569,114 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 2. Should goods set down belong to you for a few seconds first, so that a stranger can't snatch them?
 3. Is Tarn the right person for bags, or should someone stranger make them?
 
+## 0.48 · Growing over years
+
+**Creator direction, 22 December.** Find the strongest builds a min-maxer would chase and balance Fighters and Healers. Make rank gain fun over several years, not a month or two. Let people grow slowly into further country, and gain something from helping those in easier country through sharing.
+
+**Prototype tuning or engineering choices,** open to change. The numbers are in [economy](economy.md#048--growing-over-years).
+
+- **Ranks ease off, the price of a rank doesn't change.** A steeper price would have hidden growth from players for weeks. This way there is always a next rank within reach, and each one is worth having.
+- **Nobody loses a rank.** But an existing traveller is weaker than before with the same ranks, because each one gives less. The alternative was new country at once.
+- **Danger rises with distance.** The forest creatures hit harder and last longer. Creatures near Pebblewick are as they were.
+- **One hidden measure of standing for both paths,** so a Healer meets the same steps at the same pace.
+- **Blows teach the one who strikes them.** A veteran who kills for a newcomer takes the lesson away, and a kill far above you pays only for your own part. This replaces full credit for one blow.
+- **Helping is guarding and mending.** It pays a little, only when the companion has chosen to share with the helper, and only in country the helper has outgrown.
+- **A Healer alone can grow,** more slowly than a Fighter, and is worth more than a third Fighter in a group.
+
+### Creator direction: Varn is someone to look up to
+
+**Creator direction, 23 December.** Varn shouldn't be hidden. He should be a prominent member of Pebblewick whom players want to be like, and he encourages them to get stronger if they want to join his guild. The creator then explained that they had taken Varn for the person who inducts Fighters. Only one person should bring Fighters in, and the Mauler can be someone else.
+
+**Built in 0.48.**
+
+- **Varn makes Fighters, Sella makes Healers.** Sella used to do both. Varn's guild is simply the Fighters. An earlier version of the same day had a second guild inside the path at about 50 ranks; it is gone.
+- **Always there.** He stands beside the lane from the font to the Fighter's Yard, under his own torch, day and night. The first hint on the screen, Sella, Bram and the satchel all send newcomers to him, and his neighbours come by to talk.
+- **Someone to be like.** Pebblewick's champion wears the sea-green shirt every newcomer starts in, with a red cloak, a sword and the bristle circlet, which players can buy. He names his scars and is fond of them.
+- **He keeps encouraging.** What he tells a Fighter changes as they grow, without a number. At about 50 ranks he sends them on to Brunna. Travellers and Healers get kind words of their own. Residents pass on the news of each new Fighter.
+
+**Creator decision, 23 December: keep Brunna.** She is new: a big, quiet woman in the hollow on the Reedsward where Varn used to hide, who hits the same stone every morning and thinks it is about to speak. She teaches Fury at about 50 ranks, as he did, at the same strength. When Tamarak exists she moves there and teaches the Mauler discipline, at 1,000 to 1,500 ranks like the others. Whether Fury goes with her or finds another teacher is open.
+
+**Creator decision, 23 December: ten ranks before Varn takes a Traveller.** The creator had first said 50 while thinking of this step, then "10 or 15" on seeing what 50 would cost someone with only Fitness, Endurance and Renewal to train. I chose the lower of the two:
+
+| Before joining | A Traveller hunting alone |
+|---|---:|
+| Bram's Fitness finished (seven ranks) | about 25 minutes of play |
+| **Ten ranks (built)** | **about half an hour** |
+| 15 ranks | a little under an hour |
+| 25 ranks | about 2½ hours |
+| 50 ranks | about 12 hours; a Fighter needs about 5 |
+
+Any skills count. Bram's Fitness and a little of Ena's Endurance is the short way, and Varn says so. These are projections from bot fights with 45% of the time spent hunting. The number is `ranks` under `champion` in teachers.json. Existing Fighters are not affected. A Healer still needs the journey to Moonpool and no ranks.
+
+### Creator direction: raising teaches as mending does
+
+**Creator direction, 23 December.** Raising should probably count for learning as much as mending does. Someone more critically hurt takes more effort and so teaches more. Be careful with both: a Fighter could keep taking damage while a Healer mends for endless experience. That is why healers in Clan Lord earned mostly through shares.
+
+**Built in 0.48.** The endless loop cannot happen, because [the creature pays, never the wound](economy.md#what-raising-teaches): only once it has fallen, and one lesson at most for each Healer. That was already so for mending, and raising now follows it. A harder felling blow teaches more, up to the whole lesson. Tests hold each exploit shut.
+
+- **I was wrong about the cause.** I had said Healers learn little from short fights because raising afterwards didn't count. Counting it alone changed nothing in the case I had shown. The cause was my own rule against carrying, which measures a person's part in blows. Raising a fall that your hand alone could reach is now your own work as well.
+- **Left alone: mending against creatures far above you.** It still counts only as far as the Healer can grasp. At one's own level mending already pays in full, and loosening this would make carrying easier.
+- **Shares keep their place.** They remain the way to thank a Healer whose friends hunt far beyond them, and for Scholars.
+
+### Creator direction: a wayfarer is a healer, not a fighter
+
+**Creator direction, 22 December.** Wayfarers may help a little by fighting, but landing attacks becomes difficult for them later on. They should never be as strong as Fighters at the same level.
+
+**Built in 0.48, after the creator's go-ahead on 23 December.** The further a creature is beyond your training in Aim and Force, the more often your swing misses. Fighters train those skills and hardly notice. Healers only get what Fitness gives, so they fall behind by themselves, and only farther out. It also gives Aim a longer life. [How it works and every number](economy.md#landing-a-blow).
+
+**One change from the proposal: Fighters get a head start.** I had offered one rule for everyone. The full tests showed it was too hard on beginners: two new Fighters and a Healer beat the Holt hounds in only half of their fights. So a Fighter's hand is steadier from the day they choose that path, and that same group wins as before. An unchosen Traveller and a Healer start alike.
+
+| A wayfarer's strength alone, as a part of a Fighter's | Before | Now |
+|---|---:|---:|
+| 100 ranks | 72% | 48% |
+| 300 ranks | 55% | 38% |
+| 1,000 ranks | 35% | 27% |
+
+- **Fighters keep their balance.** Every den in the [country table](economy.md#country-opens-slowly) comes out the same for them.
+- **Healers in mixed company lose almost nothing:** 633 ranks after a year at five hours a week, against 644. In a regular three they lose more later on: 1,418 after five years, against 1,560.
+- **A Healer who is always alone pays for it:** 289 ranks after a year, against 349, and 524 after five, against 582. By about 650 ranks almost nothing is left that they can hunt alone; before, that came at about 950.
+- **What a wayfarer does instead.** Raising. With two Fighters against three gloam hounds, a wayfarer with ten ranks of Raising brings everyone home in 72% of fights and deals a twentieth of the damage. Only striking, it is 41%.
+
+The test fails if a wayfarer ever comes near a Fighter of the same ranks, or if a Healer's blows are worth more to a group than their raising.
+
+### Creator decision: anyone may receive any number of shares
+
+**Creator direction, 22 December.** Leave it unlimited. Players can then give shares to people who cannot easily take an active part in earning experience, such as Healers and Scholars.
+
+It works at any distance, and each sharer still gives up a tenth of their own. The cost to keep in mind: ten people sharing with one double that person's pace, even while they stand idle in town. A Scholar who earns nothing by fighting would live on this, so it is also the first piece of how that class grows.
+
+### Creator decision: disciplines open at 1,000 to 1,500 ranks
+
+**Creator direction, 22 December.** Keep 1,000 to 1,500, not the 900 I suggested. About a year to open the advanced disciplines feels right. Players should want to return over several years. Quests, experience bonuses and resting in a library while offline may add experience later. None of those is built.
+
+**What it means with hunting alone.** Projected months from the 0.48 fights:
+
+| Player | 1,000 ranks | 1,250 | 1,500 |
+|---|---:|---:|---:|
+| 25 hours a week in a regular three, hunting 65% of the time | 2 to 3 | 5 | 8 to 10 |
+| The same, hunting 45% | 4 | 7 | 12 to 15 |
+| 10 hours a week in mixed company, 45% | 13 to 14 | 23 to 24 | 40 to 45 |
+| 4 hours a week in mixed company, 45% | 33 to 35 | 58 to 60 | 100 to 111 |
+
+**Sharing does not change these.** It moves experience and creates none: in six different fights a group's total was the same with and without it. It does move a Healer closer to the Fighters. Only the small bonus for helping adds anything new.
+
+**Suggestions, none built.**
+
+- **Leave the ranks and creatures as they are.** The midcore player reaches 1,000 in about a year, and later sources have room to work in.
+- **Give those sources a budget.** If quests and bonuses add a quarter, and the library is worth three hours of ordinary play a week, 1,250 ranks take the midcore player 14 to 15 months, and 1,000 take the casual one about 15 instead of 33.
+- **Make the library worth the same to everyone.** A flat amount each week helps most those who play least, and hardly moves those who play most. Let it fill up after a few weeks away, so returning feels good and leaving is never the better plan.
+- **Open the gentler disciplines near 1,000 and the demanding ones near 1,500.**
+
+**Suggestions, none built.**
+
+- **New country with lessons from 15 up.** The land we have teaches until about 1,500 to 2,000 ranks. It needs creatures of about these strengths:
+
+| Country | Lesson | For a group of about | Compared with today |
+|---|---:|---:|---|
+| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback |
+| The Blackspruce, deep | 18 to 21 | 1,000 to 1,800 | about the elder mossback |
+| Beyond the passes | 22 to 25 | 2,000 to 5,000 | nothing yet |
+
+- **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
+- **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
+- **Light as the first Scholar's art.** See the [class web](class-web-progression.md).

@@ -163,7 +163,7 @@ func run():
 	for id in Residents.PEOPLE:
 		var card := Muse.character(id,12.0)
 		check(card.length()<9000 and not "%s" in card and not "{" in card,"a card for "+id)
-	check(not "requires" in Muse.character("hollow",12.0) and Muse.tidy("a\u0007b"+"x".repeat(300)).length()<=Muse.ASKED,"tidy")
+	check(not "requires" in Muse.character("mauler",12.0) and Muse.tidy("a\u0007b"+"x".repeat(300)).length()<=Muse.ASKED,"tidy")
 	server.stop()
 	print(Muse.character("quay",20.0).left(1500))
 	print("Muse failures ",failures)

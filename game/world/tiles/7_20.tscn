@@ -873,6 +873,9 @@ transform = Transform3D(-0.45399, 0, -0.89101, 0, 1.00000, 0, 0.89101, 0, -0.453
 [node name="Torch11" type="Node3D" parent="Props" unique_id=1394577302 instance=ExtResource("32_r32")]
 transform = Transform3D(0.64279, 0, -0.76604, 0, 1.00000, 0, 0.76604, 0, 0.64279, 55.00, 3.38, -89.60)
 
+[node name="Torch12" type="Node3D" parent="Props" unique_id=1713305562 instance=ExtResource("32_r32")]
+transform = Transform3D(0.95630, 0, 0.29237, 0, 1.00000, 0, -0.29237, 0, 0.95630, 129.60, 4.51, -94.80)
+
 [node name="WestCottageNorth" type="Node3D" parent="Props" unique_id=22405296 instance=ExtResource("33_r33")]
 transform = Transform3D(0.42705, 0, 1.59378, 0, 1.65000, 0, -1.59378, 0, 0.42705, 52.00, 3.33, -115.00)
 
@@ -1012,6 +1015,10 @@ resident = "captain"
 [node name="Hale" type="Node3D" parent="Markers" unique_id=1337024006 instance=ExtResource("51_r51")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 147.00, 4.80, -81.00)
 resident = "drillmaster"
+
+[node name="Varn" type="Node3D" parent="Markers" unique_id=479387008 instance=ExtResource("51_r51")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 127.50, 4.48, -93.00)
+resident = "hollow"
 
 [node name="Bram" type="Node3D" parent="Markers" unique_id=395159101 instance=ExtResource("51_r51")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 4.42, -61.00)

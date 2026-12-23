@@ -1277,3 +1277,58 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s t
 **Changed while testing.** The first plan was twelve spaces with ten to a space. A simulation showed it would hardly ever fill, so it became [eight, with five to a space](decisions.md#how-soon-the-satchel-fills). Escape in a text box ended typing but kept the keyboard, so the next key was lost. It now lets go.
 
 **Needs the Mac.** Whether text and icons read well on a Retina screen, dark clothes on dark sockets above all. Frame rate with the character page open. Whether eight spaces feels right. A friend arriving while you are busy.
+
+## 0.48 · Growing over years
+
+**Change.** New rank curves, one measure of standing, harder country farther out, credit for one's own part of a fight, and learning by helping. [Status](project-status.md) · [Numbers](economy.md#048--growing-over-years).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite `tests/balance.gd`, 0 failures. It fights real creatures with the real combat and server code:
+
+| Part | Checks |
+| --- | --- |
+| Builds | For the same experience no build found is more than 1.35 times an even spread, and no sensible one falls under 0.6. |
+| Growth | 100, 300, 1,000 and 3,000 ranks each matter and none outgrows the world. A young Healer holds their own alone. |
+| Limits | No skill is ever finished. The heavy hilt never carries a whole fight. |
+| Country | Each den is too much too soon and possible later, alone and in company. |
+| Company | A Healer brings home groups that fail without one. |
+| Landing | A Fighter's training reaches every creature. A wayfarer finds each harder than the last, and never hopeless. Nothing near home is harder. |
+| Wayfarers | Never near a Fighter of the same ranks, and further from it with time. Their raising is worth more to a group than their blows. |
+| Credit | One blow beside a veteran pays for one blow. Friends a little apart lose nothing. Two newcomers who bring something down themselves learn it all. |
+| Raising | Teaches part of the creature's lesson, more for a harder blow, once it has fallen, and never more than one lesson of it. |
+| No farming | Five minutes of bites and mending, repeated falls, waiting, and newcomers behind strong friends earn nothing extra. |
+| Helping | Pays only a veteran who guards or mends a companion that shares with them, once per creature, and far less than hunting. |
+| `-- years` | Projects a life of play. The two paths stay within a quarter of each other and are still learning after five years. |
+
+Run it from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd`. It takes about a minute, the projection a few. `-- alone` and `-- company` are its two halves, to run side by side.
+
+**Small groups at the forest edge,** `tests/group.gd`:
+
+| Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
+|---|---|---:|---:|---:|---:|---:|
+| Two Fighters | the Holt hounds | 4 | 7 | 29 | 0 | 4 |
+| Two Fighters | a plain mossback | 1 | 39 | 0 | 0 | 0 |
+| Two Fighters and a Healer without Raising | the Holt hounds | 36 | 2 | 2 | 17 | 36 |
+| Two Fighters and a Healer without Raising | a plain mossback | 5 | 35 | 0 | 0 | 0 |
+| Two Fighters and a Healer with Raising | the Holt hounds | 37 | 1 | 2 | 18 | 37 |
+| Two Fighters and a Healer with Raising | a plain mossback | 39 | 1 | 0 | 32 | 29 |
+| Two Fighters and a Healer with Raising | the gloam hounds | 0 | 0 | 40 | 3 | 0 |
+
+The last row is there to stay lost: the gloam hounds are for later. Two den markers have each other's names: `GloamHounds` holds Holt hounds and `HoltEast` holds gloam hounds. That was so before, and I left the map alone.
+
+**All passing after joining 0.46, and again after joining 0.47:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), respawn, content, training, teachers, untraining, creatures, sharing, departure, raising, group, pace, balance, identity, wire, first_ranks, moonstone, danger, ways, accounts, select, lagoon, granary, folk, night, chunking, workshop, water, tavern, mayors_house, hearths, delivery, leaks, cost, server_cost, `life.sh`, `shared.sh` and `online.sh`.
+
+`satchel` passes too.
+
+**All of them again on 23 December,** after making dangerous creatures harder to hit. The first version failed `combat`, `replay`, `granary` and `group`, because it was too hard on beginners. The finished one passes all four with their expectations unchanged.
+
+**And once more the same day,** after raising began to teach: the same suites and tools pass.
+
+**A third time that day,** after Varn became the one who makes Fighters: the same suites and tools pass, and so does `muse`. `teachers` follows him from the first greeting: he stands near the font, introduces himself, has words for each path, takes nobody before ten ranks and by no way round, and Sella no longer makes Fighters nor he Healers. His words grow with a Fighter and he names Brunna exactly when she will teach them. `shared.sh` has one traveller join Varn while the other joins Sella. `muse` and `folk` check the words and the day.
+
+**Looked at in real renders** (software drawing, not the Mac): Varn on the lane at play zoom, his conversations from first question to handshake, Brunna, and both hints.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (223) and `expedition` (13). `west` was written for the retired map and says no resident can be reached; Brunna is one more resident for it to miscount. A walk with the real movement rules reaches her from the font in about 1,285 m. **Not run:** the other tests that need a display.
+
+**Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
+
+**Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.

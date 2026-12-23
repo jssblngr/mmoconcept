@@ -15,6 +15,9 @@ var heard := {}
 var digits := RegEx.create_from_string("[0-9]")
 
 func _initialize():
+	# This is about two people meeting. The training Varn asks for first is in
+	# teachers.gd.
+	preload("res://training.gd").CHAMPION.ranks = 0
 	root_path = OS.get_environment("XDG_DATA_HOME")
 	if not root_path.begins_with("/tmp/shared.") or not OS.get_user_data_dir().begins_with(root_path+"/"):
 		quit(2)
@@ -133,7 +136,7 @@ func run():
 		if lead:
 			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==2 and coast.hero.body=="elf","resume after restart")
 		else:
-			await until(func():return kept().get("practice")==100 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -244,9 +247,11 @@ func run():
 	audit()
 	if kill_line_heard():
 		mark(net.who+"line")
-	await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<1.5,"back to Sella")
+	# Varn makes Fighters and Sella makes Healers (0.48).
 	var role := "Fighter" if lead else "Healer"
-	coast.converse("care")
+	var who := "hollow" if lead else "care"
+	await until(func():return coast.motion.point.distance_to(beside(coast.motion,who))<1.5,"back to "+who)
+	coast.converse(who)
 	coast.respond(role)
 	await until(func():return coast.talk.review==role,"informed review")
 	coast.respond("pledge "+role)
@@ -292,8 +297,9 @@ func run():
 	# 0.39: Mara (Renewal, standing near 0) learns 50 again; Thorn, now a
 	# little stronger, 48 (0.38: 114 and 80). 0.40: saved experience counts
 	# as if spread over two skills, so Thorn's 50 saved no longer lifts his
-	# standing and he learns 50 again.
-	await until(func():return kept().get("practice")==(136 if lead else 100) and spider.health==0,"support and fighter credit")
+	# standing and he learns 50 again. 0.48: it counts smoothly from the
+	# first point, so he learns 49.
+	await until(func():return kept().get("practice")==(136 if lead else 99) and spider.health==0,"support and fighter credit")
 	mark(net.who+"pair")
 	var water := wend(coast.motion)
 	await until(func():return absf(coast.motion.point.x-(water.x-2))<2 and net.others.has(buddy) and absf(net.others[buddy].point.x-(water.x-2))<2,"pump approach")
@@ -412,8 +418,8 @@ func stage_hunt():
 	b.changed = true
 	a.halt()
 	b.halt()
-	m.point = beside(m,"care")
-	b.fight.motion.point = m.resume(m.point+Vector2(-1,-.7))
+	m.point = beside(m,"hollow")
+	b.fight.motion.point = m.resume(beside(m,"care")+Vector2(-1,-.7))
 	await until(func():return a.book.profession=="Fighter" and b.book.stone,"both initiated")
 	m.point = DOOR
 	b.fight.motion.point = DOOR+Vector2(.9,0)

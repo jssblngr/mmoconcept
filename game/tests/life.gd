@@ -99,12 +99,12 @@ func run():
 				if book.rats==5 or rats.any(func(s): return s.health>0):
 					break
 				step(Vector2.ZERO)
-		check(book.rats==5 and p.vitality==108 and p.health==100,"passive hunt and improve")
+		check(book.rats==5 and absf(p.vitality-102.98)<.01 and p.health==100,"passive hunt and improve")
 		walk(beside("care"))
 		speak("care","aid")
 		for i in 700:
 			step(Vector2.ZERO)
-		check(p.health==108,"resident healing")
+		check(p.health==p.vitality,"resident healing")
 		walk(beside("guard"))
 		speak("guard","Poise")
 		scene.manage_lesson("Poise","train")
@@ -144,7 +144,7 @@ func run():
 		check(m.point==Places.OPEN and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
 		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
-		check(book.visits.size()==7 and book.focus=="Poise" and p.vitality==108,"discovery and lessons")
+		check(book.visits.size()==7 and book.focus=="Poise" and absf(p.vitality-102.98)<.01,"discovery and lessons")
 		p.health = 0
 		scene._physics_process(DT)
 	elif phase=="fallen":

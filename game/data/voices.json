@@ -441,25 +441,53 @@
 		},
 		"hollow": {
 			"any": [
-				"Still upright. Pity. You learn faster on one knee.",
-				"I don’t get visitors. I get people who’ve run out of better ideas.",
-				"Everything that ever bit me taught me something. I’ve had an excellent schooling."
+				"Everything that ever bit me taught me something. I’ve had an excellent schooling.",
+				"I was telling someone about you. I said, that one gets back up.",
+				"Shake this hand. No, this one. The other one’s Bernard’s, and he’s shy."
 			],
 			"dawn": [
-				"Another morning. I keep waking up. It’s spite, mostly."
+				"I run to the farms and back before breakfast. Something usually chases me. It helps."
 			],
 			"day": [
-				"Sun gets down here for an hour. Then we’re back to normal, thank goodness."
+				"People wave at me all day. I wave back with whichever arm is working."
 			],
 			"dusk": [
-				"The reeds go red about now. I approve."
+				"This is the good hour. They all come limping back through this gate, grinning. I wouldn’t miss it for supper."
 			],
 			"night": [
-				"You came in the dark. Good. Now you’re interesting.",
-				"There’s a thing out there that breathes when I do. We’ve reached an understanding."
+				"You came out in the dark. Good. Now you’re interesting."
 			],
 			"hurt": [
-				"There it is. That’s the look. Don’t you dare mend it before we’ve talked."
+				"There it is. That’s a fine one. Who gave it to you? Go and see Sella, then come back and we’ll name it."
+			],
+			"Fighter": [
+				"Stand up straight. Someone small is watching you, and they’ll copy whatever your knees do.",
+				"Somebody asked me today how to be like me. I said, start with rats, and be bad at ducking."
+			],
+			"Healer": [
+				"Nine Healers put me back together, one time and another. I send every one of them a turnip."
+			]
+		},
+		"mauler": {
+			"any": [
+				"Mind where you stand. The stone doesn’t like its light taken.",
+				"I hit it once today already. It took it very well.",
+				"People think it’s anger. It isn’t anger. It’s a question, and I’m asking it firmly."
+			],
+			"dawn": [
+				"You’re early. We’ve just said good morning. I said it, anyway. With this hand."
+			],
+			"day": [
+				"Sun gets down here for an hour. The stone turns quite pink. Don’t mention it."
+			],
+			"dusk": [
+				"The reeds go red about now. We stop work and look at them. Both of us."
+			],
+			"night": [
+				"Listen. No, lower. That’s not frogs."
+			],
+			"hurt": [
+				"You’re bleeding and you walked here cross. Good. That’s the feeling I mean. Now go and have it seen to."
 			]
 		},
 		"houndwife": {
@@ -575,7 +603,7 @@
 				"Tarn sews by {netting}. Orris keeps the inn and Vey the scissors. Bram’s near the yard most of the day. After dark, try the fires first. They all drift to one or the other."
 			],
 			"Who else teaches?": [
-				"Maud, if you can stand being told off. Hale, if you can stand the shouting. There are others further out. They don’t put up signs."
+				"Maud, if you can stand being told off. Hale, if you can stand the shouting. Varn, if you mean to be a Fighter about it. There are others further out. They don’t put up signs."
 			]
 		},
 		"master": {
@@ -585,7 +613,7 @@
 		},
 		"guard": {
 			"Is there harder training?": [
-				"Out on {reedsward} there’s a hollow with a man in it. Go when you’ve been properly hurt a few times. He’ll know if you haven’t."
+				"Ask Varn if you’re ready for Brunna. He’ll say not yet, and he’ll be right. He’s been wrong about nobody but himself, and that was about ducking."
 			]
 		},
 		"spring": {
@@ -658,13 +686,20 @@
 		"pathfinder": ["Left. No. The other left.", "Hello, draught."],
 		"raiser": ["Still lit. Good."],
 		"ringkeeper": ["Yes, yes. You next.", "That’s two. Who’s doing the third?"],
-		"hollow": ["Go on, then. Bite.", "Hah."],
+		"hollow": ["Evening, Bernard.", "Knees. It’s all in the knees.", "Hah."],
+			"mauler": ["Same spot.", "Nearly.", "Good stone."],
 		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
 		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
 		"tidekeeper": ["Not there. There.", "In a mood, are we?"],
 		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"]
 	},
 	"exchanges": [
+		{"lines": [["hollow", "This one’s Bernard."], ["drillmaster", "HELLO, BERNARD."], ["hollow", "He’s shy, Hale."]]},
+		{"lines": [["captain", "You’re blocking the gate again."], ["hollow", "They like to look."], ["captain", "I know they do."]]},
+		{"lines": [["guard", "How are my knees today?"], ["hollow", "Cleaner than ever."], ["guard", "I fell on purpose."], ["hollow", "I can tell."]]},
+		{"lines": [["host", "This one’s on the house, Varn."], ["hollow", "I’ll owe you."], ["host", "You owe me a door."]]},
+		{"lines": [["hollow", "And THEN the mossback sat down."], ["factor", "On you?"], ["hollow", "Mostly."]]},
+		{"lines": [["bonesetter", "Let me set that elbow."], ["hollow", "Not Agatha."], ["bonesetter", "It’s an elbow, Varn."]]},
 		{"lines": [
 			["host", "Another?"],
 			["factor", "Is it my barley?"],
@@ -824,6 +859,11 @@
 		]}
 	],
 	"news": {
+		"joined": [
+			"{who} is a Fighter now. Varn has told everyone twice.",
+			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",
+			"{who} shook hands with Varn today. I had a feeling. He says it was the knees."
+		],
 		"raised": [
 			"They say {helper} brought {who} back from a bad fall. I’d like to have seen that.",
 			"Did you hear? {who} went down, and {helper} wouldn’t have it.",

@@ -93,6 +93,75 @@ func roster():
 	for skill in ["Reach","Surge","Circle","Raising","Wellspring","Challenge","Fury","Pathfinding","Houndlore","Tidewalking"]:
 		check(skills.has(skill),"%s is taught" % skill)
 
+# Varn (0.48) makes Fighters, and nobody else does. He is easy to find, says
+# who he is, has words for each path and cheers a Fighter on as they grow.
+func champion(g):
+	var varn: Dictionary = Training.CHAMPION
+	var id: String = varn.resident
+	var hello: String = Residents.PEOPLE[id].hello
+	var home: Vector2 = Residents.PEOPLE[id].home
+	var font: Vector2 = g.fight.motion.START
+	check(home.distance_to(font)<45,"Varn stands near the font (%.0f m)" % home.distance_to(font))
+	check(not Training.COURSES.has(id),"he has no lessons of his own")
+	g.book.lessons = {}
+	for path in ["Healer","Traveller"]:
+		var words: String = varn.healer if path=="Healer" else varn.travellers[0][1]
+		g.fight.motion.point = beside(g.fight.motion,id)
+		g.book.profession = path
+		g.book.visits.erase(id)
+		g.book.heard.clear()
+		check(act(g,"meet",id).message==hello,"he introduces himself to a "+path)
+		check(act(g,"answer",id,"What is your guild?").message==Residents.PEOPLE[id].topics["What is your guild?"],"and answers their questions")
+		check(act(g,"meet",id).message.contains(words),"and has kind words for a "+path)
+		check(not act(g,"meet",id).message.contains(words),"said once")
+	# First a rat, then some training. Any skills count.
+	g.book.practice = 0
+	check(act(g,"answer",id,"Fighter").message==varn.before,"first a rat")
+	g.book.practice = 5
+	var heard := []
+	for ranks in range(0,int(varn.ranks)+1):
+		g.book.lessons = {"Fitness":Training.threshold(mini(ranks,7)),"Endurance":Training.threshold(maxi(0,ranks-7))}
+		g.book.heard.clear()
+		var line := Services.encourage(g.book)
+		if line not in heard:
+			heard.append(line)
+		if ranks<varn.ranks:
+			var early := act(g,"answer",id,"Fighter")
+			check(early.message==varn.not_yet and early.review=="","not yet at %d ranks" % ranks)
+			act(g,"answer",id,"pledge Fighter")
+			g.book.reviewing = "Fighter"
+			check(not g.book.choose("Fighter") and g.book.profession=="Traveller","and no way round it")
+			g.book.reviewing = ""
+	check(heard==varn.travellers.map(func(s): return s[1]),"he cheers a Traveller on until they are ready")
+	g.fight.motion.point = beside(g.fight.motion,"care")
+	act(g,"meet","care")
+	act(g,"answer","care","Fighter")
+	act(g,"answer","care","pledge Fighter")
+	check(g.book.profession=="Traveller" and g.book.reviewing=="","Sella makes no Fighters")
+	g.fight.motion.point = beside(g.fight.motion,id)
+	act(g,"meet",id)
+	act(g,"answer",id,"Healer")
+	act(g,"answer",id,"pledge Healer")
+	check(g.book.profession=="Traveller" and g.book.reviewing=="","and Varn no Healers")
+	var told := act(g,"answer",id,"Fighter")
+	check(told.message==varn.terms and told.review=="Fighter","he says what it means first")
+	w.news.clear()
+	var met := act(g,"answer",id,"pledge Fighter")
+	check(g.book.profession=="Fighter" and met.message==varn.welcome,"then shakes their hand")
+	check(w.news.any(func(n): return n.kind=="joined" and n.words.who==g.who),"and the village hears of it")
+	var said := []
+	for ranks in [0,1,2,4,7,10,14,20,30,60]:
+		for skill in ["Force","Aim","Poise","Footwork"]:
+			g.book.lessons[skill] = Training.threshold(ranks)
+		g.book.heard.clear()
+		var line := Services.encourage(g.book)
+		if line not in said:
+			said.append(line)
+	check(said==varn.grown.map(func(s): return s[1]),"his words grow as they do (%d of %d)" % [said.size(),varn.grown.size()])
+	# He sends them on when, and only when, she will have them.
+	for step in varn.grown:
+		check(("Brunna" in step[1])==(step[0]==Training.COURSES.mauler.requires.standing),"he names Brunna at the right time")
+
 # Hidden teachers answer only when their condition holds. Every check is on
 # the server; the client sends only meet and answer.
 func hidden():
@@ -129,20 +198,24 @@ func hidden():
 	a.book.lessons.Solace = Training.threshold(1)
 	met = act(a,"meet","raiser")
 	check(not met.offers.is_empty(),"Hesk teaches after three ranks with Tovin")
-	# Varn: standing.
+	champion(b)
+	b.book.lessons = {}
+	# Brunna: standing.
 	b.book.profession = "Fighter"
-	b.fight.motion.point = beside(b.fight.motion,"hollow")
-	met = act(b,"meet","hollow")
-	check(met.offers.is_empty() and met.message.contains("Soft hands"),"Varn refuses the unhurt")
-	b.book.reserve = 480
-	check(not Services.allowed(b.book,"hollow"),"saved practice alone cannot unlock Varn")
+	b.fight.motion.point = beside(b.fight.motion,"mauler")
+	met = act(b,"meet","mauler")
+	check(met.offers.is_empty() and met.message.contains(Training.COURSES.mauler.lines.refuse),"Brunna refuses the untried")
+	b.book.reserve = 9000
+	check(b.book.standing()>=5,"savings enough to stand high")
+	check(not Services.allowed(b.book,"mauler"),"saved practice alone cannot unlock Brunna")
 	b.book.reserve = 0
-	b.book.lessons.Fitness = 480
-	check(not Services.allowed(b.book,"hollow"),"investing the savings keeps access consistent")
-	b.book.lessons.Fitness = Training.threshold(6)
-	check(b.book.standing()>=6,"standing six")
-	met = act(b,"meet","hollow")
-	check(not met.offers.is_empty(),"Varn teaches the seasoned")
+	b.book.lessons.Fitness = Training.threshold(7)
+	check(not Services.allowed(b.book,"mauler"),"Fitness alone is not yet hurt a while")
+	for skill in ["Force","Vanguard","Aim","Poise"]:
+		b.book.lessons[skill] = Training.threshold(12)
+	check(b.book.standing()>=5,"standing five")
+	met = act(b,"meet","mauler")
+	check(not met.offers.is_empty() and not met.message.contains(Training.COURSES.mauler.lines.refuse),"Brunna teaches the seasoned")
 	# Grell: carrying a hound hide.
 	b.fight.motion.point = beside(b.fight.motion,"houndwife")
 	met = act(b,"meet","houndwife")
@@ -372,7 +445,7 @@ func lore():
 		a += int(plain.fight.rng_double(bristle))
 		b += int(learned.fight.rng_double(bristle))
 	check(a==b,"and none against anything else")
-	check(evaded(learned,hound)>evaded(plain,hound)+30 and evaded(learned,bristle)==evaded(plain,bristle),"and dodges hounds better")
+	check(evaded(learned,hound)>evaded(plain,hound)+10 and evaded(learned,bristle)==evaded(plain,bristle),"and dodges hounds better")
 
 func evaded(book: Book,s) -> int:
 	var f = book.fight
@@ -401,26 +474,39 @@ func blends():
 	var plain := trained("Fighter",{})
 	check(walker.fight.player.recovery>plain.fight.player.recovery and walker.fight.player.regen>0 and walker.fight.player.vitality>plain.fight.player.vitality,"Tidewalking: footing, renewal, a little Health")
 	check(walker.fight.motion.passes.has("WendFord") and not walker.fight.motion.passes.has("LowTide"),"and a little Pathfinding")
-	# Fitness and Stewardship still give exactly what they did.
+	# Fitness and Stewardship spread their ranks as ever; what the ranks are
+	# worth eases off as they add up (0.48).
 	var fit := trained("Fighter",{"Fitness":4})
-	check(is_equal_approx(fit.fight.player.vitality,100+8*4/6.0) and is_equal_approx(fit.fight.player.capacity,100+6*4/6.0),"Fitness as before")
-	check(is_equal_approx(tovin.fight.player.spirit_max,100+8*.35*8),"Stewardship as before")
+	check(is_equal_approx(fit.fight.player.vitality,100+Training.mellow(3,500,4/6.0)) and is_equal_approx(fit.fight.player.capacity,100+Training.mellow(2,300,4/6.0)),"Fitness spreads evenly")
+	check(is_equal_approx(tovin.fight.player.spirit_max,100+Training.mellow(3.5,900,.35*8)),"Stewardship spreads as before")
 
-# Gentle skills: a Healer who spreads widely is not starved.
+# One measure for both paths (0.48): every step takes longer than the last,
+# healing weighs about half, and nobody is starved or runs on for ever.
 func standing():
 	var spread := {}
 	for skill in ["Spirit","Flow","Mending","Solace","Stewardship","Reach","Surge","Circle","Raising","Wellspring"]:
 		spread[skill] = Training.threshold(5)
-	var raw := 0.0
-	for skill in spread:
-		raw += Training.STANDING.weights[skill]*5
 	var at := Training.standing(spread,0)
-	check(at<raw-2,"a wide Healer stands below the raw sum (%.2f, raw %.2f)" % [at,raw])
+	var blows := {}
+	for skill in ["Fitness","Force","Vanguard","Aim","Poise","Footwork","Dodge","Endurance","Challenge","Tidewalking"]:
+		blows[skill] = Training.threshold(5)
+	var fighter := Training.standing(blows,0)
+	check(at<fighter and at>fighter-2,"a wide Healer stands a little below a Fighter of as many ranks (%.2f, %.2f)" % [at,fighter])
+	var last := 0.0
+	var before := 0.0
+	var slower := true
+	for ranks in range(10,3000,10):
+		var now := Training.measure(ranks)
+		slower = slower and now>before and (last==0.0 or now-before<=last+1e-9)
+		last = now-before
+		before = now
+	check(slower,"standing always rises, each step more slowly")
 	check(Training.teaching(at,Encounter.FORMS.bristleback.lesson)>.5,"bristlebacks still teach them")
-	check(is_equal_approx(Training.standing({"Renewal":Training.threshold(5)},0),1.0),"a little care counts as before")
-	check(is_equal_approx(Training.standing({"Fitness":Training.threshold(5),"Vanguard":Training.threshold(3)},0),8.0),"fighters as before")
-	# Saved experience counts as if spread over two skills (0.40 part 3).
-	check(Training.standing({},Training.threshold(6))>=6.0,"unspent experience counts in full")
+	check(Training.standing({"Renewal":Training.threshold(5)},0)<Training.standing({"Force":Training.threshold(5)},0),"care counts for less than blows")
+	check(Training.standing({"Pathfinding":Training.threshold(6)},0)==0.0,"knowing the ways costs nothing")
+	# Saved experience counts as if spread over many skills (untraining.gd
+	# checks that saving is never better or worse than spending).
+	check(Training.standing({},Training.threshold(6))>0.0,"unspent experience counts")
 
 # The content check explains mistakes in plain words.
 func checks():
@@ -428,7 +514,7 @@ func checks():
 	var broken: Dictionary = raw.duplicate(true)
 	broken.teachers.guard.remarks[1][1] = "You have 3 ranks."
 	broken.teachers.captain.remarks[0][0] = 1
-	broken.teachers.hollow.erase("lines")
+	broken.teachers.mauler.erase("lines")
 	broken.teachers.houndwife.requires.carrying = "bone"
 	broken.teachers.spring.remarks = [[0,"a"],[2,"b"],[4,"c"],[6,"d"]]
 	broken.teachers.bonesetter.skills["Leaping"] = "Jump"
@@ -458,6 +544,7 @@ func fittings():
 	var hound := Encounter.Creature.new(Encounter.FORMS.surf_hound,Places.BEAST)
 	f.engaged = hound
 	p.miss = 0
+	p.hand = 99
 	hound.cooldown = 0
 	f.strike()
 	check(hound.health==hound.definition.health-2 and p.balance==100-cost-6,"heavy opening")
@@ -473,5 +560,9 @@ func fittings():
 	var strong: float = (1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit)
 	check(aimed>strong,"precision favoured just after a surf hound bites")
 	hound.cooldown = 0
-	check(force.fight.miss_chance(hound)==force.fight.player.miss,"normal odds after recovery")
+	# 0.48: a surf hound is beyond three ranks of either, and Aim reads it better.
+	check(is_equal_approx(force.fight.miss_chance(hound),1-(1-force.fight.player.miss)*(1-Training.wide(force.fight.player.hand,hound.definition.lesson))),"normal odds after recovery")
+	force.fight.player.hand = 99
+	aim.fight.player.hand = 99
+	check(force.fight.miss_chance(hound)==force.fight.player.miss,"none harder within one's measure")
 	check(1-aim.fight.miss_chance(hound)<(1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit),"force favoured against a steady target")

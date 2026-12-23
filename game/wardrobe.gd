@@ -302,10 +302,15 @@ func quest_hint() -> String:
 		return "Find Pip on the Moonpool hill"
 	return ""
 
+# Varn takes a Traveller once they have trained a little (0.48, teachers.json
+# champion). Any skills count.
+func seasoned_enough() -> bool:
+	return Training.ranks_in(lessons)>=Training.CHAMPION.ranks
+
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing:
 		return false
-	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and practice<=0):
+	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and not seasoned_enough()):
 		return false
 	visits.erase(CALLED)
 	visits.erase(RAW_STONE)
@@ -454,6 +459,23 @@ func share_of(kind: Dictionary) -> float:
 	if kind.has("training_ranks"):
 		return yard_share(kind)
 	return Training.reaching(standing(),kind.lesson)
+
+# The four below (0.48) serve world.gd award(). Mill rats go by ranks, with
+# as many again before a helper's blows stop teaching anyone.
+# How far my blows still show a learner something: 1 near the creature's own
+# measure, 0 well past it.
+func example_of(kind: Dictionary) -> float:
+	if kind.has("training_ranks"):
+		return clampf(2.0-float(yard_ranks())/kind.training_ranks,0.0,1.0)
+	return Training.example(standing(),kind.lesson)
+
+# How much of it I can take in when others did the fighting.
+func grasp_of(kind: Dictionary) -> float:
+	return 1.0 if kind.has("training_ranks") else Training.grasp(standing(),kind.lesson)
+
+# How far past it I am: 0 while it teaches me fully, 1 when it has nothing left.
+func outgrown(kind: Dictionary) -> float:
+	return 1.0-(yard_share(kind) if kind.has("training_ranks") else minf(1.0,Training.teaching(standing(),kind.lesson)))
 
 # The log line for my kill: defeat, little or slaughter, in words only.
 func kill_line(kind: Dictionary) -> String:
@@ -724,6 +746,9 @@ func restore_record(data):
 	# Archives before 10 were never unpicked.
 	unlearned = int(data.get("unlearned",0))
 	seasoned = float(data.get("seasoned",0.0))
+	# Before 13 standing was the weighted ranks themselves.
+	if data.get("version",1)<13:
+		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0

@@ -566,7 +566,7 @@ func fading():
 	check(fighter.gain_for(stoat)<guard.gain_for(stoat) and guard.gain_for(stoat)<=healer.gain_for(stoat),"a reed stoat teaches the fighter least and the healer most (%d, %d, %d)" % [fighter.gain_for(stoat),guard.gain_for(stoat),healer.gain_for(stoat)])
 	# Saved experience counts too: hoarding cannot dodge the rule.
 	var hoarder := Book.new()
-	hoarder.reserve = Training.threshold(5)
+	hoarder.reserve = 8*Training.threshold(5)
 	check(hoarder.gain_for(Encounter.FORMS.rat)==0,"unspent experience counts toward standing")
 	# The old cap of 0.38 (bristlebacks stopped teaching at 2400 practice):
 	# a traveller there still has creatures to learn from, and the region's
@@ -589,11 +589,10 @@ func kill_lines():
 	book.bind(e)
 	var s = e.at_den("FarmEdge")
 	alone(e,[s])
-	var expect := {"defeat":0.0,"little":s.definition.lesson+Training.STANDING.fade_over*.6,"slaughter":s.definition.lesson+Training.STANDING.fade_over+.5}
+	var expect := {"defeat":0.0,"little":s.definition.lesson+Training.STANDING.fade_over*.7,"slaughter":s.definition.lesson+Training.STANDING.fade_over+.5}
 	for key in expect:
-		# Since 0.40 saved experience counts in steps of two (unspent_split),
-		# so set the standing with a trained skill instead.
-		book.lessons["Fitness"] = Training.threshold(ceili(expect[key])) if expect[key]>0 else 0
+		# Whole ranks of one full-weight skill, the nearest to that standing.
+		book.lessons["Force"] = Training.threshold(roundi(Training.STANDING.knee*(exp(expect[key]/Training.STANDING.scale)-1)))
 		var want: String = lines[key].format({"name":s.definition.name})
 		check(book.kill_line(s.definition)==want,"%s at standing %.1f: %s (got %s)" % [key,book.standing(),want,book.kill_line(s.definition)])
 		check(not digits.search(want),"the %s line has no numbers" % key)
@@ -602,6 +601,7 @@ func kill_lines():
 		s.dead_time = 0
 		e.player.health = 100
 		e.player.miss = 0
+		e.player.hand = 99
 		e.player.cooldown = 0
 		e.player.balance = e.player.capacity
 		e.player.exhausted = false
@@ -627,7 +627,7 @@ func shared():
 	var hale = w.people.Hale.book
 	# A veteran's share only reaches as far as the creature teaches the
 	# companion. Bristlebacks teach a veteran nothing, so nothing is shared.
-	mara.reserve = Training.threshold(12)
+	mara.reserve = 8*Training.threshold(30)
 	s.share("Mara","Kit")
 	var bristle: Dictionary = Encounter.FORMS.bristleback
 	var kit_before: int = kit.practice
@@ -640,7 +640,7 @@ func shared():
 	var kept: int = s.divert("Mara",gloam,gain)
 	check(kit.practice==kit_before and kept==gain,"none of it reaches a newcomer (lesson %.1f above them)" % (gloam.lesson-kit.standing()))
 	var moss: Dictionary = Encounter.FORMS.mossback
-	hale.reserve = Training.threshold(6)
+	hale.reserve = 8*Training.threshold(6)
 	for i in 13:
 		w.step()
 	s.share("Mara","Hale")
@@ -669,10 +669,11 @@ func payloads():
 	var g = w.people.Ash
 	var s = w.habitat.at_den("FarmEdge")
 	g.fight.motion.point = s.point+Vector2.LEFT*1.2
-	g.book.reserve = Training.threshold(9)
+	g.book.reserve = 8*Training.threshold(20)
 	s.contributors["Ash"] = w.tick
 	s.health = 1
 	g.fight.player.miss = 0
+	g.fight.player.hand = 99
 	g.fight.player.cooldown = 0
 	g.fight.engaged = s
 	g.fight.player.facing = Vector2.RIGHT

@@ -86,7 +86,7 @@ The list belongs to your account, so all your travelers share it. Nobody is told
 The hour
 --------
 
-A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font. If you are talking to someone they wait for you.
+A day in the world lasts 100 minutes, and everyone shares the same hour. Residents keep their own hours, so someone who has left their usual spot is about somewhere. Try the market in the morning and the fire or the tavern in the evening. Sella is always at the font and Varn always at the yard gate. If you are talking to someone they wait for you.
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
@@ -117,7 +117,7 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Ask Sella at the font about either path. Try a borrowed moonstone on her hand or talk through how to guard a friend. You can pledge as a Fighter after your first successful hunt. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed moonstone on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
 
 ### Becoming a Healer
 
@@ -144,7 +144,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Look just south of Bram for the specialists. Fighters train on the west side and Healers on the east. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
 These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
@@ -159,7 +159,7 @@ Many kinds of creature live around Pebblewick, and no two kinds behave quite ali
 
 Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
-Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
+Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 
 In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
 
@@ -177,6 +177,10 @@ Sharing
 -------
 
 Sharing gives a small part of what you learn to a companion. It takes from your own learning, so nothing is created. A companion learns from your share only as far as that creature could teach them: nothing from a creature they have outgrown, and less and less from one far beyond them. While you share with someone, you hear when they fall, rise or return home.
+
+You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
+
+A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. The harder the blow that felled your companion, the more there is to learn from raising them.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 

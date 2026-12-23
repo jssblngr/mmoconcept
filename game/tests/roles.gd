@@ -18,6 +18,7 @@ func run():
 	scene.set_physics_process(false)
 	var net = scene.net
 	net.set_physics_process(false)
+	preload("res://training.gd").CHAMPION.ranks = 0  # teachers.gd tests this
 	var world = net.World.new(scene.motion)
 	world.join("Mara",2)
 	world.join("Thorn",3)
@@ -26,12 +27,15 @@ func run():
 	a.book.visits.append(a.book.RAW_STONE)
 	# Beside Sella in the west region (0.38c), then out on the open green.
 	var sella: Vector2 = preload("res://residents.gd").PEOPLE.care.place+Vector2(1.45,-.7)
+	var varn: Vector2 = preload("res://residents.gd").PEOPLE.hollow.place+Vector2(-1.25,0)
 	var open: Vector2 = preload("res://tests/places.gd").OPEN
 	for g in [a,b]:
 		g.book.learn(g.fight.FORMS.rat)
-		g.fight.motion.point = sella
-		world.action(g,1,"meet","care","")
-		world.action(g,2,"answer","care","Healer" if g==a else "Fighter")
+		# Sella makes Healers and Varn Fighters (0.48).
+		var who := "care" if g==a else "hollow"
+		g.fight.motion.point = sella if g==a else varn
+		world.action(g,1,"meet",who,"")
+		world.action(g,2,"answer",who,"Healer" if g==a else "Fighter")
 	b.fight.motion.point = sella+Vector2(1.8,1)
 	net.update_record(a.book.record(),[],{},"")
 	net.snapshot(world.snapshot())
@@ -43,8 +47,8 @@ func run():
 	net.online = false
 	scene.talk.hide()
 	net.online = true
-	b.fight.motion.point = sella
-	world.action(b,3,"answer","care","pledge Fighter")
+	b.fight.motion.point = varn
+	world.action(b,3,"answer","hollow","pledge Fighter")
 	world.action(a,4,"answer","care","pledge Healer")
 	b.book.add("fern")
 	b.book.change("fern",false)

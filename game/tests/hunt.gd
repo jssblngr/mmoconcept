@@ -171,8 +171,8 @@ func run():
 	scene.update_actions(91)
 	check(scene.bundles.is_empty() and not scene.book.bag.has("silk"),"expired drops")
 	# Since 0.39 rats stop teaching once standing is fade_over beyond their
-	# lesson level; three ranks of saved experience is enough.
-	restored.reserve = Training.threshold(3)
+	# lesson level; savings worth a few ranks in many skills are enough.
+	restored.reserve = 8*Training.threshold(5)
 	check(restored.learn(Encounter.FORMS.rat)==0 and restored.learn(Encounter.FORMS.bristleback)>0,"outgrow rats")
 	var bad := FileAccess.open(path,FileAccess.WRITE)
 	bad.store_string("{}")

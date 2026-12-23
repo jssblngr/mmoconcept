@@ -1,4 +1,32 @@
-# The Clearing · POC 0.47.0 · A new interface
+# The Clearing · POC 0.48.0 · Growing over years
+
+## 0.48 · Growing over years · 22 December
+
+**Creator direction.** Review the progression, find the strongest builds, balance Fighters and Healers, and pace ranks over several years. People should grow slowly into further country and gain something from helping others in easier country.
+
+**Implemented for playtest** (`0.48.0`, protocol 21, tile check `d9be37906ffb`, archive 13; host and players update together). It is on `main`. The creator put it there on 23 December before playing it, so nothing here has been felt by a person yet. 0.47 cannot read saves made by 0.48: back up shared worlds first.
+
+- **Every rank helps, each a little less.** No skill runs straight up for ever or stops dead after a few ranks. The strongest Fighter build found is now worth about the same as sensible, even training; it was nearly twice as strong.
+- **Slower country.** The forest, the surf hounds and the mossbacks are harder. The elder mossback needs a practised group. Near Pebblewick nothing changed.
+- **Healers can grow alone** to about 650 ranks, and are worth more to a group than a third Fighter.
+- **Dangerous creatures are harder to hit** without Aim and Force. Fighters hardly notice. Healers and wayfarers miss more the farther they go, and help a group most by mending and raising. Nothing changed near Pebblewick.
+- **No carrying.** You learn from the part of a fight that people at your level fought. One blow beside a veteran no longer pays in full.
+- **Raising teaches,** more for a harder blow, once the creature that did it has fallen too. [Being hurt or felled over and over earns nothing](economy.md#what-raising-teaches).
+- **A helping hand.** If a companion shares with you, guard or mend them in country you have outgrown and you learn a little too.
+- **Travellers keep every rank and possession,** but are weaker than before with the same ranks.
+- **Varn makes Fighters.** Pebblewick’s champion stands at the yard gate day and night, takes Travellers into his guild once they have ten ranks (about half an hour), and cheers everyone on as they grow. Sella now makes only Healers. Brunna, new in the hollow on the Reedsward, teaches Fury at about 50 ranks.
+- **Pace, projected:** 30 to 60 ranks on the first evening, about 630 to 840 after a year at five hours a week, 1,340 to 1,500 after five. Someone always alone reaches about 290 to 340, then 520 to 590. [All the numbers](economy.md#048--growing-over-years).
+
+**Decided:** disciplines [stay at 1,000 to 1,500 ranks](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks), about a year of play, with quests, bonuses and a library to come. Anyone [may receive any number of shares](decisions.md#creator-decision-anyone-may-receive-any-number-of-shares). A wayfarer is [a healer, not a fighter](decisions.md#creator-direction-a-wayfarer-is-a-healer-not-a-fighter).
+
+**Mac playtest route (about 15 minutes, by day; F3 shows your position).**
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. With a new traveller fight the mill rats at (1519, 3995). It should feel as it did.
+2. With your usual traveller, try the three dusk stoats at (2122, 3910), then the two Holt hounds at (2312, 3904). Do they feel like the next step or like a wall?
+3. With a friend on the same version: have them share with you (**S**). At the mill rats let them strike while you draw bites or mend. The log should say "You learn by helping." Then kill one yourself and see what it says.
+4. Take a Fighter and a Healer to the Holt hounds together. The Healer should see "Your swing misses" more often than the Fighter. Does it feel like a healer out of their depth, or just unlucky?
+5. With a new traveller, hunt a rat, then walk east from the font to Varn, in the red cloak at (1471, 3933). Train with Bram and Ena until he will take you. Is half an hour right, and is he someone you’d want to be? With a Fighter of 50 or more ranks, talk to him twice and then find Brunna at (1980, 2860).
+
+**Not tested here.** How any of this feels to a person. The bots steer well and never tire, and the years are a projection from their fights. [Checks](playtesting.md#048--growing-over-years).
 
 ## Design · Makers, the crafting specification · 23 December
 
@@ -197,7 +225,7 @@ Built and verified on Linux (`0.42.0`, **protocol 12**, **archive 11**, **bake v
 - **North Farms & South Farms** (`7–9`, `15–25`, ~1.6–2.0 min from Pebblewick): Cultivated fields, wooden fences, barns/cottages, farm tracks, starter dens, and stubbed surface **Redjaw Hive** entrances (red clay mound at the north edge of North Farms + hidden rocky crack in South Farms).
 - **North Beach → Moonpool Basin (NW, ~2.36 km, ~6.2 min):** Coastal route with landmarks every ~1.2–1.5 min leading to the two-stone tidal lagoon (`7_31`, south-to-north rising causeway and Seren).
 - **South Beach → Smuggler's Rest (SW, ~2.20 km, ~5.8 min) & Ebbrock (offshore W):** Coastal route to Wick's hidden sea cove and the `LowTide` (Pathfinding 2) path out to Ommet on Ebbrock (`4_10`).
-- **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Varn, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
+- **Blocked frontier approaches:** Temporary palisade/barricade gates close the routes onward toward **Cedarhearth** (NE), **Fort Rostock** (East), and **Tamarak** (SE). Outlying 0.40 teachers/residents (Hesk, Oda, Brunna, Grell, Iri) stand in temporary Stage 1 frontier pockets until Stage 2.
 
 **Explicitly skipped in Stage 1:** No new creature or character models, no 18-node Class Web / new skills / crafting / underground Redjaw Hive layer, and no hand-dressing of Cedarhearth, Fort Rostock, Tamarak, or the 5-lake chain.
 

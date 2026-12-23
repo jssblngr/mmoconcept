@@ -306,3 +306,12 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **Friends.** Names in the account file, kept by [vault.gd](../game/server/vault.gd) (`friends`, sixty at most) and sent only to that account in `S_ROSTER`. Changes are limited to two a second, because each is saved. An arrival is told to those who listed that traveller, unless they left less than a minute before. A damaged list is read as empty and never stops a sign-in.
 
+## 0.48 · Growth, credit and helping
+
+**Protocol 21, archive 13.** Messages are unchanged; the version moves because client and server must agree on what a rank does. Saves keep their shape. The standing kept by untraining (`seasoned`) moves to the new scale once, when a save older than 13 loads.
+
+- **[training.gd](../game/training.gd)** holds the curve every skill uses (`mellow`), standing (`measure`, `standing`), what a creature teaches (`teaching`), how far above is too far (`grasp`) and whose blows still teach others (`example`).
+- **[world.gd](../game/world.gd)** keeps, for each creature and only during a fight, who dealt what, who drew its bites and how many blows taught nobody (`tally`). `award` turns that into experience when it falls, and `lend_hand` finds the helpers. All of it is on the server and none of it is sent to a client.
+- **Raising.** A creature remembers whom it felled and how hard (`felled`) until they rise, it goes home or it falls. If it falls first, what is left to learn moves to the fallen traveller (`fall` in world.gd), together with what each Healer has already had. `credit_raise` pays the difference. None of it is saved.
+- **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
+- **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.

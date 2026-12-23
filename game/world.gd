@@ -7,6 +7,7 @@ const Services = preload("res://services.gd")
 const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
+static var HELPING: Dictionary = Care.Training.HELPING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
@@ -76,6 +77,13 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var spring_ticks := 0
+	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
+	var mended := {}
+	# While they lie: what raising them could still teach (credit_raise).
+	var fall := {}
+	# The part of a helper's lesson too small to give yet.
+	var helping := 0.0
+	var hinted := -36000
 
 	func halt():
 		fight.care.release()
@@ -274,6 +282,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		make_room(f.motion,g)
 		g.last_health = f.player.health
 		sharing.risen(g.who,true)
+		up_again(g)
 		remember("fell",{"who":g.who})
 	elif verb=="bye":
 		g.speaker = ""
@@ -363,7 +372,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
 			g.tending = g.tending or result.has("tending")
 			if g.book.profession!=path:
-				remember("pledge",{"who":g.who,"role":g.book.profession})
+				# Fighters are Varn’s news, Healers everybody’s.
+				if g.book.profession=="Fighter":
+					remember("joined",{"who":g.who})
+				else:
+					remember("pledge",{"who":g.who,"role":g.book.profession})
 	else:
 		return {}
 	g.changed = true
@@ -478,15 +491,53 @@ func taunting(s) -> String:
 			found = who
 	return found
 
+# Whose blows took a creature down, noted as they land so that leaving
+# early changes nothing (0.48). A veteran's blows teach nobody.
+func tally(s,g: Guest,dealt: int):
+	s.efforts[g.who] = s.efforts.get(g.who,0)+dealt
+	s.wasted += dealt*(1-g.book.example_of(s.definition))
+
+# What a kill teaches each traveller who fought or tended here (0.48):
+# only the part of the fight fought by people it could still teach, and
+# from a creature far above them only as far as their own blows reached.
+const WASTED_EVERY := 5*60*60
 func award(s,finisher):
+	var total := 0.0
+	for who in s.efforts:
+		total += s.efforts[who]
+	var taught: float = 1-s.wasted/total if total>0 else 1.0
+	# What each has had from this creature, as a part of its lesson. Shared
+	# with those it left lying, so nobody ever has more than one lesson of it.
+	var had := {}
+	var gains := {}
 	for who in s.contributors:
 		if not people.has(who) or not people[who].peer or tick-s.contributors[who]>600:
 			continue
 		var g: Guest = people[who]
 		if g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>9:
 			continue
+		var own: float = 2*s.efforts.get(who,0)/total if total>0 else 0.0
+		had[who] = maxf(g.book.grasp_of(s.definition),minf(1.0,own))
+	for who in s.raisers:
+		if people.has(who) and people[who].peer and people[who].fight.motion.storey==0 and people[who].fight.motion.point.distance_to(s.point)<=HELPING.near:
+			had[who] = maxf(had.get(who,0.0),s.raisers[who])
+	for who in had:
+		gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
+	for who in s.felled:
+		if people.has(who) and people[who].fight.player.health<=0:
+			people[who].fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
+	for who in s.efforts:
+		if not people.has(who):
+			continue
+		var g: Guest = people[who]
+		if g.peer and tick-g.hinted>=WASTED_EVERY and g.book.example_of(s.definition)<.5 and gains.keys().any(func(o): return o!=who and people[o].book.gain_for(s.definition)>0):
+			g.hinted = tick
+			g.fight.log_event(HELPING.wasted)
+	var helpers := lend_hand(s,gains)
+	for who in gains:
+		var g: Guest = people[who]
 		var first: bool = g.book.practice==0
-		var kept: int = sharing.divert(who,s.definition,g.book.gain_for(s.definition))
+		var kept: int = sharing.divert(who,s.definition,gains[who],helpers)
 		if g.book.learn(s.definition,kept)>0 and not g.book.exhausted:
 			g.fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 		g.changed = true
@@ -497,7 +548,79 @@ func award(s,finisher):
 	if items:
 		serial += 1
 		drops[serial] = {"point":s.point,"items":items,"until":tick+PILE_TICKS}
-	s.contributors.clear()
+	s.forget_fight()
+
+# Raising teaches as mending does (0.48). The creature that felled them pays,
+# never the fall: once it has fallen too, and each Healer one lesson of it at
+# most, whatever they did. So being hurt or felled over and over earns nothing.
+# From a creature far above them it is a Healer's own work only if their hand
+# alone would have reached. Untrained hands together learn as far as they can
+# grasp, or a few newcomers could follow strong friends and rise on their falls.
+static func raise_part(g: Guest,kind: Dictionary,blow: float) -> float:
+	return Care.raise_worth(blow)*(1.0 if g.fight.player.raise_depth+1e-9>=blow else g.book.grasp_of(kind))
+
+func credit_raise(helpers: Array,patient: Guest):
+	for s in patient.fight.spiders:
+		if s.health>0 and s.felled.has(patient.who):
+			for g in helpers:
+				s.raisers[g.who] = maxf(s.raisers.get(g.who,0.0),raise_part(g,s.definition,s.felled[patient.who]))
+			s.felled.erase(patient.who)
+	var fall: Dictionary = patient.fall
+	patient.fall = {}
+	if fall.is_empty():
+		return
+	for g in helpers:
+		var part := raise_part(g,fall.kind,fall.blow)
+		var more: float = part-fall.had.get(g.who,0.0)
+		if more<=0:
+			continue
+		fall.had[g.who] = part
+		var gain := roundi(g.book.gain_for(fall.kind)*fall.taught*more)
+		if g.book.absorb(sharing.divert(g.who,fall.kind,gain))>0:
+			g.fight.log_event(Care.RAISING.learned)
+		g.changed = true
+		g.dirty = true
+
+# On their feet, raised or home by the font: no longer anyone's to raise.
+func up_again(g: Guest):
+	g.fall = {}
+	for s in g.fight.spiders:
+		s.felled.erase(g.who)
+
+# The helping hand (0.48, teachers.json helping): travellers in easier
+# country who drew this creature's bites, or lately mended a companion who
+# shares with them. Their companions' shares reach them in full, and once
+# per creature they learn a little of what it taught. Returns who they are.
+func lend_hand(s,gains: Dictionary) -> Dictionary:
+	var helpers := {}
+	for who in people:
+		var g: Guest = people[who]
+		if not g.peer or g.fight.player.health<=0 or g.fight.motion.storey!=0 or g.fight.motion.point.distance_to(s.point)>HELPING.near:
+			continue
+		var past: float = g.book.outgrown(s.definition)
+		if past<=0:
+			continue
+		var most := 0
+		for learner in gains:
+			if learner!=who and who in sharing.outgoing(learner) and helped(g,learner,s):
+				most = maxi(most,gains[learner])
+		if most<=0:
+			continue
+		helpers[who] = past
+		g.helping += most*HELPING.part*past
+		var units := floori(g.helping)
+		g.helping -= units
+		if units>0 and g.book.absorb(units)>0:
+			g.fight.log_event(HELPING.learned)
+		g.changed = true
+		g.dirty = true
+	return helpers
+
+func helped(g: Guest,learner: String,s) -> bool:
+	if s.drew.has(g.who):
+		return true
+	var note: Array = g.mended.get(learner,[])
+	return note.size()==2 and tick-note[0]<=HELPING.lately*60 and note[1]+1e-9>=Care.MIN_SUPPORT
 
 # On-demand server chunking (0.42): wake 3x3 192 m chunks around active
 # travellers and evict chunks idle for CHUNK_TTL ticks (30 s) with no alert
@@ -596,9 +719,12 @@ func step():
 		if origin!=f.motion.point:
 			f.motion.block(origin,neighbors(g))
 		var target = f.engaged
+		var stood: int = target.health if target else 0
 		f.strike(who,tick)
-		if target and target.health==0:
-			award(target,g)
+		if target and target.health<stood:
+			tally(target,g,stood-target.health)
+			if target.health==0:
+				award(target,g)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
@@ -619,6 +745,7 @@ func step():
 			g.dirty = true
 		elif g.last_health<=0 and hp>0:
 			sharing.risen(g.who,false)
+			up_again(g)
 		g.last_health = hp
 	if tick%60==0:
 		sharing.advance(1.0)
@@ -709,6 +836,7 @@ func offer(g: Guest):
 			other.dirty = other.dirty or raised
 			if raised:
 				remember("raised",{"who":other.who,"helper":g.who})
+				credit_raise(people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted),other)
 			credit_aid(g,other,f.care.last_amount)
 		else:
 			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
@@ -718,6 +846,10 @@ func offer(g: Guest):
 # Spend each point restored once. Close a substantial wound after eight
 # effective Health, crediting each helper who supplied at least half.
 func credit_aid(helper: Guest,patient: Guest,amount: float):
+	var note: Array = helper.mended.get(patient.who,[tick,0.0])
+	if tick-note[0]>HELPING.lately*60:
+		note[1] = 0.0
+	helper.mended[patient.who] = [tick,note[1]+amount]
 	var full: bool = patient.fight.player.health>=patient.fight.player.vitality
 	for s in helper.fight.spiders:
 		var wound = s.bites.get(patient.who)
