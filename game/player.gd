@@ -9,6 +9,8 @@ const MISS_CHANCE := .08
 
 var heavy := false
 var precision := 0.0
+# How dangerous a creature they strike as surely as any other (0.48).
+var hand: float = preload("res://training.gd").hand()
 var swing_cost := COST
 var recovery := REGEN
 var health := MAX_HEALTH

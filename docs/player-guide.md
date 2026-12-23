@@ -159,7 +159,7 @@ Many kinds of creature live around Pebblewick, and no two kinds behave quite ali
 
 Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
-Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. Leave yourself room to retreat.
+Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 
 In a group, approach from different sides so both Fighters can get close enough to swing. Drawing a bite away from a friend with Challenge can earn practice. Two Healers can share credit for mending the same serious wound. Circle can count for the companions beside your patient too. Stay nearby to learn.
 

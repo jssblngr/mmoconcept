@@ -312,4 +312,5 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 - **[training.gd](../game/training.gd)** holds the curve every skill uses (`mellow`), standing (`measure`, `standing`), what a creature teaches (`teaching`), how far above is too far (`grasp`) and whose blows still teach others (`example`).
 - **[world.gd](../game/world.gd)** keeps, for each creature and only during a fight, who dealt what, who drew its bites and how many blows taught nobody (`tally`). `award` turns that into experience when it falls, and `lend_hand` finds the helpers. All of it is on the server and none of it is sent to a client.
+- **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.

@@ -65,6 +65,8 @@ In teachers.json, `standing` holds how much each skill counts toward a traveller
 
 `helping` (0.48) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
 
+`landing` (0.48) holds how much harder a dangerous creature is to hit: what everyone starts with (`base`), a Fighter's head start (`fighter`), what a rank of `aim` and `force` adds, the curve (`scale`, `knee`), the gap that costs half of the worst (`half`) and the worst part of swings lost (`most`, at most 0.95). A creature's `lesson` decides how dangerous it is. See [landing a blow](economy.md#landing-a-blow).
+
 A variant may also have its own `respawn`, as the elder mossback does.
 
 **Add a variant.** Under the kind's `variants`, copy an existing entry and give it a new id, for example `"marsh_hare"`. Change its `tint`, `scale` and any numbers. Add its name under `"creatures"` in names.json: `"marsh_hare": "marsh hare"`. Give it `"weight": 0` if it should appear only where a den asks for it. Press F5.

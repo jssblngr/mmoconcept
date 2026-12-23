@@ -592,25 +592,22 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 **Creator direction, 22 December.** Wayfarers may help a little by fighting, but landing attacks becomes difficult for them later on. They should never be as strong as Fighters at the same level.
 
-**Proposal, tried on a copy, not built.** The further a creature is beyond your training in Aim and Force, the more often your swing misses. It is one rule for everyone. Fighters train those skills and hardly notice it. Healers only get what Fitness gives, so they fall behind by themselves. It also gives Aim, which is used up early today, a long life.
+**Built in 0.48, after the creator's go-ahead on 23 December.** The further a creature is beyond your training in Aim and Force, the more often your swing misses. Fighters train those skills and hardly notice. Healers only get what Fitness gives, so they fall behind by themselves, and only farther out. It also gives Aim a longer life. [How it works and every number](economy.md#landing-a-blow).
 
-| Swings that land | Fighter | Wayfarer |
+**One change from the proposal: Fighters get a head start.** I had offered one rule for everyone. The full tests showed it was too hard on beginners: two new Fighters and a Healer beat the Holt hounds in only half of their fights. So a Fighter's hand is steadier from the day they choose that path, and that same group wins as before. An unchosen Traveller and a Healer start alike.
+
+| A wayfarer's strength alone, as a part of a Fighter's | Before | Now |
 |---|---:|---:|
-| Bristleback, 20 ranks | 94% | 93% |
-| Holt hound, 100 ranks | 96% | 71% |
-| Gloam hound, 150 ranks | 97% | 46% |
-| Elder mossback, 700 ranks | 99% | 27% |
+| 100 ranks | 72% | 48% |
+| 300 ranks | 55% | 38% |
+| 1,000 ranks | 35% | 27% |
 
-| A wayfarer's strength alone, as a part of a Fighter's | Today | With the rule |
-|---|---:|---:|
-| 100 ranks | 72% | 43% |
-| 300 ranks | 55% | 36% |
-| 1,000 ranks | 35% | 25% |
+- **Fighters keep their balance.** Every den in the [country table](economy.md#country-opens-slowly) comes out the same for them.
+- **Healers in mixed company lose almost nothing:** 633 ranks after a year at five hours a week, against 644. In a regular three they lose more later on: 1,418 after five years, against 1,560.
+- **A Healer who is always alone pays for it:** 289 ranks after a year, against 349, and 524 after five, against 582. By about 650 ranks almost nothing is left that they can hunt alone; before, that came at about 950.
+- **What a wayfarer does instead.** Raising. With two Fighters against three gloam hounds, a wayfarer with ten ranks of Raising brings everyone home in 72% of fights and deals a twentieth of the damage. Only striking, it is 41%.
 
-- **Fighters keep their balance.** Every den in the [country table](economy.md#country-opens-slowly) comes out the same for them, except that two complete newcomers no longer get lucky against three Holt hounds.
-- **Healers in company lose almost nothing:** about 630 ranks after a year at five hours a week, against 644.
-- **A Healer who is always alone pays for it:** about 280 ranks after a year, against 350, and little left to hunt alone by 650.
-- **What a wayfarer does instead.** Raising. In the same fight with three gloam hounds, a wayfarer who only mends brings the group home 22% of the time today. With ten ranks of Raising, under the new rule, it is 63%.
+The test fails if a wayfarer ever comes near a Fighter of the same ranks, or if a Healer's blows are worth more to a group than their raising.
 
 ### Creator decision: anyone may receive any number of shares
 
@@ -626,17 +623,17 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 
 | Player | 1,000 ranks | 1,250 | 1,500 |
 |---|---:|---:|---:|
-| 25 hours a week in a regular three, hunting 65% of the time | 2 to 3 | 4 | 7 to 8 |
-| The same, hunting 45% | 3 to 4 | 6 | 11 to 12 |
-| 10 hours a week in mixed company, 45% | 13 | 22 to 24 | 35 to 44 |
-| 4 hours a week in mixed company, 45% | 33 to 34 | 55 to 59 | 88 to 110 |
+| 25 hours a week in a regular three, hunting 65% of the time | 2 to 3 | 5 | 8 to 10 |
+| The same, hunting 45% | 4 | 7 | 12 to 15 |
+| 10 hours a week in mixed company, 45% | 13 to 14 | 23 to 24 | 40 to 45 |
+| 4 hours a week in mixed company, 45% | 33 to 35 | 58 to 60 | 100 to 111 |
 
 **Sharing does not change these.** It moves experience and creates none: in six different fights a group's total was the same with and without it. It does move a Healer closer to the Fighters. Only the small bonus for helping adds anything new.
 
 **Suggestions, none built.**
 
 - **Leave the ranks and creatures as they are.** The midcore player reaches 1,000 in about a year, and later sources have room to work in.
-- **Give those sources a budget.** If quests and bonuses add a quarter, and the library is worth three hours of ordinary play a week, 1,250 ranks take the midcore player 13 to 15 months, and 1,000 take the casual one 15 instead of 33.
+- **Give those sources a budget.** If quests and bonuses add a quarter, and the library is worth three hours of ordinary play a week, 1,250 ranks take the midcore player 14 to 15 months, and 1,000 take the casual one about 15 instead of 33.
 - **Make the library worth the same to everyone.** A flat amount each week helps most those who play least, and hardly moves those who play most. Let it fill up after a few weeks away, so returning feels good and leaving is never the better plan.
 - **Open the gentler disciplines near 1,000 and the demanding ones near 1,500.**
 
@@ -652,5 +649,4 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 
 - **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
-- **Aim needs a longer life.** Creatures rarely dodge, so a few ranks are enough. More evasive creatures would give it work.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).

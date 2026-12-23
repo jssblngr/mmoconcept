@@ -601,6 +601,7 @@ func kill_lines():
 		s.dead_time = 0
 		e.player.health = 100
 		e.player.miss = 0
+		e.player.hand = 99
 		e.player.cooldown = 0
 		e.player.balance = e.player.capacity
 		e.player.exhausted = false
@@ -672,6 +673,7 @@ func payloads():
 	s.contributors["Ash"] = w.tick
 	s.health = 1
 	g.fight.player.miss = 0
+	g.fight.player.hand = 99
 	g.fight.player.cooldown = 0
 	g.fight.engaged = s
 	g.fight.player.facing = Vector2.RIGHT

@@ -19,6 +19,8 @@ static var UNTRAINING: Dictionary = DATA.untraining
 
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
+# How much harder a dangerous creature is to hit (0.48, encounter.gd).
+static var LANDING: Dictionary = DATA.landing
 
 # Hidden combat standing (0.48): completed ranks weighted by skill, plus the
 # ranks saved experience would buy, on a scale where every step up takes
@@ -177,6 +179,17 @@ static func passes(xp: Dictionary,ways: Array) -> Dictionary:
 			out[way.name] = true
 	return out
 
+# How dangerous a creature a traveller strikes as surely as any other, on the
+# scale of creature lessons, and how many swings go wide beyond that (0.48).
+static func hand(role:="",aim:=0.0,force:=0.0) -> float:
+	var l := LANDING
+	var known: float = l.base+(l.fighter if role=="Fighter" else 0.0)+l.aim*aim+l.force*force
+	return l.scale*log(1+known/l.knee)
+
+static func wide(own: float,lesson: float) -> float:
+	var gap := maxf(0,lesson-own)
+	return LANDING.most*gap*gap/(gap*gap+LANDING.half*LANDING.half)
+
 static func apply(p,role: String,xp: Dictionary):
 	var held := levels(xp)
 	var total := 0
@@ -196,6 +209,7 @@ static func apply(p,role: String,xp: Dictionary):
 	elif role=="Healer":
 		p.swing_cost += 1+4*growth
 	p.precision = at.Aim
+	p.hand = hand(role,at.Aim,at.Force)
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.dodge = mellow(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)

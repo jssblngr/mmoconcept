@@ -17,6 +17,8 @@ var motion := Motion.new()
 var request := 0
 # How hurt a companion is before the Healer turns to them.
 var mend_below := .75
+# Healers who only fight, to see what their blows are worth.
+var healers_strike := false
 # Open ground used for every fight: the den the group test also uses.
 var ground: Vector2
 
@@ -122,7 +124,7 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 		return true
 	var here := party.filter(func(o): return o!=g and not o.has_meta("gone"))
 	var standing := here.filter(func(o): return o.fight.player.health>0)
-	if g.book.profession=="Healer" and here:
+	if g.book.profession=="Healer" and here and not healers_strike:
 		if p.health<p.vitality*.5 and not f.care.self_active:
 			request += 1
 			w.action(g,request,"mend","","on")

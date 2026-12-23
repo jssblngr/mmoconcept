@@ -58,6 +58,17 @@
 		"learned": "You learn by helping.",
 		"wasted": "They would learn more from their own blows."
 	},
+	"landing": {
+		"about": "How much harder a dangerous creature is to hit. A traveller's hand is scale times the natural logarithm of (1 + (base + aim times their Aim + force times their Force) divided by knee), counting what Fitness and Vanguard add to both. Fighters add fighter to the base from the day they choose, so new ones can work at the forest edge. A creature whose lesson (creatures.json) is no higher than the hand is no harder to hit than any other. Above it, swings miss more: with a gap of half, they lose half of most, and most is never quite reached. Fighters train Aim and Force and hardly notice; Healers only get what Fitness gives, so farther country grows hard for them to fight in. Nothing here is shown to players beyond the swings that miss.",
+		"base": 4.6,
+		"fighter": 8.0,
+		"aim": 2.0,
+		"force": 1.0,
+		"scale": 4.2,
+		"knee": 2.0,
+		"half": 6.0,
+		"most": 0.85
+	},
 	"raising": {
 		"about": "How deep a fall a Healer can raise someone from. A fall's depth is the blow that felled them, deepening by deepen_per_minute for every minute they lie there, up to deepest. One Healer raises a fall no deeper than light plus their Raising (ranks: depth per rank) plus per_mending for each rank of Mending. Healers pressing the same fallen traveller within together seconds of each other add helpers of each other's reach beyond the strongest. A raise costs cost Spirit plus cost_per_depth for every point of depth beyond light. Lines: beyond (to a Healer who cannot reach), almost (to a Healer who nearly can: another Healer's hand would do it), wait (to the fallen when a Healer nearby could raise them), alone (to the fallen when nobody nearby could), depart (the fallen's reminder that E returns them). No numbers in lines.",
 		"light": 14,
@@ -135,7 +146,7 @@
 			"role": "Fighter",
 			"lessons": 6,
 			"skills": {
-				"Aim": "Accuracy against elusive prey",
+				"Aim": "Landing blows on quick and dangerous prey",
 				"Force": "Attack damage",
 				"Endurance": "Maximum Health",
 				"Vanguard": "All six physical skills"

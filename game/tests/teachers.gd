@@ -473,6 +473,7 @@ func fittings():
 	var hound := Encounter.Creature.new(Encounter.FORMS.surf_hound,Places.BEAST)
 	f.engaged = hound
 	p.miss = 0
+	p.hand = 99
 	hound.cooldown = 0
 	f.strike()
 	check(hound.health==hound.definition.health-2 and p.balance==100-cost-6,"heavy opening")
@@ -488,5 +489,9 @@ func fittings():
 	var strong: float = (1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit)
 	check(aimed>strong,"precision favoured just after a surf hound bites")
 	hound.cooldown = 0
-	check(force.fight.miss_chance(hound)==force.fight.player.miss,"normal odds after recovery")
+	# 0.48: a surf hound is beyond three ranks of either, and Aim reads it better.
+	check(is_equal_approx(force.fight.miss_chance(hound),1-(1-force.fight.player.miss)*(1-Training.wide(force.fight.player.hand,hound.definition.lesson))),"normal odds after recovery")
+	force.fight.player.hand = 99
+	aim.fight.player.hand = 99
+	check(force.fight.miss_chance(hound)==force.fight.player.miss,"none harder within one's measure")
 	check(1-aim.fight.miss_chance(hound)<(1-force.fight.miss_chance(hound))*(1+force.fight.player.bonus_hit),"force favoured against a steady target")

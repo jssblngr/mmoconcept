@@ -6,6 +6,7 @@ const Player = preload("res://player.gd")
 signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
+const Training = preload("res://training.gd")
 const Map = preload("res://world/map.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
@@ -740,11 +741,14 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby: Array[Creature]=ac
 	player.exhausted = target!=null and player.balance<player.swing_cost
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
+# Creatures well beyond a traveller's hand are harder to hit (0.48).
 func miss_chance(target: Creature) -> float:
 	var kind := target.definition
+	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
-		return player.miss+kind.evade/(1.0+player.precision)
-	return player.miss
+		miss += kind.evade/(1.0+player.precision)
+	var wide := Training.wide(player.hand,kind.lesson)
+	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
 	var target := engaged

@@ -2,7 +2,8 @@
 # pay without beating hunting? Everything is measured in the real combat and
 # server code (duel.gd, party.gd). Prints the tables for docs/economy.md.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd
-# Add "-- years" for the slower projection of a life of play.
+# Add "-- years" for the slower projection of a life of play. "-- alone" and
+# "-- company" are the two halves, to run side by side.
 extends SceneTree
 
 const Duel = preload("res://tests/duel.gd")
@@ -57,18 +58,26 @@ func _initialize():
 	party.mend_below = .9
 	if "years" in OS.get_cmdline_user_args():
 		years()
+	elif "alone" in OS.get_cmdline_user_args():
+		alone()
 	else:
-		builds()
-		growth()
-		limits()
+		if "company" not in OS.get_cmdline_user_args():
+			alone()
 		country()
 		company()
+		wayfarers()
 		blows()
 		beyond()
 		helping()
 		nips()
 	print("Balance failures ",failures)
 	quit(1 if failures else 0)
+
+func alone():
+	builds()
+	growth()
+	limits()
+	landing()
 
 # ------------------------------------------------------------ builds
 
@@ -111,11 +120,12 @@ static func total_for(role: String,kind: String,xp: int) -> int:
 # How many blows a lone traveller lands before falling to a creature that
 # never dies: heavy, quick and very heavy biters in turn (geometric mean).
 const TRIALS := [[24.0,9.0,1.3],[14.0,6.0,1.0],[38.0,12.0,2.2]]
-func stand(role: String,ranks: Dictionary,seeds:=6) -> float:
+func stand(role: String,ranks: Dictionary,seeds:=6,lesson:=11.0) -> float:
 	var product := 1.0
 	for trial in TRIALS:
 		var form: Dictionary = Encounter.FORMS.black_bristleback.duplicate()
 		form.health = 1000000
+		form.lesson = lesson
 		form.damage = trial[0]
 		form.guard_reduction = trial[1]
 		form.bite_interval = trial[2]
@@ -169,20 +179,31 @@ static func grouped(n: int) -> String:
 	return str(n) if n<1000 else "%d,%03d" % [n/1000,n%1000]
 
 func growth():
-	print("| Ranks, evenly spread | Fighter | Healer | Healer, wayfarer | (strength; a fresh traveller is one) |")
+	print("| Ranks, evenly spread | Fighter | Healer | Healer, wayfarer | (strength against a black bristleback; a fresh traveller against easy prey is one) |")
 	print("|---:|---:|---:|---:|---|")
-	var fresh := stand("Traveller",{})
+	# Against something of their own measure.
+	var fresh := stand("Traveller",{},6,0.0)
 	var seen := {}
-	for total in [30,100,300,1000,3000]:
+	for total in [10,30,100,300,1000,3000]:
 		var row := [stand("Fighter",spread("Fighter","even",total))/fresh,stand("Healer",spread("Healer","even",total))/fresh,stand("Healer",spread("Healer","wayfarer",total))/fresh]
 		seen[total] = row
 		print("| %s | %.1f | %.1f | %.1f | |" % [grouped(total),row[0],row[1],row[2]])
 	check(seen[100][0]>=1.5 and seen[100][0]<=4,"a hundred ranks matter without making a giant (%.1f)" % seen[100][0])
 	check(seen[1000][0]>=2*seen[300][0] and seen[3000][0]>=1.5*seen[1000][0],"and a thousand more always matter")
 	check(seen[3000][0]<=40,"but nobody outgrows the world (%.1f)" % seen[3000][0])
-	for total in [30,100]:
-		check(seen[total][2]>=.5*seen[total][0],"a young Healer can look after themselves (%d ranks: %.2f of a Fighter)" % [total,seen[total][2]/seen[total][0]])
-	check(seen[1000][2]>=.25*seen[1000][0] and seen[1000][2]<=.6*seen[1000][0],"an old one still leans on friends (%.2f)" % (seen[1000][2]/seen[1000][0]))
+	# Wayfarers are healers (creator, 0.48): never a Fighter's match at the
+	# same rank, and further from it the longer both train.
+	var last := 1.0
+	for total in seen:
+		var part: float = seen[total][2]/seen[total][0]
+		check(part<=.75 and seen[total][1]<seen[total][0],"a wayfarer is no Fighter (%d ranks: %.2f of one)" % [total,part])
+		check(part<=last+.03,"and falls further behind (%d ranks: %.2f)" % [total,part])
+		last = part
+	# Against what they'd really hunt alone: bristlebacks, then dusk stoats.
+	for row in [[30,5.0],[100,7.0]]:
+		var own: float = stand("Healer",spread("Healer","wayfarer",row[0]),6,row[1])/fresh
+		check(own>=1.2,"a young Healer can look after themselves (%d ranks: %.1f)" % [row[0],own])
+	check(seen[1000][2]>=.15*seen[1000][0],"an old one still leans on friends (%.2f)" % (seen[1000][2]/seen[1000][0]))
 	print("")
 
 # Ranks ease off but never stop, and no build turns the heavy hilt's
@@ -249,6 +270,49 @@ func company():
 		check(with.clean>=pair and with.clean>=.6,"a Healer brings the group home from %s (%d%%, %d%% without)" % [row[0],roundi(with.clean*100),roundi(pair*100)])
 	var mean: float = parts.reduce(func(a,b): return a+b)/parts.size()
 	check(mean>=.5,"and learns a fair part of what the Fighters do (%.2f)" % mean)
+	print("")
+
+# Farther country is hard to strike without Aim and Force (0.48): Fighters
+# hardly notice, wayfarers do more and more.
+func landing():
+	print("| Swings that land | Fighter | Healer, wayfarer |")
+	print("|---|---:|---:|")
+	var last := 1.0
+	for row in [["bristleback",20],["holt_hound",100],["gloam_hound",150],["lichen_mossback",300],["elder_mossback",700]]:
+		var hits := []
+		for role in ["Fighter","Healer"]:
+			var e := Encounter.new(Duel.arena(),false)
+			Training.apply(e.player,role,Duel.experience(spread(role,"even" if role=="Fighter" else "wayfarer",row[1])))
+			hits.append(1-e.miss_chance(Encounter.Creature.new(Encounter.FORMS[row[0]],Vector2(0,2))))
+		print("| %s, %d ranks | %d%% | %d%% |" % [row[0].replace("_"," "),row[1],roundi(hits[0]*100),roundi(hits[1]*100)])
+		check(hits[0]>=.9,"a Fighter's training reaches a %s (%.2f)" % [row[0],hits[0]])
+		check(hits[1]<last and hits[1]>=.15,"a wayfarer finds each harder, never hopeless (%s: %.2f)" % [row[0],hits[1]])
+		last = hits[1]
+	var e := Encounter.new(Duel.arena(),false)
+	Training.apply(e.player,"Traveller",{})
+	check(e.miss_chance(Encounter.Creature.new(Encounter.FORMS.bristleback,Vector2(0,2)))==e.player.miss,"nothing near home is harder to hit")
+	print("")
+
+# What a wayfarer is for in a group: raising and mending, not striking.
+func wayfarers():
+	var foe := ["gloam_hound",3]
+	var pair := [["Fighter",spread("Fighter","even",150)],["Fighter",spread("Fighter","even",150)]]
+	var plain := spread("Healer","wayfarer",150)
+	var raiser := plain.duplicate()
+	raiser.Raising = 10
+	var pairs: float = party.many(pair,foe,16).clean
+	var third: float = party.many(pair+[pair[0]],foe,16).clean
+	var mending: float = party.many(pair+[["Healer",plain]],foe,16).clean
+	var raising: float = party.many(pair+[["Healer",raiser]],foe,16).clean
+	party.healers_strike = true
+	var striking: float = party.many(pair+[["Healer",plain]],foe,16).clean
+	party.healers_strike = false
+	print("| Three gloam hounds, 150 ranks each: two Fighters and | everyone came home |")
+	print("|---|---:|")
+	for row in [["nobody",pairs],["a wayfarer who only strikes",striking],["a wayfarer who mends",mending],["a wayfarer who mends and has learned Raising",raising],["a third Fighter",third]]:
+		print("| %s | %d%% |" % [row[0],roundi(row[1]*100)])
+	check(striking<=third-.15,"a wayfarer's blows are no Fighter's (%.2f, %.2f)" % [striking,third])
+	check(raising>=pairs+.35 and raising>striking,"raising is worth more than striking (%.2f, %.2f)" % [raising,striking])
 	print("")
 
 # ------------------------------------------------------------ credit

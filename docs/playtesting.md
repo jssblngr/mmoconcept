@@ -1291,23 +1291,25 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s t
 | Limits | No skill is ever finished. The heavy hilt never carries a whole fight. |
 | Country | Each den is too much too soon and possible later, alone and in company. |
 | Company | A Healer brings home groups that fail without one. |
+| Landing | A Fighter's training reaches every creature. A wayfarer finds each harder than the last, and never hopeless. Nothing near home is harder. |
+| Wayfarers | Never near a Fighter of the same ranks, and further from it with time. Their raising is worth more to a group than their blows. |
 | Credit | One blow beside a veteran pays for one blow. Friends a little apart lose nothing. Two newcomers who bring something down themselves learn it all. |
 | Helping | Pays only a veteran who guards or mends a companion that shares with them, once per creature, and far less than hunting. |
 | `-- years` | Projects a life of play. The two paths stay within a quarter of each other and are still learning after five years. |
 
-Run it from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd`. It takes about a minute, the projection about three.
+Run it from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/balance.gd`. It takes about a minute, the projection a few. `-- alone` and `-- company` are its two halves, to run side by side.
 
 **Small groups at the forest edge,** `tests/group.gd`:
 
 | Group (40 seeds each) | against | won, nobody departed | won, someone departed | lost | raises | clean wins where both Fighters learned |
 |---|---|---:|---:|---:|---:|---:|
-| Two Fighters | the Holt hounds | 4 | 11 | 25 | 0 | 4 |
+| Two Fighters | the Holt hounds | 4 | 7 | 29 | 0 | 4 |
 | Two Fighters | a plain mossback | 1 | 39 | 0 | 0 | 0 |
-| Two Fighters and a Healer without Raising | the Holt hounds | 38 | 1 | 1 | 16 | 38 |
+| Two Fighters and a Healer without Raising | the Holt hounds | 36 | 2 | 2 | 17 | 36 |
 | Two Fighters and a Healer without Raising | a plain mossback | 5 | 35 | 0 | 0 | 0 |
-| Two Fighters and a Healer with Raising | the Holt hounds | 38 | 1 | 1 | 16 | 38 |
-| Two Fighters and a Healer with Raising | a plain mossback | 40 | 0 | 0 | 32 | 29 |
-| Two Fighters and a Healer with Raising | the gloam hounds | 0 | 0 | 40 | 10 | 0 |
+| Two Fighters and a Healer with Raising | the Holt hounds | 37 | 1 | 2 | 18 | 37 |
+| Two Fighters and a Healer with Raising | a plain mossback | 39 | 1 | 0 | 32 | 29 |
+| Two Fighters and a Healer with Raising | the gloam hounds | 0 | 0 | 40 | 3 | 0 |
 
 The last row is there to stay lost: the gloam hounds are for later. Two den markers have each other's names: `GloamHounds` holds Holt hounds and `HoltEast` holds gloam hounds. That was so before, and I left the map alone.
 
@@ -1315,7 +1317,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 `satchel` passes too.
 
-**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13, last run just before joining 0.46). **Not run:** tests that need a display. Nothing visual changed.
+**All of them again on 23 December,** after making dangerous creatures harder to hit. The first version failed `combat`, `replay`, `granary` and `group`, because it was too hard on beginners. The finished one passes all four with their expectations unchanged.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (222) and `expedition` (13). **Not run:** tests that need a display. Nothing visual changed.
 
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 

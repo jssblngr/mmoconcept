@@ -398,7 +398,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dicti
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","raising","untraining","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","landing","raising","untraining","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -417,6 +417,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionar
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
+	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
 	out["progress"] = c.text(source,"progress","the file")
@@ -563,6 +564,19 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
 			c.say('helping: "%s" should not show numbers.' % key)
+	return out
+
+# How much harder a dangerous creature is to hit (0.48, encounter.gd).
+static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"landing","the file")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most"],"landing")
+	var out := {}
+	for key in ["base","fighter","aim","force"]:
+		out[key] = c.number(d,key,"landing",0.0,100.0)
+	for key in ["scale","knee","half"]:
+		out[key] = c.number(d,key,"landing",0.1,100.0)
+	# At one, some creatures could never be hit at all.
+	out.most = c.number(d,"most","landing",0.0,0.95)
 	return out
 
 # Raising the fallen (0.40, care.gd).

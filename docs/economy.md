@@ -96,25 +96,42 @@ How often everyone came home standing, with ranks spread evenly:
 
 The elder now takes 100 blows and stays away for ten minutes after it falls.
 
+### Landing a blow
+
+Every creature has a lesson, which is also how dangerous it is. A traveller has a hidden *hand*, from Aim (counted twice) and Force, with what Fitness and Vanguard add to both. Fighters start with a head start on the day they choose. **A creature no more dangerous than your hand is no harder to hit than any other. Beyond that, the bigger the gap, the more swings miss.** With a gap of six lessons they lose about two fifths, and never quite 85%.
+
+`hand = 4.2 × ln(1 + (4.6 + 8 if a Fighter + 2 × Aim + Force) ÷ 2)`, and the part lost is `0.85 × gap² ÷ (gap² + 36)`. The values are `landing` in teachers.json.
+
+| Swings that land | Fighter | Healer built for the road |
+|---|---:|---:|
+| Bristleback, 20 ranks | 93% | 93% |
+| Holt hound, 100 ranks | 96% | 75% |
+| Gloam hound, 150 ranks | 97% | 49% |
+| Lichen mossback, 300 ranks | 98% | 46% |
+| Elder mossback, 700 ranks | 99% | 27% |
+
+Healers only get what Fitness gives, and Fitness ends at seven lessons, so their hand stops growing while the country gets harder. Near Pebblewick nothing changed for anyone. It also gives Aim, which was used up within a few ranks, a longer life.
+
 ### Strength alone, and why company matters
 
-A fresh traveller is 1.
+Against a black bristleback. A fresh traveller against easy prey is 1.
 
 | Ranks, evenly spread | Fighter | Healer | Healer built for the road |
 |---:|---:|---:|---:|
-| 30 | 1.5 | 1.2 | 1.3 |
-| 100 | 2.5 | 1.5 | 1.8 |
-| 300 | 5.5 | 2.0 | 3.0 |
-| 1,000 | 14.8 | 3.6 | 5.2 |
-| 3,000 | 28.4 | 4.6 | 8.4 |
+| 10 | 1.2 | 0.7 | 0.7 |
+| 30 | 1.5 | 0.7 | 0.8 |
+| 100 | 2.5 | 1.0 | 1.2 |
+| 300 | 5.5 | 1.5 | 2.1 |
+| 1,000 | 14.8 | 2.7 | 4.0 |
+| 3,000 | 28.4 | 3.3 | 6.2 |
 
 A Fighter is still the stronger alone. A Healer is worth more to a group:
 
 | Den, ranks each | Two Fighters | Two Fighters and a Healer | Three Fighters | The Healer learns, of a Fighter's part |
 |---|---:|---:|---:|---:|
-| Three black bristlebacks, 100 | 13% | 100% | 88% | 90% |
-| Three gloam hounds, 150 | 0% | 75% | 63% | 103% |
-| Two gloam hounds, 60 | 25% | 88% | 50% | 16% |
+| Three black bristlebacks, 100 | 13% | 100% | 88% | 85% |
+| Three gloam hounds, 150 | 0% | 75% | 63% | 99% |
+| Two gloam hounds, 60 | 25% | 75% | 50% | 18% |
 
 The last row is the known weak spot. When a fight is short and the Healer mostly raises people afterwards, they learn little. Each restored point counts once (0.42.1), which I left alone.
 
@@ -125,19 +142,20 @@ Three creatures against two Fighters and one other, 32 fights a row, measured on
 | The third member | Three black bristlebacks, 100 ranks: all came home | Three gloam hounds, 150 ranks | Their part of the damage |
 |---|---:|---:|---:|
 | Nobody | 25% | 0% | |
-| Healer, mending | 100% | 84% | 7 to 9% |
+| Healer, mending | 100% | 78% | 5 to 7% |
 | Healer, mending, blows that do nothing | 84% | 63% | 0 |
-| Wayfarer, mending | 69% | 22% | 10% |
+| Wayfarer, mending | 69% | 16% | 7 to 8% |
 | Wayfarer, mending, blows that do nothing | 50% | 6% | 0 |
-| Wayfarer, only striking | 69% | 66% | 17 to 21% |
+| Wayfarer with ten ranks of Raising, mending | 94% | 72% | 5 to 7% |
+| Wayfarer, only striking | 63% | 41% | 10 to 16% |
 | Wayfarer, only striking, blows that do nothing | 28% | 0% | 0 |
 | Third Fighter | 81% | 78% | 27 to 33% |
 
 - **A mending Healer helps by mending.** Their few blows land by themselves when they brush past a creature on the way to a patient.
-- **A wayfarer helps mostly by fighting,** because they train little Mending. They still strike far more softly than a Fighter, and the gap widens.
-- **Learning does not depend on blows either.** With blows that do nothing a mending Healer still learned 42 to 93% of a Fighter's part in four different fights.
+- **A wayfarer helps best by raising.** Only striking, they are worth about half a third Fighter against the gloam hounds. With ten ranks of Raising they are worth nearly a whole one, while dealing a twentieth of the damage. Before the [landing rule](#landing-a-blow), striking alone brought 66% of those groups home.
+- **Learning does not depend on blows either.** With blows that do nothing a mending Healer still learned 42 to 93% of a Fighter's part in four different fights, measured before the landing rule, and 51 and 75% in these two since.
 
-Damage a minute against something that stands still, evenly trained:
+Damage a minute against an easy creature that stands still, evenly trained. Farther out the misses come on top:
 
 | Ranks | Fighter | Healer | Wayfarer | Wayfarer before 0.48 |
 |---:|---:|---:|---:|---:|
@@ -153,17 +171,17 @@ A projection, not a measurement of people. It takes the den that teaches each gr
 | Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fighter, always alone | 35 | 89 | 121 | 156 | 242 | 336 | 428 | 489 | 589 | 773 |
-| Healer, always alone | 39 | 96 | 129 | 170 | 263 | 349 | 438 | 497 | 582 | 710 |
-| Fighter, a third alone, a third with a Healer, a third in three | 47 | 115 | 204 | 305 | 497 | 696 | 960 | 1,134 | 1,342 | 1,638 |
-| Healer, the same | 29 | 111 | 191 | 276 | 442 | 644 | 944 | 1,149 | 1,416 | 1,753 |
-| Fighter in a regular three | 59 | 145 | 272 | 397 | 626 | 851 | 1,138 | 1,304 | 1,509 | 1,809 |
-| Healer in a regular three | 36 | 135 | 230 | 316 | 493 | 756 | 1,103 | 1,309 | 1,560 | 1,866 |
+| Healer, always alone | 39 | 96 | 129 | 170 | 242 | 289 | 365 | 435 | 524 | 616 |
+| Fighter, a third alone, a third with a Healer, a third in three | 47 | 121 | 210 | 309 | 499 | 695 | 955 | 1,127 | 1,337 | 1,635 |
+| Healer, the same | 29 | 107 | 188 | 271 | 435 | 633 | 928 | 1,128 | 1,369 | 1,689 |
+| Fighter in a regular three | 62 | 161 | 282 | 403 | 626 | 842 | 1,124 | 1,291 | 1,500 | 1,804 |
+| Healer in a regular three | 34 | 121 | 223 | 311 | 488 | 742 | 1,076 | 1,247 | 1,418 | 1,696 |
 
 - **The first evening** still brings 30 to 60 ranks near home.
-- **Two years at five hours a week** is about 950 ranks in mixed company. Someone always alone is near 430, so company is worth more than twice as much without solo play ever stopping.
-- **The two paths keep pace** within about 11% in mixed company. In a regular three the Healer trails by about a fifth for the first half year, then draws level.
+- **Two years at five hours a week** is about 930 to 950 ranks in mixed company. Someone always alone is near 430 as a Fighter and 365 as a Healer, so company is worth more than twice as much without solo play ever stopping.
+- **The two paths keep pace** within about 13% in mixed company from the first ten hours on. In a regular three the Healer trails by about a fifth for the first half year, then stays within about 12%.
 - **The land we have lasts to about 1,500 to 2,000 ranks.** Only the elder teaches by then. New regions with lessons from 15 up are needed before anyone gets there.
-- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to five years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
+- **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about a year and a half to six years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
 - **Sharing is not in the projection** and would not change a group's total. It moves experience between people.
 
 ## Instruction
