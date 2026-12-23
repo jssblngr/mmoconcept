@@ -7,7 +7,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, their clothing style and size. Where they stand is set by resident markers on the world tiles. |
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
-| [items.json](../game/data/items.json) | Every item's name, slot, note and colour, the starting clothes, what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. |
+| [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
 | [creatures.json](../game/data/creatures.json) | Since 0.39, eight kinds of creature, each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 
 Each file starts with an `about` line that explains its fields.
@@ -19,6 +19,7 @@ Each file starts with an `about` line that explains its fields.
 - Positions are east and north in metres, as F3 shows them: `[300, 608]` is the font.
 - To use a place name in someone's words, write its id from names.json in curly brackets: `Welcome to {tallowquay}.`
 - Iri's topic "What makes that red?" starts the madder-root errand. Keep the question; change the answer freely.
+- Residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose). Keep prices, warnings and directions clear all the same.
 - New skills, new habits, new creature shapes and new clothing styles need a programmer, because the game must be told what they do. The check says so if you try. A new creature kind or variant using an existing habit and shape needs no code (since 0.39).
 
 ## When something is wrong
@@ -91,6 +92,15 @@ Since 0.40 teachers.json also holds every teacher's remarks, their condition for
 **Needs code:** a new skill name (the game must be told what it does), a new kind of condition, a new kind of rank effect, and a new concealed way's behaviour beyond "passable with Pathfinding rank N" (a way marker on a tile needs no code).
 
 **The check** refuses: a skill the game doesn't know, a remark list that doesn't start at 0, has fewer than four steps, has steps all the same size or contains digits, a missing `fresh`, `done` or (with a condition) `refuse` line, an unknown condition, item or teacher in `requires`, a skill with no standing weight, an `untraining` resident who isn't a resident, a missing untraining or raising line, a cap on a skill the teacher doesn't teach, and two teachers teaching the same skill to the same path (the progress words count ranks per teacher, so overlap goes through blends such as Stewardship, Wellspring and Tidewalking instead). Each message names the teacher and the field.
+
+## Residents' days and voices
+
+Since 0.43 two more files shape the residents. Both are checked at start like the rest.
+
+- **routines.json** — `spots` names places as [east, north] in metres. Under `residents`, each person has a list of hours and where they go, earliest first. Leave someone out and they stay at home. A spot must be on open ground that can be walked to. `tests/folk.gd` walks every day and names any that fail.
+- **voices.json** — `greetings` by resident, `asides` said to nobody, `exchanges` between two people, and `news` about recent events. A line may be limited to a time of day (dawn, day, dusk, night) or a mood. Spoken bubbles hold 80 characters and the talking panel 200.
+
+After changing either, run `tests/content.gd` and `tests/folk.gd`.
 
 ## Online
 

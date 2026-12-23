@@ -7,8 +7,8 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints"]
-const SLOTS := ["Shirt","Pants","Boots","Mantle","Head",""]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices"]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
@@ -21,7 +21,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","sella_before_path","satchel_full","satchel_full_largest"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -161,6 +161,8 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"names": return build_names(c,source)
 		"residents": return build_residents(c,source,raw("names",sources))
 		"teachers": return build_teachers(c,source,raw("residents",sources))
+		"routines": return build_routines(c,source,raw("residents",sources))
+		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources))
 		"items": return build_items(c,source,raw("residents",sources))
 		"creatures": return build_creatures(c,source,raw("names",sources),raw("items",sources))
 		"hints": return build_hints(c,source,raw("names",sources))
@@ -263,6 +265,136 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 				c.say('resident "%s" is missing. The game refers to them by this id.' % id)
 		if out.has("ash") and source.residents.ash.get("topics") is Dictionary and ERRAND_TOPIC not in out.ash.topics:
 			c.say('resident "ash": keep the topic "%s". The madder-root errand starts there; change its answer freely.' % ERRAND_TOPIC)
+	return out
+
+# 0.43: where residents go through the day (folk.gd).
+static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","spots","residents"],"the file")
+	var known := section(residents,"residents")
+	var out := {"spots":{},"residents":{}}
+	var spots: Dictionary = c.group(source,"spots","the file")
+	for id in spots:
+		var where := 'spot "%s"' % id
+		if id=="home":
+			c.say('%s: "home" always means a resident\'s own marker. Call this spot something else.' % where)
+		var v = spots[id]
+		if not v is Array or v.size() not in [2,4] or v.any(func(n): return not (n is float or n is int)):
+			c.wrong(where,"at","[east, north] or [east, north, look east, look north]",v)
+			continue
+		out.spots[id] = {"at":Vector2(v[0],v[1])}
+		if v.size()==4:
+			out.spots[id].face = Vector2(v[2],v[3])
+	var people: Dictionary = c.group(source,"residents","the file")
+	for id in people:
+		var where := 'routine "%s"' % id
+		if residents is Dictionary and not known.has(id):
+			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
+		if not people[id] is Array or people[id].is_empty():
+			c.say('%s should be a list of hours in [ ].' % where)
+			continue
+		var hours := []
+		var last := -1.0
+		for entry in people[id]:
+			if not entry is Dictionary:
+				c.say('%s: each hour should be a group in { }.' % where)
+				continue
+			c.only(entry,["from","at","linger","potter"],where)
+			var from := c.number(entry,"from",where,0,24)
+			if from<=last:
+				c.say('%s: hours should run from early to late. %s comes after %s.' % [where,str(from),str(last)])
+			last = from
+			var at = entry.get("at",["home"])
+			if not at is Array or at.is_empty() or at.any(func(n): return not n is String):
+				c.wrong(where,"at",'a list of spots like ["home", "well"]',at)
+				at = ["home"]
+			for name in at:
+				if name!="home" and not spots.has(name):
+					c.say('%s: there is no spot "%s".%s' % [where,name,c.guess(name,spots.keys()+["home"])])
+			var linger: Array = c.numbers(entry,"linger",2,where) if entry.has("linger") else [50.0,120.0]
+			if linger.size()==2 and (linger[0]<5 or linger[1]<linger[0]):
+				c.say('%s: linger is the shortest and longest stay in seconds, like [50, 120].' % where)
+			hours.append({"from":from,"spots":at,"linger":linger if linger.size()==2 else [50.0,120.0],
+				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0})
+		out.residents[id] = hours
+	return out
+
+# 0.43: how residents vary what they say (voices.gd).
+const PERIODS := ["dawn","day","dusk","night"]
+const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
+# What the world remembers of what travellers did, and the words each may use.
+const NEWS := {"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
+const LINE := 200          # letters that fit the conversation panel
+const SPOKEN := 80         # and a speech bubble
+
+static func build_voices(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","soon","unsure","greetings","topics","asides","exchanges","news"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var out := {"greetings":{},"topics":{},"asides":{},"exchanges":[],"news":{}}
+	for key in ["soon","unsure"]:
+		out[key] = c.lines(source,key,"the file",LINE,places)
+	var someone := func(id,where):
+		if residents is Dictionary and not known.has(id):
+			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
+	var greetings: Dictionary = c.group(source,"greetings","the file")
+	for id in greetings:
+		var where := 'greetings "%s"' % id
+		someone.call(id,where)
+		var g: Dictionary = c.group(greetings,id,where)
+		c.only(g,MOODS,where)
+		out.greetings[id] = {"any":c.lines(g,"any",where,LINE,places)}
+		for mood in MOODS.slice(1):
+			if g.has(mood):
+				out.greetings[id][mood] = c.lines(g,mood,where,LINE,places)
+	var topics: Dictionary = c.group(source,"topics","the file")
+	for id in topics:
+		var where := 'topics "%s"' % id
+		someone.call(id,where)
+		var asked: Dictionary = c.group(topics,id,where)
+		out.topics[id] = {}
+		for question in asked:
+			var real := section(known.get(id,{}),"topics")
+			if residents is Dictionary and not real.has(question):
+				c.say('%s: "%s" is not a question this resident is asked in residents.json.%s' % [where,question,c.guess(question,real.keys())])
+			out.topics[id][question] = c.lines(asked,question,where,LINE+30,places)
+	var asides: Dictionary = c.group(source,"asides","the file")
+	for id in asides:
+		someone.call(id,'asides "%s"' % id)
+		out.asides[id] = c.lines(asides,id,"asides",SPOKEN,places)
+	if not source.get("exchanges") is Array:
+		c.say('exchanges should be a list in [ ].')
+	else:
+		for i in source.exchanges.size():
+			var where := "exchange %d" % (i+1)
+			var e = source.exchanges[i]
+			if not e is Dictionary or not e.get("lines") is Array or e.lines.is_empty():
+				c.say('%s should be a group with "lines", each like ["host", "Another?"].' % where)
+				continue
+			c.only(e,["when","lines"],where)
+			var when = e.get("when",[])
+			if not when is Array or when.any(func(p): return p not in PERIODS):
+				c.wrong(where,"when","a list from "+", ".join(PERIODS),when)
+				when = []
+			var lines := []
+			for pair in e.lines:
+				if not pair is Array or pair.size()!=2 or not pair[0] is String or not pair[1] is String:
+					c.say('%s: each line should be like ["host", "Another?"].' % where)
+					continue
+				someone.call(pair[0],where)
+				if pair[1].length()>SPOKEN:
+					c.say('%s: "%s…" is too long for a speech bubble. Keep it under %d letters.' % [where,pair[1].left(24),SPOKEN])
+				lines.append([pair[0],c.fill(pair[1],places,where)])
+			out.exchanges.append({"when":when,"lines":lines})
+	var news: Dictionary = c.group(source,"news","the file")
+	c.only(news,NEWS.keys(),"news")
+	for kind in NEWS:
+		var words := places.duplicate()
+		for word in NEWS[kind]:
+			words[word] = "<"+word+">"
+		out.news[kind] = c.lines(news,kind,"news",LINE-30,words).map(func(line):
+			for word in NEWS[kind]:
+				line = line.replace("<"+word+">","{"+word+"}")
+			return line)
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents) -> Dictionary:
@@ -492,7 +624,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_clothes","shops","selling","first_pay"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -508,7 +640,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
 		if d.get("slot") is String and d.slot not in SLOTS:
-			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head or empty "".' % [where,d.slot])
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head, Hand or empty "".' % [where,d.slot])
 		item["note"] = c.text(d,"note",where)
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
@@ -516,7 +648,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
-	for id in ["white","ember"]:
+	for id in ["white","ember","torch"]:
 		if listed and not catalogue.has(id):
 			c.say('item "%s" is missing. The game gives it out by this id.' % id)
 	var basics: Dictionary = c.texts(source,"starting_clothes","the file")
@@ -527,6 +659,19 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		elif basics.has(slot) and listed and catalogue.get(basics[slot],{}).get("slot")!=slot:
 			c.say('starting_clothes: "%s" should name an item worn as %s.' % [basics[slot],slot])
 	out["basics"] = basics
+	var bag := {}
+	var packed = source.get("starting_bag",[])
+	if not packed is Array:
+		c.wrong("the file","starting_bag",'a list of item ids such as ["torch"]',packed)
+		packed = []
+	for id in packed:
+		if not id is String or (listed and not catalogue.has(id)):
+			c.say('starting_bag: "%s" is not an item.%s' % [id,c.guess(str(id),catalogue.keys())])
+		elif bag.has(id) or basics.values().has(id):
+			c.say('starting_bag: "%s" is given twice.' % id)
+		else:
+			bag[id] = 1
+	out["bag"] = bag
 	var stock := {}
 	var shops: Dictionary = c.group(source,"shops","the file")
 	for who in shops:
@@ -556,7 +701,42 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			c.say('selling: "%s" is clothing. Only goods with an empty slot can be sold.' % id)
 	out["prices"] = prices
 	out["first_pay"] = c.whole(source,"first_pay","the file",0)
+	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
 	return out
+
+# 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
+const MOST_SPACES := 30    # what the satchel page shows at once
+static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: Dictionary,catalogue: Dictionary):
+	out["stack"] = c.whole(source,"stack","the file",1)
+	out["first_bag"] = c.text(source,"first_bag","the file")
+	var bags: Dictionary = c.group(source,"bags","the file")
+	var built := {}
+	for id in bags:
+		var where := 'bag "%s"' % id
+		var d = bags[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["title","note","spaces","seller","price","needs"],where)
+		var bag := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"spaces":c.whole(d,"spaces",where,1),"seller":"","price":0,"needs":{}}
+		if bag.spaces>MOST_SPACES:
+			c.say('%s: spaces can be at most %d, which is what the satchel shows.' % [where,MOST_SPACES])
+		if catalogue.has(id):
+			c.say('%s: an item already has this id. Give the bag another.' % where)
+		if id!=out.first_bag:
+			bag.seller = c.text(d,"seller",where)
+			if residents and bag.seller and not residents.has(bag.seller):
+				c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,bag.seller,c.guess(bag.seller,residents.keys())])
+			bag.price = c.whole(d,"price",where,0)
+			var needs: Dictionary = c.group(d,"needs",where) if d.has("needs") else {}
+			for item in needs:
+				bag.needs[item] = c.whole(needs,item,where+" needs",1)
+				if catalogue and catalogue.get(item,{}).get("slot","?")!="":
+					c.say('%s needs "%s", which is not a trade good in items.%s' % [where,item,c.guess(item,catalogue.keys())])
+		built[id] = bag
+	if source.get("bags") is Dictionary and not built.has(out.first_bag):
+		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
+	out["bags"] = built
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
 	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")
@@ -794,6 +974,21 @@ class Checker:
 			wrong(where,key,"a group in { }",d[key])
 			return {}
 		return d[key]
+
+	# A list of spoken lines, each short enough for where it is shown.
+	func lines(d: Dictionary,key: String,where: String,longest: int,places: Dictionary) -> Array:
+		if missing(d,key,where):
+			return [""]
+		var v = d[key]
+		if not v is Array or v.is_empty() or v.any(func(line): return not line is String or line.strip_edges().is_empty()):
+			wrong(where,key,'a list of lines like ["Hello.", "You again."]',v)
+			return [""]
+		var out := []
+		for line in v:
+			if line.length()>longest:
+				say('%s %s: "%s…" is too long to fit. Keep it under %d letters.' % [where,key,line.left(24),longest])
+			out.append(fill(line,places,where+" "+key))
+		return out
 
 	# A group whose every value is text.
 	func texts(d: Dictionary,key: String,where: String) -> Dictionary:

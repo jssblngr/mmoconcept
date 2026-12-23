@@ -1,0 +1,63 @@
+shader_type spatial;
+render_mode cull_disabled, skip_vertex_transform;
+// Low plants on open ground (meadow.gd): the painted sprays, standing up to
+// face the camera, stirred by the wind and parted by whoever walks through.
+uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec3 walker = vec3(0., -1000., 0.);
+uniform float reach = 40.;
+// Creatures and dropped goods nearby: plants lie down round them so that
+// nothing worth seeing is hidden. xy east and south, z how wide.
+uniform vec4 low[16];
+varying vec2 world_xz;
+varying float height;
+#include "res://art/patches.gdshaderinc"
+#include "res://world/room.gdshaderinc"
+
+void vertex() {
+	vec3 root = MODEL_MATRIX[3].xyz;
+	float wide = length(MODEL_MATRIX[0].xyz);
+	float tall = length(MODEL_MATRIX[1].xyz);
+	world_xz = root.xz;
+	height = VERTEX.y;
+	vec3 right = normalize(vec3(INV_VIEW_MATRIX[0].x, 0., INV_VIEW_MATRIX[0].z));
+	vec3 up = normalize(vec3(0., 1., 0.) + INV_VIEW_MATRIX[1].xyz * .7);
+	// Shrink away at the edge of the scattered ground, so nothing pops in.
+	// The far ones go first here, later there, so the meadow thins out.
+	float ends = reach * mix(.5, 1., patch_hash(floor(root.xz * 9.)));
+	float keep = 1. - smoothstep(ends - 5., ends, distance(root.xz, walker.xz));
+	// Nothing stands over an open cellar, or on the lip cut away before it.
+	if (over_room(root, CAMERA_POSITION_WORLD)) keep = 0.;
+	float flat_ = 0.;
+	for (int i = 0; i < 16; i++) {
+		if (low[i].z > 0.) flat_ = max(flat_, 1. - smoothstep(low[i].z * .7, low[i].z, distance(root.xz, low[i].xy)));
+	}
+	tall *= 1. - .78 * flat_;
+	vec3 p = root + (right * VERTEX.x * wide + up * VERTEX.y * tall) * keep;
+	float bend = VERTEX.y * VERTEX.y * tall;
+	float gust = sin(TIME * 1.3 + root.x * .21 + root.z * .16) * .5 + .5;
+	p.x += bend * (.05 + .16 * gust) * sin(TIME * 2.6 + root.x * 1.7 + root.z * 1.3);
+	vec2 away = root.xz - walker.xz;
+	float push = (1. - smoothstep(.15, .85, length(away))) * step(abs(root.y - walker.y), 1.5);
+	p.xz += normalize(away + vec2(.001)) * push * VERTEX.y * .34;
+	p.y -= push * VERTEX.y * tall * .45;
+	// Some mirrored, so the same eight sprays do not repeat too plainly.
+	if (INSTANCE_CUSTOM.z < 0.) UV.x = 1. - UV.x;
+	UV = (UV * .98 + .01 + INSTANCE_CUSTOM.xy) / vec2(4., 2.);
+	VERTEX = (VIEW_MATRIX * vec4(p, 1.)).xyz;
+	// Lit like the ground it grows from.
+	NORMAL = normalize((VIEW_MATRIX * vec4(0., 1., 0., 0.)).xyz);
+}
+
+void fragment() {
+	vec4 ink = texture(atlas, UV, .1);
+	// Leaves sit in the turf's own range; petals stay bright above it.
+	float petal = smoothstep(-.02, .10, max(ink.b * 1.05, ink.r * .94) - ink.g);
+	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.78, 1.22, height) * mix(.40, .62, petal);
+	ALPHA = ink.a;
+	ALPHA_SCISSOR_THRESHOLD = .4;
+	ROUGHNESS = 1.;
+	SPECULAR = .1;
+	// Both faces of a spray look up. Without this the side toward the camera
+	// was lit from below: dark beside a torch, bright once the sun had set.
+	if (!FRONT_FACING) NORMAL = -NORMAL;
+}

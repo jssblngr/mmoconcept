@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://p35hr8v618vj0"]
+
+[ext_resource type="Script" path="res://world/pieces/cottage.gd" id="1_cottage"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_smoke"]
+
+[node name="ThatchedCottage" type="Node3D"]
+script = ExtResource("1_cottage")
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+
+[node name="_Ivy" type="MeshInstance3D" parent="."]
+
+[node name="_Smoke" type="MeshInstance3D" parent="."]
+position = Vector3(-4.42, 6.78, -0.2)
+script = ExtResource("2_smoke")
+bed = 0.55
+tongues = 0
+embers = 0
+smoke = 6

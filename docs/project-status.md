@@ -1,4 +1,127 @@
-# The Clearing · POC 0.42.3 · The Penobay Reach (Stage 1)
+# The Clearing · POC 0.47.0 · A new interface
+
+## 0.47 · A new interface · 22 December
+
+**Creator direction.** A better character screen, better inventory management, a satchel with a limit that a larger bag raises, a player list and a friends list. Redo the conversation window, which looked "a little sloppy/lazy". And Ommet "should be some crazy brain surgeon": residents are [eccentric, strange and unhinged on purpose](decisions.md#creator-direction-residents-are-unhinged-on-purpose).
+
+**Implemented for playtest** (`0.47.0`, protocol 20, tile check `3506b890a74a` unchanged, archive 12; host and players update together). It is on `main`.
+
+- **[One window, four pages](art/interface/pages.jpg).** Character, Satchel, Ledger and Travelers (shared play). They share one place, so nothing opens on top of anything else. Buttons at the lower right show their keys, how full the satchel is and how many friends are here.
+- **Character.** Your traveler, large and turnable, with a place for everything worn and carried, both hands included: sword, moonstone or torch. Choose a place to see what you own for it and put it on. Below is what you are learning and what you have learned, in words.
+- **Satchel.** Eight spaces. Five of one good share a space, and a garment takes a whole one. Tarn sells a canvas pack (14 spaces, 6 glints) and a hide pack (20 spaces, 12 glints and 4 hound hides). What doesn't fit stays on the ground. **Older saves lose nothing**: an overfull satchel keeps everything and only stops taking more.
+- **Setting goods down.** One or all of a kind. Anyone can pick them up for ninety seconds, which is also the first way to give a friend something.
+- **Travelers.** Who is online and your friends, here or away, with Share, Sense and Befriend beside them. A friend's arrival is announced. The list is private to your account and nobody is told they were added. It still shows only names and sharing.
+- **[Conversation](art/interface/conversation.jpg).** The resident's live portrait, their trade and what they say, then grouped choices with prices, icons and reasons. Number keys choose. Nib sells one or all at once.
+- **Ommet, brain surgeon.** New greeting, warnings, asides, white wool and a head mirror. What untraining does and costs is unchanged.
+- **Smaller things.** Refusals now say why. The icon library replaces the hand-drawn icons. A Credits page on the sign-in screen, because those icons ask for credit.
+
+![Before and after](art/interface/before-after.jpg)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Pull `main` in GitHub Desktop and press **F5**.
+2. Press **C**, **I** and **L** in turn, then the buttons at the lower right. On the character page choose **Shirt** and change it.
+3. Hunt rats in the malt yard, gather, and set some barley down from the satchel. Step away and pick it up again.
+4. Sell to Nib with the number keys and with **Sell all**. Buy a canvas pack from Tarn on the West Pier.
+5. With a friend online, press **O**. Befriend them, have them leave for over a minute and return.
+
+**Not tested here.** How the text and icons read on the Mac's screen, frame rate with the window open, and whether eight spaces feels right rather than annoying. [Checks](playtesting.md#047--a-new-interface) · [Decisions](decisions.md#047--a-new-interface).
+
+## 0.46 · Dark nights, the moon and a cave · 22 December
+
+**Creator direction.** Nights dark enough that a torch is often needed and the distance is hard to see. A moon that goes through its phases in 28 days, is recorded, and decides how dark the night is. A day of 100 real minutes. A cave near Pebblewick, nearly pitch black without a torch. A torch for either hand.
+
+**Implemented for playtest** (`0.46.0`, protocol 19, tile check `3506b890a74a`, archive 12; host and players update together). It is on `main`.
+
+- **Nights.** Under a [new moon](art/alive/night-new-moon.jpg) you see a few steps. Under a [full moon](art/alive/night-full-moon.jpg) you can walk without a torch. The distance goes with the moon: nothing past about 50 m from new moon to half, and a dim, open view under a full one. Days look as they did.
+- **The moon** takes 28 of the world's days to go round, a little under two real days. It rises, sets and is lit as its phase says. The server works it out from its clock, so everyone sees the same one and it survives a restart. At nightfall the log says what kind of night is coming.
+- **[The torch](art/alive/night-torch.jpg).** Everyone has one, old travellers included. **F** lights it or puts it out, **Shift+F** changes hands, or use the hand sockets in the satchel. In the left hand your sword stays out, but a Healer's moonstone is stowed. In the right hand the sword is put away. It never burns out, and other players see its light.
+- **The cave,** "the Wickless" for now, is north of Pebblewick: [four chambers](art/alive/cave-torch.jpg) in a loop, one way in, nobody living there yet. From the first step in, nothing outside can be seen. [Daylight or moonlight falls in at the mouth](art/alive/cave-mouth.jpg) and fades over the first several steps.
+- **Hands and wrists.** Hands now close round what they hold, and short sleeves no longer leave a gap at the wrist. The gap was there before the torch.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, the moon and how dark it is. **T** skips an hour ahead and **Y** moves to the moon's next phase (Shift for back).
+1. Pull `main` in GitHub Desktop and press **F5**. Press **T** until about 23, then **Y** a few times and watch the green go from full moon to new.
+2. At new moon, walk east out of the village's lights to about (1600, 3990) without a torch. Then press **F**.
+3. Follow the path from (1454, 4077) to the cave mouth at (1406, 4099). Go in without a torch, then with one.
+4. Turn round in the first chamber and look at the mouth. Try it by day, at full moon and at new moon.
+
+**Not tested here.** Frame rate on the M1 Air with a torch in hand, above all in the cave, where its shadows move all the time. How dark the darkest night looks on a real screen. [Checks](playtesting.md#046--dark-nights-the-moon-and-a-cave).
+
+## 0.45 · Rivers, surf and tides · 22 December
+
+**Creator direction.** "Update the water with fluid physics - fast moving rivers and surging ocean waves with changing tides." Then: "fix that dock/pier and remove the plane rectangle underneath the boards. Let's make it look like a real pier." And on the tide: the level should truly rise and fall, and be realistic enough to use for puzzles later.
+
+**Implemented for playtest** (`0.45.0`, protocol 18, tile check `0ddd6028b005`, archive 11; host and players update together). It is on `main`.
+
+- **Rivers.** The Wend and the Aroo [run at speeds worked out from their real banks](art/alive/wend-rapids.jpg): quick in the narrows (almost 4 m a second), slack where they widen. Fifteen boulders stand in the Wend, and the current splits and turns white round them.
+- **Surf.** Swell comes in from the west, slows, closes up and turns to face the beach, breaks, runs up the sand and drains back. Harbours and coves are calmer than open beaches.
+- **Tides.** [High at 3 and 15, low at 9 and 21](art/alive/tide-low-high.jpg) by the world's hour, so everyone sees the same tide. The whole surface rises and falls 0.57 m, which moves the shoreline about 6 m. Wet sand and a line of weed mark how far it came, and the boats at the pier rise and fall with it.
+- **The pier.** Rebuilt in timber: separate boards on beams, braced piles standing in the water, mooring posts, a rope, a ladder, and a landing across the end. The slab is gone. The boards stand 1.3 m above mean water, up from 0.55, and a gangway slopes down to the beach. The piles are dark and weedy as far as the tide reaches.
+- **A longer day.** 100 real minutes, up from 50, [as the creator decided](decisions.md#creator-decision-a-100-minute-day). The host's version sets it in shared play.
+- **Wading.** Travellers crossing a ford stand knee-deep and leave ripples.
+- **Water still stops you where it did.** The only new places to walk are the pier's landing and its gangway. The tide only covers sand that was already walkable, and it stays walkable. Currents and waves don't push anyone. The creator has since suggested that they should: [proposal](decisions.md#proposal-wading-against-the-current).
+- **Sound fits the current map** (added after 0.45.0, same version and protocol). The walled wind stays in Pebblewick, surf only where the sea is, a hammer rings in the Fighter's Yard by day, and mill rats squeak. Inside the Wickless the wind and birds stop. [Listening route, about 12 minutes](sound.md#mac-listening-route). The new fit has not been heard yet.
+
+**New healing sound (22 December, after 0.45.0).** The creator asked for the "weird bell sound" to go, and for something low, slow and eerie, "like something coming from a moon". Healing is now a [low moonstone hum](sound.md#choices-and-their-reasons) that opens and closes a little more than once a second, and raising the fallen is the same voice climbing an octave. Client sound only: version, protocol and tile check stay the same. To hear it: open `game/audio/audition.tscn`, press **F6** and click `care`, then `raise`; or heal yourself in play with **M**. It was measured, not heard, before it was handed over.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
+1. Pull `main` in GitHub Desktop and press **F5**. Walk up the pier from (1328, 3928) to its landing at (1289, 3928) and watch a few waves come in.
+2. Press **T** until it is about 9, look at the piles and the beach, then again at about 15.
+3. Walk east to the Wend at (2013, 3768) and follow the bank south past the boulders: (2022, 3664), then (2058, 3540).
+4. At about 19, stop on the [bluff at (1030, 4313)](art/alive/viewpoint-sunset.jpg) and look down at the cove.
+
+**Not tested here.** Frame rate on the M1 Air, above all beside the Wend, the dearest water to draw. Whether the pace of the waves and the river feels right. [Checks](playtesting.md#045--rivers-surf-and-tides).
+
+## 0.44.1 · Both lines of work together · 22 December
+
+The mayor's house and stacked floors (0.42.3, on `main`) and the living village (0.43 and 0.44, on `claude/beautiful-cerf-j6ya7j`) were built side by side. This version joined them, and was merged to `main` on 22 December.
+
+**Host and players update together:** `0.44.1`, protocol 17, tile check `d5b9e6882853`, archive 11. Saves from either line load.
+
+- The [mayor's house](art/alive/mayor-night.jpg) has lit windows, a porch lamp and a lamp on each floor after dark.
+- Its pale walls are drawn slightly darker, because the brighter 0.43 sun bleached them at noon.
+- Meadow plants clear away over the open cellar.
+- Residents belong to the street: they don't bump into, talk to or wait for anyone upstairs or in the cellar.
+
+**Mac playtest.** Do the 0.44 route below, then the [mayor's house check](playtesting.md#mayors-house) once by day and once at about 21.
+
+## 0.44 · Firelight and cliffs · 22 December
+
+**Creator direction.** Dress a cottage, build the cliff edges, and make fire that moves and gives light, for both campfires and torches.
+
+**Implemented for playtest** (`0.44.0`, protocol 16, tile check `5fb425de4e75`, archive 11; host and players update together):
+
+- **Fire.** Flames, embers and smoke move. Campfires, [torches](art/alive/torch-lane.jpg) and the tavern hearth light what is round them, and the light flickers. The nearest fire throws moving shadows after dark. Eleven torches stand along Pebblewick's lanes and one hangs at Vey's door. They are lit one by one at dusk and go out at dawn.
+- **Vey's cottage.** The weaver's house south of the green has a [timber frame, thatch, shutters, flower boxes, ivy and a smoking chimney](art/alive/vey-cottage.jpg). A loom stands under its lean-to and dyed cloth moves on a line. Walls, windows and lean-to are settings, so the same kit can dress other houses.
+- **Cliffs.** Rock walls, coves, fallen blocks and sea stacks at the three viewpoints. The edge stops you: nobody falls. You can walk out along both northern headlands. The beaches beneath them are for looking at, not reaching. Two small dens that stood on the viewpoints are gone and one crab den moved, so the Reach has 343 creatures in 178 dens.
+- **Two faults of 0.43 fixed.** Meadow plants were lit from below, so they stayed dark beside a fire. The camera stayed partly raised while walking and fighting on the highest ground; it now rises less when walking and never in a fight.
+
+**Mac playtest route (about 10 minutes, solo).** **F3** shows your position, **T** skips an hour ahead and **Shift+T** goes back.
+1. Pull this branch in GitHub Desktop and press **F5**. From the font, walk south to Vey's cottage at (1430, 3882) by day.
+2. Press **T** until it is about 21. Walk round the torches, then east to Bram's fire at (1474, 3894). Walk round it and watch your shadow.
+3. Set about 19. Walk north-west to the [bluff at (1030, 4313)](art/alive/viewpoint-sunset.jpg). Stop at the edge, wait a second, then try to walk off it.
+4. If you have time, the [north cliff](art/alive/cliff-last-light.jpg) is at (907, 5157) and the [south bluff](art/alive/south-bluff-sunset.jpg) at (1033, 1994).
+
+**Not tested here.** Frame rate on the M1 Air, above all at night beside a fire, where shadows roughly double what is drawn. How the edge feels to walk along. [Checks](playtesting.md#044--firelight-and-cliffs).
+
+## 0.43 · A living Pebblewick · 22 December
+
+**Creator direction.** Make the world feel more alive without copying any particular game: conversations that vary, possibly with AI, residents who move, and day and night. Review how the world looks beside the new characters. Keep the fixed camera unless a free one would clearly help.
+
+**Implemented for playtest** (`0.43.0`, protocol 15, tile check `00a3fa8a6659`, archive 11; host and players update together):
+
+- **Day and night.** A day lasts 100 minutes (50 until 22 December). The server keeps the hour. Lamps, fires and windows light at dusk. Nights stayed bright enough to play until 0.46.
+- **Residents with a day.** Twenty-two of the 23 residents keep hours. In the village they walk between places; the outlying ones potter near home. They stop for travellers, gather in the evening and talk among themselves. Sella never leaves the font.
+- **Conversation that varies.** More than 300 new lines depend on the hour, your health, how well they know you and recent events. Nothing repeats until a resident runs out. Directions to teachers and trials are unchanged.
+- **Questions in your own words (optional AI).** Off unless the host turns it on. It can't teach, sell or give anything. [Setting it up](host-guide.md#open-questions-optional).
+- **The look.** Meadow, clear path edges, moving water, leafy trees, a working sky, and views that open at cliff edges. [Look review](look-review.md).
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Pull this branch in GitHub Desktop and press **F5**. Walk the green. **T** skips an hour ahead and **Shift+T** goes back.
+2. Watch the village at 8, 12 and 20. Greet the same person three times.
+3. At 21, visit [Bram's fire](art/alive/camp-night.jpg), then the tavern.
+4. Set the hour to about 19. Walk north-west to the bluff at (1060, 4300), stop at the edge and wait a second. **F3** shows your position.
+
+**Not tested here.** Frame rate on the M1 Air, a real AI service, and how any of it feels. [Checks](playtesting.md#043--a-living-pebblewick).
 
 ## 0.42.3 · Three floors in Pebblewick
 
@@ -6,15 +129,17 @@
 
 **First walk.** Take the northwest lane from the Font past the notice board to the [mayor’s house](art/penobay/mayor_lane.jpg). In the [hall](art/penobay/mayor_hall.jpg), walk behind the benches. Take the [west stairs](art/penobay/mayor_stairs.jpg) to the [study](art/penobay/mayor_study.jpg) and come back the same way. Take the east stairs down to the [cellar](art/penobay/mayor_cellar.jpg). Try standing in the centre of each room while a friend stays on the runner below or above you.
 
-Host and clients need 0.42.3 together (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
+Built as 0.42.3 (protocol 15, map `dec3e23262db`). Archive 11 saves still work. [Building rules](workshop.md#walk-in-buildings) · [Checks and Mac playtest](playtesting.md#mayors-house)
 
-## Painted travellers · second pass awaiting creator review
+## Painted travellers · second pass, combined with 0.47
 
 Fourteen new [painted characters](art/painted-cast.jpg), including the first Fen, are available as a solo preview. Press **N** in solo play to step through them, or run `sh tools/character-studio.sh`. They have fixed outfits and stay out of saves and shared play. [How they work and known flaws](traveler.md#painted-travellers--solo-preview) · [Checks](playtesting.md#painted-travellers).
 
 **Feedback, 22 December 2026.** “Works.” Jesse said they look good. Accepted as “a solid pass”. The creator then asked for a second pass on clothing, hoods and small flaws before merging.
 
-**Second pass.** Nine capes now move with weight and eight figures have a [raised hood](art/painted-hoods.jpg) on **H**. The approved models are otherwise unchanged apart from paint repairs on four of them.
+**Second pass.** Nine capes now move with weight and eight figures have a [raised hood](art/painted-hoods.jpg) on **H**. The approved models are otherwise unchanged apart from paint repairs on four of them. Jesse reported on 22 December that it works.
+
+**With 0.47.** All fourteen can hold the [torch](art/painted-torches.jpg) in either hand. A cloak seen from behind is close to a silhouette on a dark night, as on the standard bodies.
 
 Still open: the creator's view of the cloth, frame pacing on the M1 Air, the small flaws listed with the models, and whether outfits stay fixed or become wardrobe pieces.
 

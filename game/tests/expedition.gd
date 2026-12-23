@@ -138,9 +138,9 @@ func run():
 	check(scene.bearing().contains("the Wend"),"bearings")
 	scene.survey(true)
 	scene.present(Vector2.ZERO,world.DT)
-	check(not scene.hud.visible and not scene.bag_button.visible,"survey")
+	check(not scene.hud.visible and not scene.dock.visible,"survey")
 	scene.survey(false)
-	check(scene.hud.visible and scene.bag_button.visible,"restore HUD")
+	check(scene.hud.visible and scene.dock.visible,"restore HUD")
 	# Away from the crossings the Wend is solid: walking east at it from ten
 	# metres out stops on the bank (the old map tested its channel).
 	for y in [420.0,520.0,700.0]:

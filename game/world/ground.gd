@@ -346,6 +346,15 @@ static func texture(kinds: PackedByteArray) -> ImageTexture:
 		data[k] = kinds[k]*40
 	return ImageTexture.create_from_image(Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data))
 
+# How the water moves (tools/penobay/water.py). A world without the picture
+# gets still ponds wherever water is painted.
+static func water_map() -> Texture2D:
+	if ResourceLoader.exists("res://world/water.png"):
+		return load("res://world/water.png")
+	var still := Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
+	still.set_pixel(0,0,Color8(128,128,0,128))
+	return ImageTexture.create_from_image(still)
+
 static var _material: ShaderMaterial
 
 static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
@@ -354,6 +363,7 @@ static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
 		_material.shader = load("res://world/ground.gdshader")
 		_material.set_shader_parameter("causeway",load("res://art/causeway.png"))
 		_material.set_shader_parameter("grain",load("res://world/grain.tres"))
+		_material.set_shader_parameter("water_map",water_map())
 	var mat := _material.duplicate() as ShaderMaterial
 	mat.set_shader_parameter("kinds",texture(kinds))
 	mat.set_shader_parameter("dim",dim)

@@ -14,10 +14,11 @@ Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props
 
 | Folder in `game/props` | Props |
 |---|---|
-| `buildings/` | `cottage_a`–`c`, `tavern`, `smithy`, `shrine_gazebo`, `sawmill`, `cabin_log`, `stilt_hut`, `watchtower`, `palisade_wall`, `palisade_gate`, `palisade_tower` |
+| `buildings/` | `cottage_a`–`c`, `thatched_cottage` (0.44), `tavern`, `smithy`, `shrine_gazebo`, `sawmill`, `cabin_log`, `stilt_hut`, `watchtower`, `palisade_wall`, `palisade_gate`, `palisade_tower` |
 | `coastal/` | `pier_section`, `pier_planks`, `rowboat_a`, `rowboat_b`, `fish_rack`, `bridge_wood`, `bridge_stone` |
-| `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
-| `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound` |
+| `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `lit_campfire`, `torch`, `wall_torch`, `loom`, `drying_line` (last four 0.44), `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
+| `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound`, `crags` (0.44, laid by the world generator) |
+| `caves/` | `wickless` (0.46, a cave you walk into, built in code; keep it unturned) |
 | `wood/` | `stump_a`, `stump_b`, `stump_tall`, `log_thin`, `log_fallen`, `log_stack`, `branches`, `axe_a`, `axe_b`, `hammer` |
 | `trees/` (beside `pine`, `fir`) | `spruce_a`, `spruce_b`, `spruce_c`, `birch_a` |
 | `plants/` | `fern_a`, `fern_b`, `fern_c`, `grass_clump_a`, `shrub_a`, `shrub_b`, `seed_spikes`, `dandelions`, `celandine`, `marsh_reeds`, `lily_pad` |
@@ -26,6 +27,8 @@ Status: **87 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props
 Each prop is a workshop scene, `game/props/<group>/<name>.tscn`: a `world/prop.gd` node (the same script as `rocks/boulder.tscn`) holding the model from `game/art/props/<group>/<name>.glb`. The model and its one base-colour texture (`<name>_base.webp`) live under `game/art` because the workshop lists every model it finds under `game/props` as a prop of its own. Units are metres at real scale, +Y up, the origin at ground level in the middle of the prop. Every model has one material: roughness 1, no metal, no normal map; plants and trees are double-sided.
 
 The shelf's `boulder` is now `rocks/pitted_boulder`, because the workshop already has a `rocks/boulder`. The coast pieces joined `rocks/`, the shelf's dock pieces are `goods/`.
+
+Props marked 0.44 or 0.46 are built in code by the scripts in `game/world/pieces` and are original project work. They have no model file.
 
 ## Using them
 

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4v3w1ck1es50"]
+
+[ext_resource type="Script" path="res://world/pieces/cave.gd" id="1_cave"]
+
+[node name="Wickless" type="Node3D"]
+script = ExtResource("1_cave")

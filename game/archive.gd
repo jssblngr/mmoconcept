@@ -2,6 +2,9 @@ extends RefCounted
 
 const Training = preload("res://training.gd")
 
+# The newest record this game writes and reads. Anything later is left alone.
+const NEWEST := 12
+
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
 		return false
@@ -62,29 +65,38 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
 		if d.get("profession")!="Healer" and ("white" in d.bag or d.worn.get("Shirt")=="white"):
 			return false
+		# Two hands, from version 12.
+		if d.version>=12:
+			slots.append_array(["Left","Right"])
+			if d.worn.get("Left") and d.worn.get("Left")==d.worn.get("Right"):
+				return false
 	if d.has("body") and not d.body is String:
+		return false
+	# The larger bag (0.47). Missing means the one everyone starts with. How
+	# full it is never makes a save invalid.
+	if d.has("pack") and not d.pack is String:
 		return false
 	if not count(d.get("practice")) or d.worn.size()!=slots.size():
 		return false
 	for slot in slots:
 		var id = d.worn.get(slot)
-		if id!="" and (not items.has(id) or items[id].slot!=slot):
+		if id!="" and (not items.has(id) or items[id].slot!=("Hand" if slot in ["Left","Right"] else slot)):
 			return false
 	for id in d.bag:
 		var n = d.bag[id]
 		if not items.has(id) or not count(n) or n<1:
 			return false
-		if items[id].slot and (items[id].slot not in slots or n>1 or d.worn.values().has(id)):
+		if items[id].slot and ((items[id].slot not in slots and not (items[id].slot=="Hand" and "Left" in slots)) or n>1 or d.worn.values().has(id)):
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -144,7 +156,7 @@ func read(path,items,subjects):
 		if parser.parse(FileAccess.get_file_as_string(path+suffix))!=OK:
 			continue
 		var d = parser.data
-		if d is Dictionary and d.get("version",0) is float and d.version>11:
+		if d is Dictionary and d.get("version",0) is float and d.version>NEWEST:
 			return null
 		if valid(d,items,subjects):
 			if suffix==".new":

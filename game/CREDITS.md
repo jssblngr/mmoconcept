@@ -134,7 +134,8 @@ and recoloured by tools/props.py; every change is listed in tools/props_sources.
 
 Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 and need no attribution. Trimmed, filtered, levelled and encoded as Ogg Vorbis
-by tools/sounds.py; per-sound changes are in game/audio/sounds.json.
+by tools/sounds.py; per-sound changes are in game/audio/sounds.json. The two
+moonstone sounds (care, raise) are synthesised for this game and use no recording.
 
 | Source | Author | Sounds |
 | --- | --- | --- |
@@ -148,7 +149,6 @@ by tools/sounds.py; per-sound changes are in game/audio/sounds.json.
 | [Squeaky Rat](https://opengameart.org/content/squeaky-rat) | qubodup, from Zabuhailo and moneykube (freesound, CC0) | rat_die, rat_hurt |
 | [80 CC0 creature SFX](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | bristle_bite, bristle_stir |
 | [80 CC0 creture SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2) | rubberduck | bristle_die |
-| [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) | PWL | care, raise |
 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 

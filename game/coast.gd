@@ -34,7 +34,9 @@ var save_path := ""
 var action := Button.new()
 var mend := Button.new()
 var stone := Button.new()
-var bag_button := Button.new()
+var dock := preload("res://dock.gd").new()
+var placing := 0.0   # shared play: what was just set down is about to appear
+var burden := 0      # spaces in use when last looked at
 
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
@@ -56,6 +58,17 @@ var net
 var stream
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
+# The hour (0.43): solo play keeps it here; online the server sends it.
+var clock := preload("res://clock.gd").new()
+var light        # daylight.gd, follows the hour. Not on the server.
+var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
+var meadow       # meadow.gd, plants underfoot. Not on the server.
+var sea          # sea.gd, tide, swell and what floats. Not on the server.
+# The residents' day (0.43): solo play runs it; a client only holds the
+# places the server sends. The server has its own (world.gd).
+var folk
+var muse         # muse.gd, open questions in solo play. Online the server asks.
+var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The region marker the development jump last went to.
 var jumped := -1
 
@@ -72,6 +85,9 @@ func _ready():
 	elif "client" in args:
 		net = preload("res://shared.gd").new()
 		net.name = "Shared"
+	# A scene built by a test keeps the clock's calm afternoon.
+	if not net and get_tree().current_scene==self:
+		clock.start(args+OS.get_cmdline_args())
 	# The world steps 60 times a second, but screens draw at their own rate
 	# (70-80 on the creator's Mac), so a step could show for two frames and
 	# look like a stutter. Players draw between the last two steps; the camera
@@ -90,6 +106,20 @@ func _ready():
 	lagoon = Lagoon.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
+		folk = preload("res://folk.gd").new(motion)
+		if not net and get_tree().current_scene==self:
+			folk.start(clock.hour)
+		murmurs = preload("res://murmurs.gd").new()
+		add_child(murmurs)
+		murmurs.build(self)
+		if not net and get_tree().current_scene==self:
+			muse = preload("res://muse.gd").new()
+			add_child(muse)
+			muse.report = func(line): push_warning(line)
+			muse.configure("user://"+muse.FILE)
+			talk.asking = muse.enabled
+			if muse.problem:
+				push_warning(muse.problem)
 		lagoon_view = preload("res://lagoon_view.gd").new()
 		add_child(lagoon_view)
 		lagoon_view.build(motion.map,land)
@@ -127,12 +157,24 @@ func _ready():
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	camera.fov = 25.0
-	preload("res://daylight.gd").build(self,camera)
+	light = preload("res://daylight.gd").kindle(self,camera)
 	if not serving:
 		vista = preload("res://vista.gd").new()
 		vista.name = "Vista"
 		add_child(vista)
 		vista.build(self)
+		lamps = preload("res://lamps.gd").new()
+		lamps.name = "Lamps"
+		add_child(lamps)
+		lamps.build(self)
+		sea = preload("res://sea.gd").new()
+		sea.name = "Sea"
+		add_child(sea)
+		sea.build(self)
+		meadow = preload("res://meadow.gd").new()
+		meadow.name = "Meadow"
+		add_child(meadow)
+		meadow.build(self)
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -146,6 +188,7 @@ func _ready():
 	fight.defeated.connect(reward)
 	add_child(talk)
 	talk.choose.connect(respond)
+	talk.asked.connect(wonder)
 	talk.hidden.connect(func():
 		book.reviewing = ""
 		if net and net.online:
@@ -154,7 +197,15 @@ func _ready():
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
+	panel.request_hold.connect(take_torch)
 	panel.dismissed.connect(panel.toggle)
+	panel.request_drop.connect(set_down)
+	panel.request_stone.connect(toggle_stone)
+	add_child(dock)
+	dock.build(self)
+	dock.open.connect(open_page)
+	panel.visibility_changed.connect(dock.queue_redraw)
+	panel.turned.connect(dock.queue_redraw)
 	book.bind(fight)
 	if not net and get_tree().current_scene == self:
 		save_path = Wardrobe.SAVE
@@ -174,7 +225,7 @@ func _ready():
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
-	for button in [action,bag_button,mend,stone]:
+	for button in [action,mend,stone]:
 		add_child(button)
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_color_override("font_color",hud.PAPER)
@@ -186,20 +237,16 @@ func _ready():
 			edge.set_border_width_all(1)
 			edge.set_corner_radius_all(6)
 			button.add_theme_stylebox_override(style,edge)
-	mend.position = Vector2(174,125)
+	mend.position = Vector2(20,125)
 	mend.size = Vector2(126,32)
 	mend.tooltip_text = "M · Mend until well or toggle off. Both heals together double Health drain."
 	mend.pressed.connect(mend_self)
-	stone.position = Vector2(306,125)
+	stone.position = Vector2(152,125)
 	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
 	stone.size = Vector2(154,32)
 	stone.pressed.connect(toggle_stone)
 	mend.hide()
 	stone.hide()
-	bag_button.text = "I   ·   Satchel"
-	bag_button.position = Vector2(20,93)
-	bag_button.size = Vector2(142,32)
-	bag_button.pressed.connect(open_bag)
 	action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	action.size = Vector2(300,36)
 	action.position -= Vector2(150,100)
@@ -221,12 +268,37 @@ func mend_self():
 		fight.care.self_care(book,enabled)
 
 func toggle_stone():
+	if book.profession!="Healer" or fight.player.health<=0:
+		return
 	stop()
 	if net:
 		net.send("stone","","off" if book.stone else "on")
 	else:
-		book.stone = not book.stone
+		book.show_stone(not book.stone)
 		refresh()
+		persist()
+
+# F lights the torch or puts it out; with Shift it goes to the other hand. The
+# server decides online, as it does for clothes.
+func toggle_torch(other: bool):
+	if fight.player.health<=0:
+		return
+	var now: String = book.holding(book.TORCH)
+	var hand: String = book.free_hand() if now=="" else ""
+	if other:
+		hand = "Right" if now=="Left" else "Left" if now=="Right" else "Right" if hand=="Left" else "Left"
+	take_torch(hand)
+
+func take_torch(hand: String):
+	if net:
+		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
+		return
+	var ready_: bool = book.stone
+	if book.hold(book.TORCH,hand):
+		if ready_ and not book.stone:
+			stop()
+		refresh()
+		fight.log_event(book.torch_line())
 		persist()
 
 func stop():
@@ -251,6 +323,14 @@ func _unhandled_input(event):
 	if net and not net.online:
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
+	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and panel.typing() else null
+	if writing:
+		if event is InputEventKey:
+			if event.pressed and event.keycode==KEY_ESCAPE:
+				writing.release_focus()
+			return
+		if event is InputEventMouseButton and event.pressed:
+			writing.release_focus()
 	if typing and not event is InputEventMouseButton:
 		return
 	if event is InputEventMouseButton and event.pressed:
@@ -282,8 +362,10 @@ func _unhandled_input(event):
 				stop()
 				if panel.visible:
 					panel.toggle()
-			KEY_I: open_bag()
-			KEY_L: open_bag(true)
+			KEY_I: open_page("satchel")
+			KEY_L: open_page("ledger")
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
+				talk.pick(event.keycode-KEY_0)
 			KEY_M: mend_self()
 			KEY_E: interact()
 			KEY_V:
@@ -291,6 +373,9 @@ func _unhandled_input(event):
 				view_index = (view_index+1)%VIEWS.size()
 				camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 				sync_view()
+			KEY_F:
+				if not event.is_command_or_control_pressed():
+					toggle_torch(event.shift_pressed)
 			KEY_F3: debug = not debug
 			KEY_F4: survey(not surveying)
 			KEY_H:
@@ -304,7 +389,11 @@ func _unhandled_input(event):
 					hero.preview_hood(raised)
 					panel.actor.preview_hood(raised)
 			KEY_C:
-				if not net and hero.paired_preview():
+				if event.is_command_or_control_pressed():
+					return
+				if not event.shift_pressed:
+					open_page("character")
+				elif not net and hero.paired_preview():
 					hero.cycle_cloak_cut()
 					panel.actor.cycle_cloak_cut()
 					var pair: Array = hero.cloak_pair()
@@ -333,10 +422,10 @@ func _unhandled_input(event):
 							"Tide • G sword • H hood","Tide human • equipped gear",
 							"Zo • G sword • H hood","Zo • equipped gear",
 							"Thoom • G sword • H hood","Thoom • equipped gear",
-							"Male Elf • C cloak • G sword • H hood","Male Elf • equipped gear • C cloak",
-							"Female Elf • C cloak • G sword • H hood","Female Elf • equipped gear • C cloak",
-							"Male Dwarf • C cloak • G sword • H hood","Male Dwarf • equipped gear • C cloak",
-							"Female Dwarf • C cloak • G sword • H hood","Female Dwarf • equipped gear • C cloak",
+							"Male Elf • Shift+C cloak • G sword • H hood","Male Elf • equipped gear • Shift+C cloak",
+							"Female Elf • Shift+C cloak • G sword • H hood","Female Elf • equipped gear • Shift+C cloak",
+							"Male Dwarf • Shift+C cloak • G sword • H hood","Male Dwarf • equipped gear • Shift+C cloak",
+							"Female Dwarf • Shift+C cloak • G sword • H hood","Female Dwarf • equipped gear • Shift+C cloak",
 							"Female Zo • G sword • H hood","Female Zo • equipped gear",
 							"Female Thoom • G sword • H hood","Female Thoom • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
@@ -361,6 +450,16 @@ func _unhandled_input(event):
 				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
+			KEY_T:
+				# Development, solo only: an hour on, or with Shift an hour back.
+				if not net and not event.is_command_or_control_pressed():
+					clock.skip(-1.0 if event.shift_pressed else 1.0)
+					fight.log_event("Development · %s, %s" % [clock.describe(clock.hour).capitalize(),clock.phase(clock.moon)])
+			KEY_Y:
+				# Development, solo only: on to the moon's next phase, or back.
+				if not net and not event.is_command_or_control_pressed():
+					clock.next_phase(event.shift_pressed)
+					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
 			KEY_F9:
 				# Development, solo only: to the next named region.
 				if not net:
@@ -369,8 +468,7 @@ func _unhandled_input(event):
 				if net:
 					net.return_to_select()
 			KEY_O:
-				if net:
-					net.roster.toggle()
+				open_page("travelers")
 			KEY_S, KEY_U:
 				if net and not event.is_command_or_control_pressed():
 					if net.selected:
@@ -432,7 +530,7 @@ func jump(region: String):
 func survey(enabled: bool):
 	surveying = enabled
 	hud.visible = not enabled
-	bag_button.visible = not enabled
+	dock.visible = not enabled
 	if net:
 		net.lobby.visible = not enabled
 	if enabled:
@@ -496,7 +594,38 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 	tide(heading,dt)
+	live(dt)
 	present(motion.point-before,dt)
+
+# Solo: the residents go about their day, and stop for whoever speaks.
+func live(dt: float):
+	if not folk or not folk.active:
+		return
+	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 and motion.storey==0 else [],{talk.speaker:motion.point} if talk.visible else {})
+	for line in folk.said:
+		murmurs.say(line[0],line[1])
+	folk.said.clear()
+
+# Online: where the server says the residents near us are. One who should be
+# in sight here but was not sent has gone somewhere out of sight.
+func settle_folk(rows: Array):
+	var seen := {}
+	motion.bodies.clear()
+	for r in rows:
+		var person: Dictionary = Residents.PEOPLE.get(r[0],{})
+		if person.is_empty():
+			continue
+		seen[r[0]] = true
+		person.place = r[1]
+		person.heading = r[2]
+		person.walking = r[3]
+		person.solid = r[4]
+		if r[4]:
+			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
+	for id in Residents.PEOPLE:
+		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
+			Residents.PEOPLE[id].place = folk.AWAY
+			Residents.PEOPLE[id].walking = false
 
 # Solo: the hero (and the development helper) at the lagoon.
 func tide(heading: Vector2,dt: float):
@@ -578,6 +707,7 @@ func present(travel: Vector2, dt: float):
 	if debug:
 		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
 		info.text += "    Floor %d" % motion.storey
+		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
 			info.text += "    Above the land around %.1f m" % vista.prominence
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and fight.player.health>0
@@ -593,7 +723,12 @@ func sync_view():
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
-	var spot := Vector3(point.x,motion.height_at(point),-point.y)
+	var ground: float = motion.height_at(point)
+	var spot := Vector3(point.x,ground,-point.y)
+	if sea and motion.storey==0:
+		# Up with the water where a known way crosses it (sea.gd).
+		spot.y += sea.footing(point,ground)
+		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	hero.position = spot
 	if jumped:
@@ -601,8 +736,26 @@ func sync_view():
 		hero.reset_physics_interpolation()
 	place_camera(hero.position)
 
+# A word as the last light goes, so a dark night is no surprise.
+const NIGHTFALL := 20.4
+var told_hour := -1.0
+
+func tell_nightfall():
+	var before := told_hour
+	told_hour = clock.hour
+	if before>=0 and before<NIGHTFALL and clock.hour>=NIGHTFALL and clock.hour-before<.5 and DisplayServer.get_name()!="headless":
+		fight.log_event(nightfall())
+
+func nightfall() -> String:
+	var line: String = clock.nightfall(clock.moon)
+	if book.holding(book.TORCH)=="" and clock.gloom(22.0,clock.moon)>.4:
+		line += " F lights your torch."
+	return line
+
 func place_camera(focus: Vector3):
 	var back := zoom * .5 / tan(deg_to_rad(camera.fov * .5))
+	if light:
+		light.back = back*(vista.pull() if vista and vista.lift>0 else 1.0)
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
@@ -614,6 +767,22 @@ func place_camera(focus: Vector3):
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
+	if light and not (net and net.name=="Host"):
+		if not net:
+			clock.advance()
+		light.moon = clock.moon
+		tell_nightfall()
+		var roof := 0.0
+		if stream:
+			for deep in stream.roofs.values():
+				roof = maxf(roof,deep)
+		light.shelter = move_toward(light.shelter,roof,dt*1.5)
+		lamps.shelter = light.shelter
+		light.advance(clock.hour,dt)
+		lamps.gloom = light.now.get("gloom",0.0)
+		lamps.advance(clock.hour,hero.position,dt)
+		meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+		sea.advance(clock.hour,dt)
 	if vista:
 		var at: Vector2 = motion.point
 		if net and net.get("prediction"):
@@ -635,7 +804,15 @@ func refresh():
 		play_as(book.body)
 	hero.show_stone(book.stone)
 	hero.outfit_from(book)
+	hero.show_torch(book.holding(book.TORCH))
 	panel.refresh(book)
+	dock.queue_redraw()
+	# Room again: what was left behind may be worth another try.
+	if book.used()<burden and book.used()<book.spaces():
+		for b in bundles:
+			if not b.mine:
+				b.passed = false
+	burden = book.used()
 
 func persist():
 	save_clock = 0
@@ -658,13 +835,22 @@ func manage_lesson(skill: String,verb: String):
 		refresh()
 		persist()
 
-func open_bag(training:=false):
+# The traveller's window (satchel.gd). The page already showing closes it.
+func open_page(page: String):
+	if page not in panel.tabs():
+		return
 	survey(false)
 	talk.hide()
-	stop()
-	if panel.visible and panel.ledger!=training:
+	# Looking for a friend need not break your stride.
+	if page!="travelers":
+		stop()
+	if panel.visible and panel.page==page:
 		panel.toggle()
-	panel.toggle(training)
+	else:
+		panel.open(page)
+
+func open_bag(training:=false):
+	open_page("ledger" if training else "satchel")
 
 func reset(wipe: bool):
 	talk.hide()
@@ -723,27 +909,76 @@ func mark_bundle(point,items):
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.6,Vector3(.12,.12,.12),"ffe890")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0})
+	bundles.append({"marker":marker,"point":point,"items":items,"life":90.0,"mine":false,"passed":false})
 
 func nearby_resident() -> String:
 	return Residents.nearest(motion.point) if motion.storey==0 else ""
 
+# Still near enough to whoever is speaking, though they may shift about.
+func in_talk(id: String) -> bool:
+	return motion.storey==0 and Residents.within(motion.point,id)
+
 func nearby(b) -> bool:
 	return motion.storey==0 and motion.point.distance_to(b.point)<4.75
 
+# A pile here that has not been tried since there was last room for it. One
+# that was, or that you set down yourself, waits behind anything else E does.
+func waiting(b) -> bool:
+	return nearby(b) and not b.passed
+
 func collect():
 	var haul := {}
+	var full := false
 	for b in bundles.duplicate():
 		if nearby(b):
-			for id in b.items:
-				book.add(id)
-				haul[id] = haul.get(id,0)+1
-			b.marker.queue_free()
-			bundles.erase(b)
+			var got: Dictionary = book.gather(b.items)
+			for id in got.taken:
+				haul[id] = haul.get(id,0)+got.taken[id]
+			full = full or got.left.any(func(id): return not book.room_for(id))
+			b.items = got.left
+			b.passed = true
+			if b.items.is_empty():
+				b.marker.queue_free()
+				bundles.erase(b)
 	for id in haul:
 		fight.log_event("+ %d  %s"%[haul[id],Wardrobe.ITEMS[id].title])
+	if full:
+		book.warn_full()
 	refresh()
 	persist()
+
+# Goods left on the ground: to make room, or for somebody else (world.gd).
+func set_down(id: String,every: bool):
+	if fight.player.health<=0:
+		return
+	if net:
+		placing = 1.5
+		net.send("drop",id,"all" if every else "one")
+		return
+	if motion.storey!=0:
+		fight.log_event("Set things down outside.")
+		return
+	var items: Array = book.set_down(id,every)
+	if items.is_empty():
+		return
+	stop()
+	var beside: Array = bundles.filter(func(b): return b.mine and b.point.distance_to(motion.point)<1.5)
+	if beside:
+		beside[0].items = beside[0].items+items
+		beside[0].life = 90.0
+	else:
+		mark_bundle(motion.point,items)
+		bundles.back().mine = true
+		bundles.back().passed = true
+	fight.log_event("Set down %d  %s" % [items.size(),Wardrobe.ITEMS[id].title])
+	refresh()
+	persist()
+
+# Online, a pile that appears underfoot just after setting something down.
+func placed(b: Dictionary):
+	if placing>0 and motion.point.distance_to(b.point)<1.2:
+		b.mine = true
+		b.passed = true
 
 func safe() -> bool:
 	return motion.storey==0 and motion.point.distance_to(World.FONT)<=World.REST and not threatened()
@@ -755,10 +990,12 @@ func interact():
 		stop()
 		if fight.player.health<=0:
 			net.send("return")
-		elif bundles.any(nearby):
-			net.send("gather")
 		elif talk.visible:
 			talk.hide()
+		elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident()):
+			net.send("gather")
+			for b in bundles:
+				b.passed = b.passed or nearby(b)
 		elif nearby_resident():
 			converse(nearby_resident())
 		else:
@@ -770,11 +1007,11 @@ func interact():
 		persist()
 		fight.engaged = null
 		present(Vector2.ZERO,0)
-	elif bundles.any(nearby):
-		stop()
-		collect()
 	elif talk.visible:
 		talk.hide()
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident()):
+		stop()
+		collect()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif safe() and fight.player.health<fight.player.vitality:
@@ -785,9 +1022,9 @@ func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
 
 func update_actions(dt: float):
+	placing = maxf(0,placing-dt)
 	hud.healer = book.profession=="Healer"
-	bag_button.position.y = 125 if hud.healer else 93
-	info.position.y = 208 if hud.healer else 132
+	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
 	mend.visible = stone.visible and book.stone
 	mend.text = "M · Stop" if fight.care.self_active else "M · Mend self"
@@ -795,20 +1032,24 @@ func update_actions(dt: float):
 	stone.text = "Stow stone" if book.stone else "Equip moonstone"
 	for b in bundles.duplicate():
 		b.life -= dt
+		if b.passed and not nearby(b):
+			b.passed = false
 		b.marker.get_child(2).position.y = .59+.082*sin(age*4)
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)
 	var id := nearby_resident()
-	if talk.visible and (id!=talk.speaker or fight.player.health<=0 or threatened()):
+	if talk.visible and (not in_talk(talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = "E    Return to the font"
-	elif bundles.any(nearby):
-		prompt = "E    Gather spoils nearby"
+	elif bundles.any(waiting):
+		prompt = "E    Gather what lies here"
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
+	elif bundles.any(nearby):
+		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
 	action.visible = prompt!="" and not talk.visible
@@ -833,11 +1074,11 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality}
 
 func respond(key: String):
 	var id := talk.speaker
-	if not talk.visible or key=="leave" or id!=nearby_resident() or threatened() or fight.player.health<=0:
+	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return
 	if net:
@@ -848,6 +1089,19 @@ func respond(key: String):
 	refresh()
 	persist()
 	talk.queue_redraw()
+
+# A question in the traveller's own words (muse.gd), where it is offered.
+func wonder(question: String):
+	var id := talk.speaker
+	question = preload("res://muse.gd").tidy(question)
+	if not question or not in_talk(id) or fight.player.health<=0:
+		return
+	if net:
+		net.send("ask",id,question)
+	elif muse:
+		muse.ask("",id,question,clock.hour,[],func(line):
+			if talk.visible and talk.speaker==id:
+				apply_answer({"message":line if line else Services.Voices.shrug(book,Services.chance)}))
 
 func apply_answer(result):
 	if result.has("review"):

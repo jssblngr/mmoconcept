@@ -374,3 +374,198 @@ Recorded with the asset libraries' merge into 0.40.1 (the creator approved the m
 4. The fixed camera hides a traveller on the far sides of a tower. Cut the near wall away, keep stairs on visible faces, or accept it?
 5. Should height matter in play later (seeing a den from above, creatures that tire uphill, a teacher only reachable by a climb)? Proposals only; none are built.
 6. Is the Lookout in a good place, or would you rather the first high place be somewhere with more below it (above the town, or on the coast)?
+
+## 0.43 · A living Pebblewick
+
+**Creator direction, as given.** Make the world feel more alive, starting with conversation that isn't the same every time (AI if possible), residents who move, and day and night. It needn't copy any particular MMORPG. Improve the world's look to match the characters. The fixed view is a choice, made for immersive settings with moments such as looking over a cliff to the north at the ocean and a sunset, and to keep chasing the mouse consistent and rewarding. Consider a full 3D camera only if it would improve those.
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **The camera stays fixed.** It opens at the edge of high ground when the traveller stops, and closes on moving or fighting. This answers question 3 of 0.41 for natural hills. [Reasons](look-review.md#the-camera).
+- **A 50-minute day** (100 since 22 December, [below](#creator-decision-a-100-minute-day)) kept by the server's own clock. It doesn't divide evenly into a real day, so friends who always meet at the same time see different hours. Nights were bright enough to fight in until 0.46.
+- **Hours change where people are, never whether you can progress.** Sella is always at the font. A resident who is walking stops when approached and stays while spoken to. No shop closes.
+- **Written lines first, AI second.** Every resident has their own written lines and the game is complete with them. AI answers are optional, off by default, paid for by the host and shown only to whoever asked. They can't change anything in the world.
+- **AI runs on the server only.** Players never hold the key. Travellers' names are not sent.
+
+**Questions for the creator.**
+1. ~~Is 50 minutes right, or should a day be longer so that dusk is rarer?~~ Answered: 100 minutes.
+2. Should some things happen only at certain hours, such as a night creature or a dawn catch at the pier? None do yet.
+3. Would you use AI answers in your own world? If not, more written lines are the better investment.
+4. Does the spyglass belong to Pathfinding? [Proposal](look-review.md#the-camera).
+
+## 0.44 · Firelight and cliffs
+
+**Creator direction, as given.** Dress a cottage, build the cliff edges, and make fire "actually moving fire" that acts "as a light source, for both campfires and torches".
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **Only the nearest fire throws shadows,** and only after dark. Each one that does draws its surroundings again, and the M1 Air should pay for that once.
+- **Torches burn only at night.** Campfires burn all day.
+- **Cliff edges stop you.** There is no falling and no fall damage. A drop that kills would make the best places in the world the ones to avoid.
+- **The best cliffs curl round a cove,** because the fixed camera shows only rock that faces south or east.
+- **The first dressed cottage is Vey's,** so the loom and dyed cloth say who lives there. It stands on the map's south cottage plot.
+- **The camera never lifts in a fight.** This keeps the ground under the pointer the same everywhere.
+
+**Questions for the creator.**
+1. Should the edge stop you, as now, or be a risk?
+2. Do the torches belong everywhere people live, or only in Pebblewick?
+
+## 0.45 · Rivers, surf and tides
+
+**Creator direction, as given.** "Update the water with fluid physics - fast moving rivers and surging ocean waves with changing tides."
+
+**Everything below is prototype tuning or an engineering choice,** open to change.
+
+- **Solved once, not simulated live.** [Why](technical-architecture.md#045--rivers-surf-and-tides).
+- **Two tides in each 100-minute day,** about 50 minutes from one high water to the next. High at 3 and 15, low at 9 and 21.
+- **The tide covers only sand you could already walk on,** and you still can. Nobody is cut off or trapped.
+- **The tide is a true level.** Still water stands at −0.45 m at low tide and +0.12 m at high, the same everywhere on the open coast, whatever the waves do. The pier's boards were raised to 1.3 m so that this can be seen.
+- **Moonpool has no tide or swell,** so its stones and spring stay easy to read.
+
+**Questions for the creator.**
+1. Should low tide open anything, such as the path to Ebbrock or a cave?
+2. Is the surf at Pebblewick's own beach too lively for a harbour?
+
+### Creator decision: a 100-minute day
+
+**Creator direction, 22 December.** 100 minutes, up from 50. The creator first took a suggested 75, then chose 100 while planning seasons and moon phases for a later session. The moon came [in 0.46](#046--dark-nights-the-moon-and-a-cave). Seasons are not designed yet.
+
+| | |
+| --- | --- |
+| World days in a real day | 14.4 |
+| One world hour | 4 min 10 s |
+| Full daylight, dusk, night | 44, 10 and 33 minutes |
+| Low tide to high | 25 minutes |
+| A 365-day year | about 25 real days |
+
+Regular meetings still find a different hour each time: nearly ten hours further on each evening, coming round again every fifth.
+
+**The cost is waiting.** A play session under 100 minutes may miss day or night altogether, and someone who just misses low tide waits up to 50 minutes. If that spoils a tide puzzle, give the tide its own quicker clock rather than shortening the day.
+
+**For a calendar.** The hour comes straight from the server's clock, so a date could too, with nothing to save. Changing the day's length later would then make the date jump, so settle the length before players live by a calendar.
+
+### Proposal: the tide in puzzles
+
+**Creator direction.** The level should truly rise and fall, and be realistic, because it may be used for puzzles.
+
+**What is ready.** The tide is worked out from the world's hour, which the server already keeps. A puzzle on the server can therefore know the exact level at any moment without trusting a player's machine: a door that floats, a cave that opens at low water, a boat that only clears a bar at high.
+
+**What is not.** Today the level is only drawn. It changes nothing about where anyone can stand, and the rise is modest for two reasons. The beach is flat, so a higher tide would run far up toward the village. And water stops walkers at its painted edge, so a lower one would bare sand that looks walkable and isn't.
+
+**Suggestion.** Do it together with wading, below. Once people may step into shallow water, shape the beaches and the sea bed as real slopes and let depth be the level minus the ground. The range could then grow to about 1.5 m. Try it first at one cove, away from the village.
+
+### Proposal: wading against the current
+
+**Creator idea, 22 December, not built.** Any player can walk into shallow water but is pushed back by the current. Those trained by the teacher of crossings can walk or swim through faster water.
+
+**Today.** Water stops everyone at its edge. Pathfinding, taught by Wick and more slowly by Seren, opens hidden strips: rank 1 for the ford at the Wend, rank 2 for the low-tide path.
+
+**Why it is better than what we have.** The river shows why you can't cross instead of simply stopping you. You can try, fail and see how close you came. It uses the same steering as everything else, and rank becomes something you feel.
+
+**What the river says.** Tried on paper with the solved current, walking straight across:
+
+| Where on the Wend | Width | Current, usual and quickest | At a run, 6.5 m/s | At a wade, 2.5 m/s |
+| --- | --- | --- | --- | --- |
+| Narrows, 3720 north | 36 m | 3.4, 3.9 m/s | 6 s, 19 m downstream | 14 s, 49 m |
+| Middle, 3270 north | 88 m | 1.3, 1.6 | 14 s, 17 m | 35 s, 44 m |
+| Slow reach, 3000 north | 126 m | 0.8, 1.1 | 19 s, 16 m | 50 s, 42 m |
+
+A push alone stops nobody: at a run anyone crosses anywhere. Three things together would make it work.
+
+1. **Wading is slow,** slower the deeper it gets.
+2. **Water faster than you can stand in takes your Balance.** At none you lose your footing and are carried to the nearest bank. No damage.
+3. **Training raises the current you can stand in.** Untrained, the edges only; then the slow reach, the middle, and at last the narrows. Swimming, for water too deep to stand in, could be a later lesson.
+
+**Risks.** Creatures don't enter water, so the shallows could become a safe place to fight from; wading could rule out attacking and healing. Slow, wide water must be deep in the middle, or patience replaces training and the bridge loses its purpose. The hidden fords must stay worth finding, as shallow bars that ask less of you. The server must own the push and the client must predict it, which makes this a movement change with its own version.
+
+**Smallest experiment.** The Wend only, from the narrows to the middle reach, with the three rules and two ranks. Ask whether being swept back feels fair and makes people want the lesson.
+
+## 0.46 · Dark nights, the moon and a cave
+
+**Creator decisions.**
+
+- Night is dark. It often needs a torch, and the distance is hard to see.
+- The moon takes 28 of the world's days to go round. Its phase is recorded and may affect the world, first of all how dark the night is: incredibly dark when new, bright enough to walk by when full.
+- A day lasts 100 real minutes ([more](#creator-decision-a-100-minute-day)).
+- A cave is nearly pitch black without a torch.
+- Nobody sees out of a cave. The outside goes black at the first step in.
+- No torch stands at a cave's mouth. What falls in is the light outside: daylight, moonlight, or on a new moon night the faintest hint.
+
+**Prototype tuning or engineering choices,** open to change.
+
+- **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
+- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies.
+- **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
+- **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
+- **A torch doesn't draw creatures** or change what they notice.
+- **The cave's name, the Wickless, is a placeholder.**
+
+**Questions for the creator.**
+1. Should a torch in the sword hand stop you striking, or make a weak strike of its own?
+2. What lives in the cave, and does it fear the light or come to it?
+3. What else should the moon do? Suggestions, none built: bigger tides at new and full moon, a creature or a herb that only appears at full moon, moonstones that hold more when the moon is full.
+
+## 0.47 · A new interface
+
+### Creator direction: residents are unhinged on purpose
+
+**22 December, as given.** "Ommnet should be some crazy brain surgeon. I know I keep encouraging all our npcs to be eccentric, strange, and unhinged. ...and that's intentional. :)"
+
+This holds for every resident, present and future, and for the optional AI voice.
+
+- Give each one a fixation of their own and let them be entirely sincere about it.
+- Strange, never cruel. They are fond of the traveller in their way.
+- The facts must survive the manner. A price, a permanent choice or a direction stays plain enough to act on.
+- Still in the world: no modern references, no jokes about games.
+
+**Ommet** is now "Brain surgeon, self-taught". The untraining itself is unchanged: 15 glints, the same growing share lost, the same two steps. His id in the files stays `unweaver`, because saves use it. The older residents have not been rewritten; most are milder than this, and could be turned up a few at a time.
+
+### What the creator asked for
+
+A better character screen, better inventory management, a limited inventory that a larger bag raises, "likely" a player list, a friends or social list, and a better conversation window. Other improvements were left open.
+
+A player list already existed under **O**. It opened over the satchel and hid part of it, and nothing on screen said it was there.
+
+### Prototype choices, open to change
+
+| Choice | Why | Where to change it |
+| --- | --- | --- |
+| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
+| The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
+| A bag replaces the last one | One decision at a time, no bags within bags | code |
+| A full bag never destroys anything | Old saves, pledges and gifts may overfill it. It then only stops gathering, buying and undressing. | code |
+| Goods can be set down, clothing can't | Makes room, and lets friends pass things on. Some clothing is only given once, and a pile vanishes after ninety seconds. | code |
+| Friends are one-way, private and kept by account | Nothing to accept or refuse, and nobody learns they were added or removed | code |
+| A friend's arrival is announced, their departure isn't | Good news only, and not repeated when a connection drops | code |
+| Learned skills are listed by name | The log already names each finished lesson. How far each has gone stays hidden. | code |
+| Library icons in place of the drawn ones | The two styles clash side by side ([comparison](icons-and-textures.md#do-the-two-styles-fit-together)). | `PICTURES` in vellum.gd |
+| **C** opens the character page | It is the usual key. The solo cloak preview moved to **Shift+C**. | code |
+
+### How soon the satchel fills
+
+Most creatures drop something about one time in four or five, and rats one time in eleven, so goods come slowly. The first plan, twelve spaces with ten to a space, would have taken about 470 creatures near town to fill. Nobody would have noticed a limit. With two spare garments carried, the middle of many simulated hunts:
+
+| Bag | Creatures near town | Every kind of creature |
+| --- | --- | --- |
+| Satchel, 8 spaces | 133 | 62 |
+| Canvas pack, 14 | 289 | 226 |
+| Hide pack, 20 | 456 | 363 |
+
+This counts creatures, not minutes, and assumes nothing is sold along the way. If it nags or is never felt, change `stack` first.
+
+**Kept from earlier creator decisions.** The player list never shows a place, Health, path or strength. Progress is in words. The buttons stay at the lower right and the middle of the screen stays clear. There are no private messages over distance.
+
+### Proposals, not built
+
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
+- **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
+- **Looking at another traveler**, to admire their clothes at close range.
+- **A key reference** in the game, and windows that can be moved.
+
+**Questions for the creator.**
+1. Should a traveler be told when someone befriends them?
+2. Should goods set down belong to you for a few seconds first, so that a stranger can't snatch them?
+3. Is Tarn the right person for bags, or should someone stranger make them?
+

@@ -244,7 +244,7 @@ func late():
 	var frame: Array = w.snapshot(c)
 	var bytes := Protocol.encode_snapshot(frame,w.habitat.actors)
 	var seen := Protocol.decode_snapshot(bytes,w.habitat.actors)
-	check(seen.size()==7 and seen[6][0]==3 and seen[6][2]==true and is_equal_approx(seen[6][1],l.level),"a late joiner is told the lagoon is open (%s)" % [seen[6] if seen.size()>6 else []])
+	check(seen.size()>=7 and seen[6][0]==3 and seen[6][2]==true and is_equal_approx(seen[6][1],l.level),"a late joiner is told the lagoon is open (%s)" % [seen[6] if seen.size()>6 else []])
 	check(Protocol.decode_snapshot(Protocol.encode_snapshot(frame.slice(0,6),w.habitat.actors),w.habitat.actors)[6]==[],"a frame without the lagoon carries none")
 
 # Creatures never take the causeway, open or not.

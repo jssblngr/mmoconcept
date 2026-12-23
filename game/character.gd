@@ -58,6 +58,7 @@ static func pieces(body: String) -> Dictionary:
 			if child is MeshInstance3D:
 				found[String(child.name)] = child.mesh.surface_get_arrays(0)
 				found["@skin"] = child.skin
+		preload("res://hands.gd").mend(found,found["@skin"],scene.get_node("Traveler/Skeleton3D"))
 		if found.has("Skin") and found.has("Hood"):
 			var fit := {"skin":found["@skin"],"parts":{"Face":found.Skin,"Hood":found.Hood}}
 			preload("res://hood_motion.gd").prepare(fit,false,.015,body)
@@ -72,6 +73,11 @@ static func pieces(body: String) -> Dictionary:
 
 static func has_piece(body: String, piece: String) -> bool:
 	return pieces(body).has(piece)
+
+# Where the fist closes, from the wrist, in the right hand's space. The left
+# hand is its mirror image.
+static func grip(body: String) -> Vector3:
+	return pieces(body).get("@grip",Vector3(0,-.051,0)*float(HAND[RIGS[body]]))
 
 static func skin(body: String, raised := false) -> Skin:
 	var library := pieces(body)

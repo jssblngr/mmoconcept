@@ -30,7 +30,7 @@ flowchart LR
 | --- | --- | --- |
 | Shared rules | encounter, motion, care, services, wardrobe, archive, world, landscape and residents | Client prediction, solo play and server authority |
 | Protocol | [protocol.gd](../game/protocol.gd): version, message kinds, channels, size limits, packed snapshot and steering codecs, UTF-8 and JSON validation | Both ends |
-| Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) player list, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
+| Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) players and friends page, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
 | Server | [host.gd](../game/server/host.gd) connections and authentication, [sharing](../game/server/sharing.gd), world loop | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
@@ -49,7 +49,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [player.gd](../game/player.gd) | Player tuning constants and per-player Health, Balance, facing, cooldown and feedback state. |
 | [beast.gd](../game/beast.gd) | One MultiMesh per creature. Local ellipsoids follow gait phase, attack, damage and collapse. The mesh and material are shared. |
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
-| [satchel.gd](../game/satchel.gd) | Clickable slots and a second traveler in an isolated SubViewport that renders only while open. |
+| [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
+| [dock.gd](../game/dock.gd) | The page buttons at the lower right |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -209,7 +210,6 @@ To rebuild on a clean working copy with Pillow, NumPy and SciPy, run `python3 to
 
 **Protocol and save migration.** Version **0.42.0**, **protocol 12**, **archive 11**. [archive.gd](../game/archive.gd), [wardrobe.gd](../game/wardrobe.gd), and [server/vault.gd](../game/server/vault.gd) widen coordinate bounds to `[-50000, 50000]` and cleanly relocate any archive `< 11` to Pebblewick's Font (`Motion.START`) while preserving all training, clothing, glints, and discoveries.
 
-
 ## 0.42.3 · Stacked interiors
 
 The tile bake stores a building plan alongside ordinary ramps. Each loaded tile reconstructs the [flights and per-floor collision segments](../game/world/floor_plan.gd). The server reads the same plan as solo movement and client prediction. The shared map contains no viewer state.
@@ -217,3 +217,92 @@ The tile bake stores a building plan alongside ordinary ramps. Each loaded tile 
 A traveller’s position now includes `Motion.storey`. On a flight both levels use the same continuous slope. The floor changes at the midpoint, including on reversal or rollback. The local cutaway switches rooms there. Occupancy and healing checks distinguish floors and allow contact across the midpoint of a single flight. Creatures remain at street level. The mayor’s house is the first authored example.
 
 Protocol 15 adds one signed byte at snapshot row index 26. Clients still send steering only. Prediction restores the server floor before replaying inputs. Archive 11 adds an optional signed `state.storey`, defaulting to ground level for earlier saves. Missing floors fall back to street-level placement. Departure, reset and regional travel clear the floor.
+
+## 0.43 · The hour, the residents' day and the look
+
+**Protocol 15.** Each snapshot adds the hour and a row for every resident within 50 m (place, heading, walking, solid; 11 bytes each). `S_MURMUR` carries what residents say aloud to travellers within 16 m. `S_ENTERED` says whether open questions are offered. The archive is unchanged at 11. Bake version 7 no longer bakes residents into the collision map.
+
+**The hour.** [clock.gd](../game/clock.gd) works it out from the computer's clock, so nothing is saved. Tests stand at 16:00 unless they start it. `hour=21.5` on the command line holds an hour. [daylight.gd](../game/daylight.gd) blends light, fill and sky between rows of a table, and [lamps.gd](../game/lamps.gd) moves a small fixed set of real lights to the nearest lamps.
+
+**Residents.** [folk.gd](../game/folk.gd) runs where the world is decided: the server, or solo play. It reads [routines.json](../game/data/routines.json), finds a walk over a few steps so no single step stalls, and moves residents as solid bodies. Clients only draw what they are told ([neighbors.gd](../game/neighbors.gd)).
+
+**Words.** [voices.gd](../game/voices.gd) picks from [voices.json](../game/data/voices.json) by hour, health, acquaintance and recent events held in memory by [world.gd](../game/world.gd). What a traveller has heard is kept for the session only.
+
+**Open questions.** [muse.gd](../game/muse.gd) sends one HTTPS request per question from the server, with limits per traveller and per day. Answers are plain words, at most 220 characters. Any failure becomes a shrug.
+
+**The look (client only).**
+- [ground.gdshader](../game/world/ground.gdshader) smooths the painted squares and lets the prouder surface win at each edge. Steering and collision still use the squares.
+- [meadow.gd](../game/meadow.gd) lays plants in 20 m cells within a time budget. It does nothing on a server.
+- [foliage.gd](../game/world/foliage.gd) builds one mesh of leaves for each tree model from that model's own surface and colours.
+- [sea.gdshaderinc](../game/art/sea.gdshaderinc) is shared by the near, far and outer sea. It reads three global shader values, declared in `project.godot` and set by daylight.gd.
+- [vista.gd](../game/vista.gd) adds the outlook: how far the land ahead lies below, read from the relief picture, so it loads no tiles.
+
+## 0.44 · Fire, the house kit and cliffs
+
+**Protocol 16** marks the changed world only: tiles, props and collision differ, the messages do not. Archive 11 and bake version 7 are unchanged.
+
+**Fire (client only).** [flame.gd](../game/world/pieces/flame.gd) is one mesh and one draw, moved entirely by [flame.gdshader](../game/art/flame.gdshader). It builds itself in any prop scene. [lamps.gd](../game/lamps.gd) finds fires by their prop, lights the nearest eight places of any kind with real lamps, and gives cube shadows to the nearest fire within 24 m. The Compatibility renderer has no cheaper lamp shadow.
+
+**Building in code.** [forge.gd](../game/world/pieces/forge.gd) joins boxes, beams, slabs and plates into one coloured mesh. [cottage.gd](../game/world/pieces/cottage.gd), [weaving.gd](../game/world/pieces/weaving.gd), [torch.gd](../game/world/pieces/torch.gd) and [crags.gd](../game/world/pieces/crags.gd) use it, so new props need no downloaded models.
+
+**Cliffs.** [landscape.py](../tools/penobay/landscape.py) lists three sites in `CLIFFS`, each with its edge, headland and cove. `sculpt` reshapes the region's relief, which has a post every 8 m. `face` then paints the steep ground as cliff, which blocks walking, and adds up to 4 m of one-metre detail in each tile's height picture so that the lip is sharp. It also closes ground that the camera could not see. `crags` in [build_world.py](../tools/penobay/build_world.py) adds rock columns, fallen blocks and stacks as one mesh for each 48 m square. The ground and the crags share one rock pattern, [cliff.gdshaderinc](../game/art/cliff.gdshaderinc).
+
+## 0.44.1 · Stacked floors meet the living village
+
+**Protocol 17.** 0.42.3 and 0.43 each used protocol 15 for different messages, so the joined build takes a new number. A traveller's row ends with the storey byte; the hour and the residents follow the creatures as in 0.43.
+
+**Residents keep to storey 0.** Their bodies, their walks and their conversations ignore anyone on another floor. The server decides this, as it does everything else.
+
+**One rule for the open cellar.** [room.gdshaderinc](../game/world/room.gdshaderinc) holds the test for what lies over an open room. The ground and the meadow both use it, so plants vanish exactly where the ground does.
+
+## 0.45 · Rivers, surf and tides
+
+**Protocol 18** marks the changed world only: two tiles gained boulders and a third the new pier. Messages, archive 11 and bake version 7 are unchanged.
+
+**Why no live fluid simulation.** Simulating the coast while playing would take most of the M1 Air's time, and each player would see different water. The slow part is solved once and saved as a picture. The moving part is a formula of the clock and the place, so it costs little, never drifts and needs no messages.
+
+**Solved ahead of time.** [water.py](../tools/penobay/water.py) reads the painted ground and writes `game/world/water.png`, one pixel every 2 m. Run it again after painting water (about 17 seconds). It holds:
+
+- **the current,** from steady shallow-water flow: what goes in comes out, deeper water runs faster, and boulders (`RAPIDS` in landscape.py) stand in the way
+- **the distance to the shore,** in the water and up the beach
+- **how open the coast is** to swell from the west, or how broken the river is
+
+The speeds are scaled so that quick water runs at about 3 m a second. The pattern is solved; the overall pace is chosen.
+
+**Drawn each frame.** [water.gdshaderinc](../game/art/water.gdshaderinc) serves the ground near by and [vista.gdshader](../game/art/vista.gdshader) far away. Waves travel at the root of gravity times depth, which gives the slowing, bunching and turning to face the beach. The ground mesh is lifted to make the surface; its shadow stays where the ground was laid, or waves would shade each other. Rivers draw noise out along the current and carry it downstream.
+
+**The client's sea.** [sea.gd](../game/sea.gd) sets one global shader value, `sea_state` (seconds, tide, swell), floats the rowboats, and draws waders at the right height with ripples. It repeats the shader's height formula. `tests/water.gd` fails if their numbers part. The server never loads it: water decides nothing about where anyone can stand.
+
+**Piers.** [deck.gd](../game/world/pieces/deck.gd) says where a pier can be walked and [jetty.gd](../game/world/pieces/jetty.gd) builds it as one mesh and one draw. A deck now carries feet over the beach as well as over water. A gangway bakes as a ramp, like the porch of the mayor's house, and circles along its sides stop anyone climbing up from the sand. The bake version is unchanged.
+
+**A pond painted by hand** still works before water.py is run again. The shader trusts the paint over the picture, and the pond is still water.
+
+## 0.46 · The moon, dark places and hands
+
+**Protocol 19, archive 12.** A snapshot now ends with the moon's age in days, and each traveller's row with what is in their left and right hands. Saves gain `Left` and `Right` under `worn`. The newest save version is `Archive.NEWEST`, used by the game, the server and the import command.
+
+**The moon.** [clock.gd](../game/clock.gd) works out its age from the same clock as the hour: 28 days of 6,000 seconds. `moonlight(hour, moon)` runs from 0 to 1 and is what anything in the world should ask. `gloom` is the darkness left over. On the command line `moon=new`, `moon=full` or `moon=0` to `28` sets it for a test server.
+
+**Dark.** [daylight.gd](../game/daylight.gd) mixes each night between a dark one and a moonlit one, then takes the sky away with `shelter`, how much rock is overhead. A cave tells the stream how deep the viewer stands (`stream.roofs`) and coast.gd passes it on. All of this is on the player's machine. The server never decides anything by what can be seen, so a changed client could see in the dark. That matters only if darkness is ever used against other players.
+
+**Torches in hand** are places in [lamps.gd](../game/lamps.gd) that move. A traveller's own comes first for a light and for shadows. The renderer allows eight lamps on a surface: seven for the world and one for the eye, the faint pool round a traveller with no torch.
+
+**A cave is one shape.** [cave.gd](../game/world/pieces/cave.gd) makes one field from rooms, passages and an outline. The walls, floor, hill and collision circles are all drawn from it, so they can't disagree. The floor is the tile's own ground, so creatures and gathering would work inside with no new code. For another cave, copy the piece and change the lists at the top.
+
+- **From the first step in,** [cave_curtain.gdshader](../game/art/cave_curtain.gdshader) blacks out everything beyond the rock's outline and the arch.
+- **Light at the mouth** is in [cave.gdshader](../game/art/cave.gdshader). It takes the sky's light as it is outside, spreads it as it goes in and fades it over about nine metres. `hint` is what is left with no moon.
+
+**Hands.** [hands.gd](../game/hands.gd) mends the imported bodies as they load. It makes a closed left hand from the right one, adds a forearm where a short sleeve ended in nothing, and finds the middle of the grip. The model files are untouched.
+
+## 0.47 · The interface
+
+**One window.** [satchel.gd](../game/satchel.gd) draws the Character, Satchel and Ledger pages, and gives its space to [roster.gd](../game/client/roster.gd) for Travelers. `coast.open_page()` is the only way in, for keys and for the buttons in [dock.gd](../game/dock.gd), so a page and a conversation can never overlap. Each page redraws from the traveller's record and keeps a table of what can be clicked (`controls`, `slots`). The tests look buttons up there instead of guessing at positions.
+
+**Shared drawing.** [vellum.gd](../game/vellum.gd) holds the panel, text that shrinks to fit, buttons, captions and icons. Both the window and [conversation.gd](../game/conversation.gd) are built on it. The resident in a conversation's portrait comes from `Neighbors.figure()`, which also builds the one in the world, so they can't differ.
+
+**The bag.** Rules are in [wardrobe.gd](../game/wardrobe.gd): `spaces()`, `used()`, `room_for()`, `gather()`, `set_down()`, `buy_bag()`. The server decides with them, and solo play uses the same code. `add()` never refuses, so gifts, pledges and older saves can overfill a bag. Anything a player chooses to take asks `room_for()` first. The archive stays at version 12 and gains an optional `pack`, written once the first bag has been replaced.
+
+**Piles.** `drop` is a new command. A traveller may leave six piles, and a second drop within 1.5 m joins the first. Each lasts ninety seconds. Snapshots carry the forty nearest, so nobody can flood the others with litter.
+
+**Friends.** Names in the account file, kept by [vault.gd](../game/server/vault.gd) (`friends`, sixty at most) and sent only to that account in `S_ROSTER`. Changes are limited to two a second, because each is saved. An arrival is told to those who listed that traveller, unless they left less than a minute before. A damaged list is read as empty and never stops a sign-in.
+

@@ -21,7 +21,8 @@ void fragment() {
 			discard;
 		}
 	}
-	ALBEDO = COLOR.rgb;
+	// Held down as in cutaway.gdshader, so outside and inside agree.
+	ALBEDO = COLOR.rgb * 0.87;
 	// Warm tread strips and lanterns stay visible in the shadow of the well.
 	if (COLOR.r > 0.98 && COLOR.g > 0.75 && COLOR.b > 0.32) {
 		EMISSION = COLOR.rgb * 0.4;

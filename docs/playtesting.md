@@ -1108,6 +1108,176 @@ XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --path game --headless -s 
 
 **Mac playtest.** Start fresh with K off. Try drawing one rat from each yard and judge whether the brown coat gives enough warning. In shared play have three people make the whole trip together. Check that the spring answer is clear, that all three can cross, and that only the candidate can lift a stone. Try trading places before going home. Check frame pacing at the sheds and the island summit on the M1 Air.
 
+## 0.43 · A living Pebblewick
+
+**Change.** Day and night, residents who keep hours, varied conversation, optional AI answers, and a first pass on the look. [Status](project-status.md) · [Look review](look-review.md).
+
+**Linux, Godot 4.7.2, isolated saves.** New suites, each 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/folk.gd` | The hour, every resident's day walked from midnight to midnight, stopping for travellers, no repeated line until all are used, and what the server sends |
+| `tests/muse.gd` | AI questions against a pretend service on this computer: limits, refusals, bad keys, redirects, no names or keys sent or logged |
+| `tests/outlook.gd` | Views open at a cliff after a pause and nowhere in the village, close on walking or fighting; the sky is within the camera's reach; no hour is too dark; no plants on roads, water or floors |
+
+`sh tools/online.sh` now also asks a resident a question through a real client and server and checks that only the asker's own conversation is answered.
+
+**Before and after.** Route, combat, traveler, hunt, replay, settlement, care, content, wire, workshop, teachers, chunking, identity, accounts, sharing, select, departure, danger, granary, creatures, lagoon, moonstone, raising, tavern, group, training, untraining, ways, character_studio, landscape, first_ranks, respawn, smooth, leaks, `life.sh`, `shared.sh` and `online.sh` pass on both. Three needed new expectations: chunking (version), workshop (a resident now blocks as a moving body) and lagoon (a longer snapshot).
+
+**Already failing before this work, with exactly the same failures now:** `relief` (18), `walls` (5), `west` (222) and `expedition`. They describe the world before the Penobay Reach and should be updated or retired. `roles` and `characters` capture pictures and need a display.
+
+**Measured.** Residents cost about 0.035 ms of each server step, 5.6 ms at worst when someone plans a walk. A village snapshot is 385 bytes. The meadow holds about 8,600 plants and takes at most 2.2 ms a frame while filling in. The green draws 170 batches, from 154.
+
+**Renders inspected at 1280 × 720** (software renderer): the green, pier, shore, tavern inside and out, camp, cottages, malt yard and three viewpoints at morning, afternoon, sunset, night. Four faults were found this way and fixed: the sky was never drawn, tavern windows floated when its walls opened, near and far sea did not match, and flowers hid a rat.
+
+**Still to play on Mac.** Frame rate at full screen on the green and the bluff. Residents walking past at normal speed. Whether talk on the green is pleasant or too much. Whether opening views feel like a reward. A real AI key was never used.
+
+## 0.44 · Firelight and cliffs
+
+**Change.** Moving fire that lights its surroundings, Vey's dressed cottage, and rock cliffs at the three viewpoints. [Status](project-status.md) · [Look review](look-review.md#done-in-044).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/hearths.gd` | Torches burn only after dark and are lit one by one; campfires burn all day; one fire throws shadows, never two; no lamp stays behind after a jump. The brink stops a walker in three directions at each viewpoint. Both headlands and the smugglers' fire can be walked to. Nobody can stand where rock hides them from any of the three camera angles. Vey can be reached and the cottage is solid. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), content, folk, muse, outlook, hearths, workshop, landscape, danger, chunking, tavern, ways, creatures, lagoon, leaks, wire, teachers, identity, accounts, sharing, select, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, smooth, `life.sh`, `shared.sh` and `online.sh`.
+
+Two suites have new expectations. Chunking has the new version. Folk now allows a path to shave a corner by up to one centimetre, because paths are tried every 12 cm and Vey's passed their loom 2 mm too close.
+
+**Still failing as before:** `relief` (18), `walls` (5), `west` (220, was 222) and `expedition` (13, was 11). They describe the world before the Penobay Reach. `expedition` now survives its first leg, so it reaches two more checks that expect places from the old map. `roles` and `characters` need a display and were not run.
+
+**Faults the checks found, now fixed.** A fence stood in the south road. The camera stayed partly raised while walking and fighting on the new bluffs. On part of one cove's beach the camera would have been inside the rock. The north cliff's headland was in plain sight but cut off by two metres of rock.
+
+**Measured** at 1280 × 720 with the software renderer, so these are amounts drawn and not frame rates:
+
+| Place | Day | Night |
+| --- | --- | --- |
+| Bram's fire | 103 draws | 204 |
+| Vey's cottage, from the south | 124 | 218 |
+| The green | 177 | 281 |
+| Bluff, view open | 74 | 75 |
+
+The night figures include shadows from the nearest fire. Setting `CASTS` to 0 in `lamps.gd` turns them off; beside one torch that saved 32 draws of 107.
+
+**Renders inspected:** the cottage by day and night, camp, torches, green, tavern room, both coves from the beach, and the three viewpoints between morning and moonlight.
+
+**Still to play on Mac.** Frame rate at full screen at night beside Bram's fire and on the green, and on the bluff. Whether the flicker is comfortable. How walking along the brink feels. Whether the thatch and white walls sit well beside the older cottages.
+
+## 0.44.1 · Both lines of work together
+
+**What was checked on Linux (Godot 4.7.2).** The 236-tile bake reports no problems. These pass on the joined version:
+
+- the seven gameplay suites and `sh tools/life.sh`
+- `mayors_house`, `folk`, `hearths`, `tavern`, `outlook`, `landscape`, `chunking`, `workshop`, `content`, `muse` and the other current suites
+- `accounts`, `sharing`, `select`, `wire`, `sh tools/shared.sh` and `sh tools/online.sh`
+
+Four suites for the old map still fail exactly as they did in 0.44: `relief` 18, `walls` 5, `west` 220 and `expedition` 13. `roles` and `characters` were not run.
+
+**New checks.** `folk` now stands a traveller on each floor of the mayor's house with a resident at the same spot. The resident is in the way on the ground floor only, and can be spoken to from the street only.
+
+**Pictures looked at.** The mayor's house from the lane and on its three floors, at noon, 16:00 and 21:30. These use a software renderer, so they show how it looks and not how fast it runs.
+
+**Needs the Mac.** Frame rate at night in the hall and by the torch at the door. The 0.42.3 and 0.44 Mac checks still stand.
+
+## 0.45 · Rivers, surf and tides
+
+**Change.** Water that moves: currents solved from the real banks, breaking surf, a tide, floating boats, waders. The West Pier is rebuilt in timber. [Status](project-status.md) · [How it works](technical-architecture.md#045--rivers-surf-and-tides).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/water.gd` | The client's sea and the shader use the same numbers. The solved shoreline agrees with the painted banks at 221,202 places, with none different. The Wend and the Aroo run downstream, quicker where they narrow. The tide is high at 3 and 15 and low at 9 and 21. Waves travel in and close up near the beach. Boats stay moored, ride the tide and never capsize. Waders stand knee-deep at the ford and dry on the causeway. The tide changes no ground and closes no beach. |
+| the same, for the pier | Still water under it stands at −0.45 m at low tide and +0.12 m at high. The highest wave passes 1.05 m under the boards. The piles reach below the lowest water. The gangway has no steps. The landing can be stood on. Nobody can climb the sides from the beach. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), water, content, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, chunking, ways, creatures, lagoon, leaks, wire, teachers, identity, accounts, sharing, select, departure, granary, moonstone, raising, group, training, untraining, character_studio, first_ranks, respawn, smooth, `life.sh`, `shared.sh` and `online.sh`.
+
+**Still failing as before:** `relief` (18), `walls` (5), `west` (220) and `expedition` (13). They describe the world before the Penobay Reach. `roles` and `characters` need a display and were not run.
+
+**A fault in our own check, now fixed.** `shared.sh` failed at some times of day and not others, on 0.44.1 as well. Its travellers walk the pier in a straight line, and at certain hours of the world's day a villager stood in the middle of it. The villager now stands at the edge, and the check holds the world at noon.
+
+**Measured** in the software renderer, so for comparison only. Against 0.44.1, a view full of river takes about 20% longer to draw and the open sea and the green 2 to 4% or less. The pier went from twelve pieces to two.
+
+**Renders inspected:** the pier from four places at low and high tide, surf by day and at 22:00, both rivers, the ford, the ebb at the salt marsh, Moonpool, and the bluff at sunset. The rapids were first set too far out to be seen from the bank, and were moved.
+
+**Needs the Mac.** Frame rate beside the Wend, on the pier at night by its lantern, and on the bluff. Whether the waves, the river and the tide move at a pace that feels right.
+
+**The 100-minute day, added the same day.** One number in `clock.gd`; the version, protocol and tile check are unchanged, because the server tells clients the hour. Passing with it: the seven gameplay suites, folk (a whole longer day), hearths, water, muse, wire, chunking, outlook, `life.sh`, `shared.sh` and `online.sh`. The same real time each evening lands 9.6 world hours later than the evening before.
+
+### Sound re-fitted to the Reach
+
+**Change.** The client soundscape still described the town before 0.42. Pebblewick's bed, the surf, the hammer, the pier's creak and the mill rats' voice now follow the current map. [What was wrong and what changed](sound.md#what-was-verified-linux-godot-472).
+
+**Linux, Godot 4.7.2.** From `game/`, `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd`: 13 failures before, 0 of 134 checks after. Route, combat, traveler, hunt, replay, settlement, respawn and `life.sh` passed before and after, with identical output from the six suites compared (all but traveler and `life.sh`). Care, water, folk and content passed after.
+
+**After merging with 0.46, and again with 0.47.** The trace: 0 of 142 checks failed. Route, combat, traveler, hunt, replay, settlement, care, night, respawn, folk, content and `life.sh` passed both times, and satchel with 0.47. The merge also fixed the wind and birds that played inside the Wickless.
+
+**Not run.** `shared.sh`, `online.sh` and the account suites: only the client's sound changed, and it removes itself on the server and in headless runs. Version, protocol, map and saves are unchanged.
+
+**Needs the Mac.** All of it by ear: the [listening route](sound.md#mac-listening-route).
+
+## 0.46 · Dark nights, the moon and a cave
+
+**Change.** Dark nights, a moon with phases, a 100-minute day, a torch for either hand, a cave, and hands that close. [Status](project-status.md) · [How it works](technical-architecture.md#046--the-moon-dark-places-and-hands).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| `tests/night.gd` | Checks |
+| --- | --- |
+| Moon | A day is 100 minutes and a cycle 28 days. Eight phases in order. Two machines agree. A full moon lights midnight and a new one doesn't; half moons light half the night each. |
+| Nights | Darker the thinner the moon. The distance ends within 60 m at new moon and stays open at full. Noon is the same whatever the moon. |
+| Torch | One torch, in one hand, or put away. The left stows a moonstone. The server decides, refuses anything else, and tells everyone which hand. |
+| Saves | A lit torch is kept. A torch in both hands is refused. A 0.45 traveller loads and is given one. |
+| Cave | Every chamber can be reached on foot. There is one way in and no gap in the rock. A third of a second under the arch nothing outside can be seen, and it is back on the way out. |
+| Hands | Every body has closed hands, and no gap between wrist and sleeve. |
+
+**All passing on the final world:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), night, landscape, chunking, content, wire, outlook, hearths, water, folk, danger, tavern, mayors_house, accounts, sharing, departure, identity, untraining, training, moonstone, granary, muse, ways, creatures, lagoon, raising, group, first_ranks, smooth, leaks, workshop, `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh` and `online.sh` also passed on 0.45.0 before the change. teachers and respawn passed before the last small change to the world, the removal of one torch, and were not run again. After `main` was merged in, the seven, night, select, folk, outlook, wire, hearths, water, muse and chunking passed again.
+
+**Not run:** `relief`, `walls`, `west` and `expedition`, which already failed on 0.45, and `roles` and `characters`.
+
+**A fault the suites caught.** The host's `import` command kept its own copy of the newest save version and would have refused every 0.46 traveller. The number now lives in one place, `archive.gd`.
+
+**Expectations changed on purpose.** `outlook` allowed no hour to be dark; it now asks that of a full moon only. Saves are version 12, protocol 19, and a new satchel holds a torch.
+
+**Measured.** Snapshots grow about 2% (8,915 to 9,119 bytes with 100 travellers in one place).
+
+**Creator feedback during the work,** separate from the tests:
+- The first torch grip was wrong: the hand was mangled and the wrist had a gap. Both fixed and shown again.
+- Seeing the outside map from inside the cave was "a no go". The outside now goes black at the first step.
+- A light at the mouth should be the light from outside, not a torch, and very subtle under a new moon. A standing torch on the path 12 m away was taken out too.
+
+**Renders inspected:** the green at new and full moon and by day, a dark field with and without a torch, the lanes at dusk, the bluff at new and full moon, the mayor's house on a dark night, the cave from outside and inside with and without a torch, its mouth at noon, dusk, full and new moon, the satchel's hand sockets, and hands on every body. `tests/night_views.gd` makes them.
+
+**Needs the Mac.** Frame rate with a torch in hand, above all in the cave. Whether the darkest night is too dark or not dark enough on a real screen. Whether **F** is a comfortable key while steering.
+
+## 0.47 · A new interface
+
+**Change.** One window with Character, Satchel, Ledger and Travelers pages, a limited satchel, setting goods down, larger packs, friends, a new conversation window, and Ommet the brain surgeon. [Status](project-status.md) · [How it works](technical-architecture.md#047--the-interface).
+
+**Linux, Godot 4.7.2, isolated saves.** New suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/satchel.gd` | How spaces are counted. A full satchel tops up its stacks, leaves the rest on the ground and never blocks changing clothes. Nothing is charged when there is no room. Packs cost what they say and are never swapped for a smaller one. An overfull older save loads, loses nothing and can be sold down. Setting goods down, handing them to a second traveller, and limits on litter. Selling by number key and all at once. A torch takes no space and can always be put away. The pages, their buttons and their place on three screen sizes. |
+
+Extended: `accounts` (the friends list survives a restart, stays private and never locks anyone out when damaged), `online` (friends and arrival notices over the real network, with hostile names), `select` (the Travelers page, typing in it, one window at a time), `content` (mistakes in bag data are named) and `wire` (what a client is told).
+
+**All passing on the final code:** the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), satchel, care, accounts, sharing, select, wire, training, teachers, untraining, content, identity, chat, chunking, first_ranks, folk, muse, outlook, hearths, mayors_house, tavern, workshop, landscape, danger, ways, creatures, lagoon, leaks, water, departure, granary, moonstone, raising, group, shared, smooth, character_studio, night, `life.sh`, `shared.sh` and `online.sh`. The seven suites and `life.sh` also passed before the change.
+
+**Still failing as before:** `expedition` (13) and `audio/trace.gd` (13). Both describe the world before the Penobay Reach, and fail in the same places on the code from before this change. `relief`, `walls` and `west` were already failing and were not run.
+
+**Renders inspected** at 1280 by 720 and 1280 by 800: every page, an overfull satchel, conversations with eleven residents, a permanent pledge, Ommet in the world and up close, and the credits. To repeat them on a display, from `game/`:
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --resolution 1280x720 -s tests/interface_views.gd -- client
+```
+
+**Changed while testing.** The first plan was twelve spaces with ten to a space. A simulation showed it would hardly ever fill, so it became [eight, with five to a space](decisions.md#how-soon-the-satchel-fills). Escape in a text box ended typing but kept the keyboard, so the next key was lost. It now lets go.
+
+**Needs the Mac.** Whether text and icons read well on a Retina screen, dark clothes on dark sockets above all. Frame rate with the character page open. Whether eight spaces feels right. A friend arriving while you are busy.
+
 ## Painted travellers
 
 Linux results for the [fourteen painted characters](traveler.md#painted-travellers--solo-preview), 22 December 2026. RTX 4090, Godot 4.7.2, Compatibility renderer.
@@ -1133,4 +1303,16 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 - **With 0.42.3.** After merging the mayor's house, the seven core suites, character studio, mayor's house, facing, leaks, tavern, care, chunking, creatures, raising, departure, workshop, first ranks, teachers, accounts, sharing, select, chat, moonstone, group and wire report no failures, as do `life.sh`, `shared.sh` and `online.sh`. Painted characters were rendered in the hall, study and cellar and on both stairs.
 
-**Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
+**Feedback, 22 December 2026.** Jesse said the second pass works. No device, frame rate or combat notes were given.
+
+### With 0.47.0
+
+Linux, Godot 4.7.2, 22 December 2026, after merging the living village, water, dark nights and the new interface.
+
+- **Torch.** The merged torch code only knew the standard bodies. Painted figures now hold it in either hand. `tests/night.gd` checks each of the fourteen: height, reach, fingers round the stick, the sword giving way in the right hand, putting it away, and carrying it from one body to another.
+- **Suites.** Route, combat, traveler, hunt, replay, settlement, respawn, care, satchel, night, character studio, accounts, sharing, select, chat, wire, identity, content, training, untraining, teachers, first ranks, folk, muse, outlook, hearths, water, landscape, chunking, workshop, mayor's house, tavern, danger, ways, creatures, lagoon, leaks, departure, granary, moonstone, raising, group, smooth and facing report no failures, as do `audio/trace.gd`, `life.sh`, `shared.sh` and `online.sh`. `relief`, `walls`, `west` and `expedition`, which already failed on `main`, were not run.
+- **Export.** A Windows pack loaded all fourteen figures with nine capes and eight hoods.
+- **Renders inspected.** Every figure with a torch in each hand. In the game: noon, dusk, full moon and new moon, running, swinging, in the cave, and the new character page. The standard human was rendered beside two painted figures in the same light.
+- **Noticed.** Dark cloaks are nearly black from behind at night. The male Thoom's pale face is close to white beside a torch.
+
+**Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Light a torch with F at night and in the cave. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.

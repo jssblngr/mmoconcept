@@ -58,6 +58,10 @@ func animate(coast,dt):
 	if not visible:
 		return
 	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
+	if coast.sea and storey==0:
+		var ground := spot.y
+		spot.y += coast.sea.footing(point,ground)
+		coast.sea.wade(self,point,ground)
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:
@@ -85,6 +89,8 @@ func animate(coast,dt):
 	if clothing!=outfit:
 		clothing = outfit
 		dress.callv(outfit)
+	if row.size()>=29:
+		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)

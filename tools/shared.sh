@@ -16,8 +16,9 @@ fi
 run_peer() {
     godot --headless -s tests/peers.gd -- "port=$client_port" "$@"
 }
+# The hour is held, so the villagers stand in the same places on every run.
 start() {
-    godot --headless -s tests/peers.gd -- "port=$port" server dev "stop=$XDG_DATA_HOME/$1" "$1" >"$XDG_DATA_HOME/$1.log" 2>&1 &
+    godot --headless -s tests/peers.gd -- "port=$port" server dev hour=12 "stop=$XDG_DATA_HOME/$1" "$1" >"$XDG_DATA_HOME/$1.log" 2>&1 &
     server=$!
     for i in $(seq 1 40); do
         if grep -q listening "$XDG_DATA_HOME/$1.log"; then return; fi

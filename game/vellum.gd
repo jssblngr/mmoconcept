@@ -18,7 +18,107 @@ func frame(rect: Rect2,fill: Color,border: Color):
 func title(value: String,y: int,font_size:=16,color:=PAPER,x:=0,width:=348):
 	draw_string(ThemeDB.fallback_font,Vector2(x,y),value,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,color)
 
-func icon(id: String, center: Vector2):
+# Left-aligned by default; at is the start of the baseline.
+func words(value: String,at: Vector2,width: float,font_size:=15,color:=PAPER,align:=HORIZONTAL_ALIGNMENT_LEFT):
+	draw_string(ThemeDB.fallback_font,at,value,align,width,font_size,color)
+
+func measure(value: String,font_size: int) -> float:
+	return ThemeDB.fallback_font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+
+# The same, drawn a little smaller if that is what it takes to fit.
+func snug(value: String,at: Vector2,width: float,font_size:=14,color:=PAPER):
+	while font_size>10 and measure(value,font_size)>width:
+		font_size -= 1
+	words(value,at,width,font_size,color)
+
+# Wrapped text. Returns how far down it went.
+func passage(value: String,at: Vector2,width: float,font_size:=14,color:=PAPER,most:=-1) -> float:
+	var font := ThemeDB.fallback_font
+	draw_multiline_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,width,font_size,most,color)
+	var tall := font.get_multiline_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,width,font_size,most).y
+	return at.y+tall
+
+# A small heading with a rule running to the right of it.
+func caption(value: String,x: float,y: float,width: float,color:=GOLD):
+	words(value,Vector2(x,y),width,13,color)
+	var from := x+measure(value,13)+10
+	if from<x+width:
+		draw_line(Vector2(from,y-4),Vector2(x+width,y-4),Color("615638"),1)
+
+func press(rect: Rect2,label: String,hot: bool,live:=true,font_size:=14):
+	frame(rect,Color("3b4f3b") if hot and live else Color("203630") if live else DARK,GOLD if live else Color("4d4836"))
+	var y := rect.get_center().y+font_size*.36
+	words(label,Vector2(rect.position.x,y),rect.size.x,font_size,PAPER if live else Color("8a8570"),HORIZONTAL_ALIGNMENT_CENTER)
+
+# ---------------------------------------------------------------- pictures
+
+# The icon library (icons/, credited in CREDITS.md). White shapes, tinted
+# here, with a dark edge so slate and dusk still read on a dark socket.
+const PICTURES := {
+	"flax":"garments/shirt","white":"garments/shirt","rust":"garments/shirt","slate":"garments/trousers","oat":"garments/trousers",
+	"hide":"garments/boots","surf":"garments/boots","ember":"garments/mantle","fern":"garments/mantle","dusk":"garments/mantle-tails",
+	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","hood":"garments/hood",
+	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
+	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
+	"glints":"goods/glints","stone":"goods/moonstone","sword":"goods/sword","shield":"goods/shield",
+	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
+	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",
+	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
+	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
+	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
+	"satchel":"hud/satchel","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","speak":"hud/speak",
+	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
+	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
+}
+const DRAWN := 96
+static var pictures := {}
+
+static func picture(id: String) -> Texture2D:
+	if not PICTURES.has(id):
+		return null
+	if not pictures.has(id):
+		var source: Texture2D = load("res://icons/"+PICTURES[id]+".svg")
+		# The files are 512 pixels across. Keep a small copy of the few in use.
+		var image := source.get_image() if source else null
+		if image and not image.is_empty():
+			image.clear_mipmaps()
+			image.resize(DRAWN,DRAWN,Image.INTERPOLATE_LANCZOS)
+			image.generate_mipmaps()
+			pictures[id] = ImageTexture.create_from_image(image)
+		else:
+			pictures[id] = source
+	return pictures[id]
+
+# False when there is no picture by that name.
+func glyph(id: String,center: Vector2,across: float,tint:=PAPER,edge:=true) -> bool:
+	var art := picture(id)
+	if not art:
+		return false
+	var spot := Rect2(center-Vector2.ONE*across*.5,Vector2.ONE*across)
+	if edge:
+		for off in [Vector2(-1,0),Vector2(1,0),Vector2(0,-1),Vector2(0,1.4)]:
+			draw_texture_rect(art,Rect2(spot.position+off,spot.size),false,Color(0,0,0,.55*tint.a))
+	draw_texture_rect(art,spot,false,tint)
+	return true
+
+# Enough light to be seen by, whatever the dye.
+static func lit(color: Color) -> Color:
+	var glow := color.get_luminance()
+	return color.lerp(Color.WHITE,(.34-glow)*.9) if glow<.34 else color
+
+func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
+	if Wardrobe.ITEMS.has(id):
+		var tint := lit(Color(Wardrobe.ITEMS[id].color))
+		tint.a = fade
+		if not glyph(id,center,across,tint):
+			sketch(id,center)
+	elif Wardrobe.BAGS.has(id):
+		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
+
+const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
+
+# Drawn by hand, for anything the library has no picture of.
+func sketch(id: String, center: Vector2):
 	var color := Color(Wardrobe.ITEMS[id].color)
 	draw_set_transform(center)
 	match id:
@@ -51,6 +151,11 @@ func icon(id: String, center: Vector2):
 			draw_arc(Vector2(0,-5),16,0,PI,20,GOLD,4,true)
 			for side in [-1,1]:
 				draw_line(Vector2(16*side,-4),Vector2(19*side,-16),Color("df5726"),5,true)
+		"torch":
+			draw_line(Vector2(-7,16),Vector2(2,-3),Color("8a6040"),4,true)
+			draw_line(Vector2(1,-1),Vector2(5,-9),Color("3a2c22"),9,true)
+			draw_colored_polygon([Vector2(-1,-6),Vector2(-1,-12),Vector2(4,-15),Vector2(7,-21),Vector2(11,-14),Vector2(12,-8),Vector2(8,-4),Vector2(3,-3)],Color("e8602a"))
+			draw_colored_polygon([Vector2(2,-6),Vector2(3,-10),Vector2(7,-15),Vector2(9,-9),Vector2(7,-5)],color.lightened(.35))
 		"hare_pelt","hound_hide":
 			var outline := PackedVector2Array([Vector2(-6,-14),Vector2(6,-14),Vector2(14,-10),Vector2(10,-4),Vector2(10,5),Vector2(15,12),Vector2(8,15),Vector2(3,11),Vector2(-3,11),Vector2(-8,15),Vector2(-15,12),Vector2(-10,5),Vector2(-10,-4),Vector2(-14,-10),Vector2(-6,-14)])
 			draw_colored_polygon(outline,color)

@@ -186,18 +186,20 @@ func archive():
 	b.file = path
 	check(b.save(),"saved")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(data.version==11 and data.unlearned==2 and data.seasoned==7.5,"archive version 11")
+	check(data.version==12 and data.unlearned==2 and data.seasoned==7.5,"archive version 12")
 	data.erase("unlearned")
 	data.erase("seasoned")
 	data.version = 9
+	preload("res://tests/places.gd").before_hands(data)
 	var f := FileAccess.open(path,FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))
 	f.close()
 	var old := Book.new()
 	old.bind(Encounter.new())
 	check(old.restore(path) and old.unlearned==0 and old.seasoned==0.0,"a version 9 file reads as never unpicked")
-	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==11.0,"and saves as version 11")
-	data.version = 11
+	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==12.0,"and saves as version 12")
+	data.version = 12
+	data.worn.merge({"Left":"","Right":""})
 	data.unlearned = -1
 	data.seasoned = 0.0
 	path = "user://untraining-damaged.json"

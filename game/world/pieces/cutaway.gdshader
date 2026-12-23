@@ -14,5 +14,6 @@ void fragment() {
 	if (height > mix(top, -0.1, reveal)) {
 		discard;
 	}
-	ALBEDO = tinted ? COLOR.rgb : texture(paint, UV).rgb;
+	// Held down a little, or the noon sun bleaches pale walls.
+	ALBEDO = tinted ? COLOR.rgb * 0.87 : texture(paint, UV).rgb;
 }

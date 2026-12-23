@@ -1,0 +1,850 @@
+{
+	"about": "How residents vary what they say (voices.gd). Their first words to someone new, and the full answer to each question, are in residents.json; everything here is for afterwards. greetings: any time, or only at dawn, day, dusk or night; hurt when you arrive badly wounded; Fighter or Healer only for that path. topics: other ways to answer the same question once you have heard it. asides: muttered aloud when alone. exchanges: overheard between residents standing together; when limits them to those times. news: gossip about what travellers really did; {who}, {helper}, {beast} and {role} are filled in. soon: when you come straight back. unsure: when an open question gets no answer (muse.gd). Keep spoken lines short: asides and exchanges must fit a small bubble.",
+	"soon": [
+		"You’ve only just been. Did I say something clever?",
+		"Forgotten something?",
+		"Again? I’m flattered.",
+		"Yes? Still me.",
+		"That was quick."
+	],
+	"unsure": [
+		"Hm. I’d have to sit with that one.",
+		"Now that’s a question. Ask me when I’ve had some sleep.",
+		"I had an answer a moment ago. It’s wandered off.",
+		"You’d want somebody cleverer than me for that. Try the well.",
+		"Say that again another day. I wasn’t listening, and I’m sorry."
+	],
+	"greetings": {
+		"quay": {
+			"any": [
+				"Mind the needle. I’ve sewn my own sleeve to three sails this week and I’m not proud of any of them.",
+				"If a sail tears, it’s the wind’s fault. If a shirt tears, it’s mine. I know which I’d rather mend.",
+				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects."
+			],
+			"dawn": [
+				"Best hour for canvas. The dew shows me every hole I pretended not to see last night."
+			],
+			"day": [
+				"Wind’s behaving. That’s how you know it’s planning something."
+			],
+			"dusk": [
+				"I always stop when I can’t tell the thread from the tide. That’s about now."
+			],
+			"night": [
+				"Don’t get up. Oh, you weren’t sitting. I’m on my second cup and everyone looks seated.",
+				"The lamps on the water? Fishing boats, mostly. I don’t count them. The number keeps being wrong."
+			],
+			"hurt": [
+				"You’re dripping on good canvas. Red’s a devil to get out. Go and see Sella, by the font."
+			]
+		},
+		"ash": {
+			"any": [
+				"The frames are full and the wind is kind. Sit, if you can find a dry patch that isn’t wool.",
+				"People ask why I hang it so far out. The light here is honest. It shows a bad dye at once.",
+				"I had a hound pup asleep in a basket of skeins this morning. I waited. The wool will wash."
+			],
+			"dawn": [
+				"Look at it now, before the sun is properly up. That’s the colour I’m after. I’ve been after it for years."
+			],
+			"day": [
+				"Midday flattens every colour. I do my sums at noon and my looking later."
+			],
+			"dusk": [
+				"When the light goes low the whole line looks like a fire that isn’t in a hurry."
+			],
+			"night": [
+				"I leave the wool out at night. If it comes in damp, it comes in with stories.",
+				"You walked here in the dark? Then you’re brave or lost. Tea is the same for both."
+			],
+			"hurt": [
+				"That’s your own red, isn’t it? Hold still. No, I can’t set bones, but I can tie a very good knot."
+			]
+		},
+		"care": {
+			"any": [
+				"You’ve been somewhere with weather. Drink something before you tell me about it.",
+				"The water’s in a good mood. I always ask it first, before I ask anyone else.",
+				"There’s a coin in the font again. It isn’t that sort of font. I’ve told them. I fish it out and buy pears."
+			],
+			"dawn": [
+				"First light and here you are. The font likes an early face. So do I, once I’ve had my pear."
+			],
+			"day": [
+				"Quiet so far. I say that every day at about this time and I’ve never once learned."
+			],
+			"dusk": [
+				"The stone starts to show itself about now. By day it’s modest."
+			],
+			"night": [
+				"You can see the glow from the mill road, they say. I stay up for the ones walking toward it.",
+				"I do sleep. I just do it in the small gaps between people like you."
+			],
+			"hurt": [
+				"Oh, look at you. Stand by the ring and let the water have a go before you tell me it’s nothing.",
+				"Sit down before you fall down. Then ask me to tend it, and I will."
+			]
+		},
+		"master": {
+			"any": [
+				"Back on your feet, I see. That’s most of the job.",
+				"I walked the east road for years and the only thing I miss is the east road.",
+				"Everyone wants to learn the last lesson first. The first one’s better. It has breakfast in it."
+			],
+			"dawn": [
+				"You’re up. Good. The ground’s still cold, so nobody lies on it for long."
+			],
+			"day": [
+				"Sun’s high, boots are warm. If you’ve lessons to put in, now’s the time."
+			],
+			"dusk": [
+				"I stop teaching when my shadow gets taller than I am. That takes a while."
+			],
+			"night": [
+				"Come in by the fire. It’s the only thing in the yard that’s better at listening than I am.",
+				"Night’s for sitting. Half of what I know, I learned from people who finally sat down."
+			],
+			"hurt": [
+				"That’s not a scratch and we both know it. Sella, by the font. I’ll be here when you’re done."
+			],
+			"Healer": [
+				"A Healer who can run is worth two who can’t. Keep at the Fitness."
+			],
+			"Fighter": [
+				"A Fighter without wind is a fence post. Keep at the Fitness."
+			]
+		},
+		"guard": {
+			"any": [
+				"Weight on the back foot. No, the other back foot. There.",
+				"I heard you coming. That’s fine for now. We’ll fix it.",
+				"You’ve been leaning into your swings. The ground told me."
+			],
+			"dawn": [
+				"Long night, nothing in it. That’s the best kind of night there is."
+			],
+			"day": [
+				"Show me how you stand. Mm. I’ve seen worse stand longer."
+			],
+			"dusk": [
+				"Lamps soon. I’ll be walking the lanes. If you need me, look for the only person not in a hurry."
+			],
+			"night": [
+				"All quiet. I walk it anyway. Quiet is a thing you have to keep checking on.",
+				"Door, lamp, gate, lane, and round again. You’d be surprised what you hear when a village stops talking."
+			],
+			"hurt": [
+				"You’re favouring that side. Get it seen to. Then come and tell me what you did with your feet."
+			]
+		},
+		"captain": {
+			"any": [
+				"Straighten up. Better. Now say what you came to say.",
+				"A line is only people who have decided not to leave. Remember that when it’s your turn.",
+				"I don’t give praise. I give harder drills. You may take that how you like."
+			],
+			"dawn": [
+				"The yard is mine for an hour before the noise starts. You may stay if you’re quiet."
+			],
+			"day": [
+				"If you have breath to chat, you have breath to drill."
+			],
+			"dusk": [
+				"Another day and the rail’s still standing. So are you. I count both."
+			],
+			"night": [
+				"Off duty. That means I’m sitting down while I watch you.",
+				"Bram tells the fire the same story every night. The ending has improved."
+			],
+			"hurt": [
+				"Who was standing beside you when that happened? Nobody? Then that’s the wound we should be treating."
+			]
+		},
+		"spring": {
+			"any": [
+				"Breathe out first. Everyone forgets that half.",
+				"I was listening to the pipe under the shrine. It was saying something rude, I think.",
+				"You have more left than you believe. You’re also spending it faster than you believe."
+			],
+			"dawn": [
+				"The first cup of the day is the clearest. I save it for whoever turns up. That’s you."
+			],
+			"day": [
+				"The water is low and patient at this hour. A good example to us all."
+			],
+			"dusk": [
+				"I like this bench. The font does its thinking out loud when the light goes."
+			],
+			"night": [
+				"At night you can hear how deep it is. Lean in. No, you won’t fall. Probably.",
+				"The stones are awake, so I am. We keep each other company and neither of us says much."
+			],
+			"hurt": [
+				"You’re running on the bottom of the jug. Mend first. Learn after."
+			]
+		},
+		"hospice": {
+			"any": [
+				"Slowly does it. I say that to patients and to soup.",
+				"I had a good day. Nobody needed me. I hardly knew what to do with my hands.",
+				"There’s a trick to linen. Fold it like you’ll need it in the dark, because you will."
+			],
+			"dawn": [
+				"I’ve been up a while. It’s easier to be kind to people before they wake."
+			],
+			"day": [
+				"Mind the clean pile. And the other pile. That one, especially."
+			],
+			"dusk": [
+				"I’ve told myself I’ll sit by a fire tonight like an ordinary person. We’ll see."
+			],
+			"night": [
+				"This is me resting. Is it convincing? Orris says I hold a cup like a bandage.",
+				"I keep counting heads when I come in here. Old habit. All present, so far."
+			],
+			"hurt": [
+				"Let me see. Yes. You’ll keep, but only just. The font, please, and no arguing."
+			],
+			"Healer": [
+				"You’ve gone a little grey. That’s your own Health you’re giving away. Leave some for the walk home."
+			]
+		},
+		"host": {
+			"any": [
+				"Copper’s hot, floor’s swept, and the rats are only visiting. What more could you want?",
+				"Somebody carved a boat into my second-best table. It’s a good boat. I’ve put the price up.",
+				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one."
+			],
+			"dawn": [
+				"We’re not open. We’re not shut either. We’re having a think."
+			],
+			"day": [
+				"Slow hour. I’ve polished the kettle twice and it’s starting to look nervous."
+			],
+			"dusk": [
+				"Lamps are lit and the good stools are going. I’d choose now, if I were you."
+			],
+			"night": [
+				"In you come. The fire’s been asking after you. All right, I have.",
+				"If you hear a bell, that’s last orders. If it comes from the floor, that’s something else."
+			],
+			"hurt": [
+				"Not on the rug! Sorry. Are you all right? But also, not on the rug."
+			]
+		},
+		"factor": {
+			"any": [
+				"Barley’s up, silk’s down, and brass is whatever I say it is this morning.",
+				"I weigh everything twice. Once for the customer and once so I can sleep.",
+				"Ah, a full satchel. My favourite kind of friend."
+			],
+			"dawn": [
+				"Early! The early bird gets the good barley. The late one gets what the rats left."
+			],
+			"day": [
+				"Business is brisk. I’ve sold one thing and been asked the time four times."
+			],
+			"dusk": [
+				"Counting up. If I stop talking, it’s because I’ve reached a number I don’t like."
+			],
+			"night": [
+				"I’m off the clock, but if that satchel happens to fall open, I happen to be looking.",
+				"Orris buys my barley, then sells it to me by the cup. One of us is a genius and I’ve stopped asking which."
+			],
+			"hurt": [
+				"You’re bleeding on the merchandise. That’s all right. I’ll call it madder and charge more."
+			]
+		},
+		"loom": {
+			"any": [
+				"Arms out. No reason. I like to know how people hang.",
+				"You’ve been sleeping in that shirt. I’m not cross. The shirt is.",
+				"A hem is a promise. I’ve met a lot of people who didn’t keep theirs."
+			],
+			"dawn": [
+				"Thread always tangles before breakfast. It knows I’m weak."
+			],
+			"day": [
+				"Good cutting light. Ask me quickly, while the scissors are resting."
+			],
+			"dusk": [
+				"I put the needles down when they start looking like each other. Then I go and find Bram’s fire."
+			],
+			"night": [
+				"Look what firelight does to that sleeve. I’ve been trying to dye that for years.",
+				"I’m not working. I’m only holding this. It happens to be getting shorter."
+			],
+			"hurt": [
+				"Oh, that’s a dreadful tear. And the shirt’s ruined too. Go to Sella, and then come straight to me."
+			]
+		},
+		"reed": {
+			"any": [
+				"Stand upwind. There. Now we can be friends.",
+				"My hands won’t come clean until spring. I’ve decided this is my natural colour.",
+				"The swallows are back on the rafters. They don’t mind the smell. Swallows have manners."
+			],
+			"dawn": [
+				"The tide left me a glove this morning. Only the one. I’ve hung it up in case it’s missed."
+			],
+			"day": [
+				"Salt, sun, wait. That’s the whole craft. The waiting is what people pay for."
+			],
+			"dusk": [
+				"Listen. Past the breakers. No? Give it a moment. It’s shy when there’s company."
+			],
+			"night": [
+				"The purple only looks right by moonlight. By day it’s showing off.",
+				"I heard it twice tonight. I don’t say what. You’d only listen for it, and then you’d hear it too."
+			],
+			"hurt": [
+				"Salt water on that. Yes, it will sting. Then Sella, before it stops stinging."
+			]
+		},
+		"warden": {
+			"any": [
+				"That rock was over there yesterday. I make a note. The rock doesn’t care.",
+				"I walk the dyke so the dyke knows somebody’s looking.",
+				"If you find a fence out there, tell me. I didn’t build it."
+			],
+			"dawn": [
+				"Mist on the low side again. Keep to the dyke until you can see your own feet."
+			],
+			"day": [
+				"Clear day. You can see a long way from here, and most of it can see you."
+			],
+			"dusk": [
+				"The bristlebacks go to bed about now. Don’t be what wakes them."
+			],
+			"night": [
+				"You brought a light? Good. No? Then walk where the ground is paler.",
+				"The ring hums on clear nights. I don’t go and check. I’ve met the kind who goes and checks."
+			],
+			"hurt": [
+				"Bristleback? They always go for the same leg. Turn home. The sward will be here tomorrow, more or less."
+			]
+		},
+		"bonesetter": {
+			"any": [
+				"You again. Which bit?",
+				"I’ve set more elbows than I’ve had hot dinners. I would like it to be the other way round.",
+				"Don’t shrug at me. I can hear your shoulder from here."
+			],
+			"dawn": [
+				"No. Not until I’ve finished this. Then you may be in pain at me."
+			],
+			"day": [
+				"Busy. What? No, I can talk and splint. One of you will tell me if I splint the wrong thing."
+			],
+			"dusk": [
+				"My knees say rain. My knees said rain yesterday as well. They’re optimists."
+			],
+			"night": [
+				"I’m not on duty. If you broke something, unbreak it until morning.",
+				"The drink here is terrible for bones. I have another to be sure."
+			],
+			"hurt": [
+				"Stop. Don’t move. That’s how you make one job into two. Font first, then me."
+			]
+		},
+		"drillmaster": {
+			"any": [
+				"You’re still tidy. Come back when you’ve been useful.",
+				"The trick isn’t being hit. The trick is choosing who is.",
+				"I used to dodge. Then I noticed who was standing behind me."
+			],
+			"dawn": [
+				"Good morning! I shout at dawn so I don’t have to at noon. GOOD MORNING."
+			],
+			"day": [
+				"Stand there. No, there. If something charged, who would it see first? Exactly. Move up."
+			],
+			"dusk": [
+				"That’ll do for today. The dummies need their rest, poor things."
+			],
+			"night": [
+				"I’m told I shout in here as well. I’m told it from across the room, so they must be shouting too.",
+				"Sit with your back to the wall. See? You’re guarding the whole table and nobody had to ask."
+			],
+			"hurt": [
+				"Ha! That one was meant for somebody else, wasn’t it? Proud of you. Now go and get it seen to."
+			]
+		},
+		"pathfinder": {
+			"any": [
+				"Did you see the other way in? No? It saw you.",
+				"Feet first, eyes second, mouth much later. That’s how you find a path.",
+				"I moved my chair a hand to the left. Now there’s a draught. Now there’s a way through."
+			],
+			"dawn": [
+				"Tide’s been in and written everything over. Come and read it before the gulls do."
+			],
+			"day": [
+				"Too bright. A path hides best at noon, when it hasn’t any shadow."
+			],
+			"dusk": [
+				"Look along the ground now, not down at it. Low light tells on every footstep."
+			],
+			"night": [
+				"I like the dark. Everyone finally walks at my speed.",
+				"Listen for the place where the waves sound nearer than they are. That’s a door."
+			],
+			"hurt": [
+				"You took the obvious way, didn’t you? It’s obvious to everything else as well."
+			]
+		},
+		"raiser": {
+			"any": [
+				"The arch was broken before I came. I like it better. It lets things through.",
+				"I heard your step and counted the others beside it. It’s a habit. I’m glad when the number is large.",
+				"Nobody comes here by mistake. They come here and call it one."
+			],
+			"dawn": [
+				"Some come back at dawn. I couldn’t tell you why. The light seems to know where to look."
+			],
+			"day": [
+				"The farms are loud today. Good. Loud is alive."
+			],
+			"dusk": [
+				"This is the hour people start to wonder who isn’t home yet."
+			],
+			"night": [
+				"I keep one lamp lit. Someone who has fallen a long way needs a thing to climb toward.",
+				"You’ll have passed the stones in the dark. You needn’t be polite to them. But it doesn’t hurt."
+			],
+			"hurt": [
+				"You’re nearer the edge than you think. I know the look of it. Go gently until you’re mended."
+			]
+		},
+		"ringkeeper": {
+			"any": [
+				"They’ve moved closer together since last week. I take it as a compliment.",
+				"I say good morning to each one. It takes most of the morning.",
+				"Touch that one. Warm, isn’t it? It’s been listening."
+			],
+			"dawn": [
+				"The tall one catches the sun first and the rest sulk until it’s shared."
+			],
+			"day": [
+				"No one sits alone in here. You may stand, though. Standing is different."
+			],
+			"dusk": [
+				"Now watch the shadows. They all point at the middle. They shouldn’t, but they do."
+			],
+			"night": [
+				"They hum when the moon’s up. Two notes. If you hear a third, that’s you.",
+				"Stay by me. The ring is bigger at night. I’ve paced it, so don’t tell me it isn’t."
+			],
+			"hurt": [
+				"You’re leaking, and the stones don’t care for it. Lean on whoever you came with."
+			]
+		},
+		"hollow": {
+			"any": [
+				"Still upright. Pity. You learn faster on one knee.",
+				"I don’t get visitors. I get people who’ve run out of better ideas.",
+				"Everything that ever bit me taught me something. I’ve had an excellent schooling."
+			],
+			"dawn": [
+				"Another morning. I keep waking up. It’s spite, mostly."
+			],
+			"day": [
+				"Sun gets down here for an hour. Then we’re back to normal, thank goodness."
+			],
+			"dusk": [
+				"The reeds go red about now. I approve."
+			],
+			"night": [
+				"You came in the dark. Good. Now you’re interesting.",
+				"There’s a thing out there that breathes when I do. We’ve reached an understanding."
+			],
+			"hurt": [
+				"There it is. That’s the look. Don’t you dare mend it before we’ve talked."
+			]
+		},
+		"houndwife": {
+			"any": [
+				"Walk slower. They’re watching your hands. So am I.",
+				"The grey one likes you. She’s only thinking about biting. That’s affection.",
+				"People say I live alone. I live with fourteen opinions, all of them loud."
+			],
+			"dawn": [
+				"They’ve just come in. Wet to the belly and pleased with themselves. Don’t ask what about."
+			],
+			"day": [
+				"They sleep in the heat. Step over them. Not on. Over."
+			],
+			"dusk": [
+				"Here’s when the ears go up. Stand still and you’ll see the whole sward turn its head."
+			],
+			"night": [
+				"That howl’s a question. That one’s the answer. Don’t join in, you’ve an awful accent.",
+				"They run at night and I lie and count them home. I never sleep until I’ve got them all."
+			],
+			"hurt": [
+				"You smell of losing. Sit by me until it fades, or they’ll take it for an invitation."
+			]
+		},
+		"moonwright": {
+			"any": [
+				"Whisper. That one’s nearly a person.",
+				"I dropped one in the soup once. We had very thoughtful soup.",
+				"This one only glows when it’s flattered. Tell it something nice. Go on. It knows if you don’t mean it."
+			],
+			"dawn": [
+				"The moon’s gone off to bed and left me with all these children."
+			],
+			"day": [
+				"They sleep all day, so I practise my singing. The gulls have moved. I don’t think it’s connected."
+			],
+			"dusk": [
+				"Shh, shh. They’re waking up. This is the best bit. Look at the little one stretch."
+			],
+			"night": [
+				"Look! Look at them! Oh, you should see it from inside the pool. Don’t get in the pool.",
+				"When the moon’s on the water I can’t tell which ones I grew and which ones just came to visit."
+			],
+			"hurt": [
+				"You’ve a crack in you. That’s all right. It’s how the light gets into the stones, too."
+			]
+		},
+		"tidekeeper": {
+			"any": [
+				"The water’s knee deep where you’re standing. It just isn’t here yet.",
+				"Walk as though the sea is asleep and you owe it money.",
+				"It went out further than usual last night. It was looking for something. It came back in a mood."
+			],
+			"dawn": [
+				"Two tides a day and I’ve never seen the same one. This one’s a little pink."
+			],
+			"day": [
+				"Glare on the shallows. Shut one eye. Now the other. The path is where they disagree."
+			],
+			"dusk": [
+				"The sun goes down over there and the sea pretends it had nothing to do with it."
+			],
+			"night": [
+				"The lanterns are for people. The tide finds its own way.",
+				"Low water by moonlight. This is when the shallows are worth the walk."
+			],
+			"hurt": [
+				"Salt’s in that already, by the look of you. Sit. The tide will wait. It won’t, but sit."
+			]
+		},
+		"unweaver": {
+			"any": [
+				"I took out my own sense of direction last spring. Best thing I ever did. Is this the island?",
+				"Somebody left a memory in my coat. A goose, a ladder, terrible shame. Is it yours?",
+				"Nothing up my sleeves. Well. Spoons."
+			],
+			"dawn": [
+				"Early! Good. Brains are firmest before breakfast. Like butter."
+			],
+			"day": [
+				"Don’t mind the humming. That’s the third jar along. He was a fiddler."
+			],
+			"dusk": [
+				"Hold the lantern. Closer. No, closer. No, that’s my ear."
+			],
+			"night": [
+				"I do my best work in the dark. Fewer distractions. Such as seeing.",
+				"If you hear knocking, it’s one of the jars. Don’t answer. They only want the last word."
+			],
+			"hurt": [
+				"Ooh, you’re leaking. That’s outside work. I only do insides. Find a Healer before you drip on my spoons."
+			]
+		}
+	},
+	"topics": {
+		"quay": {
+			"Anywhere worth seeing?": [
+				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
+				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is."
+			]
+		},
+		"ash": {
+			"What makes that red?": [
+				"Madder. Only roots and patience. Vey won’t believe it until you say it out loud in {tallowquay}. Go home by the twin white stones, and keep south of the nests."
+			],
+			"The hounds east of here?": [
+				"They’ve a friend further in. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
+			]
+		},
+		"care": {
+			"Who lives here?": [
+				"Tarn sews by {netting}. Orris keeps the inn and Vey the scissors. Bram’s near the yard most of the day. After dark, try the fires first. They all drift to one or the other."
+			],
+			"Who else teaches?": [
+				"Maud, if you can stand being told off. Hale, if you can stand the shouting. There are others further out. They don’t put up signs."
+			]
+		},
+		"master": {
+			"Where are the specialists?": [
+				"Kest and Orla drill Fighters in the yard. Ena and Tovin keep Healers near the shrine. In the evening you’ll find most of them warm somewhere."
+			]
+		},
+		"guard": {
+			"Is there harder training?": [
+				"Out on {reedsward} there’s a hollow with a man in it. Go when you’ve been properly hurt a few times. He’ll know if you haven’t."
+			]
+		},
+		"spring": {
+			"Where does the water come from?": [
+				"West, I think, and a long way under. Taste the spring above the lagoon and then taste this. They used to say one light hand could ask the sea to wait, if others had already got its attention."
+			]
+		},
+		"hospice": {
+			"Can every fall be mended?": [
+				"Most. Not all. Past a certain depth my hands simply stop. They say someone under a broken arch, out by the farms, can reach where I can’t."
+			]
+		},
+		"host": {
+			"Any work?": [
+				"Rats, my friend. Always rats. The old grain sheds, east past the malt yard. The grey ones mind their business. The brown ones will make you theirs."
+			],
+			"Why the empty malt house?": [
+				"It sank a bit. Then a bell rang under it. We’ve no cellar, you understand. So we moved the brewing up here and stopped talking about it, except when people ask."
+			],
+			"Who stitched that hem?": [
+				"Purple thread, small neat stitches, smells of salt. I’ll say no more. She’ll put a swallow on yours if she likes you."
+			]
+		},
+		"loom": {
+			"What’s a glint?": [
+				"Brass, stamped with the ring on the font. Too light for a coin and too pretty for a button. Orris pays in them, and Nib will too for barley or silk."
+			]
+		},
+		"reed": {
+			"The bell below the kiln": [
+				"Orris thinks it’s under the floor. It isn’t. Sound travels oddly through wet ground. It’s out there, and it’s ringing for somebody else."
+			],
+			"The west lagoon": [
+				"Two flat stones, far apart, and one of them is no use without the other. I went alone once and stood there like a post. Bring friends."
+			]
+		},
+		"warden": {
+			"What is this place?": [
+				"The bit between places. The farms stop, {wend} hasn’t started, and the ground makes up its mind as it goes along."
+			],
+			"Anything to watch for?": [
+				"Bristlebacks. The further east, the more of them, and the less they like you. If you see one, look for the one behind it."
+			],
+			"The stones on the sward": [
+				"North side, on {highsward}. Go with somebody. I don’t know what happens if you don’t. That’s rather my point."
+			]
+		},
+		"moonwright": {
+			"How do you grow a stone?": [
+				"You start with a small dark and keep it company. Salt helps. Singing helps, if it’s bad enough. One day it hums back."
+			]
+		}
+	},
+	"asides": {
+		"quay": ["Where did I put the wax?", "That’s not a tear. That’s a feature.", "Over, under, over, ow."],
+		"ash": ["A bit more sun. Come on. A bit more.", "There. Now that’s a red."],
+		"care": ["No coins, please. It isn’t that sort of font.", "In you go, little pear.", "You’re humming again. No, not you. The water."],
+		"master": ["Boots. It’s always the boots.", "One more lap never hurt anybody. Well. Once."],
+		"guard": ["Lamp. Gate. Lane.", "Who left that open?", "Heel, then toe."],
+		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
+		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
+		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
+		"host": ["Who’s moved the short stool?", "Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
+		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
+		"loom": ["Beetles. It has to be beetles.", "Who hemmed this? Oh. I did."],
+		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],
+		"warden": ["You weren’t there yesterday.", "Move if you like. I’ve written it down."],
+		"bonesetter": ["If that’s my lunch you’re sitting on.", "Click. There. Much better."],
+		"drillmaster": ["LOVELY day.", "Closer. They can’t hit you from over there!"],
+		"pathfinder": ["Left. No. The other left.", "Hello, draught."],
+		"raiser": ["Still lit. Good."],
+		"ringkeeper": ["Yes, yes. You next.", "That’s two. Who’s doing the third?"],
+		"hollow": ["Go on, then. Bite.", "Hah."],
+		"houndwife": ["Leave it. Leave it. Good girl.", "Twelve, thirteen, and there you are."],
+		"moonwright": ["Hush now, little lamp.", "La, la, laaa. Sorry. Sorry, everyone."],
+		"tidekeeper": ["Not there. There.", "In a mood, are we?"],
+		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"]
+	},
+	"exchanges": [
+		{"lines": [
+			["host", "Another?"],
+			["factor", "Is it my barley?"],
+			["host", "It’s always your barley."],
+			["factor", "Then I’ll have it at cost."]
+		]},
+		{"when": ["dusk", "night"], "lines": [
+			["host", "You owe me for the table."],
+			["factor", "I made you a brass tap!"],
+			["host", "It turns the wrong way."],
+			["factor", "It turns my way."]
+		]},
+		{"lines": [
+			["quay", "Your sail’s ready, Orris."],
+			["host", "I haven’t got a boat."],
+			["quay", "Then you’re halfway there."]
+		]},
+		{"when": ["night"], "lines": [
+			["quay", "Did you hear a bell just now?"],
+			["host", "No."],
+			["quay", "You said that very fast."],
+			["host", "Drink up."]
+		]},
+		{"lines": [
+			["quay", "Your cuffs are frayed, Tovin."],
+			["hospice", "They’re the only part of me that rests."]
+		]},
+		{"lines": [
+			["hospice", "You’re limping."],
+			["quay", "That’s my sea walk."],
+			["hospice", "It’s only on one side."],
+			["quay", "It was a small sea."]
+		]},
+		{"lines": [
+			["drillmaster", "WHAT A FIRE."],
+			["hospice", "Hale. Inside voice."],
+			["drillmaster", "THIS IS IT."]
+		]},
+		{"lines": [
+			["drillmaster", "You should hit something, Tovin. It’s very calming."],
+			["hospice", "I fold sheets."],
+			["drillmaster", "Hm. Hard?"],
+			["hospice", "Very."]
+		]},
+		{"lines": [
+			["factor", "Hale, you’re standing on my foot."],
+			["drillmaster", "And nothing else has, has it? You’re welcome."]
+		]},
+		{"lines": [
+			["master", "So there I was, one boot, no road."],
+			["captain", "Last week it was no boots."],
+			["master", "It was a longer road last week."]
+		]},
+		{"when": ["dusk", "night"], "lines": [
+			["captain", "Your left side’s open, Bram."],
+			["master", "I’m sitting down."],
+			["captain", "So was the last one."]
+		]},
+		{"lines": [
+			["loom", "That coat’s older than the road."],
+			["master", "The coat’s in better repair."]
+		]},
+		{"lines": [
+			["loom", "It’s beetles, isn’t it?"],
+			["master", "I guard roads, Vey."],
+			["loom", "You’d have seen beetles."]
+		]},
+		{"lines": [
+			["loom", "Hold still, there’s a thread."],
+			["captain", "Leave it."],
+			["loom", "I can’t. I’m sorry. I really can’t."]
+		]},
+		{"lines": [
+			["spring", "You’ve not sat down today."],
+			["hospice", "I leaned."],
+			["spring", "On what?"],
+			["hospice", "A patient."]
+		]},
+		{"lines": [
+			["hospice", "Is the water higher?"],
+			["spring", "It’s interested. That’s different."]
+		]},
+		{"lines": [
+			["spring", "Sella, it’s humming."],
+			["care", "It’s showing off. There’s company."]
+		]},
+		{"lines": [
+			["care", "Another coin. That’s four."],
+			["spring", "Pears?"],
+			["care", "Pears."]
+		]},
+		{"lines": [
+			["bonesetter", "Who’s eaten my lunch?"],
+			["spring", "You did."],
+			["bonesetter", "I’d have remembered. I’d have enjoyed it."]
+		]},
+		{"lines": [
+			["bonesetter", "You’re too gentle with them."],
+			["hospice", "They come back."],
+			["bonesetter", "That’s what I mean."]
+		]},
+		{"lines": [
+			["bonesetter", "Say ‘ah’."],
+			["hospice", "I’m not a patient."],
+			["bonesetter", "Everyone’s a patient. Some are early."]
+		]},
+		{"lines": [
+			["bonesetter", "You’re loud and your neck’s crooked."],
+			["drillmaster", "IT’S A LOOKOUT NECK."]
+		]},
+		{"lines": [
+			["guard", "Rail’s crooked."],
+			["captain", "I know."],
+			["guard", "I could fix it."],
+			["captain", "It’s there for you to notice."]
+		]},
+		{"lines": [
+			["captain", "Anything on the lanes?"],
+			["guard", "A cat. It had business."],
+			["captain", "Did it say so?"],
+			["guard", "It had that look."]
+		]},
+		{"lines": [
+			["drillmaster", "Kest! Stand in front of something!"],
+			["guard", "I’d rather not be where it lands."],
+			["drillmaster", "Then who is?"]
+		]},
+		{"lines": [
+			["captain", "Lower your voice. They’re drilling."],
+			["drillmaster", "I AM the drill."]
+		]},
+		{"lines": [
+			["factor", "That’s a fine bolt, Vey. Two glints?"],
+			["loom", "It’s not for sale."],
+			["factor", "Three, then."],
+			["loom", "I’m wearing it, Nib."]
+		]},
+		{"lines": [
+			["loom", "Silk?"],
+			["factor", "Silk. Hardly any spider left in it."],
+			["loom", "Hardly."]
+		]},
+		{"lines": [
+			["quay", "You smell of salt and violets."],
+			["reed", "You smell of rope."],
+			["quay", "That’s fair."]
+		]},
+		{"when": ["dusk", "night"], "lines": [
+			["reed", "There. Hear it?"],
+			["quay", "That’s the rigging."],
+			["reed", "We’ve no boats in, Tarn."],
+			["quay", "Then it’s practising."]
+		]},
+		{"lines": [
+			["guard", "Anyone still in there?"],
+			["host", "Only the regulars and the smell."]
+		]}
+	],
+	"news": {
+		"raised": [
+			"They say {helper} brought {who} back from a bad fall. I’d like to have seen that.",
+			"Did you hear? {who} went down, and {helper} wouldn’t have it.",
+			"{who} owes {helper} a drink, from what I hear. Several."
+		],
+		"fell": [
+			"{who} fell and came home by the font. It happens to all of us. It just happened to {who} loudest.",
+			"I saw {who} come up out of the font, wet and cross. The water does like {who}."
+		],
+		"hunt": [
+			"{who} came back from the {beast} with everything still attached. Good for {who}.",
+			"Word is {who} has been at the {beast}. The rest of us slept better.",
+			"If you’re after the {beast}, ask {who}. That’s fresh knowledge."
+		],
+		"pledge": [
+			"{who} chose a path today. {role}. Be kind. The first week is all bruises.",
+			"So {who} is a {role} now. I had a feeling."
+		],
+		"tide": [
+			"The way across the lagoon opened. Somebody was standing on both stones at once. Well, several somebodies.",
+			"The sea stood back at the lagoon today. Even the gulls went quiet for an hour."
+		]
+	}
+}

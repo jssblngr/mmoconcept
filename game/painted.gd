@@ -29,12 +29,46 @@ const CAST := {
 const ARMS := {"Sword": "R", "Moonstone": "L"}
 const LAYER := {"Sword": "_Sword", "Moonstone": "_Stone"}
 const LIMB := ["Arm","Elbow","Roll","Hand","Thumb","Index","Middle","Ring","Little"]
+const DIGITS := ["Thumb","Index","Middle","Ring","Little"]
 
 static func stature(id: String) -> float:
 	return CAST[id].height/1.8
 
 static func tip(id: String) -> Vector3:
 	return Vector3(-.001,-.082,-.812)*CAST[id].hand
+
+# Where the sword's handle, or a torch, runs through the right fist.
+static func grip(id: String) -> Vector3:
+	return Vector3(-.001,-.082,0)*CAST[id].hand
+
+# The left hand closed as the right one closes on the sword, for a torch. The
+# clips hold no left fist, so the right one is mirrored.
+static func left_fist(player: AnimationPlayer, skeleton: Skeleton3D) -> Dictionary:
+	var out := {}
+	var clip := player.get_animation("Idle_Sword")
+	for track in clip.get_track_count():
+		if clip.track_get_type(track)!=Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := String(clip.track_get_path(track).get_concatenated_subnames())
+		if bone.ends_with("R") and bone.left(-1).rstrip("0123456789") in DIGITS:
+			var q := clip.rotation_track_interpolate(track,0.0)
+			out[skeleton.find_bone(bone.left(-1)+"L")] = Quaternion(q.x,-q.y,-q.z,q.w)
+	return out
+
+# The forearm turns with the wrist a third at a time, as in the clips.
+static func twist(skeleton: Skeleton3D, side: String):
+	var hand := skeleton.find_bone("Hand"+side)
+	var along := skeleton.get_bone_rest(hand).origin.normalized()
+	var turn := skeleton.get_bone_pose_rotation(hand)
+	var about := along*Vector3(turn.x,turn.y,turn.z).dot(along)
+	var roll := Quaternion(about.x,about.y,about.z,turn.w)
+	if roll.length_squared()<.0001:
+		return
+	roll = roll.normalized()
+	if roll.w<0:
+		roll = -roll
+	for i in [1,2]:
+		skeleton.set_bone_pose_rotation(skeleton.find_bone("Roll%d%s" % [i,side]),Quaternion.IDENTITY.slerp(roll,i/3.0))
 
 static func figure(id: String) -> Node3D:
 	var model: Node3D = load(FOLDER+id+".glb").instantiate()

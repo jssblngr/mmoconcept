@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://lg12z7gwr5f00"]
+
+[ext_resource type="Script" path="res://world/pieces/torch.gd" id="1_torch"]
+[ext_resource type="Script" path="res://world/pieces/flame.gd" id="2_flame"]
+
+[node name="Torch" type="Node3D"]
+script = ExtResource("1_torch")
+
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+
+[node name="_Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.94, 0)
+script = ExtResource("2_flame")
+bed = 0.24
+tongues = 4
+embers = 6
+smoke = 3
+by_night = true

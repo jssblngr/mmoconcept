@@ -620,19 +620,30 @@ func height(p: Vector2,storey:=0) -> float:
 	for plan in tile.buildings:
 		if plan.bounds.has_point(p):
 			return plan.height(p,storey)
-	if tile.data.has("decks") and kind_at(p)==Ground.DECK:
-		for d in tile.data.decks:
-			var offset := p-Vector2(d[0],d[1])
-			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6]+.25 and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]+.25:
-				return d[8]
 	if tile.data.has("ramps"):
 		for d in tile.data.ramps:
 			var offset := p-Vector2(d[0],d[1])
 			var along: float = offset.dot(Vector2(d[4],d[5]))
 			if absf(offset.dot(Vector2(d[2],d[3])))<=d[6] and absf(along)<=d[7]:
 				return d[8]+d[9]*(d[7]-along)/(2.0*d[7])
+	# A little past the edge as well, where the water under it is deck.
+	var deck := deck_at(tile,p,.25 if tile.data.has("decks") and kind_at(p)==Ground.DECK else 0.0)
+	if deck:
+		return deck[8]
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
+
+# The bridge or pier whose boards are under p, over water or land.
+func deck_at(tile: Tile,p: Vector2,margin:=0.0) -> Array:
+	for d in tile.data.get("decks",[]):
+		var offset := p-Vector2(d[0],d[1])
+		if absf(offset.dot(Vector2(d[2],d[3])))<=d[6]+margin and absf(offset.dot(Vector2(d[4],d[5])))<=d[7]+margin:
+			return d
+	return []
+
+func on_boards(p: Vector2) -> bool:
+	var tile: Tile = ensure_chunk(key_at(p))
+	return tile!=null and not deck_at(tile,p).is_empty()
 
 func on_stair(p: Vector2) -> bool:
 	var tile: Tile = ensure_chunk(key_at(p))

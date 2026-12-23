@@ -375,7 +375,7 @@ func dens_and_residents():
 	check(g.speaker=="warden","talk to the warden")
 	w.action(g,2,"answer","warden","What is this place?")
 	check(g.speaker=="warden","the warden answers")
-	check(w.habitat.motion.clear_spot(warden.place)==false,"the warden is solid on the server")
+	check(w.habitat.motion.bodies.any(func(b): return Vector2(b.x,b.y)==warden.place),"the warden is solid on the server")
 
 # ------------------------------------------------------------ creature ids
 
