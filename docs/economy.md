@@ -374,7 +374,7 @@ The [server](multiplayer.md) reuses these prices and lessons. Each eligible part
 
 ## 0.34 · Continuous moonstone care
 
-These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press M to independently toggle self-care until full or out of Spirit.
+These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press 5 to independently toggle self-care until full or out of Spirit.
 
 | Per second at full flow | Companion Health | Healer Health, net | Spirit spent |
 | --- | ---: | ---: | ---: |

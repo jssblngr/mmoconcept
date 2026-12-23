@@ -268,7 +268,7 @@ func run():
 	for i in 700:
 		if not lead and not started and coast.fight.player.spirit<99:
 			var key := InputEventKey.new()
-			key.keycode = KEY_M
+			key.keycode = KEY_5
 			key.pressed = true
 			coast._unhandled_input(key)
 			started = true

@@ -687,6 +687,18 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
+## 0.55 · The System window and two keys
+
+**Creator direction, 23 December.** Self-heal goes to a number, "like 5", and the map to **M**. A system menu with some basic settings, and a list of keys that "doesn't need to be editable but should show all the dev keybinds for now".
+
+**Choices made in answering it:**
+
+- **Esc opens it, last.** Esc still stops you and closes what is open. Only with nothing left to end does it open System. There is a cog at the lower right too.
+- **5 answers first.** In a conversation the numbers are choices, so there 5 is the fifth. Mending was never possible while talking.
+- **It does not pause solo play,** like every other window.
+- **N does nothing now.** It is free for something else.
+- **Settings are remembered,** the camera angle and the frame rate readout included. Before this, only sound was.
+
 ## 0.55 · A map with fog on it
 
 ### Creator direction

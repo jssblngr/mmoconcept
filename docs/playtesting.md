@@ -1334,6 +1334,24 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.55 · The System window
+
+**Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-system-window).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/system.gd` | Esc stops, brakes or closes before it opens System. System and the other windows never overlap. 5 mends only a Healer and still answers in a conversation. N does nothing. Every setting agrees with its key and is remembered, and nonsense in the file is ignored. Quitting asks first. Every key found in the source is in the list, and every line of it fits. |
+
+**All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), care, satchel, atlas, signs, select, chat, identity, content, wire, training, teachers, moonstone, leaks, accounts, sharing, folk, forge, felling and fishing, with `life.sh`, `online.sh` and `shared.sh`. In `shared.sh` the Healer now mends with 5. The gameplay suites, `life.sh` and `shared.sh` also passed before the change.
+
+**Failing before the change too:** one line of `hands`, a limit of 0.3 ms a tick for a busy scene. By itself on this machine it took 0.50 ms before and 0.41 ms after. Everything else in it passes.
+
+**Looked at in renders:** both pages, solo and online, and a Healer mending. A real solo session changed the camera angle, the readout and full screen, was closed and started again with all three as they were left, and quit from the window. To make the pictures again, run `tests/interface_views.gd`.
+
+**Still for the Mac:** hearing the volume, full screen, and whether Esc ever opens the window when you did not want it.
+
 ## 0.55 · A map and signposts
 
 **Change.** A world map with fog, cleared by maps that are bought or earned, and signposts that lead where they say. Version 0.55.0, protocol 46, tile check `7d1fdda5303c`, archive 13. [Status](project-status.md) · [How it works](technical-architecture.md#055--the-map-and-the-signposts).
@@ -1342,7 +1360,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Suite | Checks |
 | --- | --- |
-| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **N**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
+| `tests/atlas.gd` | Known places lie on the right part of the painting, and the built land never folds over itself. Buying, earning, asking after an old payment, saving, and what a client is told. The server refuses a purchase from across the village or from the wrong person. Mistakes in maps.json are reported. **M**, zoom, drag, find me, the mark for a new map. Every resident’s goods and questions fit the window, and all of Tarn’s can be reached. |
 | `tests/signs.gd` | Every arm of every signpost: the place exists and may be named, walking along the arm brings you nearer over open ground, the minutes are fair, and the post stands on the ground. No road is far from a sign. |
 
 **All passing on the finished change:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, workshop, wire, satchel, chunking, accounts, sharing, select, training, teachers, folk, care, ways, doorway, hive, hive_fights, creatures, balance, hands, felling, fishing, forge, water, lagoon, night, outlook, leaks, smooth, group, raising, hearths, tavern, moonstone, identity and others, with `life.sh` (also before the change), `shared.sh`, `online.sh`, `hands.sh`, `forge.sh` and `fishing.sh`. `shared.sh` failed once while five other suites ran beside it, because a sign-in did not get through. By itself it passes.

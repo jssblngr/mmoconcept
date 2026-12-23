@@ -51,6 +51,7 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
 | [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
+| [system.gd](../game/system.gd) | The System window: settings, the list of keys, leaving and quitting. [How it works](#055--the-system-window) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -315,6 +316,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Raising.** A creature remembers whom it felled and how hard (`felled`) until they rise, it goes home or it falls. If it falls first, what is left to learn moves to the fallen traveller (`fall` in world.gd), together with what each Healer has already had. `credit_raise` pays the difference. None of it is saved.
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
+
+## 0.55 · The System window
+
+**It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
+
+**What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
+
+**The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
 ## 0.55 · The map and the signposts
 

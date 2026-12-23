@@ -1,12 +1,37 @@
 # The Clearing · POC 0.55.0
 
+## 0.55 · A System window, 5 to mend and M for the map · 23 December
+
+**Creator direction.** Self-heal on a number key, "like 5", and the map on **M**. A system menu with some basic settings, and a list of keys: not editable, "but should show all the dev keybinds for now".
+
+**Implemented for playtest.** It is on the branch `claude/vigilant-curie-3vyfa8`, not on `main`. Version `0.55.0`, protocol 46, the tile check and archive 13 are unchanged, so it plays with any other 0.55.0.
+
+- **5 mends you** as a Healer, and stops it. In a conversation 5 is still the fifth choice.
+- **M opens the map.** **N** does nothing now.
+- **Esc opens System,** once there is nothing left for it to stop or close. So does the cog at the lower right.
+- **Settings:** sound, volume, full screen, camera angle, frame rate and position, and quit. Online, also back to your travelers. They are remembered on your computer. Before this, only sound was.
+- **Keys:** every key, development ones included. The ones that do nothing where you are, solo or online, are grey.
+
+| Settings | Keys |
+| --- | --- |
+| ![Settings](art/system/settings.jpg) | ![Keys](art/system/keys.jpg) |
+
+**Mac playtest route (about 5 minutes, solo).**
+1. In GitHub Desktop switch to `claude/vigilant-curie-3vyfa8`, pull, and press **F5**.
+2. Walk, then press **Esc** twice: once to stop, once for System. Is that second press ever a surprise?
+3. Change the volume, the camera angle and full screen. Quit from the window, press **F5** again and see that they stayed.
+4. Open **Keys** and try a few with it open.
+5. **M** for the map. As a Healer with the moonstone in hand and some Health missing, **5**.
+
+**Not tested here.** Hearing the volume change, and full screen on a Mac. If Godot shows the game inside its own editor window, Full screen is greyed out and says so. [Checks](playtesting.md#055--the-system-window) · [Decision](decisions.md#055--the-system-window-and-two-keys).
+
 ## 0.55 · A map with fog on it, and signposts that point · 23 December
 
 **Creator direction.** Lost players need signposts or directions that work, or a way to get to know where they are. Then: "a world map with a fog of war that's lifted for specific regions by purchasing maps or getting them as quest rewards", with "a small gold marker of where your character is", which "will also help us stay true to the concept map". The creator asked for a trial of it.
 
 **Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December. Version `0.55.0`, protocol 46, tile check `7d1fdda5303c`: host and players update together. Saves stay at archive 13, and older ones open as before.
 
-- **The map is the concept painting.** Press **N** or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
+- **The map is the concept painting.** Press **M** (it was **N** at first) or the new button at the lower right. It opens on you, follows as you walk, and does not stop you walking. Scroll or pinch to zoom, drag to look round, and one button finds you again.
 - **You are the gold arrowhead.** It points the way you face and shows even in the fog. Nobody else is ever drawn on it.
 - **Four parts, each its own map:**
 
@@ -30,7 +55,7 @@
 
 **Mac playtest route (about 10 minutes, solo).** **F3** shows your position.
 1. In GitHub Desktop switch to `main`, pull, and press **F5**. The first start imports the painting and takes a little longer.
-2. Press **N** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
+2. Press **M** on the green. Is it clear at once where you are? Zoom, drag, find yourself again, then walk with it open.
 3. Walk up to the signpost on the green, then follow its arm to North Farms without using anything else.
 4. Kill three rats at the grain sheds north-east of the font, collect your pay from Orris, and watch the fog lift.
 5. Buy a map from Ula, south along the shore from the pier. Then walk off into the fog: does the marker alone help enough, or too much?

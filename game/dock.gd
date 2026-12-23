@@ -1,7 +1,8 @@
 extends "res://vellum.gd"
 
-# Lower right (0.47): one button for each page of the traveller's window,
-# with its key. Small marks say when a page is worth opening.
+# Lower right (0.47): one button for each page of the traveller's window and
+# one for the System window (system.gd), with their keys. Small marks say when
+# a page is worth opening.
 
 signal open(page: String)
 const Pages = preload("res://satchel.gd")
@@ -25,7 +26,13 @@ func fit():
 	offset_bottom = -20
 
 func pages() -> Array:
-	return coast.panel.tabs()
+	return coast.panel.tabs()+["system"]
+
+func key(page: String) -> String:
+	return "Esc" if page=="system" else Pages.KEYS[page]
+
+func showing(page: String) -> bool:
+	return coast.system.visible if page=="system" else coast.panel.visible and coast.panel.page==page
 
 func spot(i: int) -> Rect2:
 	return Rect2(i*(ACROSS+GAP),0,ACROSS,ACROSS)
@@ -49,12 +56,13 @@ func _get_tooltip(point: Vector2) -> String:
 	if i<0:
 		return ""
 	var page: String = pages()[i]
-	var line: String = Pages.TABS[page]+"  ·  "+Pages.KEYS[page]
+	var line: String = ("System" if page=="system" else Pages.TABS[page])+"  ·  "+key(page)
 	match page:
 		"satchel": line += "\n%d of %d spaces" % [coast.book.used(),coast.book.spaces()]
 		"ledger": line += "\n"+(coast.book.exhausted+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.focus if coast.book.focus else "Choose training")
 		"map": line += "\n"+coast.whereabouts()
 		"travelers": line += "\n%d friends here" % friends()
+		"system": line += "\nSettings and keys"
 	return line
 
 func friends() -> int:
@@ -67,10 +75,11 @@ func _draw():
 	var list := pages()
 	for i in list.size():
 		var rect := spot(i)
-		var on: bool = coast.panel.visible and coast.panel.page==list[i]
+		var on: bool = showing(list[i])
 		frame(rect,Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or i==hover else Color("a98d58"))
-		glyph(list[i],rect.get_center()+Vector2(0,-1),29,GOLD if on else PAPER)
-		words(Pages.KEYS[list[i]],rect.position+Vector2(5,14),14,11,MUTED)
+		# The cog makes room for its longer key.
+		glyph(list[i],rect.get_center()+(Vector2(3,5) if list[i]=="system" else Vector2(0,-1)),26 if list[i]=="system" else 29,GOLD if on else PAPER)
+		words(key(list[i]),rect.position+Vector2(5,14),24,11,MUTED)
 		match list[i]:
 			"satchel":
 				var share: float = float(coast.book.used())/coast.book.spaces()

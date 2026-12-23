@@ -376,6 +376,7 @@ func teardown_world():
 	coast.talk.hide()
 	if coast.panel.visible:
 		coast.panel.toggle()
+	coast.system.hide()
 	coast.action.hide()
 	coast.stone.hide()
 	coast.mend.hide()

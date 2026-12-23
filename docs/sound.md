@@ -178,7 +178,7 @@ Change a sound by editing `tools/sounds_sources.json` (cuts, filters, gains, vol
 
 ## Mute and volume
 
-**F8** sound on and off, **F1** quieter, **F2** louder (3 dB steps, −30 to +6 dB). The event log confirms each press. They were F9 and F10 on the sound branch; since 0.38c those keys are the solo region jump and (0.40) the development helper. The keys do nothing while you type in chat. The choice is kept in `user://client.cfg` under `[sound]`, the same preferences file the online client uses, so it survives restarts in solo and online play. On a Mac keyboard the F keys may need **fn**.
+**F8** sound on and off, **F1** quieter, **F2** louder (3 dB steps, −30 to +6 dB). The event log confirms each press. The System window (**Esc**, or the cog) has the same two settings. They were F9 and F10 on the sound branch; since 0.38c those keys are the solo region jump and (0.40) the development helper. The keys do nothing while you type in chat. The choice is kept in `user://client.cfg` under `[sound]`, the same preferences file the online client uses, so it survives restarts in solo and online play. On a Mac keyboard the F keys may need **fn**.
 
 ## How it fits the game
 
@@ -231,6 +231,6 @@ Pull `main` in GitHub Desktop and press **F5**. About 12 minutes, solo. Headphon
 8. **F9 three times more, to the east frontier**, (2260, 3910). With **K** still on, walk east to the hounds at (2311, 3904). They still have the bristleback's voice. Acceptable or wrong?
 9. **F8, F1, F2**, then restart. The setting should survive.
 
-**If you have longer.** Become a Healer at Sella and press **M**. The low wub should swell and fade with the glow. Is it slow and low enough? Eerie, or just gloomy? Can you still hear it on the laptop's own speakers, and does it wear on you over a long heal? Finish a lesson: does the ring feel like the ledger, or like a game reward? Online, let a Healer friend raise you, alone and then two together: the raise should sound once, climbing in three wubs.
+**If you have longer.** Become a Healer at Sella and press **5**. The low wub should swell and fade with the glow. Is it slow and low enough? Eerie, or just gloomy? Can you still hear it on the laptop's own speakers, and does it wear on you over a long heal? Finish a lesson: does the ring feel like the ledger, or like a game reward? Online, let a Healer friend raise you, alone and then two together: the raise should sound once, climbing in three wubs.
 
 Tell me which sound to replace first, which to turn up or down, and whether anything should go entirely.
