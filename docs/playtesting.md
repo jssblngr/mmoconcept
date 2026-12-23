@@ -28,6 +28,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | d559b49 · M1 Air | “stable 60fps always.” Resolution, zoom, run length and separate minute 1 and 30 readings unspecified. |
 | 6409ade · character | “Still a great improvement and definitely moving in the right direction!” |
 | 6409ade · cloak | The creator saw the arms clip through the cloak from behind as they swung back. |
+| 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
 
 ## Automated baseline
 
@@ -1348,6 +1349,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 - **An error for every frame of fishing** in shared play, from a water lookup on the map's southern edge.
 - **The four hardest creatures** taught as if they were the Queen ([question for the creator](decisions.md#055--one-world)).
 
+**Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
+
 **Tests changed to fit.** `draw`, `hive` and `balance` place or wake their creatures first, because creatures sleep now. `leaks` allows 5,000 more objects on its walk, from 4,000: the busiest country has more in it, and all of it goes again. `landscape` walks round the hidden crack, which it had failed on since the hive. `delivery` had printed 9,024 script errors since 0.46; its traveller is up to date again. `hive_fights` allows ten travellers of 300 ranks one lucky win in three: over 13 fights each they won once here and once on `main`. `reach.py` follows the hive's doorways: 25.0 km² to walk, 1,771 markers, none out of reach.
 
 **Sixteen pictures.** The ground shader reads twelve and the engine two more, and a Mac allows sixteen. With the driver here made to report sixteen, the toll and the ford drew the same and without errors.
@@ -1403,6 +1406,29 @@ Putting a tile of ground into the world while walking takes about 10 ms, water i
 **Found on the way.** A server's first start on a cold disk took 46 seconds here, with or without this change. `online.sh` gives up after 40, so run it again if it stops at once.
 
 **Needs the Mac.** Frame rate at the pier, in the surf and beside the Wend, above all. Whether the waves and ripples move at a pace that feels right. Whether the moon in the water feels natural when you turn the camera. Whether the fish are easy enough to notice, and shy enough. Whether fishing at night still reads well to a person.
+
+## 0.54 · Doorways
+
+**Change.** The next floor of the hive is drawn through each doorway, in place of the dark ([status](project-status.md) · [how](technical-architecture.md#049--under-the-ground)). By a doorway the server also sends what is just beyond it. Tunnel walls that run along the line of sight are no longer cut to teeth.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in route, combat, traveler, hunt, replay, settlement, respawn (four shares), `doorway` (new), hive, hive_fights, draw, content, chunking, wire, creatures, night, workshop, hearths, care, cost, leaks, smooth, lagoon, water, folk, ways, outlook, accounts, sharing, select, `life.sh`, `shared.sh` and `online.sh`. After those, only how the cave closes behind someone leaving changed, and doorway, hive, workshop, hearths, night, content, smooth, cost, leaks, combat and route were run again. The fishing, felling and forge suites were not run: nothing they cover was touched.
+
+| Check | What it covers |
+| --- | --- |
+| `tests/doorway.gd` (20 s) | At all twenty sides: the doorway is seen coming, it does not go dark, a place beyond it is drawn further on, and nothing changes place in the step across. Afterwards every tile is back where it was. Leaving the mouth brings back the fields. A friend just beyond a doorway is sent, one further off is not. With a display it also checks that what was cut at the line is made whole. |
+
+**Pictures compared** (software drawing), 8 cm before the line and 8 cm after it, at 0°, 30° and 45°. At the eighteen sides that join, crossing changed the picture as much as any other step of 8 cm: 1.1 to 2.8 levels out of 255 on average, against 1.1 to 3.7. Before, both sides were black.
+
+| View, 6 m before the line | Draws, one floor | both | Triangles, one floor | both | Time a frame, one floor | both |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mouth | 78 (with the fields) | 94 | 201,000 | 170,000 | 437 ms | 216 ms |
+| Foot of the way in | 74 | 108 | 110,000 | 209,000 | 134 ms | 193 ms |
+| West Fall | 62 | 106 | 97,000 | 158,000 | 128 ms | 173 ms |
+| East Sink | 53 | 125 | 79,000 | 147,000 | 120 ms | 172 ms |
+
+Software times say which is slower, not how fast a Mac is.
+
+**Needs the Mac.** Frame rate within 25 m of a doorway: the creator's screenshots read 53 FPS in the mouth before this. Whether crossing feels like one tunnel in motion, alone and online.
 
 ## 0.54 art pass
 

@@ -600,6 +600,9 @@ func play(heading: Vector2,dt: float):
 	f.player.cooldown = maxf(0,f.player.cooldown-dt)
 	for s in f.roster.list:
 		s.clock += dt
+	# The step may have led through a doorway of the hive.
+	if coast.doorway:
+		coast.doorway.look(coast.seen_at())
 	for other in others.values():
 		other.animate(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset

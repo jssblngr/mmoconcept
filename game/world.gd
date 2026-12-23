@@ -26,6 +26,7 @@ const REST: float = preload("res://world/map.gd").REST
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
 # and keeps exact positions of distant travelers off other clients.
 const INTEREST := 50.0
+const DOORWAY := 30.0           # how near a doorway both sides of it are sent
 const MAX_PENDING := 8    # steering inputs held at most; older ones are skipped
 const GUESS_TICKS := 6    # repeat the last direction this long while inputs are late
 var storage: String
@@ -972,15 +973,19 @@ func snapshot(viewer: Guest = null) -> Array:
 	present.resize(habitat.actors.size())
 	var centre: Vector2 = viewer.fight.motion.point if viewer else Vector2.ZERO
 	var reach := INTEREST*INTEREST
+	# By a doorway of the hive also what is on its other side, which can be
+	# seen from here (world/doorway.gd).
+	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer else []
 	var shown := []
 	if viewer:
 		# Whoever is about to be seen has to be settled first.
-		for i in habitat.about(centre,INTEREST):
-			var s = habitat.actors[i]
-			if s.bedded and (not s.settled or s.unplaced):
-				habitat.settle(s)
-			if s.point.distance_squared_to(centre)<=reach:
-				shown.append(i)
+		for place: Vector2 in [centre]+beyond:
+			for i in habitat.about(place,INTEREST):
+				var s = habitat.actors[i]
+				if s.bedded and (not s.settled or s.unplaced):
+					habitat.settle(s)
+				if s.point.distance_squared_to(place)<=reach:
+					shown.append(i)
 	else:
 		shown = range(habitat.actors.size())
 	for i in shown:
@@ -994,7 +999,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var p = f.player
 		if g.peer and f.care.practice_patient:
 			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
-		if viewer and g!=viewer and f.motion.point.distance_squared_to(centre)>reach:
+		if viewer and g!=viewer and f.motion.point.distance_squared_to(centre)>reach and not near_any(f.motion.point,beyond):
 			continue
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
@@ -1008,7 +1013,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			row[17] = 100.0
 		players[who] = row
 	var piles := {}
-	var heaps := drops.keys().filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach)
+	var heaps := drops.keys().filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach or near_any(drops[n].point,beyond))
 	if heaps.size()>PILES_SEEN:
 		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
 		heaps.resize(PILES_SEEN)
@@ -1023,6 +1028,12 @@ func snapshot(viewer: Guest = null) -> Array:
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid])
 	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown]
+
+static func near_any(p: Vector2,places: Array) -> bool:
+	for there: Vector2 in places:
+		if p.distance_squared_to(there)<=INTEREST*INTEREST:
+			return true
+	return false
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

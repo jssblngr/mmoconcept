@@ -728,6 +728,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 - **One shared place, not a private copy.** Everyone is in the same hive, as [planned](penobay-reach.md#underground-redjaw-hive-built-in-049). Rescues and rivals both work.
 - **Doorways instead of stairs.** Floors lie side by side in the world's far east, where nobody can walk, and a doorway moves you between them mid-step. Real stacked floors would have put four mazes under the farms at once, for the eye, the collision and the network.
+- **You see through a doorway** (added on 23 December). At first the screen went dark near each one, to hide the move. The creator took that for a bug: disorienting, with a torch in hand. Now the next floor is drawn beyond the line and your torch stays lit. The cost is that both floors are drawn there.
 - **No creature crosses a doorway.** It gives a new player one simple rule for getting away. The cost is that a group can retreat through one whenever it likes.
 - **Creatures notice along the tunnel.** Measured straight, a worker would wake through two metres of clay and the maze would feel unfair.
 - **The Queen's call grows with the group.** Five face about five new broodlings each time, ten about twenty. Without that, ten people found her easy or five found her hopeless.

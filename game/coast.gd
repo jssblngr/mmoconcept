@@ -65,6 +65,7 @@ var landmarks                    # F9's list; solo play only (landmarks.gd)
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
 var stream
+var doorway      # what lies beyond one, drawn in its place (world/doorway.gd)
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
 # The hour (0.43): solo play keeps it here; online the server sends it.
@@ -152,6 +153,12 @@ func _ready():
 		stream.name = "Workshop"
 		stream.coast = self
 		add_child(stream)
+		doorway = preload("res://world/doorway.gd").new()
+		doorway.name = "Doorway"
+		doorway.coast = self
+		doorway.map = motion.map
+		add_child(doorway)
+		land.doorway = doorway
 	if get_tree().current_scene==self:
 		fight.populate()
 	add_child(hero)
@@ -781,8 +788,8 @@ func show_creatures(dt: float):
 	if serving:
 		return
 	var seen := {}
-	for animal in fight.roster.list if net else fight.waken([motion.point]):
-		if animal.hidden or motion.point.distance_squared_to(animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+	for animal in in_sight():
+		if animal.hidden or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
 		if animal.health<=0 and animal.dead_time>=1.0:
 			continue
@@ -804,6 +811,23 @@ func show_creatures(dt: float):
 	for place in creatures.keys():
 		if not seen.has(place):
 			put_away(place)
+
+# Online the server tells of all there is to see. In solo play whoever stands
+# beyond a doorway of the hive is seen too, though nobody is near enough to
+# wake them (world/doorway.gd).
+func in_sight() -> Array:
+	if net:
+		return fight.roster.list
+	var near: Array = fight.waken([motion.point])
+	if not doorway or doorway.seam==null or not doorway.joins(doorway.seam):
+		return near
+	var all := near.duplicate()
+	for place in fight.about(doorway.seam.at+doorway.seam.shift,doorway.ABOUT):
+		var animal = fight.actors[place]
+		if animal.bedded:
+			fight.settle(animal)
+			all.append(animal)
+	return all
 
 func put_away(place: int):
 	var model = creatures[place]
@@ -828,7 +852,18 @@ func work_bars(dt: float):
 			wanted = net.others.values().any(func(o): return Vector2(o.position.x,-o.position.z).distance_to(at)<1.8)
 		bar.lift(wanted,dt)
 
+# Where the traveller is seen to be: online, on the way to where they are.
+func seen_at() -> Vector2:
+	return motion.point+net.prediction.offset if net and net.get("prediction") else motion.point
+
+# Another floor of the hive has come to be drawn elsewhere (world/doorway.gd).
+func door_moved():
+	for b in bundles:
+		b.marker.position = land.at(b.point.x,b.point.y)
+
 func present(travel: Vector2, dt: float):
+	if doorway and light:
+		doorway.look(seen_at())
 	if not net:
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
@@ -927,25 +962,20 @@ func _process(dt: float):
 		if stream:
 			for deep in stream.roofs.values():
 				roof = maxf(roof,deep)
-		go_under(Ground.under(motion.point))
+		below = Ground.under(motion.point)
+		go_under(below or doorway!=null and doorway.cave!=null)
 		if below:
 			roof = 1.0
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
-		# Toward a way down, or back up, it grows too dark to see (0.49).
-		light.env.adjustment_brightness = smoothstep(SEAM_DARK[0],SEAM_DARK[1],motion.map.seam_near(motion.point))
 		lamps.shelter = light.shelter
 		light.advance(clock.hour,dt)
+		hang_about(dt)
 		if below:
-			# Each deck of the hive has its own light about it (world/hollow.gd).
-			var earth: Array = Hollow.EARTHS[Hollow.deck(motion.map.key_at(motion.point))]
-			light.env.ambient_light_color = Color(earth[2])
-			light.env.ambient_light_energy = earth[3]*1.15
-			light.env.fog_depth_end = light.back+42.0
 			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.advance(clock.hour,hero.position,dt)
-		if not below:
+		if not closed:
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 			ambient.advance(motion.point,clock.hour,dt)
 			sea.advance(clock.hour,dt)
@@ -956,14 +986,33 @@ func _process(dt: float):
 		vista.update(at,dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
 
-# Under the ground there is no sky, sea or grass, only what is dug out.
-var below := false
-var motes: Node3D            # the dust in the air down there
-const SEAM_DARK := [.4,5.8]
-func go_under(now: bool):
-	if now==below:
+# Each deck of the hive has its own light about it (world/hollow.gd). The eye
+# goes from one to the next in the time it takes to walk through a doorway.
+var hanging := [Color.BLACK,0.0]
+var deep := 0.0
+func hang_about(dt: float):
+	if not light.now:
 		return
-	below = now
+	if below:
+		var earth: Array = Hollow.EARTHS[Hollow.deck(motion.map.key_at(motion.point))]
+		var part := 1.0-exp(-dt*3.0) if deep>0 else 1.0
+		hanging = [hanging[0].lerp(Color(earth[2]),part),lerpf(hanging[1],earth[3]*1.15,part)]
+	elif deep<=0:
+		return
+	deep = move_toward(deep,1.0 if below else 0.0,dt*1.2)
+	light.env.ambient_light_color = light.now.fill.lerp(hanging[0],deep)
+	light.env.ambient_light_energy = lerpf(light.now.fill_energy,hanging[1],deep)
+	light.env.fog_depth_end = light.back+lerpf(light.now.far,42.0,deep)
+
+# Under the ground there is no sky, sea or grass, only what is dug out. In the
+# mouth of the hive, near the way down, it is the same.
+var below := false
+var closed := false
+var motes: Node3D            # the dust in the air down there
+func go_under(now: bool):
+	if now==closed:
+		return
+	closed = now
 	light.hour = -1.0
 	for thing in [vista,meadow,camera.get_node_or_null("Sky")]:
 		if thing:

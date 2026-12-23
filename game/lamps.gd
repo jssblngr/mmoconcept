@@ -163,7 +163,7 @@ func gather():
 				if frame:
 					frame.layers = OWN
 			for look in kind.get("lights",[]):
-				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.under(Vector2(prop.global_position.x,0))})
+				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.deep(tile.key)})
 			if kind.has("panes") and not prop.has_meta("glazed"):
 				prop.set_meta("glazed",true)
 				glaze(prop,kind.panes)
@@ -182,6 +182,15 @@ func gather():
 				slot.leaving = false
 				slot.lamp.visible = false
 	_clock = 1.0
+
+# The traveller stepped through a doorway (world/doorway.gd) and all that is
+# drawn went along: the lamps that are lit go too, and stay lit.
+func carry(by: Vector3):
+	for slot in slots:
+		slot.lamp.global_position += by
+		if slot.place!=null and not slot.place.has("by"):
+			slot.place = slot.place.duplicate()
+			slot.place.at += by
 
 # Props stand on the tile itself or in the plain folders under it.
 func props(node: Node) -> Array:
