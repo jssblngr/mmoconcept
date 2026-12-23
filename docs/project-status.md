@@ -4,7 +4,7 @@
 
 **Creator feedback.** Walking from the hive's entrance into the hive, the whole screen went black despite a torch, until inside the next zone, and the same at the deeper ones: "disorienting and confusing. I thought it was a bug." The creator also asked for a full map of the hive in the style of the concept maps.
 
-**Implemented for playtest** on `claude/busy-babbage-te67sb`, not yet on `main`. Version `0.54.0`, protocol 45 and the tile check are unchanged, so it plays with any other 0.54.0.
+**Implemented for playtest.** It is on `main`: the creator asked for the merge on 23 December, before playing it. Version `0.54.0`, protocol 45 and the tile check are unchanged, so it plays with any other 0.54.0.
 
 ![Before and after](art/hive/doorway.jpg)
 
@@ -15,7 +15,7 @@
 - **[A map of the whole hive](art/concepts/maps/redjaw-hive.jpg)** (spoilers), kept with the concept maps and not in the game.
 
 **Mac playtest route (about 10 minutes).**
-1. In GitHub Desktop switch to `claude/busy-babbage-te67sb`, pull, and press **F5**. Take a torch.
+1. In GitHub Desktop switch to `main`, pull, and press **F5**. Take a torch.
 2. Go in at (1757, 4946) and walk down through the first doorway, then back up. Does it feel like one tunnel?
 3. Go on to the Gardens, and to the Warrens if you can. Try the 30° and 45° views.
 4. Watch the frame rate (**F3**) within 25 m of a doorway.
