@@ -45,7 +45,7 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 
 | Settlement | Location & Character | Crafting Guilds | Combat / Healer Disciplines *(Proposed Placement)* |
 | --- | --- | --- | --- |
-| **Pebblewick** | West coast fishing village | **Cooking** *(Salt and Lantern)* | **Traveller** basics, **Core Fighter**, **Core Healer**, **Varn’s guild** *(Fighters, from about 50 ranks)* |
+| **Pebblewick** | West coast fishing village | **Cooking** *(Salt and Lantern)* | **Traveller** basics, **Core Fighter**, **Core Healer** |
 | **Cedarhearth** | Northern highlands **west of Saint Jonn's River**; clearcut hills, stumps, watchtower, ancient stone ring, and a riverside log-floating camp on its eastern slope | **Lumberjack / Woodworking** *(combined)* | **Strider** *(hills/terrain/flanks)*, **Outrider** *(scouts)*, **Ley-Keeper** *(near stone ring)* |
 | **Tamarak** | Southern reedy marsh; 4 thatched stilt huts linked by boardwalks, with a broad **Southern Forest** stretching south of the marsh | **Alchemy**, **Leatherworking**, **Tailoring** | **Wayfarer** *(wilderness healer)*, **Breaker** *(heavy hunters)* |
 | **Fort Rostock** | Central river-crossing palisaded outpost—**"the front"** before the real monster danger, ringed closely by **The Blackspruce** | **Blacksmithing** *(frontier arms & armour)* | **Anchor** *(line-holders)*, **Lifecaller** *(close-range rescuers)*, **Skald** *(frontline support)* |

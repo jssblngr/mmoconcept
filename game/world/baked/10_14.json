@@ -328,7 +328,9 @@
 		{"name":"SouthLane1245","creature":"hound","count":1,"at":[2028.5,2847.5],"variant":"surf_hound"},
 		{"name":"Wild10_14","creature":"hound","count":2,"at":[1976.0,2753.0],"variant":"holt_hound"}
 	],
-	"residents": [],
+	"residents": [
+		{"name":"Brunna","resident":"mauler","at":[1980.0,2860.0]}
+	],
 	"regions": [],
 	"arrivals": [],
 	"fonts": []

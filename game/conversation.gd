@@ -202,9 +202,11 @@ func groups() -> Array:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
 		out.append(["Training",lessons])
+	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and offers.is_empty():
+		out.append(["Choose a path",[row("plain","Fighter","Tell me about the Fighter","Fighter")]])
 	if speaker=="care" and offers.is_empty():
 		if book.profession=="Traveller":
-			out.append(["Choose a path",["Fighter","Healer"].map(func(role): return row("plain",role,"Tell me about the "+role,role))])
+			out.append(["Choose a path",[row("plain","Healer","Tell me about the Healer","Healer")]])
 		var care := []
 		if book.stone:
 			care.append(row("plain","practice","Practise on Sella’s sore hand","stone"))

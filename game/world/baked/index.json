@@ -4298,7 +4298,7 @@
 			"variant": "surf_hound"
 		}
 	],
-	"digest": "56759889e31b382dd5b3eedf44e34e210d379fbb5d2c269f7d6b79cfb69d34b4",
+	"digest": "8ec022814b36eab7189764b6e9963ff0d695cbc42b8772226d3da8bd1829819d",
 	"extent": [
 		384.0,
 		1728.0,
@@ -4764,6 +4764,18 @@
 			"tile": [
 				4,
 				10
+			]
+		},
+		{
+			"at": [
+				1980.0,
+				2860.0
+			],
+			"name": "Brunna",
+			"resident": "mauler",
+			"tile": [
+				10,
+				14
 			]
 		},
 		{

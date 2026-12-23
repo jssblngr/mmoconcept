@@ -1,14 +1,13 @@
 {
 	"about": "Guidance for new travellers: the hint at the bottom of the screen, the satchel's reminders and Sella's directions. The words on the left are internal ids: leave them as they are. Write {id} with an id from names.json to use a place name. If you move the font, the rats or Bram, keep the directions here true.",
 	"hints": {
-		"first_steps": "Click to steer   ·   Press into a rat at the malt yard northeast of {font}, then visit Sella to choose a path",
-		"choose_path": "Choose a path with Sella at {font}   ·   You may stay a Traveller",
-		"satchel_first_steps": "Hunt a rat at the malt yard northeast of {font}, then see Sella",
-		"satchel_choose_path": "Choose a path with Sella at {font}",
+		"first_steps": "Click to steer   ·   Press into a rat at the malt yard northeast of {font}, then tell Varn in the red cloak, by the yard",
+		"choose_path": "Train with Bram, by the yard. When you’re stronger, Varn makes Fighters. Sella, at {font}, makes Healers",
+		"satchel_first_steps": "Hunt a rat at the malt yard northeast of {font}, then tell Varn",
+		"satchel_choose_path": "Train with Bram, then see Varn or Sella",
 		"ledger_empty": "Visit Bram by the yard",
 		"ledger_empty_where": "south-east of {font}, by the drill yard.",
-		"sella_first_hunt": "Try the malt yard northeast of {font} before pledging as a Fighter. The old sheds beyond have teeth. For healing, ask me about Moonpool.",
-		"sella_before_path": "First, head northeast to the malt yard. Steer into a rat until it falls. Then come back to me.",
+		"sella_first_hunt": "Try the malt yard northeast of {font}. The old sheds beyond have teeth. If you like it, Varn makes Fighters at the yard gate. For healing, ask me about Moonpool.",
 		"satchel_full": "No room left. Sell to Nib, or ask Tarn at the pier about a larger pack.",
 		"satchel_full_largest": "No room left. Sell something to Nib or set it down."
 	}

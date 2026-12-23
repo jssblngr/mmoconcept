@@ -302,10 +302,15 @@ func quest_hint() -> String:
 		return "Find Pip on the Moonpool hill"
 	return ""
 
+# Varn takes a Traveller once they have trained a little (0.48, teachers.json
+# champion). Any skills count.
+func seasoned_enough() -> bool:
+	return Training.ranks_in(lessons)>=Training.CHAMPION.ranks
+
 func choose(role: String) -> bool:
 	if profession!="Traveller" or role not in ["Fighter","Healer"] or role!=reviewing:
 		return false
-	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and practice<=0):
+	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and not seasoned_enough()):
 		return false
 	visits.erase(CALLED)
 	visits.erase(RAW_STONE)
