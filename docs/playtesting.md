@@ -1351,6 +1351,26 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs people.** No group of real players has done this. Is 90 seconds right? Do people understand that not reaching is a choice? Is the wait too long when somebody leaves it for a friend?
 
+## 0.49 art pass
+
+**Change.** The hive’s models, walls, floors and light, on the client only. [Status](project-status.md) · [How it is drawn](technical-architecture.md#049--under-the-ground).
+
+**Linux, Godot 4.7.2, isolated saves.** Before: route, combat, traveler, hunt, replay, settlement, care, hive, night, content, chunking, creatures, workshop, cost, draw and `life.sh`, 0 failures. After: the same, and respawn (in four shares), leaks, smooth and `shared.sh`, 0 failures. `workshop` failed once on the way, because a new function was called `deck` and [bake.gd](../game/world/bake.gd) takes any prop with a `deck` for a bridge. It was renamed, and `hive` now checks for that and that every sculpted piece is whole. Accounts, sharing, select and `online.sh` were not run: nothing they cover was touched.
+
+**Renders inspected** (software drawing, not the Mac), at play zoom: all of `tests/hive_views.gd`, the draw, and a throwaway merge with the painted travellers, which merges cleanly but for one conflict in this page.
+
+| View | Draws before | after | Triangles before | after |
+| --- | --- | --- | --- | --- |
+| Root hall | 50 | 95 | 62,000 | 146,000 |
+| Great Garden | 71 | 124 | 79,000 | 169,000 |
+| Muster | 85 | 127 | 104,000 | 177,000 |
+| Egg chamber | 88 | 126 | 74,000 | 170,000 |
+| Queen | 76 | 100 | 63,000 | 191,000 |
+
+Digging out a tile takes 0.9 to 1.5 s on its background thread, up from 0.6 to 0.9 s, and starts 60 m before a doorway is reached.
+
+**Needs the Mac.** Frame rate in those rooms. Whether the floors are still dark enough, and whether creatures stand out on the comb.
+
 ## 0.49 · The Redjaw Hive
 
 **Change.** Four floors and an old cut under the farms, nine castes of redjaw, doorways between floors, creatures that hunt along tunnels, and Corrie. [Status](project-status.md) · [Numbers](economy.md#049--the-redjaw-hive) · [How it works](technical-architecture.md#049--under-the-ground).

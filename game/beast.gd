@@ -55,6 +55,8 @@ var caste: Array = CASTES[""]
 var restless := false
 var roused := 0.0
 var egg := false
+var shell: MeshInstance3D
+var struck: ShaderMaterial
 
 func build(definition: Dictionary):
 	form = definition.shape if SHAPES.has(definition.shape) else "weaver"
@@ -149,6 +151,8 @@ func show_state(s,land,dt:=0.0):
 		"mossback": mossback(s.clock)
 		"ant": ant(s.clock)
 		_: weaver(s.clock)
+	if shell and shell.visible!=egg:
+		shell.visible = egg
 	multimesh.visible_instance_count = index
 	scale = Vector3.ONE*base*size*(1-.99*smoothstep(.63,.86,s.dead_time))
 
@@ -432,13 +436,21 @@ func ant(t: float):
 		var root := body+Vector3(0,.10+rise*.5,-.12+.15*i)
 		link(root,root+Vector3(0,.17,.07),.05,"3a1414")
 
-# An egg, a little taller than a boot, with something turning over in it.
+# An egg, a little taller than a boot, with something turning over in it: the
+# one creature with a sculpted model yet (world/pieces/hive.gd). It rocks, jumps
+# and flashes when it is struck, and falls in on itself when it is broken.
 func clutch(t: float):
-	var turn := .012*sin(t*1.7+position.x)
-	var p := offset*.2+Vector3(turn,.44-.3*collapse,0)
-	oval(p,Vector3(.66,.90,.66),"e8a850")
-	oval(p+Vector3(.02,.05,-.03),Vector3(.60,.82,.63),"ffcf80")
-	oval(p+Vector3(.05*sin(t*1.1),.02+.03*sin(t*1.7),-.12),Vector3(.34,.46,.34),"a84a24")
-	for i in 5:
-		var a := i*TAU/5+.3
-		oval(Vector3(cos(a)*.3,.05,sin(a)*.3),Vector3(.26,.14,.26),"7a3a24")
+	var Piece = preload("res://world/pieces/hive.gd")
+	if not shell:
+		shell = MeshInstance3D.new()
+		shell.mesh = Piece.model("broodling",1+int(absf(position.x)*7)%2)
+		shell.material_override = Piece.skin("broodling","brood")
+		add_child(shell)
+	if tint>0 and not struck:
+		struck = Piece.skin("broodling","brood").duplicate()
+	if struck:
+		struck.set_shader_parameter("flash",Color(1,.76,.51,tint))
+		shell.material_override = struck
+	shell.position = offset*Vector3(.2,1,.2)-Vector3(0,.14*collapse,0)
+	shell.rotation = Vector3(.030*sin(t*1.7+position.x)+.25*tint,position.x*3,.026*sin(t*1.3+position.z))
+	shell.scale = Vector3(1+.30*collapse,1-.70*collapse,1+.30*collapse)

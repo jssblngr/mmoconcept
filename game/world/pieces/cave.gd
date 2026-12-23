@@ -425,6 +425,9 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 		look.shader = preload("res://art/cave.gdshader")
 		look.set_shader_parameter("grain",GRAIN)
 		look.set_shader_parameter("clay",1.0 if plan_.clay else 0.0)
+		if plan_.clay:
+			look.set_shader_parameter("trodden",preload("res://art/hive/floor.png"))
+			look.set_shader_parameter("chewed",preload("res://art/hive/wall.png"))
 		_rocks[plan_.id] = look
 	var _rock: ShaderMaterial = _rocks[plan_.id]
 	var s := shape(plan_)

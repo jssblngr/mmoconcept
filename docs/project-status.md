@@ -1,5 +1,26 @@
 # The Clearing · POC 0.49.1 · The Redjaw Hive
 
+## 0.49 art pass · The hive, redrawn · 23 December
+
+**Creator direction.** Bring the hive up to the new player models. The cells and eggs looked low quality, and this first dungeon should make a great impression.
+
+**Implemented for playtest.** Looks only: version 0.49.1, protocol 23, tile check `b503c7563fbc`, archive 13, footprints and positions are all unchanged. It is on the branch `claude/busy-babbage-te67sb`, which also holds the whole hive from `claude/upbeat-cray-gc2x9a`. Neither is on `main`.
+
+![Before and after](art/hive/before-after.jpg)
+
+- **Comb and eggs.** Real six-sided cells with depth: honey, capped, empty, and here and there a grub. Eggs let light through and something curled up in them stirs. The eggs that hatch, the Queen’s comb and [Queen’s amber](art/hive/amber.jpg) match.
+- **Everything else that stands about** was sculpted again: resin, fungus, glowworms, roots, pillars, larders, shed skins and spoil. Comb, resin, roots and worms now sit against the walls instead of floating before them.
+- **Walls and floors.** Lumpy worked clay that glowing things light from the side, cracked and damp floors, comb underfoot in the Brood, still pools, and rubble, roots and stray comb along the walls. Dust hangs in the air.
+- **A little brighter** between the lights, and cooler, so honey and resin look warm and creatures are easier to see. The Old Cut is as dark as before.
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop switch to `claude/busy-babbage-te67sb`, pull, and press **F5**. The first start imports the new models and takes a little longer.
+2. Go in at (1757, 4946) and walk down to the yellow floor. Stop in the first big chamber: does it feel like a place? Watch the frame rate.
+3. Go as deep as you dare. The Great Garden, the Warrens and the egg chamber are the heaviest to draw.
+4. Is it still dark enough to be a hive? Can you pick out creatures and eggs in a fight, above all on the comb floor?
+
+**Not tested here.** The M1 Air’s frame rate: the heaviest views draw about 190,000 triangles in 100 calls, up from about 63,000 in 76. **The redjaws themselves are now the plainest thing in the hive,** still built from stretched spheres. They are the next step I would suggest. [Checks](playtesting.md#049-art-pass).
+
 ## 0.49 · The Redjaw Hive · 23 December
 
 **Creator direction.** The first large hunting dungeon: a sprawling maze under the North Farms, with a second way in from the South Farms that only pathfinders can use. It gets harder the deeper you go, down to an egg chamber and the Queen. About 100 ranks can start in the shallow parts. The Queen needs an organised group of five to ten at 500 to 600 ranks or more. It should teach new players how creatures notice them.

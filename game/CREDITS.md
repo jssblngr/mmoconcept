@@ -60,6 +60,19 @@ attribution. Downscaled, softened and recoloured by tools/textures.py.
 | tilled-soil | [Farm Soil](https://polyhaven.com/a/farm_soil) | Amal Kumar |
 | river-bed | [River Small Rocks](https://polyhaven.com/a/river_small_rocks) | Rob Tuytel (Photography, Processing); Rico Cilliers (Minor adjustment) |
 
+## The Redjaw Hive · Poly Haven
+
+Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no
+attribution. Only their relief, shade and height are used, reworked by
+tools/hive_art.py; the colours are our own. Sources in tools/hive_sources.json.
+The hive's models are our own, sculpted in code by the same tool.
+
+| Source | Authors | Used for |
+| --- | --- | --- |
+| [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Dario Barresi (Processing), Dimitrios Savva (Photography) | the trodden floor |
+| [Brown Mud Dry](https://polyhaven.com/a/brown_mud_dry) | Rob Tuytel | crumbled earth along the walls |
+| [Rock Pitted Mossy](https://polyhaven.com/a/rock_pitted_mossy) | Dimitrios Savva (Photography), Rico Cilliers (Processing) | the walls, and the grain on every piece |
+
 ## Props · Poly Haven
 
 Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no

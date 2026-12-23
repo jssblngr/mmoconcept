@@ -45,6 +45,7 @@ func run():
 	told()
 	approach()
 	together()
+	pieces()
 	print("Hive failures ",failures)
 	quit(1 if failures else 0)
 
@@ -57,6 +58,37 @@ func seam(name: String) -> Dictionary:
 func walk(m,heading: Vector2,seconds: float):
 	for i in int(seconds*60):
 		m.step(heading,true,DT)
+
+# ------------------------------------------------------------ what it is made of
+
+# Every sculpted piece is there, is drawn as one, and says at each corner what
+# it is made of (art/hive_piece.gdshader); and what stands in the way is no
+# narrower to the feet than to the eye by more than an arm.
+func pieces():
+	var Piece = load("res://world/pieces/hive.gd")
+	var Hollow = load("res://world/hollow.gd")
+	for kind in Piece.KINDS:
+		check(Piece.MADE.has(kind),"%s was sculpted" % kind)
+	for kind in Piece.MADE:
+		for n in Piece.MADE[kind]:
+			var mesh: Mesh = Piece.model(kind,n+1)
+			check(mesh!=null and mesh.get_surface_count()==1,"%s %d is one draw" % [kind,n])
+			var laid: Array = mesh.surface_get_arrays(0)
+			for part in [Mesh.ARRAY_NORMAL,Mesh.ARRAY_COLOR,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2]:
+				check(laid[part]!=null and not laid[part].is_empty(),"%s %d has all its corners say (%d)" % [kind,n,part])
+			if Piece.FEET.has(kind) and Piece.FEET[kind].size()==1:
+				var box := mesh.get_aabb()
+				check(maxf(box.end.x,box.end.z)<Piece.FEET[kind][0].z+.45,"%s %d keeps to its footprint" % [kind,n])
+	for deck in Hollow.LITTER:
+		check(Hollow.EARTHS.has(deck),"%s has its own earth" % deck)
+		for lies in Hollow.LITTER[deck]:
+			check(Piece.MADE.has(lies[0]),"%s lies about in %s" % [lies[0],deck])
+	# world/bake.gd takes anything with a deck, a ramp or a floor plan for a
+	# place to stand on.
+	var prop = Piece.new()
+	for word in ["deck","ramp","ramps","floor_plan"]:
+		check(not prop.has_method(word),"a piece of the hive has no %s" % word)
+	prop.free()
 
 # ------------------------------------------------------------ the place
 

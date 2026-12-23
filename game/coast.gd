@@ -783,6 +783,7 @@ func _process(dt: float):
 			light.env.ambient_light_color = Color(earth[2])
 			light.env.ambient_light_energy = earth[3]*1.15
 			light.env.fog_depth_end = light.back+42.0
+			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.advance(clock.hour,hero.position,dt)
 		if not below:
@@ -797,6 +798,7 @@ func _process(dt: float):
 
 # Under the ground there is no sky, sea or grass, only what is dug out.
 var below := false
+var motes: Node3D            # the dust in the air down there
 const SEAM_DARK := [.4,5.8]
 func go_under(now: bool):
 	if now==below:
@@ -808,6 +810,11 @@ func go_under(now: bool):
 			thing.visible = not now
 	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR
 	light.env.background_color = Color.BLACK
+	if now and not motes:
+		motes = preload("res://world/motes.gd").new()
+		add_child(motes)
+	if motes:
+		motes.visible = now
 
 func play_as(body: String):
 	hero.set_body(body)
@@ -939,23 +946,17 @@ func mark_find(point,items,id: String):
 	var marker := Node3D.new()
 	add_child(marker)
 	marker.position = land.at(point.x,point.y)
-	# A clear lump, with something dark held in it that turns over slowly.
-	var core = land.part(marker,SphereMesh.new(),Vector3(0,.34,0),Vector3(.13,.2,.1),"2a0f04")
-	core.name = "Core"
-	for drop in [[Vector3(0,.33,0),Vector3(.52,.66,.46),.22],[Vector3(.3,.13,.1),Vector3(.26,.24,.24),-.3],[Vector3(-.24,.1,.2),Vector3(.2,.18,.2),.4]]:
-		var bit = land.part(marker,SphereMesh.new(),drop[0],drop[1],paint)
-		bit.rotation.z = drop[2]
-		var look: StandardMaterial3D = bit.material_override
-		look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		look.albedo_color = Color(paint).darkened(.3)
-		look.albedo_color.a = .74
-		look.roughness = .12
-		look.rim_enabled = true
-		look.rim = .9
-		look.rim_tint = .3
-		look.emission_enabled = true
-		look.emission = Color(paint).darkened(.2)
-		look.emission_energy_multiplier = .8
+	# A clear lump, broken clean on one side, with something dark held in it
+	# that turns over slowly (art/hive_piece.gdshader).
+	var Piece = preload("res://world/pieces/hive.gd")
+	var lump := MeshInstance3D.new()
+	lump.name = "Lump"
+	lump.mesh = Piece.model("find",1)
+	var look: ShaderMaterial = Piece.skin("find").duplicate()
+	look.set_shader_parameter("shine",Color(paint))
+	look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
+	lump.material_override = look
+	marker.add_child(lump)
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.95,Vector3(.13,.13,.13),"fff2c0")
 	glint.rotation.z = PI*.25
 	glint.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -1132,11 +1133,7 @@ func update_actions(dt: float):
 		if b.passed and not nearby(b):
 			b.passed = false
 		var glint: Node3D = b.marker.get_child(-1)
-		var core = b.marker.get_node_or_null("Core")
-		glint.position.y = (.95 if core else .59)+.082*sin(age*4)
-		if core:
-			core.position = Vector3(.045*sin(age*.7),.35+.03*sin(age*1.1),.04*cos(age*.9))
-			core.rotation = Vector3(.5*sin(age*.6),age*.5,.6*sin(age*.8))
+		glint.position.y = (.95 if b.marker.has_node("Lump") else .59)+.082*sin(age*4)
 		if b.life<=0:
 			b.marker.queue_free()
 			bundles.erase(b)

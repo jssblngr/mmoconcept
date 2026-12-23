@@ -1,5 +1,6 @@
 # Software renders of the Redjaw Hive (0.49) at play zoom, under Xvfb, into
 # docs/art/hive/. Names after -- pick some of them.
+# --out=<folder> puts them there instead, --torch lights one.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 -s tests/hive_views.gd -- egg_chamber
 extends SceneTree
 
@@ -22,7 +23,12 @@ func _initialize():
 func run():
 	root.mode = Window.MODE_WINDOWED
 	root.size = Vector2i(1280,720)
+	var wanted := OS.get_cmdline_user_args()
 	var out := ProjectSettings.globalize_path("res://../docs/art/hive/")
+	for word in wanted.duplicate():
+		if word.begins_with("--out="):
+			out = word.trim_prefix("--out=").path_join("")
+			wanted.erase(word)
 	DirAccess.make_dir_recursive_absolute(out)
 	var scene: Node = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
@@ -31,7 +37,6 @@ func run():
 		return
 	for i in 3:
 		await process_frame
-	var wanted := OS.get_cmdline_user_args()
 	var torch := "--torch" in wanted
 	wanted.erase("--torch")
 	for shot in SHOTS:
