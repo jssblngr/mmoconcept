@@ -316,6 +316,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.49.1 · The draw
+
+[server/draw.gd](../game/server/draw.gd) owns it; [the rules](decisions.md#0491--the-draw) are in decisions. `world.gd` calls `note` wherever somebody strikes, is bitten, mends or raises, and `open` when a kill leaves something marked rare. Only creatures that can leave such a thing keep a record, so everything else costs nothing. The record is cleared with the rest of the fight when the creature goes home whole.
+
+A find is a pile in `drops` with a `draw` entry: who may reach, who has, who won. `gather` skips it unless you won it. The action `reach` names the pile and `on` or `off`; the server checks that you stand by it, are on your feet and took part. Changes of mind are limited to eight, 0.75 seconds apart. Snapshots end with the finds in sight (8 bytes each): the item, what it is to this viewer, the seconds left and how many reach. Nobody is told over the wire who else may reach. The winner is chosen by the server's own dice, seeded afresh at each start.
+
+Solo play has no draw: the amber lies in the traveller's own bundle.
+
 ## 0.49 · Under the ground
 
 **A second set of tiles, not a second world.** Tiles in column 64 and beyond (`Ground.DEEP`) are underground. They use the same pictures, bake, streaming, collision, creatures and network as the surface, 12 km east of the coast where nobody can walk. So a floor costs nothing to anyone who isn't near it, and shared play and saved positions needed no new code. There are 17 such tiles.

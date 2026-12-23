@@ -95,6 +95,10 @@ class Creature:
 	# much each Healer has earned by raising them (world.gd credit_raise).
 	var felled := {}
 	var raisers := {}
+	# Who has taken part, in beats of the fight, and the beat it began
+	# (server/draw.gd). Only kept for what can leave something rare.
+	var part := {}
+	var began := -1
 	var alert := false
 	# Client only. Outside the server's interest radius for this viewer.
 	var hidden := false
@@ -175,6 +179,8 @@ class Creature:
 		nips.clear()
 		felled.clear()
 		raisers.clear()
+		part.clear()
+		began = -1
 		calls = 0
 		stretch = 0.0
 

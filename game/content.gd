@@ -716,7 +716,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color"],where)
+		c.only(d,["title","slot","note","color","rare"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -726,6 +726,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
 			c.say('%s: color "%s" is not a hex colour such as "31888b".' % [where,d.color])
+		# Drawn for among those who fought, never first come (server/draw.gd).
+		if d.has("rare"):
+			if d.rare is bool:
+				item["rare"] = d.rare
+			else:
+				c.wrong(where,"rare","true or false",d.rare)
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary

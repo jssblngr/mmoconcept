@@ -1,5 +1,5 @@
 {
-	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Hand for something held in either hand, or empty for goods you carry and sell. color is a hex colour. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own, and things for the hand hang at the belt and take none. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one.",
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Hand for something held in either hand, or empty for goods you carry and sell. color is a hex colour. rare (optional, true): in shared play it never lies in the common bundle; those who took part in the fight may reach for it and one of them is drawn. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own, and things for the hand hang at the belt and take none. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one.",
 	"items": {
 		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, with brass buttons.", "color": "31888b"},
 		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7"},
@@ -24,7 +24,7 @@
 		"scute": {"title": "Mossback scute", "slot": "", "note": "A heavy plate furred with green moss.", "color": "6e8a52"},
 		"chitin": {"title": "Redjaw chitin", "slot": "", "note": "A curved red plate, light and hard as horn.", "color": "a8452c"},
 		"ichor": {"title": "Redjaw ichor", "slot": "", "note": "Thick, amber and sour. It never quite dries.", "color": "d89a34"},
-		"queens_amber": {"title": "Queen’s amber", "slot": "", "note": "Warm to the touch. Something in it still moves.", "color": "ffb43a"}
+		"queens_amber": {"title": "Queen’s amber", "slot": "", "note": "Warm to the touch. Something in it still moves.", "color": "ffb43a", "rare": true}
 	},
 	"starting_bag": ["torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},

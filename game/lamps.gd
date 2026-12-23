@@ -303,6 +303,15 @@ func follow():
 			_clock = 1.0
 		place.at = actor.torch.light_point()
 		held.append(place)
+	# Something rare lying on the ground gives its own light (0.49.1).
+	for b in coast.bundles:
+		if not b.marker.has_meta("glow"):
+			continue
+		var known := carried.filter(func(p): return p.by==b.marker.get_instance_id())
+		if not known:
+			_clock = 1.0
+		held.append(known[0] if known else {"look":[Vector3.ZERO,b.marker.get_meta("glow"),2.3,7.0,.02,1.0],"fire":false,"lit":0.0,
+			"by":b.marker.get_instance_id(),"own":false,"at":b.marker.global_position+Vector3(0,1.1,0)})
 	for slot in slots:
 		if slot.place!=null and slot.place.has("by") and not held.any(func(p): return is_same(p,slot.place)):
 			slot.leaving = true

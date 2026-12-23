@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.49.0. The server uses protocol 22 and should report tile check `b503c7563fbc`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
+Update players and host together to 0.49.1. The server uses protocol 23 and should report tile check `b503c7563fbc`. Allow at least three simultaneous players for a new Healer’s trial. Saves stay at archive 13. Coming from 0.47 or earlier, **back up world-data first**: 0.47 cannot read a traveler saved by 0.48 or later. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -298,6 +298,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.49.1 build uses protocol 23, so the server and every player must update together. Saves are unchanged. The Queen's amber is now drawn for among those who fought her. A draw that is still open when the server stops is lost, like anything else lying on the ground.
 
 The 0.49.0 build uses protocol 22, so the server and every player must update together. It adds the Redjaw Hive under the North Farms, with about 310 more creatures. Saves stay at archive 13, but 0.48 does not know the new goods, so back up world-data before updating in case you want to go back. The Queen is always in her chamber after a restart.
 

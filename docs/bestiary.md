@@ -70,7 +70,7 @@ Coloured dots are creatures, green squares are doorways and what they lead to. `
 | guard | It stands in the way and calls the rest (12 m). | very large, near black | 34 | 46 | 6 m | 3.6 | 230 | 16 | chitin 50%, ichor 18% |
 | broodling | It waits in an egg and hatches as you pass. | tiny, honey-coloured | 2 | 9 | 2.2 m | 5.4 | 26 | 10 | ichor 12% |
 | Queen’s warden | Three: the Throat and two beside her. Back after 7 minutes. | huge, purple-black | 40 | 44 | 8 m | 4.0 | 310 | 18 | chitin 80%, ichor 40% |
-| **Redjaw Queen** | Each blow reaches everyone in front of her. Calls her brood four times as she weakens. Back after 90 to 144 minutes. | three times the size, crimson | 230 | 46 | 10 m | 2.8 | 1,500 | 24 | chitin and ichor always, **Queen’s amber 25%** |
+| **Redjaw Queen** | Each blow reaches everyone in front of her. Calls her brood four times as she weakens. Back after 90 to 144 minutes. | three times the size, crimson | 230 | 46 | 10 m | 2.8 | 1,500 | 24 | chitin and ichor always, **Queen’s amber 25%**, [drawn for](decisions.md#0491--the-draw) |
 
 Distances to notice and to call are walked along the tunnels.
 

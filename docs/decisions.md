@@ -681,6 +681,23 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
 
+## 0.49.1 · The draw
+
+**Creator decision, 23 December.** Something as rare as the Queen's amber should not go to the quickest hand. The creator asked for a way to draw lots without parties in the game, perhaps only for exceedingly rare things, and chose the draw below.
+
+**How it works.** The amber lies glowing beside the ordinary bundle. For 90 seconds whoever took part may press **E** to reach for it and press again to step back. Everyone near reads who reaches. Then one of those who reached is drawn at even odds and everyone reads who.
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **The fight is the party.** The server keeps the fight in beats of five seconds. A beat counts for whoever struck, was bitten, mended or raised somebody in it, or lay felled near her. Fighting her brood counts as much as fighting her. Whoever has a fifth of the beats may reach.
+- **Never weighed by damage.** Weighing would teach Healers and guards to chase numbers. One late blow gives nothing.
+- **Leaving it alone is an answer.** A group can agree in the chat that it goes to a friend, so there are no need or greed buttons.
+- **It ends early** five seconds after everyone still there has reached, or at once for somebody alone. The fallen are waited for. Whoever keeps their hands to themselves makes the group wait the full time.
+- **No room?** It waits three minutes for the winner. After that, or if nobody reaches, it is an ordinary bundle for anyone.
+- **Only what is marked rare** in items.json. Today that is the amber.
+
+**Possible later step, not built: quiet luck.** With eight people each wins about once in 32 Queens. Each time you reach and miss you could have one more lot next time, until you win. It must be remembered with each traveller, so it needs a new save version.
+
 ## 0.49 · The Redjaw Hive
 
 **Creator direction, 23 December.** A sprawling maze of hives. The main entrance is in the North Farms and works like the Wickless; a second in the South Farms is for pathfinders only. Tunnels run in several directions. Difficulty rises with depth, with special chambers on the way and an egg chamber and the Queen at the deepest part. Easier redjaws wander outside. About 100 ranks can begin in the shallow parts. The Queen needs a coordinated group of five to ten at 500 to 600 ranks or more. The weakest have low aggro range and speed; harder ones raise both and swarm unpredictably. The Queen returns slowly and may drop a rare crafting material. "Expand on this as you see fit."
@@ -699,7 +716,7 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 **Where the Queen stands.** In the scripted fights five people at 600 ranks beat her two times in three, with few coming home. Seven at 500 do about the same, and eight or more win. Eight at 400 or ten at 300 lose. Fighting without a plan costs a small group most: the same five, going for whatever is nearest, win one in three. Large groups have it easiest, so the first thing to raise if she falls too often is how much her calls grow with the group.
 
 **Questions for the creator.**
-1. Queen's amber falls into the ordinary shared bundle, so the first to gather takes it. For something this rare, should each person who fought have their own chance, or should the group decide?
+1. ~~Who should get the Queen's amber?~~ Decided on 23 December: [a draw](#0491--the-draw).
 2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?

@@ -563,6 +563,7 @@ func snapshot(frame: Array):
 			coast.mark_bundle(frame[3][n],[])
 			coast.bundles.back().serial = n
 			coast.placed(coast.bundles.back())
+	coast.settle_finds(frame[10] if frame.size()>10 else {})
 	for name_tag in others.keys():
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()

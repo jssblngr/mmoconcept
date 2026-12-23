@@ -1333,6 +1333,20 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.49.1 · The draw
+
+**Change.** The Queen's amber is [drawn for](decisions.md#0491--the-draw) among those who took part, instead of going to the first to gather.
+
+**New suite,** `tests/draw.gd -- client` (5 s, isolated storage as below): who has taken part, through made-up fights and through real blows, bites and mending; one late blow and standing by give nothing; the fallen count and are waited for; gathering never takes it; strangers, the far away, the fallen and nonsense requests are refused; stepping back; ending early; even odds over 4,000 draws; a full satchel; nobody reaching; leaving the world; what each viewer is told over the wire; and the prompts and presses on the client. `tests/hive_fights.gd -- queen` now also checks that everyone in a group that beats the Queen may reach. `tests/draw_views.gd` renders it. In `tools/shared.sh` two real clients now both press **E** for one find over the network and exactly one gets it; it was also run once with 40 ms delay and 1% loss.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in draw, hive_fights (queen), the seven gameplay suites, hive, content, chunking, wire, satchel, leaks, raising, creatures, night, folk, lagoon, shared, group, respawn, ways, teachers, identity, accounts, sharing, select, chat, `life.sh`, `shared.sh` and `online.sh`. `relief`, `walls`, `west` and `expedition` were already failing and were not run again.
+
+**Expectations changed on purpose.** Protocol 23.
+
+**Renders inspected** (software drawing, not the Mac): the real client in the Queen's Chamber, before, during and after a draw. **Changed after looking:** the amber looked like a campfire, the prompt ran off its box, and the lines were too long for the event log.
+
+**Needs people.** No group of real players has done this. Is 90 seconds right? Do people understand that not reaching is a choice? Is the wait too long when somebody leaves it for a friend?
+
 ## 0.49 · The Redjaw Hive
 
 **Change.** Four floors and an old cut under the farms, nine castes of redjaw, doorways between floors, creatures that hunt along tunnels, and Corrie. [Status](project-status.md) · [Numbers](economy.md#049--the-redjaw-hive) · [How it works](technical-architecture.md#049--under-the-ground).

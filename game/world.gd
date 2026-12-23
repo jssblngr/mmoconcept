@@ -17,6 +17,7 @@ static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
 const ROOT := "user://shared-v1/"
 const FRIENDS := "user://friends-v1/"
 const Sharing = preload("res://server/sharing.gd")
+const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
 # Replicate travelers, creatures and bundles only within this distance of a
 # viewer. It exceeds the farthest visible corner at maximum zoom (about 42 m)
@@ -26,6 +27,7 @@ const MAX_PENDING := 8    # steering inputs held at most; older ones are skipped
 const GUESS_TICKS := 6    # repeat the last direction this long while inputs are late
 var storage: String
 var sharing = Sharing.new(self)
+var draw
 # [character name, line] for the host to deliver to that character only.
 var notices := []
 var habitat
@@ -111,6 +113,7 @@ func _init(map,place=false):
 	habitat = Encounter.new(map)
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
+	draw = Draw.new(self)
 	# Sampling spawn positions reads distant collision tiles. Drop the
 	# temporary index and let the normal idle timer retire cached bakes.
 	if map.map.lazy:
@@ -323,6 +326,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		var full := false
 		for n in drops.keys():
 			var b = drops[n]
+			if not draw.free_to(b,g.who):
+				continue
 			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
 				g.halt()
 				# What does not fit, or is a second of something they wear,
@@ -340,6 +345,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.book.warn_full()
 		if haul.is_empty():
 			return {}
+	elif verb=="reach" and key in ["on","off"] and id.length()<=10 and id.is_valid_int():
+		draw.reach(g,int(id),key=="on")
 	elif verb=="drop" and key in ["one","all"]:
 		# Set goods down for somebody else, or to make room (0.47).
 		if f.motion.storey!=0:
@@ -504,6 +511,7 @@ func taunting(s) -> String:
 # Whose blows took a creature down, noted as they land so that leaving
 # early changes nothing (0.48). A veteran's blows teach nobody.
 func tally(s,g: Guest,dealt: int):
+	draw.note(g.who,s.point)
 	s.efforts[g.who] = s.efforts.get(g.who,0)+dealt
 	s.wasted += dealt*(1-g.book.example_of(s.definition))
 
@@ -554,7 +562,10 @@ func award(s,finisher):
 		g.dirty = true
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
-	var items = finisher.book.spoils(s.definition)
+	var items: Array = finisher.book.spoils(s.definition)
+	for item in items.filter(Draw.rare):
+		draw.open(s,item,finisher.who)
+	items = items.filter(func(item): return not Draw.rare(item))
 	if items:
 		serial += 1
 		drops[serial] = {"point":s.point,"items":items,"until":tick+PILE_TICKS}
@@ -675,6 +686,7 @@ func step():
 	if tick%30==0:
 		sync_chunks()
 	live()
+	draw.advance()
 	for n in drops.keys():
 		if tick>=drops[n].until:
 			drops.erase(n)
@@ -748,12 +760,16 @@ func step():
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if hp>f.player.health:
 				g.dirty = true
+				draw.note(who,f.motion.point)
 	for s in awake:
 		if s.swept:
 			s.swept = false
 			for who in people:
+				var hp: float = people[who].fight.player.health
 				people[who].fight.brushed(s,who,tick)
 				people[who].dirty = true
+				if people[who].fight.player.health<hp:
+					draw.note(who,s.point)
 	helpers()
 	for g in people.values():
 		if g.peer and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
@@ -856,7 +872,10 @@ func offer(g: Guest):
 			other.dirty = other.dirty or raised
 			if raised:
 				remember("raised",{"who":other.who,"helper":g.who})
-				credit_raise(people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted),other)
+				var lifters := people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted)
+				for h in lifters:
+					draw.note(h.who,other.fight.motion.point)
+				credit_raise(lifters,other)
 			credit_aid(g,other,f.care.last_amount)
 		else:
 			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
@@ -866,6 +885,8 @@ func offer(g: Guest):
 # Spend each point restored once. Close a substantial wound after eight
 # effective Health, crediting each helper who supplied at least half.
 func credit_aid(helper: Guest,patient: Guest,amount: float):
+	if amount>0:
+		draw.note(helper.who,patient.fight.motion.point)
 	var note: Array = helper.mended.get(patient.who,[tick,0.0])
 	if tick-note[0]>HELPING.lately*60:
 		note[1] = 0.0
@@ -935,14 +956,17 @@ func snapshot(viewer: Guest = null) -> Array:
 	if heaps.size()>PILES_SEEN:
 		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
 		heaps.resize(PILES_SEEN)
+	var finds := {}
 	for n in heaps:
 		piles[n] = drops[n].point
+		if drops[n].has("draw"):
+			finds[n] = draw.shown(drops[n],viewer)
 	var residents := []
 	for id in Residents.PEOPLE:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon]
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds]
 
 func neighbors(guest,reserve:=false) -> Array:
 	var points := []

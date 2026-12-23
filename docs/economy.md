@@ -1,4 +1,4 @@
-# The Clearing · Economy and training · 0.49.0
+# The Clearing · Economy and training · 0.49.1
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -43,7 +43,7 @@ What a party needs in each part, from `tests/hive_fights.gd`: scripted parties o
 
 Each row against the Queen is three fights, so read 67% as "often, not always". Each chamber was met fresh; a real trip down has the way in to fight through first.
 
-**Drops.** Chitin and ichor sell to Nib for 3 glints each. Queen's amber (25% from the Queen, nobody else) can't be sold. One shared bundle per kill, as for everything else.
+**Drops.** Chitin and ichor sell to Nib for 3 glints each. Queen's amber (25% from the Queen, nobody else) can't be sold. One shared bundle per kill, as for everything else, except the amber: since 0.49.1 it is [drawn for](decisions.md#0491--the-draw) at even odds among those who took part and reached for it. At one in four, somebody in a group of eight who always reach wins it about once in 32 Queens.
 
 ## 0.48 · Growing over years
 

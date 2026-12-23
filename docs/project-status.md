@@ -1,16 +1,17 @@
-# The Clearing · POC 0.49.0 · The Redjaw Hive
+# The Clearing · POC 0.49.1 · The Redjaw Hive
 
 ## 0.49 · The Redjaw Hive · 23 December
 
 **Creator direction.** The first large hunting dungeon: a sprawling maze under the North Farms, with a second way in from the South Farms that only pathfinders can use. It gets harder the deeper you go, down to an egg chamber and the Queen. About 100 ranks can start in the shallow parts. The Queen needs an organised group of five to ten at 500 to 600 ranks or more. It should teach new players how creatures notice them.
 
-**Implemented for playtest** (`0.49.0`, protocol 22, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together). It is on the branch `claude/upbeat-cray-gc2x9a`, not yet on `main`, and includes everything in 0.48.
+**Implemented for playtest** (`0.49.1`, protocol 23, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together). It is on the branch `claude/upbeat-cray-gc2x9a`, not yet on `main`, and includes everything in 0.48.
 
 - **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk into the dark and come out one floor down, still walking. [Map, with spoilers](art/hive/plan.jpg).
 - **Each floor has its own light and its own lesson.** Yellow Runs, green Gardens, red Warrens, honey-coloured Brood. [Pictures](art/hive).
 - **Noticing is the lesson.** Foragers outside see barely past their jaws and walk slower than you. Workers call their neighbours. Scouts see far, draw a breath and shriek. Warriors’ dens hum, then boil out along the tunnels at a time nobody can predict. Others lie half buried until you step on them. No creature follows through a doorway, so there is always a way to safety.
 - **They hunt by the tunnels, not through the earth.** One on the far side of a wall doesn’t know you are there.
 - **The egg chamber** hatches around you as you walk. **The Queen** calls her brood four times as she weakens, more of them for a larger group. She returns 90 to 144 minutes after she falls and leaves Queen’s amber one time in four. Nothing uses it yet.
+- **The amber is drawn for** (0.49.1). It [lies glowing](art/hive/amber.jpg) where she fell. Whoever took part in the fight has 90 seconds to reach for it with **E**, or to leave it for a friend, and one of those who reached gets it at even odds. No party is needed: [the fight is the party](decisions.md#0491--the-draw).
 - **Corrie,** whose field it was, stands on the path to the hole and explains the rules in their own way.
 - **312 redjaws in nine castes,** 24 of them outside. They drop chitin and ichor, which Nib buys at 3 glints each.
 
@@ -21,6 +22,7 @@
 4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
 5. With a Pathfinder of rank 2 or more, look for the crack at (1846, 2945) in the South Farms.
 6. When friends are on: go down to the red floor and stand in a barrack until it hums.
+7. If a group ever brings the Queen down and she leaves amber: did everyone understand what to do, and was 90 seconds enough to raise the fallen? Alone it simply lies in her bundle.
 
 **Not tested here.** How any of it feels, and the M1 Air’s frame rate underground. The difficulty comes from [scripted parties](economy.md#049--the-redjaw-hive), which follow orders better than people do and are worse at improvising. [Checks](playtesting.md#049--the-redjaw-hive) · [Decisions and open questions](decisions.md#049--the-redjaw-hive).
 

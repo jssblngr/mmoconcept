@@ -175,6 +175,12 @@ func meet(who: String,ranks: int,room: String,seed: int,limit:=150.0) -> Diction
 			print("  %3d s  " % (t/60)," ".join(people.map(func(g): return "%s%d%s" % [g.book.profession[0],roundi(g.fight.player.health),"/%d" % g.fight.player.spirit if g.book.profession=="Healer" else ""])),"  at ",people.filter(func(g): return g.book.profession=="Healer" or g==people[0]).map(func(g): return "%.1f,%.1f v%.1f %s" % [g.fight.motion.point.x-here[0].at.x,g.fight.motion.point.y-here[0].at.y,g.fight.motion.velocity.length(),g.get_meta("aside",0)]),"  on us: ",", ".join(foes.filter(func(s): return s.health>0 and s.alert).map(func(s): return "%s %d>%s" % [s.definition.id.trim_prefix("redjaw_"),s.health,s.quarry.left(2)])))
 		for g in here_now:
 			fell += int(g.get_meta("was")>0 and g.fight.player.health<=0)
+	# Who might reach for her amber (0.49.1, server/draw.gd).
+	for b in w.drops.values():
+		if b.has("draw"):
+			var left_out: Array = people.filter(func(g): return g.who not in b.draw["for"]).map(func(g): return "%s the %s" % [g.who,g.book.profession])
+			check(left_out.is_empty(),"everyone who brought her down may reach, not all but %s" % [left_out])
+			finds += 1
 	var alive := people.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0)
 	party.motion.map.dens = dens
 	var left := 0.0
@@ -244,9 +250,12 @@ func deep():
 	tally("FFFH",500,"BroodEggChamber",150.0)
 
 # The parties who should bring her down, and those who should not.
+var finds := 0
 const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",600,.3,1.0],["FFFFFFHHHH",300,0.0,.2],["FFFHH",400,0.0,.2]]
 func queen():
 	heading()
+	# Always there, to see who may reach for it. It changes no fight.
+	Encounter.FORMS.redjaw_queen.drops.queens_amber = 1.0
 	careless = "careless" in OS.get_cmdline_user_args()
 	party.minded = not careless
 	var asked := false
@@ -259,3 +268,4 @@ func queen():
 	for row in HERS:
 		var r := tally(row[0],row[1],"BroodQueensChamber",300.0,3)
 		check(r.won>=row[2] and r.won<=row[3],"the Queen against %s of %d ranks: %.2f, wanted %.1f to %.1f" % [row[0],row[1],r.won,row[2],row[3]])
+	check(finds>=4,"her amber was drawn for (%d times)" % finds)
