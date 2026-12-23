@@ -244,7 +244,7 @@ func deep():
 	tally("FFFH",500,"BroodEggChamber",150.0)
 
 # The parties who should bring her down, and those who should not.
-const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",700,.3,1.0],["FFFFFFHHHH",300,0.0,.2],["FFFHH",400,0.0,.2]]
+const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",600,.3,1.0],["FFFFFFHHHH",300,0.0,.2],["FFFHH",400,0.0,.2]]
 func queen():
 	heading()
 	careless = "careless" in OS.get_cmdline_user_args()

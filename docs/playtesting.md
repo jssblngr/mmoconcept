@@ -1332,3 +1332,25 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.49 · The Redjaw Hive
+
+**Change.** Four floors and an old cut under the farms, nine castes of redjaw, doorways between floors, creatures that hunt along tunnels, and Corrie. [Status](project-status.md) · [Numbers](economy.md#049--the-redjaw-hive) · [How it works](technical-architecture.md#049--under-the-ground).
+
+**New suites,** all run from `game/` with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/hive.gd` (5 s) | Doorways come in pairs and lead back. Every chamber, den and egg can be walked to, there is more than one way round, and depth means danger. The crack and the fall stop anyone below Pathfinding 2. Noticing goes by the tunnels and grows from caste to caste. A shriek can be prevented. A den boils over at uneven times and goes home. Broodlings hatch, the Queen calls her brood, and only she has amber. Only gentle redjaws live by the mouth. A player on a delayed connection goes down and up again without a flicker, and the hive is awake around them. |
+| `tests/hive_fights.gd -- runs`, `-- deep`, `-- queen` (10 to 80 s each, side by side) | The [table of parties](economy.md#049--the-redjaw-hive): who can hunt where, and who must not beat the Queen. |
+| `tests/hive_views.gd -- mouth_outside queen …` (needs a display) | Writes the [pictures](art/hive). |
+
+**Linux, Godot 4.7.2, isolated saves, after merging 0.48.** 0 failures in: the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, care), hive, hive_fights, creatures, content, workshop, chunking, night, ways, respawn, wire, identity, satchel, leaks, cost, server_cost, shared, group, teachers, training, untraining, folk, muse, chat, facing, lagoon, smooth, departure, raising, pace, balance, first_ranks, moonstone, danger, granary, water, tavern, hearths, mayors_house, accounts, sharing, select, `life.sh`, `shared.sh` and `online.sh`. A walk with the real movement rules goes from the font to Corrie, the mouth and the farthest foragers, and from Brunna to the crack.
+
+**Expectations changed on purpose.** Counts of tiles and creatures, protocol 22. `respawn` and `shared` now know that the Queen’s return is uneven. `respawn` allows two millimetres for how exact a number can be 14 km out; it had failed on a stoat by a tenth of a millimetre. It has grown to several minutes with the number of creatures, so run it in four shares side by side: `-- 0 4`, `-- 1 4`, `-- 2 4`, `-- 3 4` (about a minute).
+
+**Still failing as on `main`:** `relief`, `walls`, `west` and `expedition`. The first two fail on exactly the same lines as before. `west` was written for the retired map and cannot reach anything new, so its count grew with the hive’s outdoor dens and Corrie. `delivery` ends well but prints script errors, because its made-up traveller predates stacked floors; that is so on `main` too. **Not run:** `roles` and the other tests that need a display.
+
+**Renders inspected** (software drawing, not the Mac), at play zoom: both ways in, the foragers, Corrie, and fifteen chambers across all floors, plus a walk through the doorway step by step. **Changed after looking:** clay less orange, pools that read as water, brighter glowworms leading down, a shorter blackout at the doorway, the crack’s walls closed, and two bristlebacks moved off the path beside Corrie.
+
+**Needs the Mac.** Frame rate underground, above all in the Great Garden and the Queen’s Chamber. Whether the doorway feels like going down or like a glitch. Whether the floors are too dark on a real screen. Whether people get happily lost or just lost. Whether the hum before a den boils over is noticed in time.

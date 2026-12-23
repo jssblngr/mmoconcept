@@ -1,4 +1,28 @@
-# The Clearing · POC 0.48.0 · Growing over years
+# The Clearing · POC 0.49.0 · The Redjaw Hive
+
+## 0.49 · The Redjaw Hive · 23 December
+
+**Creator direction.** The first large hunting dungeon: a sprawling maze under the North Farms, with a second way in from the South Farms that only pathfinders can use. It gets harder the deeper you go, down to an egg chamber and the Queen. About 100 ranks can start in the shallow parts. The Queen needs an organised group of five to ten at 500 to 600 ranks or more. It should teach new players how creatures notice them.
+
+**Implemented for playtest** (`0.49.0`, protocol 22, tile check `b503c7563fbc`, archive 13 unchanged; host and players update together). It is on the branch `claude/upbeat-cray-gc2x9a`, not yet on `main`, and includes everything in 0.48.
+
+- **Four floors and a maze on each,** 79 chambers in all, joined by ten doorways. You walk into the dark and come out one floor down, still walking. [Map, with spoilers](art/hive/plan.jpg).
+- **Each floor has its own light and its own lesson.** Yellow Runs, green Gardens, red Warrens, honey-coloured Brood. [Pictures](art/hive).
+- **Noticing is the lesson.** Foragers outside see barely past their jaws and walk slower than you. Workers call their neighbours. Scouts see far, draw a breath and shriek. Warriors’ dens hum, then boil out along the tunnels at a time nobody can predict. Others lie half buried until you step on them. No creature follows through a doorway, so there is always a way to safety.
+- **They hunt by the tunnels, not through the earth.** One on the far side of a wall doesn’t know you are there.
+- **The egg chamber** hatches around you as you walk. **The Queen** calls her brood four times as she weakens, more of them for a larger group. She returns 90 to 144 minutes after she falls and leaves Queen’s amber one time in four. Nothing uses it yet.
+- **Corrie,** whose field it was, stands on the path to the hole and explains the rules in their own way.
+- **312 redjaws in nine castes,** 24 of them outside. They drop chitin and ichor, which Nib buys at 3 glints each.
+
+**Mac playtest route (about 20 minutes, by day; F3 shows your position).**
+1. In GitHub Desktop switch to `claude/upbeat-cray-gc2x9a`, pull, and press **F5**. Save aside your solo traveller first if you will go back to `main`.
+2. Walk to the North Farms and find Corrie at (1733, 4947). Ask about walking past them. Then do it: how close can you pass a forager?
+3. Follow the path to the mouth at (1757, 4946) and go in. Is the walk into the dark clear, or does it feel like a fault? Watch the frame rate at the bottom of the way in and in the first big chamber.
+4. With about 100 ranks, hunt the yellow floor. Can you find your way back out? Find a scout and see what happens if you let it finish.
+5. With a Pathfinder of rank 2 or more, look for the crack at (1846, 2945) in the South Farms.
+6. When friends are on: go down to the red floor and stand in a barrack until it hums.
+
+**Not tested here.** How any of it feels, and the M1 Air’s frame rate underground. The difficulty comes from [scripted parties](economy.md#049--the-redjaw-hive), which follow orders better than people do and are worse at improvising. [Checks](playtesting.md#049--the-redjaw-hive) · [Decisions and open questions](decisions.md#049--the-redjaw-hive).
 
 ## 0.48 · Growing over years · 22 December
 

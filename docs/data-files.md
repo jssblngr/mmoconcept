@@ -48,7 +48,7 @@ Each kind (`"rat"`, `"hound"`, …) has:
 
 | Field | Meaning |
 | --- | --- |
-| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`. The file's `habits` section explains each one and lists its settings in plain words. |
+| `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer`, `sentinel` or `swarm` (0.49, the redjaws). The file's `habits` section explains each one and lists its settings in plain words. |
 | `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
@@ -57,7 +57,7 @@ Each kind (`"rat"`, `"hound"`, …) has:
 | `drops` | Chance of each item per kill, for example `{"hare_pelt": 0.2}`. |
 | `underfoot`, `errand` | Optional. Small enough to slip past a standing traveller; counts for Orris's wage. |
 | the habit's settings | For example `aggro_radius`, `chase_speed`, `give_up_distance`, `leash`, `damage`, `bite_interval`, `flee_radius`, `call_radius`, `loop_radius`, `watch_radius`. Every distance at which it notices or chases must be under 50 m. |
-| `variants` | Two or three variants by id. The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
+| `variants` | Two or three variants by id (the redjaws have nine, their castes). The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
 
 `kill_lines` holds what the log says when a creature falls: `defeat` while it still teaches, `little` when it barely does, `slaughter` when it teaches nothing. Each needs `{name}` and may not contain digits.
 

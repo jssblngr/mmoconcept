@@ -2,6 +2,7 @@
 the plans below and written as underground tiles (game/world/ground.gd DEEP).
 
     python3 tools/penobay/build_hive.py --look      (plans only, as pictures)
+    python3 tools/penobay/build_hive.py --map       (one labelled sheet for docs/bestiary.md)
     python3 tools/penobay/build_hive.py --force
     godot --headless --path game -s world/rebake.gd
 
@@ -18,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 
 import build_world as world
@@ -514,6 +515,68 @@ class Deck:
         return out
 
 
+TONES = {F: ("forager", "#ffffff"), W: ("worker", "#ffb080"), S: ("scout", "#ffff60"), J: ("warrior", "#ff4030"), M: ("maw", "#c080ff"),
+         G: ("guard", "#60a0ff"), B: ("broodling", "#ffd890"), D: ("Queen's warden", "#40ffd0"), Q: ("the Queen", "#ff00ff")}
+GROUND = {"Runs": (122, 84, 52), "Gardens": (62, 96, 70), "Warrens": (116, 50, 40), "Brood": (132, 98, 44), "OldCut": (84, 84, 88)}
+
+
+def lettering(size):
+    for face in ("DejaVuSans-Bold.ttf", "Arial Bold.ttf", "Arial.ttf"):
+        try:
+            return ImageFont.truetype(face, size)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+
+def sheet():
+    """Every deck, its chambers named and its creatures as dots. North is up."""
+    s, pad = 2, 70
+    decks = [Deck(n, DECKS[n]) for n in ("Runs", "Gardens", "Warrens", "Brood", "OldCut")]
+    spots = {"Runs": (0, 0), "Gardens": (1, 0), "Warrens": (0, 1), "Brood": (1, 1), "OldCut": (2, 0)}
+    wide = [max(d.w for d in decks if spots[d.name][0] == c) * s for c in range(3)]
+    high = [max(d.h for d in decks if spots[d.name][1] == r) * s for r in range(2)]
+    out = Image.new("RGB", (sum(wide) + pad * 4, sum(high) + pad * 3 + 60), (18, 15, 14))
+    d = ImageDraw.Draw(out)
+    small, mid, big = lettering(17), lettering(20), lettering(34)
+    for deck in decks:
+        c, r = spots[deck.name]
+        x0, y0 = pad + sum(wide[:c]) + pad * c, 90 + sum(high[:r]) + pad * r
+        floor = np.where(deck.open[..., None], np.array(GROUND[deck.name]), np.array((30, 25, 23))).astype(np.uint8)
+        out.paste(Image.fromarray(floor[::-1]).resize((deck.w * s, deck.h * s), Image.LANCZOS), (x0, y0))
+        d.text((x0, y0 - 44), {"OldCut": "The old cut"}.get(deck.name, "The " + deck.name), fill="#f0e4d0", font=big)
+        at = lambda x, n: (x0 + x * s, y0 + (deck.h - n) * s)
+        for room, dens in deck.plan["dens"].items():
+            q = deck.plan["chambers"][room]
+            for v, count, dx, dn in dens:
+                x, y = at(q[0] + dx, q[1] + dn)
+                for i in range(count):
+                    a, k = i * 2.4, 0 if count == 1 else 4 + 3.2 * i ** .5
+                    big_one = 9 if v == Q else 6 if v in (D, G) else 4
+                    px, py = x + k * np.cos(a), y + k * np.sin(a)
+                    d.ellipse((px - big_one, py - big_one, px + big_one, py + big_one), fill=TONES[v][1], outline="#1a1412")
+        for room, q in deck.plan["chambers"].items():
+            words = "".join(" " + ch if ch.isupper() and i else ch for i, ch in enumerate(room))
+            x, y = at(q[0], q[1] - q[2] * (.55 if deck.name != "OldCut" else 1.9))
+            d.text((x, y), words, fill="#f6ecd8", font=small, anchor="mm", stroke_width=3, stroke_fill="#1a1412")
+        for name, seam in deck.plan["seams"].items():
+            x, y = at(*seam[1])
+            d.rectangle((x - 8, y - 8, x + 8, y + 8), fill="#80ff80", outline="#1a1412")
+            d.text((x, y - 20), "to " + "".join(" " + ch if ch.isupper() and i else ch for i, ch in enumerate(seam[5])), fill="#a8ffa8", font=small, anchor="mm", stroke_width=3, stroke_fill="#1a1412")
+        for way in deck.plan.get("ways", []):
+            x, y = at(*way[1])
+            d.rectangle((x - 6, y - 6, x + 6, y + 6), fill="#ff9a6a", outline="#1a1412")
+            d.text((x, y + 48), "Pathfinding only", fill="#ff9a6a", font=small, anchor="mm", stroke_width=3, stroke_fill="#1a1412")
+    x, y = pad * 3 + wide[0] + wide[1], 90 + high[0] + pad
+    for name, tone in TONES.values():
+        d.ellipse((x, y, x + 16, y + 16), fill=tone)
+        d.text((x + 28, y + 8), name, fill="#f0e4d0", font=mid, anchor="lm")
+        y += 32
+    d.rectangle((x, y, x + 16, y + 16), fill="#80ff80")
+    d.text((x + 28, y + 8), "a way up or down", fill="#f0e4d0", font=mid, anchor="lm")
+    return out
+
+
 def world_palette():
     from landscape import PALETTE
     return PALETTE
@@ -523,6 +586,11 @@ LOOK = Path(tempfile.gettempdir())
 
 
 def main():
+    if "--map" in sys.argv:
+        where = Path(__file__).resolve().parents[2] / "docs/art/hive/plan.jpg"
+        sheet().save(where, quality=86)
+        print(f"Drawn: {where}")
+        return
     if "--force" not in sys.argv and "--look" not in sys.argv:
         sys.exit("Pass --force to regenerate the hive's tiles, replacing manual edits.")
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(DECKS)

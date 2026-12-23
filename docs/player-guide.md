@@ -96,6 +96,13 @@ In your left hand it leaves your sword out, but a Healer's moonstone is put by. 
 
 There is a cave north of Pebblewick. Bring your torch.
 
+Something has been digging under the North Farms, too. Corrie, who used to farm there, will tell you what they have seen. Around a hundred ranks is a fair time to look in. Remember these before you go far:
+
+- Where a tunnel goes black ahead of you, keep walking. You come out on the next floor, and turning round takes you back. Nothing that lives there follows you through.
+- Creatures notice you at different distances. Learn how close you can pass before you try to pass many.
+- One that is chasing you may not be alone. Know which way is out.
+- Deeper is harder, every time. The lowest floor is for an organised group.
+
 In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
 
 Your own words

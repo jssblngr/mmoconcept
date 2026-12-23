@@ -315,3 +315,18 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Raising.** A creature remembers whom it felled and how hard (`felled`) until they rise, it goes home or it falls. If it falls first, what is left to learn moves to the fallen traveller (`fall` in world.gd), together with what each Healer has already had. `credit_raise` pays the difference. None of it is saved.
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
+
+## 0.49 · Under the ground
+
+**A second set of tiles, not a second world.** Tiles in column 64 and beyond (`Ground.DEEP`) are underground. They use the same pictures, bake, streaming, collision, creatures and network as the surface, 12 km east of the coast where nobody can walk. So a floor costs nothing to anyone who isn't near it, and shared play and saved positions needed no new code. There are 17 such tiles.
+
+- **[ground.gd](../game/world/ground.gd)** says which tiles are deep. There rock is solid and what lies beyond the last tile is solid too.
+- **[hollow.gd](../game/world/hollow.gd)** draws a tile: floor, walls and the lip where the earth was cut away, from the ground picture alone. It runs on a worker thread, 0.3 to 0.6 s a tile here while other work was running, and is hidden by the dark of the doorway. `EARTHS` holds each floor's colour and dimness.
+- **Seams.** A [seam marker](workshop.md) is half a doorway. [motion.gd](../game/motion.gd) moves whoever crosses the line by the difference between the two, in the same step. Because movement is shared code, the player's own machine predicts the crossing exactly as the server decides it. A client can't ask to be moved. The screen dims over the last few metres (`SEAM_DARK` in coast.gd).
+- **[scent.gd](../game/world/scent.gd)** is walking distance along the tunnels: a flood over 2 m squares, out to 56 m, one for each square that matters, remembered and shared by every creature. About 2 ms for a new one and at worst about 20 to 30 ms for a very large room.
+- **The `swarm` habit** in [encounter.gd](../game/encounter.gd) adds to each den a shared mood (quiet, humming, out), a shriek with a delay, lying low, eggs and the Queen's call. Everything a caste does is a number in creatures.json. All of it runs on the server. Clients are told only what can be seen or heard.
+- **`tools/penobay/build_hive.py`** holds the plans: chambers, tunnels, dens and doorways of each floor, and writes the tiles. `--look` and `--map` draw them.
+
+**Cost, measured on Linux.** Ten travellers running through the Warrens with 18 creatures after them: 2.1 ms a world step at the middle, 3.0 ms at the 95th percentile and 19 ms at worst, against a budget of 16.7. The worst is a new scent field in a large room and happens now and then; if it is ever felt, the cure is to spread one flood over several steps.
+
+**Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.

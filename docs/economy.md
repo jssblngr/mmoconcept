@@ -1,4 +1,4 @@
-# The Clearing · Economy and training · 0.48.0
+# The Clearing · Economy and training · 0.49.0
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -16,6 +16,34 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | Special merchant | Nine for an exclusive cut | Save and explore |
 
 A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per click. Stock is infinite, wearables unique and nonrefundable. No creature coins. Expected gross income per kill after the initial payment is 0.18 or 0.88 glints assuming every bundle is collected and sold. Five rats have about a 62% chance of no barley. Deliberately test that dry run. Depositing one reward per ordinary kill would undermine scarcity. The payment covers old travelers too, counting only kills since migration. No crafting, recurring stipend, player exchange, floor persistence or harvesting skill yet. Test player demand before adding stronger currency sources.
+
+## 0.49 · The Redjaw Hive
+
+What a party needs in each part, from `tests/hive_fights.gd`: scripted parties on the live server rules, in the hive's own chambers. F is a Fighter, H a Healer, everyone evenly trained. "Come home" is the share of the party still standing or raised at the end. The bots steer well, never tire and never have a clever idea.
+
+| Where | Party, ranks each | Won | Come home | Takes | Falls |
+|---|---|---:|---:|---:|---:|
+| Runs, the Crossing (foragers) | F at 100 | 100% | 100% | 6 s | 0 |
+| Runs, the Crossing | H at 100 | 100% | 100% | 11 s | 0 |
+| Runs, the Turnings (workers) | F at 100 | 100% | 100% | 12 s | 0 |
+| Gardens, Sorting | FF at 100 | 100% | 100% | 10 s | 0 |
+| Gardens, Great Garden | FFH at 200 | 100% | 100% | 25 s | 0 |
+| Gardens, Store (a warrior) | FFH at 300 | 100% | 100% | 15 s | 0 |
+| Warrens, Low Barrack | FF at 100 | 0% | 0% | 11 s | 2 |
+| Warrens, West Barrack | FFFH at 400 | 100% | 100% | 28 s | 0.2 |
+| Warrens, Guard Gate | FFFHH at 500 | 100% | 100% | 35 s | 1.8 |
+| Brood, Egg Chamber | FFFH at 500 | 100% | 100% | 51 s | 0 |
+| **The Queen** | FFFHH at 400 | 0% | 0% | 96 s | 7.3 |
+| The Queen | FFFFH at 600 | 67% | 40% | 84 s | 4.7 |
+| The Queen | FFFFFHH at 500 | 67% | 43% | 92 s | 4.7 |
+| The Queen | FFFFFHHH at 550 | 100% | 100% | 68 s | 1 |
+| The Queen | FFFFFFHHHH at 500 | 100% | 100% | 61 s | 0 |
+| The Queen | FFFFFHHH at 400 | 0% | 0% | 117 s | 14 |
+| The Queen | FFFFFFHHHH at 300 | 0% | 0% | 116 s | 15 |
+
+Each row against the Queen is three fights, so read 67% as "often, not always". Each chamber was met fresh; a real trip down has the way in to fight through first.
+
+**Drops.** Chitin and ichor sell to Nib for 3 glints each. Queen's amber (25% from the Queen, nobody else) can't be sold. One shared bundle per kill, as for everything else.
 
 ## 0.48 · Growing over years
 

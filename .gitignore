@@ -2,7 +2,7 @@
 /.puddleopedia/
 /Puddleopedia-reference.zip
 /Puddleopedia-reference.zip.tmp
-/tools/__pycache__/
+__pycache__/
 /dist/
 # Server data, private identities and client connection files never belong in Git.
 world-data/

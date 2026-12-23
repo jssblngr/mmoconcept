@@ -673,10 +673,33 @@ It works at any distance, and each sharer still gives up a tenth of their own. T
 
 | Country | Lesson | For a group of about | Compared with today |
 |---|---:|---:|---|
-| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback |
+| Redjaw Hive, outer halls | 15 to 17 | 600 to 1,000 ranks | above the lichen mossback *(replaced: [the hive](#049--the-redjaw-hive) starts at about 100 ranks and its depths reach 16 to 24)* |
 | The Blackspruce, deep | 18 to 21 | 1,000 to 1,800 | about the elder mossback |
 | Beyond the passes | 22 to 25 | 2,000 to 5,000 | nothing yet |
 
 - **Move the elder mossback.** It stands 941 m from the Font, closer than some bristlebacks. The hardest creature in the world should be a journey.
 - **Rest at campfires.** Long trips alone end when Health runs out, because only the Font restores it. A lit campfire could do so slowly.
 - **Light as the first Scholar's art.** See the [class web](class-web-progression.md).
+
+## 0.49 · The Redjaw Hive
+
+**Creator direction, 23 December.** A sprawling maze of hives. The main entrance is in the North Farms and works like the Wickless; a second in the South Farms is for pathfinders only. Tunnels run in several directions. Difficulty rises with depth, with special chambers on the way and an egg chamber and the Queen at the deepest part. Easier redjaws wander outside. About 100 ranks can begin in the shallow parts. The Queen needs a coordinated group of five to ten at 500 to 600 ranks or more. The weakest have low aggro range and speed; harder ones raise both and swarm unpredictably. The Queen returns slowly and may drop a rare crafting material. "Expand on this as you see fit."
+
+**Engineering choices and prototype tuning,** open to change.
+
+- **One shared place, not a private copy.** Everyone is in the same hive, as [planned](penobay-reach.md#underground-redjaw-hive-built-in-049). Rescues and rivals both work.
+- **Doorways instead of stairs.** Floors lie side by side in the world's far east, where nobody can walk, and a doorway moves you between them mid-step. Real stacked floors would have put four mazes under the farms at once, for the eye, the collision and the network.
+- **No creature crosses a doorway.** It gives a new player one simple rule for getting away. The cost is that a group can retreat through one whenever it likes.
+- **Creatures notice along the tunnel.** Measured straight, a worker would wake through two metres of clay and the maze would feel unfair.
+- **The Queen's call grows with the group.** Five face about five new broodlings each time, ten about twenty. Without that, ten people found her easy or five found her hopeless.
+- **The floors warn you honestly.** Colour, light and size change before the danger does.
+- **Corrie is a teacher of nothing.** One person at the hole says in words what the first floor shows.
+- **An older den moved.** Two pale bristlebacks lived exactly on the path to the mouth. They now live 110 m to the southwest, so that a forager is the first thing met.
+
+**Where the Queen stands.** In the scripted fights five people at 600 ranks beat her two times in three, with few coming home. Seven at 500 do about the same, and eight or more win. Eight at 400 or ten at 300 lose. Fighting without a plan costs a small group most: the same five, going for whatever is nearest, win one in three. Large groups have it easiest, so the first thing to raise if she falls too often is how much her calls grow with the group.
+
+**Questions for the creator.**
+1. Queen's amber falls into the ordinary shared bundle, so the first to gather takes it. For something this rare, should each person who fought have their own chance, or should the group decide?
+2. What is Queen's amber for? Nothing uses it, and Nib won't buy it.
+3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
+4. An unmerged branch, `claude/gracious-noether-rtqzey`, has its own redjaws near the burrows, with the same names in the data. Only one of the two can be merged as it stands. Which should give way?
