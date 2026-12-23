@@ -4,7 +4,7 @@
 
 **Creator direction.** Merge the whole Open Frontier into the current game. The hive's redjaws stay, in the frontier's bodies. The toll's price waits for new numbers.
 
-**Implemented for playtest** (`0.56.0`, protocol 47, tile check `929b4597a063`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
+**Implemented for playtest** (`0.56.0`, protocol 47, tile check `dda3985cc141`, archive 14; host and players update together). It is on the branch `claude/elegant-goodall-tsv1wh`, **not on `main`**. Saves carry forward. Once 0.56 has saved a traveller, older versions can't open them, so back up first.
 
 - **One map.** 951 tiles: the Reach, the frontier's lakes, forests and settlements, and the hive under the North Farms. 5,151 creatures of twenty-four kinds.
 - **Everything `main` had is still there:** the hive and the doorways you can see through, clear water, the draw, fishing, felling and the forge.

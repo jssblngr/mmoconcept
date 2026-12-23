@@ -1035,7 +1035,7 @@
 				"Madder. Only roots and patience. Vey won’t believe it until you say it out loud in {tallowquay}. Go home by the twin white stones, and keep south of the nests."
 			],
 			"The hounds out here?": [
-				"They’ve a friend, away south by the end of the East Road. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
+				"They’ve a friend, away south by {east_gate}, where the roadblock used to be. She can tell a hunter from a visitor by the smell. If you want her to talk, bring proof you’re the first kind."
 			]
 		},
 		"care": {

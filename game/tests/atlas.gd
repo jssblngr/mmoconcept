@@ -184,6 +184,10 @@ func page():
 	scene.motion.point = Vector2(1660,4560)
 	await process_frame
 	check(Rect2(Vector2.ZERO,atlas.VIEW.size).grow(-60).has_point(atlas.on_view(Atlas.lay(scene.motion.point))),"and in sight as you go")
+	check(atlas.fog_note()=="map_fog","who draws the rest")
+	scene.motion.point = Vector2(4400,1764)
+	check(atlas.fog_note()=="map_beyond","but nobody has drawn Tamarak")
+	scene.motion.point = Vector2(1660,4560)
 	# A wheel over the map is for the map.
 	var wheel := InputEventMouseButton.new()
 	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN

@@ -87,7 +87,7 @@ SIGNS = [
     ("TollSign", (4590, 3835), 1.1, "tollboard fort_rostock pebblewick", ""),
     ("MillSign", (4909, 3825), 1.1, "tollboard fort_rostock", ""),
     # Not the way round by the ford: people only hint at that one.
-    ("RostockSign", (5440, 4174), 1.1, "tollboard pebblewick cedarhearth", ""),
+    ("RostockSign", (5454, 4184), 1.1, "tollboard pebblewick cedarhearth", ""),
     ("SouthwoodSign", (2760, 2380), 1.1, "tamarak pebblewick", ""),
     ("ShallowsSign", (4010, 1790), 1.1, "tamarak pebblewick", ""),
     ("TamarakSign", (4098, 1769), 1.1, "sorrelmead pebblewick", ""),

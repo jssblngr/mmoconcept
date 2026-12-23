@@ -1338,7 +1338,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Change.** The Open Frontier merged into 0.55. [Status](project-status.md#056--one-world--23-december) · [How it works](technical-architecture.md#056--one-world) · [Decisions](decisions.md#056--one-world).
 
-**Linux, Godot 4.7.2, isolated saves.** SUITESLIST
+**Linux, Godot 4.7.2, isolated saves.** **All passing on the finished change:** the seven gameplay suites, accounts, atlas, balance (alone and in company), care, character_studio, chat, chunking, content, creatures, danger, delivery, departure, doorway, draw, facing, fauna_art, felling, first_ranks, fishing, folk, forge, granary, group, hands, hearths, hive, hive_fights (runs, deep, queen), identity, lagoon, landmarks, landscape, leaks, mayors_house, moonstone, muse, night, outlook, pace, raising, roads, satchel, select, server_cost, shared, sharing, signs, smooth, tavern, teachers, toll, training, untraining, water, ways, wild, wire and workshop. So do `tools/life.sh`, `shared.sh`, `online.sh`, `hands.sh`, `fishing.sh` and `forge.sh`. `tools/penobay/reach.py` finds every one of 1,771 markers within reach.
 
 **Found by these checks and fixed.**
 
@@ -1351,7 +1351,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the doorways you can see through,** which reached `main` during the merge. Creatures beyond a doorway sleep now, since nobody is near them, so both the game and the server settle and show them from this side. `tests/doorway.gd` checks it at every doorway.
 
-**Joined with the map and the signposts of 0.55,** which reached `main` during the merge too. The signs had called the toll, Fort Rostock, Cedarhearth, Tamarak and Saint Jonn’s Bridge shut. They now give the minutes there, and nine posts past the old roadblocks have working arms. `tests/signs.gd` walks every arm of all 34. The painting's lakes, camp and log bridge are pinned to where they were built, and no part of the land folds over.
+**Joined with the map and the signposts of 0.55,** which reached `main` during the merge too. The signs had called the toll, Fort Rostock, Cedarhearth, Tamarak and Saint Jonn’s Bridge shut. They now give the minutes there. **N** had two uses, so the painted travellers of solo play moved to **J**. Out on the frontier the map page no longer sends you to Ula for a map she doesn’t have. And nine posts past the old roadblocks have working arms. `tests/signs.gd` walks every arm of all 34. The painting's lakes, camp and log bridge are pinned to where they were built, and no part of the land folds over.
 
 **Tests changed to fit.** `draw`, `hive` and `balance` place or wake their creatures first, because creatures sleep now. `leaks` allows 5,000 more objects on its walk, from 4,000: the busiest country has more in it, and all of it goes again. `landscape` walks round the hidden crack, which it had failed on since the hive. `delivery` had printed 9,024 script errors since 0.46; its traveller is up to date again. `hive_fights` allows ten travellers of 300 ranks one lucky win in three: over 13 fights each they won once here and once on `main`. `reach.py` follows the hive's doorways: 25.0 km² to walk, 1,771 markers, none out of reach.
 

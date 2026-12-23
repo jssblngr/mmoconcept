@@ -20,7 +20,7 @@
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
 				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests.",
-				"The hounds out here?": "Leave them be. A long way south, where the East Road gives up, a woman keeps their company. She won’t speak to anyone who smells only of town."
+				"The hounds out here?": "Leave them be. A long way south, by {east_gate} where the roadblock used to be, a woman keeps their company. She won’t speak to anyone who smells only of town."
 			}
 		},
 		"care": {
