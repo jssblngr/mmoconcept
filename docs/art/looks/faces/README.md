@@ -91,7 +91,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 | 2. Cut the old head off | `python3 face_cut.py <body>`, then look at it with `"headless": true` in a `face_worn.sh` job. Do this before any face | 5 s a try |
 | 3. Bones, folds, skin | `python3 face_build.py <body>_1 form look`, then look at `look.png` in the cache. `FACES_SIZE=1024` is enough here | 45 s a try |
 | 4. The real thing | `python3 face_build.py <body>_1` (`form bake finish game`) | 4 to 5 min, four at once |
-| 5. Colour only | `python3 face_build.py <body>_1 finish game` | 40 s |
+| 5. Only how bright or warm | `python3 face_build.py <body>_1 finish game`. A colour under `skin` needs `form bake` too: `finish` divides the old light by the new colour, and most of the change cancels out | 40 s |
 | 6. Into the game | `python3 face_imports.py`, then `godot --headless --import --path ../../game` | 20 s |
 | 7. Look | `sh face_worn.sh jobs.json out.png` shows it as the game wears it, beside face 0 | 1 s a picture |
 | 8. Finish | `face_portraits.gd` for the mirror, `face_board.py <body>`, `tests/guise.gd` | 2 min |
@@ -103,6 +103,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 **What went wrong before, so that it needn't again.**
 
 - **Measure how far apart the painting's eyes are** (about 66 mm on the Dwarf woman) and set `drop` so that yours match. Set by eye, her face came out a quarter too large and she read as a boy.
+- **Trace a likeness, don't judge it.** `python3 face_trace.py <body>_1 out.png` lays the painted face and yours side by side on a centimetre grid. The first man of the painting had his nose and mouth more than a centimetre too low, and brows too high, thin and arched. Every likeness so far has come out with such brows. Bones first, brows last.
 - **A woman's jaw is not greyer than her cheek.** `like` one of the first three men brings his shaved jaw along: give `jaw` a colour near the base.
 - **Look at a picture under a new file name.** A viewer may show you the old one.
 - **Measure the painting's colour, don't judge it.** Painted faces are darker and yellower than they seem: `bright` .43 to .47 for tan skin, `warm` near (16, 25), (21, 30), (19, 30).
