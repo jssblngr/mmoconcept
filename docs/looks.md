@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Three new faces for the Human man are in the mirror too. Five for every other body are being made, Halflings first. Hair and crests are made and being improved, and aren't in the mirror yet.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Three new faces for the Human man are in the mirror too. So are five for each Halfling. The Human woman's, the Elves' and the Zo's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -64,7 +64,7 @@ The Dwarf man's faces wait for the beards. Thoom and Fen need another approach, 
 
 **Built since:** new faces arrive in one of the shared hairstyles, not in hair of their own, which halves what each one weighs. Stubble is a layer of its own, so that a beard can replace it. The first three Human men still have their own hair until the lead remakes them.
 
-**Hair in the mirror.** On the night of 24 December the creator left it to the coordinating session whether hair should go into Plash's mirror at once or wait. It goes in now, made by the hair session on top of the new faces.
+**Hair in the mirror.** On the night of 24 December the creator left it to the coordinating session whether hair should go into Plash's mirror at once or wait. It went in that night, made by the hair session on top of the new faces.
 
 ## Tools
 

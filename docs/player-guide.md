@@ -45,7 +45,7 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
 
-At the mirror you choose the colours of your skin, hair, beard and eyes. Fen choose a coat and its pattern. Thoom choose a skin, its markings and the colour of the crest, if they have one. Click a colour, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
+The mirror has two pages. On the first you choose a hairstyle and its colour, a beard's colour if you have one, and a face for the peoples who have several. On the second, your skin and eyes. Fen choose a coat and its pattern. Thoom choose a crest and its colour, a skin and its markings. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 

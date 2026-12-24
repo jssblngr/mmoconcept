@@ -17,16 +17,18 @@ def person(who, sex, kind, shape, mood, push=(), lines=(), **more):
       freckles, spots (of age), moles, hoary (white hair), dusk (dark skin), wiry (brows);
       brows, lash, lashes, stubble (how many, how long, how curled), shadow (under shaved skin);
       iris (dark, light), white, glint (its height), bright (the face in the picture), warm;
+      slim (the neck in the collar, 1.06 of the body's own);
       own: the hairstyle it comes with and its colour; even=False keeps the painting's lopsided skull."""
     return dict(who=who, sex=sex, shape={**kind, **shape}, mood=mood, push=list(push), lines=list(lines), **more)
 
 
-def by_colour(neck, brow, throat, tails=9):
+def by_colour(neck, brow, throat, tails=9, locks=9):
     """A cut (face_cut.py) for a neck that touches its collar: below the brow line skin, hair and kerchief are told from
-    wool and linen by their colour. Above it there is no cloth. tails: how far down a kerchief hangs outside the cloak."""
+    wool and linen by their colour. Above it there is no cloth. tails: how far down a kerchief hangs outside the cloak.
+    locks: above here, dark is hair and not a fold."""
     def rule(c, tint, head):
         r, g, b = tint.T
-        cloth = (g / r > .725) | (b / r < .36) & (r > .22)
+        cloth = ((g / r > .725) | (b / r < .36) & (r > .22)) & ~((c[:, 1] > locks) & (r < .32))
         near = np.hypot(c[:, 0] - .02, c[:, 2] - .02) < .10
         red = (g / r < .60) & (r > .16) & (c[:, 1] > tails) & (c[:, 2] > .085)
         inner = np.hypot(c[:, 0] - neck[0], c[:, 2] - neck[1]) < neck[2]          # a lid of cloth across the neck
