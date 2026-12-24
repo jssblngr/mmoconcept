@@ -37,6 +37,8 @@ class Tile:
 	var loose: Array[Vector3] = []
 	var loose_props: Array[Vector3] = []
 	var collision_ready := false
+	# Client only: its four edges, to meet the distant land with (vista.gd).
+	var rims := {}
 
 var folder := BAKED
 var lazy := false
@@ -236,23 +238,51 @@ func ensure_chunk(key: Vector2i) -> Tile:
 	var existing: Tile = tiles.get(key)
 	if existing:
 		if not existing.collision_ready:
-			_build_tile_collision(existing)
+			collide(existing,tiles)
 		return existing
 	if not tile_keys.has(key):
 		return null
-	var path: String = folder+tile_name(key)+".json"
+	var tile := read_chunk(folder,key,problems)
+	if tile==null:
+		return null
+	tiles[key] = tile
+	collide(tile,tiles)
+	return tile
+
+# One chunk from its file, on any thread (0.63): nothing of the map is touched.
+# What is wrong with it is said in the list. Ground.prime() must have been
+# called, on the main thread.
+static func read_chunk(from: String,key: Vector2i,said: Array[String]) -> Tile:
+	var path := from+tile_name(key)+".json"
 	if not FileAccess.file_exists(path):
 		return null
 	var parser := JSON.new()
 	var text := FileAccess.get_file_as_string(path)
 	if parser.parse(text)!=OK or not parser.data is Dictionary:
-		problems.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
+		said.append("world/baked/%s.json could not be read (line %d). Press F5 in the editor to bake it again." % [tile_name(key),parser.get_error_line()+1])
 		return null
-	var tile := _parse_tile(key,parser.data)
-	if tile==null:
-		return null
-	tiles[key] = tile
-	_build_tile_collision(tile)
+	return _parse_tile(key,parser.data,said)
+
+# The chunks about this one that are here now. A shore on the edge is only
+# known by the open ground beyond it, so what blocks there goes by them.
+func about(key: Vector2i) -> Dictionary:
+	var out := {}
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var k := key+Vector2i(dx,dy)
+			if k!=key and tiles.has(k):
+				out[k] = tiles[k]
+	return out
+
+# Take in a chunk that was read and collided elsewhere, with these about it.
+# If others have come or gone since, what blocks is worked out again, so it
+# comes out as if it had been read here and now.
+func adopt(tile: Tile,around: Dictionary) -> Tile:
+	if tiles.has(tile.key):
+		return tiles[tile.key]
+	if about(tile.key)!=around:
+		collide(tile,tiles)
+	tiles[tile.key] = tile
 	return tile
 
 # Evict an idle 192 m chunk from memory (server chunking).
@@ -296,18 +326,18 @@ static func gate_from(key: Vector2i,d: Dictionary) -> Dictionary:
 func say(key: Vector2i,line: String):
 	problems.append("%s, %s" % [label(key),line])
 
-func _parse_tile(key: Vector2i,data: Dictionary) -> Tile:
+static func _parse_tile(key: Vector2i,data: Dictionary,said: Array[String]) -> Tile:
 	var where := "world/baked/%s.json" % tile_name(key)
 	if int(data.get("format",0))!=FORMAT:
-		problems.append("%s was written by a different version of the game. Press F5 in the editor to bake it again." % where)
+		said.append("%s was written by a different version of the game. Press F5 in the editor to bake it again." % where)
 		return null
 	var rows = data.get("ground")
 	var heights = data.get("heights")
 	if not rows is Array or rows.size()!=Ground.PIXELS or rows.any(func(r): return not r is String or r.is_empty()):
-		problems.append("%s: the ground rows are damaged. Press F5 in the editor to bake it again." % where)
+		said.append("%s: the ground rows are damaged. Press F5 in the editor to bake it again." % where)
 		return null
 	if not heights is Array or heights.size()!=Ground.POSTS:
-		problems.append("%s: the heights are damaged. Press F5 in the editor to bake it again." % where)
+		said.append("%s: the heights are damaged. Press F5 in the editor to bake it again." % where)
 		return null
 	var tile := Tile.new()
 	tile.key = key
@@ -336,7 +366,7 @@ func _parse_tile(key: Vector2i,data: Dictionary) -> Tile:
 	return tile
 
 func add(key: Vector2i,data: Dictionary):
-	var tile := _parse_tile(key,data)
+	var tile := _parse_tile(key,data,problems)
 	if tile==null:
 		return
 	tiles[key] = tile
@@ -379,12 +409,13 @@ func add(key: Vector2i,data: Dictionary):
 		targets.append({"tile":key,"name":str(d.get("name","")),"at":point(d.get("at"))})
 
 # Build per-tile shore circles and straight segments for on-demand chunking.
-func _build_tile_collision(tile: Tile):
+# around holds the chunks about it, by key. Any thread, if they stay as they are.
+static func collide(tile: Tile,around: Dictionary):
 	tile.shore_circles.clear()
 	tile.segments.clear()
 	tile.loose.clear()
 	tile.loose_props.clear()
-	_shore_into(tile,tile.shore_circles)
+	_shore_into(tile,tile.shore_circles,around)
 	var all_c: Array[Vector3] = []
 	all_c.append_array(tile.prop_circles)
 	var pcount := all_c.size()
@@ -405,23 +436,23 @@ func _build_tile_collision(tile: Tile):
 func shores():
 	prop_circles = circles.size()
 	for key in tiles:
-		_shore_into(tiles[key],circles)
+		_shore_into(tiles[key],circles,tiles)
 
 # Blocked pixels next to open ground become circles (4 words of 48 bits per row).
-func _shore_into(tile: Tile,out: Array[Vector3]):
+static func _shore_into(tile: Tile,out: Array[Vector3],around: Dictionary):
 	var o := tile.open
 	var n := Ground.PIXELS
 	var W := Ground.WORDS
 	var corner := origin(tile.key)
 	var full: Array = Ground.FULL
-	var north: Tile = tiles.get(tile.key+Vector2i(0,1))
-	var south: Tile = tiles.get(tile.key+Vector2i(0,-1))
-	var west: Tile = tiles.get(tile.key+Vector2i(-1,0))
-	var east: Tile = tiles.get(tile.key+Vector2i(1,0))
-	var nw: Tile = tiles.get(tile.key+Vector2i(-1,1))
-	var ne: Tile = tiles.get(tile.key+Vector2i(1,1))
-	var sw: Tile = tiles.get(tile.key+Vector2i(-1,-1))
-	var se: Tile = tiles.get(tile.key+Vector2i(1,-1))
+	var north: Tile = around.get(tile.key+Vector2i(0,1))
+	var south: Tile = around.get(tile.key+Vector2i(0,-1))
+	var west: Tile = around.get(tile.key+Vector2i(-1,0))
+	var east: Tile = around.get(tile.key+Vector2i(1,0))
+	var nw: Tile = around.get(tile.key+Vector2i(-1,1))
+	var ne: Tile = around.get(tile.key+Vector2i(1,1))
+	var sw: Tile = around.get(tile.key+Vector2i(-1,-1))
+	var se: Tile = around.get(tile.key+Vector2i(1,-1))
 	var near := PackedInt64Array()
 	near.resize((n+2)*W)
 	var rw := [0,0,0,0]

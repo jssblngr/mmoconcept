@@ -72,6 +72,7 @@ func _initialize():
 		helping()
 		nips()
 		raising()
+		afterwards()
 		no_farming()
 	print("Balance failures ",failures)
 	quit(1 if failures else 0)
@@ -558,6 +559,135 @@ func raising():
 				check(got<=whole*.2,"newcomers cannot rise on a strong friend's falls (%d of %d)" % [got,whole])
 			"untaught":
 				check(got==0,"nor can anyone when a veteran did the killing (%d)" % got)
+
+# A wound of this creature on someone, as its bite leaves it, and what a
+# Healer's hand gives back.
+func wound(at: Dictionary,who: String,hurt:=30.0):
+	var p = at.w.people[who].fight.player
+	p.health = maxf(1,p.health-hurt)
+	at.s.bites[who] = {"tick":at.w.tick,"aid":{}}
+
+func mend(at: Dictionary,healer: String,who: String,hp: float):
+	var p = at.w.people[who].fight.player
+	hp = minf(hp,p.vitality-p.health)
+	p.health += hp
+	at.w.credit_aid(at.w.people[healer],at.w.people[who],hp)
+
+# Mending once the fight is over teaches a part of the creature's lesson, and
+# nobody can make more of it than that.
+func afterwards():
+	var kit := {"Fitness":5,"Mending":3,"Raising":6}
+	var m: Dictionary = Training.MENDING
+	check(m.after>0 and m.after<1,"less than mending in the fight, or friends would be left hurt")
+	var row := {}
+	for case in ["after","in the fight","both","again","bit by bit","a scratch","late","two hurt","then raised","raised, then mended","two hands","a token hand","never fell","gone home","departed","left","outgrown","untaught"]:
+		var at := yard("bristleback",{"Kit":["Fighter",NOVICE],"Ash":["Fighter",VETERAN if case=="untaught" else NOVICE],"Orla":["Healer",VETERAN if case=="outgrown" else kit],"Reed":["Healer",kit]})
+		var w = at.w
+		var s = at.s
+		var orla = w.people.Orla
+		var full: int = orla.book.gain_for(s.definition)
+		var part := roundi(full*m.after)
+		# Up and about, as anything that bites is, which may move it.
+		w.habitat.waken([s.point])
+		s.alert = true
+		for who in w.people:
+			w.people[who].fight.motion.point = s.point+Vector2(1.2,0)
+		wound(at,"Kit")
+		if case=="two hurt":
+			wound(at,"Ash")
+		if case in ["in the fight","both"]:
+			mend(at,"Orla","Kit",8)
+			if case=="both":
+				wound(at,"Kit")
+		if case=="never fell":
+			for i in 30:
+				wound(at,"Kit",10)
+				mend(at,"Orla","Kit",10)
+			check(learned(at,"Orla")==0 and w.people.Kit.sores.is_empty(),"a creature that still stands pays nobody")
+			continue
+		if case=="gone home":
+			s.forget_fight()
+			mend(at,"Orla","Kit",8)
+			check(learned(at,"Orla")==0,"nor one that went home")
+			continue
+		if case=="then raised":
+			lay(at,"Ash",Training.RAISING.light)
+		if case=="raised, then mended":
+			lay(at,"Ash",Training.RAISING.learn_whole)
+		w.people.Ash.fight.motion.point += Vector2(0,6)
+		land(at,"Ash" if case=="untaught" else "Kit",s.health)
+		match case:
+			"late":
+				w.tick += roundi(m.within*60)+1
+			"departed":
+				w.people.Kit.fight.player.health = 0
+				w.action(w.people.Kit,1,"return","","")
+				check(w.people.Kit.sores.is_empty(),"the font leaves no wound to learn from")
+				continue
+			"left":
+				w.leave("Kit")
+				w.join("Kit",9)
+				w.people.Kit.book.file = ""
+				w.people.Kit.fight.player.health = 40
+			"raised, then mended":
+				check(lift(at,[orla],"Ash"),"raised first")
+		match case:
+			"bit by bit":
+				for i in 16:
+					mend(at,"Orla","Kit",.5)
+			"a scratch":
+				mend(at,"Orla","Kit",7.5)
+			"two hands":
+				mend(at,"Orla","Kit",4)
+				mend(at,"Reed","Kit",4)
+			"a token hand":
+				mend(at,"Reed","Kit",2)
+				mend(at,"Orla","Kit",6)
+			_:
+				mend(at,"Orla","Kit",8)
+		if case=="again":
+			# Hurt and mended for the rest of the minute, by anything at all.
+			for i in 40:
+				w.people.Kit.fight.player.health -= 20
+				mend(at,"Orla","Kit",20)
+		if case=="two hurt":
+			mend(at,"Orla","Ash",8)
+		if case=="then raised":
+			check(lift(at,[orla],"Ash"),"raised afterwards")
+		var got := learned(at,"Orla")
+		row[case] = float(got)/maxi(1,full)
+		match case:
+			"in the fight","both":
+				check(got==full,"mending in the fight teaches the whole of it, once (%s: %d of %d)" % [case,got,full])
+			"a scratch","late","left":
+				check(got==0,"nothing for it (%s: %d of %d)" % [case,got,full])
+			"outgrown":
+				check(full==0 and got==0,"nor from what I have outgrown")
+			"untaught":
+				check(got<=roundi(part*.8),"a veteran's part of the killing teaches nobody (%d of %d)" % [got,full])
+			"raised, then mended":
+				check(got==full,"a raise and a wound pay one lesson between them (%d of %d)" % [got,full])
+			"two hands":
+				check(got==part and learned(at,"Reed")==part,"two who close it between them both learn (%d of %d)" % [got,full])
+			"a token hand":
+				check(got==part and learned(at,"Reed")==0,"a token hand teaches nothing (%d of %d)" % [got,full])
+			_:
+				check(absi(got-part)<=1 and m.learned in orla.fight.events,"a part of one lesson, however it is done (%s: %d of %d)" % [case,got,full])
+	print("Mending after the fight, of a creature's lesson: ",", ".join(row.keys().map(func(k): return "%s %d%%" % [k,roundi(100*row[k])])))
+	# From a creature far above them only as far as they can take it in.
+	var at := yard("lichen_mossback",{"Kit":["Fighter",FRIEND],"Orla":["Healer",{"Fitness":3,"Mending":3}]})
+	var whole: int = at.w.people.Orla.book.gain_for(at.s.definition)
+	wound(at,"Kit")
+	land(at,"Kit",at.s.health)
+	mend(at,"Orla","Kit",8)
+	check(learned(at,"Orla")<=ceili(whole*at.w.people.Orla.book.grasp_of(at.s.definition)*m.after)+1,"nor can strong friends carry a new Healer (%d of %d)" % [learned(at,"Orla"),whole])
+	# Fighters who never meet a Healer don't gather old wounds for ever.
+	at = yard("bristleback",{"Kit":["Fighter",NOVICE]})
+	for i in 40:
+		at.w.people.Kit.sores.append({"kind":at.s.definition,"taught":1.0,"had":{},"aid":{},"tick":-100000})
+	wound(at,"Kit")
+	land(at,"Kit",at.s.health)
+	check(at.w.people.Kit.sores.size()==1,"old wounds are forgotten (%d)" % at.w.people.Kit.sores.size())
 
 # The endless loop: a Fighter who stands and is bitten for five minutes while
 # a Healer mends. Nothing for either until it falls, then one lesson each.

@@ -18,6 +18,12 @@ const NATIVE := Vector2i.ZERO        # all the pixels there are; a window of any
 const OWN := 0                       # as often as the display itself changes
 const FREE := -1                     # as often as it can be drawn
 const RATES := [30,60,OWN,FREE]
+# How often it is drawn while another program is in front (0.63), and while
+# nothing of it can be seen: minimised, covered, or borderless on a Mac. The
+# world itself goes on sixty times a second. For that nobody may go under
+# eight a second, the most steps the engine takes in one frame.
+const ASIDE := 30
+const HIDDEN := 15
 # What each level of detail draws. Max is the whole of it, as it was before 0.61. The rest
 # leave out what costs the most and shows the least, measured on 24 December
 # (docs/playtesting.md): the sun's shadow map, which costs the same at every
@@ -46,6 +52,7 @@ var window := "window"
 var pixels := NATIVE
 var rate := OWN
 var level := "max"
+var eases := true                    # slows down in the background
 var free := Vector2i.ZERO            # how big the player last made the window
 var filled := false                  # or whether it was zoomed to fill the desktop
 var _before := "window"              # what F11 goes back to
@@ -53,6 +60,9 @@ var _busy := false
 var _again := false
 var _unkept := 0.0                   # seconds until the window's size is written down
 var _beat := 0                       # how often the display changed when last asked
+var _full := 0                       # how often it is drawn when it is in front
+var _aside := false
+var _seen := true
 var _last := 0
 var _peak := 0.0
 var _peaks: Array[float] = []
@@ -60,6 +70,7 @@ var _second := 0.0
 
 func _ready():
 	get_window().size_changed.connect(resized)
+	_full = Engine.max_fps
 
 # ---------------------------------------------------------------- choosing
 
@@ -89,6 +100,11 @@ func set_rate(times: int):
 		keep("rate",times)
 		pace()
 
+func set_eases(on: bool):
+	eases = on
+	keep("eases",on)
+	slacken()
+
 func set_level(name_: String):
 	if LEVELS.has(name_):
 		level = name_
@@ -111,6 +127,7 @@ func recall(file: ConfigFile):
 	filled = str(file.get_value("picture","filled",false))=="true"
 	var times = file.get_value("picture","rate",OWN)
 	rate = times if times is int and times in RATES else OWN
+	eases = str(file.get_value("picture","eases",true))!="false"
 	level = str(file.get_value("picture","detail","max"))
 	if not LEVELS.has(level):
 		level = "max"
@@ -299,7 +316,29 @@ func name_of(size: Vector2i) -> String:
 func pace():
 	_beat = beat()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED if rate==FREE else DisplayServer.VSYNC_ENABLED)
-	Engine.max_fps = limit(rate,_beat)
+	_full = limit(rate,_beat)
+	slacken()
+
+# A game nobody is playing just now need not warm the machine. Whoever plays
+# stood still when the window lost its place (coast.gd), so nothing is missed.
+# Inside the Godot editor there is no telling who is in front.
+func slacken():
+	Engine.max_fps = eased(_full,_beat,_seen) if _aside and eases and may_arrange() else _full
+
+# Never more than was chosen.
+static func eased(most: int,hertz: int,seen: bool) -> int:
+	var slow := limit(ASIDE,hertz) if seen else HIDDEN
+	return mini(most,slow) if most>0 else slow
+
+func _notification(what):
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_APPLICATION_FOCUS_IN:
+		_aside = what==NOTIFICATION_APPLICATION_FOCUS_OUT
+		_seen = true
+		slacken()
+		# Slow on purpose is no stutter.
+		_peaks.clear()
+		_peak = 0.0
+		_last = 0
 
 # How often the display changes, or 0 where nobody can say.
 func beat() -> int:
@@ -335,6 +374,9 @@ func dress():
 
 # One long frame is what a stutter is, and an average hides it.
 func _process(_dt):
+	if _aside and _seen!=DisplayServer.window_can_draw():
+		_seen = not _seen
+		slacken()
 	var at := Time.get_ticks_usec()
 	var took := (at-_last)/1000.0 if _last else 0.0
 	_last = at

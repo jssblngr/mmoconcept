@@ -1059,7 +1059,7 @@ func restore_record(data):
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)
 		p.cooldown = c.cooldown
-		p.spirit = c.get("spirit",100)
+		p.spirit = minf(c.get("spirit",100),p.spirit_max)
 		p.quiet = c.get("quiet",0)
 		p.blow = c.get("blow",0)
 		p.facing = Vector2(c.dx,c.dn).normalized()

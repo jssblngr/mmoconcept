@@ -202,6 +202,7 @@ func run():
 				click.position = rect.get_center()
 		scene.talk._gui_input(click)
 	check(seen.has_all(Book.PRICES.keys()) and b.bag.size()==Book.ITEMS.size(),"browse every sale without selling")
+	rested()
 	print("Training failures ",failures)
 	quit(failures)
 
@@ -215,3 +216,30 @@ func weakest_teacher(book,forms: Dictionary) -> Dictionary:
 		if Training.teaching(book.standing(),form.lesson)>=1.0 and (not best or form.lesson<best.lesson):
 			best = form
 	return best if best else strongest
+
+# A Healer who signs out with all their Spirit can always sign in again,
+# whatever they have trained. For some ranks the number read back is a hair
+# more than the most they can have, and 0.62 refused those travellers.
+func rested():
+	var shut := []
+	var scene := Encounter.new()
+	for n in 121:
+		var h := Book.new()
+		h.bind(scene)
+		h.profession = "Healer"
+		h.stone = true
+		h.lessons["Stewardship"] = Training.threshold(n)
+		h.lessons["Wellspring"] = Training.threshold(n/3)
+		h.practice = h.lessons.Stewardship+h.lessons.Wellspring
+		h.apply_training()
+		h.fight.player.spirit = h.fight.player.spirit_max
+		h.file = "user://rested.json"
+		check(h.save(),"saved")
+		var full: float = scene.player.spirit_max
+		var again := Book.new()
+		again.bind(scene)
+		if not again.restore(h.file) or again.practice!=h.practice or absf(scene.player.spirit-full)>1e-6 or scene.player.spirit>scene.player.spirit_max:
+			shut.append(n)
+		for ending in ["",".bak",".new"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://rested.json"+ending))
+	check(shut.is_empty(),"every rested Healer comes back as they were, not %s" % [shut])

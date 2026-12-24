@@ -137,6 +137,40 @@ The Healer's part of what a Fighter learned, 32 fights a row:
 
 The [projected years](#ranks-over-years-of-play) did not move at all, because groups there hunt at their own level, where mending already paid in full. Values are under `raising` in teachers.json.
 
+### What mending after the fight teaches
+
+*Added 24 December 2026, after the creator accepted the class session's rules for healers.*
+
+**Near home a new Healer learned nothing.** Three mill rats fall to two Fighters in about four seconds, before anybody can mend the first eight Health, and what was mended afterwards didn't count.
+
+**Now a wound stays open for a minute after the creature that made it has fallen.** Closing it teaches two thirds of the lesson, at once. The log says "You learn by mending them." The rest is as before: eight Health close a wound, two Healers who each gave half of it both learn, and each point of Health counts once.
+
+**It is still one lesson of each creature,** for blows, mending and raising together. Whoever mended in the fight has had it all. Two thirds, and not the whole, so that nobody leaves a friend hurt until the end.
+
+Two Fighters and a Healer, all of them new, for two hours. *Measured with [evenings.gd](../game/tests/evenings.gd): real fights and mending in the server, walks worked out. The bots never step back.*
+
+| | Before | Now |
+| --- | ---: | ---: |
+| Healer's ranks | 10 | **25** |
+| Fighters' ranks | 42 | 39 |
+| Healer's part of what a Fighter learns, after the first half-hour | 0 to 8% | 55 to 60% |
+| The same at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 96, 109, 107% |
+
+The Fighters' three ranks are chance: they earned 1% less. How often a group comes home from a hard fight hasn't changed.
+
+| Tried as an exploit | What it pays |
+|---|---|
+| Hurt and mended again and again, for the rest of the minute | nothing extra |
+| Leaving a friend hurt until the fight is over | two thirds of what mending in the fight pays |
+| A creature that is never killed, or goes home | nothing |
+| Two friends hurt by the same creature | one lesson |
+| Mending and raising after the same fight | the larger of the two, never both |
+| A veteran does the killing | nothing |
+| Following strong friends far from home | only as far as the Healer can take it in |
+| Signing out and in again, or going home by the font | the wound is gone |
+
+Values are under `mending` in teachers.json.
+
 ### Country opens slowly
 
 How often everyone came home standing, with ranks spread evenly:

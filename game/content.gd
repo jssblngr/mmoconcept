@@ -866,7 +866,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -885,6 +885,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
+	out["mending"] = build_mending(c,source)
 	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
@@ -1073,6 +1074,20 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
 			c.say('helping: "%s" should not show numbers.' % key)
+	return out
+
+# Mending once the creature has fallen (world.gd credit_sores).
+static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"mending","the file")
+	var where := "mending"
+	c.only(d,["about","after","within","learned"],where)
+	var out := {}
+	# As much as in the fight, or more, and leaving friends hurt would pay.
+	out.after = c.number(d,"after",where,0.0,0.9)
+	out.within = c.number(d,"within",where,0.0,600.0)
+	out.learned = c.text(d,"learned",where)
+	if digits.search(out.learned):
+		c.say('mending: "learned" should not show numbers.')
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).

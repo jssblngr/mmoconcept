@@ -21,6 +21,8 @@ static var CHAMPION: Dictionary = DATA.champion
 
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
+# What mending teaches once the fight is over (world.gd credit_sores).
+static var MENDING: Dictionary = DATA.mending
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static var LANDING: Dictionary = DATA.landing
 

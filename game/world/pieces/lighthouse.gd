@@ -433,13 +433,20 @@ func stair_hole(k: int) -> PackedVector2Array:
 
 # ------------------------------------------------------------ the outside
 
+# It takes about 50 ms and comes out the same every time, so the game makes it
+# once, as the world opens (lighthouse_view.gd), and its tile finds it ready.
+static var _outside: ArrayMesh
+
 func exterior() -> ArrayMesh:
+	if _outside and not Engine.is_editor_hint():
+		return _outside
 	begin(61)
 	walls_from(RISE*GALLERY)
 	door()
 	gallery()
 	lantern()
-	return finish_mesh()
+	_outside = finish_mesh()
+	return _outside
 
 # The terrace, the foot and the wall as far up as asked, with its windows.
 func walls_from(height: float,walls:=true):

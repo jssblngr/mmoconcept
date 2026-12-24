@@ -8,6 +8,7 @@ const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
 static var HELPING: Dictionary = Care.Training.HELPING
+static var MENDING: Dictionary = Care.Training.MENDING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
@@ -103,6 +104,9 @@ class Guest:
 	var mended := {}
 	# While they lie: what raising them could still teach (credit_raise).
 	var fall := {}
+	# Wounds that creatures now fallen left on them, while still worth a
+	# Healer's hand (credit_sores).
+	var sores := []
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
 	var hinted := -36000
@@ -391,6 +395,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.last_health = f.player.health
 		sharing.risen(g.who,true)
 		up_again(g)
+		g.sores.clear()
 		remember("fell",{"who":g.who})
 	elif verb=="bye":
 		g.speaker = ""
@@ -746,6 +751,11 @@ func award(s,finisher):
 	for who in s.felled:
 		if people.has(who) and people[who].fight.player.health<=0:
 			people[who].fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
+	for who in s.bites:
+		if people.has(who) and people[who].fight.player.health>0 and tick-s.bites[who].tick<=600:
+			var kept: Array = people[who].sores.filter(fresh_sore)
+			kept.append({"kind":s.definition,"taught":taught,"had":had,"aid":s.bites[who].aid.duplicate(),"tick":tick})
+			people[who].sores = kept
 	for who in s.efforts:
 		if not people.has(who):
 			continue
@@ -1222,6 +1232,55 @@ func credit_aid(helper: Guest,patient: Guest,amount: float):
 			s.bites.erase(patient.who)
 		if amount<=0 and not full:
 			break
+	if patient.sores:
+		credit_sores(patient,helper,amount,full)
+
+func fresh_sore(sore: Dictionary) -> bool:
+	return tick-sore.tick<=MENDING.within*60
+
+# Mending after the fight teaches too. Near home the creature has
+# often fallen before a new Healer has closed one wound. It pays a part of its
+# lesson, less than mending in the fight would, so nobody gains by leaving a
+# friend hurt. The rest is as in a fight and as with a raise: eight Health
+# close a wound, each point counts once, and a creature never pays anybody
+# more than one lesson in all, whether for blows, mending or raising.
+func credit_sores(patient: Guest,helper: Guest,amount: float,full: bool):
+	var learned := {}
+	for sore in patient.sores.duplicate():
+		if not fresh_sore(sore):
+			patient.sores.erase(sore)
+			continue
+		var total := 0.0
+		for hp in sore.aid.values():
+			total += hp
+		var given := minf(amount,Care.MIN_SUPPORT-total)
+		if given>0:
+			sore.aid[helper.who] = sore.aid.get(helper.who,0.0)+given
+			amount -= given
+			total += given
+		var closed: bool = total+1e-9>=Care.MIN_SUPPORT
+		if closed or full:
+			patient.sores.erase(sore)
+		if not closed:
+			if amount<=0 and not full:
+				break
+			continue
+		for who in sore.aid:
+			if sore.aid[who]+1e-9<Care.MIN_SUPPORT*.5 or not people.has(who) or not people[who].peer:
+				continue
+			var g: Guest = people[who]
+			var part: float = g.book.grasp_of(sore.kind)*MENDING.after
+			var more: float = part-sore.had.get(who,0.0)
+			if more<=0:
+				continue
+			sore.had[who] = part
+			var gain := roundi(g.book.gain_for(sore.kind)*sore.taught*more)
+			if g.book.absorb(sharing.divert(who,sore.kind,gain))>0:
+				learned[who] = g
+			g.changed = true
+			g.dirty = true
+	for g in learned.values():
+		g.fight.log_event(MENDING.learned)
 
 # Without a viewer, everything is included for in-process fixtures. With one,
 # only nearby travelers, creatures and bundles are sent. frame[5] marks which
