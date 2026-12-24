@@ -76,7 +76,44 @@ static func figure(id: String) -> Node3D:
 	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	bones.get_node("Outfit").set_surface_override_material(0,skin)
 	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
+	raise_run(bones,model.get_node("AnimationPlayer"))
 	return model
+
+# The run was first made for a hand that always holds a sword. Its wrist bends
+# down some 40 degrees to keep the blade level, and the forearm hangs. All the
+# painted figures were given that same clip, so it is put right here for all of
+# them, once, as a figure loads. The moonstone's arm is carried level already.
+const RUN_ARMS := {"Run": ["L","R"], "Run_Sword": ["R"]}
+const RUN_WRIST := 10.0        # degrees a hand may still turn from its forearm
+const RUN_FOREARM := 20.0      # degrees the forearm is raised
+
+static func raise_run(bones: Skeleton3D, player: AnimationPlayer):
+	for clip in RUN_ARMS:
+		var run := player.get_animation(clip)
+		# Everybody with this figure shares the clip.
+		if run.has_meta("raised"):
+			continue
+		run.set_meta("raised",true)
+		for side in RUN_ARMS[clip]:
+			var forearm := bones.get_bone_rest(bones.find_bone("Hand"+side)).origin.normalized()
+			var knuckle := bones.get_bone_rest(bones.find_bone("Middle1"+side)).origin.normalized()
+			for track in run.get_track_count():
+				if run.track_get_type(track)!=Animation.TYPE_ROTATION_3D:
+					continue
+				var bone := run.track_get_path(track).get_concatenated_subnames()
+				if bone not in ["Hand"+side,"Elbow"+side]:
+					continue
+				for key in run.track_get_key_count(track):
+					var q: Quaternion = run.track_get_key_value(track,key)
+					if bone=="Elbow"+side:
+						q *= Quaternion(Vector3.RIGHT,deg_to_rad(RUN_FOREARM))
+					else:
+						var palm := q*knuckle
+						var bend := palm.angle_to(forearm)
+						var keep := deg_to_rad(RUN_WRIST)
+						if bend>keep:
+							q = Quaternion.IDENTITY.slerp(Quaternion(palm,forearm),1.0-keep/bend)*q
+					run.track_set_key_value(track,key,q)
 
 # The figure's own picture with a resident's wool, hair and skin (0.58). look is
 # their row in traveler.gd RESIDENTS or their look in data/residents.json. One

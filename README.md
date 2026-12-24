@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.60.2 · Only the new faces.** The painted faces have left the mirror. Whoever had one now has the same person, made anew.
+**0.60.2 · Only the new faces.** The painted faces have left the mirror. Whoever had one now has the same person, made anew. Wrists no longer droop at a run.
 
 **0.60.1 · Steadier stars.** The stars keep their places now, and everybody sees the same sky.
 

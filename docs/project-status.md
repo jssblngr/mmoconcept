@@ -2,6 +2,21 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Running arms · 24 December
+
+**Creator direction.** "When running, with almost all races - they have a bug where their forearm and wrist point down. We need to straighten that to make it look more natural." Shown three ways to treat the sword hand: "same fix as the empty hand looks better".
+
+![Everybody running, before and after](art/characters/running-arms.jpg)
+
+- **Hands go on in the line of the forearm** at a run, for all fourteen painted bodies and the hooded traveller. The forearm in front comes up past level.
+- **The sword arm too,** so the blade stands upright as that arm comes forward.
+- **A bow leans outward** at a run. It would have crossed the face otherwise.
+- **Unchanged:** walking, standing, fighting, the torch and the moonstone. So are saves, the protocol and the version, 0.60.2: a host and players may update at different times.
+
+Built and tested on Linux, not yet tried on a Mac. **Mac playtest route (2 minutes, solo).** Run with the sword drawn, then press **G** and run without it. Turn hard and stop. Do the same as a Dwarf, a Knott and a Frosk, then with the practice bow in the archery yard. *To judge:* is the sword too upright? Do the arms swing enough, or too much? The walk still has a milder droop, about 20 to 35°. Should it go too?
+
+[Cause and checks](playtesting.md#running-arms)
+
 ## 0.60 · Plash's mirror · 24 December
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."

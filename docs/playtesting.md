@@ -35,6 +35,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
+| 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again: longer, brighter, about 5 dB louder, six instead of four. Measured, not yet heard in the game by the creator. |
 
 ## Automated baseline
@@ -2025,3 +2026,16 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
 
+## Running arms
+
+**The cause.** The Run clip was made for a hand that always holds a sword (`gait` in [characters.py](../tools/characters.py)). The wrist bends down about 40° to cancel the shoulder and elbow and keep the blade level. All fourteen painted figures and the hooded traveller were given that same hand motion, to a tenth of a degree, whether or not they hold anything. The body's lean and the far backswing also left the forearm 30 to 40° below level on average.
+
+**The correction** is `raise_run` in [painted.gd](../game/painted.gd), once for each figure as it loads. `roll_bow` in [traveler.gd](../game/traveler.gd) turns a carried bow 25° outward at a run.
+
+**Linux, Godot 4.7.2, 24 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, life, night, guise and character studio, and after it in archery and shared. Shared failed once at “two travelers ready” with eleven suites running beside it, and passed alone. Character studio has new checks for the wrist, the forearm and the bow on every figure. They fail on the old run. The hands suite fails one check with or without this change: a busy snapshot is 1,399 bytes, too big for one datagram.
+
+**Measured over a run, on all fifteen figures.** The largest angle between forearm and hand was 42 to 58° and is 10°. The sword comes no nearer the head than 4 cm. Without the outward roll the bow touched nine heads. With it, two near-touches (under 1.5 cm) remain, both on the Frosk woman, against fifteen on the torso and legs before any of this.
+
+**Looked at in rendered stills:** all fifteen from the side and both quarters with empty hands, three of them with sword, torch, moonstone and bow, and a film at the game's camera angle.
+
+**Needs the Mac.** How it looks in motion at the usual distance, and in a fight.
