@@ -6,15 +6,21 @@ extends Node3D
 # ground with an ultra-wide 21:9 window it is about 63 m (tests/workshop.gd
 # works this out from the camera). So a tile starts loading in the
 # background at 120 m, is placed by 80 m at the latest (loading at once if
-# the background load is late) and is freed past 180 m. The server never
-# loads tile scenes; it reads world/baked only.
+# the background load is late) and is freed past 180 m. In between it is made
+# ready by tile_maker.gd, one tile at a time (0.63). The server never loads
+# tile scenes; it reads world/baked only.
 
 const Map = preload("res://world/map.gd")
+const Maker = preload("res://world/tile_maker.gd")
 const LOAD := 120.0
 const MUST := 80.0
 const FREE := 180.0
-const SEAM := 60.0      # how near a seam its far side is made ready
-const SEEN := 46.0      # and how far from its far side
+const SEAM := 60.0      # how near a seam its far side must be there
+const SEEN := 46.0      # and how much of it
+const SOON := 140.0     # and how near it is begun on, in the background (0.63)
+# What putting up a tile may take of a frame, in microseconds. The last piece
+# begun runs over, and most take under a thousand.
+const SPARE := 2500
 
 signal coverage_changed
 
@@ -23,6 +29,7 @@ var map
 var shown := {}      # Vector2i -> tile node
 var asked := {}      # Vector2i -> scene path being loaded in the background
 var loads := 0       # tiles placed so far, for tests
+var maker: Maker     # the tile being made ready, if one is
 # Extra reach in metres while the camera is lifted on high ground
 # (vista.gd): tiles further off are loaded in the background and kept, so
 # their houses and trees stand in the wider view. Tiles that must be there
@@ -40,6 +47,7 @@ func _ready():
 	map = Map.shared()
 	if not map.has_any_chunks():
 		return
+	preload("res://world/ground.gd").prime()
 	# What lies beyond the built tiles (so an outer edge never shows sky)
 	# is drawn by vista.gd: the sea and the hills outside the region.
 
@@ -79,9 +87,9 @@ func update(p: Vector2,quick:=false):
 	var previous_loads := loads
 	var keys := shown.keys()
 	var previous_size := keys.size()
-	var worked := false
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
-	var places: Array = [p]+map.beyond_seams(p,SEAM)
+	var places: Array = [p]+map.beyond_seams(p,SOON)
+	var must: Array = map.beyond_seams(p,SEAM)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for there in places:
 		var here := Map.key_at(there)
@@ -90,49 +98,67 @@ func update(p: Vector2,quick:=false):
 				var k := here+Vector2i(dx,dy)
 				if map.has_chunk(k) and not k in keys:
 					keys.append(k)
+	if maker and not maker.key in keys:
+		keys.append(maker.key)
+	var next = null         # the nearest that is not begun yet
+	var near := INF
 	for key in keys:
 		var d := INF
 		for there in places:
+			var far_off := reach(there,key)
 			# Through a seam it is only wanted a little way, and in good time.
-			d = minf(d,reach(there,key)+(0.0 if there==p else MUST-SEEN))
+			if there!=p:
+				far_off = far_off+MUST-SEEN if there in must else MUST+far_off*(LOAD-MUST)/SEEN
+			d = minf(d,far_off)
 		if shown.has(key):
 			if d>FREE+far and not quick:
 				shown[key].queue_free()
 				shown.erase(key)
 			continue
+		if maker and maker.key==key:
+			if d<MUST:
+				maker.hurry()
+				settle()
+			elif d>FREE+far:
+				maker.drop()
+				maker = null
+			continue
 		if d>LOAD+far:
 			continue
 		var path := Map.scene_path(key)
+		if d<MUST:
+			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) else load(path))
+			continue
 		if not asked.has(key):
-			if d<MUST:
-				place(key,load(path))
-				continue
 			if quick:
 				continue
 			ResourceLoader.load_threaded_request(path)
 			asked[key] = path
-			continue
-		var status := ResourceLoader.load_threaded_get_status(path)
-		if d<MUST or status==ResourceLoader.THREAD_LOAD_LOADED and not worked:
-			# With time in hand, one thing a frame (0.61): the ground is read, and
-			# the next frame the tile is placed. Crossing a corner used to put two
-			# or three in at once, and the picture stood still for it.
-			if d>=MUST:
-				worked = true
-				if not map.tiles.has(key) and map.ensure_chunk(key):
-					continue
-			asked.erase(key)
-			place(key,ResourceLoader.load_threaded_get(path))
-		elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			asked.erase(key)
-			push_error("Could not load workshop tile "+path)
+		if d<near:
+			near = d
+			next = key
+	if maker:
+		if maker.work(Time.get_ticks_usec()+SPARE):
+			settle()
+	elif next!=null:
+		maker = Maker.new(self,next,asked[next])
 
 	if loads!=previous_loads or shown.size()!=previous_size:
 		coverage_changed.emit()
 
+# The tile being made ready is whole. From here on it counts as there.
+func settle():
+	if not maker.failed:
+		shown[maker.key] = maker.tile
+		loads += 1
+	maker = null
+
 # Collect background loads still running, so quitting (or leaving play)
 # does not abandon them half done.
 func _exit_tree():
+	if maker:
+		maker.drop()
+		maker = null
 	for key in asked:
 		ResourceLoader.load_threaded_get(asked[key])
 	asked.clear()
@@ -142,10 +168,13 @@ func place(key: Vector2i,scene):
 		push_error("Workshop tile %s is missing from this build." % Map.scene_path(key))
 		return
 	var tile: Node3D = scene.instantiate()
+	put(tile,key)
+	shown[key] = tile
+	loads += 1
+
+func put(tile: Node3D,key: Vector2i):
 	# Scenery does not move: draw it where it is, without interpolation.
 	tile.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var corner := Map.origin(key)
 	tile.position = Vector3(corner.x,0,-corner.y)
 	add_child(tile)
-	shown[key] = tile
-	loads += 1

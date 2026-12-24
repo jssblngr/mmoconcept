@@ -1763,6 +1763,37 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
+## 0.63 · Smoother roads
+
+**Change.** New land is made ready on another core and set down a little a frame, and the game slows down in the background. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#063--smoother-roads--24-december) · [How it works](technical-architecture.md#063--tiles-made-on-another-core).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite and two longer ones, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/tiles.gd`, headless and with a display | Seven kinds of tile (fort, hive mouth, cave, town, fields, harbour, hive) made both ways and held against each other: every node, mesh, tree and stalk, and what blocks. Hurried and given up after each of many steps, with nothing left behind. A neighbour that loads meanwhile, a damaged file, a run past new tiles with none late, half made or two in a frame, and the far side of a doorway. Four mistakes put in on purpose were each found. |
+| `tests/display.gd` | What the game is held to behind another program and out of sight, that a lower limit stays, and that it is remembered. With a display, a window really minimised: 15 frames a second, the world still at 60 steps, and back. |
+| `tests/system.gd` | The new row on the Graphics page. |
+
+**Also 0 failures on the finished change:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing, select, hive, lagoon, leaks, roofs, hearths, water, outlook and smooth, with `life.sh`, `shared.sh` and `online.sh`. `online.sh` gave up once while three other suites ran, because the server took 41 s to start and it waits 40. The server starts as fast as before, in 10 s. `tests/relief.gd` fails the same 18 checks before and after: like `tests/west.gd`, it describes the old, smaller map.
+
+**Entering new country.** Three runs at 24 m/s, four times a traveller's, frame by frame without drawing, on four cores:
+
+| Run | | Longest | Over 16 ms | Over 33 ms | Lost in long frames |
+| --- | --- | --- | --- | --- | --- |
+| North through the woods, 36 tiles | 0.61 | 47 ms | 29 | 3 | 220 ms |
+| | 0.63 | 22 ms | 7 | 0 | 23 ms |
+| To Fort Rostock, 15 tiles | 0.61 | 104 ms | 13 | 2 | 221 ms |
+| | 0.63 | 19 ms | 3 | 0 | 6 ms |
+| To the hive's mouth and past, 33 tiles | 0.61 | 454 ms | 36 | 11 | 998 ms |
+| | 0.63 | 23 ms | 4 | 0 | 11 ms |
+
+A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the fort. The frame in the middle took as long before as after, 2.1 and 2.2 ms side by side.
+
+**Looked at in renders,** 0.61 and 0.63 side by side after walking there: the well yard at Fort Rostock, the hive's mouth, the wood below Cedarhearth, a meadow, a marsh, the fields west of the farms and the pier at Pebblewick.
+
+**Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
+
 ## 0.61 · Graphics settings
 
 **Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).

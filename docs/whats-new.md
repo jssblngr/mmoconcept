@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.63 · Smoother roads · 24 December 2026
+
+- **Entering new country hardly hitches.** The land ahead is made ready on another processor core and set down a little at a time. Forts, caves and the doorways of the hive gain the most, and nothing looks different.
+- **The game slows down in the background.** While another program is in front it is drawn 30 times a second, and 15 when you can't see it. The world goes on at its own pace, and everything speeds up again when you come back.
+- **You can turn that off.** On the Graphics page, set **In the background** to **Full speed**, for example to run two travelers side by side.
+- **Host and players update together.**
+
 ## 0.61 · Graphics settings · 24 December 2026
 
 ![The Graphics page of the System window](art/system/graphics.jpg)

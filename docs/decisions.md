@@ -1097,6 +1097,16 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 0.63 · Smoother roads
+
+**Creator decision, 24 December.** Build new ground on a second core, and slow the game down in the background.
+
+**Made while building, open to change:**
+
+- **A tile is seen whole or not at all.** Its pieces go in over many frames, and it stays hidden until the last one is there.
+- **Whoever gets there first does not wait for looks.** Within 80 m a tile is finished at once, even if that costs a hitch.
+- **Slowing down is the rule, and can be turned off.** 30 frames a second while another program is in front, 15 while the game can't be seen. The world, the network and the sound keep their pace.
+
 ## 0.61 · Graphics settings
 
 **Creator decision, 24 December.** The game may no longer fit the M1 Air at its full Retina resolution, so players choose. The unscaled game stays, as Max at the display's own resolution. Window, resolution, detail from low to max, and a frame rate lock are separate choices.
@@ -1108,7 +1118,7 @@ They are gone from today's files. The Git history still has them.
 - **Levels follow what was measured.** Each leaves out what costs most and shows least. Distance, creatures and people are the same on every level, so nobody sees danger later than a friend does.
 - **The page says what it cannot do.** A loading hitch is not cured by a frame rate lock, and a lock that would look uneven on the screen in use says so.
 
-**Proposals, not built.** Building new ground on another processor core. A lower frame rate while the game is in the background. A sharper stretch than bilinear, which needs a different renderer and new measurements on the Air.
+**Proposal, not built.** A sharper stretch than bilinear, which needs a different renderer and new measurements on the Air.
 
 ## 0.59 · Seasons, weather and the turning sky
 
