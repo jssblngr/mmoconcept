@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""The arithmetic behind "Trainers that pull" in docs/lore.md. Reads today's
+rank effects from game/data/teachers.json. Nothing in the game uses it.
+
+    python3 tools/classes.py            every table
+    python3 tools/classes.py turn       a fighter who becomes a healer
+    python3 tools/classes.py mix        half and half, and dabblers
+    python3 tools/classes.py born       peoples born with a few ranks
+
+It assumes that ranks lie evenly in six fighting and five healing skills, and
+that experience comes in as in docs/economy.md "Ranks over years of play", a
+Fighter in a regular three. Playing well, walking, falling and gear are not in
+it. Change the numbers at the top to try something else."""
+import json, math, os, sys
+
+FIGHTING, HEALING = 6, 5
+PULL = 4/3          # old ranks forgotten for each one earned with the purest trainer
+GLOW = .8           # an ember burns as bright as (healing share) ** GLOW
+HOURS = [(2, 73), (10, 166), (25, 288), (50, 427), (130, 707), (260, 1002), (520, 1402), (780, 1688)]
+RANKS = json.load(open(os.path.join(os.path.dirname(__file__), '../game/data/teachers.json')))['ranks']
+
+def paid(ranks, skills):
+    """Experience in this many ranks spread over this many skills."""
+    whole = int(ranks); each, more = divmod(whole, skills)
+    return sum(20*x*(x+1) for x in [each+1]*more+[each]*(skills-more))+(ranks-whole)*40*(each+1)
+
+def ranks(experience, skills):
+    low, high = 0., 1e5
+    for _ in range(60):
+        mid = (low+high)/2
+        if paid(mid, skills) <= experience: low = mid
+        else: high = mid
+    return low
+
+def pace(at):
+    """Experience an hour for somebody with this many ranks."""
+    before = (0, 0)
+    for hours, reached in HOURS:
+        if at <= reached or hours == HOURS[-1][0]:
+            return (paid(reached, FIGHTING)-paid(before[1], FIGHTING))/(hours-before[0])
+        before = (hours, reached)
+
+def turn(fighting, stops=(), step=.05):
+    """Lessons with the purest healer: whole ranks, and what is forgotten pays
+    for more, but only what it once cost. Returns the end and the stops."""
+    f, h, kept, spent, earned = float(fighting), 0., 0., 0., 0.
+    seen, stops, speed = [], list(stops), pace(fighting)
+    while (f > 1e-6 or kept > 1) and earned < 5000:
+        price = 40*(math.floor(h/HEALING)+1)*step
+        h += step; spent += price; earned += step
+        gone = min(f, step*PULL)
+        kept += paid(f, FIGHTING)-paid(f-gone, FIGHTING); f -= gone
+        cost = paid(h+step*PULL, HEALING)-paid(h, HEALING)
+        if cost <= kept: h += step*PULL; kept -= cost
+        else: h = ranks(paid(h, HEALING)+kept, HEALING); kept = 0
+        while stops and spent/speed >= stops[0]: seen.append((stops.pop(0), f, h))
+    return h, earned, spent/speed, seen
+
+def mellow(step, limit, at): return limit*step*at/(limit+step*at) if at > 0 else 0
+
+def fights(at, lean=1.):
+    """(damage a second, how much it takes to fell them); lean 0..1 to the Earth."""
+    k, r = at/FIGHTING, RANKS; grown = at/(100+at)
+    breath = 12+mellow(r['Footwork']['balance_per_second'], r['Footwork']['balance_per_second_limit'], k)+lean*(3+4*grown)
+    swings = min(1/.85, breath/(31-2*lean))
+    hit = (1+mellow(r['Force']['extra_damage'], r['Force']['extra_damage_limit'], k))*(1-.08/(1+r['Aim']['accuracy']*k))
+    health = 100+mellow(r['Endurance']['health'], r['Endurance']['health_limit'], k)
+    return swings*hit, health/(1-mellow(r['Dodge']['evasion'], r['Dodge']['evasion_limit'], k))
+
+def heals(at):
+    r = RANKS['Mending']
+    return 1+mellow(r['heal_others'], r['heal_others_limit'], at/HEALING)
+
+def glow(healing, fighting): return (healing/(healing+fighting))**GLOW if healing else 0
+
+def show_turn():
+    print('A pure fighter who trains only with the purest healer')
+    for n in (100, 300, 600, 1000):
+        end, earned, hours, _ = turn(n)
+        print(f'  {n:5d} ranks: {earned:4.0f} lessons, {hours:4.0f} h, ends as a healer of {end:.0f}')
+    print('  on the way, from 1,000 (healing beside a healer of the same hours)')
+    for hours, f, h in turn(1000, (10, 50, 100, 200))[3]:
+        same = ranks(paid(1000, FIGHTING)+pace(1000)*hours, HEALING)
+        print(f'  after {hours:3d} h: {f:5.0f} fighting, {h:5.0f} healing, heals {glow(h, f)*heals(h)/heals(same):4.0%}')
+
+def show_mix():
+    print('Beside specialists who have trained just as long')
+    for n in (100, 300, 1000):
+        all_ = paid(n, FIGHTING); f, h, pure = ranks(all_/2, FIGHTING), ranks(all_/2, HEALING), ranks(all_, HEALING)
+        a, b = fights(f, f/(f+h)), fights(n)
+        print(f'  half and half, {n:5d}: {f:.0f} and {h:.0f} ranks, heals {glow(h, f)*heals(h)/heals(pure):.0%}'
+              f' ({heals(h)/heals(pure):.0%} without the glow), damage {a[0]/b[0]:.0%}, stands {a[1]/b[1]:.0%}')
+    for hours in (2, 10, 25, 50):
+        more = pace(1000)*hours; h, pure = ranks(more, HEALING), ranks(paid(1000, FIGHTING)+more, HEALING)
+        print(f'  fighter of 1,000 after {hours:2d} h with a halfway trainer: +{h:.0f} healing ranks, heals {glow(h, 1000)*heals(h)/heals(pure):.0%}')
+
+def show_born(born=24):
+    print(f'Two peoples born with {born} ranks each: one in Poise and Dodge, one in Endurance and Force')
+    r = RANKS; q = born/2
+    for n in (0, 20, 50, 100, 300, 1000, 2000):
+        k = n/FIGHTING
+        health = [100+mellow(r['Endurance']['health'], r['Endurance']['health_limit'], k+x) for x in (0, q)]
+        balance = [100+mellow(r['Poise']['balance'], r['Poise']['balance_limit'], k+x) for x in (q, 0)]
+        damage = [1+mellow(r['Force']['extra_damage'], r['Force']['extra_damage_limit'], k+x) for x in (0, q)]
+        dodge = [mellow(r['Dodge']['evasion'], r['Dodge']['evasion_limit'], k+x) for x in (q, 0)]
+        print(f'  {n:5d} trained: the strong one has {health[1]/health[0]-1:4.0%} more Health and {damage[1]/damage[0]-1:4.0%} more damage,'
+              f' the nimble one {balance[0]/balance[1]-1:4.0%} more Balance and dodges {dodge[0]:.1%} against {dodge[1]:.1%}')
+
+if __name__ == '__main__':
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born}
+    for name in sys.argv[1:] or tables: tables[name](); print()
