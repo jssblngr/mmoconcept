@@ -5,7 +5,7 @@ import struct
 import numpy as np
 
 # Where the painted man's two bones rest (game/art/painted/human_m.glb).
-REST = {"Chest": (0, 1.092, .003), "Head": (0, 1.573, .024)}
+REST = {"Chest": (0.0, 1.0921545, 0.0027481), "Head": (0.0, 1.5730705, 0.0243588)}
 
 
 def write(path, name, places, tris, uv, normal, tangent, head, rest=REST):

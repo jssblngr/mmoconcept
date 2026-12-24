@@ -8,7 +8,6 @@ from scipy.spatial import cKDTree
 
 from face_field import bump, cells, noise, spline, step
 
-EYE = np.array([2.93, 0, 0])
 
 
 class Surface:

@@ -41,13 +41,14 @@ def thickness(name, c):
     lift = k["lift"] * rise
     full = F.step(d, k["start"] - .2, k["start"] + .5)
     if name == "human_m_1":
-        lift *= .55 + .45 * F.step(y, 1, 7)                      # shorter at the sides
+        lift *= .35 + .65 * F.step(y, 1, 7) * F.step(z, -15, -8)          # shorter at the sides and behind
     if name == "human_m_3":
         # Bare from the brow to the crown, thick at the sides and behind.
         edge = 4.6 + .5 * F.noise(c, 1.3, 86, 2)
         bald = F.step(edge - x, -.3, 1.1) * F.step(z + 11.5, 0, 2.5) * F.step(y, 3, 5)
         lift = lift * (1 - .9 * bald) + .55 * F.step(x, 5, 6.5) * F.step(-6.5 - z, 0, 3) * F.step(3 - y, 0, 5) * rise
         full = full * (1 - .93 * bald)
+        lift = lift * (.18 + .82 * F.step(9.6 - y, 0, 4.5)) * (.2 + .8 * F.step(z, -15.5, -8))        # flat towards the crown
     # Clear of the ears by a finger's breadth.
     L = M.build()
     e = np.zeros(20000)
@@ -125,8 +126,6 @@ def build(name):
     smooth = base.copy()
     p = smooth + n * (lift + hv * F.step(lift, 0, .2) + .03)[:, None]
     keep = (full[q] > .04).all(1)
-    if name == "human_m_1":
-        p = p + 0
     out = M.CACHE / name
     cv2.imwrite(str(out / "hair_skin.png"), (np.clip(pic, 0, 1)[..., ::-1] * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "hair_alpha.png"), (np.clip(alpha, 0, 1) * 65535).astype(np.uint16))

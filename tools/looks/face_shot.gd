@@ -1,6 +1,6 @@
 extends SceneTree
 # Close pictures of new faces on the painted body. Run by face_shot.sh.
-# jobs {cols, cell, items:[{id, face, hair, skin:[r,g,b], mask, turn, pitch, full, zoom, up, tall, bg}]}
+# jobs {cols, cell, items:[{id, face, hair, skin:[r,g,b], mask, turn, pitch, full, clip, at, up, tall, hood}]}
 # face and hair name files (without .glb) in game/art/painted/faces or an absolute path. It shows how a swap works:
 # the old head is dropped by cut(), the new piece is hung on the same skeleton by bone name.
 const P = preload("res://painted.gd")
@@ -11,12 +11,19 @@ const AXIS := Vector2(.008,.018)
 const NECK := .0795
 const THROAT := .088
 const COLLAR := 1.452
+# Pieces of collar that reach in as far as the skin does, by their middles (found by their colour in his picture).
+const CLOTH := [Vector3(-0.0006,1.4805,-0.0671),Vector3(0.0004,1.4885,-0.0603),Vector3(-0.0045,1.4879,-0.0589),Vector3(-0.0163,1.4843,-0.0630),Vector3(-0.0218,1.4852,-0.0640),Vector3(-0.0227,1.4908,-0.0605),Vector3(-0.0248,1.4965,-0.0600),Vector3(-0.0182,1.4888,-0.0571),Vector3(-0.0132,1.4849,-0.0604),Vector3(-0.0222,1.4938,-0.0562),Vector3(-0.0227,1.4904,-0.0548),Vector3(-0.0231,1.5037,-0.0533),Vector3(-0.0295,1.5028,-0.0501),Vector3(0.0015,1.4905,-0.0555)]
 
 static func old_head(c: Vector3) -> bool:
 	var out := (Vector2(c.x,c.z)-AXIS).length()
 	if c.y>1.605 or c.y>1.562 and c.z<-.02:
 		return out<.16
-	return c.y>COLLAR and out<(THROAT if c.y<1.505 and c.z<-.02 else NECK)
+	if c.y<COLLAR or out>(THROAT if c.y<1.505 and c.z<-.02 else NECK):
+		return false
+	for k in CLOTH:
+		if c.distance_squared_to(k)<4e-7:
+			return false
+	return true
 
 static func cut(mesh: ArrayMesh) -> ArrayMesh:
 	var out := ArrayMesh.new()
@@ -96,6 +103,8 @@ func go():
 				m.set_shader_parameter("mask",picture(it.mask)); m.set_shader_parameter("painted",P.AS_PAINTED[it.id])
 				m.set_shader_parameter("skin",Color(it.skin[0],it.skin[1],it.skin[2]))
 				body.set_surface_override_material(0,m)
+		if it.get("hood",false):
+			P.hood(it.id,rig).piece.visible = true
 		var ap: AnimationPlayer = f.find_children("*","AnimationPlayer",true,false)[0]
 		if it.get("clip",""): ap.play(it.clip); ap.seek(it.get("at",.1),true); ap.pause()
 		elif it.get("full",false): ap.play("Idle"); ap.seek(.1,true); ap.pause()

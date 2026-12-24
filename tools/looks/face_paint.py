@@ -9,7 +9,7 @@ rgb = lambda *a: np.array(a, float)
 
 SKIN = {
     "human_m_1": dict(base=rgb(.535, .345, .235), brow=rgb(.50, .32, .205), flush=rgb(.60, .315, .21), deep=rgb(.33, .185, .135),
-                      jaw=rgb(.47, .30, .215), upper=rgb(.41, .225, .18), lower=rgb(.525, .29, .235), wet=rgb(.56, .27, .235), crease=rgb(.66, .54, .50),
+                      jaw=rgb(.47, .30, .215), upper=rgb(.41, .225, .18), lower=rgb(.45, .245, .195), wet=rgb(.49, .24, .20), crease=rgb(.66, .54, .50),
                       blush=.55, mottle=.05, line=(6.6, 5.4, -10.5, 0), hair=rgb(.075, .055, .05), scalp=.62, beard=.75, stubble=rgb(.10, .07, .06)),
     "human_m_2": dict(base=rgb(.80, .60, .435), brow=rgb(.79, .60, .42), flush=rgb(.80, .485, .35), deep=rgb(.57, .37, .29),
                       jaw=rgb(.70, .545, .43), upper=rgb(.62, .37, .31), lower=rgb(.73, .45, .385), wet=rgb(.70, .36, .33), crease=rgb(.70, .50, .42),
@@ -61,10 +61,10 @@ def paint(name, c, d):
         q, i = q.ravel(), i.ravel()
         r = np.random.default_rng(3)
         big = r.random(i.max() + 1)
-        size = np.where(big > .62, .10 + .22 * r.random(len(big)), 0)[i]
+        size = np.where(big > .66, .07 + .34 * r.random(len(big)) ** 2, 0)[i]
         spot = step(size * 1.15 + .16 * noise(c, .3, 47, 3) - q, -.08, .13) * (size > 0)
         where = np.clip(step(y, 1.5, 4) + step(a, 4.4, 5.6) * .8 + .15, 0, 1) * (1 - step(-y, 11, 13) * .5)
-        p = over(p, p * [.80, .69, .60], .5 * spot * where)
+        p = over(p, p * [.84, .73, .63], .42 * spot * where * (.35 + .9 * np.clip(.5 + noise(c, 1.7, 52, 2), 0, 1)))
         p = over(p, rgb(.86, .74, .66), .25 * step(noise(c, .5, 48, 2), .1, .6) * step(y, 6, 9))
     if name == "human_m_1":
         q, i = cells(c, .9, 49, 1)
@@ -217,8 +217,9 @@ def lids(name, p, c, rings):
     corner = 1 - step(t, .02, .16)
     edge = lash_line(up, t)
     p = over(p, rgb(.62, .30, .26) if name != "human_m_1" else rgb(.42, .20, .16), step(edge - .06 - d, 0, .07) * (.45 + .4 * corner))
-    p = over(p, rgb(.76, .50, .43) if name != "human_m_1" else rgb(.50, .28, .23), .5 * bump(d - edge + .08, .035) * (1 - up))
+    p = over(p, rgb(.70, .45, .38) if name != "human_m_1" else rgb(.40, .22, .17), .5 * bump(d - edge + .08, .035) * (1 - up) * (1 - step(t, .55, .8)))
     dark = LASH[name]
+    p = over(p, dark * 1.6, .75 * step(edge - .02 - d, 0, .07) * step(t, .78, .95))
     p = over(p, dark, up * (.95 if name != "human_m_3" else .75) * bump(d - edge, .065) * step(t, -.06, .22) * (1 - .5 * step(t, .85, 1.1)))
     p = over(p, dark, (1 - up) * (.42 if name != "human_m_3" else .32) * bump(d - edge, .05) * step(t, .15, .6) * (1 - .6 * step(t, .8, 1.0)))
     return p

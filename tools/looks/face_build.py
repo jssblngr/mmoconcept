@@ -32,6 +32,9 @@ def say(*a):
     print("%5.1fs" % (time.time() - T0), *a, flush=True)
 
 
+DEEP = -15.8
+
+
 def bones(name):
     """The man's coarse shape on the shared quads and his eyeballs, in centimetres from between his eyes."""
     man = H.MEN[name]
@@ -46,12 +49,20 @@ def bones(name):
             p += w[:, None] * np.array([way[0] * side, way[1], way[2]])
     # The crown a little lower, as the painted people have it, and a neck that fits inside the collar.
     p[:, 1] -= .55 * np.exp(-((c - [0, 10.5, -6]) ** 2).sum(1) / 5.5 ** 2)
+    # The painted hood is cut close: no skull may be deeper than this behind the eyes.
+    behind = p[c[:, 1] > -3, 2].min()
+    if behind < DEEP:
+        squeeze = (DEEP + 8) / (behind + 8)
+        p[:, 2] = np.where(p[:, 2] < -8, -8 + (p[:, 2] + 8) * (1 - (1 - squeeze) * F.step(c[:, 1], -9, -3)), p[:, 2])
     low = F.step(-c[:, 1], 10.5, 14)
     wide = 6.7 + 2.4 * F.step(-c[:, 1], 14.5, 20) * F.step(c[:, 2], -12, -7)
     x, z = wide * np.tanh(p[:, 0] / wide * 1.08), np.maximum(p[:, 2], -14.6 + .4 * np.tanh(p[:, 2] + 14.6))
     p[:, 0] += (x - p[:, 0]) * low
     p[:, 2] += (z - p[:, 2]) * low
-    p[:, 2] += 2.4 * F.step(-c[:, 1], 14.5, 20) * np.exp(-(p[:, 0] / 4.5) ** 2) * F.step(c[:, 2], -9, -5)     # breastbone
+    p[:, 2] += 1.9 * F.step(-c[:, 1], 14.5, 20) * np.exp(-(p[:, 0] / 4.5) ** 2) * F.step(c[:, 2], -9, -5)     # breastbone
+    hem = F.step(-c[:, 1], 21.2, 23.5) * F.step(c[:, 2], -9, -6)        # tucked down behind the cloth
+    p[:, 1] -= 3.0 * hem
+    p[:, 2] -= .8 * hem
     return p, M.eyes(v)
 
 
@@ -146,7 +157,7 @@ def form(name):
     out.mkdir(exist_ok=True)
     np.savez(out / "form.npz", p=p, q=q, uv=uv, eye=np.array([[*e[0], e[1]] for e in eyes]), coarse=coarse)
     cv2.imwrite(str(out / "skin.png"), (np.clip(pic, 0, 1)[..., ::-1] * 65535).astype(np.uint16))
-    cv2.imwrite(str(out / "height.exr") if 0 else str(out / "height.png"), (np.clip(height / .1 + .5, 0, 1) * 65535).astype(np.uint16))
+    cv2.imwrite(str(out / "height.png"), (np.clip(height / .1 + .5, 0, 1) * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "gloss.png"), (np.clip(gloss, 0, 1) * 65535).astype(np.uint16))
     say("form done")
 
@@ -332,7 +343,7 @@ EYE_HALF = .068
 MOUTH_AT = (.5, .02)                         # a dark dab for the inside of the mouth
 
 
-def bake(name, samples=int(os.environ.get("FACES_SAMPLES", 32))):
+def bake(name, samples=int(os.environ.get("FACES_SAMPLES", 40))):
     s = studio(samples)
     s.cycles.use_denoising = False
     head, balls = fine_head(name)
@@ -498,7 +509,7 @@ def finish(name):
         pic[m] = e[m]
     pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
     dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
-    pic[dab] = np.array([.20, .085, .07]) * (.8 if name == "human_m_1" else 1)
+    pic[dab] = np.array([.33, .15, .12]) * (.8 if name == "human_m_1" else 1)
     cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
     say("finished")
 
@@ -512,7 +523,7 @@ OUT = ROOT / "game/art/painted/faces"
 BUDGET = 4150                       # skin triangles, before the eyes
 # Where the painted man's eyes are, and how tall his face is from them to the chin, in metres.
 EYES_HERE = np.array([.008, 1.692, -.0715])
-CHIN_DROP = {"human_m_1": .1185, "human_m_2": .1185, "human_m_3": .1235}
+CHIN_DROP = {"human_m_1": .1185, "human_m_2": .1185, "human_m_3": .1205}
 
 
 def small(name):

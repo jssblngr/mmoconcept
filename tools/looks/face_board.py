@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE, OUT = ROOT / "tools/looks", ROOT / "docs/art/looks/faces"
 NAMES = ["The painted man (today)", "1 · West African, about 35", "2 · East Asian, about 45", "3 · Northern fisherman, past 70"]
 # The colour of hands and arms on the body, to go with each face (painted_dyed.gdshader).
-SKIN = [None, (.40, .255, .175), (.60, .43, .31), (.64, .45, .35)]
+SKIN = [None, (.37, .25, .18), (.60, .43, .31), (.64, .45, .35)]
 INK, PALE, BACK = (243, 213, 138), (214, 222, 220), (31, 43, 47)
 
 
@@ -87,15 +87,16 @@ if __name__ == "__main__":
     board(OUT / "heads.jpg", "Three new faces for the human man, beside the painted one", rows, c * 4)
     rows = [("On the full body, standing", shoot([man(k, turn=200, full=True) for k in range(4)], 4, c)),
             ("Running and swinging, to test the neck", shoot([man(k, turn=215, full=True, clip=a, at=b) for k, (a, b) in enumerate((("Run", .2), ("Run", .2), ("Swing", .35), ("Run", .45)))], 4, c))]
+    rows.append(("With the painted hood raised", shoot([man(k, turn=195, up=1.65, tall=.42, hood=True) for k in range(4)], 4, c)))
     for z in (18, 11):
         im = play(z)
-        n = im.width // 8
-        wide = Image.new("RGB", (c * 4, n * 3), (39, 54, 58))
-        big = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
+        n, m = im.width // 8, 3 if z == 18 else 2
+        wide = Image.new("RGB", (c * 4, n * m), (39, 54, 58))
+        big = im.resize((im.width * m, im.height * m), Image.NEAREST)
         for k in range(4):
-            wide.paste(im.crop((k * n, 0, k * n + n, n)), (k * c + 20, n))
-            wide.paste(big.crop((k * n * 3, 0, k * n * 3 + n * 3, n * 3)), (k * c + 20 + n + 20, 0))
-        rows.append(("At play zoom %d: true size, then the same dots three times larger" % z, wide))
+            wide.paste(im.crop((k * n, 0, k * n + n, n)), (k * c + 10, n * (m - 1) // 2))
+            wide.paste(big.crop((k * n * m, 0, k * n * m + n * m, n * m)), (k * c + n + 20, 0))
+        rows.append(("At play zoom %d on a 1080 line window: true size, then the same dots %s times larger" % (z, "three" if m == 3 else "two"), wide))
     board(OUT / "bodies.jpg", "The same four on the body, and as small as they are in play", rows, c * 4)
     rows = [("Bald, ready for any hairstyle", shoot([man(k, False, turn=205, up=1.668, tall=.345) for k in range(4)], 4, c)),
             ("Close, as in a conversation", shoot([man(k, turn=200, up=1.665, tall=.25) for k in range(4)], 4, c))]

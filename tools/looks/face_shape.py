@@ -1,9 +1,15 @@
 """The bare anatomy of a new head: MakeHuman's CC0 base shape and targets (see docs/art/looks/faces).
 
-Everything is in metres, y up, facing +z, as MakeHuman has it. face_build.py turns it round for the game.
-The inputs are the commit tools/makehuman.py pins, from a checkout or a download cache: MAKEHUMAN=<...>/makehuman/data
+Everything is y up, facing +z, as MakeHuman has it. face_build.py turns it round for the game.
+
+    MAKEHUMAN=<folder> python3 tools/looks/face_shape.py     # downloads the inputs and checks them
+
+The inputs are listed with their checksums in face_sources.json, from the commit tools/makehuman.py pins.
 """
+import hashlib
+import json
 import os
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -86,3 +92,24 @@ def quads():
     # The inside of the mouth has a patch of its own at the bottom right of MakeHuman's layout.
     keep = [(f, c) for f, c in keep if not (np.mean([t[i][0] for i in c]) > .74 and np.mean([t[i][1] for i in c]) < .14)]
     return np.array([f for f, _ in keep]), np.array([c for _, c in keep])
+
+
+COMMIT = "a8bc2d54ff0ac92e78ff71431b1023eda42bf482"
+LIST = Path(__file__).with_name("face_sources.json")
+
+
+def fetch():
+    """Every file the three men need, by checksum."""
+    for name, digest in json.loads(LIST.read_text()).items():
+        path = DATA / name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/makehumancommunity/makehuman/{COMMIT}/makehuman/data/{name}") as reply:
+                path.write_bytes(reply.read())
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(name + " does not match its checksum")
+    print("%d files checked" % len(json.loads(LIST.read_text())))
+
+
+if __name__ == "__main__":
+    fetch()
