@@ -1095,7 +1095,8 @@ The plan, open to change:
 - **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
 - **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
 - **If no Healer comes** (proposal): he lies there until the next dawn. Then he is on the road again by the clock, and has his own account of what happened. All that is kept meanwhile is where and when he fell.
-- **Open:** his name, his people, what he says, and what he makes of being raised.
+- **Who he is** (proposal, waiting for the creator): Barrow, a Knott who thinks the goods are passengers and the cart a coach. The lore page on `claude/lore` has his lines. For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
+- **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
 
 ### An empty place costs nothing
 
