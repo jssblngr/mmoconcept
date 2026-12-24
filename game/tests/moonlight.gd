@@ -14,6 +14,7 @@ const Residents = preload("res://residents.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Services = preload("res://services.gd")
 const Clock = preload("res://clock.gd")
+const Training = preload("res://training.gd")
 var w
 var pool: Vector2
 var failures := 0
@@ -48,6 +49,8 @@ func run_all():
 	dishonest()
 	sent()
 	asked()
+	taught()
+	farther()
 	cost()
 	await solo()
 	print("Moonlight checks ",checks,", failures ",failures)
@@ -490,8 +493,6 @@ func asked():
 	check(meet.call()!=Moonlight.POOL.scolds,"once")
 	for topic in Residents.PEOPLE.moonwright.topics:
 		check(not act(g,"answer","moonwright",topic).get("message","").contains("goose"),"and nothing else is said of it")
-	var met: Dictionary = act(g,"meet","moonwright")
-	check(met.offers.is_empty(),"nor offered")
 	# Too late the next night, and for somebody they have never met.
 	g.book.moon = {"night":Moonlight.night_of(w.clock.day),"left":0.0,"told":false}
 	at(23.0,1)
@@ -502,6 +503,82 @@ func asked():
 	check("moonwright" in g.book.visits,"who is a stranger no more")
 	w.leave("Jet")
 	w.people.erase("Jet")
+
+# What the keeper teaches, and to whom.
+func taught():
+	at(23.0)
+	var skill: String = Moonlight.LESSON.skill
+	var place: Dictionary = Moonlight.LESSON.place
+	check(place.moon>place.earth and place.moon>place.sun and place.values().all(func(v): return v>=.25 and v<=.45),"close to the middle, a little towards the Moon (%s)" % [place])
+	for role in ["Traveller","Fighter","Healer"]:
+		var g = come("Pupil",pool+Vector2(-1.2,0))
+		g.book.profession = role
+		g.book.visits.append("moonwright")
+		# Not a word of it before, to a client that asks either.
+		var met: Dictionary = act(g,"meet","moonwright")
+		check(met.offers.is_empty() and not met.message.to_lower().contains("lesson"),"%s: the keeper offers nothing before" % role)
+		var plain: Dictionary = act(g,"answer","moonwright","nonsense")
+		for key in [skill,"progress"]:
+			check(act(g,"answer","moonwright",key)==plain,"%s: and gives nothing away to one who asks for %s" % [role,key])
+		check(not g.book.materials.has(skill),"%s: nor any lessons" % role)
+		for i in 20:
+			var said_: String = act(g,"meet","moonwright").message
+			check(not said_.contains(Training.COURSES.moonwright.lines.done) and Training.COURSES.moonwright.remarks.all(func(r): return r[1]!=said_),"%s: nor lets it slip" % role)
+		Moonlight.give(g.book,w.clock.day)
+		met = act(g,"meet","moonwright")
+		check(met.message==Moonlight.POOL.scolds and met.offers.any(func(o): return o[0]==skill and o[1].begins_with(Training.called(skill))),"%s: afterwards they scold, and teach" % role)
+		act(g,"answer","moonwright",skill)
+		check(g.book.materials.get(skill)==4 and act(g,"ledger",skill,"train").is_empty() and g.book.focus==skill,"%s: anybody may commit to it" % role)
+		check(act(g,"answer","moonwright","progress").message.begins_with(Training.COURSES.moonwright.remarks[0][1]),"%s: and ask how they are doing" % role)
+		var other: Array = Training.COURSES.moonwright.remarks
+		# Every rank is worth having.
+		var had := [Moonlight.lasts(g.book),Moonlight.reach(g.book)]
+		check(had==[float(Moonlight.GIFT.lasts),float(Moonlight.GIFT.reach)],"%s: the first gift is the same for everybody" % role)
+		for rank in range(1,10):
+			if g.book.materials[skill]<rank:
+				var fresh: String = act(g,"answer","moonwright","progress").message
+				check(fresh.ends_with(Training.COURSES.moonwright.lines.fresh),"%s: the pages run out" % role)
+				act(g,"answer","moonwright",skill)
+				act(g,"ledger",skill,"train")
+			g.book.absorb(Training.threshold(rank)-g.book.lessons[skill])
+			var now := [Moonlight.lasts(g.book),Moonlight.reach(g.book)]
+			check(Moonlight.ranks(g.book)==rank and now[0]==had[0]+20 and now[1]==had[1],"%s: rank %d lasts longer, and that is all (%s)" % [role,rank,now])
+			had = now
+		check(had[0]==300,"%s: five minutes at the most" % role)
+		check(act(g,"answer","moonwright","progress").message==other[-1][1]+" "+Training.COURSES.moonwright.lines.done,"%s: and there it stops" % role)
+		for line in other.map(func(r): return r[1])+Training.COURSES.moonwright.lines.values()+Training.COURSES.moonwright.skills.values():
+			for word in ["more thing","not ready","isn’t ready","one day","yourself","alone","spell","without the pool","don’t need"]:
+				check(not word in line.to_lower(),"nobody hints that there might be more (%s)" % line)
+		check(said(g,Training.called(skill)+" lesson completed."),"%s: the log calls it by its name" % role)
+		if role=="Fighter":
+			# Kept, and an older game would leave such a traveller alone.
+			g.book.save()
+			var kept: Dictionary = g.book.record()
+			check(kept.version>17 and Moonlight.ranks(reread(kept))==9,"the lesson is kept")
+			var told: Dictionary = g.book.view()
+			check(skill in told.known and not told.has("lessons"),"their own ledger names it, and counts nothing")
+			# Taken out again by Ommet, but they have still been in the pool.
+			g.book.glints = 99
+			g.book.unlearn()
+			check(Moonlight.ranks(g.book)==0 and Moonlight.been(g.book),"unpicked like any other, and the keeper still knows them")
+		w.leave("Pupil")
+		w.people.erase("Pupil")
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Pupil")))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Pupil")+".bak"))
+
+# The pool itself, for somebody who has trained.
+func farther():
+	at(23.0)
+	var a = come("Lark",pool)
+	var b = come("Wren",pool+Vector2(5,0))
+	a.book.lessons[Moonlight.LESSON.skill] = Training.threshold(9)
+	a.book.starts[Moonlight.LESSON.skill] = 0
+	wait(66)
+	check(absf(a.book.moon.left-300)<6,"the pool gives them more")
+	check(absf(frame(b)[1].Lark[36][1]-Moonlight.reach(a.book))<.06,"and nothing about it looks different to others")
+	for who in ["Lark","Wren"]:
+		w.leave(who)
+		w.people.erase(who)
 
 func cost():
 	at(23.0)

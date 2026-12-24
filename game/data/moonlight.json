@@ -1,5 +1,5 @@
 {
-	"about": "SPOILERS: this file gives the pool on the hill away. No page a player reads may explain it. The light that is borrowed from the Moon (moonlight.gd, moonpool.gd), and the way over the lagoon (lagoon.gd). way: light is how much moonlight there has to be on the water before the rocks under it carry anybody, from 0 to 1 under a full moon high up. pool: keeper is the resident who looks after it and beside is how far east and north of their marker its middle lies, in metres. reach is how near the middle you have to stand, and near how far off anybody is looked for at all. waits is how many seconds you stand still in it: for the first brightens of them only the eggs grow brighter, then the blue climbs up you. spoils is how far off somebody else’s torch or ember still spoils it. given is the line in the log, and scolds what the keeper says the next time you talk that night. gift: how many seconds the light stays with you, how many metres it reaches, and for how many of those seconds it is already fading. Whoever has none left may get in again.",
+	"about": "SPOILERS: this file gives the pool on the hill away. No page a player reads may explain it. The light that is borrowed from the Moon (moonlight.gd, moonpool.gd), and the way over the lagoon (lagoon.gd). way: light is how much moonlight there has to be on the water before the rocks under it carry anybody, from 0 to 1 under a full moon high up. pool: keeper is the resident who looks after it and beside is how far east and north of their marker its middle lies, in metres. reach is how near the middle you have to stand, and near how far off anybody is looked for at all. waits is how many seconds you stand still in it: for the first brightens of them only the eggs grow brighter, then the blue climbs up you. spoils is how far off somebody else’s torch or ember still spoils it. given is the line in the log, and scolds what the keeper says the next time you talk that night. gift: how many seconds the light stays with you, how many metres it reaches, and for how many of those seconds it is already fading. Whoever has none left may get in again. lesson: skill is the lesson the keeper teaches to whoever has been in the pool. How many seconds longer the gift lasts for each rank of it is in teachers.json, and so is called, what players see it called. most is how many ranks count for the pool. place is where the lesson stands between the three, all together 1: close to the middle, a little towards the Moon. Nothing reads it yet.",
 	"way": {
 		"light": 0.05
 	},
@@ -18,5 +18,10 @@
 		"lasts": 120,
 		"reach": 9,
 		"fades": 15
+	},
+	"lesson": {
+		"skill": "Moonlight",
+		"most": 9,
+		"place": {"earth": 0.3, "sun": 0.3, "moon": 0.4}
 	}
 }

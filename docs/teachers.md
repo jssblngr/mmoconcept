@@ -23,6 +23,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
+| **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | 9 for now | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 **Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
@@ -220,6 +221,17 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 **Two small changes round it.** The grass used to grow through the pool, so that it could hardly be seen. Now it lies open, with a rim of stones, and whoever wades in stands in it up to their knees. And Pip used to wander about in it, which made the warning odd. Now they walk round it.
 
 **Is this place lit by moonlight?** One question, `moonlit` in world.gd and coast.gd, for whatever is only ever to show in it. Nothing asks yet.
+
+### Pip’s lesson
+
+**Pip teaches whoever has been in the pool.** Before that Pip doesn’t let on, not even to a changed client: whatever it asks, it gets the same silence as for nonsense. The lesson is called **Moonlight** for now. That word is in one place, `called` in [teachers.json](../game/data/teachers.json). The saves keep their own word for it, so it can be changed at any time.
+
+- **For anybody,** Fighters, Healers and Travellers alike. Pip’s book holds four lessons at a time.
+- **What each rank does:** the pool’s light lasts 20 seconds longer, from 2 minutes to 5 after nine. It reaches no farther and looks no different.
+- **Nobody hints that there might be more.** Not Pip, not the ledger. *The creator: “The first who train this may think that’s all it does, until they get the 10th rank and unlock the spell?”*
+- **Where it stands,** for the day when trainers pull: 0.3 Earth, 0.3 Sun, 0.4 Moon. That is `place` in [moonlight.json](../game/data/moonlight.json), and nothing reads it yet.
+- **Standing.** A rank counts 0.3 towards what creatures still have to teach, like Renewal. With nothing at all somebody could learn it for ever from the easiest creatures.
+- **What Pip says** to “How am I doing?” changes at 1, 3, 6 and 9 ranks.
 
 ### A playtest route for both
 

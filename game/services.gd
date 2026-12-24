@@ -99,7 +99,7 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
-	if not allowed(book,id,context):
+	if not allowed(book,id,context) and not hidden(book,id):
 		message = Training.COURSES[id].lines.refuse
 	if id==Training.CHAMPION.resident:
 		message = encourage(book)
@@ -180,6 +180,8 @@ static func allowed(book,id: String,context:={}) -> bool:
 	if not course:
 		return true
 	var r: Dictionary = course.requires
+	if hidden(book,id):
+		return false
 	if r.has("company") and context.get("company",0)<r.company:
 		return false
 	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
@@ -189,6 +191,11 @@ static func allowed(book,id: String,context:={}) -> bool:
 	if r.has("trained_with") and Training.ranks_with(book.lessons,r.trained_with)<r.trained_ranks:
 		return false
 	return true
+
+# Somebody who teaches, and never lets on to a traveller who has not found that
+# out. Whatever a client asks them about it, they say nothing at all.
+static func hidden(book,id: String) -> bool:
+	return Training.COURSES.has(id) and Training.COURSES[id].requires.has("moonlit") and not Moonlight.been(book)
 
 # What a teacher says when asked how you are doing: their remark for the
 # ranks you have completed with them, and whether you need fresh materials
@@ -242,7 +249,7 @@ static func offers(book,id: String,context:={}) -> Array:
 			label = "Nothing more"
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
-		list.append([skill,skill+"  ·  "+label])
+		list.append([skill,Training.called(skill)+"  ·  "+label])
 	if id=="master":
 		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
 	if list and course.role in ["",book.profession]:
@@ -396,6 +403,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.close = true
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
+	elif hidden(book,id):
+		pass
 	elif id in Training.COURSES and not allowed(book,id,context):
 		result.message = Training.COURSES[id].lines.refuse
 	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:

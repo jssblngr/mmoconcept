@@ -19,6 +19,10 @@ static var UNTRAINING: Dictionary = DATA.untraining
 # Who makes Fighters (0.48, services.gd). Sella makes Healers.
 static var CHAMPION: Dictionary = DATA.champion
 
+# What a lesson is called where it is shown, if not by the name the saves have.
+static func called(skill: String) -> String:
+	return DATA.called.get(skill,skill)
+
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
 # What mending teaches once the fight is over (world.gd credit_sores).

@@ -3,7 +3,8 @@ extends RefCounted
 # SPOILERS (docs/teachers.md). The light the Moon lends: a cold blue that stands
 # on somebody and lights the way for them and everybody near. It takes no hand,
 # and it runs out. The first of it comes from the pool on the hill
-# (moonpool.gd), the same for whoever gets in, and again once it has worn off.
+# (moonpool.gd), the same for whoever gets in, and again once it has worn off. Then
+# its keeper teaches standing still, and says nothing of that before.
 #
 # What a traveller has of it lives in book.moon and is only ever changed where
 # the record lives. Nobody else is told more than anybody could see: how far up
@@ -12,9 +13,12 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Clock = preload("res://clock.gd")
+const Training = preload("res://training.gd")
 static var DATA: Dictionary = Content.data("moonlight")
 static var POOL: Dictionary = DATA.pool
 static var GIFT: Dictionary = DATA.gift
+static var LESSON: Dictionary = DATA.lesson
+static var RANK: Dictionary = Training.RANKS[DATA.lesson.skill]
 const NEVER := -1
 
 # night: the last one on which the pool gave them any, or NEVER. left: seconds of it they
@@ -26,7 +30,7 @@ static func blank() -> Dictionary:
 # A save's word for it. Whatever is spoilt is as if it had never been.
 static func read(saved) -> Dictionary:
 	var out := blank()
-	if not saved is Dictionary or not number(saved.get("night"),0,1e7) or not number(saved.get("left"),0,GIFT.lasts) or not saved.get("told") is bool:
+	if not saved is Dictionary or not number(saved.get("night"),0,1e7) or not number(saved.get("left"),0,GIFT.lasts+LESSON.most*RANK.lasts) or not saved.get("told") is bool:
 		return out
 	return {"night":int(saved.night),"left":float(saved.left),"told":saved.told}
 
@@ -35,6 +39,14 @@ static func number(n,low: float,high: float) -> bool:
 
 static func bare(moon: Dictionary) -> bool:
 	return moon.night==NEVER
+
+# Whether they have ever been in the pool.
+static func been(book) -> bool:
+	return not bare(book.moon)
+
+# Ranks of the lesson. Anybody may take it, whatever else they have trained.
+static func ranks(book) -> int:
+	return Training.rank(book.lessons.get(LESSON.skill,0))
 
 # Nights are counted from noon to noon, so that midnight changes nothing.
 static func night_of(day: float) -> int:
@@ -61,7 +73,7 @@ static func tonight(book,day: float) -> bool:
 
 static func give(book,day: float):
 	book.moon.night = night_of(day)
-	book.moon.left = float(GIFT.lasts)
+	book.moon.left = lasts(book)
 	book.fight.log_event(POOL.given)
 
 # Some of it has gone by. By day there is nothing left of it. True when it has
@@ -78,9 +90,14 @@ static func wane(book,seconds: float,hour: float,day: float) -> bool:
 static func level(book) -> float:
 	return clampf(book.moon.left/GIFT.fades,0.0,1.0)
 
-# How far it lights, in metres.
+# How far it lights, in metres: the same for everybody, whatever they have learned.
 static func reach(_book) -> float:
 	return GIFT.reach
+
+# How many seconds the pool gives them. That is all there is to be seen of the
+# lesson, and nobody says that there might be more.
+static func lasts(book) -> float:
+	return GIFT.lasts+RANK.lasts*mini(ranks(book),LESSON.most)
 
 # What others may see of it (protocol.gd put_row): nothing, or how far up them it
 # stands and how far it reaches. climbing: how far it has come in the pool.

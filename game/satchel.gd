@@ -471,9 +471,9 @@ func draw_learning(y: float):
 		snug(next,Vector2(LEFT+30,y+18),ACROSS-30,14,PAPER)
 	else:
 		glyph(book.focus if PICTURES.has(book.focus) else "ledger",Vector2(LEFT+12,y+13),20,GOLD)
-		words("Training "+book.focus if book.focus else "Not training anything",Vector2(LEFT+30,y+18),200,14,PAPER)
+		words("Training "+book.Training.called(book.focus) if book.focus else "Not training anything",Vector2(LEFT+30,y+18),200,14,PAPER)
 		button(Rect2(LEFT+ACROSS-88,y,88,26),"ledger","page","Ledger")
-	var names: Array = book.known()
+	var names: Array = book.known().map(book.Training.called)
 	var gist := "Learned so far: "+", ".join(names)+"." if names else "No lessons finished yet."
 	passage(gist,Vector2(LEFT,y+44),ACROSS,12,MUTED,2)
 
@@ -634,7 +634,7 @@ func draw_ledger():
 		frame(Rect2(LEFT,y,ACROSS,76),Color("273e32") if active else DARK,GOLD if active else Color("706447"))
 		glyph(skill if PICTURES.has(skill) else "lesson",Vector2(LEFT+26,y+38),32,GOLD if active else Color("cdbf98"))
 		var name_tag: String = book.Training.COURSES[teacher].name if teacher in book.Training.COURSES else "Legacy"
-		words(skill,Vector2(LEFT+52,y+32),150,17,GOLD if active else PAPER)
+		words(book.Training.called(skill),Vector2(LEFT+52,y+32),150,17,GOLD if active else PAPER)
 		var note: String = book.BANDS[mini(band,4)]
 		if not teacher:
 			note = "Restricted"
@@ -665,7 +665,7 @@ func draw_ledger():
 		lines = ["Remove "+confirm+" materials?","Only unfinished progress will be lost."]
 		tint = GOLD
 	elif book.exhausted:
-		lines = [book.exhausted+" materials exhausted","Choose training or experience will be lost."]
+		lines = [book.Training.called(book.exhausted)+" materials exhausted","Choose training or experience will be lost."]
 		tint = GOLD
 	title(lines[0],540,15,tint,0,int(WIDE))
 	title(lines[1],562,14,PAPER if tint==GOLD else MUTED,0,int(WIDE))

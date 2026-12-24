@@ -559,7 +559,7 @@ func collect(id: String,skill: String) -> String:
 	if left==0:
 		if skill=="Fitness":
 			return "You’ve mastered Fitness."
-		return Training.COURSES[id].lines.done if Training.COURSES[id].skills.size()==1 else "You’ve mastered "+skill+"."
+		return Training.COURSES[id].lines.done if Training.COURSES[id].skills.size()==1 else "You’ve mastered "+Training.called(skill)+"."
 	if left>0:
 		limit = mini(limit,rank+left)
 	if materials.get(skill,0)>rank:
@@ -570,7 +570,7 @@ func collect(id: String,skill: String) -> String:
 	materials[skill] = limit
 	lessons.get_or_add(skill,0)
 	# Since 0.40 a teacher never says how many lessons a set holds.
-	return "Here are fresh materials in %s. Press L and select Train to begin."%skill
+	return "Here are fresh materials in %s. Press L and select Train to begin."%Training.called(skill)
 
 func manage(skill: String,action: String) -> bool:
 	if skill not in materials:
@@ -708,7 +708,7 @@ func learn(kind: Dictionary,amount:=-1) -> int:
 
 func warn_exhausted():
 	if fight:
-		fight.log_event(exhausted+" training material exhausted.")
+		fight.log_event(Training.called(exhausted)+" training material exhausted.")
 
 # Choosing to depart. A Healer's raise never comes here. The price is part of
 # the next lesson in the skill being trained, or in the most advanced skill,
@@ -772,7 +772,7 @@ func absorb(gain: int) -> int:
 			if reserve>0 and fight:
 				fight.log_event("Saved practice remains. Choose another lesson.")
 		elif fight:
-			fight.log_event(focus+" lesson completed.")
+			fight.log_event(Training.called(focus)+" lesson completed.")
 		if studied in Training.BLENDS:
 			reconcile_lessons()
 	return earned
@@ -785,7 +785,7 @@ func spoils(kind: Dictionary) -> Array[String]:
 	return found
 
 func lesson() -> String:
-	return focus if focus else "Choose training"
+	return Training.called(focus) if focus else "Choose training"
 
 func bind(encounter):
 	fight = encounter
