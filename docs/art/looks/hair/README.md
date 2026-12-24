@@ -97,6 +97,12 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 
 **The painted shaders.** `Hair.scalp()` copies whatever material the figure wears and sets `picture`, `relief`, `look` or `mask`, and `pattern` by name. If those names change, it needs to know. If a figure's own `_look.png` or a marking changes, run step 1 again for the Thoom woman, whose maps are made from hers.
 
+**Even heads.** The painted skulls are lopsided and the new faces are not. Turning the hair to match is enough for most, but on the Zo man it stood up to 8 mm off one side, and on the Halfling man it sank in and let skin through. Pieces for those two have a second shape, `Even`, worked out from the faces themselves. `Hair.piece()` puts it on and `Hair.wear()`, for the painted head, leaves it off. When a body gets its first new face, or its faces' skull changes, build its hair again (step 2 below): the builder decides whether it is needed, and `UNEVEN` in `tests/hair.gd` says which have it.
+
+![All five Zo men, and a Halfling man cropped: both sides, front and back](even-heads.jpg)
+
+**The Zo's bare crown.** Near its rim the hair lies on the skin and rises over about five centimetres, and a band of stubble thins out beyond it.
+
 **The clean heads are shared.** Every new face is fitted to its body's `_bald.glb`. If `c`, `line` or `ear` in `hair_heads.py` changes, the faces have to be made again. `neck` only moves the skin below the hairline: the skull that hair is shaped on stays as it was. The Halflings' are cut from their levelled faces.
 
 ## How they are made
@@ -119,8 +125,8 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
-| Files in the repository | 31 MB |
-| Added to a Mac download | about 25 MB zipped |
+| Files in the repository | 33 MB |
+| Added to a Mac download | about 26 MB zipped |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
@@ -132,13 +138,13 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Dwarf woman | 19,194 | 17,687 | 20,966 (+9%) |
 | Halfling man | 19,347 | 13,470 | 16,903 (-13%) |
 | Halfling woman | 19,551 | 13,231 | 16,376 (-16%) |
-| Zo man | 19,502 | 20,432 | 22,812 (+17%) |
-| Zo woman | 19,369 | 21,192 | 23,884 (+23%) |
+| Zo man | 19,502 | 20,432 | 23,196 (+19%) |
+| Zo woman | 19,369 | 21,192 | 24,436 (+26%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,022 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,147 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 

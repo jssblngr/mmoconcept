@@ -25,9 +25,10 @@ FALLS = (.024, .056, .092, .128, .162, .190, .213, .236, .262, .294, .340, .420,
 
 def under(g, edge=True, shade=1., region=None, where=None):
     """The close dark layer nothing may show skin through, and the fine hairs at its rim."""
-    s = g.size
+    s = g.size; bare = "crown" in g.h.spec and not g.full
     g.cap("shade", lift=.0030 * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region, cols=27 if g.full else 40)
     if edge: g.edging(where=where or (lambda a: abs(a) < 75 or abs(a) > 104))
+    if bare: g.stubble()
 
 
 def ring(g, gap, rho=None, lo=-180., hi=180., jitter=.22):
@@ -225,7 +226,7 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
     for k, off in rows[::-1]:
         if k < 0:        # a Zo's hair begins in front with an upright edge: rows start there too
             at = next(q for q in range(50, 90) if g.line(q) / s - float(g.top_line(q)) > .045)
-            e = np.arange(float(g.top_line(at)) + .010, min(float(g.line(at)) / s - .004, .112), gap * .85); az = np.concatenate([np.full(len(e), at), np.full(len(e), -at)]).astype(float); r = np.tile(e, 2) * s
+            at += 5; e = np.arange(float(g.top_line(at)) + .014, min(float(g.line(at)) / s - .004, .112), gap * .85); az = np.concatenate([np.full(len(e), at), np.full(len(e), -at)]).astype(float); r = np.tile(e, 2) * s
         else: az, r = ring(g, gap, lambda a: float(g.top_line(a)) + (g.line(a) / s - float(g.top_line(a))) * k - (inset if k else -.002))
         if keep is not None:
             m = np.array([keep(a, q / s) for a, q in zip(az, r)], bool); az, r = az[m], r[m]

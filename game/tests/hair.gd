@@ -8,6 +8,7 @@ const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f","zo_m","zo_f","thoom_m","thoom_f"]
 const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
+const UNEVEN := ["zo_m","halfling_m"]     # Painted heads too lopsided for their hair to fit a new face as it is.
 const MOST := 3500          # Triangles in one piece.
 const FAR := {"short": .30, "medium": .50, "long": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
@@ -77,7 +78,9 @@ func run():
 			check(n>=60 and n<=MOST,"%s has %d triangles"%[name,n])
 			check(hair.mesh.get_surface_count()==1,name+" is one draw")
 			check(fits(hair.skin,rig),name+" fits its skeleton")
-			check(hair.mesh.get_blend_shape_count()==1,name+" can tuck")
+			check(hair.mesh.get_blend_shape_name(0)=="HoodTuck",name+" can tuck")
+			var even := hair.find_blend_shape_by_name("Even")
+			check((even>=0)==(body in UNEVEN) and (even<0 or hair.get_blend_shape_value(even)==1.),name+" lies on an even skull where the painted one is not")
 			check(hair.get_node_or_null(hair.skeleton)==rig,name+" hangs on the figure")
 			var box := hair.mesh.get_aabb()
 			var head := (rig.get_bone_global_rest(rig.find_bone("Head"))).origin
@@ -195,6 +198,8 @@ func dressed(rig: Skeleton3D, body: String, offered: Array):
 		var hair := Hair.wear(rig,body,style,Color("336699"))
 		check((hair==null)==(style==Hair.NO_CREST),"%s wears %d"%[body,style])
 		check(rig.find_children("Hair*","MeshInstance3D",true,false).size()==(0 if hair==null else 1),"%s wears one at a time"%body)
+		var even := hair.find_blend_shape_by_name("Even") if hair else -1
+		check(even<0 or hair.get_blend_shape_value(even)==0.,"%s wears it as the painted skull has it"%body)
 	check(outfit.get_surface_override_material(0)==own,body+" keeps its own colours")
 	var other := StandardMaterial3D.new()
 	Hair.wear(rig,body,offered[1],Color.RED,other)
