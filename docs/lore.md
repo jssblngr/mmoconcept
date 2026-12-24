@@ -200,6 +200,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 6. **The keeper is an odd, eccentric old man,** "just like everyone on this strange island". In the good old days he fed the fire with fresh wood, and that kept him young. The new light charges with the sun by day and shines all night by itself. He doesn't trust it. It's too easy, and he doesn't trust things that are easy.
 7. **Two people working the glass together** is worth the trouble of building.
 8. **It is used for healing,** and can't be traded.
+9. **It goes dark when its healer goes to ground,** until it is lit again. "An added inconvenience! :)"
 
 ### Proposals
 
@@ -238,7 +239,10 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **The followers of the Sun.** They think that a debt should be paid early, and they are very cheerful about it. They sleep without blankets, to give the warmth back. They would gladly help you pay yours. A small outpost outside Fort Rostock suits them: the Paladins are to be trained there, in heavy plate, with the Sun's amber. They refuse the Earth's statue out of pride. The fort itself has one, since that's where people fall.
 
-**It can go out.** When you go to ground your ember goes dark. The coal stays yours, and another healer can light it again from theirs, or the shrine can. So every healer's fire was once part of another's.
+**Lighting it again.** The coal stays yours and stays awake. Being raised doesn't put it out, only going to ground does. Until it burns again you can't heal.
+- *Another healer* can light it from theirs, anywhere and at any hour. So every healer's fire was once part of another's, and two healers travel more safely than one.
+- *The lighthouse* can, also at night: its lamp has been drinking sunlight all day, and that's enough for a coal that has burned before. Only the first lighting needs the Sun itself.
+- So a healer who falls alone in the Blackspruce has a long, careful walk home. That's the inconvenience.
 
 **How it looks.** In the palm of the left hand, gold-white, low and steady, with no flame, so that nobody takes it for a torch. People would say *sun ember*. "Solar" sounds like another century.
 
@@ -254,6 +258,6 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are, and whether the ember goes dark when its healer goes to ground.
+3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
