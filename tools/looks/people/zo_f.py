@@ -43,6 +43,7 @@ BODY = dict(
     eyes=(0, 1.996, -.100),              # between the eyeballs, on the worked head
     neck=(0, -.005, .075),               # middle of the neck (x, z) and how thick it is, on the figure
     over=0,
+    crown=[(46, .066), (50, .050), (60, .038), (90, .035), (111, .046), (126, .058), (136, .070), (146, .087), (156, .100), (168, .109), (175, .113)],
     swell=.0005,                         # her cropped hair is thin and her crown bare: the skull may not swell into it
     rest={"Chest": (0, 1.28484, .00346), "Head": (0, 1.86396, .01673)},
     cut=cut, join=JOIN, mended=back,

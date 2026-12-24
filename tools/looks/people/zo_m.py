@@ -26,6 +26,7 @@ BODY = dict(
     eyes=(0, 2.032, -.0675),              # between the eyeballs, on the worked head
     neck=(0, .035, .078),                # middle of the neck (x, z) and how thick it is, on the figure
     over=0,
+    crown=[(50, .108), (55, .096), (61, .082), (69, .068), (80, .060), (100, .059), (122, .065), (146, .077), (162, .089), (175, .096)],
     swell=.0005,                         # his cropped hair is thin and his crown bare: the skull may not swell into it
     rest={"Chest": (0, 1.30028, .00352), "Head": (0, 1.9164, -.0058)},
     cut=cut, join=JOIN,
@@ -49,7 +50,7 @@ PEOPLE = {
         [([(4.7, -.2), (5.3, -1.0), (5.5, -2.0)], .025, .10), ([(.80, .6), (.62, 1.5), (.74, 2.6)], .075, .16), ([(-3.6, 3.3), (-1.8, 3.8), (0, 3.55), (1.8, 3.8), (3.6, 3.3)], .035, .12), ([(-3.8, 4.7), (-1.9, 5.1), (0, 4.85), (1.9, 5.1), (3.8, 4.6)], .040, .13), ([(-3.0, 6.0), (-1.4, 6.3), (.2, 6.1), (1.8, 6.35), (3.0, 6.0)], .028, .12), ([(3.7, -2.3), (4.4, -3.9), (4.6, -5.8), (4.2, -7.6)], .06, .24)],
         people={"caucasian": .7, "african": .3}, age=.45, muscle=.95, weight=.62, drop=.1240, shut=.06, folds="middle", deep=2.0,
         skin=dict(base=(.76, .49, .325), brow=(.77, .50, .345), like="human_m_3", blush=.75, hair=(.17, .13, .10), scalp=.05, stubble=(.195, .145, .11), beard=.8, crease=(.60, .40, .32), upper=(.62, .37, .29), lower=(.68, .42, .33), mottle=.07), spots=.35,
-        brows=dict(like="human_m_3", col=(.175, .108, .122), vary=.05, n=1250, w=.021, long=.85, curl=.4, soft=.5, low=[(.65, .85), (1.8, .92), (3.0, 1.02), (4.0, .80), (4.8, .30)], high=[(.65, 2.10), (1.8, 2.20), (3.0, 2.25), (4.0, 1.80), (4.9, .75)]), stubble=(10000, .14, .3), shadow=.18, burns=(5200, .42),
+        brows=dict(like="human_m_3", col=(.235, .145, .145), vary=.05, n=950, w=.020, long=.75, curl=.35, soft=.36, low=[(.70, .95), (1.8, .98), (3.0, .92), (4.0, .45), (4.9, -.15)], high=[(.70, 1.95), (1.8, 2.00), (3.0, 1.88), (4.0, 1.28), (5.0, .20)]), stubble=(10000, .14, .3), shadow=.18, burns=(5200, .42),
         lash=(.09, .06, .05), iris=((.13, .08, .045), (0.32, 0.21, 0.12)), white=(0.74, 0.66, 0.58), glint=-.12, bright=.445, warm=ZO, own=dict(style=1, tint="412f23")),
     # Not much past twenty, from the islands: as broad as a door already, and pleased to see you.
     2: person(
