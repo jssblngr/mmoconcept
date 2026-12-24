@@ -293,7 +293,7 @@ class Groom:
             a, r, _r = self.h.flat(q); r = np.clip(r, 1e-4, .78 * self.size); Q, N2 = self.frame(a, r); last = unit(Q - P); P, N = Q, N2; az, rho = a, r; path.append((az, rho))
         return np.array([[p[0], p[1]] for p in path]).transpose(2, 0, 1)      # lock, step, (az, rho)
 
-    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72):
+    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72, beside=None):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
         tilt lays each card's one edge over its neighbour, like tiles, so they never cut through."""
         s = self.size
@@ -303,6 +303,11 @@ class Groom:
             C = self.at(path[:, 0], path[:, 1]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); needs.append(self.spread(C, L, 40, early=early))
         shared = np.interp(np.linspace(0, 1, segs + 1), np.linspace(0, 1, 41), np.mean(needs, 0))
         spans = None
+        if beside is not None:
+            # No narrower than it takes to reach the next lock on either side (beside: which those are), where they spread apart.
+            even = np.linspace(0, 1, 24); pts = np.array([[np.interp(even, L / L[-1], C[:, c]) for c in range(3)] for C, L in ((C, np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))])) for C in (self.at(p[:, 0], p[:, 1]) for p in paths))]).transpose(0, 2, 1)
+            near = np.linalg.norm(pts[:, None, :, None] - pts[None, :, None, :], axis=-1).min(3); near[np.arange(len(pts)), np.arange(len(pts))] = 9
+            far = np.array([max((near[k, q] for q in qs), key=np.max) if qs else 0 * even for k, qs in enumerate(beside)]); spans = np.clip(ndimage.gaussian_filter1d(far, 1.5, axis=1, mode="nearest") * 1.12, 0, .076 * s)
         if meet:
             # Each card as wide as the gap to its neighbours needs, all along: no scalp between.
             even = np.linspace(0, 1, 24); pts = []
@@ -327,7 +332,7 @@ class Groom:
                 t = np.concatenate([np.linspace(p_, q_, max(int(np.ceil((q_ - p_) * total / (.043 * s))) if p_ * total < .17 * s else 1, 1), endpoint=False) for p_, q_ in zip(t[:-1], t[1:])] + [[1]])
             segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
             C, N = self.frame(az, rho); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); w = w0 * (np.ones(segs + 1) if taper is None else np.interp(t, *taper))
-            if spans is not None: w = np.interp(t, even, spans[k])
+            if spans is not None: w = np.maximum(w, np.interp(t, even, spans[k]) * step(.85, .55, t)) if beside is not None else np.interp(t, even, spans[k])
             if least: w = w + (least - w).clip(0) * step(.150 * s, .260 * s, rho)          # an under layer spreads as it falls, to close the gaps in the one above
             strip = self.rng.choice(strips, p=odds); x, y, pw, ph_ = SHEET[strip]; flip = self.rng.random() < .5; o = pick_(off) * s
             # Long flat steps cut the corner of a round head: push the bends out to meet it.
