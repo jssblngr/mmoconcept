@@ -270,7 +270,7 @@ func bodies():
 		check(absf(left.position.x+right.end.x)<.001 and absf(left.position.y-right.position.y)<.001,"%s has a left fist like the right" % body)
 		# No bare gap between a sleeve and the hand (creator, 0.46).
 		var skin: Skin = lib["@skin"]
-		var scene: Node = Character.BODIES[body].instantiate()
+		var scene: Node = Character.scene(body).instantiate()
 		var rig: Skeleton3D = scene.get_node("Traveler/Skeleton3D")
 		for i in skin.get_bind_count():
 			var bone := skin.get_bind_bone(i)

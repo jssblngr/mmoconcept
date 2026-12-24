@@ -80,6 +80,11 @@ func again():
 func approach():
 	walker.point = Vector2(1231,4266)
 	walker.ensure_at(walker.point)
+	# Crabs live beside the path, and now and then one stood in the way.
+	for creature in world.habitat.actors:
+		if creature.point.distance_to(walker.point)<200:
+			creature.health = 0
+			creature.dead_time = -1e6
 	for p in [Vector2(1206,4256),Vector2(1176,4251),Vector2(1146,4256),Vector2(1118,4254),Vector2(1094,4260),Vector2(1076,4268),Vector2(1066,4274.6)]:
 		walk(p,.8)
 	walk(centre+Vector2(0,-4.0))

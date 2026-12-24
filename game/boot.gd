@@ -6,16 +6,28 @@ extends Node
 # The world does not start while a file in data/ has a mistake.
 
 const Content = preload("res://content.gd")
+const Splash = preload("res://splash.gd")
+const Checked = preload("res://world/checked.gd")
 
 func _ready():
 	# Deferred: baking briefly adds props to the tree, which is busy in _ready.
 	start.call_deferred()
 
 func start():
-	var admin := "admin" in OS.get_cmdline_user_args()
+	var args := OS.get_cmdline_user_args()
+	var admin := "admin" in args
+	var splash = null
+	if Splash.wanted(args):
+		splash = Splash.new()
+		get_tree().root.add_child(splash)
+		await settle(splash)
+	# What was in order the last time and has not changed since still is
+	# (world/checked.gd). A server looks for itself.
+	var mark := Checked.mark() if splash else ""
+	var known := Checked.same(mark)
 	# The host's admin tool still opens, so backups and accounts stay reachable.
 	var problems: Array[String] = []
-	if not admin:
+	if not admin and not known:
 		# From the editor (or a source checkout), bake workshop tiles that
 		# changed. Exported games and servers use the baked files as shipped
 		# (an export has project.binary instead of project.godot).
@@ -24,12 +36,45 @@ func start():
 			if missing:
 				unfinished(missing)
 				return
-			problems = load("res://world/bake.gd").refresh()
+			problems = load("res://world/bake.gd").refresh(false,func(share): splash.looked(share*.4) if splash else null)
+		if splash:
+			await look_over(splash)
 		problems.append_array(Content.check())
 	if problems:
 		refuse(problems)
 		return
+	if splash:
+		if not known:
+			Checked.keep(Checked.mark())    # baking may have written some
+			# Nobody needs all of the world at once any more.
+			load("res://world/map.gd").reread()
+		splash.reach(Splash.CHECKED)
+		await splash.read()
 	get_tree().change_scene_to_file.call_deferred("res://server/admin.tscn" if admin else "res://coast.tscn")
+
+# Every tile, as Content.check would have them, but a few at a time.
+func look_over(splash):
+	var map = load("res://world/map.gd").shared()
+	var keys: Array = map.tile_keys.keys()
+	for i in keys.size():
+		map.ensure_chunk(keys[i])
+		if i%40==39:
+			splash.looked(lerpf(.4,1.0,(i+1.0)/keys.size()))
+			await splash.breath()
+
+# The window takes the shape it was left in before anything is loaded, so that
+# it does not jump half way. A Mac slides into full screen meanwhile.
+func settle(splash):
+	var display = preload("res://display.gd").new()
+	display.name = "Display"
+	get_tree().root.add_child(display)
+	var file := ConfigFile.new()
+	file.load(display.Profile.FILE)
+	display.recall(file)
+	await splash.breath()
+	while display._busy:
+		await splash.breath()
+	await splash.breath()
 
 # Pictures, models and sounds Godot has not imported yet, as after a pull
 # when F5 comes before the editor has caught up. Loading one gives nothing,
@@ -70,6 +115,9 @@ func refuse(problems: Array[String],headline:="A data file or workshop tile need
 		return
 	for line in problems:
 		push_error(line)
+	for shown in ["Splash","Display"]:
+		if get_tree().root.has_node(shown):
+			get_tree().root.get_node(shown).queue_free()
 	var page := ColorRect.new()
 	page.color = Color("13211e")
 	page.set_anchors_preset(Control.PRESET_FULL_RECT)

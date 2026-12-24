@@ -111,6 +111,13 @@ def place(prop, marker, land, water):
     def sign(e, n, yaw):
         p("village/signpost", e, n, yaw, 1.35)
 
+    def load(e, n, yaw, size=2.1):
+        """A cart drawn up beside the supply road, and what it carries."""
+        a = math.radians(yaw)
+        p("village/cart", e, n, yaw, size)
+        for k,(what,u,v,s) in enumerate([("crate_a",3.2,.5,1.5),("crate_b",4.5,-.3,1.5),("barrel_a",3.9,1.8,1.35),("barrel_b",5.3,1.2,1.35)]):
+            p("goods/"+what, e+u*math.cos(a)-v*math.sin(a), n+u*math.sin(a)+v*math.cos(a), yaw+k*67, s)
+
     # ---------------------------------------------------------------- bridges
     for name,(n,e0,e1,width,style) in frontier.CROSSINGS.items():
         deck(name, n, e0, e1, width, style)
@@ -340,22 +347,25 @@ def place(prop, marker, land, water):
 
     # ================================================================ THE CROSSINGS
     x,n = 4640,3850
-    p("buildings/palisade_gate", x-9, n, 90, 1.05, "ChumsBar")
-    p("buildings/cottage_c", x-23, n+19, 10, 1.6, "ChumsHouse")
-    p("buildings/cabin_log", x-34, n-15, 60, 1.4)
-    p("village/market_stall", x-20, n-11, 160, 1.3)
+    # The fort's supplies pass here by cart, so nothing stands in the road and
+    # the gateway takes a loaded one.
+    p("buildings/stockade_gate", x-9, n, 90, 1.25, "TollGateway")
+    p("buildings/cottage_c", x-23, n+19, 10, 1.6, "TollHouse")
+    p("buildings/cabin_log", x-34, n-18, 60, 1.4)
+    p("village/market_stall", x-20, n-12.5, 160, 1.3)
+    load(x-50, n+9, 25)
     p("village/cart", x-37, n+10, 15, 1.4)
     p("goods/crate_b", x-14, n+9, 10, 1.3)
     p("goods/barrel_a", x-15.6, n+10.4, 10, 1.3)
     p("village/bench", x-27, n+9.6, 0, 1.4)
     fire(x-29, n+2+9)
-    for e,m in [(-14,-6.5),(-14,6.5),(4,-5),(4,5),(16.4,-4.4),(16.4,4.4),(219,5),(219,-5)]:
+    for e,m in [(-14,-8.5),(-14,8.5),(4,-5),(4,5),(16.4,-4.4),(16.4,4.4),(219,5),(219,-5)]:
         lamp(x+e, n+m)
     p("buildings/cabin_log", 4880, n+13, -20, 1.4)
     sign(4876, n-7, 90)
-    someone("tollkeeper","Chum",x+5.,n+8.4)
+    someone("tollkeeper","Tolliver",x+5.,n+8.4)
     # The captain's bar stands where the bridge leaves the bank, so nobody goes
-    # round. data/gates.json says who may pass, and what Chum charges the rest.
+    # round. data/gates.json says who may pass, and what the rest are charged.
     marker("gate", x+20, n, "TollGate", 0, {"gate":"chums_toll","width":8.4})
     p("village/toll_bar", x+20, n, 90, 1., "TollBar", y=.8, width=6.)
     someone("tollcaptain","Edda",x+17.2,n+2.1)
@@ -427,13 +437,16 @@ def place(prop, marker, land, water):
     p("village/well", 3757, 3880, 0, 1.2)
     p("village/picnic_table", 3772, 3879, 10, 1.1)
     p("village/lit_campfire", 3764, 3876, 0, 1.2)
-    lamp(3760, 3872); lamp(3778, 3874)
+    lamp(3757, 3869); lamp(3781, 3878)
+    load(3741, 3866, 24)
     for k in range(3):
         for i in range(4):
             soft("plants/fern_a", 3787+1.5*i, 3896+k*2.6, i*40, 1.5)
     someone("halfway","Mab",3767,3882)
     ruin(4022, 3982, -20, 1.)
-    ruin(5180, 3928, 40, 1.15)                    # the old customs post
+    ruin(5168, 3935, 58, 1.15)                    # the old customs post, beside the road
+    load(2232, 3916.5, 0)                         # carts for the fort, at rest
+    load(5040, 3829, 14)
 
     # ALONG THE SOUTH ROAD
     sign(2768, 2392, 30)

@@ -497,5 +497,10 @@
 "targets/macrodetails/universal-male-young-maxmuscle-minweight.target": "5873f11edc96fde72a79ec35fa1d292a6a1a594b5eadfd82d59faf48834561de",
 "targets/macrodetails/universal-male-young-minmuscle-averageweight.target": "aa2bd57c3d82cbcbaee3f35e75c7d03952bbb9624003d7ee6f1aa50e04bfa5ba",
 "targets/macrodetails/universal-male-young-minmuscle-maxweight.target": "14580444f1480b1c6b396973f8c040cc36e5ca8914addf17d11c5a023a958de2",
-"targets/macrodetails/universal-male-young-minmuscle-minweight.target": "3af713db636eb41f32af5010981bad30efe743a3ab1d4a61c619c664b610a51a"
+"targets/macrodetails/universal-male-young-minmuscle-minweight.target": "3af713db636eb41f32af5010981bad30efe743a3ab1d4a61c619c664b610a51a",
+"targets/macrodetails/african-male-child.target": "5b89c85ed7ba9984b5e57a5844b10eb74ab7fcfa79f77a5a3ec697dd860969ed",
+"targets/macrodetails/asian-male-child.target": "c1b56e9cc549cd7c463f407557d7adceaa217b528c600d34c19df98bc3d6472e",
+"targets/macrodetails/caucasian-male-child.target": "401b9b0349c88dc7aacb81e71f67daf747fecde0f7fd7f3f6e10fb2ce5586d1e",
+"targets/macrodetails/universal-male-child-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249",
+"targets/macrodetails/universal-male-child-minmuscle-averageweight.target": "9ae65451e36ad2f282b6298acae1af45ec395cf6acdeca70814e0e607bdfd5d5"
 }

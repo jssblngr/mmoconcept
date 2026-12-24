@@ -2,12 +2,14 @@ extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
 const Kit = preload("res://kit.gd")
+const Headgear = preload("res://headgear.gd")
 var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
 var clock := 0.0
 var beat := 0
 var ground
+var sea             # sea.gd, for a float on the water. Null in previews
 
 # Where each is drawn, following where they are (folk.gd or the server).
 var drawn := {}
@@ -15,24 +17,25 @@ var last := {}      # the place last heard of, and how long ago
 var since := {}
 var walked := {}    # ground covered and time passed since their last pose
 var owed := {}
+var few := []       # who they are just now
 const Folk = preload("res://folk.gd")
+const Angler = preload("res://angler.gd")
 const SIGHT := 30.0
+const UPWARD := .55     # how far back a head goes to look at the sky
 const FACING := 3.4     # a resident standing still turns to you this near
+const LIVE := 11.0      # and this near, the capes and hair of the nearest few are worked out
+const FEW := 4
 
-# Whose body it is, before the actor joins the tree.
+# Who it is, before the actor joins the tree.
 static func likeness(actor,id: String):
-	var person: Dictionary = Residents.PEOPLE[id]
-	actor.look = person.get("look",[])
-	actor.suit(person.cut)
+	actor.play(Residents.PEOPLE[id].look)
 
 # How a resident looks, here and in the conversation window alike. The actor
 # must already be in the tree.
 static func figure(actor,id: String):
 	var person: Dictionary = Residents.PEOPLE[id]
-	actor.beard = id in ["host","master"]
-	actor.look = person.get("look",[])
 	var wears: Dictionary = person.get("wears",{})
-	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
+	actor.dress("",wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
 	if person.get("kit",""):
 		Kit.equip(actor,person.kit)
 	actor.scale = person.size
@@ -42,22 +45,28 @@ static func figure(actor,id: String):
 # A surgeon's mirror on a brass band, polished with great care and worn at
 # the wrong angle.
 static func head_mirror(actor):
+	var rig: Skeleton3D = actor.skeleton
+	var skull := Headgear.skull(actor.body,actor.guise[0])
 	var brow := BoneAttachment3D.new()
-	actor.skeleton.add_child(brow)
+	rig.add_child(brow)
 	brow.bone_name = "Head"
+	# Everything below is where it lies on the resting head.
+	var seat := Node3D.new()
+	brow.add_child(seat)
+	seat.transform = rig.get_bone_global_rest(rig.find_bone("Head")).affine_inverse()*Transform3D(Basis(Vector3.RIGHT,.16),Vector3(skull[0],skull[1]-.052,skull[2]))
 	var band := TorusMesh.new()
-	band.inner_radius = .101
-	band.outer_radius = .113
-	band.rings = 28
+	band.inner_radius = .97
+	band.outer_radius = 1.05
+	band.rings = 32
 	band.ring_segments = 6
-	actor.ornament(band,Vector3(0,.172,-.030),Vector3(.98,1,1.04),"6b4a2c",brow).rotation = Vector3(.10,0,.10)
+	actor.ornament(band,Vector3.ZERO,Vector3(skull[3]+.022,.16,skull[4]+.024),"6b4a2c",seat)
 	# Faces look along -Z.
-	for part in [[.040,.010,"eef4f5"],[.049,.007,"d6ae64"]]:
+	for part in [[.026,.008,"e6edee",-.007],[.031,.006,"b08a45",-.002]]:
 		var disc := CylinderMesh.new()
 		disc.top_radius = part[0]
 		disc.bottom_radius = part[0]
 		disc.height = part[1]
-		actor.ornament(disc,Vector3(.030,.203,-.150 if part[0]<.045 else -.147),Vector3.ONE,part[2],brow).rotation = Vector3(-1.45,0,.15)
+		actor.ornament(disc,Vector3(.024,.016,-skull[4]-.030+part[3]),Vector3.ONE,part[2],seat).rotation = Vector3(-1.40,0,.20)
 
 # visuals is false on the server, where residents are pure data. Whoever
 # stands in the way is in motion.bodies, never in the land's collision.
@@ -87,6 +96,10 @@ func populate(land,visuals:=true):
 func animate(point: Vector2,dt: float,stream: Node=null):
 	clock += dt
 	beat += 1
+	if beat%12==1:
+		var near := actors.keys().filter(func(id): return point.distance_squared_to(drawn[id])<LIVE*LIVE)
+		near.sort_custom(func(a,b): return point.distance_squared_to(drawn[a])<point.distance_squared_to(drawn[b]))
+		few = near.slice(0,FEW)
 	for id in actors:
 		var actor = actors[id]
 		var person: Dictionary = Residents.PEOPLE[id]
@@ -125,21 +138,34 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 		var distance := point.distance_to(drawn[id])
 		var angle := -atan2(person.heading.x,person.heading.y)
 		var still: bool = not person.walking and stride<.004
-		if still:
+		var manner: Dictionary = Folk.manner(place) if still else {}
+		var fishes: bool = manner.get("manner","")=="line" and actor.painted
+		if fishes:
+			# He stays as he is, whoever comes, and only turns his head.
+			var out: Vector2 = manner.at.direction_to(manner.face)
+			angle = -atan2(out.x,out.y)
+		elif still:
 			var look: Vector2 = drawn[id].direction_to(point)
-			angle = -atan2(look.x,look.y) if distance<FACING else angle+sin(clock*.68+id.hash()%64)*.3
+			angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		var sits: bool = person.get("seated",false)
-		if sits and not actor.acting and actor.painted:
+		if fishes and not actor.acting:
+			Angler.new().begin(actor,manner.face,sea)
+		elif sits and not actor.acting and actor.painted:
 			preload("res://sitting.gd").new().begin(actor)
-		elif not sits and actor.acting:
+		elif not sits and not fishes and actor.acting:
 			actor.acting.rise()
+		if fishes:
+			actor.acting.gaze = Vector3(point.x,actor.position.y+1.5,-point.y) if distance<FACING else null
 		state.mending = sella_glow if id=="care" else 0.0
+		actor.distant = id not in few
 		actor.pose(walked[id],owed[id],state,false)
 		if still and not actor.acting:
 			var rig: Skeleton3D = actor.skeleton
 			var bone := rig.find_bone("Head")
-			var nod := .13*sin(clock*4) if distance<3 else .06*cos(clock+id.hash()%64)
+			var nod := .13*sin(clock*4) if distance<3 and not person.apart else .06*cos(clock+id.hash()%64)
+			if manner.get("manner","")=="up":
+				nod += UPWARD
 			rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone)*Quaternion(Vector3.RIGHT,nod))
 		walked[id] = Vector2.ZERO
 		owed[id] = 0.0

@@ -37,6 +37,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
+| 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1359,7 +1360,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **The way to help.** Along a road with three corners the glow leads back the way they came and gets whoever follows it to town. The nearer of two is the brighter, one never visited has none. For somebody who has been everywhere, five ways are worked out in 36 seconds, 0.14 ms a tick, the nearest first.
 
-**On top of 0.64.0:** all of the above again, with lagoon, moonstone, moonlight, folk, water, ways, satchel, system, display and `moon.sh`.
+**On top of 0.67.0:** all of the above again, balance and group included, with lagoon, moonstone, moonlight, folk, water, ways, satchel, system, display and `moon.sh`.
 
 **Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
 
@@ -1430,6 +1431,56 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 **The list of baked tiles was renewed with it** (`world/baked/stamps.json`). 0.63 had changed a prop's script, `pieces/stand.gd`, without it, so a fresh start built 904 tiles again, only to arrive at the files it already had. Whoever changes a file that props are made of should start the game once and commit that list.
 
 **When online.gd fails at "Sella greets",** look at the hour. Between about 17:30 and 21:30 in the world Ena may be standing at the font, on the way from the pier to Sella, and a conversation opens with whoever is nearest. The test then waits for the wrong person. It isn't the load on the machine, as was thought.
+
+## 0.67 · Faces in the village
+
+**Some spoilers in this section.**
+
+**Change.** New looks for all residents and the ship's crew, Chum and Tibb in Pebblewick, Tolliver, and the supply road. The same protocol and archive, a new tile check. [Status and route](project-status.md#067--faces-in-the-village-chum-tibb-and-the-supply-road--24-december).
+
+**New checks.** Run them from `game/` like the others.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cast.gd` | Everybody has a look that can be made, no two share a face, no figure is stretched, and hats, hair and beards don't fight |
+| `tests/mayor.gd` | Chum's day, from the hall to his keg and home. Sitting, the rod, the line and the float in the water. That he has things to say to his float by day, and others at night. Tarn meets whoever lands and says it once, but isn't called out of the tavern. The errand, there and back. Who the toll goes to |
+| `tests/tibb.gd`, `tests/tibb_peers.gd` | Where he goes over days, that he is never in anybody's way, that nobody can speak to him, and that he only says what is true just then |
+
+To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How somebody's look is written](data-files.md).
+
+**Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 in it, before 0.64 was joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
+
+**Again with 0.64 joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. 
+
+**And with 0.66 joined, as it went to `main`:** 0 failures in 37 suites, among them the seven gameplay suites, life, online, shared play, splash, tiles, chunking, cast, mayor and tibb. Nothing is left for the graphics driver at the hive's mouth, from 22 m before it to 12 m inside (`tools/firsts.sh mouth`). The real start, from Gawky to the cabin aboard ship, was looked at in a render.
+
+**A start after pulling changed land.** A computer that had played before used to bake every changed tile again, although its bake came with it. Now it believes the one it was given, if what went into it and the bake itself are what `stamps.json` says. With the road's 29 tiles that is 7 s here instead of 14, of which every such start takes 7 anyway. A wrong bake is still found and made again.
+
+**Three tests hung on chance and were mended.** Tarn's distance was measured after he had walked on. Now and then a crab stood in the way to the lighthouse. And Tibb had to be on the pier 2% of the time, where six runs gave 1.7 to 4.7%.
+
+**`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
+
+**Looked at in renders** (software drawing): everybody at close range and most of them where they stand, Chum on the pier with Tibb and Tarn, Tolliver at the bar, and eleven places along the road.
+
+**Not tried:** a Mac. How smoothly it runs there with 48 new figures, and how long the first import takes, nobody knows yet.
+
+**The travel map was drawn again.** Its tool still called a function that 0.63 had renamed, and has been mended.
+
+## The carrier's day
+
+**On Linux, 24 December.** `tests/haul.gd`, 0 failures: four days of the world second by second without a jump, out one day and back the next, his stops within sight of Wenna, Mab and Tolliver, as many passengers in the evening as in the morning, and room for him and a cart 1.6 m wide and 3 m long at every metre of the way, both ways. Asking where he is takes some 2 to 6 microseconds. **Nobody can see him yet.**
+
+## The supply road
+
+**On Linux, 24 December,** on the branch, before it joins the residents' new looks. The world was built again from `tools/penobay`. Built without the change it gives the same tiles as before, except for harmless numbering in `7_20`, which was kept as it is on `main`. 951 tiles baked, no problems. The same 1,719 dens with the same creatures, four of them moved.
+
+**0 failures** in roads (every road walked both ways, 190 minutes of walking), signs, toll, ways, landmarks, landscape, chunking, route, traveler, hunt, replay, settlement, combat, respawn, content, creatures, danger, wild, folk, hearths, muse, life, workshop, stride, weather, online and, run by itself, shared play (once).
+
+**Again on top of 0.62.0,** the same evening: built and baked anew with the lighthouse, 951 tiles, no problems, tile check `d70f2497040b`. The same 1,718 dens as on `main`, and only the road's tiles differ from it. 0 failures in roads, chunking, landscape, landmarks, signs, toll, ways, route, traveler, content, folk, guise, voyage, hunt, replay, life, lighthouse, needs, ember, combat, settlement, creatures, danger, hearths, wild, weather, respawn, muse and online.
+
+**A check of its own:** the solid parts of everything that stands within reach of the road were measured against its middle. From the last house of Pebblewick to the fort's gate only a torch at the halfway house, the toll's gateway, torches and bar stand within 6.5 m of it.
+
+**Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.**
 
 ## 0.62 · The lighthouse, small needs and the ember
 
@@ -1889,6 +1940,57 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 **A mistake in the first round, put right.** A headless window has no cursor: it always answers from the top left corner. The chase check therefore ran with the cursor there, and not ahead of the runner as this page implied. It now uses a cursor the test moves (`cursor` in [coast.gd](../game/coast.gd)), and passes.
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
+
+## 0.66 · Gawky and the bar
+
+**Change.** A loading screen, a start that looks over only what has changed, and the hive's shaders made ready behind the bar. Protocol 57, archive 17 and the tile check are those of 0.64. [Status](project-status.md#066--gawky-and-the-bar--24-december) · [How it works](technical-architecture.md#066--the-loading-screen).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/splash.gd` | The version in words, the engine's own picture and ground, and no edge round it. The bar only goes forward, with and without a look at every file. A real world built behind it: solo play waits, nothing is drawn too soon, and afterwards everything moves, at full size. Work that never ends is given up. One letter changed, a file added and a file gone are each a change. What is prepared for the hive has a shader, once each. |
+
+**Run on the final code, 0 failures:** replay, system, hunt, route, combat, guise, settlement, workshop, traveler, display, identity, indoors, doorway, night, voyage, thunder, accounts, weather, sharing, hive, leaks, respawn, lagoon, roofs, water, outlook, hearths, lighthouse, smooth, moonstone, needs, departure, landmarks, ember, tavern, mayors_house, atlas, signs, wild, tiles, creatures, group, chunking and select, display with real windows, and `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. The title Frog Lord came after them, and was looked at in renders of both screens. `tests/relief.gd` and `tests/west.gd` test the old map and failed before this as well.
+
+**Joined with 0.64.0 (the bar on 1 to 6, the lagoon and the hill) and run again:** all of these, with bar, satchel, archery, moonlight, walks, wire, folk and `moon.sh`, 0 failures in the end, and the way into the hive measured again by both doors. Two scripts with real clients failed once beside other programs and passed alone: `snow.sh`, where one client was put right by 8 cm in deep snow and 1 cm is usual, and `moon.sh`, which says itself that it wants the computer to itself.
+
+**Mistakes still stop the world.** In a copy of the game with everything in order and remembered: a comma missing from `creatures.json`, and a den with a creature that doesn't exist. Each was told of at two starts running, and the mended file went straight through.
+
+**Found by running it.** The first draft waited for a frame to be drawn. When the window can't be seen none is, so it stood still, and the world behind it stayed held after it gave up. Both are mended.
+
+**The hive, for the first time.** What the driver still has to make on the way in, from a fresh start with nothing remembered, 4 cores, drawing in software. The Mac is several times faster: there the mouth took 2 seconds. `sh tools/firsts.sh mouth` measures it, with `bare` for before.
+
+| Metres from the line | Before, at the mouth | After | Before, at the crack | After |
+| --- | --- | --- | --- | --- |
+| -22 | 4 programs, 2.0 s | 0, 0.01 s | 4 programs, 2.1 s | 0 |
+| -9 | 17 programs, 1.4 s | 0, 0.6 s | 0 | 0 |
+| -5 | 24 programs, 3.8 s | 0, 0.04 s | 0, 0.3 s | 0, 0.06 s |
+| -1 | 11 programs, 4.4 s | 0, 0.1 s | 0 | 0 |
+| 1 | 15 programs, 2.3 s | 0, 0.03 s | 41 programs, 6.5 s | 0, 0.09 s |
+| 5 | 1 program, 0.2 s | 0 | 0 | 0 |
+| 12 | 1 program, 0.3 s | 0 | 2 programs, 0.6 s | 1, 0.2 s |
+
+Times vary by a second or more from run to run, the numbers of programs by a few. The 0.6 s at 9 m came back in every run with no program behind it, and is not explained.
+
+Fewer programs were not enough. Drawn on plain boxes beforehand they were all made, and the way in still took seconds: the driver also goes by the mesh and the smoothing of edges. The real meshes brought it to nothing.
+
+**What it costs.** 117 programs behind the bar, 19 s here in software when nothing is remembered. By the 2 seconds the mouth cost on the Mac that is 3 to 4 there, *a guess*. When the driver here had kept them, 2.4 to 3.4 s.
+
+**The start,** until the world stands and before anything of it is drawn, three times each:
+
+| | |
+| --- | --- |
+| 0.63, every time | 10.1, 10.8, 10.6 s |
+| 0.66, nothing changed | 5.8, 5.7, 5.7 s |
+| 0.66, after a change, once | 12.7 s |
+
+
+**Left as it is.** 34 to 44 m before the mouth, and wherever else something is first drawn, there is still a hitch: 3 to 23 programs at each of the two in this test, which starts at the font and jumps there. These are a likely source of the "occasional loading hiccup". Only the hive is seen to so far.
+
+**Looked at in renders:** the loading screen at five points of the bar, the way it gives onto the ship, and the real client: Gawky moving over, the sign-in and the characters.
+
+**Still for the Mac:** how long both starts take, the longest frame at the mouth, whether later starts are quick or prepare everything again, and the picture while the Mac slides into full screen.
 
 ## 0.63 · Smoother roads
 

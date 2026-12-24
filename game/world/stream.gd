@@ -157,6 +157,19 @@ func update(p: Vector2,quick:=false):
 	if loads!=previous_loads or shown.size()!=previous_size:
 		coverage_changed.emit()
 
+# The tiles that must stand at once and do not yet, the nearest first, for
+# whoever would rather put them up one by one (splash.gd).
+func wanting(p: Vector2) -> Array:
+	var found := []
+	var here := Map.key_at(p)
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var key := here+Vector2i(dx,dy)
+			if map.has_chunk(key) and not shown.has(key) and reach(p,key)<MUST:
+				found.append(key)
+	found.sort_custom(func(a,b): return reach(p,a)<reach(p,b))
+	return found
+
 # The tile being made ready is whole. From here on it counts as there.
 func settle():
 	if not maker.failed:

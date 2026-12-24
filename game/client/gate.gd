@@ -2,7 +2,8 @@ extends CanvasLayer
 
 # Sign-in, account creation, recovery, server choice and character selection.
 # Launch → Log in → Select character → Enter world. Connection details stay
-# behind the small Server link unless something goes wrong.
+# behind the small Server link unless something goes wrong. It goes on from the
+# loading screen (0.64): Gawky moves over and it stands beside him (splash.gd).
 
 const INK := Color("10241fee")
 const GOLD := Color("c89f60")
@@ -11,10 +12,12 @@ const PAPER := Color("fff0ce")
 const MUTED := Color("c9c0a4")
 const WARN := Color("f29a7a")
 const Wardrobe = preload("res://wardrobe.gd")
+const Splash = preload("res://splash.gd")
+const STANDS := .71                  # how far across the screen its middle is
 
 var net
 var panel := PanelContainer.new()
-var shade := ColorRect.new()
+var shade: Control = Splash.portrait()
 var stack := VBoxContainer.new()
 var status := Label.new()
 var screen := ""
@@ -30,11 +33,12 @@ func build(owner_net):
 	net = owner_net
 	layer = 5
 	add_child(shade)
-	shade.color = Color("07110f6a")
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Splash.aside(1.0,shade)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.anchor_left = STANDS
+	panel.anchor_right = STANDS
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	var box := StyleBoxFlat.new()
@@ -80,7 +84,7 @@ func focus(control: Control):
 
 func heading(subtitle: String):
 	var title := Label.new()
-	title.text = "K E T T L E W I C K"
+	title.text = "F R O G   L O R D"      # here only, for the creator's friends. The town and the world keep their names.
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color",BRIGHT)
 	title.add_theme_font_size_override("font_size",26)

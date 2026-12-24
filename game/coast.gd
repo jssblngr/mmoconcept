@@ -46,6 +46,7 @@ const Bar = preload("res://bar.gd")
 var bar := Bar.new()
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
+var splash       # splash.gd, while the world is being built behind it
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
@@ -146,16 +147,21 @@ func _ready():
 	if not (net and net.name=="Host"):
 		get_tree().physics_interpolation = true
 		Engine.physics_jitter_fix = 0.0
-		display = preload("res://display.gd").new()
-		display.name = "Display"
+		if get_tree().current_scene==self:
+			splash = get_tree().root.get_node_or_null("Splash")
+			display = get_tree().root.get_node_or_null("Display")
+		if not display:
+			display = preload("res://display.gd").new()
+			display.name = "Display"
+			add_child(display)
 		display.coast = self
-		add_child(display)
 		recall_settings()
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
 	serving = net!=null and net.name=="Host"
 	neighbors.populate(land,not serving)
+	told(.36)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
 	glass = Sunglass.new(motion.map)
@@ -163,6 +169,8 @@ func _ready():
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
+		folk.clock = clock
+		folk.weather = weather
 		if not net and get_tree().current_scene==self:
 			folk.start(clock.hour)
 		murmurs = preload("res://murmurs.gd").new()
@@ -201,6 +209,7 @@ func _ready():
 		doorway.map = motion.map
 		add_child(doorway)
 		land.doorway = doorway
+		told(.47)
 	if get_tree().current_scene==self:
 		fight.populate()
 	add_child(hero)
@@ -227,6 +236,7 @@ func _ready():
 		vista.name = "Vista"
 		add_child(vista)
 		vista.build(self)
+		told(.77)
 		lamps = preload("res://lamps.gd").new()
 		lamps.name = "Lamps"
 		add_child(lamps)
@@ -239,6 +249,8 @@ func _ready():
 		sea.name = "Sea"
 		add_child(sea)
 		sea.build(self)
+		neighbors.sea = sea
+		told(.89)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
 		meadow.ponds = pool_view.ponds
@@ -248,6 +260,7 @@ func _ready():
 		skies.name = "Skies"
 		add_child(skies)
 		skies.build(self)
+		told(.92)
 		light.weather = skies
 		lighthouse_view = preload("res://lighthouse_view.gd").new()
 		lighthouse_view.name = "Lighthouse"
@@ -257,6 +270,7 @@ func _ready():
 		needs_view.name = "Lost"
 		add_child(needs_view)
 		needs_view.build(self)
+		told(.96)
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -383,6 +397,14 @@ func _ready():
 		net.start(args)
 	elif book.voyage:
 		sail(book.voyage)
+	told(1)
+	if splash:
+		splash.finish(self)
+
+# How much of the building is done, for the bar on the loading screen.
+func told(share: float):
+	if splash:
+		splash.told(share)
 
 # ---------------------------------------------------------------- the passage
 
@@ -424,6 +446,7 @@ func land_as(body: String,guise: Array):
 	disembark()
 	motion.storey = 0
 	arrive(preload("res://voyage/plan.gd").ASHORE)
+	folk.welcome()
 	fight.player.facing = Vector2(1,0)
 	hero.rotation.y = -atan2(1,0)
 	refresh()
@@ -841,7 +864,8 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
-	display.recall(file)
+	if not display.recalled:
+		display.recall(file)
 	recall_looks()
 
 # What has to wait until there is a sky and a meadow to tell it to.
@@ -1268,8 +1292,8 @@ func place_helper():
 	helper_at = motion.point
 	if not helper:
 		helper = preload("res://traveler.gd").new()
+		helper.play({"body":"human_m","guise":[1,0,0,0,7,0,0,0,0,0],"cloth":{"outer":"4a4f58","under":"8a7b5e"}})
 		add_child(helper)
-		helper.dress("guard","")
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	friend_here().stay()
 	fight.log_event("A helper waits here, and will follow a wandering light. F10 beside them sends them away.")
@@ -1575,7 +1599,7 @@ func go_under(now: bool):
 		return
 	closed = now
 	light.hour = -1.0
-	for thing in [vista,meadow,skies,camera.get_node_or_null("Sky")]:
+	for thing in [vista,meadow,skies,ambient,camera.get_node_or_null("Sky")]:
 		if thing:
 			thing.visible = not now
 	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR

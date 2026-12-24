@@ -76,11 +76,71 @@ static func pick(book,key: String,lines: Array,rng: RandomNumberGenerator) -> St
 static func shrug(book,rng: RandomNumberGenerator) -> String:
 	return pick(book,"unsure",VOICES.unsure,rng)
 
+# Whether a line that is only for certain moments (its "when") is true now. now
+# holds what is known: hour, day of the world, moon (its age) and clear (no rain
+# and an open sky). What isn't known isn't true.
+static func fits(when: Dictionary,now: Dictionary) -> bool:
+	for key in when:
+		var wanted = when[key]
+		var ok := false
+		match key:
+			"time": ok = now.has("hour") and Clock.period(now.hour) in wanted
+			"hours": ok = now.has("hour") and fposmod(now.hour-wanted[0],24.0)<=fposmod(wanted[1]-wanted[0],24.0)
+			"moon": ok = now.has("moon") and Clock.phase(now.moon) in wanted
+			"up": ok = now.has("moon") and now.has("hour") and Clock.moon_up(now.hour,now.moon)==wanted
+			"season": ok = now.has("day") and Clock.season(now.day) in wanted
+			"month": ok = now.has("day") and Clock.month_of(now.day) in wanted
+			"clear": ok = now.has("clear") and now.clear==wanted
+		if not ok:
+			return false
+	return true
+
+# What a line is about: the first of these its "when" names. "" fits any time.
+const ABOUT := {"month":"month","season":"season","moon":"moon","up":"moon","hours":"hour","time":"hour","clear":"hour"}
+static func about(aside) -> String:
+	for key in ABOUT:
+		if aside is Dictionary and aside.when.has(key):
+			return ABOUT[key]
+	return ""
+
+# Something muttered to nobody, true now. Lines for any time come up OWN of the
+# time beside the rest, which take turns by what they are about, so that a long
+# list of one kind doesn't drown the others. recent holds what this resident
+# said last, and is kept here: half of everything that fits comes before any
+# line comes again, and never the same one twice running.
+const OWN := .45
+static func aside(id: String,now: Dictionary,recent: Array,rng: RandomNumberGenerator) -> String:
+	var kinds := {}
+	var count := 0
+	for one in VOICES.get("asides",{}).get(id,[]):
+		if one is String or fits(one.when,now):
+			kinds.get_or_add(about(one),[]).append(one if one is String else one.say)
+			count += 1
+	if count==0:
+		return ""
+	while recent.size()>maxi(1,count/2):
+		recent.pop_front()
+	var fresh := {}
+	for kind in kinds:
+		var left: Array = kinds[kind].filter(func(line): return line not in recent)
+		if left:
+			fresh[kind] = left
+	if fresh.is_empty():
+		fresh = kinds
+	var kind := ""
+	var others: Array = fresh.keys().filter(func(k): return k!="")
+	if others and (not fresh.has("") or rng.randf()>=OWN):
+		kind = others[rng.randi()%others.size()]
+	var line: String = fresh[kind][rng.randi()%fresh[kind].size()]
+	recent.erase(line)
+	recent.append(line)
+	return line
+
 # Talk between residents who stand together, or one muttering alone, as
 # [[id, line], ...]. Empty when there is nothing to say.
 # missing: what they say when they have lost something (needs.gd), which is then
 # on their mind more than anything else.
-static func exchange(id: String,beside: Array,hour: float,rng: RandomNumberGenerator,missing:=[]) -> Array:
+static func exchange(id: String,beside: Array,hour: float,rng: RandomNumberGenerator,missing:=[],now := {},recent := []) -> Array:
 	if missing and rng.randf()<.6:
 		return [[id,missing[rng.randi()%missing.size()]]]
 	var period := Clock.period(hour)
@@ -88,7 +148,7 @@ static func exchange(id: String,beside: Array,hour: float,rng: RandomNumberGener
 		return e.lines.any(func(l): return l[0]==id) and e.lines.all(func(l): return l[0]==id or l[0] in beside) and (e.when.is_empty() or period in e.when))
 	if fitting:
 		return fitting[rng.randi()%fitting.size()].lines
-	var alone: Array = VOICES.get("asides",{}).get(id,[])
-	if alone.is_empty() or not beside.is_empty() and rng.randf()<.5:
+	if not beside.is_empty() and rng.randf()<.5:
 		return []
-	return [[id,alone[rng.randi()%alone.size()]]]
+	var line := aside(id,now if now else {"hour":hour},recent,rng)
+	return [[id,line]] if line else []

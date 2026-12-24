@@ -1071,6 +1071,72 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Chum, Tibb and Tolliver
+
+**Creator direction.**
+- **Chum** "needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him."
+- **"Pebblewick doesn't have a mayor."** "So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself."
+- **"Any early game quests may send you to see the mayor, with no details.** Maybe someone who greets you after coming off the boat."
+- **No weekdays,** and no scripted moment: "Maybe he declares it a fishing holiday and then returns to his fishing?" "Shouldn't be a scripted event though where he says it immediately after Tarn."
+- **Tolliver** is "an imposing Knott taking the tolls". Chum's Toll is "a compounded joke that the tolls they collect go to the fake mayor... which of course they don't."
+
+**How it was built,** open to change.
+- **He sits where you land.** A newcomer who is told to find the mayor has just walked past him.
+- **Tarn comes to meet you** if he is anywhere about the pier, and says it once. In the evening he is in the tavern, and nobody does. He says it again when you first speak to him.
+- **Four things nobody will answer:** the father, the house, Sella's kindness and the toll. People have theories, and they don't agree. [The lore](lore.md) has them.
+- **There is no reward.** "Approved" is all you get, and Tarn asks about it once.
+- **He looks round at whoever stands beside him,** and stays sitting. He has a bite now and then and does nothing about it.
+
+## 24 December · The supply road
+
+**Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."
+
+**What was wrong.** The road was 10 m wide, but it wasn't clear. It had been given its bends after the camps along it were placed, and ran straight through three of them: a log cabin and a market stall before the toll, a picnic table and a fence at the halfway house, and the walls of a ruin before the fort. The gateway at the toll was 1.6 m wide. Four dens lay in the middle of the road.
+
+**What was done,** open to change.
+- **13 m wide** from the edge of Pebblewick to the fort. The north and south roads stay at 8 to 9 m, so this is plainly the main one. Inside the village it keeps its width.
+- **It runs past those three places, not through them.** The road bends a little further south at the halfway house, and the ruin now stands beside it. No tent, wall, tree or stone reaches into it between the village and the fort.
+- **A gateway at the toll** that takes a loaded cart, about 6 m.
+- **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
+- **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
+
+**A carrier who really walks it: being built.** His day is done and tested ([haul.gd](../game/haul.gd), [haul.json](../game/data/haul.json)). He himself, his cart, falling and being raised are not. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+
+And on who he is, in another session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him."
+
+The plan, open to change:
+- **Where the carrier is comes from the world's clock,** as the moon does. The road, the stops and the hour say it, so nothing is worked out, saved or sent while nobody is near, and a server that restarts loses nothing.
+- **One way a day.** From Tarn's pier to Oswin's stall is 4.5 km. He leaves at half past five, stops with Wenna, Mab and Tolliver, and is there at nine in the evening, 65 real minutes later. He sleeps where the day ended and goes back the next day.
+- **The body and the cart are made when somebody comes near** and put away again.
+- **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
+- **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
+- **If no Healer comes, he stays there.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?"
+  - All that is kept is where and when he fell, in the server's save, so that a restart doesn't raise him. The price is worked out from that and the clock when somebody asks for it. It costs nothing meanwhile.
+  - **Fort Rostock has no shop yet.** It needs one first. Proposal: Oswin, who already counts what comes in, sells rations, arrows, stakes and bandages, which [the trade page](crafting/trade.md) already gives the fort.
+  - Proposals for the numbers: a step dearer each day of the world, up to double. Prices come down when his cart next reaches the fort, not when he is raised. Only what the fort sells gets dearer, never what anybody is paid, so that nobody gains by leaving him there.
+  - Proposal: he doesn't get harder to raise. A traveller's fall deepens by 4 a minute up to 60, against 14 that a new Healer can reach, so after a quarter of an hour no new Healer could help him.
+  - Proposal: people along the road say that he hasn't come by, each what they know, so that a Healer can work out where to look.
+  - A traveller alone may never meet a Healer. Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn. It would serve solo play too.
+  - What the class session asks for the shop: no weapons or armour, and no arrows while nobody can shoot them. Bandages and rations only at rest, never to raise anybody, less than an ember does, and dearer least of all.
+  - Its numbers, untried and not the creator's yet. **Bandage,** 3 glints: standing or sitting with nothing after you, 1 Health a second up to half of full Health; it is used up when you begin, and a bite ends it. **Ration,** 2 glints: for ten minutes Health comes back 0.1 a second faster while nothing is after you; a second one only starts the ten minutes again. Neither teaches anybody anything. For comparison, a new Healer mends 2 a second, up to full and in a fight.
+  - While Barrow lies there: rations 2, 3 and then 4 glints, bandages 3 and then 4.
+- **Who he is:** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator said "Yes, build Barrow" to the lore session, which has his lines on its page (`claude/lore`). For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
+- **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
+
+### An empty place costs nothing
+
+**Creator direction,** the same words, for everything from here on. Measured on Linux on 24 December, without a screen, for one traveller far from all residents:
+
+| Residents | Each step, of 16.7 ms |
+| --- | --- |
+| 48, today | 0.07 ms |
+| 480 | 0.66 ms |
+| 4,800 | 11 ms |
+
+- **It doesn't hold yet.** Every step looks at every resident to see whether somebody is near ([folk.gd](../game/folk.gd)), and all 48 bodies are made at the start, wherever you are, in about 0.6 s and 61 MB ([neighbors.gd](../game/neighbors.gd)). That is little today, and grows with every person we add.
+- **To do, before the carrier:** ask only about residents near a traveller, and make a body when somebody comes near, a little at a time so that nothing stutters. It waits for the residents' new looks and for the wanderer at Chum's, which change the same two files. The stutter session leaves both files to this work. Its tiles already use up to 2.5 ms of a frame (`SPARE` in stream.gd), so bodies must not be made in the same frames.
+- **For anything new:** what it does while nobody is near should be nothing, or something that can be worked out from the clock when somebody comes.
+
 ## 24 December · Earth, Sun and Moon
 
 **Creator decisions.**
@@ -1123,6 +1189,21 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
 
 They are gone from today's files. The Git history still has them.
+
+## 0.66 · Gawky and the bar
+
+**Creator decision, 24 December.** "Instead of kettlewick, call it Frog Lord. It'll be an inside joke with my friends and test group", and "just for the title screen tho". So the heading over the sign-in and the characters says Frog Lord. The town, the server's name and the loading screen keep theirs.
+
+**Creator direction, 24 December.** A loading screen with "a weird awkward portrait" of a Frosk "with eyes looking in different directions", the words "mmoconcept" and the version, and a loading bar. "Maybe we add account name and character selection there also?"
+
+**Made while building, open to change:**
+
+- **It is Gawky,** the first of the Frosk men's faces, whose eyes already looked two ways. The creator had said of that face: "I absolutely adore that detail".
+- **The bar tells the truth.** It moves when a part is done, by the share of the wait that part was measured to take. It never creeps along by itself.
+- **The loading screen takes on the hitches of the first visit.** A few seconds more behind a bar, against two seconds of standing still at the mouth of the hive. Only the hive is done so far.
+- **Nothing is looked over twice.** A start that finds every file in order remembers what they were. Whoever changes one still hears of a mistake at once.
+- **Solo play waits** until the curtain is up. Online the world doesn't wait for anybody, but nobody is in it before they have signed in.
+- **Signing in stays where it was in the order of things:** after the world has been built. Asking for the name while it loads would save time, but the two would have to be taken apart. Not done.
 
 ## 0.63 · Smoother roads
 
