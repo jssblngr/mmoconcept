@@ -272,6 +272,15 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **One thing to settle with the classes** *(proposed).* Today only a healer may own the shirt, and the save refuses it to anybody else. Once nobody is locked in, it should go by how somebody leans. Whoever turns away needn't lose it. It just isn't as white as it was.
 
+### Rare blue
+
+**Decided by the creator in the clothing session, 24 December:** clothes take five dyes, white is impossible, and blue is "the rare one", exceedingly rare to make.
+
+*Proposed.* Blue is the colour of dreams and moonlight. Woad gives it and won't hold it: it washes out in the rain. What fixes it is **wisplight.** A wisp is somebody's dream that has lost its body, so whoever wears blue is wearing a bit of somebody. *Nobody ever says so.*
+- **The patient way,** which nobody tells you either: hang the wet cloth in the open for a whole night under a full moon. That holds as well, and nobody was harmed. The two blues look alike. In a scholar's moonlight they don't: one of them moves a little.
+- *Nettie:* "Lovely colour. Comes out in the rain. Everything does, that colour." *An alchemist:* "It holds now. Don't ask me why it minds less." *Marra:* "That's a sad sort of colour. Suits you."
+- **White can't be made** because it can only be kept. A healer's linen is bleached by the Sun. The Requited's cream is what comes of trying.
+
 ## Trainers that pull
 
 *In place of the lock between fighter and healer. Being worked out with the creator since 24 December. Nothing is built.*
