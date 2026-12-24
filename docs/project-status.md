@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins."
 
-**On the branch `claude/ecstatic-tesla-3cmy7c`,** not yet on `main`. Version `0.58.1`, protocol 50, tile check `b6f69e722c06`, archive still 15. **Host and players update together,** because trees block the way. Saves carry forward, and nobody wakes inside a tree.
+**On `main` for playtest** since 24 December, at the creator's word. Version `0.58.1`, protocol 50, tile check `b6f69e722c06`, archive still 15. **Host and players update together,** because trees block the way. It includes the blows and the passage below. Saves carry forward, and nobody wakes inside a tree.
 
 ![Both old lines from above, before and after](art/forest-edges.jpg)
 
@@ -18,7 +18,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Orris and Ula say M for the map.** They still said N, which has put you back aboard the ship since 0.58.
 
 **Mac playtest route (about 6 minutes, solo).** **F3** shows position and frame rate, **K** keeps creatures from hurting you.
-1. In GitHub Desktop choose `claude/ecstatic-tesla-3cmy7c`, fetch and pull. Open Godot, let the import finish and press **F5**.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
 2. Press **F9** and choose **The Southern Forest**. Walk due north for a minute, past North 1728. Can you tell where the line was?
 3. **F9**, The Southern Forest again. Follow the footpath east, then north to the South Road. It runs along both old lines. Watch the frame rate near (2420, 1730), the busiest of the places that changed.
 4. Cross the road and keep north to (2688, 3300), where the wall of trees was plainest.
