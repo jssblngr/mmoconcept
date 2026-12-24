@@ -717,21 +717,38 @@ def shine(name, pic, d, c):
     return pic + (np.array([1, .86, .72], np.float32) - pic) * np.clip(w * .55, 0, .6)
 
 
+def at_corners(c):
+    """How much of corners() each place gets, and how far it is from the parting of the lips."""
+    ring = rim((0, -7.2, 2.4), 3.2)
+    far = cKDTree(np.concatenate([ring + (np.roll(ring, -1, 0) - ring) * t for t in np.linspace(0, 1, 8, False)])).query(c, workers=-1)[0]
+    return F.step(np.abs(c[:, 0]), 1.75, 2.35) * F.step(-far, -.55, -.30), far
+
+
 def corners(pic, d, c):
     """The inner edge of the lips is painted dark and no light reaches it. The small model stands a little open at the corners
     of the mouth and shows it there as a black speck: there it is no darker than a shadow on the skin beside it."""
-    ring = rim((0, -7.2, 2.4), 3.2)
-    far = cKDTree(np.concatenate([ring + (np.roll(ring, -1, 0) - ring) * t for t in np.linspace(0, 1, 8, False)])).query(c, workers=-1)[0]
+    share, far = at_corners(c)
     x, v = np.abs(c[:, 0]), d.take(pic)
     out = v.copy()
     for side in (1, -1):
         mine = c[:, 0] * side > 0
         skin = np.median(v[mine & (far > .30) & (far < .60) & (x > 2.35) & (c[:, 2] > -1)], 0)
-        w = F.step(x, 1.75, 2.35) * F.step(-far, -.55, -.30) * mine
-        out += (np.maximum(v, skin * [.60, .50, .47]) - v) * w[:, None]
+        out += (np.maximum(v, skin * [.60, .50, .47]) - v) * (share * mine)[:, None]
     pic = pic.copy()
     pic[d.hit] = out
     return pic
+
+
+def as_skin(green, red, pic, d, c):
+    """The inner edge of the lips takes a new skin colour too. Left out, it kept the old one: in a dark skin a pale line
+    between the lips, and a pale dot where corners() lightens it. But what is nearly black there stays so, or a pale skin
+    would wash out the line of the mouth. green and red: of the look picture, 0 to 1. pic: the finished colours."""
+    share, far = at_corners(c)
+    light = d.take(pic) @ [.299, .587, .114]
+    skin = np.median(light[(far > .6) & (far < 1.4) & (c[:, 2] > 0)])
+    more = np.clip(F.step(-far, -.55, -.30) * 6, 0, 1) * np.maximum(F.step(light / skin, .14, .38), np.clip(share * 6, 0, 1))
+    more = d.picture(more.astype(np.float32), False)
+    return np.maximum(green, more * (1 - red))
 
 
 def finish(name):
@@ -790,6 +807,7 @@ def finish(name):
     cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
     parts = cv2.resize(cv2.imread(str(M.CACHE / name / "parts.png")), (PAGE, PAGE), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255
     on = on_eyes()
+    parts[..., 1] = as_skin(parts[..., 1], parts[..., 0], pic, d, c)
     parts[on] = 0
     if fold:
         parts[where_] = 0
