@@ -268,7 +268,7 @@ func moon_seen(hour: float) -> Vector4:
 	var lift: float = coast.vista.lift if coast.vista else 0.0
 	var bright: float = Clock.dark(hour)*up*(1.0-smoothstep(.0,.35,lift))*(1.0-coast.light.shelter)
 	var climb := deg_to_rad(lerpf(MOON_FAR,MOON_NEAR,cos(clampf(angle_,-1,1)*PI*.5)))
-	var turn := deg_to_rad(coast.VIEWS[coast.view_index]+angle_*MOON_SWING)
+	var turn := deg_to_rad(coast.turn()+angle_*MOON_SWING)
 	return Vector4(-sin(turn)*cos(climb),sin(climb),-cos(turn)*cos(climb),bright)
 
 func light_up(hour: float):

@@ -57,6 +57,7 @@ var neighbors := preload("res://neighbors.gd").new()
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
+var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
 # Development, solo only (F10): a helper who stands where you leave them.
 var helper_level := 0
 var helper_at := Vector2.INF
@@ -73,6 +74,7 @@ var stream
 var doorway      # what lies beyond one, drawn in its place (world/doorway.gd)
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
+var farland      # farland.gd, woods and houses beyond the tiles, from the lighthouse. Not on the server.
 var waymark      # waymark.gd, the card of a signpost close by. Not on the server.
 # The hour (0.43): solo play keeps it here; online the server sends it.
 var clock := preload("res://clock.gd").new()
@@ -208,6 +210,10 @@ func _ready():
 		lamps.name = "Lamps"
 		add_child(lamps)
 		lamps.build(self)
+		farland = preload("res://farland.gd").new()
+		farland.name = "Farland"
+		add_child(farland)
+		farland.build(self)
 		sea = preload("res://sea.gd").new()
 		sea.name = "Sea"
 		add_child(sea)
@@ -221,6 +227,10 @@ func _ready():
 		add_child(skies)
 		skies.build(self)
 		light.weather = skies
+		lighthouse_view = preload("res://lighthouse_view.gd").new()
+		lighthouse_view.name = "Lighthouse"
+		add_child(lighthouse_view)
+		lighthouse_view.build(self)
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -760,9 +770,17 @@ func toggle_fullscreen():
 	stop()
 	set_full_screen(not full_screen())
 
+# Which way the camera looks, in degrees west of north: as chosen, or round the
+# lighthouse gallery with whoever walks there (vista.gd).
+func usual() -> float:
+	return VIEWS[view_index]
+
+func turn() -> float:
+	return vista.facing if vista and vista.swung>0 else usual()
+
 func set_view(index: int):
 	view_index = index
-	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+	camera.rotation_degrees = Vector3(-motion.PITCH,turn(),0)
 	sync_view()
 	keep_setting("view",VIEWS[view_index])
 
@@ -914,8 +932,8 @@ func signpost() -> String:
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
 	var heading: Vector2 = motion.steer(offset,height)
-	if view_index!=0:
-		heading = heading.rotated(deg_to_rad(VIEWS[view_index]))
+	if turn()!=0:
+		heading = heading.rotated(deg_to_rad(turn()))
 	# With the camera lifted the traveller is no longer mid-screen and the
 	# ground is seen at a shallower angle: steer by where the cursor points.
 	if vista and vista.lift>0:
@@ -1255,7 +1273,7 @@ func present(travel: Vector2, dt: float):
 		return
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,roundi(turn())]
 		info.text += "    Floor %d" % motion.storey
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
@@ -1312,11 +1330,11 @@ func place_camera(focus: Vector3):
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
-		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index],0)
-		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]),0))
+		camera.rotation_degrees = Vector3(-vista.gaze(),turn(),0)
+		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(turn()),0))
 		camera.position = focus + Vector3.UP*.85 + boom.z * back * vista.pull()
 	else:
-		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+		camera.rotation_degrees = Vector3(-motion.PITCH,turn(),0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
@@ -1352,7 +1370,9 @@ func _process(dt: float):
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.rain = skies.fall*(1.0-skies.white)*skies.open if skies else 0.0
 		lamps.advance(clock.hour,hero.position,dt)
+		lighthouse_view.visible = not closed
 		if not closed:
+			lighthouse_view.advance(dt)
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 			ambient.turned = weather.leaves(weather.day)
 			ambient.cold = weather.warmth<9.0 or skies.fall>.05
@@ -1363,6 +1383,7 @@ func _process(dt: float):
 		if net and net.get("prediction"):
 			at += net.prediction.offset
 		vista.update(at,dt)
+		farland.advance(at,vista.sees_far(at),dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
 
 # Each deck of the hive has its own light about it (world/hollow.gd). The eye

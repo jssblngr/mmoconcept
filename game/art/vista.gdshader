@@ -28,6 +28,10 @@ void fragment() {
 	vec3 shade = vec3(1.) + country.x * vec3(-.22, -.36, -.08) + country.y * vec3(-.50, -.46, -.05)
 			+ country.z * vec3(-.30, -.44, .0) + country.w * vec3(.14, -.26, 1.3);
 	color *= mix(vec3(1.), max(shade, vec3(.3)), turf);
+	// As deep as the grass near by (0.61), in the same broad patches: from the
+	// lighthouse the two lie side by side.
+	float broad = cloud_noise(world.xz * .021) * .6 + cloud_noise(world.xz * .0067 + 31.) * .4;
+	color *= mix(vec3(1.), mix(vec3(.50, .53, .40), vec3(.70, .70, .55), smoothstep(.3, .7, broad)), turf);
 	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.30, 1.06, .62), turf * year_state.z * .55 * (1. - country.y));
 	// Broad woods turn together in the distance, then stand grey and bare until
 	// their leaves open in spring.
