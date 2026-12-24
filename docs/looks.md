@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Sixty new faces, five for each body, are in the mirror too: Humans, Halflings, Alder, Knott, Dwarves and Minou. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten are being made, in three kinds. Hair and crests are in the mirror as well, on the painted heads and the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Sixty new faces, five for each body, are in the mirror too: Humans, Halflings, Alder, Knott, Dwarves and Minou. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten are being made, in three kinds. Hair and crests are in the mirror as well, on the painted heads and the new ones. So are [beards](art/looks/beards/README.md), on the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -26,7 +26,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 | skin | Skin colour, or a Fen's coat colours |
 | hair | Hairstyle, or a Thoom's crest. 0 is the painted hair, or the style a new face comes in |
 | tone | Hair or crest colour |
-| beard | Beard style |
+| beard | Beard style, for the new faces. [The list](art/looks/beards/README.md#the-list) |
 | beard_tone | Beard colour. 0 follows the hair |
 | pattern | A Fen's coat pattern, a Thoom's markings |
 | eyes | Eye colour |
@@ -55,6 +55,8 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
+**When the branches meet.** The lore session's branch, `claude/lore`, is also at protocol 54, for other reasons (stars that everyone shares, message 114, a new `sky.json` in the world's data). Whoever joins the two takes 55. It began before `main`'s 0.59.2 and has none of the new faces.
+
 **Who does what while several sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Nothing goes to `main` until the creator says so. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
 | Session | Does | Files it may change |
@@ -78,13 +80,13 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 **So far.** The Dwarf man's five are joined, with the mended clothes and hair fitted to his shaved head. The ten Fen are joined too ([how they are made](art/looks/faces/README.md#the-minou)). Ten Thoom were finished and are set aside, for the reason below. While the Fen were being shaped the creator asked: "lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female". All five new men have it. The painted man keeps his jaw unless the creator says otherwise.
 
-**The Thoom become the Frosk, a frog people.** The creator, 24 December: "I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work." Then, on the name: "I think I prefer Frosk. 'It smells a little Frosky in here, don't you agree?' Lets go with that." [The decision](decisions.md#24-december--new-names-for-the-peoples). The Zo become the Knott too, the Fen the Minou and the Elves the Alder. Players already read the new names. Files, code and older notes still say `thoom`, `zo`, `fen` and `elf`, until the heads are done and everything is renamed at once. Three rough heads were drawn, different in kind: a common frog, a bullfrog and a horned frog. **The creator, the same day: "Use all three kinds".** The ten are being built. *Proposed:* the kinds are families and never mean rank or trade.
+**The Thoom become the Frosk, a frog people.** The creator, 24 December: "I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work." Then, on the name: "I think I prefer Frosk. 'It smells a little Frosky in here, don't you agree?' Lets go with that." [The decision](decisions.md#24-december--new-names-for-the-peoples). The Zo become the Knott too, the Fen the Minou and the Elves the Alder. Players already read the new names. Files, code and older notes still say `thoom`, `zo`, `fen` and `elf`, until the heads are done and everything is renamed at once. Three rough heads were drawn, different in kind: a common frog, a bullfrog and a horned frog. **The creator, the same day: "Use all three kinds".** The ten heads are finished on `claude/looks-faces-thoom`. Horns and crests become [crowns, for women only](decisions.md#24-december--new-names-for-the-peoples), before the Frosk are joined. That branch carries heavy files in its history, so only the finished Frosk files are brought over. *Proposed:* the kinds are families and never mean rank or trade.
 
 **Must keep.** On the young deckhand among the set-aside Thoom, whose eyes look two ways: "keep the one male face with the eyes pointing in different directions. I absolutely adore that detail". One of the Frosk men has it.
 
 *For whoever draws them:* [Clan Lord's manual](https://deltatao.com/clanlord/manual/what_to_do.html) gives its Thoom wide-set eyes, slack wrinkled green or brown skin and throat sacs, names them for the noise they make, and makes them sailors and scholars. So a new name isn't enough. *Recommended:* a real frog's flat head and wide mouth, eyes on top, smooth damp skin, no snout, and a trade of their own.
 
-**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. The first two are built.
+**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. All fourteen are built, joined and [listed](art/looks/beards/README.md), eight shared and six for Dwarves. Small corrections and a tightly curled one are still to come.
 
 **For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". *Recommended:* more hairstyles and things worn in the hair (beads, flowers, combs, scarves, circlets), since hair shows best from the game's camera. **The creator chose to start on that** the same day. A session of its own does, on the branch `claude/looks-womens-hair`. Not breast size: it would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
 

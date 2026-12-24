@@ -10,7 +10,7 @@
 | Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
-| Dwarf man | 5, in the mirror, shaved until there are beards | [Heads](dwarf_m.jpg) · [On the body](dwarf_m-worn.jpg) · [In every hairstyle](dwarf_m-hair.jpg) · [What lay under his beard](dwarf_m-mend.jpg) · [With the lower half covered](dwarf_m-covered.jpg) |
+| Dwarf man | 5, in the mirror. They arrive [bearded](../beards/README.md) | [Heads](dwarf_m.jpg) · [On the body](dwarf_m-worn.jpg) · [In every hairstyle](dwarf_m-hair.jpg) · [What lay under his beard](dwarf_m-mend.jpg) · [With the lower half covered](dwarf_m-covered.jpg) |
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
@@ -123,7 +123,7 @@ His painted beard, its plaits and their gold rings are one skin with his tunic a
 
 ![The same places on twenty men](dwarf_m-beard-roots.jpg)
 
-The Dwarf men are bare-chinned until another session builds beards. All new heads share one picture layout, so a place in it is the same place on every man. Yellow marks the named places below. Blue is `beard_area()` in [face_skin.py](../../../../tools/looks/face_skin.py), where the builder grows stubble. A full beard may go higher on the cheek. Checked on the finished models: the five Dwarf, Human, Elf and Halfling men.
+*Written for the session that then built [the beards](../beards/README.md).* All new heads share one picture layout, so a place in it is the same place on every man. Yellow marks the named places below. Blue is `beard_area()` in [face_skin.py](../../../../tools/looks/face_skin.py), where the builder grows stubble. A full beard may go higher on the cheek. Checked on the finished models: the five Dwarf, Human, Elf and Halfling men.
 
 | Place | Across, up in the picture (0 to 1) | How far it moves among the five Dwarves: across, up, deep (mm) |
 | --- | --- | --- |

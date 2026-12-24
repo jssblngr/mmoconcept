@@ -6,13 +6,14 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, sixty new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It includes everything on `main` up to 0.59.2: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, sixty new faces, beards, and the mirror to choose them in. The Frosk's faces and more hair for women come next. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It includes everything on `main` up to 0.59.2: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
 - **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
 - **Hair by picture.** Nine styles from cropped to long for each people and sex with hair (seven for the Zo man), and the one they came with. Human, Elf, Dwarf and Halfling men have a tenth, thinning on top, for older faces. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk. **Thoom** choose a crest, or none.
-- **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. The Dwarf man's beard can differ from his hair.
+- **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. A beard can differ in colour from the hair.
+- **[Beards](art/looks/beards/README.md)** on the five new faces of the Human, Alder, Halfling, Knott and Dwarf men. Eight are shared, from clean-shaven to the collarbone. [Six more](art/looks/beards/dwarves.jpg) belong to Dwarves alone and reach the belly or the belt. They [swing](art/looks/beards/moving.jpg) when you run. The server refuses a Dwarf's beard on anybody else.
 - **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Thoom** have 15 skins, eight kinds of markings, a colour for those and one for the crest.
 - **Bare skin takes the colour everywhere it shows,** down to the Zo man's open collar and both Zo's shoulders.
 - **Heads.** Thoom men 86% of what they were, both Fen 122%.
@@ -33,15 +34,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **[New faces](art/looks/faces/README.md) are in the mirror**: [sixty](art/looks/faces/all.jpg), five for every body but the Frosk's. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight. The creator on seeing them: "you cooked, as the kids say!!" The Dwarf men and the Minou came after that.
 
-**To judge on the Mac.** Do they belong beside the painted people? Which of the sixty would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
+**To judge on the Mac.** Do they belong beside the painted people? Which of the sixty would you change? Is there a pause when one is picked, or a beard? Do Dour's orange plaits stand out enough from his orange tunic at play size? And should the painted Halfling faces still be offered?
 
-**The Dwarf man's new faces are clean-shaven** until beards, which come later in another session, can be chosen like hair. With his painted face he keeps his beard. All five were worked over twice more on 24 December.
+**The Dwarf man's new faces [arrive bearded](art/looks/beards/arrive.jpg),** each in another of the six. *Recommended, for the creator to change:* Dour the two plaits from the painting, Eager the door knocker, Canny white to the belt, Proud ring-bound, Jovial forked. With his painted face he keeps his painted beard. All five faces were worked over twice more on 24 December.
 
 **The Minou's ten** each bring a coat of their own, which gives way to whatever coat and pattern the player picks. The men have broad jaws, so that men and women can be told apart: the creator's request. A Minou has no hair to choose, so the mirror shows them everything on one page.
 
 **The Frosk keep their painted faces for now.** The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--new-names-for-the-peoples)). Their name has changed in the game, their heads haven't yet. Ten are being built, in three kinds: common frog, bullfrog and horned frog. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
 
-**Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
+**Not in this step.** A barber ashore and villagers using the same colours come after the creator has looked.
 
 [Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
 
