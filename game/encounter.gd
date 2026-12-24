@@ -128,6 +128,8 @@ class Creature:
 	var quarry_place := -1    # what it is hunting, by place
 	var dead_time := 0.0
 	var clock := 0.0
+	var skid := Vector2.ZERO  # what it slides with on snow, and since when
+	var skidded := -1.0
 	var habitat: Vector2
 	var den: Vector2
 	var returning := false
@@ -1239,6 +1241,8 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 		ease = motion.STAIR
 	step *= ease
 	var next := s.point.move_toward(goal,step)
+	if motion.weather!=null and not motion.weather.bare:
+		next = slither(s,goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)
 	for i in s.near:
@@ -1248,6 +1252,24 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 			next = other.point + other.point.direction_to(next)*spacing
 	if next != s.point:
 		s.point = motion.constrain(s.point,next,false)
+
+# A creature on snow wades and slides as travellers do (motion.gd footing). It
+# keeps no speed of its own, so what it slides with is remembered from its last
+# step: SKID seconds of it on bare ice, less on snow. It swings wide of its
+# turns, and runs on a little past whoever steps aside.
+const SKID := .85
+const TICK := 1.0/60
+func slither(s: Creature,goal: Vector2,step: float) -> Vector2:
+	var way := goal-s.point
+	var foot: Array = motion.footing(s.point,way,motion.grade(s.point,way))
+	if not foot:
+		s.skid = Vector2.ZERO
+		return s.point.move_toward(goal,step)
+	var lag: float = SKID*foot[0].y
+	var last: Vector2 = s.skid if roster.clock-s.skidded<.1 else Vector2.ZERO
+	s.skid = way.limit_length(step*foot[0].x).lerp(last,lag/(lag+TICK))
+	s.skidded = roster.clock
+	return s.point+s.skid+foot[1]*TICK
 
 func bite(s: Creature, direction: Vector2,share:=1.0):
 	s.cooldown = s.definition.bite_interval

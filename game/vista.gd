@@ -44,6 +44,14 @@ const BOOM := 13.0
 const GAZE := 6.5
 const PULL := 1.15          # how much further back at full lift
 const EASE := 1.4           # per second
+# On a clear night whoever stands still up here looks a little further up, to
+# the stars (0.59, star_signs.gd): this many degrees, so slowly that it seems to
+# be the traveller's own idea.
+# The lens opens as well, so that the traveller stays on the screen.
+const STARWARD := 8.2
+const LENS := 25.0          # degrees from top to bottom, everywhere else
+const WIDER := 9.0
+const DWELL := 2.5          # seconds of standing still first
 const SINK := 1.0
 const STEP := 48.0
 const HAZE := Color("c3d3da")
@@ -58,6 +66,7 @@ var prominence := 0.0
 var lift := 0.0
 var fall := 0.0             # how far the land ahead drops away, m
 var rested := 0.0           # seconds stood still
+var starward := 0.0         # how far the gaze has gone up to the stars, 0 to 1
 var _seen := Vector2(-1e6,0)
 var far_land: MeshInstance3D
 var _clock := 1.0
@@ -216,13 +225,19 @@ func update(p: Vector2,dt: float):
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))
 	if absf(lift-goal)<.0005:
 		lift = goal
+	var up: bool = lift>.75 and rested>DWELL and coast.get("skies")!=null and coast.skies.signs.worth_a_look()
+	starward = move_toward(starward,1.0 if up else 0.0,dt*(.16 if up else .7))
 	if coast.stream:
 		coast.stream.far = REACH*lift
 
 func boom() -> float:
 	return lerpf(REST,BOOM,eased())
 func gaze() -> float:
-	return lerpf(REST,GAZE,eased())
+	return lerpf(REST,GAZE,eased())-STARWARD*upward()
+func lens() -> float:
+	return LENS+WIDER*upward()
+func upward() -> float:
+	return starward*starward*(3.0-2.0*starward)*lift
 func pull() -> float:
 	return lerpf(1.0,PULL,eased())
 func eased() -> float:

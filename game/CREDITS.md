@@ -186,6 +186,9 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | felling and splitting (tools/felling_sounds.py) |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
+The sounds of rain, a snowstorm and steps in snow are the project's own, made from noise by
+tools/weather_sounds.py. No recording was used.
+
 ## Painted travellers
 
 The hooded traveller (cloaked) is original, made in Blender for this project. The other
@@ -203,6 +206,16 @@ their painted ears).
 | Source | Author | Licence | Used for |
 | --- | --- | --- | --- |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
+
+### New faces · MakeHuman
+
+Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
+attribution. The heads in game/art/painted/faces begin from the hm08 base mesh and shape
+targets of MakeHuman (https://github.com/makehumancommunity/makehuman, commit a8bc2d54ff0a, Data
+Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md). Changes: reshaped
+into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
+triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
+after no real person.
 
 ## Engine
 

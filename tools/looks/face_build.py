@@ -1,0 +1,790 @@
+"""Builds a new head: bones, folds, paint, light, then the small game model.
+
+    MAKEHUMAN=<checkout>/makehuman/data FACES_CACHE=<scratch folder> python3 tools/looks/face_build.py human_m_1 look
+
+Steps: "form" shapes and paints the fine head, "look" also takes quick pictures of it, "bake" lights it into the
+game's picture, "game" writes the model. With no step it does form, bake and game. See docs/art/looks/faces.
+"""
+import json
+import math
+import os
+import sys
+import warnings
+from pathlib import Path
+import time
+
+import bpy
+import cv2
+import numpy as np
+from mathutils import Matrix, Vector
+
+import face_field as F
+import face_men as H
+import face_mesh as M
+import face_paint as K
+import face_shape as S
+from face_bodies import BODIES, body_of
+from face_skin import Surface
+from face_skull import TURN, Skull, axis, flat, ray
+from scipy.spatial import cKDTree
+
+warnings.filterwarnings("ignore")
+T0 = time.time()
+
+
+def say(*a):
+    print("%5.1fs" % (time.time() - T0), *a, flush=True)
+
+
+def bones(name):
+    """The man's coarse shape on the shared quads and his eyeballs, in centimetres from between his eyes."""
+    man = H.MEN[name]
+    v = M.canon(S.compose(man))
+    L = M.build()
+    c = L["canon"]
+    p = v[L["use"]].copy()
+    for at, wide, way in man.get("push", []):
+        for side in ((1, -1) if at[0] else (1,)):
+            q = np.array([at[0] * side, at[1], at[2]])
+            w = np.exp(-((c - q) ** 2).sum(1) / wide ** 2)
+            p += w[:, None] * np.array([way[0] * side, way[1], way[2]])
+    # The crown a little lower, as the painted people have it, and a neck that fits inside the collar.
+    p[:, 1] -= .55 * np.exp(-((c - [0, 10.5, -6]) ** 2).sum(1) / 5.5 ** 2)
+    low = F.step(-c[:, 1], 10.5, 14)
+    wide = 6.7 + 2.4 * F.step(-c[:, 1], 14.5, 20) * F.step(c[:, 2], -12, -7)
+    x, z = wide * np.tanh(p[:, 0] / wide * 1.08), np.maximum(p[:, 2], -14.6 + .4 * np.tanh(p[:, 2] + 14.6))
+    p[:, 0] += (x - p[:, 0]) * low
+    p[:, 2] += (z - p[:, 2]) * low
+    p[:, 2] += 1.9 * F.step(-c[:, 1], 14.5, 20) * np.exp(-(p[:, 0] / 4.5) ** 2) * F.step(c[:, 2], -9, -5)     # breastbone
+    hem = F.step(-c[:, 1], 21.2, 23.5) * F.step(c[:, 2], -9, -6)        # tucked down behind the cloth
+    p[:, 1] -= 3.0 * hem
+    p[:, 2] -= .8 * hem
+    return p, M.eyes(v)
+
+
+def ears(c):
+    """How far each place on the average man is from the nearer ear, in centimetres; 0 on the ear itself."""
+    L = M.build()
+    e = np.zeros(20000)
+    for side in "lr":
+        i, d = S.target("ears/%s-ear-wing-incr" % side)
+        e[i] = np.linalg.norm(d, axis=1)
+    on = (e[L["use"]] > .012).astype(float)
+    whole = F.fine(np.c_[on, on * 0, on * 0], "ears")[0][:, 0]        # the same quads, finely divided
+    fine = F.fine(L["canon"], "canon")[0]
+    return cKDTree(fine[whole > .98]).query(c, distance_upper_bound=4, workers=-1)[0].clip(0, 4)
+
+
+def to_game(name, p, s):
+    return p * s * np.array([-1, 1, -1.]) + np.array(BODIES[body_of(name)]["eyes"])
+
+
+def seat(name, p, c, s):
+    """Gives the head the skull and ears' place its body's hair is cut for. Returns the places and, for each,
+    how many centimetres it is inside the hairline."""
+    skull = Skull(body_of(name))
+    g = to_game(name, p, s)
+    az, rho, r = flat(g, skull.C)
+    d = skull.inside(az, rho)
+    ear = ears(c)
+    # Whole under the hair, fading out over the brow, the temples and the nape.
+    w = F.step(d, -2.6, .2)
+    o, way = ray(az, rho, skull.C)
+    want = skull.radius(az, rho) - .0004
+    move = way * ((want - r) * w)[:, None]
+    # An ear is one piece: it goes with the skin round it, and slides to where the hair leaves room for it.
+    stays = 1 - F.step(ear, .0, 1.1)
+    for side in (-1, 1):
+        mine = np.sign(g[:, 0] - skull.C[0]) == side
+        ring = mine & (ear > .25) & (ear < 1.0)
+        lobe = mine & (ear < .05)
+        whole = move[ring].mean(0)
+        at = g[lobe].mean(0) + whole
+        goal = axis(np.array([skull.C[1] + TURN - skull.ear[1]]), skull.C)[0]
+        rr = np.hypot(at[0] - goal[0], at[2] - goal[2])
+        turn = np.radians(skull.ear[0] + EAR_BACK)
+        goal = goal + rr * np.array([np.sin(turn) * side, 0, -np.cos(turn)])
+        slide = np.clip(goal - at, -.012, .012) * [0, 1, 1]
+        print("ear moves in %.1f mm, slides %.1f up, %.1f back" % (-whole[0] * side * 1000, slide[1] * 1000, slide[2] * 1000))
+        move[mine] = (move * (1 - stays[:, None]) + (whole + slide) * stays[:, None])[mine]
+    g2 = g + move
+    back = (g2 - np.array(BODIES[body_of(name)]["eyes"])) / (s * np.array([-1, 1, -1.]))
+    az, rho, _ = flat(g2, skull.C)
+    return back, skull.inside(az, rho)
+
+
+EAR_BACK = 6        # the middle of an ear lies this many degrees behind its root
+
+
+def shut(p, c, more=.03):
+    """Brings the lips together. MakeHuman leaves them a little apart."""
+    line, up, low = H.lip_edges(c[:, 0])
+    lip = (np.abs(c[:, 0]) < 2.45) & (c[:, 2] > .4) & (c[:, 1] < up + .4) & (c[:, 1] > low - .4)
+    above = c[:, 1] > -7.215 + .0 * line
+    bins = np.linspace(p[lip, 0].min(), p[lip, 0].max(), 41)
+    mid, top, bot = (bins[1:] + bins[:-1]) / 2, np.full(40, np.nan), np.full(40, np.nan)
+    SEEN = .55
+    for i in range(40):
+        m = lip & (p[:, 0] >= bins[i]) & (p[:, 0] < bins[i + 1])
+        if (m & above).any() and (m & ~above).any():
+            # Only what can be seen from in front: the lips also turn inward behind this.
+            u, l = p[m & above], p[m & ~above]
+            top[i], bot[i] = u[u[:, 2] > u[:, 2].max() - SEEN, 1].min(), l[l[:, 2] > l[:, 2].max() - SEEN, 1].max()
+    ok = np.isfinite(top)
+    from scipy.ndimage import gaussian_filter1d
+    top, bot = (gaussian_filter1d(np.interp(mid, mid[ok], v[ok]), 1.2) for v in (top, bot))
+    gap, meet = np.interp(p[:, 0], mid, top - bot), np.interp(p[:, 0], mid, (top + bot) / 2)
+    print("lips were %.3f cm apart" % (top - bot)[5:-5].mean())
+    w = np.exp(-((p[:, 1] - meet) / .55) ** 2) * (np.abs(c[:, 0]) < 3) * (c[:, 2] > .2) * F.step(np.abs(rim((0, -7.2, 2.4), 3.2)[:, 0]).max() - np.abs(c[:, 0]), .02, .40)
+    out = p.copy()
+    out[:, 1] += np.where(above, -1, 1) * w * np.maximum(gap / 2 + more, 0)
+    return out
+
+
+def rim(at, reach):
+    """The open edge of the mesh round one place, in order."""
+    L = M.build()
+    q, c = L["quads"], L["canon"]
+    e = np.sort(np.concatenate([q[:, [i, (i + 1) % 4]] for i in range(4)]), 1)
+    e, n = np.unique(e, axis=0, return_counts=True)
+    e = e[n == 1]
+    e = e[np.linalg.norm(c[e[:, 0]] - at, axis=1) < reach]
+    near = {}
+    for a, b in e:
+        near.setdefault(a, []).append(b), near.setdefault(b, []).append(a)
+    ring, last = [e[0, 0]], None
+    while len(ring) < len(near):
+        go = [x for x in near[ring[-1]] if x != last]
+        last = ring[-1]
+        ring.append(go[0])
+    return c[ring]
+
+
+def rims():
+    """Where the skin turns in to each eyeball on the average man, his left eye first."""
+    return [rim((2.93 * side, 0, .5), 2.2) for side in (1, -1)]
+
+
+def form(name):
+    L = M.build()
+    cf, q, uv = F.fine(L["canon"], "canon")
+    nf = F.normals(cf, q)
+    dots = F.Dots(q, uv)
+    c = dots.of(cf)
+    surface = Surface(cf, nf)
+    say("surface")
+    lines = H.folds(name, surface)
+    coarse, eyes = bones(name)
+    p, _, _ = F.fine(coarse)
+    p = shut(p, cf, H.MEN[name].get("shut", .03))
+    size = scale_of(name, p, cf)
+    p, into = seat(name, p, cf, size)
+    into_v = into
+    h, _ = H.sculpt(name, lines, cf)
+    h = h * (1 - .85 * F.step(into, -.8, .6))        # hair lies on a smooth skull
+    p = p + F.normals(p, q) * h[:, None]
+    say("sculpted")
+    _, d = H.sculpt(name, lines, c)
+    skin = K.paint(name, c, d)
+    skin = K.lids(name, skin, c, rims())
+    skin = K.inside(skin, c, rim((0, -7.2, 2.4), 3.2))
+    skin = K.shadow_of_beard(name, skin, c)
+    into = dots.of(into)
+    skin = K.scalp(name, skin, c, into)
+    r = np.random.default_rng(7)
+    hairs = K.Hairs(dots, c)
+    K.stubble(name, surface, hairs, c, r)
+    K.brows(name, surface, hairs, r)
+    K.lashes(name, surface, hairs, rims(), r)
+    say("hairs")
+    relief = H.grain(name, c, d) + 0
+    pic = dots.picture(skin.astype(np.float32))
+    a = hairs.a[..., None]
+    # Hair is composited over the skin; its colour buffer is already premultiplied along the strokes.
+    pic = pic * (1 - a) + hairs.rgb
+    height = dots.picture(relief.astype(np.float32)) + hairs.h
+    # What the light may do: lips and lids are moist, brows are matt.
+    on, s, _ = H.lips(c)
+    gloss = np.full(len(c), .43)
+    gloss += -.16 * on - .10 * H.ellipse(c, (0, -3.8, 3.4), (1.6, 1.6, 2), False) - .06 * H.ellipse(c, (0, 4.0), (3, 2), False) * H.front(c) + .10 * F.step(-6 - c[:, 1], 0, 3)
+    gloss = dots.picture(gloss.astype(np.float32)) + .2 * hairs.a
+    out = M.CACHE / name
+    out.mkdir(exist_ok=True)
+    np.savez(out / "form.npz", p=p, q=q, uv=uv, eye=np.array([[*e[0], e[1]] for e in eyes]), scale=size, into=into_v)
+    cv2.imwrite(str(out / "skin.png"), (np.clip(pic, 0, 1)[..., ::-1] * 65535).astype(np.uint16))
+    cv2.imwrite(str(out / "height.png"), (np.clip(height / .1 + .5, 0, 1) * 65535).astype(np.uint16))
+    # What the barber may change (painted_guise.gdshader): red hair, green skin; the eyes are added later.
+    inner = K.inside(np.zeros((len(c), 3)), c, rim((0, -7.2, 2.4), 3.2)).max(1) > .05
+    hair = np.clip(hairs.a * 1.15, 0, 1)
+    flesh = dots.picture((1 - inner).astype(np.float32)) * (1 - hair)
+    cv2.imwrite(str(out / "parts.png"), (np.dstack([np.zeros_like(hair), flesh, hair]) * 255 + .5).astype(np.uint8))
+    cv2.imwrite(str(out / "gloss.png"), (np.clip(gloss, 0, 1) * 65535).astype(np.uint16))
+    say("form done")
+
+
+# ---- eyes --------------------------------------------------------------------------------------------------------
+IRIS = {"human_m_1": ((.20, .105, .055), (.36, .20, .10)), "human_m_2": ((.155, .085, .05), (.30, .175, .10)), "human_m_3": ((.17, .225, .25), (.40, .47, .47))}
+WHITE = {"human_m_1": (.66, .59, .52), "human_m_2": (.70, .65, .58), "human_m_3": (.71, .65, .59)}
+IRIS_R = .64
+
+
+def eye_picture(name, n=512, half=1.45):
+    """One eye seen from in front, `half` centimetres to each edge."""
+    y, x = np.mgrid[0:n, 0:n]
+    x, y = (x + .5) / n * 2 * half - half, half - (y + .5) / n * 2 * half
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    g = np.random.default_rng(4)
+    old = H.MEN[name].get("age", 0)
+    white = np.array(WHITE[name])[None, None] * np.ones((n, n, 1))
+    # Whites are never white: yellow and pink toward the corners, with threads of blood.
+    red = F.step(np.abs(x), .75, 1.35)[..., None]
+    white = white * (1 - red * np.array([.06, .24, .26]))
+    q = np.stack([x, y, x * 0], -1).reshape(-1, 3)
+    vein = np.abs(F.noise(q * [1, 2.2, 1], .34, 9, 3)).reshape(n, n)
+    white *= 1 - (.30 * F.bump(vein, .05) * F.step(np.abs(x), .65, 1.2))[..., None] * np.array([.1, 1, 1])
+    dark, light = (np.array(v) for v in IRIS[name])
+    t = r / IRIS_R
+    ray = F.noise(np.stack([np.cos(a) * 3, np.sin(a) * 3, t * .35], -1).reshape(-1, 3), .32, 12, 3).reshape(n, n)
+    # Light gathers in the lower half of an iris, opposite the window it reflects.
+    pool = np.clip(.5 - .55 * y / IRIS_R + .25 * x / IRIS_R, 0, 1)
+    m = np.clip(.25 + .65 * pool + .38 * ray, 0, 1)[..., None]
+    iris = dark + (light - dark) * m
+    iris = iris * (1 - .72 * F.step(t, .74, 1.0))[..., None]
+    iris = iris * (1 - .35 * F.bump(t - .42, .1))[..., None]
+    if old > .8:    # the pale ring of age
+        iris = iris + (np.array([.62, .68, .68]) - iris) * (.45 * F.bump(t - .93, .09))[..., None]
+    pupil = 1 - F.step(t, .36, .43)
+    iris = iris * (1 - pupil)[..., None] + .012 * pupil[..., None]
+    w = 1 - F.step(t, .955, 1.05)
+    return white * (1 - w[..., None]) + iris * w[..., None]
+
+
+def ball(centre, radius, rings=5, spokes=14, half=1.45):
+    """The front of an eyeball as a small dome, with its picture places (0..1 across the eye picture)."""
+    v, t, f = [(0, 0, 1.)], [(.5, .5)], []
+    for i in range(1, rings + 1):
+        ang = math.radians(66) * (i / rings)
+        for j in range(spokes):
+            b = 2 * math.pi * j / spokes
+            v.append((math.sin(ang) * math.cos(b), math.sin(ang) * math.sin(b), math.cos(ang)))
+            t.append((.5 + v[-1][0] * radius / 2 / half, .5 + v[-1][1] * radius / 2 / half))
+    for j in range(spokes):
+        f.append((0, 1 + j, 1 + (j + 1) % spokes))
+        for i in range(rings - 1):
+            a, b = 1 + i * spokes + j, 1 + i * spokes + (j + 1) % spokes
+            f += [(a, a + spokes, b + spokes), (a, b + spokes, b)]
+    return np.array(v) * radius + centre, np.array(t), np.array(f)
+
+
+# ---- a small studio ----------------------------------------------------------------------------------------------
+def studio(samples=24):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"
+    s.cycles.device = "CPU"
+    s.cycles.samples = samples
+    s.cycles.use_denoising = True
+    s.view_settings.view_transform = "Standard"
+    w = bpy.data.worlds.new("w")
+    s.world = w
+    w.use_nodes = True
+    n = w.node_tree.nodes["Background"]
+    n.inputs[0].default_value = (.74, .67, .60, 1)
+    n.inputs[1].default_value = .30
+
+    def lamp(at, size, power, colour):
+        l = bpy.data.lights.new("l", "AREA")
+        l.size, l.energy, l.color = size, power, colour
+        o = bpy.data.objects.new("l", l)
+        o.location = at
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = (Vector((0, -.03, 0)) - Vector(at)).to_track_quat("-Z", "Y")
+        s.collection.objects.link(o)
+    lamp((-.85, .95, .85), .36, 27, (1, .87, .72))
+    lamp((1.1, .2, .7), .9, 3.0, (1, .90, .80))
+    lamp((.2, .6, -1.2), .8, 5, (1, .90, .80))
+    return s
+
+
+def solid(name, v, f, uv=None):
+    m = bpy.data.meshes.new(name)
+    m.from_pydata((v * .01).tolist(), [], f.tolist())
+    if uv is not None:
+        m.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.astype(np.float32).ravel())
+    m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool))
+    o = bpy.data.objects.new(name, m)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def picture(path, data=False):
+    i = bpy.data.images.load(str(path))
+    i.colorspace_settings.name = "Non-Color" if data else "sRGB"
+    return i
+
+
+def fine_head(name):
+    """The painted fine head with living skin, and his eyes, in the studio."""
+    z = np.load(M.CACHE / name / "form.npz")
+    o = solid("head", z["p"], z["q"], z["uv"])
+    m = bpy.data.materials.new("skin")
+    m.use_nodes = True
+    t, l = m.node_tree.nodes, m.node_tree.links
+    b = t["Principled BSDF"]
+
+    def tex(file, data):
+        n = t.new("ShaderNodeTexImage")
+        n.image = picture(M.CACHE / name / file, data)
+        return n
+    l.new(tex("skin.png", False).outputs[0], b.inputs["Base Color"])
+    l.new(tex("gloss.png", True).outputs[0], b.inputs["Roughness"])
+    bump = t.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = .001
+    bump.inputs["Strength"].default_value = .8
+    l.new(tex("height.png", True).outputs[0], bump.inputs["Height"])
+    l.new(bump.outputs[0], b.inputs["Normal"])
+    b.inputs["Subsurface Weight"].default_value = 1
+    b.inputs["Subsurface Radius"].default_value = (1, .32, .16)
+    b.inputs["Subsurface Scale"].default_value = .0035 if name != "human_m_1" else .0028
+    b.inputs["Specular IOR Level"].default_value = .5
+    o.data.materials.append(m)
+    pic = eye_picture(name)
+    cv2.imwrite(str(M.CACHE / name / "eye.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255).astype(np.uint8))
+    em = bpy.data.materials.new("eye")
+    em.use_nodes = True
+    n = em.node_tree.nodes.new("ShaderNodeTexImage")
+    n.image = picture(M.CACHE / name / "eye.png")
+    e = em.node_tree.nodes["Principled BSDF"]
+    em.node_tree.links.new(n.outputs[0], e.inputs["Base Color"])
+    e.inputs["Roughness"].default_value = .06
+    balls = []
+    for at in z["eye"]:
+        v, uv, f = ball(at[:3], at[3], 16, 40)
+        x = solid("ball", v, f, uv[f])
+        x.data.materials.append(em)
+        balls.append(x)
+    return o, balls
+
+
+def shoot(path, turn, pitch=0, size=640, at=(0, -1.5, -4), wide=.30):
+    s = bpy.context.scene
+    if not s.camera:
+        o = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
+        s.collection.objects.link(o)
+        s.camera = o
+    s.camera.data.lens = 36 / wide * 1.5
+    t, p = math.radians(turn), math.radians(pitch)
+    d = Vector((math.sin(t) * math.cos(p), math.sin(p), math.cos(t) * math.cos(p)))
+    s.camera.location = Vector(at) * .01 + d * 1.5
+    s.camera.rotation_mode = "QUATERNION"
+    x = Vector((0, 1, 0)).cross(d).normalized()
+    s.camera.rotation_quaternion = Matrix((x, d.cross(x), d)).transposed().to_quaternion()
+    s.render.resolution_x = s.render.resolution_y = size
+    s.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+
+
+def look(name, size=520, turns=((0, 0), (-38, 0)), samples=10):
+    studio(samples)
+    fine_head(name)
+    out = []
+    for i, (a, b) in enumerate(turns):
+        f = M.CACHE / name / ("look%d.png" % i)
+        shoot(f, a, b, size)
+        out.append(cv2.imread(str(f)))
+    cv2.imwrite(str(M.CACHE / name / "look.png"), np.concatenate(out, 1))
+    say("looked")
+
+
+# ---- light into the picture --------------------------------------------------------------------------------------
+PAGE = 1024
+EYES_AT = ((.744, .074), (.256, .074))      # his left eye, his right; middle of each patch, v upward
+EYE_HALF = .068
+MOUTH_AT = (.5, .02)                         # a dark dab for the inside of the mouth
+
+
+def bake(name, samples=int(os.environ.get("FACES_SAMPLES", 40))):
+    s = studio(samples)
+    s.cycles.use_denoising = False
+    head, balls = fine_head(name)
+    s.render.bake.margin = 0
+    s.render.bake.use_clear = False
+    img = bpy.data.images.new("lit", PAGE, PAGE, float_buffer=True)
+    img.colorspace_settings.name = "Non-Color"
+    for ob in [head] + balls:
+        for m in ob.data.materials:
+            t = m.node_tree.nodes.get("lit") or m.node_tree.nodes.new("ShaderNodeTexImage")
+            t.name, t.image = "lit", img
+            m.node_tree.nodes.active = t
+    for i, ob in enumerate(balls):
+        ob.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
+        uv = np.zeros(len(ob.data.loops) * 2, np.float32)
+        ob.data.uv_layers[0].data.foreach_get("uv", uv)
+        uv = (uv.reshape(-1, 2) - .5) * 2 * EYE_HALF + EYES_AT[i]
+        l = ob.data.uv_layers.new(name="page")
+        l.data.foreach_set("uv", uv.astype(np.float32).ravel())
+        ob.data.uv_layers.active = l
+        ob.data.uv_layers["UVMap"].active_render = True
+    for ob in [head] + balls:
+        bpy.ops.object.select_all(action="DESELECT")
+        ob.select_set(True)
+        bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.bake(type="COMBINED", margin=0, use_clear=False)
+    out = np.zeros(PAGE * PAGE * 4, np.float32)
+    img.pixels.foreach_get(out)
+    np.save(M.CACHE / name / "lit.npy", out.reshape(PAGE, PAGE, 4)[::-1])
+    say("lit")
+
+
+def to_light(c):
+    return np.where(c <= .04045, c / 12.92, ((np.maximum(c, 0) + .055) / 1.055) ** 2.4)
+
+
+def to_picture(c):
+    c = np.clip(c, 0, 1)
+    return np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
+
+
+def brushed(c, radius=3, sharp=9):
+    """Kuwahara's filter in eight soft wedges: each dot takes the calmest neighbouring dab of colour."""
+    n = radius * 2 + 1
+    y, x = np.mgrid[-radius:radius + 1, -radius:radius + 1].astype(np.float32)
+    r = np.hypot(x, y)
+    disc = np.exp(-(r / (radius * .62)) ** 2 / 1.2) * (r <= radius + .3)
+    top, low = 0, 0
+    for k in range(8):
+        ang = np.arctan2(y, x) - k * np.pi / 4
+        w = np.exp(-(np.abs((ang + np.pi) % (2 * np.pi) - np.pi) / .52) ** 2) + (r < .5)
+        w = (disc * w).astype(np.float32)
+        w /= w.sum()
+        m = cv2.filter2D(c, -1, w, borderType=cv2.BORDER_REPLICATE)
+        v = np.maximum(cv2.filter2D(c * c, -1, w, borderType=cv2.BORDER_REPLICATE) - m * m, 0).sum(2)
+        q = 1 / (1 + (np.sqrt(v) * 255 / 4) ** (sharp / 2))
+        top, low = top + m * q[..., None], low + q[..., None]
+    return top / low
+
+
+def on_eyes():
+    y, x = np.mgrid[0:PAGE, 0:PAGE]
+    u, v = (x + .5) / PAGE, 1 - (y + .5) / PAGE
+    return np.any([(np.abs(u - a) < EYE_HALF + .002) & (np.abs(v - b) < EYE_HALF + .002) for a, b in EYES_AT], 0)
+
+
+def painted(pic):
+    """Broad strokes first, finer ones over them, and only a little of the skin's own grain left on top."""
+    broad = brushed(pic, 6, 10)
+    fine = brushed(pic, 3, 9)
+    # Finer work where there is something to draw: eyes, brows, lips, folds.
+    g = cv2.cvtColor(np.clip(pic, 0, 1).astype(np.float32), cv2.COLOR_RGB2GRAY)
+    busy = cv2.GaussianBlur(np.abs(cv2.GaussianBlur(g, (0, 0), 1.2) - cv2.GaussianBlur(g, (0, 0), 5)), (0, 0), 4)
+    w = F.step(busy, .008, .030)[..., None]
+    out = broad * (1 - w) + fine * w
+    return out * (.86 - .10 * w) + pic * (.14 + .10 * w)
+
+
+def spread(pic, hit):
+    from scipy.ndimage import distance_transform_edt
+    i = distance_transform_edt(~hit, return_distances=False, return_indices=True)
+    return pic[i[0], i[1]]
+
+
+# How bright each man's cheek and brow should be in the picture, and how hard the painted light falls.
+FACE = {"human_m_1": .40, "human_m_2": .53, "human_m_3": .56}
+
+
+def eye_page(name, ex, ey):
+    """The unlit eye at places given in centimetres from its middle."""
+    pic = cv2.imread(str(M.CACHE / name / "eye.png"))[..., ::-1].astype(np.float32) / 255
+    n = pic.shape[0]
+    a = ((ex / 1.45 + 1) / 2 * n - .5).astype(np.float32)
+    b = ((1 - ey / 1.45) / 2 * n - .5).astype(np.float32)
+    return to_light(cv2.remap(pic, a, b, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))
+
+
+# The painted people keep their colour in the shadows. Red and yellow (Lab a, b) each man should have in the dark,
+# middle and light parts of his face; the painted man's own are (15, 21), (18, 25), (18, 24).
+WARM = {"human_m_1": ((14, 18), (18, 24), (18, 25)), "human_m_2": ((16, 22), (19, 28), (18, 29)), "human_m_3": ((19, 21), (20, 26), (17, 26))}
+
+
+def grade(name, pic, face, hit):
+    """Bring the colour to the painted people's warmth and give the forms their bite."""
+    lab = cv2.cvtColor(np.clip(spread(pic, hit), 0, 1), cv2.COLOR_RGB2LAB)
+    L = lab[..., 0]
+    v = L[face]
+    cuts = np.percentile(v, [0, 25, 38, 62, 80, 99])
+    at, move = [], []
+    for (a, b), want in zip(((0, 1), (2, 3), (4, 5)), WARM[name]):
+        m = face & (L >= cuts[a]) & (L <= cuts[b])
+        at.append(np.median(L[m])), move.append(np.array(want) - np.median(lab[m][:, 1:], 0))
+    print("colour moves", np.round(move, 1).tolist())
+    for i in (0, 1):
+        lab[..., i + 1] += np.interp(L, at, [m[i] for m in move]) * F.step(L, 3, 14)
+    # Clarity: broad forms first, then the fine edges.
+    for wide, much in ((24, .50), (7, .30)):
+        lab[..., 0] += much * np.clip(L - cv2.GaussianBlur(L, (0, 0), wide), -8, 14)
+    return np.clip(cv2.cvtColor(lab.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)
+
+
+def finish(name):
+    """The game's colour picture: calm the grain, set the brightness, brush it, and light the eyes."""
+    z = M.build()
+    d = F.Dots(*F.fine(z["canon"], "canon")[1:], PAGE)
+    c = d.of(F.fine(z["canon"], "canon")[0])
+    skin = cv2.imread(str(M.CACHE / name / "skin.png"), -1)[..., ::-1].astype(np.float32) / 65535
+    skin = to_light(cv2.resize(skin, (PAGE, PAGE), interpolation=cv2.INTER_AREA)).astype(np.float32)
+    lit = np.load(M.CACHE / name / "lit.npy")[..., :3].astype(np.float32)
+    light = np.minimum(lit / np.maximum(skin, .004), 6)
+    light = spread(light, d.hit)
+    # Light through thin skin is red, but not a lamp.
+    g = light[..., 1:2]
+    light[..., 0:1] = np.minimum(light[..., 0:1], g * 1.45 + .06)
+    light = np.minimum(light, 2.6 * np.median(light[d.hit], 0))
+    for _ in range(3):
+        light = cv2.bilateralFilter(light, 9, .20, 2.8)
+    light = .7 * light + .3 * cv2.GaussianBlur(light, (0, 0), 2)
+    where = d.picture((((np.abs(c[:, 0]) < 4) & (c[:, 1] > -5) & (c[:, 1] < 6) & (c[:, 2] > 0))[:, None]).astype(np.float32), False)[..., 0] > .5
+    pic = skin * light
+    now = np.median(to_picture(pic[where]) @ [.299, .587, .114])
+    gain = to_light(np.float32(FACE[name])) / to_light(np.float32(now))
+    print("%s: face %.3f, gain %.2f" % (name, now, gain))
+    pic = to_picture(pic * gain).astype(np.float32)
+    pic = grade(name, pic, where, d.hit)
+    pic = painted(pic)
+    # The eyes: their own light, then the glints that make them alive.
+    y, x = np.mgrid[0:PAGE, 0:PAGE]
+    u, v = (x + .5) / PAGE, 1 - (y + .5) / PAGE
+    for i, (a, b) in enumerate(EYES_AT):
+        ex, ey = (u - a) / EYE_HALF * 1.45, (v - b) / EYE_HALF * 1.45
+        m = (np.abs(ex) < 1.5) & (np.abs(ey) < 1.5)
+        e = to_picture(lit * gain * 1.0)
+        bare = to_picture(eye_page(name, ex, ey) * gain)
+        e = np.maximum(e, bare * .30)
+        e = cv2.bilateralFilter(e.astype(np.float32), 5, .08, 1.2)
+        e = e * (1 - .55 * F.step(ey, GLINT[name] - .12, GLINT[name] + .22))[..., None]        # the lid's shadow
+        q = np.exp(-(((ex + .20) / .085) ** 2 + ((ey - GLINT[name]) / .075) ** 2) ** 2)
+        q2 = .22 * np.exp(-(((ex - .24) / .12) ** 2 + ((ey + .27) / .07) ** 2))
+        wet = .16 * np.exp(-((ey + .46 + .05 * ex * ex) / .045) ** 2) * (np.abs(ex) < .8)
+        for w, col in ((q * .93, (1, .97, .91)), (q2, (.8, .78, .74)), (wet, (.9, .8, .75))):
+            e = e + (np.array(col) - e) * w[..., None]
+        pic[m] = e[m]
+    pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
+    dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
+    pic[dab] = np.array([.33, .15, .12]) * (.8 if name == "human_m_1" else 1)
+    cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
+    parts = cv2.resize(cv2.imread(str(M.CACHE / name / "parts.png")), (PAGE, PAGE), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255
+    on = on_eyes()
+    parts[on] = 0
+    iris = np.zeros((PAGE, PAGE), np.float32)
+    for a, b in EYES_AT:
+        rr = np.hypot(u - a, v - b) / EYE_HALF * 1.45
+        iris = np.maximum(iris, F.step(IRIS_R * 1.04 - rr, 0, .06) * F.step(rr, IRIS_R * .36, IRIS_R * .46))
+    glint = F.step(pic.max(2), .62, .80)
+    parts[..., 2] = np.where(on, iris * (1 - glint), 0)
+    cv2.imwrite(str(M.CACHE / name / "look.png"), (parts[..., ::-1] * 255 + .5).astype(np.uint8))
+    face = where & (parts[..., 1] > .9)
+    tone = lambda m: [round(float(x), 4) for x in np.median(pic[m], 0)]
+    brow = parts[..., 0] > .8
+    was = {"hair": tone(brow), "skin": tone(face), "eyes": tone((parts[..., 2] > .8) & (pic.max(2) > .08))}
+    (M.CACHE / name / "was.json").write_text(json.dumps(was))
+    print(name, "as painted", was)
+    say("finished")
+
+
+GLINT = {"human_m_1": -.06, "human_m_2": -.04, "human_m_3": -.14}
+
+
+# ---- the game's model ---------------------------------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "game/art/painted/faces"
+BUDGET = 4150                       # skin triangles, before the eyes
+
+
+def small(name):
+    """The fine head brought down to the budget: places, triangles, picture corners."""
+    L = M.build()
+    z = np.load(M.CACHE / name / "form.npz")
+    n = len(L["canon"])
+    p, c, q = z["p"][:n], L["canon"], L["quads"]        # subdivision keeps the first vertices first
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    me = bpy.data.meshes.new("low")
+    me.from_pydata(p.tolist(), [], q.tolist())
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", L["uv"].astype(np.float32).ravel())
+    ob = bpy.data.objects.new("low", me)
+    bpy.context.scene.collection.objects.link(ob)
+    x, y, zz = c.T
+    a = np.abs(x)
+    # What must stay sharp: lids, lips, nose, and the edges of the picture's patches.
+    keep = .30 * np.exp(-((a - 3.1) ** 2 / 3 + (y ** 2) / 1.6)) * (zz > -1)
+    keep += .22 * np.exp(-(x ** 2 / 7 + (y + 7.2) ** 2 / 2)) * (zz > 0) + .18 * np.exp(-(x ** 2 / 4 + (y + 4) ** 2 / 3)) * (zz > 0)
+    keep += .06 * (zz > -2) + .02
+    ear = np.zeros(20000)
+    for side in "lr":
+        i, d = S.target("ears/%s-ear-wing-incr" % side)
+        ear[i] = np.linalg.norm(d, axis=1)
+    keep = np.where(ear[L["use"]] > .012, .035, keep)
+    uv = L["uv"].reshape(-1, 2).round(5)
+    corner = np.unique(np.c_[q.ravel(), uv], axis=0)
+    ids, count = np.unique(corner[:, 0].astype(int), return_counts=True)
+    keep[ids[count > 1]] = 1
+    e = np.sort(np.concatenate([q[:, [i, (i + 1) % 4]] for i in range(4)]), 1)
+    e, count = np.unique(e, axis=0, return_counts=True)
+    keep[np.unique(e[count == 1])] = np.maximum(keep[np.unique(e[count == 1])], .5)
+    g = ob.vertex_groups.new(name="free")
+    for i, w in enumerate(np.clip(keep, 0, 1)):
+        g.add([i], float(w), "REPLACE")
+    t = ob.modifiers.new("t", "TRIANGULATE")
+    t.quad_method = "SHORTEST_DIAGONAL"
+    d = ob.modifiers.new("d", "DECIMATE")
+    d.ratio = BUDGET / (2 * len(q))
+    d.vertex_group, d.vertex_group_factor, d.invert_vertex_group = "free", 6, True
+    ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    v = np.zeros(len(ev.vertices) * 3)
+    ev.vertices.foreach_get("co", v)
+    f = np.zeros(len(ev.loops), int)
+    ev.loops.foreach_get("vertex_index", f)
+    uv = np.zeros(len(ev.loops) * 2)
+    ev.uv_layers[0].data.foreach_get("uv", uv)
+    return v.reshape(-1, 3), f.reshape(-1, 3), uv.reshape(-1, 3, 2), z["eye"]
+
+
+def tangents(v, f, uv, normal):
+    """Blender's own tangents for each corner, given smooth normals at the vertices."""
+    me = bpy.data.meshes.new("t")
+    me.from_pydata(v.tolist(), [], f.tolist())
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.astype(np.float32).ravel())
+    me.normals_split_custom_set_from_vertices(normal.tolist())
+    me.calc_tangents()
+    t, s, n = np.zeros(len(f) * 9), np.zeros(len(f) * 3), np.zeros(len(f) * 9)
+    me.loops.foreach_get("tangent", t), me.loops.foreach_get("bitangent_sign", s), me.loops.foreach_get("normal", n)
+    return np.c_[t.reshape(-1, 3), s].reshape(-1, 3, 4), n.reshape(-1, 3, 3)
+
+
+def smooth_normals(v, f):
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    out = np.zeros_like(v)
+    for i in range(3):
+        for a in range(3):
+            out[:, a] += np.bincount(f[:, i], n[:, a], len(v))
+    return out / np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
+
+
+def game(name):
+    from face_glb import write
+    v, f, uv, eye = small(name)
+    say("%d skin triangles" % len(f))
+    # The relief: the fine head's own shape, as the small one needs it told.
+    z = np.load(M.CACHE / name / "form.npz")
+    fine_n = F.normals(z["p"], z["q"])
+    dots = F.Dots(z["q"], z["uv"], PAGE)
+    n = dots.of(fine_n)
+    h = cv2.imread(str(M.CACHE / name / "height.png"), -1).astype(np.float32) / 65535 * .1
+    h = cv2.resize(h, (PAGE, PAGE), interpolation=cv2.INTER_AREA)
+    at = dots.picture(dots.of(z["p"]).astype(np.float32))
+    gx, gy = np.gradient(at, axis=1), np.gradient(at, axis=0)
+    hx, hy = np.gradient(h, axis=1), np.gradient(h, axis=0)
+    gx, gy, hx, hy = (dots.take(k) for k in (gx, gy, hx, hy))
+    a, b, c = (gx * gx).sum(1), (gx * gy).sum(1), (gy * gy).sum(1)
+    det = np.maximum(a * c - b * b, 1e-10)
+    slope = ((c * hx - b * hy) / det)[:, None] * gx + ((a * hy - b * hx) / det)[:, None] * gy
+    n = n - np.clip(slope, -.6, .6) * .8
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    world = dots.picture(n.astype(np.float32))
+    flat = smooth_normals(v, f)
+    tan, nor = tangents(v, f, uv, flat)
+    q = np.arange(len(f) * 3).reshape(-1, 3)
+
+    class Low(F.Dots):
+        def __init__(self):
+            t = uv.copy()
+            t[..., 1] = 1 - t[..., 1]
+            tri = np.full((PAGE, PAGE), -1, np.int32)
+            wa, wb = np.zeros((PAGE, PAGE), np.float32), np.zeros((PAGE, PAGE), np.float32)
+            F._raster(t * PAGE, PAGE, tri, wa, wb)
+            self.size, self.hit = PAGE, tri >= 0
+            self.y, self.x = np.nonzero(self.hit)
+            self.v = q[tri[self.hit]]
+            b1, c1 = wa[self.hit], wb[self.hit]
+            self.w = np.stack([1 - b1 - c1, b1, c1], 1)
+    low = Low()
+    N, T, sgn = low.of(nor.reshape(-1, 3)), low.of(tan.reshape(-1, 4)[:, :3]), tan.reshape(-1, 4)[low.v[:, 0], 3]
+    B = np.cross(N, T) * sgn[:, None]
+    want = low.take(world)
+    r = np.stack([(want * T).sum(1), (want * B).sum(1), (want * N).sum(1)], 1)
+    r[:, 2] = np.maximum(r[:, 2], .15)
+    r /= np.linalg.norm(r, axis=1)[:, None]
+    relief = low.picture((r * .5 + .5).astype(np.float32))
+    relief[on_eyes()] = (.5, .5, 1)
+    # Eyes join the skin as one piece with one picture.
+    V, FF, UV, NN, TT = [v], [f], [uv], [nor], [tan]
+    for i, e in enumerate(eye):
+        ev, et, ef = ball(e[:3], e[3], 4, 12)
+        eu = ((et - .5) * 2 * EYE_HALF + EYES_AT[i])[ef]
+        en = (ev - e[:3]) / e[3]
+        tt, nn = tangents(ev, ef, eu, en)
+        FF.append(ef + sum(len(k) for k in V)), V.append(ev), UV.append(eu), NN.append(nn), TT.append(tt)
+    v, f = np.concatenate(V), np.concatenate(FF)
+    uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
+    # Behind the parting of the lips, a dark strip, so that no gap can ever show.
+    cf = F.fine(M.build()["canon"], "canon")[0]
+    line, _, _ = H.lip_edges(cf[:, 0])
+    part = (np.abs(cf[:, 1] - line) < .12) & (cf[:, 2] > 1)
+    xs, strip = np.linspace(-2.25, 2.25, 9), []
+    for x in xs:
+        m = part & (np.abs(cf[:, 0] - x) < .15)
+        strip.append(z["p"][m].mean(0) if m.any() else strip[-1])
+    strip = np.array(strip)
+    sv = np.concatenate([strip + [0, .22, -.30], strip + [0, -.22, -.30]])
+    sf = np.concatenate([[(i, i + 9, i + 1), (i + 1, i + 9, i + 10)] for i in range(8)])
+    su = np.tile(np.array(MOUTH_AT), (len(sf), 3, 1)) + (sv[sf][..., :2] * .0004)
+    tt, nn = tangents(sv, sf, su, np.tile([0, 0, 1.], (18, 1)))
+    FF.append(sf + sum(len(k) for k in V)), V.append(sv), UV.append(su), NN.append(nn), TT.append(tt)
+    v, f = np.concatenate(V), np.concatenate(FF)
+    uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
+    # Into the game: metres, turned to face -z, eyes where the painted man's are.
+    L = M.build()
+    s = float(z["scale"])
+    turn = np.array([-1, 1, -1.])
+    P = to_game(name, v, s)
+    canon_y = np.r_[nearest(v[: len(V[0])], z["p"], F.fine(L["canon"], "canon")[0]), np.zeros((len(v) - len(V[0]), 3))]
+    head = F.step(canon_y[:, 1], -15.2, -11.2)
+    tan = tan.copy()
+    tan[..., :3] *= turn
+    OUT.mkdir(parents=True, exist_ok=True)
+    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head)
+    cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    was = json.loads((M.CACHE / name / "was.json").read_text())
+    known(name, dict(was, hands=was["skin"]))
+    cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(M.CACHE / name / "look.png")), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    say("%d triangles in all" % len(f))
+
+
+def known(name, more):
+    """Adds what is known of a face to faces.json, which game/face.gd reads: its colours as made."""
+    import fcntl
+    path = OUT / "faces.json"
+    with open(path, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)          # several heads may be building at once
+        f.seek(0)
+        all_ = json.loads(f.read() or "{}")
+        all_.setdefault(name, {}).update(more)
+        f.seek(0), f.truncate()
+        rows = ["\t%s: %s" % (json.dumps(k), json.dumps(all_[k])) for k in sorted(all_)]
+        f.write("{\n" + ",\n".join(rows) + "\n}\n")
+
+
+def scale_of(name, p, c):
+    """Metres to the centimetre, so that the face is as tall from eyes to chin as its "drop" says."""
+    chin = p[(np.abs(p[:, 0]) < 1) & (c[:, 2] > -.5) & (c[:, 1] < -9)]
+    return H.MEN[name]["drop"] / -np.percentile(chin[:, 1], 3)
+
+
+def nearest(p, fine, values):
+    from scipy.spatial import cKDTree
+    return values[cKDTree(fine).query(p)[1]]
+
+
+if __name__ == "__main__":
+    who, steps = sys.argv[1], sys.argv[2:] or ["form", "bake", "finish", "game"]
+    for s in steps:
+        globals()[s](who)

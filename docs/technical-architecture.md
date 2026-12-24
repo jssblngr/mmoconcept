@@ -317,6 +317,56 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.60 · Looks
+
+Protocol 52, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
+
+| File | Role |
+| --- | --- |
+| [guise.gd](../game/guise.gd) | What each people may choose, what a guise means, and laying it over a painted figure |
+| [guises.json](../game/data/guises.json) | Every colour and pattern, its name, and who is offered it |
+| [painted_guise.gdshader](../game/art/painted_guise.gdshader) | The colours themselves. Only a figure that has chosen something uses it |
+| [mirror.gd](../game/voyage/mirror.gd) | The barber's mirror. `voyage.gd` opens it after the haircut |
+
+**What the server believes.** `passage` and `land` carry the guise as nine numbers in one line of text, because a client's message may hold no lists. `Guise.tidy` puts back to 0 whatever that body isn't offered. It reads clients, saves and bookmarks alike, so a spoilt guise costs somebody their colours and never their traveller.
+
+**What others receive.** The byte that says which body also says, by its highest bit, whether nine more follow. A traveller as painted costs nothing extra.
+
+**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller shows none and keeps their own.
+
+## 0.59 · Seasons and weather
+
+Protocol 51, archive 15. Nothing about weather is in a traveller's save.
+
+| File | Role |
+| --- | --- |
+| [clock.gd](../game/clock.gd) | The hour, moon, month, season and `day`, a count of world days since 1970. Months begin at the new moon |
+| [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
+| [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
+| [trails.gd](../game/trails.gd) | Snow trodden into paths |
+| [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`, `adrift`: walking in it |
+| [skies.gd](../game/skies.gd), [star_signs.gd](../game/star_signs.gd) | What it looks like. Clients only, and they decide nothing |
+| [weather.gdshaderinc](../game/art/weather.gdshaderinc) | The same sums for every shader |
+| [forecast.gd](../game/forecast.gd) | The W panel. Built only in solo play |
+
+**The server works it out, clients are told.** The server draws a random number once and keeps it in `weather.json` in world-data. All weather follows from that number and the day, so a restart finds the same storm. The number is never sent, because it foretells every storm. `S_WEATHER` is 63 bytes, on arrival and every two seconds. A client takes the rounded values as they are, and so does the server, so prediction walks through exactly the server's snow. Solo play runs the same code itself.
+
+**One number for cold.** `coldness(place, height)` grows northward and uphill. Snow, drifts on lakes and ice are kept for eight coldnesses, two degrees apart, and any place reads between them. That is 24 numbers for the whole world. `COLDER` is written twice, in weather.gd and in the shader, and `tests/weather.gd` fails if they differ.
+
+**An hour at a time.** Each hour adds what falls as snow, melts by the degrees above freezing, washes away in rain and settles. Ice follows the cold of the past six days. Going back or far ahead plays the year again from midsummer, when nothing lies.
+
+**Walking.** `footing` returns how much pace is kept, how slippery it is and any slide downhill. With no snow it returns nothing and movement is the same to the bit, which the seeded replay confirms. Creatures use it too. A lake is `frozen` only if its water is still and its ice bears, so rivers and the sea never are.
+
+**Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
+
+**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight.
+
+**Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
+
+**Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
+
+**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+
 ## 0.58 · The passage
 
 Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the shared world until they go ashore.
@@ -331,7 +381,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **Three floors.** `HOLD` 0, `BELOW` 1 and `ABOVE` 2 in the plan. Creatures live on the lowest floor of any building, so the hold is the lowest. To move a wall, change the plan: the ship and `tests/voyage.gd` follow it. The test also measures the open floor of every room and fails if one becomes cramped again.
 
-**What the server believes.** `passage` carries four values: stage, sex, people, rats. `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
+**What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
 **Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
@@ -462,6 +512,8 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Protocol 21 on its branch, 47 since [0.56](#056--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.
 
 **How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
+
+**Where the first corner meets the frontier (0.58.1).** The land of 0.42 is planted by its own rule and the rest by region. `blend()` in frontier.py says how far the region's woods reach over that border. Its depth wanders by hundreds of metres, so that it is not a second line. `grow()` then adds to the older land without moving a tree there, and thins or fills the frontier's side. The dice of each tile are its own, so tiles away from the border come out exactly the same. `biome.png` reads the same function, so the forest floor, the undergrowth and the falling leaves agree with the trees. **Generating gives back every committed tile but one:** `7_20`, Pebblewick, was last saved by hand and differs only in how it numbers its parts. Restore it with Git after `--force`.
 
 **A thousand trees, a few numbers.** Trees are not scene nodes. Each tile has one [Stand](../game/world/pieces/stand.gd) with a row of numbers for each tree. It draws them in batches, thins them with distance and gives each a trunk to walk round.
 

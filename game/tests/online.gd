@@ -12,6 +12,8 @@ var data := ""
 var phase := "first"
 var pem := ""
 const Residents = preload("res://residents.gd")
+const Clock = preload("res://clock.gd")
+const Weather = preload("res://weather.gd")
 var serial := 0
 
 class Conn:
@@ -37,7 +39,7 @@ class Conn:
 		mp.connected_to_server.connect(func(): state = "connected")
 		mp.connection_failed.connect(func(): state = "failed")
 		mp.server_disconnected.connect(func(): state = "closed")
-		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0]==Protocol.S_SNAPSHOT else Protocol.read_message(b)]))
+		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER] else Protocol.read_message(b)]))
 		var peer := ENetMultiplayerPeer.new()
 		peer.create_client("127.0.0.1",port)
 		if dtls:
@@ -137,31 +139,62 @@ func sign_in(account: String,password: String) -> Conn:
 func passage(c: Conn):
 	# Not aboard yet: nothing to say and nowhere to land.
 	c.json(["land","zo_f"])
-	c.json(["passage",7,"f","zo",5])
+	c.json(["passage",7,"f","zo",5,"0 0 0 0 0 0 0 0 0"])
 	c.json(["enter","Ember"])
 	await wait(func(): return c.of(Protocol.S_VOYAGE).size()>0)
 	var berth: Dictionary = c.of(Protocol.S_VOYAGE).back()
-	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0},"a new traveler starts at sea")
+	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0,"guise":[0,0,0,0,0,0,0,0,0]},"a new traveler starts at sea")
 	await create_timer(.4).timeout
 	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
 	# Neither nobody, nor the hood, nor something else.
 	for body in ["cloaked","giant"]:
 		c.json(["land",body])
 		await create_timer(.2).timeout
-	c.json(["passage",7,"","zo",5])
-	c.json(["passage",3,"f","zo",0])
+	c.json(["passage",7,"","zo",5,""])
+	c.json(["passage",3,"f","zo",0,"0 3 0 4 0 0 2 900 7"])
 	# Written down at once, and there when they come back.
 	await wait(func(): return saved("Ember").get("voyage",{}).get("stage",0)==3)
 	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
+	check(saved("Ember").voyage.guise.map(func(n): return int(n))==[0,3,0,4,0,0,0,0,0],"with the colours a zo could have, and no others: %s" % [saved("Ember").voyage.guise])
 	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
-	c.json(["land","zo_f"])
+	c.json(["land","zo_f","0 3 0 4 0 5 0 2 7"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
-	c.json(["land","elf_m"])
-	c.json(["passage",0,"","",0])
+	c.json(["land","elf_m","0 1 0 1 0 0 0 1 0"])
+	c.json(["passage",0,"","",0,""])
 	await wait(func(): return c.of(Protocol.S_RECORD).size()>0)
 	await create_timer(.4).timeout
 	var after := saved("Ember")
 	check(after.body=="zo_f" and not after.has("voyage") and after.blade=="Dagger" and after.glints==4 and after.sailed,"landed once, with a dagger and four glints: %s" % [[after.body,after.get("voyage"),after.get("blade"),after.glints]])
+	check(after.guise.map(func(n): return int(n))==[0,3,0,4,0,0,0,2,0],"in colours a zo may have: %s" % [after.guise])
+
+# One weather for everyone (0.59). The server alone works it out, from a number
+# that stays with it, and says it to each on the way in and every two seconds.
+func weathers(one: Conn,other: Conn):
+	var shared := func(): return other.of(Protocol.S_WEATHER).filter(func(b): return b in one.of(Protocol.S_WEATHER))
+	await wait(func(): return shared.call().size()>1,8)
+	var both: Array = shared.call()
+	check(both.size()>=2,"two travelers are told the same weather, byte for byte: %d words" % both.size())
+	forecast(other,"the weather told is the one that the world's number gives")
+	# A client that would like it otherwise changes nothing.
+	one.raw(both.back())
+	one.json(["weather","storm"])
+	one.json(["act",90000,"weather","storm",""])
+	await create_timer(.3).timeout
+	var words: int = other.of(Protocol.S_WEATHER).size()
+	await wait(func(): return other.of(Protocol.S_WEATHER).size()>words,4)
+	check(other.state=="connected" and one.state=="connected","saying it back does no harm")
+	forecast(other,"and nobody makes the weather but the server")
+
+# What the server said last, worked out again here from the number on its disk.
+func forecast(c: Conn,label: String):
+	var number := str(JSON.parse_string(FileAccess.get_file_as_string(data+"/weather.json")).seed)
+	var told := Weather.new()
+	var made := Weather.new()
+	check(number.length()==12 and Protocol.read_weather(c.of(Protocol.S_WEATHER).back(),told),"a word of weather can be read")
+	made.start(Clock.new(),[],number.hex_to_int())
+	made.run(told.day)
+	check(made.pack()==told.pack(),label+": "+told.describe())
+	check(c.packets.all(func(p): return not number in str(p[1])) and c.auths.all(func(a): return not number in str(a)),"and the number is never told")
 
 func saved(who: String) -> Dictionary:
 	var found = JSON.parse_string(FileAccess.get_file_as_string("%s/characters/%s.json" % [data,who]))
@@ -375,6 +408,7 @@ func first():
 			await wait(func(): return ash2.of(Protocol.S_NOTICE).any(func(n): return "Fennel has arrived" in n[1]))
 			check(ash2.of(Protocol.S_NOTICE).filter(func(n): return "Fennel has arrived" in n[1]).size()==1,"a friend's arrival is told")
 			check(not birch.of(Protocol.S_NOTICE).any(func(n): return "Ember" in n[1] and "friend" in n[1]) and birch.of(Protocol.S_ROSTER).all(func(e): return e.friends==[]),"nobody learns who added them")
+			await weathers(birch,ash2)
 			# Malformed and hostile messages after sign-in. The server
 			# ignores them, and repeated abuse ends the session.
 			birch.raw(PackedByteArray([99,1,2,3]))
@@ -535,4 +569,5 @@ func second():
 	check(list.size()==1 and list[0].name=="Ember","traveler survives restart")
 	c.json(["enter","Ember"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
+	forecast(c,"the same weather after a restart")
 	c.shut()

@@ -28,6 +28,7 @@ var view_index := 1
 const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
+const Vista = preload("res://vista.gd")
 const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
@@ -74,6 +75,10 @@ var vista
 var waymark      # waymark.gd, the card of a signpost close by. Not on the server.
 # The hour (0.43): solo play keeps it here; online the server sends it.
 var clock := preload("res://clock.gd").new()
+# The weather (0.59): the same, solo play works it out and the server tells it.
+var weather := preload("res://weather.gd").new()
+var skies        # skies.gd, what the weather looks like. Not on the server.
+var forecast     # forecast.gd, W: any weather at once. Solo play only.
 var light        # daylight.gd, follows the hour. Not on the server.
 var lamps        # lamps.gd, lit windows, fires and lanterns. Not on the server.
 var meadow       # meadow.gd, plants underfoot. Not on the server.
@@ -114,6 +119,9 @@ func _ready():
 	# A scene built by a test keeps the clock's calm afternoon.
 	if not net and get_tree().current_scene==self:
 		clock.start(args+OS.get_cmdline_args())
+		weather.start(clock,args+OS.get_cmdline_args())
+	if not (net and net.name=="Host"):
+		motion.weather = weather
 	# The world steps 60 times a second, but screens draw at their own rate
 	# (70-80 on the creator's Mac), so a step could show for two frames and
 	# look like a stutter. Players draw between the last two steps; the camera
@@ -187,7 +195,7 @@ func _ready():
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
-	camera.fov = 25.0
+	camera.fov = Vista.LENS
 	light = preload("res://daylight.gd").kindle(self,camera)
 	if not serving:
 		vista = preload("res://vista.gd").new()
@@ -206,6 +214,11 @@ func _ready():
 		meadow.name = "Meadow"
 		add_child(meadow)
 		meadow.build(self)
+		skies = preload("res://skies.gd").new()
+		skies.name = "Skies"
+		add_child(skies)
+		skies.build(self)
+		light.weather = skies
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -250,6 +263,9 @@ func _ready():
 		landmarks = preload("res://landmarks.gd").new()
 		add_child(landmarks)
 		landmarks.chosen.connect(go_see)
+		forecast = preload("res://forecast.gd").new()
+		forecast.coast = self
+		add_child(forecast)
 	panel.request_drop.connect(set_down)
 	panel.request_stone.connect(toggle_stone)
 	system.coast = self
@@ -272,6 +288,7 @@ func _ready():
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
+			figure.set_guise(book.guise)
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
 	# Development: start solo play in another body, for example -- --halfling_f.
 	if not net:
@@ -342,6 +359,7 @@ func sail(trip: Dictionary):
 		panel.toggle()
 	if landmarks:
 		landmarks.hide()
+		forecast.hide()
 	voyage = preload("res://voyage/voyage.gd").new()
 	add_child(voyage)
 	voyage.begin(self,trip)
@@ -359,11 +377,11 @@ func paid_off() -> bool:
 	return book.sailed and not net
 
 # Down the gangway. Online the server decides, and answers by letting them in.
-func land_as(body: String):
+func land_as(body: String,guise: Array):
 	if net:
-		net.land(body)
+		net.land(body,guise)
 		return
-	if not book.land(body):
+	if not book.land(body,guise):
 		return
 	disembark()
 	motion.storey = 0
@@ -385,7 +403,10 @@ func disembark():
 	voyage = null
 	ship.put_back()
 	hero.arm(book.blade)
-	hero.set_body(book.body)
+	# And the one in the satchel, who was somebody else until now.
+	for figure in [hero,panel.actor]:
+		figure.set_body(book.body)
+		figure.set_guise(book.shown_guise())
 
 func mend_self():
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
@@ -424,6 +445,9 @@ func take_torch(hand: String):
 		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
 		return
 	var ready_: bool = book.stone
+	if hand and book.holding(book.TORCH)=="" and weather.refuses(motion.rain(),randf()):
+		fight.log_event(weather.HISSES)
+		return
 	if book.hold(book.TORCH,hand):
 		if ready_ and not book.stone:
 			stop()
@@ -454,7 +478,7 @@ func toggle_bow():
 # The right button or Space, held: stop dead and turn away from the cursor.
 # Steering stays on, so whoever was running runs on when it is let go.
 func take_aim():
-	if (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible):
+	if (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 		return
 	tending = false
 	fight.care.release()
@@ -514,6 +538,9 @@ func _unhandled_input(event):
 				if landmarks and landmarks.visible:
 					landmarks.hide()
 					return
+				if forecast and forecast.visible:
+					forecast.hide()
+					return
 				var id := "" if stage.at_it else nearby_resident()
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
@@ -535,7 +562,7 @@ func _unhandled_input(event):
 				# Whatever is open or under way ends. With nothing left to end,
 				# it is the way to the System window.
 				var idle: bool = not (stage.at_it or talk.visible or panel.visible or system.visible or following
-					or (landmarks and landmarks.visible) or fight.care.self_active or motion.velocity.length()>.3
+					or (landmarks and landmarks.visible) or (forecast and forecast.visible) or fight.care.self_active or motion.velocity.length()>.3
 					or (fight.archery and fight.archery.aiming))
 				if stage.at_it and not talk.visible and not panel.visible and not system.visible:
 					work("leave")
@@ -545,6 +572,8 @@ func _unhandled_input(event):
 					panel.toggle()
 				if landmarks:
 					landmarks.hide()
+				if forecast:
+					forecast.hide()
 				system.hide()
 				if idle:
 					open_page("system")
@@ -642,12 +671,18 @@ func _unhandled_input(event):
 				# Development, solo only: an hour on, or with Shift an hour back.
 				if not net and not event.is_command_or_control_pressed():
 					clock.skip(-1.0 if event.shift_pressed else 1.0)
+					weather.follow(clock)
 					fight.log_event("Development · %s, %s" % [clock.describe(clock.hour).capitalize(),clock.phase(clock.moon)])
 			KEY_Y:
 				# Development, solo only: on to the moon's next phase, or back.
 				if not net and not event.is_command_or_control_pressed():
 					clock.next_phase(event.shift_pressed)
+					weather.follow(clock)
 					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
+			KEY_W:
+				# Development, solo only: any season and weather at once.
+				if forecast and not event.is_command_or_control_pressed():
+					open_forecast()
 			KEY_F9:
 				# Solo only: the landmark list. With Shift, the next named region.
 				if event.shift_pressed:
@@ -742,6 +777,7 @@ func quit():
 
 # F9's list (landmarks.gd). It stands alone: nothing else stays open under it.
 func open_landmarks():
+	forecast.hide()
 	if not landmarks.visible:
 		talk.hide()
 		system.hide()
@@ -749,6 +785,17 @@ func open_landmarks():
 			panel.toggle()
 		stop()
 	landmarks.toggle()
+
+# W's panel (forecast.gd), on its own like F9's list.
+func open_forecast():
+	if not forecast.visible:
+		talk.hide()
+		system.hide()
+		landmarks.hide()
+		if panel.visible:
+			panel.toggle()
+		stop()
+	forecast.toggle()
 
 func go_see(title: String,at: Vector2):
 	if net or fight.player.health<=0:
@@ -909,7 +956,26 @@ func _physics_process(dt: float):
 		make(Vector2.ZERO)
 	tide(heading,dt)
 	live(dt)
+	if fight.player.health>0 and not weather.bare:
+		weather.trails.walk("",motion.point,motion)
+	weather.trails.settle(weather,steps)
+	if steps%World.WEATHER_TICKS==0:
+		weathered()
 	present(motion.point-before,dt)
+
+# Solo: once a second, what the weather does to a traveller (world.gd rained_on
+# and thawed do the same on the server).
+func weathered():
+	weather.follow(clock)
+	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
+		refresh()
+		fight.log_event(weather.DOUSED)
+		persist()
+	if motion.adrift():
+		stop()
+		motion.point = motion.ashore(motion.point)
+		fight.log_event(weather.THAWED)
+		persist()
 
 # Solo: whatever the hero has their hands on. Told to the stage as a client
 # would be told, so what works here works there.
@@ -1180,7 +1246,8 @@ func nightfall() -> String:
 	return line
 
 func place_camera(focus: Vector3):
-	var back := zoom * .5 / tan(deg_to_rad(camera.fov * .5))
+	var back := zoom * .5 / tan(deg_to_rad(Vista.LENS * .5))
+	camera.fov = vista.lens() if vista and vista.lift>0 else Vista.LENS
 	if light:
 		light.back = back*(vista.pull() if vista and vista.lift>0 else 1.0)
 	if vista and vista.lift>0:
@@ -1215,14 +1282,19 @@ func _process(dt: float):
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
 		lamps.shelter = light.shelter
+		skies.advance(dt)
+		skies.signs.advance(clock.hour,clock.moon,skies.cloud,skies.fall,vista.lift if not below else 0.0,dt)
 		light.advance(clock.hour,dt)
 		hang_about(dt)
 		if below:
 			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
+		lamps.rain = skies.fall*(1.0-skies.white)*skies.open if skies else 0.0
 		lamps.advance(clock.hour,hero.position,dt)
 		if not closed:
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			ambient.turned = weather.leaves(weather.day)
+			ambient.cold = weather.warmth<9.0 or skies.fall>.05
 			ambient.advance(motion.point,clock.hour,dt)
 			sea.advance(clock.hour,dt)
 	if vista:
@@ -1248,7 +1320,7 @@ func hang_about(dt: float):
 	deep = move_toward(deep,1.0 if below else 0.0,dt*1.2)
 	light.env.ambient_light_color = light.now.fill.lerp(hanging[0],deep)
 	light.env.ambient_light_energy = lerpf(light.now.fill_energy,hanging[1],deep)
-	light.env.fog_depth_end = light.back+lerpf(light.now.far,42.0,deep)
+	light.reach(light.back+light.now.near,light.back+lerpf(light.now.far,42.0,deep))
 
 # Under the ground there is no sky, sea or grass, only what is dug out. In the
 # mouth of the hive, near the way down, it is the same.
@@ -1260,7 +1332,7 @@ func go_under(now: bool):
 		return
 	closed = now
 	light.hour = -1.0
-	for thing in [vista,meadow,camera.get_node_or_null("Sky")]:
+	for thing in [vista,meadow,skies,camera.get_node_or_null("Sky")]:
 		if thing:
 			thing.visible = not now
 	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR
@@ -1272,8 +1344,10 @@ func go_under(now: bool):
 		motes.visible = now
 
 func play_as(body: String):
-	hero.set_body(body)
-	panel.actor.set_body(body)
+	for figure in [hero,panel.actor]:
+		figure.set_guise([])
+		figure.set_body(body)
+		figure.set_guise(book.shown_guise() if body==book.body else [])
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1286,6 +1360,9 @@ func dev_bodies() -> bool:
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
+	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
+	for figure in [panel.actor] if voyage else [hero,panel.actor]:
+		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
 	hero.show_stone(book.stone)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)
@@ -1330,6 +1407,8 @@ func open_page(page: String):
 	survey(false)
 	if landmarks:
 		landmarks.hide()
+	if forecast:
+		forecast.hide()
 	talk.hide()
 	if page=="system":
 		stop()

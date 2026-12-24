@@ -1,90 +1,134 @@
-# mmoconcept
-The Clearing is a playable movement and combat study for an untitled cooperative fantasy MMORPG. POC 0.36 puts the continuous road from Kettlewick to Gullcross, the eastern farms and the first edge of Thornwood online. Friends join one persistent world over the internet with their own accounts. F5 still plays solo.
+# The Clearing
 
-**Design reference** · [The Tidal Gate and all 14 character sheets](docs/art/concepts/README.md). A Thoom scholar solves a tidal puzzle while a Ghorak Zo fighter opens the gate. This is the kind of cooperation we want to build.
+A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-To run a world for friends, see the [host guide](docs/host-guide.md). To join one, see the [player guide](docs/player-guide.md). The [walkthrough](docs/project-status.md) has the first online playtest route.
+**Now: 0.59.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
-## Play together on one Mac
+[What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
-1. Pull main and open game/project.godot once in standard Godot 4.7.2. Wait for import. Keep Godot.app in Applications.
-2. In Finder double-click [Kettlewick.command](Kettlewick.command) at the top of the checkout. Keep Terminal open. A private development server starts and Mara and Thorn sign in by themselves.
-3. Click to steer. Enter speaks nearby. **O** lists who is online. **⌘-click** another traveler to select them, then **S** shares and **U** unshares experience. A sharer hears when their companion falls and, after a while together, roughly where. **P** swaps places with an adjacent traveler and F6 returns to your traveler list.
-4. Close the game windows when done. In Terminal type **q** and press Return to save and stop the server. Type **1** or **2** and press Return to reopen a closed window during play.
-
-[Full playtest route](docs/project-status.md) · [Shared hunt preview](docs/art/shared.mp4) · [How the online world works](docs/multiplayer.md)
-
-![Moonstone care in the East Fields](docs/art/expedition/field.jpg)
-
-## The First Expedition
-
-Take the paving south past Bram to the tide clock. Meet Tarn and look for a companion. Ask Vey in Kettlewick about the carriers before going east. Bring a description of the crossing you use. A Healer looking for you will need it.
-
-New Travellers wake aboard a ship from the mainland and choose who they are on the way over ([0.58](docs/project-status.md)). They own a flax shirt, slate pants and hide boots. Tarn sells alternatives. Healers receive white linen, Fighters keep their clothes. Mantles come later. Old characters keep everything they owned. Wear a mantle to raise or lower its hood in the satchel.
-
-## Training Ledger · 0.36.3
-
-Collect training materials from Bram west of the well. Press **L** to train or switch between three sets. Return to the teacher when you finish the set. See the [teacher list](docs/player-guide.md#training).
-
-## Choose a path
-
-Steer into a rat east of the blue well, then talk to Sella beside the ring. Prior hunting experience counts. You may stay a Traveller and study with Bram. **Fighter or Healer is permanent once confirmed.** Fighters sustain contact longer. Healers spend Spirit and a little Health by steering into a wounded companion with a moonstone equipped. Release steering to stop. The small red bar above a name disappears at full Health. Keep enough Spirit for a light rescue, marked by the notch. Deep falls still need E to return. Toggle **Mend self** with the mouse or **5**. You can mend yourself while helping a companion. The two Spirit costs add together and the Health drain doubles while both run.
-
-Solo Healers can ask to practise on Sella’s hand. Click past her and keep steering toward her until she flexes her hand. See the [Mac walkthrough](docs/project-status.md) for a shared hunt and rescue.
-
-## Keep one local copy on your Mac
-
-1. Sign into GitHub Desktop. Choose **File → Clone Repository → URL** and enter `https://github.com/jssblngr/mmoconcept.git`. Choose a new local folder such as `~/Developer/mmoconcept` outside iCloud Drive. Keep any edited ZIP copy separate until you have transferred your changes.
-2. Confirm **Current Branch** is `main`. In Godot Project Manager, import `game/project.godot` from that clone once. Check the path if another copy is listed.
-3. For each update, stop play with **F8**, save and close the project. In GitHub Desktop choose **Fetch origin**, then **Pull origin** if offered. Reopen the same Godot project, wait for the import bar to finish and press **F5**. If the game opens on a page saying Godot has not finished importing, quit Godot, open the project again and let the bar finish. The standalone app and old ZIP copies stay unchanged.
-
-For local edits, create a branch in GitHub Desktop, commit your changes and push the branch. Share the branch name for review and integration. Keep `main` clean for playtesting. GitHub only receives changes you push. If Desktop reports conflicting changes, preserve them on a branch before pulling.
-
-## Play solo · The First Settlement
-
-![Kettlewick in Godot](docs/art/common.jpg)
-
-Open **game/project.godot** in the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and press F5. No plugins or export templates are needed to play from source. On a Mac, use Fn with function keys if needed.
-
-[Walk into Kettlewick](docs/art/homecoming.mp4) · [See the fern mantle in motion](docs/art/fern.mp4) · [Explore the route](docs/project-status.md)
-
-Click to steer without holding. Move the pointer farther out to run. Click again to coast or center the pointer while steering to brake. Walk west to meet the residents. Click a nearby person or the prompt to speak. Go east from the blue font to the lamps and spilled barley. Press toward a rat to swing automatically. Face the next one as it approaches. The notch marks the cost of one swing. Coasting can carry an attack through. Standing still leaves you open to bites.
-
-Most creatures leave nothing. Bring occasional finds to town. Ask about work at the inn, learn from Bram and buy clothes from Vey. Rest by the blue font. Rats forage peacefully. Creatures return on a timer at changing locations even if you stay in the area. North of the arch a bristleback can spot you even on the central road. Keep running if you mean to cross. A second spider waits on the left before the bridge. Withdraw south to recover. Look for the western path beyond the bridge.
-
-| Input | Action |
+| | |
 | --- | --- |
-| V | Stop and cycle from the default 30° to 45°, north-up and back. F3 shows the angle. |
-| Wheel, pinch or + / − | Zoom |
-| Escape or the cog | Close a conversation or window and stop. With nothing left to close, open **System**: settings, every key, and quit |
-| E or onscreen prompt | Speak, gather nearby drops, rest at the font or return wounded after falling |
-| 5 or Mend self | Toggle continuous self-care with the moonstone equipped. Press 5 again to stop while keeping contact. |
-| C, I, L, O or the lower-right buttons | Character, Satchel, Ledger and (shared play) Travelers. One page at a time. The world keeps moving. |
-| 1 to 9 | Make that numbered choice in a conversation |
-| R | Development shortcut to restart the encounter at full strength while keeping possessions and studies |
-| Ctrl + Shift + R | Development only. Erase the local character and restart fresh |
-| M | The map. Fog covers what you have no map of, and the gold arrowhead is you |
-| B | Brief local bearings relative to the current camera, and the nearest signpost |
-| F4 | Hide or restore the interface for screenshots. Time keeps moving. |
-| F3 | Toggle performance and position readout |
-| F11 | Toggle borderless fullscreen |
+| ![At breakfast aboard the Marigold](docs/art/passage/mess.jpg) | ![The gate yard at Fort Rostock](docs/art/frontier/fort.jpg) |
+| ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
-On a fresh checkout, open the project once or run `godot --headless --import` from the game directory to import the models. Then run `godot --headless -s tests/route.gd` and `godot --headless -s tests/combat.gd` for route and combat checks. See [playtesting](docs/playtesting.md) for the Linux replay. To build every client and server download with matching export templates installed, run `sh tools/package.sh` from the repository root. See [host guide](docs/host-guide.md#3-make-the-downloads). The builds are unsigned or ad-hoc signed and not notarized.
+## What's new
 
-## Session handoff
+**0.59 · Seasons and weather.** Leaves turn and fall, and snow lies in the north. It slows you, and well-walked paths get quicker. Rain puts out torches. Clouds cast shadows, and everybody shares one weather.
 
-Start with [project status](docs/project-status.md) and [collaboration guidelines](AGENTS.md). See the [roadmap](docs/roadmap.md), [decisions](docs/decisions.md), [architecture](docs/technical-architecture.md) and [playtests](docs/playtesting.md).
+**0.58.1 · Woods without a ruler.** The woods east of the farms and south of South Farms no longer end in straight lines.
 
-## Design notebook
+**0.58 · The passage to Pebblewick.** You arrive by ship, hooded, and find out who you are on the way over. Fourteen painted travellers replace the old bodies. Blows now sound, bleed and make creatures flinch.
 
-- [Clan Lord manual inspiration · Del at the bridge and the creation story](docs/manual-inspiration.md)
-- [Puddleopedia reader and design research](docs/puddleopedia.md)
+**0.57 · The archery yard.** Linnet lends a bow to anybody. Aim, draw and shoot, online too.
 
-- [Walking the Coast · POC 0.1 map and acceptance checklist](docs/coast.md)
-- [Art direction and interface](docs/art.md)
-- [Vision and character progression](docs/vision.md)
-- [Movement, camera and contact combat](docs/movement.md)
-- [Combat rhythm, Balance and recovery](docs/combat.md)
-- [Milestones, hardware and technical decisions](docs/scope.md)
+**0.56 · One world.** Four times the land, three more settlements, a guarded toll bridge, and 5,151 creatures of 24 kinds. A settings window on Esc.
 
-**Confirmed** records an agreed direction. **Proposed** marks a recommendation for review. **Experimental** identifies something a playtest must resolve. **Deferred** preserves ideas beyond the first playable slice. Update the relevant page when a decision changes and use Git history for earlier drafts.
+**0.55 · A map with fog on it.** The painted map opens on M. Buy or earn the parts you don't have. Signposts point the way.
+
+[Every version, with pictures](docs/whats-new.md)
+
+## What's in the game
+
+### The world
+
+- 25 km² to walk without a loading screen: coast, farms, moor, marsh and deep forest.
+- Four settlements: Pebblewick, where you land, and Cedarhearth, Tamarak and Fort Rostock, each ten or eleven minutes' run from it.
+- Buildings with stairs, upper floors and cellars. A dark cave. A dungeon that gets harder with every floor.
+- A 100-minute day, a moon with phases, tides that rise and fall, and nights that need a torch.
+- Four seasons, with rain, storms, and snow in the north. A year takes 23 days.
+- Forty-seven residents to talk to. About half keep their own hours.
+
+### You
+
+- Seven peoples, each as a woman or a man.
+- Steering is fighting: press into a creature to swing, and mind your balance.
+- Stay a Traveller, or pledge as a Fighter or a Healer for good.
+- Twenty-four skills from thirteen teachers. Some are easy to find.
+- A borrowed bow, a satchel with a limit, and a map you fill in.
+
+### Together
+
+- One lasting world over the internet, with accounts, on a server you run yourself.
+- Healing by contact, raising the fallen, and learning from a fight you shared.
+- A discovery that one person can never open alone.
+
+**Making things.** Fishing, felling trees and the forge can be tried. Each is a small game of its own. Nib buys the fish.
+
+**Not built yet:** the advanced classes and guilds, the rest of the crafts and their trade, and the three northern lakes. [What comes next](docs/roadmap.md).
+
+## Maps
+
+| The world as painted | The lie of the land | How far you can walk today |
+| --- | --- | --- |
+| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="240" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/penobay-overview.png"><img src="docs/art/penobay-overview.png" width="257" alt="Chart of the whole region with lake sizes and a scale"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="324" alt="Everywhere a traveller can walk, drawn by the game"></a> |
+
+The painting is where the world is going, and isn't to scale. The chart is, and includes the northern lakes and other country still to be built. The last is the game itself seen from above: everything bright inside the gold line is open on your first day. [About all three, and more maps](docs/world-map.md).
+
+## Play
+
+You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/archive/4.7.2-stable/) and nothing else. There is no up-to-date download: the packaged [releases](https://github.com/jssblngr/mmoconcept/releases) stop at 0.36.3, from before this world was built.
+
+### Alone
+
+1. Get a copy of this repository ([on a Mac](#keep-one-copy-on-your-mac)).
+2. In Godot, import `game/project.godot` and wait for the import bar to finish.
+3. Press **F5**. You wake aboard a ship. The line at the top of the screen says what is next.
+
+Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red cloak by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
+
+### Together
+
+- **Two windows on one Mac.** Do the steps above once, then double-click [Kettlewick.command](Kettlewick.command). It starts a private server and signs in two travellers, Mara and Thorn. In its Terminal window, type **q** to save and stop, or **1** or **2** to reopen a window.
+- **Over the internet.** One person runs the server: [host guide](docs/host-guide.md). Everyone else needs the same version and an invitation code: [player guide](docs/player-guide.md).
+
+### Keys
+
+| Key | What it does |
+| --- | --- |
+| Click | Steer toward the pointer, faster when it is further out. Click again to stop. |
+| E | Talk, gather, use |
+| M · B | Map · where am I? |
+| C · I · L · O | Character · Satchel · Ledger · who is online |
+| 5 | Mend yourself, as a Healer |
+| F | Torch |
+| Q, then hold the right button | Bow in hand, then aim. Let go to shoot. |
+| V · wheel or pinch | Camera angle · zoom |
+| Enter | Speak to people nearby |
+| Esc | Close what is open. Then **System**: settings, every key, and quit. |
+
+On a Mac, hold Fn for the function keys. [Every key](docs/player-guide.md#playing-together).
+
+### Keep one copy on your Mac
+
+1. In GitHub Desktop choose **File → Clone Repository → URL** and enter `https://github.com/jssblngr/mmoconcept.git`. Pick a folder outside iCloud Drive, such as `~/Developer/mmoconcept`.
+2. Check that **Current Branch** is `main`. Import `game/project.godot` from that folder in Godot once.
+3. To update, stop play with **F8** and close the project. In GitHub Desktop choose **Fetch origin**, then **Pull origin**. Open the project again, let the import finish and press **F5**. If the game says Godot has not finished importing, quit Godot and open the project again.
+
+A new version may change saves so that older ones can't open them. [Project status](docs/project-status.md) says when, and how to back up. For your own edits, make a branch first and keep `main` clean.
+
+## Documentation
+
+| For | Read |
+| --- | --- |
+| Players | [Player guide](docs/player-guide.md) · [What's new](docs/whats-new.md) · [Maps](docs/world-map.md) |
+| Hosts | [Host guide](docs/host-guide.md) · [How the online world works](docs/multiplayer.md) |
+| Where things stand | [Project status and playtest routes](docs/project-status.md) · [Roadmap](docs/roadmap.md) · [Decisions](docs/decisions.md) · [Playtests and checks](docs/playtesting.md) |
+| The world | [The Penobay Reach](docs/penobay-reach.md) · [Classes to come](docs/class-web-progression.md) · Spoilers: [creatures](docs/bestiary.md), [teachers](docs/teachers.md) |
+| Rules of play | [Movement and camera](docs/movement.md) · [Combat](docs/combat.md) · [Ranks and pace](docs/economy.md) · [Crafting](docs/crafting/README.md) |
+| Look and sound | [Art direction](docs/art.md) · [The Tidal Gate and the concept gallery](docs/art/concepts/README.md) · [Sound](docs/sound.md) · [Where assets come from](docs/assets.md) |
+| Builders | [Architecture](docs/technical-architecture.md) · [World workshop](docs/workshop.md) · [Data files](docs/data-files.md) · [Working on this repository](AGENTS.md) |
+| Where it began | [Vision](docs/vision.md) · [Scope](docs/scope.md) · [Clan Lord manual notes](docs/manual-inspiration.md) · [Puddleopedia research](docs/puddleopedia.md) · [Walking the Coast, the first map](docs/coast.md) |
+
+In the design pages, **Confirmed** is an agreed direction, **Proposed** a suggestion to review, **Experimental** something a playtest must settle, and **Deferred** an idea for later.
+
+### Checks and downloads
+
+From `game/`, with Godot 4.7.2 on PATH:
+
+```sh
+godot --headless --import   # once, on a fresh copy
+godot --headless -s tests/route.gd
+godot --headless -s tests/combat.gd
+```
+
+[The rest of the checks](docs/playtesting.md#automated-baseline). To build every client and server download, run `sh tools/package.sh` with the export templates installed ([host guide](docs/host-guide.md#3-make-the-downloads)).

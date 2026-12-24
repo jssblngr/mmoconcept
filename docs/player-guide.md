@@ -41,12 +41,15 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 
 1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
 2. In the mess, talk to one of the people you would like to be, and tell them so.
-3. See the barber, then the captain on deck. She has a small job for you in the hold.
-4. Sleep in your bunk until you land.
+3. See the barber. She takes your hood down and turns you to the mirror.
+4. See the captain on deck. She has a small job for you in the hold.
+5. Sleep in your bunk until you land.
+
+At the mirror you choose the colours of your skin, hair, beard and eyes. Fen choose a coat and its pattern. Thoom choose a skin, its markings and the colour of the crest, if they have one. Click a colour, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you played before 0.58 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
+If you were ashore before 0.60, your traveler looks as before. Ask your host to put you back aboard if you would like to choose colours.
 
 Playing together
 ----------------
@@ -76,6 +79,7 @@ Playing together
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
+| W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
@@ -141,6 +145,16 @@ Something has been digging under the North Farms, too. Corrie, who used to farm 
 - Deeper is harder, every time. The lowest floor is for an organised group.
 
 In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
+
+Seasons and weather
+-------------------
+
+The seasons turn, and everyone shares the same weather. A season lasts nearly six of your days.
+
+- **Rain** is hard on a torch. It gives less light, goes out sooner or later, and may take a few tries to light again. A roof helps. Snow does it no harm.
+- **Snow** falls in the north in winter. It slows you, and you slide a little when you stop. Steep slopes get too slippery to climb, so look for a way round. Roads stay open.
+- **Where people walk, it packs down.** Following somebody's path is quicker than making your own.
+- **Ice** carries you only where a whole lake has frozen over. You start slowly and stop very slowly.
 
 Your own words
 --------------

@@ -16,9 +16,18 @@ extends RefCounted
 # is the one that knows; anything in the world may ask it (moonlight below,
 # world.gd's context). One cycle takes a little under two real days.
 #
+# The year (0.59). A month is one turn of the moon, from new moon to new moon,
+# and has a figure in the sky (data/zodiac.json, star_signs.gd). The year is as
+# many months as there are figures: with twelve, 336 days, a little over
+# twenty-three real ones. Its quarters are the seasons, spring first. The day
+# of the year comes from the same clock as the hour, so nobody saves it either.
+# FIRST only says which month the year began on: whole months, so that the moon
+# and the calendar never part. The world's first winter starts with the new
+# moon of 24 December 2026, at 09:20 UTC.
+#
 # A clock that has not been started stands at CALM: the late-afternoon light
-# the world was painted in, with a full moon to come. Test fixtures rely on
-# that.
+# the world was painted in, with a full moon to come, at midsummer. Test
+# fixtures rely on that.
 
 const DAY := 6000.0
 const MONTH := 28.0
@@ -28,18 +37,26 @@ const FULL := 14.0
 # The eight names people use, each for the days nearest its middle.
 const PHASES := ["new moon","waxing crescent","first quarter","waxing gibbous","full moon","waning gibbous","last quarter","waning crescent"]
 const UP := 6.2       # hours either side of its highest that the moon is up
+const FIRST := -56.0  # added to the days since 1970: two whole months
+const SEASONS := ["spring","summer","autumn","winter"]
+static var SIGNS: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/zodiac.json")).signs
+static var YEAR: float = MONTH*SIGNS.size()
 
 var hour := CALM
 var moon := FULL      # days since the last new moon
+var day := midsummer()  # days since the first spring, the hour in its fraction
 var running := false
 var ahead := 0.0      # seconds skipped forward (development, solo only)
 
 # On the command line (development): hour=21.5 holds the world at that hour,
 # with the moon full unless moon=0 to 28, moon=new or moon=quarter says
 # otherwise. moon= alone holds only the moon's place and leaves the day moving.
+# season=winter moves the year on to the middle month of that season, and
+# month=9 to that month, the first of spring being 0. Neither moves the moon.
 func start(args: Array):
 	var held := false
 	var wanted := -1.0
+	var month := -1
 	for arg in args:
 		var word := str(arg).trim_prefix("--")
 		if word.begins_with("hour="):
@@ -48,20 +65,25 @@ func start(args: Array):
 		elif word.begins_with("moon="):
 			var said := word.trim_prefix("moon=")
 			wanted = {"new":NEW,"crescent":3.5,"quarter":7.0,"full":FULL}.get(said,fposmod(float(said),MONTH))
+		elif word.begins_with("season=") or word.begins_with("month="):
+			month = month_named(word.get_slice("=",1))
 	running = not held
 	if held:
 		moon = wanted if wanted>=0 else FULL
-		return
-	if wanted>=0:
+		day = floorf(day_at(Time.get_unix_time_from_system())/MONTH)*MONTH+floorf(moon)+hour/24.0
+	elif wanted>=0:
 		# Whole days, so the hour stays true.
 		ahead = roundf(fposmod(wanted-moon_at(Time.get_unix_time_from_system()),MONTH))*DAY
 	advance()
+	if month>=0:
+		go_to(month)
 
 func advance():
 	if running:
 		var now := Time.get_unix_time_from_system()+ahead
 		hour = at(now)
 		moon = moon_at(now)
+		day = day_at(now)
 
 func skip(hours: float):
 	if running:
@@ -70,6 +92,17 @@ func skip(hours: float):
 	else:
 		hour = fposmod(hour+hours,24.0)
 		moon = fposmod(moon+hours/24.0,MONTH)
+		day += hours/24.0
+
+# On to a month of the year (0 the first of spring), this year or next, by
+# whole months: the moon and the hour stay put (development, solo only).
+func go_to(month: int):
+	var on := fposmod(month-month_of(day),SIGNS.size())*MONTH
+	if running:
+		ahead += on*DAY
+		advance()
+	else:
+		day += on
 
 # On to the next of the moon's named phases, or back to the last, by whole
 # days so that the hour stays put (development, solo only).
@@ -81,10 +114,36 @@ func next_phase(back:=false):
 		ahead += roundf(goal-moon)*DAY
 		advance()
 	else:
+		day += roundf(goal-moon)
 		moon = fposmod(goal,MONTH)
 
 static func at(unix: float) -> float:
 	return fposmod(unix/DAY,1.0)*24.0
+
+# ------------------------------------------------------------ the year
+
+static func day_at(unix: float) -> float:
+	return unix/DAY+FIRST
+
+static func midsummer() -> float:
+	return YEAR*.375+CALM/24.0
+
+# How far into the year a day is, 0 to 1, spring first.
+static func season_place(when: float) -> float:
+	return fposmod(when,YEAR)/YEAR
+
+static func month_of(when: float) -> int:
+	return int(fposmod(when,YEAR)/MONTH)
+
+static func season(when: float) -> String:
+	return SEASONS[mini(3,int(season_place(when)*4.0))]
+
+# A month by number, or the middle one of a season by name. -1 for neither.
+static func month_named(said: String) -> int:
+	var quarter := SEASONS.find(said)
+	if quarter>=0:
+		return floori((quarter+.5)*SIGNS.size()/4.0)
+	return posmod(int(said),SIGNS.size()) if said.is_valid_int() else -1
 
 # ------------------------------------------------------------ the moon
 

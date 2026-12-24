@@ -40,8 +40,14 @@
 		"early": "Not yet, dear. I cut what’s there, and you haven’t decided what’s there. Go and have your breakfast.",
 		"hello": "Sit, sit. The islands by evening, and you with a head like a gull’s nest. I assume. Hood down, please. I’ve never had a hair in my life, which is why I’m so careful with other people’s.",
 		"trim": "Tidy me up",
-		"style": "Choose hair and skin",
-		"later": "To come",
+		"style": "Sit down at the mirror again",
+		"mirror": {
+			"hair": "There’s somebody in there after all. Now, the rest is up to you. Point at anything, and change your mind as often as you like. Nothing’s settled until you’re off this ship.",
+			"thoom": "Oh, thank goodness, skin. I’ve been doing hair since the mainland. Any colour you like, love, and stripes are no trouble. My mother was spotted. It never held her back.",
+			"fen": "Fur! All of it! Sit still and don’t purr, it makes the comb jump. What are you under the dust? Plain? Striped? I had a gentleman in last week who turned out to be white."
+		},
+		"fresh": "Now, I don’t believe I’ve done you. Sit down. I never forget a head.",
+		"suits": "There. I’d know you anywhere now. I’d have to. I’ve swept up the other one.",
 		"done": "There. Look at that. You’ve been in there the whole time. <joke> Now, up on deck with you. The captain likes to see who she’s been feeding, and she’s asked for you twice.",
 		"again": "Back again? It hasn’t grown. I checked.",
 		"hooded": "Oh, you’ve gone back in. And after all that work. Well, whoever comes out next, I expect it’ll suit them as well.",

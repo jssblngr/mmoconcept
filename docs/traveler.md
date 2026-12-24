@@ -23,6 +23,10 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 **A tool in the hand** ([hands](crafting/hands.md)) replaces the blade on a painted figure too, and the soldiers' helmet has its place on both human figures (`SKULL` in [kit.gd](../game/kit.gd)). A new painted figure that is to wear one needs a line there.
 
+**Colours of their own** ([looks](looks.md), 0.60). Travellers choose skin, hair, eyes, coats and markings at the barber's mirror. A figure nobody has recoloured still draws with its own painted material.
+
+**Heads.** `head` in [painted.gd](../game/painted.gd) resizes the Head bone: Thoom man .86, both Fen 1.22. The clips never scale a bone, so it lasts through every one. The Halflings' faces were turned level in their models by [straighten.py](../tools/looks/straighten.py).
+
 **Colours for residents.** [painted_masks.py](../tools/painted_masks.py) marks wool, hair and skin on the two human figures. [painted_dyed.gdshader](../game/art/painted_dyed.gdshader) recolours them from each resident's `look`.
 
 

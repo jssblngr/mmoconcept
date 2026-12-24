@@ -45,6 +45,14 @@ Prototype tuning that follows the decisions above; details in [decisions](decisi
 
 For each verified finding, record the article title, original URL, actual replay URL and date, a short factual summary in our own words, uncertainty and the design implication. Separate observed mechanics from player theories. Preserve the creator's decisions when references differ. Keep Kettlewick's characters, artwork, dialogue and world original.
 
+## The Solar Zodiac
+
+Read on 24 December 2026 at the creator's request: [Zodiac Symbols](https://puddleopedia.org/entry.php?n=Entry.ZodiacSymbols) (last changed 12 March 2009) and the page of each figure that it links to.
+
+- **Verified.** Twelve constellations divide the year. In order: Rat, Cat, Healer, Foxweir, Rooster, Warrior, Pig, Centaur, Mystic, Ruknee, Shredders, Ancient. Each page numbers its figure, gives it an opposite six places on, and shows a small chart of its stars and the lines between them. A foxweir is a red fox-like creature, a ruknee looks like a shaggy maned beast, and shredders are biting fish.
+- **Not stated.** How long each lasts, which season it falls in, or how the real sky moves. The pages say that the signs rise with the Sun, and mention rumours of lost lunar and terrestrial zodiacs.
+- **In the game.** The order and the star charts, measured from those pictures, are in [zodiac.json](../game/data/zodiac.json). Opposite figures stand opposite in our sky as well. The personal names, stories and pictures were not copied. [Choices](decisions.md#059--seasons-weather-and-the-turning-sky)
+
 ## Obtaining a private reading copy
 
 1. On a Mac with Python 3.9 or newer, double-click **Puddleopedia.command** at the repository root. Type **entries** and press Return for the encyclopedia. The first index had 3,571 Entry pages among 3,934 candidates, including unrelated pages outside that group. Pressing Return alone selects 30 priority pages. **all** requests the full index. It prints the candidate count. Each successful page includes its original and replay URLs.

@@ -281,11 +281,11 @@ func tell_passage(trip: Dictionary):
 	if linked() and phase=="voyage":
 		sailing = trip
 		told = 0.0
-		transmit(["passage",trip.stage,trip.sex,trip.people,trip.rats])
+		transmit(["passage",trip.stage,trip.sex,trip.people,trip.rats,coast.Wardrobe.Guise.spell(trip.guise)])
 
-func land(body: String):
+func land(body: String,guise: Array):
 	if phase=="voyage" and linked():
-		transmit(["land",body])
+		transmit(["land",body,coast.Wardrobe.Guise.spell(guise)])
 	elif coast.voyage:
 		coast.voyage.stay()
 
@@ -336,6 +336,12 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				prediction.learn(works)
 				coast.stage.receive(works)
 		return
+	if bytes[0]==Protocol.S_WEATHER:
+		Protocol.read_weather(bytes,coast.weather)
+		return
+	if bytes[0]==Protocol.S_TRAILS:
+		coast.weather.trails.take(bytes.slice(1))
+		return
 	var data = Protocol.read_message(bytes)
 	match bytes[0]:
 		Protocol.S_CHARACTERS:
@@ -367,7 +373,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			lobby.status("")
 			if quick and not "aboard" in OS.get_cmdline_user_args():
 				# The development shortcut has no time for breakfast.
-				land(coast.Wardrobe.PERSON)
+				land(coast.Wardrobe.PERSON,coast.Wardrobe.Guise.PLAIN)
 			elif coast.voyage:
 				# Back after a lost connection, further on than the server knew.
 				tell_passage(coast.voyage.trip)
@@ -376,6 +382,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				coast.sail(coast.Wardrobe.passage(sailing))
 		Protocol.S_ENTERED:
 			coast.disembark()
+			coast.weather.trails.clear()
 			who = data.name
 			character = who
 			phase = "world"
