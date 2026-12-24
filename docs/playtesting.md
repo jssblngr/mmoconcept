@@ -1356,13 +1356,24 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 
-**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive with its fights, leaks, system, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, thunder, new_stars, indoors, crowd, first_steps, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display and voyage, and `audio/trace.gd`. `shared.sh`, `online.sh`, `snow.sh` and `ember.sh`, each by itself. The first list ran before as well, on 0.62.
+**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.64:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse and voyage.
 
-**Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail.
+**Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail. An earlier version of this page also named crowd and first_steps. They are no tests: one measures drawing and the other makes a film, both need a display, and here they only ran until they were stopped.
 
 **Broken on purpose, to see that the tests notice:** a conversion that drops what is left over (80 failures), one that forgets the captain's count, and a yes that never goes stale.
 
 **Older tests changed,** because their exact figures were the old rates: care, identity, training, teachers, group, balance, pace and the pair in peers.gd, whose Healer now has the hand of some lessons.
+
+**The glow of mending in the dark,** at the creator's word: it mustn't make a torch unnecessary. Measured in renders of an open field with no moon, brightness of the picture from 0 to 255:
+
+| | Nobody mends | Mending, gold | Giving, red | A torch |
+| --- | ---: | ---: | ---: | ---: |
+| Around the two of them, before | 12 | 109 | 66 | 64 |
+| Around the two of them, now | 12 | 21 | 19 | 64 |
+| The ground 1 to 1.5 m off | 13 | 13 | 13 | 80 |
+| The ground 4 to 7 m off | 3 | 3 | 3 | 47 |
+
+It never lit the ground, because it is laid over the picture. What was too bright was the glow itself. By day it is as before, and under a full moon about half. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, a torch with no moon.
 
 **Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
 
