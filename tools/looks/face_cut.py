@@ -43,8 +43,11 @@ def agree(p, tris, gone, body):
     for _ in range(3):
         share = np.where(many > 0, side @ gone.astype(float) / np.maximum(many, 1), gone)
         gone = np.where(share > .6, True, np.where(share < .4, False, gone))
-    # Scraps left hanging in the air go too.
+    # So do spikes on the new edge that hang on by one side only, and scraps left in the air.
     c = p[tris].mean(1)
+    for _ in range(4):
+        holds = np.asarray(side @ (~gone).astype(float)).ravel()
+        gone |= (c[:, 1] > BODIES[body]["scraps"]) & (holds <= 1) & (np.asarray(side @ gone.astype(float)).ravel() > 0)
     left = np.nonzero(~gone)[0]
     k, piece = connected_components(side[left][:, left], False)
     small = np.bincount(piece)[piece] < 40
