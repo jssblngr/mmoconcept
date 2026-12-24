@@ -4,6 +4,8 @@
 #   Flank   more second blows at something that looks the other way
 #
 # answer   the same hours in an even Fighter and in a dodger, alone, by people
+# collect  whether an even Fighter should want these too: the same hours, with a
+#          little or a lot of each added
 # flank    three Fighters and a healer of the same hours: all even, or one who
 #          holds and two who go round behind. 60, 150 or 300 for that row only.
 extends "peoples.gd"
@@ -20,10 +22,10 @@ func _initialize():
 	for word in OS.get_cmdline_user_args():
 		if word in BORN:
 			only = word
-		if word in ["60","150","300"]:
+		if word in ["60","150","300","1000"]:
 			picked = word
 	for word in OS.get_cmdline_user_args():
-		if word in ["answer","flank"]:
+		if word in ["answer","flank","collect"]:
 			call(word)
 	quit()
 
@@ -48,7 +50,7 @@ static func same_hours(core: Dictionary,xp: int,extra:={}) -> Dictionary:
 	return lay_out(core,n,extra)
 
 func answer():
-	for total in [50,300,1000]:
+	for total in ([int(picked)] if picked else [50,300,1000]):
 		var xp := price(spread("Fighter","even",total))
 		var seeds := 24 if total<300 else 10 if total<1000 else 6
 		var lesson := 7.0 if total<300 else 11.0
@@ -58,6 +60,21 @@ func answer():
 			cells.append("%s even %d%%, dodger %d%%, without the skill %d%%" % [who,roundi(100*hold(who,"Fighter",spread("Fighter","even",total),seeds,lesson)/base),roundi(100*hold(who,"Fighter",same_hours(DODGER,xp),seeds,lesson)/base),
 				roundi(100*hold(who,"Fighter",same_hours(_less(DODGER,"Answer"),xp),seeds,lesson)/base)])
 		print("| hours of %d ranks | %s |" % [total," | ".join(cells)])
+
+func collect():
+	var even: Dictionary = SPREADS.Fighter.even
+	for total in ([int(picked)] if picked else [150,300,1000]):
+		var xp := price(spread("Fighter","even",total))
+		var seeds := 16 if total<300 else 10 if total<1000 else 6
+		var base := hold("Nobody","Fighter",spread("Fighter","even",total),seeds,11.0)
+		var cells := []
+		for row in [["some Answer",{"Answer":.4}],["much Answer",{"Answer":1.0}],["Answer and Flank",{"Answer":.6,"Flank":.6}],["Flank",{"Flank":.6}],["a little of everything",{"Answer":.4,"Flank":.4,"Fury":0.0}]]:
+			var core := even.duplicate()
+			core.merge(row[1])
+			var extra := {"Fury":5} if row[0]=="a little of everything" else {}
+			core.erase("Fury")
+			cells.append("%s %d%%" % [row[0],roundi(100*hold("Nobody","Fighter",same_hours(core,xp,extra),seeds,11.0)/base)])
+		print("| hours of %d ranks, alone | %s |" % [total," | ".join(cells)])
 
 static func _less(core: Dictionary,skill: String) -> Dictionary:
 	var out := core.duplicate()

@@ -17,6 +17,7 @@
 2. **Each thing asks for one skill you already have:** swords and axes for Force, bows and rapiers for Aim, armour and shields for Poise. No new lessons, no new numbers.
 3. **Three states, told in words.** Under half of what it asks for: *you can't take it up.* From there on: *you can, slowly and badly,* a little better with every lesson. When you're there: *it sits right,* and more training adds nothing further.
 4. **Bigger is different, never better.** An axe that sits right wins about as many fights as a sword. So nobody has to have one, and nobody is behind for waiting.
+5. **What you hold decides which art works.** A light blade for whoever dodges, something heavy for the Mauler, a shield for the Anchor, a bow for the archer. That's what keeps one Fighter from having everything, and [no number did](classes.md#the-new-lessons).
 
 | Sits right for | A Fighter who trains evenly | That is, in a regular group of three | A Knott | A Halfling | A healer or scholar |
 | --- | ---: | --- | ---: | ---: | --- |

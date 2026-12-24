@@ -41,5 +41,5 @@ patch -s -d "$copy" -p1 < "$here/trial.patch"
 export NAME="$name" SPIRIT="$rules" PEOPLES="$here/peoples.json"
 XDG_DATA_HOME="$(mktemp -d /tmp/shared.XXXXXXXX)"; export XDG_DATA_HOME
 script=spirit.gd
-case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; *" answer "*|*" flank "*) script=arts.gd ;; esac
+case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; *" answer "*|*" flank "*|*" collect "*) script=arts.gd ;; esac
 cd "$copy/game" && "${GODOT:-godot}" --headless -s "$here/$script" -- "$@"

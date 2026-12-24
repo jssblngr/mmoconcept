@@ -95,7 +95,7 @@ diff -ru a/game/content.gd b/game/content.gd
  	"Pathfinding":["ways"],
 diff -ru a/game/data/teachers.json b/game/data/teachers.json
 --- a/game/data/teachers.json	2026-12-24 19:44:54.360297553 +0000
-+++ b/game/data/teachers.json	2026-12-24 20:17:00.245358334 +0000
++++ b/game/data/teachers.json	2026-12-24 20:25:38.180618398 +0000
 @@ -26,6 +26,9 @@
  			"Houndlore": 0.6,
  			"Challenge": 0.4,
@@ -110,7 +110,7 @@ diff -ru a/game/data/teachers.json b/game/data/teachers.json
  		"Spirit": {"spirit": 3.5, "spirit_limit": 900},
  		"Flow": {"spirit_per_second": 0.1, "spirit_per_second_limit": 14},
  		"Mending": {"heal_others": 0.012, "heal_others_limit": 2.5},
-+		"Answer": {"cheaper": 0.03, "cheaper_limit": 0.8},
++		"Answer": {"cheaper": 0.03, "cheaper_limit": 0.6},
 +		"Flank": {"extra_damage": 0.03, "extra_damage_limit": 0.9},
 +		"Kindling": {"Flow": 6, "Mending": 0.4, "Solace": 0.2},
  		"Solace": {"heal_self": 0.03, "heal_self_limit": 4},
@@ -237,7 +237,7 @@ diff -ru a/game/tests/party.gd b/game/tests/party.gd
  		if patient:
 diff -ru a/game/training.gd b/game/training.gd
 --- a/game/training.gd	2026-12-24 19:44:54.321201650 +0000
-+++ b/game/training.gd	2026-12-24 20:17:00.237818323 +0000
++++ b/game/training.gd	2026-12-24 20:25:38.174847648 +0000
 @@ -1,6 +1,8 @@
  extends RefCounted
  
@@ -283,7 +283,7 @@ diff -ru a/game/training.gd b/game/training.gd
  		if known>0:
  			p.lore[LORE[skill]] = [minf(e[skill].evasion_limit,e[skill].evasion*known),minf(e[skill].extra_damage_limit,e[skill].extra_damage*known)]
 +	# EXPERIMENT (part C): what a miss is worth, and a back turned to you.
-+	p.answer = mellow(TRY.get("answer",e.Answer.cheaper),e.Answer.cheaper_limit,at.get("Answer",0.0))
++	p.answer = mellow(TRY.get("answer",e.Answer.cheaper),TRY.get("answer_limit",e.Answer.cheaper_limit),at.get("Answer",0.0))
 +	p.flank = mellow(TRY.get("flank",e.Flank.extra_damage),e.Flank.extra_damage_limit,at.get("Flank",0.0))
  	p.raise_depth = raise_depth(xp)
 diff -ru a/game/world.gd b/game/world.gd

@@ -8,6 +8,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py spirit     two ways with Spirit, today's and the proposal's
     python3 tools/classes.py arms       what weapons and armour ask for, and when somebody gets there
     python3 tools/classes.py places     where every lesson stands, and who pulls on what
+    python3 tools/classes.py doors      when each trainer opens, in several lives
     python3 tools/classes.py map        the picture of it, as SVG
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
@@ -352,6 +353,53 @@ def show_map():
     out += [f'<text x="{W/2}" y="{H-18}" text-anchor="middle" font-size="18" fill="#5c5044">A trainer takes old ranks only from what has little in common with their own lesson. Capitals are areas: that is a class.</text>', '</svg>']
     print('\n'.join(out))
 
+# docs/classes.md, part D. (trainer, what opens, the lesson whose place it stands at, ranks towards it, how much of what counts must lie there)
+DOORS = [
+    ('Hale', 'Challenge', 'Challenge', 25, 1/3), ('Brunna', 'Fury', 'Fury', 40, 1/2), ('Moth', 'Answer', 'Answer', 80, 1/2), ('Moth', 'Flank', 'Flank', 200, 1/2),
+    ('Osric', 'Amber', 'Amber', 220, 1/2), ('Earth', 'the late door', 0, 500, 2/3), ('Earth', 'the last door', 0, 950, 2/3),
+    ('Maud', 'Reach', 'Reach', 25, 1/3), ('Hesk', 'Raising', 'Raising', 40, 1/2), ('Tovin', 'Stewardship', 'Mending', 80, 1/2), ('Oda', 'Circle', 'Circle', 80, 1/2),
+    ('Maud', 'Surge', 'Surge', 150, 1/2), ('Hesk', 'the deep falls', 'Raising', 220, 2/3), ('Sun', 'the late door', 1, 500, 2/3), ('Sun', 'the last door', 1, 950, 2/3),
+    ('Mab', 'a second book', 'Tending', 200, 1/2), ('Mab', 'the late door', 'Tending', 500, 2/3), ('Mab', 'the last door', 'Tending', 950, 2/3)]
+LIVES = {'even fighter': {'Endurance': 1, 'Poise': 1, 'Footwork': 1, 'Dodge': 1, 'Aim': .5, 'Force': 1, 'Vanguard': 1}, 'guard': {'Endurance': 2, 'Poise': 1.2, 'Footwork': .8, 'Dodge': 1.6, 'Force': .3, 'Vanguard': 1},
+         'healer': {'Kindling': 1.5, 'Endurance': 1, 'Mending': 1.1, 'Solace': .4, 'Stewardship': .7}, 'halfway': {'Keeping watch': 1, 'Tending': 1, 'Endurance': .5}}
+
+def near(skill, door):
+    """How much a rank of one counts on the way to another's trainer: one if they stand together, nothing if they have no more in common than anybody."""
+    return min(1, max(0, 1.5*sum(map(min, PLACES[skill][1], PLACES[door][1]))-.5)) if max(counts(skill)) > 0 else 0
+
+def towards(ranks_, door):
+    """What lies in a direction, as the ranks an even fighter would have for the same hours, and its part of all that counts for any side."""
+    way = sum(paid(n, 1)*(counts(k)[door] if type(door) is int else near(k, door)) for k, n in ranks_.items())
+    whole = sum(paid(n, 1)*sum(counts(k)) for k, n in ranks_.items())
+    return ranks(way, 6), way/whole if whole else 0
+
+def lived(life, total):
+    fit = min(7, total/4); core = LIVES[life]
+    return {'Fitness': fit, **{k: (total-fit)*v/sum(core.values()) for k, v in core.items()}}
+
+def show_doors():
+    print('Ranks in all, and hours of play in a regular three, until a door opens')
+    for life in LIVES:
+        opened = []
+        for who, what, place, need, share in DOORS:
+            for n in range(1, 3001):
+                way, part = towards(lived(life, n), place)
+                if way >= need and part >= share: opened.append((n, f'{who} ({what})')); break
+        opened.sort()
+        print(f'  {life:13}'+', '.join(f'{n} {name} {hours(n)}' for n, name in opened))
+    print('Getting to 950 ranks towards the Earth by collecting cheap first ranks, beside six skills: what it would cost if doors counted ranks')
+    print('  '+', '.join(f'{wide} skills {paid(950, wide)/paid(950, 6):.0%}' for wide in (4, 6, 8, 10, 14))+'. Counting hours it is 100% for everybody')
+    healer = lived('healer', 1000); sun = [k for k in healer if counts(k)[1] > .9]
+    print('A healer of 1,000 who wants a fighter\'s art')
+    for lessons in (25, 50, 100, 200, 400):
+        # They learn evenly from Orla and Kest, who take 1.03 on average.
+        lost = lessons*1.03; whole = sum(healer[k] for k in sun); now = {k: v*(1-lost/whole) if k in sun else v for k, v in healer.items()}
+        back = sum(paid(healer[k], 1)-paid(now[k], 1) for k in sun)
+        got = ranks(paid(lessons, 5)+min(back, paid(lessons+lost, 5)-paid(lessons, 5)), 5)
+        for k in ('Force', 'Poise', 'Footwork', 'Dodge', 'Aim'): now[k] = got/5
+        way, part = towards(now, 'Answer')
+        print(f'  {lessons:3d} plain lessons: {way:.0f} towards Moth, {part:.0%} of what counts, {lost:.0f} healing ranks gone')
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'map': show_map}
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'map': show_map}
     for name in sys.argv[1:] or [t for t in tables if t != 'map']: tables[name](); print()

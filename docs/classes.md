@@ -9,8 +9,8 @@
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
 | [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** Being built on `claude/lore-spirit` |
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
-| D. When they open | Doors along the way | Next |
-| E. Abilities on the number keys | One, two or none | |
+| [D. When they open](#d-when-they-open) | Doors along the way | Drafted. A first build specified |
+| E. Abilities on the number keys | One, two or none | Next |
 | F. First steps to the Moon | The glow, the book, meditation | |
 | G. Crafts | How many, without guilds | |
 | H. Who notices | When the remarks come | |
@@ -529,7 +529,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 **Halfway works.** Somebody who trains only with Mab fights about 70% as well as a fighter of the same hours and heals about 40% as well as a healer.
 
-**What can be built first:** Mab's two lessons, Moth's Answer and Linnet's Drawing. They need no new items. Mab's are data alone.
+**What can be built first:** Mab's two lessons and Linnet's Drawing. They need no new items. [How exactly](#the-first-build-mab-and-a-fighters-coal), since a Fighter needs an ember to do any healing at all. Moth's Answer waits for light weapons: measured again, it would otherwise be a must for everybody.
 
 **Tell me if one of the three new people is wrong.** Otherwise I go on with when each of them opens.
 
@@ -540,7 +540,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 1. **Every lesson has a place** between Earth, Sun and Moon. It belongs to the lesson, not to the person: Orla and Ena both teach Endurance, and it stands in the middle whoever teaches it.
 2. **A lesson takes old ranks only from skills that stand far from it.** The less two have in common, the more it takes, up to one and a third. What stands furthest goes first.
 3. **What a rank counts for your lean** is where it stands. A rank of Force counts for the Earth, one of Keeping watch half for the Earth and half for the Sun, one of Fitness or Endurance for nobody.
-4. **They say it first,** before the first lesson, and only if there's something to take.
+4. **They say it first,** before the first lesson, and only to somebody who has something to lose.
 
 **Why not simply by corners,** as I first did it. A Viper knows venom, which is half the Moon's. With pull by corners a hundred lessons with Orla in plain hitting would have wiped it out. Now Orla and Nettie have enough in common to leave each other's work alone.
 
@@ -618,7 +618,7 @@ One thing each, and most of it exists. *Exists* means in the game today.
 | --- | --- | --- | --- | --- |
 | **Anchor** | They bite you and not your friends | Challenge | exists | |
 | **Mauler** | The worse you're hurt, the harder you hit | Fury | exists | later, with an axe: a hard blow makes them miss a beat |
-| **Fencer** | They miss, and you've already hit back | Answer | new | small |
+| **Fencer** | They miss, and you've already hit back | Answer | new | small, once there are light blades |
 | **Strider** | You're never where they look | Flank | new | small |
 | **Ranger** | The first arrow comes sooner | Drawing | hidden inside Aim today | small. Real bows are the work |
 | **Viper** | You throw, you wait, it slows down | Throwing, Venom | new | Throwing small once bows are items. Venom middling |
@@ -644,15 +644,17 @@ One thing each, and most of it exists. *Exists* means in the game today.
 
 I first made it one blend. That healed a quarter as well as a healer, because everything went into a single skill, and ranks get dear. Two lessons fix it.
 
-**Answer** *(Moth)*. When a bite misses you, your next blow comes at once and costs less Balance, if you give it before you've drawn breath twice. The first rank takes 3% off, and it leans towards 80%. Alone, in the game's own fights:
+**Answer** *(Moth)*. When a bite misses you, your next blow comes at once and costs less Balance, if you give it before you've drawn breath twice. **Only with a light blade in your hand.** The first rank takes 3% off, and it leans towards 60%. Alone, in the game's own fights, beside an even Fighter of the same hours:
 
-| Hours of a fighter with | An even Fighter | One who trains dodging, without Answer | with it |
+| Hours of a fighter with | One who trains dodging, without Answer | with it | An even Fighter who adds it |
 | ---: | ---: | ---: | ---: |
-| 50 ranks | 100% | 94% | 100% |
-| 300 | 100% | 89% | 93% |
-| 1,000 | 100% | 86% | 103% |
+| 50 ranks | 94% | 98% | |
+| 300 | 89% | 91% | 100 to 101% |
+| 1,000 | 86% | 94% | 109 to 112% |
 
-So today a dodger is weaker than everybody else, and with this one skill they're level. That gives Halflings and Minou the area they're born for. *My first try leaned towards 100% and made dodgers a sixth too strong after 1,000 ranks.*
+Today a dodger is weaker than everybody else, and this brings them most of the way back. That gives Halflings and Minou the area they're born for.
+
+**Why it needs a light blade.** The last column is the trouble. I tried three strengths, up to 80 and 40%. Strong enough to help a dodger, it makes *every* Fighter of 1,000 ranks up to a quarter stronger, and then everybody must have it. Weak enough to be harmless, it's no use to a dodger either. No number solves that. What you hold does: **a light blade for Answer, something heavy for the Mauler's art, a shield for the Anchor's, a bow for the archer's.** Each art belongs to a thing in your hand, so nobody can have them all at once, and you can see what somebody is. [It fits what the creator decided about weapons.](arms.md)
 
 **Flank** *(Moth)*. More second blows at something that isn't looking at you, 3% for the first rank, leaning towards 90%. In a group of three Fighters and a healer, one who holds and two who go round:
 
@@ -662,7 +664,7 @@ So today a dodger is weaker than everybody else, and with this one skill they're
 | 150 ranks, four gloam hounds | 94% | 88% |
 | 300 ranks, three lichen mossbacks | 81%, in 42 s | 56%, in 33 s |
 
-*16 tries a row, so 12 points either way are chance.* It's faster and riskier, and no better on the whole. Bots are bad at going round things, and two people who talk to each other are not. **I can't settle this one with bots.** Build Answer first, and Flank when two people are there to try it.
+*16 tries a row, so 12 points either way are chance.* It's faster and riskier, and no better on the whole. Bots are bad at going round things, and two people who talk to each other are not. **I can't settle this one with bots.** Leave it until two people are there to try it.
 
 **Drawing** *(Linnet)*. Today Aim makes you draw sooner. It becomes a lesson of its own, as [suggested with the bow](decisions.md#057--the-archery-yard), so that being an archer is a choice. The range never grows: that's decided.
 
@@ -689,12 +691,12 @@ So today a dodger is weaker than everybody else, and with this one skill they're
 - **Linnet:** "It's for anybody, a bow. Healers hold their breath better, as it happens."
 
 **The new ones**
-- **Moth,** if she hears you come: "I heard you at the gate. Go away and come back properly." If she doesn't: "… Oh. How long have you been there? No, don't tell me. Sit down."
+- **Moth,** if she hears you come: "I heard you from the road. Go away and come back properly." If she doesn't: "… Oh. How long have you been there? No, don't tell me. Sit down."
 - **Moth,** on Answer: "It lunges, you aren't there, and now it's *behind* its own teeth. I don't know what more you want."
 - **Posy:** "Don't aim. Aiming's for people with a bow. Have a look at the ceiling and let go."
 - **Nettie,** without a gland: "The toads don't know you yet. Go and be known."
 - **Corrie,** without anything of theirs: "You've not been down. There's none of it on you."
-- **Osric:** "Keep your blanket on. Don't tell them I said so." *He says nothing about where the others went.*
+- **Osric:** "Keep your blanket on. Don't tell them I said so." *He never says what the blanket is about, says nothing about where the others went, and has at most one such line a visit.*
 
 ## The strongest build a min-maxer would find
 
@@ -708,7 +710,7 @@ So today a dodger is weaker than everybody else, and with this one skill they're
 ## What I would challenge
 
 - **Mab is six minutes' run from the font, and she's the only one of her kind.** Everybody who wants to be both has to walk to her. I like that. If it turns out that nobody does, put a second halfway trainer in Fort Rostock before moving her.
-- **Moth sleeps wherever the sun is.** So you have to look for her, and at night she isn't there. It's charming once. After the tenth book it's a chore, so let her stay on one wall, and move only along it.
+- **Moth sleeps wherever the sun is.** So you have to look for her, and at night she isn't there. It's charming once. After the tenth book it's a chore, so she stays on one wall, and moves only along it. *Agreed with the lore session.*
 - **Twenty people teach.** That's plenty for one island. I'd rather give the next area to somebody who's already there, as with Mab, than invent another.
 
 ## What it costs to build
@@ -718,14 +720,178 @@ So today a dodger is weaker than everybody else, and with this one skill they're
 | The pull, a place for every lesson, and the lean | **The largest part.** Lessons and saves change, everything about Fighters and Healers has to be looked through, and it must never lose somebody's ranks | the creator's yes to the whole |
 | Keeping watch, Tending, Redjawlore | next to nothing | their words. They work in today's game too |
 | Drawing | small | |
-| Answer | small. About ten lines, tried in [trial.patch](../tools/trial.patch) | Moth, who needs a Minou's body among the residents |
+| Answer | small. About ten lines, tried in [trial.patch](../tools/trial.patch) | light weapons, and Moth, who needs a Minou's body among the residents |
 | Flank | small | two people to try it |
 | Throwing, Venom, Amber | middling | items |
 
-**The smallest experiment:** Mab's two lessons, in today's game, for everybody. They pull nothing, need nothing, and show whether anybody *wants* to be halfway.
+**The smallest experiment:** Mab's two lessons, and a Fighter who may carry an ember. *Corrected:* I first wrote that her lessons alone would do. The lore session saw the catch: a Fighter who learns Tending has nothing to tend with as long as only Healers' embers are lit. [The first build](#the-first-build-mab-and-a-fighters-coal)
 
 ## How it was measured
 
-- **Answer and Flank:** `sh tools/trial.sh today answer` and `today flank`, on a copy of the game.
+- **Answer and Flank:** `sh tools/trial.sh today answer`, `today flank` and `today collect`, on a copy of the game. The strength of Answer is `answer_limit` in the rules.
 - **The rest:** `python3 tools/classes.py places`, calculated. The picture: `python3 tools/classes.py map`.
 - **Guessed:** every place on the map, darts, venom and amber. **Nobody has played it,** and nothing was tried on a Mac.
+
+---
+
+# D. When they open
+
+## In two minutes
+
+**You come closer to a trainer by what you've done, not by how much you know in all.** Who is far out takes only those who already stand near them. Everybody else hears "No", or "Nearly. Come back when you're closer."
+
+**There's a new door every few evenings at first, then every few weeks, up to about 600 ranks.** After that it's a long way to the last one.
+
+| | A Fighter | A healer | Somebody halfway |
+| --- | --- | --- | --- |
+| **From the start** | Orla, Kest, Linnet | Ena, Tovin | Mab |
+| **About 50 ranks** *(first evening)* | Hale. Brunna | Maud. Hesk | Hale. Maud |
+| **About 100** *(two evenings)* | Moth: Answer | Tovin's second book. Oda | |
+| **About 200** *(three or four weeks)* | Moth: Flank, at 270 | Maud: Surge. Hesk: the deep falls | Mab's second book. Osric |
+| **300 to 350** *(six weeks)* | Osric | | |
+| **500** *(three months)* | Captain Edda lets you over the river, for nothing. That exists today | the same | the same |
+| **500 to 600** *(three to four months)* | A late door in each area | the same | the same, sooner |
+| **900 to 1,100** *(about a year)* | **The last door.** People start calling you a Mauler | They start calling you a Lifecaller | |
+
+*Weeks at five hours each, in a regular group of three. Alone it takes several times as long.*
+
+**Nobody has to guess.** Whoever you fetch your books from says, a little before, that there's somebody you'll want to meet. You come back for a new book all the time anyway.
+
+**It can't be cheated by collecting cheap first lessons.** The doors count the hours that lie in a direction, and not the ranks.
+
+**The first thing to build is small, and it's the first piece of a world without the lock:** Mab's two lessons, and a Fighter who may carry an ember. [Below.](#the-first-build-mab-and-a-fighters-coal)
+
+**The question:** may that be built?
+
+## What the creator said
+
+- "We need to figure out when and how those advanced trainers open up - should be gated by ranks in that direction in order to open up specialized and powerful trainers."
+- [Decided](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks): disciplines open at about 1,000 to 1,500 ranks, and the pace over the years stays as it is.
+- New healers [begin with rats](#everybody-begins-with-rats) and need company once those run dry.
+
+## The rule, exactly
+
+1. **Closeness.** Every lesson you've had counts towards a trainer as far as the two have something in common. It's the same measure that decides [who pulls on what](#the-pull-exactly). Force counts wholly towards Brunna and about half towards Moth. Fitness and Endurance count towards nobody.
+2. **Hours, not ranks.** It adds up what the lessons cost you, and says it as the ranks an even Fighter would have for the same hours.
+3. **How much, and how much of you.** A door asks for both. The first ones want a third of all that counts to lie in their direction, the middle ones half, the late ones two thirds. So a healer who takes a few lessons in hitting opens nothing, and somebody halfway opens Mab's and not Brunna's.
+4. **A door can close again.** Whoever turns away hears: "You've gone gentle. It suits you. I've nothing for gentle." What they've learned stays until another trainer pulls it out.
+5. **Some doors ask for something else instead,** as today: a hound's hide, a companion, coming up unheard. Those are the ones I like best. Don't put a number where a deed will do.
+
+**A Traveller's doors are places.** Whoever stays in the middle leans nowhere, so nothing opens by leaning. Wick is found, Seren is reached, Linnet lends to anybody, the guild halls take whoever walks in, and the captain at the toll counts everything you know. That suits them.
+
+## All the doors
+
+*Ranks in all and hours of play, calculated for somebody who trains evenly in their direction.*
+
+| Door | Behind it | Asks for | An even Fighter | A healer | Halfway |
+| --- | --- | ---: | --- | --- | --- |
+| **Hale** | Challenge | 25 towards him | 47 ranks, 1 h | | 29 |
+| **Brunna** | Fury | 40 | 62, 1 h. Today it's about 50 | | |
+| **Moth** | Answer | 80 | 112, 5 h | | |
+| **Moth,** second | Flank | 200 | 268, 22 h | | |
+| **Osric** | Amber | 220, and amber to wear | 335, 32 h | | 189, 12 h |
+| **Brunna, Quill, Hale at the late door** | one more thing for each area, below | 500 | 587, 91 h | | |
+| **The Earth's last doors** | a name, and the art of the area (part E) | 950 | 1,108, 320 h | | |
+| **Maud** | Reach | 25 | | 40, 1 h | 30 |
+| **Hesk** | Raising | 40 | | 50, 1 h | |
+| **Tovin,** second | Stewardship | 80 | | 91, 3 h | |
+| **Oda** | Circle, Wellspring | 80, and a companion | | 107, 4 h | |
+| **Maud,** second | Surge | 150 | | 193, 13 h | 138, 7 h |
+| **Hesk,** second | Raising beyond four ranks | 220 | | 236, 18 h | |
+| **The Sun's late doors** | one more thing, below | 500 | | 481, 62 h | |
+| **The Sun's last doors** | a name, and the art | 950 | | 907, 213 h | |
+| **Mab,** second | the thicker half of her two lessons | 200 | | | 153, 9 h |
+| **Mab,** late and last | below | 500 and 950 | | | 369 and 694 |
+
+- **Up to 300 ranks nothing new has to be invented.** Surge, Stewardship, Circle and the deeper half of Raising exist, and simply move behind a door. *Healers who have them keep them.*
+- **The late doors need five new lessons,** and that's the real work of this part. My suggestions, all small:
+
+| | At the late door | What it is |
+| --- | --- | --- |
+| **Brunna,** Mauler | *Knock* | A hard blow with something heavy makes them miss a beat |
+| **Hale,** Anchor | *Lean in* | With a shield: whoever stands close behind you is hurt less |
+| **Quill** at the fort, Ranger | *The long look* | The first arrow at something that hasn't noticed you counts double |
+| **Hesk,** Lifecaller, Beacon | *Afterglow* | Your mending goes on for a breath or two after you let go. Made for the Blackspruce, where an ember mustn't be held for long |
+| **Mab,** Wayfarer | *Up you get* | Somebody you raise stands up with more in them |
+
+- **Between 600 and 1,100 ranks nothing opens,** and that's most of a year. I'd fill it with places and deeds rather than lessons. Fort Rostock, the Blackspruce and the crafters' great works are all meant for just that time.
+
+## How a player learns that a door is near
+
+No numbers, no marks on the map, nothing in the ledger. Four voices:
+
+1. **Somebody you know sends you.** A little before a door opens, the trainer you fetch your books from says so. *Drafts:*
+   - **Bram,** early: "One at a time. They don't queue, so you'll have to."
+   - **Sella,** to a healer when the rats run dry: "The rats have started to look relieved when they see you. That's not a good sign. Go and find somebody who's bigger than you, and keep them standing." *(The lore session's.)*
+   - **Kest,** of Moth: "There's a Minou up in Cedarhearth who sleeps all day. Things keep missing her. Go and see why."
+   - **Tovin,** of Hesk: he already says that somebody under a broken arch reaches deeper.
+   - **Ena,** of Oda: "There's a ring of stones up on the Highsward, and a woman who won't talk to one person. Take somebody."
+   - **Varn,** before the toll: "Captain Edda's been asking about you. I said nice things. Most of them were true."
+2. **The trainer has two ways to say no.** Far off: Moth, without opening an eye, "No." Near: "You nearly got here. I nearly heard nothing. Come back when you're closer."
+3. **The next book is on the shelf.** Tovin: "The thick one? Yes, I've seen you looking. Soon."
+4. **Others notice how you lean.** That's part H.
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **Collect cheap first lessons in everything the Earth teaches,** to reach the last door early | If doors counted ranks: with ten skills for 60% of the hours, with fourteen for 43% | They count hours. Then it's 100% for everybody |
+| **A healer of 1,000 fetches Moth's art and goes home** | It takes about 400 lessons with Orla and Kest before half of what they are lies that way, and about as many healing ranks are gone | The second half of rule 3, and the pull |
+| **Learn an art, then turn away, and keep it** | You keep it until some trainer pulls it out, and it stands far out, so it goes first | The pull |
+| **One art from each area of the same side** | All of the Earth's, by and by. Nothing pulls between them | What you hold decides which art works. One at a time |
+| **Have Ommet take everything out and start again** | All doors shut | That's his price, on top of the one he asks |
+
+## The first build: Mab, and a Fighter's coal
+
+*Asked for by the lore session. The first real piece of a world without the lock, small enough to try in an evening, and it leaves every other lock where it is.*
+
+**What a player notices**
+- **Mab, at the Halfway fire, teaches everybody.** She'd never call it that. *Keeping watch* for the fighting, *Tending* for the healing.
+- **A Fighter may ask Sella for a coal,** wake it by helping people in Pebblewick, and light it in the lighthouse. Just as a Traveller does. They stay a Fighter.
+- **Their ember is dim.** It burns as bright as they lean to the Sun, and at first that's hardly at all. Every lesson of Tending makes it a little brighter, and everybody can see it.
+
+**What a Fighter with an ember can do**
+
+| | |
+| --- | --- |
+| **Mend others and themselves** | Yes, as well as their ember burns. With 200 fighting ranks and 80 of Tending it's at a fifth |
+| **Raise the fallen** | Only once it burns at a third or more, and then only light falls. *Otherwise three Fighters with embers wouldn't need a healer* |
+| **Have a Spirit bar** | Yes, from the day the ember is lit |
+| **Learn from Ena, Tovin, Maud, Hesk, Oda** | Not yet. Pure lessons need the pull first, or they'd have both halves for nothing |
+| **Lose the ember's fire by going to ground** | Yes, like anybody |
+
+**And a healer?** Keeping watch works for them at once. It doesn't dim their ember much: a hundred ranks of watch beside 300 of healing leave it at 90%.
+
+**What happens to the pledge.** It stays, but it stops being for ever. It says who takes you in and what people call you. Two lines are no longer true and need new words:
+- **Varn** says today: "No moonstone. Permanent even through untraining." *Draft:* "Fighters swing longer and get their breath back sooner. And if you want to carry a coal about as well, that's between you and Sella."
+- **Sella,** to a Fighter who asks for one: "You? Well. You've had your hands on enough people. Here. It's cold, and it won't like you at first. It didn't like me."
+- **Sella,** when it's lit: "It's not much of a light, is it? No. Give it something to do." *There's no pledge at the font for them. They were never asked to be a healer.*
+
+**For whoever builds it.** Start from `main`, after the Spirit session has landed.
+1. Two blends in `teachers.json`, taught by Mab (`halfway`) to everybody. The numbers are [above](#the-new-lessons).
+2. `book.stone` decides who has an ember, instead of `profession=="Healer"`. There are some fifteen such places, in `care.gd`, `coal.gd`, `services.gd`, `wardrobe.gd`, `satchel.gd`, `coast.gd` and `world.gd`. Most mean "has an ember". Four mean "is a Healer" and stay: Healer linen, the pledge, who teaches whom, and the news.
+3. `ember()` in `wardrobe.gd` returns the lean to the power of 0.8 instead of 1. **For now only today's Fighter lessons count for the Earth and only today's Healer lessons for the Sun, one each, and Mab's half and half.** So no healer who exists today grows any dimmer.
+4. Care multiplies its speed by `ember()` and divides what a point of Spirit gives by the same. That's [rule 7 of part B](#the-rules-exactly).
+5. The archive refuses an ember on anybody but a Healer today. That needs a new save version.
+6. **Tests:** a Fighter without Tending can't mend. A healer of today mends exactly as before. Three Fighters with embers never do better than two and a healer, at 60, 150 and 300 ranks. Going to ground puts out a Fighter's ember. Old saves open.
+
+**What it answers:** whether anybody wants to be halfway, and whether a dim ember reads as "I'm not much of a healer" without a word being said.
+
+**What it can't answer yet:** the pull. That comes next, and is the big one.
+
+## What it costs to build
+
+- **The first build:** small to middling, an evening's work for one session, tests included. *Guessed.*
+- **The doors themselves:** small. One function and a line or two of data for each trainer. But they rest on the places of part C, and those on the pull.
+- **The late doors' five lessons:** small each, and most of them wait for weapons.
+
+## What I would challenge
+
+- **Healers reach their last door sooner,** at about 900 ranks instead of 1,100, because their hours lie in fewer and deeper lessons. In hours of play it's 213 against 320. If a year should be a year for both, ask more of healers there.
+- **Doors make people compare.** "Has she let you in yet?" is lovely between friends and dreary as homework. That's why I'd keep them few, let somebody announce each one, and never show a list.
+
+## How it was measured
+
+- `python3 tools/classes.py doors` for ranks, hours and the cheap way round, calculated.
+- The hours come from [the projection](economy.md#ranks-over-years-of-play), for a Fighter in a regular three. A healer's are taken as the same.
+- **Guessed:** what each door asks for. **Nobody has played it.**
