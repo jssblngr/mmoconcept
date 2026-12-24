@@ -764,6 +764,21 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 24 December · New names for the peoples
+
+**Creator decisions.**
+- **The Thoom become a frog people, the Frosk.** This carries out [the decision of 17 December](#17-december--direction-after-037). The reason: the game is "evolving into it's own special world, and I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work."
+- **The Zo become the Knott.** "I like Knott. The confusion adds so much flavor and fun dialog. These are strong characters, but not always the brightest." The creator's own lines are aboard the Marigold: "Are you a Knott or not?", "You've been Knotty!!!!" and "You smell like a mountain. Not a compliment."
+- **The Fen become the Minou,** French for a kitty. In French it is also casual slang for a woman's private parts. The creator knows, and prefers it "despite the reference. It may end up working in our favor, and used as both the actual name of the race, and a slang term to demean them as being weak?" So **Minou** is the people and **minou** is an insult for somebody weak. *Recommended:* the insult is heard from others, mostly said to each other, and the Minou take it as a compliment. The game never makes the French joke.
+- **The Elves become the Alder.** One Alder, two Alders. *Where it comes from:* Danish *elle* can mean both elf and alder tree, which is how an old elf king is usually said to have become [the "Alder King"](https://en.wikipedia.org/wiki/Erlking).
+- **Human, Dwarf and Halfling stay.** The creator asked about Hume, and thought Dwarf "too iconic to change" and Halfling likely the same. Hume was set aside because Final Fantasy XI and Tactics Advance use it.
+
+These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
+
+**Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
+
+**Still Clan Lord's, in a public repository.** The [two manual passages](manual-inspiration.md), the [maps](maps/) and the twelve star patterns of the zodiac. *Recommended:* take out or redraw them before the game is shared widely. Taking them out of today's files leaves them in the Git history.
+
 ## 0.60 · Plash's mirror
 
 ### Creator direction

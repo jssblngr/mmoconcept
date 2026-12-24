@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for both Humans, both Halflings, both Elves, both Zo and the Dwarf woman are in the mirror too. The Dwarf man's, the Thoom's and the Fen's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for both Humans, both Halflings, both Elves, both Zo and both Dwarves are in the mirror too. The first Dwarf man, Dour, gets one more round. The Thoom's and the Fen's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -75,6 +75,14 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 | Faces: Thoom | Five for each | There is no free anatomy to start from, so it makes a head of its own first |
 | Faces: Fen | Five for each | The same, and fur |
 
+**So far.** The Dwarf man's five are joined, with the mended clothes and hair fitted to his shaved head. Of the ten Thoom one is finished and nine are rough shapes. Of the ten Fen the same ([shapes](https://github.com/jssblngr/mmoconcept/blob/claude/looks-faces-fen/docs/art/looks/faces/fen-bones.jpg)). While the Fen were being shaped the creator asked: "lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female". All five new men have it. The painted man keeps his jaw unless the creator says otherwise.
+
+**The Thoom become the Frosk, a frog people.** The creator, 24 December: "I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work." Then, on the name: "I think I prefer Frosk. 'It smells a little Frosky in here, don't you agree?' Lets go with that." [The decision](decisions.md#24-december--new-names-for-the-peoples). The Zo become the Knott too, the Fen the Minou and the Elves the Alder. Players already read the new names. Files, code and older notes still say `thoom`, `zo`, `fen` and `elf`, until the heads are done and everything is renamed at once. The session first shows three rough frog heads, different in kind, and the creator picks.
+
+*For whoever draws them:* [Clan Lord's manual](https://deltatao.com/clanlord/manual/what_to_do.html) gives its Thoom wide-set eyes, slack wrinkled green or brown skin and throat sacs, names them for the noise they make, and makes them sailors and scholars. So a new name isn't enough. *Recommended:* a real frog's flat head and wide mouth, eyes on top, smooth damp skin, no snout, and a trade of their own.
+
+**For the beard session.** [Where a beard may take root](art/looks/faces/README.md) names ten places in the picture layout that all the new heads share. The chest is whole under a beard of any length.
+
 **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
 
 **What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
@@ -93,6 +101,7 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 - Dwarf woman, one loose strand, and Halfling man, some curls by the jaw: they take the skin's colour.
 - Halfling woman: her kerchief takes the hair's colour.
 - Elf woman, the braid at her neck, and Human woman, a patch on the bun: they stay partly as painted.
+- Dwarf man, new faces: his hairstyles' small pictures show him painted, with his beard. Close up, a dark speck shows at the corners of some mouths, as on other new faces.
 - Thoom: a little of the painted olive shows at the neck in pale skins.
 
 Those in the hair go when the new hairstyles replace it.
