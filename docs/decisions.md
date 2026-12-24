@@ -1104,3 +1104,58 @@ They are gone from today's files. The Git history still has them.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
 **Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
+
+## 0.61 · The lighthouse and the small needs
+
+**Spoilers.** What the creator decided about the lighthouse, the ember and the needs is under [Earth, Sun and Moon](#24-december--earth-sun-and-moon). This section is what the building session chose on the way. All of it is open to change.
+
+**The lighthouse.**
+
+- **It stands at East 1066, North 4284,** on the bluff over the cove. From the pier's end and from the bay bench the view now lifts to the horizon, so that it can be seen from the town's side.
+- **On the gallery the view turns with you.** Everywhere else in the game it looks north. From a headland northwest of the town that would have shown the sea and never Pebblewick, so up there it follows you round the rail.
+- **From the gallery, far woods, houses and lamps are drawn** in a very plain form. Nothing else in the game looks that far, so nothing else pays for it.
+- **The lamp dims while you stand beside it,** so that the stars are clear from the gallery. From below, from the town and at sea it is as bright as ever.
+- **The band of yellow paint** round the tower is worn nearly away and nobody mentions it.
+
+**The small needs** ([how to change them](data-files.md#small-needs)).
+
+- **Fourteen people, two things each, eight people a day.** So most of the town is missing something and there is always somebody to help, but never everybody.
+- **Half of the things lie about. The other half somebody else has,** because half the fun of a village is who borrowed what from whom.
+- **It is never the same thing two days running** for anybody.
+- **What you find still lies there for everybody else.** Two people can help Tarn on the same day and neither spoils it for the other.
+- **Nothing can be earned.** Thanks, and one odd remark. No glints, experience, goods or standing, so there is nothing to milk. Only the coal notices, and one evening is enough for that.
+- **A thing in your pocket** takes no room, can't be sold or dropped, and is still wanted after the first midnight. After the second, somebody has been round for it.
+- **They stop muttering to you** about what you have already brought them.
+- **Pressing E takes what lies there before it starts a conversation,** since people lose things beside other people.
+- **Tovin is not on the list.** He never asks.
+- **Questions can turn a page now,** as goods do, because Tarn and Ula had more to say than fits.
+
+**The coal and the lighting** ([the whole of it](teachers.md#the-coal-and-the-lighthouse-061)).
+
+- **Any five times will do.** Five different people, or the same one five days running. It is the handing over that counts.
+- **Sella says where only by not saying.** "Nobody here can keep a secret. What did they tell you?" It sends people back to what they heard while they were helping.
+- **The two jobs look alike and feel different.** Both are walking, because walking is what the game does well. Up there you go round in a ring with the wind and the view. Down there you creep after a light on the floor. What one of you does wrong, the other sees.
+- **The gleam wanders** about 24 degrees to either side of the Sun. Otherwise whoever was up there could stand still for the whole of it.
+- **The keeper is worse at it than a friend.** A hundred seconds and not sixty. Nobody is kept out, and company is still worth finding.
+- **A cloud costs time and nothing else.** It is the same cloud that you see passing over the grass.
+- **It never fails for good.** The coal may go dull, and it stays awake.
+- **Lighting it is not the pledge.** Sella still asks, and it is still permanent. That was not ours to change.
+- **Everybody can try the glass.** Two people without a coal between them can find out what it does. That is how the secret should come out.
+- **The keeper is Cobb,** as the creator decided while this was being built: an old man who fed the fire with wood for forty years and doesn’t trust a light that needs nothing. My first keeper, somebody who had left the Sun’s followers, is gone.
+- **His woodpile is enormous.** The logs stand on both sides of the door. What people let slip was changed to fit him.
+
+**The ember.**
+
+- **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
+- **The healing glow is still blue, and the hum is the same.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
+- **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
+- **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
+
+**When an ember goes dark.** The creator decided that it does, when its Healer departs. The rest is ours.
+
+- **Pressing close lights it,** as in mending, and takes a breath and a half. No new key, and it looks like what it is.
+- **In the lighthouse you only have to stand there,** for about as long as it takes to notice that the light has come to you. The difficult part is the walk.
+- **A Healer with a dark ember still wears white and still learns.** Only the mending stops.
+- **Raising puts nothing out.** So being fetched by a friend is worth a little more than it was.
+
+**Left open on purpose.** Who the followers of the Sun are. What moon eggs are for. How bright a half-trained Healer’s ember should burn: there is one place for that number.

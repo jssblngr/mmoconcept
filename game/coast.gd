@@ -51,12 +51,17 @@ var burden := 0      # spaces in use when last looked at
 
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
+const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
+const Sunglass = preload("res://sunglass.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The lagoon (0.40): solo play runs it here; online the server sends it.
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
+var needs_view        # needs_view.gd, what somebody is missing. Not on the server.
+var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
 # Development, solo only (F10): a helper who stands where you leave them.
 var helper_level := 0
 var helper_at := Vector2.INF
@@ -73,6 +78,7 @@ var stream
 var doorway      # what lies beyond one, drawn in its place (world/doorway.gd)
 # The view from high ground (0.41): camera lift, far land, sky. Not on the server.
 var vista
+var farland      # farland.gd, woods and houses beyond the tiles, from the lighthouse. Not on the server.
 var waymark      # waymark.gd, the card of a signpost close by. Not on the server.
 # The hour (0.43): solo play keeps it here; online the server sends it.
 var clock := preload("res://clock.gd").new()
@@ -141,6 +147,7 @@ func _ready():
 	neighbors.populate(land,not serving)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
+	glass = Sunglass.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
@@ -208,6 +215,10 @@ func _ready():
 		lamps.name = "Lamps"
 		add_child(lamps)
 		lamps.build(self)
+		farland = preload("res://farland.gd").new()
+		farland.name = "Farland"
+		add_child(farland)
+		farland.build(self)
 		sea = preload("res://sea.gd").new()
 		sea.name = "Sea"
 		add_child(sea)
@@ -221,6 +232,14 @@ func _ready():
 		add_child(skies)
 		skies.build(self)
 		light.weather = skies
+		lighthouse_view = preload("res://lighthouse_view.gd").new()
+		lighthouse_view.name = "Lighthouse"
+		add_child(lighthouse_view)
+		lighthouse_view.build(self)
+		needs_view = preload("res://needs_view.gd").new()
+		needs_view.name = "Lost"
+		add_child(needs_view)
+		needs_view.build(self)
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -413,6 +432,9 @@ func disembark():
 		figure.set_guise(book.shown_guise())
 
 func mend_self():
+	if Coal.dark(book) and not panel.visible and not talk.visible and fight.player.health>0:
+		fight.log_event(Coal.DATA.again.cold)
+		return
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
 		return
 	var enabled: bool = not fight.care.self_active
@@ -496,7 +518,7 @@ func let_go():
 	if fight.archery:
 		fight.archery.release(fight)
 
-# Whatever the hands are at ends: a bow held up, a moonstone. The feet go on.
+# Whatever the hands are at ends: a bow held up, an ember. The feet go on.
 # Opening a page, picking something up and speaking to somebody come here and
 # not to stop(), so that nobody who is running is ever stopped by a key (0.59.1).
 func free_hands():
@@ -760,9 +782,17 @@ func toggle_fullscreen():
 	stop()
 	set_full_screen(not full_screen())
 
+# Which way the camera looks, in degrees west of north: as chosen, or round the
+# lighthouse gallery with whoever walks there (vista.gd).
+func usual() -> float:
+	return VIEWS[view_index]
+
+func turn() -> float:
+	return vista.facing if vista and vista.swung>0 else usual()
+
 func set_view(index: int):
 	view_index = index
-	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+	camera.rotation_degrees = Vector3(-motion.PITCH,turn(),0)
 	sync_view()
 	keep_setting("view",VIEWS[view_index])
 
@@ -914,8 +944,8 @@ func signpost() -> String:
 
 func screen_heading(offset: Vector2,height: float) -> Vector2:
 	var heading: Vector2 = motion.steer(offset,height)
-	if view_index!=0:
-		heading = heading.rotated(deg_to_rad(VIEWS[view_index]))
+	if turn()!=0:
+		heading = heading.rotated(deg_to_rad(turn()))
 	# With the camera lifted the traveller is no longer mid-screen and the
 	# ground is seen at a shallower angle: steer by where the cursor points.
 	if vista and vista.lift>0:
@@ -1006,6 +1036,7 @@ func _physics_process(dt: float):
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
 	tide(heading,dt)
+	shine(dt)
 	live(dt)
 	if fight.player.health>0 and not weather.bare:
 		weather.trails.walk("",motion.point,motion)
@@ -1018,6 +1049,11 @@ func _physics_process(dt: float):
 # and thawed do the same on the server).
 func weathered():
 	weather.follow(clock)
+	var over := Needs.tidy(book,today())
+	if over[1]:
+		fight.log_event(over[1])
+	if over[0]:
+		persist()
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
@@ -1070,7 +1106,8 @@ func live(dt: float):
 		return
 	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 and motion.storey==0 else [],{talk.speaker:motion.point} if talk.visible else {})
 	for line in folk.said:
-		murmurs.say(line[0],line[1])
+		if not Needs.settled(book,line,today()):
+			murmurs.say(line[0],line[1])
 	folk.said.clear()
 
 # Online: where the server says the residents near us are. One who should be
@@ -1087,12 +1124,62 @@ func settle_folk(rows: Array):
 		person.heading = r[2]
 		person.walking = r[3]
 		person.solid = r[4]
+		person["seated"] = r.size()>5 and r[5]
 		if r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
 	for id in Residents.PEOPLE:
 		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
 			Residents.PEOPLE[id].place = folk.AWAY
 			Residents.PEOPLE[id].walking = false
+
+# Solo: the glass on the lighthouse (0.61, sunglass.gd; world.gd shine does
+# the same on the server). The development helper can stand at it too.
+var glass
+func shine(dt: float):
+	if not glass.present():
+		return
+	var near := []
+	if fight.player.health>0 and motion.point.distance_to(glass.centre)<World.TOWER:
+		near.append(["you",motion.point,motion.storey,Sunglass.brings(book)])
+	if helper_at.is_finite() and helper_at.distance_to(glass.centre)<World.TOWER:
+		near.append(["helper",helper_at,helper_level,-1])
+	for event in glass.advance(dt,clock.hour,Sunglass.hidden(weather,glass.centre),near):
+		if event[0]=="call":
+			var lines: Array = Coal.DATA.keeper.calls[event[1]]
+			murmurs.say(Coal.DATA.keeper.resident,lines[randi()%lines.size()])
+		elif event[1]=="you":
+			if event[0]=="lit":
+				Coal.light(book)
+				persist()
+			elif event[0]=="lamp":
+				Coal.rekindle(book,"lamp")
+				persist()
+			else:
+				fight.log_event(Coal.DATA[event[0]])
+			refresh()
+	set_glass(glass.state() if glass.busy() else [])
+
+# A Healer's ember in the palm. In the hall of the lighthouse a Traveller's
+# coal is out as well, as warm as it is by now.
+func hold_out(anyhow:=false):
+	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
+	hero.warm_ember(book.ember() if book.profession=="Healer" else coal_heat(motion.point))
+	if anyhow or hero.holding_stone()!=(book.stone or coal):
+		hero.show_stone(book.stone or coal)
+
+func in_the_hall(p: Vector2,level: int) -> bool:
+	return glass.present() and level==0 and p.distance_to(glass.centre)<Sunglass.HALL
+
+# The one in the light glows with what the glass has given it.
+func coal_heat(p: Vector2) -> float:
+	if lighthouse_view and lighthouse_view.glass_state.size()==6 and p.distance_to(lighthouse_view.centre+lighthouse_view.light_at())<1.6:
+		return lerpf(.10,.95,lighthouse_view.heat)
+	return .10
+
+# What the glass is doing, from the solo game or the server's snapshot.
+func set_glass(state: Array):
+	if lighthouse_view:
+		lighthouse_view.glass_state = state
 
 # Solo: the hero (and the development helper) at the lagoon.
 func tide(heading: Vector2,dt: float):
@@ -1240,6 +1327,10 @@ func present(travel: Vector2, dt: float):
 	hud.queue_redraw()
 	if waymark:
 		waymark.advance(dt)
+		if motion.point.distance_to(lighthouse_view.centre)<20:
+			hold_out()
+	if needs_view:
+		needs_view.advance(dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1255,7 +1346,7 @@ func present(travel: Vector2, dt: float):
 		return
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,roundi(turn())]
 		info.text += "    Floor %d" % motion.storey
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
@@ -1263,7 +1354,7 @@ func present(travel: Vector2, dt: float):
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
-		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Equip your moonstone to offer care"
+		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
@@ -1312,11 +1403,11 @@ func place_camera(focus: Vector3):
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
-		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index],0)
-		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]),0))
+		camera.rotation_degrees = Vector3(-vista.gaze(),turn(),0)
+		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(turn()),0))
 		camera.position = focus + Vector3.UP*.85 + boom.z * back * vista.pull()
 	else:
-		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+		camera.rotation_degrees = Vector3(-motion.PITCH,turn(),0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
@@ -1352,7 +1443,9 @@ func _process(dt: float):
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.rain = skies.fall*(1.0-skies.white)*skies.open if skies else 0.0
 		lamps.advance(clock.hour,hero.position,dt)
+		lighthouse_view.visible = not closed
 		if not closed:
+			lighthouse_view.advance(dt)
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 			ambient.turned = weather.leaves(weather.day)
 			ambient.cold = weather.warmth<9.0 or skies.fall>.05
@@ -1363,6 +1456,7 @@ func _process(dt: float):
 		if net and net.get("prediction"):
 			at += net.prediction.offset
 		vista.update(at,dt)
+		farland.advance(at,vista.sees_far(at),dt)
 	place_camera(hero.get_global_transform_interpolated().origin)
 
 # Each deck of the hive has its own light about it (world/hollow.gd). The eye
@@ -1424,7 +1518,7 @@ func refresh():
 	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
-	hero.show_stone(book.stone)
+	hold_out(true)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)
 	hero.outfit_from(book)
@@ -1713,6 +1807,8 @@ func interact():
 			talk.hide()
 		elif bundles.any(waiting):
 			gather()
+		elif lost_here():
+			pick_up()
 		elif find_here():
 			# A second press just after the first would take the hand back.
 			var b = find_here()
@@ -1744,6 +1840,8 @@ func interact():
 	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
 		free_hands()
 		collect()
+	elif lost_here():
+		pick_up()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -1768,10 +1866,10 @@ func update_actions(dt: float):
 	hud.healer = book.profession=="Healer"
 	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
-	mend.visible = stone.visible and book.stone
+	mend.visible = stone.visible and book.stone and not book.dark
 	mend.text = "5 · Stop" if fight.care.self_active else "5 · Mend self"
 	mend.disabled = fight.player.health>=fight.player.vitality
-	stone.text = "Stow stone" if book.stone else "Equip moonstone"
+	stone.text = "Stow ember" if book.stone else "Hold ember"
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):
@@ -1791,6 +1889,8 @@ func update_actions(dt: float):
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
+	elif lost_here():
+		prompt = "E    Pick up "+lost_here().title
 	elif find_here():
 		prompt = find_prompt(find_here())
 	elif id and not tending and not threatened():
@@ -1824,7 +1924,27 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook()}
+
+# The day of the world. Online the day comes with the weather and the hour with
+# every snapshot, so round midnight the hour decides (star_signs.gd moment).
+func today() -> int:
+	return floori(preload("res://star_signs.gd").moment(weather.day,clock.hour)) if net else floori(clock.day)
+
+# Something lying at hand that somebody in Pebblewick is missing (needs.gd).
+func lost_here() -> Dictionary:
+	return Needs.near(book,today(),motion.point,motion.storey)
+
+func pick_up():
+	free_hands()
+	if net:
+		net.send("find")
+		return
+	var line := Needs.find(book,today(),motion.point,motion.storey)
+	if line:
+		fight.log_event(line)
+		refresh()
+		persist()
 
 func respond(key: String):
 	var id := talk.speaker
@@ -1838,6 +1958,10 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("turn"):
+		glass.ask("you")
+	if result.has("sits"):
+		folk.sit(id,result.sits)
 	apply_answer(result)
 	refresh()
 	persist()

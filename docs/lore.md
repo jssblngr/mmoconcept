@@ -188,7 +188,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 ## What healers carry
 
-*In place of the moonstone. Worked out with the creator on 24 December, and being built since. Not "sunstone": Clan Lord has one.*
+*In place of the moonstone. Worked out with the creator on 24 December. **Built in 0.61**, on `claude/lore` and not yet on `main`: the coal, the needs, the lighthouse, the lighting, Cobb and the ember that goes dark. [How it plays](teachers.md#a-playtest-route). Not "sunstone": Clan Lord has one.*
 
 ### The creator's direction
 
@@ -208,7 +208,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's walked off with my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
 - It stays there afterwards for anybody, for thanks and a bit of gossip.
-- *Built on the ember's branch, not on `main`:* fourteen people with two things each, and eight of them missing one on any day, the same for everybody. Half of the things lie about in the open, half somebody else has. All the words are in `game/data/needs.json`. The coal itself isn't in yet.
+- *As built:* fourteen people with two things each, and eight of them missing one on any day, the same for everybody. Half of the things lie about in the open, half somebody else has. All the words are in `game/data/needs.json`.
 - *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
 
 **How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
@@ -225,7 +225,7 @@ Knowing isn't locked. If a friend has told you, walk straight in, but the coal h
 
 By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by.
 
-**The keeper.** *Working name Cobb.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
+**The keeper, Cobb.** *Built.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
 - "Forty years I carried wood up those stairs. Look at these knees. Lovely knees. Now I've nothing to do and they've started to hurt."
 - "It eats sunshine. All day it sits there eating, and all night it shines. And who's paying for that? Somebody's paying."
 - "I don't trust it. A fire tells you when it's hungry."

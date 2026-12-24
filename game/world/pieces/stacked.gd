@@ -25,7 +25,7 @@ func _process(dt: float):
 	if room.visible:
 		var p: Vector2 = stream.focus()
 		var local := to_local(Vector3(p.x,global_position.y,-p.y))
-		if absf(local.x)<extent.x and absf(local.z)<extent.y:
+		if holds(local,0.0):
 			level = stream.focus_storey()
 		room.material_override.set_shader_parameter("feet",Vector3(p.x,stream.map.height(p,level),-p.y))
 	if cut!=room.visible or level!=shown_level:

@@ -9,6 +9,7 @@ signal choose(key: String)
 signal asked(question: String)
 const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
+const Needs = preload("res://needs.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Traveler = preload("res://traveler.gd")
 const WIDE := 440.0
@@ -23,6 +24,7 @@ var review := ""
 var message := ""
 var choices := {}
 var sale_page := 0
+var ask_page := 0
 # What the teacher offers, from Services.offers on the server or solo game.
 var offers := []
 var hover := Vector2.ZERO
@@ -102,6 +104,7 @@ func begin(id,profile,context:={}):
 	review = ""
 	speaker = id
 	sale_page = 0
+	ask_page = 0
 	stall = []
 	offers = []
 	# Online the server answers the greeting (shared.gd update_record).
@@ -154,6 +157,10 @@ func take(key: String):
 		sale_page += 1
 		choices.clear()
 		queue_redraw()
+	elif key=="next_asks":
+		ask_page += 1
+		choices.clear()
+		queue_redraw()
 	else:
 		choose.emit(key)
 
@@ -177,7 +184,7 @@ func groups() -> Array:
 	if review:
 		var ways := [row("plain","later","Stay a Traveller for now","Traveller")]
 		if review in ["Healer","trial"]:
-			ways.append(row("plain","practice","Try a moonstone on Sella’s hand","stone"))
+			ways.append(row("plain","practice","Try an ember on Sella’s hand","stone"))
 		else:
 			ways.append(row("plain","drill","Practise guarding a friend","shield"))
 		out.append(["Before you choose",ways])
@@ -188,7 +195,12 @@ func groups() -> Array:
 	var asks := []
 	var acts := []
 	var course: Dictionary = book.Training.COURSES.get(speaker,{})
+	# Everything but what somebody may be missing (needs.gd).
+	var business := offers.filter(func(o): return not Needs.is_ours(o[0]))
 	for offer in offers:
+		if Needs.is_ours(offer[0]):
+			(acts if offer[0]==Needs.GIVE else asks).append(row("plain",offer[0],offer[1]))
+			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
 		var aside := parts[1] if parts.size()>1 else ""
 		if offer[0] in course.get("skills",{}):
@@ -203,13 +215,13 @@ func groups() -> Array:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
 		out.append(["Training",lessons])
-	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and offers.is_empty():
+	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and business.is_empty():
 		out.append(["Choose a path",[row("plain","Fighter","Tell me about the Fighter","Fighter")]])
-	if speaker=="care" and offers.is_empty():
+	if speaker=="care" and business.is_empty():
 		if book.profession=="Traveller":
 			out.append(["Choose a path",[row("plain","Healer","Tell me about the Healer","Healer")]])
 		var care := []
-		if book.stone:
+		if book.stone and book.ember()>0:
 			care.append(row("plain","practice","Practise on Sella’s sore hand","stone"))
 		care.append(row("plain","aid","Tend my wounds","aid"))
 		out.append(["Care",care])
@@ -237,7 +249,7 @@ func groups() -> Array:
 		sale_page %= pages
 		var goods := stall.slice(sale_page*ON_STALL,(sale_page+1)*ON_STALL).map(func(id): return row("sale",id,Wardrobe.ITEMS[id].title))
 		if goods:
-			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,pages>1])
+			out.append(["Nib buys"+("" if pages==1 else "  ·  %d of %d" % [sale_page+1,pages]),goods,"next_goods" if pages>1 else ""])
 		else:
 			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
@@ -247,20 +259,26 @@ func groups() -> Array:
 	shelve(out)
 	return out
 
-# With more to sell and say than fits, the goods wait on further pages, so
-# no question ever hides behind the Farewell (0.55).
+# With more to sell and say than fits, the goods wait on further pages, and
+# then the questions, so nothing ever hides behind the Farewell (0.55, 0.61).
 func shelve(out: Array):
+	sale_page = turn(out,"For sale","ware","next_goods",sale_page)
+	ask_page = turn(out,"Ask","plain","next_asks",ask_page)
+
+# Cuts one group into pages if everything together is too tall. The page shown.
+func turn(out: Array,name_tag: String,kind: String,key: String,page: int) -> int:
 	var over := height(out)-MOST
 	for group in out:
-		if over>0 and group[0]=="For sale":
-			var each := maxi(2,group[1].size()-ceili(over/(TALL.ware+4)))
+		if over>0 and group[0]==name_tag:
+			var each := maxi(2,group[1].size()-ceili(over/(TALL[kind]+4)))
 			var pages := ceili(float(group[1].size())/each)
 			if pages<2:
-				return
-			sale_page %= pages
-			group[0] = "For sale  ·  %d of %d" % [sale_page+1,pages]
-			group[1] = group[1].slice(sale_page*each,(sale_page+1)*each)
-			group.append(true)
+				return page
+			page %= pages
+			group[0] = "%s  ·  %d of %d" % [name_tag,page+1,pages]
+			group[1] = group[1].slice(page*each,(page+1)*each)
+			group.append(key)
+	return page
 
 const TALL := {"plain":36.0,"lesson":38.0,"ware":46.0,"sale":42.0,"vow":48.0}
 const HEADING := 24.0
@@ -300,7 +318,7 @@ func _draw():
 		caption(group[0],LEFT+2,y+15,ROW-2-(78 if group.size()>2 and group[2] else 0))
 		if group.size()>2 and group[2]:
 			var more := Rect2(LEFT+ROW-68,y-2,68,24)
-			choices[more] = "next_goods"
+			choices[more] = group[2]
 			press(more,"More  ›",more.has_point(hover),true,13)
 		y += HEADING
 		for r in group[1]:

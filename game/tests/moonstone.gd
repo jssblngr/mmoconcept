@@ -1,4 +1,6 @@
-# Isolated authoritative three-person trial, including the real bridge and hill.
+# Moonpool, since nobody needs it to become a Healer (0.61): the two stones,
+# the tide, the causeway and Pip's hill are all still there, and nothing on
+# them makes anybody anything. The way to the ember is in tests/ember.gd.
 extends SceneTree
 
 const World = preload("res://world.gd")
@@ -45,83 +47,47 @@ func _initialize():
 	w = World.new(m,"user://trial")
 	var spring: Vector2 = w.lagoon.spring
 	var pool: Vector2 = Residents.PEOPLE.moonwright.place+Vector2(0,-1.5)
-	var sella: Vector2 = Residents.PEOPLE.care.place+Vector2(1.45,-.7)
-	check(w.join("Pearl",2)=="","candidate")
+	check(w.join("Pearl",2)=="","a traveller")
 	g = w.people.Pearl
 	g.book.absorb(12)
-	g.fight.motion.point = sella
-	act("care")
-	check(act("care","Healer").review=="trial","Sella explains trial")
-	act("care","pledge Healer")
-	check(g.book.profession=="Traveller" and not g.book.stone,"no shortcut")
-	g.fight.motion.point = pool
-	check(act("moonwright").offers.is_empty(),"visiting alone cannot harvest")
-	act("moonwright","harvest")
-	check(not g.book.quest_hint(),"forged harvest refused")
-	g.fight.motion.point = spring
 	check(w.join("Mica",3)=="" and w.join("Jet",4)=="","two friends")
 	var a = w.people.Mica
 	var b = w.people.Jet
+	var before: Array = g.book.visits.duplicate()
 	a.fight.motion.point = w.lagoon.stones[0]
 	b.fight.motion.point = w.lagoon.stones[0]+Vector2(0,1)
-	for i in 135:
-		w.step()
-	check(not g.book.quest_hint(),"two people on the same stone")
-	b.fight.motion.point = w.lagoon.stones[1]
-	g.fight.motion.point = spring+Vector2(4,0)
-	for i in 135:
-		w.step()
-	check(w.lagoon.open and not g.book.quest_hint(),"bystanders do not qualify")
 	g.fight.motion.point = spring
-	for i in 75:
+	for i in 135:
 		w.step()
-	w.leave("Jet")
-	for i in 75:
-		w.step()
-	check(not g.book.quest_hint(),"a disconnect interrupts the trial even while open")
-	check(w.join("Jet",5)=="","friend returns")
-	b = w.people.Jet
+	check(not w.lagoon.open,"two people on one stone open nothing")
 	b.fight.motion.point = w.lagoon.stones[1]
-	b.fight.player.health = 0
-	for i in 130:
+	for i in 200:
 		w.step()
-	check(not g.book.quest_hint(),"a fallen helper cannot witness")
-	b.fight.player.health = 100
-	for i in 125:
+	check(w.lagoon.open,"two people on two stones do")
+	check(g.book.visits==before and not g.book.quest_hint(),"and the spring calls nobody any more")
+	check(w.lagoon.set_left==0,"nor does a Traveller’s hand set the tide")
+	# A Healer's still does, ember in hand.
+	a.book.profession = "Healer"
+	a.book.show_stone(true)
+	w.join("Flint",5)
+	var c = w.people.Flint
+	c.fight.motion.point = w.lagoon.stones[0]
+	a.fight.motion.point = spring+Vector2(0,-1.0)
+	for i in 60:
+		w.steer(a,a.sequence+1,a.fight.motion.point.direction_to(spring),true)
 		w.step()
-	check(g.book.CALLED in g.book.visits and w.lagoon.set_left>85,"three voices set the tide")
-	check(not a.book.quest_hint() and not b.book.quest_hint(),"only the spring candidate qualifies")
-	w.leave("Jet")
-	w.leave("Mica")
-	act("moonwright","harvest")
-	check(g.book.RAW_STONE not in g.book.visits,"no pickup from shore")
+	check(w.lagoon.set_left>80,"a Healer’s hand on the spring holds the sea back (%.0f)" % w.lagoon.set_left)
+	for who in ["Jet","Mica","Flint"]:
+		w.leave(who)
 	walk(Vector2(1440,6042))
 	uphill(pool)
-	check(act("moonwright").offers.size()==1,"Pip offers a stone")
-	act("moonwright","harvest")
-	act("moonwright","harvest")
-	check(g.book.visits.count(g.book.RAW_STONE)==1 and not g.book.stone,"unique unbound stone")
-	w.leave("Pearl")
-	for i in 481:
-		w.step()
-	check(not w.people.has("Pearl"),"session expired before loading from disk")
-	check(w.join("Pearl",6)=="","rejoin with raw stone")
-	g = w.people.Pearl
-	check(g.book.RAW_STONE in g.book.visits and not g.book.stone,"saved but unusable")
+	var met := act("moonwright")
+	check(met.offers.is_empty() and "note" not in met.message,"Pip is at home, and has nothing to give away")
+	for key in ["harvest","Healer","pledge Healer"]:
+		act("moonwright",key)
+	check(g.book.visits.filter(func(v): return v!="moonwright")==before and g.book.profession=="Traveller" and not g.book.stone,"whatever a client says")
 	uphill(Vector2(1440,6042))
 	walk(spring)
-	g.fight.motion.point = sella
-	act("care")
-	act("care","pledge Healer")
-	check(not g.book.stone,"still needs explicit review")
-	check(act("care","Healer").review=="Healer","Sella offers binding")
-	act("care","pledge Healer")
-	check(g.book.profession=="Healer" and g.book.stone and not g.book.quest_hint(),"bound after returning")
-	w.leave("Pearl")
-	for i in 481:
-		w.step()
-	check(not w.people.has("Pearl"),"session expired before loading from disk")
-	w.join("Pearl",7)
-	check(w.people.Pearl.book.stone and w.people.Pearl.book.profession=="Healer","pledge survives rejoin")
+	check(g.fight.motion.point.distance_to(spring)<1,"and there is a way back")
 	print("Moonstone failures ",failures)
 	quit(1 if failures else 0)

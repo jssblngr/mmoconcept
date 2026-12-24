@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.61 · The lighthouse · 24 December 2026
+
+![The bay from the lighthouse gallery](art/lighthouse/deck-town.jpg)
+
+- **A lighthouse stands northwest of Pebblewick.** Climb it. The view from the top turns with you as you walk round, and by night there is nothing between you and the stars.
+- **People in Pebblewick lose things.** Listen, or ask, and bring them what they are missing. It is something else every day, and everybody can help.
+- **Healers carry a sun ember** in the palm of the left hand. It mends exactly as the moonstone did. Healers you already have keep everything.
+- **Depart, and it goes dark** until it is lit again. Another Healer can do that by pressing close. Being raised doesn’t put it out.
+- **There is a new way to become a Healer.** Ask Sella. It no longer takes three of you.
+- **Moonpool is still there,** and so is whatever it does.
+
 ## 0.59.1 · Keep running · 24 December 2026
 
 - **No key stops you any more.** Open your satchel, pick something up, change the camera or speak to somebody, and you run on. A click or **Esc** stops you.

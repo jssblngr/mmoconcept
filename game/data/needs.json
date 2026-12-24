@@ -1,0 +1,119 @@
+{
+	"about": "The small things people in Pebblewick are missing (0.61, needs.gd). Every day of the world a lot is drawn, the same for everybody: each_day of the people below are each missing one thing. Nobody is told. They mutter about it, or say so when asked the question. Bring them the thing for a word of thanks. Under residents each person has slips, odd things they let out about the lighthouse once you have helped them, told in this order and then again from the start, and needs, the things they can be missing. A need has: thing, an internal id used only once in this file (leave it as it is); title, what the satchel calls it; mutters, said aloud to nobody and to you when you come by (80 letters at most); tell, what they answer when asked; give, what you say as you hand it over; and thanks. Then either it lies somewhere: places, each [metres east, metres north, \"what they say about where\"], one of them drawn by lot; look, its shape, one of the LOOKS in content.gd; color; and found, the line in the log as you pick it up. Or somebody else has it: from, their id; ask, what you say to them once you know; and handed, what they answer. quiet is Tovin, who never says that he needs anything: once you have helped people as many times as after says, somebody else (from) thinks of him, on any day; sits is how many seconds he sits down for. No numbers anywhere: players are never told how many.",
+	"each_day": 8,
+	"question": "Are you missing anything?",
+	"nothing": ["Not a thing. I’ve counted. Ask me tomorrow, I’m sure to have lost something by then.", "No. It’s all here. It’s making me nervous.", "Nothing today. I keep checking my pockets anyway.", "Me? No. You could ask somebody who puts things down."],
+	"done": ["Not any more. You saw to that.", "No, you found it. I haven’t let go of it since.", "All present, thanks to you."],
+	"late": "You turn out your pockets. Whatever it was, somebody has been round for it.",
+	"residents": {
+		"care": {
+			"slips": ["That? That’s the lighthouse. It’s a lighthouse. Was there anything else?", "Oh, look, a bird. Not up there. Somewhere else entirely. Away from the lighthouse."],
+			"needs": [
+				{"thing": "pear", "title": "a pear", "mutters": ["There was a pear here.", "I had it a moment ago. It was green."], "tell": "I had a pear. One. I put it down to dip a bucket, and I’ve been polite to everybody since in case it was them.", "look": "pear", "color": "949038", "places": [[1443.0, 3930.6, "I sat on the green bench with it."], [1416.4, 3926.4, "I walked it past Nib’s stall, to show it the barley."]], "found": "You pick up a pear. Nobody has bitten it.", "give": "Here’s your pear", "thanks": ["You didn’t even bite it. I looked. I’m sorry I looked."]},
+				{"thing": "net", "title": "a very small net", "mutters": ["Where’s the little net got to?", "They’re throwing coins in again."], "tell": "My little net, for fishing the coins out. Nib borrowed it. He said it was for barley. It was never for barley.", "from": "factor", "ask": "Do you have Sella’s little net?", "handed": "That was a private experiment. Take it. Tell her barley floats, she’ll want to know.", "give": "Nib gave back your net", "thanks": ["Barley floats? I’ll sleep better. In you go, little net."]}
+			]
+		},
+		"quay": {
+			"slips": ["It’s for the boats. We’ve not many boats. It’s a very good lighthouse.", "I offered to sew a blind for all that glass. Cobb said he’d love one. Then he looked up the stairs and said he’d better not."],
+			"needs": [
+				{"thing": "wax", "title": "a lump of wax", "mutters": ["Where did I put the wax?", "No wax. No wax, and it squeaks."], "tell": "My wax. A brown lump, smells of bees. Without it the thread squeaks, and so do I.", "look": "lump", "color": "7b5423", "places": [[1290.0, 3929.5, "I had it at the far end of the pier. There was a gull I was explaining something to."], [1416.6, 3902.4, "I washed my hands at the well. Don’t ask what of."]], "found": "You pick up a lump of wax. It smells of bees.", "give": "Here’s your wax", "thanks": ["That’s the one! Look, there’s my thumb. Every sail in this bay thanks you."]},
+				{"thing": "thimble", "title": "a thimble", "mutters": ["Over, under, over, ow. Where’s my thimble?", "Ow. This is what thimbles are for."], "tell": "My thimble. I lent it to Vey. I’d ask for it back, but I’ve lent her so much that I’m shy about it.", "from": "loom", "ask": "Do you have Tarn’s thimble?", "handed": "I’ve been drinking out of it. Tell him it’s clean. Tell him it was always clean.", "give": "Vey sent your thimble back", "thanks": ["It smells of blackberries. I shan’t ask. I shall enjoy it."]}
+			]
+		},
+		"host": {
+			"slips": ["Warmest floor in town, that. I left a coat to dry on it once. Lovely coat.", "You could see the smoke off that tower for miles, once. Now there’s no smoke, and the floor’s warm. You explain it. I’ve stopped trying."],
+			"needs": [
+				{"thing": "stool", "title": "a short stool", "mutters": ["Who’s moved the short stool?", "I’m sitting on the wrong one. I can feel it."], "tell": "The short stool’s gone. Somebody tall took it, to be funny. I’ve been standing since breakfast, out of principle.", "look": "stool", "color": "846032", "places": [[1474.5, 3892.0, "They like to sit low, down at the campfire."], [1489.6, 3916.4, "Hale was standing on something yesterday, by the grindstone. He was taller than usual."]], "found": "You pick up a short stool. It fits under one arm.", "give": "Here’s the short stool", "thanks": ["Oh, come here. Not you, the stool. You as well. Sit. No, not on that one."]},
+				{"thing": "spoon", "title": "the good spoon", "mutters": ["Where’s the good spoon?", "I can’t stir with this. This is a fork."], "tell": "The good spoon. Long as your arm. I took it for a walk so it wouldn’t feel used, and I came home alone.", "look": "spoon", "color": "7a3b22", "places": [[1483.4, 3963.2, "We sat at the table out front, the two of us."], [1424.0, 3972.0, "We looked at the mayor’s garden, over the gate."]], "found": "You pick up a spoon as long as your arm.", "give": "Here’s the good spoon", "thanks": ["There you are! Did you see the mayor’s cabbages? It was talking to me. The spoon, I mean."]}
+			]
+		},
+		"spring": {
+			"slips": ["When it clouds over, Cobb comes out and sits on his woodpile, ever so pleased. At a lighthouse. In the middle of the day.", "I breathe with the tide. That lamp breathes too. In all day, and out all night. I’ve never worked out who with."],
+			"needs": [
+				{"thing": "cup", "title": "a blue cup", "mutters": ["Out, then in. In what? Where’s my cup?", "It was blue. It was here."], "tell": "My blue cup. I fill it to the brim and hold it while I breathe. If it spills, I start again. Now I can’t even start.", "look": "cup", "color": "4c7593", "places": [[1459.0, 3947.6, "I was round behind the stone this morning."], [1436.6, 3955.2, "I tried it walking, up the north lane. It went badly."]], "found": "You pick up a blue cup. It’s half full.", "give": "Here’s your blue cup", "thanks": ["And you’ve hardly spilled any. You’d be good at this. Out, then in."]},
+				{"thing": "ribbon", "title": "a long white ribbon", "mutters": ["I’ve lost the count. Where’s the ribbon?", "Knot, breath, knot. No knots."], "tell": "My ribbon with the knots. One knot to a breath. Maud has it. She said it was only to measure something. Something was measured.", "from": "bonesetter", "ask": "Do you have Ena’s ribbon?", "handed": "Took it for a leg. It’s a good leg now. Shake it out before you give it her.", "give": "Maud sent your ribbon", "thanks": ["There’s an extra knot in it. That’ll be the leg. I’ll breathe round it."]}
+			]
+		},
+		"bonesetter": {
+			"slips": ["I’ve had three people in who fell asleep on the floor up there. Sunburnt. Indoors.", "Old healers’ bones, I can tell them by the shins. All those stairs. What did a healer want up a lighthouse?"],
+			"needs": [
+				{"thing": "lunch", "title": "a lunch in a cloth", "mutters": ["Who’s walked off with my lunch?", "It was in a cloth. It had a knot."], "tell": "My lunch. A cloth with bread in it, and something under the bread. If you find it, don’t look under the bread.", "look": "bundle", "color": "9e4a2f", "places": [[1487.4, 3963.6, "I eat at the table by the tavern, when I eat."], [1441.0, 3919.0, "I set a wrist on the south lane, standing up. I’d have needed both hands."]], "found": "You pick up a lunch in a cloth. You don’t look under the bread.", "give": "Here’s your lunch", "thanks": ["Still knotted. You didn’t look. Good. It would have looked back."]},
+				{"thing": "knuckle", "title": "a small bone", "mutters": ["Twenty-six. There should be twenty-seven.", "Somebody’s walked off with the little one."], "tell": "A small bone. It’s nobody’s. Well, not any more. Kest’s been throwing it up and catching it. I’ve seen Kest.", "from": "guard", "ask": "Do you have a bone of Maud’s?", "handed": "It’s good for the wrists. All right. Whose is it? No. Don’t tell me.", "give": "Kest had your little bone", "thanks": ["Twenty-seven. There. That’s a whole hand again, and it can wave."]}
+			]
+		},
+		"guard": {
+			"slips": ["He goes up at noon and shouts at it. Who shouts at a lamp?", "I check that door every night. Locked. I check it at noon and it’s standing wide open. That’s the wrong way round."],
+			"needs": [
+				{"thing": "whistle", "title": "a tin whistle", "mutters": ["Lamp. Gate. Lane. Whistle. Whistle?", "If something happens now, I’ll have to shout."], "tell": "My whistle. If there’s trouble I blow it, and everyone comes. If I shout, they think it’s Hale.", "look": "whistle", "color": "a0a3a6", "places": [[1477.6, 3949.4, "I stood at the east road post last night."], [1435.4, 3921.6, "I did the south lane twice. Something moved. It was me."]], "found": "You pick up a tin whistle. You very nearly blow it.", "give": "Here’s your whistle", "thanks": ["You didn’t blow it? I’d have known. I’d have come running, and I’d have been so pleased."]},
+				{"thing": "oilcan", "title": "a small can of oil", "mutters": ["That gate’s talking again.", "Who’s got the oil?"], "tell": "The oil for the gate. It squeaks, and I can’t hear what’s behind it for listening to the gate. Nib has the can.", "from": "factor", "ask": "Do you have Kest’s oil?", "handed": "On loan, against a debt, against a bet. Take it. I’ve lost the paper anyway.", "give": "Nib had your oil", "thanks": ["Listen. Nothing. That’s the most beautiful sound in Pebblewick."]}
+			]
+		},
+		"captain": {
+			"slips": ["The wall’s straight, the stair’s straight, and there’s a hole down through every floor. Nobody builds that by mistake.", "I offered to hang that glass properly. Upright. The ones who’d brought it asked me not to. Ever so cheerfully. By the arm."],
+			"needs": [
+				{"thing": "plumb", "title": "a weight on a string", "mutters": ["Crooked rail. Again. Where’s my line?", "Everything leans when I haven’t got it."], "tell": "My plumb line. A lead weight on a string. Without it I only think the fence is crooked. With it I’m right.", "look": "plumb", "color": "727982", "places": [[1482.2, 3919.8, "I was seeing to the anvil. It sits a hair low."], [1424.0, 3965.0, "I had a word with the notice board."]], "found": "You pick up a lead weight on a string. It points down.", "give": "Here’s your plumb line", "thanks": ["Hold still. You lean a little to the left. Don’t change it, it suits you."]},
+				{"thing": "chalk", "title": "a stub of chalk", "mutters": ["I can’t draw a line with my boot.", "Chalk. I had chalk."], "tell": "My chalk. I draw where their feet should go. Linnet has it. She’s been drawing faces on the straw.", "from": "fletcher", "ask": "Do you have Orla’s chalk?", "handed": "I only gave them eyebrows. They looked so surprised without. Here, there’s a good inch left.", "give": "Linnet had your chalk", "thanks": ["Eyebrows. I wondered why the recruits kept apologising to the targets."]}
+			]
+		},
+		"drillmaster": {
+			"slips": ["There’s a LINE on the floor up there! In BRASS! I asked what it was for! COBB showed me the DOOR!", "I shouted up those stairs once! Something at the top shouted BACK! It was only me, but it was WARM!"],
+			"needs": [
+				{"thing": "honey", "title": "a pot of honey", "mutters": ["lovely day.", "(a very small cough)"], "tell": "i’ve lost my voice. this is what’s left of it. orris has honey. i’d ask him, but he can’t hear me.", "from": "host", "ask": "Do you have honey for Hale?", "handed": "So that’s why it’s been so nice today. Here. No, wait. Yes. Here. It’s the right thing to do.", "give": "Orris sent honey", "thanks": ["Mm. Mmm. Thank you. THANK YOU! OH, THAT’S BETTER! LOVELY DAY!"]},
+				{"thing": "flag", "title": "a little red flag", "mutters": ["Nobody knows when to START!", "It was RED! It had a STICK!"], "tell": "MY FLAG! Little red one! I drop it and they GO! Without it they just stand there being POLITE!", "look": "flag", "color": "9b2e23", "places": [[1473.0, 3890.6, "I warmed my hands at the campfire! They were FULL of flag!"], [1503.0, 3938.4, "I marched them round the fence! All the way ROUND!"]], "found": "You pick up a little red flag. Somebody in the yard sets off running.", "give": "Here’s your flag", "thanks": ["THERE she is! Stand back! Everyone! On my— no, enjoy the moment, Hale. Enjoy it."]}
+			]
+		},
+		"fletcher": {
+			"slips": ["I sent one straight up past it at noon. She came down warm. They’re never warm. Gerald still asks about it.", "I sat up there once. The glass doesn’t mind the sea at all. It was looking at the same thing the daisies were."],
+			"needs": [
+				{"thing": "maude", "title": "Maude the arrow", "mutters": ["Who bent Maude? And where is she?", "Late, not lost. Late, not lost."], "tell": "Maude’s late. She’s an arrow, a bit bent, with a yellow feather. She pulls to the left when she’s upset.", "look": "arrow", "color": "ac8c3b", "places": [[1508.0, 3921.0, "She went over the fence, on the far side of the yard."], [1494.4, 3949.8, "She went high. She looked north the whole way."]], "found": "You pick up a bent arrow with a yellow feather. This must be Maude.", "give": "Maude’s come home", "thanks": ["Maude! We don’t shout, we’re not angry. Look at you. Grass in your feather."]},
+				{"thing": "gluepot", "title": "a pot of fish glue", "mutters": ["They’re all moulting. I need the glue.", "Hold on, Bernadette. Just hold on."], "tell": "My fish glue. Half of them are losing feathers and they’re embarrassed. Tarn borrowed the pot for a sail.", "from": "quay", "ask": "Do you have Linnet’s glue?", "handed": "Yes. It’s stuck to the bench. No. It’s stuck to me. There. Take it quickly.", "give": "Tarn sent your glue", "thanks": ["Oh, they’ll be so vain by supper. Thank you. Three of them are blushing."]}
+			]
+		},
+		"hollow": {
+			"slips": ["There’s folk down the east road who owe the Sun everything and tell you so before breakfast. We’re not them. We’ve a lighthouse.", "I was carried up there once, to get well. For the view, they said. I had my eyes shut. It was still very bright."],
+			"needs": [
+				{"thing": "letter", "title": "a letter, half read", "mutters": ["I’d only got to ‘Dear Varn’.", "It was from my mother. I think it was good news."], "tell": "A letter from my mother. I was saving the second half. I’m not a fast reader. I like to stand up straight for it.", "look": "letter", "color": "bfb6a0", "places": [[1448.6, 3936.4, "I started it by the font. The light’s kind there."], [1477.4, 3969.0, "I took it to the tavern, for courage."]], "found": "You pick up a letter. You read ‘Dear Varn’ and fold it up again.", "give": "Here’s your letter", "thanks": ["You didn’t read on. That’s a Fighter’s heart, that is. Or a Healer’s. Give it here before I weep on it."]},
+				{"thing": "whetstone", "title": "a whetstone", "mutters": ["She’s gone blunt. No, not you, Gertrude.", "Who’s got the good stone?"], "tell": "My whetstone. Hale has it. I know Hale has it, because everything in the yard is sharp now. The spoons are sharp.", "from": "drillmaster", "ask": "Do you have Varn’s whetstone?", "handed": "TAKE IT! I’ve run out of THINGS! I did the BENCH!", "give": "Hale gave back your whetstone", "thanks": ["There’s the good stone. Thank you. Mind the bench, by the way. Somebody’s done the bench."]}
+			]
+		},
+		"master": {
+			"slips": ["I pass at night and the lamp’s lit. I pass at noon and there’s somebody up there with it. That’s a long shift, for a lamp.", "Every road I’ve guarded had a shrine on it somewhere. Not this one. We’ve a lighthouse. I’ve stopped asking."],
+			"needs": [
+				{"thing": "bootlace", "title": "a bootlace", "mutters": ["One boot’s flapping. It would be a boot.", "One lace. How do you lose one lace?"], "tell": "A bootlace. Leather, long as I am. I’ve been round the village all day in a boot and a half.", "look": "lace", "color": "e0b98a", "places": [[1431.6, 3917.4, "I felt it go somewhere on the south side of the green."], [1493.0, 3952.0, "I ran down the east road and back. I came back slower."]], "found": "You pick up a leather bootlace. It goes on for some time.", "give": "Here’s your bootlace", "thanks": ["That’s a whole boot again. You’ve no idea. One lap. Just a small one, to celebrate."]},
+				{"thing": "waterskin", "title": "a full waterskin", "mutters": ["Dry as a drum.", "I left it with somebody. Somebody wet."], "tell": "My waterskin. I left it with Sella to be filled. That was the day before yesterday. I’ve been too thirsty to go back.", "from": "care", "ask": "Is Bram’s waterskin here?", "handed": "It’s been full for two days, the poor thing. I’ve been talking to it. Take it to him slowly.", "give": "Sella filled your waterskin", "thanks": ["Ahh. She’s been talking to it, hasn’t she? You can taste it. It’s kinder."]}
+			]
+		},
+		"factor": {
+			"slips": ["He used to take a cartload of wood a week off me. Not a stick in four years. Light’s never once gone out.", "I asked what the new lamp eats. ‘Nothing,’ they said, ‘isn’t it lovely?’ I’ve done the sum. Then I did it again, sitting down."],
+			"needs": [
+				{"thing": "tally", "title": "a notched stick", "mutters": ["Carry the two. Where did I carry it to?", "I can’t count without it. How many is this?"], "tell": "My tally stick. It has every sum on it since the spring. Without it I owe you money, or you owe me. Let’s not find out.", "look": "stick", "color": "906e44", "places": [[1403.6, 3929.8, "I leaned on the cart to think."], [1390.0, 3930.0, "I was down by the west cottages, asking after a hen."]], "found": "You pick up a notched stick. It’s nearly all notches.", "give": "Here’s your tally stick", "thanks": ["Carry the two. Oh! I carried it! I’ve been rich since Tuesday and nobody told me!"]},
+				{"thing": "weight", "title": "a brass weight", "mutters": ["Two weights. There are three. There were three.", "It’s about so heavy. That’s how I know it’s gone."], "tell": "The middle weight for my scales. Orris is holding a door open with it. It’s a very accurate door.", "from": "host", "ask": "Is that Nib’s brass weight?", "handed": "It’s been a wonderful door. All right. I’ll use a rat. I mean a rock.", "give": "Orris had your brass weight", "thanks": ["There. Everything weighs what it weighs again. I’ve been so worried about everything."]}
+			]
+		},
+		"loom": {
+			"slips": ["I was asked for curtains, for up there. Then for no curtains. ‘Nothing that shuts,’ they said.", "The ones who brought the new lamp had a yellow band round every sleeve. The same yellow. I asked. They pulled the sleeves down."],
+			"needs": [
+				{"thing": "shears", "title": "a pair of shears", "mutters": ["I’ve been cutting this with my teeth.", "Beetles. Beetles have had my shears."], "tell": "My shears. I know what I said about the beetles, but I don’t think they could lift them. Not without a plan.", "look": "shears", "color": "8b9197", "places": [[1418.6, 3899.4, "I trimmed the rope on the well. It was asking for it."], [1444.6, 3888.6, "I went round by the road and cut some teasels."]], "found": "You pick up a pair of shears. There’s a teasel in them.", "give": "Here are your shears", "thanks": ["And no beetle on them anywhere. That’s how I know. Clever, aren’t they?"]},
+				{"thing": "shellpurple", "title": "a jar of purple", "mutters": ["This wants purple. All of this wants purple.", "I can’t finish it. It’s only red."], "tell": "Ula promised me a jar of her purple. She’ll have forgotten. She’ll be standing in it.", "from": "reed", "ask": "Is Vey’s jar of purple ready?", "handed": "I was standing in it. Here. Keep it level, and don’t let it see the sun or it sulks.", "give": "Ula sent the purple", "thanks": ["Oh, look at it. It isn’t speaking to me yet. Give it a day."]}
+			]
+		},
+		"reed": {
+			"slips": ["The glass looks up. I’ve drawn it twice. You’d think it would look out.", "I put every shrine I know of on my maps. I left one off once, because somebody asked me nicely. I shan’t say which. It has stairs."],
+			"needs": [
+				{"thing": "cord", "title": "a knotted cord", "mutters": ["Forty paces. Or fifty. Where’s my cord?", "The whole coast is a guess today."], "tell": "My measuring cord. A knot for every stride. Without it this map says ‘about here’ all over it.", "look": "lace", "color": "6e4880", "places": [[1312.6, 3930.0, "I paced out the pier. I wanted to know if it was still the same length."], [1334.6, 3877.0, "I came home along the beach, looking at my feet."]], "found": "You pick up a purple cord full of knots.", "give": "Here’s your measuring cord", "thanks": ["Then it isn’t about here. It’s here. You’ve just moved the whole coast back."]},
+				{"thing": "sailcloth", "title": "a square of sailcloth", "mutters": ["I’ve nothing to draw on but me.", "Look at my arm. That’s all of South Beach."], "tell": "Something to draw on. Tarn keeps me the offcuts from his sails. I’ve started on my arm and I’m nearly at the elbow.", "from": "quay", "ask": "Do you have an offcut for Ula?", "handed": "I saved her a good one. It’s only been in the sea twice. Tell her that’s the front.", "give": "Tarn sent you an offcut", "thanks": ["Oh, that’s lovely, it’s already got fog on it. Hold my arm still while I copy it over."]}
+			]
+		}
+	},
+	"quiet": {
+		"resident": "hospice", "after": 4,
+		"thing": "hotcup", "title": "a hot cup for Tovin",
+		"from": "host",
+		"ask": "Has anybody brought Tovin anything?",
+		"handed": "Tovin? He’d never say. Here, it’s hot. Put it in his hand. If you put it down beside him, he’ll only wash it.",
+		"give": "Sit down. This is yours",
+		"thanks": ["Who is it for? Oh. For— well. Just for a minute, then. It’s still hot. I’d forgotten they come hot."],
+		"sits": 75,
+		"slips": ["Healers went up there poorly and came down singing. It wasn’t the stairs.", "I fold a sheet for the lighthouse every week. It comes back warm. I’ve never said anything."]
+	}
+}

@@ -109,7 +109,68 @@ The fallen see "A healer near could still reach you." or "No one near could reac
 
 Ask "Take my lessons out". He warns that some practice slops away forever, more each time, and that the materials go too. Choose "Open me up, and lose what spills" or "I’ll keep my head shut". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
 
+## The coal and the lighthouse (0.61)
+
+**How a Traveller becomes a Healer.** [Decided by the creator](decisions.md#24-december--earth-sun-and-moon) and [built like this](decisions.md#061--the-lighthouse-and-the-small-needs). All the words are in [ember.json](../game/data/ember.json) and [needs.json](../game/data/needs.json).
+
+1. **Ask Sella about the Healer.** She puts a black, cold coal in your hand.
+2. **Help five people in Pebblewick.** Eight of fourteen are missing something each day of the world. The coal gets warmer each time. The log says how it feels, the bottom of the satchel says what it is, and Sella has a line for every step. Nothing says how many.
+   - Each of them lets slip one odd thing about the lighthouse, and another the next time.
+   - **Tovin** can be the last. Once you have helped four times in all, Orris can give you a cup for him, on any day. He sits down. It is the only time anybody sees that.
+3. **Take the coal to the lighthouse, by day.** One of you walks the brass ring round the glass and keeps the gleam in front of them. The other stands in the hall with the coal in the light, and walks with it along the brass line. Somebody at the glass doesn’t have to be a Traveller, or a friend.
+4. **Go back to Sella** and pledge.
+
+| | |
+| --- | --- |
+| Lighting it with a friend | 62 s in the light |
+| Alone, with Cobb on the rope | 100 s |
+| If either strays | it cools, from all but lit to dull in 30 s. The coal itself stays awake. |
+| Under a cloud, or rain | nothing moves and nothing is lost |
+| Hours | 7.0 to 19.5, about 52 of every 100 minutes |
+| Clouds | on a fair day the glass is covered about a quarter of the time, for a minute and a half at the most. Over the years the Sun reaches it two daylight hours in three. |
+| A cold coal | is refused, by the light and by Cobb. Knowing the secret isn’t enough, but nothing else is locked. |
+| Without any coal | anybody can walk the ring and see what the glass does |
+
+**Cobb keeps the lighthouse,** an old man who carried wood up it for forty years and doesn’t trust the new light, because it’s too easy. He knows that people do something with the warm spot on his floor. He doesn’t ask. "Very cheerful people" put the light in, for nothing, and wouldn’t even take tea. That is all anybody hears of the followers of the Sun.
+- His firewood is stacked on both sides of the door, behind the tower and in the store. The basket the old fire burned in is up in the works. The cap is black inside, the top rooms are sooty, and the stairs are worn in the middle.
+
+**From outside,** the glass flares when a coal is lit. Everyone within 600 m can see it.
+
+**When a Healer departs, their ember goes dark** ([decided by the creator](decisions.md#24-december--earth-sun-and-moon)). Being raised doesn’t put it out. Until it burns again it mends nobody, themselves included, raises nobody, and doesn’t set the tide. It shows in their hand as a black coal.
+- *Another Healer* lights it from theirs, anywhere and at any hour, by pressing close as in mending, for 1.6 s. Theirs must be out, lit and in their hand.
+- *The lighthouse* does it too, at any hour: stand on the pale round in the hall for 4 s. The light comes to you. Nobody has to turn anything.
+- Sella says it without saying it: "Ask about for the warmest floor in town."
+- Nobody’s ember was dark when 0.61 came. It begins with their next departing.
+
+![Lit again, in the middle of the night](art/lighthouse/lit-again-at-night.jpg)
+
+**Solo testing.** **F10** on the brass ring leaves a helper at the glass, and it holds the glass as long as the gleam stays near them. **T** skips an hour. The solo panel’s weather holds a clear sky.
+
+**Somebody from before 0.61.** Healers keep everything and hold an ember. A Traveller the spring had answered gets a coal from Sella that is awake already. A Traveller with Pip’s unbound stone has an ember, and only has to go to Sella.
+
+### A playtest route
+
+About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december) says.
+
+| | |
+| --- | --- |
+| ![The coal in the light](art/lighthouse/lighting-below.jpg) | ![At the glass](art/lighthouse/lighting-above.jpg) |
+| ![From the pier, as a coal is lit](art/lighthouse/lit-from-the-pier.jpg) | ![A coal, nearly there, and an ember by night and by day](art/lighthouse/ember.jpg) |
+
+1. Press **N** for a new traveller, or play on with a Traveller you have. Ask Sella about the Healer.
+2. Listen, ask about, and help five people. Look at the bottom of the satchel (**I**) now and then. After the fourth, ask Orris about Tovin.
+3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse. **T** skips an hour if it is night.
+4. Talk to Cobb, ask him to hold the glass, and stand in the light. Walk with it.
+5. Then the other job: climb to the gallery and walk round the brass ring with the gleam.
+6. Go back to Sella and pledge. Heal somebody.
+7. Find something that is too strong for you, fall, and return to the font. Look at your hand. Ask Sella, and get it lit again.
+
+**To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Cobb say too much? Is a dark ember a fair price for departing, or only a nuisance?
+
 ## The lagoon (tile 2_15)
+
+*Since 0.61 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*
+
 
 **What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway hidden under the bed from the beach (162, 963.5) to the islet (162, 986.5).
 
@@ -119,7 +180,7 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 | Both held | both stones at once | foam rings the islet, the water starts drawing back |
 | Open | both held together for 2 s | a sandbar and stepping stones rise; the causeway can be walked |
 | Stays open | anyone still on a stone; closes 3 s after the last steps off | sandbar sinks again |
-| Spring touched | a Healer with the moonstone presses the spring | the spring lights |
+| Spring touched | a Healer with the ember presses the spring | the spring lights |
 | Set | spring touched while open | open for 90 s with nobody on the stones; spring stays lit |
 
 One traveller can't do it: by the time they have run 41 m to the other stone, the first has let go. Two can: one holds while the other crosses, then they swap, or both cross while it is set. Three can all cross together. Nothing in the interface mentions it. Ula: "Two flat stones on its shore, a long run apart, and the water minds both of them or neither." Ena: "a light hand on [the spring] would hold the sea back a good while, if the sea was already listening."

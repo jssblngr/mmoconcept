@@ -13511,20 +13511,6 @@
 		},
 		{
 			"at": [
-				1047.5,
-				4280.5
-			],
-			"count": 5.0,
-			"creature": "grouse",
-			"name": "Broad5_22j",
-			"tile": [
-				5,
-				22
-			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
 				1117.5,
 				4354.5
 			],
@@ -13567,17 +13553,17 @@
 		},
 		{
 			"at": [
-				1232.5,
-				4388.5
+				1260.0,
+				4379.0
 			],
-			"count": 4.0,
-			"creature": "hare",
-			"name": "Meadow6_22f",
+			"count": 1.0,
+			"creature": "bristleback",
+			"name": "Wild6_22",
 			"tile": [
 				6,
 				22
 			],
-			"variant": "field_hare: 4, jack_hare: 1"
+			"variant": "bristleback"
 		},
 		{
 			"at": [
@@ -24080,7 +24066,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "b6f69e722c0621eb51955734b2828c1e5122e1ed47124b18423e2703110d78d5",
+	"digest": "24cd92e532f42ff3c75ff2246b3c7548a8da5d319049c8c51c5f6d61c67e675f",
 	"extent": [
 		384.0,
 		960.0,
@@ -24908,6 +24894,18 @@
 			"tile": [
 				74,
 				21
+			]
+		},
+		{
+			"at": [
+				1066.0,
+				4272.0
+			],
+			"name": "LighthouseRegion",
+			"region": "lighthouse",
+			"tile": [
+				5,
+				22
 			]
 		},
 		{
@@ -25886,6 +25884,18 @@
 		},
 		{
 			"at": [
+				1062.55,
+				4283.5
+			],
+			"name": "Cobb",
+			"resident": "keeper",
+			"tile": [
+				5,
+				22
+			]
+		},
+		{
+			"at": [
 				1960.0,
 				4422.0
 			],
@@ -26360,6 +26370,19 @@
 		}
 	],
 	"sites": [
+		{
+			"at": [
+				1066.0,
+				4284.0
+			],
+			"name": "LighthouseGlass",
+			"part": "glass",
+			"site": "lighthouse",
+			"tile": [
+				5,
+				22
+			]
+		},
 		{
 			"at": [
 				1440.0,

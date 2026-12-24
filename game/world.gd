@@ -15,6 +15,9 @@ const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
 const Tides = preload("res://sea.gd")
 const Toll = preload("res://toll.gd")
+const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
+const Sunglass = preload("res://sunglass.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -92,7 +95,7 @@ class Guest:
 	var pulled := -120
 	var last_health := 1.0
 	var idle_tick := 0
-	var spring_ticks := 0
+	var kindled := 0.0     # seconds a lit ember has been held to their dark one
 	var paths := {}       # what they have been told of trails.gd
 	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
 	var mended := {}
@@ -145,6 +148,7 @@ func _init(map,place=false):
 	habitat.populate()
 	draw = Draw.new(self)
 	lagoon = Lagoon.new(habitat.motion.map)
+	glass = Sunglass.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
@@ -296,7 +300,7 @@ func leave(who: String):
 	paid(g)
 	making.forget(who)
 	g.peer = 0
-	g.spring_ticks = 0
+	g.kindled = 0.0
 	g.tending = false
 	g.expires = tick+480
 	checkpoint(g)
@@ -387,6 +391,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.speaker = ""
 		g.book.reviewing = ""
 		return {}
+	elif verb=="mend" and Coal.dark(g.book) and key=="on":
+		f.log_event(Coal.DATA.again.cold)
 	elif verb=="mend" and f.care.equipped(g.book) and key in ["on","off"]:
 		g.tending = false
 		f.care.self_care(g.book,key=="on")
@@ -469,6 +475,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.book.warn_full()
 		if haul.is_empty():
 			return {}
+	elif verb=="find":
+		# Something that somebody in Pebblewick is missing (needs.gd). It goes
+		# on lying there for everybody else.
+		var line := Needs.find(g.book,today(),f.motion.point,f.motion.storey)
+		if not line:
+			return {}
+		f.log_event(line)
 	elif verb=="reach" and key in ["on","off"] and id.length()<=10 and id.is_valid_int():
 		draw.reach(g,int(id),key=="on")
 	elif verb=="drop" and key in ["one","all"]:
@@ -505,6 +518,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			if result.has("tending"):
 				g.halt()
 				g.tending = true
+			if result.erase("turn"):
+				glass.ask(g.who)
+			if result.has("sits"):
+				folk.sit(id,result.sits)
+				result.erase("sits")
 			if g.book.profession!=path:
 				# Fighters are Varn’s news, Healers everybody’s.
 				if g.book.profession=="Fighter":
@@ -526,7 +544,11 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook()}
+
+# The day of the world, from midnight to midnight.
+func today() -> int:
+	return floori(clock.day)
 
 # Opening a conversation takes the nearest resident. One already open goes
 # on while they stay close, even if somebody else strolls nearer.
@@ -555,6 +577,15 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
+# Yesterday's errands are over (needs.gd).
+func turned_over(g: Guest):
+	var over := Needs.tidy(g.book,today())
+	if over[0]:
+		g.changed = true
+		g.dirty = true
+	if over[1]:
+		g.fight.log_event(over[1])
+
 # Whoever is still out on a lake when its ice goes is brought to the shore, from
 # an island in it too. Not in the middle of a fight, if they have dry land.
 func thawed(g: Guest):
@@ -575,6 +606,7 @@ func live():
 		for g in people.values():
 			rained_on(g)
 			thawed(g)
+			turned_over(g)
 	if not folk.active:
 		return
 	var near := []
@@ -884,6 +916,8 @@ func step():
 					g.changed = true
 					g.dirty = true
 	tide()
+	shine()
+	kindle()
 	# Only creatures near somebody are up (encounter.gd waken). Keep the
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
@@ -1003,29 +1037,63 @@ func tide():
 	lagoon.advance(DT,near)
 	if lagoon.open and not was:
 		remember("tide",{})
-	# The two shore stones and spring are disjoint. Only living, connected
-	# people count. A solo helper or a previously opened bridge cannot sign
-	# for a candidate. A new trio may also demonstrate while the tide is set.
-	for g in people.values():
-		var b = g.book
-		var candidate: bool = (g.peer and g.fight.player.health>0 and b.profession=="Traveller"
-			and Wardrobe.CALLED not in b.visits and Wardrobe.RAW_STONE not in b.visits)
-		if not candidate or (lagoon.held & 3)!=3 or g.fight.motion.point.distance_to(lagoon.spring)>Lagoon.TOUCH:
-			g.spring_ticks = 0
-			continue
-		g.spring_ticks += 1
-		if lagoon.open and g.spring_ticks>=roundi(Lagoon.TOGETHER/DT):
-			b.visits.append(Wardrobe.CALLED)
-			g.changed = true
-			g.dirty = true
-			lagoon.set_left = Lagoon.SET_FOR
-			g.fight.log_event("The spring sings. Cross and find Pip on the hill.")
-			checkpoint(g)
 	var sites: Dictionary = habitat.motion.map.open_sites
 	if lagoon.open:
 		sites[Lagoon.SITE] = true
 	else:
 		sites.erase(Lagoon.SITE)
+
+# The glass on the lighthouse (0.61, sunglass.gd): who is up at it, who has a
+# coal below, and the hour and the cloud over it. Only living, connected
+# travellers turn anything or light anything.
+var glass
+const TOWER := 7.0
+func shine():
+	if not glass.present():
+		return
+	var near := []
+	for g in people.values():
+		var f = g.fight
+		if g.peer and f.player.health>0 and f.motion.point.distance_squared_to(glass.centre)<TOWER*TOWER:
+			near.append([g.who,f.motion.point,f.motion.storey,Sunglass.brings(g.book)])
+	for event in glass.advance(DT,clock.hour,Sunglass.hidden(weather,glass.centre),near):
+		if event[0]=="call":
+			var lines: Array = Coal.DATA.keeper.calls[event[1]]
+			folk.said.append([Coal.DATA.keeper.resident,lines[folk.rng.randi()%lines.size()]])
+			continue
+		var g: Guest = people.get(event[1])
+		if not g:
+			continue
+		if event[0] in ["lit","lamp"]:
+			if event[0]=="lit":
+				Coal.light(g.book)
+			else:
+				Coal.rekindle(g.book,"lamp")
+			g.changed = true
+			checkpoint(g)
+		else:
+			g.fight.log_event(Coal.DATA[event[0]])
+		g.dirty = true
+
+# One Healer lights another's ember from their own (0.61, coal.gd).
+func kindle():
+	for g in people.values():
+		if not Coal.dark(g.book):
+			continue
+		var from: Guest = null
+		if g.peer and g.fight.player.health>0:
+			for other in people.values():
+				if other!=g and other.peer and other.fight.motion.shares_space(g.fight.motion) and Coal.holds_to(other.book,other.active,other.direction,other.fight.motion.point,g.fight.motion.point):
+					from = other
+		g.kindled = g.kindled+DT if from else maxf(0.0,g.kindled-DT)
+		if g.kindled>=Coal.TAKES:
+			g.kindled = 0.0
+			Coal.rekindle(g.book,"given")
+			from.fight.log_event(Coal.DATA.again.gave)
+			from.dirty = true
+			g.changed = true
+			g.dirty = true
+			checkpoint(g)
 
 # 0.40: how deep the Healers near each fallen traveller could raise them
 # together, and the band the fallen (and those near) are shown.
@@ -1151,11 +1219,14 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise()]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book)]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.
 			row[31] = mini(1,f.archery.arrows)
+			# A Traveller's coal is out in the lighthouse, for all to see.
+			if Coal.carried(g.book) and glass.present() and f.motion.storey==0 and f.motion.point.distance_to(glass.centre)<Sunglass.HALL:
+				row[16] = true
 			var shot: Dictionary = f.archery.latest
 			if shot:
 				row[32] = [shot.number&255,shot.from,shot.way,shot.far]
@@ -1180,8 +1251,9 @@ func snapshot(viewer: Guest = null) -> Array:
 	for id in Residents.PEOPLE:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
-			residents.append([id,r.place,r.heading,r.walking,r.solid])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown]
+			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown,
+		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else []]
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:

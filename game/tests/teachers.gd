@@ -236,7 +236,7 @@ func hidden():
 	# Wrong role: a Fighter cannot learn Maud's lessons.
 	b.fight.motion.point = beside(b.fight.motion,"bonesetter")
 	met = act(b,"meet","bonesetter")
-	check(met.offers.is_empty(),"Maud teaches Healers only")
+	check(met.offers.all(func(o): return preload("res://needs.gd").is_ours(o[0])),"Maud teaches Healers only")
 
 # Remarks: words in uneven bands, never numbers; fresh and done lines.
 func remarks():

@@ -86,6 +86,8 @@ func mount():
 	hood_cloth = null
 	mantle_cloth = null
 	if painted:
+		ember = Ember.put_in(skeleton.get_node("Moonstone"))
+		Ember.warm(ember,ember_heat)
 		if Painted.has_cape(painted):
 			cape_cloth = Painted.cape(painted,skeleton)
 		if Painted.has_hood(painted):
@@ -326,6 +328,16 @@ func stature() -> float:
 
 func strides() -> Array:
 	return Painted.CAST[painted].gait if painted else Character.GAIT[body]
+
+# What is in the palm: an ember, or for a Traveller on the way to one the coal
+# it is lit from (ember.gd). heat 0 a black coal, 1 an ember.
+const Ember = preload("res://ember.gd")
+var ember := []              # its looks
+var ember_heat := 1.0
+func warm_ember(heat: float):
+	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]):
+		ember_heat = heat
+		Ember.warm(ember,heat)
 
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
@@ -837,16 +849,8 @@ func fit_stone():
 		size *= .50
 	palm.scale = Vector3.ONE*size
 	palm.visible = not fern_preview or Fern.can_show("Moonstone",grip.L)
-	var mount_ring: MeshInstance3D = palm.get_child(0)
-	mount_ring.rotation.x = item.tilt if fern_preview else 1.05
-	mount_ring.mesh.inner_radius = (item.band_mm-item.wire_mm)*.002 if fern_preview else .049
-	mount_ring.mesh.outer_radius = (item.band_mm+item.wire_mm)*.002 if fern_preview else .063
-	var gem: MeshInstance3D = palm.get_child(1)
-	gem.scale = Vector3.ONE*(item.radius_mm*.004 if fern_preview else .09)
-	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if fern_preview else BaseMaterial3D.SHADING_MODE_UNSHADED
-	gem.material_override.emission_enabled = fern_preview
-	gem.material_override.emission = Color("227e88")
-	gem.material_override.roughness = .23
+	var gem: MeshInstance3D = palm.get_child(0)
+	gem.scale = Vector3.ONE*(item.radius_mm*.002/.05 if fern_preview else 1.0)
 
 func show_stone(equipped: bool):
 	if painted:
@@ -866,13 +870,13 @@ func show_stone(equipped: bool):
 	# The stone is sized to the hand that holds it.
 	var palm := Node3D.new()
 	stone_hand.add_child(palm)
-	var ring := TorusMesh.new()
-	ring.inner_radius = .049
-	ring.outer_radius = .063
-	ring.rings = 20
-	ring.ring_segments = 6
-	ornament(ring,Vector3.ZERO,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
-	ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
+	var gem := MeshInstance3D.new()
+	gem.mesh = Ember.bare(.05)
+	gem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ember = Ember.looks(ember_heat)
+	for i in 2:
+		gem.set_surface_override_material(i,ember[i])
+	palm.add_child(gem)
 	fit_stone()
 
 # ------------------------------------------------------------ a torch in hand

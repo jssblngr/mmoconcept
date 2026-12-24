@@ -157,8 +157,8 @@ func advance(point: Vector2,standing: Vector3):
 		if lay(40):
 			finish()
 
-# Nothing worth seeing may hide in the grass: it lies down round creatures
-# and dropped goods, nearest first.
+# Nothing worth seeing may hide in the grass: it lies down round creatures,
+# dropped goods and what somebody is missing (needs_view.gd), nearest first.
 func lie_low(point: Vector2):
 	_look_again -= 1
 	if _look_again<=0:
@@ -169,6 +169,9 @@ func lie_low(point: Vector2):
 	for b in coast.bundles:
 		if spots.size()<LOW/2:
 			spots.append(Vector4(b.point.x,-b.point.y,LOW_WIDE*.7,0))
+	for lost in coast.needs_view.things.values() if coast.needs_view else []:
+		if spots.size()<LOW-4 and Vector2(lost.position.x,-lost.position.z).distance_squared_to(point)<900.0:
+			spots.append(Vector4(lost.position.x,lost.position.z,LOW_WIDE*.7,0))
 	for c in near_by:
 		if spots.size()<LOW:
 			spots.append(Vector4(c.point.x,-c.point.y,LOW_WIDE,0))

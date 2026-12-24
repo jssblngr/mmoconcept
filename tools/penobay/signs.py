@@ -49,6 +49,7 @@ PLACES = {
     "tollboard": (frontier.TOLL, False),
     "fort_rostock": ((5462, 4180), False),
     "tamarak": ((4400, 1764), False),
+    "lighthouse": ((1066, 4275), False),
 }
 # name, where, scale, arms, note. Where is the spot itself for the village
 # signs; the others find the clear verge nearest a point on the road.
@@ -64,6 +65,7 @@ SIGNS = [
      "Red clay past here. Don’t put your hand in it."),
     ("NorthRoadSign", (1850, 4780), 1.1, "pebblewick heron_steps cedarhearth", ""),
     ("NERoadSign", (2280, 5040), 1.1, "pebblewick heron_steps cedarhearth", ""),
+    ("LighthouseSign", (1231, 4266), 1.1, "lighthouse pebblewick north_beach", ""),
     ("NorthShoreSign", (1209, 4342), 1.1, "pebblewick north_beach moonpool", ""),
     ("NorthBeachSign", (1130, 4475), 1.1, "pebblewick ryebarrow moonpool", ""),
     ("LongBeachSign", (972, 4845), 1.1, "pebblewick moonpool", ""),
