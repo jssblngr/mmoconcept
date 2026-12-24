@@ -1368,6 +1368,10 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the hair and crests, the finished Halflings, and the spring buds and lake rescue from `main`, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (4,713 checks), hair (1,883), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk, blows, raising and group. After the last faces, which changed only art, guise, hair, voyage, traveler and content ran again. `tools/shared.sh` failed once, on one refused connection while four programs shared the machine, with every check in it passed. By itself it passes. Looked at in renders: the mirror for four bodies, ten Halflings from the front, and eight travellers with new hair by the font at two zooms.
 
+**Joined with 0.59.1 from `main`, on Linux.** 0 failures in all of those again, and in `tests/stride.gd`. `main` had taken protocol 52, so this is 53. Plash stops a runner before she sits them down.
+
+**One check in `tests/shared.gd` fails by chance,** here and on `main` alike: "authority patrols away from players". If the den lands somewhere hemmed in, the creature can't stray 3 metres in the ten seconds the check allows. That was 2 of 368 fresh worlds here and 1 of 231 on `main`. Run it again if you see it.
+
 **Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
 ## 0.59.1 · Keep running
