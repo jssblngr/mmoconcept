@@ -1,7 +1,7 @@
 extends SceneTree
 # Pictures of new faces as the game itself wears them (game/traveler.gd). Run by face_worn.sh.
-# jobs {cols, cell, items:[{body, guise:[nine numbers], turn, pitch, wide, full, hood, clip, at, style, tint}]}
-# wide: how many heads across. style and tint: one of game/hair.gd's, where that file is present.
+# jobs {cols, cell, items:[{body, guise:[nine numbers], turn, pitch, wide, full, hood, headless, clip, at, style, tint}]}
+# headless: the figure as face_cut.py leaves it, with no face on. wide: how many heads across. style and tint: one of game/hair.gd's, where that file is present.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 const HAIR := "res://hair.gd"
@@ -48,6 +48,9 @@ func go():
 		s.arm("")
 		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton
+		if w.get("headless",false):
+			var outfit: MeshInstance3D = bones.get_node("Outfit")
+			outfit.mesh = load("res://face.gd").headless(body,outfit.mesh)
 		if w.has("style"):
 			for own in bones.find_children("FaceHair","",true,false):
 				own.visible = false

@@ -1,4 +1,4 @@
-"""Who the three men are: their bones, their folds, their skin and their hair.
+"""Who the new faces are: their bones and their folds. The Halflings are in face_halflings.py, with their skin.
 
 "shape" and "mood" are weights on MakeHuman's own targets (face_shape.py). "push" moves soft places by hand:
 (where, how wide, which way), canon centimetres, both sides alike when the place is off the middle.
@@ -6,12 +6,13 @@
 import numpy as np
 
 from face_field import bump, cells, noise, step
+from face_halflings import HALFLINGS
 from face_skin import Hairs, Lines, beard_area, ellipse, front, grow, hairline, lip_edges, lips
 
 MEN = {
     # West African, about thirty-five: broad brow, high round cheeks, a wide soft nose, full lips, warm.
     "human_m_1": {
-        "people": {"african": 1.0}, "age": .0, "drop": .1185, "shut": .045, "muscle": .62, "weight": .5,
+        "folds": "firm", "people": {"african": 1.0}, "age": .0, "drop": .1185, "shut": .045, "muscle": .62, "weight": .5,
         "shape": {
             "head/head-oval": .15, "head/head-scale-horiz-incr": .45, "head/head-scale-vert-decr": .12, "head/head-scale-depth-decr": .1,
             "forehead/forehead-scale-vert-decr": .3, "forehead/forehead-temple-incr": .3,
@@ -27,7 +28,7 @@ MEN = {
     },
     # East Asian, middle forties: wide cheekbones, square jaw, low bridge, single lids, watchful.
     "human_m_2": {
-        "people": {"asian": 1.0}, "age": .38, "drop": .1185, "shut": .085, "muscle": .7, "weight": .42,
+        "folds": "middle", "people": {"asian": 1.0}, "age": .38, "drop": .1185, "shut": .085, "muscle": .7, "weight": .42,
         "shape": {
             "head/head-square": .3, "head/head-diamond": .4, "head/head-scale-horiz-incr": .3, "head/head-fat-decr": .3,
             "head/head-back-scale-depth-decr": .5,
@@ -44,7 +45,7 @@ MEN = {
     },
     # A fisherman from the cold north, past seventy: long bones, a big hooked nose, everything let down.
     "human_m_3": {
-        "people": {"caucasian": 1.0}, "age": 1.0, "drop": .1205, "shut": .06, "muscle": .42, "weight": .34,
+        "folds": "old", "people": {"caucasian": 1.0}, "age": 1.0, "drop": .1205, "shut": .06, "muscle": .42, "weight": .34,
         "shape": {
             "head/head-rectangular": .4, "head/head-age-incr": .5, "head/head-scale-vert-incr": .12, "head/head-fat-decr": .25,
             "forehead/forehead-temple-decr": .6, "head/head-back-scale-depth-incr": .2,
@@ -63,6 +64,13 @@ MEN = {
     },
 }
 
+MEN.update(HALFLINGS)
+
+
+def trait(name, key, other=None):
+    return MEN[name].get(key, other)
+
+
 # ---- folds -------------------------------------------------------------------------------------------------------
 
 
@@ -70,7 +78,8 @@ def folds(name, surface):
     """Every man's own lines: (which kind is used by the paint, how deep, how wide)."""
     big, fine = Lines(surface, 11), Lines(surface, 12)
     r = np.random.default_rng(len(name) + ord(name[-1]))
-    if name == "human_m_1":
+    kind = MEN[name]["folds"]
+    if kind == "firm":
         big.add([(1.75, -3.6), (2.35, -4.9), (2.95, -6.2), (3.15, -7.2)], .045, .16, both=True)
         big.add([(1.75, -.75), (2.3, -1.25), (3.0, -1.5), (3.7, -1.45)], .022, .16, .2, both=True)
         fine.add([(1.6, .15), (2.2, .62), (3.0, .74), (3.8, .5), (4.45, .05)], .03, .055, .4, both=True, wobble=.02)
@@ -79,7 +88,12 @@ def folds(name, surface):
         for y in (4.2, 5.3):
             fine.add([(-3.4, y - .1), (-1.6, y + .25), (0, y + .05), (1.6, y + .25), (3.4, y - .1)], .010, .09)
         big.add([(-1.3, -9.35), (0, -9.15), (1.3, -9.35)], .035, .22, .2)
-    elif name == "human_m_2":
+    elif kind == "young":
+        big.add([(1.75, -3.7), (2.3, -4.9), (2.8, -6.0)], .022, .2, both=True)
+        big.add([(1.75, -.75), (2.3, -1.25), (3.0, -1.5), (3.7, -1.45)], .012, .16, .2, both=True)
+        fine.add([(1.6, .15), (2.2, .60), (3.0, .74), (3.8, .5), (4.45, .05)], .026, .055, .4, both=True, wobble=.02)
+        big.add([(-1.2, -9.35), (0, -9.15), (1.2, -9.35)], .025, .22, .2)
+    elif kind == "middle":
         big.add([(1.75, -3.5), (2.3, -4.7), (2.9, -6.0), (3.3, -7.6)], .07, .15, both=True)
         big.add([(1.6, -.7), (2.2, -1.35), (3.0, -1.75), (3.9, -1.65)], .035, .15, .3, both=True)
         fine.add([(1.9, -.75), (2.6, -.98), (3.4, -1.0), (4.1, -.75)], .02, .05, both=True)
@@ -138,6 +152,8 @@ def folds(name, surface):
         for k_ in range(14):
             x, y = r.uniform(4.6, 6.4), r.uniform(-1.8, 1.2)
             fine.add([(x, y), (x + .35, y + r.uniform(-.3, .3)), (x + .75, y + r.uniform(-.5, .5))], r.uniform(.004, .010), .07, both=True, wobble=.1)
+    for line, depth, wide in MEN[name].get("lines", []):        # what is this one's own
+        big.add(line, depth, wide, .3, both=line[0][0] > .3)
     return big, fine
 
 
@@ -148,6 +164,7 @@ def sculpt(name, lines, c):
     h2, d2 = lines[1].at(c)
     if old > .8:
         h1, h2 = h1 * 1.25, h2 * 1.5
+    h1, h2 = (h * MEN[name].get("deep", 1) for h in (h1, h2))
     h = h1 + h2
     x, y, z = c.T
     a = np.abs(x)

@@ -242,7 +242,7 @@ def light(name, samples=24):
     scale, turn = float(form["scale"]), np.array([-1, 1, -1.])
     tan = tan.copy()
     tan[..., :3] *= turn
-    write(B.OUT / (name + "_hair.glb"), "Hair", B.to_game(name, v, scale), f, t2, nor * turn, tan, np.ones(len(v)))
+    write(B.OUT / (name + "_hair.glb"), "Hair", B.on_body(name, B.to_game(name, v, scale)), f, t2, nor * turn, tan, np.ones(len(v)), B.BODIES[B.body_of(name)]["rest"])
     B.say("%d hair triangles" % len(f))
 
 

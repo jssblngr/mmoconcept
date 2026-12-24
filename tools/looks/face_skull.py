@@ -42,6 +42,7 @@ class Skull:
     def __init__(self, body):
         z = np.load(FILE, allow_pickle=False)
         self.C, self.R, self.line, self.ear = (z[body + "_" + k] for k in ("c", "r", "line", "ear"))
+        self.scale, self.yaw = z[body + "_set"] if body + "_set" in z else (1., 0.)
 
     def radius(self, az, rho):
         from scipy.ndimage import map_coordinates
@@ -66,6 +67,10 @@ def read(folder, body, spec):
     for _, p, t in parts[:2]:
         P.append(p), T.append(t + n)
         n += len(p)
+    # As the hair tools work on it: turned to face straight ahead, and as big as a Human's.
+    a, scale = np.radians(spec.get("yaw", 0.)), spec.get("scale", 1.)
+    turn = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+    P = [spec["c"] + (p - spec["c"]) @ turn.T / scale for p in P]
     tree = BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(T).tolist())
     C = np.array(spec["c"], float)
     lean = spec.get("lean", .25)
@@ -82,7 +87,7 @@ def read(folder, body, spec):
     ear = spec["ear"]
     off = np.zeros(r.shape, bool)
     for side in (-1, 1):
-        off |= ((az - side * (ear[0] + 7)) / 27) ** 2 + ((rho - ear[1] - .004) / .046) ** 2 < 1
+        off |= ((az - side * (ear[0] + 7)) / (27 + 700 * ear[4])) ** 2 + ((rho - ear[1] - .004 + ear[4]) / (.046 * ear[2] ** 2 + ear[4])) ** 2 < 1
     known = np.isfinite(r) & ~off & (r < .125)
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     wide = np.concatenate([r, r, r], 1)
@@ -91,8 +96,10 @@ def read(folder, body, spec):
     fill = wide[near[0], near[1]]
     for _ in range(400):
         fill = np.where(k3, wide, gaussian_filter(fill, 2.0, mode="nearest"))
+    if ear[4]:       # a pointed ear leaves a wide hole to fill, and its rim must not show
+        fill = gaussian_filter(fill, 1.6, mode="nearest")
     out = fill[:, NA:2 * NA]
-    return dict(c=C, r=out.astype(np.float32), line=np.array(spec["line"], float), ear=np.array(ear, float))
+    return dict(c=C, r=out.astype(np.float32), line=np.array(spec["line"], float), ear=np.array(ear, float), set=np.array([scale, spec.get("yaw", 0.)]))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ import numpy as np
 import face_shape as S
 
 CACHE = Path(os.environ.get("FACES_CACHE", "/tmp/faces"))
+HERE = Path(__file__).resolve().parent
 FINE = 4
 
 
