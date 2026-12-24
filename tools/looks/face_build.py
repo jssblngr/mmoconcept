@@ -860,6 +860,123 @@ def smooth_normals(v, f):
     return out / np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
 
 
+def covered(name, g):
+    """How far below the upper edge of the cloth that lies close on it each place of the neck is, in metres. Loose cloth
+    does not count: from above one looks down between it and the neck."""
+    import face_cut as C
+    body = body_of(name)
+    uv, _, _, tris, _, p = C.pm.load(C.A / (body + ".glb"))
+    gone = cv2.imread(str(C.A / "faces" / (body + "_cut.png")), 0)
+    at = (uv[tris].mean(1) * gone.shape[0]).astype(int).clip(0, gone.shape[0] - 1)
+    x, z, _ = BODIES[body]["neck"]
+    s = p[tris[gone[at[:, 1], at[:, 0]] < 128]]
+    s = s[np.hypot(s[..., 0] - x, s[..., 2] - z).min(1) < .16]
+    s = np.einsum("kc,tcu->tku", np.random.default_rng(0).dirichlet((1, 1, 1), 40), s).reshape(-1, 3)
+    round_ = lambda q: (np.arctan2(q[:, 0] - x, z - q[:, 2]), np.hypot(q[:, 0] - x, q[:, 2] - z))
+    (a, r), (b, far) = round_(g), round_(s)
+    out = np.zeros(len(g))
+    for i in range(len(g)):
+        over = (np.abs(np.angle(np.exp(1j * (b - a[i])))) < .10) & (far > r[i] - .004) & (far < r[i] + .02)
+        out[i] = max(s[over, 1].max() - g[i, 1], 0) if over.any() else 0
+    return out
+
+
+def drawn_in(name, P, skin):
+    """In front the neck runs far down under the cloth, and comes through it when the arms swing. What is well covered lies
+    a little further in."""
+    x, z, _ = BODIES[body_of(name)]["neck"]
+    d = P[:skin][:, [0, 2]] - [x, z]
+    r = np.hypot(*d.T)
+    front = 1 - F.step(np.abs(np.degrees(np.arctan2(d[:, 0], -d[:, 1]))), 60, 90)
+    low = np.nonzero((front > 0) & (P[:skin, 1] < P[:skin, 1].min() + .07))[0]
+    more = .020 * F.step(covered(name, P[low]), .008, .035) * front[low]
+    P = P.copy()
+    P[low[:, None], [0, 2]] -= (d[low] / r[low, None]) * np.minimum(more, r[low] * .4)[:, None]
+    say("%d places of the neck drawn in, by up to %.0f mm" % ((more > .001).sum(), more.max() * 1000))
+    return P
+
+
+def hem(name, P, f, uv, nor, skin):
+    """The neck carried on down inside the clothes. The borrowed anatomy ends in an edge with a notch at either side, and an
+    open collar shows it. So a strip hangs from every piece of that edge, never nearer to the cloth than the neck may be.
+    It is painted like the neck above it, turned over. Gives the new places, the ones above that each goes with, the new
+    triangles, which corners of the skin they take after (three to a triangle, counted through), and where they are in the
+    picture."""
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    e = np.concatenate([f[:skin][:, [i, (i + 1) % 3]] for i in range(3)])
+    of = np.concatenate([np.arange(skin)[:, None] * 3 + [i, (i + 1) % 3] for i in range(3)])
+    _, i, count = np.unique(np.sort(e, 1), axis=0, return_inverse=True, return_counts=True)
+    once = count[i.ravel()] == 1
+    e, of = e[once], of[once]
+    k, piece = connected_components(coo_matrix((np.ones(len(e)), e.T), (len(P), len(P))), False)
+    mine = piece[e[:, 0]] == piece[e[np.argmin(P[e[:, 0], 1]), 0]]
+    e, of = e[mine], of[mine]
+    flat = nor[:skin].reshape(-1, 3)
+    x, z, _ = BODIES[body_of(name)]["neck"]
+    sewn, sewn_of = [], []
+    while True:                                          # the notches first, sewn up from the inside
+        after = np.argsort(e[:, 0])[np.searchsorted(np.sort(e[:, 0]), e[:, 1])]
+        u, v, w = P[e[:, 0]], P[e[:, 1]], P[e[after, 1]]
+        face = np.cross(v - w, u - w)
+        angle = np.degrees(np.arccos(np.clip(((u - v) * (w - v)).sum(1) / np.linalg.norm(u - v, axis=1) / np.linalg.norm(w - v, axis=1), -1, 1)))
+        beside = np.abs(np.abs(np.degrees(np.arctan2(v[:, 0] - x, z - v[:, 2]))) - 70) < 25
+        i = np.where(beside & ((face * flat[of[:, 1]]).sum(1) > 0), angle, 999).argmin()
+        if angle[i] > 150 or (face[i] * flat[of[i, 1]]).sum() <= 0 or len(sewn) > 30:
+            break
+        j = after[i]
+        sewn.append([e[j, 1], e[i, 1], e[i, 0]]), sewn_of.append([of[j, 1], of[i, 1], of[i, 0]])
+        e[i, 1], of[i, 1] = e[j, 1], of[j, 1]
+        e, of = np.delete(e, j, 0), np.delete(of, j, 0)
+    sewn, sewn_of = np.array(sewn, int).reshape(-1, 3), np.array(sewn_of, int).reshape(-1, 3)
+    say("%d stitches in the neck's edge" % len(sewn))
+    rim, at = np.unique(e, return_inverse=True)
+    n, (a, b) = len(rim), at.reshape(-1, 2).T
+    up = np.zeros((n, 3))
+    np.add.at(up, a, flat[of[:, 0]])
+    lean = np.clip(up[:, 1] / np.maximum(np.hypot(up[:, 0], up[:, 2]), 1e-6), 0, 1.2)
+    kept = measured(body_of(name))
+    room, low = gaussian_filter(kept["collar"], .8, mode=("nearest", "wrap")), float(kept["collar_low"])
+    d = P[rim][:, [0, 2]] - [x, z]
+    r = np.hypot(*d.T)
+    turn = np.degrees(np.arctan2(d[:, 0], -d[:, 1]))
+    flank = F.step(np.abs(turn), 45, 85)                 # the open throat widens, and is nearly under the cloth already
+    lean *= 1 - flank
+    y = (P[rim, 1].min() - .030) * flank + (P[rim, 1] - np.clip(.020 - covered(name, P[rim]), .002, .020)) * (1 - flank)
+    lim = map_coordinates(room, [np.maximum(y - low, 0) / .003 - .5, (turn + 180) / 5 - .5], order=1, mode="grid-wrap") - .004
+    to = np.minimum(r + lean * (P[rim, 1] - y), np.maximum(lim, r * .6))
+    below = np.c_[x + d[:, 0] * to / r, y, z + d[:, 1] * to / r]
+    # What is as far above the edge as this is below it, on the same side of the seam at the back.
+    near = np.nonzero(P[f[:skin]][..., 1].min(1) < P[rim, 1].max() + .05)[0]
+    w = np.random.default_rng(0).dirichlet((1, 1, 1), 60)
+    spot, there = (np.einsum("kc,tcu->tku", w, q[near]).reshape(-1, q.shape[2]) for q in (P[f[:skin]], uv[:skin]))
+
+    def over(v, own):
+        want = P[rim[v]] + [0, 1, 0] * np.minimum(P[rim[v], 1] - y[v], .045)[:, None]
+        out = np.empty_like(own)
+        for i in range(len(v)):
+            same = np.linalg.norm(there - own[i], axis=1) < .2
+            out[i] = there[same][np.linalg.norm(spot[same] - want[i], axis=1).argmin()]
+        return out
+    # The picture is a little dark at its very edge: the edge itself takes its colour from 5 mm higher.
+    t, i = np.nonzero(np.isin(f[:skin], rim))
+    v = np.searchsorted(rim, f[t, i])
+    uv[t, i] += (over(v, uv[t, i]) - uv[t, i]) * (.005 / np.minimum(P[rim[v], 1] - y[v], .045))[:, None]
+    ua, ub = uv.reshape(-1, 2)[of.T]
+    la, lb = over(a, ua), over(b, ub)
+    # The seam has no skin of its own in the picture: it borrows some from the throat beside it.
+    q = P[sewn].reshape(-1, 3) - [x, 0, z]
+    turn = np.arctan2(q[:, 0], -q[:, 2])
+    turn = np.sign(turn) * np.radians(110) - turn
+    q = np.c_[x + np.hypot(q[:, 0], q[:, 2]) * np.sin(turn), q[:, 1] + .012, z - np.hypot(q[:, 0], q[:, 2]) * np.cos(turn)]
+    lent = np.array([there[np.linalg.norm(spot - k, axis=1).argmin()] for k in q]).reshape(-1, 3, 2)
+    ca, cb = of.T
+    new = np.r_[np.c_[b, a, a + n], np.c_[b, a + n, b + n]] + len(P)
+    return (np.r_[P[rim], below], np.tile(rim, 2), np.r_[sewn, new], np.r_[sewn_of, np.c_[cb, ca, ca], np.c_[cb, ca, cb]],
+            np.r_[lent, np.stack([ub, ua, la], 1), np.stack([ub, la, lb], 1)])
+
+
 def game(name):
     from face_glb import write
     v, f, uv, eye = small(name)
@@ -951,10 +1068,17 @@ def game(name):
     if J.bare(body_of(name)):
         n = len(V[0])
         head[:n] = J.follow(body_of(name), P[:n], head[:n])
+    tuck = tucked(name, v, len(V[0]), z["p"], s)
+    if "neck" in BODIES[body_of(name)] and not J.bare(body_of(name)):
+        P = drawn_in(name, P, len(V[0]))
+        more, rim, tri, of, at = hem(name, P, f, uv, nor * turn, len(FF[0]))
+        f = np.concatenate([f, tri])
+        P, head, tuck = np.concatenate([P, more]), np.r_[head, head[rim]], np.concatenate([tuck, tuck[rim]])
+        uv, (nor, tan) = np.concatenate([uv, at]), (np.concatenate([k, k.reshape(-1, k.shape[2])[of]]) for k in (nor, tan))
     tan = tan.copy()
     tan[..., :3] *= turn
     OUT.mkdir(parents=True, exist_ok=True)
-    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tucked(name, v, len(V[0]), z["p"], s))
+    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tuck)
     cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
     was = json.loads((M.CACHE / name / "was.json").read_text())

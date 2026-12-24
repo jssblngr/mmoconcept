@@ -131,6 +131,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Reshape bones, not the finished surface.** Fitting ears point by point crumples them. The builder moves each ear whole.
 - **Age needs three things at once:** `age`, less `weight`, and deeper folds. With one alone a woman of 45 came out 30 and boyish.
 - **Stand the head over its collar** (`over`). The painted one may be to the side, and then every neck leans. The creator saw that too.
+- **Look down into the collar, and from behind.** The borrowed anatomy's neck ends in an edge with a notch at either side. The builder sews the notches up and carries the neck on inside the clothes, so an open cloak no longer shows a hole. Look at a swing too, `"clip": "Swing", "at": 0.15`: that is when a hidden neck comes through the cloak.
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
