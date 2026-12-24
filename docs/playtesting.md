@@ -1431,7 +1431,7 @@ To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How som
 
 **Again with 0.64 joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. 
 
-**And with 0.66 joined, as it went to `main`:** 0 failures in FINAL. The real start, from Gawky to the cabin aboard ship, was looked at in a render.
+**And with 0.66 joined, as it went to `main`:** 0 failures in 37 suites, among them the seven gameplay suites, life, online, shared play, splash, tiles, chunking, cast, mayor and tibb. Nothing is left for the graphics driver at the hive's mouth, from 22 m before it to 12 m inside (`tools/firsts.sh mouth`). The real start, from Gawky to the cabin aboard ship, was looked at in a render.
 
 **A start after pulling changed land.** A computer that had played before used to bake every changed tile again, although its bake came with it. Now it believes the one it was given, if what went into it and the bake itself are what `stamps.json` says. With the road's 29 tiles that is 7 s here instead of 14, of which every such start takes 7 anyway. A wrong bake is still found and made again.
 
