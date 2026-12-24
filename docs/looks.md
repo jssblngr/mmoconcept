@@ -18,13 +18,13 @@
 
 ## The shared contract
 
-A traveller's looks are ten small whole numbers, in this order, saved and sent together. **0 always means "as painted"**, so everyone from before looks as they did. The lists are append only.
+A traveller's looks are ten small whole numbers, in this order, saved and sent together. **0 always means "as they came"**, but there is no face 0 to choose: `Guise.tidy` gives anybody without a new face the one in `Guise.plain`, the person of the painting made again. A figure with no guise at all (an empty list) is still drawn as painted, for the residents and shipmates until they have new looks. The lists are append only.
 
 | Field | What it picks |
 | --- | --- |
-| face | Which face. 0 is the painted one. The rest are [new heads](art/looks/faces/README.md) |
+| face | Which [new head](art/looks/faces/README.md), 1 to 5 |
 | skin | Skin colour, or a Fen's coat colours |
-| hair | Hairstyle, or a Frosk woman's crown. 0 is the painted hair, or the style a new face comes in |
+| hair | Hairstyle, or a Frosk woman's crown. 0 is the style the face comes in |
 | tone | Hair or crown colour. A crown matches the skin until it is given one |
 | beard | Beard style, for the new faces. [The list](art/looks/beards/README.md#the-list) |
 | beard_tone | Beard colour. 0 follows the hair |
@@ -38,7 +38,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 **Rules that keep saves and players in step.**
 
 - A choice is stored as its place in its list in [guises.json](../game/data/guises.json). Add at the end. Never take one out or move it. To stop offering one, take it out of `offers`.
-- `Guise.tidy(body,guise)` is the only gate. Anything a body isn't offered becomes 0. Use it on every guise from a client or a file.
+- `Guise.tidy(body,guise)` is the only gate. Anything a body isn't offered becomes 0, and a face the first one. Use it on every guise from a client or a file.
 - `Guise.carry(from,to,guise)` keeps what means the same on both bodies.
 - A client sends a guise as one line of text (`Guise.spell`, `Guise.read`), because its messages may hold no lists.
 - **One skull for each body.** Every face of a body has the skull, hairline and ear places of `hair/<body>_bald.glb`, and every hairstyle is cut to them. Change that skull and both have to be made again.
@@ -55,7 +55,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
-**When the branches meet.** The lore session's branch, `claude/lore`, is also at protocol 54, for other reasons (stars that everyone shares, message 114, a new `sky.json` in the world's data). Whoever joins the two takes 55. It began before `main`'s 0.59.2 and has none of the new faces.
+**When the branches meet.** The lore session's work (stars that everyone shares) is on `main` as 0.60.1, protocol 55. Protocol 56, archive 17 and version 0.61.0 are spoken for by the ember, on `claude/lore-ember`. The next free numbers are protocol 57 and archive 18.
 
 **Who does what while several sessions work.** They met on the branch `claude/zealous-hamilton-fny8lc`. On 24 December the creator said "Put it on main", and it went there as one commit, because the branches hold about 420 MB of drafts and the finished files are 143 MB. **Never merge a `claude/looks-*` branch, or a branch made from one, into `main`:** the drafts would come along. Bring its changes over instead. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
@@ -96,7 +96,9 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
 
-**What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
+**What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. One of each body's five is the painted person made again.
+
+**The painted faces are out of the mirror, in 0.60.2.** The creator, 24 December, having seen the new ones: "the new face models are so good that the painted ones are definitely out of place. lets remove the painted ones from the character creator." And of everybody else: "replaces every NPC with a new model that it gets to customize and choose how they look". That is the NPC builder's work, on `claude/looks-npcs`. Once it is joined nothing draws a painted head but the Frosk's hands and feet, and the code for hair on painted heads (`Hair.wear` on a bald figure, `has_chin`, the dyeing of painted hair and beard) can go, with its files.
 
 **Built since:** new faces arrive in one of the shared hairstyles, not in hair of their own, which halves what each one weighs. Stubble is a layer of its own, so that a beard can replace it. The first three Human men still have their own hair until the lead remakes them.
 
@@ -112,7 +114,7 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 - Dwarf woman, one loose strand, and Halfling man, some curls by the jaw: they take the skin's colour.
 - Elf woman, the braid at her neck, and Human woman, a patch on the bun: they stay partly as painted.
 - Halfling woman: her painted kerchief takes the hair's colour.
-- Dwarf man, new faces: his hairstyles' small pictures show him painted, with his beard. Close up, a dark speck shows at the corners of some mouths, as on other new faces.
+- Dwarf man, new faces: close up, a dark speck shows at the corners of some mouths, as on other new faces.
 - Frosk: hands and feet are still the painted ones, in the new skin.
 
 Those in the hair go when the new hairstyles replace it.

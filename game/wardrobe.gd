@@ -62,7 +62,7 @@ const BLADES := ["Sword","Dagger"]
 var under := ""
 # The colours and pattern chosen at the barber's mirror (0.60, guise.gd). Like
 # the body it is only a picture. It stays with them under a hood.
-var guise: Array = Guise.PLAIN.duplicate()
+var guise: Array = Guise.plain(PERSON)
 
 # What others see of it.
 func shown_guise() -> Array:

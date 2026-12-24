@@ -764,6 +764,14 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 24 December · The painted faces retire
+
+**Creator decision, 24 December.** "The new face models are so good that the painted ones are definitely out of place. lets remove the painted ones from the character creator." Built in 0.60.2.
+
+**Travellers who already had one** were not mentioned. They get the new face made after the same painting, and keep everything else they chose, so that nobody is left with a face nobody can pick. The host can send anyone back aboard to choose again.
+
+**The residents and shipmates** get new models too, whose looks their builder chooses. Not built yet.
+
 ## 24 December · New names for the peoples
 
 **Creator decisions.**

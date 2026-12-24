@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.60.1. The server uses protocol 55 and should report tile check `d7baca502e52`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 16 from then on, so **back up world-data first**: 0.59 and earlier cannot read a traveler saved since 0.60. Keep your world-data folder when updating.
+Update players and host together to 0.60.2. The server uses protocol 55 and should report tile check `d7baca502e52`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 16 from then on, so **back up world-data first**: 0.59 and earlier cannot read a traveler saved since 0.60. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -302,6 +302,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.60.2 build still uses protocol 55 and traveler archive 16, and the server and every player must update together. Nobody has a painted face any more: a traveler who had one gets the same person made anew, and keeps their colours. Use `sail NAME` for anyone who would like to choose. Nothing needs setting up.
 
 The 0.60.1 build uses protocol 55, so the server and every player must update together. The world and the saves are as they were, at archive 16. Nothing needs setting up.
 

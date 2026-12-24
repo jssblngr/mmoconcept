@@ -45,11 +45,11 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
 
-The mirror has two pages. On the first you choose a hairstyle and its colour, a face, and a beard and its colour for men who grow one. The beards go on every face but the first. On the second, your skin and eyes. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
+The mirror has two pages. On the first you choose a hairstyle and its colour, a face, and a beard and its colour for men who grow one. The beards go on every face. On the second, your skin and eyes. Women with hair can wear something in it: the mirror shows what goes with the hairstyle. Frosk women choose a crown where others have hair. Minou and Frosk men have it all on one page: a face, a coat or skin, its pattern, and eyes. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler looks as before. Ask your host to put you back aboard if you would like to choose colours.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose. Online, ask your host to put you back aboard.
 
 Playing together
 ----------------
