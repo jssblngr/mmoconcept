@@ -231,12 +231,15 @@ def brothers(work, bones):
     for one in known.values():         # their hair is their own (hair_brothers.py)
         one.pop("style", None)
     (faces / "folk_m_1.glb").write_bytes((work / "folk_m_1.glb").read_bytes())
+    if "3" in known:                   # the monk's, who is no brother of theirs (blankets.py makes what covers him)
+        (faces / "monk_m_1.glb").write_bytes((work / "folk_m_3.glb").read_bytes())
+        (faces / "monk_m.json").write_text('{\n\t"1": %s\n}\n' % json.dumps(known["3"]))
     head(work / "folk_m_2.glb", bones)
     (faces / "folk_m.json").write_text('{\n\t"1": %s\n}\n' % json.dumps(known["1"]))
     (faces / (CHILD + ".json")).write_text('{\n\t"1": %s\n}\n' % json.dumps(dict(known["2"], hang=hang(bones, known["2"].get("hang")))))
     for family in ("folk_m", CHILD):         # the same painted head comes off
         (faces / (family + "_cut.png")).write_bytes((faces / (MAN + "_cut.png")).read_bytes())
-    for was, now in (("folk_m_1", "folk_m_1"), ("folk_m_2", CHILD + "_1")):
+    for was, now in (("folk_m_1", "folk_m_1"), ("folk_m_2", CHILD + "_1"), ("folk_m_3", "monk_m_1")):
         for kind in ("_color.jpg", "_look.png"):
             folk_small.half(str(work / (was + kind)), 512, ART / "folk" / (now + kind), faces / (MAN + "_4" + kind))
     if not (ART / (CHILD + ".glb.import")).exists():

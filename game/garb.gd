@@ -27,7 +27,9 @@ const CLOTHS := ["outer","under","third"]
 # Heads made for one person, which the barber doesn't have (tools/looks/people/folk_m.py): the family
 # of faces each is in, its number there, and the number of its own hair (hair_brothers.py).
 # content.gd HEADS says whose body it goes on.
-const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2]}
+# The monk by Mab's fire has a shaved head growing out, which is the Human man's Cropped.
+const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2], "three": ["monk_m",1,0]}
+const CROPPED := 1
 static var _was := {}
 static var _made := {}
 
@@ -88,6 +90,8 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionar
 	if skeleton.has_node("Back") and cloth.has("outer"):
 		skeleton.get_node("Back").material_override = behind(body,cloth.outer)
 	apron(skeleton,body,cloth.get("apron",""))
+	if cloth.has("blankets"):
+		bundle(skeleton,body)
 	if cloth.has("hat") and not skeleton.has_node("Headgear"):
 		Headgear.wear(skeleton,body,cloth.hat[0],cloth.hat.slice(1))
 
@@ -98,7 +102,7 @@ static func crop(skeleton: Skeleton3D,body: String,own: Array,style: int,tint: C
 	style = Hair.fitting(body,style)
 	for piece in ["FaceHair","Hair"]:
 		Face.drop(skeleton,piece)
-	var hair := Hair.piece(body,style,tint) if style>0 else Hair.piece("folk_m",own[2],tint)
+	var hair := Hair.piece("folk_m",own[2],tint) if style==0 and own[2]>0 else Hair.piece(body,maxi(style,CROPPED),tint)
 	hair.set_meta("style",style)
 	hair.layers = skeleton.get_node("Outfit").layers
 	hair.skin = Face.fitted(hair.skin,was.hang)
@@ -113,6 +117,21 @@ static func apron(skeleton: Skeleton3D,body: String,colour: String):
 	var piece: MeshInstance3D = skeleton.get_node("Apron")
 	piece.material_override = Headgear.paint()
 	piece.set_instance_shader_parameter("dye",Color(colour))
+
+# Three of them, over the head, round the shoulders and over the legs, for somebody who sits by a
+# fire (tools/looks/blankets.py). They were draped on him as sitting.gd has him, so standing up he
+# would trip.
+static func bundle(skeleton: Skeleton3D,body: String):
+	if skeleton.has_node("Blankets"):
+		return
+	var path := FOLK+body+"_blankets"
+	Face.hang(skeleton,path,"Blankets")
+	var wool := StandardMaterial3D.new()
+	wool.albedo_texture = load(path+"_color.jpg")
+	wool.roughness = .95
+	wool.metallic_specular = .1
+	wool.cull_mode = BaseMaterial3D.CULL_DISABLED
+	skeleton.get_node("Blankets").material_override = wool
 
 static func kept(key: Array) -> ShaderMaterial:
 	var old: WeakRef = _made.get(key)

@@ -92,23 +92,39 @@ One troop: the same red, the same dark wool, the same helm.
 
 That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarves and five Frosk, 24 women and 23 men, from 18 to past 90. No two of the 47 have the same head.
 
-### Three who wait
+### Made for one place
 
 ![Chum, Tibb, and Wick and Sella for scale](brothers.jpg)
 
 ![Barrow, beside Tolliver, Varn and Hob](barrow.jpg)
 
-Tibb lives in Pebblewick. `chum` and `carrier` are made and not in the world yet: they have `"waiting": true` in residents.json. Where they stand and what they say come later.
+![Three, by Mab's fire](three.jpg)
+
+Tibb lives in Pebblewick. `chum`, `carrier` and `three` are made and not in the world yet: they have `"waiting": true` in residents.json. Where they stand and what they say come later.
 
 | Who | Now | Why |
 | --- | --- | --- |
 | **Chum** | Human, getting on for forty, middling in everything, with a belly. Greasy hair nobody cuts, flat on the side he sleeps on. Uneven stubble, dark cuffs and knees, and one long stain down his front. The gold on his cape has gone brown | The creator: "the most generic human man in existence", and "a lout, dirty, unkept, lazy". His face is the average of every people the head tools know, with next to nothing done to it |
 | **Tibb** | His brother, about ten, 1.36 m. The same face made young, the same hair combed, clean clothes mended with cloth from his own cloak | The creator: "child sized", and "he would stand out a lot". Sella sees to him |
 | **Barrow**, who drives the coach | Knott, broad, browned by the road. A straw hat, a curly beard round a smile, a mustard plaid like a coachman's, patches on both knees and dust to the shins | [Lore](../../../lore.md): he pulls the fort's supply cart and thinks the goods are passengers. Rough where Tolliver is well kept, open where he is still |
+| **Three**, by Mab's fire | Human, about thirty, from high valleys. A long thin face chapped by the cold, eyes a little too wide, a smile that is there too soon, and a shaved head growing out. **Three blankets:** an ochre check over his head, slate blue round his shoulders, a brick red check over his legs | [Lore](../../../lore.md), the shivering monk: "I count them every night, and she's still right." They come from three households and look like nobody's vestments |
 
-**Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks, runs and looks up at the sky. Nobody in the game sits down yet, so he can't be seen sitting.
+**Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks, runs and looks up at the sky. [He sits down, too](#tibb-sitting-down-for-emotes).
 
-**Nobody can choose the brothers' faces.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
+**Nobody can choose the brothers' faces, or Three's.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
+
+### Tibb sitting down, for emotes
+
+The creator, 24 December: "make sure to store the sitting pose for Tibb... that's going to be referenced for a future emote session".
+
+![Tibb sits down](tibb-sits.jpg)
+
+**It is stored** in [child_m_sit.tres](../../../../game/art/painted/child_m_sit.tres), a Godot animation called `Sit` on his own bones. It goes from standing to seated in 1.6 seconds, and **its last moment is the pose**. His hands are free. Nothing in the game plays it yet.
+
+- **To use it:** its tracks are named as his other clips' are, so his own AnimationPlayer can play it once it is added to a library. Played backwards he gets up. To lay it over the clips that are running, as sitting.gd does, copy `Stored` in [npc_shot.gd](../../../../tools/looks/npc_shot.gd): something with `act(actor, dt)`, put in `actor.acting`. The cape then comes down with him.
+- **Why he has his own:** [sitting.gd](../../../../game/sitting.gd) seats anybody, but it is reckoned for a tall figure. Tibb's boots went 4 cm into the ground, because a child's legs are short for him. In his own clip his seat rests on the ground and his boots find it by themselves.
+- **For somebody else, or if sitting.gd changes:** from game, `godot --headless -s ../tools/looks/sit_pose.gd -- child_m`, with any body's name. Only Tibb's has been made and looked at.
+- The game's cup is a grown person's, and would be too large for him.
 
 ### Aboard the Marigold
 
@@ -155,7 +171,7 @@ Open [residents.json](../../../../game/data/residents.json), find the person, ch
 | `hands`, `apron` (inside `cloth`) | The colour of a dyer's hands, and of an apron |
 | `hat` | `["straw", "b08d50", "5a3d2a"]`: `straw`, `cap`, `felt` or `circlet`, its colour and its band's. Not for a Frosk, who has eyes there |
 
-`"scars": true` is for Varn's figure (`zo_m`). `"stains": true` is a dirty Human man (`human_m`, `heavy_m`) or a Knott man off the road (`zo_m`). `"mends": true` is for `human_m`, `child_m` or `zo_m`. `"head": "chum"` or `"tibb"`, on `heavy_m` and `child_m`, takes the place of `face`.
+`"scars": true` is for Varn's figure (`zo_m`). `"stains": true` is a dirty Human man (`human_m`, `heavy_m`) or a Knott man off the road (`zo_m`). `"mends": true` is for `human_m`, `child_m` or `zo_m`. `"head": "chum"`, `"tibb"` or `"three"`, on `heavy_m`, `child_m` and `human_m`, takes the place of `face`.
 
 Whatever you leave out is as the face came. The easiest way to choose is to sit in the barber's mirror in a new game.
 
@@ -186,6 +202,7 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 - **Cloth.** [cloth_masks.py](../../../../tools/looks/cloth_masks.py) says where the three cloths are on each painted figure, by place and colour. The shader keeps the painter's folds, weave, gold thread and turns of colour, and puts the dye under them. Varn's scars are painted by the same script.
 - **Under a hat** the hair draws in only down to the rim ([the nape used to be ragged](../hair/README.md#hoods-hats-and-helms)). Below it plaits, tails and beards hang as they were. It works for every hairstyle, with no new files, so a traveller could wear a hat one day: `Headgear.wear(skeleton, body, "straw", ["b08d50", "5a3d2a"])`.
 - **The child** is the Human man's figure on a ten-year-old's bones ([child.py](../../../../tools/looks/child.py)). Every bone has a length, breadth and depth of its own, and the clothes go along. The same walk and run play on them, and he shares the man's pictures.
+- **Three's blankets** are three sheets of cloth dropped on the Human man as he sits, in a cloth simulation, and fixed to his bones where they came to rest ([blankets.py](../../../../tools/looks/blankets.py)). They are for somebody who stays sitting: `"blankets": true`, on `human_m`. If [sitting.gd](../../../../game/sitting.gd) changes, they have to be dropped again.
 - **Chum's belly** is the same figure pushed out at the belt ([belly.py](../../../../tools/looks/belly.py)).
 - **The brothers' heads** come from the same tool as the barber's ([folk_m.py](../../../../tools/looks/people/folk_m.py)), one set of bones at two ages. No real person, no photograph. Their hair is cut by [hair_brothers.py](../../../../tools/looks/hair_brothers.py).
 - **Aprons** are a sheet of 264 triangles laid over the front of each figure and tucked under the belt ([aprons.py](../../../../tools/looks/aprons.py)).
