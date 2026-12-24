@@ -265,9 +265,10 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 3. **Some trainers pull harder than others.** It is the same for all three: a fighter may later give their life to scholarship.
 4. **Every lesson from the purest healer gives a whole healing rank, and a bit more,** because you forget some fighting and it goes into your healing. It takes long, above all for somebody highly trained. *Example:* a fighter of 1,000 ranks would have to earn 750 healing ranks to bring everything over.
 5. **The middle is hard.** Every healing rank makes you a worse fighter, and you are still a poor healer. Creatures judge you by all your ranks, as if they lay at one end, so it gets no easier to learn.
-6. **Untraining is the short cut,** and costs ranks.
-7. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
-8. **A new healer is fairly limited,** above all with somebody who has trained their Health.
+6. **Turning around takes longer than getting there did.** A year to become a pure fighter of 1,000 ranks, a year and a half to become a pure healer from there. One and a third old ranks for each one earned.
+7. **Untraining is the short cut,** and costs ranks.
+8. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
+9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
 
 ### Proposals
 
@@ -296,6 +297,8 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 | 1,000 | 750 | 382 h | a year and a half | 1,438 | 764 |
 
 **The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
+
+**Why 600 and 450 don't make 1,050.** Ranks aren't all the same size. In one skill the first costs 40, the 10th 400, the 100th 4,000. In the table of ten, the last fighting rank to go is the very first one, worth 40, and it would have to pay for the 17th healing rank, which costs 680. So the early lessons add up exactly and the last ones don't. Nobody would ever see it, because the game shows no numbers. If it had to add up and be fair as well, 600 would take nearly a year instead of half of one, and 1,000 two years and eight months.
 
 **The middle, for the fighter of 1,000**
 
