@@ -11,6 +11,7 @@ const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
 const Tailoring = preload("res://tailoring.gd")
 
+const Under = preload("res://under.gd")
 var failures := 0
 
 func check(ok,label):
@@ -26,6 +27,9 @@ func _initialize():
 
 func reread(d: Dictionary) -> Dictionary:
 	return JSON.parse_string(JSON.stringify(d))
+
+func corners(piece: MeshInstance3D) -> int:
+	return piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 
 func bound(piece: MeshInstance3D,rig: Skeleton3D) -> bool:
 	for i in piece.skin.get_bind_count():
@@ -155,6 +159,28 @@ func run():
 				if not rig.get_bone_global_pose(k).origin.is_finite() or rig.get_bone_global_pose(k).origin.length()>6:
 					check(false,"%s %s comes apart at a run" % [body,cut])
 					break
+		# Bare skin and linen under whatever is taken off.
+		if Under.made(body):
+			for face in Guise.offers(body,Guise.FACE):
+				var next: Array = Guise.plain(body)
+				next[Guise.FACE] = face
+				actor.set_guise(next)
+				actor.dress("","","rust","oat","surf")
+				rig = actor.skeleton
+				var clothed := corners(rig.get_node("Outfit"))
+				var neck := corners(rig.get_node("Face"))
+				check(not rig.has_node("Under"),body+" has nothing to show in all their clothes")
+				actor.dress("","","","","")
+				check(rig.has_node("Under") and bound(rig.get_node("Under"),rig),"%s %d is there without them" % [body,face])
+				check(corners(rig.get_node("Outfit"))<clothed/2,"%s %d has taken them off" % [body,face])
+				check(corners(rig.get_node("Face"))<neck,"%s %d with a neck that ends on the shoulders" % [body,face])
+				var legs := corners(rig.get_node("Under"))
+				actor.dress("","","rust","","")
+				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
+				actor.dress("","","","oat","")
+				check(rig.get_node("Under").material_override.get_shader_parameter("trousers")==Tailoring.DYES.oat,body+" in trousers alone")
+				actor.dress("","","rust","oat","surf")
+				check(not rig.has_node("Under") and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
 		actor.wear_gear(false)
 		check(not actor.in_gear() and not actor.skeleton.has_meta("gear") and actor.skeleton.has_node("Face"),body+" as painted again")
 		actor.free()
@@ -174,6 +200,12 @@ func run():
 		s.set_guise(Guise.plain(body))
 		root.add_child(s)
 		figures.append(s)
+	var first := Time.get_ticks_usec()
+	figures[0].dress("","","rust","slate","hide")
+	figures[0].wear_gear(true)
+	var usual := Time.get_ticks_usec()
+	figures[0].dress("","","","slate","hide")
+	print("clothes on in %.0f ms, a shirt off in %.0f" % [(usual-first)/1000.0,(Time.get_ticks_usec()-usual)/1000.0])
 	for look in ["painted","clothes"]:
 		for i in 6:
 			figures[i].dress("ember","","rust","slate","hide")

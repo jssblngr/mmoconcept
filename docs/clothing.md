@@ -39,7 +39,11 @@
 - **One way for all of it:** double-click it, or drag it off, on the Character page and in the satchel. Clothes go back in the bag. The bag itself stays and says why.
 - **What's put away looks put away.** The hand is empty, and the sword, torch and ember hang at the belt in the satchel, marked while they're in hand.
 - **The sword can be put away,** with 1 on the bar too. It comes out by itself for the first blow, so nobody is caught without it. Others see an empty hand. It isn't saved.
-- **Still open: what somebody looks like with nothing on.** Today an empty slot shows [the plain cloth the figure was painted with](art/clothing/nothing-on.jpg), boots too.
+- **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for Humans, Alder, Dwarves, Halflings and Knott. [The ten of them](art/clothing/nothing-on.jpg).
+  - Linen shorts, with a band round the chest for the women, plain on purpose. Any mix works: a shirt and no trousers, trousers and bare feet, a cloak and nothing under it.
+  - The body takes the skin colour chosen, and its neck closes on whichever face is worn.
+  - **Still to do: the Frosk and the Minou.** Hide, fur and tails need bodies of their own. An empty slot on them still shows the cloth they were painted with.
+  - Halflings keep their own big feet.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
 
@@ -50,6 +54,7 @@
 - The circlet is fitted to today's skulls.
 
 ### Known flaws
+- **Without a shirt:** the seam at the neck, the wrists and the Halflings' ankles shows close up. The bottom edge of the shirt is ragged over bare legs. Alder and Human arms are thin. The Knott lose the painted muscles their sleeveless shirt shows.
 - **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
 - Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
 - Thick hair covers part of the circlet, and long hair may pass through a cloak.
@@ -74,6 +79,12 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 ## The villagers' dyes
 
 The looks session has dyes of its own for the *painted* outfits, on `claude/zealous-hamilton-fny8lc`, not on `main`: outer cloth, under cloth and third, with aprons and hats. The villagers wear them. They and these are for different figures and go together. Both branches changed the shader for travellers' colours, so whoever joins second has some sorting out to do. *A possibility:* travellers could one day dye their painted outfit too.
+
+Asked for on 24 December, for the next time the villagers' cloth is worked on. Not done yet:
+
+- **Sella's** linen clearly the whitest of all.
+- **Ena,** the other healer, some white as well.
+- **Tolliver and Maud** toned down a little.
 
 ## Proposed: clothing and dyes
 
@@ -118,6 +129,10 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
 3. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
 4. **The starting shirt** is sea green today, so it is already dyed. *I suggest undyed linen,* and sea green becomes a colour to come by. Clothes people already have keep theirs.
 5. **Vey, Ula, Iri and Tarn** go on selling the plain things. Makers sell what's better or rarer.
+
+## Where the bodies come from
+
+The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md). No new source. `python3 tools/makehuman.py <scratch>` fetches it and `python3 tools/looks/under.py <scratch>` makes all ten.
 
 ## Later: equipment
 

@@ -275,18 +275,25 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 static func figures() -> GDScript:
 	return load("res://painted.gd")
 
+# How the skin beside the clothes is coloured as made.
+static func bare(body: String) -> Dictionary:
+	var was: Dictionary = painted()[body]
+	var Painted := figures()
+	if Painted.BARE.has(body):
+		var skin: Vector3 = Painted.BARE[body]
+		return {"skin": [skin.x,skin.y,skin.z], "hair": was.hair, "eyes": was.eyes}
+	return was
+
+static func Under() -> GDScript:
+	return load("res://under.gd")
+
 # The same for the figure in the clothes they wear: gear is Painted.dye()'s, and the dyes
 # and the skin beside them are one material.
 static func geared(body: String,guise: Array,gear: Array) -> ShaderMaterial:
 	var all := full(body,guise)
 	all[ORNAMENT] = 0
-	var was: Dictionary = painted()[body]
-	var Painted := figures()
-	if Painted.BARE.has(body):
-		var bare: Vector3 = Painted.BARE[body]
-		was = {"skin": [bare.x,bare.y,bare.z], "hair": was.hair, "eyes": was.eyes}
 	# The Minou man's two bodies are laid out alike, so his markings serve both.
-	return dyed(FOLDER+body+"_gear",FOLDER+body+("" if body=="fen_m" else "_gear"),was,body,all,gear)
+	return dyed(FOLDER+body+"_gear",FOLDER+body+("" if body=="fen_m" else "_gear"),bare(body),body,all,gear)
 
 # A Thoom's or a Fen's new head, in the same colours by the same shader as the
 # figure it is on. Its own pictures are beside it, and its markings are shared by
@@ -305,13 +312,20 @@ static func kind_of(body: String) -> int:
 
 # files are the pictures to colour, marks the start of the names of its markings,
 # and was how it is coloured as made.
-static func dyed(files: String,marks: String,was: Dictionary,body: String,guise: Array,gear := []) -> ShaderMaterial:
-	var key := [files]+guise+gear
+static func dyed(files: String,marks: String,was: Dictionary,body: String,guise: Array,gear := [],hose = null) -> ShaderMaterial:
+	var key := [files]+guise+gear+[hose]
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
 	var m := ShaderMaterial.new()
 	m.shader = load("res://art/painted_gear.gdshader" if gear else "res://art/painted_guise.gdshader")
+	if hose!=null:
+		# The body under the clothes, with whatever trousers are worn over it.
+		m.shader = load("res://art/painted_under.gdshader")
+		m.set_shader_parameter("garments",load(files+"_dye.png"))
+		m.set_shader_parameter("usual",Vector2(Color(was.skin[0],was.skin[1],was.skin[2]).get_luminance(),.80))
+		if Tailoring.DYES.has(hose):
+			m.set_shader_parameter("trousers",Tailoring.DYES[hose])
 	if gear:
 		var Painted := figures()
 		m.set_shader_parameter("garments",load(files+"_dye.png"))
@@ -397,6 +411,11 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR],guise[BEARD],ink(entry(body,BEARD_TONE,guise[BEARD_TONE])[1]) if guise[BEARD_TONE]>0 else null)
 	# With another hairstyle the painted head is in two parts, each with its paint.
 	skeleton.get_node("Outfit").material_override = paint if style==0 else null
+	if gear:
+		Under().wear(skeleton,body,guise[FACE],gear,func():
+			var all_ := full(body,guise)
+			all_[ORNAMENT] = 0
+			return dyed(FOLDER+"under/"+body,FOLDER+"under/"+body,bare(body),body,all_,[],gear[1]))
 	if skeleton.has_node("Mend"):
 		skeleton.get_node("Mend").material_override = paint
 	if style:
