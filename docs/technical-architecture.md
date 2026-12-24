@@ -51,6 +51,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
 | [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
+| [abilities.gd](../game/abilities.gd) | What can be taken in hand or done with one key, and what each asks for. [The spec](abilities.md) |
+| [bar.gd](../game/bar.gd) | The six places on 1 to 6, how they are changed, and keeping them on this computer |
 | [system.gd](../game/system.gd) | The System window: settings, graphics, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
 | [display.gd](../game/display.gd) | The window, resolution, frame rate and level of detail. [How it works](#061--the-window-and-the-level-of-detail) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |

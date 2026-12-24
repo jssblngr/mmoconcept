@@ -124,11 +124,11 @@ func run():
 	for i in 55:
 		f.step(Vector2.ZERO,false,w.DT)
 	scene.present(Vector2.ZERO,1./60)
-	scene.mend.pressed.emit()
+	scene.bar.use(scene.bar.key_of("mend")-1)
 	for i in 60:
 		scene._physics_process(w.DT)
-	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,66.4),"mouse self-care")
-	scene.mend.pressed.emit()
+	check(is_equal_approx(f.player.health,41.6) and is_equal_approx(f.player.spirit,66.4),"self-care from the bar")
+	scene.bar.use(scene.bar.key_of("mend")-1)
 	scene._physics_process(w.DT)
 	check(not f.care.self_active and is_equal_approx(f.player.health,41.6),"stop mending")
 	scene.persist()
