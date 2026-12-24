@@ -511,6 +511,9 @@ func mirrored(bodies: Array):
 			for rect in spots:
 				if spots[rect] is Array:
 					var pick: Array = spots[rect]
+					# Some rows come and go with a face or a crest. Nothing is redrawn between these clicks.
+					if not pick[0] in mirror.rows():
+						mirror.undo()
 					mirror.press_at(rect.get_center())
 					check(mirror.guise[pick[0]]==pick[1] and mirror.page()==which,"%s: a click chooses %s" % [body,pick])
 			mirror.undo()
