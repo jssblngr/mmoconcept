@@ -1097,6 +1097,19 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 0.61 · Graphics settings
+
+**Creator decision, 24 December.** The game may no longer fit the M1 Air at its full Retina resolution, so players choose. The unscaled game stays, as Max at the display's own resolution. Window, resolution, detail from low to max, and a frame rate lock are separate choices.
+
+**Made while building, open to change:**
+
+- **Nothing changes until somebody chooses.** The game does not guess a level from the computer.
+- **A lower resolution leaves words sharp.** Only the world is drawn smaller.
+- **Levels follow what was measured.** Each leaves out what costs most and shows least. Distance, creatures and people are the same on every level, so nobody sees danger later than a friend does.
+- **The page says what it cannot do.** A loading hitch is not cured by a frame rate lock, and a lock that would look uneven on the screen in use says so.
+
+**Proposals, not built.** Building new ground on another processor core. A lower frame rate while the game is in the background. A sharper stretch than bilinear, which needs a different renderer and new measurements on the Air.
+
 ## 0.59 · Seasons, weather and the turning sky
 
 **Creator decisions, 23 and 24 December.**

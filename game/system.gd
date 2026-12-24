@@ -3,14 +3,15 @@ extends "res://vellum.gd"
 # The System window (Esc, or the cog at the lower right): a few settings, every
 # key the game answers to, and the way out. It shows and asks. coast.gd and
 # audio/soundscape.gd do what is asked and keep it on this computer
-# (client/profile.gd). Nothing here reaches the server but leaving it.
+# (client/profile.gd); display.gd does for the Graphics page. Nothing here
+# reaches the server but leaving it.
 
 signal turned                # another page is showing, or none
 const WIDE := 600.0
 const HIGH := 592.0          # clear of the prompt at the bottom of the screen
 const LEFT := 18.0
 const ACROSS := WIDE-2*LEFT
-const TABS := {"settings":"Settings","keys":"Keys"}
+const TABS := {"settings":"Settings","graphics":"Graphics","keys":"Keys"}
 const CLOSE := Rect2(WIDE-40,8,32,32)
 const PICK := 270.0          # how wide the choices at the right of a row are
 const NOTCHES := 12          # steps of volume, 3 dB each, as F1 and F2 move it
@@ -84,6 +85,7 @@ var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [verb, value] on the page showing
 var asked := false           # whether to quit has been asked once
 var sliding := false
+var listing := false        # the resolutions are open to choose from
 
 func _ready():
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -98,6 +100,7 @@ func open(next:=""):
 		page = next
 	asked = false
 	sliding = false
+	listing = false
 	controls.clear()
 	hover = get_local_mouse_position()
 	show()
@@ -144,14 +147,22 @@ func _gui_input(event):
 		if rect.has_point(hover):
 			act(controls[rect])
 			return
+	listing = false
 
 func act(pair: Array):
+	listing = pair[0]=="list" and not listing
 	match pair[0]:
 		"sound": sound().set_muted(not pair[1])
 		"volume":
 			sliding = true
 			slide()
-		"screen": coast.set_full_screen(pair[1])
+		"window":
+			# As F11 does. The picture jumps, and nobody should run on blind.
+			coast.stop()
+			coast.display.set_window(pair[1])
+		"pixels": coast.display.set_pixels(pair[1])
+		"rate": coast.display.set_rate(pair[1])
+		"level": coast.display.set_level(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
 		"lightning": coast.set_lightning(pair[1])
@@ -180,15 +191,15 @@ func _draw():
 		words(TABS.values()[i],tab(i).position+Vector2(0,21),tab(i).size.x,14,GOLD if on else PAPER if tab(i).has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
 	draw_line(Vector2(10,44),Vector2(WIDE-10,44),Color("615638"),1)
-	if page=="keys":
-		draw_keys()
-	else:
-		draw_settings()
+	match page:
+		"keys": draw_keys()
+		"graphics": draw_graphics()
+		_: draw_settings()
 
-func button(rect: Rect2,verb: String,value,label: String,live:=true):
+func button(rect: Rect2,verb: String,value,label: String,live:=true,letters:=14):
 	if live:
 		controls[rect] = [verb,value]
-	press(rect,label,rect.has_point(hover),live)
+	press(rect,label,rect.has_point(hover),live,letters)
 
 func row(y: float,label: String,note: String):
 	words(label,Vector2(LEFT,y+18),ACROSS-PICK-10,16,PAPER)
@@ -197,13 +208,14 @@ func row(y: float,label: String,note: String):
 # Side by side, with the one that is so in gold.
 func choice(y: float,verb: String,options: Array,now,live:=true):
 	var wide := PICK/options.size()
+	var letters := 13 if options.size()>2 else 14
 	for i in options.size():
 		var rect := Rect2(WIDE-LEFT-PICK+wide*i,y+5,wide-6,30)
 		if options[i][0]==now and live:
 			frame(rect,Color("354334"),GOLD)
-			words(options[i][1],Vector2(rect.position.x,rect.get_center().y+5),rect.size.x,14,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+			words(options[i][1],Vector2(rect.position.x,rect.get_center().y+5),rect.size.x,letters,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
 		else:
-			button(rect,verb,options[i][0],options[i][1],live)
+			button(rect,verb,options[i][0],options[i][1],live,letters)
 
 const SWITCH := [[true,"On"],[false,"Off"]]
 
@@ -215,17 +227,14 @@ func draw_settings():
 	row(130,"Volume","F1 quieter, F2 louder")
 	draw_volume(heard)
 	caption("Picture",LEFT,200,ACROSS)
-	var room: bool = coast.may_fill_screen()
-	row(208,"Full screen","F11" if room else "Not while playing inside the Godot editor")
-	choice(208,"screen",SWITCH,coast.full_screen(),room)
-	row(254,"Camera angle","V turns it")
-	choice(254,"view",[[0,"North up"],[1,"30°"],[2,"45°"]],coast.view_index)
-	row(300,"Frame rate and position","F3")
-	choice(300,"readout",SWITCH,coast.debug)
-	row(346,"Lightning flashes","Off leaves the thunder")
-	choice(346,"lightning",SWITCH,coast.skies.flashes)
-	caption("Leaving",LEFT,416,ACROSS)
-	var y := 424.0
+	row(208,"Camera angle","V turns it")
+	choice(208,"view",[[0,"North up"],[1,"30°"],[2,"45°"]],coast.view_index)
+	row(254,"Frame rate and position","F3")
+	choice(254,"readout",SWITCH,coast.debug)
+	row(300,"Lightning flashes","Off leaves the thunder")
+	choice(300,"lightning",SWITCH,coast.skies.flashes)
+	caption("Leaving",LEFT,370,ACROSS)
+	var y := 378.0
 	var where := Rect2(WIDE-LEFT-PICK,0,PICK-6,30)
 	if coast.net:
 		row(y,"Another traveler","F6")
@@ -241,8 +250,76 @@ func draw_settings():
 		button(where,"stay",null,"Stay")
 	else:
 		button(where,"quit",null,"Quit the game")
+	draw_foot()
+
+func draw_foot():
 	words("Kept on this computer. The world goes on while this is open.",Vector2(LEFT,HIGH-18),ACROSS,13,MUTED)
 	words(str(ProjectSettings.get_setting("application/config/version")),Vector2(LEFT,HIGH-18),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+
+# ---------------------------------------------------------------- graphics
+
+func draw_graphics():
+	var it = coast.display
+	var room: bool = it.may_arrange()
+	caption("Screen",LEFT,76,ACROSS)
+	row(84,"Window","F11 for full screen and back" if room else "Not while playing inside the Godot editor")
+	choice(84,"window",it.WINDOWS.keys().map(func(k): return [k,it.WINDOWS[k]]),it.window,room)
+	row(130,"Resolution",size_note(it))
+	var box := Rect2(WIDE-LEFT-PICK,135,PICK-6,30)
+	row(176,"Frame rate",rate_note(it))
+	choice(176,"rate",[[30,"30"],[60,"60"],[it.OWN,"Display"],[it.FREE,"No limit"]],it.rate)
+	caption("Detail",LEFT,246,ACROSS)
+	row(254,"Level of detail","How much of the world is drawn")
+	choice(254,"level",it.LEVELS.keys().map(func(k): return [k,it.LEVELS[k].name]),it.level)
+	passage(it.LEVELS[it.level].about,Vector2(LEFT,318),ACROSS,13,PAPER)
+	caption("Right now",LEFT,378,ACROSS)
+	var size: Vector2i = it.drawn()
+	fact(400,"Frames per second","%d" % Engine.get_frames_per_second())
+	fact(422,"Longest frame, last 5 seconds","%d ms" % ceili(it.longest()))
+	fact(444,"The world is drawn at","%d × %d" % [size.x,size.y])
+	passage("If the game is slow all the time, lower the resolution first, then the detail. A single hitch as you enter new country is the land being loaded, which these settings cannot fully hide.",Vector2(LEFT,480),ACROSS,13,MUTED)
+	draw_foot()
+	# Last, for it lies over the rest.
+	button(box,"list",null,it.name_of(it.pixels))
+	var tip := Vector2(box.end.x-18,box.get_center().y+2)
+	draw_colored_polygon([tip+Vector2(-5,-3),tip+Vector2(5,-3),tip+Vector2(0,3)],PAPER)
+	if listing:
+		draw_sizes(it,box)
+
+func draw_sizes(it,box: Rect2):
+	controls.clear()
+	controls[box] = ["list",null]
+	var sizes: Array = it.offered()
+	sizes.reverse()
+	frame(Rect2(box.position+Vector2(-4,32),Vector2(box.size.x+8,sizes.size()*32+6)),DARK,GOLD)
+	for i in sizes.size():
+		var rect := Rect2(box.position+Vector2(0,36+32*i),Vector2(box.size.x,28))
+		if sizes[i]==it.pixels:
+			frame(rect,Color("354334"),GOLD)
+			words(it.name_of(sizes[i]),Vector2(rect.position.x,rect.get_center().y+5),rect.size.x,14,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+		else:
+			button(rect,"pixels",sizes[i],it.name_of(sizes[i]))
+
+func fact(y: float,what: String,value: String):
+	words(what,Vector2(LEFT,y),ACROSS-PICK,14,PAPER)
+	words(value,Vector2(WIDE-LEFT-PICK,y),PICK-6,14,GOLD)
+
+func size_note(it) -> String:
+	if it.fills():
+		return "Every pixel of the screen" if it.pixels==it.NATIVE else "Drawn smaller. Words stay sharp"
+	if it.pixels==it.NATIVE:
+		return "Drag a corner of the window"
+	return "The window stays this size" if get_window().size==it.pixels else "As much of it as there is room for"
+
+func rate_note(it) -> String:
+	var own: int = it.beat()
+	if not it.even(it.rate,own):
+		return "Uneven on this screen, which runs at %d" % own
+	match it.rate:
+		30: return "Runs cooler and spares the battery"
+		60: return "Never more than 60 a second"
+		it.FREE: return "As fast as it can. Runs hot"
+	return "The same as your screen"+(", %d a second" % own if own>0 else "")
 
 func draw_volume(heard):
 	var across := bar()

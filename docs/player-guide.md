@@ -83,7 +83,7 @@ Playing together
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
-| F11 | Full screen |
+| F11 | Full screen, and back to what you had |
 | F8, F1, F2 | Sound on or off, quieter, louder |
 | Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
@@ -96,7 +96,16 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 - **In a conversation,** click to stop and stay. If you run on instead, it closes by itself after a few steps. Clicking on somebody stops you and speaks to them.
 - **With the pointer on an open page or a conversation,** you keep going the way you were. Move it off and it steers again. The map is the exception: the pointer steers over it too.
 
-**System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
+**System** (Esc, or the cog at the lower right) has three pages. **Settings** holds sound, volume, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. **Graphics** is described below. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
+
+**If the game stutters or runs hot,** open **Graphics** and change one thing at a time. The page shows the frame rate and the longest frame of the last five seconds, so you can see what helped.
+
+1. **Resolution** first. On a Retina screen, **1920 × 1080** draws about a third of the pixels. The screen's shape is kept, so the page may show a slightly narrower number. Words and windows stay as sharp as before.
+2. **Level of detail** next. **High** only softens the sun's shadows. **Medium** also thins the plants underfoot, and fires throw no shadows. **Low** goes further and leaves edges rougher. Creatures, people and paths are the same on every level.
+3. **Frame rate** last. **Display** suits most screens. **60** is for a faster screen, and **30** runs cooler on a battery. The page tells you if a limit would look uneven on your screen.
+
+- **Window.** *Full screen* is its own space on a Mac. *Borderless* covers the screen without one. On a Mac, a borderless game hides while you use another app and comes back when you click it in the Dock.
+- **Playing from the Godot editor:** the window choices are grey while the game runs inside the editor's Game tab. In that tab's menu, turn off **Embed Game on Next Play**, then start the game again.
 
 Finding your way
 ----------------

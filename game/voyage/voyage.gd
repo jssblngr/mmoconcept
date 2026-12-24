@@ -717,7 +717,7 @@ func present(travel: Vector2,dt: float):
 	if coast.debug:
 		var at := plan.local(motion.point)
 		coast.info.position.y = 112
-		coast.info.text = "%d FPS    Aboard %.1f, %.1f    %s    Zoom %.1f    %05.2f h" % [Engine.get_frames_per_second(),at.x,at.y,room(),coast.zoom,hour]
+		coast.info.text = "%s    Aboard %.1f, %.1f    %s    Zoom %.1f    %05.2f h" % [coast.display.reading(),at.x,at.y,room(),coast.zoom,hour]
 	coast.place_camera(hero.position)
 
 func errand() -> String:

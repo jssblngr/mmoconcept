@@ -1764,6 +1764,45 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
+## 0.61 · Graphics settings
+
+**Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite and one longer one, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/display.gd`, headless | The sums for resolution, window size and frame rate limits. Nonsense in the file is ignored. Each level reaches the sun, the meadow, the fires and the edges, and Max equals the project's own settings. A thinner meadow is the first part of the same one. Every choice, lightning too, is there after a real start. |
+| `tests/display.gd`, with a display | Real windows under Xvfb and openbox: full screen, borderless, a chosen size, any size, a dragged size remembered, F11 both ways, five changes at once, and a window changed by other means. |
+| `tests/system.gd` | The Graphics page: every choice, the list of resolutions opening over the page and closing, and room for every note. |
+
+**Also 0 failures on the finished change:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing and select, with `life.sh`, `shared.sh` and `online.sh`. The seven gameplay suites, system, identity, doorway, indoors, workshop and `life.sh` also passed on 0.60.1 before it. `tests/west.gd` failed before the change too: it still describes the 361-tile map of 0.38.
+
+**What each thing costs.** Measured with software drawing at 640 × 360 in a wood by day, so only the shares mean anything:
+
+| Drawn | A frame |
+| --- | --- |
+| As it was | 1773 ms |
+| Sun's shadow map 2048 across instead of 4096 | 1052 ms |
+| 1024 across | 857 ms |
+| No edge smoothing | 1179 ms |
+| No meadow | 1650 ms |
+
+At night in town, the nearest fire's shadows were a third of the frame, and 100 of its 285 draw calls. A real graphics processor shares its time out differently.
+
+**Entering new country.** The same walk past 40 tiles, 3,300 frames, without drawing:
+
+| | Longest | Over 16 ms | Over 33 ms | Over 50 ms |
+| --- | --- | --- | --- | --- |
+| Before | 59 ms | 27 | 13 | 2 |
+| After | 38 ms | 23 | 2 | 0 |
+
+One tile still takes about 24 ms in the middle case: its ground 9 to 18 ms, its woods 2 to 20, reading it 3 to 13.
+
+**Looked at in renders:** the page at 1280 × 720 and 2880 × 1800, its list open and closed; the font on all four levels; and a tavern, the hive's mouth by torchlight and the font at night, drawn at full size and at 60%.
+
+**Still for the Mac:** every window choice, Retina sizes, whether the frame rate is steady, how much each choice gains, and whether 1920 × 1080 is sharp enough.
+
 ## 0.56 · The System window
 
 **Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).
@@ -2032,7 +2071,7 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **The correction** is `raise_run` in [painted.gd](../game/painted.gd), once for each figure as it loads. `roll_bow` in [traveler.gd](../game/traveler.gd) turns a carried bow 25° outward at a run.
 
-**Linux, Godot 4.7.2, 24 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, life, night, guise and character studio, and after it in archery and shared. Shared failed once at “two travelers ready” with eleven suites running beside it, and passed alone. Character studio has new checks for the wrist, the forearm and the bow on every figure. They fail on the old run. The hands suite fails one check with or without this change: a busy snapshot is 1,399 bytes, too big for one datagram.
+**Linux, Godot 4.7.2, 24 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, life, night, guise and character studio, and after it in archery and shared. Shared failed once at “two travelers ready” with eleven suites running beside it, and passed alone. Character studio has new checks for the wrist, the forearm and the bow on every figure. They fail on the old run. After joining 0.61.0, 0 failures again in all of these but hands, and in system, display and chunking. The hands suite fails one check with or without this change: a busy snapshot is 1,399 bytes, too big for one datagram.
 
 **Measured over a run, on all fifteen figures.** The largest angle between forearm and hand was 42 to 58° and is 10°. The sword comes no nearer the head than 4 cm. Without the outward roll the bow touched nine heads. With it, two near-touches (under 1.5 cm) remain, both on the Frosk woman, against fifteen on the torso and legs before any of this.
 
