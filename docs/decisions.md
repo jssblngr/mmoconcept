@@ -1052,6 +1052,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **The limits on crafts need rethinking,** since they hung on the guilds.
 - **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
 - **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
+- **New healers fight their own way up.** They gain their first 50 ranks "as fast or faster than fighters": both kill easy creatures alone, "and healers can keep their own health up between fights". Measured in today's rules, alone, server fights with worked-out walks: a healer has 50 ranks after about 102 minutes of hunting and a Fighter after about 160, because a Fighter goes back to the well after four fights in ten and a healer hardly ever. The slower Spirit must not undo that. [How it was measured](measured/climb.gd.txt)
 - **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
