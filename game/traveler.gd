@@ -350,8 +350,7 @@ func raise_hood(raised: bool):
 	if painted:
 		# Only somebody with a hood to raise: hood_up is kept from one body to the next.
 		var under := raised and hood_cloth!=null
-		skeleton.set_meta("hooded",under)
-		Guise.Hair.tuck(skeleton,under)
+		Guise.Face.tuck(skeleton,under)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
 # fingers close, so it never hangs in an open hand.

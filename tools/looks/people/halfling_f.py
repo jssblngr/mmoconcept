@@ -8,6 +8,7 @@ KIND = {"ears/{}-ear-shape-pointed": .9, "ears/{}-ear-scale-incr": .55, "ears/{}
         "neck/neck-scale-horiz-decr": .35, "neck/neck-scale-depth-decr": .35}
 
 BODY = dict(
+    swell=.005,
     title="the Halfling woman",
     eyes=(.016, .9776, -.075),           # between the eyeballs, on the worked head
     neck=(.006, -.003, .046),            # middle of the collar (x, z) and how thick the neck is, on the figure

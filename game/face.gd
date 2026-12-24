@@ -9,7 +9,7 @@ extends RefCounted
 const Hair = preload("res://hair.gd")
 const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
-const PIECES := ["Face","FaceHair","Hair"]
+const PIECES := ["Face","FaceHair","Hair","Back"]
 static var _known := {}
 static var _bodies := {}
 static var _paints := {}
@@ -56,11 +56,21 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style :
 		skeleton.set_meta("face",face)
 		if face:
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
+			mend(skeleton,body)
+			tuck(skeleton,skeleton.get_meta("hooded",false))
 	if face==0:
 		return
 	var name := "%s_%d" % [body,face]
 	skeleton.get_node("Face").material_override = paint(name,inks)
 	groom(skeleton,body,face,inks[1],style)
+
+# Under a raised hood the hair draws in and the ears lie flat, so that nothing pokes through it.
+static func tuck(skeleton: Skeleton3D,away: bool):
+	skeleton.set_meta("hooded",away)
+	Hair.tuck(skeleton,away)
+	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
+	if head and head.get_blend_shape_count()>0:
+		head.set_blend_shape_value(0,1.0 if away else 0.0)
 
 static func drop(skeleton: Skeleton3D,name: String):
 	var old := skeleton.get_node_or_null(name)
@@ -127,16 +137,47 @@ static func headless(body: String,whole: ArrayMesh) -> ArrayMesh:
 	var kept: WeakRef = _bodies.get(body)
 	if kept and kept.get_ref():
 		return kept.get_ref()
-	var dots: Image = load(FACES+body+"_cut.png")
+	var out := cut(whole,0,load(FACES+body+"_cut.png"),false)
+	_bodies[body] = weakref(out)
+	return out
+
+# A tail painted over a cloak was one piece with it. The hair session took those off
+# and made the cloth beneath: only that cloth, on the cloak's own bones.
+static func mend(skeleton: Skeleton3D,body: String):
+	if not ResourceLoader.exists(FACES+body+"_back_cut.png"):
+		return
+	var was: WeakRef = _bodies.get(body+"_back")
+	var cloth: ArrayMesh = was.get_ref() if was else null
+	if cloth==null:
+		var bald := Hair.bald(body)
+		cloth = cut(bald.mesh,1,load(FACES+body+"_back_cut.png"),true)
+		var wool := StandardMaterial3D.new()          # as painted.gd figure() has it
+		wool.albedo_texture = load(bald.scalp)
+		wool.roughness = .85
+		wool.metallic_specular = .3
+		wool.cull_mode = BaseMaterial3D.CULL_DISABLED
+		cloth.surface_set_material(0,wool)
+		cloth.set_meta("skin",bald.skin)
+		_bodies[body+"_back"] = weakref(cloth)
+	var back := MeshInstance3D.new()
+	back.name = "Back"
+	back.mesh = cloth
+	back.skin = cloth.get_meta("skin")
+	back.layers = skeleton.get_node("Outfit").layers
+	skeleton.add_child(back)
+	back.skeleton = NodePath("..")
+
+# One surface of a figure, with only the triangles that have a dot, or only the others.
+static func cut(whole: ArrayMesh,surface: int,dots: Image,dotted: bool) -> ArrayMesh:
 	var wide := dots.get_width()
 	var marks := dots.get_data()
-	var arrays := whole.surface_get_arrays(0)
+	var arrays := whole.surface_get_arrays(surface)
 	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var left := PackedInt32Array()
 	for i in range(0,index.size(),3):
 		var at := (uv[index[i]]+uv[index[i+1]]+uv[index[i+2]])/3.0*wide
-		if marks[clampi(int(at.y),0,wide-1)*wide+clampi(int(at.x),0,wide-1)]<128:
+		if (marks[clampi(int(at.y),0,wide-1)*wide+clampi(int(at.x),0,wide-1)]>=128)==dotted:
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
@@ -145,10 +186,9 @@ static func headless(body: String,whole: ArrayMesh) -> ArrayMesh:
 	out.blend_shape_mode = whole.blend_shape_mode
 	for i in whole.get_blend_shape_count():
 		out.add_blend_shape(whole.get_blend_shape_name(i))
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,whole.surface_get_blend_shape_arrays(0),{},
-		whole.surface_get_format(0)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
-	out.surface_set_material(0,whole.surface_get_material(0))
-	_bodies[body] = weakref(out)
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,whole.surface_get_blend_shape_arrays(surface),{},
+		whole.surface_get_format(surface)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
+	out.surface_set_material(0,whole.surface_get_material(surface))
 	return out
 
 static func kept(key: Array) -> Material:

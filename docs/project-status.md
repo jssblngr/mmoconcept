@@ -6,14 +6,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, the first thirteen new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, the first eighteen new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
 - **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
-- **Hair by picture.** Nine styles from cropped to long for each people and sex with hair (seven for the Zo man), and the one they came with. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk. **Thoom** choose a crest, or none.
+- **Hair by picture.** Nine styles from cropped to long for each people and sex with hair (seven for the Zo man), and the one they came with. Human, Elf, Dwarf and Halfling men have a tenth, thinning on top, for older faces. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk. **Thoom** choose a crest, or none.
 - **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. The Dwarf man's beard can differ from his hair.
 - **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Thoom** have 15 skins, eight kinds of markings, a colour for those and one for the crest.
+- **Bare skin takes the colour everywhere it shows,** down to the Zo man's open collar and both Zo's shoulders.
 - **Heads.** Thoom men 86% of what they were, both Fen 122%.
 - **[Every colour on a face](art/looks/swatches.jpg),** with its name.
 - **The [Halflings' faces](art/looks/halflings-level.jpg) are level.**
@@ -30,11 +31,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
 
-**[New faces](art/looks/faces/README.md) are in the mirror**: three for the Human man, and five each for the Halfling man and woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!"
+**[New faces](art/looks/faces/README.md) are in the mirror**: three for the Human man, and five each for the Halfling man, the Halfling woman and the Dwarf woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women were made after that, overnight, and the creator has not seen them.
 
-**To judge on the Mac.** Do they belong beside the painted people? Which of the ten would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
+**To judge on the Mac.** Do they belong beside the painted people? Which of the fifteen would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Being made now,** each in a session of its own: faces for the Human woman, the Elves and the Zo, then the Dwarf woman and the Human man's last two.
+**Being made now,** each in a session of its own: faces for the Human woman, the Elves and the Zo, then the Human man's last two.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
