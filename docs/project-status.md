@@ -29,6 +29,31 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 [Checks](playtesting.md#064--gawky-and-the-bar) · [How it works](technical-architecture.md#064--the-loading-screen) · [Decision](decisions.md#064--gawky-and-the-bar)
 
+## The bar on 1 to 6 and the Abilities page · 24 December
+
+**Creator direction.** "Should be able to hotkey items to swap them. That way I can quickly equip a torch or a sword or my solar ember as needed without taking my mouse away from movement." Some of today's actions go to an actions or abilities pane, to make way for others.
+
+![A Healer's bar, with a torch in the right hand and the ember in the left](art/interface/bar.jpg)
+
+- **Six places on 1 to 6:** sword, torch, ember, bow, mend yourself, and one to spare. Press for what you want in your hand, and whatever is in the way goes away.
+- **Each thing has its own hand.** Shift and the number for the other. The bar shows an L or an R for what you hold.
+- **An Abilities page (A)** lists what you have. Drag from it to the bar, or point and press a number.
+- **The two buttons under the Spirit bar are gone.** Mending is still on 5. F, Q, P and B still work.
+- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. The bar is kept on your computer.
+
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Only the players' side changed. With 0.64 the host has to update all the same.
+
+**Mac playtest route (about 5 minutes, solo).**
+0. If this traveller hasn't been in 0.62 or 0.63 yet, copy `clearing-v1.json` first, as [below](#062--the-lighthouse-small-needs-and-the-ember--24-december).
+1. In GitHub Desktop choose `main`, pull, let the import finish and press **F5**.
+2. Run about and press **2**, **1**, **2**, **Shift+2**, **1** without stopping. Borrow Linnet's bow and go between **4**, **1** and **2**.
+3. As a Healer, press **3**, **2**, **1**, get hurt, and press **5**.
+4. Press **A**. Drag things about with the trackpad, then point and press numbers. Drag one off. Quit and start again. Is it as you left it?
+
+*To judge:* does each key put the thing in the hand you expected? Is the bar in the way when you run south? Can you see what's in your hands at a glance? Can your left hand find 5 and 6 without looking?
+
+[The rules, and what comes next](abilities.md), with spoilers · [Checks](playtesting.md#the-bar-and-the-abilities-page)
+
 ## Mending after the fight · 24 December
 
 **Creator direction.** The class session's rules for healers, accepted whole. This is the smallest of them, and stands by itself.

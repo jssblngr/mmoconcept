@@ -1830,6 +1830,8 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Run on the final code, 0 failures:** replay, system, hunt, route, combat, guise, settlement, workshop, traveler, display, identity, indoors, doorway, night, voyage, thunder, accounts, weather, sharing, hive, leaks, respawn, lagoon, roofs, water, outlook, hearths, lighthouse, smooth, moonstone, needs, departure, landmarks, ember, tavern, mayors_house, atlas, signs, wild, tiles, creatures, group, chunking and select, display with real windows, and `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. The title Frog Lord came after them, and was looked at in renders of both screens. `tests/relief.gd` and `tests/west.gd` test the old map and failed before this as well.
 
+**Joined with the bar on 1 to 6 and run again:** all of these, with bar, satchel and archery, 0 failures, and the way into the hive measured again by both doors, the same as below. `snow.sh` failed once, beside five other programs: one of its two clients was put right by 8 cm in deep snow, where 1 cm is usual. Alone it passed twice, at 1 cm. Taken for the load on the machine, not proven.
+
 **Mistakes still stop the world.** In a copy of the game with everything in order and remembered: a comma missing from `creatures.json`, and a den with a creature that doesn't exist. Each was told of at two starts running, and the mended file went straight through.
 
 **Found by running it.** The first draft waited for a frame to be drawn. When the window can't be seen none is, so it stood still, and the world behind it stayed held after it gave up. Both are mended.
@@ -2220,3 +2222,24 @@ Linux, Godot 4.7.2, 22 December 2026.
 **Looked at in rendered stills:** all fifteen from the side and both quarters with empty hands, three of them with sword, torch, moonstone and bow, and a film at the game's camera angle.
 
 **Needs the Mac.** How it looks in motion at the usual distance, and in a fight.
+
+## The bar and the Abilities page
+
+**Change.** Six places on 1 to 6 and a page to arrange them. No change to the protocol, saves, the version or any rule. [Status](project-status.md#the-bar-on-1-to-6-and-the-abilities-page--24-december) · [The spec](abilities.md).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | Checks |
+| --- | --- |
+| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words, a dark ember's too. The open page shows what ends by itself, and rests otherwise. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
+| `tests/bar.gd`, with a display | The same, dropping things with a real pointer (`xvfb-run`). Headless there is none, so there the drop is handed to the bar. |
+| `tools/shared.sh` | A Healer mends with 5 and Mara puts her bow away with 4, both through the bar and answered by a real server. |
+| `tests/identity.gd`, `system.gd`, `satchel.gd`, `atlas.gd` | Changed where they pressed the old buttons or counted pages. |
+
+**0 failures on the finished change, with 0.63.0 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, evenings, tiles, chunking, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, and 0 by itself. `online.sh` gave up once waiting for a server to start on a busy machine, and passed by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
+
+**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
+
+Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
+
+**Not tested.** A Mac, a trackpad, and a keyboard where the numbers need Shift.
