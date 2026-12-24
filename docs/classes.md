@@ -151,6 +151,7 @@ Two Human Fighters and one of each people, 36 fights a row at the edge of what t
 - **No people is a burden to a group.** The largest step down from today is within chance.
 - **A Frosk or an Alder is plainly the better healer early,** and by 60 ranks hardly anybody could tell. As a Fighter in company, people matter least of all.
 - **A Knott can heal.** Their Spirit runs dry first, so it's a stubborn choice, not a foolish one.
+- **[Part B](#b-spirit) makes this gap smaller, not larger.** Against the hounds, 48 tries each, groups come home with a Halfling healer 58% of the time and with a Frosk 77%. Under today's rules the same bots give 58 and 88%.
 - **Everybody learns the same.** A healer's part of what the Fighters learn is 56 to 66% in the first fight and 88 to 94% in the second, whatever their people.
 
 ## How the gap closes
@@ -220,15 +221,15 @@ At least three for every area, and the Human for all of them.
 
 **How a newcomer finds out, without a number.** Three things, in this order:
 
-1. **They're told, before it's settled.** Every one of the seven already answers "What are your people like?" Each gets one more question. *Drafts for the lore session to put right:*
+1. **They're told, before it's settled.** Every one of the seven already answers "What are your people like?" Each gets one more question. *Words settled with the lore session, not yet seen by the creator:*
 
 | | "What are we good at?" |
 | --- | --- |
-| Wren, Human | "A bit of everything. Nobody ever shouts, 'Quick, fetch a human!' But nobody's ever sent one back." |
-| Tansy, Halfling | "Not being there when it lands. Don't ask us to lift anything. And don't get hit. I mean that kindly." |
+| Wren, Human | "A bit of everything. Nobody's ever shouted, 'Quick, fetch a human!' But nobody's ever sent one back." |
+| Tansy, Halfling | "Not being there when it lands. Don't ask us to knock anything down. And don't get hit. I mean that kindly." |
 | Keth, Dwarf | "Standing. You'd be amazed how much of a fight is only standing there longer. We don't duck. It never comes up." |
-| Ilen, Alder | "Seeing it first. We're not made for being hit. We remember every bruise, and who." |
-| Oru, Knott | "Lifting. Being hit. Hitting it back. There was a fourth. It'll come to me." |
+| Ilen, Alder | "Seeing it first, and mending it after. We're not made for being hit. We remember every bruise, and who." |
+| Oru, Knott | "Lifting. Being hit. Hitting it back. There was a fourth. It is not healing." |
 | Rill, Frosk | "Holding a great deal, very still. It takes an age to fill. We're no use in a scuffle." |
 | Sedge, Minou | "Short bursts. Then a lie-down. I don't miss. I also don't stay." |
 
@@ -281,7 +282,9 @@ At least three for every area, and the Human for all of them.
 | --- | ---: | ---: | ---: |
 | Healer's ranks after two hours | 10 | 4 | **15** |
 | Fighters' ranks after two hours | 42 | 36 | 36 |
-| Everyone came home from four Holt hounds, 20 ranks each | 69% | 25% | **81%** |
+| Everyone came home from four Holt hounds, 20 ranks each | 69% | 37% | **71%** |
+
+**What keeps the two ways apart** is the creator's idea: a Moon art, such as the blue light, leaves you **cold**. For a good while your Spirit comes back as if you had never learned to call it. It doesn't add up, and there are lessons against it. So a healer *can* learn the light. Using it is the choice.
 
 **The big rescue stays, and gets a price.** A small pool can't save two friends at once any more. The healer's own Health can. That's a better moment than a full blue bar: you see somebody grow pale for you.
 
@@ -296,6 +299,7 @@ At least three for every area, and the Human for all of them.
 - "Spirit/mana should regen incredibly slow for new players (race impacts this also)."
 - "What if the first healer trainer available to them is a combo trainer that contains a high amount of spirit regen?" *(Passed on by the lore session.)*
 - [A new healer is fairly limited](lore.md#trainers-that-pull), above all with somebody who has trained their Health.
+- On keeping healers "useful and powerful": scholar skills such as the light could "cause a debuff to the caster that makes their mana regen very slowly after use", for a long time. "The debuff doesn't stack from multiple uses, and maybe there's a trainer that makes you more resistant to that debuff? Though a scholar would never regen mana like a healer would."
 
 Everything below is proposed.
 
@@ -306,12 +310,12 @@ I let the same three hunt den after den, at every quarter whatever taught the th
 | Rules | Healer's ranks after two hours | Fighters' | In the hardest fight at 20 ranks all came home |
 | --- | ---: | ---: | ---: |
 | Today | 10 | 42 | 69% |
-| Slower return and weaker first mending | 4 | 36 | 25% |
-| ... and the combined lesson | 3 | 36 | 25% |
-| ... and mending after the fight counts, two thirds | 15 | 36 | 25% |
-| ... and own Health when Spirit is out | **15** | 36 | **81%** |
+| Slower return and weaker first mending | 4 | 36 | 37% |
+| ... and the combined lesson | 3 | 36 | 44% |
+| ... and mending after the fight counts, two thirds | 15 | 36 | 44% |
+| ... and own Health when Spirit is out | **15** | 36 | **71%** |
 
-*Hardest fight: four Holt hounds, 16 tries, so one time in eight either way is chance.*
+*Hardest fight: four Holt hounds, 48 tries, so 7 points either way are chance.*
 
 - **The combined lesson fixes the waiting, not the learning.** What teaches a healer is a wound closed, and near home the fights are over before one is.
 - **Why it still matters:** at the mill a new healer stands beside a hurt friend, unable to help, for about 15 seconds a den. That's down to 11 by the end of the evening and to 4 at 20 ranks. Without the lesson it stays at 16, and is 36 at 20 ranks.
@@ -325,7 +329,20 @@ I let the same three hunt den after den, at every quarter whatever taught the th
 4. **The size of the pool leaves the healers' trainers** and goes to the Moon's.
 5. **Mending after the fight** pays two thirds of what the creature would have taught, at most one lesson of each creature, within a minute.
 6. **Giving of yourself.** At least 5 Health a second, for one and a half of your own. Raising takes what's missing of its Spirit as Health, one for one. You can't give the last one.
-7. **Both ways follow how you lean,** exactly as [the ember's glow](lore.md#trainers-that-pull) does. Your trained return counts as far as you lean to the Sun, your trained pool as far as you lean to the Moon.
+7. **A dim ember wastes Spirit.** The lore page dims a mixed healer's ember, so that they mend more slowly. It should also give less for the same Spirit: it draws as much each second as a bright one.
+8. **A Moon art leaves you cold.** *The creator's idea.* [In full below.](#the-cold)
+
+**Why rule 7 is needed.** I found this by checking the creator's idea, and it was a hole in my own rules. A healer with a small pool has to stop and wait. Somebody half and half mends at half the pace, never has to stop, and so in a fight of a minute got 65 to 100% as much done as a pure healer. That broke the decision that a mix heals about half as well. With rule 7 it's half again, however long the fight:
+
+| Beside a pure healer of the same hours, 1,000 ranks | In ten seconds | In a minute | In three |
+| --- | ---: | ---: | ---: |
+| Half fighter, half healer, without rule 7 | 53% | 70% | 70% |
+| **with it** | **53%** | **48%** | **50%** |
+| Half scholar, half healer, without rule 7 | 55% | 100% | 95% |
+| **with it** | **55%** | **79%** | **70%** |
+| **with it, just after a Moon art** | 55% | 79% | **33%** |
+
+Half scholar and half healer is still a little more than half, thanks to the large pool. I'd leave that. It lasts only as long as they never do anything a scholar does.
 
 **A healer over the years,** calculated.
 
@@ -346,7 +363,7 @@ I let the same three hunt den after den, at every quarter whatever taught the th
 
 So a grown healer mends about as much in a minute as today, but in more and smaller breaths. A new one mends a quarter to a half as much, and that is meant.
 
-**Older healers and the Queen,** measured.
+**Older healers and the Queen,** measured. *16 tries for the first three, so 12 points either way are chance. Three for the Queen, so read those as "about the same".*
 
 | | Today | Proposed |
 | --- | ---: | ---: |
@@ -357,7 +374,7 @@ So a grown healer mends about as much in a minute as today, but in more and smal
 | The Queen, four Fighters and one healer of 600 | won 1 of 3 | won 2 of 3 |
 | The Queen, three Fighters and two healers of 400 | won 0 of 3 | won 0 of 3 |
 
-Nothing got harder for them, and nothing became easy.
+Nothing got plainly harder for them, and nothing became easy.
 
 **Learning, a healer's part of what a Fighter learns in the same hours**
 
@@ -378,6 +395,38 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 
 **In the Blackspruce,** where an ember [mustn't be held for long](lore.md): at 150 ranks five seconds are 37 Health, at 400 they're 52, and with all of Maud's Surge a friend near death gets about 85 in three seconds, which is the whole pool. Then the hand goes away and Spirit is back within a quarter of a minute. So short breaths work, and a small pool that fills fast is just the thing for it. *Calculated.*
 
+## The cold
+
+*The creator's idea, worked out. The numbers are proposed.*
+
+1. **Whoever uses a Moon art is cold,** for as long as it lasts and for ten minutes after. That's a tenth of a day.
+2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.8 a second, as on your first day. The three seconds' wait stays.
+3. **It never adds up.** Using an art again only starts the ten minutes over.
+4. **Lessons against it make it shorter,** never weaker: 9½ minutes after the first, about 6½ after 15, 4½ after 50, and never less than three. If they made it weaker, a mix would have its fast return back.
+5. **Sitting still works through it.** That's the Moon's own way back.
+6. **It's yours alone.** Standing in somebody's blue light makes nobody else cold. Otherwise one scholar could ruin every healer in the tavern.
+
+**What it means for a healer.** The pool you have is still yours. So one fight goes as well as ever, and then you're dry.
+
+| A healer who lit the light a moment ago | |
+| --- | --- |
+| Four hard fights, each begun with a full pool | At 60 and 150 ranks as many groups come home as before (63 and 88%). At 20 ranks 56% instead of 71, at 400 13% instead of 31. Without any healer: 0 to 6% |
+| Hunting den after den | A company of 20 ranks learns less than half as fast, one of 400 a third slower. At 60 and 150 there's no difference, since they rest that long anyway |
+| Somebody hurt and nothing left to give | 35 to 66 seconds a den instead of 2 to 12 |
+| Mended over the ten minutes, calculated | 32% of the usual at 20 ranks, 22% at 400 |
+
+So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening lost would be too much, and ten minutes aren't that. *Smallest experiment:* the number of minutes sits in the data files. Try five, ten and twenty.
+
+**For a scholar it changes nothing.** They never had a fast return to lose, and they sit. That is how "a scholar would never regen mana like a healer would" comes true without another rule: a scholar with a few healing lessons is cold all day.
+
+**In the Blackspruce it decides who must come along.** Down there the blue light is the only safe one, and whoever makes it is cold. So a healer can't do both, and a company needs a scholar *and* a healer. That's the best thing about the idea, I think.
+
+**Whose lessons against it?** A pure scholar doesn't need them and a pure healer never gets cold. They're for whoever is both. So they belong halfway between Sun and Moon, and that's **Oda**. *To be settled in part C.*
+
+**How a player learns it,** without a number. The trainer says it before the first lesson: "It'll leave you cold. I don't mean a little." The log says "Cold. It goes all the way in." While it lasts the Spirit bar is pale. *Drafts.*
+
+**What stops the obvious way round it:** signing out. The time left has to be kept with the traveller, and count only while they're in the world.
+
 ## The Moon's way
 
 - **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
@@ -393,15 +442,17 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 - **Ena** teaches Kindling in place of Flow and Spirit, and Endurance as now. Her manner is breathing out, not holding.
 - **Whoever wants a deeper well** gets her old answer about [a spring above the lagoon](../game/data/residents.json). She thinks she's talking about water.
 - **Seren** at Moonpool would teach the pool, and sitting still. More in parts C and F.
-- **Oda** stands between Sun and Moon. Her Wellspring gives a little of both today, and is the one lesson that may.
+- **Oda** stands between Sun and Moon. Her Wellspring gives a little of both today, and is the one lesson that may. The lessons against the cold would suit her too.
 - **Tovin's** Stewardship gives a little pool as well. I left it in the numbers above. That is why a healer's pool still grows from 100 to 250 over the years. If that feels too large, take it there.
 
 ## The strongest build a min-maxer would find
 
 | Tried | What it gives | What stops it |
 | --- | --- | --- |
-| **A large pool and a fast return,** half Sun, half Moon | Without rule 7, a third more Spirit for a minute's fight than either pure way. With it, a sixth less than pure Sun | The lean |
-| **A fighter of 1,000 takes seven cheap lessons** | 4 Spirit a second without rule 7. With it 0.86, where somebody untrained has 0.8 | The lean |
+| **A large pool and a fast return,** half Sun, half Moon | A third more Spirit for a minute's fight than either pure way, 794 against 601 | They can't mend with it faster than their dim ember lets them, and it's wasteful (rule 7). For the Moon's arts it's gone at the first use (rule 8) |
+| **Nine tenths healer, a tenth Moon, for the pool alone** | At 1,000 ranks 6% more than a pure healer in a minute, 5% less in three. In ten seconds a fifth less | Nothing, and nothing needs to |
+| **A fighter of 1,000 takes seven cheap lessons** | 4 Spirit a second | Their ember burns at 2% |
+| **A healer keeps the light for when it's dark anyway** | The light, and ten minutes without return | That is the choice we want |
 | **Give your Health, mend yourself, give again** | For the first few lessons of Mending a fifth cheaper than mending straight away, afterwards dearer | The price of one and a half |
 | **Leave a friend hurt until the fight is over** | Nothing. It pays two thirds of what mending in the fight would, and never both | Rule 5 |
 | **Let a weak creature bite somebody for an hour** | One lesson of one creature | The creature pays, never the wound, as since 0.48 |
@@ -415,7 +466,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 ## What it costs to build
 
-**Middling.** The numbers and the lesson are data. Rules 5 and 6 are small changes in the server's healing and learning code, and all of them already exist as an experiment ([spirit.patch](../tools/spirit.patch)). What takes work: turning old ranks into Kindling safely (a new save version), the words, the pose of somebody giving, and the tests. Sitting still is separate and can wait for part F. It touches `care.gd` and `world.gd`, which the ember's branch is changing just now, so it comes after that.
+**Middling.** The numbers and the lesson are data. Rules 5 to 8 are small changes in the server's healing and learning code. All but 7 already exist as an experiment ([spirit.patch](../tools/spirit.patch)). What takes work: turning old ranks into Kindling safely (a new save version), the words, the pose of somebody giving, and the tests. Sitting still is separate and can wait for part F. It touches `care.gd` and `world.gd`, which the ember's branch is changing just now, so it comes after that.
 
 **The smallest experiment:** rule 5 alone. It's a few lines, it helps every healer in today's game, and nothing else has to change with it. If only one thing is built from this page, I'd build that one.
 
@@ -423,11 +474,12 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 - **Three things make a new healer weaker at once:** slower Spirit, slower mending, dearer mending. Together they cost the Fighters beside them a seventh of their first evening, and a den takes nearly twice as long. If that annoys people, soften the mending first (3 Health a second instead of 2), and keep the slow Spirit, since that's what the first lesson is there to mend.
 - **"Slightly faster" is three times as fast here.** With less, a scholar's pool would take five minutes of sitting in the dark. Nobody would do it twice.
+- **The cold is a waiting time in disguise.** A healer who lit the light would rather rest than fight. If that turns out to be all it does, make it shorter before making it weaker.
 - **One Spirit for two trades.** If the Moon's arts and the Sun's draw on the same pool, a half-and-half will always feel short. That's intended. It should still be said kindly by whoever teaches both.
 
 ## How it was measured
 
-- **Fights and evenings:** `sh tools/spirit.sh today evening`, or `proposed`, with `edge` or `outing`. It lays the experiment on a copy of the game and runs it there. The game itself is untouched. The Queen: the hive's own test with the same rules, three fights each.
+- **Fights and evenings:** `sh tools/spirit.sh today evening`, or `proposed`, with `edge` or `outing`. `cold` is a healer just after a Moon art. It lays the experiment on a copy of the game and runs it there. The game itself is untouched. The Queen: the hive's own test with the same rules, three fights each.
 - **Arithmetic:** `python3 tools/classes.py spirit`.
 - **These evenings aren't part A's.** There the healer waited beside the font's nearest dens only, and nobody mended after a fight. Compare within a table.
 - **Guessed:** that a healer presses on with their own Health below 45% of a friend's, and stops at a third of their own. That a company goes on when everybody has three quarters of their Health. The bots never step back.

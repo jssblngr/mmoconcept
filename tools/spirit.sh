@@ -16,13 +16,16 @@
 #   give      Health a second out of your own once Spirit is gone
 #   give_cost and what each costs you
 #   quiet     seconds until Spirit returns
+#   cold      the healer has just used a Moon art
+#   nobody    no healer at all (edge)
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 case "${1:-}" in
     today) rules='{}' ;;
     proposed) rules='{"base":0.8,"heal":2,"spend":6,"kindling":true,"after":0.67,"give":5,"give_cost":1.5}' ;;
+    cold) rules='{"base":0.8,"heal":2,"spend":6,"kindling":true,"after":0.67,"give":5,"give_cost":1.5,"cold":true}' ;;
     '{'*) rules="$1" ;;
-    *) sed -n '2,20p' "$0"; exit 2 ;;
+    *) sed -n '2,22p' "$0"; exit 2 ;;
 esac
 name="$1"; shift
 copy="$(mktemp -d /tmp/spirit.XXXXXXXX)"

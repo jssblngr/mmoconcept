@@ -142,7 +142,7 @@ diff -ru a/game/tests/party.gd b/game/tests/party.gd
  		if patient:
 diff -ru a/game/training.gd b/game/training.gd
 --- a/game/training.gd	2026-12-24 19:44:54.321201650 +0000
-+++ b/game/training.gd	2026-12-24 19:44:54.323327609 +0000
++++ b/game/training.gd	2026-12-24 19:55:28.927204960 +0000
 @@ -1,6 +1,8 @@
  extends RefCounted
  
@@ -161,12 +161,15 @@ diff -ru a/game/training.gd b/game/training.gd
  # A creature study and the kind of creature it is about (creatures.json).
  const LORE := {"Houndlore":"hound"}
  
-@@ -225,8 +227,10 @@
+@@ -225,8 +227,13 @@
  	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
  	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
  	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
 -	p.spirit_rate = 4+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
 +	p.spirit_rate = TRY.get("base",4.0)+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
++	# Cold from a Moon art (part B): what was trained doesn't return.
++	if TRY.get("cold",false):
++		p.spirit_rate = TRY.get("base",4.0)
  	p.ally_speed = 1+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
 +	if TRY.has("heal"):
 +		p.ally_speed = (TRY.heal+mellow(.184,12.3,at.get("Mending",0.0)))/5.0

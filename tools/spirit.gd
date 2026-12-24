@@ -8,6 +8,7 @@
 # evening  the first two hours of a healer with two Fighters
 # outing   the same company at 20, 60, 150 and 400 ranks
 # edge     single fights at the edge of what they can do
+# seven    four Holt hounds at 20 ranks, 48 times, for a healer of one people
 extends "peoples.gd"
 
 var rules: Dictionary = JSON.parse_string(OS.get_environment("SPIRIT")) if OS.get_environment("SPIRIT") else {}
@@ -192,7 +193,7 @@ func _initialize():
 		if word in BORN and word!="Nobody":
 			healer_born = BORN[word]
 	for word in OS.get_cmdline_user_args():
-		if word in ["evening","outing","edge"]:
+		if word in ["evening","outing","edge","seven"]:
 			call(word)
 	quit(0)
 
@@ -309,6 +310,8 @@ func outing():
 func edge():
 	for row in [[20,"holt_hound",4],[60,"black_bristleback",3],[150,"gloam_hound",3],[400,"lichen_mossback",3]]:
 		var members := [["Fighter",_f(row[0])],["Fighter",_f(row[0])],["Healer",healer(row[0])]]
+		if rules.get("nobody",false):
+			members.pop_back()
 		var home := 0.0
 		var fell := 0.0
 		var f := 0.0
@@ -319,5 +322,16 @@ func edge():
 			home += float(r.home)/16
 			fell += r.fell/16.0
 			f += (r.learned[0]+r.learned[1])/2.0
-			h += r.learned[2]
+			h += r.learned[2] if r.learned.size()>2 else 0
 		print("| %s | %d ranks, %s × %d | home %d%% | falls %.1f | H learns %d%% |" % [OS.get_environment("NAME"),row[0],row[1],row[2],roundi(100*home),fell,roundi(100*h/maxf(1,f))])
+
+func seven():
+	var members := [["Fighter",_f(20)],["Fighter",_f(20)],["Healer",healer(20)]]
+	var home := 0.0
+	var fell := 0.0
+	hearth.births = [{},{},healer_born]
+	for s in 48:
+		var r := hearth.den(members,["holt_hound",4],s+1,[],60.0)
+		home += float(r.home)/48
+		fell += r.fell/48.0
+	print("| %s | home %d%% | falls %.1f |" % [" ".join(OS.get_cmdline_user_args()),roundi(100*home),fell])
