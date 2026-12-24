@@ -151,6 +151,11 @@ func dressed(rig: Skeleton3D, body: String, offered: Array):
 		check((hair==null)==(style==Hair.NO_CREST),"%s wears %d"%[body,style])
 		check(rig.find_children("Hair*","MeshInstance3D",true,false).size()==(0 if hair==null else 1),"%s wears one at a time"%body)
 	check(outfit.get_surface_override_material(0)==own,body+" keeps its own colours")
+	var other := StandardMaterial3D.new()
+	Hair.wear(rig,body,offered[1],Color.RED,other)
+	check(outfit.get_surface_override_material(0)==other,body+" takes another paint")
 	if body!="thoom_m":
 		var skin: Material = outfit.get_surface_override_material(1)
 		check(skin!=null and skin!=own,body+" has skin on its skull")
+	Hair.bare(rig)
+	check(outfit.mesh==mesh and outfit.get_surface_override_material(0)==own and rig.get_node_or_null("Hair")==null,body+" has the painted head back")

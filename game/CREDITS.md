@@ -196,16 +196,6 @@ fourteen characters in game/art/painted are the project's own, made from its own
 sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
 machine. No third-party model or texture is included and no attribution is required.
 
-### New faces · MakeHuman
-
-Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
-attribution. The heads in game/art/painted/faces begin from the hm08 base mesh and shape
-targets of MakeHuman (https://github.com/makehumancommunity/makehuman, commit a8bc2d54ff0a, Data
-Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md). Changes: reshaped
-into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
-triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
-after no real person.
-
 ## Hair for the painted travellers
 
 The hair, crests, bald heads and their pictures in game/art/painted/hair are the project's
@@ -216,6 +206,16 @@ their painted ears).
 | Source | Author | Licence | Used for |
 | --- | --- | --- | --- |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
+
+### New faces · MakeHuman
+
+Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
+attribution. The heads in game/art/painted/faces begin from the hm08 base mesh and shape
+targets of MakeHuman (https://github.com/makehumancommunity/makehuman, commit a8bc2d54ff0a, Data
+Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md). Changes: reshaped
+into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
+triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
+after no real person.
 
 ## Engine
 

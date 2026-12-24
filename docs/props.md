@@ -46,7 +46,7 @@ These are the project's own models, not third-party ones. `tools/flora/trees.py`
 
 `birch_a`, `spruce_a`–`c`, `shrub_b` and `marsh_reeds` took the places of the first packs' models and stand on exactly the same footprints. Every tree has one Footprint child at its trunk. A tree is one draw: a near model of 900 to 3,400 triangles within 62 m and a far one of 50 to 540 beyond (`world/foliage.gd`). Leaves between the camera and the traveller thin out (`art/flora.gdshader`).
 
-To change them, from the repository root with Pillow, NumPy and skia-python installed, run the painter or `python3 tools/flora/trees.py [names]`, let Godot import, then from `game/`:
+To change them, from the repository root with Pillow, NumPy and skia-python installed, run a painter (`paint_leaves.py`, or `paint_buds.py` for spring) or `python3 tools/flora/trees.py [names]`, let Godot import, then from `game/`:
 
 ```
 godot --headless -s ../tools/flora/scenes.gd

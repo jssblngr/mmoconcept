@@ -119,7 +119,18 @@ static func dimmed(rain: float) -> float:
 const DAMP := .04
 const DOUSED := "The rain puts out your torch."
 const HISSES := "Your torch hisses in the rain and won’t catch. Try again, or find a roof."
+# When a lake's ice goes under somebody (motion.gd ashore): a few strides from
+# land they manage alone. Further out, and for those who were not in the world
+# when it went, it is nobody's business to explain who brought them in.
 const THAWED := "The ice gives way. You scramble ashore, cold and dripping."
+const SAVED := "The dark water takes you. Something unseen carries you ashore, soaked to the skin."
+const WASHED_UP := "The ice melted while you were away. You wake ashore, soaked. Who pulled you out?"
+# The same for whoever stands dry on an island when the way back melts.
+const MAROONED := "The ice is gone, and the way back with it. You blink, and you are on the far shore."
+const CARRIED := "The ice melted while you were away. You wake on the mainland, and can’t say how."
+const SCRAMBLE := 15.0          # metres
+static func rescue(metres: float) -> String:
+	return THAWED if metres<=SCRAMBLE else SAVED
 
 # A lake bears once it is frozen from end to end. Until then its ice is a rim
 # along the shore that nobody can stand on (RIM in art/weather.gdshaderinc).
@@ -381,11 +392,13 @@ func wander(kind: int,t: float) -> float:
 # ------------------------------------------------------------ leaves and grass
 
 # How far the leaves have turned, and how many are gone, both 0 to 1. Trees
-# everywhere turn in autumn and stand bare all winter, snow or no snow.
+# everywhere turn in autumn and stand bare all winter, snow or no snow. In
+# spring the second goes back to 0 in sixty even days: only buds for the first
+# month, small leaves in the second, all of them by the third (flora.gdshader).
 static func leaves(when: float) -> Vector2:
 	var x := Clock.season_place(when)
 	if x<.3:
-		return Vector2(0,1.0-smoothstep(.015,.11,x))
+		return Vector2(0,1.0-clampf(x*Clock.YEAR/60.0,0,1))
 	return Vector2(smoothstep(.49,.63,x),smoothstep(.57,.77,x))
 
 # How far the grass has gone over, 0 green to 1 the straw of winter.

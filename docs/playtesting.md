@@ -32,6 +32,8 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
+| 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
+| 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 
 ## Automated baseline
@@ -1340,7 +1342,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## 0.60 · Plash's mirror
 
-**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 52, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
+**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
 
 **Linux, Godot 4.7.2, isolated saves,** on the merge with 0.58.1:
 
@@ -1364,7 +1366,47 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
 
-**Needs the Mac.** Whether the mirror opens without a pause, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
+**Joined with the hair and crests, the finished Halflings, and the spring buds and lake rescue from `main`, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (4,713 checks), hair (1,883), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk, blows, raising and group. After the last faces, which changed only art, guise, hair, voyage, traveler and content ran again. `tools/shared.sh` failed once, on one refused connection while four programs shared the machine, with every check in it passed. By itself it passes. Looked at in renders: the mirror for four bodies, ten Halflings from the front, and eight travellers with new hair by the font at two zooms.
+
+**Joined with 0.59.1 from `main`, on Linux.** 0 failures in all of those again, and in `tests/stride.gd`. `main` had taken protocol 52, so this is 53. Plash stops a runner before she sits them down.
+
+**One check in `tests/shared.gd` fails by chance,** here and on `main` alike: "authority patrols away from players". If the den lands somewhere hemmed in, the creature can't stray 3 metres in the ten seconds the check allows. That was 2 of 368 fresh worlds here and 1 of 231 on `main`. Run it again if you see it.
+
+**Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
+
+## 0.59.1 · Keep running
+
+**Change.** No key ends a run, on the client or the server. Version 0.59.1, protocol 52. [Status](project-status.md#0591--keep-running--24-december) · [How it works](technical-architecture.md#0591--hands-and-feet).
+
+**New suite,** `tests/stride.gd` (101 checks, 15 s, isolated storage as below). With the old behaviour put back, 29 of them fail.
+
+| Part | What it checks |
+| --- | --- |
+| In the scene | Pages, Esc, torch, bow, camera, picking up, setting down and talking all leave a runner at full speed on the same line. A conversation closes between 6 and 6.2 m off. A click stops you and keeps it open. The pointer on the satchel holds the course, over the map it steers. Resting, the System window and leaving the game's window still stop you |
+| Aboard | The same for E, Esc, a click and walking off |
+| On the server | Gathering, setting down and speaking never slow a runner. A rest is not undone by steering sent before it |
+| Changing places | At a run past somebody standing, walking the same way, coming the other way, and pressed up against them. Whoever pressed P covers over 3.1 m in the next half second, and the other keeps their exact velocity |
+| What a client sees | With six ticks of delay each way and one packet in nine lost, the swap is the only correction and is never seen as a step back |
+
+**One old check was changed on purpose.** `tests/route.gd` said that **V** stops you. It now says that it doesn't.
+
+**A fault found by the new suite and mended.** Online, E at the font while running: with a single steering message still queued, the rest was cancelled at once and healed nothing. The untouched copy did the same.
+
+**This was built on 0.58.1 while 0.59 was being finished,** so “before” means 0.58.1, and “after” this change on top of it. The two were then merged.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures before and after:** route, combat, traveler, hunt, settlement, replay, respawn, system, atlas, archery, voyage, care, shared, satchel, folk, toll, landmarks, delivery, teachers, muse, accounts, sharing, select, chat, wire, smooth, granary, group, raising, felling, forge, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh`. The seeded replay still matches. **After only, 0 failures:** content, chunking, draw, and `tools/shared.sh` over a poor link (`NETEM="40 10 0.01"`).
+
+**Failing before and after:** one speed limit in `tests/hands.gd`. Works in sight should add under 0.3 ms a tick. On this machine they add 0.57 ms before and 0.44 ms after, run alone. Everything else in it passes.
+
+**Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again. When spring buds and the lake rescue reached `main` the same day, they were merged too, and these ran once more, 0 failures: stride, the seven gameplay suites, system, atlas, archery, voyage, care, chunking, wire, select, accounts, sharing, weather, satchel, content, landmarks, delivery, shared, smooth and all four `tools/` runs.
+
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
+
+**Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
+
+**Not run:** fishing (it ran out of time on the untouched copy), relief, walls, west and expedition.
+
+**Needs the Mac.** How all of it feels. The tests move the pointer in straight lines. Nobody has yet sorted a satchel at a run with a real mouse or trackpad, or run past a real friend. [Route](project-status.md#0591--keep-running--24-december).
 
 ## 0.59 · Seasons and weather
 
@@ -1374,7 +1416,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Run | What it covers |
 | --- | --- |
-| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
+| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, paths. **Thaw:** brought ashore from 108 places on Talon Bend and Keg Lake, up to 278 m, always to mainland that can be stood on, and nobody has a nearer one; asleep or awake, on the ice or on an island walked to over it; nobody is moved off Moonpool's island. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
 | `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by about 1 cm, and by 3.4 cm once. Run it by itself: on a crowded computer steps are skipped, and each costs 7 cm on ice, or 11 on grass |
 | `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
 
@@ -1386,7 +1428,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 All of that was run again after 0.58.1 was merged in.
 
-**Seen once.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+**Buds and the thaw, later on 24 December.** 0 failures in the seven gameplay suites, `weather`, landmarks, chunking, system, lagoon, ways, respawn, night, water, outlook, voyage, wild, creatures, landscape, accounts, sharing, select, leaks, wire, felling, forge and moonstone, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before; it caught a rescue that moved whoever asked for a free place, since put right. The last changes to the rescue were followed by a shorter run: the seven, `weather`, ways, hive, lagoon, accounts and wire. Spring was looked at in real renders at four woods, and spruce and pine in midwinter, which keep every needle.
+
+**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 

@@ -202,7 +202,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			mantle_cloth.advance(travel,rotation.y,dt)
 		if hood_cloth and hood_cloth.piece.visible:
 			hood_cloth.advance(travel,rotation.y,dt)
-		Guise.Face.Hair.move(skeleton,travel,rotation.y,dt)
+		Guise.Hair.move(skeleton,travel,rotation.y,dt)
 		return
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
@@ -348,8 +348,10 @@ func raise_hood(raised: bool):
 		if index>=0:
 			outfit.set_blend_shape_value(index,1. if raised else 0.)
 	if painted:
-		skeleton.set_meta("hooded",raised)
-		Guise.Face.Hair.tuck(skeleton,raised)
+		# Only somebody with a hood to raise: hood_up is kept from one body to the next.
+		var under := raised and hood_cloth!=null
+		skeleton.set_meta("hooded",under)
+		Guise.Hair.tuck(skeleton,under)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
 # fingers close, so it never hangs in an open hand.
