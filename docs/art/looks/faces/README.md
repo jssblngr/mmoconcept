@@ -295,7 +295,7 @@ The broadest and the leanest of either body, six moments of a run and a swing, w
 
 The files still call them `fen`.
 
-**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`man()` in [fen_people.py](../../../../tools/looks/fen_people.py)): a wide jaw, a strong chin and brow, and a thick neck. The jaw is then shaped for each: round on Burly, bony on Grim, light and high on Gangly, running down to a long chin on Furtive. At its height the men are 13.2 to 17.9 cm wide, which is 83 to 88% of their cheekbones. Four of the women are 9.9 to 13.4 cm, 63 to 70%. Venerable is wider, 14.5 cm and 81%, because of her ruff.
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." On seeing the finished ten beside each other: "Jaws are right." So all five men start from the same bones (`man()` in [fen_people.py](../../../../tools/looks/fen_people.py)): a wide jaw, a strong chin and brow, and a thick neck. The jaw is then shaped for each: round on Burly, bony on Grim, light and high on Gangly, running down to a long chin on Furtive. At its height the men are 13.2 to 17.9 cm wide, which is 83 to 88% of their cheekbones. Four of the women are 9.9 to 13.4 cm, 63 to 70%. Venerable is wider, 14.5 cm and 81%, because of her ruff.
 
 ![Women and men, at the same scale](fen-pair.jpg)
 
