@@ -70,6 +70,10 @@ def sculpt(k, who):
         reach = 1 - step(at, 2.2 + 3.2 * np.clip(behind + .4 * below + .35, 0, 1.4), 3.6 + 4.6 * np.clip(behind + .4 * below + .35, 0, 1.4))
         near = np.exp(-(np.maximum(k.off - F.d["eye"]["lid"] - .4, 0) / (2.4 + 1.2 * behind)) ** 2)
         add(k.past - at - way, deep * long * reach * near * skin * who.get("rings", .75 + .75 * old), wide)
+    # The lid itself is a soft roll of skin, and a deeper crease parts it from the face.
+    roll = who.get("roll", 1.0) * skin * np.exp(-(np.maximum(k.off - F.d["eye"]["lid"] - .5, 0) / 1.5) ** 2)
+    h += (.14 + .06 * noise(c, 2.8, 68)) * roll * np.exp(-((k.past - .50 - .07 * small) / .36) ** 2)
+    add(k.past - 1.08 - .10 * small, .10 * roll * (.8 + .3 * below), .13)
     # Crow's feet, fanning out behind.
     fan = step(k.past, 1.4, 2.6) * (1 - step(k.past, 5, 8)) * step(behind, .55, .9) * np.exp(-(np.maximum(k.off - 1.2, 0) / 3) ** 2)
     add(((k.phi / 13 + .5 * wander) % 1 - .5) * .9 * (1 + k.past / 4), .045 * fan * (.4 + old), .11)
@@ -84,7 +88,9 @@ def sculpt(k, who):
     odd = .55 + .45 * np.sin(np.floor(down / gap) * 2.4 + 1)
     long = step(np.cos(turn) + .55 * noise(c, 6, 60) + .35 * np.sin(np.floor(down / gap) * 5.1), -.75, .35)
     nape = step(-p[:, 1], 5.5, 8.5) * step(k.ring, 33, 41) * step(np.cos(turn), -.6, .2)
-    add(w * gap, (.10 + .10 * slack) * odd * long * np.maximum(neck, nape), .19 + .07 * slack, .6)
+    # Its last bit, in the collar, is too short to fold.
+    end = p[:, 1] - F.foot(np.arctan2(k.a, F.d["foot_mid"] - p[:, 2]))[:, 1]
+    add(w * gap, (.10 + .10 * slack) * odd * long * np.maximum(neck, nape) * step(end, .8, 2.6), .19 + .07 * slack, .6)
     # Cords and loose folds down the throat.
     cord = neck * step(-np.cos(turn), -.1, .6) * step(-p[:, 1], 13.5, 16.5)
     t = np.degrees(turn) + 7 * wander + 2.5 * small
@@ -105,15 +111,22 @@ def sculpt(k, who):
         arc = np.exp(-((ang - 14 - 10 * i) / (44 + 6 * i)) ** 2) * (k.a > z0[0] - 3)
         add(rr - r - .12 * small, deep * arc * (.3 + .7 * smile + .3 * old), .13 + .05 * i, .7)
 
+    # Age draws the cheek down in long soft folds, from under the eye to the jaw and along it.
+    if old > .6:
+        way = q[:, 1] * .55 - q[:, 2] * .83 + .30 * wander + .10 * small
+        v = way / 1.55
+        here = step(-q[:, 2], -2.6, .6) * (1 - step(-q[:, 2], 8, 12)) * step(-q[:, 1], -3.2, -.8) * (1 - step(-q[:, 1], 6, 8.5)) * (1 - step(k.ring, 40, 47))
+        add((v % 1 - .5) * 1.55, .12 * (old - .5) * 2 * here * (.55 + .45 * np.sin(np.floor(v) * 2.9 + 1)), .20, .7)
+
     # Nostrils stand up round their edge, with a crease behind the wing.
-    h += .17 * np.exp(-((k.nose - 1.02) / .30) ** 2)
+    h += .07 * np.exp(-((k.nose - 1.0) / .35) ** 2)
     add(k.nose - 1.55 - .16 * small, .024 * step(p[:, 1] - F.d["nostril"][1], -.6, .8), .14)
     # Down the snout two soft ridges run from the nostrils to the eyes, and the skin between them is a little hollow.
     top = step(p[:, 2], 9, 12) * (1 - step(p[:, 2], 18, 21)) * step(p[:, 1] - F.parting(p[:, 2]), 4, 7)
     h += .16 * who.get("ridge", .6) * top * (np.exp(-((k.a - 2.9 - .06 * (18 - p[:, 2])) / .75) ** 2) - .5 * np.exp(-(k.a / 1.5) ** 2))
     # Wrinkles across the bridge.
     b = (p[:, 2] + .25 * k.a + .25 * wander) / .85
-    add(((b % 1) - .5) * .85, .035 * (old + .15) * step(p[:, 2], 8.5, 10) * (1 - step(p[:, 2], 13, 15.5)) * step(3.6 - k.a, 0, 1.4) * step(p[:, 1], -3, 0) * (.5 + .5 * np.sin(np.floor(b) * 3.3)), .10)
+    add(((b % 1) - .5) * .85, .055 * (old + .10) * step(p[:, 2], 8.5, 10) * (1 - step(p[:, 2], 13, 15.5)) * step(3.6 - k.a, 0, 1.4) * step(p[:, 1], -3, 0) * (.5 + .5 * np.sin(np.floor(b) * 3.3)), .10)
     # Nothing is quite smooth.
     h += .055 * noise(c, 2.1, 71, 2) + .022 * noise(c, .8, 72, 2)
     for one in who.get("carve", []):
@@ -223,7 +236,7 @@ def paint(k, who, deep, gaps, bright):
     m *= 1 - .26 * deep - .30 * gaps + .08 * bright
     spot = flecks(k, who)
     m *= 1 - .34 * spot
-    m *= 1 - .25 * np.exp(-(k.nose / .75) ** 4)
+    m *= 1 - .22 * np.exp(-(k.nose / .95) ** 3)
     lid = np.exp(-(np.maximum(k.past, 0) / .14) ** 2) * (k.off < 1.0)
     m *= 1 - .34 * lid
     lip = np.exp(-(k.lip / .13) ** 2) * (k.ring < 5)
@@ -231,7 +244,7 @@ def paint(k, who, deep, gaps, bright):
     under = step(-(p[:, 1] - k.F.parting(p[:, 2])), 0, 3) * step(p[:, 2], 0, 6)
     # Warm where the sun lies and the blood is near, cool in the hollows and under the jaw.
     warm = .55 * noise(c, 5.5, 103, 2) + .40 * noise(c, 1.7, 104, 2) + .35 * step(p[:, 1], -2, 6) - .30 * under - .55 * deep - .35 * gaps
-    rosy = .55 * lip + .10 * lid + .18 * np.exp(-((k.nose - .8) / .45) ** 2) + .25 * np.exp(-((k.along - 1) * 6) ** 2) * np.exp(-(k.lip / 1.2) ** 2) + who.get("rosy", 0) * bump(noise(c, 2.2, 105, 2) - .5, .4)
+    rosy = .55 * lip + .10 * lid + .25 * np.exp(-((k.along - 1) * 6) ** 2) * np.exp(-(k.lip / 1.2) ** 2) + who.get("rosy", 0) * bump(noise(c, 2.2, 105, 2) - .5, .4)
     turn = np.ones((len(c), 3))
     turn += warm[:, None] * np.array([.06, .01, -.07]) + rosy[:, None] * np.array([.14, -.05, .0]) + spot[:, None] * np.array([-.03, .03, -.20])
     crust = who.get("crust", 0)

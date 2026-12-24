@@ -129,7 +129,7 @@ def form(name):
     skin = skin * (1 - inner[:, None]) + gum * inner[:, None]
     # The pits of the nose are dark.
     pit = step(1 - d.hem, .2, .9) * (d.nose < 2)
-    skin = skin * (1 - pit[:, None]) + np.array([.17, .13, .09]) * pit[:, None]
+    skin *= (1 - .45 * pit)[:, None]                # deep, but still of the hide's own colour
     cv2.imwrite(str(out / "skin.png"), (np.clip(dots.picture(skin.astype(np.float32)), 0, 1)[..., ::-1] * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "height.png"), (np.clip(dots.picture(g.astype(np.float32)) / .4 + .4, 0, 1) * 65535).astype(np.uint16))
     gloss = .46 + .10 * noise(d.c, 1.3, 7, 2) - .14 * np.exp(-(np.maximum(d.past, 0) / .5) ** 2) - .10 * np.exp(-(d.lip / .4) ** 2) - .12 * inner + .12 * gaps
@@ -157,7 +157,12 @@ class Eye:
         else:
             self.gaze = F.gaze * s
         self.at, self.r, self.axis, self.iris = F.eye * s, F.r, F.axis * s, F.d["eye"]["iris"]
-        self.mid = unit(self.gaze * .75 + self.axis * .25)
+        # Its picture is centred near the iris, but the dome must reach behind the lids on every side.
+        for w in np.arange(.75, 0, -.05):
+            self.mid = unit(self.gaze * w + self.axis * (1 - w))
+            self.most = np.degrees(np.arccos(np.clip(self.mid @ self.axis, -1, 1))) + F.d["eye"]["wide"] + 8
+            if self.most <= MOST:
+                break
         self.up = unit(np.array([0, 1, 0]) - self.mid * self.mid[1])
         self.across = np.cross(self.up, self.mid)
         self.page = np.array(M.EYES[0 if side > 0 else 1])
@@ -176,9 +181,9 @@ class Eye:
         b = np.arctan2(y, x)
         return np.cos(a)[..., None] * self.mid + (np.sin(a) * np.cos(b))[..., None] * self.across + (np.sin(a) * np.sin(b))[..., None] * self.up
 
-    def ball(self, rings, spokes, most=108):
+    def ball(self, rings, spokes):
         """The part of it that can be seen, as a dome: places, triangles, picture corners, normals."""
-        a = np.radians(np.r_[np.linspace(0, KNEE, rings // 2 + 1), np.linspace(KNEE, most, rings - rings // 2 + 1)[1:]])
+        a = np.radians(np.r_[np.linspace(0, KNEE, rings // 2 + 1), np.linspace(KNEE, max(self.most, 100), rings - rings // 2 + 1)[1:]])
         b = np.arange(spokes) / spokes * 2 * np.pi
         d = [self.mid[None]]
         for x in a[1:]:
@@ -248,13 +253,13 @@ TALL = .95                                      # half the height of the strip o
 
 def teeth_strip(F, v, n=25):
     """Teeth and gums behind the lips, from corner to corner: places, triangles, picture corners. Both halves share a picture."""
-    lips = F.lips(60)[:55][np.linspace(0, 54, n).round().astype(int)]        # not quite to the corner, where there is no room
+    lips = F.lips(60)[np.linspace(0, 60, n).round().astype(int)]             # as far as the corner, or one looks through the head
     out = np.gradient(lips, axis=0)
     out = unit(np.c_[-out[:, 2], 0 * out[:, 0], out[:, 0]])
     out *= np.sign((out * (lips - [0, 0, 8])).sum(1))[:, None]
     s = np.linspace(0, 1, n)
-    back = lips - out * np.interp(s, [0, .8, 1], [.60, .60, .75])[:, None]
-    tall = TALL * np.interp(s, [0, .75, 1], [1, .9, .35])[:, None] * [0, 1, 0]
+    back = lips - out * np.interp(s, [0, .75, .92, 1], [.60, .60, .62, .50])[:, None]
+    tall = TALL * np.interp(s, [0, .70, .92, 1], [1, .9, .50, .22])[:, None] * [0, 1, 0]
     rows = [back + tall - out * .25, back + tall * .3, back - tall * .3, back - tall - out * .25]
     left, low, right, high = M.TEETH
     P, FF, U = [], [], []
@@ -275,31 +280,32 @@ def teeth_strip(F, v, n=25):
 
 
 def teeth_picture(who, long=1000, high=200):
-    """Along the mouth from its middle, by height: small blunt teeth in pink gums, and the dark between."""
+    """Along the mouth from its middle, by height: a few small blunt teeth, no two alike, soft against each other and half
+    sunk in the gums, and the dark between."""
     y, x = np.mgrid[0:high, 0:long]
     x, y = (x + .5) / long * 17.0, (1 - (y + .5) / high * 2) * TALL                 # centimetres
     q = np.stack([x, y, 0 * x], -1).reshape(-1, 3)
-    wob = noise(q * [1, .2, 1], 1.3, 3, 2).reshape(high, long)
-    gum = np.array(who.get("gum", (.60, .36, .31))) * (1 + .12 * noise(q, .5, 4, 3).reshape(high, long))[..., None]
+    n = lambda size, seed, k=2: noise(q, size, seed, k).reshape(high, long)
+    gum = np.array(who.get("gum", (.56, .36, .31))) * (1 + .12 * n(.6, 4, 3))[..., None]
     pic = gum.copy()
-    bone = np.array(who.get("teeth", (.86, .77, .62)))
-    for up, seed, wide, long_ in ((1, 1, .80, .62), (-1, 2, .66, .34)):
-        r = np.random.default_rng(seed)
-        k = np.floor(x / wide + .12 * wob).astype(int)
-        t = (x / wide + .12 * wob) % 1 - .5
-        lot = r.random(80)
-        end = -.20 - .06 * lot[k] if up > 0 else -.27 - .04 * lot[k]              # where the tooth ends
-        root = end + long_ if up > 0 else end - long_
-        s = (y - end) / (root - end)
-        half = .50 - .20 * np.exp(-np.maximum(s, 0) / .10) - .03 * lot[k]
-        on = step(half - np.abs(t), 0, .07) * step(s, 0, .08) * (1 - step(s, .86, 1.0 + .12 * np.cos(t * 6)))
-        shade = (.80 + .20 * np.sqrt(np.clip(1 - (t / .52) ** 2, 0, 1))) * (.93 + .14 * lot[k]) * (1 - .25 * step(s, .45, 1))
-        row = step(s, .02, .12) * (1 - step(s, .84, .98))             # between two teeth, only a thin shade
-        pic = pic + (bone * .66 - pic) * row[..., None]
-        pic = pic * (1 - on[..., None]) + bone * shade[..., None] * on[..., None]
-    dark = np.exp(-((y + .245) / .04) ** 2)
-    pic *= (1 - .86 * dark)[..., None]
-    return pic * (1 - .45 * step(np.abs(y), .5, .95))[..., None]
+    bone = np.array(who.get("teeth", (.78, .68, .54)))
+    line = -.20 + .03 * n(2.5, 6)                                                   # where the two rows meet
+    for up, seed, wide, tall in ((1, 1, .78, .40), (-1, 2, .70, .22)):
+        r = np.random.default_rng(seed + who.get("seed", 0))
+        edge = np.r_[0, np.cumsum(wide * r.uniform(.72, 1.34, 40))]
+        k = np.clip(np.searchsorted(edge, x[0] + .05 * n(1.0, 8)[high // 2]) - 1, 0, 38)
+        t = (x - edge[k]) / (edge[k + 1] - edge[k])                                 # 0 to 1 across a tooth
+        lot, lot2 = r.random(40)[k], r.random(40)[k]
+        s = (y - line) * up - .02 - .07 * lot                                       # from its tip into the gum
+        size = tall * (.72 + .5 * lot2)
+        curve = .10 * (2 * t - 1) ** 2 + .05 * (2 * t - 1) ** 6                     # a rounded tip, and corners that round off
+        on = step(s - curve, -.015, .05) * (1 - step(s, size - .10, size + .10))
+        side = np.minimum(t, 1 - t) * (edge[k + 1] - edge[k])
+        shade = (.90 + .14 * lot) * (1 - .30 * np.exp(-(side / .045) ** 2)) * (1 - .22 * step(s, .1, size))
+        lean = 1 + (lot2 - .5)[..., None] * np.array([.03, 0, -.14])
+        pic = pic * (1 - on[..., None]) + bone * shade[..., None] * lean * on[..., None]
+    pic *= (1 - .80 * np.exp(-((y - line) / .055) ** 2))[..., None]
+    return np.clip(pic * (1 - .45 * step(np.abs(y), .5, .95))[..., None], 0, 1)
 
 
 # ---- the studio --------------------------------------------------------------------------------------------------
@@ -457,6 +463,44 @@ def square(at, half, more=0):
     return (u - at[0]) / half, (v - at[1]) / half
 
 
+def healed(z, dots, pic):
+    """The two sides of the picture's one cut, down the middle of the chin and throat, brought to the same light and hue."""
+    from scipy.spatial import cKDTree
+    q, uv, p = z["q"], z["uv"], z["p"]
+    a, b = q.ravel(), np.roll(q, -1, 1).ravel()
+    ua, ub = uv.reshape(-1, 2), np.roll(uv, -1, 1).reshape(-1, 2)
+    turn = a > b
+    lo, hi = np.where(turn, b, a), np.where(turn, a, b)
+    ulo, uhi = np.where(turn[:, None], ub, ua), np.where(turn[:, None], ua, ub)
+    o = np.lexsort((hi, lo))
+    two = np.nonzero((lo[o][1:] == lo[o][:-1]) & (hi[o][1:] == hi[o][:-1]))[0]
+    i, j = o[two], o[two + 1]
+    cut = np.abs(ulo[i] - ulo[j]).max(1) > 1e-3
+    i, j = i[cut], j[cut]
+    at_ = (p[lo[i]] + p[hi[i]]) / 2
+    full = np.where(dots.hit[..., None], pic, 0).astype(np.float32)
+    have = dots.hit.astype(np.float32)
+    r_ = (0, 0), 3.0
+    mean = cv2.GaussianBlur(full, *r_) / np.maximum(cv2.GaussianBlur(have, *r_), 1e-3)[..., None]
+
+    def seen(k):
+        u = (ulo[k] + uhi[k]) / 2 * PAGE
+        return mean[np.clip(PAGE - u[:, 1], 0, PAGE - 1).astype(int), np.clip(u[:, 0], 0, PAGE - 1).astype(int)]
+    apart = np.log(np.maximum(seen(i), .01) / np.maximum(seen(j), .01))
+    d = np.linalg.norm(at_[:, None] - at_[None], axis=2)
+    w = np.exp(-(d / .5) ** 2)
+    apart = (w @ apart) / w.sum(1)[:, None]
+    # Which side is which: by the middle of the piece each edge belongs to.
+    side = np.sign(p[q[i // 4]].mean(1)[:, 0])
+    where = dots.of(p)
+    far, near = cKDTree(at_).query(where, workers=-1)
+    much = -.5 * apart[near] * (side[near] * np.sign(where[:, 0]))[:, None] * np.exp(-(far / 1.6) ** 2)[:, None]
+    out = pic.copy()
+    out[dots.y, dots.x] = np.clip(out[dots.y, dots.x] * np.exp(np.clip(much, -.4, .4)), 0, 1)
+    say("the cut down the throat: the two sides were up to %.0f %% apart" % (np.abs(apart).max() * 100))
+    return out
+
+
 def finish(name):
     """The game's colours: the light calmed and brushed, the hide and its markings laid on, wet light in the eyes."""
     from face_build import brushed, painted, spread, to_picture
@@ -482,14 +526,14 @@ def finish(name):
     for wide, much in ((26, .35), (6, .40)):
         d = np.clip(L - cv2.GaussianBlur(L, (0, 0), wide), -.10, .16)
         pic = np.clip(pic * (1 + much * d / np.maximum(L, .08))[..., None], 0, 1)
-    pic = painted(pic.astype(np.float32), .42)
+    pic = healed(z, dots, painted(pic.astype(np.float32), .42))
     L = lightness(pic)
     grain = L / np.median(L[on]) * who.get("level", 1.0)
     fine = small("marks.png", -1).astype(np.float32) / 65535
     fine = fine / np.maximum(cv2.GaussianBlur(fine, (0, 0), 3.5), .05)
     grain = grain * np.clip(fine, .55, 1.35) ** who.get("bite", .75)
-    grain = np.where(grain < 1, grain, 1 + (grain - 1) * .62)          # as far from dark to bright as the painted heads go
-    grain = np.clip(grain, .20, 1.98)
+    grain = np.where(grain < 1, grain, 1 + (grain - 1) * .50)          # as far from dark to bright as the painted heads go
+    grain = np.clip(grain, .32, 1.98)
     turn = (pic / np.maximum(L, .02)[..., None]) / (BARE / lightness(BARE))
     turn = cv2.GaussianBlur(np.clip(1 + (turn - 1) * who.get("hues", .85), .6, 1.6).astype(np.float32), (0, 0), 1.6)
     # Light comes through a thin lid the colour of a lamp. A little of that is enough.
@@ -498,7 +542,7 @@ def finish(name):
     grain = grain * (1 - lids[..., 0]) + np.minimum(grain, 1.02) * lids[..., 0]
     # Cream in the light, a cooler green in the shade.
     lean = np.clip((grain - 1) / .4, -1, 1)[..., None]
-    turn = turn * (1 + lean * np.array([.015, 0, .07]) * np.where(lean > 0, 1.0, .8) - np.maximum(-lean, 0) * np.array([.03, -.015, 0]))
+    turn = turn * (1 + lean * np.array([.035, .008, .02]) * np.where(lean > 0, 1.0, .8) - np.maximum(-lean, 0) * np.array([.03, -.015, 0]))
     # Hide and markings.
     mark, skin, pale = coat_of(who, body_of(name))
     from thoom_marks import common
@@ -752,10 +796,13 @@ def linen(name):
         # neck into the clothes; elsewhere no deeper than the cloth, or it comes through when an arm swings.
         some = far < 20
         m = np.exp(-(far / 9) ** 2) * np.exp(-(np.maximum(r - r[some].min() - .003, 0) / .006) ** 2)
+        # Where a throat is open the skin spreads out and down behind the cloth, or it ends in the air before it.
+        wide = np.exp(-(far / 12) ** 2) * (r < np.percentile(r[some], 75) + .001)
+        spread_ = float(step(abs(k), *body.get("spread", (400, 401))))
         low = np.exp(-(far / 11) ** 2) * np.exp(-(np.maximum(q[:, 1] - q[some, 1].min(), 0) / .008) ** 2)
         a, b = (q[:, 1] * m).sum() / m.sum(), (q[:, 1] * low).sum() / low.sum() - .004
         deep = max([float(step(k, one[0] - 15, one[0] + 5) * step(-k, -one[1] - 15, -one[1] + 5)) for one in body.get("deep", [])] + [0])
-        out[i] = a + (b - a) * deep, (r * m).sum() / m.sum()
+        out[i] = a + (b - a) * deep - .008 * spread_, (r * m).sum() / m.sum() * (1 - spread_) + ((r * wide).sum() / wide.sum() - .003) * spread_
     from scipy.ndimage import gaussian_filter1d
     return at_, gaussian_filter1d(out, 1.2, axis=0, mode="wrap")
 
@@ -795,7 +842,7 @@ def game(name):
         FF.append(t + sum(len(k) for k in V)), V.append(p), UV.append(u), NN.append(nn), TT.append(tt)
     for side in (1, -1):
         add(*Eye(F, side, who).ball(7, 18))
-    p, t, u = teeth_strip(F, z["v"], 11)
+    p, t, u = teeth_strip(F, z["v"], 13)
     add(p, t, u, smooth_normals(p, t))
     v, f = np.concatenate(V), np.concatenate(FF)
     uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)

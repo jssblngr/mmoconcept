@@ -60,11 +60,19 @@ def tones(name_or_body, k, only=None):
         s, _ = spots(.0125, .0040, 33)
         out["speckles"] = lay(base, .0, s * lid)
     if only and "scholar" in only:
-        # The painted woman's own: a few dark leaves on the crown and down the back of the neck.
-        s, d = spots(.0165, .0078, 51, .45, .16)
-        where = np.maximum(step(y + .5 * a, 5.2, 7.0) * step(a, .9, 2.2) * (1 - step(z, 6, 9)), step(k.ring, 42, 47) * step(-z, -2.5, .5)) * step(noise(c, 5, 52), -.4, .1)
-        torn = step(noise(p, .0065, 53), -1.1, -.5)
-        out["scholar"] = lay(base, .0, s * where * torn * .92)
+        # The painted woman's own: large dark leaves over the crown to both sides of the crest, and down the neck.
+        s, d = spots(.0265, .0100, 51, .45, .13)
+        t, _ = spots(.0135, .0042, 54, .5, .16)
+        crown = step(y + .30 * a, 3.6, 5.2) * step(a, .7, 1.6) * (1 - step(z, 8.5, 11.5))
+        neck = step(k.ring, 36, 43) * step(-z, -3.0, -.5)
+        where = np.maximum(crown, neck) * step(noise(c, 4.5, 52), -.75, -.35)
+        out["scholar"] = lay(base, .0, np.maximum(s * step(noise(p, .0060, 53), -1.3, -.8), .8 * t * step(noise(c, 3.0, 55), -.1, .3)) * where * .94)
+    if only and "sailor" in only:
+        # The painted man's: smaller ones, thinly scattered over the crown, the nape and the sides of the neck.
+        s, d = spots(.0290, .0088, 61, .55, .13)
+        t, _ = spots(.0210, .0036, 62, .5, .16)
+        where = np.maximum(step(y + .25 * a, 4.5, 6.5) * (1 - step(z, 9, 12)), step(k.ring, 32, 40) * step(-z, -2.0, .5))
+        out["sailor"] = lay(base, .0, np.maximum(s, .75 * t * step(noise(c, 3.0, 63), -.2, .2)) * where * .90)
     if want("blotches"):
         m = noise(p, .052, 35) + .3 * noise(p, .018, 36)
         out["blotches"] = lay(lay(base, .0, smooth(.12, .22, m) * lid * (1 - belly)), 1.0, smooth(.05, .09, m) * smooth(.19, .15, m) * lid * .8)

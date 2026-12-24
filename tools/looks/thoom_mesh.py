@@ -142,8 +142,11 @@ def places(F):
     side = unit(np.cross([0, 1, 0], way))
     up, k = np.cross(way, side), nose.shape[1]
     b = np.radians(225 + 360 * np.arange(k) / k)             # its box starts below, on the inner side
-    w, h = F.d["nostril"][2:]
-    p[nose[WINGS]] = F.onto(at_ + np.cos(b)[:, None] * side * w + np.sin(b)[:, None] * up * h)
+    w, h = F.d["nostril"][2:4]
+    # A slanted comma: long and low, its outer end higher and drawn out thin.
+    lean, x, y = np.radians(F.d.get("slant", 0)), np.cos(b) * w, np.sin(b) * h
+    y = y * (1 - .45 * step(x, 0, w)) + .22 * h * step(x, -.2 * w, w)
+    p[nose[WINGS]] = F.onto(at_ + (np.cos(lean) * x - np.sin(lean) * y)[:, None] * side + (np.sin(lean) * x + np.cos(lean) * y)[:, None] * up)
     # Three rings round the lips, each a little further off, fanned out round the corner: evened out by itself the grid
     # would fold there.
     line = p[GRID[0]]
