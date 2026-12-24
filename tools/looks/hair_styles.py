@@ -129,12 +129,13 @@ def cropped(g):
     g.cap("crop", lift=.0042 * s, shade=1.25, fade=.034 * s, inset=.004 * s, cols=30, rows=6, patch=.062 * s)
 
 
-def back_comb(g, length, sides, gap=.026, lift=None, width=.032, wild=.12, odds=MIXED, front=1., keep=None, tips=.0, bins=5, deep=.0120, nape=None):
+def back_comb(g, length, sides, gap=.026, lift=None, width=.032, wild=.12, odds=MIXED, front=1., keep=None, tips=.0, bins=5, deep=.0120, nape=None, clear=.012, sway=1.):
     """Combed from the brow back over the crown and past the ears. Rows from the nape forward,
     so the row at the brow lies over all of them."""
-    s = g.size; g.form(lift=lift, cling=.4, clear=.012, ears=False); clear_ear = keep or (lambda a, r: not (44 < abs(a) < 112 and r > .118 * s))
+    s = g.size; g.form(lift=lift, cling=.4, clear=clear, ears=False); clear_ear = keep or (lambda a, r: not (44 < abs(a) < 112 and r > .118 * s))
     pts = np.array(g.roots(gap * s, inset=.003 * s, keep=clear_ear)); az, r = pts.T
     brow = np.array([(a, min(g.line(a) - .004 * s, .122 * s)) for a in np.arange(-70, 71, 11.) + g.rng.normal(0, 1.5, 13)]);
+    if np.ndim(front): brow, front = front, True
     if front: az = np.concatenate([az, brow[:, 0]]); r = np.concatenate([r, brow[:, 1]])
     th = pitch(g, az, r / s); order = np.argsort(-th); az, r, th = az[order], r[order], th[order]; seed = g.rng.uniform(0, 6.3, 3)
     row = np.clip(((th.max() - th) / (np.ptp(th) + 1e-9) * bins).astype(int), 0, bins - 1)
@@ -152,7 +153,7 @@ def back_comb(g, length, sides, gap=.026, lift=None, width=.032, wild=.12, odds=
         paths = g.comb_out(a, rr, go, L, steps=18, keep=.55)
         q = np.arange(.0, .42, .026)
         g.layer(paths, width * g.rng.uniform(.8, 1.2, k.sum()), LOCKS, odds=odds, off=-deep * (1 - b / max(bins - 1, 1)) + g.rng.uniform(0, .0012, k.sum()), levels=q, along=lambda a_, r_: pitch(g, a_, r_), wide=3 if b >= bins - 3 else 2,
-                shade=.93 + .03 * b + g.rng.normal(0, .07, k.sum()), tilt=.08 * np.where(side < 0, -1., 1.), emerge=.020, early=0., lifts=(lambda d: tips * (d / .10) ** 2) if tips else None)
+                shade=.93 + .03 * b + g.rng.normal(0, .07, k.sum()), tilt=.08 * np.where(side < 0, -1., 1.), emerge=.020, early=0., sway=sway, lifts=(lambda d: tips * (d / .10) ** 2) if tips else None)
 
 
 def swept_back(g):
@@ -475,6 +476,22 @@ def mountain_plait(g):
         q = g.hang(p, nn * .25 + DOWN + np.array([0, 0, -.1]), .24 * s, clear=.012, weight=30., pull=lambda p, d: np.array([-sd * 3., 0, -4.]) * step(.10 * s, .16 * s, d)); rope(g, q, .0098 * s, bead=True, tip=.034, every=.20)
 
 
+def thinning(g):
+    """Gone from the brow to the crown, with a few long strands left to comb over it. Short and
+    soft round the sides and back."""
+    s = g.size; g.full = False
+    round_ = lambda az: np.abs(np.mod(np.asarray(az, float) + 180, 360) - 180)
+    g.top_line = lambda az: np.interp(round_(az), [46, 52, 58, 66, 80, 100, 125, 150, 180], [.136, .116, .097, .080, .063, .052, .047, .045, .044]) * s
+    under(g, shade=1.06); a = 180 + np.arange(-122., 123, 14.5) + g.rng.normal(0, 1.5, 17); edge_ = np.stack([np.where(a > 180, a - 360, a), g.top_line(a) + .004 * s], 1)
+    back_comb(g, lambda a, th: np.clip((.340 - th) * .62, .034, .078), 1., gap=.0225, width=.027, lift=lambda A, R: .0040 + .0045 * step(.05, .10, R) - .0040 * step(.15, .20, R), front=edge_, deep=.0050, wild=.24, clear=-1, sway=.06)
+    # What is left on top.
+    az = np.array([-52., -36, -17, -3, 14, 33, 50, -120, 118]) + g.rng.normal(0, 2., 9); r = np.array([.070, .046, .070, .040, .062, .072, .056, .020, .026]) * s
+    g.form(lift=.0030, cling=.4, clear=-1, ears=False); seed = g.rng.uniform(0, 6.3, 3)
+    def go(p, a, rho, d, N):
+        f = np.zeros_like(p); f[:, 2] = 1.; f[:, 0] = .25 * (p[:, 0] - g.h.C[0]) / (.05 * s); f[:, 1] = -.9 * step(.0, .07 * s, p[:, 2] - g.h.C[2]); return f + swayers(g, a, d, .07 * s, .30, seed)
+    g.layer(g.comb_out(az, r, go, g.rng.uniform(.095, .130, 9) * s, steps=18, keep=.7), .030 * g.rng.uniform(.8, 1.25, 9), ["wisp0", "wisp1"], off=.0002 + .0003 * np.arange(9) / 9, segs=6, wide=3, tilt=.0, shade=.96, emerge=.02, sway=.10, taper=((0, .25, 1), (.6, 1, .8)))
+
+
 STYLES = {1: cropped, 2: tousled, 3: swept_back, 4: shaved_sides, 5: bob, 6: waves, 7: long_loose, 8: tied_tail, 9: topknot, 10: coils, 11: locs, 12: plait_crown, 13: two_plaits, 14: cornrows,
-          15: low_knot, 16: half_up, 17: forge_plaits, 18: mop, 19: kerchief, 20: mountain_plait}
+          15: low_knot, 16: half_up, 17: forge_plaits, 18: mop, 19: kerchief, 20: mountain_plait, 21: thinning}
 FULL = (10, 14)         # the only ones that cover a Zo's bald crown

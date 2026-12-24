@@ -41,8 +41,9 @@ The number is what gets saved. 0 is always the figure exactly as painted. The li
 | 18 | Mop of curls (halflings only) | medium | | | | m f | |
 | 19 | Kerchief (halfling women only) | medium | | | | f | |
 | 20 | Mountain plait (Zo only) | long | | | | | m f |
+| 21 | Thinning | short | m | m | m | m | |
 
-Nine for each body, seven for the Zo man. The Zo keep their bald crown in every style but Tight coils and Cornrows.
+Ten for the Human, Elf, Dwarf and Halfling men, nine for the women, seven for the Zo man. The Zo keep their bald crown in every style but Tight coils and Cornrows.
 
 | | Crest | Thoom man | Thoom woman |
 | --- | --- | --- | --- |
@@ -52,11 +53,15 @@ Nine for each body, seven for the Zo man. The Zo keep their bald crown in every 
 | 33 | Spines | yes | yes |
 | 34 | Swept back | yes | yes |
 
+![Thinning, on painted and new heads](thinning.jpg)
+
+**Thinning** is for older men: bare from the brow to the crown, a few strands combed back over it, short round the sides. The rows are the painted Human man, a new face, the painted Elf and Halfling, the Grizzled Halfling, and the painted Dwarf with his beard in the same grey. Each is seen still, running, and with the hood up.
+
 ## In the barber's mirror
 
 ![The mirror's two pages](mirror.jpg)
 
-Hairstyles and crests are chosen from small pictures in Plash's mirror. There are two pages: hair or crest with its colour, and faces and beards where there are any, then skin, markings and eyes. The arrow keys run on from one page to the next. "Surprise me" picks hair too. A Thoom's crest colour is only shown when there is a crest.
+Hairstyles and crests are chosen from small pictures in Plash's mirror. There are two pages: hair or crest with its colour, and faces and beards where there are any, then skin, markings and eyes. The arrow keys run on from one page to the next. "Surprise me" picks hair too. The first picture is the hair you came with: the painted head's or, with a new face on, that face's own. The other pictures always show the painted head. A Thoom's crest colour is only shown when there is a crest.
 
 The choice is the third number of the guise ([docs/looks.md](../../../looks.md)). `Guise.offers(body, HAIR)` asks [hair.gd](../../../../game/hair.gd), whose `STYLES` says whom each style fits, so there is one list to keep. A new style needs its line there, its pieces, and new pictures from `tools/looks/hair_portraits.gd`.
 
@@ -103,11 +108,11 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 88 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
+| Pieces | 92 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
-| Files in the repository | 30 MB |
-| Added to a Mac download | about 23 MB zipped, beside about 150 MB unzipped for the painted figures already there |
+| Files in the repository | 31 MB |
+| Added to a Mac download | about 25 MB zipped |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
@@ -120,25 +125,24 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Halfling man | 19,347 | 12,952 | 16,385 (-15%) |
 | Halfling woman | 19,551 | 12,485 | 15,630 (-20%) |
 | Zo man | 19,502 | 20,432 | 22,812 (+17%) |
-| Zo woman | 19,369 | 20,584 | 23,276 (+20%) |
+| Zo woman | 19,369 | 21,192 | 23,884 (+23%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
-The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth under their long plaits had to be made.
+The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 1,883 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 1,952 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
 - **Long and loose, Loose waves and Bob** are still the weakest, though much better than at first: the light now rolls over the whole head and the ends fall in points. Seen close they are still strips, plainest at the temples and where the Zo man's hair turns over his shoulders.
 - **Tight coils on the elf woman** in her pale colour look like wool. In dark colours they are among the best.
 - **Mid-swing,** a sliver of the human woman's folded hood shows through her long hair.
-- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front.
+- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
+- **Thinning on a painted head** has a faint shadow on the bare crown, where the painted man's hair was. New faces do not.
 - **The kerchief** goes under the curls in places.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
-
-- **In the mirror,** the first picture of hair is always the painted head's, even with a new face on that came with other hair.
 
 ## Not made
 
