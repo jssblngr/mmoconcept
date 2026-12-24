@@ -12,6 +12,12 @@ extends RefCounted
 # moves a teacher, it never sends one away. Someone being spoken to stays
 # put. A resident is solid only while standing, so nobody is ever shoved or
 # penned in by one who is walking.
+#
+# Someone who strays (routines.json) goes about without an errand: they end up
+# somewhere near a spot rather than on it, stop on the way for as long as they
+# like, change their mind, and step round whoever stands in front of them. They
+# stop only where there is room to pass, and never beside somebody a traveller
+# may want to talk to, or at a gate.
 
 const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
@@ -26,6 +32,11 @@ const GIVE_UP := 12000
 const LOOK := 9             # posts ahead to try walking straight to
 const PATIENCE := 4.0      # seconds they wait for someone in the way
 const EARSHOT := 14.0
+const ASIDE := 4.0          # metres a stray stop keeps from other residents
+const GATEWAY := 9.0        # and from a gate
+const BERTH := 1.0          # metres between two people passing
+const UNSEEN := 45.0        # nobody strays into sight out of nowhere
+const BAFFLED := 6.0        # seconds without getting nearer before another way is sought
 const AWAY := Vector2(-100000,-100000)
 
 static var ROUTINES: Dictionary = Content.data("routines")
@@ -42,16 +53,31 @@ class Life:
 	var waiting := 0.0
 	var pause := 0.0
 	var quiet := 20.0            # until they may next speak aloud unasked
+	var recent := []             # what they last muttered (voices.gd aside)
+	var goal := Vector2.INF      # where in the end, for one who strays
+	var stroll := 0.0            # seconds of walking until they next stop for no reason
+	var side := 1.0              # which way they last stepped round somebody
+	var nearest := INF           # how near the next post they have come, and
+	var baffled := 0.0           # how long ago that was
+	var from := ""               # the spot they set off from, "" when between two
+	var off := false             # beside the way, round somebody
 
 var motion
 var active := false
 var lives := {}
 var spots: Dictionary = {}
 var rng := RandomNumberGenerator.new()
+# The world's own (world.gd, coast.gd), for what is true just now. Without them
+# only the hour is known.
+var clock
+var weather
 # Lines spoken aloud for the host or the solo game to show: [id, line].
 var said := []
 var search = null
 var seekers: Array[String] = []
+# Ways found once between two spots, for those who stray: they go to the same
+# places for ever, and looking for a long way costs far more than walking it.
+var ways := {}
 var _script := []             # lines of an exchange still to come: [delay, id, line]
 
 func _init(map):
@@ -111,16 +137,34 @@ func face_at(life: Life) -> Vector2:
 	return Vector2.DOWN if life.spot=="home" else life.person.heading
 
 # Arrive at once, unseen.
-func turn_up(life: Life):
-	life.spot = choose(life)
-	life.rest = stay(life)
+func turn_up(life: Life,people := []):
+	if strays(life):
+		var out := spots_now(life).filter(func(name): return name!=life.spot and not people.any(func(p): return p.distance_to(at(name,life))<UNSEEN))
+		life.rest = stay(life)
+		if out.is_empty():
+			settle(life,life.person.place,life.person.heading)
+			life.rest = 0.0
+			return
+		life.spot = out[rng.randi()%out.size()]
+	else:
+		life.spot = choose(life)
+		life.rest = stay(life)
 	settle(life,at(life.spot,life),Vector2.DOWN)
 	life.person.heading = face_at(life)
 	life.person.solid = false
 
 func stay(life: Life) -> float:
 	var linger: Array = life.hours[life.hour_entry].linger if life.hour_entry>=0 else [60.0,120.0]
+	if strays(life):
+		# Mostly a moment, now and then a good while.
+		return lerpf(linger[0],linger[1],pow(rng.randf(),2.2))
 	return rng.randf_range(linger[0],linger[1])
+
+func strays(life: Life) -> float:
+	return life.hours[life.hour_entry].stray if life.hour_entry>=0 else 0.0
+
+func spots_now(life: Life) -> Array:
+	return life.hours[life.hour_entry].spots if life.hour_entry>=0 else ["home"]
 
 # Somewhere else this hour allows that nobody else has taken.
 func choose(life: Life) -> String:
@@ -150,12 +194,14 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			nearest = minf(nearest,p.distance_squared_to(person.place))
 		var due := entry(life,hour)
 		if nearest>WATCHED*WATCHED:
-			if due!=life.hour_entry or life.path or life.id in seekers:
+			if life.hour_entry>=0 and strays(life):
+				life.rest -= dt
+			if due!=life.hour_entry or life.path or life.id in seekers or life.rest<0 and strays(life):
 				seekers.erase(life.id)
 				if search and search.id==life.id:
 					search = null
 				life.hour_entry = due
-				turn_up(life)
+				turn_up(life,people)
 				changed = true
 			continue
 		if held.has(life.id):
@@ -166,6 +212,8 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			continue
 		if life.pause>0:
 			life.pause -= dt
+			if life.path and strays(life):
+				changed = pausing(life,people) or changed
 			continue
 		if due!=life.hour_entry:
 			life.hour_entry = due
@@ -176,7 +224,7 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			changed = walk(life,people,dt) or changed
 			continue
 		life.rest -= dt
-		if not person.solid and room(person.place,people):
+		if not person.solid and life.id not in seekers and room(person.place,people):
 			person.solid = true
 			changed = true
 		if life.rest>0 or life.id in seekers:
@@ -187,6 +235,61 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	if changed:
 		solidify()
 	converse(dt,hour,people,held)
+
+# Standing about in the middle of a walk. Solid like anyone who stands.
+func pausing(life: Life,people: Array) -> bool:
+	var person: Dictionary = life.person
+	if life.pause>0:
+		if person.solid or not room(person.place,people):
+			return false
+		person.solid = true
+		return true
+	var was: bool = person.solid
+	person.solid = false
+	if rng.randf()<.2:
+		turn_back(life)
+	return was
+
+# On second thoughts, back the way they came.
+func turn_back(life: Life):
+	if life.from=="":
+		return
+	var back := life.path.slice(0,life.leg)
+	back.reverse()
+	back.append(at(life.from,life))
+	var to := life.spot
+	life.spot = life.from
+	life.from = to
+	life.path = back
+	life.leg = 0
+	life.nearest = INF
+	life.off = false
+
+# Room to stand here without being in anyone's way: open ground all round, and
+# nobody beside them whom a traveller might be walking up to.
+func roomy(life: Life,p: Vector2,wide := 1.6) -> bool:
+	for gate in motion.map.gates:
+		if gate.at.distance_to(p)<GATEWAY:
+			return false
+	for other in lives.values():
+		if other!=life and other.person.place.distance_to(p)<ASIDE:
+			return false
+	for i in 8:
+		if not motion.clear_spot(p+Vector2.from_angle(i*TAU/8)*wide,0):
+			return false
+	return motion.clear_spot(p,0)
+
+# Somewhere about a spot, in plain sight of it. On the very spot when there is
+# something there to look at.
+func about(life: Life,name: String) -> Vector2:
+	var mark := at(name,life)
+	if name!="home" and spots[name].has("face"):
+		return mark
+	for i in 5:
+		var p := mark+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(.5,strays(life))
+		if roomy(life,p) and clear_line(mark,p):
+			return p
+	return mark
 
 func room(p: Vector2,people: Array) -> bool:
 	return not people.any(func(q): return q.distance_squared_to(p)<pow(SOLID+.12,2))
@@ -211,17 +314,61 @@ func set_off(life: Life):
 				return
 		life.rest = stay(life)
 		return
+	var stray := strays(life)
+	if stray and rng.randf()<.35 and (life.spot=="home" or spots.has(life.spot)):
+		# A step or two to one side first, without leaving where they are.
+		for i in 3:
+			var p: Vector2 = life.person.place+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(.8,2.6)
+			if p.distance_to(at(life.spot,life))<=stray+1.0 and roomy(life,p) and clear_line(life.person.place,p):
+				depart(life,PackedVector2Array([p]))
+				return
 	var next := choose(life)
 	if next==life.spot:
 		life.rest = stay(life)
 		return
+	life.from = life.spot if life.spot=="home" or spots.has(life.spot) else ""
 	life.spot = next
+	life.goal = Vector2.INF
+	if stray:
+		life.goal = about(life,next)
+		if known_way(life):
+			return
 	seekers.append(life.id)
+
+# Along a way found before, if there is one from the spot they are at.
+func known_way(life: Life) -> bool:
+	if life.from=="":
+		return false
+	var a := key(life,life.from)
+	var b := key(life,life.spot)
+	var way := PackedVector2Array()
+	if ways.has([a,b]):
+		way = ways[[a,b]].duplicate()
+	elif ways.has([b,a]):
+		way = ways[[b,a]].duplicate()
+		way.reverse()
+	else:
+		return false
+	# Not by way of the very spot, when the next bend is in plain sight.
+	for i in 2:
+		if way.size()>1 and way[1].distance_to(life.person.place)<8 and clear_line(life.person.place,way[1]):
+			way.remove_at(0)
+	if not way[-1].is_equal_approx(life.goal):
+		way.append(life.goal)
+	depart(life,way)
+	return true
+
+func key(life: Life,name: String) -> String:
+	return "home of "+life.id if name=="home" else name
 
 func depart(life: Life,path: PackedVector2Array):
 	life.path = path
 	life.leg = 0
 	life.waiting = 0.0
+	life.nearest = INF
+	life.baffled = 0.0
+	life.off = false
+	life.stroll = rng.randf_range(3.0,50.0)
 	life.person.solid = false
 	life.person.walking = true
 	solidify()
@@ -229,6 +376,8 @@ func depart(life: Life,path: PackedVector2Array):
 # Along the path, waiting a little for anyone standing in the way.
 func walk(life: Life,people: Array,dt: float) -> bool:
 	var person: Dictionary = life.person
+	if strays(life):
+		return stray_on(life,people,dt)
 	var target: Vector2 = life.path[life.leg]
 	var next: Vector2 = person.place.move_toward(target,PACE*dt)
 	if next!=person.place:
@@ -253,6 +402,88 @@ func walk(life: Life,people: Array,dt: float) -> bool:
 			life.rest = stay(life)
 	return false
 
+# As walk, but round anyone in the way instead of waiting for them, and with
+# stops for no reason.
+func stray_on(life: Life,people: Array,dt: float) -> bool:
+	var person: Dictionary = life.person
+	life.stroll -= dt
+	if life.stroll<=0:
+		life.stroll = rng.randf_range(6.0,55.0)
+		if roomy(life,person.place):
+			life.pause = rng.randf_range(1.5,14.0)
+			person.walking = false
+			return false
+	var target: Vector2 = life.path[life.leg]
+	var last := life.leg==life.path.size()-1
+	var next: Vector2 = person.place.move_toward(target,PACE*dt)
+	var beside := people.filter(func(p): return p.distance_squared_to(person.place)<9.0)
+	if beside and life.waiting<PATIENCE:
+		# Somebody is standing on the very place: near enough will do.
+		if beside.any(func(p): return p.distance_to(target)<BERTH) and person.place.distance_to(target)<BERTH*1.6:
+			next = person.place
+			target = next
+		else:
+			next = round_them(life,beside,target,dt)
+			if next==person.place:
+				life.waiting += dt
+				person.walking = false
+				return false
+	elif life.waiting>=PATIENCE:
+		# Hemmed in. Slip through, as everybody does.
+		life.waiting += dt
+		if life.waiting>PATIENCE+2.0:
+			life.waiting = 0.0
+	elif life.off and not motion.clear_spot(next,0) and motion.clear_spot(person.place,0):
+		# Back from a step aside, with a corner between here and the way.
+		life.baffled = BAFFLED
+		next = person.place
+	var off := next.distance_to(target)
+	if off<life.nearest-.05:
+		life.nearest = off
+		life.baffled = 0.0
+	else:
+		life.baffled += dt
+	if life.baffled>=BAFFLED and next!=target and beside:
+		# To and fro before a crowd: through it, then.
+		life.waiting = PATIENCE
+		life.baffled = 0.0
+	elif life.baffled>=BAFFLED and next!=target:
+		# This isn't getting anywhere. Look for the way again from here.
+		life.goal = life.path[-1]
+		life.from = ""
+		settle(life,person.place,person.heading)
+		seekers.append(life.id)
+		return false
+	if next!=person.place:
+		person.heading = person.place.direction_to(next)
+	person.walking = true
+	person.place = next
+	if next.is_equal_approx(target):
+		life.leg += 1
+		life.nearest = INF
+		life.off = false
+		if last:
+			settle(life,next,person.heading)
+			person.heading = face_at(life)
+			life.rest = stay(life)
+	return false
+
+# The next step toward target that comes no nearer to anybody than it must.
+# Keeps to the side it began with. The same place again if there is none.
+func round_them(life: Life,beside: Array,target: Vector2,dt: float) -> Vector2:
+	var here: Vector2 = life.person.place
+	var ahead := here.direction_to(target)*minf(PACE*dt,here.distance_to(target))
+	for turn in [0.0,.35,.7,1.05,1.4,1.75,2.1]:
+		for side in [life.side,-life.side]:
+			var next := here+ahead.rotated(turn*side)
+			if beside.any(func(p): return p.distance_to(next)<BERTH and p.distance_squared_to(next)<p.distance_squared_to(here)):
+				continue
+			if open_at(next):
+				life.side = side
+				life.off = life.off or turn>0
+				return next
+	return here
+
 # ------------------------------------------------------------ finding a way
 
 # One search at a time, a few posts each tick, over a grid centred on the
@@ -271,11 +502,20 @@ class Search:
 	var here: Vector2
 	var next := 0
 	var path := PackedVector2Array()
+	var known := {}       # places looked at, in half steps from the goal
+	var straight := false # with no care for lanes, which takes far less looking
 
 func seek() -> bool:
 	if not search:
 		var life: Life = lives[seekers[0]]
-		search = begin(life.id,life.person.place,at(life.spot,life))
+		var stray := strays(life)>0
+		# One who strays looks for the way between the two spots themselves, to
+		# know it from then on. Between spots, only for the way from here.
+		if stray and life.from!="":
+			search = begin(life.id,at(life.from,life),at(life.spot,life))
+		else:
+			search = begin(life.id,life.person.place,life.goal if stray and life.goal.is_finite() else at(life.spot,life))
+		search.straight = stray
 	var state := 1
 	if search.found:
 		if not straighten(search):
@@ -289,11 +529,15 @@ func seek() -> bool:
 	var life: Life = lives[search.id]
 	seekers.erase(search.id)
 	if state>0:
-		depart(life,search.path)
+		if search.straight and life.from!="":
+			ways[[key(life,life.from),key(life,life.spot)]] = PackedVector2Array([search.start])+search.path
+			known_way(life)
+		else:
+			depart(life,search.path)
 	else:
 		# No way there just now: stay, and think of somewhere else later.
 		life.spot = "about"
-		life.rest = rng.randf_range(20.0,40.0)
+		life.rest = 0.0 if strays(life) else rng.randf_range(20.0,40.0)
 	search = null
 	return true
 
@@ -331,14 +575,20 @@ func advance(s: Search,effort: int) -> int:
 				if s.done.has(next) or next==post:
 					continue
 				var p := s.goal+Vector2(next)*STEP
-				if not open_at(p) or not open_at((p+here)*.5):
+				if not seen_open(s,next*2) or not seen_open(s,post+next):
 					continue
-				var total: float = s.cost[post]+here.distance_to(p)*footing(p)
+				var total: float = s.cost[post]+here.distance_to(p)*(1.0 if s.straight else footing(p))
 				if total<s.cost.get(next,INF):
 					s.cost[next] = total
 					s.from[next] = post
 					push(s.heap,[total+p.distance_to(s.goal)*1.1,next])
 	return 0
+
+# Every place is come upon from many sides, but looked at once.
+func seen_open(s: Search,halves: Vector2i) -> bool:
+	if not s.known.has(halves):
+		s.known[halves] = open_at(s.goal+Vector2(halves)*STEP*.5)
+	return s.known[halves]
 
 # The way found, straightened where it is already open unless that would
 # leave the lane. One leg each call, so a long walk never costs a frame.
@@ -355,7 +605,7 @@ func straighten(s: Search) -> bool:
 	var i := s.next
 	var reach := i
 	for j in range(mini(i+LOOK,s.posts.size()-1),i,-1):
-		if effort_of(s.here,s.posts[j])<=effort_along(s.here,s.posts,i,j)*1.03 and clear_line(s.here,s.posts[j]):
+		if (s.straight or effort_of(s.here,s.posts[j])<=effort_along(s.here,s.posts,i,j)*1.03) and clear_line(s.here,s.posts[j]):
 			reach = j
 			break
 	s.here = s.posts[reach]
@@ -437,6 +687,9 @@ static func pop(heap: Array) -> Array:
 # may mutter as you go by. Only near a traveller, and never over a
 # conversation someone is having with them.
 func converse(dt: float,hour: float,people: Array,held: Dictionary):
+	for life in lives.values():
+		if life.person.apart:
+			mumble(life,dt,hour,people)
 	if _script:
 		_script[0][0] -= dt
 		if _script[0][0]<=0:
@@ -447,6 +700,8 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 				_script.clear()
 		return
 	for life in lives.values():
+		if life.person.apart:
+			continue
 		life.quiet -= dt
 		if life.quiet>0 or held.has(life.id) or life.person.walking:
 			continue
@@ -458,7 +713,7 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 		for other in lives.values():
 			if other!=life and not other.person.walking and not held.has(other.id) and other.person.place.distance_to(life.person.place)<4.2:
 				beside.append(other.id)
-		var lines: Array = Voices.exchange(life.id,beside,hour,rng)
+		var lines: Array = Voices.exchange(life.id,beside,hour,rng,present(hour),life.recent)
 		var delay := 0.0
 		for line in lines:
 			_script.append([delay,line[0],line[1]])
@@ -466,3 +721,31 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 			lives[line[0]].quiet = maxf(lives[line[0]].quiet,40.0)
 		if _script:
 			return
+
+# To himself, on the move or not, whether or not anybody is there to hear it.
+func mumble(life: Life,dt: float,hour: float,people: Array):
+	life.quiet -= dt
+	if life.quiet>0:
+		return
+	life.quiet = rng.randf_range(28.0,100.0)
+	var line := Voices.aside(life.id,present(hour),life.recent,rng)
+	if line and people.any(func(p): return p.distance_to(life.person.place)<EARSHOT):
+		said.append([life.id,line])
+
+# What is so at this moment, for lines that are only true sometimes.
+func present(hour: float) -> Dictionary:
+	var now := {"hour":hour}
+	if clock:
+		now.day = clock.day
+		now.moon = clock.moon
+	if weather:
+		now.clear = weather.cloud<.5 and weather.fall<=0.0
+	return now
+
+# Whether somebody standing here has their head back, looking at the sky.
+static func gazing(p: Vector2) -> bool:
+	for name in ROUTINES.spots:
+		var spot: Dictionary = ROUTINES.spots[name]
+		if spot.get("up",false) and spot.at.distance_squared_to(p)<.04:
+			return true
+	return false

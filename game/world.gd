@@ -146,6 +146,8 @@ func _init(map,place=false):
 	draw = Draw.new(self)
 	lagoon = Lagoon.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
+	folk.clock = clock
+	folk.weather = weather
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)

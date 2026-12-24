@@ -380,8 +380,16 @@
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
 				"Why is it guarded?": "{fort_rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
 				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
+				"Who’s that wandering about?": "That’s my brother. He’s busy.",
 				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
 			}
+		},
+		"tollbrother": {
+			"title": "Tibb  ·  Chum’s brother",
+			"apart": true,
+			"cut": "loom",
+			"size": [1.02, 0.9, 1.02],
+			"look": {"body": "dwarf_m", "wool": "5f86a6", "hair": "b5682f", "skin": "d9a07a"}
 		},
 		"fortshield": {
 			"title": "Brin  ·  East gate",

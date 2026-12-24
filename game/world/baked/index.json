@@ -24080,7 +24080,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "b6f69e722c0621eb51955734b2828c1e5122e1ed47124b18423e2703110d78d5",
+	"digest": "f7893202746667b315f82e07992dd70b5ebdc069317dbf33742a9bf6d15dddff",
 	"extent": [
 		384.0,
 		960.0,
@@ -25807,6 +25807,18 @@
 			],
 			"name": "Wen",
 			"resident": "tollbow",
+			"tile": [
+				24,
+				20
+			]
+		},
+		{
+			"at": [
+				4620.6,
+				3861.4
+			],
+			"name": "ChumsBrother",
+			"resident": "tollbrother",
 			"tile": [
 				24,
 				20

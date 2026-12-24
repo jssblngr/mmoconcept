@@ -362,6 +362,9 @@ def place(prop, marker, land, water):
     someone("tollspear","Gil",x+18.8,n-1.3)
     someone("tollshield","Ansel",x+13.4,n-2.6)
     someone("tollbow","Wen",x+24.5,n+2.2)
+    # Chum's younger brother (residents.json) and his stone, warm from the sun.
+    someone("tollbrother","ChumsBrother",x-19.4,n+11.4)
+    p("rocks/shale_flat", x+9.6, n+24.5, 35, 1., "WarmStone")
     p("village/spear_rack", x+8, n-7.4, 4, 1.1)
     p("village/stool", x+6.6, n+9.2, 0, 1.1)
     p("goods/chest", x+3.6, n+9.4, 160, 1.2, "TollChest")

@@ -1,5 +1,5 @@
 {
-	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
+	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
 	"spots": {
 		"behind the bar": [1472.1, 3982.1, 1471.2, 3978.7],
 		"bar end": [1474.1, 3980.5, 1471.9, 3981.1],
@@ -45,7 +45,28 @@
 		"pier middle": [1311.6, 3926.6, 1311, 3918],
 		"pier foot": [1328.0, 3927.0, 1318, 3928],
 		"quay road": [1346.0, 3921.0, 1356, 3920],
-		"salt pans": [1334.0, 3860.0, 1328, 3862]
+		"salt pans": [1334.0, 3860.0, 1328, 3862],
+		"by Chum’s door": [4622.6, 3860.6],
+		"by Chum’s fire": [4608.6, 3862.4, 4611, 3861],
+		"behind Chum’s house": [4611.5, 3879.5],
+		"Chum’s cart": [4600.0, 3857.0],
+		"behind the stall": [4614.5, 3834.5],
+		"the warm stone": [4647.9, 3873.9, 4649.6, 3874.5],
+		"upstream grass": [4632, 3897],
+		"upstream sand": [4643.5, 3893.5],
+		"downstream sand": [4649.5, 3832],
+		"downstream grass": [4637, 3822],
+		"the good plank": [4697.4, 3851.9, 4697.4, 3846],
+		"north rail": [4722, 3852.1, 4722, 3870],
+		"south rail": [4771, 3847.9, 4771, 3830],
+		"far rail": [4815, 3852.1, 4815, 3870],
+		"far bank": [4848.5, 3882],
+		"far sand": [4847.5, 3862],
+		"by the log landing": [4848.5, 3928.5],
+		"by the stacks": [4860, 3936.5],
+		"stars by the house": [4623.5, 3863.8, 4613.5, 3881.1, "up"],
+		"stars in the grass": [4631.5, 3873, 4621.5, 3890.3, "up"],
+		"stars by the stone": [4647.6, 3877.5, 4637.6, 3894.8, "up"]
 	},
 	"residents": {
 		"quay": [
@@ -145,6 +166,12 @@
 		],
 		"tidekeeper": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3.5}
+		],
+		"tollbrother": [
+			{"from": 0, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2},
+			{"from": 5.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "behind the stall", "the warm stone", "upstream grass", "upstream sand", "downstream sand", "downstream grass", "the good plank", "north rail", "south rail", "far rail", "far bank", "far sand", "by the log landing", "by the stacks"], "linger": [5, 95], "stray": 4},
+			{"from": 19.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "the warm stone", "upstream sand", "the good plank"], "linger": [6, 110], "stray": 3},
+			{"from": 21.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2}
 		],
 		"unweaver": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2}

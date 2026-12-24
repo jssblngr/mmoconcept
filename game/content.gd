@@ -6,6 +6,7 @@ extends RefCounted
 # by a default. boot.gd refuses to start the world while any file is wrong,
 # and tests/content.gd runs the same check headless.
 
+const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
 const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
@@ -385,7 +386,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit","apart"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -396,8 +397,15 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			c.say('%s: cut "%s" is not a clothing style. Use one of %s.' % [where,d.cut,", ".join(CUTS.slice(1))+" or empty \"\""])
 		var size: Array = c.numbers(d,"size",3,where)
 		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
-		person["hello"] = c.fill(c.text(d,"hello",where),places,where+" hello")
-		var topics: Dictionary = c.texts(d,"topics",where)
+		# Someone apart is never spoken to, so there is nothing to answer.
+		person["apart"] = d.get("apart",false)
+		if not person.apart is bool:
+			c.wrong(where,"apart","true or false",person.apart)
+			person.apart = false
+		if person.apart and (d.has("hello") or d.has("topics")):
+			c.say('%s: nobody can speak to someone apart, so "hello" and "topics" are never heard. Put what they mutter under asides in voices.json.' % where)
+		person["hello"] = "" if person.apart else c.fill(c.text(d,"hello",where),places,where+" hello")
+		var topics: Dictionary = {} if person.apart else c.texts(d,"topics",where)
 		var filled := {}
 		for topic in topics:
 			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
@@ -510,12 +518,16 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 		if id=="home":
 			c.say('%s: "home" always means a resident\'s own marker. Call this spot something else.' % where)
 		var v = spots[id]
+		var up: bool = v is Array and v.size()==5 and v[4] is String and v[4]=="up"
+		if up:
+			v = v.slice(0,4)
 		if not v is Array or v.size() not in [2,4] or v.any(func(n): return not (n is float or n is int)):
-			c.wrong(where,"at","[east, north] or [east, north, look east, look north]",v)
+			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky",v)
 			continue
 		out.spots[id] = {"at":Vector2(v[0],v[1])}
 		if v.size()==4:
 			out.spots[id].face = Vector2(v[2],v[3])
+			out.spots[id].up = up
 	var people: Dictionary = c.group(source,"residents","the file")
 	for id in people:
 		var where := 'routine "%s"' % id
@@ -530,7 +542,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if not entry is Dictionary:
 				c.say('%s: each hour should be a group in { }.' % where)
 				continue
-			c.only(entry,["from","at","linger","potter"],where)
+			c.only(entry,["from","at","linger","potter","stray"],where)
 			var from := c.number(entry,"from",where,0,24)
 			if from<=last:
 				c.say('%s: hours should run from early to late. %s comes after %s.' % [where,str(from),str(last)])
@@ -546,7 +558,8 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if linger.size()==2 and (linger[0]<5 or linger[1]<linger[0]):
 				c.say('%s: linger is the shortest and longest stay in seconds, like [50, 120].' % where)
 			hours.append({"from":from,"spots":at,"linger":linger if linger.size()==2 else [50.0,120.0],
-				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0})
+				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0,
+				"stray":c.number(entry,"stray",where,0,6) if entry.has("stray") else 0.0})
 		out.residents[id] = hours
 	return out
 
@@ -592,7 +605,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 	var asides: Dictionary = c.group(source,"asides","the file")
 	for id in asides:
 		someone.call(id,'asides "%s"' % id)
-		out.asides[id] = c.lines(asides,id,"asides",SPOKEN,places)
+		out.asides[id] = build_asides(c,asides,id,places)
 	if not source.get("exchanges") is Array:
 		c.say('exchanges should be a list in [ ].')
 	else:
@@ -631,6 +644,48 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 			for word in told[kind]:
 				line = line.replace("<"+word+">","{"+word+"}")
 			return line)
+	return out
+
+# A line to nobody is text, or {"say": ..., "when": ...} for one that is only true
+# at certain moments (voices.gd fits). Months go by the figures of zodiac.json.
+const WHEN := ["time","hours","moon","up","season","month","clear"]
+static func build_asides(c: Checker,asides: Dictionary,id: String,places: Dictionary) -> Array:
+	var where := 'asides "%s"' % id
+	if not asides[id] is Array or not asides[id].any(func(one): return one is Dictionary):
+		return c.lines(asides,id,"asides",SPOKEN,places)
+	var known := {"time":PERIODS,"moon":Clock.PHASES,"season":Clock.SEASONS,"month":Clock.SIGNS.map(func(s): return s.name)}
+	var out := []
+	for one in asides[id]:
+		var say: Array = c.lines({"line":[one.get("say") if one is Dictionary else one]},"line",where,SPOKEN,places)
+		if not one is Dictionary:
+			out.append(say[0])
+			continue
+		c.only(one,["say","when"],where)
+		var spoken := '%s, "%s"' % [where,say[0]]
+		var given: Dictionary = c.group(one,"when",spoken)
+		c.only(given,WHEN,spoken)
+		if given.is_empty():
+			c.say('%s: "when" is empty. For a line that fits at any time, write only the line.' % spoken)
+		var when := {}
+		for key in given:
+			var v = given[key]
+			if key in known:
+				if not v is Array or v.is_empty() or v.any(func(word): return word not in known[key]):
+					c.wrong(spoken,key,"a list from "+", ".join(known[key]),v)
+					continue
+				when[key] = v.map(func(word): return known[key].find(word)) if key=="month" else v
+			elif key=="hours":
+				var span: Array = c.numbers(given,key,2,spoken)
+				if span.size()!=2 or span.any(func(h): return h<0 or h>24):
+					c.wrong(spoken,key,"two hours from 0 to 24, such as [21, 4]",v)
+					continue
+				when[key] = span
+			elif key in WHEN:
+				if not v is bool:
+					c.wrong(spoken,key,"true or false",v)
+					continue
+				when[key] = v
+		out.append({"say":say[0],"when":when})
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An

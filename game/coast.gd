@@ -144,6 +144,8 @@ func _ready():
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
+		folk.clock = clock
+		folk.weather = weather
 		if not net and get_tree().current_scene==self:
 			folk.start(clock.hour)
 		murmurs = preload("res://murmurs.gd").new()
