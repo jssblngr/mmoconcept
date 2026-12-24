@@ -66,7 +66,7 @@ const PICTURES := {
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
 	"wisplight":"materials/pearl",
-	"glints":"goods/glints","stone":"own/ember","sword":"goods/sword","shield":"goods/shield",
+	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","sword":"goods/sword","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",
 	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",

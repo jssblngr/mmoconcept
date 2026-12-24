@@ -12,6 +12,7 @@ const Training = preload("res://training.gd")
 static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
 static var RAISE_COST: float = RAISING.cost
+static var CHILLED: float = preload("res://content.gd").data("moonlight").cold.returns
 const MIN_SUPPORT := 8.0
 var target := 0
 var held := 0.0
@@ -56,7 +57,7 @@ func advance(p,dt):
 	if p.health>0 and p.regen>0:
 		p.health = minf(p.vitality,p.health+p.regen*dt)
 	if p.health>0 and p.quiet<=0:
-		p.spirit = minf(p.spirit_max,p.spirit+p.spirit_rate*dt)
+		p.spirit = minf(p.spirit_max,p.spirit+(minf(p.spirit_rate,CHILLED) if p.cold else p.spirit_rate)*dt)
 
 func self_care(book,enabled: bool):
 	var f = book.fight

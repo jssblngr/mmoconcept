@@ -10,6 +10,7 @@ extends RefCounted
 # "torch:Left" and "torch:Right" are the torch for one hand only.
 
 const Coal = preload("res://coal.gd")
+const Moonlight = preload("res://moonlight.gd")
 const ALL := {
 	"sword":{"title":"Sword","group":"hands","hand":"Right","picture":"sword","tint":"d8d4c4","note":"Whatever else is in that hand goes away."},
 	"torch":{"title":"Torch","group":"hands","hand":"","picture":"torch","tint":"ffa64a","note":"In whichever hand is free.",
@@ -19,6 +20,8 @@ const ALL := {
 	"bow":{"title":"Practice bow","group":"hands","hand":"Both","picture":"bow","tint":"d9b27c","note":"Takes both hands.","key":"Q"},
 	"mend":{"title":"Mend yourself","group":"deeds","picture":"Mending","tint":"ffd98a","note":"Until you are well, or you press it again.",
 		"more":"Healing somebody else at the same time costs double the Health."},
+	# Called what the lesson is called (teachers.json).
+	"still":{"title":"","group":"deeds","picture":"still","tint":"b9ccff","note":"It takes no hand, and it takes Spirit."},
 	"places":{"title":"Change places","group":"deeds","picture":"Footwork","tint":"fff1cc","note":"Past whoever is in your way.","key":"P"},
 	"where":{"title":"Where am I?","group":"deeds","picture":"where","tint":"fff1cc","note":"The place, and the nearest signpost.","key":"B"},
 }
@@ -41,6 +44,7 @@ static func has(coast,id: String) -> bool:
 		"sword","where": return true
 		"torch": return book.bag.has(book.TORCH) or book.holding(book.TORCH)!=""
 		"stone","mend": return book.profession=="Healer"
+		"still": return book.own_light()
 		"bow": return coast.fight.archery!=null and coast.fight.archery.LOAN in book.visits
 		"places": return coast.net!=null
 	return false
@@ -49,7 +53,7 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else ALL[plain(id)].title
+	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.called(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:
@@ -69,6 +73,7 @@ static func lit(coast,id: String) -> bool:
 		"stone": return book.stone
 		"bow": return bow
 		"mend": return coast.fight.care.self_active
+		"still": return book.lit_up()
 	return false
 
 # L, R or LR: the hand it is in, or else the one it was meant for.
@@ -89,6 +94,8 @@ static func refusal(coast,id: String) -> String:
 			return "Hold your ember first."
 		if coast.fight.player.health>=coast.fight.player.vitality:
 			return "You are not hurt."
+	if id=="still" and not coast.book.lit_up():
+		return Moonlight.refusal(Moonlight.dark_enough(coast.motion,coast.clock.hour),coast.hero.moon!=null and not coast.hero.moon.shown.is_empty(),coast.fight.player.spirit)
 	return ""
 
 # Press for what you want in your hand. Whatever is in the way goes away, and
@@ -113,5 +120,6 @@ static func use(coast,id: String,other:=false):
 		"stone": coast.toggle_stone()
 		"bow": coast.toggle_bow()
 		"mend": coast.mend_self()
+		"still": coast.toggle_light()
 		"places": coast.net.send("pull")
 		"where": coast.fight.log_event(coast.bearing())

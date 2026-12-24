@@ -29,6 +29,7 @@ var quick := 0.0          # how much sooner than anyone they draw a bow (archery
 var regen := 0.0
 var spirit_max := 100.0
 var spirit_rate := 4.0
+var cold := false         # Spirit hardly comes back (moonlight.gd)
 var ally_speed := 1.0
 var self_speed := 1.0
 var spirit := 100.0

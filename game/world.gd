@@ -310,8 +310,10 @@ func leave(who: String):
 	g.kindled = 0.0
 	g.tending = false
 	g.expires = tick+480
-	# What is left of the Moon's light goes with them.
-	g.dirty = g.dirty or g.book.moon.left>0
+	# What is left of the Moon's light, and of the cold, goes with them. Their own
+	# goes out.
+	g.dirty = g.dirty or not Moonlight.idle(g.book)
+	Moonlight.put_out(g.book)
 	checkpoint(g)
 	if not g.threatened():
 		people.erase(who)
@@ -409,6 +411,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
+	elif verb=="light" and Moonlight.owns(g.book) and key in ["on","off"]:
+		var word := Moonlight.turn(g.book,key=="on",Moonlight.dark_enough(f.motion,clock.hour))
+		if word:
+			f.log_event(word)
 	elif verb=="bow" and key in ["on","off"]:
 		if making.busy(g.who):
 			return {}
@@ -596,13 +602,20 @@ func turned_over(g: Guest):
 	if over[1]:
 		g.fight.log_event(over[1])
 
-# The Moon's light on them runs down (moonlight.gd), while they are here.
+# The Moon's light on them runs down (moonlight.gd), and the cold passes, while
+# they are here.
 const KEEPS_COUNT := 15      # seconds of it a crash could give back
 func waned(g: Guest):
-	if g.book.moon.left<=0 or not g.peer:
+	if not g.peer or Moonlight.idle(g.book):
 		return
-	if Moonlight.wane(g.book,WEATHER_TICKS*DT,clock.hour,clock.day) or fposmod(g.book.moon.left,KEEPS_COUNT)<WEATHER_TICKS*DT:
+	if Moonlight.pass_by(g.book,WEATHER_TICKS*DT,clock.hour,clock.day):
+		g.changed = true
 		g.dirty = true
+	elif fposmod(g.book.moon.left+g.book.moon.cold,KEEPS_COUNT)<WEATHER_TICKS*DT:
+		g.dirty = true
+	var said := Moonlight.noticed(g.book)
+	if said:
+		folk.said.append(said)
 
 # A lake whose ice is going, and whoever is out on it or on an island in it.
 func thawed(g: Guest):
@@ -914,6 +927,9 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
+		if g.book.moon.on and Moonlight.burn(g.book,DT):
+			g.changed = true
+			g.dirty = true
 		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
@@ -1111,7 +1127,7 @@ func steep():
 func moonlit(p: Vector2,storey:=0) -> bool:
 	var bearers := []
 	for g in people.values():
-		if g.book.moon.left>0 and g.fight.motion.map.connected(p,storey,g.fight.motion.point,g.fight.motion.storey):
+		if (g.book.moon.left>0 or g.book.moon.on) and g.fight.motion.map.connected(p,storey,g.fight.motion.point,g.fight.motion.storey):
 			bearers.append([g.fight.motion.point,Moonlight.shown(g.book)])
 	return Moonlight.falls_on(p,bearers)
 

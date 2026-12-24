@@ -23,7 +23,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
-| **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | 9 for now | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
+| **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | — | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 **Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
@@ -227,11 +227,43 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 **Pip teaches whoever has been in the pool.** Before that Pip doesn’t let on, not even to a changed client: whatever it asks, it gets the same silence as for nonsense. The lesson is called **Moonlight** for now. That word is in one place, `called` in [teachers.json](../game/data/teachers.json). The saves keep their own word for it, so it can be changed at any time.
 
 - **For anybody,** Fighters, Healers and Travellers alike. Pip’s book holds four lessons at a time.
-- **What each rank does:** the pool’s light lasts 20 seconds longer, from 2 minutes to 5 after nine. It reaches no farther and looks no different.
+- **What each rank does, up to nine:** the pool’s light lasts 20 seconds longer, from 2 minutes to 5. It reaches no farther and looks no different.
+- **With the tenth** they have [a light of their own](#a-light-of-their-own). The pool’s stays at 5 minutes.
 - **Nobody hints that there might be more.** Not Pip, not the ledger. *The creator: “The first who train this may think that’s all it does, until they get the 10th rank and unlock the spell?”*
 - **Where it stands,** for the day when trainers pull: 0.3 Earth, 0.3 Sun, 0.4 Moon. That is `place` in [moonlight.json](../game/data/moonlight.json), and nothing reads it yet.
 - **Standing.** A rank counts 0.3 towards what creatures still have to teach, like Renewal. With nothing at all somebody could learn it for ever from the easiest creatures.
-- **What Pip says** to “How am I doing?” changes at 1, 3, 6 and 9 ranks.
+- **What Pip says** to “How am I doing?” changes at 1, 3, 6 and 9 ranks, and afterwards at 10, 17 and 30.
+
+### A light of their own
+
+**With the tenth lesson it is simply there:** on the sixth place of the bar, on the Abilities page, and with a Spirit bar for whoever had none. No line says so. Whoever hasn’t got it finds nothing of it anywhere, and that sixth place looks like any other empty one.
+
+| | |
+| --- | --- |
+| ![Lit, with a sword in hand](art/moonlight/own.jpg) | ![The same place after it has gone out](art/moonlight/own-out.jpg) |
+| ![In the yard in town](art/moonlight/own-town.jpg) | |
+
+- **A key lights it, and the same key puts it out.** It isn’t aimed and takes no hand. Sword and torch, ember or bow stay where they are.
+- **What it is like:** the pool’s light, on them, for others too. 8 m with ten lessons, 14 at the very most.
+- **What it takes:** half a point of Spirit a second, and none comes back meanwhile. It sinks over the last 15 seconds and goes out with the last of it.
+- **Then they are cold.** For ten minutes Spirit comes back at a fifth of a point a second, whatever they have learned, and the bar is pale. Lighting it again begins the ten minutes again. It never adds up. The cold is kept when they sign out and passes only while they are in the world. Falling and going home by the font don’t warm anybody.
+- **So a Healer pays most for it,** because the cold holds back the Spirit they mend with.
+- **When.** By night, and at any hour under the ground or a roof. Not while the pool’s is still on them. The day puts it out, and so do falling, signing out and having the lesson unpicked.
+- **What the log says:** “Cold. It goes all the way in.”, to whoever was warm. Else “It’s too light for that.”, “It’s still on you.”, “There isn’t enough Spirit in you for that.” and, in the morning, “The day has it.”
+- **More ranks** make it reach farther and take less, each time a little less than the time before.
+- **In town** four people remark on it, once each: Nib, Kest, Orris and Hale. Never on the pool’s.
+
+| How much of a night they have light for | |
+| --- | --- |
+| A Fighter with ten lessons | 30 to 34 % |
+| A Fighter with forty | 35 to 39 % |
+| A Fighter with three hundred | 41 to 42 % |
+| A Healer of 150 ranks, ten of them Pip’s | 39 to 41 % |
+| A Healer of 1,000 ranks, a quarter of them in Spirit | 68 to 70 % |
+
+The lower number is for lighting it only with all their Spirit, the higher for lighting it again as soon as a third is back. No Fighter gets much beyond that, because they can’t learn Spirit. Only a Healer with hundreds of ranks in Spirit has light for most of a night, and has none left to mend with.
+
+**Every number and word** is in [moonlight.json](../game/data/moonlight.json), and what a rank brings in [teachers.json](../game/data/teachers.json) under `Moonlight`.
 
 ### A playtest route for both
 
@@ -243,6 +275,14 @@ Solo, about five minutes.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
 5. Talk to Pip. Then press **T** until morning and wade home.
 
-**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
+**For the light of their own,** which takes ten lessons to earn: set `from` under `own` in game/data/moonlight.json to 1 for the test, and back to 10 afterwards.
+
+1. By night, get in the pool, talk to Pip and take the lesson. Set it to train in the Ledger (**L**).
+2. Fight until the first lesson is done. Look at the bar.
+3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
+4. Light it and keep it until it goes out. Then try at once to light it again.
+5. Walk through town with it: the tavern, the yard, the lane.
+
+**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
 **Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.

@@ -54,7 +54,7 @@ const RANKS := {
 	"Houndlore":["evasion","evasion_limit","extra_damage","extra_damage_limit"],
 	"Tidewalking":["Footwork","Renewal","Endurance","Pathfinding"],
 	# moonlight.gd
-	"Moonlight":["lasts"],
+	"Moonlight":["lasts","saves","saves_limit","reach","reach_limit"],
 }
 # Bodies a resident may have and what a look sets: the two painted humans
 # (painted.gd dyed), and those made of pieces (traveler.gd LOOKS).
@@ -798,7 +798,7 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 # The pool on the hill and the light it lends (moonlight.gd). Spoilers.
 const THREE := ["earth","sun","moon"]
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","way","pool","gift","lesson"],"the file")
+	c.only(source,["about","way","pool","gift","lesson","own","cold","town"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
@@ -839,6 +839,24 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 		whole += out.lesson.place[side]
 	if absf(whole-1.0)>.001:
 		c.say("lesson place: the three should come to 1 together.")
+	var own: Dictionary = c.group(source,"own","the file")
+	c.only(own,["from","dark","costs","reach","least","day","still","empty","dawn"],"own")
+	out["own"] = {"from":c.whole(own,"from","own",1)}
+	for key in ["dark","costs","reach","least"]:
+		out.own[key] = c.number(own,key,"own",.01,25)
+	for key in ["day","still","empty","dawn"]:
+		out.own[key] = c.fill(c.text(own,key,"own"),places,"own")
+	var cold: Dictionary = c.group(source,"cold","the file")
+	c.only(cold,["lasts","returns","feels"],"cold")
+	out["cold"] = {"lasts":c.number(cold,"lasts","cold",0,1e5),"returns":c.number(cold,"returns","cold",0),"feels":c.fill(c.text(cold,"feels","cold"),places,"cold")}
+	out["town"] = {}
+	var town: Dictionary = c.texts(source,"town","the file")
+	for id in town:
+		if residents is Dictionary and not known.has(id):
+			c.say('town: there is no resident "%s" in residents.json.%s' % [id,c.guess(id,known.keys())])
+		if town[id].length()>SPOKEN:
+			c.say('town: "%s…" is too long to be called out. Keep it under %d letters.' % [town[id].left(24),SPOKEN])
+		out.town[id] = c.fill(town[id],places,"town")
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An

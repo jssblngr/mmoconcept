@@ -464,6 +464,19 @@ func toggle_stone():
 		refresh()
 		persist()
 
+# The light somebody can call up themselves (moonlight.gd), once they have it.
+func toggle_light():
+	if fight.player.health<=0 or not book.own_light():
+		return
+	var out: bool = not book.lit_up()
+	if net:
+		net.send("light","","on" if out else "off")
+		return
+	var word := Moonlight.turn(book,out,Moonlight.dark_enough(motion,clock.hour))
+	if word:
+		fight.log_event(word)
+	persist()
+
 # F lights the torch or puts it out; with Shift it goes to the other hand. The
 # server decides online, as it does for clothes.
 func toggle_torch(other: bool):
@@ -1019,6 +1032,8 @@ func _physics_process(dt: float):
 		return
 	steps += 1
 	making.settle(steps)
+	if book.moon.on and Moonlight.burn(book,dt):
+		persist()
 	fight.roster.hour = clock.hour
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
@@ -1067,8 +1082,12 @@ func weathered():
 		fight.log_event(over[1])
 	if over[0]:
 		persist()
-	if Moonlight.wane(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
-		persist()
+	if not Moonlight.idle(book):
+		if Moonlight.pass_by(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
+			persist()
+		var said := Moonlight.noticed(book)
+		if said:
+			murmurs.say(said[0],said[1])
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
@@ -1899,7 +1918,8 @@ func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
 	hud.healer = book.profession=="Healer"
-	info.position.y = 146 if hud.healer else 112
+	hud.lender = book.own_light()
+	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):

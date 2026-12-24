@@ -410,14 +410,16 @@
 			"skills": {
 				"Moonlight": "Standing still, mostly"
 			},
-			"caps": {"Moonlight": 9},
 			"requires": {"moonlit": true},
 			"remarks": [
 				[0, "You’re still mostly shadow. It’s all right. Everybody starts as that."],
 				[1, "It stayed a bit longer, didn’t it? It’s being polite."],
 				[3, "It stays till the water now, if you don’t dawdle. It asked me where you live."],
 				[6, "They look up when you come. The little one pretends it doesn’t."],
-				[9, "They hum when you come up the hill. I’m trying not to be jealous."]
+				[9, "They hum when you come up the hill. I’m trying not to be jealous."],
+				[10, "Oh. It’s moved in with you. I’d have said, but it asked me not to."],
+				[17, "I saw you from up here last night. I thought one of them had got out."],
+				[30, "You don’t come for the pool any more, do you? You come for the company. So do they."]
 			],
 			"lines": {
 				"fresh": "Your pages have gone blank. They do that, up here. Ask me for some more.",
@@ -457,6 +459,6 @@
 		"Pathfinding": {"ways": 1},
 		"Houndlore": {"evasion": 0.012, "evasion_limit": 0.1, "extra_damage": 0.05, "extra_damage_limit": 0.4},
 		"Tidewalking": {"Footwork": 0.4, "Renewal": 0.3, "Endurance": 0.3, "Pathfinding": 0.25},
-		"Moonlight": {"lasts": 20}
+		"Moonlight": {"lasts": 20, "saves": 0.004, "saves_limit": 0.15, "reach": 0.12, "reach_limit": 6}
 	}
 }

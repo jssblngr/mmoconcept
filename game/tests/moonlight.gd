@@ -5,6 +5,7 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/moonlight.gd
 extends SceneTree
 
+const Abilities = preload("res://abilities.gd")
 const World = preload("res://world.gd")
 const Motion = preload("res://motion.gd")
 const Moonlight = preload("res://moonlight.gd")
@@ -51,6 +52,8 @@ func run_all():
 	asked()
 	taught()
 	farther()
+	own()
+	town()
 	cost()
 	await solo()
 	print("Moonlight checks ",checks,", failures ",failures)
@@ -494,7 +497,8 @@ func asked():
 	for topic in Residents.PEOPLE.moonwright.topics:
 		check(not act(g,"answer","moonwright",topic).get("message","").contains("goose"),"and nothing else is said of it")
 	# Too late the next night, and for somebody they have never met.
-	g.book.moon = {"night":Moonlight.night_of(w.clock.day),"left":0.0,"told":false}
+	g.book.moon = Moonlight.blank()
+	g.book.moon.night = Moonlight.night_of(w.clock.day)
 	at(23.0,1)
 	check(meet.call()!=Moonlight.POOL.scolds,"by the next night it has been forgotten")
 	Moonlight.give(g.book,w.clock.day)
@@ -532,7 +536,7 @@ func taught():
 		check(act(g,"answer","moonwright","progress").message.begins_with(Training.COURSES.moonwright.remarks[0][1]),"%s: and ask how they are doing" % role)
 		var other: Array = Training.COURSES.moonwright.remarks
 		# Every rank is worth having.
-		var had := [Moonlight.lasts(g.book),Moonlight.reach(g.book)]
+		var had := [Moonlight.lasts(g.book),float(Moonlight.GIFT.reach)]
 		check(had==[float(Moonlight.GIFT.lasts),float(Moonlight.GIFT.reach)],"%s: the first gift is the same for everybody" % role)
 		for rank in range(1,10):
 			if g.book.materials[skill]<rank:
@@ -541,12 +545,12 @@ func taught():
 				act(g,"answer","moonwright",skill)
 				act(g,"ledger",skill,"train")
 			g.book.absorb(Training.threshold(rank)-g.book.lessons[skill])
-			var now := [Moonlight.lasts(g.book),Moonlight.reach(g.book)]
+			var now := [Moonlight.lasts(g.book),float(Moonlight.GIFT.reach)]
 			check(Moonlight.ranks(g.book)==rank and now[0]==had[0]+20 and now[1]==had[1],"%s: rank %d lasts longer, and that is all (%s)" % [role,rank,now])
 			had = now
 		check(had[0]==300,"%s: five minutes at the most" % role)
-		check(act(g,"answer","moonwright","progress").message==other[-1][1]+" "+Training.COURSES.moonwright.lines.done,"%s: and there it stops" % role)
-		for line in other.map(func(r): return r[1])+Training.COURSES.moonwright.lines.values()+Training.COURSES.moonwright.skills.values():
+		check(not Moonlight.owns(g.book) and not g.book.view().has("light") and act(g,"light","","on").is_empty() and not g.book.moon.on,"%s: with nine there is nothing more to it" % role)
+		for line in other.filter(func(r): return r[0]<10).map(func(r): return r[1])+Training.COURSES.moonwright.lines.values()+Training.COURSES.moonwright.skills.values():
 			for word in ["more thing","not ready","isn’t ready","one day","yourself","alone","spell","without the pool","don’t need"]:
 				check(not word in line.to_lower(),"nobody hints that there might be more (%s)" % line)
 		check(said(g,Training.called(skill)+" lesson completed."),"%s: the log calls it by its name" % role)
@@ -575,10 +579,270 @@ func farther():
 	a.book.starts[Moonlight.LESSON.skill] = 0
 	wait(66)
 	check(absf(a.book.moon.left-300)<6,"the pool gives them more")
-	check(absf(frame(b)[1].Lark[36][1]-Moonlight.reach(a.book))<.06,"and nothing about it looks different to others")
+	check(absf(frame(b)[1].Lark[36][1]-Moonlight.GIFT.reach)<.06,"and nothing about it looks different to others")
 	for who in ["Lark","Wren"]:
 		w.leave(who)
 		w.people.erase(who)
+
+# From the tenth lesson on it is theirs.
+func master(who: String,ranks:=10,role:="Fighter"):
+	var g = come(who,pool+Vector2(0,-30))
+	g.book.profession = role
+	# Learned as anybody learns it, so that the archive will take it.
+	var skill: String = Moonlight.LESSON.skill
+	g.book.lessons[skill] = Training.threshold(ranks)
+	g.book.materials[skill] = ranks
+	g.book.starts[skill] = ranks-Training.batch(role,skill)
+	g.book.practice += g.book.lessons[skill]
+	g.book.moon.night = 1
+	g.book.apply_training()
+	g.fight.player.spirit = g.fight.player.spirit_max
+	return g
+
+func on(g) -> bool:
+	return g.book.moon.on
+
+func own():
+	at(23.0)
+	var g = master("Rook")
+	var p = g.fight.player
+	check(g.book.view().light==[false,false] and not g.book.view().light.any(func(v): return not v is bool),"the tenth lesson, and their own client is told that they can")
+	check(not said(g,"spell") and g.fight.events.is_empty(),"nobody else says a word")
+	# On, and what others see.
+	act(g,"light","","on")
+	check(on(g) and p.cold and said(g,Moonlight.COLD.feels) and g.book.view().light==[true,true],"on, and cold")
+	var b = come("Wren",pool+Vector2(4,-30))
+	var row: Array = frame(b)[1].Rook[36]
+	check(row[0]==1.0 and absf(row[1]-8.0)<.06,"others see it, as far as eight metres (%s)" % [row])
+	check(w.moonlit(pool+Vector2(5,-30)) and not w.moonlit(pool+Vector2(8.5,-30)),"and it is moonlight")
+	var other_view: Dictionary = b.book.view()
+	check(not other_view.has("light") and not b.fight.player.cold,"standing in it makes nobody cold")
+	# It costs half a point a second, and nothing comes back meanwhile.
+	var before: float = p.spirit
+	wait(20)
+	check(absf(before-p.spirit-10)<.1,"twenty seconds cost ten (%.1f)" % (before-p.spirit))
+	# Off again by their own hand.
+	act(g,"light","","off")
+	check(not on(g) and p.cold and g.book.moon.cold==Moonlight.COLD.lasts,"off, and still cold")
+	before = p.spirit
+	wait(33)
+	check(absf(p.spirit-before-6)<.35,"Spirit comes back at a fifth of a point a second, after three seconds (%.1f)" % (p.spirit-before))
+	check(p.spirit_rate>1.0,"whatever they have learned")
+	# Never added up, only begun again.
+	wait(60)
+	var part: float = g.book.moon.cold
+	check(part<520 and part>490,"the cold passes by the second (%.0f)" % part)
+	act(g,"light","","on")
+	act(g,"light","","off")
+	check(g.book.moon.cold==600,"and begins again, no longer than before")
+	check(g.fight.events.filter(func(e): return Moonlight.COLD.feels in str(e)).size()==1,"said to somebody warm, and not over and over")
+	# To the last of it.
+	p.spirit = 20
+	act(g,"light","","on")
+	wait(30)
+	var low: Array = Moonlight.shown(g.book)
+	check(on(g) and low[0]<.85 and low[0]>.5,"it sinks as Spirit runs out (%.2f)" % low[0])
+	wait(11)
+	check(not on(g) and p.spirit<.6 and Moonlight.shown(g.book).is_empty(),"and goes out by itself")
+	act(g,"light","","on")
+	check(not on(g) and said(g,Moonlight.OWN.empty),"with next to nothing left it doesn’t come")
+	# The whole of the cold, and then as before.
+	p.spirit = 1
+	wait(598)
+	check(p.cold and absf(p.spirit-119)<4 or p.cold and p.spirit==p.spirit_max,"ten minutes of it (%.0f)" % p.spirit)
+	wait(5)
+	check(not p.cold and g.book.moon.cold==0 and g.book.view().light==[false,false],"and it is over")
+	p.spirit = 1
+	wait(5)
+	check(p.spirit>1+p.spirit_rate*4,"Spirit comes back as they have learned (%.1f)" % p.spirit)
+	where_and_when(g,p)
+	signing(g)
+	gone("Rook")
+	gone("Wren")
+	others_too()
+	ten_together()
+	a_night()
+
+# What it costs to tell somebody of ten people who all have it.
+func ten_together():
+	at(23.0)
+	var crowd := []
+	for i in 10:
+		crowd.append(master("Moth"+"abcdefghij"[i]))
+		put(crowd[i],pool+Vector2(0,-30)+Vector2(-2,0).rotated(i*.6)*(1+.04*i))
+	wait(1)
+	var dark_: int = size_of(crowd[0])
+	for g in crowd:
+		act(g,"light","","on")
+	wait(1)
+	var bright: int = size_of(crowd[0])
+	check(crowd.all(on) and bright-dark_==20,"two bytes each (%d)" % (bright-dark_))
+	print("Ten together: ",dark_," bytes, all of them alight ",bright)
+	for g in crowd:
+		gone(g.who)
+
+func gone(who: String):
+	w.leave(who)
+	w.people.erase(who)
+
+func where_and_when(g,p):
+	p.spirit = 100
+	at(12.0)
+	act(g,"light","","on")
+	check(not on(g) and said(g,Moonlight.OWN.day),"not by day")
+	at(23.0)
+	act(g,"light","","on")
+	check(on(g),"by night")
+	at(8.0)
+	wait(1.5)
+	check(not on(g) and said(g,Moonlight.OWN.dawn),"and the day puts it out")
+	# In the hive it is dark at noon.
+	at(12.0)
+	var out: Vector2 = g.fight.motion.point
+	g.fight.motion.point = Vector2(64.5*192,40*192)
+	check(Moonlight.dark_enough(g.fight.motion,12.0),"under the ground it is dark at noon")
+	g.fight.motion.point = out
+	at(23.0)
+	# While the pool's is still on them, theirs waits.
+	g.fight.events.clear()
+	Moonlight.give(g.book,w.clock.day)
+	act(g,"light","","on")
+	check(not on(g) and said(g,Moonlight.OWN.still),"not on top of the pool’s")
+	g.book.moon.left = 0.0
+	# In the pool with their own on they get the pool's all the same.
+	p.spirit = 100
+	act(g,"light","","on")
+	p.health = 0
+	wait(.1)
+	check(not on(g),"it goes out with whoever falls")
+	act(g,"light","","on")
+	check(not on(g),"and the fallen light nothing")
+	p.health = 100
+	# No way round it for a client.
+	for ask in [["light","","maybe"],["light","","ON"],["light","Moonlight",""]]:
+		act(g,ask[0],ask[1],ask[2])
+	check(not on(g),"nonsense does nothing")
+
+func signing(g):
+	g.fight.player.spirit = 100
+	act(g,"light","","on")
+	wait(5)
+	w.leave("Rook")
+	check(not g.book.moon.on,"signing out puts it out")
+	var on_disk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Rook"))).moon
+	check(on_disk.cold==600 and not on_disk.has("on"),"and the cold is kept (%s)" % [on_disk])
+	w.people.erase("Rook")
+	wait(40)
+	var no: String = w.join("Rook",9)
+	check(no=="","back again (%s)" % no)
+	if no:
+		return
+	g = w.people.Rook
+	check(g.book.moon.cold==600 and g.fight.player.cold,"as cold as they went, however long they were away")
+	wait(30)
+	check(absf(g.book.moon.cold-570)<2,"and it passes while they are here")
+	# Nor does going home by the font warm anybody.
+	g.fight.player.health = 0
+	act(g,"return")
+	check(g.fight.player.health>0 and g.fight.player.cold and g.book.moon.cold>500,"nor does departing")
+	# Unpicked, the light is gone and the cold isn't.
+	g.fight.player.spirit = 100
+	act(g,"light","","on")
+	check(on(g),"on once more")
+	g.book.glints = 99
+	g.book.unlearn()
+	g.fight.events.clear()
+	wait(1.5)
+	check(not said(g,Moonlight.OWN.dawn),"at night nobody says it was the day")
+	check(not on(g) and not g.book.view().has("light") and g.book.moon.cold>500,"Ommet takes it out like any lesson")
+
+# Each kind of traveller, and what more ranks bring.
+func others_too():
+	at(23.0)
+	for role in ["Traveller","Healer"]:
+		var g = master("Finch",10,role)
+		act(g,"light","","on")
+		check(on(g),"%s: the same for anybody" % role)
+		if role=="Healer":
+			g.book.lessons.Flow = Training.threshold(30)
+			g.book.apply_training()
+			check(g.fight.player.cold and g.fight.player.spirit_rate>5,"a Healer who learns stays cold")
+			wait(1)
+			act(g,"light","","off")
+			g.fight.player.spirit = 10
+			wait(13)
+			check(absf(g.fight.player.spirit-12)<.4,"and has no more back than a Fighter (%.1f)" % g.fight.player.spirit)
+			g.book.show_stone(true)
+			check(on(g)==false and g.fight.care.equipped(g.book),"their ember is none the worse for it")
+		gone("Finch")
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Finch")))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Finch")+".bak"))
+	var had := [INF,0.0]
+	for ranks in [10,11,15,25,60,200,1000]:
+		var g = master("Swift",ranks)
+		var now := [Moonlight.cost(g.book),Moonlight.own_reach(g.book)]
+		check(now[0]<had[0] and now[1]>had[1] and now[0]>=.35 and now[1]<=14,"%d ranks last longer and reach farther (%.2f a second, %.1f m)" % [ranks,now[0],now[1]])
+		had = now
+		gone("Swift")
+	print("Their own light: 8.0 m at 10 ranks, and at 1,000 %.1f m for %.2f a second" % [had[1],had[0]])
+
+# How much of a night each has light for, from dusk with all their Spirit, lit
+# again as soon as there is some worth lighting. Torches must keep their worth.
+func a_night():
+	check(not Training.teacher("Fighter","Spirit"),"no Fighter ever has more Spirit than on the first day")
+	var night := 0.0
+	for i in 2400:
+		night += float(Moonlight.moonlit_night(i/100.0,14.0))*2.5
+	for kind in [["a Fighter with ten lessons",10,{},.27,.38],["a Fighter with forty",40,{},.27,.42],["a Fighter with three hundred",300,{},.27,.45],["a Healer of 150 ranks",10,{"Spirit":30,"Flow":40,"Mending":40,"Solace":20,"Endurance":20},.27,.55],["a Healer of 1,000 ranks",10,{"Spirit":250,"Flow":250,"Mending":250,"Solace":120,"Endurance":120},.27,.75]]:
+		var shares := []
+		for patience in [1.0,.3]:
+			var g = master("Owl",kind[1],"Fighter" if kind[2].is_empty() else "Healer")
+			for skill in kind[2]:
+				g.book.lessons[skill] = Training.threshold(kind[2][skill])
+			g.book.apply_training()
+			var p = g.fight.player
+			p.spirit = p.spirit_max
+			var lit_for := 0.0
+			var DT := .25
+			for i in int(night/DT):
+				if not g.book.moon.on and p.spirit>=p.spirit_max*patience-1e-3:
+					g.book.moon.on = true
+					Moonlight.chill(g.book)
+				if g.book.moon.on:
+					lit_for += DT
+					Moonlight.burn(g.book,DT)
+				g.fight.care.advance(p,DT)
+				if i%4==0 and not g.book.moon.on and g.book.moon.cold>0:
+					g.book.moon.cold = maxf(0,g.book.moon.cold-1)
+					p.cold = g.book.moon.cold>0
+			shares.append(lit_for/night)
+			gone("Owl")
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Owl")))
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(w.path_for("Owl")+".bak"))
+		print("%s has light for %.0f to %.0f%% of a night" % [kind[0],shares.min()*100,shares.max()*100])
+		check(shares.min()>kind[3] and shares.max()<kind[4],"%s still needs a torch (%s)" % [kind[0],shares])
+
+# What people call out, once each, and only for a light of their own.
+func town():
+	at(23.0)
+	var g = master("Jay")
+	var heard := []
+	var by := func(id: String):
+		w.folk.said.clear()
+		put(g,Residents.PEOPLE[id].place+Vector2(2,0))
+		wait(1.1)
+		return w.folk.said.filter(func(l): return l==[id,Moonlight.DATA.town[id]]).size()
+	g.book.moon.left = 60.0
+	g.book.moon.night = Moonlight.night_of(w.clock.day)
+	for id in Moonlight.DATA.town:
+		check(by.call(id)==0,"%s says nothing about the pool’s" % id)
+	g.book.moon.left = 0.0
+	g.fight.player.spirit = 100
+	act(g,"light","","on")
+	for id in Moonlight.DATA.town:
+		check(by.call(id)==1,"%s remarks on it" % id)
+		check(by.call(id)==0,"%s does so once" % id)
+	gone("Jay")
 
 func cost():
 	at(23.0)
@@ -642,5 +906,48 @@ func solo():
 	check(scene.book.moon.left==0 and not scene.hero.moon.visible and outfit.material_overlay==null,"solo: and then it has gone")
 	scene.lamps.advance(23.0,scene.hero.position,.6)
 	check(scene.lamps.carried.is_empty(),"solo: with its light")
+	await solo_own(scene)
 	scene.queue_free()
 	await process_frame
+
+# Their own, on a key, with the scene's own steps.
+func solo_own(scene):
+	var book = scene.book
+	var p = scene.fight.player
+	var skill: String = Moonlight.LESSON.skill
+	var run_ := func(seconds: float):
+		for i in int(seconds*60):
+			scene._physics_process(1.0/60)
+	book.lessons[skill] = Training.threshold(9)
+	book.materials[skill] = 10
+	book.starts[skill] = 6
+	book.focus = skill
+	book.apply_training()
+	p.spirit = p.spirit_max
+	run_.call(.2)
+	var bar = scene.bar
+	check(bar.layout[5]=="still" and not bar.shown("still") and not scene.hud.lender and not Abilities.listed(scene,"deeds").has("still"),"solo: with nine nothing shows, anywhere")
+	scene.fight.events.clear()
+	bar.number(6,false)
+	check(not book.moon.on and scene.fight.events.is_empty(),"solo: and the key says nothing (%s)" % [scene.fight.events])
+	book.absorb(Training.threshold(10)-book.lessons[skill])
+	run_.call(.2)
+	check(bar.shown("still") and scene.hud.lender and Abilities.listed(scene,"deeds").has("still"),"solo: with ten it is on the sixth key")
+	check(Abilities.title(scene,"still")==Training.called(skill),"solo: called what the lesson is called")
+	bar.number(6,false)
+	check(book.moon.on and p.cold and Abilities.lit(scene,"still"),"solo: which lights it")
+	run_.call(3)
+	check(scene.hero.moon.level==1.0 and absf(scene.hero.moon.reach-8.0)<.1,"solo: on them, eight metres")
+	check(scene.moonlit(scene.motion.point+Vector2(6,0)),"solo: and it is moonlight")
+	bar.number(6,false)
+	run_.call(3)
+	check(not book.moon.on and p.cold and not scene.hero.moon.visible,"solo: and puts it out")
+	scene.clock.hour = 12.0
+	scene.fight.events.clear()
+	bar.number(6,false)
+	check(not book.moon.on and scene.fight.events.any(func(e): return Moonlight.OWN.day in str(e)),"solo: not by day")
+	scene.clock.hour = 23.0
+	bar.number(6,false)
+	p.spirit = 1.0
+	run_.call(3)
+	check(not book.moon.on and p.spirit<.1,"solo: to the last of their Spirit")

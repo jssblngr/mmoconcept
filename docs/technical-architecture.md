@@ -340,7 +340,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
 
-**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of it, so a client knows no more of its own than anybody can see.
+**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of the pool’s light, so a client knows no more of its own than anybody can see.
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 
@@ -351,6 +351,10 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
 
 **The lesson.** `requires: {"moonlit": true}` in teachers.json makes a teacher `hidden` ([services.gd](../game/services.gd)) from whoever has never been in the pool: no refusal, no offers, and no answer that differs from the one to nonsense. `Training.called` turns the word in the saves into the one that is shown. With the lesson the archive is 20, so that an older game leaves such a traveller alone instead of failing on a skill it doesn’t know.
+
+**Their own light.** `moonlight.gd turn` lights it or puts it out, `burn` takes the Spirit each step while it is on, and `pass_by` counts the cold once a second, with the weather. The server does it for guests and `coast.gd` alone in solo play. The one new message is `light`, `on` or `off`, and it is ignored from whoever hasn’t ten ranks. The cold is `player.cold`, which only [care.gd](../game/care.gd) reads. The save’s `moon` has `cold` as well. Whether the light is on is never saved. A client is told `light: [on, cold]` in `view()`, and only once they have it. Others see the same two bytes as of the pool’s light.
+
+**A place on the bar for what is still to come.** `bar.gd coming` holds what isn’t theirs yet and was pushed out of its place. On the day they get it, it takes the first place that looks empty. On a full bar it stays on the Abilities page. In client.cfg it stands behind a `|`. A bar kept before that has none, and so the light counts as still to come there.
 
 **The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
 
