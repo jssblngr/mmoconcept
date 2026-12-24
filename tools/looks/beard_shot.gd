@@ -1,8 +1,8 @@
 extends SceneTree
 # Pictures of beards as the game wears them (game/traveler.gd). Run by beard_shot.sh.
 # jobs {cols, cell, items: [{body, guise: [nine numbers], beard, tint, turn, pitch, wide, up, full, hood, do, at}]}
-# beard and tint: a style and colour put on past the guise. do: run, walk, swing, fall or turn, played for at seconds as in the game,
-# so that the cloak and the beard hang as they would. wide: how many heads across.
+# beard and tint: a style and colour put on past the guise. do: run, walk, swing, fall, turn, look (over his shoulder), nod, lean, drink or
+# draw (a bow), played for at seconds as in the game, so that the cloak and the beard hang as they would. wide: how many heads across.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 
@@ -91,6 +91,17 @@ func go():
 
 func act(s: Node3D,man,what: String,long: float):
 	var step := 1.0/60
+	var manners = null
+	if what in ["look","nod","lean","drink"]:
+		manners = preload("res://voyage/manners.gd").new()
+		s.acting = manners
+		manners.gaze = {"look":Vector3(-6,1.4,-2),"nod":Vector3(0,-2.0,-3.0)}.get(what)
+		manners.lean = .5 if what=="lean" else 0.0
+		if what=="drink":
+			manners.give(s,"mug",1.0)
+			manners.time = 0.0
+	if what=="draw":
+		s.show_bow(true)
 	var speed: float = {"run":4.6,"walk":1.5}.get(what,0.0)*Painted.stature(s.painted)
 	for i in roundi(long/step):
 		if what=="swing":

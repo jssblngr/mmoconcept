@@ -187,7 +187,7 @@ class Beard:
             C[:, 0] = self.c.mid
         self.ribbon(C, N, width * s, strip, both=not middle, **k)
 
-    def body(self, cols=10, rows=5, off=-.0024, shade=.74, top=.026, tile=.052, end=.95):
+    def body(self, cols=10, rows=5, off=-.0024, shade=.74, top=.026, tile=.052, end=.95, low=.72, bare=0.):
         """The dark inside: a closed shape, so that a beard has no holes and shows no neck through it."""
         s = self.s
         t = np.linspace(0, 1, cols)
@@ -207,14 +207,14 @@ class Beard:
             r, m = self.c.at(curve(self.throat, np.array(q)))
             r = r - m * .003 * s
             e = p[-1]
-            low = (e + r) / 2 + DOWN * min(np.linalg.norm(e - r) * .10, .008 * s)
-            for z, g in ((low, .5), (r, 1.)):
+            sag = (e + r) / 2 + DOWN * min(np.linalg.norm(e - r) * .10, .008 * s)
+            for z, g in ((sag, .5), (r, 1.)):
                 V[-1], N[-1] = np.vstack([V[-1], z]), np.vstack([N[-1], unit(DOWN + n[-1] * (1 - g) * .6)])
                 U[-1] = np.vstack([U[-1], self.uv("bed", fold(run[i]), fold(a[-1] / (tile * s) * 2 + g))])
-                S[-1], F[-1] = np.append(S[-1], shade * .72), np.append(F[-1], F[-1][-1])
+                S[-1], F[-1] = np.append(S[-1], shade * low), np.append(F[-1], F[-1][-1])
         k = rows + 3
         T = [q for i in range(cols - 1) for j in range(k - 1) for q in ([i * k + j, i * k + j + 1, (i + 1) * k + j], [i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j])]
-        self.add(np.vstack(V), T, np.vstack(N), np.vstack(U), shade=np.concatenate(S), fade=np.concatenate(F), both=True)
+        self.add(np.vstack(V), T, np.vstack(N), np.vstack(U), shade=np.concatenate(S), fade=np.concatenate(F), both=True, bare=bare)
 
     def under(self, ts=(.42, .57, .71, .84, .96), width=.034, strips=("tuft0", "tuft2"), shade=1., end=1.0):
         """Tufts on what is seen of the inside from the side, from the throat to the end."""
@@ -463,7 +463,7 @@ class Beard:
     # ---- finishing
     soften = .42
 
-    def finish(self, path, hang=(.030, .110), hood=True, lean=.0, dark=.60):
+    def finish(self, path, hang=(.030, .150), hood=True, lean=.0, dark=.60):
         """Shade it, weigh it, carry it to the five faces and write it. hang: how far below the chin it goes over from the head to the chest."""
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
@@ -515,7 +515,8 @@ class Beard:
         faces = [self.carried(V, f, np.where(np.isnan(lie), 1 - k, lie)) for f in range(1, 6)]
         tuck = self.tucked(V) if hood else np.zeros_like(V)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
-        shapes = {"HoodTuck": tuck, **{"Face%d" % f: d for f, d in zip(range(1, 6), faces)}}
+        nod = {"Nod": self.nodded(V, W)} if (k > 0).any() else {}
+        shapes = {"HoodTuck": tuck, **nod, **{"Face%d" % f: d for f, d in zip(range(1, 6), faces)}}
         write(c, V, T, N, U, W, col, shapes, path)
         return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, low=(c.chin[1] - V[:, 1].min()), wide=np.ptp(V[:, 0]))
 
@@ -563,6 +564,29 @@ class Beard:
             if abs(now) < .03 * s and now < want:
                 out[i] += n * (want - now)
         return out - V
+
+    NOD = .42          # as far as a head is ever bent (game/voyage/manners.gd)
+
+    def nodded(self, V, W):
+        """When the head bends down over the chest, a beard that hangs on both would be pressed into it. How far each point comes forward
+        to lie on the chest again, with the head bent by NOD. The game takes as much of it as the head is bent."""
+        c, s = self.c, self.s
+        names = c.cloth["names"]
+        w = W[:, names.index("Head")][:, None]
+        o = np.linalg.inv(c.cloth["bind"].reshape(-1, 4, 4)[names.index("Head")].T)[:3, 3]
+        a = -self.NOD
+        R = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+        bent = w * ((V - o) @ R.T + o) + (1 - w) * V
+        was = c.front(V[:, 0], V[:, 1]) - V[:, 2]          # how far clear of the chest it lies
+        now = c.front(bent[:, 0], bent[:, 1]) - bent[:, 2]
+        want = np.clip(was, -.004 * s, .022 * s) + .004 * s
+        push = np.where(V[:, 1] < c.chin[1] - .012 * s, np.clip(want - now, 0, .09 * s), 0)
+        # Neighbours together, so that no tuft is torn.
+        d, j = cKDTree(V).query(V, k=24)
+        g = np.exp(-(d / (.014 * s)) ** 2)
+        for _ in range(2):
+            push = np.maximum((push[j] * g).sum(1) / g.sum(1), push * .8)
+        return np.stack([np.zeros(len(V)), np.zeros(len(V)), -push], 1)
 
     def tucked(self, V):
         """Under a raised hood the sides draw in, so that it closes over them."""

@@ -133,7 +133,7 @@ def whiskers(b):
 def trimmed(b):
     """Cut close, a finger's breadth, along the whole jaw: it squares the face and leaves its shape to be seen."""
     b.form(hem=line((0, .007), (.4, .006), (.7, .005), (1, .003)), wide=line((0, 1), (.007, .93)), out=line((0, 0), (.007, -.002)), thick=line((0, .0050), (.4, .0045), (.7, .0032), (1, .0012)), curl=.5)
-    b.body(cols=10, rows=4, off=-.0022, shade=.86, end=1.)
+    b.body(cols=10, rows=4, off=-.0022, shade=1.15, end=1., low=.92, bare=.75)
     b.shell(-.0006, shade=.92, start=.002)
     b.shell(.0012, shade=1.05, start=.004, shift=.37, thin=.86)
     row(b, (.10, .24, .38, .52, .66, .80), low=.013, length=.017, width=line((0, .020), (1, .016)), middle="tuft2", off=(-.002, .0002, .0003), segs=2, jitter=.002)
@@ -159,7 +159,7 @@ def long(b):
     lip(b)
     b.fringe()
     moustache(b, size=1.05, long=1.2)
-    return dict(hang=(.045, .120))
+    return dict(hang=(.045, .140))
 
 
 # ---- the Dwarf's own
@@ -207,7 +207,7 @@ def forked(b):
     b.body()
     b.under(ts=(.52, .68, .82, .95))
     # One horn is a bundle: its line, and how each lock lies about it (out to the side, up along it, how far from the cloth).
-    horn = [(.026, .020), (.030, .066), (.040, .112), (.058, .156), (.086, .188), (.122, .200)]
+    horn = [(.024, .006), (.030, .060), (.040, .112), (.058, .156), (.086, .188), (.122, .200)]
     for side, up, clear, wide, strip, shade, long_ in ((.020, .000, .010, .040, "long2", .88, .90), (-.015, .006, .010, .036, "long1", .88, .96), (.013, .004, .020, .040, "long0", .98, .96), (-.007, .002, .023, .040, "long1", 1.02, 1.), (.003, -.006, .031, .038, "long0", 1.08, .98)):
         pts = []
         for i, (x, y) in enumerate(horn):
@@ -261,7 +261,7 @@ def door_knocker(b):
     b.under(ts=(.52, .68, .82, .95))
     start = b.on(.24, b.L[int(.24 * 40)] - .030 * b.s, .001 * b.s)[0]
     off = (b.c.mid - start[0]) / b.s
-    C, L = b.line(start, [(.026, .044), (.034, .092), (.018, .136), (.012 - off, .168)], clear=.020)
+    C, L = b.line(start, [(.020, .044), (.025, .092), (.012, .136), (.012 - off, .168)], clear=.026)
     row(b, (.36, .50, .64, .78, .92), low=.044, length=line((0, .060), (.6, .054), (1, .040)), width=line((0, .030), (.7, .028), (1, .020)), off=(-.003, .002, .005))
     row(b, (.12,), low=.028, length=.040, width=.026, off=(-.003, .002, .003), middle="tuft1")
     b.plait(C, L, .042, 4.5, sway=(.0, .4), taper=(1., .86))

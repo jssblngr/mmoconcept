@@ -207,6 +207,12 @@ their painted ears).
 | --- | --- | --- | --- |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
 
+## Beards
+
+The beards and their pictures in game/art/painted/beards are the project's own, painted and grown by
+tools/looks/beard_*.py from no photograph and no painting. They are fitted to the new faces below, and
+no part of a MakeHuman mesh is in them.
+
 ### New faces · MakeHuman
 
 Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no

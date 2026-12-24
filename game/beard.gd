@@ -111,10 +111,25 @@ const STIFF := 120.0
 const DAMP := 11.0
 const REACH := 0.045
 
+# How far a bent head pulls a beard into the chest, and so how far it has to come forward:
+# a shape made for a head bent by NOD (beard_groom.py nodded()).
+const NOD := 0.42
+
+static func nod(rig: Skeleton3D,beard: MeshInstance3D):
+	var shape := beard.find_blend_shape_by_name("Nod")
+	if shape<0:
+		return
+	var turned := func(name: String) -> Basis:
+		var bone := rig.find_bone(name)
+		return rig.get_bone_global_pose(bone).basis.orthonormalized()*rig.get_bone_global_rest(bone).basis.orthonormalized().inverse()
+	var down: float = -(turned.call("Chest").inverse()*turned.call("Head")).get_euler().x
+	beard.set_blend_shape_value(shape,clampf(down/NOD,0.0,1.2))
+
 static func move(rig: Skeleton3D,travel: Vector2,yaw: float,dt: float):
 	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
 	if beard==null:
 		return
+	nod(rig,beard)
 	var was: Dictionary = beard.get_meta("motion",{})
 	var at := rig.get_bone_global_pose(rig.find_bone("Head"))*Vector3(0,-.05,-.08)
 	if was.is_empty() or dt<=0. or dt>.16 or travel.length()>dt*12.:

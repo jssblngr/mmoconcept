@@ -20,8 +20,14 @@ void vertex() {
 void fragment() {
 	vec4 paint = texture(sheet,UV);
 	float lit = dot(paint.rgb,vec3(.299,.587,.114));
-	float shade = COLOR.r*1.5;
-	float light = mix(1.0,lit/dot(painted,vec3(.299,.587,.114)),detail)*shade;
+	// How many dots of the sheet go into one of the screen, as a power of two. From about as
+	// far as the game is played a beard is a few dozen dots, and only its shape can be read: tufts
+	// and their shadows would be sparks and holes.
+	vec2 span = fwidth(UV)*1024.0;
+	float grain = log2(max(max(span.x,span.y),1.0));
+	float far = smoothstep(2.6,5.0,grain);
+	float shade = mix(COLOR.r*1.5,.98,.55*far);
+	float light = mix(1.0,lit/dot(painted,vec3(.299,.587,.114)),detail*(1.0-.6*far))*shade;
 	float fair = smoothstep(.32,.72,dot(tint,vec3(.299,.587,.114)));
 	light = mix(light,1.0+(light-1.0)*.62,fair);
 	float most = max(tint.r,max(tint.g,tint.b));
@@ -33,8 +39,7 @@ void fragment() {
 	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
-	vec2 span = fwidth(UV)*1024.0;
-	float small = clamp(log2(max(max(span.x,span.y),1.0)),0.0,4.0);
+	float small = clamp(grain,0.0,4.0);
 	ALPHA = clamp(paint.a*COLOR.g*(1.0+.28*small),0.0,1.0);
 	ALPHA_SCISSOR_THRESHOLD = .42;
 	ALPHA_ANTIALIASING_EDGE = .30;

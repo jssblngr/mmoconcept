@@ -460,7 +460,16 @@ func bearded():
 		check(long.get_blend_shape_value(tuck)==0.0,body+": and is out again")
 		for i in 20:
 			actor.pose(Vector2(.09,.0),1/60.,preload("res://player.gd").new())
-		check(long.has_meta("motion") and long.get_meta("motion").off.length()>.001 and long.get_meta("motion").off.length()<=Beard.REACH and long.get_meta("motion").off.z<=.0021,body+": it swings, and not into the chest")
+		var off: Vector3 = long.get_meta("motion",{}).get("off",Vector3.ZERO)
+		check(off.length()>.001 and off.length()<=Beard.REACH+.0001 and off.z<=.0021,"%s: it swings, and not into the chest: %.6f, %.6f" % [body,off.length(),off.z])
+		var bent := long.find_blend_shape_by_name("Nod")
+		check(bent>=0 and long.get_blend_shape_value(bent)<.3,body+": it lies as it was made while the head is up")
+		actor.acting = preload("res://voyage/manners.gd").new()
+		actor.acting.gaze = actor.global_transform*Vector3(0,-2,-3)
+		for i in 60:
+			actor.pose(Vector2.ZERO,1/60.,preload("res://player.gd").new(),false)
+		check(long.get_blend_shape_value(bent)>.6,body+": and comes forward off the chest when it is bent, %.2f" % long.get_blend_shape_value(bent))
+		actor.acting = null
 		var other := Traveler.new()
 		root.add_child(other)
 		other.dress("","","flax")
