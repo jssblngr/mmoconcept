@@ -683,6 +683,44 @@ On his way back to the pier it's the same, the other way round.
 | **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly quit! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
 | **Whoever sweeps the Earth's statue** | "It likes you. It hasn't said so. It's a stone." | "You hardly leave a footprint. It notices that sort of thing." | "Both feet on the floor, please." | "It doesn't mind you. That's more than most get." |
 
+### The words, step by step
+
+*For [the class session's plan](decisions.md#24-december--classes-without-a-lock): each remark once, when it first strikes them, and then it's one of the things they say. You only hear about a side you already lean to. Drafts.*
+
+**Cobb,** who belongs to the Sun and wishes he didn't
+
+| | To a fighter | To a healer |
+| --- | --- | --- |
+| **First** | "Now that's a back for carrying wood." | "You've a bit of colour. Been standing too near that thing?" |
+| **Then** | "That back's got bigger. It's wasted on rats. I've a cartload out there that wants to come in." | "You're glowing. Don't. One of you's enough." *At night:* "You're glowing. Don't. It's the middle of the night." |
+| **Then** | "All those stairs, and you're not even puffing. I used to do that. I was somebody, on those stairs." | "I put my hands out when you came in. Didn't even think. Forty years of fires. They know." |
+| **Last** | "Mind the step. I'm not worried about you. I'm worried about the step." | "You're brighter than it is. I've told it so." |
+
+**Seren,** who belongs to the Moon and is never unkind about it
+
+| | To a fighter | To a healer |
+| --- | --- | --- |
+| **First** | "You land heavily. The shells have moved over." | "You're very bright. Could you be bright over there? You're waking the water." |
+| **Then** | "I heard you at the lanterns. So did the crabs. They've gone." | "The fish think it's morning. Every time you come, they think it's morning." |
+| **Then** | "The tide waited for you to go past. It doesn't do that for people." | "I've turned round, but I'm listening. It's like looking at the sea at noon." |
+| **Last** | "On the rock, please. Not the sand. The sand's been through enough." | "When you leave, it gets dark twice." |
+
+**Marra,** who belongs nowhere and looks at boots
+
+- *Fighter:* "Those boots have stopped running away from things." · "You've worn the toes out, not the heels. That's somebody who goes forward." · "I've put you by the wall. It isn't you. It's the stool."
+- *Healer:* "Mud on the knees. You've been kneeling by somebody." · "Both knees now. Let somebody else fall over for a bit." · "People sit nearer the table you're at. They don't know they do it."
+- *In the middle:* "I can't tell a thing from those boots. Been everywhere, have they?" · "One boot says one thing and the other says another. I like that in a boot."
+- *The Moon:* "Not a mark on my floor. Did you come in by the door?" · "I swept up after you. There wasn't anything."
+
+**Aldous,** who belongs nowhere and watches people cross his bridge
+
+- *Fighter:* "The middle plank said something when you crossed. It doesn't, for most." · "I felt you coming. I was holding the rail." · "I walked behind you, to check. No harm done. But I did walk behind you."
+- *Healer:* "The swallows stayed up when you crossed. They ought to have been in bed." · "I didn't light the lamp till you'd gone. Saved a bit of oil." · "The rail's warm where you had your hand. I've had mine on it all day."
+- *In the middle:* "Same step there and back. You don't see that often." · "Everybody keeps to a side. You walk down the middle."
+- *The Moon:* "I didn't hear you cross. I always hear people cross." · "All these years, and you're the first I've had to count twice."
+
+**The name.** The first to say it doesn't make anything of it. Marra: "Move up, there's a Mauler wants to sit." Then, a while later and somewhere else, Aldous: "Morning, Mauler. ... That's what they said. Isn't it?" The trainer last, and only if asked: "Is that what they're calling you? I didn't tell them."
+
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
 **The first thing the Moon lends** *(being built on `claude/lore-moon`: the way in is Pip's pool)* is light. The creator calls it **moonlight.** It takes about ten ranks with Pip, stands close to the middle and hardly pulls, so a fighter or a healer may commit to it too: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
