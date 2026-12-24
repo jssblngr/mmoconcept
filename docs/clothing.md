@@ -1,6 +1,6 @@
 # Clothing, dyes and equipment
 
-*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/clothing-and-equipment`, not on `main`. **Proposed** waits for an answer.*
+*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/clothing-and-equipment`, not on `main`. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
 
 [What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md)
 
@@ -99,6 +99,8 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
      - *Today:* marsh wisps already lead you on and wait, after dark. They have 9 health, and one in four drops wisplight, which Nib buys for 5 glints. All of that would change.
      - *Proposed:* let cleverness help as well as luck: two people closing in, a wisp cornered against water, a good arrow. Not built. It belongs with whoever has the creatures.
      - *It fits the lore as it stands* (`docs/lore.md` on `claude/lore`): the marsh wisps are lost souls that can be struck and are "very hard to hit even for high level fighter classes", and a person's own wisp can't be struck at all. So nobody can hunt a player. It also means every blue shirt has a lost soul in it, which players may come to think about.
+     - *Who builds it:* the wisp session, on `claude/lore-wisp`. The drop will be far rarer than today's, so no number here counts on it.
+     - *Proposed by the lore session, for the creator to say yes or no to* ("Rare blue" in `docs/lore.md` on `claude/lore`): **a second, patient way** that is found and never told. Woad also holds if the wet cloth hangs in the open for a whole night under a full moon. The two blues look alike, except in a scholar's moonlight. *A snag:* the crafting plan says [never to tie a good to one phase of the moon](crafting/making.md), because somebody who plays at the same hour every evening could wait very long for it.
    - **Then today's cheap blues have to go from the shops:** the Surf boots cost 1 glint, and the sea green starting shirt has blue in it. Whoever has them keeps them.
    - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
    - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.
