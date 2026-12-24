@@ -87,7 +87,7 @@ Hair.move(skeleton, travel, yaw, delta)
 
 It is one spring for the whole head, so it can be skipped for anyone far off. Without it the hair still follows the head and, below the nape, the cape.
 
-**Colours.** `colour` is meant to come from the same lists as the painted hair: `hairs` and `crests` in `data/guises.json` on the mirror's branch. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those two were then cooled, and have not been set side by side again. 0 is `Hair.NATURAL[body]`.
+**Colours.** `colour` is meant to come from the same lists as the painted hair: `hairs` and `crests` in `data/guises.json` on the mirror's branch. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together. 0 is `Hair.NATURAL[body]`.
 
 **The painted shader.** `Hair.scalp()` copies whatever material the figure wears and sets `picture` and `relief` by name, and the map that says what is skin: `mask` for the residents' shader, `look` for the mirror's. If those names change, it needs to know.
 

@@ -310,7 +310,11 @@ class Groom:
                 C = self.at(path[:, 0], path[:, 1]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); pts.append(np.stack([np.interp(even, L / L[-1], C[:, c]) for c in range(3)], 1))
             pts = np.array(pts); near = np.linalg.norm(pts[:, None, :, None] - pts[None, :, None, :], axis=-1).min(3)      # lock, other, along
             near[np.arange(len(pts)), np.arange(len(pts))] = 9; two = np.sort(near, 1)[:, :2].mean(1) if len(pts) > 2 else np.full((len(pts), 24), .03 * s)
-            spans = np.clip(ndimage.gaussian_filter1d(two, 2., axis=1, mode="nearest") * meet, .012 * s, .062 * s)
+            top = .062
+            if len(pts) > 4 and self.full:        # where hair parts to its tie, the next one round is not the nearest: reach it
+                row = np.arange(len(pts)); far = np.maximum(*[np.where(near[row, (row + q) % len(pts)] < .070 * s, near[row, (row + q) % len(pts)], 0) for q in (1, -1)])
+                two = np.where(far > two * 1.45, two + (far - two) * step(.10, .30, even)[None], two); top = .074
+            spans = np.clip(ndimage.gaussian_filter1d(two, 2., axis=1, mode="nearest") * meet, .012 * s, top * s)
         for k, path in enumerate(paths):
             C = self.at(path[:, 0], path[:, 1]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); total = L[-1]
             pick_ = lambda v: v[k] if isinstance(v, (list, np.ndarray)) else v
