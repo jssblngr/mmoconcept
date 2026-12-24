@@ -952,6 +952,7 @@ func step():
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
+				g.book.walks.tread(m.point)
 				if m.map.gates and Toll.watch(g.book):
 					g.changed = true
 					g.dirty = true

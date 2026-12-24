@@ -322,7 +322,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## The way over the lagoon, and the pool on the hill
 
-**Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 58 on its branch. The archive stays as it was, and no tile was changed.
+**Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 57, since 0.64.0. The archive stays as it was, and no tile was changed.
 
 **The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The marker `LagoonSpring` on tile 7_31 means nothing any more and was left, so that nothing had to be baked.
 
@@ -359,6 +359,15 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
 
 **Standing in it.** The pool lies on the grass, and no tile was changed. `pool_view.depth` draws whoever is in it 30 cm lower. `meadow.gd ponds` keeps the grass out.
+
+## Where a traveller has walked
+
+*Not in a version yet.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
+
+- **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
+- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
+- **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
+- **Being put somewhere** (F9, a font) ticks nothing until the next step.
 
 ## 0.62 · The lighthouse, the needs and the coal
 

@@ -1,6 +1,18 @@
-# The Clearing · POC 0.63.0
+# The Clearing · POC 0.64.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.64 · Quiet at the lagoon · 24 December
+
+**Creator direction.** Two things players should find out by themselves, so they stand [on the spoiler page](teachers.md#the-way-over-the-lagoon) and not here. And a beginning of something larger: the world remembers where each traveler has walked.
+
+**On `main` since 24 December, at the creator’s word.** Version `0.64.0`, protocol 57, archive 17, tile check `dc21e5a5193d`. No tile was baked. **Host and players update together.** Saves open as before. A 0.63 game opens a newer save too, and forgets what's new in it when it saves.
+
+- **The two stones at Moonpool do nothing any more.**
+- **Where somebody has walked** is kept with them in squares of 32 m, by the server, or by the solo game in its own save. No message can change it, and nobody is told of it. It's for something that is still being built. [How it works](technical-architecture.md)
+- **Built and tested on Linux.** Not yet tried on a Mac, and the frame rate at the lagoon by night hasn't been measured.
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## The bar on 1 to 6 and the Abilities page · 24 December
 

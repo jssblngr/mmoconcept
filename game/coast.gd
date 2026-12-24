@@ -1048,6 +1048,8 @@ func _physics_process(dt: float):
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
 			persist()
+		if motion.point!=before:
+			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or fight.care.practice_patient:
 			var patient = fight.care.practice_patient

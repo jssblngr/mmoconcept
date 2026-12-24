@@ -1346,7 +1346,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
 
-**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Protocol 58 on the branch `claude/lore-moon`, archive as before. No tile was changed and nothing baked.
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Version 0.64.0, protocol 57, archive as before. No tile was changed and nothing baked.
 
 | Run | What it covers |
 | --- | --- |
@@ -1369,6 +1369,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
 **Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
+**Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
+
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+
+## A wisp's speed, and where you have walked
+
+**Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
+
+| Way | Speed | Tiles | Middle | 99 in 100 under | Longest | Over 33 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chum's Toll to Fort Rostock, 900 m | 19.5 m/s | 14 | 2.7 ms | 6.0 ms | 15 ms | 0 |
+| The same, 350 m | 6.5 m/s | 6 | 2.6 ms | 4.6 ms | 17 ms | 0 |
+| Pebblewick to the north farms, 661 m | 19.5 m/s | 9 | 3.0 ms | 5.8 ms | 62 ms | 1 |
+| The same, 350 m | 6.5 m/s | 3 | 2.9 ms | 5.1 ms | 58 ms | 1 |
+| To Cedarhearth, 483 m | 19.5 m/s | 6 | 3.2 ms | 5.8 ms | 11 ms | 0 |
+| Past the hive's mouth, 404 m | 19.5 m/s | 6 | 3.0 ms | 5.5 ms | 127 ms | 1 |
+| The same, 200 m | 6.5 m/s | 2 | 2.2 ms | 7.2 ms | 141 ms | 1 |
+
+**So three times a runner's speed is no harder on it than a run.** The two hitches come at the same two places at either speed. The one in Pebblewick is not land being loaded: no tile was being made. The one by the hive's mouth comes while that tile is made. Neither is explained yet. `tests/tiles.gd` runs at 24 m/s and finds no tile late: `stream.gd` puts one down at once at 80 m if it has to. **Not measured:** the graphics driver's part, and anything on a Mac.
+
+**Where you have walked** (`tests/walks.gd`, 0 failures): every square of three tiles ticked and only that one; four ways walked in the shared world, against the squares counted beside it; nothing for the fallen or for whoever stands; a changed client trying fourteen verbs, long texts and impossible steering; not in the view, the snapshot or the log; sixteen kinds of spoilt text, and old and spoilt saves that lose nothing else; a restart; solo play and a fresh traveller. Each save takes 0.02 to 0.13 ms longer for somebody who has been everywhere, 9,475 bytes in place of 588.
+
+**Also run with it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, voyage, `life.sh`, `shared.sh`, `online.sh` and `ember.sh`. All but voyage and the last three were run on `main` first as well. Nothing was tried on a Mac.
 
 ## Mending after the fight
 
