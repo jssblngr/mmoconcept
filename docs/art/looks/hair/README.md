@@ -1,6 +1,6 @@
 # Hair and crests
 
-**For the creator's review, 24 December, second round.** Hairstyles for the ten haired travellers and crests for both Thoom. Nothing is chosen in the game yet: the pieces are ready for the barber's mirror to use. Beards are not part of this.
+**For the creator's review, 24 December, second round.** Hairstyles for the ten haired travellers and crests for both Thoom. They can be chosen in the barber's mirror. Beards are not part of this.
 
 Every style on every body, from the front, three-quarter, side, back and above, with the painted figure first:
 
@@ -52,48 +52,35 @@ Nine for each body, seven for the Zo man. The Zo keep their bald crown in every 
 | 33 | Spines | yes | yes |
 | 34 | Swept back | yes | yes |
 
-## For the session that joins it to the saved choice
+## In the barber's mirror
 
-All in [hair.gd](../../../../game/hair.gd). No other game file was changed.
+![The mirror's two pages](mirror.jpg)
+
+Hairstyles and crests are chosen from small pictures in Plash's mirror. There are two pages: hair or crest with its colour, and faces and beards where there are any, then skin, markings and eyes. The arrow keys run on from one page to the next. "Surprise me" picks hair too. A Thoom's crest colour is only shown when there is a crest.
+
+The choice is the third number of the guise ([docs/looks.md](../../../looks.md)). `Guise.offers(body, HAIR)` asks [hair.gd](../../../../game/hair.gd), whose `STYLES` says whom each style fits, so there is one list to keep. A new style needs its line there, its pieces, and new pictures from `tools/looks/hair_portraits.gd`.
 
 ```gdscript
 const Hair = preload("res://hair.gd")
 
-Hair.styles(body)            # [0, 1, 3, …] what the mirror offers this body, in order
-Hair.STYLES[id].title        # its name; .length is short, medium, long or none
-Hair.fitting(body, saved)    # a saved number made safe: itself, or 0 where it is not offered
-Hair.NATURAL[body]           # the hair colour that means "as painted" (tone 0)
+Hair.wear(skeleton, body, style, colour, paint)  # on a painted head. 0 gives the painting back
+Hair.bare(skeleton)                              # the same, by name
+Hair.piece(body, style, colour)                  # only the hair, for a new face with its own skull
+Hair.tuck(skeleton, away)                        # under a hood or a helm
+Hair.move(skeleton, travel, yaw, dt)             # once a frame after the clip, beside the cape
+Hair.styles(body)                                # what this body is offered, 0 first
+Hair.NATURAL[body]                               # the colour that means "as painted"
 ```
 
-**Dressing.** In `traveler.gd` `dress()`, once the figure's own material is on its `Outfit` and before `raise_hood(hood_up)`:
+`guise.gd` `wear()` calls the first. `paint` is what the figure is coloured with, or null for as it came. A painted head with a hairstyle is in two parts with a paint each, so its `material_override` is empty and the colours are on its surfaces. A new face (`face.gd`) takes the painted head away, so `bare()` always comes before one.
 
-```gdscript
-Hair.wear(skeleton, painted, style, colour)   # colour is a plain Color, not a multiplier
-```
+**Not joined yet:** `tuck` and `move` are written and tested but nothing in the game calls them. Until something does, hair pokes through a raised hood and hangs still. The faces session is adding both beside the cape in `traveler.gd`, and hair on the new faces.
 
-It does nothing for 0. Otherwise it swaps in the clean head, copies your dyed material on to the scalp and hangs the piece under the skeleton as `Hair`. Calling it again changes the style or the colour. To go back to 0, dress the figure afresh. Files load when a style is worn and go when nothing wears them.
-
-**Hood and helm.** One line in `raise_hood()`, and `true` after `kit.gd` sets `HoodTuck` for a helm:
-
-```gdscript
-Hair.tuck(skeleton, raised)
-```
-
-**Movement.** Once a frame after the clip is sampled, with the same `travel` and `yaw` that `cape_cloth.advance()` gets:
-
-```gdscript
-Hair.move(skeleton, travel, yaw, delta)
-```
-
-It is one spring for the whole head, so it can be skipped for anyone far off. Without it the hair still follows the head and, below the nape, the cape.
-
-**Colours.** `colour` is meant to come from the same lists as the painted hair: `hairs` and `crests` in `data/guises.json` on the mirror's branch. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together. 0 is `Hair.NATURAL[body]`.
+**Colours.** The hair and crest colours are `hairs` and `crests` in `data/guises.json`, the same as for the painted hair. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together.
 
 **The painted shader.** `Hair.scalp()` copies whatever material the figure wears and sets `picture` and `relief` by name, and the map that says what is skin: `mask` for the residents' shader, `look` for the mirror's. If those names change, it needs to know.
 
-**With one of the new faces on.** A new face brings its own skull, so use only `Hair.piece(body, style, colour)` and leave the bald figure out. `wear()` is for the painted face. The two both swap the `Outfit` mesh, so they must not be used together. The faces are fitted to each body's clean head: please rebuild them if `c`, `line` or `ear` in `hair_heads.py` ever changes.
-
-**The Halflings' clean heads are cut from their levelled faces** (`ae971949`, on the mirror's branch). This branch still has the older, tilted figures, so on it alone a new hairstyle also levels the face. Joining the branches puts that right. To rebuild those two heads, use the levelled files.
+**The clean heads are shared.** Every new face is fitted to its body's `_bald.glb`. If `c`, `line` or `ear` in `hair_heads.py` changes, the faces have to be made again. The Halflings' are cut from their levelled faces.
 
 ## How they are made
 
@@ -134,7 +121,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 1,859 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and nothing has been seen in the running game.
+`godot --headless -s tests/hair.gd` from `game` passes: 1,883 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror and the ship's deck have been seen running, on Linux.
 
 ## Known flaws
 

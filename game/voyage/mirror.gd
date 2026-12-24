@@ -1,7 +1,7 @@
 extends "res://vellum.gd"
 
 # The barber's mirror (0.60): a new traveller sees themselves and chooses their
-# colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
+# hair or crest, colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
 # it with who they are and what they chose before, hears every change, and is
 # told when they are done.
 
@@ -23,12 +23,20 @@ const ACROSS := WIDE-RIGHT-24
 const SWATCH := 30.0
 const GAP := 5.0
 const PORTRAIT := 58.0
+# Two pages, when there is more to choose than one holds. The arrow keys run on
+# from the last of one to the first of the next.
+const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+const TOP := 126.0            # where the choices begin
+const FOOT := TALL-66.0       # and must have ended
+# Pictures of hairstyles are as large as the page has room for.
+const LOCKS := [78.0,70.0,62.0,PORTRAIT,52.0]
 const NEAR_TURN := 2.72
 
 var body := ""
 var guise: Array = []
 var words_said := ""
 var portraits: Texture2D     # one likeness after another, if this body has faces
+var styles: Texture2D        # and one hairstyle or crest after another
 var hover := Vector2(-1,-1)
 var spots := {}              # what is where: Rect2 -> what it does
 var row := 0                 # which choice the arrow keys are on
@@ -84,6 +92,7 @@ func open(who: String,now: Array,said: String):
 	guise = now.duplicate()
 	words_said = said
 	portraits = load(Guise.Face.FACES+body+"_portraits.jpg") if Guise.offers(body,Guise.FACE).size()>1 else null
+	styles = load(Guise.Hair.PIECES+body+"_styles.jpg") if Guise.offers(body,Guise.HAIR).size()>1 else null
 	row = 0
 	turn = NEAR_TURN
 	away = 0.0
@@ -142,7 +151,26 @@ func place_lens():
 # ---------------------------------------------------------------- choosing
 
 func rows() -> Array:
-	return Guise.choices(body)
+	return Guise.choices(body,guise)
+
+# The pages this body needs, each with what is on it.
+func pages() -> Array:
+	var all := rows()
+	return PAGES.map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
+
+func page() -> int:
+	var field: int = rows()[row]
+	return pages().find_custom(func(p): return field in p)
+
+func turn_to(which: int):
+	if which!=page():
+		row = rows().find(pages()[which][0])
+	queue_redraw()
+
+func page_title(which: Array) -> String:
+	if Guise.SKIN in which:
+		return "Skin and eyes"
+	return "Crest" if Guise.people(body)=="thoom" else "Face and hair" if Guise.FACE in which else "Hair"
 
 func choose(field: int,value: int):
 	if guise[field]==value:
@@ -152,6 +180,8 @@ func choose(field: int,value: int):
 
 func settle():
 	sitter.set_guise(guise)
+	# A colour for the crest comes and goes with the crest.
+	row = clampi(row,0,rows().size()-1)
 	changed.emit(guise.duplicate())
 	queue_redraw()
 
@@ -160,13 +190,18 @@ func shift(by: int):
 	var among := Guise.offers(body,field)
 	choose(field,among[posmod(among.find(guise[field])+by,among.size())])
 
-func surprise():
-	guise = Guise.chance(body,dice)
+# Stay on the page they are looking at, whatever the change does to its rows.
+func become(next: Array):
+	var field: int = rows()[row]
+	guise = next
+	row = maxi(rows().find(field),0)
 	settle()
 
+func surprise():
+	become(Guise.chance(body,dice))
+
 func undo():
-	guise = Guise.PLAIN.duplicate()
-	settle()
+	become(Guise.PLAIN.duplicate())
 
 # Any key while it is open comes here first (voyage.gd input).
 func key(code: int):
@@ -206,6 +241,8 @@ func press_at(where: Vector2):
 				row = rows().find(what[0])
 				choose(what[0],what[1])
 				queue_redraw()
+			elif what is int:
+				turn_to(what)
 			else:
 				call(what)
 			return
@@ -225,10 +262,14 @@ func _draw():
 	words("Plash’s mirror",Vector2(24,42),380,25,GOLD)
 	passage(words_said,Vector2(RIGHT,30),ACROSS,15,PAPER,3)
 	draw_glass()
-	var y := 92.0
-	var fields := rows()
-	for i in fields.size():
-		y = draw_choice(fields[i],y,i==row)
+	var all := pages()
+	var here := page()
+	if all.size()>1:
+		draw_tabs(all,here)
+	var y := TOP
+	var picture := lock_size(all[here])
+	for field in all[here]:
+		y = draw_choice(field,y,field==rows()[row],picture)
 	var low := TALL-52
 	button(Rect2(RIGHT,low,170,34),"R","Surprise me","surprise")
 	button(Rect2(RIGHT+180,low,170,34),"","As you came","undo",guise!=Guise.PLAIN)
@@ -261,9 +302,37 @@ func button(rect: Rect2,letter: String,label: String,what: String,live:=true,mai
 		words(letter,Vector2(rect.position.x+4,y),22,12,Color("8f8866"),HORIZONTAL_ALIGNMENT_CENTER)
 	words(label,Vector2(rect.position.x+(14 if letter else 0),y),rect.size.x-(14 if letter else 0),15,PAPER if live else Color("8a8570"),HORIZONTAL_ALIGNMENT_CENTER)
 
+func draw_tabs(all: Array,here: int):
+	var at := RIGHT
+	for i in all.size():
+		var label := page_title(all[i])
+		var rect := Rect2(at,TOP-38,measure(label,15)+30,26)
+		var hot := rect.has_point(hover) and i!=here
+		if i!=here:
+			spots[rect] = i
+		words(label,Vector2(rect.position.x,rect.position.y+18),rect.size.x,15,GOLD if i==here else PAPER if hot else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+		if i==here:
+			draw_rect(Rect2(rect.position.x,rect.end.y-2,rect.size.x,2),GOLD)
+		at = rect.end.x+4
+	draw_rect(Rect2(RIGHT,TOP-12,ACROSS,1),Color("4b553f"))
+
+func lines(field: int,wide: float) -> int:
+	return ceili(Guise.offers(body,field).size()/floorf((ACROSS+GAP)/(wide+GAP)))
+
+# The largest pictures of hairstyles that leave room for the rest of the page.
+func lock_size(fields: Array) -> float:
+	for wide in LOCKS:
+		var low := TOP
+		for field in fields:
+			var one: float = wide if field==Guise.HAIR else PORTRAIT if field==Guise.FACE else SWATCH
+			low += 38+lines(field,one)*(one+GAP)-GAP
+		if low-16<=FOOT:
+			return wide
+	return LOCKS[-1]
+
 # One choice: what it is, what it is now, and everything it could be. Returns
 # where the next begins.
-func draw_choice(field: int,y: float,here: bool) -> float:
+func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
 	var title := Guise.title(body,field)
 	words(title,Vector2(RIGHT,y+12),300,15,GOLD if here else PAPER)
 	var from := RIGHT+measure(title,15)+10
@@ -271,12 +340,15 @@ func draw_choice(field: int,y: float,here: bool) -> float:
 	var peek := false
 	var at := Vector2(RIGHT,y+22)
 	var named := Guise.list_of(body,field).ends_with("patterns")
-	# A face is chosen by its likeness (tools/looks/face_portraits.gd).
-	var likeness: Texture2D = portraits if field==Guise.FACE else null
-	var tall := PORTRAIT if likeness else 28.0 if named else SWATCH
+	# A face or a hairstyle is chosen by its likeness (tools/looks/face_portraits.gd
+	# and hair_portraits.gd).
+	var likeness: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles}.get(field)
+	var tall := picture if field==Guise.HAIR else PORTRAIT if likeness else 28.0 if named else SWATCH
+	var place := -1
 	for value in Guise.offers(body,field):
+		place += 1
 		var label := Guise.named(body,field,value)
-		var wide := PORTRAIT if likeness else measure(label,14)+20 if named else SWATCH
+		var wide := tall if likeness else measure(label,14)+20 if named else SWATCH
 		if at.x+wide>RIGHT+ACROSS:
 			at = Vector2(RIGHT,at.y+maxf(tall,SWATCH)+GAP)
 		var rect := Rect2(at,Vector2(wide,tall))
@@ -289,7 +361,7 @@ func draw_choice(field: int,y: float,here: bool) -> float:
 		if likeness:
 			frame(rect.grow(3 if on or hot else 0),Color("0b1414"),GOLD if on else MUTED if hot else Color("0b1414"))
 			var one := likeness.get_height()
-			draw_texture_rect_region(likeness,rect,Rect2(value*one,0,one,one))
+			draw_texture_rect_region(likeness,rect,Rect2(place*one,0,one,one))
 		elif named:
 			frame(rect,Color("4a3a24") if on else Color("2f473a") if hot else Color("1a2e29"),GOLD if on or hot else Color("4b553f"))
 			words(label,Vector2(rect.position.x,rect.get_center().y+5),wide,14,PAPER,HORIZONTAL_ALIGNMENT_CENTER)

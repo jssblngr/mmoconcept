@@ -1,5 +1,5 @@
-# What a traveller has chosen to look like (0.60): colours, a coat's pattern, a
-# Thoom's markings. Nine small whole numbers in the order of FIELDS, saved and
+# What a traveller has chosen to look like (0.60): a hairstyle or a crest, colours,
+# a coat's pattern, a Thoom's markings. Nine small whole numbers in the order of FIELDS, saved and
 # sent together. 0 is always "as painted", so everyone from before looks as they
 # did. The colours are in data/guises.json. The server asks fits() before it
 # keeps a choice; the picture is painted_guise.gdshader over the masks and
@@ -8,13 +8,13 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Face = preload("res://face.gd")
+const Hair = preload("res://hair.gd")
 const FOLDER := "res://art/painted/"
 const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark"]
 const PLAIN := [0,0,0,0,0,0,0,0,0]
 enum { FACE, SKIN, HAIR, TONE, BEARD, BEARD_TONE, PATTERN, EYES, MARK }
-# Who has a beard to colour, and a crest, as painted.
+# Who has a beard to colour, as painted.
 const BEARDED := ["dwarf_m"]
-const CRESTED := ["thoom_f"]
 static var LISTS: Dictionary = Content.data("guises")
 static var _painted := {}
 static var _made := {}
@@ -38,10 +38,9 @@ static func list_of(body: String,field: int) -> String:
 		# Each body has faces of its own, so nobody takes one along to another.
 		FACE: return "faces_"+body if LISTS.faces.has(body) else ""
 		SKIN: return {"thoom":"hides","fen":"coats"}.get(who,"skins")
-		TONE:
-			if who=="fen" or (who=="thoom" and not body in CRESTED):
-				return ""
-			return "crests" if who=="thoom" else "hairs"
+		# Styles and crests are listed in hair.gd, which knows whom each one fits.
+		HAIR: return "styles" if Hair.styles(body).size()>1 else ""
+		TONE: return {"thoom":"crests","fen":""}.get(who,"hairs")
 		BEARD_TONE: return "hairs" if body in BEARDED else ""
 		PATTERN: return {"thoom":"hide_patterns","fen":"coat_patterns"}.get(who,"")
 		EYES: return "eyes"
@@ -56,17 +55,23 @@ static func offers(body: String,field: int) -> Array:
 		return [0]
 	if field==FACE:
 		return [0]+range(1,LISTS.faces[body].size()+1)
+	if field==HAIR:
+		return Hair.styles(body)
 	var key: String = "tone" if field==BEARD_TONE else FIELDS[field]
 	return [0]+LISTS.offers[people(body)].get(key,[])
 
 # The fields a barber can do something about for this body, as the mirror shows
-# them.
-static func choices(body: String) -> Array:
-	return [FACE,SKIN,PATTERN,MARK,HAIR,TONE,BEARD,BEARD_TONE,EYES].filter(func(field): return offers(body,field).size()>1)
+# them: the head first, then the skin. With a guise, only those that would show on
+# it: a Thoom without a crest has none to colour.
+static func choices(body: String,guise := []) -> Array:
+	return [FACE,HAIR,TONE,BEARD,BEARD_TONE,SKIN,PATTERN,MARK,EYES].filter(func(field):
+		return offers(body,field).size()>1 and (field!=TONE or guise.is_empty() or guise[FACE]>0 or Hair.coloured(body,guise[HAIR])))
 
 static func entry(body: String,field: int,value: int) -> Array:
 	if value>0 and field==FACE:
 		return LISTS.faces[body][value-1]
+	if value>0 and field==HAIR:
+		return [Hair.STYLES[value].title]
 	return LISTS[list_of(body,field)][value-1] if value>0 else []
 
 # As one line of text, because a client's message holds no lists
@@ -109,7 +114,8 @@ static func title(body: String,field: int) -> String:
 	match field:
 		FACE: return "Face"
 		SKIN: return "Coat" if who=="fen" else "Skin"
-		TONE: return "Crest" if who=="thoom" else "Hair"
+		HAIR: return "Crest" if who=="thoom" else "Hair"
+		TONE: return "Crest colour" if who=="thoom" else "Hair colour"
 		BEARD_TONE: return "Beard"
 		PATTERN: return "Markings" if who=="thoom" else "Pattern"
 		EYES: return "Eyes"
@@ -152,7 +158,7 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
 	match field:
 		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
-		TONE: return [plain.call("hair")]
+		TONE: return [Hair.NATURAL[body]] if guise[FACE]==0 and guise[HAIR]>0 or body=="thoom_m" else [plain.call("hair")]
 		BEARD_TONE: return swatch(body,TONE,guise[TONE],guise) if guise[TONE]>0 else [plain.call("beard")]
 		MARK: return [swatch(body,SKIN,guise[SKIN],guise)[0]]
 	return [plain.call("eyes")]
@@ -223,8 +229,16 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	guise = tidy(body,guise)
 	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
+	var paint := material(body,guise)
+	var style: int = guise[HAIR] if guise[FACE]==0 else 0
+	# A new face takes the painted head away, so that goes back first.
+	if style==0:
+		Hair.bare(skeleton)
 	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR]==0)
-	skeleton.get_node("Outfit").material_override = material(body,guise)
+	# With another hairstyle the painted head is in two parts, each with its paint.
+	skeleton.get_node("Outfit").material_override = paint if style==0 else null
+	if style:
+		Hair.wear(skeleton,body,style,Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else Hair.NATURAL[body],paint)
 	# The Fen man's eyes are two glass beads with a picture of their own.
 	for bead in ["Fen_Eye0","Fen_Eye1"]:
 		var eye: MeshInstance3D = skeleton.get_node_or_null(bead)
