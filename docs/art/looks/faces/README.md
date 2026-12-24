@@ -206,6 +206,18 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 **Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. [The Thoom](#the-thoom) have a way of their own.
 
+## The Frosk
+
+![Three kinds of head, beside the painted ones](frosk-rough.jpg)
+
+**Rough shapes to choose a kind of head from, not in the game.** One flat colour each: a common frog's head for a woman, a bullfrog's for a man, and a horned frog's as far from both as it goes. No snout, no teeth, eyes on top of a flat skull, a mouth that runs back past them, pupils lying level.
+
+**Creator decision, 24 December.** On the young Thoom deckhand, whose eyes look two ways: "keep the one male face with the eyes pointing in different directions. I absolutely adore that detail". So one of the Frosk men has it. The rough man wears it already.
+
+- **Men and women, in the bones.** The men are broader and heavier in the jaw, with an eardrum as large as the eye, as male bullfrogs have. The women are finer, with a small eardrum.
+- **The painted bodies carry them.** The webbed hands and feet fit. The same cut and collar are used. The man no longer hangs his head far ahead of him.
+- **Made by** `python3 thoom_frog.py clay`, `game`, then `board`, from [tools/looks](../../../../tools/looks/thoom_frog.py). `game` borrows face numbers 6 and up for the picture. Take those files out again afterwards.
+
 ## The Thoom
 
 **Set aside on 24 December.** All ten were built and tested when the Thoom became the Frosk, a frog people. They aren't for the game. They are kept because the way of building carries over: a head from nothing, the shared layout, hides, markings, eyes, the cut and the collar.
