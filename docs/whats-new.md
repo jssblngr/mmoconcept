@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.58.1 · Woods without a ruler · 24 December 2026
+
+- **The woods no longer end in straight lines** east of the farms and south of South Farms. They thin out into copses and glades.
+- **Orris and Ula tell you the right key** for the map: **M**.
+
 ## 0.58 · The passage to Pebblewick · 23 December 2026
 
 ![At breakfast aboard the Marigold](art/passage/mess.jpg)

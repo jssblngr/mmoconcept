@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.58.0, 23 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.58.1, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.58.1 · Woods without a ruler.** The woods east of the farms and south of South Farms no longer end in straight lines.
 
 **0.58 · The passage to Pebblewick.** You arrive by ship, hooded, and find out who you are on the way over. Fourteen painted travellers replace the old bodies. Blows now sound, bleed and make creatures flinch.
 
@@ -55,11 +57,11 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## Maps
 
-| The world as painted | How far you can walk today |
-| --- | --- |
-| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="390" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="525" alt="Everywhere a traveller can walk, drawn by the game"></a> |
+| The world as painted | The lie of the land | How far you can walk today |
+| --- | --- | --- |
+| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="240" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/penobay-overview.png"><img src="docs/art/penobay-overview.png" width="257" alt="Chart of the whole region with lake sizes and a scale"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="324" alt="Everywhere a traveller can walk, drawn by the game"></a> |
 
-The painting is where the world is going, and isn't to scale. The second is the game itself seen from above: everything bright inside the gold line is open on your first day. [About both, and more maps](docs/world-map.md).
+The painting is where the world is going, and isn't to scale. The chart is, and includes the northern lakes and other country still to be built. The last is the game itself seen from above: everything bright inside the gold line is open on your first day. [About all three, and more maps](docs/world-map.md).
 
 ## Play
 

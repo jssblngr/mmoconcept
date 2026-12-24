@@ -4,7 +4,7 @@
 
 ![The Penobay Reach regional concept map](art/concepts/maps/penobay-reach.png)
 
-[Regional map (labeled)](art/concepts/maps/penobay-reach.png) · [Regional map (clean text-free base)](art/concepts/maps/penobay-reach-unlabeled.jpg) · [Pebblewick village map](art/concepts/maps/pebblewick.jpg) · [Concept gallery](art/concepts/README.md)
+[Regional map (labeled)](art/concepts/maps/penobay-reach.png) · [Regional map (clean text-free base)](art/concepts/maps/penobay-reach-unlabeled.jpg) · [Chart to scale](art/penobay-overview.png) · [Pebblewick village map](art/concepts/maps/pebblewick.jpg) · [Concept gallery](art/concepts/README.md)
 
 ---
 

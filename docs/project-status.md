@@ -1,4 +1,4 @@
-# The Clearing · POC 0.58.0
+# The Clearing · POC 0.58.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." Asked to try it on the tavern first.
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** Still `0.58.0` and protocol 49. Only what a player sees changes, so it plays with any other 0.58.0 and the server needs no update.
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.58.1 from `main` and the same version and protocol. Only what a player sees changes, so it plays with any other 0.58.1 and the server needs no update.
 
 | Noon | Full moon |
 | --- | --- |
@@ -33,6 +33,32 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 **To judge.** Cosy or cramped? Is the dark too dark? Do you miss seeing the street? Should more or less of it show at the doors? If it feels right, the mayor's house and its cellar are next. Ideas for the ship are in the [decisions](decisions.md#inside-the-street-is-hidden).
 
 **Not tested here.** How it feels, and the M1 Air's frame rate. [Why](decisions.md#inside-the-street-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-tavern)
+
+## 0.58.1 · Woods without a ruler · 24 December
+
+**Creator direction.** "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins."
+
+**On `main` for playtest** since 24 December, at the creator's word. Version `0.58.1`, protocol 50, tile check `b6f69e722c06`, archive still 15. **Host and players update together,** because trees block the way. It includes the blows and the passage below. Saves carry forward, and nobody wakes inside a tree.
+
+![Both old lines from above, before and after](art/forest-edges.jpg)
+
+- **Both lines are gone:** east 2688, from the southern woods to the North Road, and north 1728, below South Farms. The woods cross in tongues, draw back into bays, and break up into copses and glades. The other sides of the old land got the same treatment.
+- **The leaf litter follows the trees.** It used to stop short of the line too.
+- **Nothing else moved.** No tree was taken out of the older land, only added. Dens, residents, roads, signposts, lakes and the timber road are as they were.
+- **The land east of North Farms is woodier.** The frontier always had a spruce wood there. Only its eastern edge was showing.
+- **The [travel map](world-map.md) is redrawn,** and every running time on it stayed the same.
+- **Orris and Ula say M for the map.** They still said N, which has put you back aboard the ship since 0.58.
+
+**Mac playtest route (about 6 minutes, solo).** **F3** shows position and frame rate, **K** keeps creatures from hurting you.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
+2. Press **F9** and choose **The Southern Forest**. Walk due north for a minute, past North 1728. Can you tell where the line was?
+3. **F9**, The Southern Forest again. Follow the footpath east, then north to the South Road. It runs along both old lines. Watch the frame rate near (2420, 1730), the busiest of the places that changed.
+4. Cross the road and keep north to (2688, 3300), where the wall of trees was plainest.
+5. Buy a map from Ula, on the shore by the West Pier (four glints), and read what she says. Then press **M**.
+
+**To judge.** Does any edge still look drawn? Is there now too much wood, or too little open ground, east of the farms?
+
+[How it works](technical-architecture.md#048--the-open-frontier) · [Checks](playtesting.md#0581--woods-without-a-ruler)
 
 ## Blows that land · 23 December
 

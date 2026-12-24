@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://uun8ahif5qka" path="res://props/rocks/pitted_boulder.tscn" id="3_r3"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="4_r4"]
 
 [node name="Tile" type="Node3D" unique_id=577017869]
 script = ExtResource("1_r1")
@@ -47,3 +48,8 @@ transform = Transform3D(-0.56999, 0, 1.02828, 0, 1.17569, 0, -1.02828, 0, -0.569
 
 [node name="ShoreRocksA12" type="Node3D" parent="Props" unique_id=431604113 instance=ExtResource("2_r2")]
 transform = Transform3D(1.47957, 0, 0.07754, 0, 1.48160, 0, -0.07754, 0, 1.47957, 39.05, 0.00, -19.44)
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=252367764 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/shrub_b", "trees/oak_a")
+things = PackedFloat32Array(1, 5.3, 0.12, -4.9, 205, 0.93, 0, 16.1, 0.17, -0.7, 239, 1.46)
