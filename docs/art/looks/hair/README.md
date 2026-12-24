@@ -45,6 +45,10 @@ The number is what gets saved. 0 is always the figure exactly as painted. The li
 
 Ten for the Human, Elf, Dwarf and Halfling men, nine for the women, seven for the Zo man. The Zo keep their bald crown in every style but Tight coils and Cornrows.
 
+**One more, that is not in the mirror's row.** The Human man's own curls from his painting are number 2 on his body. They are for the new face made from him, which can come with them (`"faces"` in `STYLES`). His list stays at ten.
+
+![His curls on the new face, beside the painting, then still, running and hooded](curls.jpg)
+
 | | Crest | Thoom man | Thoom woman |
 | --- | --- | --- | --- |
 | 30 | No crest | that is style 0 for him | yes |
@@ -87,9 +91,13 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 
 **Colours.** The hair and crest colours are `hairs` and `crests` in `data/guises.json`, the same as for the painted hair. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together.
 
-**The painted shader.** `Hair.scalp()` copies whatever material the figure wears and sets `picture` and `relief` by name, and the map that says what is skin: `mask` for the residents' shader, `look` for the mirror's. If those names change, it needs to know.
+**Skin colours.** The clean head and the cloth mended under a lifted plait share one picture, so each has a small map beside it that says which is which: `<body>_scalp_look.png` for the mirror's shader and, for the two humans, `<body>_scalp_mask.png` for the residents'. Without them the mended cloth turned the colour of the skin. The Thoom woman's map also holds her skin's light, and she has a scalp picture for each marking, so they run on across the skull.
 
-**The clean heads are shared.** Every new face is fitted to its body's `_bald.glb`. If `c`, `line` or `ear` in `hair_heads.py` changes, the faces have to be made again. The Halflings' are cut from their levelled faces.
+![Every body in pale and dark skin, front and back](skins.jpg)
+
+**The painted shaders.** `Hair.scalp()` copies whatever material the figure wears and sets `picture`, `relief`, `look` or `mask`, and `pattern` by name. If those names change, it needs to know. If a figure's own `_look.png` or a marking changes, run step 1 again for the Thoom woman, whose maps are made from hers.
+
+**The clean heads are shared.** Every new face is fitted to its body's `_bald.glb`. If `c`, `line` or `ear` in `hair_heads.py` changes, the faces have to be made again. `neck` only moves the skin below the hairline: the skull that hair is shaped on stays as it was. The Halflings' are cut from their levelled faces.
 
 ## How they are made
 
@@ -108,7 +116,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 92 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
+| Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
 | Files in the repository | 31 MB |
@@ -121,23 +129,24 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Elf man | 20,027 | 19,369 | 22,816 (+14%) |
 | Elf woman | 19,657 | 20,833 | 24,186 (+23%) |
 | Dwarf man | 20,112 | 19,884 | 23,365 (+16%) |
-| Dwarf woman | 19,194 | 17,224 | 20,503 (+7%) |
-| Halfling man | 19,347 | 12,952 | 16,385 (-15%) |
-| Halfling woman | 19,551 | 12,485 | 15,630 (-20%) |
+| Dwarf woman | 19,194 | 17,687 | 20,966 (+9%) |
+| Halfling man | 19,347 | 13,470 | 16,903 (-13%) |
+| Halfling woman | 19,551 | 13,231 | 16,376 (-16%) |
 | Zo man | 19,502 | 20,432 | 22,812 (+17%) |
 | Zo woman | 19,369 | 21,192 | 23,884 (+23%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 1,952 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,022 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
 - **Long and loose, Loose waves and Bob** are still the weakest, though much better than at first: the light now rolls over the whole head and the ends fall in points. Seen close they are still strips, plainest at the temples and where the Zo man's hair turns over his shoulders.
 - **Tight coils on the elf woman** in her pale colour look like wool. In dark colours they are among the best.
+- **The elves' own ears** stop short in front, where painted hair covered them. Pulled-back styles show it from the side.
 - **Mid-swing,** a sliver of the human woman's folded hood shows through her long hair.
-- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
+- **At the collar** of both elves, the Dwarf woman, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **Thinning on a painted head** has a faint shadow on the bare crown, where the painted man's hair was. New faces do not.
 - **The kerchief** goes under the curls in places.

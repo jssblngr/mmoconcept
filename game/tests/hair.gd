@@ -5,7 +5,9 @@ extends SceneTree
 
 const Hair = preload("res://hair.gd")
 const Painted = preload("res://painted.gd")
+const Guise = preload("res://guise.gd")
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f","zo_m","zo_f","thoom_m","thoom_f"]
+const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
 const MOST := 3500          # Triangles in one piece.
 const FAR := {"short": .30, "medium": .50, "long": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
@@ -56,11 +58,13 @@ func run():
 			var now: AABB = bare.mesh.get_aabb()
 			check(absf(was.position.y-now.position.y)<.01 and absf(was.size.x-now.size.x)<.02,body+" bald stands where it stood")
 			check(now.end.y<was.end.y+.01 and now.end.y>was.end.y-.16*was.size.y,body+" bald is no taller")
+			told(body,bare)
 			print("%-11s painted %5d triangles, bald %5d"%[body,before,triangles(bare.mesh)])
 		var offered := Hair.styles(body)
 		check(offered[0]==0,body+" is offered as painted first")
 		check(offered.size()-1>=4,body+" has a real choice")
-		for style in offered.slice(1):
+		var with_faces := Hair.STYLES.keys().filter(func(id): return body in Hair.STYLES[id].get("faces",[]))
+		for style in offered.slice(1)+with_faces:
 			var name := "%s %s"%[body,Hair.STYLES[style].title]
 			var hair := Hair.piece(body,style,Hair.NATURAL[body])
 			if style==Hair.NO_CREST:
@@ -96,6 +100,8 @@ func catalogue():
 	for style in Hair.STYLES:
 		var entry: Dictionary = Hair.STYLES[style]
 		check(style>0 and entry.title!="" and entry.length in FAR,"style %d is described"%style)
+		for body in entry.get("faces",[]):
+			check(not style in Hair.styles(body) and Hair.fitting(body,style)==style,"%s is not offered %d, but a face may come with it"%[body,style])
 		for body in entry.bodies:
 			check(body in BODIES,"style %d is for a real body"%style)
 			check(Hair.fitting(body,style)==style,"%s may wear %d"%[body,style])
@@ -123,6 +129,45 @@ func whole(mesh: ArrayMesh, name: String):
 		held = held and absf(sum-1.)<.02
 	check(held,name+" is held everywhere")
 	check(arrays[Mesh.ARRAY_COLOR]!=null and arrays[Mesh.ARRAY_COLOR].size()==points,name+" carries its shade")
+
+# The scalp's map says what is skin and what is cloth made good where painted hair
+# was lifted off it. Skin is on the head and neck. Cloth never takes a skin's colour.
+func told(body: String, bare: Dictionary):
+	var guise := Guise.PLAIN.duplicate()
+	guise[Guise.SKIN] = 2
+	var paint: ShaderMaterial = Hair.scalp(Guise.material(body,guise),bare.scalp)
+	var look: Texture2D = paint.get_shader_parameter("look")
+	check(look!=null and look.resource_path==bare.scalp.replace(".jpg","_look.png"),body+" scalp has a map of its own")
+	var map := Image.load_from_file(ProjectSettings.globalize_path(look.resource_path))
+	var arrays: Array = bare.mesh.surface_get_arrays(1)
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var each := bones.size()/uv.size()
+	var cloth := 0
+	var wrong := 0
+	var dark := 0
+	for i in uv.size():
+		var head := 0.0
+		for k in each:
+			var bone: int = bones[i*each+k]
+			if String(bare.skin.get_bind_name(bone)) in ["Head","Neck"]:
+				head += weights[i*each+k]
+		var texel := map.get_pixelv(Vector2i((uv[i]*Vector2(map.get_size())).clamp(Vector2.ZERO,Vector2(map.get_size())-Vector2.ONE)))
+		cloth += int(texel.g<.5)
+		wrong += int(texel.g<.5 and head>.9)
+		dark += int(body.begins_with("thoom") and texel.a<.2)
+	check(wrong==0,"%s: %d places on the head are called cloth" % [body,wrong])
+	check((cloth>20)==(body in MENDED),"%s: %d places are cloth" % [body,cloth])
+	check(dark==0,"%s: %d places on the skull would go black in another skin" % [body,dark])
+	if Guise.PATTERN in Guise.choices(body):
+		for pattern in Guise.offers(body,Guise.PATTERN).slice(1):
+			guise[Guise.PATTERN] = pattern
+			var own: ShaderMaterial = Guise.material(body,guise)
+			var marks: Texture2D = Hair.scalp(own,bare.scalp).get_shader_parameter("pattern")
+			check(marks!=null and marks!=own.get_shader_parameter("pattern"),"%s: marking %d runs on over the skull" % [body,pattern])
+	if ResourceLoader.exists("res://art/painted/"+body+"_mask.png"):
+		check(ResourceLoader.exists(bare.scalp.replace(".jpg","_mask.png")),body+" and one for the residents' colours")
 
 # The spring stays small, settles, and rests while tucked away.
 func swings(rig: Skeleton3D, hair: MeshInstance3D, name: String):

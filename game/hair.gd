@@ -8,14 +8,14 @@ extends RefCounted
 
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
-const SCALP := Color(0,0,1)      # The scalp's mask: all skin.
 const NO_CREST := 30             # The bald figure and nothing on it.
 const CRESTS := 31               # From here on they are crests, painted on a sheet of their own.
 
-# Append only: the number is what is saved.
+# Append only: the number is what is saved. bodies are offered it. faces are bodies
+# that are not, but have a new face that comes with it.
 const STYLES := {
 	1: {"title": "Cropped", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m", "zo_m", "zo_f"]},
-	2: {"title": "Tousled", "length": "short", "bodies": ["dwarf_m", "halfling_m"]},
+	2: {"title": "Tousled", "length": "short", "bodies": ["dwarf_m", "halfling_m"], "faces": ["human_m"]},
 	3: {"title": "Swept back", "length": "short", "bodies": ["human_m", "elf_m", "halfling_m"]},
 	4: {"title": "Shaved sides", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "dwarf_f"]},
 	5: {"title": "Bob", "length": "medium", "bodies": ["human_f", "elf_f", "dwarf_f", "halfling_f"]},
@@ -62,14 +62,16 @@ static func styles(body: String) -> Array:
 			out.append(id)
 	return out
 
-# What a saved choice means on this body: itself, or 0 where it is not offered.
+# What a style means on this body: itself, or 0 where nothing is made for it.
 static func fitting(body: String, style: int) -> int:
-	return style if STYLES.has(style) and body in STYLES[style].bodies else 0
+	var made: Dictionary = STYLES.get(style,{})
+	return style if body in made.get("bodies",[])+made.get("faces",[]) else 0
 
 # The figure with its hair off. mesh and skin replace those of its Outfit. The
-# mesh has two surfaces: the painted figure with its own pictures, and the scalp
-# and ears, which are skin all over (mask SCALP) and have no relief. The Thoom man
-# has nothing to take off: for him this is empty and the figure stays as it is.
+# mesh has two surfaces: the painted figure with its own pictures, and the scalp,
+# the ears and any cloth made good, which have a picture between them, maps that say
+# which is which, and no relief. The Thoom man has nothing to take off: for him this
+# is empty and the figure stays as it is.
 static func bald(body: String) -> Dictionary:
 	if body=="thoom_m":
 		return {}
@@ -162,13 +164,15 @@ static func scalp(own: Material, picture: String) -> Material:
 	elif skin is ShaderMaterial:
 		skin.set_shader_parameter("picture",load(picture))
 		skin.set_shader_parameter("relief",null)
-		# All skin, whichever way this shader is told: the residents' or the mirror's.
-		var told := {"mask": SCALP, "look": Color(0,1,0,0)}
-		for map in told:
+		# Which of it is skin and which is cloth made good under a lifted plait, for
+		# the residents' shader or the mirror's, and a Thoom's markings on the skull.
+		for map in ["mask","look"]:
 			if skin.get_shader_parameter(map)!=null:
-				var all := Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
-				all.fill(told[map])
-				skin.set_shader_parameter(map,ImageTexture.create_from_image(all))
+				skin.set_shader_parameter(map,load(picture.replace(".jpg","_%s.png" % map)))
+		var marks: Texture2D = skin.get_shader_parameter("pattern")
+		if marks:
+			var figure := picture.get_file().trim_suffix("_scalp.jpg")
+			skin.set_shader_parameter("pattern",load(picture.replace(".jpg",marks.resource_path.get_file().trim_prefix(figure))))
 	return keep(key,skin)
 
 # The hair itself, ready to hang under the figure's Skeleton3D, with a material

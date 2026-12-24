@@ -293,7 +293,7 @@ class Groom:
             a, r, _r = self.h.flat(q); r = np.clip(r, 1e-4, .78 * self.size); Q, N2 = self.frame(a, r); last = unit(Q - P); P, N = Q, N2; az, rho = a, r; path.append((az, rho))
         return np.array([[p[0], p[1]] for p in path]).transpose(2, 0, 1)      # lock, step, (az, rho)
 
-    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0.):
+    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0., brow=72):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
         tilt lays each card's one edge over its neighbour, like tiles, so they never cut through."""
         s = self.size
@@ -345,8 +345,8 @@ class Groom:
                         er = float(np.clip(self.line(ea) - rim * s, er - .022 * s, er + .022 * s))
                     if crown is not None and i == 0 and not self.full:      # or along the edge of a bald crown
                         er = float(np.clip((float(self.top_line(ea)) + crown) * s, er - .030 * s, er + .030 * s))
-                    if hold is not None and abs(ea) < 72:      # drawn-back hair never strays over the brow
-                        er = float(min(er, self.line(ea) - hold * s))
+                    if hold is not None and abs(ea) < brow:      # drawn-back hair never strays over the brow, or the ear
+                        er = float(min(er, (self.line(ea) if abs(ea) < 72 else min(self.line(ea + q) for q in (-7, 0, 7))) - hold * s))
                     p = self.at(ea, er) + N[i] * chord[i] if rho[i] > .012 * s else e
                     V.append(p + N[i] * (o_[i] + (pick_(tilt) * a * w[i] / 2 + (1 - a * a) * bulge * w[i]) * rise[i] + curl * t[i] ** 2))
                     U.append(((x + 1 + (pw - 2) * ((-a if flip else a) * .5 + .5)) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (cover[0] + (cover[1] - cover[0]) * t[i])) / SHEET_SIZE)); Q.append(unit(N[i] + B[i] * a * .45)); S.append(t[i])

@@ -45,9 +45,9 @@
 
 		"human_f": ["Poised", "Bright", "Sunny", "Knowing", "Unbowed"],
 
-		"elf_m": [],
+		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless"],
 
-		"elf_f": [],
+		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe"],
 
 		"dwarf_m": [],
 
@@ -57,7 +57,7 @@
 
 		"halfling_f": ["Wry", "Rosy", "Serene", "Kindly", "Bold"],
 
-		"zo_m": [],
+		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty"],
 
 		"zo_f": []
 	},

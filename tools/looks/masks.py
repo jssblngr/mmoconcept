@@ -292,12 +292,26 @@ def make(n):
         skin = np.where((B["head"] < .5) & (B["hand"] < .5) & ~alike, 0, skin)
     if kind == "zo":
         skin = np.where((B["arm"] > .6) & alike & (P[..., 1] > P[hands][:, 1].max() + .10) & (soft @ LIGHT > .2), np.maximum(skin, .999), skin)
+    if n == "human_f":
+        # The sides of her neck are wider than heads.NECK; wool and linen beside them are greyer than skin.
+        yellow = (soft[..., 1] - soft[..., 2]) / np.maximum(soft[..., 0], .05)
+        skin = np.where((away < .085) & (P[..., 1] > 1.42) & (P[..., 1] < 1.60) & alike & (rgb2hsv(soft)[1] > .42) & (yellow > .17)
+            & (soft @ LIGHT > .27) & (hair < .3) & (B["head"] < .95), 1, skin)
     if n in heads.BARE:
-        mixed = traced(m, heads.MIXED[n]) & alike & (light > .3)
+        mixed = traced(m, heads.MIXED.get(n, {})) & alike & (light > .3)
+        # Under the chin, and behind a braid, no view of the whole figure shows the neck; a new head uncovers it.
+        # Her red wool has the hue of skin but less yellow in it, his shirt and plaid have more.
+        yellow = (soft[..., 1] - soft[..., 2]) / np.maximum(soft[..., 0], .05)
+        round_ = np.hypot(P[..., 0] - cx, P[..., 2] - cz)
         if n == "zo_f":
-            # Her red wool has the hue of skin but less yellow in it. The braids hide some of her neck.
-            mixed |= (np.hypot(P[..., 0], P[..., 2] + .01) < .14) & (P[..., 1] > 1.79) & (P[..., 1] < 1.96) & (B["head"] < .95)
-            mixed &= ((soft[..., 1] - soft[..., 2]) / np.maximum(soft[..., 0], .05) > .175) & (light > .3)
+            mixed |= (round_ < .14) & (P[..., 1] > 1.79) & (P[..., 1] < 1.96) & (B["head"] < .95)
+            mixed &= (yellow > .175) & (light > .3)
+            jaw = (np.abs(np.abs(P[..., 0]) - .075) < .022) & (P[..., 1] > 1.855) & (P[..., 1] < 1.91) & (P[..., 2] < .02)
+            hair = np.where(jaw & (soft @ LIGHT > .3) & (yellow > .19), 0, hair)
+        elif n == "zo_m":
+            near = (np.abs(turn - ours) < .032) & (yellow > .19) & (yellow < .295) & (soft @ LIGHT > .27)
+            throat = (P[..., 2] < cz) & (np.abs(P[..., 0]) < .10) & (P[..., 1] > 1.845)
+            mixed |= (round_ < .15) & (throat | (P[..., 1] > 1.905) & (P[..., 0] < .115)) & (P[..., 1] < 1.97) & near
         skin = np.where((traced(m, heads.BARE[n]) | mixed) & (hair < .3), 1, skin)
         skin = np.where(traced(m, heads.CLOTHED[n]) & (B["head"] < .5), 0, skin)
     if kind == "fen":

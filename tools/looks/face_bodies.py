@@ -8,6 +8,8 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
     over    where across the figure the head stands (x), if not where the painted one does
     top     where the cloth of the collar ends, if not 13 cm above scraps
     join    for a neck that meets bare painted skin and no collar: how high they meet, all round (face_join.py)
+    crown   for a people whose crown is bare: how far down from the top the hair begins, all round (hair_heads.py), so that
+            short hairs thin out from it
     swell   how far an even skull may stand out past the hair on its smaller side, if not what suits most (face_skull.py)
     slide   how far an ear may move to meet the hair, if not 12 mm. leaf: long ears (face_ears.py). ear: their place, if the
             hair tools give none
