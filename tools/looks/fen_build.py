@@ -189,9 +189,9 @@ def light(name, samples=24):
     matt(bpy, e, (.05, .05, .05))
     nodes, links = m.node_tree.nodes, m.node_tree.links
     height = np.load(A.CACHE / "groom.npz")["height"]
-    cv2.imwrite(str(A.CACHE / "height.png"), (np.clip(height / 1.5, 0, 1) * 65535).astype(np.uint16))
+    cv2.imwrite(str(A.CACHE / name / "height.png"), (np.clip(height / 1.5, 0, 1) * 65535).astype(np.uint16))
     h = nodes.new("ShaderNodeTexImage")
-    h.image = bpy.data.images.load(str(A.CACHE / "height.png"))
+    h.image = bpy.data.images.load(str(A.CACHE / name / "height.png"))
     h.image.colorspace_settings.name = "Non-Color"
     bump = nodes.new("ShaderNodeBump")
     bump.inputs["Distance"].default_value = .0007

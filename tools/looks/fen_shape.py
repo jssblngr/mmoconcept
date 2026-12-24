@@ -11,6 +11,7 @@ A shape is a list of moves, done in order. Each names a place on the left half; 
                                                   twist: opening to the side; bend: the tip curls out; round: a blunter tip;
                                                   apart, up, back: moved along the skull, centimetres
     ("one", side, move)                           any of these on one side only: 1 the left, -1 the right
+    ("bent", ((height, reach), ...), (out, ...))  pushes the bridge of the nose to one side at each height: broken, and set by nobody
     ("nick", side, how far up the ear, which edge (-1 inner, 1 outer), how wide, how deep)
     ("fold", side, how far up, degrees)           the tip of one ear hangs over
 """
@@ -64,7 +65,7 @@ class Head:
 
     def do(self, moves, side=0):
         for m in moves:
-            getattr(self, m[0])(*m[1:], side=side) if m[0] not in ("one", "nick", "fold") else getattr(self, m[0])(*m[1:])
+            getattr(self, m[0])(*m[1:], side=side) if m[0] not in ("one", "nick", "fold", "bent") else getattr(self, m[0])(*m[1:])
         return self
 
     def one(self, side, move):
@@ -73,7 +74,8 @@ class Head:
     def _out(self, way, side):
         """`out` is away from the middle on both sides."""
         w = np.broadcast_to(np.array(way, float), (len(self.c), 3)).copy()
-        w[:, 0] *= side if side else self.side
+        # The middle line itself goes nowhere sideways, or the chin would get a kink.
+        w[:, 0] *= side if side else np.sign(self.c[:, 0]) * step(np.abs(self.c[:, 0]), .0, 1.5)
         return w
 
     def move(self, at, reach, way, side=0):
@@ -125,7 +127,8 @@ class Head:
     def ears(self, side=0, long=0, wide=0, out=0, ahead=0, twist=0, bend=0, round=0, apart=0, up=0, back=0, tuft=0):
         mid, w, u, n, tall = frame()
         mirror = np.c_[self.side, np.ones((len(self.c), 2))]
-        k = self.ear_(side)
+        # The foot goes half the way, as the skull beside it does; the rest comes in gently, or the foot would crease.
+        k = np.where(self.ear > .54, .55 + .45 * step(self.at, -.12, .40), self.ear) * (1. if not side else self.side == side)
         q = self.c * mirror - mid
         x, h, d = q @ w, q @ u, q @ n
         a = np.clip(h / tall, 0, 1.05)
@@ -146,6 +149,10 @@ class Head:
         v = v + np.array([apart, up, -back])
         old = q
         self.p += ((v - old) * mirror) * k[:, None]
+
+    def bent(self, places, out):
+        for (y, r), x in zip(places, out):
+            self.p[:, 0] += np.exp(-(self.c[:, 0] / 1.9) ** 2 - ((self.c[:, 1] - y) / (r / 2)) ** 2) * step(self.c[:, 2], .5, 2.2) * x
 
     def nick(self, side, up, edge, wide, deep):
         """A bite out of the rim of an ear."""

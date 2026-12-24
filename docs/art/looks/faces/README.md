@@ -85,14 +85,14 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
 | `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
 | `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round green eyes, ears she has not grown into, a sand cat's faint bars |
-| `fen_f_3` | Venerable | From the snow line, past 70 | Hollow temples, a bitten ear, drooping lids, a lynx's tufts, silver smoke gone white at the muzzle |
+| `fen_f_3` | Venerable | From the snow line, past 70 | A low skull with hollow temples, a bitten ear, drooping lids, a loose lip, a lynx's ruff and tufts, silver smoke gone white at the muzzle |
 | `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
 | `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
 | `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
 | `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide yellow eyes, a serval's spots and a cheetah's tear lines |
-| `fen_m_3` | Grim | A mountain guide, past 70 | A snow leopard with a flat broken nose, one ear hanging, grey eyes almost shut |
+| `fen_m_3` | Grim | A mountain guide, past 70 | A massive snow leopard with a short flat broken nose, a bony jaw, one ear hanging, grey eyes almost shut |
 | `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
-| `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long level profile, a dark mask, blue eyes, one brow that knows better |
+| `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long narrow muzzle and chin, blue eyes close together in a dark mask, one brow that knows better |
 
 ## In the game
 
@@ -210,7 +210,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 The files still call them `fen`.
 
-**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`MAN` in [fen_people.py](../../../../tools/looks/fen_people.py)): a square jaw nearly as wide as the cheekbones, a heavy chin and muzzle, a strong brow and a thick neck. At the height of the jaw the men are 13.6 to 18.5 cm wide and the women 9.9 to 13.5. The jaw is 85 to 95% as wide as the cheekbones on the men and 63 to 78% on the women.
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`man()` in [fen_people.py](../../../../tools/looks/fen_people.py)): a wide jaw, a strong chin and brow, and a thick neck. The jaw is then shaped for each: round on Burly, bony on Grim, light and high on Gangly, running down to a long chin on Furtive. At its height the men are 13.2 to 17.9 cm wide, which is 83 to 88% of their cheekbones. Four of the women are 9.9 to 13.4 cm, 63 to 70%. Venerable is wider, 14.5 cm and 81%, because of her ruff.
 
 ![Women and men, at the same scale](fen-pair.jpg)
 
