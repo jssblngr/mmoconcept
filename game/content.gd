@@ -58,9 +58,9 @@ const RANKS := {
 const CLOTH := ["outer","under","third","hands","apron"]
 const HATS := ["straw","cap","felt","circlet"]
 # What their clothes have been through (tools/looks/cloth_masks.py), and whose figure it is painted for.
-const WEAR := {"scars":["zo_m"],"stains":["human_m"],"mends":["human_m","child_m"]}
+const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"]}
 # Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
-const HEADS := {"chum":"human_m","tibb":"child_m"}
+const HEADS := {"chum":"heavy_m","tibb":"child_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -505,8 +505,10 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		person["title"] = c.text(d,"title",where)
 		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
 		if d.get("waiting",false)==true:
-			c.only(d,["title","look","waiting"],where)
+			c.only(d,["title","size","look","waiting"],where)
 			person["look"] = build_look(c,d,where)
+			var large: Array = c.numbers(d,"size",3,where) if d.has("size") else [1,1,1]
+			person["size"] = Vector3(large[0],large[1],large[2]) if large.size()==3 else Vector3.ONE
 			out[id] = person
 			continue
 		# A resident marker on a workshop tile can give the place instead.

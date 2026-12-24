@@ -18,17 +18,20 @@ SKIN = dict(base=(.715, .505, .385), like="human_m_3", hair=(.27, .185, .125), s
 BROWS = dict(like="human_m_2", low=[(1.0, 1.35), (2.1, 1.55), (3.1, 1.72), (4.2, 1.66), (5.0, 1.2)], high=[(1.0, 1.95), (2.1, 2.22), (3.2, 2.34), (4.3, 2.12), (5.4, 1.3)],
              col=(.27, .185, .13), vary=.06, soft=.5, tail=.75)
 HAIR = "553f2d"
+UNWASHED = "46331f"        # the same, dark with grease
 EYES = dict(iris=((.16, .12, .075), (.33, .255, .165)), white=(.75, .69, .62), warm=((16, 22), (21, 28), (19, 27)))
 
 PEOPLE = {
-    # A man you have met. Middling in everything, and he hasn't washed.
+    # A man you have met, getting on for forty. Middling in everything, he sits all day, and he hasn't washed.
     1: person(
-        "Anybody, about 33", "male", FAMILY,
-        {"head/head-fat-incr": .25, "cheek/{}-cheek-volume-incr": .20, "chin/chin-prominent-decr": .15, "nose/nose-width2-incr": .1, "mouth/mouth-upperlip-volume-decr": .15, "eyes/{}-eye-bag-incr": .35, "neck/neck-double-incr": .15, "asym/asym-brown-1-l": .15, "asym/asym-mouth-1-r": .2},
-        {"eye-{}-slit": .22, "mouth-corner-puller": .06}, people=EVERYBODY, age=.10, muscle=.42, weight=.60, drop=.1130, shut=.05, folds="firm", deep=.9,
-        skin=dict(SKIN, blush=.60, stubble=(.185, .130, .098), beard=.90, mottle=.075), brows=dict(BROWS, n=1000, thick=.9, long=.85),
-        stubble=(17000, .25, .8), patchy=1.0, grime=1.0, shadow=.14, fade=1, lid=.45, shine=.35, lash=(.10, .07, .055), glint=-.07, bright=.450,
-        own=dict(tint=HAIR), **EYES),
+        "Anybody, about 38", "male", FAMILY,
+        {"head/head-fat-incr": .55, "head/head-square": .15, "cheek/{}-cheek-volume-incr": .55, "cheek/{}-cheek-trans-down": .2, "chin/chin-width-incr": .35, "chin/chin-prominent-decr": .15,
+         "nose/nose-width2-incr": .15, "nose/nose-volume-incr": .15, "mouth/mouth-upperlip-volume-decr": .3, "eyes/{}-eye-bag-incr": .7, "eyes/{}-eye-eyefold-down": .35, "eyes/{}-eye-corner2-down": .15,
+         "neck/neck-double-incr": .7, "neck/neck-scale-horiz-incr": .35, "asym/asym-brown-1-l": .25, "asym/asym-mouth-1-r": .3},
+        {"eye-{}-slit": .34, "mouth-corner-puller": .03}, people=EVERYBODY, age=.40, muscle=.45, weight=.88, drop=.1165, shut=.05, folds="middle", deep=1.0,
+        skin=dict(SKIN, blush=.85, stubble=(.135, .096, .074), beard=1.05, mottle=.085), brows=dict(BROWS, n=1150, thick=1.0, long=.95),
+        stubble=(30000, .28, .8), patchy=.55, grime=1.35, shadow=.40, fade=1, lid=.6, shine=.45, lash=(.10, .07, .055), glint=-.07, bright=.440,
+        own=dict(tint=UNWASHED), **EYES),
     # His brother, about ten: the same bones, young.
     2: person(
         "His brother, about 10", "male", FAMILY,

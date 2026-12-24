@@ -228,6 +228,8 @@ def brothers(work, bones):
     """What face_build.py left in work: Chum's head as it is, Tibb's on the child's bones, both with small pictures."""
     faces = ART / "faces"
     known = json.loads((work / "folk_m.json").read_text())
+    for one in known.values():         # their hair is their own (hair_brothers.py)
+        one.pop("style", None)
     (faces / "folk_m_1.glb").write_bytes((work / "folk_m_1.glb").read_bytes())
     head(work / "folk_m_2.glb", bones)
     (faces / "folk_m.json").write_text('{\n\t"1": %s\n}\n' % json.dumps(known["1"]))

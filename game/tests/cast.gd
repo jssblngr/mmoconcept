@@ -69,8 +69,8 @@ func who_they_are(aboard: Dictionary):
 				faces[aboard[who].body+str(aboard[who].guise[Guise.FACE])] = who
 		check(faces.size()==9,"nine faces aboard, when they are "+sex)
 
-# Chum and his brother have heads that are theirs alone. Whoever is made and not in the world
-# yet waits in the same list.
+# Chum and his brother have heads that are theirs alone. Barrow's could have been chosen like
+# everybody else's. Whoever is made and not in the world yet waits in one list.
 var waiting := {}
 var brothers := {}
 func who_is_waiting():
@@ -79,7 +79,7 @@ func who_is_waiting():
 		if people[id].has("place") or Residents.PEOPLE.has(id):
 			continue
 		waiting[id] = people[id].look
-	check(waiting.keys()==["chum"],"one waits: %s" % [waiting.keys()])
+	check(waiting.keys()==["chum","carrier"],"Chum and Barrow wait: %s" % [waiting.keys()])
 	for id in ["chum","tibb"]:
 		brothers[id] = people[id].look
 	check(brothers.chum.cloth.get("head","")=="chum" and brothers.tibb.cloth.get("head","")=="tibb","each with a head of his own")
@@ -89,6 +89,12 @@ func who_is_waiting():
 		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
 		check(ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
 	check(brothers.chum.cloth.has("stains") and not brothers.tibb.cloth.has("stains") and brothers.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
+	var barrow: Dictionary = waiting.carrier
+	check(barrow.guise[Guise.FACE]>0 and Guise.tidy(barrow.body,barrow.guise)==barrow.guise,"Barrow could have been chosen at the barber's")
+	for id in Residents.PEOPLE:
+		var other: Dictionary = Residents.PEOPLE[id].look
+		check(barrow.body!=other.body or barrow.guise[Guise.FACE]!=other.guise[Guise.FACE],"Barrow does not share the face of "+id)
+	check(Color(barrow.cloth.outer).v>Color(Residents.PEOPLE.tollkeeper.look.cloth.outer).v+.3,"nobody takes Barrow for Tolliver")
 	# A child is no choice of a traveller's, and no Halfling.
 	var Wardrobe = preload("res://wardrobe.gd")
 	var child: Dictionary = Traveler.Painted.OTHERS.child_m
