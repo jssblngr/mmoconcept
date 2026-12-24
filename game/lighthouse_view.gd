@@ -177,7 +177,8 @@ func advance(dt: float):
 	_time += dt
 	var dark: float = coast.lamps.dark if coast.lamps else 0.0
 	lit = move_toward(lit,smoothstep(DUSK,DUSK+.3,dark),dt*.35)
-	var there: bool = coast.motion.storey==Lighthouse.GALLERY and coast.motion.map.building_at(coast.motion.point)!=null and coast.motion.point.distance_to(centre)<9.0
+	var within: bool = coast.motion.point.distance_to(centre)<Lighthouse.HALF
+	var there: bool = within and coast.motion.storey==Lighthouse.GALLERY
 	var down := 0.0
 	if there:
 		down = Lighthouse.lowered(Lighthouse.GALLERY,coast.motion.point.distance_to(centre))
@@ -190,7 +191,8 @@ func advance(dt: float):
 	beam_look.set_shader_parameter("strength",glare)
 	lens.set_shader_parameter("lamp",lit)
 	lens.set_shader_parameter("lowered",down)
-	glass.visible = down<.98
+	# In the rooms below, the roof over you is lifted off, and the glass with it.
+	glass.visible = down<.98 and (there or not within)
 	for node in [glass.get_node("Fork"),glass.get_node("Tilt").get_child(1)]:
 		node.material_override.set_shader_parameter("lowered",down)
 		if there:

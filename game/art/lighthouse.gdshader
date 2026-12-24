@@ -7,6 +7,7 @@ render_mode cull_back;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform float top = 30.0;       // the outside comes down from here as one steps in
 uniform float reveal = 0.0;
+uniform float inside = 0.0;     // a room keeps some light of its own by day
 uniform float lit = 0.0;        // windows and lamps, 0 by day to 1 at night
 uniform float lowered = 0.0;    // the glass and its cage, out of the way of the view
 uniform vec3 feet = vec3(0.0, -999.0, 0.0);
@@ -122,6 +123,7 @@ void fragment() {
 	float lying = snow_lying(world);
 	if (lying > .05 && kind != 4) colour = mix(colour, snow_color(.75), snow_cover(lying, fine, up.y));
 	ALBEDO = colour * cloud_light(world.xz);
+	EMISSION += colour * inside * .13 * (1. - .85 * lit);
 	ROUGHNESS = rough;
 	SPECULAR = shine;
 }

@@ -142,6 +142,7 @@ func _ready():
 	look = skin()
 	shell.material_override = look
 	inside = skin()
+	inside.set_shader_parameter("inside",1.0)
 	room.material_override = inside
 
 static func skin() -> ShaderMaterial:
@@ -516,6 +517,7 @@ func build_level(level: int) -> ArrayMesh:
 		outside(y)
 		door()
 	if level==GALLERY:
+		below(level)
 		gallery()
 		lantern()
 		stair(level-1)
@@ -524,6 +526,7 @@ func build_level(level: int) -> ArrayMesh:
 	var holes := []
 	if level>0:
 		holes = [stair_hole(level-1),round_hole(WELL[level])]
+		below(level)
 		boards(r+.02,y,holes,[DEAL,DEAL.darkened(.08),DEAL.lightened(.06)] if level!=3 else [Color("8c8378"),Color("968c7f"),Color("837b71")],.34,WOOD,[.0,.0,.9,.35,1.3][level])
 		stair(level-1)
 		mouth(level)
@@ -532,19 +535,32 @@ func build_level(level: int) -> ArrayMesh:
 	[hall,store,home_,glass_room,works][level].call(y,r)
 	return finish_mesh()
 
+# What is seen down the well and the stairs: the floor of the room below, in the
+# dark of it.
+func below(level: int):
+	var y := RISE*(level-1)
+	var r: float = IN[level-1]
+	flat(0,r,y+.02,0,360,[FLAG,DEAL,DEAL,Color("8c8378"),DEAL][level-1].darkened(.55),FLAGS if level==1 else WOOD,1.0,15.0,.05)
+	if level==1:
+		flat(0,2.12,y+.03,0,360,Color("d9cdb2").darkened(.4),PLAIN,1.0,15.0,.03)
+	else:
+		flat(0,WELL[level-1],y+.03,0,360,Color("171310"),PLAIN,1.0,15.0)
+	curve(r,r,y,y+RISE-.3,0,360,LIME.darkened(.6),LIMED,-1.0,15.0)
+
 # The room's wall: high behind, and only a kerb on the side of the viewer.
 func round_wall(level: int,r: float,y: float):
 	var gap := rad_to_deg(asin(DOOR/r)) if level==0 else 0.0
+	var edge := girth(y)+.015
 	for part in [[236.0,436.0,2.75],[180.0+gap,236.0,.5],[76.0,180.0-gap,.5]]:
 		var from: float = part[0]
 		var to: float = part[1]
 		var high: float = part[2]
 		curve(r,r,y,y+high,from,to,LIME,LIMED,-1.0,6.0)
-		flat(r,r+WALL-.02,y+high,from,to,ROCK.lightened(.05),STONE_,1.0,6.0,.05)
-		curve(r+WALL-.02,r+WALL-.02,y,y+high,from,to,LIME,LIMED,1.0,6.0)
+		flat(r,edge,y+high,from,to,ROCK.lightened(.05),STONE_,1.0,6.0,.05)
+		curve(edge,edge,y-.05,y+high,from,to,LIME,LIMED,1.0,6.0)
 	for end in [236.0,76.0]:
 		var side := spot(end+90.0,-1.0 if end>200 else 1.0)
-		var p := [spot(end,r,y+.5),spot(end,r+WALL,y+.5),spot(end,r+WALL,y+2.75),spot(end,r,y+2.75)]
+		var p := [spot(end,r,y+.5),spot(end,edge,y+.5),spot(end,edge,y+2.75),spot(end,r,y+2.75)]
 		if end<200:
 			p.reverse()
 		face(p,[side,side,side,side],[Vector2(0,y),Vector2(WALL,y),Vector2(WALL,y+2.2),Vector2(0,y+2.2)],ROCK,STONE_)
