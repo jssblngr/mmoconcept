@@ -9,7 +9,8 @@
 # cold in degrees (which freezes the lakes as weeks of it would), and wait the
 # seconds stood there before the picture is taken. trail=N has somebody walk
 # past there N times first, and date=N is the day of the month (or else the
-# moon's age tells it).
+# moon's age tells it). wet=.6 makes the ground that wet, and flash=.8 is that
+# much of a flash of lightning.
 extends SceneTree
 
 func _initialize():
@@ -22,6 +23,8 @@ func run():
 	var shots := []
 	var view := -1
 	var walks := 0
+	var wet := -1.0
+	var flash := 0.0
 	var date := 0
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
@@ -30,6 +33,10 @@ func run():
 			root.size = Vector2i(int(arg.trim_prefix("size=").get_slice("x",0)),int(arg.get_slice("x",1)))
 		elif arg.begins_with("view="):
 			view = int(arg.trim_prefix("view="))
+		elif arg.begins_with("wet="):
+			wet = float(arg.trim_prefix("wet="))
+		elif arg.begins_with("flash="):
+			flash = float(arg.trim_prefix("flash="))
 		elif arg.begins_with("trail="):
 			walks = int(arg.trim_prefix("trail="))
 		elif arg.begins_with("date="):
@@ -71,6 +78,10 @@ func run():
 			weather.lay(0)
 			weather.lay(float(shot[6]))
 		weather.tell(clock.day)
+		weather.soak()
+		if wet>=0:
+			weather.wet = wet
+			weather.told += 1
 		scene.skies._begun = false
 		scene.zoom = float(shot[8]) if shot.size()>8 and shot[8] else 18.0
 		scene.book.worn.Left = "torch" if shot.size()>9 and shot[9]=="left" else ""
@@ -98,6 +109,14 @@ func run():
 		scene.stream.update(at,false)
 		for i in 5:
 			await RenderingServer.frame_post_draw
+		if flash>0:
+			# Held at its height: a slow renderer would miss it.
+			scene.set_process(false)
+			scene.skies._bolt = {"age":preload("res://thunder.gd").SWELLS,"far":lerpf(2000.0,200.0,flash)}
+			scene.skies.lightning(0.0,at)
+			scene.light.show_hour(clock.hour)
+			for i in 2:
+				await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(out.path_join(shot[0]+".png"))
 		print("Rendered %s: %s · lies %.1f here, shade %.2f, lift %.2f, stars %.2f, starward %.2f" % [shot[0],weather.describe(),scene.skies.lying,scene.skies.shade,scene.vista.lift,scene.skies.signs.shown,scene.vista.starward])
 	quit(0)

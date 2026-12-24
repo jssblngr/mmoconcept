@@ -35,6 +35,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
+| 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again: longer, brighter, about 5 dB louder, six instead of four. Measured, not yet heard in the game by the creator. |
 
 ## Automated baseline
 
@@ -1444,6 +1445,8 @@ All of that was run again after 0.58.1 was merged in.
 
 **Buds and the thaw, later on 24 December.** 0 failures in the seven gameplay suites, `weather`, landmarks, chunking, system, lagoon, ways, respawn, night, water, outlook, voyage, wild, creatures, landscape, accounts, sharing, select, leaks, wire, felling, forge and moonstone, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before; it caught a rescue that moved whoever asked for a free place, since put right. The last changes to the rescue were followed by a shorter run: the seven, `weather`, ways, hive, lagoon, accounts and wire. Spring was looked at in real renders at four woods, and spruce and pine in midwinter, which keep every needle.
 
+**The warning and its price, later still.** `tests/weather.gd` now plays a whole winter by the northern lakes and checks each thaw second by second: groans 250 s before, cracks 75 s before, never without a thaw after. It walks ashore from the first groan (147 m, bare ice and 40 cm of snow), runs from the cracks, stays on the ice, stays on an island, and checks what each costs. The same through a server's own world. `audio/trace.gd` hears the groans, cracks and the end; `-- ice` runs only that part. Two faults found this way: a bank under 20 cm of snow or more could be too slippery to leave the lake by, and a rescue could choose a shore that was still ice. 0 failures in `weather`, the seven gameplay suites, chunking, landmarks, accounts, sharing, wire, ways, lagoon, hive, water, night, voyage, leaks, system, blows, moonstone, outlook, wild, creatures and respawn, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The replay plays out as before. Run again after 0.59.1 and 0.59.2 were merged in, with their own `stride`, `indoors`, `roofs` and `thunder`. The panel and the ice were seen in a real render. Nobody has heard the new sounds.
+
 **Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
@@ -1453,6 +1456,117 @@ All of that was run again after 0.58.1 was merged in.
 **Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
 
 **Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
+
+## Inside, the outside is hidden
+
+**Change.** From inside a tavern, the mayor's house or the Marigold nothing outside is seen, and daylight falls in at the windows. A sunset before bed aboard, and newcomers land at the world's own hour. [Status](project-status.md#inside-the-outside-is-hidden--24-december) · [How it works](workshop.md#indoors).
+
+### Puddles and summer thunder (0.59.2)
+
+**Linux, Godot 4.7.2, isolated saves, with *Keep running* from `main` merged in.** Version 0.59.2, protocol 53, tile check still `d7baca502e52`.
+
+| Suite | Result |
+| --- | --- |
+| `tests/thunder.gd` (new) | Pass. In 40 made-up summers 265 of 581 storms had thunder, about ten world hours each, and no other season had any. Two people together see the same strikes. No two flashes are within 5.5 seconds, and each brightens once and fades once. The sound comes when it has had time to. Switched off, it thunders and never flashes. None in a cellar, under rock or at sea. Puddles are drawn and stepped in by the same sums, none lie under a roof, and nobody is slowed |
+| The seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, `tools/snow.sh`, accounts, sharing, select, chat, group, draw, smooth, stride | Pass |
+| weather, roofs, indoors, voyage, system, tavern, mayors_house, night, hearths, folk, chunking, content, landscape, water, leaks, outlook, care, doorway, facing, blows, wire, workshop, training, teachers, untraining, creatures, wild, pace, archery, departure, forge, landmarks, lagoon, felling, danger, delivery, signs, identity, raising, satchel, balance, ways, roads, toll, moonstone, muse, granary, hive, hive_fights, fauna_art, hands | Pass |
+
+Before the merge two failed once on a busy machine: `hands` on a limit in microseconds, and one check in `tools/online.sh` that waits for a villager's answer. Both passed when run again.
+
+With thunder let into every season, left out of the message, let into the cellar, strikes let closer together, the switch ignored, roofs ignored and one number of the puddles changed on one side only, the new suite fails on each.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, before and now: the farm road in a storm 887 and 887 ms, the village green in a storm 1,132 and 1,131, and on a clear day 1,105 and 1,093. One more draw call when it is wet.
+
+**Looked at in real renders** (software drawing): the farm road and the village green in rain, half dry, nearly dry, in sun and by moonlight. Lightning by day and night outdoors, in the tavern, the mayor's study and the cellar. The puddles took four tries: none at all, tar, too white in the sun, then this. The first flash turned midnight into noon and is now less than half as strong.
+
+**The sounds have only been measured,** not heard: length, loudness, and that enough of the thunder lies above 100 hertz for a laptop's speakers.
+
+**Needs the Mac.** How thunder and splashes sound, how a flash feels in motion, and the frame rate in a thunderstorm on the farm road.
+
+### Snow and rain stop at a roof (0.59.2)
+
+**Linux, Godot 4.7.2, isolated saves, with 0.59.0 merged in.** The branch then called itself 0.59.1, protocol 52, tile check `d7baca502e52`. A rebake changed 23 of 951 tiles, each with a roof on it.
+
+| Suite | Result |
+| --- | --- |
+| `tests/roofs.gd` (new) | Pass. Dry in all three taverns, a tent, a stall, the gazebo, the mill and the Wickless, and wet a step outside. No wading, prints or doused torch under any. The ground, the snow on things and what falls are told the same boxes. Every prop with room to stand under it is listed or excused |
+| The seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, `tools/snow.sh`, accounts, sharing, select, chat, group, draw, smooth | Pass |
+| indoors, voyage, weather, tavern, mayors_house, night, hearths, folk, leaks, outlook, care, chunking, landscape, content, doorway, facing, blows, workshop, system, wire, water, archery, training, teachers, untraining, creatures, wild, pace, landmarks, lagoon, ways, roads, toll, balance, danger, departure, hands, felling, forge, fishing, moonstone, muse, granary, hive, hive_fights, identity, raising, satchel, signs, delivery, fauna_art | Pass |
+
+With the rule taken out of walking and torches, the snow's own list left empty and one prop unlisted, 10 checks fail in the roofs suite.
+
+**After `main` moved on** (spring buds and the lake rescue), it was merged in and these ran again and passed: the seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, `tools/snow.sh`, weather, roofs, indoors, voyage, workshop, group, accounts, sharing, chunking, content, night, landscape, teachers, wire, tavern and mayors_house.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9).
+
+**A real client and a real server,** again on the merged code: held at 22:30 in a winter storm, and moved on by seven hours. The newcomer woke to the server's hour both times, and in the storm to the same fall of snow.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, 0.59.0 and now: Cedarhearth's street in a snowstorm 1,057 and 1,107 ms, the logging camp 906 and 908, the gazebo in rain 1,135 and 1,088, and on a clear day 1,189 and 1,140. Draw calls differ by one at most. The differences are noise.
+
+**Looked at in real renders** (software drawing): tents, a stall, the sawmill, a watchtower and the Cedarhearth tavern inside, in the doorway, in the street and behind, all in a storm over 30 cm of snow. Pebblewick's tavern and gazebo, the smithy, the lumber mill, the thatched cottage, the archery shelter, a blockhouse and the mouth of the Wickless in summer rain. A stone arch had a neat bare square under it, and was taken off the list. [Before and after](art/indoors/roofs.jpg).
+
+**Needs the Mac.** How the edge of the dry ground looks in motion, and the frame rate in a snowstorm beside the logging camp.
+
+### The mayor's house and the Marigold
+
+**Linux, Godot 4.7.2, isolated saves, on 0.58.1.** The runs of the trial after its merge serve as the "before".
+
+| Suite | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn, tavern, mayors_house, night, hearths, folk, leaks, outlook, care, chunking, landscape, doorway, content, workshop, facing, blows, group, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, accounts, sharing | Pass before and after |
+| system, wire, water, select, chat | Pass after |
+| `tests/indoors.gd` | Pass, with the mayor's house added: the hall closes in as the tavern does, nothing opens on the stairs or in the cellar, each floor has only its own windows, the cellar none, and the garden is put away and brought back |
+| `tests/voyage.gd` | Pass, with the crossing added: no sea from below, the dark lifts by degrees up the stair, the day passes in the hold, the sunset is found from any view, ends by itself or by **E** or **Esc**, and gives everything back. Lanterns at night. No line promises an hour of landing |
+| smooth | Failed once, with one held frame, while other tests kept all four cores busy. It measures real frame timing. Passed twice by itself |
+
+With seven of these rules broken on purpose in a copy, 14 checks fail in the voyage suite and 7 in the indoors one.
+
+**A real client and a real server,** three crossings from bunk to pier: the server's clock held at 22:30, moved on by seven hours, and left alone. The newcomer woke to the server's hour each time, within the seconds that had passed.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, before and after:
+
+| Where | Draw calls | Median frame, ms |
+| --- | --- | --- |
+| Mayor's hall | 147, 68 | 2,084, 2,089 |
+| Cellar | 151, 72 | 2,086, 1,978 |
+| Study | 151, 76 | 2,187, 2,220 |
+| The mess aboard | 210, 213 | 2,209, 2,266 |
+| On deck | 87, 95 | 2,042, 1,910 |
+| At the sunset | new, 169 | new, 1,377 |
+
+Fewer draws come from putting away what stands outside. The times say little here: almost all of each is spent filling the screen in software.
+
+**Looked at in real renders** (software drawing, not the Mac): all three floors of the mayor's house by day and two of them at night, on both stairs and at the door, cabin, mess, barber's and hold, the companion stair step by step, the deck by day, at dusk and at 1:00 in port, the sunset at five moments and from all three views, and the films linked from the status page.
+
+**Found on the way and fixed.**
+- The ship's deck lanterns never lit. The code asked for a value the light does not have.
+- A strip of grass showed over the top of the cellar's far walls.
+- Half way up the companion stair a dim room cut straight to a deck in the sun. Both sides of the change are now dark but for the traveller.
+
+**Needs the Mac.** The [route](project-status.md#inside-the-outside-is-hidden--24-december). Sound was only checked for being asked for, never heard.
+
+### The taverns, first
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn, tavern, mayors_house, night, hearths, folk, leaks, outlook, `tools/life.sh`, `tools/shared.sh` | Pass before and after |
+| `tests/indoors.gd` (new) | Pass. The dark only closes in on the way in, never by more than 6% in a frame at a full run, and holds still for whoever stands in the doorway. Nothing is hidden behind or beside the house. People in the street are hidden, those on the doorstep are not, and nobody talks through a wall. The day outside is unchanged after leaving. With the rule broken on purpose, 16 checks fail |
+| care, chunking, landscape, doorway, voyage, content, workshop, smooth, facing, group | Pass after |
+| `tools/online.sh`, accounts, sharing | Pass after |
+
+The table above is from 0.58.0. After merging 0.58.1 from `main`, all of these suites and `tests/blows.gd` ran again and passed.
+
+**Not run by themselves:** select and chat, which need a server started for them, and the remaining suites. Nothing in networking, accounts or storage changed.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, median frame before and after: street 1,423 and 1,347 ms, doorway 1,275 and 1,276 ms, inside 1,313 and 1,308 ms. Draw calls differ by three at most. The differences are noise. The curtain reads the depth of the whole screen, as the cave's does, and a real graphics chip may feel that where this one doesn't.
+
+**Looked at in real renders** (software drawing, not the Mac), at play zoom: noon, 9, 14, 16 and 19:12, full and new moon, all three views, the closest and widest zoom, a torch in hand, eight steps through the south door, all three taverns, and [a film of walking in and out](art/indoors/walk.mp4).
+
+**Found on the way.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too. Fixed in 0.59.2.
+
+**Needs the Mac.** Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
 
 ## 0.58.1 · Woods without a ruler
 

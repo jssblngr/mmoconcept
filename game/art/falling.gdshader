@@ -12,6 +12,7 @@ uniform float amount = 0.;    // 0 to 1 of the cards
 uniform float flakes = 0.;    // 0 rain, 1 snow
 const vec3 BOX = vec3(46., 24., 46.);
 varying float faint;
+#include "res://art/roofed.gdshaderinc"
 
 void vertex() {
 	vec3 at = VERTEX * BOX + run;
@@ -29,6 +30,8 @@ void vertex() {
 	}
 	vec2 rim = abs(at.xz - middle.xz) / (BOX.xz * .5);
 	faint = (1. - smoothstep(.75, 1., max(rim.x, rim.y))) * step(UV2.x, amount) * mix(.55, 1., own);
+	// Not through a roof, nor out of the air under one.
+	if (faint > 0. && roofed(at, .01) > .5) faint = 0.;
 	if (faint <= 0.) off = vec3(0.);
 	VERTEX = (VIEW_MATRIX * vec4(at + off, 1.)).xyz;
 }

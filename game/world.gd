@@ -555,15 +555,15 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# Whoever is still out on a lake when its ice goes is brought to the shore, from
-# an island in it too. Not in the middle of a fight, if they have dry land.
+# A lake whose ice is going, and whoever is out on it or on an island in it.
 func thawed(g: Guest):
-	var m = g.fight.motion
-	if g.threatened() and not m.adrift():
-		return
-	var line: String = m.thaw()
+	var from: Vector2 = g.fight.motion.point
+	var line := Services.ice(g.book,g.threatened())
 	if line:
 		g.fight.log_event(line)
+	if g.fight.motion.point!=from:
+		interrupt(g)
+		g.changed = true
 		g.dirty = true
 
 # The residents' day: who is near, and who is being spoken to.

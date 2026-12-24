@@ -7,6 +7,7 @@ varying vec3 world;
 varying float up;
 varying float lying;
 #include "res://art/weather.gdshaderinc"
+#include "res://art/roofed.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
@@ -16,7 +17,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (lying < .2) discard;
+	if (lying < .2 || roofed(world, .02) > .5) discard;
 	float rough = cloud_noise(world.xz * 3.1 + world.y * 1.7) * .65 + cloud_noise(world.xz * 11. + 7.) * .35;
 	// A roof holds snow well past the slope the ground would.
 	float cover = smoothstep(0., .5, lying * .16 - rough * .8 + .05) * smoothstep(.30, .62, up + (rough - .5) * .2);

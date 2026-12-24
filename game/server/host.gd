@@ -697,7 +697,7 @@ func enter(s: Session,who: String):
 		s.passenger = newcomer
 		s.gate_tick = world.tick
 		log_line("Aboard %s (%s) #%d" % [who,s.account.name,s.peer])
-		send(s.peer,Protocol.S_VOYAGE,{"name":who,"voyage":newcomer.book.voyage})
+		send(s.peer,Protocol.S_VOYAGE,{"name":who,"voyage":newcomer.book.voyage,"hour":world.clock.hour,"moon":world.clock.moon})
 		return
 	if by_character.size()>=settings.values.max_players:
 		send(s.peer,Protocol.S_NOTICE,["enter","The world is full right now. Try again soon."])
@@ -814,10 +814,10 @@ func _physics_process(_dt):
 	pump_jobs()
 	world.step()
 	poll_admin()
-	if world.tick%WEATHER_EVERY==0 and by_character:
+	if world.tick%WEATHER_EVERY==0:
 		var sky := Protocol.weather_bytes(world.weather)
 		for s in sessions.values():
-			if s.who and reachable(s.peer):
+			if (s.who or s.passenger) and reachable(s.peer):
 				multiplayer.send_bytes(sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
 	if world.tick%TRAILS_EVERY==0:
 		for s in sessions.values():

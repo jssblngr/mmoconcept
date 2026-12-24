@@ -216,6 +216,8 @@ func settings():
 	check(scene.view_index==2,"camera angle")
 	await choose("readout",true)
 	check(scene.debug,"frame rate and position")
+	await choose("lightning",false)
+	check(not scene.skies.flashes,"no flashes of lightning")
 	key(KEY_V)
 	key(KEY_F3)
 	check(scene.view_index==0 and not scene.debug,"and their keys")
@@ -227,16 +229,19 @@ func settings():
 	current_scene = scene
 	scene.set_view(2)
 	scene.set_readout(true)
+	scene.set_lightning(false)
 	scene.set_view(0)
 	scene.view_index = 1
 	scene.debug = false
+	scene.skies.flashes = true
 	scene.recall_settings()
-	check(scene.view_index==0 and scene.debug,"remembered next time")
+	check(scene.view_index==0 and scene.debug and not scene.skies.flashes,"remembered next time")
 	Profile.keep(null,"picture",{"view":77,"readout":"yes"})
 	scene.recall_settings()
 	check(scene.view_index==0 and not scene.debug,"nonsense in the file is ignored")
 	current_scene = null
 	scene.set_readout(false)
+	scene.set_lightning(true)
 	scene.set_view(1)
 	# Sound.
 	var heard = system.sound()

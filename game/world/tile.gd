@@ -28,6 +28,8 @@ func _ready():
 		add_child(preload("res://world/hollow.gd").new())
 	elif tile:
 		add_child(Ground.node(tile.posts,tile.kinds,1.0,key))
+		if tile.data.has("roofs"):
+			preload("res://world/roofs.gd").tell(get_node("Ground").get_child(0).material_override,tile.data.roofs)
 		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
 
 # All nine patches of this tile share one material. Let the local cutaway

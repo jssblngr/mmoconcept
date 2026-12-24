@@ -144,6 +144,7 @@ func passage(c: Conn):
 	await wait(func(): return c.of(Protocol.S_VOYAGE).size()>0)
 	var berth: Dictionary = c.of(Protocol.S_VOYAGE).back()
 	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0,"guise":[0,0,0,0,0,0,0,0,0]},"a new traveler starts at sea")
+	check(berth.get("hour") is float and berth.hour>=0 and berth.hour<24 and berth.get("moon") is float,"and is told the hour ashore, for when they land")
 	await create_timer(.4).timeout
 	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
 	# Neither nobody, nor the hood, nor something else.
@@ -157,6 +158,9 @@ func passage(c: Conn):
 	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
 	check(saved("Ember").voyage.guise.map(func(n): return int(n))==[0,3,0,4,0,0,0,0,0],"with the colours a zo could have, and no others: %s" % [saved("Ember").voyage.guise])
 	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
+	# The pier has the world's weather, so they are told that much aboard.
+	await wait(func(): return c.of(Protocol.S_WEATHER).size()>0,4)
+	check(c.of(Protocol.S_WEATHER).size()>0,"and the weather ashore, before they land")
 	c.json(["land","zo_f","0 3 0 4 0 5 0 2 7"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
 	c.json(["land","elf_m","0 1 0 1 0 0 0 1 0"])
