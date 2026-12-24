@@ -11,13 +11,18 @@ def cut(c, tint, head):
     r, g, b = tint.T
     throat = (abs(c[:, 0] - .001) < .05) & (c[:, 2] < -.03) & (r > .38) & (g / r < .80) & (c[:, 1] > 1.545)
     neck = (c[:, 1] > 1.605) & ((c[:, 0]) ** 2 + (c[:, 2] + .015) ** 2 < .068 ** 2) & (r > .42)
-    tail = (c[:, 2] > .055) & (abs(c[:, 0] - .015) < .075) & (c[:, 1] > 1.40) & (r > .42) & (g / r > .70)
+    tail = (c[:, 2] > .055) & (abs(c[:, 0] - .015) < .075) & (c[:, 1] > 1.36) & (r > .38) & (g / r > .70)
     return (c[:, 1] > 1.668) | throat | neck | tail
 
 
 def mended(c, tint):
     """Where the painted plait was one piece with the cloak, and the hair tools' cloth is worn instead."""
     return (c[:, 1] < 1.655) & (c[:, 2] > .028)
+
+
+def spoilt(c, tint):
+    """The painted cloth that goes there. Beside the plait it is still good, and stays over the new."""
+    return mended(c, tint) & ((abs(c[:, 0] - .014) < .024) | (c[:, 1] > 1.60))
 
 
 BODY = dict(
@@ -27,7 +32,7 @@ BODY = dict(
     over=.0,
     rest={"Chest": (0, 1.14123, .00287), "Head": (0, 1.64562, .02337)},
     cut=cut,
-    mended=mended,
+    mended=(mended, spoilt),
     fold=dict(turns=(84, 276), low=1.602, top=1.655, out=.010, wool=(1, (-.055, -.005), (1.14, 1.21))),
     scraps=1.60,
     tall=1.88,
@@ -61,15 +66,15 @@ PEOPLE = {
     # Of West African forebears, twenty or so, long as a heron, with a smile that arrives before he does.
     2: person(
         "Of African forebears, about 20",
-        "male", KIND, {"head/head-oval": .6, "head/head-scale-vert-incr": .2, "cheek/{}-cheek-bones-incr": .85, "cheek/{}-cheek-volume-decr": .1, "chin/chin-prominent-incr": .45, "chin/chin-width-decr": .1, "chin/chin-bones-incr": .35,
+        "male", KIND, {"head/head-oval": .6, "head/head-scale-vert-incr": .2, "cheek/{}-cheek-bones-incr": .85, "cheek/{}-cheek-volume-decr": .1, "chin/chin-prominent-incr": .45, "chin/chin-width-incr": .35, "chin/chin-bones-incr": .75,
                  "nose/nose-width1-decr": .4, "nose/nose-width2-decr": .2, "nose/nose-point-up": .25, "nose/nose-trans-forward": .2, "nose/nose-scale-vert-incr": .1,
-                 "eyes/{}-eye-scale-incr": .55, "eyes/{}-eye-corner2-up": .35, "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .45,
+                 "eyes/{}-eye-scale-incr": .35, "eyes/{}-eye-corner2-up": .35, "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .45,
                  "asym/asym-brown-1-l": .3, "asym/asym-mouth-1-r": .35, "asym/asym-nose-2-l": .3, "asym/asym-eye-3-l": .25},
-        {"mouth-corner-puller": .95, "eye-{}-slit": .10, "eyebrows-{}-up": .2},
-        MEET + [((3.6, -2.8, .7), 1.7, (.06, .22, .28)), ((0, 1.6, 2.4), 1.6, (0, -.10, .10)), ((4.7, -7.0, -1.6), 2.0, (-.3, 0, 0))],
+        {"mouth-corner-puller": .85, "eye-{}-slit": .10, "eyebrows-{}-up": .2},
+        MEET + [((3.6, -2.8, .7), 1.7, (.06, .22, .28)), ((0, 1.6, 2.4), 1.6, (0, -.10, .10)), ((4.7, -7.0, -1.6), 2.0, (.05, 0, 0))],
         people={"african": 1.0}, age=.0, muscle=.55, weight=.36, drop=.1130, shut=.045, folds="young", deep=1.7, dusk=True,
         skin=dict(base=(.335, .205, .145), like="human_m_1", stubble=(.09, .065, .055), beard=.5, mottle=.04, upper=(.27, .14, .12), lower=(.40, .205, .175), wet=(.47, .235, .205)),
-        brows=dict(like="human_m_1", n=900, thick=.8), stubble=(3500, .10, 1.2), shadow=.10,
+        brows=dict(like="human_m_1", n=1050, thick=1.15, up=-.1), stubble=(6000, .12, 1.2), shadow=.26,
         lash=(.04, .028, .024), iris=((.14, .075, .04), (.34, .18, .09)), white=(.76, .69, .62), glint=-.06, bright=.315, warm=WARM["dark"], own=dict(style=11, tint="1d1614")),
     # Of East Asian forebears and very old: spare, dry, clear-eyed, and quite aware of what you are up to.
     3: person(
@@ -111,6 +116,6 @@ PEOPLE = {
         [([(2.15, 1.9), (2.6, 2.6), (2.95, 3.4)], .03, .06)],
         people={"caucasian": 1.0}, age=.22, muscle=.75, weight=.42, drop=.1130, shut=.055, folds="firm", deep=1.35,
         skin=dict(base=(.845, .64, .525), like="human_m_3", blush=.95, hair=(.55, .27, .13), scalp=.5, stubble=(.60, .34, .19), beard=.6, crease=(.70, .48, .41), upper=(.64, .38, .33), lower=(.70, .43, .38), mottle=.05),
-        freckles=.55, brows=dict(like="human_m_2", col=(.42, .22, .115), vary=.07, n=1050, soft=.5, thick=1.05, up=-.15, long=.75), stubble=(6500, .15, .3), shadow=.10,
+        freckles=.42, brows=dict(like="human_m_2", col=(.42, .22, .115), vary=.07, n=1050, soft=.5, thick=1.05, up=-.15, long=.75), stubble=(6500, .15, .3), shadow=.10,
         lash=(.28, .15, .09), iris=((.14, .20, .24), (.42, .54, .60)), white=(.78, .72, .66), glint=-.07, bright=.515, warm=WARM["fair"], own=dict(style=4, tint="8a4420")),
 }

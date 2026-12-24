@@ -88,15 +88,15 @@ PEOPLE = {
     # Older than the harbour wall. Spare and lined, from hot stony country, with eyes as clear as a child's.
     4: person(
         "From stony country, past 80",
-        "female", KIND, {"head/head-oval": .45, "head/head-age-incr": .1, "head/head-fat-decr": .35, "eyebrows/eyebrows-trans-backward": .5, "eyebrows/eyebrows-trans-up": .3, "cheek/{}-cheek-bones-incr": 1.0, "cheek/{}-cheek-volume-decr": .3, "cheek/{}-cheek-inner-decr": .2, "chin/chin-prominent-incr": .45, "chin/chin-width-decr": .55, "chin/chin-triangle": .3, "chin/chin-height-decr": .25,
-                   "nose/nose-scale-vert-decr": .15, "nose/nose-hump-incr": .25, "nose/nose-width2-decr": .3, "nose/nose-width3-decr": .4, "nose/nose-volume-decr": .3, "nose/nose-point-width-decr": .3, "nose/nose-scale-depth-decr": .1,
+        "female", KIND, {"head/head-oval": .45, "head/head-age-incr": .1, "head/head-fat-decr": .35, "eyebrows/eyebrows-trans-backward": .5, "eyebrows/eyebrows-trans-up": .3, "cheek/{}-cheek-bones-incr": 1.0, "cheek/{}-cheek-volume-decr": .3, "cheek/{}-cheek-inner-decr": .2, "chin/chin-prominent-incr": .45, "chin/chin-width-decr": .8, "chin/chin-triangle": .3, "chin/chin-height-decr": .25,
+                   "nose/nose-scale-vert-decr": .15, "nose/nose-hump-incr": .25, "nose/nose-width2-decr": .3, "nose/nose-width3-decr": .4, "nose/nose-volume-decr": .3, "nose/nose-point-width-decr": .65, "nose/nose-scale-depth-decr": .1,
                    "eyes/{}-eye-scale-incr": .8, "eyes/{}-eye-trans-out": .2, "eyes/{}-eye-eyefold-down": .15, "eyes/{}-eye-bag-incr": .2, "mouth/mouth-upperlip-volume-incr": .1, "mouth/mouth-lowerlip-volume-incr": .2, "mouth/mouth-cupidsbow-incr": .3, "mouth/mouth-scale-horiz-incr": .1,
                    "asym/asym-brown-1-l": .35, "asym/asym-mouth-1-r": .35, "asym/asym-nose-2-l": .3, "asym/asym-eye-3-l": .3},
         {"mouth-corner-puller": .62, "eye-{}-slit": .05},
         NAPE + [((3.6, -2.8, .7), 1.5, (.04, .14, .2)), ((4.6, -5.8, -.6), 1.7, (-.3, 0, -.2)), ((4.7, -7.4, -1.6), 1.9, (-.35, 0, 0))],
-        people={"caucasian": 1.0}, age=.82, muscle=.42, weight=.36, drop=.1070, shut=.055, folds="old", deep=.36, spots=.45, hoary=True, slim=.94,
-        skin=dict(base=(.735, .52, .385), jaw=(0.702, 0.497, 0.368), like="human_m_3", blush=.85, hair=(.86, .84, .80), scalp=.12, stubble=(.84, .82, .78), crease=(.66, .47, .39), upper=(.56, .33, .28), lower=(.64, .39, .33), wet=(.66, .35, .31), mottle=.06),
-        brows=dict(like="human_m_2", col=(.46, .42, .38), vary=.10, n=620, thick=.5, up=.08, soft=.3, long=.7), lashes=.9,
+        people={"caucasian": 1.0}, age=.78, muscle=.42, weight=.36, drop=.1070, shut=.055, folds="old", deep=.32, spots=.45, hoary=True, slim=.94,
+        skin=dict(base=(.735, .52, .385), jaw=(0.702, 0.497, 0.368), like="human_m_3", blush=.85, hair=(.86, .84, .80), scalp=.12, stubble=(.84, .82, .78), crease=(.66, .47, .39), upper=(.56, .33, .28), lower=(.64, .39, .33), wet=(.66, .35, .31), mottle=.04),
+        brows=dict(like="human_m_2", col=(.46, .42, .38), vary=.10, n=560, thick=.42, up=.08, soft=.3, long=.7), lashes=1.35,
         lash=(.18, .13, .11), iris=((.24, .20, .10), (.60, .50, .26)), white=(.80, .76, .69), glint=-.09, bright=.47, warm=WARM["tan"], own=dict(style=12, tint="a5a099")),
     # Of South Asian forebears, twenty-five or so: the roundest cheeks an Elf ever had, and all of it laughing.
     5: person(

@@ -45,14 +45,17 @@
      was = json.loads((M.CACHE / name / "was.json").read_text())
 --- a/tools/looks/face_bodies.py
 +++ b/tools/looks/face_bodies.py
-@@ -13,6 +13,7 @@
+@@ -13,7 +13,9 @@
              hair tools give none
      chin    true if it hangs far out over a high collar, so that the neck does not pull it in
      flesh   which kept triangles are bare skin and no collar, so that the new neck may stand out past them (face_cut.py)
+-    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
 +    fold    the inner fold of the cloak at the nape, where the painted tail left a gap (face_fold.py)
-     mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
++    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py), or a pair:
++            that, and which painted cloth goes
      rest    where the figure's two bones rest
      cut     which triangles of the painted figure are its old head (face_cut.py), and scraps, the height above which
+             a loose piece of cloth goes too
 --- a/tools/looks/face_board.py
 +++ b/tools/looks/face_board.py
 @@ -67,7 +67,7 @@
@@ -64,6 +67,24 @@
      rows = [("On the full body, standing", row(turn=200, full=True)), ("Running", row(turn=215, full=True, clip="Run", at=.2)),
              ("Swinging", row(turn=215, wide=2.2, up=.2, clip="Swing", at=.35)), ("With the painted hood raised", row(turn=195, hood=True, wide=1.7))]
      for z in (18, 11):
+--- a/tools/looks/face_cut.py
++++ b/tools/looks/face_cut.py
+@@ -82,12 +82,13 @@
+     painted figure they took from there, and where their cloth lies, as dots in the scalp's picture for face.gd."""
+     from scipy.spatial import cKDTree
+     from face_glb import surfaces
++    lay, take = where if isinstance(where, tuple) else (where, where)       # the new cloth may lie under a little of the old
+     left, new = surfaces(A / "hair" / (body + "_bald.glb"))[:2]
+     c = p[tris].mean(1)
+     far = cKDTree(left[0][left[1]].mean(1)).query(c)[0]
+     tint = colours(cv2.imread(str(A / "hair" / (body + "_scalp.jpg")))[..., ::-1] / 255, new[2][new[1]])
+-    dots(A / "faces" / (body + "_back_cut.png"), new[2][new[1]].mean(1), where(new[0][new[1]].mean(1), tint))
+-    return (far > .0004) & where(c, colours(pic(body), uv[tris]))
++    dots(A / "faces" / (body + "_back_cut.png"), new[2][new[1]].mean(1), lay(new[0][new[1]].mean(1), tint))
++    return (far > .0004) & take(c, colours(pic(body), uv[tris]))
+ 
+ 
+ def dots(path, uv, gone):
 --- /dev/null	2026-12-23 02:54:28.903357460 +0000
 +++ b/tools/looks/face_fold.py
 @@ -0,0 +1,78 @@

@@ -7,8 +7,8 @@
 | Human man | 5, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
-| Elf woman | 1, for review; four more being built | [Head](elf_f.jpg) · [Hood and movement](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
-| Elf man | Five being built | |
+| Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
+| Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
@@ -18,6 +18,8 @@
 ![The Dwarf women](dwarf_f.jpg)
 
 ![The Elf women](elf_f.jpg)
+
+![The Elf men](elf_m.jpg)
 
 ## Who they are
 
@@ -51,8 +53,8 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 | `elf_f_4` | Ageless | From hot stony country, past 80 | Lined by smiling, very clear hazel eyes, a silver plait crown |
 | `elf_f_5` | Blithe | Of South Asian forebears, about 25 | The roundest cheeks and the widest smile of the ten, strong dark brows, two plaits |
 | `elf_m_1` | Aloof | The man of the painting | Straight dark brows, long jaw, grey-green eyes, a look that hasn't decided about you, silver tail |
-| `elf_m_2` | Sunny | Of African forebears, about 20 | Very dark, long-faced, a smile that arrives before he does, black locs |
-| `elf_m_3` | Shrewd | Of East Asian forebears, past 80 | Spare and dry, deep folds, one brow raised, a silver topknot |
+| `elf_m_2` | Sunny | Of African forebears, about 20 | Square-jawed, full lips, a smile that arrives before he does, black locs |
+| `elf_m_3` | Shrewd | Of East Asian forebears, past 80 | Spare and dry, deep folds, heavy lids over dark eyes, a silver topknot |
 | `elf_m_4` | Patient | Of South Asian forebears, about 50 | Broader than most Elves, a big curved nose, heavy brows, dark waves going grey |
 | `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
 
