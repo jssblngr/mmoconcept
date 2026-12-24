@@ -1118,7 +1118,7 @@ The plan, open to change:
 | 4,800 | 11 ms |
 
 - **It doesn't hold yet.** Every step looks at every resident to see whether somebody is near ([folk.gd](../game/folk.gd)), and all 48 bodies are made at the start, wherever you are, in about 0.6 s and 61 MB ([neighbors.gd](../game/neighbors.gd)). That is little today, and grows with every person we add.
-- **To do, before the carrier:** ask only about residents near a traveller, and make a body when somebody comes near, a little at a time so that nothing stutters. It waits for the residents' new looks and for the wanderer at Chum's, which change the same two files.
+- **To do, before the carrier:** ask only about residents near a traveller, and make a body when somebody comes near, a little at a time so that nothing stutters. It waits for the residents' new looks and for the wanderer at Chum's, which change the same two files. The stutter session leaves both files to this work. Its tiles already use up to 2.5 ms of a frame (`SPARE` in stream.gd), so bodies must not be made in the same frames.
 - **For anything new:** what it does while nobody is near should be nothing, or something that can be worked out from the clock when somebody comes.
 
 ## 24 December · Earth, Sun and Moon
