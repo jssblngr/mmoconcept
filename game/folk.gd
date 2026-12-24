@@ -38,8 +38,6 @@ const ASIDE := 4.0          # metres a stray stop keeps from other residents
 const GATEWAY := 9.0        # and from a gate
 const BERTH := 1.0          # metres between two people passing
 const UNSEEN := 45.0        # nobody strays into sight out of nowhere
-const AGAIN := 420.0        # seconds before the same talk is overheard again
-const EMPTY := 30.0         # seconds with nobody near before a place counts as empty
 const BAFFLED := 6.0        # seconds without getting nearer before another way is sought
 const AWAY := Vector2(-100000,-100000)
 
@@ -58,7 +56,6 @@ class Life:
 	var pause := 0.0
 	var seated := 0.0            # seconds left sitting down
 	var quiet := 20.0            # until they may next speak aloud unasked
-	var away := 0.0              # seconds since anybody was near enough to matter
 	var recent := []             # what they last muttered (voices.gd aside)
 	var goal := Vector2.INF      # where in the end, for one who strays
 	var stroll := 0.0            # seconds of walking until they next stop for no reason
@@ -82,11 +79,9 @@ var weather
 var said := []
 var search = null
 var seekers: Array[String] = []
-var empty := 0.0             # seconds since anybody was in the world at all
 # Ways found once between two spots, for those who stray: they go to the same
 # places for ever, and looking for a long way costs far more than walking it.
 var ways := {}
-var told := {}               # how a talk began -> seconds until it may come again
 var _script := []             # lines of an exchange still to come: [delay, id, line]
 
 func _init(map):
@@ -208,16 +203,6 @@ func choose(life: Life) -> String:
 func step(dt: float,hour: float,people: Array,held: Dictionary):
 	if not active:
 		return
-	if people.is_empty():
-		# Nobody to see any of it. The day is caught up with when somebody comes.
-		empty += dt
-		if empty>EMPTY:
-			return
-	elif empty>EMPTY:
-		empty = 0.0
-		catch_up(hour,people)
-	else:
-		empty = 0.0
 	var changed := false
 	for life in lives.values():
 		var person: Dictionary = life.person
@@ -230,8 +215,9 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			nearest = minf(nearest,p.distance_squared_to(person.place))
 		var due := entry(life,hour)
 		if nearest>WATCHED*WATCHED:
-			life.away += dt
-			if due!=life.hour_entry or life.path or life.id in seekers:
+			if life.hour_entry>=0 and strays(life):
+				life.rest -= dt
+			if due!=life.hour_entry or life.path or life.id in seekers or life.rest<0 and strays(life):
 				seekers.erase(life.id)
 				if search and search.id==life.id:
 					search = null
@@ -239,15 +225,9 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 				turn_up(life,people)
 				changed = true
 			continue
-		if life.away>EMPTY and strays(life):
-			# Somewhere else by now, as long as nobody sees it happen.
-			turn_up(life,people)
-			changed = true
-		life.away = 0.0
 		if held.has(life.id):
 			person.walking = false
-			if not person.sits:
-				person.heading = person.place.direction_to(held[life.id])
+			person.heading = person.place.direction_to(held[life.id])
 			life.pause = 1.5
 			life.quiet = maxf(life.quiet,20.0)
 			continue
@@ -276,15 +256,6 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	if changed:
 		solidify()
 	converse(dt,hour,people,held)
-
-func catch_up(hour: float,people: Array):
-	search = null
-	seekers.clear()
-	for life in lives.values():
-		if life.path or entry(life,hour)!=life.hour_entry:
-			life.hour_entry = entry(life,hour)
-			turn_up(life,people)
-	solidify()
 
 # Standing about in the middle of a walk. Solid like anyone who stands.
 func pausing(life: Life,people: Array) -> bool:
@@ -822,10 +793,6 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 	for life in lives.values():
 		if life.person.apart:
 			mumble(life,dt,hour,people)
-	for talk in told.keys():
-		told[talk] -= dt
-		if told[talk]<=0:
-			told.erase(talk)
 	if _script:
 		_script[0][0] -= dt
 		if _script[0][0]<=0:
@@ -850,9 +817,7 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 			if other!=life and not other.person.walking and not held.has(other.id) and other.person.place.distance_to(life.person.place)<4.2:
 				beside.append(other.id)
 		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
-		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent,told.keys())
-		if lines.size()>1:
-			told[lines[0][1]] = AGAIN
+		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent)
 		var delay := 0.0
 		for line in lines:
 			_script.append([delay,line[0],line[1]])
@@ -861,10 +826,8 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 		if _script:
 			return
 
-# To himself, on the move or not, whether or not anybody is close enough to hear.
+# To himself, on the move or not, whether or not anybody is there to hear it.
 func mumble(life: Life,dt: float,hour: float,people: Array):
-	if life.away>0:
-		return
 	life.quiet -= dt
 	if life.quiet>0:
 		return

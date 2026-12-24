@@ -1314,7 +1314,6 @@ func present(travel: Vector2, dt: float):
 		doorway.look(seen_at())
 	if not net:
 		var patient = fight.care.practice_patient
-		neighbors.dark = clock.dark(clock.hour)
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt)
 	for b in bundles:

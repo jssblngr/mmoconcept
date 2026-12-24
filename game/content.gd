@@ -57,7 +57,7 @@ const RANKS := {
 }
 # Bodies a resident may have and what a look sets: the two painted humans
 # (painted.gd dyed), and those made of pieces (traveler.gd LOOKS).
-const RESIDENT_BODIES := ["human_m","human_f","elf","dwarf_m","dwarf_f","halfling_m","halfling_f","cloaked"]
+const RESIDENT_BODIES := ["human_m","human_f","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -390,7 +390,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit","apart","sits","shivers"],where)
+		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit","apart"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# A resident marker on a workshop tile can give the place instead.
@@ -401,11 +401,6 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			c.say('%s: cut "%s" is not a clothing style. Use one of %s.' % [where,d.cut,", ".join(CUTS.slice(1))+" or empty \"\""])
 		var size: Array = c.numbers(d,"size",3,where)
 		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
-		for key in ["sits","shivers"]:
-			person[key] = d.get(key,false)
-			if not person[key] is bool:
-				c.wrong(where,key,"true or false",person[key])
-				person[key] = false
 		# Someone apart is never spoken to, so there is nothing to answer.
 		person["apart"] = d.get("apart",false)
 		if not person.apart is bool:

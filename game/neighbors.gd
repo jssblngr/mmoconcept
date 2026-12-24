@@ -1,10 +1,8 @@
 extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
-const Painted = preload("res://painted.gd")
 const Kit = preload("res://kit.gd")
 var sella_glow := 0.0
-var dark := 0.0         # coast.gd: 0 by day, 1 at night
 var actors := {}
 var state = preload("res://player.gd").new()
 var clock := 0.0
@@ -36,8 +34,6 @@ static func figure(actor,id: String):
 	actor.look = person.get("look",[])
 	var wears: Dictionary = person.get("wears",{})
 	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
-	if actor.painted=="cloaked":
-		Painted.blankets(actor,actor.look)
 	if person.get("kit",""):
 		Kit.equip(actor,person.kit)
 	actor.scale = person.size
@@ -125,30 +121,21 @@ func animate(point: Vector2,dt: float):
 		actor.visible = true
 		owed[id] += dt
 		var stride: float = walked[id].length()
-		if (beat+hash(id))%(2 if stride>.0001 else 3)!=0 and not jumped and not person.shivers:
+		if (beat+hash(id))%(2 if stride>.0001 else 3)!=0 and not jumped:
 			continue
 		var distance := point.distance_to(drawn[id])
 		var angle := -atan2(person.heading.x,person.heading.y)
 		var still: bool = not person.walking and stride<.004
 		if still:
 			var look: Vector2 = drawn[id].direction_to(point)
-			if person.sits:
-				# By the fire they turn their head to you, not all of themselves.
-				if actor.acting:
-					actor.acting.gaze = ground.at(point.x,point.y)+Vector3.UP*1.5 if distance<FACING else null
-			else:
-				angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
+			angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		var sits: bool = person.get("seated",false)
 		if sits and not actor.acting and actor.painted:
 			preload("res://sitting.gd").new().begin(actor)
-			if person.sits:
-				actor.acting.settled()
 		elif not sits and actor.acting:
 			actor.acting.rise()
 		state.mending = sella_glow if id=="care" else 0.0
-		if person.shivers and actor.acting:
-			actor.acting.shiver = lerpf(.6,1.0,dark)
 		actor.pose(walked[id],owed[id],state,false)
 		if still and not actor.acting:
 			var rig: Skeleton3D = actor.skeleton
