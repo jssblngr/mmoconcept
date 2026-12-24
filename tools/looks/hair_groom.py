@@ -49,7 +49,7 @@ class Groom:
         self.solid_tris = self.T[~(arm[self.T].any(1)) & high[self.T].all(1)]
         self.tree = BVHTree.FromPolygons(self.P.tolist(), self.solid_tris.tolist())
         self.rng = np.random.default_rng(seed)
-        self.parts = []
+        self.parts = []; self.close = {}          # close: which of them lie on the skin, under the rest, and whether they rise away from a bare crown
         line = np.array(h.spec["line"], float)              # az, rho all the way round
         a = np.concatenate([line[:, 0] - 360, line[:, 0], line[:, 0] + 360]); b = np.tile(line[:, 1], 3); o = np.argsort(a)
         fine = np.interp(np.arange(-540, 540.), a[o], b[o]); fine = ndimage.gaussian_filter1d(fine, 3.)
@@ -421,7 +421,7 @@ class Groom:
                 f = [keep(a, b) for a, b in q]
                 if max(f) <= 0: continue
                 quad(q, uv, keep)
-        self.add(V, T, Q, U, shade=np.full(len(V), shade), fade=np.array(F), sway=np.zeros(len(V)))
+        self.add(V, T, Q, U, shade=np.full(len(V), shade), fade=np.array(F), sway=np.zeros(len(V))); self.close[len(self.parts) - 1] = tile == "shade"
 
     def shell(self, line, tile, off=0., shade=.9, cols=30, rows=11, patch=.088, bumps=.0035, skip=None):
         """A closed, slightly uneven body of hair, for hair that stands away from the head."""
@@ -477,7 +477,45 @@ class Groom:
                     for v in (0., .5, 1.):
                         a, rr = b[0] + (e[0] - b[0]) * v, b[1] + (e[1] - b[1]) * v; V.append(self.spot(a, rr, lift + .0014 * v)); Q.append(self.out(a, rr)[0]); U.append(((x + 1 + (pw - 2) * u) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (start + (1 - start) * v)) / SHEET_SIZE))
                 for k in range(2): T += [[n + k, n + k + 1, n + k + 4], [n + k, n + k + 4, n + k + 3]]
-        self.add(V, T, Q, U, shade=np.full(len(V), shade), sway=np.zeros(len(V)))
+        self.add(V, T, Q, U, shade=np.full(len(V), shade), sway=np.zeros(len(V))); self.close[len(self.parts) - 1] = True
+
+    def rim(self):
+        """Along a Zo's bald crown, one side after the other: from the nape's middle forward, then down
+        the front to the hairline. Each point flat (disc), and which way the bare skin lies."""
+        if not hasattr(self, "_rim"):
+            self._rim = []
+            for sd in (1, -1):
+                front = next(a for a in np.arange(47., 80, .5) if self.line(a) - float(self.top_line(a)) > .006)
+                az = np.arange(182., front - .1, -2.); at = [(a, float(self.top_line(a))) for a in az] + [(front, q) for q in np.arange(float(self.top_line(front)), self.line(front) + .004, .005)][1:]
+                p = np.array([disc(sd * a, q) for a, q in at]).reshape(-1, 2); t = np.linspace(0, 1, len(p)); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]); u = np.arange(0, L[-1], .009)
+                p = ndimage.gaussian_filter1d(np.stack([np.interp(u, L, p[:, k]) for k in (0, 1)], 1), 1., axis=0, mode="nearest"); d = unit(np.gradient(p, axis=0)); out = np.stack([-d[:, 1], d[:, 0]], 1) * sd
+                inside = disc(sd * 100., float(self.top_line(100.)) - .02); i = np.argmin(np.linalg.norm(p - inside, axis=1)); out *= np.sign(out[i] @ (inside - p[i])); self._rim.append((p, out))
+        return self._rim
+
+    def stubble(self, shade=.92):
+        """The hair thins out on to a bare crown: a band of short hairs, thick at the rim and then fewer and fewer."""
+        x, y, pw, ph_ = SHEET["crop"]; rng = np.random.default_rng(3)
+        for p, out in self.rim():
+            V, U, Q, F, T = [], [], [], [], []; bands = ((-.010, 1.), (.002, .80), (.012, .44), (.019, .0)); u = np.arange(len(p)) * .009 / .075
+            wobble = ndimage.gaussian_filter1d(rng.normal(0, 1, len(p)), 2.) * .006
+            for i in range(len(p)):
+                last = step(0, 4.5, len(p) - 1. - i)          # narrowing to nothing where it comes to the brow's own hairline
+                for k, (w, f) in enumerate(bands):
+                    a, q = undisc(p[i] + out[i] * (w + wobble[i] * (w > 0)) * (last if w > 0 else 1.)); V.append(self.spot(a, q, .0016 - .0008 * (w < -.004))); Q.append(self.out(a, q)[0]); F.append(f)
+                    U.append(((x + 1 + (pw - 2) * abs((u[i] + 1) % 2 - 1)) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (.02 + (w + .010) / .075)) / SHEET_SIZE))
+            n = len(bands)
+            for i in range(len(p) - 1):
+                for k in range(n - 1): a = i * n + k; T += [[a, a + 1, a + n], [a + 1, a + n + 1, a + n]]
+            self.add(V, T, Q, U, shade=np.full(len(V), shade), fade=np.array(F), sway=np.zeros(len(V))); self.close[len(self.parts) - 1] = False
+
+    def settle(self, V, low=.0022):
+        """Down on to the skin toward the rim of a bare crown, so that hair seems to grow there and not to start."""
+        rims = np.vstack([p for p, _ in self.rim()]); outs = np.vstack([o for _, o in self.rim()]); az, rho, rad = self.h.flat(V); on = rho < DEEP - .012
+        flat = disc(az, rho); far, i = cKDTree(rims).query(flat); side = ((flat - rims[i]) * outs[i]).sum(1) > 0
+        k = .12 + .88 * step(.0, .048, np.where(side, np.maximum(far - .025, 0), far)); skin = sample(self.r, az[on], rho[on]); over = rad[on] - skin - low
+        # Only what lies on the head above the ears. A plait that hangs past the rim is left as it hangs.
+        hangs = np.maximum(step(.105, .140, rho[on]), step(.018, .032, over)); k[on] = k[on] + (1 - k[on]) * hangs
+        rad = rad.copy(); rad[on] = skin + low + np.where(over > 0, over * k[on], over * step(.01, .05, far[on])); W = V.copy(); W[on] = self.h.solid(az[on], rho[on], rad[on]); return W
 
     def roots(self, gap, keep=None, inset=.004, jitter=.25, top=.0):
         """Where locks grow: evenly over the scalp, inside the hairline. Lowest first."""
@@ -562,6 +600,8 @@ class Groom:
             V.append(p[0]); T.append(p[1] + base); N.append(p[2]); U.append(p[3]); S.append(p[4]); F.append(p[5]); M.append(p[6]); Y.append(p[7]); base += len(p[0])
         V, T, N, U, S, F, M, Y = np.vstack(V), np.vstack(T), unit(np.vstack(N)), np.vstack(U), np.concatenate(S), np.concatenate(F), np.concatenate(M), np.concatenate(Y)
         h = self.h
+        if "crown" in h.spec and not self.full:
+            lies = np.concatenate([np.full(len(p[0]), {None: 2, True: 1, False: 0}[self.close.get(k)]) for k, p in enumerate(self.parts)])[:, None]; V = np.where(lies == 2, self.settle(V), np.where(lies == 1, self.settle(V, .0012), V))
         # Light as on a head of hair, not on so many paper strips.
         c = V - np.where(V[:, 1:2] > h.C[1], h.C[None], h.axis(np.minimum(V[:, 1], h.C[1])))
         whole = unit(c)
@@ -602,8 +642,41 @@ class Groom:
             WT[i] = WT[i] * (1 - k[i]) + follow * k[i]
         tuck = self.tucked(V, az, rho, rad)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
-        write_piece(h, V, T, N, U, WT, col, tuck, path)
+        write_piece(h, V, T, N, U, WT, col, tuck, path, self.evened(V, az, rho, rad))
         return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, top=self.h.back(V)[:, 1].max(), low=V[:, 1].min())
+
+    def level(self):
+        """How much further out the skull of this body's new faces is than the painted one, all over
+        the flat map. They are even and the paintings are not. None while there are none, or if it is
+        too little to see."""
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        where = ART / "faces" / (self.body + ".json"); h = self.h
+        if not where.exists(): return None
+        AZ, RHO = np.meshgrid(np.arange(-180, 180, 6.), np.arange(.004, .236, .008)); o, d = h.ray(AZ, RHO); S = h.solid(AZ, RHO, sample(self.r, AZ, RHO)); got = []
+        for n, was in json.loads(where.read_text()).items():
+            if "hang" not in was: continue
+            m = np.array(was["hang"]).reshape(3, 4); X = h.back(S) @ m[:, :3].T + m[:, 3]; D = unit(h.way(d) @ m[:, :3].T); P, T, *_ = read_glb(ART / "faces" / ("%s_%s.glb" % (self.body, n))); tree = BVHTree.FromPolygons(P.tolist(), T.tolist()); far = np.full(AZ.shape, np.nan)
+            for i in np.ndindex(AZ.shape):
+                q = tree.ray_cast(Vector(X[i] + D[i] * .06), Vector(-D[i]), .12)
+                if q[0] is not None: far[i] = (.06 - q[3]) / h.scale
+            got.append(far)
+        if not got: return None
+        far = np.nanmedian(got, 0); ear = h.spec.get("ear", (98, .155, 1.2)); a = np.abs(AZ)
+        known = ~np.isnan(far) & (np.abs(far) < .025) & ~((np.abs(a - ear[0] - 4) < 24 * ear[2]) & (np.abs(RHO - ear[1]) < .050 * ear[2])) & (RHO < np.array([[self.line(q) for q in row] for row in AZ]) + .004)
+        if known.sum() < 100: return None
+        # Smooth, and carried on over the ears and the brow, where the faces go their own way.
+        wrap = ("nearest", "wrap"); w = known.astype(float); v = np.where(known, far, 0); out = np.zeros(AZ.shape); done = np.zeros(AZ.shape)
+        for size in (.8, 1.6, 3.2, 6.4, 12.8):
+            sw = ndimage.gaussian_filter(w, size, mode=wrap); k = np.clip(sw / .5, 0, 1) * (1 - done); out += k * ndimage.gaussian_filter(v, size, mode=wrap) / np.maximum(sw, 1e-6); done += k
+        out = out / np.maximum(done, 1e-6); self.uneven = float(np.percentile(np.abs(out[known]), 90)); return out if self.uneven > .0045 else None
+
+    def evened(self, V, az, rho, rad):
+        """Where each point goes on an even skull, from where it is on the painted one."""
+        far = self.level()
+        if far is None: return None
+        i = np.clip((rho - .004) / .008, 0, far.shape[0] - 1); j = np.mod(az + 180, 360) / 6.; wide = np.concatenate([far, far[:, :1]], 1); d = ndimage.map_coordinates(wide, [i, j], order=1) * (1 - step(.17, .27, rho)); on = rho < .28
+        out = np.zeros_like(V); out[on] = self.h.solid(az[on], rho[on], rad[on] + d[on]) - V[on]; return out
 
     def tucked(self, V, az, rho, rad):
         """Where each point goes under a raised hood: close to the skull, and the length inside the collar."""
@@ -620,8 +693,9 @@ class Groom:
         return near * (1 - gone) + self.h.solid(az, r2, base - .007) * gone - V
 
 
-def write_piece(h, V, T, N, U, W, col, tuck, path):
-    """glTF: one mesh on the figure's skeleton, vertex colour for the shader, a tuck for hoods."""
+def write_piece(h, V, T, N, U, W, col, tuck, path, even=None):
+    """glTF: one mesh on the figure's skeleton, vertex colour for the shader, a tuck for hoods and,
+    where the painted skull is lopsided, how it lies on the even one of a new face."""
     src = (ART / (h.body + ".glb")).read_bytes(); n = struct.unpack("<I", src[12:16])[0]
     d = json.loads(src[20:20 + n]); blob = src[28 + n:]
     node = [x for x in d["nodes"] if x.get("name") == "Outfit"][0]; skin = d["skins"][node["skin"]]
@@ -642,13 +716,14 @@ def write_piece(h, V, T, N, U, W, col, tuck, path):
     at = {"POSITION": add(V.astype("<f4"), "VEC3", 5126, 34962, bounds=True), "NORMAL": add(N.astype("<f4"), "VEC3", 5126, 34962), "TEXCOORD_0": add(U.astype("<f4"), "VEC2", 5126, 34962),
           "COLOR_0": add(np.round(col * 255).astype("u1"), "VEC4", 5121, 34962, norm=True), "JOINTS_0": add(jj.astype("u1"), "VEC4", 5121, 34962), "WEIGHTS_0": add(w8.astype("u1"), "VEC4", 5121, 34962, norm=True)}
     prim = {"attributes": at, "indices": add(T.reshape(-1).astype("<u2"), "SCALAR", 5123, 34963), "targets": [{"POSITION": add(tuck.astype("<f4"), "VEC3", 5126, 34962, bounds=True)}]}
+    if even is not None: prim["targets"].append({"POSITION": add((h.way(even) * h.scale).astype("<f4"), "VEC3", 5126, 34962, bounds=True)})
     joints = [{"name": names[i], "translation": [0, 0, 0]} for i in used]
     # Bones by name only: the game binds the piece to the figure's own skeleton.
     rest = [np.linalg.inv(ibm[i].reshape(4, 4).T) for i in used]
     for q, m in zip(joints, rest): q.pop("translation"); q["matrix"] = [float(x) for x in m.T.reshape(-1)]
     nodes = joints + [{"name": "Traveler", "children": list(range(len(joints)))}, {"name": "Hair", "mesh": 0, "skin": 0}]
     doc = {"asset": {"version": "2.0", "generator": "tools/looks/hair_groom.py"}, "scene": 0, "scenes": [{"nodes": [len(joints), len(joints) + 1]}], "nodes": nodes,
-           "meshes": [{"name": "Hair", "primitives": [prim], "extras": {"targetNames": ["HoodTuck"]}, "weights": [0]}],
+           "meshes": [{"name": "Hair", "primitives": [prim], "extras": {"targetNames": ["HoodTuck", "Even"][:len(prim["targets"])]}, "weights": [0] * len(prim["targets"])}],
            "skins": [{"joints": list(range(len(joints))), "inverseBindMatrices": add(ibm[used], "MAT4", 5126)}], "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
     while len(out) % 4: out.append(0)
     j = json.dumps(doc, separators=(",", ":")).encode(); j += b" " * (-len(j) % 4)
