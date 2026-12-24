@@ -19,6 +19,7 @@ var owed := {}
 var few := []       # who they are just now
 const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
+const UPWARD := .55     # how far back a head goes to look at the sky
 const FACING := 3.4     # a resident standing still turns to you this near
 const LIVE := 11.0      # and this near, the capes and hair of the nearest few are worked out
 const FEW := 4
@@ -137,7 +138,7 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 		var still: bool = not person.walking and stride<.004
 		if still:
 			var look: Vector2 = drawn[id].direction_to(point)
-			angle = -atan2(look.x,look.y) if distance<FACING else angle+sin(clock*.68+id.hash()%64)*.3
+			angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		var sits: bool = person.get("seated",false)
 		if sits and not actor.acting and actor.painted:
@@ -150,7 +151,9 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 		if still and not actor.acting:
 			var rig: Skeleton3D = actor.skeleton
 			var bone := rig.find_bone("Head")
-			var nod := .13*sin(clock*4) if distance<3 else .06*cos(clock+id.hash()%64)
+			var nod := .13*sin(clock*4) if distance<3 and not person.apart else .06*cos(clock+id.hash()%64)
+			if Folk.gazing(place):
+				nod += UPWARD
 			rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone)*Quaternion(Vector3.RIGHT,nod))
 		walked[id] = Vector2.ZERO
 		owed[id] = 0.0

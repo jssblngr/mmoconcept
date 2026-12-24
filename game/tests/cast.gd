@@ -48,10 +48,10 @@ func who_they_are(aboard: Dictionary):
 	var women := 0
 	for id in Residents.PEOPLE:
 		var look: Dictionary = Residents.PEOPLE[id].look
-		check(raw[id].look.has("face") and look.guise[Guise.FACE]>0,id+" has a new head")
-		check(Guise.tidy(look.body,look.guise)==look.guise,id+" could have been chosen at the barber's")
+		check(raw[id].look.has("face") and look.guise[Guise.FACE]>0 or look.cloth.has("head"),id+" has a new head")
+		check(Guise.tidy(look.body,look.guise)==look.guise or look.cloth.has("head"),id+" could have been chosen at the barber's")
 		for i in Guise.FIELDS.size():
-			check(look.guise[i]==int(raw[id].look.get(Guise.FIELDS[i],0)),"%s: %s is as written" % [id,Guise.FIELDS[i]])
+			check(look.cloth.has("head") or look.guise[i]==int(raw[id].look.get(Guise.FIELDS[i],0)),"%s: %s is as written" % [id,Guise.FIELDS[i]])
 		var size: Vector3 = Residents.PEOPLE[id].size
 		check(size.x>=.9 and size.x<=1.12 and size.y>=.94 and size.y<=1.06,id+" is no stretched figure")
 		count[Guise.people(look.body)] = count.get(Guise.people(look.body),0)+1
@@ -69,22 +69,26 @@ func who_they_are(aboard: Dictionary):
 				faces[aboard[who].body+str(aboard[who].guise[Guise.FACE])] = who
 		check(faces.size()==9,"nine faces aboard, when they are "+sex)
 
-# Made, and not in the world yet. Chum and his brother have heads that are theirs alone.
+# Chum and his brother have heads that are theirs alone. Whoever is made and not in the world
+# yet waits in the same list.
 var waiting := {}
+var brothers := {}
 func who_is_waiting():
 	var people: Dictionary = Content.data("residents")
 	for id in people:
 		if people[id].has("place") or Residents.PEOPLE.has(id):
 			continue
 		waiting[id] = people[id].look
-	check(waiting.keys()==["chum","tibb"],"two brothers wait: %s" % [waiting.keys()])
-	check(waiting.chum.cloth.get("head","")=="chum" and waiting.tibb.cloth.get("head","")=="tibb","each with a head of his own")
+	check(waiting.keys()==["chum"],"one waits: %s" % [waiting.keys()])
+	for id in ["chum","tibb"]:
+		brothers[id] = people[id].look
+	check(brothers.chum.cloth.get("head","")=="chum" and brothers.tibb.cloth.get("head","")=="tibb","each with a head of his own")
 	check(Garb.HEADS.keys()==Content.HEADS.keys(),"whoever has a head of their own has a body for it")
 	for id in Garb.HEADS:
 		var own: Array = Garb.HEADS[id]
 		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
 		check(ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
-	check(waiting.chum.cloth.has("stains") and not waiting.tibb.cloth.has("stains") and waiting.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
+	check(brothers.chum.cloth.has("stains") and not brothers.tibb.cloth.has("stains") and brothers.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
 	# A child is no choice of a traveller's, and no Halfling.
 	var Wardrobe = preload("res://wardrobe.gd")
 	var child: Dictionary = Traveler.Painted.OTHERS.child_m
@@ -136,7 +140,7 @@ func what_they_wear():
 	for id in Residents.PEOPLE:
 		var person: Dictionary = Residents.PEOPLE[id]
 		var cloth: Dictionary = person.look.cloth
-		var was: Array = Garb.painted()[person.look.body]
+		var was: Array = Garb.painted()["human_m" if Traveler.Painted.OTHERS.has(person.look.body) else person.look.body]
 		check(cloth.has("outer") and Color(cloth.outer).to_html(false)!=Color(was[0][0],was[0][1],was[0][2]).to_html(false),id+" does not wear a traveller's colours")
 		if person.has("kit"):
 			troop[cloth.outer+cloth.third] = true
@@ -249,7 +253,7 @@ func child():
 	var tall := {}
 	for id in ["chum","tibb"]:
 		var actor := Traveler.new()
-		actor.play(waiting[id])
+		actor.play(brothers[id])
 		root.add_child(actor)
 		var bones: Skeleton3D = actor.skeleton
 		var height: float = Traveler.Painted.of(actor.painted).height

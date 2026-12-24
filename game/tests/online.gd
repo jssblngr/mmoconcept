@@ -532,7 +532,9 @@ func ask(c: Conn):
 	for i in 1800:
 		steps = i
 		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
-		if away.length()<Residents.REACH-.4:
+		# Right up to her: in the evening somebody else sits a step west of the
+		# font, and whoever is nearest is the one who answers.
+		if away.length()<1.0:
 			break
 		c.raw(Protocol.steer_bytes(i+1,away.normalized(),true),Protocol.CH_STEER)
 		await physics_frame
@@ -542,7 +544,6 @@ func ask(c: Conn):
 	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO))
 	var greeted: bool = c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO)
 	if not greeted:
-		# This has failed now and then on a busy machine (24 December) and nobody knows why yet.
 		print("After %d steps at %s; Sella is at %s" % [steps,place(c.of(Protocol.S_SNAPSHOT).back(),"Ember"),Residents.PEOPLE[WHO].place])
 	check(greeted,"Sella greets")
 	c.json(["act",number+1,"ask",WHO,"Is Ember a good name?"])

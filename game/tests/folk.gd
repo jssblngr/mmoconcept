@@ -228,7 +228,7 @@ func words():
 		for l in lines:
 			check(l[0] in ["host","factor","quay"],"only those present speak")
 	for id in Residents.PEOPLE:
-		check(Voices.VOICES.greetings.has(id),"%s has more to say" % id)
+		check(Voices.VOICES.greetings.has(id)!=Residents.PEOPLE[id].apart,"%s has more to say" % id)
 	var bad := Content.problems_in("voices",{"soon":["Hm."],"unsure":["Hm."],"greetings":{"qauy":{"any":["Hello."]}},"topics":{},"asides":{"host":["x".repeat(90)]},"exchanges":[],"news":{"raised":["{whom}"],"fell":["a"],"hunt":["a"],"pledge":["a"],"joined":["a"],"tide":["a"]}})
 	# What activities have to tell (making.json news) is not this fixture's business.
 	bad = bad.filter(func(l): return not "is missing" in l)

@@ -47,7 +47,7 @@ func _initialize():
 	# Data agrees with what the code can draw and wear.
 	var Traveler = load("res://traveler.gd")
 	for id in Residents.PEOPLE:
-		check(Traveler.Painted.CAST.has(Residents.PEOPLE[id].look.body),"resident drawable "+id)
+		check(Traveler.Painted.CAST.has(Residents.PEOPLE[id].look.body) or Traveler.Painted.OTHERS.has(Residents.PEOPLE[id].look.body),"resident drawable "+id)
 	for body in Wardrobe.BODIES:
 		check(Content.names().peoples.has(body),"people name for "+body)
 
