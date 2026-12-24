@@ -15,7 +15,8 @@ def person(who, sex, kind, shape, mood, push=(), lines=(), **more):
       folds "young", "firm", "middle" or "old", and deep, how much of them;
       skin: base colour, like (which of the first three men it behaves as), hair, blush, mottle ...;
       freckles, spots (of age), moles, hoary (white hair), dusk (dark skin), wiry (brows);
-      brows, lash, lashes, stubble (how many, how long, how curled), shadow (under shaved skin),
+      brows (tail: how far they thin out at the outer end, .6), lash, lashes, stubble (how many, how long, how curled),
+      fade (1: it thins out up the cheek and has no edge), shadow (under shaved skin),
       burns (whiskers before the ears: how many, how long);
       lid (a brown upper lid, 0 to 1: without it a woman may look tired), shine (light on moist skin, 0 to 1);
       iris (dark, light), white, glint (its height), bright (the face in the picture), warm;

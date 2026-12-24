@@ -112,6 +112,7 @@ static func wear(rig: Skeleton3D, body: String, style: int, color: Color, paint:
 	drop(rig)
 	hair = piece(body,style,color)
 	if hair:
+		even(hair,false)
 		hair.set_surface_override_material(0,strands(style,color))
 		hair.layers = outfit.layers
 		rig.add_child(hair)
@@ -175,8 +176,8 @@ static func scalp(own: Material, picture: String) -> Material:
 			skin.set_shader_parameter("pattern",load(picture.replace(".jpg",marks.resource_path.get_file().trim_prefix(figure))))
 	return keep(key,skin)
 
-# The hair itself, ready to hang under the figure's Skeleton3D, with a material
-# that is nobody else's. Null for NO_CREST.
+# The hair itself, ready to hang under the figure's Skeleton3D, on the skull of a new
+# face, with a material that is nobody else's. Null for NO_CREST.
 static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	if style==NO_CREST:
 		return null
@@ -190,7 +191,15 @@ static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	hair.set_surface_override_material(0,strands(style,color).duplicate())
 	hair.set_meta("cut",[body,style])
 	hair.skeleton = NodePath("..")
+	even(hair,true)
 	return hair
+
+# Some painted heads are lopsided and every new face is even. Pieces for those bodies
+# have a second shape for the even skull (hair_groom.py level()).
+static func even(hair: MeshInstance3D, on: bool):
+	var shape := hair.find_blend_shape_by_name("Even")
+	if shape>=0:
+		hair.set_blend_shape_value(shape,1.0 if on else 0.0)
 
 # One material for everybody with hair of this colour. Never change it: ask for another.
 static func strands(style: int, color: Color) -> Material:

@@ -12,6 +12,7 @@
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
+| Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -25,15 +26,20 @@
 
 ## Who they are
 
-None is taken from a real person or a photograph. Number 1 of the Halflings, Dwarf women and Elves, and number 4 of the Human men, is the person in the painting, made again.
+None is taken from a real person or a photograph. Number 1 of each five is the person in the painting, made again. For the Human man it is number 4.
 
 | File | In the mirror | Who | What sets them apart |
 | --- | --- | --- | --- |
 | `human_m_1` | Genial | West African, about 35 | Broad forehead, high round cheekbones, wide soft nose, full lips, close beard shadow, a warm half smile |
 | `human_m_2` | Watchful | East Asian, about 45 | Wide cheekbones over leaner cheeks, square jaw, straight nose, folded lids, first lines at eyes and brow, a mole on the chin, a low knot |
 | `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
-| `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. His hair is swept to one side until his tousled curls are made |
+| `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. Short brown ringlets with a lock over the brow |
 | `human_m_5` | Stalwart | From the southern islands, about 50 | Big and broad, a wide nose, heavy jaw, calm eyes, long loose black hair |
+| `human_f_1` | Poised | The woman of the painting, about 30 | Strong level brows, high cheekbones with sun on them, full lips, a steady look, tight dark coils |
+| `human_f_2` | Bright | From the far north, about 21 | Long face, freckles over wind-pinked cheeks, grey-blue eyes, about to laugh, a fair topknot |
+| `human_f_3` | Welcoming | From the Pacific islands, about 40 | Broad and heavy, round cheeks, soft wide nose, a big closed smile, long loose dark waves |
+| `human_f_4` | Knowing | From southern Asia, about 52 | Fine arched brows, long straight nose, shadowed eyes, one corner of the mouth up, greying hair in a low knot |
+| `human_f_5` | Unbowed | An elder of the high plains, past 70 | Broad cheekbones, folded lids over bags, deep lines, a strong mouth but kind eyes, long white hair |
 | `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
 | `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
 | `halfling_m_3` | Hearty | Of African forebears, about 40 | Heavy and round, broad cheeks, a great smile, short coils |
@@ -64,6 +70,11 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 | `elf_m_3` | Shrewd | Of East Asian forebears, past 80 | Spare and dry, deep folds, heavy lids over dark eyes, a silver topknot |
 | `elf_m_4` | Patient | Of South Asian forebears, about 50 | Broader than most Elves, a big curved nose, heavy brows, dark waves going grey |
 | `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
+| `zo_f_1` | Assured | The woman of the painting, about 40 | Strong arched brows, broad cheekbones, wind-red cheeks, a level look and a slight smile |
+| `zo_f_2` | Ruddy | A northerner, about 20 | Freckled to the crown, green eyes, copper plaits, a wide grin |
+| `zo_f_3` | Stately | Of African forebears, about 45 | Long high cheekbones, a full closed mouth, cornrows, used to being listened to |
+| `zo_f_4` | Motherly | An island grandmother, about 70 | Round and lined with laughing, white hair in a low knot |
+| `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, cropped black hair |
 
 ## In the game
 
@@ -86,7 +97,7 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 
 ## Measured
 
-A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,917 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,916 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 

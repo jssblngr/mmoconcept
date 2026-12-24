@@ -15,7 +15,9 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
             hair tools give none
     chin    true if it hangs far out over a high collar, so that the neck does not pull it in
     flesh   which kept triangles are bare skin and no collar, so that the new neck may stand out past them (face_cut.py)
-    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
+    fold    the inner fold of the cloak at the nape, where the painted tail left a gap (face_fold.py)
+    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py), or a pair:
+            that, and which painted cloth goes
     rest    where the figure's two bones rest
     cut     which triangles of the painted figure are its old head (face_cut.py), and scraps, the height above which
             a loose piece of cloth goes too
