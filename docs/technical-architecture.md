@@ -342,6 +342,8 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **The thaw.** `thaw()` runs once a second for each traveller, in solo play and on the server. `ashore` looks along 96 lines and leaps as far as the water chart allows, so the widest lake takes about a millisecond and 20 at the very most. `mainland` floods the chart from a place until it is 240 m away, and keeps the answer. `crossed` is set by a step on ice and cleared on the mainland, or by a door. `resume` does the same at login.
 
+**The warning.** The hour after next is worked out ahead (`_later`) and then kept to, so `Weather.gives` knows whether a place still bears in 1 hour or in .3, rounded as it will be sent. `Motion.listen` turns that into one line for each. Only the server can know: a client gets the line, and [soundscape.gd](../game/audio/soundscape.gd) starts the groans and cracks from those words. `Services.ice` is the whole second for one traveller, in solo play and on the server, and `soak` is the price.
+
 **Spring.** `Weather.leaves` gives leaves turned and leaves gone. Gone but not turned means spring, and [flora.gdshader](../game/art/flora.gdshader) then draws the same sprays from [buds.png](../game/art/flora/buds.png) until each is due its leaves. No extra draws, and fewer sprays than in summer.
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.

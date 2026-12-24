@@ -969,14 +969,15 @@ func weathered():
 		refresh()
 		fight.log_event(weather.DOUSED)
 		persist()
-	if fight.engaged!=null and not motion.adrift():
-		return
-	var line: String = motion.thaw()
+	var from: Vector2 = motion.point
+	var line := Services.ice(book,fight.engaged!=null)
 	if line:
+		fight.log_event(line)
+	if motion.point!=from:
 		stop()
 		if stream:
 			stream.update(motion.point)
-		fight.log_event(line)
+		refresh()
 		persist()
 
 # Solo: whatever the hero has their hands on. Told to the stage as a client

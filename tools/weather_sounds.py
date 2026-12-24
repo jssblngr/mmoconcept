@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The sounds of the weather (game/audio/soundscape.gd): rain, a hard wind and
-steps in snow, made here from noise. Nothing is recorded or downloaded. Needs
+"""The sounds of the weather (game/audio/soundscape.gd): rain, a hard wind,
+steps in snow and a lake's ice before it goes, made here from noise. Nothing is recorded or downloaded. Needs
 NumPy and ffmpeg:
 
     python3 tools/weather_sounds.py      writes game/audio/weather/*.ogg
@@ -95,11 +95,99 @@ def step(k):
     return x
 
 
+def ring(long, high, low, fall):
+    """What a crack in a sheet of ice sounds like from far along it. High notes
+    run through ice faster than low ones, so it arrives as one falling cry."""
+    s = t(long)
+    pitch = low + (high - low) / (1 + s / fall) ** 2
+    turn = 2 * np.pi * np.cumsum(pitch) / RATE
+    x = np.sin(turn) + .35 * np.sin(2.01 * turn) + .12 * np.sin(3.02 * turn)
+    return x * np.minimum(s / .002, 1) * np.exp(-s / (long * .22))
+
+
+def put(x, y, at, loud=1.):
+    i = int(at * RATE)
+    n = min(len(y), len(x) - i)
+    x[i:i + n] += y[:n] * loud
+
+
+def shores(x, seconds, wet):
+    """The far shores answer."""
+    n = int(RATE * seconds)
+    tail = band(rng.standard_normal(n), 90, 1800) * np.exp(-np.arange(n) / n * 5.5)
+    tail[:int(RATE * .03)] = 0
+    size = len(x) + n
+    back = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(tail, size), size)
+    out = np.concatenate([x, np.zeros(n)])
+    return out + back / np.abs(back).max() * np.abs(x).max() * wet
+
+
+def ends(x):
+    n = int(RATE * .12)
+    x[-n:] *= np.linspace(1, 0, n)
+    x[:48] *= np.linspace(0, 1, 48)
+    return x
+
+
+def groan(k):
+    """The whole sheet bending: a low complaint that slips and catches, with
+    one or two cracks ringing through it from a long way off."""
+    long = 2.6
+    s = t(long)
+    bend = 62 + 9 * k + 26 * np.sin(np.pi * s / long) ** 2 + 5 * np.interp(s, np.linspace(0, long, 14), rng.standard_normal(14))
+    turn = 2 * np.pi * np.cumsum(bend) / RATE
+    catch = np.abs(np.sin(2 * np.pi * np.cumsum(9 + 7 * np.interp(s, np.linspace(0, long, 9), rng.random(9))) / RATE)) ** 3
+    x = sum(np.sin(h * turn + rng.random() * 6) / h ** .8 for h in range(1, 9)) * (.45 + .75 * catch)
+    x += noise(long, 90, 420) * .5 * catch
+    x *= np.sin(np.pi * np.minimum(s / long * 1.06, 1)) ** 1.3 * .30
+    for i in range(1 + k % 2):
+        put(x, ring(1.1, rng.uniform(1500, 2600), rng.uniform(120, 210), .035), .25 + i * .85 + rng.uniform(0, .25), .75 - .25 * i)
+    return ends(shores(x, 1.5, .5))
+
+
+def crack(k):
+    """Nearer: a snap, and the cry of it running away under the snow."""
+    x = np.zeros(int(RATE * .8))
+    for i in range(1 + k % 3):
+        at = .01 + i * rng.uniform(.06, .13)
+        n = int(RATE * .05)
+        snap = noise(.0502, 500, 9000)[:n] * np.exp(-np.arange(n) / RATE * 130)
+        put(x, snap, at, .42 / (1 + .5 * i))
+        put(x, ring(.55, rng.uniform(3200, 5200), rng.uniform(170, 320), .016), at, .8 / (1 + .5 * i))
+        thud = np.sin(2 * np.pi * 74 * t(.22)) * np.exp(-t(.22) * 19)
+        put(x, thud, at, .6)
+    return ends(shores(x, .8, .35))
+
+
+def gives():
+    """And then it goes: cracks one on another, a floe turning over, water."""
+    long = 2.4
+    x = np.zeros(int(RATE * long))
+    for i in range(9):
+        put(x, crack(i)[:int(RATE * .7)], .02 + .75 * (i / 9) ** 1.3 + rng.uniform(0, .04), rng.uniform(.5, 1.))
+    s = t(long)
+    x += noise(long, 45, 230) * np.exp(-((s - .75) / .42) ** 2) * .55
+    wash = noise(long, 350, 5200) * np.where(s < .8, np.exp(-((s - .8) / .10) ** 2), np.exp(-(s - .8) / .42))
+    x += wash * .42
+    for _ in range(70):
+        n = int(RATE * rng.uniform(.02, .07))
+        b = np.arange(n) / RATE
+        f = rng.uniform(280, 900)
+        put(x, np.sin(2 * np.pi * (f * b + f * 2.5 * b * b)) * np.sin(np.pi * np.arange(n) / n), rng.uniform(.95, 2.1), rng.uniform(.04, .20))
+    x[-int(RATE * .6):] *= np.linspace(1, 0, int(RATE * .6)) ** 2
+    return ends(shores(x, .7, .2))
+
+
 def main():
     save("bed_rain", rain(), .6)
     save("bed_blow", blow(), .7)
     for k in range(4):
         save("step_snow_%d" % (k + 1), step(k), .6)
+    for k in range(3):
+        save("ice_groan_%d" % (k + 1), groan(k), .75)
+    for k in range(4):
+        save("ice_crack_%d" % (k + 1), crack(k), .75)
+    save("ice_break", gives(), .8)
 
 
 if __name__ == "__main__":

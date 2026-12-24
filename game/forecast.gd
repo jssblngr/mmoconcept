@@ -65,6 +65,13 @@ func cold(hard: bool):
 	coast.weather.follow(coast.clock)
 	coast.weather.still_waters()
 
+# Every lake frozen, and about to go: it groans at once, cracks a minute later
+# and lets go a little over two minutes from now.
+func break_up():
+	coast.weather.shift = 0.0
+	coast.weather.follow(coast.clock)
+	coast.weather.break_up(.5)
+
 func hour(to: float):
 	coast.clock.skip(fposmod(to-coast.clock.hour,24.0))
 	coast.weather.follow(coast.clock)
@@ -139,7 +146,7 @@ func _draw():
 	each = float(WIDE-LEFT*2-NAMES)/4
 	row("Snow lying",y,[["Sweep it away",snow.bind(0.0)],["10 cm",snow.bind(10.0)],["30 cm",snow.bind(30.0)],["60 cm",snow.bind(60.0)]],each)
 	y += 42
-	row("Cold",y,[["As it comes",cold.bind(false),weather.shift==0],["Freeze every lake",cold.bind(true),weather.shift==HARD]],each)
+	row("Cold",y,[["As it comes",cold.bind(false),weather.shift==0],["Freeze every lake",cold.bind(true),weather.shift==HARD],["Break up the ice",break_up]],each)
 	y += 42
 	each = float(WIDE-LEFT*2-NAMES)/6
 	row("Hour",y,[["Dawn",hour.bind(6.2)],["Noon",hour.bind(12.0)],["Late day",hour.bind(17.5)],["Midnight",hour.bind(0.0)],["New moon",moon.bind(Clock.NEW)],["Full moon",moon.bind(Clock.FULL)]],each)

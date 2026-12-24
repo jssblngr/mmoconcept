@@ -12,7 +12,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Weather comes and goes,** and everyone shares it: sun, cloud, rain, storms and snow. Clouds cast shadows as they pass.
 - **Snow in the north.** It slows you, makes you slide and shuts the steepest slopes. You leave footprints, and a path people keep walking gets quicker.
 - **Rain is hard on a torch.** Snow isn't.
-- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery. Nobody is left behind when it melts.
+- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery. It groans before it melts, and it's wise to listen.
 
 ## 0.58.1 · Woods without a ruler · 24 December 2026
 

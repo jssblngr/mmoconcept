@@ -83,7 +83,14 @@ const WEATHER := {
 	"bed_rain":[["bed_rain"],-17.0,0.0,"bed"],
 	"bed_blow":[["bed_blow"],-19.0,0.0,"bed"],
 	"step_snow":[["step_snow_1","step_snow_2","step_snow_3","step_snow_4"],-22.0,1.2,"step"],
+	"ice_groan":[["ice_groan_1","ice_groan_2","ice_groan_3"],-16.0,1.5,"place"],
+	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
+	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 }
+# A lake's ice before it goes. The server's words start it (weather.gd GROANS and
+# CRACKS): only it knows. [seconds it goes on for, between one sound and the next]
+const Weather = preload("res://weather.gd")
+const ICE := [[],[260.0,6.0,15.0],[90.0,.7,2.8]]
 const SNOWY := 2.0          # centimetres underfoot from which a step creaks
 
 # audio/trace.gd sets this to run headless and record every trigger.
@@ -128,6 +135,9 @@ var panel_ledger := false
 var talking := false
 var anchor := Vector2.ZERO
 var was_online := false
+var ice := 0             # 1 groaning, 2 cracking
+var ice_left := 0.0
+var ice_clock := 0.0
 
 static func audible() -> bool:
 	if OS.has_feature("dedicated_server") or OS.has_feature("server_package") or "server" in OS.get_cmdline_user_args():
@@ -438,6 +448,10 @@ func observe(dt: float):
 	# A new encounter (solo reset), a new traveller record, signing in or a
 	# long jump (respawn, travel) re-reads everything without playing it.
 	if f.get_instance_id()!=fight_id or coast.book.get_instance_id()!=book_id or online!=was_online or point.distance_to(anchor)>6:
+		# A lake that throws somebody out is heard, though they are far off by then.
+		if f.get_instance_id()==fight_id:
+			ice_cues(new_lines(f))
+		ice = 0
 		baseline()
 		settle = 1.0
 	was_online = online
@@ -451,6 +465,7 @@ func observe(dt: float):
 	if not online:
 		return
 	log_cues(f)
+	cracking(point,dt)
 	creatures(f)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
@@ -631,9 +646,41 @@ func interface():
 # client is not told its lesson counts, only the line in the log). Losing
 # lessons to the unteacher plays nothing.
 func log_cues(f):
-	for line in new_lines(f):
+	var lines := new_lines(f)
+	ice_cues(lines)
+	for line in lines:
 		if String(line).ends_with(LESSON_LINE) and settle<=0:
 			play("lesson")
+
+func ice_cues(lines: Array):
+	for line in lines:
+		if line in [Weather.GROANS,Weather.CRACKS]:
+			ice = 1 if line==Weather.GROANS else 2
+			ice_left = ICE[ice][0]
+			ice_clock = 0
+		elif line in [Weather.THAWED,Weather.SAVED,Weather.CHILLED]:
+			ice = 0
+			play("ice_break")
+		elif line==Weather.MAROONED:
+			ice = 0
+
+# From here and there on the lake. It carries: whoever is on an island in it
+# hears it from the side the ice is on, a little fainter.
+func cracking(point: Vector2,dt: float):
+	if ice==0:
+		return
+	ice_left -= dt
+	ice_clock -= dt
+	if ice_left<=0:
+		ice = 0
+	elif ice_clock<=0:
+		ice_clock = rng.randf_range(ICE[ice][1],ICE[ice][2])
+		for i in 16:
+			var off := rng.randf_range(3,14+i*6)
+			var way := Vector2.from_angle(rng.randf()*TAU)
+			if coast.motion.frozen(point+way*off):
+				play("ice_groan" if ice==1 or rng.randf()<.15 else "ice_crack",at(point+way*minf(off,14)),-maxf(off-14,0)*.08)
+				return
 
 # Moonstone care: one soft loop that swells while anyone close is glowing.
 func update_care(dt: float):

@@ -33,18 +33,20 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
 
+**It is heard coming.** The lake groans from about four minutes before, and cracks in the last 75 seconds. It is never a false alarm. **Whoever stays out on it all the same** pays for it: no Balance left, and a tenth to half of their Health, more the further out they were. Nobody dies of it, and nobody pays who was asleep, on an island or not warned. Any torch goes out. The creator asked for the warning and to consider a penalty; the size of it is a first try.
+
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
 1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
 3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
 4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
-5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Then *Break up the ice*, go far out and listen. It goes after two minutes: once run for the shore, once stay. Freeze it again and quit the game out there, then start it.
 6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
 7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
 
 **Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
 
-**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
+**Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 

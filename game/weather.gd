@@ -123,20 +123,40 @@ const HISSES := "Your torch hisses in the rain and won’t catch. Try again, or 
 # land they manage alone. Further out, and for those who were not in the world
 # when it went, it is nobody's business to explain who brought them in.
 const THAWED := "The ice gives way. You scramble ashore, cold and dripping."
+const CHILLED := "The dark water takes you. Something unseen drags you ashore, half frozen."
 const SAVED := "The dark water takes you. Something unseen carries you ashore, soaked to the skin."
 const WASHED_UP := "The ice melted while you were away. You wake ashore, soaked. Who pulled you out?"
 # The same for whoever stands dry on an island when the way back melts.
 const MAROONED := "The ice is gone, and the way back with it. You blink, and you are on the far shore."
 const CARRIED := "The ice melted while you were away. You wake on the mainland, and can’t say how."
 const SCRAMBLE := 15.0          # metres
-static func rescue(metres: float) -> String:
-	return THAWED if metres<=SCRAMBLE else SAVED
+static func rescue(metres: float,warned:=false) -> String:
+	return THAWED if metres<=SCRAMBLE else CHILLED if warned else SAVED
+# What it says before that, on the ice and on an island in it (motion.gd listen).
+# The words are also what a client goes by to let the ice be heard.
+const GROANS := "The ice groans, long and low, from one shore to the other."
+const CRACKS := "Cracks race across the ice. It won’t hold much longer."
 
 # A lake bears once it is frozen from end to end. Until then its ice is a rim
 # along the shore that nobody can stand on (RIM in art/weather.gdshaderinc).
 const BEARS := 24.0
 func bears(p: Vector2,height: float) -> bool:
 	return not bare and look(ice,coldness(p,height))>=BEARS
+
+# How soon it will let go: 0 not for a while, 1 GROANING hours or less, 2
+# CRACKING hours or less, 3 it has. This is no guess: whoever works the weather
+# out knows the next hour of it, rounded as it will be. A client is not told.
+const GROANING := 1.0                # hours of the world: 4 minutes 10
+const CRACKING := .3                 # 75 seconds. From the middle of the widest lake is a minute's run
+var ice_soon := none()
+var ice_later := none()
+func gives(p: Vector2,height: float) -> int:
+	if not bears(p,height):
+		return 3
+	if not running:
+		return 0
+	var c := coldness(p,height)
+	return 2 if look(ice_soon,c)<BEARS else 1 if look(ice_later,c)<BEARS else 0
 
 const SIZE := 62
 func pack() -> PackedByteArray:
@@ -207,6 +227,7 @@ const SKIES := {"clear":[0.0,0.0],"fair":[.35,0.0],"cloudy":[.95,0.0],"drizzle":
 var _hour := -1                      # hours of the world worked out so far
 var _before := {}
 var _after := {}
+var _later := {}                     # and an hour on from that, which is kept to
 var _storms := {}
 
 # On the command line, solo or on a development server: weather=storm (or any
@@ -247,10 +268,14 @@ func run(when: float):
 		for k in KNOTS:
 			_after.chill[k] = 12.0
 		_before = _after
+		_later = {}
 	while _hour<=hour:
 		_before = _after
-		_after = _next(_before,(_hour+.5)/24.0)
+		_after = _later if _later else _next(_before,(_hour+.5)/24.0)
+		_later = {}
 		_hour += 1
+	if not _later:
+		_later = _next(_after,(_hour+.5)/24.0)
 	tell(when)
 
 # An hour more of snow, thaw and frost on each of the coldnesses.
@@ -291,12 +316,22 @@ func tell(when: float):
 		drifts[k] = lerpf(_before.drifts[k],_after.drifts[k],f)
 		ice[k] = hardness(lerpf(_before.chill[k],_after.chill[k],f))
 	take(pack())
+	ice_soon = _ice_at(f+CRACKING)
+	ice_later = _ice_at(f+GROANING)
+
+# The ice so many hours after _before, rounded as pack() will round it.
+func _ice_at(hours: float) -> PackedFloat32Array:
+	var out := none()
+	for k in KNOTS:
+		var chill: float = lerpf(_before.chill[k],_after.chill[k],hours) if hours<1 else lerpf(_after.chill[k],_later.chill[k],minf(hours-1,1))
+		out[k] = roundi(hardness(chill)*100.0)/100.0
+	return out
 
 # Snow to try things on, or none at all with lay(0) (development).
 func lay(deep: float):
 	if not running:
 		return
-	for state in [_before,_after]:
+	for state in [_before,_after,_later]:
 		for k in KNOTS:
 			state.snow[k] = maxf(state.snow[k],deep*smoothstep(0.0,4.0,(k+1)*STEP)) if deep>0 else 0.0
 			state.drifts[k] = state.snow[k] if hardness(state.chill[k])>=BEARS else 0.0
@@ -309,6 +344,18 @@ func still_waters():
 	for state in [_before,_after]:
 		for k in KNOTS:
 			state.chill[k] = season_warmth(day)+shift-(k+1)*STEP
+	_later = _next(_after,(_hour+.5)/24.0)
+	tell(day)
+
+# Or have every lake frozen, and break up this many hours from now, 1 at most.
+func break_up(hours: float):
+	if not running:
+		return
+	var f := clampf(day*24.0-(_hour-1),0.0,1.0)
+	_later = _next(_after,(_hour+.5)/24.0)
+	for i in 3:
+		for k in KNOTS:
+			[_before,_after,_later][i].chill[k] = RIMMED-BEARS/HARDENS+.5*(i-f-hours)
 	tell(day)
 
 # ------------------------------------------------------------ the sky at a moment

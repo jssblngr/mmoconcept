@@ -444,6 +444,8 @@ func lakes():
 	var safe: Vector2 = out.ashore(out.point)
 	check(out.map.kind_at(safe)!=Ground.WATER and safe.distance_to(out.point)<200,"to the nearest shore")
 	rescues(w)
+	foretold()
+	warnings(w)
 	# Penobay's causeway, shut behind somebody, is a way to wade back along
 	# and no broken ice.
 	var way_ = m.map.ways.filter(func(x): return x.site!="")[0]
@@ -506,6 +508,169 @@ func rescues(w):
 	w.still_waters()
 	check(m.resume(CEDAR).distance_to(CEDAR)<8 and m.rescued=="","and nobody else is moved")
 	stranded(w)
+
+# The ice never cries wolf. A whole winter by the northern lakes, and every time
+# one of them lets go: what it said before that, second by second.
+func foretold():
+	var w = Weather.new()
+	w.number = 7
+	w.running = true
+	var lake := Vector2(3000,8800)
+	var from := (floorf(Clock.midsummer()/Clock.YEAR)+1)*Clock.YEAR-100.0
+	var held := false
+	var went := 0
+	for h in range(0,150*24):
+		w.run(from+h/24.0)
+		var holds: bool = w.bears(lake,20)
+		if held and not holds:
+			went += 1
+			var first := INF
+			var second := INF
+			var gone := INF
+			var one := 1.0/250.0         # an hour of the world is 250 seconds
+			var start := h-3.0
+			for s in 250*3+2:
+				w.run(from+(start+s*one)/24.0)
+				var says: int = w.gives(lake,20)
+				if says==0:
+					first = INF
+					second = INF
+				elif says==3:
+					if first<INF or second<INF:
+						gone = s
+						break
+				elif says==2:
+					second = minf(second,s)
+				else:
+					first = minf(first,s)
+			check(gone<INF and gone-first>=248 and gone-first<=252 and gone-second>=73 and gone-second<=77,"it groans 250 s before it goes and cracks 75 s before: %s, %s" % [gone-first,gone-second])
+			w.run(from+h/24.0)
+		held = holds
+	check(went>0,"a lake thaws in that winter")
+	print("The ice went %d times in a winter, and said so each time" % went)
+	# A client is told the ice and not what will become of it.
+	var told = Weather.new()
+	told.take(w.pack())
+	check(told.gives(lake,20) in [0,3],"nobody's own machine can foretell it")
+
+# Out in the widest place, from the first groan.
+const FAR_OUT := Vector2(5064,6260)
+const Services = preload("res://services.gd")
+const Book = preload("res://wardrobe.gd")
+func warnings(w):
+	var lines := func(m,seconds: int,stay: bool,shore: Vector2) -> Array:
+		var said := []
+		for s in seconds:
+			if not stay:
+				for i in 60:
+					if m.map.kind_at(m.point)==Ground.WATER:
+						m.step(m.point.direction_to(shore),true,DT)
+			w.run(w.day+1.0/6000.0)
+			var line: String = m.thaw()
+			if line=="":
+				line = m.listen()
+			if line:
+				said.append([s,line])
+			if m.map.kind_at(m.point)!=Ground.WATER and not stay:
+				said.append([s,"ashore"])
+				break
+		return said
+	var day: float = w.day
+	for deep in [0.0,40.0]:
+		var m = walker(w,CEDAR)
+		var shore: Vector2 = m.ashore(FAR_OUT)
+		w.break_up(1.0)
+		w.lay(deep)
+		m.point = FAR_OUT
+		check(m.frozen(m.point),"out on the ice")
+		var told: Array = lines.call(m,300,false,shore)
+		check(told.size()==2 and told[0]==[0,Weather.GROANS] and told[1][1]=="ashore" and told[1][0]<175,"from the first groan there is time to walk %.0f m in %.0f cm of snow: %s" % [shore.distance_to(FAR_OUT),deep,told])
+		w.run(day)
+		# Whoever waits for the cracks can still run for it, if there is no snow.
+		w.break_up(.3)
+		w.lay(0)
+		m.point = FAR_OUT
+		m.creaking = 0
+		told = lines.call(m,100,false,shore)
+		check(told.size()==2 and told[0]==[0,Weather.CRACKS] and told[1][1]=="ashore","and from the cracks, only just: %s" % [told])
+		w.run(day)
+	# Broken up at any minute of the hour, it goes when it said it would.
+	for n in 6:
+		w.run(day+n/144.0)
+		w.break_up(.5)
+		w.run(w.day+.45/24.0)
+		check(w.gives(FAR_OUT,20)==2,"still there after 112 seconds")
+		w.run(w.day+.08/24.0)
+		check(w.gives(FAR_OUT,20)==3,"and gone after 133")
+	w.run(day)
+	# Whichever way they run, no bank is too slippery to get up.
+	w.shift = -12.0
+	w.still_waters()
+	w.lay(60)
+	for n in 24:
+		var m = walker(w,CEDAR)
+		m.ensure_at(FAR_OUT)
+		m.point = FAR_OUT
+		for i in 60*240:
+			m.step(Vector2.from_angle(n*TAU/24),true,DT)
+			if m.map.kind_at(m.point)!=Ground.WATER:
+				break
+		check(m.map.kind_at(m.point)!=Ground.WATER or Ground.from_shore(m.point.x,m.point.y)>20,"up the bank at %s" % m.point)
+	w.shift = 0.0
+	w.lay(0)
+	w.run(day)
+	# Whoever stays gets what the lake gives them.
+	var hero = walker(w,CEDAR)
+	w.break_up(.5)
+	hero.point = FAR_OUT
+	var heard: Array = lines.call(hero,140,true,Vector2.ZERO)
+	check(heard.size()==3 and heard[0]==[0,Weather.GROANS] and heard[1][1]==Weather.CRACKS and absi(heard[1][0]-50)<=2 and heard[2][1]==Weather.CHILLED and absi(heard[2][0]-125)<=2,"it groans, cracks and goes: %s" % [heard])
+	check(hero.mainland(hero.point) and hero.creaking==0 and hero.warned==0,"and that is that")
+	w.run(day)
+	# From an island they are warned as well, and come away dry.
+	w.break_up(.5)
+	hero.point = hero.free_spot(ISLAND)
+	hero.crossed = true
+	heard = lines.call(hero,140,true,Vector2.ZERO)
+	check(heard.size()==3 and heard[0][1]==Weather.GROANS and heard[1][1]==Weather.CRACKS and heard[2][1]==Weather.MAROONED and hero.swept==0,"on an island too: %s" % [heard])
+	w.run(day)
+	# On the shore it is nobody's concern.
+	w.break_up(.5)
+	hero.point = hero.ashore(FAR_OUT)
+	hero.crossed = false
+	heard = lines.call(hero,140,true,Vector2.ZERO)
+	check(heard.is_empty(),"and nobody on dry land is told anything: %s at %s" % [heard,hero.point])
+	w.run(day)
+	# The price.
+	w.shift = 0.0
+	w.still_waters()
+	var takes := func(at: Vector2,dared: bool,health: float) -> Array:
+		var book = Book.new()
+		book.bind(Encounter.new())
+		var f = book.fight
+		f.motion.weather = w
+		f.motion.ensure_at(at)
+		f.motion.point = at
+		f.motion.warned = 60 if dared else 3
+		f.player.health = health
+		book.bag[book.TORCH] = 1
+		book.hold(book.TORCH,"Left")
+		check(book.holding(book.TORCH)!="","a torch in hand")
+		var line: String = Services.ice(book,false)
+		check(book.holding(book.TORCH)=="","no torch burns under water")
+		return [roundi(f.player.health),f.player.balance>0,line]
+	var edge := Vector2.INF
+	for r in range(10,400):
+		var q: Vector2 = FAR_OUT.move_toward(hero.ashore(FAR_OUT),r)
+		if hero.open_lake(q) and hero.ashore(q).distance_to(q)<12:
+			edge = q
+			break
+	check(takes.call(FAR_OUT,true,100.0)==[50,false,Weather.CHILLED],"far out it takes half: %s" % [takes.call(FAR_OUT,true,100.0)])
+	check(takes.call(FAR_OUT,false,100.0)==[100,true,Weather.SAVED],"but nothing from whoever had no warning")
+	var by: Array = takes.call(edge,true,100.0)
+	check(by[0]>=85 and by[0]<=90 and by[2]==Weather.THAWED,"by the shore it takes little: %s" % [by])
+	check(takes.call(FAR_OUT,true,45.0)[0]==20 and takes.call(FAR_OUT,true,12.0)[0]==12,"and never the last of it")
+	check(takes.call(FAR_OUT,true,0.0)[0]==0,"the fallen are only carried")
 
 # Walk out to an island in Talon Bend over the ice, and have it melt.
 const ISLAND := Vector2(5467,6206)
@@ -793,3 +958,19 @@ func shared_play():
 	for i in World.WEATHER_TICKS*2:
 		w.step()
 	check(absf(w.weather.day-w.clock.day)<.01,"and the world's clock drives it")
+	# A lake that breaks up under one of them, second by second on the server.
+	a.fight.motion.ensure_at(FAR_OUT)
+	a.fight.motion.point = FAR_OUT
+	w.weather.shift = 0.0
+	w.weather.break_up(.5)
+	a.fight.player.health = 100
+	var said := []
+	for s in 140:
+		w.clock.skip(1.0/250.0)
+		w.weather.follow(w.clock)
+		a.fight.events.clear()
+		w.thawed(a)
+		w.thawed(b)
+		said.append_array(a.fight.events)
+	check(said==[Weather.GROANS,Weather.CRACKS,Weather.CHILLED],"the server lets them hear it coming: %s" % [said])
+	check(a.fight.player.health<65 and a.changed and a.dirty and a.fight.motion.mainland(a.fight.motion.point),"and sees to the rest: %.0f health" % a.fight.player.health)

@@ -973,6 +973,8 @@ func restore_record(data):
 		if data.version<11:
 			spot = fight.motion.START
 		fight.motion.point = fight.motion.resume(spot,int(c.get("storey",0)) if data.version>=11 else 0,c.get("ice",false))
+		if fight.motion.rescued==fight.motion.Weather.WASHED_UP:
+			hold(TORCH,"")
 		var p = fight.player
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)

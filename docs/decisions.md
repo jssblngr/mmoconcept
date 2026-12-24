@@ -973,6 +973,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | Weather | Random. Some winters have little snow, some several storms, and summers can be dry or wet. The server decides it for everyone. |
 | Spring | "Early spring trees should just have buds." Evergreens keep their needles all winter. |
 | A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
+| Before a thaw | "Add a creaking warning before it melts." To consider: a penalty. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
 **Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
@@ -990,10 +991,13 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Roads** hold at most 10 cm and carry nobody downhill. Snow can't cut anywhere off: every spot that can be reached in summer can be left in deep snow.
 - **Only travellers tread paths.** Creatures leave prints and are quicker on a path, but don't make one.
 - **Paths are not saved.** A quiet one lasts a play session. Twenty minutes of heavy snow fill more than half of it. A restart clears them all.
-- **When the ice goes,** whoever is out on it is brought to the nearest mainland, unhurt. Within 15 m they scramble there themselves. Further out the game doesn't say who helped. An islet is passed over, because nobody could leave it before next winter.
+- **When the ice goes,** whoever is out on it is brought to the nearest mainland. Within 15 m they scramble there themselves. Further out the game doesn't say who helped. An islet is passed over, because nobody could leave it before next winter.
 - **An island reached over the ice** gives its visitors back in the same way, at once if they are awake and not in a fight. The game remembers who crossed ice, so nobody who came by a causeway or a door is moved. Any land more than 240 m across counts as mainland. A bigger island needs its own way off when the north is built.
+- **The warning is the truth.** Weather is worked out ahead, so the ice groans exactly when a lake has an hour of the world left, 4 minutes 10, and cracks at 75 seconds. From the first groan there is time to walk ashore from the middle of Talon Bend in 40 cm of snow. From the cracks there is time to run, on bare ice.
+- **A small price for staying,** to try out. The aim is that the warning means something, without anybody losing a journey to a lake. So it costs what a Healer or a font can give back, a tenth of Health by the shore and up to half from 150 m out, never the last 20, and all Balance. Only for those who had at least 45 seconds of warning and were on the ice. Not chosen: dropped or ruined belongings, because a slow connection could cost somebody a thing they earned; a lasting chill that slows them, because it needs a new protocol and is a chore; hidden debt as after departing, because nothing tells the player about it. Without a price the dark water would be the quickest way ashore.
+- **The last 4 m of any bank can be climbed** in any snow. Otherwise one way in five off a snowy lake ended at a bank too slippery to get up.
 - **Buds take the first 28 days of spring.** Leaves open over the next month, a tree at a time, so a wood is mixed for a while.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
-**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
+**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Fine twigs on the bare trees of winter, as in spring.
 

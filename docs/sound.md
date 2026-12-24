@@ -29,6 +29,7 @@
 | Crabs, redjaws, boar, deer, moose, seals, toads, grouse, pipers, gulls, herons and marsh lights | Only the blows. Nothing in the library fits them | Each is written down as silent in `VOICES`, so that `audio/trace.gd` fails on a new kind nobody has thought about |
 | Rain | `bed_rain`, louder the harder it falls. Fewer birds call, and none in a downpour | `weather.gd`, eased by `skies.gd`. Under a roof less than half as loud |
 | A hard storm, rain or snow | `bed_blow`, a low rush of wind | The same |
+| A lake about to thaw, for whoever is out on it | `ice_groan` every 6 to 15 seconds, then `ice_crack` every 1 to 3 in the last 75. `ice_break` when it goes. They come from round about on the lake | The server's own lines (`GROANS`, `CRACKS` in `weather.gd`) |
 | Walking in snow | `step_snow`, a dry crunch, instead of the ground under it | `motion.underfoot` |
 | Falling | A soft body thud | Health reaching zero |
 | Moonstone care | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
