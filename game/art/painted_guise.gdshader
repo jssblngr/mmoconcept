@@ -95,7 +95,9 @@ void fragment() {
 				float bare = tone<.35 && !patterned ? 0.0 : .3;
 				flesh = lit(coat,grain*lightness(coat),lightness(coat))*mix(vec3(1.0),clamp(turn,.6,1.6),bare);
 			} else {
-				flesh = coat*grain;
+				// In black fur each hair that catches the light is seen well before the coat under it.
+				float black = 1.0-smoothstep(.08,.3,lightness(coat));
+				flesh = coat*grain+black*vec3(.054,.055,.06)*grain*grain;
 			}
 		}
 		now = mix(now,flesh,part.g);
