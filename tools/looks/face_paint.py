@@ -245,6 +245,19 @@ def shadow_of_beard(name, c):
     return np.clip(np.maximum(w, .36 * sideburns(c)) if trait(name, "burns") else w, 0, 1)
 
 
+def fringe(name, hairs, c, far):
+    """The hair thins out on to a bare crown in a soft shade, so that it has no hard edge. It is dyed with the hair. Drawn
+    as a shade and not as single hairs, which the few dots behind the head turn into spots."""
+    k = trait(name, "own", {}).get("tint")
+    col = rgb(*(int(k[i:i + 2], 16) / 255 for i in (0, 2, 4))) if k else SKIN[name]["hair"]
+    col = np.clip(col + rgb(.045, -.004, .075) * (1 - col.mean()) ** 4, 0, 1)        # dark hair would go green in finish()
+    fleck = np.clip(.85 + .45 * noise(c, .16, 74, 2) + .25 * noise(c, .7, 75, 2), .3, 1.3)
+    a = trait(name, "fringe", .50) * np.exp(-(far / 1.0) ** 1.6) * step(c[:, 1], .5, 2.5) * fleck
+    a = hairs.d.picture(np.clip(a, 0, .9).astype(np.float32))
+    hairs.rgb = hairs.rgb * (1 - a[..., None]) + a[..., None] * col.astype(np.float32)
+    hairs.a = 1 - (1 - hairs.a) * (1 - a)
+
+
 def rim_distance(c, rings):
     """How far each place is from the rim of the nearer eye, and whether it is on the upper lid."""
     from scipy.spatial import cKDTree
@@ -286,6 +299,10 @@ def lids(name, p, c, rings):
     p = over(p, rgb(.62, .30, .26) if not dusk else rgb(.42, .20, .16), step(edge - .06 - d, 0, .07) * (.45 + .4 * corner))
     p = over(p, rgb(.70, .45, .38) if not dusk else rgb(.40, .22, .17), .5 * bump(d - edge + .08, .035) * (1 - up) * (1 - step(t, .55, .8)))
     dark = LASH[name]
+    shade = trait(name, "lid", 0)
+    if shade:                                       # a brown upper lid, and its line drawn a little past the outer corner
+        p = over(p, SKIN[name]["deep"] * [.62, .55, .52], .8 * shade * up * step(1.15 - d, 0, .75) * step(t, -.15, .35))
+        p = over(p, dark, .8 * shade * ellipse(c, (4.52, -.10), (.40, .085)))
     p = over(p, dark * 1.6, .75 * step(edge - .02 - d, 0, .07) * step(t, .78, .95))
     p = over(p, dark, up * (.95 if not pale else .75) * bump(d - edge, .065) * step(t, -.06, .22) * (1 - .5 * step(t, .85, 1.1)))
     p = over(p, dark, (1 - up) * (.42 if not pale else .32) * bump(d - edge, .05) * step(t, .15, .6) * (1 - .6 * step(t, .8, 1.0)))

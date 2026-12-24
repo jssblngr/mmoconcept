@@ -240,6 +240,8 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
 	# With another hairstyle the painted head is in two parts, each with its paint.
 	skeleton.get_node("Outfit").material_override = paint if style==0 else null
+	if skeleton.has_node("Mend"):
+		skeleton.get_node("Mend").material_override = paint
 	if style:
 		Hair.wear(skeleton,body,style,Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else Hair.NATURAL[body],paint)
 	# The Fen man's eyes are two glass beads with a picture of their own.
