@@ -87,19 +87,25 @@ func region_at(p: Vector2) -> Color:
 
 # What might be in the air at a place and hour, or -1. Rare where a region
 # only begins, so that the woods and the meadow run into each other.
+# By the season (0.59, skies.gd): nothing flies in the cold, the leaves come down
+# in autumn and all but stop once the trees are bare.
+var turned := Vector2.ZERO     # weather.gd leaves()
+var cold := false              # or raining
 func native(p: Vector2,hour: float) -> int:
 	var r := region_at(p)
 	var woods := r.r+r.g
 	if hour>19.2 and hour<23.6:
+		if cold:
+			return -1
 		var edge := r.b>.25 or (woods>.12 and woods<.75)
 		return FIREFLY if edge or chance.randf()<.04 else -1
 	if hour<6.5 or hour>18.8:
 		return -1
 	if r.b>.3:
-		return DRAGONFLY
+		return -1 if cold else DRAGONFLY
 	if r.r>.35:
-		return LEAF
-	if woods<.3 and chance.randf()<.5:
+		return LEAF if chance.randf()<clampf(.18+turned.x*1.2-turned.y*1.15,.0,1.0) else -1
+	if not cold and woods<.3 and chance.randf()<.5:
 		return BUTTERFLY
 	return -1
 

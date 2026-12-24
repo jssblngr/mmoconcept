@@ -20,6 +20,7 @@ extends Node3D
 # sees and that a torch, the moon or the day puts out.
 
 const Clock = preload("res://clock.gd")
+const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
 const Flame = preload("res://world/pieces/flame.gd")
 const POOL := 7          # and the eye makes the renderer's eight
@@ -252,6 +253,10 @@ static func panes_mesh(list: Array) -> ArrayMesh:
 				mesh.add_vertex(at)
 	return mesh.commit()
 
+# How hard it rains here (skies.gd): a torch in the hand gives little in it and
+# spits, a standing fire suffers less (0.59).
+var rain := 0.0
+
 func advance(hour: float,point: Vector3,dt: float):
 	_time += dt
 	_clock += dt
@@ -307,7 +312,12 @@ func advance(hour: float,point: Vector3,dt: float):
 			# shadows it throws lean and dance.
 			wobble = wobble*.6+sin(_time*3.3+place.at.z*1.7)*.4+sin(_time*23.0+place.at.x*2.1)*.25
 			lamp.global_position = place.at+Vector3(sin(_time*4.7+place.at.x),sin(_time*6.1)*.6,cos(_time*3.9+place.at.z))*.055
-		lamp.light_energy = place.look[2]*slot.level*(1.0+sway*wobble)
+		var drowned := 1.0
+		if place.fire and rain>0 and not place.get("under",false):
+			drowned = Weather.dimmed(rain*(1.0 if place.has("by") else .35))
+			sway *= 1.0+rain*1.5
+		lamp.light_energy = place.look[2]*slot.level*drowned*(1.0+sway*wobble)
+		lamp.omni_range = place.look[3]*lerpf(.55,1.0,drowned)
 	throw_shadows(point,dt)
 
 # Torches in hand: found on the travellers themselves, so an actor who goes

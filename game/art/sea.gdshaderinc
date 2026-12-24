@@ -13,6 +13,7 @@ global uniform vec3 air_sun;     // the low sun or moon painted in the sky
 global uniform vec3 air_road;    // its road across the water
 global uniform vec4 air_moon;    // the moon as the water mirrors it, and how bright
 global uniform float air_age;    // its phase: 0 new, PI full, TAU new again
+global uniform float air_cover;  // how much of the sky is cloud, 0 to 1 (skies.gd)
 global uniform vec4 sea_state;   // seconds, tide (0 to 1), swell, metres it runs south past a ship under way
 uniform sampler2D waves : repeat_enable, filter_linear;          // art/waves.gdshader
 uniform sampler2D foam : repeat_enable, filter_linear_mipmap;    // tools/water_textures.py
@@ -95,21 +96,23 @@ vec3 mirrored_sky(vec3 to, float blur) {
 	vec2 at = to.xz / (to.y + .25) * .42 + vec2(sea_state.x * .0011, sea_state.x * .0004);
 	float cloud = cloud_at(at, blur) * .72 + textureLod(foam, at * 2.7 + .4, blur).b * .28;
 	// Low over the horizon they run together into the haze.
-	cloud = smoothstep(.45, .70, cloud) * mix(.14, 1., smoothstep(.12, .42, to.y));
-	vec3 white = min(air_dim * .75 + air_lamp * .75, vec3(1.15));
+	// The more of the sky they cover the lower the bar (skies.gd, 0.59).
+	float cover = air_cover * air_cover;
+	cloud = smoothstep(.45 - .50 * cover, .70 - .45 * cover, cloud) * mix(mix(.14, 1., cover), 1., smoothstep(.12, .42, to.y));
+	vec3 white = min(air_dim * .75 + air_lamp * .75, vec3(1.15)) * (1. - .22 * cover);
 	air = mix(air, white, cloud * .92);
 	if (air_moon.w > .004) {
 		vec3 across = normalize(cross(air_moon.xyz, vec3(0., 1., 0.)));
 		vec2 q = vec2(dot(to, across), dot(to, cross(across, air_moon.xyz))) / .026;
 		float r = dot(q, q);
-		air += vec3(.42, .55, .80) * air_moon.w * (exp(-r * .045) * .55 + exp(-r * .35) * 1.6) * (1. - cloud * .4);
+		air += vec3(.42, .55, .80) * air_moon.w * (1. - cover) * (exp(-r * .045) * .55 + exp(-r * .35) * 1.6) * (1. - cloud * .4);
 		if (r < 1.3) {
 			vec3 ball = vec3(q, sqrt(max(1. - r, 0.)));
 			float lit = smoothstep(-.06, .22, dot(ball, vec3(sin(air_age), 0., -cos(air_age))));
 			float seas = textureLod(foam, q * .06 + .2, 1.).a;
 			// It outshines all else up there, so even the little that water
 			// sends back of it is bright.
-			air = mix(air, vec3(7.6, 7.7, 7.4) * mix(1., .72, smoothstep(.45, .8, seas)), lit * (1. - smoothstep(.62, 1.2, r)) * min(air_moon.w * 1.6, 1.) * (1. - cloud * .45));
+			air = mix(air, vec3(7.6, 7.7, 7.4) * mix(1., .72, smoothstep(.45, .8, seas)), lit * (1. - smoothstep(.62, 1.2, r)) * min(air_moon.w * 1.6, 1.) * (1. - cloud * .45) * (1. - cover));
 		}
 	}
 	return air;

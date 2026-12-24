@@ -311,6 +311,16 @@ func touch_login(account: Dictionary):
 
 # ---------------------------------------------------------------- invites
 
+# The number the weather follows from (weather.gd), drawn once and kept with the
+# world. It never leaves this computer: it would foretell every storm.
+func weather_seed() -> int:
+	var saved = read_json(path("weather.json"))
+	if saved and str(saved.get("seed","")).is_valid_hex_number():
+		return str(saved.seed).hex_to_int()
+	var drawn := crypto.generate_random_bytes(6).hex_encode()
+	write_json(path("weather.json"),{"seed":drawn})
+	return drawn.hex_to_int()
+
 func save_invites() -> bool:
 	return write_json(path("invites.json"),invites)
 
@@ -363,7 +373,7 @@ static func stamp() -> String:
 	return Time.get_datetime_string_from_system(true).replace(":","").replace("-","").replace("T","-")
 
 func backup_files() -> Array:
-	var files := ["server.cfg","invites.json"]
+	var files := ["server.cfg","invites.json","weather.json"]
 	for dir in ["accounts","characters","identity"]:
 		for file in DirAccess.get_files_at(path(dir)):
 			if not file.ends_with(".new"):
@@ -411,11 +421,11 @@ func restore(zip_path: String) -> String:
 	if not files.any(func(f): return f.begins_with("accounts/")) or not files.any(func(f): return f.begins_with("characters/")):
 		return "That archive does not look like a world backup."
 	for f in files:
-		if f.begins_with("/") or ".." in f or not (f in ["server.cfg","invites.json"] or f.get_base_dir() in ["accounts","characters","identity"]):
+		if f.begins_with("/") or ".." in f or not (f in ["server.cfg","invites.json","weather.json"] or f.get_base_dir() in ["accounts","characters","identity"]):
 			return "Unexpected entry "+f+" in backup."
 	var aside := "replaced-"+stamp()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path(aside)))
-	for entry in ["accounts","characters","identity","invites.json","server.cfg"]:
+	for entry in ["accounts","characters","identity","invites.json","weather.json","server.cfg"]:
 		var from := ProjectSettings.globalize_path(path(entry))
 		if FileAccess.file_exists(from) or DirAccess.dir_exists_absolute(from):
 			DirAccess.rename_absolute(from,ProjectSettings.globalize_path(path(aside+"/"+entry)))

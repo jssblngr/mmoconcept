@@ -77,6 +77,15 @@ const LESSON_LINE := " lesson completed."
 # Stride phase at which a foot lands (walk and run clips share phase).
 const FOOTFALLS := [0.0, 0.5]
 
+# The weather (0.59), made by tools/weather_sounds.py and not in the manifest:
+# [files, loudness, how far a pitch may wander, kind].
+const WEATHER := {
+	"bed_rain":[["bed_rain"],-17.0,0.0,"bed"],
+	"bed_blow":[["bed_blow"],-19.0,0.0,"bed"],
+	"step_snow":[["step_snow_1","step_snow_2","step_snow_3","step_snow_4"],-22.0,1.2,"step"],
+}
+const SNOWY := 2.0          # centimetres underfoot from which a step creaks
+
 # audio/trace.gd sets this to run headless and record every trigger.
 static var force := false
 
@@ -168,7 +177,7 @@ func start():
 		var flat := AudioStreamPlayer.new()
 		add_child(flat)
 		flats.append(flat)
-	for id in ["bed_country","bed_coast","bed_town"]:
+	for id in ["bed_country","bed_coast","bed_town","bed_rain","bed_blow"]:
 		if library.has(id):
 			var bed := AudioStreamPlayer.new()
 			bed.stream = library[id].streams[0]
@@ -209,6 +218,16 @@ static func load_library() -> Dictionary:
 		if streams:
 			found[entry.id] = {"streams":streams,"volume_db":float(entry.volume_db),
 				"pitch":float(entry.pitch_semitones),"kind":entry.kind,"loop":entry.loop,"describe":entry.describe}
+	for id in WEATHER:
+		var made: Array = WEATHER[id]
+		var streams := []
+		for name_ in made[0]:
+			var stream = load("res://audio/weather/%s.ogg" % name_)
+			if stream is AudioStreamOggVorbis:
+				stream.loop = made[3]=="bed"
+				streams.append(stream)
+		if streams:
+			found[id] = {"streams":streams,"volume_db":made[1],"pitch":made[2],"kind":made[3],"loop":made[3]=="bed","describe":"Made by tools/weather_sounds.py."}
 	return found
 
 # ------------------------------------------------------------ playback
@@ -270,6 +289,8 @@ func middle(region: String) -> Vector2:
 # Footfalls follow the painted ground: cobbles ring as stone, bridges, piers
 # and other decks as wood, everything soft (grass, earth, sand) as grass.
 func surface(p: Vector2) -> String:
+	if coast.motion.underfoot(p,coast.motion.storey).x>=SNOWY:
+		return "snow"
 	if map.on_boards(p):
 		return "wood"
 	match map.kind_at(p):
@@ -315,7 +336,21 @@ static func gains_for(z: Dictionary) -> Dictionary:
 		"bed_country":(1.0-z.town)*(1.0-.65*z.coast)}
 
 func bed_gains(p: Vector2) -> Dictionary:
-	return muffled(gains_for(zones(p)))
+	return muffled(weathered(gains_for(zones(p))))
+
+# Rain over everything, a harder wind in a storm, and the hush of falling snow.
+# Under a roof the rain is still heard on it.
+func weathered(gains: Dictionary) -> Dictionary:
+	var skies = coast.get("skies")
+	var rain := 0.0
+	var snow := 0.0
+	if skies:
+		rain = skies.fall*(1.0-skies.white)
+		snow = skies.fall*skies.white
+	gains.bed_rain = pow(rain,.7)*(lerpf(.4,1.0,skies.open) if skies else 1.0)
+	gains.bed_blow = smoothstep(.35,.95,maxf(rain,snow))*(lerpf(.3,1.0,skies.open) if skies else 1.0)
+	gains.bed_country *= 1.0-.5*snow
+	return gains
 
 # Under rock the open country is left at the mouth, and most of the sea on deck.
 func muffled(gains: Dictionary) -> Dictionary:
@@ -430,7 +465,7 @@ func observe(dt: float):
 	spots(point,dt)
 
 func update_beds(dt: float):
-	var gains := muffled(gains_for(zone))
+	var gains := muffled(weathered(gains_for(zone)))
 	for id in beds:
 		var bed = beds[id]
 		bed.gain = move_toward(bed.gain,gains[id],dt*.5)
@@ -631,6 +666,8 @@ func birds(point: Vector2,dt: float):
 	# Loud at first light, all but silent after dark (0.43).
 	density *= (1.0-.94*coast.clock.dark(coast.clock.hour))*(1.5 if coast.clock.period(coast.clock.hour)=="dawn" else 1.0)
 	density *= 1.0-under_rock()
+	# Most fly off for the winter, and the rest sit out the rain (0.59).
+	density *= lerpf(.4,1.0,smoothstep(2.0,11.0,coast.weather.warmth_at(point,20.0)))*(1.0-.9*smoothstep(.05,.4,coast.weather.fall))
 	bird_clock -= dt
 	if bird_clock>0:
 		return

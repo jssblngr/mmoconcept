@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.59 · Seasons and weather · 24 December 2026
+
+![Autumn in the woods, and a snowstorm by Cedarhearth](art/snowfall.jpg)
+
+- **The seasons turn.** Leaves change and fall, and winter follows. A season lasts nearly six real days.
+- **Weather comes and goes,** and everyone shares it: sun, cloud, rain, storms and snow. Clouds cast shadows as they pass.
+- **Snow in the north.** It slows you, makes you slide and shuts the steepest slopes. You leave footprints, and a path people keep walking gets quicker.
+- **Rain is hard on a torch.** Snow isn't.
+- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery.
+
 ## 0.58.1 · Woods without a ruler · 24 December 2026
 
 - **The woods no longer end in straight lines** east of the farms and south of South Farms. They thin out into copses and glades.

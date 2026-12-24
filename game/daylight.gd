@@ -68,8 +68,10 @@ var shelter := 0.0         # how much rock is overhead, 0 to 1 (coast.gd)
 var housed := 0.0          # how far indoors, 0 to 1 (world/stream.gd)
 var back := 40.6           # how far the camera stands off (coast.gd)
 var now := {}
+var weather                # skies.gd, in a scene that has any
 var _clock := STEP
 var _shown := Vector4(-1,-1,-1,-1)
+var _under := Vector4(-1,0,0,0)
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -150,6 +152,36 @@ static func inside(out: Dictionary,housed_: float) -> Dictionary:
 	out.fill_energy = lerpf(out.fill_energy,clampf(out.fill_energy*ROOFED[2],ROOFED[3],ROOFED[4]),housed_)
 	return out
 
+# What cloud makes of it (0.59). cover how much of the sky it hides, shade how
+# deep in one cloud's shadow the traveller is, falls and white the rain and how
+# much of it is snow. A whole sky of cloud leaves a flat grey light that comes
+# from everywhere; rain and snow close the distance in.
+const GREY := "aeb6bd"
+const OVERCAST := .24         # what is left of the sun under it
+const RAINY := [4.0,240.0]
+const SNOWY := [-6.0,78.0]
+static func clouded(out: Dictionary,cover: float,shade: float,falls: float,white: float) -> Dictionary:
+	var lid := smoothstep(.40,.95,cover)
+	out.sun_part = out.energy/maxf(out.energy+out.fill_energy,.001)
+	if cover<=0 and falls<=0:
+		return out
+	out.energy *= lerpf(1.0,OVERCAST,lid)*(1.0-shade)
+	out.fill_energy *= 1.0+.65*lid*smoothstep(.1,.5,out.fill_energy)
+	# The sky's own light, evened out: as bright as it was, without its blue.
+	var bright: float = out.haze.get_luminance()
+	var grey := Color(GREY)
+	grey = Color(grey.r,grey.g,grey.b)*clampf(bright/.80,.05,1.0)
+	out.fill = out.fill.lerp(Color(.66,.69,.75)*maxf(out.fill.v/.86,.3),lid*.6)
+	out.haze = out.haze.lerp(grey*(1.0-.12*falls),lid*.85)
+	out.zenith = out.zenith.lerp(grey*.80,lid*.9)
+	out.saturation *= 1.0-.12*lid
+	var thick := lid*smoothstep(0.0,.75,falls)
+	var near := lerpf(RAINY[0],SNOWY[0],white)
+	var far := lerpf(RAINY[1],SNOWY[1],white)
+	out.near = lerpf(out.near,minf(out.near,near),thick)
+	out.far = out.far*pow(minf(far/out.far,1.0),thick)
+	return out
+
 static func angle(h: float,age := Clock.FULL) -> Vector3:
 	var night := h<SUN_UP or h>=SUN_DOWN
 	return track(MOON,Clock.moon_angle(h,age)) if night else track(SUN,h)
@@ -171,7 +203,12 @@ func advance(h: float,dt: float):
 
 # Whether all but the hour is as it was last shown.
 func same() -> bool:
+	if weather and (sky_now()-_under).abs()[(sky_now()-_under).abs().max_axis_index()]>.006:
+		return false
 	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02 and absf(housed-_shown.w)<.004
+
+func sky_now() -> Vector4:
+	return Vector4(weather.cloud,weather.shade*weather.contrast(),weather.fall,weather.white) if weather else Vector4.ZERO
 
 func show_hour(h: float):
 	_clock = 0.0
@@ -180,6 +217,11 @@ func show_hour(h: float):
 	hour = h
 	_shown = Vector4(moon,shelter,back,housed)
 	now = under(h,moon)
+	_under = sky_now()
+	# No rain or snow hangs in the air of a room.
+	now = clouded(now,_under.x,_under.y*(weather.DARK if weather else 0.0),_under.z*(1.0-housed),_under.w)
+	if weather:
+		weather.cast(now.sun_part)
 	# What the sky gives to the first steps of a cave (art/cave.gdshader).
 	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
 	now = beneath(inside(now,housed),shelter)
@@ -192,10 +234,10 @@ func show_hour(h: float):
 	env.adjustment_saturation = now.saturation
 	env.adjustment_contrast = now.contrast
 	env.fog_light_color = now.haze
-	env.fog_depth_begin = back+now.near
-	env.fog_depth_end = back+now.far
+	reach(back+now.near,back+now.far)
 	var disc := toward(track(SUN,clampf(h,SUN_UP,SUN_DOWN)),h)
 	var glow := smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
+	var clear := 1.0-smoothstep(.35,.85,_under.x)
 	# The sea shows the same sky (art/sea.gdshaderinc).
 	# As the screen shows them: the renderer works in those terms, and adds a
 	# shadowed lamp to the fill on the screen itself. So a strength counts as its
@@ -214,7 +256,7 @@ func show_hour(h: float):
 	var dark := Clock.dark(h)*(1.0-glow)
 	var seen := moon_seen(Clock.moon_angle(h,moon))
 	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else seen)
-	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*float(h>12.0) if glow>dark else MOON_ROAD*dark*Clock.moonlight(h,moon))
+	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*clear*float(h>12.0) if glow>dark else MOON_ROAD*dark*Clock.moonlight(h,moon)*clear)
 	if sky:
 		sky.set_shader_parameter("haze",now.haze)
 		sky.set_shader_parameter("zenith",now.zenith)
@@ -223,7 +265,15 @@ func show_hour(h: float):
 		sky.set_shader_parameter("moon",seen)
 		sky.set_shader_parameter("age",moon/Clock.MONTH*TAU)
 		sky.set_shader_parameter("moonlight",Clock.lit_face(moon))
-		sky.set_shader_parameter("glow",glow)
+		sky.set_shader_parameter("glow",glow*clear)
+		sky.set_shader_parameter("cover",_under.x)
+
+# Where haze begins and is whole, metres from the camera: for the renderer, and
+# for what has to lay its own (art/mist.gdshaderinc).
+func reach(from: float,to: float):
+	env.fog_depth_begin = from
+	env.fog_depth_end = to
+	RenderingServer.global_shader_parameter_set("air_reach",Vector3(from,to,0) if env.fog_enabled else Vector3(1e5,2e5,0))
 
 # The painted moon crosses the lens from right to left in the hours it is up,
 # rising out of the horizon and going back into it. A real one would climb out

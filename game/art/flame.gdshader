@@ -5,6 +5,8 @@ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shado
 // the camera; CUSTOM0 says what it is:
 //   x  0 flame, 1 ember, 2 smoke, 3 glow, 4 chimney smoke     y  its own seed, 0 to 1
 //   z  width in metres                        w  height, or how far it climbs
+global uniform vec3 air_haze;
+#include "res://art/mist.gdshaderinc"
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 // 0 by day, 1 at night (lamps.gd). The glow only shows against the dark.
 uniform float dark = .6;
@@ -107,4 +109,5 @@ void fragment() {
 	}
 	ALBEDO = color;
 	ALPHA = cover;
+	FOG = misted(VERTEX, cover);
 }

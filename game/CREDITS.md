@@ -186,6 +186,9 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | felling and splitting (tools/felling_sounds.py) |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
+The sounds of rain, a snowstorm and steps in snow are the project's own, made from noise by
+tools/weather_sounds.py. No recording was used.
+
 ## Painted travellers
 
 The hooded traveller (cloaked) is original, made in Blender for this project. The other

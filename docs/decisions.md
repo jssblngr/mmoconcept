@@ -988,3 +988,41 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Fighters can reach 500 ranks** (the raise described here [was confirmed for 0.56](#056--one-world)). They used to stop near 345, because nothing alive was hard enough to learn from. The creator chose to "raise the limit on the 4 hardest creatures". Those are Old Marrow and the elder mossback (now 25), and the old bear and the bull moose (now 24). An earlier note here named the black wolf, black bristleback and Redjaw warrior instead. They are far weaker, and raising them would have taken a Fighter about 6,000 kills.
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
+
+## 0.59 · Seasons, weather and the turning sky
+
+**Creator decisions, 23 and 24 December.**
+
+| Decision | In the creator's words, or close to them |
+| --- | --- |
+| Months | "Measured by moon cycles. Each month that passes is called a zodiac", with the figures of Clan Lord. |
+| The sky keeps the calendar | "One particular zodiac always comes at the beginning of winter". It "shouldn't be obviously obvious or given to players as data", but something a scholar could discover. |
+| Accurate stars | "As accurate as possible", through the hours, months and years. |
+| Where snow lies | From a bit north of Saint Jonn's Bridge. All winter from Crosswind north and on high ground. Between them it comes with storms and may go in a few days or turn to rain. None south of the bridge. |
+| What it does | Slower, with more inertia. Enemies and travellers slide. The steepest slopes can't be climbed. |
+| Trodden snow | Walking leaves footprints. Walking there again and again packs it, "slightly faster to travel on". |
+| Lakes | Talon Bend and Keg Lake stay open, with ice at the edges. Northern lakes freeze end to end for a short time. Ice is "super slippery with lots of inertia". Snow lies on them too. |
+| Torches | Hard to keep lit in rain and poor in it. Fine in snow. |
+| Weather | Random. Some winters have little snow, some several storms, and summers can be dry or wet. The server decides it for everyone. |
+| Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
+
+**Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
+
+**Prototype choices, open to change.**
+
+- **The Rat opens spring.** Clan Lord counts its twelve from the Rat to the Ancient and doesn't tie them to seasons, as far as its page says. Counting from spring puts the Ruknee at the start of winter. Another start is a change of order in one file.
+- **The month's figure is seen at midnight.** In Clan Lord the signs rise with the Sun, so each would be lost in daylight in its own month. Here it has to be seen.
+- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. Before a wide release, ask its makers or redraw the patterns: only `zodiac.json` changes.
+- **Which moment counts.** At midnight on the first night of a month, a new moon, its figure stands upright where the usual view looks, 30° west of north. Two hours later the next one stands there. A scholar has to compare the same hour, as real ones did.
+- **The pole stands 58° up,** as from northern Scotland. The figures circle it and never set. Each is lowest in the north, where the views look, and highest behind the traveller.
+- **Lines between the stars** are very faint. They can go, if finding the figures unaided is better.
+- **The cold** is a number that grows northward and with height, 0 at the bridge, about 4.8° at Cedarhearth and 8.4° at Crosswind. All the snow and ice follows from it.
+- **Pace** in 10, 30 and 60 cm of snow is .90, .74 and .59 of the usual. Packed snow counts as half as deep. It holds no better, so a path never opens a slope that snow has closed.
+- **Roads** hold at most 10 cm and carry nobody downhill. Snow can't cut anywhere off: every spot that can be reached in summer can be left in deep snow.
+- **Only travellers tread paths.** Creatures leave prints and are quicker on a path, but don't make one.
+- **Paths are not saved.** A quiet one lasts a play session. Twenty minutes of heavy snow fill more than half of it. A restart clears them all.
+- **When the ice goes,** whoever is out on it scrambles to the nearest shore, unhurt.
+- **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
+
+**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints.
+

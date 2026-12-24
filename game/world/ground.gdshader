@@ -26,14 +26,19 @@ varying vec3 facing;
 #include "res://art/patches.gdshaderinc"
 #include "res://art/water.gdshaderinc"
 #include "res://art/cliff.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
 
 // How far the water's surface stands over the ground here.
 varying float over;
+varying float lying;    // centimetres of snow
+varying float light;    // of the clouds' shadows
 
 void vertex() {
 	local = UV;
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = NORMAL;
+	lying = snow_lying(world);
+	light = cloud_light(world.xz);
 	// The ground pictures say where the water's surface lies when it is low.
 	// The bed is laid under that, and water.gdshader draws the surface.
 	int k = int(texelFetch(kinds, clamp(ivec2(UV / pixel_size), ivec2(0), textureSize(kinds, 0) - 1), 0).r * 255. / 40. + .5);
@@ -246,6 +251,20 @@ void fragment() {
 	color *= mix(patch_tint(world.xz), vec3(.96), water);
 	float rough = 1.;
 	float shine = .2;
+	// Turf goes to straw by winter. What grows in the woods keeps its colour.
+	float turf = share[0] * smoothstep(.02, .14, color.g - color.b) * year_state.z;
+	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.30, 1.06, .62), turf * .62);
+	float hollow = textureGrad(grain, field * .043 + .11, dx * .043, dy * .043).r;
+	// Rain darkens the ground and stands in its hollows.
+	float soak = year_state.w * (1. - water) * smoothstep(.45, .8, facing.y);
+	if (soak > .01) {
+		float puddle = smoothstep(.56, .66, hollow + .10 * (share[1] + share[2]) + .06 * soak) * smoothstep(.35, .9, soak) * smoothstep(.93, .985, facing.y) * step(lying, .5);
+		color *= mix(1., mix(.76, .58, puddle), soak);
+		rough = mix(rough, mix(.62, .22, puddle), soak);
+		shine = mix(shine, mix(.32, .5, puddle), soak);
+		float struck = sky_state.y > .02 && span < .05 ? drips(world.xz, sky_state.y) : 0.;
+		EMISSION = (air_haze * puddle * .16 * soak + air_dim * struck * mix(.10, .22, puddle)) * dim;
+	}
 	pools *= share[0];
 	if (pools > .01) {
 		color *= 1. - .35 * pools;
@@ -290,7 +309,24 @@ void fragment() {
 			shine = mix(shine, .0, smoothstep(.0, .1, depth));
 		}
 	}
-	ALBEDO = color * dim;
+	if (lying > .05 && water < .98) {
+		// Trodden thin and dirty along the roads (motion.gd TRODDEN).
+		float road = share[1] + share[2];
+		float fine = textureGrad(grain, field * .47, dx * .47, dy * .47).r;
+		// Long low drifts, lit from one side, and a little sparkle of grit.
+		vec2 swept = field * vec2(.021, .049);
+		float drifted = textureGrad(grain, swept + vec2(.022, -.030), dx * .049, dy * .049).r - textureGrad(grain, swept, dx * .049, dy * .049).r;
+		float deep = lying * mix(1., .4, road);
+		float rest = clamp(.55 * fine + .75 * hollow - .15 + road * .22 * smoothstep(.4, .6, wander.x + .5), 0., 1.);
+		float cover = snow_cover(deep, rest, facing.y) * smoothstep(.30, .05, water);
+		vec3 white = snow_color(clamp(.74 + .14 * smoothstep(.35, .65, hollow) + clamp(drifted * .9, -.22, .14) + (fine - .5) * .12, 0., 1.));
+		white *= mix(vec3(1.), vec3(.80, .77, .74), road * .55);
+		color = mix(color, white, cover);
+		rough = mix(rough, .85, cover);
+		shine = mix(shine, .25, cover);
+		EMISSION *= 1. - cover;
+	}
+	ALBEDO = color * dim * light;
 	ROUGHNESS = rough;
 	SPECULAR = shine;
 }
