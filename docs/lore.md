@@ -408,7 +408,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **What they do with Paladins.** Everybody on the island asks a price. The Requited don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
 - **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
-- **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
+- **One of them has doubts,** an old knight, the only old one there. **Osric,** accepted by the creator as the Paladins' trainer. He sleeps with a blanket. "Keep your blanket on. Don't tell them I said so." He's the one who trains you well enough to come home.
 
 **Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
