@@ -1,9 +1,7 @@
 """The Human woman: what the figure needs, and five faces. How to write one of these: docs/art/looks/faces/README.md.
 
-One thing in human_f.npz is measured otherwise than face_cut.py does it today, and running that again would undo it.
-"collar" is measured from cloth alone, without her bare shoulders, or the new neck keeps clear of them and leaves a dark
-slit. This is with the builder's owner. The cloak the hair tools mended ("mended") was tried and is not used: it leaves
-scraps of her ribbon, and two holes that STUBS closes.
+The cloak the hair tools mended ("mended") was tried and is not used: it leaves scraps of her ribbon, and two holes that
+STUBS closes.
 """
 import numpy as np
 
@@ -39,6 +37,7 @@ BODY = dict(
     over=.001,                           # the painted face looks out from here; its skull and hair lean 9 mm to one side
     rest={"Chest": (0, 1.07641792, .00268702), "Head": (0, 1.53321183, .06618281)},
     cut=cut,
+    flesh=lambda c, tint, head: (tint[:, 2] / tint[:, 0] < .56) & (tint[:, 0] > .35) & (np.hypot(c[:, 0], c[:, 2] + .026) < .10) & (c[:, 1] > 1.44),
     scraps=1.43,
     tall=1.76,
 )
