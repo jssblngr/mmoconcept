@@ -1,4 +1,4 @@
-"""Draw game/icons/own/ember.svg, the Healer's ember (0.61). Ours, CC0.
+"""Draw game/icons/own/ember.svg, the Healer's ember (0.62). Ours, CC0.
 
     python3 tools/ember_icon.py
 

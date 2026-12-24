@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What a Healer holds (0.61): a sun ember, in the palm of the left hand. Gold
+# What a Healer holds (0.62): a sun ember, in the palm of the left hand. Gold
 # and white, low and steady, with no flame, so that at play zoom nobody takes
 # it for a torch. The same lump is black while it is still a coal (coal.gd)
 # and reddens as it is lit in the lighthouse (sunglass.gd). Made in code, and

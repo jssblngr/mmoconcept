@@ -1,6 +1,6 @@
 extends Node3D
 
-# Woods and houses far away (0.61). Client only, and only to look at.
+# Woods and houses far away (0.62). Client only, and only to look at.
 #
 # The world's tiles are drawn within about 120 m, 270 from high ground, and
 # beyond them the land is bare paint (vista.gd). From most hills that is

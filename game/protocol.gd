@@ -185,7 +185,7 @@ static func token(code: String) -> int:
 # the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
 # u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd),
 # u8 whether the lighthouse's glass is at work, and if so { u8 strength, u16 glass, u16 gleam,
-# u16 how far the light has crept, u8 heat, u8 flash } (0.61, sunglass.gd state).
+# u16 how far the light has crept, u8 heat, u8 flash } (0.62, sunglass.gd state).
 # A row keeps the 34-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
@@ -382,7 +382,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 		s.put_float(row[k])
 	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
 	s.put_u8(flags)
-	# The highest bit of what they are says that a Healer's ember is dark (0.61).
+	# The highest bit of what they are says that a Healer's ember is dark (0.62).
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] else 0))
 	s.put_u32(row[11])

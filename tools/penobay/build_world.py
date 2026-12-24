@@ -114,7 +114,7 @@ HIVE = (1752, 4968)
 HIVE_PATH = [(1720,4950),(1741,4938),(1756,4942),(1760,4950)]
 HIVE_CRACK = (1846, 2960)
 CAVE_PATH = [(1454.5,4077),(1437,4080),(1421,4084),(1411,4090),(1407.5,4097)]
-# Pebblewick's lighthouse (0.61), on the flat crown of the bluff over the cove.
+# Pebblewick's lighthouse (0.62), on the flat crown of the bluff over the cove.
 # From the pier's end it stands where the usual view looks, and the view over
 # the cove (landscape.py CLIFFS) keeps clear of it.
 LIGHTHOUSE = (1066, 4284)
@@ -529,10 +529,11 @@ def populate_world(builders, land):
     marker("resident", lx-3.45, ln-.5, "Cobb", 0, {"resident": "keeper"})
     marker("region", lx, ln-12, "LighthouseRegion", 0, {"region": "lighthouse"})
     prop("res://props/village/bench.tscn", lx-9.6, ln+6.4, 130, 1.45, "LighthouseBench")
-    # What he chops every morning, for the day the new lamp goes wrong.
-    for i, (x, z, yaw) in enumerate([(8.0,1.2,88),(-8.3,-2.6,92),(-8.4,.6,86),(-10.9,-1.4,94)]):
-        prop("res://props/wood/log_stack.tscn", lx+x, ln+z, yaw, 1.25, f"LighthouseLogs{i+1}")
-    prop("res://props/wood/stump_a.tscn", lx-7.4, ln-9.4, 30, .8, "ChoppingBlock")
+    # The block he chops on. His axe and the split wood about it are made with
+    # the tower (world/pieces/lighthouse.gd), like the piles along the wall.
+    prop("res://props/wood/stump_a.tscn", lx-5.4, ln-8.2, 30, .8, "ChoppingBlock")
+    prop("res://props/wood/axe_a.tscn", lx-5.4, ln-8.2, 65, 1.2, "CobbsAxe",
+         y=round(land.elevation(lx-5.4, ln-8.2)+.27,2), extras={"walk_through": True})
     prop("res://props/goods/barrel_a.tscn", lx+7.6, ln-3.4, 20, 1.2)
     prop("res://props/goods/bucket_a.tscn", lx+7.4, ln-4.7, 80, 1.1)
     prop("res://props/village/drying_line.tscn", lx+13.5, ln-5.5, -24, 1.0, "LighthouseLine")

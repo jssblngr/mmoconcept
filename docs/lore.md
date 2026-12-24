@@ -188,7 +188,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 ## What healers carry
 
-*In place of the moonstone. Worked out with the creator on 24 December. **Built in 0.61**, on `claude/lore` and not yet on `main`: the coal, the needs, the lighthouse, the lighting, Cobb and the ember that goes dark. [How it plays](teachers.md#a-playtest-route). Not "sunstone": Clan Lord has one.*
+*In place of the moonstone. Worked out with the creator on 24 December. **Built in 0.62** and on `main` since that day: the coal, the needs, the lighthouse, the lighting, Cobb and the ember that goes dark. [How it plays](teachers.md#a-playtest-route). Not "sunstone": Clan Lord has one.*
 
 ### The creator's direction
 

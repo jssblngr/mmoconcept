@@ -10,7 +10,7 @@ var rise: float
 var walls := {}
 var stairs := []
 var entrances := []
-var open := -129           # a floor out under the sky (0.61), if there is one
+var open := -129           # a floor out under the sky (0.62), if there is one
 
 class Flight:
 	var low: int

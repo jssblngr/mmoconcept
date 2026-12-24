@@ -1132,7 +1132,7 @@ func settle_folk(rows: Array):
 			Residents.PEOPLE[id].place = folk.AWAY
 			Residents.PEOPLE[id].walking = false
 
-# Solo: the glass on the lighthouse (0.61, sunglass.gd; world.gd shine does
+# Solo: the glass on the lighthouse (0.62, sunglass.gd; world.gd shine does
 # the same on the server). The development helper can stand at it too.
 var glass
 func shine(dt: float):
@@ -1337,6 +1337,7 @@ func present(travel: Vector2, dt: float):
 	age += dt
 	hero.bow_drawn = fight.archery.shown()
 	hero.bow_loaded = fight.archery.arrows>0
+	hero.from_water = tending
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()

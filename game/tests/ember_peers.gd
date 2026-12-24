@@ -1,4 +1,4 @@
-# The coal and the lighthouse in shared play (0.61): a real server and two real
+# The coal and the lighthouse in shared play (0.62): a real server and two real
 # clients (tools/ember.sh). Mara stands in the hall with a coal that is awake,
 # Thorn is up at the glass. Each goes only by what their own client is told.
 # Then both are Healers, Mara goes home the hard way, and Thorn lights her

@@ -1043,7 +1043,7 @@ func tide():
 	else:
 		sites.erase(Lagoon.SITE)
 
-# The glass on the lighthouse (0.61, sunglass.gd): who is up at it, who has a
+# The glass on the lighthouse (0.62, sunglass.gd): who is up at it, who has a
 # coal below, and the hour and the cloud over it. Only living, connected
 # travellers turn anything or light anything.
 var glass
@@ -1075,7 +1075,7 @@ func shine():
 			g.fight.log_event(Coal.DATA[event[0]])
 		g.dirty = true
 
-# One Healer lights another's ember from their own (0.61, coal.gd).
+# One Healer lights another's ember from their own (0.62, coal.gd).
 func kindle():
 	for g in people.values():
 		if not Coal.dark(g.book):

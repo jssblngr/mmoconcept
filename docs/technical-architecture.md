@@ -317,7 +317,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
-## 0.61 · The lighthouse, the needs and the coal
+## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**
 
@@ -331,6 +331,7 @@ Protocol 56, archive 17. **Spoilers.**
 | [coal.gd](../game/coal.gd), [ember.json](../game/data/ember.json) | The coal: how awake it is, what Sella and Cobb make of it, and what happens when an ember goes dark, and what older saves turn into |
 | [sunglass.gd](../game/sunglass.gd) | The lighting. The lagoon’s pattern: `advance` with everybody near, `state` for the snapshot |
 | [ember.gd](../game/ember.gd) | The lump in the palm, black to gold, in place of the painted figures’ moonstone mesh |
+| [hum.gd](../game/audio/hum.gd) | The hum of an ember at work, for mending and for the warm spot. Reusable |
 | [sitting.gd](../game/sitting.gd) | How somebody sits down with a cup |
 
 **Who decides.** The server online, the game solo, as with the lagoon. `world.gd shine` and `coast.gd shine` do the same thing in the two places. A client sends only `find`, with no place and no thing, and the usual answers in a conversation.

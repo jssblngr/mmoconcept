@@ -1,4 +1,4 @@
-# Moonpool, since nobody needs it to become a Healer (0.61): the two stones,
+# Moonpool, since nobody needs it to become a Healer (0.62): the two stones,
 # the tide, the causeway and Pip's hill are all still there, and nothing on
 # them makes anybody anything. The way to the ember is in tests/ember.gd.
 extends SceneTree

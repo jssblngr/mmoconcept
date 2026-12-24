@@ -350,17 +350,42 @@ func run():
 	idle(2)
 	check(since(mark).count("lesson")==2,"a lesson line from the server cues too, once per line")
 
-	# Moonstone self-care: the care loop swells and fades.
+	# Self-care: the care loop swells and fades.
 	book.profession = "Healer"
 	book.stone = true
 	scene.fight.player.health = 60
 	mark = sound.frame
 	scene.fight.care.self_care(book,true)
 	idle(30)
-	check(since(mark).has("care") and sound.care.playing and sound.care_gain>.9,"care loop plays while mending")
+	check(since(mark).has("care") and sound.care.playing and sound.care.gain>.9,"care loop plays while mending")
 	scene.fight.care.release()
 	idle(90)
 	check(since(mark).has("care_end") and not sound.care.playing,"care loop fades out when the glow ends")
+
+	# An ember in the hand is silent, and so is the lighthouse, until something
+	# is being lit there (0.62).
+	mark = sound.frame
+	scene.hold_out(true)
+	idle(240)
+	check(not since(mark).has("care") and not since(mark).has("warm_spot"),"an ember in the hand is silent")
+	var stood: Vector2 = scene.motion.point
+	scene.motion.ensure_at(scene.glass.centre)
+	scene.motion.point = scene.glass.centre+Vector2(.4,.2)
+	idle(120)
+	mark = sound.frame
+	scene.set_glass([1.0,180.0,180.0,.2,0.0,0.0])
+	idle(120)
+	check(not since(mark).has("warm_spot"),"light on the floor alone makes no sound")
+	scene.set_glass([1.0,180.0,180.0,.2,.4,0.0])
+	idle(240)
+	check(since(mark).has("warm_spot") and sound.warm_spot.playing and sound.warm_spot.gain>.6,"the warm spot hums while a coal is being lit")
+	check(sound.warm_spot.volume_db<sound.library.care.volume_db-8,"and far more quietly than mending does")
+	scene.motion.point = scene.glass.centre+Vector2(0,-12)
+	idle(240)
+	check(since(mark).has("warm_spot_end") and not sound.warm_spot.playing,"and isn’t heard outside")
+	scene.set_glass([])
+	scene.motion.point = stood
+	idle(120)
 
 	# Untraining (0.40): Ommet unpicks every lesson and the font calls you
 	# home. Nothing chimes, nothing falls, no footfalls from the jump.

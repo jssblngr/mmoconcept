@@ -1083,14 +1083,24 @@ var halo: MeshInstance3D
 var rim: ShaderMaterial
 var glow_strength := 0.0
 
+# An ember's healing is gold, the font's water is blue (0.62). Whoever poses the
+# figure says which it is; a glow that is only fading keeps its colour.
+const GILT := Color("ffd27a")
+const WATER := Color("62dfff")
+var from_water := false
+var _watered := false
+var _mending := 0.0
+
 func show_mending(remaining: float):
+	var fed := remaining>0 and remaining>=_mending
+	_mending = remaining
 	if not ripple:
 		var ring := TorusMesh.new()
 		ring.inner_radius = .43
 		ring.outer_radius = .475
 		ring.rings = 28
 		ring.ring_segments = 5
-		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"62dfff",self)
+		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"ffd27a",self)
 		ripple.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ripple.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		halo = MeshInstance3D.new()
@@ -1104,6 +1114,11 @@ func show_mending(remaining: float):
 		add_child(halo)
 		rim = ShaderMaterial.new()
 		rim.shader = preload("res://art/healing_rim.gdshader")
+	if fed and from_water!=_watered:
+		_watered = from_water
+		ripple.material_override.albedo_color = WATER if _watered else GILT
+		for look in [halo.material_override,rim]:
+			look.set_shader_parameter("water",float(_watered))
 	var strength := smoothstep(0,.21,remaining)
 	var tall := stature()
 	halo.scale = Vector3(lerpf(1,tall,.6),tall,1)

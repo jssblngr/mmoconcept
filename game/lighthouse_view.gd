@@ -1,6 +1,6 @@
 extends Node3D
 
-# What moves and shines at the lighthouse (0.61): the glass, the lamp at night
+# What moves and shines at the lighthouse (0.62): the glass, the lamp at night
 # and its two beams, the light it lets in by day, and the whole tower from so
 # far away that its tile isn't there. Client only. It shows what lighthouse.gd
 # says and decides nothing.
@@ -239,6 +239,15 @@ func arc(r0: float,r1: float,wide: float) -> MeshInstance3D:
 # Where the light lies in the hall now, from the middle of the tower.
 func light_at() -> Vector2:
 	return Sunglass.cast_at(_along,aim,_gleam if _gleam>=0 else aim)
+
+# How far along whatever is being lit in the hall is, 0 when nothing is, and
+# where that is in the world. The warm spot hums then (audio/soundscape.gd).
+func being_lit() -> float:
+	return maxf(glass_state[4],glass_state[5]) if glass_state.size()==6 else 0.0
+
+func spot_place() -> Vector3:
+	var at := light_at()
+	return Vector3(centre.x+at.x,base+.2,-centre.y-at.y)
 
 func by_day(dt: float,there: bool,within: bool):
 	var told := glass_state.size()==6

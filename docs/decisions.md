@@ -1109,7 +1109,7 @@ They are gone from today's files. The Git history still has them.
 
 **Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
 
-## 0.61 · The lighthouse and the small needs
+## 0.62 · The lighthouse and the small needs
 
 **Spoilers.** What the creator decided about the lighthouse, the ember and the needs is under [Earth, Sun and Moon](#24-december--earth-sun-and-moon). This section is what the building session chose on the way. All of it is open to change.
 
@@ -1134,7 +1134,7 @@ They are gone from today's files. The Git history still has them.
 - **Tovin is not on the list.** He never asks.
 - **Questions can turn a page now,** as goods do, because Tarn and Ula had more to say than fits.
 
-**The coal and the lighting** ([the whole of it](teachers.md#the-coal-and-the-lighthouse-061)).
+**The coal and the lighting** ([the whole of it](teachers.md#the-coal-and-the-lighthouse-062)).
 
 - **Any five times will do.** Five different people, or the same one five days running. It is the handing over that counts.
 - **Sella says where only by not saying.** "Nobody here can keep a secret. What did they tell you?" It sends people back to what they heard while they were helping.
@@ -1151,7 +1151,8 @@ They are gone from today's files. The Git history still has them.
 **The ember.**
 
 - **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
-- **The healing glow is still blue, and the hum is the same.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
+- **An ember hums low while it heals and is silent otherwise,** as the creator asked. That is the hum healing already had. The warm spot in the lighthouse hums too while something is being lit there, and barely.
+- **Healing glows gold,** on whoever mends and whoever is mended, one or several, and on somebody being raised. [Before and after](art/lighthouse/healing-glow.jpg). It is smooth and wide where a torch is small and red. Blue belongs to the Moon from now on. Resting at the font still glows blue, because that is the water.
 - **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
 - **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
 

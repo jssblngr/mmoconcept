@@ -122,7 +122,7 @@ func valid(d,items,subjects) -> bool:
 	# Hidden departure debt, from version 8. Missing means none owed.
 	if d.has("debt") and (not count(d.debt) or d.debt>1e6):
 		return false
-	# What they have fetched and for whom, and how warm their coal is (0.61),
+	# What they have fetched and for whom, and how warm their coal is (0.62),
 	# are read with care instead (wardrobe.gd restore_record): a spoiled pocket
 	# empties itself and never loses the traveller.
 	# Untraining, from version 10: times unpicked and the standing kept.

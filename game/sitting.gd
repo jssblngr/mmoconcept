@@ -1,6 +1,6 @@
 extends "res://voyage/manners.gd"
 
-# Somebody sitting on the ground with a hot cup (0.61, Tovin). Laid over the
+# Somebody sitting on the ground with a hot cup (0.62, Tovin). Laid over the
 # painted clips like everything else in manners.gd, before the cloth is worked
 # out, so that a cloak comes down with them. Only a picture: folk.gd says who
 # is sitting.

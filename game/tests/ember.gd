@@ -1,4 +1,4 @@
-# The coal, the glass and the ember (0.61, coal.gd, sunglass.gd). SPOILERS.
+# The coal, the glass and the ember (0.62, coal.gd, sunglass.gd). SPOILERS.
 # Sella's coal and how helping wakes it, the lighting by two people and by one
 # with the keeper, straying, cloud and night, what a client may not do, old
 # saves, and the pledge at the end.

@@ -1,12 +1,12 @@
-# The Clearing · POC 0.61.0
+# The Clearing · POC 0.62.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.61 · The lighthouse, small needs and the ember · 24 December
+## 0.62 · The lighthouse, small needs and the ember · 24 December
 
-Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-061), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
+Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-062), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
 
-**Built and tested on Linux, on the branch `claude/lore-ember`, not on `main`.** Version `0.61.0`, protocol 56, archive 17, tile check `24cd92e532f4`. **Host and players update together.** Once 0.61 has saved a traveller, 0.60 can’t open them. Nothing was tried on a Mac.
+**Built and tested on Linux, on the branch `claude/lore-ember`, not on `main`.** Version `0.62.0`, protocol 56, archive 17, tile check `151583b67247`. **Host and players update together.** Once 0.62 has saved a traveller, 0.61 can’t open them. Nothing was tried on a Mac.
 
 | | |
 | --- | --- |
@@ -14,7 +14,7 @@ Healers move from the moonstone to a sun ember, by the creator’s decision. **H
 
 - **A lighthouse on the bluff** northwest of the town: six floors, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there.
 - **[Small needs](art/needs/needs.jpg).** Eight people in Pebblewick are missing something each day of the world. You hear about it, find it or fetch it, and hand it over. Nothing is counted and nothing can be earned.
-- **The sun ember** is gold and white, in the palm of the left hand. Healing is exactly as it was.
+- **The sun ember** is gold and white, in the palm of the left hand. Healing works exactly as it did, and [glows gold](art/lighthouse/healing-glow.jpg) now, not blue.
 - **It goes dark when its Healer departs,** until it is lit again. Another Healer can light it from theirs.
 - **A new way to become a Healer.** It begins with Sella, takes about half an hour, and can be done alone or with a friend.
 - **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial asks Sella and loses nothing.
@@ -27,7 +27,7 @@ Healers move from the moonstone to a sun ember, by the creator’s decision. **H
 3. Walk to the lighthouse from the signpost on the North Beach road, or press **F9**. Climb to the gallery and walk round the rail, by day and at night (**T** skips an hour).
 4. Load an old Healer. Is anything missing? Heal somebody.
 
-**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? The healing glow is still blue: should it be gold? How is the frame rate on the gallery, by day and at dusk?
+**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? Can you see the gold glow well enough on sunny grass? How is the frame rate on the gallery, by day and at dusk?
 
 ## 0.60 · Plash's mirror · 24 December
 

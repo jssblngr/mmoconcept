@@ -1,4 +1,4 @@
-# 0.61: renders of the small things people are missing (needs.gd), each where it
+# 0.62: renders of the small things people are missing (needs.gd), each where it
 # can lie, at play zoom with a traveller beside it. Needs a display (Xvfb works).
 # Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \

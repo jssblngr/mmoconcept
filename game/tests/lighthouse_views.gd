@@ -1,4 +1,4 @@
-# 0.61: renders of the lighthouse for review, by night and by day, from its
+# 0.62: renders of the lighthouse for review, by night and by day, from its
 # gallery and from the town. Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/lighthouse_views.gd -- out=/tmp/light size=1280x720 \

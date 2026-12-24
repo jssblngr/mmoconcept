@@ -1,4 +1,4 @@
-# The lighthouse (0.61): up every stair and down again as the server walks it,
+# The lighthouse (0.62): up every stair and down again as the server walks it,
 # round its gallery, what the walls and the well hold back, the way there from
 # the beach, and which way the view looks from the rail.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lighthouse.gd
