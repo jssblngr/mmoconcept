@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Begin the fix to build new ground on a second core, and slow the game down in the background."
 
-**On the branch `claude/affectionate-tesla-o6c6hl`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
 
 - **New land is reckoned on another core and set down a few milliseconds a frame.** It stays out of sight until it is whole, and comes out the same as before.
 - **It was more than the ground.** The longest hitches were a cave's rock, the timbers of Fort Rostock, models loaded for the first time, and the hive's walls holding up every other load.
@@ -15,7 +15,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Mac playtest route (about 8 minutes, solo).**
 0. If you haven’t played 0.62 yet, copy your traveller first, [as described there](#062--the-lighthouse-small-needs-and-the-ember--24-december): 0.61 can’t open one that 0.62 or 0.63 has saved.
-1. In GitHub Desktop choose the branch, pull, let the import finish and press **F5**.
+1. In GitHub Desktop pull `main`, let the import finish and press **F5**.
 2. Turn on **F3**. Press **F9**, choose **The Rostock timber mill**, let it settle, then run east along the road to Fort Rostock. Note the longest frame, and how it felt against 0.61.
 3. **F9** to **Ryebarrow**, run to the hive's mouth, go in and come out. Does the doorway hold still?
 4. Look at the edges of the view while you run. Does anything appear late?
