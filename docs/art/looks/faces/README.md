@@ -14,6 +14,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
+| Minou woman (`fen_f`) | 5, waiting to be looked at | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
+| Minou man (`fen_m`) | 5, waiting to be looked at | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -81,6 +83,16 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
+| `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
+| `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round curious green eyes, one brow up, ears she has not grown into, a sand cat's faint bars |
+| `fen_f_3` | Venerable | From the snow line, past 70 | A low skull with hollow temples, a bitten ear, drooping lids, a loose lip, a lynx's ruff and tufts, silver smoke gone white at the muzzle |
+| `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
+| `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
+| `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
+| `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide startled yellow eyes, a serval's spots and a cheetah's tear lines |
+| `fen_m_3` | Grim | A mountain guide, past 70 | A massive snow leopard with a short flat broken nose, a bony jaw, one ear hanging, grey eyes almost shut |
+| `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
+| `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long narrow muzzle and chin, blue eyes close together in a dark mask, one brow that knows better |
 
 ## In the game
 
@@ -195,7 +207,37 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). Faces made before 24 December's last round still have it: `python3 face_build.py <face> finish game` puts it right where the cache is kept.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from.
+**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen, now the Minou, have their own way, below.
+
+## The Minou
+
+The files still call them `fen`.
+
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`man()` in [fen_people.py](../../../../tools/looks/fen_people.py)): a wide jaw, a strong chin and brow, and a thick neck. The jaw is then shaped for each: round on Burly, bony on Grim, light and high on Gangly, running down to a long chin on Furtive. At its height the men are 13.2 to 17.9 cm wide, which is 83 to 88% of their cheekbones. Four of the women are 9.9 to 13.4 cm, 63 to 70%. Venerable is wider, 14.5 cm and 81%, because of her ruff.
+
+![Women and men, at the same scale](fen-pair.jpg)
+
+There is no free anatomy of a cat person, so they have one of their own, made by script and measured against the painted woman. No surface of a painted head is in it, and nothing by anybody else.
+
+| Step | Command, from `tools/looks`, with `FEN_CACHE=<scratch>` | Takes |
+| --- | --- | --- |
+| 1. The shared head, its picture layout, its hair, its coats | `python3 fen_form.py; python3 fen_layout.py; python3 fen_fur.py; python3 fen_coats.py` | 1 min, once |
+| 2. The old heads off | `python3 face_cut.py fen_f fen_m` | 4 s, once |
+| 3. One face | `python3 fen_build.py fen_f_1` | 20 s |
+| 4. The coats for a body | `python3 fen_build.py fen_f` | 1 s |
+| 5. The mirror's likenesses, after an import | `face_portraits.gd -- fen_f` and `fen_portraits.gd -- fen_m` | 5 s |
+| 6. These pictures | `python3 fen_board.py` | 1½ min |
+
+Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
+
+![The ten in bare bones, and as black shapes](fen-bones.jpg)
+
+- **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All ten faces share them, so any coat fits any face.
+- **A face costs** 4,620 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.
+- **Face 1 of each body brings no coat from the list.** It wears the painted one, so that head, hands and tail stay as in the painting. The other eight each bring their own, no two alike.
+- **Known flaws.** Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork. The old woman reads as old by her ear, lids, hollows and grey more than by wrinkles, because fur hides them. The old man's hanging ear shows a plain dark back. The edge of the open collar is made of the painted figure's own coarse triangles, so close up it is a little angular, and in a white coat a trace of white shows on the cloth beside it.
+- **The men have a set of patterns of their own,** the same eight, with less dark about the eyes: a line drawn out past the corner looked like paint on them.
+- **Build several at once if you like,** but not the same face twice: each keeps its working files in a folder of its own.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 
