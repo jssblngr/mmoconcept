@@ -8,7 +8,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** On 0.63, on the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." Then: "First time loading takes a long time also. Should we add a splash screen and loading bar", with "a weird awkward portrait of one of the Frock's with eyes looking in different directions", the version, and perhaps account and character selection there. And: "still definitely a 2 second hiccup when loading into the hive the first time".
 
-**On the branch `claude/affectionate-tesla-o6c6hl`.** Built and tested on Linux, not yet tried on a Mac. Version `0.66.0`; protocol 57, archive 17 and tile check `dc21e5a5193d` are those of 0.64. **Host and players update together.**
+**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. Version `0.66.0`; protocol 57, archive 17 and tile check `dc21e5a5193d` are those of 0.64. **Host and players update together.**
 
 - **Gawky, the version and a bar,** from the moment the window opens until the world is drawn. The bar moves when something is done. Solo, the world waits behind him.
 - **The hive hitch is the graphics driver,** as far as can be measured here. The first time, it had to work out 67 ways of drawing things in the last 10 metres before the mouth. That now happens behind the bar, and **none are left at either doorway.** By the crack one is left, further in.
@@ -19,7 +19,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 **The first start after an update is still the long one,** a little longer than before: 12.7 seconds here. Making the hive ready comes on top of all these figures: 3 to 4 seconds on the Mac, *a guess from what the hitch cost there*. Whether later starts pay that again depends on whether the Mac keeps it. If it doesn't, they may hardly be shorter than in 0.63.
 
 **Mac playtest route (about 6 minutes, solo).**
-1. Pull the branch in GitHub Desktop, let the import finish and press **F5**. Time it from Gawky to the world.
+1. In GitHub Desktop pull `main`, let the import finish and press **F5**. Time it from Gawky to the world.
 2. Quit and press **F5** again. Time that too. This is the start you will usually see.
 3. **F3**, then **F9** to **Ryebarrow**. Run to the hive's mouth and in. What is the longest frame?
 4. Quit, start again, and go in by the crack in the South Farms first.
