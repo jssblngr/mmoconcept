@@ -773,6 +773,8 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **The Elves become the Alder.** One Alder, two Alders. *Where it comes from:* Danish *elle* can mean both elf and alder tree, which is how an old elf king is usually said to have become [the "Alder King"](https://en.wikipedia.org/wiki/Erlking).
 - **Human, Dwarf and Halfling stay.** The creator asked about Hume, and thought Dwarf "too iconic to change" and Halfling likely the same. Hume was set aside because Final Fantasy XI and Tactics Advance use it.
 
+- **The Frosk have three kinds of head:** common frog, bullfrog and horned frog. "Use all three kinds". One of the men keeps "the eyes pointing in different directions. I absolutely adore that detail".
+
 These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
 
 **Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.

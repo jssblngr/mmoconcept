@@ -39,7 +39,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **The Minou's ten** each bring a coat of their own, which gives way to whatever coat and pattern the player picks. The men have broad jaws, so that men and women can be told apart: the creator's request. A Minou has no hair to choose, so the mirror shows them everything on one page.
 
-**The Frosk keep their painted faces for now.** The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--new-names-for-the-peoples)). Their name has changed in the game, their heads haven't yet. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
+**The Frosk keep their painted faces for now.** The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--new-names-for-the-peoples)). Their name has changed in the game, their heads haven't yet. Ten are being built, in three kinds: common frog, bullfrog and horned frog. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
