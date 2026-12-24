@@ -458,7 +458,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 **Why it's a good trap.** For each player by themselves the lamp is simply better. Only all of them together do any harm, and nobody can see whose fault it is. There's no villain in it, and nobody who takes one did anything wrong.
 
 **Two things that aren't so today**
-- *Torches never burn out.* That was [decided with 0.46](decisions.md): "Darkness is a reason to choose a hand, not to manage supplies." Without a change there, nobody has a reason to take a lamp. *Proposed:* a torch lasts about one night, sputters for a while before it goes, and costs next to nothing. As now, nobody is ever quite blind without one.
+- *Torches never burn out.* That was [decided with 0.46](decisions.md): "Darkness is a reason to choose a hand, not to manage supplies." Without a change there, nobody has a reason to take a lamp. **Decided by the creator:** a torch lasts about one night. *Proposed:* it burns down only while it's lit, sputters for a while before it goes, and costs next to nothing. As now, nobody is ever quite blind without one.
 - *Players will make their own light:* torches, which anybody can make, and lanterns "maybe as a higher level item", in the creator's words. [From a torch to a glass lantern](crafting/goods.md#from-a-torch-to-a-glass-lantern). So the free lamps take work from real people. That's right for the story, and it hurts if it comes too soon: the knight should arrive only after lanterns have been selling for a while. *Proposed:* a lamp takes a hand, as a torch does, and a lantern hangs at the belt. Then a good lantern is still worth having, and the makers are the first with a reason to ask questions.
 
 #### Proposals
@@ -892,7 +892,7 @@ On his way back to the pier it's the same, the other way round.
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** what happens at each step of [the free lamps](#the-free-lamps), when torches burn out, and what is still a proposal about [them](#them).
+3. **[The Sun's followers](#the-suns-followers):** what happens at each step of [the free lamps](#the-free-lamps), and what is still a proposal about [them](#them).
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 6. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

@@ -500,7 +500,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Prototype tuning or engineering choices,** open to change.
 
 - **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
-- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies. *The creator changed this on 24 December: torches will [run out after a set time](crafting/goods.md#from-a-torch-to-a-glass-lantern). In the game they don't yet.*
+- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies. *The creator changed this on 24 December: a torch will [last about one night](crafting/goods.md#from-a-torch-to-a-glass-lantern). In the game it still burns for ever.*
 - **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
 - **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
 - **A torch doesn't draw creatures** or change what they notice.
@@ -1037,7 +1037,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
-- **The Requited give lamps away.** A knight with a sun on the tabard hands them to players for nothing. They shine like a torch and last for ever, and torches will burn out after a set time. Once 20 or more players have one, the world begins to change. Scholars have to find out why, over a long time. *When torches start to burn out isn't settled, and nothing is built.* **Spoilers:** [the free lamps](lore.md#the-free-lamps)
+- **The Requited give lamps away.** A knight with a sun on the tabard hands them to players for nothing. They shine like a torch and last for ever, and a torch will last about one night. Once 20 or more players have one, the world begins to change. Scholars have to find out why, over a long time. *Nothing of it is built.* **Spoilers:** [the free lamps](lore.md#the-free-lamps)
 
 ## 24 December · Classes without a lock
 
