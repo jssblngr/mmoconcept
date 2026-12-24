@@ -1115,6 +1115,8 @@ Five questions. If one answer is no, it isn't a key.
 | **Hands** | one | none | none |
 | **Leaves you** | as you were | cold | cold, and it doesn't matter to them |
 
+*To come, by the creator's word of 24 December: torches will run out after a while, and the Requited will hand out lamps that never do. Beside such a lamp moonlight keeps three things: both hands free, nothing is drawn by it, and it shows what's written in blue. More in [the lore](lore.md), "The free lamps".*
+
 **So torches stay.** And a scholar is somebody else altogether: a deep pool, the art of sitting still, a wider light, and eyes for what's written in it.
 
 **For that the cold had to get colder.** *Decided by the creator, 24 December: "Yes, make it colder."* At first it gave you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. Now it's a quarter of a point a second instead of 0.8.
