@@ -1084,7 +1084,28 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
 - **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
 
-**Proposal, not built.** A carrier who really walks it, pier to fort and back, with a cart. It would make the road busy, and give somebody to travel beside or guard. It needs a resident who can walk 4 km and pull something, which none can yet.
+**A carrier who really walks it: wanted, not built yet.** The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+
+The plan, open to change:
+- **Where the carrier is comes from the world's clock,** as the moon does. The road, the stops and the hour say it, so nothing is worked out, saved or sent while nobody is near, and a server that restarts loses nothing.
+- **One way a day.** Pier to fort is a little over 4 km, some 50 minutes at a resident’s pace. With stops at the halfway house and the toll that is one day of the world. The night is spent where the day ended, and the next day goes back.
+- **The body and the cart are made when somebody comes near** and put away again.
+- **Somebody in the way or talking to the carrier** makes them wait. They catch up once nobody is looking.
+- **Open:** who it is, what they say, whether wild creatures trouble them, and whether there are two who meet at Mab's.
+
+### An empty place costs nothing
+
+**Creator direction,** the same words, for everything from here on. Measured on Linux on 24 December, without a screen, for one traveller far from all residents:
+
+| Residents | Each step, of 16.7 ms |
+| --- | --- |
+| 48, today | 0.07 ms |
+| 480 | 0.66 ms |
+| 4,800 | 11 ms |
+
+- **It doesn't hold yet.** Every step looks at every resident to see whether somebody is near ([folk.gd](../game/folk.gd)), and all 48 bodies are made at the start, wherever you are, in about 0.6 s and 61 MB ([neighbors.gd](../game/neighbors.gd)). That is little today, and grows with every person we add.
+- **To do, before the carrier:** ask only about residents near a traveller, and make a body when somebody comes near, a little at a time so that nothing stutters. It waits for the residents' new looks and for the wanderer at Chum's, which change the same two files.
+- **For anything new:** what it does while nobody is near should be nothing, or something that can be worked out from the clock when somebody comes.
 
 ## 24 December · Earth, Sun and Moon
 
@@ -1097,10 +1118,37 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
 - **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
+- **The Sun's followers are the Requited,** "funny and harmless at first glance, but the deeper you learn about them, the more unsettling they become - like most fanatics". Paladins rely on them, and they may be the main force behind the soldiers and knights who go into the Blackspruce and inland. [More](lore.md#the-suns-followers)
+- **The Requited have monks,** in a monastery high in the mountains beyond the Blackspruce that nobody can reach. They don't speak, they hum, as a solar ember does while it heals. Those who have finished climb to the peak and make their bed in the snow. [The creator's text](lore.md#the-monks-in-the-mountains)
+- **What keeps everybody from the monastery finds you by your warmth.** A healer can't hold an ember there for very long "or it'll attract 'them'". The scholars' blue glow is cold and safe. [More](lore.md#them)
+- **The wisps in the Blackspruce are those knights.** The deeper in, the likelier you meet one. Nobody ever says whose they are.
+- **Chum is a lout who fishes all day,** Human, "the most generic human man in existence", and lives in the mayor's house in Pebblewick. There is no mayor. That he is one is everybody's joke. Nobody knows about his father, how he came by the house, or why Sella is so kind to him.
+- **His brother Tibb is child sized,** talks with nobody and mumbles about the time, the season and the zodiac as he wanders about. He's always right, and some people call him Saint Tibb. Children are exceedingly rare in this game. [More](lore.md#chum-and-tibb)
+- **The bridge stays Chum's Toll,** with Tolliver, an imposing Knott, taking the tolls. Who profits is an open mystery, and it isn't the Requited.
+- **Pebblewick is the only port.** Supplies for Fort Rostock come by sea and go over the bridge, on a clear and well travelled road.
+- **The days of the week aren't called what we call them.**
+- **Nobody on the island has a clock,** probably. People go by the sun, the moon, the tide and their legs.
 
 - **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
+
+## 24 December · Classes without a lock
+
+*A session of its own works this out, on the branch `claude/lore-classes`. Nothing here is built. The rule about trainers and the numbers so far are on the [lore page](lore.md#trainers-that-pull), with spoilers.*
+
+**Creator direction.**
+- **A trainer halfway between Earth and Sun leaves both alone,** and somebody half and half heals about half as well as a healer. A fighter who dabbles heals only minimally.
+- **Find out which trainers fit each class,** those we have and new ones. Archery needs trainers, and so do things that are thrown, darts and perhaps poisons, and whatever else gives a class its feel.
+- **Specialized, powerful trainers open by ranks in their own direction.** When and how is to be worked out.
+- **Abilities of a class on the number keys** may come, "one or two maybe at best, if any at all".
+- **A people should make a measurable difference, above all early.** "This doesn't mean a halfling can't make an excellent end game mauler." A Halfling may begin with much Balance and dodging, low to the ground and nimble, but with very low damage, accuracy and Health. Some peoples suit some roles better, especially early. After 1,000 ranks or more "that divide is almost impossible to notice".
+- **Travellers stand right in the middle,** and are still a class.
+- **The limits on crafts need rethinking,** since they hung on the guilds.
+- **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
+- **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
+- **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.
+- **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
 ## 24 December · Clan Lord's own work taken out
 
@@ -1111,6 +1159,62 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
 
 They are gone from today's files. The Git history still has them.
+
+## 0.62 · The lighthouse and the small needs
+
+**Spoilers.** What the creator decided about the lighthouse, the ember and the needs is under [Earth, Sun and Moon](#24-december--earth-sun-and-moon). This section is what the building session chose on the way. All of it is open to change.
+
+**The lighthouse.**
+
+- **It stands at East 1066, North 4284,** on the bluff over the cove. From the pier's end and from the bay bench the view now lifts to the horizon, so that it can be seen from the town's side.
+- **On the gallery the view turns with you.** Everywhere else in the game it looks north. From a headland northwest of the town that would have shown the sea and never Pebblewick, so up there it follows you round the rail.
+- **From the gallery, far woods, houses and lamps are drawn** in a very plain form. Nothing else in the game looks that far, so nothing else pays for it.
+- **The lamp dims while you stand beside it,** so that the stars are clear from the gallery. From below, from the town and at sea it is as bright as ever.
+- **The band of yellow paint** round the tower is worn nearly away and nobody mentions it.
+
+**The small needs** ([how to change them](data-files.md#small-needs)).
+
+- **Fourteen people, two things each, eight people a day.** So most of the town is missing something and there is always somebody to help, but never everybody.
+- **Half of the things lie about. The other half somebody else has,** because half the fun of a village is who borrowed what from whom.
+- **It is never the same thing two days running** for anybody.
+- **What you find still lies there for everybody else.** Two people can help Tarn on the same day and neither spoils it for the other.
+- **Nothing can be earned.** Thanks, and one odd remark. No glints, experience, goods or standing, so there is nothing to milk. Only the coal notices, and one evening is enough for that.
+- **A thing in your pocket** takes no room, can't be sold or dropped, and is still wanted after the first midnight. After the second, somebody has been round for it.
+- **They stop muttering to you** about what you have already brought them.
+- **Pressing E takes what lies there before it starts a conversation,** since people lose things beside other people.
+- **Tovin is not on the list.** He never asks.
+- **Questions can turn a page now,** as goods do, because Tarn and Ula had more to say than fits.
+
+**The coal and the lighting** ([the whole of it](teachers.md#the-coal-and-the-lighthouse-062)).
+
+- **Any five times will do.** Five different people, or the same one five days running. It is the handing over that counts.
+- **Sella says where only by not saying.** "Nobody here can keep a secret. What did they tell you?" It sends people back to what they heard while they were helping.
+- **The two jobs look alike and feel different.** Both are walking, because walking is what the game does well. Up there you go round in a ring with the wind and the view. Down there you creep after a light on the floor. What one of you does wrong, the other sees.
+- **The gleam wanders** about 24 degrees to either side of the Sun. Otherwise whoever was up there could stand still for the whole of it.
+- **The keeper is worse at it than a friend.** A hundred seconds and not sixty. Nobody is kept out, and company is still worth finding.
+- **A cloud costs time and nothing else.** It is the same cloud that you see passing over the grass.
+- **It never fails for good.** The coal may go dull, and it stays awake.
+- **Lighting it is not the pledge.** Sella still asks, and it is still permanent. That was not ours to change.
+- **Everybody can try the glass.** Two people without a coal between them can find out what it does. That is how the secret should come out.
+- **The keeper is Cobb,** as the creator decided while this was being built: an old man who fed the fire with wood for forty years and doesn’t trust a light that needs nothing. My first keeper, somebody who had left the Sun’s followers, is gone.
+- **His woodpile is enormous.** The logs stand on both sides of the door. What people let slip was changed to fit him.
+
+**The ember.**
+
+- **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
+- **An ember hums low while it heals and is silent otherwise,** as the creator asked. That is the hum healing already had. The warm spot in the lighthouse hums too while something is being lit there, and barely.
+- **Healing glows gold,** on whoever mends and whoever is mended, one or several, and on somebody being raised. [Before and after](art/lighthouse/healing-glow.jpg). It is smooth and wide where a torch is small and red. Blue belongs to the Moon from now on. Resting at the font still glows blue, because that is the water.
+- **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
+- **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
+
+**When an ember goes dark.** The creator decided that it does, when its Healer departs. The rest is ours.
+
+- **Pressing close lights it,** as in mending, and takes a breath and a half. No new key, and it looks like what it is.
+- **In the lighthouse you only have to stand there,** for about as long as it takes to notice that the light has come to you. The difficult part is the walk.
+- **A Healer with a dark ember still wears white and still learns.** Only the mending stops.
+- **Raising puts nothing out.** So being fetched by a friend is worth a little more than it was.
+
+**Left open on purpose.** Who the followers of the Sun are. What moon eggs are for. How bright a half-trained Healer’s ember should burn: there is one place for that number.
 
 ## 0.61 · Graphics settings
 

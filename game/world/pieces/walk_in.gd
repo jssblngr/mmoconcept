@@ -79,24 +79,30 @@ func prepare(half: Vector2, height: float):
 func on_porch(_local: Vector3,_margin: float) -> bool:
 	return false
 
+# Whether someone is inside, and whether the building hides them from the
+# viewer. A round one answers for itself (lighthouse.gd).
+func within(local: Vector3,margin: float) -> bool:
+	return absf(local.x)<extent.x+margin and absf(local.z)<extent.y+margin
+
+func hides(local: Vector3,margin: float) -> bool:
+	# Behind a building the roof can still hide someone walking
+	# away. Test the local viewer's sight line as well.
+	var camera := get_viewport().get_camera_3d()
+	if not camera or absf(local.x)>=extent.x+2*roof_height or absf(local.z)>=extent.y+2*roof_height:
+		return false
+	var eye := global_basis.inverse()*camera.global_basis.z
+	var roof := AABB(Vector3(-extent.x,0,-extent.y),Vector3(2*extent.x,roof_height,2*extent.y))
+	return roof.grow(margin).intersects_ray(local+Vector3.UP*.45,eye)!=null
+
 func _process(dt: float):
 	if not stream:
 		return
 	var p: Vector2 = stream.focus()
 	var local := to_local(Vector3(p.x,global_position.y,-p.y))
-	var x := absf(local.x)
-	var z := absf(local.z)
 	# Open on approach before the awning can cover the player. A
 	# wider exit margin prevents flicker when steering near the threshold.
 	var margin := .38 if opened else 0.0
-	opened = (x<extent.x+margin and z<extent.y+margin) or on_porch(local,margin)
-	# Behind a building the roof can still hide someone walking
-	# away. Test the local viewer's sight line as well.
-	var camera := get_viewport().get_camera_3d()
-	if not opened and camera and x<extent.x+2*roof_height and z<extent.y+2*roof_height:
-		var eye := global_basis.inverse()*camera.global_basis.z
-		var roof := AABB(Vector3(-extent.x,0,-extent.y),Vector3(2*extent.x,roof_height,2*extent.y))
-		opened = roof.grow(margin).intersects_ray(local+Vector3.UP*.45,eye)!=null
+	opened = within(local,margin) or on_porch(local,margin) or hides(local,margin)
 	var next := move_toward(reveal,1.0 if opened else 0.0,dt*5.0)
 	if next!=reveal:
 		reveal = next

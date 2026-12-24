@@ -20,7 +20,7 @@ The whole region to scale, for judging sizes and distances. It shows the shape o
 
 [![Everywhere a traveller can walk](art/travel-map.jpg)](art/travel-map.jpg)
 
-The world as built in 0.58.1, seen from straight above. The game drew it from its own tiles, trees and buildings. Everything bright inside the gold line can be walked on the first day, about 25 km².
+The world as built in 0.62, seen from straight above. The game drew it from its own tiles, trees and buildings. Everything bright inside the gold line can be walked on the first day, about 25 km².
 
 | From Pebblewick to | Running, by the shortest line |
 | --- | --- |

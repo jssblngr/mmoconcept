@@ -846,7 +846,8 @@ func _physics_process(_dt):
 	for line in world.folk.said:
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():
-			if listener.peer and from.distance_to(listener.fight.motion.point)<=16:
+			# Nobody goes on asking for what this traveller has brought them.
+			if listener.peer and from.distance_to(listener.fight.motion.point)<=16 and not World.Needs.settled(listener.book,line,world.today()):
 				send(listener.peer,Protocol.S_MURMUR,line)
 	world.folk.said.clear()
 	for note in world.notices:

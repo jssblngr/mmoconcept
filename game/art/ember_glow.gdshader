@@ -1,0 +1,25 @@
+shader_type spatial;
+render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+// The soft light about an ember in the hand (ember.gd). Always faces the
+// viewer. Small and even: a torch's light belongs to lamps.gd.
+uniform float heat = 1.0;
+
+void vertex() {
+	// All four corners stand at the ember; they are drawn apart here, so that
+	// they follow whatever bone holds it.
+	vec4 at = MODELVIEW_MATRIX * vec4(VERTEX, 1.);
+	at.xy += UV * UV2.x;
+	at.z += .06;
+	POSITION = PROJECTION_MATRIX * at;
+}
+
+void fragment() {
+	float d = length(UV);
+	float soft = pow(max(0., 1. - d), 2.4);
+	vec3 tint = mix(vec3(1., .16, .03), vec3(1., .74, .36), smoothstep(.5, 1., heat));
+	float glow = soft * smoothstep(.12, 1., heat) * .72;
+	ALBEDO = tint * glow;
+	// Light on light, but a mirror with nothing behind it (satchel.gd) has to
+	// be told how much of it there is.
+	ALPHA = glow * .4;
+}

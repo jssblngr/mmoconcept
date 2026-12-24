@@ -101,6 +101,7 @@ const SNOWY := 2.0          # centimetres underfoot from which a step creaks
 # audio/trace.gd sets this to run headless and record every trigger.
 static var force := false
 
+const Hum = preload("res://audio/hum.gd")
 var coast
 var map
 var library := {}
@@ -109,8 +110,8 @@ var listener: AudioListener3D
 var voices: Array[AudioStreamPlayer3D] = []
 var flats: Array[AudioStreamPlayer] = []
 var beds := {}
-var care: AudioStreamPlayer3D
-var care_gain := 0.0
+var care: Hum
+var warm_spot: Hum
 var volume_db := 0.0
 var muted := false
 var trace: Array = []
@@ -201,12 +202,14 @@ func start():
 			bed.play(rng.randf()*bed.stream.get_length())
 			beds[id] = {"player":bed,"gain":0.0}
 	if library.has("care"):
-		care = AudioStreamPlayer3D.new()
-		care.stream = library.care.streams[0]
-		care.unit_size = 6.0
-		care.max_distance = 40.0
-		care.panning_strength = .4
+		care = Hum.new()
+		care.voice(library.care)
 		add_child(care)
+		warm_spot = Hum.new()
+		warm_spot.voice(library.care,6.0,.84,16.0)
+		warm_spot.rises = 2.5
+		warm_spot.fades = 2.0
+		add_child(warm_spot)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
 		spot_places.append(place_of(spot))
@@ -701,7 +704,7 @@ func cracking(point: Vector2,dt: float):
 				play("ice_groan" if ice==1 or rng.randf()<.15 else "ice_crack",at(point+way*minf(off,14)),-maxf(off-14,0)*.08)
 				return
 
-# Moonstone care: one soft loop that swells while anyone close is glowing.
+# An ember hums while it mends anybody close by, and is silent otherwise.
 func update_care(dt: float):
 	if not care:
 		return
@@ -713,16 +716,19 @@ func update_care(dt: float):
 			if pair[1].mending>0 and coast.motion.point.distance_to(position_of(pair[0]))<14:
 				glowing = pair[0]
 				break
-	if glowing:
-		care.global_position = glowing.global_position+Vector3.UP*1.0
-		if not care.playing:
-			care.play()
-			trace.append([frame,"care",care.global_position])
-	care_gain = move_toward(care_gain,1.0 if glowing else 0.0,dt/(.35 if glowing else .8))
-	care.volume_db = library.care.volume_db+linear_to_db(maxf(care_gain,.0001))
-	if care_gain<=0 and care.playing:
-		care.stop()
-		trace.append([frame,"care_end",null])
+	note("care",care.at(glowing.global_position+Vector3.UP*1.0 if glowing else null,1.0,dt),care)
+	# The warm spot in the lighthouse, for whoever is in the hall with it,
+	# while something is being lit there. A little lower, and barely.
+	var tower = coast.lighthouse_view
+	var heat: float = tower.being_lit() if tower else 0.0
+	var inside: bool = heat>0 and coast.in_the_hall(coast.motion.point,coast.motion.storey)
+	note("warm_spot",warm_spot.at(tower.spot_place() if inside else null,.45+.55*heat,dt),warm_spot)
+
+func note(id: String,said: String,from: Node3D):
+	if said=="begins":
+		trace.append([frame,id,from.global_position])
+	elif said=="ends":
+		trace.append([frame,id+"_end",null])
 
 func birds(point: Vector2,dt: float):
 	var z := zone

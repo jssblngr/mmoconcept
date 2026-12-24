@@ -1348,9 +1348,48 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **0 failures** in roads (every road walked both ways, 190 minutes of walking), signs, toll, ways, landmarks, landscape, chunking, route, traveler, hunt, replay, settlement, combat, respawn, content, creatures, danger, wild, folk, hearths, muse, life, workshop, stride, weather, online and, run by itself, shared play (once).
 
+**Again on top of 0.62.0,** the same evening: built and baked anew with the lighthouse, 951 tiles, no problems, tile check `d70f2497040b`. The same 1,718 dens as on `main`, and only the road's tiles differ from it. 0 failures in roads, chunking, landscape, landmarks, signs, toll, ways, route, traveler, content, folk, guise, voyage, hunt, replay, life, lighthouse, needs, ember, combat, settlement, creatures, danger, hearths, wild, weather, respawn, muse and online.
+
 **A check of its own:** the solid parts of everything that stands within reach of the road were measured against its middle. From the last house of Pebblewick to the fort's gate only a torch at the halfway house, the toll's gateway, torches and bar stand within 6.5 m of it.
 
 **Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.** The travel map has to be drawn again before this goes to `main`.
+
+## 0.62 · The lighthouse, small needs and the ember
+
+**Spoilers in this section.**
+
+**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#062--the-lighthouse-small-needs-and-the-ember--24-december).
+
+**New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lighthouse.gd` | Every floor and stair walked, up and down. The gallery’s view and steering. The lamp and the stars |
+| `tests/needs.gd` | The lot over 400 days: eight a day, everybody’s turn, never the same thing twice running. Every place walked to from the font. Two travellers doing the same good turn. A client asking for what it may not have. Midnight, twice. Old and damaged saves. Every line short enough to read |
+| `tests/ember.gd` | The coal from cold to awake. The lighting by two people who really walk it, a little late, and by one with the keeper. Straying, cloud, rain and night. A cold coal, no coal, two coals, the fallen and the gone. Old saves half way through the old trial. What a client is told |
+| `tests/moonstone.gd`, rewritten | The two stones, the tide and Pip’s hill work, and make nobody anything |
+| `sh tools/ember.sh` | A real server and two real clients: one stands in the light, the other holds the glass, each going only by what their own client is told. Then an ember that goes dark and is lit from another’s. About 80 seconds. `NETEM="90 30 0.03"` for a bad line |
+| `tests/indoors.gd`, more of it | The five rooms of the tower are shut in like any house’s, and the gallery isn’t |
+
+To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests/ember_views.gd`.
+
+**Measured.** Two people took 63 seconds to light a coal, walking with a delay of 0.4 s. On a fair day the glass was covered 24% of the time, for 90 s at the longest. Over the years the Sun reaches it in 67% of the usable hours.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** lighthouse, needs, ember, moonstone, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, weather, care, raising, training, teachers, first ranks, untraining, lagoon, mayors_house, tavern, folk, night, new_stars, satchel, guise, wire, atlas, signs, landmarks, chunking, departure, identity, pace, outlook, leaks, workshop, accounts, sharing, select, chat, archery, system, voyage, delivery, facing, toll, ways, creatures, wild, danger, hive, group, balance, fishing, felling, forge, muse, landscape, blows, doorway, granary, stride, water, roads, hearths, hands, smooth, character_studio, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. The seeded replay plays out as before.
+
+**Failing before and after, in the same words:** walls, relief, expedition and west. They look for things in the land of before 0.42.
+
+**Found by the suites and mended.** The keeper stood too near the bench to be walked up to from the north. Lost things took the places in the grass that are kept for creatures. The ember’s glow would have shown as a pale square in driving snow. The life test pressed **E** beside Orris and picked up what was lying there.
+
+**The world was generated twice** from the same source and came out the same, but for `7_20`, whose parts are numbered differently each time.
+
+**Joined to `main` on top of 0.61, 24 December.** 58 suites with 0 failures on Linux, among them the seven gameplay suites, life, shared, online, snow, group and balance, and after the last bake the 16 it touches once more. Two real clients lit the coal in 63 seconds with `sh tools/ember.sh`, on the branch also with 90 ms of delay, 30 ms of jitter and 3% of messages lost.
+
+**New since the branch.** The tower's rooms are shut in like those of every other house, and the dark lifts on the last stair, where the sea opens up. The hall counts as under a roof, the gallery doesn't. The [travel map](world-map.md) is drawn again, with the lighthouse on it.
+
+**Not tested.** Nobody has walked any of this with a mouse.
+
+**Nothing tried on a Mac or on Windows.** Software drawing in 1280 × 720 needed 365 to 424 draws and 0.8 to 0.9 million triangles on the gallery facing the town. The hall of the tower needs 119 and 0.29 million, so the gallery is the place to watch the frame rate.
 
 ## 0.60 · Plash's mirror
 

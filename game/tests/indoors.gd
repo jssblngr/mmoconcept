@@ -62,6 +62,7 @@ func run():
 	others()
 	storm()
 	upstairs()
+	await tower()
 	await leaving()
 	scene.queue_free()
 	await process_frame
@@ -247,6 +248,47 @@ func storm():
 	skies.cloud = 0.0
 	skies.fall = 0.0
 	skies.white = 0.0
+
+# The lighthouse is round, has five rooms and a stair out onto a gallery.
+func tower():
+	var map = scene.motion.map
+	var middle: Vector2 = scene.glass.centre
+	stand(CENTER+NORTH*30)
+	scene.motion.ensure_at(middle)
+	scene.motion.point = middle+Vector2(0,-30)
+	for i in 400:
+		scene.stream.update(middle,true)
+		await process_frame
+		if scene.stream.shown.has(Map.key_at(middle)) and i>20:
+			break
+	var found: Array = scene.stream.shown[Map.key_at(middle)].find_children("Lighthouse","Node3D",true,false)
+	check(found.size()==1,"the lighthouse stands there")
+	house = found[0]
+	house.set_process(false)
+	scene.motion.storey = 0
+	stand(middle+Vector2(0,-30))
+	check(house.amount==0 and scene.stream.house==null,"nothing hidden from outside it")
+	for level in 5:
+		scene.motion.storey = level
+		stand(middle+Vector2(0,-3))
+		check(house.amount==1.0 and scene.stream.house==house and house.curtain.visible,"nothing but the room on floor %d" % level)
+	scene.motion.storey = 5
+	stand(middle+Vector2(0,-4.5))
+	check(house.amount==0 and scene.stream.house==null and not house.curtain.visible,"everything from the gallery")
+	check(house.put_away.is_empty(),"and it is all back")
+	scene.motion.storey = 0
+	stand(middle+Vector2(0,-30))
+	check(house.amount==0,"nor from outside again")
+	house.set_process(true)
+	scene.motion.ensure_at(CENTER)
+	scene.motion.point = CENTER+NORTH*30
+	for i in 400:
+		scene.stream.update(CENTER,true)
+		await process_frame
+		if scene.stream.shown.has(Map.key_at(CENTER)) and i>20:
+			break
+	house = scene.stream.shown[Map.key_at(CENTER)].find_children("SaltAndLantern","Node3D",true,false)[0]
+	house.set_process(false)
 
 func leaving():
 	# The ground it stands on may be freed with the traveller still counted in it.

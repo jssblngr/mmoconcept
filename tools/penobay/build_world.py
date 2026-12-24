@@ -114,6 +114,11 @@ HIVE = (1752, 4968)
 HIVE_PATH = [(1720,4950),(1741,4938),(1756,4942),(1760,4950)]
 HIVE_CRACK = (1846, 2960)
 CAVE_PATH = [(1454.5,4077),(1437,4080),(1421,4084),(1411,4090),(1407.5,4097)]
+# Pebblewick's lighthouse (0.62), on the flat crown of the bluff over the cove.
+# From the pier's end it stands where the usual view looks, and the view over
+# the cove (landscape.py CLIFFS) keeps clear of it.
+LIGHTHOUSE = (1066, 4284)
+LIGHT_PATH = [(1231,4266),(1206,4256),(1176,4251),(1146,4256),(1118,4254),(1094,4260),(1076,4268),(1066,4275.5)]
 TRAIL_RIVER = [(1460,5240),(1590,5390),(1770,5565),(1880,5510)]
 ALL_ROADS = [
     *VILLAGE_LANES,
@@ -129,6 +134,7 @@ ALL_ROADS = [
     (TRAIL_RIVER,2.1),
     (CAVE_PATH,1.5),
     (HIVE_PATH,1.7),
+    (LIGHT_PATH,1.6),
     (ROAD_NORTH, 4.5),
     # Everything the fort eats comes ashore at Pebblewick and goes up this one
     # by cart, so it is the widest there is once it leaves the village.
@@ -486,6 +492,8 @@ def populate_world(builders, land):
     prop("res://props/goods/crate_b.tscn",   1328.0, 3933.0, 15, 1.4)
     prop("res://props/goods/barrel_b.tscn",  1329.5, 3933.5, 50, 1.3)
     prop("res://props/village/cart.tscn",    1337.0, 3922.0, 65, 1.35)
+    # To sit on and look over the bay at the lighthouse (vista.gd BENCHES).
+    prop("res://props/village/bench.tscn", 1342.4, 3950.0, 145, 1.5, "BayBench")
     marker("resident", 1333.0, 3930.0, "Tarn", 0, {"resident": "quay"})
     marker("resident", 1338.0, 3855.0, "Ula",  0, {"resident": "reed"})
 
@@ -513,6 +521,36 @@ def populate_world(builders, land):
     ]
     for kind, tx, ty in peb_trees:
         prop(f"res://props/trees/{kind}.tscn", tx, ty, (tx * 13) % 360)
+
+    # ------------------------------------------------------------------
+    # THE LIGHTHOUSE (5_22), old, weathered and looked after
+    # ------------------------------------------------------------------
+    lx, ln = LIGHTHOUSE
+    high = land.elevation(lx, ln)
+    prop("res://props/buildings/lighthouse.tscn", lx, ln, 0, 1.0, "Lighthouse", y=round(high+.18,2))
+    marker("site", lx, ln, "LighthouseGlass", 0, {"site": "lighthouse", "part": "glass"})
+    marker("resident", lx-3.45, ln-.5, "Cobb", 0, {"resident": "keeper"})
+    marker("region", lx, ln-12, "LighthouseRegion", 0, {"region": "lighthouse"})
+    prop("res://props/village/bench.tscn", lx-9.6, ln+6.4, 130, 1.45, "LighthouseBench")
+    # The block he chops on. His axe and the split wood about it are made with
+    # the tower (world/pieces/lighthouse.gd), like the piles along the wall.
+    prop("res://props/wood/stump_a.tscn", lx-5.4, ln-8.2, 30, .8, "ChoppingBlock")
+    prop("res://props/wood/axe_a.tscn", lx-5.4, ln-8.2, 65, 1.2, "CobbsAxe",
+         y=round(land.elevation(lx-5.4, ln-8.2)+.27,2), extras={"walk_through": True})
+    prop("res://props/goods/barrel_a.tscn", lx+7.6, ln-3.4, 20, 1.2)
+    prop("res://props/goods/bucket_a.tscn", lx+7.4, ln-4.7, 80, 1.1)
+    prop("res://props/village/drying_line.tscn", lx+13.5, ln-5.5, -24, 1.0, "LighthouseLine")
+    prop("res://props/trees/birch_a.tscn", lx+15.5, ln+7.5, 210, 1.05, "LighthouseBirch")
+    # A kitchen garden, on the side away from the wind.
+    for x, z, yaw, count in [(8.6,6.4,0,3),(8.6,14.6,0,3),(8.0,7.6,90,2),(17.6,7.6,90,2)]:
+        for i in range(count):
+            a = math.radians(yaw)
+            prop("res://props/village/fence_wood.tscn", lx+x+i*3*math.cos(a), ln+z+i*3*math.sin(a), yaw, 1.05)
+    for j in range(3):
+        for i in range(5):
+            kind = ["fern_a", "shrub_b", "fern_c"][j]
+            prop(f"res://props/plants/{kind}.tscn", lx+10.2+1.5*i, ln+8.6+1.9*j, i*53+j*31, [1.3,.9,1.4][j],
+                 extras={"walk_through": True})
 
     # ------------------------------------------------------------------
     # 2. NORTH FARMS (7_22..10_25) + REDJAW HIVE BURROW MOUNDS
@@ -968,7 +1006,7 @@ def scatter(builders, land):
         draw.polygon(pts,fill=1)
     for x,n,r in [(1440,3936,100),(1655,3995,113),(1780,3860,45),
                   (1440,6020,65),(2039,3720,45),(874,2038,39),
-                  (1680,2910,65),(1308,3928,52),(1460,5260,25),(*CAVE,29),(*HIVE,27),(*HIVE_CRACK,17),
+                  (1680,2910,65),(1308,3928,52),(1460,5260,25),(*LIGHTHOUSE,50),(1090,4246,34),(1110,4214,26),(*CAVE,29),(*HIVE,27),(*HIVE_CRACK,17),
                   *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)]]:
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():

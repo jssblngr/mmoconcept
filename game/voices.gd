@@ -78,7 +78,11 @@ static func shrug(book,rng: RandomNumberGenerator) -> String:
 
 # Talk between residents who stand together, or one muttering alone, as
 # [[id, line], ...]. Empty when there is nothing to say.
-static func exchange(id: String,beside: Array,hour: float,rng: RandomNumberGenerator) -> Array:
+# missing: what they say when they have lost something (needs.gd), which is then
+# on their mind more than anything else.
+static func exchange(id: String,beside: Array,hour: float,rng: RandomNumberGenerator,missing:=[]) -> Array:
+	if missing and rng.randf()<.6:
+		return [[id,missing[rng.randi()%missing.size()]]]
 	var period := Clock.period(hour)
 	var fitting: Array = VOICES.get("exchanges",[]).filter(func(e):
 		return e.lines.any(func(l): return l[0]==id) and e.lines.all(func(l): return l[0]==id or l[0] in beside) and (e.when.is_empty() or period in e.when))

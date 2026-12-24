@@ -231,7 +231,7 @@ func layout_controls():
 	button(head,"Reset outfit",reset_outfit).size_flags_horizontal = SIZE_EXPAND_FILL
 	var items := box(left)
 	toggle(items,sword,"Sword",true)
-	toggle(items,stone,"Moonstone",true)
+	toggle(items,stone,"Ember",true)
 	left.add_child(HSeparator.new())
 	label(left,"POSE STUDIES",13,GOLD)
 	var poses := box(left)
