@@ -382,7 +382,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## Going to ground
 
-*Not in a version yet.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it.
+*Not in a version yet.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it. A shrine with `broken` can be touched and answers with its own line, but it is never remembered as the way back and never the nearest. `reminders` holds what four people in towns say, once each, to a traveller who has touched no whole shrine yet; `Services` puts it in front of the greeting, and leaves it out when there is a scolding to give.
 
 - **Asked first.** "ground" only answers with what he'll want, by how often they have gone while their star was up. "return" is the choice. The client asks for a second press.
 - **Where.** `statues` in the file. Once a second whoever is alive and within `touch` metres of one has touched it. They come up at the nearest of those, or at the first in the list. **Nothing stands on the tiles yet.**

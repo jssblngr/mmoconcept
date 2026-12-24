@@ -1398,7 +1398,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## Going to ground
 
-`tests/earth.gd`, in place of `departure.gd`, 0 failures: the price at five sizes of traveller, up to forty times; the star that goes out; what is said before; ten hours of play for somebody who learns nothing, and none for standing about; the debt before the lesson; touching a shrine, the nearest one, the default; spoilt and old saves; the server's asking and doing, from the body and from a light far off; mud for all to see, for not a byte; a raise that costs nothing; and solo play from E to standing up. hunt, life, ember, care and shared expected one press and the font, and were changed with the rule. The full round passed afterwards, on top of 0.67. **Guessed:** every number. **Not tried on a Mac.**
+`tests/earth.gd`, in place of `departure.gd`, 0 failures: the price at five sizes of traveller, up to forty times; the star that goes out; what is said before; ten hours of play for somebody who learns nothing, and none for standing about; the debt before the lesson; touching a shrine, the nearest one, the default; spoilt and old saves; the server's asking and doing, from the body and from a light far off; mud for all to see, for not a byte; a raise that costs nothing; and solo play from E to standing up. hunt, life, ember, care and shared expected one press and the font, and were changed with the rule. The full round passed afterwards, on top of 0.67. **Guessed:** every number. **Not tried on a Mac.** The broken shrine and the reminders in town came after and are in the same suite; earth, content, wire, needs, folk, ember, teachers and mayor passed with them, the full round was not run again.
 
 ## A wisp's speed, and where you have walked
 
