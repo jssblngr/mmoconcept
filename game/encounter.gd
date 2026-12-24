@@ -1414,6 +1414,7 @@ func strike(who:="",tick:=0):
 		var opening := player.heavy and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
+		player.sheathed = false
 		if rng.randf()<miss_chance(target):
 			log_event("Your swing misses.")
 		else:

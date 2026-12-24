@@ -17,6 +17,7 @@ signal request_stone
 signal request_outfit(show: bool)
 # Something for the hands (0.46) goes to Left or Right, or away with "".
 signal request_hold(hand: String)
+signal request_blade(out: bool)
 signal ledger_action(skill: String,action: String)
 signal changed
 signal dismissed
@@ -44,6 +45,9 @@ var atlas := preload("res://atlas.gd").new()
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
+var places := {}             # rect -> where on them that is, on the page showing
+var pulled := ""             # what is being dragged off them, and from where
+var pulled_from := Rect2()
 var sources := {}            # rect -> what can go on the bar, on the Abilities page
 var standing := []           # what the Abilities page showed last
 var confirm := ""
@@ -96,7 +100,9 @@ func refresh(profile):
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
 	actor.show_torch(book.holding(book.TORCH))
-	if not book.bag.has(selected) and not book.worn.values().has(selected):
+	if selected=="stone" and book.profession!="Healer":
+		selected = "sword"
+	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.worn.values().has(selected):
 		var held := cells()
 		selected = held[0].id if held else book.worn.Shirt
 	worn = book.worn.values().has(selected)
@@ -227,6 +233,10 @@ func _gui_input(event):
 			if tabs()[i]!=page:
 				open(tabs()[i])
 			return
+	# Everything comes off the same way: a double click on it, or drag it off.
+	if event.double_click and worn_at(p) and take_off(worn_at(p)):
+		queue_redraw()
+		return
 	for rect in controls:
 		if rect.has_point(p):
 			act(controls[rect])
@@ -240,6 +250,10 @@ func _gui_input(event):
 				if rect.has_point(p):
 					selected = slots[rect][0]
 					worn = slots[rect][1]
+					if selected in ["sword","stone"]:
+						if event.double_click:
+							in_hand(selected)
+						break
 					if event.double_click and Wardrobe.ITEMS[selected].slot=="Hand":
 						request_hold.emit("" if worn else book.free_hand())
 					elif event.double_click and Wardrobe.ITEMS[selected].slot:
@@ -256,6 +270,7 @@ func act(pair: Array):
 		"outfit": request_outfit.emit(not book.geared)
 		"stone": request_stone.emit()
 		"over": coast.bar.start_over()
+		"blade": request_blade.emit(pair[0]=="on")
 		"hold": request_hold.emit(pair[0])
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
@@ -290,10 +305,81 @@ func source(point: Vector2) -> String:
 
 func _get_drag_data(point: Vector2):
 	var id := source(point)
-	if not id:
+	pulled = worn_at(point)
+	pulled = pulled if on_them(pulled) else ""
+	for rect in places:
+		if pulled and rect.has_point(point):
+			pulled_from = rect
+	if id:
+		set_drag_preview(preload("res://bar.gd").ghost(id))
+		return {"ability":id}
+	if not pulled:
 		return null
-	set_drag_preview(preload("res://bar.gd").ghost(id))
-	return {"ability":id}
+	var ghost := Pulled.new()
+	ghost.what = on_them(pulled)
+	set_drag_preview(ghost)
+	return {"off":pulled}
+
+# Let go of anywhere but where it was, it comes off, unless it went on the bar.
+func _notification(what):
+	if what==NOTIFICATION_DRAG_END and pulled:
+		if not get_viewport().gui_is_drag_successful() and not pulled_from.has_point(get_local_mouse_position()):
+			take_off(pulled)
+		pulled = ""
+
+class Pulled extends "res://vellum.gd":
+	var what := ""
+	func _draw():
+		frame(Rect2(-22,-22,44,44),Color("354334dd"),GOLD)
+		if Deeds.ALL.has(what):
+			emblem(what,Vector2.ZERO,30)
+		else:
+			icon(what,Vector2.ZERO,32)
+
+# ---------------------------------------------------------------- taking things off
+
+func worn_at(point: Vector2) -> String:
+	for rect in places:
+		if rect.has_point(point):
+			return places[rect]
+	return ""
+
+# What is there now: an item, "sword", "stone", a bag, or "".
+func on_them(place: String) -> String:
+	match place:
+		"": return ""
+		"Bag": return book.pack
+		"Right hand": return book.worn.Right if book.worn.Right else "" if book.sheathed else "sword"
+		"Left hand": return book.worn.Left if book.worn.Left else "stone" if book.stone else ""
+		"Torch": return book.TORCH if book.holding(book.TORCH) else ""
+		"Ember": return "stone" if book.stone else ""
+		"Sword": return "sword" if book.worn.Right=="" and not book.sheathed else ""
+	return book.worn[place]
+
+# Whatever it is, off it goes. What has to stay says why.
+func take_off(place: String) -> bool:
+	var id := on_them(place)
+	if not id:
+		return false
+	if place=="Bag":
+		if coast:
+			coast.fight.log_event("Everything you carry is in it. It stays with you.")
+	elif id=="sword":
+		request_blade.emit(false)
+	elif id=="stone":
+		request_stone.emit()
+	elif Wardrobe.ITEMS[id].slot=="Hand":
+		request_hold.emit("")
+	else:
+		ask(id,true)
+	return true
+
+# The sword or the ember, in hand or away.
+func in_hand(id: String):
+	if id=="sword":
+		request_blade.emit(on_them("Sword")=="")
+	else:
+		request_stone.emit()
 
 func ask(id: String,remove: bool):
 	if request_change.has_connections():
@@ -314,6 +400,7 @@ func _draw():
 	if not book:
 		return
 	slots.clear()
+	places.clear()
 	sources.clear()
 	controls.clear()
 	var over := atlas.OVER if page=="map" else 0.0
@@ -361,18 +448,19 @@ func draw_character():
 			var place: String = SIDES[side][i]
 			var rect := Rect2(LEFT+4 if side==0 else WIDE-LEFT-52,104+66*i,48,48)
 			controls[rect] = [place,"part"]
+			places[rect] = place
 			socket(rect,place==part)
 			match place:
 				"Right hand":
 					if book.worn.Right:
 						icon(book.worn.Right,rect.get_center(),32)
-					else:
+					elif not book.sheathed:
 						glyph("sword",rect.get_center(),32,STEEL)
 				"Left hand":
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
-					elif book.profession=="Healer":
-						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER if book.stone else Color(EMBER,.33))
+					elif book.stone:
+						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
 					if book.worn[place]:
@@ -442,7 +530,8 @@ func draw_hand(y: float) -> Array:
 	var choices := []       # [picture, held here, what to ask for, name, note]
 	if right:
 		var heavy: bool = "weighted_hilt" in book.visits
-		choices.append(["sword",book.worn.Right=="",["","hold"],"Sword, heavy hilt" if heavy else "Sword",
+		choices.append(["close",book.worn.Right=="" and book.sheathed,["off","blade"],"Empty hand","Your sword is away. It comes out by itself when you strike." if book.sheathed else "Your sword would be put away."])
+		choices.append(["sword",book.worn.Right=="" and not book.sheathed,["on","blade"],"Sword, heavy hilt" if heavy else "Sword",
 			"Opens with a heavy blow. Every swing costs more Balance." if heavy else "Light on your Balance. Bram lends a heavier hilt."])
 	else:
 		var stowed: bool = healer and not book.stone
@@ -519,25 +608,29 @@ func draw_satchel():
 			tally(cell.count,rect)
 	draw_card(card())
 	var y := card().end.y+22
-	caption("Wearing",LEFT,y,ACROSS)
-	var places := ["Head","Mantle","Shirt","Pants","Boots","At belt"]
-	for i in places.size():
-		var place: String = places[i]
-		var id: String = book.worn.get(place,"")
-		var on := id!=""
-		if place=="At belt":
-			# The torch hangs here, or shows which hand it is in.
-			id = book.TORCH if book.bag.has(book.TORCH) or book.holding(book.TORCH) else ""
-			on = book.holding(book.TORCH)!=""
-			if on:
-				place = book.holding(book.TORCH)+" hand"
-		var rect := Rect2(LEFT+57*i+1.5,y+8,48,46)
+	caption("Wearing",LEFT,y,ACROSS*.62)
+	caption("At your belt",LEFT+ACROSS*.64,y,ACROSS*.36)
+	# What hangs at the belt says which hand it is in while it is out.
+	var row := ["Head","Mantle","Shirt","Pants","Boots","Sword","Torch"]+(["Ember"] if book.profession=="Healer" else [])
+	for i in row.size():
+		var place: String = row[i]
+		var on := on_them(place)
+		var id: String = on if on else {"Sword":"sword","Ember":"stone","Torch":book.TORCH if book.bag.has(book.TORCH) else ""}.get(place,"")
+		var label := place
+		if on and place in ["Sword","Torch","Ember"]:
+			label = {"Sword":"Right","Ember":"Left"}.get(place,book.holding(book.TORCH))
+		var rect := Rect2(LEFT+42*i+(6 if i>4 else 0),y+8,39,42)
+		places[rect] = place
 		if id:
-			slots[rect] = [id,on]
-		socket(rect,id!="" and id==selected and worn==on)
-		if id:
-			icon(id,rect.get_center(),32)
-		words(place,Vector2(rect.position.x-9,rect.end.y+13),66,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+			slots[rect] = [id,on!=""]
+		socket(rect,id!="" and id==selected and (worn==(on!="") or id in ["sword","stone"]))
+		if id in ["sword","stone"]:
+			emblem(id,rect.get_center(),28,1.0,id=="stone" and book.dark)
+		elif id:
+			icon(id,rect.get_center(),28)
+		if on and i>4:
+			draw_rect(Rect2(rect.position+Vector2(8,rect.size.y-4),Vector2(rect.size.x-16,2)),GOLD)
+		words(label,Vector2(rect.position.x-4,rect.end.y+13),47,11,GOLD if on and i>4 else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	# What somebody is missing and will have back (needs.gd). It takes no room.
 	var pocket: String = Wardrobe.Needs.pocket(book)
 	if pocket:
@@ -551,6 +644,9 @@ func tally(count: int,rect: Rect2):
 
 func draw_card(rect: Rect2):
 	frame(rect,Color("0c1a18"),Color("5d5637"))
+	if selected in ["sword","stone"]:
+		draw_belt_card(rect)
+		return
 	var item: Dictionary = Wardrobe.ITEMS.get(selected,{})
 	if item.is_empty():
 		words("Nothing to look at yet.",rect.position+Vector2(12,30),ACROSS-24,14,MUTED)
@@ -575,6 +671,15 @@ func draw_card(rect: Rect2):
 		var count: int = book.bag.get(selected,0)
 		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"one","Set one down",count>0)
 		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
+
+# The sword and the ember are nobody's goods, but they can be looked at and put away.
+func draw_belt_card(rect: Rect2):
+	var on := on_them("Sword" if selected=="sword" else "Ember")!=""
+	emblem(selected,rect.position+Vector2(36,40),46,1.0,selected=="stone" and book.dark)
+	words(book.blade if selected=="sword" else "Dark ember" if book.dark else "Sun ember",rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
+	snug("It comes out by itself when you strike." if selected=="sword" else "It has to be lit again. Ask Sella." if book.dark else "Hold it to offer care.",rect.position+Vector2(72,46),ACROSS-80,13,MUTED)
+	words(("In your right hand" if selected=="sword" else "In your left hand") if on else "Put away",rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	button(ACTION,"off" if on else "on","blade" if selected=="sword" else "stone","Put away" if on else "Take in hand")
 
 # ---- abilities
 

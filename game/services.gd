@@ -8,6 +8,7 @@ const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Moonlight = preload("res://moonlight.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
@@ -139,6 +140,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = missed if missed else Voices.greeting(book,id,message,context,chance)
 	else:
 		book.visits.append(id)
+	var scolding := Moonlight.scolding(book,id,context)
+	if scolding:
+		message = scolding
 	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
 
 static func errands(book,id: String,context: Dictionary) -> Array:

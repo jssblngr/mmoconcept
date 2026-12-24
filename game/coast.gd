@@ -56,12 +56,15 @@ const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
+const Moonlight = preload("res://moonlight.gd")
+const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
-# The lagoon (0.40): solo play runs it here; online the server sends it.
+# The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
+var pool_view         # moonpool_view.gd, the pool on the hill. Not on the server.
 var needs_view        # needs_view.gd, what somebody is missing. Not on the server.
 var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
 # Development, solo only (F10): a helper who stands where you leave them.
@@ -154,6 +157,7 @@ func _ready():
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
 	glass = Sunglass.new(motion.map)
+	pool = Moonpool.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
@@ -173,6 +177,10 @@ func _ready():
 		lagoon_view = preload("res://lagoon_view.gd").new()
 		add_child(lagoon_view)
 		lagoon_view.build(motion.map,land)
+		pool_view = preload("res://moonpool_view.gd").new()
+		pool_view.name = "Pool"
+		add_child(pool_view)
+		pool_view.build(motion.map,land)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -231,6 +239,7 @@ func _ready():
 		sea.build(self)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
+		meadow.ponds = pool_view.ponds
 		add_child(meadow)
 		meadow.build(self)
 		skies = preload("res://skies.gd").new()
@@ -287,6 +296,7 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
 	panel.request_hold.connect(take_torch)
+	panel.request_blade.connect(draw_blade)
 	panel.dismissed.connect(panel.toggle)
 	if not net:
 		landmarks = preload("res://landmarks.gd").new()
@@ -455,6 +465,17 @@ func toggle_stone():
 	else:
 		book.show_stone(not book.stone)
 		refresh()
+		persist()
+
+# The sword in hand, or away (0.67). Online the server decides.
+func draw_blade(out: bool):
+	if fight.player.health<=0 or stage.at_it:
+		return
+	if net:
+		net.send("blade","","on" if out else "off")
+	elif book.sheathe(not out):
+		refresh()
+		fight.log_event(book.blade_line())
 		persist()
 
 # F lights the torch or puts it out; with Shift it goes to the other hand. The
@@ -1028,6 +1049,8 @@ func _physics_process(dt: float):
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
 			persist()
+		if motion.point!=before:
+			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or fight.care.practice_patient:
 			var patient = fight.care.practice_patient
@@ -1042,8 +1065,9 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
-	tide(heading,dt)
+	tide()
 	shine(dt)
+	steep(dt)
 	live(dt)
 	if fight.player.health>0 and not weather.bare:
 		weather.trails.walk("",motion.point,motion)
@@ -1060,6 +1084,8 @@ func weathered():
 	if over[1]:
 		fight.log_event(over[1])
 	if over[0]:
+		persist()
+	if Moonlight.wane(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
 		persist()
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
@@ -1167,6 +1193,32 @@ func shine(dt: float):
 			refresh()
 	set_glass(glass.state() if glass.busy() else [])
 
+# Solo: the pool on the hill (moonpool.gd; world.gd steep does the same on the
+# server), and what the traveller has of its light.
+var pool
+func steep(dt: float):
+	if pool.busy() or steps%World.LOOK_ROUND==0 and pool.within(motion.point,Moonlight.POOL.near):
+		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book)
+		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book)]] if motion.storey==0 else []):
+			Moonlight.give(book,clock.day)
+			persist()
+	set_moonlight(Moonlight.shown(book,pool.climbed("you")),pool.eggs)
+
+# How far up the traveller the blue stands and how bright the eggs are, from the
+# solo game or the server's snapshot.
+func set_moonlight(shown: Array,eggs: float):
+	hero.moonlit(shown)
+	if pool_view:
+		pool_view.eggs = eggs
+
+# Whether a place is lit by moonlight, for whatever only shows in it.
+func moonlit(p: Vector2,storey:=0) -> bool:
+	var bearers := []
+	for actor in [hero]+(net.others.values() if net else []):
+		if actor.moon and motion.map.connected(p,storey,motion.point if actor==hero else actor.point,motion.storey):
+			bearers.append([motion.point if actor==hero else actor.point,actor.moon.shown])
+	return Moonlight.falls_on(p,bearers)
+
 # A Healer's ember in the palm. In the hall of the lighthouse a Traveller's
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
@@ -1189,29 +1241,10 @@ func set_glass(state: Array):
 	if lighthouse_view:
 		lighthouse_view.glass_state = state
 
-# Solo: the hero (and the development helper) at the lagoon.
-func tide(heading: Vector2,dt: float):
-	if not lagoon.present():
-		return
-	var near := []
-	if fight.player.health>0:
-		near.append([motion.point,Lagoon.touching(fight.care.equipped(book),following,motion.point,heading,lagoon.spring)])
-	if helper_at.is_finite():
-		near.append([helper_at,false])
-	lagoon.advance(dt,near)
-	set_tide(lagoon.state())
-
-# The lagoon's state, from the solo game or the server's snapshot: the way
-# opens for prediction as it does on the server, and the place shows it.
-func set_tide(state: Array):
-	if state.size()!=4:
-		return
-	if state[2]:
-		motion.map.open_sites[Lagoon.SITE] = true
-	else:
-		motion.map.open_sites.erase(Lagoon.SITE)
-	if lagoon_view:
-		lagoon_view.show_state(state,get_physics_process_delta_time())
+# Solo: whether there is a way over the lagoon (world.gd tide).
+func tide():
+	if steps%World.LOOK_ROUND==0:
+		lagoon.look(motion.map,clock.hour,clock.moon)
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1315,7 +1348,17 @@ func door_moved():
 	for b in bundles:
 		b.marker.position = land.at(b.point.x,b.point.y)
 
+# What is in the right hand of both pictures of them. A blow brings the sword out.
+func arm_self():
+	for figure in [panel.actor] if voyage else [hero,panel.actor]:
+		var now: String = "" if book.sheathed else book.blade
+		if figure.weapon!=now:
+			figure.arm(now)
+			panel.queue_redraw()
+
 func present(travel: Vector2, dt: float):
+	if not voyage:
+		arm_self()
 	if doorway and light:
 		doorway.look(seen_at())
 	if not net:
@@ -1339,6 +1382,9 @@ func present(travel: Vector2, dt: float):
 			hold_out()
 	if needs_view:
 		needs_view.advance(dt)
+	if pool_view:
+		pool_view.advance(motion.point,dt)
+		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1377,7 +1423,7 @@ func sync_view():
 	var spot := Vector3(point.x,ground,-point.y)
 	if sea and motion.storey==0:
 		# Up with the water where a known way crosses it (sea.gd).
-		spot.y += sea.footing(point,ground)
+		spot.y += sea.footing(point,ground)-pool_view.depth(point)
 		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	hero.position = spot
@@ -1547,8 +1593,7 @@ func refresh():
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hold_out(true)
-	hero.arm(book.blade)
-	panel.actor.arm(book.blade)
+	arm_self()
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	hero.show_bow(fight.archery.bow)

@@ -17,7 +17,7 @@
 | **Torch** | The free one: left, so the sword stays out. Right if an ember has the left | Nothing. It never takes the ember's place by itself |
 | **Bow** | Both | Everything is put by |
 
-- **Press again to put it away.** All but the sword, which has nowhere better to be.
+- **Press again to put it away.** The sword too, since 0.67 on `claude/clothing-and-equipment`. It comes out by itself for the first blow, so nobody is caught without it.
 - **Shift and the number: the other hand.** Only a torch can change.
 - **A torch for one hand only.** The Abilities page has a small torch marked L and one marked R. Put one of those on the bar, and that key always means that hand, even if the ember has to go.
 - **The bar shows your hands.** What you hold is lit, with an L or an R in its corner.

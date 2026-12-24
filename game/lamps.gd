@@ -23,6 +23,7 @@ const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
 const Flame = preload("res://world/pieces/flame.gd")
+const Moonglow = preload("res://moonglow.gd")
 const POOL := 7          # and the eye makes the renderer's eight
 const NEAR := 46.0
 const EMBER := Color("ff9a4c")
@@ -92,6 +93,13 @@ const KINDS := {
 const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
 # In the hand: a little less than a standing torch, and a little by day.
 const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
+# The Moon's light on somebody (moonglow.gd), which reaches as far as it is said
+# to, and the eggs in the pool it comes from. The eye makes less of blue than of a
+# torch's orange, so it lights less for all its strength. It neither flickers nor
+# throws shadows.
+const MOON := Color("869fff")
+const MOONLIT := [Vector3.ZERO,MOON,9.5,9.0,.03,0.0]
+const EGGS := [Vector3.ZERO,MOON,8.0,6.5,.03,0.0]
 # The eye: strength and reach under the open sky, and under rock.
 const EYE := Color("a9b8dc")
 const EYE_OPEN := [.70,8.0]
@@ -279,6 +287,7 @@ func advance(hour: float,point: Vector3,dt: float):
 	# Under rock a flame shows as it does at night, whatever the hour.
 	# So does one on a hearth, for whoever is in the room with it.
 	var gloomy := maxf(maxf(dark,shelter),housed*.7)
+	Moonglow.dark = maxf(dark,shelter)
 	if absf(gloomy-_told)>.004:
 		_told = gloomy
 		for fire in fires:
@@ -303,6 +312,7 @@ func advance(hour: float,point: Vector3,dt: float):
 				goal = maxf(goal,housed)
 			elif place.get("within",false):
 				goal = 0.0
+			goal *= place.get("level",1.0)
 		slot.level = move_toward(slot.level,goal,dt*1.6)
 		var lamp: OmniLight3D = slot.lamp
 		if slot.level<=.004:
@@ -312,6 +322,8 @@ func advance(hour: float,point: Vector3,dt: float):
 				slot.leaving = false
 			continue
 		lamp.visible = true
+		if place.has("level"):
+			lamp.global_position = place.at
 		var sway: float = place.look[4]
 		var wobble := sin(_time*9.1+place.at.x)*.6+sin(_time*15.7+place.at.z)*.4
 		if place.fire:
@@ -343,6 +355,11 @@ func follow():
 			_clock = 1.0
 		place.at = actor.torch.light_point()
 		held.append(place)
+	for actor in bearers:
+		if is_instance_valid(actor) and actor.moon and actor.moon.level>0 and actor.visible:
+			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
+	if coast.pool_view and coast.pool_view.glow>0:
+		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
 	# Something rare lying on the ground gives its own light (0.49.1).
 	for b in coast.bundles:
 		if not b.marker.has_meta("glow"):
@@ -357,12 +374,28 @@ func follow():
 			slot.leaving = true
 	carried = held
 
-func mine() -> bool:
-	return slots.any(func(s): return s.place!=null and s.place.get("own",false) and not s.get("leaving",false))
+# A light of the Moon's: where it is and how much of it there is, 0 to 1.
+func cold(by: int,look: Array,reach: float,at: Vector3,level: float,own: bool) -> Dictionary:
+	var known := carried.filter(func(p): return p.by==by)
+	var place: Dictionary = known[0] if known else {"look":look.duplicate(),"fire":false,"lit":0.0,"by":by,"own":own}
+	if not known:
+		_clock = 1.0
+	place.look[3] = reach
+	place.at = at
+	place.level = level
+	return place
+
+# How much of their own light the traveller sees by, 0 to 1.
+func mine() -> float:
+	var most := 0.0
+	for s in slots:
+		if s.place!=null and s.place.get("own",false) and not s.get("leaving",false):
+			most = maxf(most,s.place.get("level",1.0))
+	return most
 
 func look_about(point: Vector3,dt: float):
 	var open: float = EYE_OPEN[0]*gloom*(1.0-shelter)
-	var goal := 0.0 if mine() else lerpf(open,EYE_UNDER[0],shelter)
+	var goal := lerpf(open,EYE_UNDER[0],shelter)*(1.0-mine())
 	eye.light_energy = move_toward(eye.light_energy,goal,dt*.5)
 	eye.omni_range = lerpf(EYE_OPEN[1],EYE_UNDER[1],shelter)
 	eye.visible = eye.light_energy>.004

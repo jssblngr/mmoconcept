@@ -8,7 +8,7 @@
 
 - **Your people decides some of what you can wear.** "Race dictates some equipment choices: Halflings and Frosk can't wear shoes or boots, for instance." *24 December.*
 - **A newcomer steps ashore in their own plain clothes,** not in the painted outfit. *24 December.*
-- **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.* **The five** are madder, gale, woad, hemlock and whelk: "love it!" One of them should be "exceedingly rare to craft", "either red or blue". *Which one is open.*
+- **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.* **The five** are madder, gale, woad, hemlock and whelk: "love it!" One of them is exceedingly rare to craft: "agree with blue being the rare one!" Black becomes rare with it.
 - **Outfits swap, and alchemists can make clothing dyes.** *23 December.*
 - **A short, horizontal list.** No treadmill. Real armour is rare and worn for good. Numbers stay hidden. *20 December.*
 - **Training decides which weapons you can use,** a new character starts with the captain's dagger, and the first real sword is bought or crafted. *24 December, with the class session.*
@@ -30,7 +30,16 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. A newcomer is in their own clothes from the moment the hood comes off, at the mirror and on deck too. Travellers from before stay in the painted outfit until they change something.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** One bit a traveller on the wire, protocol 59, version 0.66.0 for now. Other branches use 57 to 59 too, so the numbers are settled when this joins `main`. Saves stay archive 17.
+- **Saved and shared.** One bit a traveller on the wire, protocol 61, version 0.67.0 for now. The real numbers are settled when this joins `main`. Saves stay archive 17.
+
+**Everything comes off** *("need to be able to unequip stuff fully anyway", the creator, 24 December)*
+
+![In hand and put away, on both pages](art/clothing/put-away.jpg)
+
+- **One way for all of it:** double-click it, or drag it off, on the Character page and in the satchel. Clothes go back in the bag. The bag itself stays and says why.
+- **What's put away looks put away.** The hand is empty, and the sword, torch and ember hang at the belt in the satchel, marked while they're in hand.
+- **The sword can be put away,** with 1 on the bar too. It comes out by itself for the first blow, so nobody is caught without it. Others see an empty hand. It isn't saved.
+- **Still open: what somebody looks like with nothing on.** Today an empty slot shows [the plain cloth the figure was painted with](art/clothing/nothing-on.jpg), boots too.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
 
@@ -85,8 +94,11 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
    - **Each dip soaks in less than the last,** because the cloth fills up. The first dips decide the colour, and a mistake can hardly be put right.
    - **Dye only ever darkens.** So white can't be reached, and the Healer's linen stays theirs alone. The lore session reports why it is white, in the creator's words: "white represents the purest form of light, uncorrupted". Undyed linen is therefore cream, and nothing sold or made for others may be as white.
    - **Black** takes at least twelve pots in the right shares, mostly woad and madder. Madder, gale and woad in turn never quite get there: it stays a very dark brown. *Weak point:* on cloth many things look nearly black after about twelve dips. If that's too easy, a cloth can be made to hold less.
-   - **The rare one:** *I suggest blue.* Calculated with the same rule: without woad no number of pots gives black (24 pots end at a dark plum), and black takes six blue ones among twelve. So a rare blue makes blue, green, teal, slate and black rare, while red, rose, orange, gold and brown stay open to everybody. A rare red would close the warm half and leave black to blue and bark: 24 pots without any madder get there.
-   - **Where a rare blue comes from:** *proposed.* Woad grows deep in Tamarak, and its colour washes out unless wisplight holds it. Marsh wisps drop that already, one in four, after dark. Blue light is the Moon's in the lore, so ask the lore session first.
+   - **The rare one is blue,** decided. Calculated with the same rule: without woad no number of pots gives black (24 pots end at a dark plum), and black takes six blue ones among twelve. So a rare blue makes blue, green, teal, slate and black rare, while red, rose, orange, gold and brown stay open to everybody. A rare red would close the warm half and leave black to blue and bark: 24 pots without any madder get there.
+   - **Where the blue comes from,** the creator's direction, 24 December: "Wisplight is a rare drop from enemy wisps and it creates a blue hue in an alchemy dye recipe. However, killing a wisp is HARD. They're not aggressive, run away from you when you approach at the same speed you run, and are incredibly hard to hit except for the most experienced fighters, and even then, it's like rolling a dice to hit one."
+     - *Today:* marsh wisps already lead you on and wait, after dark. They have 9 health, and one in four drops wisplight, which Nib buys for 5 glints. All of that would change.
+     - *Proposed:* let cleverness help as well as luck: two people closing in, a wisp cornered against water, a good arrow. Not built. It belongs with whoever has the creatures.
+     - *It fits the lore as it stands* (`docs/lore.md` on `claude/lore`): the marsh wisps are lost souls that can be struck and are "very hard to hit even for high level fighter classes", and a person's own wisp can't be struck at all. So nobody can hunt a player. It also means every blue shirt has a lost soul in it, which players may come to think about.
    - **Then today's cheap blues have to go from the shops:** the Surf boots cost 1 glint, and the sea green starting shirt has blue in it. Whoever has them keeps them.
    - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
    - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.

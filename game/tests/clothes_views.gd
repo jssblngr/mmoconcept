@@ -46,7 +46,7 @@ func run():
 		s.callv("dress",WHO[i][1])
 		s.arm("")
 		figures.append(s)
-	for look in ["painted","clothes"]:
+	for look in [] if OS.get_environment("ONLY")=="pages" else ["painted","clothes"]:
 		for k in figures.size():
 			var s = figures[k]
 			s.wear_gear(look=="clothes")
@@ -56,10 +56,20 @@ func run():
 		for zoom in [18,11]:
 			scene.zoom = zoom
 			await shoot("%s_%d" % [look,zoom],3)
+	# The pages: everything on, then the sword and the ember put away.
 	scene.book.worn.Mantle = "fern"
+	scene.book.profession = "Healer"
+	scene.book.stone = true
 	scene.show_gear(true)
-	scene.open_page("character")
-	scene.panel.refresh(scene.book)
-	await shoot("satchel",8)
-	scene.panel.hide()
+	for away in [false,true]:
+		if away:
+			scene.draw_blade(false)
+			scene.toggle_stone()
+		for page in ["character","satchel"]:
+			scene.panel.part = "Left hand" if away else "Mantle"
+			scene.panel.selected = "sword"
+			scene.open_page(page)
+			if not scene.panel.visible:
+				scene.open_page(page)
+			await shoot("%s%s" % [page,"-away" if away else ""],6)
 	quit()

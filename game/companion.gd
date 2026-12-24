@@ -64,7 +64,7 @@ func animate(coast,dt):
 	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
 	if coast.sea and storey==0:
 		var ground := spot.y
-		spot.y += coast.sea.footing(point,ground)
+		spot.y += coast.sea.footing(point,ground)-coast.pool_view.depth(point)
 		coast.sea.wade(self,point,ground)
 	if coast.doorway:
 		spot += coast.doorway.lift(point)
@@ -87,11 +87,11 @@ func animate(coast,dt):
 		set_body(row[25])
 		tag.position.y = 2.15*lerpf(stature(),1,.25)
 	if row.size()>=34:
-		arm("Dagger" if row[33] else "Sword")
+		arm("" if state.sheathed else "Dagger" if row[33] else "Sword")
 	if row.size()>=35:
 		set_guise(row[34])
-	if row.size()>=37:
-		wear_gear(row[36])
+	if row.size()>=38:
+		wear_gear(row[37])
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))
@@ -100,6 +100,8 @@ func animate(coast,dt):
 		dress.callv(outfit)
 	if row.size()>=29:
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
+	if row.size()>=37:
+		moonlit(row[36])
 	if row.size()>=33:
 		show_bow(row[29])
 		bow_drawn = row[30]

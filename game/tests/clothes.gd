@@ -61,9 +61,9 @@ func run():
 	a.book.worn.Mantle = "fern"
 	var seen := func() -> Array:
 		return Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(t),w.habitat.actors),w.habitat.actors)[1].Mara
-	check(seen.call()[36]==false and seen.call()[9]=="fern","painted to others")
+	check(seen.call()[37]==false and seen.call()[9]=="fern","painted to others")
 	w.action(a,1,"outfit","","gear")
-	check(a.book.geared and seen.call()[36]==true and seen.call()[9]=="fern","shown to others")
+	check(a.book.geared and seen.call()[37]==true and seen.call()[9]=="fern","shown to others")
 	var whole := reread(a.book.record())
 	check(whole.geared==true and Archive.new().valid(whole,Book.ITEMS,Book.LESSONS),"a sound save")
 	whole.geared = "yes"
@@ -71,10 +71,52 @@ func run():
 	w.action(a,2,"outfit","","bare")
 	check(a.book.geared,"nothing else")
 	a.book.cloak(true)
-	check(seen.call()[36]==false,"a hood tells nothing")
+	check(seen.call()[37]==false,"a hood tells nothing")
 	a.book.cloak(false)
 	w.action(a,3,"outfit","","painted")
 	check(not a.book.geared,"and back")
+
+	# The sword away, and out again for a blow.
+	check(seen.call()[38]==false,"a sword in hand")
+	w.action(a,4,"blade","","off")
+	check(a.book.sheathed and seen.call()[38]==true and a.book.view().worn.Right=="","put away, for all to see")
+	a.fight.strike()
+	check(a.book.sheathed,"no blow, no sword")
+	var rat = a.fight.actors[0]
+	a.fight.engaged = rat
+	a.fight.player.cooldown = 0.0
+	a.fight.strike()
+	check(not a.book.sheathed,"it comes out for the first blow")
+	a.book.add("torch") if not a.book.bag.has("torch") else null
+	a.book.hold("torch","Right")
+	w.action(a,5,"blade","","off")
+	check(a.book.worn.Right=="" and a.book.sheathed,"an empty hand is empty")
+	a.book.hold("torch","Right")
+	w.action(a,6,"blade","","on")
+	check(a.book.worn.Right=="" and a.book.worn.Left=="torch" and not a.book.sheathed,"the light is kept when the sword comes out")
+
+	# Whatever is on them comes off the same way on both pages.
+	var panel = preload("res://satchel.gd").new()
+	root.add_child(panel)
+	var mine := Book.new()
+	mine.fight = preload("res://encounter.gd").new(preload("res://motion.gd").new())
+	mine.profession = "Healer"
+	mine.stone = true
+	mine.worn.Mantle = "fern"
+	mine.worn.Head = "crown"
+	panel.request_blade.connect(func(out): mine.sheathe(not out))
+	panel.request_stone.connect(func(): mine.show_stone(not mine.stone))
+	panel.request_hold.connect(func(hand): mine.hold("torch",hand))
+	panel.book = mine
+	for place in ["Head","Mantle","Shirt","Pants","Boots","Right hand","Left hand"]:
+		check(panel.on_them(place)!="","%s is on" % place)
+		check(panel.take_off(place) and panel.on_them(place)=="","%s comes off" % place)
+		check(not panel.take_off(place),"%s only once" % place)
+	check(not mine.stone and mine.sheathed and mine.bag.has("flax") and mine.bag.has("crown"),"put away, and all of it kept")
+	mine.hold("torch","Left")
+	check(panel.on_them("Torch")=="torch" and panel.take_off("Torch") and mine.holding("torch")=="","a torch too")
+	check(panel.take_off("Bag") and mine.pack=="satchel","the bag stays")
+	panel.free()
 
 	# On every figure, whoever they have made themselves.
 	var man = preload("res://player.gd").new()

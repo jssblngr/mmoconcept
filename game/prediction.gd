@@ -26,6 +26,8 @@ static func pose(p,row):
 		p.vitality = row[17]
 		p.fall = int(row[19])
 		p.mending = row[20]
+	if row.size()>=39:
+		p.sheathed = row[38]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.
