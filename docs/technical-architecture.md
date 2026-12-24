@@ -344,6 +344,8 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 
+**While it climbs.** `woken` is how bright the eggs are after so many seconds, `climbed` how far the blue has come. Both rise to the very end. [moonglow.gd](../game/moonglow.gd) sees from the numbers alone that it is climbing (`_rising`) and draws it much stronger than afterwards. When it reaches the top it sends the wide ring (`_crest`) through [moonwater.gdshader](../game/art/moonwater.gdshader). Nothing more is sent for that, and whoever signs in with the light on them gets no ring.
+
 **When it can’t.** `moonpool.gd dare` is the brightness of the eggs for somebody who stands still in the water on a right night with a light in the way. It goes out in the same byte as always. `Moonlight.nightfall` says when it is dark enough, for the pool and for Pip’s night lines ([voices.gd](../game/voices.gd)). For everybody else night begins at 21, as before.
 
 **Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.

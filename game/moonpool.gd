@@ -2,9 +2,9 @@ extends RefCounted
 
 # SPOILERS (docs/teachers.md). The pool on the hill above the lagoon. At night,
 # under a moon, whoever stands still in it with nothing burning in their hands
-# or near them comes out with its light on them (moonlight.gd). First the eggs
-# brighten, then the blue climbs. Nothing says so. With a light in their hands or
-# beside them the eggs only try, and shrink back.
+# or near them comes out with its light on them (moonlight.gd). The eggs brighten,
+# and soon the blue climbs with them. Nothing says so. With a light in their hands
+# or beside them the eggs only try, and shrink back.
 #
 # Decided where the world lives: the server (world.gd) or the solo game
 # (coast.gd), never a client. With nobody near, nobody asks it anything.
@@ -12,7 +12,7 @@ extends RefCounted
 const Moonlight = preload("res://moonlight.gd")
 const STILL := .12           # m they may be nudged and still be standing still
 const SETTLES := 1.0         # seconds before standing about counts as standing still
-const EBBS := 4.0            # how much faster it goes back down than it came up
+const EBBS := 2.0            # how much faster it goes back down than it came up
 const EASE := 2.5            # seconds for the eggs to come up or go dark, at the most
 # When there is a light in the way: how bright they dare to get (much less is lost
 # in the light of a torch), how many seconds somebody stands still before they
@@ -53,12 +53,14 @@ func advance(dt: float,night: bool,people: Array) -> Array:
 		if so_far[1].distance_to(p[1])>STILL:
 			so_far = [so_far[0],p[1],0.0]
 		so_far[2] += dt
-		var stands: bool = night and p[2] and so_far[2]>=SETTLES and within(p[1],Moonlight.POOL.reach)
-		if stands and dim and p[4]:
-			so_far[0] += dt
+		var wades: bool = night and p[2] and within(p[1],Moonlight.POOL.reach)
+		if wades and dim and p[4]:
+			# Shifting their feet only holds it up.
+			if so_far[2]>=SETTLES:
+				so_far[0] += dt
 		else:
 			so_far[0] = maxf(0.0,so_far[0]-dt*EBBS)
-			if stands:
+			if wades:
 				bright = maxf(bright,dare(so_far[2]))
 		if so_far[0]>=Moonlight.POOL.waits:
 			given.append(p[0])
@@ -66,9 +68,14 @@ func advance(dt: float,night: bool,people: Array) -> Array:
 			next[p[0]] = so_far
 	bathing = next
 	for so_far in bathing.values():
-		bright = maxf(bright,minf(so_far[0]/Moonlight.POOL.brightens,1.0))
+		bright = maxf(bright,woken(so_far[0]))
 	eggs = move_toward(eggs,bright,dt/EASE)
 	return given
+
+# How bright the eggs are after so many seconds: soon a little, and then more to
+# the very end.
+static func woken(seconds: float) -> float:
+	return pow(clampf(seconds/Moonlight.POOL.waits,0.0,1.0),.6)
 
 # How bright the eggs get for somebody they would like to and daren't, who has
 # stood there for so many seconds: slowly up, and at once back down.
@@ -78,7 +85,7 @@ static func dare(still: float) -> float:
 
 # How far the blue has come up somebody who stands in it.
 func climbed(who) -> float:
-	return clampf(remap(bathing[who][0],Moonlight.POOL.brightens,Moonlight.POOL.waits,0.0,1.0),0.0,1.0) if bathing.has(who) else 0.0
+	return clampf(remap(bathing[who][0],Moonlight.POOL.climbs,Moonlight.POOL.waits,0.0,1.0),0.0,1.0) if bathing.has(who) else 0.0
 
 func busy() -> bool:
 	return eggs>0 or not bathing.is_empty()

@@ -193,7 +193,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
 
-**So get in the pool.** At night, with nothing burning in your hands, and stand still. After a few breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. The eggs wake at once. After six seconds the blue begins at your feet, and both rise together until it is over your head and a wide ring runs out over the water and the grass. Then you walk out with moonlight on you.
 
 | | |
 | --- | --- |
@@ -207,13 +207,15 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen, but without it nobody new gets over the water |
 | In the water | anywhere in it, up to the rim |
 | Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
-| Standing still | 40 seconds: 23 in which only the eggs brighten, 17 in which the blue climbs. A step to the side costs four of them |
-| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
+| Standing still | 40 seconds. Shifting your feet only holds it up. Walking out lets it sink, twice as fast as it came |
+| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink as well. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
 | None of it left on you | once it has worn off, get in again, as often as you like |
 
-**It answers when it can’t.** Whoever stands still in it on such a night with a torch or an ember in hand, or beside somebody else’s, sees the eggs come up part of the way after three seconds and shrink back, every seven seconds. No words. By day and at new moon nothing happens, and nothing beside the water. *After the creator’s first try, on 24 December: they knew the secret, stood in the pool, and saw nothing at all.*
+**It answers when it can’t.** Whoever stands still in it on such a night with a torch or an ember in hand, or beside somebody else’s, sees the eggs come up part of the way after three seconds and shrink back, every seven seconds. No words. By day and at new moon nothing happens, and nothing beside the water. *After the creator’s first tries, on 24 December: they knew the secret, stood in the pool, and saw nothing at all. And then: “I do see the stones glow, but my character certainly doesn’t.” Until then the blue only began once the stones were as bright as they get.*
 
-![It would like to, and doesn’t dare](art/moonlight/try.jpg)
+| | |
+| --- | --- |
+| ![Every five seconds, and the ring at the end](art/moonlight/climbing.jpg) | ![It would like to, and doesn’t dare](art/moonlight/try.jpg) |
 
 **What it gives.** A light of your own for 2 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 15 seconds it sinks back down. Every step leaves a ring in the grass, as on water. It costs nothing.
 - **The log says one thing:** “It’s cold, and it isn’t yours.”

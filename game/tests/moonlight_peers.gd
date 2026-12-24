@@ -106,9 +106,8 @@ func mara():
 	coast.book.moon.left = 200.0
 	for word in ["moon","pool","glow"]:
 		net.send(word,"moonlight","on")
-	await until(func(): return coast.pool_view.eggs>.95,"the eggs brighten",3600)
-	check(mine()==0.0,"and nothing has climbed yet")
-	await until(func(): return mine()>.4 and mine()<.7,"the blue climbs",1800)
+	await until(func(): return coast.pool_view.eggs>.7,"the eggs brighten",3600)
+	check(mine()>.3 and mine()<.7 and coast.hero.moon._rising==1.0,"and the blue climbs with them (%.2f)" % mine())
 	await until(func(): return said(Moonlight.POOL.given),"the log says so",2400)
 	await until(func(): return mine()==1.0 and coast.hero.moon.reach>8,"and it is on them",300)
 	coast.following = true
@@ -133,7 +132,7 @@ func thorn():
 	await until(func(): return seen("spoilt"),"and they see it too")
 	net.send("wear","torch","off")
 	await until(func(): return coast.book.holding("torch")=="","the torch goes out")
-	await until(func(): return coast.pool_view.eggs>.95,"seen from beside it, the eggs brighten",3600)
+	await until(func(): return coast.pool_view.eggs>.7,"seen from beside it, the eggs brighten",3600)
 	var other = func(): return net.others.Mara if net.others.has("Mara") else null
 	await until(func(): return other.call() and other.call().moon and other.call().moon.level>.3 and other.call().moon.level<.8,"the blue climbs up them",1800)
 	await until(func(): return other.call().moon.level>=1.0,"to the top",1500)
