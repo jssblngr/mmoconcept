@@ -6,6 +6,8 @@
 
 ---
 
+*Since [24 December](decisions.md#24-december--earth-sun-and-moon) healers belong to the Sun and scholars to the Moon, and the lock between paths is being reconsidered. This page still describes the earlier arrangement.*
+
 ## Overview: Earth, Moon, and Sun
 
 Our class system is a discovery-driven, horizontal **Class Web** built around three pillars—**Earth (Fighter)**, **Moon (Healer)**, and **Sun (Scholar)**—with **no hard level cap** and **hidden numbers** (players feel growth through combat, movement, bars, and qualitative teacher remarks).

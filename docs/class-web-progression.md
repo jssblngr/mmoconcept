@@ -8,6 +8,8 @@
 
 ---
 
+*Since [24 December](decisions.md#24-december--earth-sun-and-moon) healers belong to the Sun and scholars to the Moon, and the lock between paths is being reconsidered. This page still describes the earlier arrangement.*
+
 ## 1. Core Identity, Active Discipline & Switching Rules
 
 - **Permanent Core Guild:** Choosing **Fighter** or **Healer** remains permanent through untraining ([puddleopedia.md](puddleopedia.md)). Remaining an uncommitted **Traveller** is also a valid long-term path.

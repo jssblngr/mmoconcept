@@ -1011,6 +1011,19 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Earth, Sun and Moon
+
+**Creator decisions.**
+- **Keep the three:** Earth, Sun and Moon stay under everything, though Clan Lord has them too. What they mean becomes ours.
+- **Everyone is born in debt.** Your body is on loan from the Earth, your warmth from the Sun, your dreams from the Moon. "Pretty good as a base concept. Lets keep that."
+- **Sun and Moon change places.** Fighters lean on the Earth, healers on the **Sun**, scholars on the **Moon**.
+- **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
+- **Departing is Clan Lord's mechanic too,** and is to be talked over again.
+
+**Raised by the creator, not decided:** a web without a lock, where a healer can use a bow and a fighter some of a scholar's light. It would undo the permanent choice.
+
+Drafts, sketches and the list of what is still open are on the [lore page](lore.md), with spoilers. Nothing in the game has changed yet.
+
 ## 24 December · Clan Lord's own work taken out
 
 **Creator decision.** The game should not be "accused of copying Clan Lord's work". Three things had been in this public repository, and the third in the game since 0.59. They were taken out on 24 December 2026:
