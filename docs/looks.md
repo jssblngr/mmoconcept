@@ -83,6 +83,10 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 *For whoever draws them:* [Clan Lord's manual](https://deltatao.com/clanlord/manual/what_to_do.html) gives its Thoom wide-set eyes, slack wrinkled green or brown skin and throat sacs, names them for the noise they make, and makes them sailors and scholars. So a new name isn't enough. *Recommended:* a real frog's flat head and wide mouth, eyes on top, smooth damp skin, no snout, and a trade of their own.
 
+**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone.
+
+**For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". *Recommended, not decided:* more hairstyles and things worn in the hair (beads, flowers, combs, scarves, circlets), since hair shows best from the game's camera. Not breast size: it would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
+
 **For the beard session.** [Where a beard may take root](art/looks/faces/README.md) names ten places in the picture layout that all the new heads share. The chest is whole under a beard of any length.
 
 **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
