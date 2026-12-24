@@ -442,8 +442,7 @@ func teardown_world():
 		coast.panel.toggle()
 	coast.system.hide()
 	coast.action.hide()
-	coast.stone.hide()
-	coast.mend.hide()
+	coast.bar.hide()
 	coast.hud.hide()
 	coast.dock.hide()
 	coast.panel.who = ""

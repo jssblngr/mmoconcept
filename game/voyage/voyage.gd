@@ -183,7 +183,7 @@ func begin(owner_coast,at: Dictionary):
 	muster()
 	show_self()
 	coast.stream.update(motion.point)
-	for thing in [coast.hint,coast.info,coast.stone,coast.mend]:
+	for thing in [coast.hint,coast.info,coast.bar]:
 		thing.hide()
 	coast.dock.fit()
 	coast.dock.show()
