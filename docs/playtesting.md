@@ -1348,14 +1348,50 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Suite | Checks |
 | --- | --- |
-| `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
-| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, never corrected. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
+| `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; the way over the lagoon (below); ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
+| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, corrected by nothing, or now and then by the one step that a late packet costs a walker as well. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
 
 **Measured.** One of ten travellers together is sent 1,153 bytes; with ten lights among them 1,194. One of those lights is sent 1,255. A light costs the server about 10 to 60 microseconds a step (timings vary that much from run to run), and nothing when there is none.
 
 **Also run after it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, night, mayors_house, tavern, lighthouse, voyage, balance, group, walks, `life.sh`, `shared.sh`, `ember.sh` and `online.sh`. `online.sh` failed once at "Sella greets", at eight in the evening of the world, [as it may](#mending-after-the-fight), and passed at ten. `tests/hands.gd` fails "one datagram" as on `main`, and its time per tick by chance on both. Two checks changed with the rule: `raising.gd` now waits four hours for the deepest fall, and reads the depth across a restart.
 
+**The lagoon, with spoilers.** A square is 32 m wide, and two of them reached from the shore over the water to the islet's beach. So they, and all beyond, are shut to a light whose owner has never been over there alive (`wisp.gd hidden`). Checked from four places, the tips of the shore and half way over the rocks among them, by day and with the way open: never there, not a square, a soul or the way itself told of, and never stuck. Whoever has been there drifts back at noon.
+
+**On top of 0.64.0:** all of the above again, with lagoon, moonstone, moonlight, folk, water, ways, satchel, system, display and `moon.sh`.
+
 **Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
+
+## The way over the lagoon, and the pool on the hill
+
+**Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
+
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Version 0.64.0, protocol 57, archive as before. No tile was changed and nothing baked.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd`, rewritten | A whole month by the minute: 20 nights of 28, never by day or under a new moon. One alone walks from a far stone over the water into the pool and back, every step steered, and a client foresees each of them exactly. At seven hours without enough moon nobody gets over. Home from Pip by day and under a new moon. Dawn half way over, signing out on the rocks and coming back at noon, two people and an ember on the old stones, clouds, creatures, forged messages, the one byte that is sent, the words, and what is drawn |
+| `tests/moonstone.gd`, rewritten | Seren, Pip and the way make nobody anything |
+| `tests/moonlight.gd` | 282 checks in 45 seconds. Every condition of the pool by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, again once it has worn off and not before, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
+| `sh tools/moon.sh` | A real server and two real clients. One walks over the water, up the hill and into the pool. The other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About two minutes. `NETEM="90 30 0.03"` for a bad line |
+| `tests/moonlight_views.gd` | Takes the pictures |
+
+**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes one to two millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing. The lagoon costs one byte where it cost seven.
+
+**Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
+
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+
+**Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
+
+**Looked at in real renders** (software drawing, not the Mac), by day, under a thin, a half and a full moon, and with none in the sky.
+
+**Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
+
+**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
+**Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
+
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
 
 ## A wisp's speed, and where you have walked
 

@@ -9,7 +9,7 @@
 # moon=0 to 28 sets its phase (14 is full).
 # every=8 saves only each eighth frame, which ripples need: they are worked out
 # at 60 a second. walk=2,0 walks the traveller that many metres a second.
-# lagoon=0 to 1 draws Moonpool's causeway that far up.
+# lagoon=0 to 1 draws the rocks in Moonpool under that much moonlight.
 # bare=1 leaves the surface off, to see the bed.
 # open=1 waits for the view from high ground to open; time=1 prints how long a
 # frame takes to draw, for comparing one version with another on one machine.
@@ -85,7 +85,8 @@ func run():
 		for skin in scene.find_children("Water_*","GeometryInstance3D",true,false):
 			skin.visible = not bare
 		if lagoon>0:
-			scene.lagoon_view.show_state([3,lagoon,true,false],1.0)
+			scene.lagoon_view.there = 1.0
+			scene.lagoon_view.advance(scene.motion.point,true,lagoon,0.0,.01)
 		RenderingServer.render_loop_enabled = true
 		if timing:
 			# The first frames compile and load. Count what comes after.

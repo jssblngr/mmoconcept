@@ -4,6 +4,7 @@ const Content = preload("res://content.gd")
 const Guise = preload("res://guise.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Moonlight = preload("res://moonlight.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -146,6 +147,9 @@ var coal := Coal.NONE
 var coal_called := ""
 # Whether their ember is out (0.62, coal.gd put_out).
 var dark := false
+# What the Moon has lent them (moonlight.gd). Never in view(): a client is told
+# only what everybody sees.
+var moon := Moonlight.blank()
 
 # How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
 # whether it mends anybody (care.gd equipped). Whatever is ever to make one
@@ -842,6 +846,8 @@ func record() -> Dictionary:
 		data["coal"] = coal
 	if dark:
 		data["dark"] = true
+	if not Moonlight.bare(moon):
+		data["moon"] = moon
 	if walks.tiles:
 		data["walks"] = walks.text()
 	return data
@@ -1018,6 +1024,7 @@ func restore_record(data):
 	walks.read(data.get("walks",""))
 	var out = data.get("dark",false)
 	dark = profession=="Healer" and out is bool and out
+	moon = Moonlight.read(data.get("moon"))
 	var warmth = data.get("coal")
 	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession=="Traveller" and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:

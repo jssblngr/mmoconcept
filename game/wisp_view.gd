@@ -66,6 +66,7 @@ func ask():
 		coast.net.send("wisp","","off" if out() else "on")
 	elif not out():
 		own = Wisp.new(coast.motion.point,coast.motion.storey,coast.book.walks)
+		own.landed = Wisp.been_over(coast.book.walks)
 		coast.motion.storey = 0
 		coast.fight.log_event(Wisp.WORDS.risen)
 	elif own.at_home():

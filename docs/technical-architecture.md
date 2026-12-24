@@ -180,7 +180,7 @@ The world is 361 workshop tiles (19 × 19, `0_0` to `18_18`) and nothing else. [
 
 **Untraining (Part 3).** `Wardrobe.unlearn` moves all lesson experience to `reserve` less `lost_share()`, empties `lessons` (keeping the two reserves' keys), materials and starts, adds 1 to `unlearned` and keeps `seasoned` = the standing before; `standing()` is the larger of the computed standing and `seasoned`. `services.unpick` runs it only after its own warning step (`book.reviewing == "unlearn"`), and only at the unteacher with the glints. Archive 10 adds `unlearned` and `seasoned`; version 9 records open with both 0 ([archive.gd](../game/archive.gd), [server/vault.gd](../game/server/vault.gd)).
 
-**The lagoon (Part 4).** [lagoon.gd](../game/lagoon.gd) is the whole rule: `advance(dt, people)` takes each living, connected traveller's position and whether they are a Healer pressing toward the spring, and updates which stones are held, the together timer, `open`, `set_left` and the eased water `level`. World calls it from `tide()` each tick and sets `map.open_sites["lagoon"]` while open; solo [coast.gd](../game/coast.gd) does the same with the hero and the F10 helper. No message touches it. Snapshots (protocol 9) end with a seventh field: empty when the lagoon tile isn't loaded, else `[held bits, level, open, set]`; [shared.gd](../game/shared.gd) passes it to `coast.set_tide`, which sets the same `open_sites` for prediction. [lagoon_view.gd](../game/lagoon_view.gd) draws it from primitives: sinking stones, a lit spring, a sandbar and stepping stones that rise with `level`, a foam ring.
+**The lagoon (Part 4).** *Replaced since: [the way over the lagoon](#the-way-over-the-lagoon-and-the-pool-on-the-hill).* [lagoon.gd](../game/lagoon.gd) was the whole rule: `advance(dt, people)` takes each living, connected traveller's position and whether they are a Healer pressing toward the spring, and updates which stones are held, the together timer, `open`, `set_left` and the eased water `level`. World calls it from `tide()` each tick and sets `map.open_sites["lagoon"]` while open; solo [coast.gd](../game/coast.gd) does the same with the hero and the F10 helper. No message touches it. Snapshots (protocol 9) end with a seventh field: empty when the lagoon tile isn't loaded, else `[held bits, level, open, set]`; [shared.gd](../game/shared.gd) passes it to `coast.set_tide`, which sets the same `open_sites` for prediction. [lagoon_view.gd](../game/lagoon_view.gd) draws it from primitives: sinking stones, a lit spring, a sandbar and stepping stones that rise with `level`, a foam ring.
 
 **Network.** Protocol 9, version 0.40.0, archive 10. A client still holds every data file (solo needs them) and so could read the teachers' conditions and numbers from its own copy; what it cannot do is learn your progress or make the server do anything it would not.
 
@@ -320,9 +320,43 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## The way over the lagoon, and the pool on the hill
+
+**Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 57, since 0.64.0. The archive stays as it was, and no tile was changed.
+
+**The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The marker `LagoonSpring` on tile 7_31 means nothing any more and was left, so that nothing had to be baked.
+
+**The pool.**
+
+| File | Role |
+| --- | --- |
+| [moonlight.json](../game/data/moonlight.json) | Every number and every word of it |
+| [moonlight.gd](../game/moonlight.gd) | What a traveller has of the light, `book.moon`: the last night they were given any, which only Pip’s remark goes by, the seconds left, and whether Pip has scolded them. All rules about it are here |
+| [moonpool.gd](../game/moonpool.gd) | The pool. The lagoon’s pattern: `advance` with everybody near, which returns whoever has just been given some |
+| [moonpool_view.gd](../game/moonpool_view.gd) | Its rim, water and eggs, in place of `growing_pool` in lagoon_view.gd. Client only |
+| [moonglow.gd](../game/moonglow.gd) | The light on somebody: over what they wear, in the air, and in ripples over the ground. Client only |
+
+**Who decides.** The server online, the game solo, in `world.gd steep` and `coast.gd steep`. A client has nothing to ask for and sends nothing but its steps.
+
+**An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
+
+**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of it, so a client knows no more of its own than anybody can see.
+
+**In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
+
+**Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.
+
+**Is it lit by moonlight?** `world.gd moonlit(place, storey)` on the server and `coast.gd moonlit` on a client both come down to `Moonlight.falls_on`. Whatever is one day only to show in it should ask there.
+
+**The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
+
+**The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
+
+**Standing in it.** The pool lies on the grass, and no tile was changed. `pool_view.depth` draws whoever is in it 30 cm lower. `meadow.gd ponds` keeps the grass out.
+
 ## Where a traveller has walked
 
-*Not in a version yet.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
+*Since 0.64.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
 
 - **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
 - **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
@@ -331,10 +365,10 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## Getting up as a light
 
-*Not in a version yet. Protocol 59 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
+*Not in a version yet. Protocol 60 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
 
 - **The body stays a traveller like any other,** where it fell, with health, save and all. The light is `Guest.light`, a place and a speed, and `world.adrift` lists who has one. No creature, blade, resident, gate or traveller looks there, so nothing touches it and it wakes no land.
-- **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. The doorways of the hive work for it as they do for a walker.
+- **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. **Spoiler:** squares that reach over to where only a way with a site leads are shut to whoever has never been there. The doorways of the hive work for it as they do for a walker.
 - **What its owner is sent** is their own row, moved to the light, and people within 34 m who stand on ground they know. No beasts, goods, finds or works, and no voice from the mist. So a changed client has nothing to show. The land itself is in everybody's files.
 - **What others are sent** is a number, new each time, and where it is: 4 bytes a light, at the end of the snapshot. Without lights near there is not one byte. Beasts have rows of their own, so a changed client could tell a person's light from the marsh's, but never whose it is.
 - **Its owner is told 16 bytes more:** where they lie and the 7 by 7 squares round the light, which is all that a client ever knows of its walks. It guesses its own way with them.
@@ -614,7 +648,7 @@ Only the drawing of the ground is lowered. Height, collision and footing are as 
 
 **Under the ground** there is no sea: those tiles build no surface, and the wave pictures are only painted when `Sea.advance` is called.
 
-**Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool's causeway is both while it is shut (lagoon_view.gd).
+**Clear water shows what lies in it.** Anything hidden under the surface must be below the bed or not drawn. Moonpool’s rocks aren’t drawn while there is no way (lagoon_view.gd).
 
 **Changing the bed or the surface.** `bed_drop` is repeated as `Sea.bed`, and the height functions as before. Change both together. `Sea.bed` is the bed people now see. `depth` in making/water.gd is a separate estimate, written before there was one, and the two differ: fishing should pick one. The ground shader now samples twelve pictures (0.56: eight here, four more for the painted floors), and the engine adds two, its sky and the sun's shadow. Mac OpenGL allows sixteen in all, so there is room for two more at most. A reflection probe or an area light would take units the ground already uses.
 

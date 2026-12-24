@@ -623,12 +623,13 @@ func snapshot(frame: Array):
 		send_json(["roster"])
 	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
 	if frame.size()>6:
-		coast.set_tide(frame[6])
+		coast.lagoon.heed(coast.motion.map,frame[6])
 	if frame.size()>8:
 		coast.clock.hour = frame[7]
 		coast.clock.moon = frame[9]
 		coast.settle_folk(frame[8])
 	coast.set_glass(frame[12] if frame.size()>12 else [])
+	coast.set_moonlight(row[36] if row.size()>36 else [],frame[13] if frame.size()>13 else 0.0)
 	coast.hero.show_bow(f.archery.bow)
 	coast.tending = row[13]
 	f.care.self_active = row[18]
@@ -663,7 +664,7 @@ func snapshot(frame: Array):
 			others[name_tag] = actor
 		others[name_tag].receive(data,frame[0])
 
-	var wisps: Dictionary = frame[13] if frame.size()>13 else {}
+	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):
 		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
 

@@ -104,7 +104,7 @@ func accept(f,frame,who) -> bool:
 	f.motion.velocity = row[1]
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
 	var was = light
-	var wisps: Dictionary = frame[13] if frame.size()>13 else {}
+	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if wisps.has("own"):
 		if not light:
 			light = Wisp.new(row[0],0,Wisp.Walks.new())

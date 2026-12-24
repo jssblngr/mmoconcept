@@ -49,6 +49,7 @@ func run():
 	away()
 	predicted()
 	hive()
+	islet()
 	crowd()
 	await alone()
 	print("Wisp failures ",failures)
@@ -103,9 +104,9 @@ func read(g) -> Array:
 
 func nothing():
 	w.step()
-	check(w.adrift.is_empty() and w.snapshot(a)[13]=={},"nobody is one")
+	check(w.adrift.is_empty() and w.snapshot(a)[14]=={},"nobody is one")
 	var frame: Array = w.snapshot(a)
-	check(Protocol.encode_snapshot(frame.slice(0,13),w.habitat.actors)==Protocol.encode_snapshot(frame,w.habitat.actors),"and not a byte is sent for it")
+	check(Protocol.encode_snapshot(frame.slice(0,14),w.habitat.actors)==Protocol.encode_snapshot(frame,w.habitat.actors),"and not a byte is sent for it")
 	act(a,"wisp","","on")
 	check(a.light==null,"nobody on their feet gets up as one")
 
@@ -210,8 +211,8 @@ func sent():
 	var mine := read(a)
 	check(mine[1].Mara[0]==TOWN and mine[1].has("Thorn"),"it sees people by the light")
 	check(mine[1].Mara[3]<=0,"and is still down")
-	check(mine[13].own[0].distance_to(a.fight.motion.point)<.01 and mine[13].own[2].size()==7,"it knows where it lies")
-	check(mine[3].is_empty() and mine[10].is_empty() and mine[6].is_empty() and mine[12].is_empty(),"no goods, finds, stones or glass")
+	check(mine[14].own[0].distance_to(a.fight.motion.point)<.01 and mine[14].own[2].size()==7,"it knows where it lies")
+	check(mine[3].is_empty() and mine[10].is_empty() and not mine[6] and mine[13]==0 and mine[12].is_empty(),"no goods, finds, stones or glass")
 	check(mine[8].size()>0 and mine[8].all(func(r): return r[1].distance_to(TOWN)<=Wisp.DATA.sees+.1),"residents close by")
 	b.fight.motion.point = TOWN+Vector2(Wisp.DATA.sees+1,0)
 	check(not read(a)[1].has("Thorn"),"nobody further off")
@@ -229,8 +230,8 @@ func sent():
 	a.light.point = TOWN+Vector2(2.5,-7.25)
 	b.fight.motion.point = TOWN
 	var theirs := read(b)
-	check(theirs[13].lights.size()==1 and (TOWN+theirs[13].lights[0][1]).distance_to(a.light.point)<.03,"others see a light where it is")
-	check(theirs[13].keys()==["lights"] and theirs[13].lights[0].size()==2,"and a number, and nothing else")
+	check(theirs[14].lights.size()==1 and (TOWN+theirs[14].lights[0][1]).distance_to(a.light.point)<.03,"others see a light where it is")
+	check(theirs[14].keys()==["lights"] and theirs[14].lights[0].size()==2,"and a number, and nothing else")
 	check(not theirs[1].has("Mara") and not bytes(b).get_string_from_ascii().contains("Mara") and bytes(b).hex_encode().find("Mara".to_utf8_buffer().hex_encode())<0,"no name anywhere in it")
 	b.fight.motion.point = a.fight.motion.point+Vector2(1,0)
 	check(read(b)[1].has("Mara"),"the name is at the body")
@@ -332,7 +333,7 @@ func home():
 			break
 	check(a.fight.player.health>0,"a healer raises the body while its light is far off (%s %s)" % [b.fight.events.slice(-3),b.fight.motion.point.distance_to(body)])
 	check(a.light==null and w.adrift.is_empty() and a.fight.motion.point.distance_to(body)<1.0,"back in it that very step")
-	check(not read(a)[13].has("own"),"and told so")
+	check(not read(a)[14].has("own"),"and told so")
 	b.book.stone = false
 	b.book.profession = "Traveller"
 	raised(a)
@@ -354,7 +355,7 @@ func away():
 	a.light.point = TOWN
 	var deep := Care.depth(a.fight.player)
 	w.leave("Mara")
-	check(w.adrift.is_empty() and w.snapshot(b)[13]=={},"whoever leaves takes the light along")
+	check(w.adrift.is_empty() and w.snapshot(b)[14]=={},"whoever leaves takes the light along")
 	w.people.erase("Mara")
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Mara")))
 	check(Vector2(saved.state.x,saved.state.n).distance_to(body)<.01,"the save is where they lie")
@@ -436,6 +437,87 @@ func hive():
 			break
 	check(not Wisp.Hollow.Ground.under(light.point),"and it gets out")
 
+# SPOILERS. The islet behind the lagoon: nobody who hasn't been there gets there
+# as a light, or sees any of it or anybody on it, however much of the shore they
+# know and whether or not the way lies open. Whoever has been may, at any hour.
+func islet():
+	var map = w.habitat.motion.map
+	var Ground = preload("res://world/ground.gd")
+	var dry := func(p: Vector2) -> bool: return not Ground.blocking(map.kind_at(p))
+	var isle := {}
+	var todo := [Vector2i(map.residents.moonwright.at)]
+	while todo:
+		var c: Vector2i = todo.pop_back()
+		if isle.has(c) or not dry.call(Vector2(c)):
+			continue
+		isle[c] = true
+		todo.append_array([c+Vector2i.LEFT,c+Vector2i.RIGHT,c+Vector2i.UP,c+Vector2i.DOWN])
+	check(isle.size()>10000 and isle.size()<40000,"an islet (%d m2)" % isle.size())
+	# Every dry step of the country round about, the islet left out, and the
+	# first rocks of the way with it.
+	var shore := Walks.new()
+	for e in range(1100,1800,2):
+		for n in range(5700,6500,2):
+			if not isle.has(Vector2i(e,n)) and dry.call(Vector2(e,n)):
+				shore.add(Walks.square(Vector2(e,n)))
+	for n in range(6000,6034):
+		shore.add(Walks.square(Vector2(1440,n)))
+	var both := {}
+	for c in isle:
+		if shore.knows_square(Walks.square(Vector2(c))):
+			both[Walks.square(Vector2(c))] = true
+	check(both.size()>=2,"squares lie on both sides of the water (%d)" % both.size())
+	check(not Wisp.been_over(shore),"none of that is being there")
+	for hour in [13.0,0.5]:
+		w.clock.hour = hour
+		w.habitat.motion.map.open_sites["lagoon"] = hour<1
+		for body in [Vector2(1440,5990),Vector2(1476,6017),Vector2(1385,6017),Vector2(1440,6030)]:
+			a.book.walks.tiles = shore.tiles.duplicate()
+			a.fight.motion.point = body
+			fall(a)
+			a.fight.motion.point = body
+			act(a,"wisp","","on")
+			var on := 0
+			var shown := 0
+			for i in 3000:
+				var target := Vector2(1350+fposmod(i*37.0,190.0),6120)
+				w.steer(a,a.sequence+1,a.light.point.direction_to(target) if i%600<450 else a.light.point.direction_to(target).rotated(PI),true)
+				w.step()
+				on += int(isle.has(Vector2i(a.light.point.round())) or a.light.point.y>6034)
+				if i%50==0:
+					var told := read(a)
+					var mid := Walks.square(told[1].Mara[0])
+					var bits: PackedByteArray = told[14].own[2]
+					for k in 49:
+						if bits[k>>3]>>(k&7)&1 and mid.y+k/7-3>=188:
+							shown += 1
+					shown += told[8].filter(func(r): return isle.has(Vector2i(r[1].round()))).size()+int(told[6])
+			check(on==0,"never on the islet from %s at %d (%d)" % [body,hour,on])
+			check(shown==0,"nor told of a square of it, a soul on it or the way (%d)" % shown)
+			# And they can always get away from there.
+			for i in 900:
+				w.steer(a,a.sequence+1,a.light.point.direction_to(Vector2(1440,5950)),true)
+				w.step()
+			check(a.light.point.distance_to(Vector2(1440,5950))<8,"nor stuck (%s from %s)" % [a.light.point,body])
+			raised(a)
+	w.habitat.motion.map.open_sites.erase("lagoon")
+	# Somebody who has been there.
+	for n in range(6034,6124,4):
+		shore.add(Walks.square(Vector2(1440,n)))
+	check(Wisp.been_over(shore),"over there, once")
+	a.book.walks.tiles = shore.tiles.duplicate()
+	w.clock.hour = 13.0
+	a.fight.motion.point = Vector2(1440,5990)
+	fall(a)
+	act(a,"wisp","","on")
+	for i in 700:
+		w.steer(a,a.sequence+1,a.light.point.direction_to(Vector2(1440,6110)),true)
+		w.step()
+	check(a.light.point.distance_to(Vector2(1440,6110))<8,"back to Pip by day, over the water")
+	raised(a)
+	know(a,TOWN,8)
+	put(a,TOWN)
+
 # Ten lights among ten travellers.
 func crowd():
 	var c := World.new(Motion.new(),"user://wisp-crowd/")
@@ -457,11 +539,11 @@ func crowd():
 	c.step()
 	var told := Protocol.encode_snapshot(c.snapshot(c.people.Ada),c.habitat.actors)
 	var frame := Protocol.decode_snapshot(told,Encounter.index_of_ids(c.habitat.actors))
-	check(frame[13].lights.size()==10 and frame[1].size()==10,"ten people and ten lights")
+	check(frame[14].lights.size()==10 and frame[1].size()==10,"ten people and ten lights")
 	check(told.size()-plain<=41,"ten lights take %d bytes" % (told.size()-plain))
 	var one := Protocol.encode_snapshot(c.snapshot(c.people.Kit),c.habitat.actors)
 	print("Ten travellers together: ",plain," bytes for one of them. With ten lights among them: ",told.size(),". For one of the lights: ",one.size())
-	check(Protocol.decode_snapshot(one,{})[13].lights.size()==9,"a light sees the others")
+	check(Protocol.decode_snapshot(one,{})[14].lights.size()==9,"a light sees the others")
 	var t := Time.get_ticks_usec()
 	for i in 600:
 		for k in range(10,20):

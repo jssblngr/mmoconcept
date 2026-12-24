@@ -1,6 +1,6 @@
-# Moonpool, since nobody needs it to become a Healer (0.62): the two stones,
-# the tide, the causeway and Pip's hill are all still there, and nothing on
-# them makes anybody anything. The way to the ember is in tests/ember.gd.
+# Moonpool, since nobody needs it to become a Healer (0.62): the old stones, the
+# way over by night (tests/lagoon.gd), Seren and Pip are all there, and nobody
+# is made anything by them. The way to the ember is in tests/ember.gd.
 extends SceneTree
 
 const World = preload("res://world.gd")
@@ -45,41 +45,24 @@ func _initialize():
 	var m := Motion.new()
 	m.index_map()
 	w = World.new(m,"user://trial")
-	var spring: Vector2 = w.lagoon.spring
+	w.clock.hour = 23.0
+	w.clock.moon = 14.0
+	var beach := Vector2(1440,5998.5)
 	var pool: Vector2 = Residents.PEOPLE.moonwright.place+Vector2(0,-1.5)
 	check(w.join("Pearl",2)=="","a traveller")
 	g = w.people.Pearl
 	g.book.absorb(12)
-	check(w.join("Mica",3)=="" and w.join("Jet",4)=="","two friends")
+	g.fight.motion.point = beach
+	for i in 31:
+		w.step()
+	check(w.join("Mica",3)=="","and a Healer on the shore")
 	var a = w.people.Mica
-	var b = w.people.Jet
-	var before: Array = g.book.visits.duplicate()
-	a.fight.motion.point = w.lagoon.stones[0]
-	b.fight.motion.point = w.lagoon.stones[0]+Vector2(0,1)
-	g.fight.motion.point = spring
-	for i in 135:
-		w.step()
-	check(not w.lagoon.open,"two people on one stone open nothing")
-	b.fight.motion.point = w.lagoon.stones[1]
-	for i in 200:
-		w.step()
-	check(w.lagoon.open,"two people on two stones do")
-	check(g.book.visits==before and not g.book.quest_hint(),"and the spring calls nobody any more")
-	check(w.lagoon.set_left==0,"nor does a Traveller’s hand set the tide")
-	# A Healer's still does, ember in hand.
 	a.book.profession = "Healer"
 	a.book.show_stone(true)
-	w.join("Flint",5)
-	var c = w.people.Flint
-	c.fight.motion.point = w.lagoon.stones[0]
-	a.fight.motion.point = spring+Vector2(0,-1.0)
-	for i in 60:
-		w.steer(a,a.sequence+1,a.fight.motion.point.direction_to(spring),true)
-		w.step()
-	check(w.lagoon.set_left>80,"a Healer’s hand on the spring holds the sea back (%.0f)" % w.lagoon.set_left)
-	for who in ["Jet","Mica","Flint"]:
-		w.leave(who)
+	a.fight.motion.point = w.lagoon.stones[0]
+	var before: Array = g.book.visits.duplicate()
 	walk(Vector2(1440,6042))
+	check(g.book.visits==before and not g.book.quest_hint(),"nobody is called by anything on the way over")
 	uphill(pool)
 	var met := act("moonwright")
 	check(met.offers.is_empty() and "note" not in met.message,"Pip is at home, and has nothing to give away")
@@ -87,7 +70,8 @@ func _initialize():
 		act("moonwright",key)
 	check(g.book.visits.filter(func(v): return v!="moonwright")==before and g.book.profession=="Traveller" and not g.book.stone,"whatever a client says")
 	uphill(Vector2(1440,6042))
-	walk(spring)
-	check(g.fight.motion.point.distance_to(spring)<1,"and there is a way back")
+	w.clock.hour = 12.0
+	walk(beach)
+	check(g.fight.motion.point.distance_to(beach)<1,"and there is a way back, by day as well")
 	print("Moonstone failures ",failures)
 	quit(1 if failures else 0)
