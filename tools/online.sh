@@ -55,6 +55,9 @@ admin() {
     fi
 }
 trap 'touch "$XDG_DATA_HOME/stop"' EXIT
+# Two stars that are out already, and one that isn't yet (new_stars.gd).
+minute=$(( ($(date +%s) / 6000 - 56) * 1440 + $(date +%s) % 6000 * 1440 / 6000 ))
+echo "{\"stars\":[[40000,12345,$((minute - 2))],[41000,2345,$((minute - 1))],[42000,345,$((minute + 900))]]}" >"$data/sky.json"
 start first
 admin invite 1 1 online-test | sed -n 's/^Invitation code: \([A-Z0-9-]*\).*/\1/p' >"$data/invite.txt"
 admin invite 5 1 online-test | sed -n 's/^Invitation code: \([A-Z0-9-]*\).*/\1/p' >"$data/invite2.txt"

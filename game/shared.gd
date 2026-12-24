@@ -342,6 +342,9 @@ func on_packet(_id: int,bytes: PackedByteArray):
 	if bytes[0]==Protocol.S_TRAILS:
 		coast.weather.trails.take(bytes.slice(1))
 		return
+	if bytes[0]==Protocol.S_SKY:
+		coast.weather.new_stars.take(bytes.slice(1))
+		return
 	var data = Protocol.read_message(bytes)
 	match bytes[0]:
 		Protocol.S_CHARACTERS:

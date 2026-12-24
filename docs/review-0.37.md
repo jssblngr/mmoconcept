@@ -110,7 +110,7 @@ The risk is ownership. Clan Lord's names, peoples and island belong to Delta Tao
 
 **Try the stock Godot editor before building a custom panel.** The accepted plan describes a custom panel with an asset shelf and brushes. Custom editor tools are fragile and cost sessions to maintain. The smallest experiment is no panel at all: one tile as an ordinary Godot scene, props dragged in from the file browser, ground painted as an image, and an export step that writes the server's data file. Add panel features only where the plain editor proves too slow.
 
-**The copyright position of the two reference maps.** [island.jpg](maps/island.jpg) and [west.gif](maps/west.gif) are other people's work with no redistribution licence identified, sitting in a public repository. They're credited and kept out of the game, which is good. Consider moving them out of the public repository and linking to the originals instead.
+**The copyright position of the two reference maps.** `island.jpg` and `west.gif` in `docs/maps` are other people's work with no redistribution licence identified, sitting in a public repository. They're credited and kept out of the game, which is good. Consider moving them out of the public repository and linking to the originals instead. *Done on [24 December 2026](decisions.md#24-december--clan-lords-own-work-taken-out).*
 
 ## Decisions for you
 

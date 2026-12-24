@@ -21,6 +21,7 @@ const CEDAR := Vector2(3860,6712)          # Cedarhearth
 const MOOR := Vector2(3900,6640)           # open heath beside it
 const ICE := Vector2(5400,6100)            # out on Lake Talon Bend, where it is still
 const CROSSWIND := 8.4                     # how much colder it is there
+const SUM := 1902970673                    # of the numbers the sky is made from
 var failures := 0
 
 func check(ok: bool,what: String):
@@ -38,6 +39,7 @@ func run():
 		return
 	calendar()
 	stars()
+	loose_stars()
 	places()
 	years()
 	telling()
@@ -58,14 +60,22 @@ func unix(said: String) -> float:
 	return Time.get_unix_time_from_datetime_string(said)
 
 func calendar():
-	check(Clock.SIGNS.size()>=4 and Clock.SIGNS.size()%4==0,"the figures divide into four seasons")
-	check(Clock.YEAR==Clock.MONTH*Clock.SIGNS.size(),"a year is one month for each figure")
+	check(Clock.SIGNS.size()>=4 and Clock.SIGNS.size()%4==0,"the months divide into four seasons")
+	check(Clock.YEAR==Clock.MONTH*Clock.SIGNS.size(),"a year is every month once")
+	var drawn := 0
 	for sign_ in Clock.SIGNS:
+		# A month without a figure has no stars and no lines.
+		if sign_.stars.is_empty():
+			check(sign_.lines.is_empty(),sign_.name+" has no lines without stars")
+			continue
+		drawn += 1
 		var joined := {}
 		for line in sign_.lines:
 			joined[int(line[0])] = true
 			joined[int(line[1])] = true
 		check(joined.size()==sign_.stars.size() and joined.keys().max()==sign_.stars.size()-1,sign_.name+" has every star on a line")
+		check(sign_.stars.all(func(s): return absf(s[0])<=1 and absf(s[1])<=1 and s[2]>=0 and s[2]<=1),sign_.name+" keeps inside its box")
+	check(Signs.drawn().get_surface_count()==(1 if drawn else 0),"only the figures there are get drawn")
 	check(Clock.season(0)=="spring" and Clock.season(Clock.YEAR*.3)=="summer" and Clock.season(Clock.YEAR*.6)=="autumn" and Clock.season(Clock.YEAR-1)=="winter","four seasons, spring first")
 	# The months keep to the moon for good.
 	for n in [0,7,500,9000]:
@@ -126,6 +136,58 @@ func stars():
 	check(Signs.plain(0,Clock.FULL,0)<.6,"a full moon washes them out")
 	# The hour comes with every snapshot and the day only now and then.
 	check(absf(Signs.moment(99.9999,.01)-100.0004)<.001 and absf(Signs.moment(100.0001,23.99)-99.9996)<.001 and Signs.moment(50.5,12)==50.5,"midnight never throws the sky back a day")
+
+# The other stars: the same for everybody, for good, and only ever dimmed.
+func loose_stars():
+	# The numbers every place and brightness come from. If this fails, everybody's
+	# sky has changed: only ever do that on purpose.
+	var sum := 0
+	for n in Signs.STARS*4+1:
+		sum = (sum*31+Signs.lot(n))&0xffffffff
+	check(sum==SUM,"the same numbers on every computer: %d" % sum)
+	var all: Array = Signs.ordinary()
+	check(all.size()>6300 and all.size()<6600,"about as many stars as there were: %d" % all.size())
+	check(all==Signs.ordinary(),"and the same ones each time")
+	var eighths := [0,0,0,0,0,0,0,0]
+	var fair := true
+	var nearest := 180.0
+	var kept := []
+	for k in Clock.SIGNS.size():
+		for star in Clock.SIGNS[k].stars:
+			kept.append(Signs.toward(Signs.fixed(k),Vector2(star[0],star[1])*Signs.WIDE))
+	for star in all:
+		var way: Vector3 = star[0]
+		eighths[int(way.x>0)+2*int(way.y>0)+4*int(way.z>0)] += 1
+		fair = fair and way.is_normalized() and star[1]>0 and star[1]<=1 and star[2]<=Signs.KEEP
+		for own in kept:
+			nearest = minf(nearest,rad_to_deg(acos(clampf(way.dot(own),-1,1))))
+	check(fair,"each on the sphere, with a brightness")
+	check(eighths.min()>all.size()/8.0*.88 and eighths.max()<all.size()/8.0*1.12,"spread evenly: %s" % [eighths])
+	check(nearest>=Signs.NEAR-.01,"none stands on a figure's own star: %.2f degrees" % nearest)
+	check(Signs.strewn().surface_get_array_len(0)==all.size()*4,"every one is drawn")
+	# Nothing in the drawing may choose between stars: they can only grow dim.
+	var drawing := code("res://art/stars.gdshader")
+	check(not "speck(" in drawing and not "fract(" in drawing,"no star's place or brightness is left to the graphics chip")
+	check(not " step(" in drawing and not "(step(" in drawing and not "if (" in drawing and not "discard" in drawing,"and none goes out by a jump")
+	check(not "star" in code("res://art/sky.gdshader").to_lower(),"the sky behind has no stars of its own")
+	# Dusk, dawn and the moon come on evenly.
+	check(Signs.clearness(0,Clock.NEW)==1 and Signs.clearness(12,Clock.NEW)==0,"clear at a dark midnight, gone at noon")
+	check(absf(Signs.clearness(0,Clock.FULL)-Signs.MOONLIT)<.001,"a full moon dims them")
+	var jump := 0.0
+	for age in range(0,28):
+		var last := Signs.clearness(0,age)
+		for minute in range(1,1441):
+			var now := Signs.clearness(minute/60.0,age+minute/1440.0)
+			jump = maxf(jump,absf(now-last))
+			last = now
+	check(jump<.03,"never by more than a little a minute: %.4f" % jump)
+
+# A shader without its remarks.
+func code(path: String) -> String:
+	var lines := []
+	for line in FileAccess.get_file_as_string(path).split("\n"):
+		lines.append(line.get_slice("//",0) if not line.begins_with("#include") else "")
+	return "\n".join(lines)
 
 # ------------------------------------------------------------ the land
 
@@ -232,6 +294,10 @@ func telling():
 		a.follow(clock)
 	b.follow(clock)
 	check(same(a,b),"the same seed gives the same weather, step by step or at once")
+	# The server's log and console say this. Only the solo panel names a month.
+	for sign_ in Clock.SIGNS:
+		check(not sign_.name.trim_prefix("The ") in a.describe(),"the server's own words don't name the month")
+	check("of month 11" in a.describe(),"it has a number: "+a.describe())
 	var other := Weather.new()
 	other.start(clock,[],10)
 	var differ := 0

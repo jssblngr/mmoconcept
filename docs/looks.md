@@ -55,7 +55,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
-**When the branches meet.** The lore session's branch, `claude/lore`, is also at protocol 54, for other reasons (stars that everyone shares, message 114, a new `sky.json` in the world's data). Whoever joins the two takes 55. It began before `main`'s 0.59.2 and has none of the new faces.
+**When the branches meet.** The lore session's work (stars that everyone shares) is on `main` as 0.60.1, protocol 55. The next change to the messages takes 56.
 
 **Who does what while several sessions work.** They met on the branch `claude/zealous-hamilton-fny8lc`. On 24 December the creator said "Put it on main", and it went there as one commit, because the branches hold about 420 MB of drafts and the finished files are 143 MB. **Never merge a `claude/looks-*` branch, or a branch made from one, into `main`:** the drafts would come along. Bring its changes over instead. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
@@ -98,7 +98,7 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 **What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. One of each body's five is the painted person made again.
 
-**The painted faces are out of the mirror, in 0.60.1.** The creator, 24 December, having seen the new ones: "the new face models are so good that the painted ones are definitely out of place. lets remove the painted ones from the character creator." And of everybody else: "replaces every NPC with a new model that it gets to customize and choose how they look". That is the NPC builder's work, on `claude/looks-npcs`. Once it is joined nothing draws a painted head but the Frosk's hands and feet, and the code for hair on painted heads (`Hair.wear` on a bald figure, `has_chin`, the dyeing of painted hair and beard) can go, with its files.
+**The painted faces are out of the mirror, in 0.60.2.** The creator, 24 December, having seen the new ones: "the new face models are so good that the painted ones are definitely out of place. lets remove the painted ones from the character creator." And of everybody else: "replaces every NPC with a new model that it gets to customize and choose how they look". That is the NPC builder's work, on `claude/looks-npcs`. Once it is joined nothing draws a painted head but the Frosk's hands and feet, and the code for hair on painted heads (`Hair.wear` on a bald figure, `has_chin`, the dyeing of painted hair and beard) can go, with its files.
 
 **Built since:** new faces arrive in one of the shared hairstyles, not in hair of their own, which halves what each one weighs. Stubble is a layer of its own, so that a beard can replace it. The first three Human men still have their own hair until the lead remakes them.
 

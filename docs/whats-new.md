@@ -4,11 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.60.1 · Only the new faces · 24 December 2026
+## 0.60.2 · Only the new faces · 24 December 2026
 
 - **The painted faces are gone from the mirror.** Everybody picks from the five new ones.
 - **A traveler who still had a painted face now has a new one:** the same person, made again. Colors, furs and hairstyle stay as they were chosen. To pick another, see the end of 0.60 below.
 - **The mirror's small pictures of hair** are on new faces too.
+- **Host and players update together.**
+
+## 0.60.1 · Steadier stars · 24 December 2026
+
+- **The stars keep their places.** Everybody sees the same sky, wherever they play. A bright moon only dims it.
+- **Host and players update together.**
 
 ## 0.60 · Plash's mirror · 24 December 2026
 

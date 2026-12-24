@@ -2,7 +2,7 @@
 
 **Design review of The Clearing, POC 0.32 · Proposals for discussion**
 
-See also [two stories from the Clan Lord manual](manual-inspiration.md) on getting lost, looking for a friend and making a world.
+See also [our notes on two stories from the Clan Lord manual](manual-inspiration.md), on getting lost, looking for a friend and making a world.
 
 Keep the first healer next. Change what counts as success by the first expedition. **A player should be able to come home with something another player will want to ask them about.** A way home, a useful diagnosis, a trick for crossing a dangerous place or the name of someone who knows more would all count. Then test whether that knowledge survives the original party logging off.
 

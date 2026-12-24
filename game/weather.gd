@@ -76,6 +76,7 @@ var snow := none()                   # centimetres lying
 var drifts := none()                 # centimetres lying on a frozen lake
 var ice := none()                    # centimetres of ice along a lake's shore
 var bare := true                     # nothing lies and nothing is frozen anywhere
+var new_stars := preload("res://new_stars.gd").new()   # told apart too, in S_SKY
 var trails := Trails.new()           # where the snow is trodden down. Told apart, in S_TRAILS
 # How the last of the sums went, for tests and the development panel.
 var told := 0                        # counts up whenever anything changed
@@ -478,9 +479,10 @@ static func faded(when: float) -> float:
 	var x := Clock.season_place(when)
 	return 1.0-smoothstep(.02,.12,x) if x<.3 else smoothstep(.52,.78,x)
 
-# For the development panel and the server's own console, never for players.
-func describe() -> String:
-	var words := "%s, day %d of %s" % [Clock.season(day),int(fposmod(day,Clock.MONTH))+1,Clock.SIGNS[Clock.month_of(day)].name]
+# For the development panel and the server's own console, never for players. The
+# months are numbered: only the panel gives this one's name (forecast.gd).
+func describe(month:="") -> String:
+	var words := "%s, day %d of %s" % [Clock.season(day),int(fposmod(day,Clock.MONTH))+1,month if month else "month %d" % (Clock.month_of(day)+1)]
 	words += " · %d° at Pebblewick, %d° at Crosswind" % [roundi(warmth),roundi(warmth-8.4)]
 	words += " · cloud %d%%" % roundi(cloud*100)
 	if fall>0:

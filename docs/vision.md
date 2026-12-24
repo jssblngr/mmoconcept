@@ -6,6 +6,8 @@ In [The Tidal Gate](art/concepts/README.md), a Thoom scholar reads the mechanism
 
 The world has room for eccentric humor, unsettling mysteries and serious philosophical questions. Exile is a possible theme. The title, setting and origin story remain open. Give the peoples, geography and cultures their own histories. Explore an aquatic civilization and a large highland people early in concept design.
 
+**Creator decision, 24 December.** Everyone is born owing the Earth, the Sun and the Moon: a body, some warmth and their dreams. The world's own stories grow out of that.
+
 ## The prototype and the game world
 
 Kettlewick, Gullcross and the surrounding countryside are a working test area for game systems. The creator expects to design the final regions and maps personally, drawing more closely on the geography of Puddleby Island in *Clan Lord* at a much larger scale and with richer visual detail. Keep the current art direction and reuse the assets wherever they fit. The entire prototype map may change.
