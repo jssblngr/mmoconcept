@@ -26,7 +26,7 @@ def cut(c, tint, head):
 
 
 BODY = dict(
-    title="the Fen'Neko woman",
+    title="the Minou woman",
     rest={"Chest": (0, 1.15841, .00274), "Head": (0, 1.54882, .04591), "EarL": (-.06301, 1.73649, 0), "EarR": (.06301, 1.73649, 0)},
     origin=(.0055, 1.669, -.052),       # where the point between the eyes stands on the figure
     neck=(.0055, .037, .050),

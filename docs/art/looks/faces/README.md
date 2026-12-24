@@ -10,11 +10,12 @@
 | Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
+| Dwarf man | 5, in the mirror, shaved until there are beards | [Heads](dwarf_m.jpg) · [On the body](dwarf_m-worn.jpg) · [In every hairstyle](dwarf_m-hair.jpg) · [What lay under his beard](dwarf_m-mend.jpg) · [With the lower half covered](dwarf_m-covered.jpg) |
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
-| Fen woman | 5, waiting to be looked at | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
-| Fen man | 5, waiting to be looked at | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
+| Minou woman (`fen_f`) | 5, waiting to be looked at | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
+| Minou man (`fen_m`) | 5, waiting to be looked at | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -57,6 +58,11 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `dwarf_f_3` | Stern | Past 70 | Grey plait crown, pale blue eyes, a hooked nose, a mouth that waits for an answer |
 | `dwarf_f_4` | Jolly | From the eastern steppe, about 45 | Heavy and round, laughing already, two black plaits |
 | `dwarf_f_5` | Bold | From the southern passes, not yet 25 | Thick black brows, a proud nose, hazel eyes, shaved sides |
+| `dwarf_m_1` | Dour | The man of the painting as he would look shaved, about 50 | A heavy frowning russet brow, a short broad nose, cheeks red from the forge, pale eyes, a jaw like a doorstep |
+| `dwarf_m_2` | Eager | Of African forebears, about 22 | A round open face, large eyes, a broad soft nose, full lips, a smile he can't put away, black locs |
+| `dwarf_m_3` | Canny | From the eastern heights, past 70 | Wide wind-burnt cheekbones, folded lids over bags, white brows that droop, one of them raised, a white topknot |
+| `dwarf_m_4` | Proud | From the southern mountains, about 35 | A great hooked nose, thick level black brows, a small scar through one and on the cheek below it, black hair tied back |
+| `dwarf_m_5` | Jovial | Of South Asian forebears, about 60 | Heavy and round, bushy grey brows lifted in the middle, a fleshy nose, bags from laughing, grey hair going thin |
 | `zo_m_1` | Craggy | The man of the painting, about 50 | A heavy level brow, a broad flat nose, a wide mouth, whiskers before the ears, a jaw as broad as his skull |
 | `zo_m_2` | Beaming | From the islands, not much past 20 | Broad as a door already, full cheeks, tight dark curls, a real smile |
 | `zo_m_3` | Gentle | Of African forebears, about 45 | Heavy and quiet, soft eyes under a big brow, half a smile, locs |
@@ -83,8 +89,8 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
 | `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
 | `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
-| `fen_m_2` | Eager | From the tall grass, 19 | All ears and neck, wide yellow eyes, a serval's spots and a cheetah's tear lines |
-| `fen_m_3` | Dour | A mountain guide, past 70 | A snow leopard with a flat broken nose, one ear hanging, grey eyes almost shut |
+| `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide yellow eyes, a serval's spots and a cheetah's tear lines |
+| `fen_m_3` | Grim | A mountain guide, past 70 | A snow leopard with a flat broken nose, one ear hanging, grey eyes almost shut |
 | `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
 | `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long level profile, a dark mask, blue eyes, one brow that knows better |
 
@@ -107,6 +113,42 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 6. **Brush.** Matched to the painted figures' warmth, then laid down again in broad and fine strokes.
 7. **Game model.** Thinned to about 4,370 triangles, and the neck carried on inside the clothes with a hundred more. The fine shape is kept as relief.
 
+## The Dwarf man's chest
+
+![As painted, with the beard cut away, and with new clothes in its place](dwarf_m-mend.jpg)
+
+His painted beard, its plaits and their gold rings are one skin with his tunic and cloak. [face_cut.py](../../../../tools/looks/face_cut.py) takes them off with the head and leaves a hole from throat to belly. [dwarf_mend.py](../../../../tools/looks/dwarf_mend.py) makes what the painting never showed, about 2,300 triangles: a tunic laced to the throat, a collar, and the cloak's edges turned in on both sides. Every dot of it is borrowed from his own picture, the lacing from lower down, the linen from his skirt, the collar from the knotwork of his hem, the cloak's edges from the great fold on his back. So it is dyed with the outfit and needs no picture. It moves with the chest in the middle and with the cloak towards the cloak, as the painted skin did, so neither comes through the other in a swing. Run it after every `face_cut.py dwarf_m`.
+
+## Where a beard may take root
+
+![The same places on twenty men](dwarf_m-beard-roots.jpg)
+
+The Dwarf men are bare-chinned until another session builds beards. All new heads share one picture layout, so a place in it is the same place on every man. Yellow marks the named places below. Blue is `beard_area()` in [face_skin.py](../../../../tools/looks/face_skin.py), where the builder grows stubble. A full beard may go higher on the cheek. Checked on the finished models: the five Dwarf, Human, Elf and Halfling men.
+
+| Place | Across, up in the picture (0 to 1) | How far it moves among the five Dwarves: across, up, deep (mm) |
+| --- | --- | --- |
+| Middle of the upper lip | .500, .468 | 0, 6, 13 |
+| Corner of the mouth | .602, .425 | 6, 12, 10 |
+| Below the lip | .500, .366 | 0, 10, 16 |
+| Chin | .500, .324 | 2, 4, 11 |
+| Under the chin | .500, .280 | 0, 5, 8 |
+| Jaw, half way | .683, .376 | 7, 4, 6 |
+| Corner of the jaw | .788, .502 | 10, 9, 5 |
+| Before the ear | .749, .665 | 2, 4, 4 |
+| Cheek above the beard | .680, .495 | 11, 7, 6 |
+| Throat | .500, .211 | 0, 11, 5 |
+
+These are on his left. On his right take one minus the first number. In the `.glb` the second number runs the other way, down from the top.
+
+**A beard session can count on this.**
+
+- **Root by layout, not by height.** Find the triangle that holds the place, and take the point from it. Moved that way, one beard follows all five jaws. Held at one spot in the air it would sink in or stand off by up to 16 mm.
+- **There is room.** The chin is at 1.193 to 1.197 m on all five, the collar's edge in front at 1.147 m.
+- **They are 61 to 73 mm across the mouth and 134 to 153 mm across the jaw.** Jovial is the widest at both.
+- **His chest is whole beneath any beard,** so a short one is as good as a long one. The painted plaits ended at 0.90 m.
+- **Stubble is only in the look picture's fourth channel.** Nothing of a beard is painted into the skin.
+- **They stay five different men with a beard on:** see [the lower half covered](dwarf_m-covered.jpg).
+
 ## Measured
 
 A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,916 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
@@ -115,6 +157,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 - **Mouths, very close.** The line between the lips is a little ragged when a face fills the screen.
 - **They are cleaner than the painted figures,** whose faces have the loose brushwork of a real painting. Theirs is regular when you look for it, most of all across foreheads and cheeks.
+- **The Dwarf man's new clothes, very close.** The seams on either side of the lacing are straight lines, and in the widest part of a swing the cloak's turned edge parts a little from the yellow trim. The red that his painted hair left on the collar behind his neck is still there.
 - **The old man's hands are young,** and so is his posture. Only the head and neck change.
 - **One expression each.** There is no jaw or eyelid bone, the same as the painted figures.
 - **Their own hair is simple,** with a hard edge at the temple. The hairstyles are better.
@@ -161,9 +204,11 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen have their own way, below. The Dwarf man waits for the beard work, because his beard is part of his face.
+**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen, now the Minou, have their own way, below.
 
-## The Fen'Neko
+## The Minou
+
+The files still call them `fen`.
 
 **Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`MAN` in [fen_people.py](../../../../tools/looks/fen_people.py)): a square jaw nearly as wide as the cheekbones, a heavy chin and muzzle, a strong brow and a thick neck. At the height of the jaw the men are 13.6 to 18.5 cm wide and the women 9.9 to 13.5. The jaw is 85 to 95% as wide as the cheekbones on the men and 63 to 78% on the women.
 
@@ -182,7 +227,7 @@ There is no free anatomy of a cat person, so they have one of their own, made by
 
 Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
 
-![Ten Fen in bare bones, and as black shapes](fen-bones.jpg)
+![The ten in bare bones, and as black shapes](fen-bones.jpg)
 
 - **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All ten faces share them, so any coat fits any face.
 - **A face costs** 4,390 to 4,550 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.

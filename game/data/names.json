@@ -92,12 +92,12 @@
 		"dwarf_f": "dwarf woman",
 		"halfling_m": "halfling man",
 		"halfling_f": "halfling woman",
-		"zo_m": "Zo man",
-		"zo_f": "Zo woman",
-		"thoom_m": "Thoom man",
-		"thoom_f": "Thoom woman",
-		"fen_m": "Fen man",
-		"fen_f": "Fen woman",
+		"zo_m": "Knott man",
+		"zo_f": "Knott woman",
+		"thoom_m": "Frosk man",
+		"thoom_f": "Frosk woman",
+		"fen_m": "Minou man",
+		"fen_f": "Minou woman",
 		"cloaked": "hooded traveller"
 	},
 	"creatures": {

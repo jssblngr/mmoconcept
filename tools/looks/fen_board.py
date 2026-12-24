@@ -1,4 +1,4 @@
-"""The Fen's review boards, as the game wears them: same light, same scale for everybody of a body.
+"""The review boards of the Minou (fen in the files), as the game wears them: same light, same scale for everybody of a body.
 
     GODOT=<4.7.2> python3 tools/looks/fen_board.py [heads worn coats pair]
 
@@ -14,7 +14,7 @@ from face_board import OUT, board, play, shoot
 from fen_people import PEOPLE
 
 C = 560
-BODY = dict(fen_f="the Fen woman", fen_m="the Fen man")
+BODY = dict(fen_f="the Minou woman", fen_m="the Minou man")
 WIDE = dict(fen_f=2.0, fen_m=2.45)
 # face_worn.gd measures a picture in heads, from the figure's head bone to its top: metres, and how far up the eyes are.
 HEAD = dict(fen_f=(1.80 - 1.5488, .62), fen_m=(1.85 - 1.6588, .47))

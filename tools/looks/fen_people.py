@@ -67,11 +67,11 @@ PEOPLE = {
         ("skull", (-.05, .0, .02)), ("grow", (1.2, -6.0, 2.6), (3.6, 2.6, 3.4), (-.17, .0, .0)), ("line", [(3.4, -3.8, 1.3), (5.2, -4.2, -.8), (6.6, -4.2, -3.4)], 1.1, -.40), ("move", (3.6, .55, .2), (2.0, .5, 1.6), (0, -.08, .0)),
         ("line", [(3.0, -2.2, .8), (4.9, -1.8, -.8), (6.8, -1.1, -3.6)], .8, .22), ("ear", dict(long=-.17, wide=-.02, out=2, round=.30))]),
     # All ears, neck and elbows: a serval of nineteen, with a jaw he has only just been given.
-    "fen_m_2": fen("From the tall grass, 19", "Eager", ("Barley", "spots", "Bark", "Gold"), nose=(.44, .25, .20), shape=MAN + [
+    "fen_m_2": fen("From the tall grass, 19", "Gangly", ("Barley", "spots", "Bark", "Gold"), nose=(.44, .25, .20), shape=MAN + [
         ("skull", (-.08, .02, .0)), ("move", (5.0, -5.8, -4.2), (3.2, 3.0, 4.2), (-.55, .15, .0)), ("grow", (0, -5.0, 2.6), (3.4, 3.0, 3.4), (-.14, .0, .0)), ("move", (0, -4.9, 4.0), (3.4, 3.2, 3.4), (0, .25, -.90)), ("grow", (3.5, -.1, .0), (2.3, 1.7, 2.4), (.12, .28, .0)),
         ("line", [(1.2, 1.05, .6), (2.8, 1.60, .4), (4.6, 1.60, -.6)], .95, -.35), ("neck", -.18), ("ear", dict(long=.36, wide=.20, out=-3, twist=-4, up=.2))]),
     # A snow leopard who has been hit by most things: a flat broken nose, one ear hanging, no wish to discuss it.
-    "fen_m_3": fen("A mountain guide, past 70", "Dour", ("Snow", "rosettes", "Ink", "Grey"), nose=(.42, .28, .27), inner=(.60, .48, .45), light=.90, shape=MAN + [
+    "fen_m_3": fen("A mountain guide, past 70", "Grim", ("Snow", "rosettes", "Ink", "Grey"), nose=(.42, .28, .27), inner=(.60, .48, .45), light=.90, shape=MAN + [
         ("line", [(6.0, 2.8, -3.0), (7.0, 1.7, -5.6)], 1.7, -.70), ("line", [(3.4, -3.4, 1.3), (5.2, -3.9, -.8), (6.6, -4.0, -3.4)], 1.0, -.55), ("line", [(1.2, 1.35, .5), (2.8, 1.9, .3), (4.6, 1.8, -.8)], 1.2, .30),
         ("move", (3.6, .8, .2), (1.9, .55, 1.6), (0, -.40, .05)), ("one", 1, ("move", (.4, -2.2, 4.2), (1.5, 1.5, 1.8), (.45, .0, -.15))), ("one", -1, ("move", (.4, -2.2, 4.2), (1.5, 1.5, 1.8), (-.45, .0, .05))),
         ("move", (0, -1.4, 3.8), (2.2, 1.2, 2.0), (0, -.10, -.75)), ("move", (0, -4.6, 4.6), (2.8, 2.0, 2.6), (0, -.25, -.55)), ("move", (0, -7.8, 3.0), (3.2, 2.0, 2.6), (0, .15, .70)),
