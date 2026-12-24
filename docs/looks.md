@@ -55,6 +55,8 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | Hair and crests | The pieces, then wiring them to the mirror and to `traveler.gd` | `game/hair.gd`, `game/art/painted/hair`, `tools/looks/hair*`, and for the wiring `guise.gd`, `guises.json` and `mirror.gd` |
 | Faces | Five for every body: both Halflings, then the creator looks, then the rest. Thoom and Fen last | `game/face.gd`, `game/art/painted/faces`, `tools/looks/face*`, and the `faces` list in `guises.json` |
 
+**The painted faces are to be replaced.** The creator, 24 December: "the painted faces look awful concerning and poor... hoping the new face updates help refine that with the method that was developed with those first few male faces". So the first three new men are the standard for every face, not the painting. One of each body's five should be the painted person properly remade. What then becomes of face 0, and of travellers who wear it, is for the creator to decide.
+
 **Recommended, not yet built.** A new face should arrive in one of the shared hairstyles, not in hair of its own. Hair of its own is half of the 1.25 MB each face takes, and there will be sixty faces. Stubble should be a layer of its own, so that a beard can replace it.
 
 ## Tools
