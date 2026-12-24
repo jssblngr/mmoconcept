@@ -48,6 +48,8 @@ uniform vec3 under_was = vec3(.3);
 uniform vec3 third_was = vec3(.3);
 // What has got into their hands, and how much of it.
 uniform vec4 stain = vec4(0.0);
+// Old scars on bare arms: red where they healed pale, green the drawn edge.
+uniform sampler2D scars : filter_linear_mipmap, repeat_enable, hint_default_black;
 #endif
 
 float lightness(vec3 c) {
@@ -83,7 +85,7 @@ vec3 worsted(vec3 colour,vec3 now,float light,vec3 was) {
 	vec3 turn = (now/max(light,.02))/(was/max(mean,.02));
 	// Light on wool is warm.
 	turn *= mix(vec3(.97,1.0,1.06),vec3(1.05,1.0,.90),smoothstep(.5,1.6,light/mean));
-	return lit(colour,mix(mean,light,.94),mean)*mix(vec3(1.0),clamp(turn,.55,1.6),.6);
+	return lit(colour,mix(mean,light,.94),mean)*mix(vec3(1.0),clamp(turn,vec3(.6),vec3(1.5,1.25,1.12)),.6);
 }
 #endif
 
@@ -139,6 +141,8 @@ void fragment() {
 	now = mix(now,worsted(outer,was,light,outer_was),worn.r*dyed.x);
 	now = mix(now,worsted(under,was,light,under_was),worn.g*dyed.y);
 	now = mix(now,worsted(third,was,light,third_was),worn.b*dyed.z);
+	vec2 healed = texture(scars,UV).rg;
+	now = mix(now*(1.0-.42*healed.g),now*1.25+vec3(.17,.10,.085),healed.r*.85);
 	now = mix(now,stain.rgb*(.35+.65*light/lightness(skin_was)),worn.a*stain.a);
 #endif
 	now = clamp(now,0.0,1.0);

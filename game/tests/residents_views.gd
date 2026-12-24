@@ -3,6 +3,7 @@
 #   XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #     --rendering-driver opengl3 -s res://tests/residents_views.gd -- --ashore out=/tmp/folk care host:20:11 fort@2262,3672:12:18
 # A shot is a resident, or name@east,north, then :hour, :zoom and :talk for the conversation window.
+# host>behind the bar first puts somebody at one of the places of their day (data/routines.json).
 # With "cost" it only makes everybody and says how long that took and how much room it takes.
 extends SceneTree
 
@@ -26,9 +27,12 @@ func run():
 		return
 	var out := "user://"
 	var shots := []
+	var put := {}
 	for word in words:
 		if word.begins_with("out="):
 			out = word.trim_prefix("out=")
+		elif ">" in word:
+			put[word.get_slice(">",0)] = word.get_slice(">",1)
 		elif not word.begins_with("-"):
 			shots.append(word.split(":"))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
@@ -38,6 +42,13 @@ func run():
 	print("The world came up in %d ms" % (Time.get_ticks_msec()-began))
 	for i in 3:
 		await process_frame
+	var spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/routines.json")).spots
+	for id in put:
+		var spot: Array = spots[put[id]]
+		var person: Dictionary = Residents.PEOPLE[id]
+		person.place = Vector2(spot[0],spot[1])
+		person.heading = person.place.direction_to(Vector2(spot[2],spot[3]))
+		person.walking = false
 	for shot in shots:
 		var hour := float(shot[1]) if shot.size()>1 and shot[1] else 12.0
 		scene.clock.hour = hour
@@ -49,7 +60,8 @@ func run():
 			at = Vector2(float(place[0]),float(place[1]))
 			name = name.get_slice("@",0)
 		else:
-			at = Residents.PEOPLE[name].place+Vector2(-.75,-1.1)
+			# In front of them, so that they face the camera as they turn to whoever is there.
+			at = Residents.PEOPLE[name].place+Vector2(-.5,-1.6)
 		scene.motion.point = at
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)
@@ -57,12 +69,17 @@ func run():
 		scene.sync_view()
 		scene.vista.update(at,10.0)
 		scene.vista.update(at,10.0)
-		await create_timer(.6).timeout
+		# Held where they were put, or they'd be on their way home.
+		for i in 12:
+			for id in put:
+				Residents.PEOPLE[id].place = Vector2(spots[put[id]][0],spots[put[id]][1])
+				Residents.PEOPLE[id].walking = false
+			await process_frame
 		if shot.size()>3 and shot[3]=="talk":
 			scene.interact() if scene.has_method("interact") else null
 			await create_timer(.8).timeout
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(out.path_join("%s-%d.png" % [name,int(scene.zoom)]))
+		root.get_texture().get_image().save_png(out.path_join("%s-%d%s.png" % [name,int(scene.zoom),"-talk" if shot.size()>3 and shot[3]=="talk" else ""]))
 		var seen: int = scene.neighbors.actors.values().filter(func(a): return a.visible).size()
 		var spent := Time.get_ticks_usec()
 		for i in 60:

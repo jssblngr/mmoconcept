@@ -80,7 +80,7 @@ You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/arch
 2. In Godot, import `game/project.godot` and wait for the import bar to finish.
 3. Press **F5**. You wake aboard a ship. The line at the top of the screen says what is next.
 
-Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red cloak by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
+Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red plaid by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
 
 ### Together
 

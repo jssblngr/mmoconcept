@@ -2,7 +2,7 @@
 # Since 0.58 these are the bodies travellers have (wardrobe.gd BODIES), saved and
 # shared. "cloaked" is the hooded traveller: who everyone is until they have
 # chosen (voyage/voyage.gd), and what the host may give a game master.
-# Human residents use the two human figures in their own colours (dyed).
+# Residents wear these figures in cloth of their own (garb.gd).
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
 
@@ -81,9 +81,8 @@ static func figure(id: String,as_painted := true) -> Node3D:
 	bones.get_node("Outfit").set_surface_override_material(0,skin)
 	return model
 
-# The figure's own picture with a resident's wool, hair and skin (0.58). look is
-# their row in traveler.gd RESIDENTS or their look in data/residents.json. One
-# material per person, shared by the street and the conversation window.
+# The figure's own picture in another wool, hair and skin (0.58), for the two humans. It was
+# the residents' until garb.gd. Only tools/looks/hair_shot.gd asks for it now. look is the three.
 const DYED := preload("res://art/painted_dyed.gdshader")
 # How bright the cloak, hair and skin are as painted (tools/painted_masks.py), as
 # the greys of a colour: the renderer then treats them as it does the picture.

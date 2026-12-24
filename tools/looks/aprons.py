@@ -77,7 +77,8 @@ def make(body):
     y = belt + (hem - belt) * v + .018 * u * u * v - .0 * u
     z = ndimage.map_coordinates(deep, [(y - box[2]) / CELL, (x - box[0]) / CELL], order=1, mode="nearest")
     # Folds that open toward the hem, and corners that fall back a little.
-    z -= .015 + .007 * v + .0055 * v * np.sin(u * 6.2 + .8) - .006 * u ** 4 * v
+    # A Minou woman's dress falls open in front, and its edges stand out.
+    z -= (.030 if body == "fen_f" else .015) + .007 * v + .0055 * v * np.sin(u * 6.2 + .8) - .006 * u ** 4 * v
     grid = np.stack([x, y, z], 2)
     tree = cKDTree(places[np.unique(tris)][:, :2] * [1, 1])
     ids = np.unique(tris)

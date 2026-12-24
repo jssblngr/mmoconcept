@@ -2,6 +2,7 @@ extends Node3D
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
 const Kit = preload("res://kit.gd")
+const Headgear = preload("res://headgear.gd")
 var sella_glow := 0.0
 var actors := {}
 var state = preload("res://player.gd").new()
@@ -18,6 +19,7 @@ var owed := {}
 const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
+const LIVE := 11.0      # and this near, their cape and hair are worked out
 
 # Who it is, before the actor joins the tree.
 static func likeness(actor,id: String):
@@ -38,22 +40,28 @@ static func figure(actor,id: String):
 # A surgeon's mirror on a brass band, polished with great care and worn at
 # the wrong angle.
 static func head_mirror(actor):
+	var rig: Skeleton3D = actor.skeleton
+	var skull := Headgear.skull(actor.body,actor.guise[0])
 	var brow := BoneAttachment3D.new()
-	actor.skeleton.add_child(brow)
+	rig.add_child(brow)
 	brow.bone_name = "Head"
+	# Everything below is where it lies on the resting head.
+	var seat := Node3D.new()
+	brow.add_child(seat)
+	seat.transform = rig.get_bone_global_rest(rig.find_bone("Head")).affine_inverse()*Transform3D(Basis(Vector3.RIGHT,.16),Vector3(skull[0],skull[1]-.052,skull[2]))
 	var band := TorusMesh.new()
-	band.inner_radius = .101
-	band.outer_radius = .113
-	band.rings = 28
+	band.inner_radius = .97
+	band.outer_radius = 1.05
+	band.rings = 32
 	band.ring_segments = 6
-	actor.ornament(band,Vector3(0,.172,-.030),Vector3(.98,1,1.04),"6b4a2c",brow).rotation = Vector3(.10,0,.10)
+	actor.ornament(band,Vector3.ZERO,Vector3(skull[3]+.022,.16,skull[4]+.024),"6b4a2c",seat)
 	# Faces look along -Z.
-	for part in [[.040,.010,"eef4f5"],[.049,.007,"d6ae64"]]:
+	for part in [[.026,.008,"e6edee",-.007],[.031,.006,"b08a45",-.002]]:
 		var disc := CylinderMesh.new()
 		disc.top_radius = part[0]
 		disc.bottom_radius = part[0]
 		disc.height = part[1]
-		actor.ornament(disc,Vector3(.030,.203,-.150 if part[0]<.045 else -.147),Vector3.ONE,part[2],brow).rotation = Vector3(-1.45,0,.15)
+		actor.ornament(disc,Vector3(.024,.016,-skull[4]-.030+part[3]),Vector3.ONE,part[2],seat).rotation = Vector3(-1.40,0,.20)
 
 # visuals is false on the server, where residents are pure data. Whoever
 # stands in the way is in motion.bodies, never in the land's collision.
@@ -126,6 +134,7 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 			angle = -atan2(look.x,look.y) if distance<FACING else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		state.mending = sella_glow if id=="care" else 0.0
+		actor.distant = distance>LIVE
 		actor.pose(walked[id],owed[id],state,false)
 		if still:
 			var rig: Skeleton3D = actor.skeleton

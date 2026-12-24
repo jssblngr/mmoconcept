@@ -1,5 +1,5 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. Write {tallowquay} or another id from names.json to use a place name. look is who they are and what they wear. body is one of the fourteen figures: human, elf, dwarf, halfling, zo, thoom or fen, then _m or _f. face, skin, hair, tone, beard, beard_tone, pattern, eyes, mark and ornament are the numbers a traveller picks at the barber’s: docs/art/looks/npcs/README.md says where each list is. face is needed, and what is left out is as the face came. cloth dyes their outfit: outer (cloak, shawl or plaid, or the Frosk man’s shirt), under (tunic or dress), third (breeches, or the Minou man’s sash), hands (for a dyer’s), and apron gives them one. Colours are like \"a55836\", best a little dull: the light in the painting brightens them. hat (optional) is straw, cap, felt or circlet, its colour and its band’s. size (optional) stretches the body: width, height, depth, where 1 is normal; stay close to 1. wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword. kit is what a soldier carries (spear, shield or bow), and comes with the helm.",
 	"residents": {
 		"fletcher": {
 			"title": "Linnet  ·  Fletcher",
@@ -119,7 +119,7 @@
 		},
 		"warden": {
 			"title": "Wenna  ·  Field warden",
-			"look": {"body": "halfling_f", "face": 3, "cloth": {"outer": "6d6538", "under": "41533f", "third": "45382b"}, "hat": ["felt", "55603c", "8f8240"]},
+			"look": {"body": "halfling_f", "face": 3, "ornament": 6, "cloth": {"outer": "6d6538", "under": "41533f", "third": "45382b"}},
 			"hello": "North of the dyke is {highsward}, dry and high. South is {reedsward}, wet and low. Nothing out here is finished yet, so mind the edges.",
 			"topics": {
 				"What is this place?": "Open ground between the farms and {wend}. Rocks move overnight here, and so do paths.",
@@ -142,7 +142,7 @@
 		},
 		"pathfinder": {
 			"title": "Wick  ·  Cove walker",
-			"look": {"body": "halfling_f", "face": 1, "hair": 22, "cloth": {"outer": "4c6b63", "under": "957f57", "third": "524839"}},
+			"look": {"body": "halfling_f", "face": 1, "cloth": {"outer": "4c6b63", "under": "957f57", "third": "524839"}},
 			"hello": "You came in by the cut. Most do. There are other ways in and out of places, if your feet know how to ask.",
 			"topics": {}
 		},
@@ -160,7 +160,7 @@
 		},
 		"hollow": {
 			"title": "Varn  ·  Champion of Pebblewick",
-			"look": {"body": "zo_m", "face": 3, "beard": 7, "beard_tone": 11, "cloth": {"outer": "802920", "under": "a8885e", "third": "3a3d43"}},
+			"look": {"body": "zo_m", "face": 3, "beard": 7, "beard_tone": 11, "cloth": {"outer": "86281e", "under": "2a5c53", "third": "3a3d43"}, "hat": ["circlet", "33241b", "a07c3c"], "scars": true},
 			"wears": {"Head": "crown", "Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 			"hello": "Varn. Yes, that one. This scar’s Agatha. A rat gave her to me when I was as new as you. Same shirt, too. Everyone in my guild began with a rat.",
 			"topics": {

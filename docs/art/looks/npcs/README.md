@@ -4,20 +4,20 @@
 
 Everyone in the world now has a head, hair and beard from the barber's mirror, on one of the fourteen painted figures, in cloth of their own.
 
-![Six of them, before and now](trial.jpg)
+![All forty-seven](all.jpg)
 
-![The same through the game's own camera, as close as it comes](trial-play.jpg)
+[Six of them, before and now](trial.jpg) · [the same through the game's own camera, as close as it comes](trial-play.jpg) · [where they meet](places.jpg) · [aboard ship](aboard.jpg)
 
 ## Who they are
 
-What each one says came first. Many had already said what they are. Nobody's name, voice, trade or home has changed, and no line had to.
+What each one says came first. Many had already said what they are. Nobody's name, voice, trade or home has changed. One line had to: the first hint on the screen sent new players to "Varn in the red cloak", and says "the giant in the red plaid" now. The player guide and the front page say so too.
 
 ### Pebblewick and the shore
 
 | Who | Now | Why |
 | --- | --- | --- |
 | **Sella**, well tender | Human, about 40. Broad, warm, a plait over one shoulder and sea glass round her brow. Healer's linen over water blue | The first person most people talk to, so she has the face the mirror calls Welcoming |
-| **Varn**, champion | Knott, about 45. Locs, an iron-grey beard, red plaid, two metres and more | Orris is owed a door. Varn has been wrong only "about ducking", and tells beginners to "be bad at ducking" |
+| **Varn**, champion | Knott, about 45, over two metres. Locs, an iron-grey beard, the circlet, a red plaid over the newcomer's sea-green shirt. **His scars**: Agatha, Bernard and Gertrude | Orris is owed a door. Varn has been wrong only "about ducking", and tells beginners to "be bad at ducking" |
 | **Orris**, innkeeper | Dwarf, about 60. Thin on top, a forked auburn beard to the breastbone, an apron | "Pull up a stool. The short one's mine." |
 | **Bram**, road guard | Human, about 55. Big, long iron hair, a full beard, everything the colour of road | "That coat's older than the road" |
 | **Kest**, fighter drills | Minou, about 35. Tiger stripes, eyes half shut, a brass-yellow sash | The night watch: "look for the only person not in a hurry". "A cat. It had business." The face is called Unhurried |
@@ -37,8 +37,8 @@ What each one says came first. Many had already said what they are. Nobody's nam
 | Who | Now | Why |
 | --- | --- | --- |
 | **Iri**, drying frames | Knott, a grandmother of 70. Two white plaits, madder red, **red hands** | "I can't set bones, but I can tie a very good knot" |
-| **Wenna**, field warden | Halfling, about 35. Dark coils under a green felt hat | A level, amused look for somebody whose rocks move overnight |
-| **Wick**, cove walker | Halfling, about 45. Lean, freckled by weather, cropped, sea green | "If your feet know how to ask." Hers are bare |
+| **Wenna**, field warden | Halfling, about 35. Dark coils and a woven headband, field green | A level, amused look for somebody whose rocks move overnight |
+| **Wick**, cove walker | Halfling, about 45. Lean, freckled by weather, dark curls in a red kerchief, sea green | "If your feet know how to ask." Hers are bare |
 | **Hesk**, under the arch | Minou, past 70. A great snow leopard with a broken nose and one ear hanging | He was a mountain guide. "Someone who has fallen a long way needs a thing to climb toward" |
 | **Oda**, keeper of the ring | Knott, about 45. Cornrows, a circlet, violet | As still and as tall as the stones, and used to being listened to |
 | **Brunna**, of the hollow | Knott, about 30. Black hair tied back, a nose set by an amateur, one brow up, stone-coloured wool | The decisions call her a big, quiet woman. "It isn't anger. It's a question." |
@@ -91,7 +91,7 @@ Seven shipmates, each as a man and as a woman, because they are who the travelle
 | --- | --- |
 | **Hesper Rudd**, captain | Human, past 70. White hair in a knot under a navy felt hat, lines from thirty years of sunsets |
 | **Plash**, barber | As she was, rosewater pink with pearls, now in plum with an apron |
-| **Wren** (Human) | The man of the painting, or a fair freckled woman with a plait |
+| **Wren** (Human) | The man of the painting, or a freckled woman with a chestnut plait |
 | **Ilen** (Alder) | Past 80, a silver topknot or a silver plait crown. Going out to listen |
 | **Keth** (Dwarf) | White to the belt, or two black plaits and laughing already |
 | **Tansy** (Halfling) | Round with a great smile, or dark ringlets and a poppy |
@@ -100,3 +100,70 @@ Seven shipmates, each as a man and as a woman, because they are who the travelle
 | **Sedge** (Minou) | A black cat with a white blaze, or silver smoke from the snow line |
 
 **Nobody else is drawn as a person.** Sella's practice patient is Sella. The archery yard has straw. The mayor's house is empty. The development helper (F10) and the character studio use travellers' figures and the older ones made of pieces, which no resident wears any more.
+
+## Rules kept
+
+[cast.gd](../../../../game/tests/cast.gd) checks them every time.
+
+- **Everyone has a new head.** The painted ones belong to nobody but a traveller who still has one.
+- **Every look could have been chosen at the barber's.** A resident is never something a player can't be.
+- **No two residents share a face,** and two who ever stand within 40 m of each other wear different cloth, but for the soldiers.
+- **All seven peoples in every village,** or as many as it has room for. There is a Frosk drillmaster and a Frosk grandmother, a Knott captain and a Knott who sits on tables. No people is anybody's servants or villains, and no frog kind or fur means a rank or a trade.
+- **The soldiers are one troop:** the same red, the same dark wool, the same helm.
+
+## Changing somebody's look
+
+Open [residents.json](../../../../game/data/residents.json), find the person, change `look`, save, press **F5**. The game says in plain words what it doesn't understand.
+
+    "look": {"body": "human_f", "face": 3, "hair": 24, "ornament": 8,
+             "cloth": {"outer": "b99f7d", "under": "436569", "third": "3b3834"}}
+
+| Word | What it is |
+| --- | --- |
+| `body` | One of the fourteen figures. `elf` is an Alder, `zo` a Knott, `thoom` a Frosk, `fen` a Minou. `_m` or `_f` |
+| `face` | 1 to 5, in the table below. Needed |
+| `hair`, `beard`, `ornament` | The numbers in the lists for [hair](../hair/README.md#what-there-is), [beards](../beards/README.md#the-list) and [what is worn in the hair](../hair/README.md#the-womens-hair). For a Frosk woman `hair` is her [crown](../faces/README.md#crowns-for-the-women) |
+| `skin`, `tone`, `beard_tone`, `eyes`, `pattern`, `mark` | Colours and markings, by their place in [guises.json](../../../../game/data/guises.json), counting from 1. `tone` is the hair's colour, or a headscarf's |
+| `cloth` | `outer`: cloak, shawl, plaid, or the Frosk man's shirt. `under`: tunic or dress, or a Minou woman's sash. `third`: breeches, or a Minou man's sash. `outer` is needed. A duller colour than you want is right, because the painting's own light brightens it |
+| `hands`, `apron` (inside `cloth`) | The colour of a dyer's hands, and of an apron |
+| `hat` | `["straw", "b08d50", "5a3d2a"]`: `straw`, `cap`, `felt` or `circlet`, its colour and its band's. Not for a Frosk, who has eyes there |
+
+Whatever you leave out is as the face came. The easiest way to choose is to sit in the barber's mirror in a new game.
+
+| Body | Faces |
+| --- | --- |
+| `human_m` | 1 Genial · 2 Watchful · 3 Weathered · 4 Roguish · 5 Stalwart |
+| `human_f` | 1 Poised · 2 Bright · 3 Welcoming · 4 Knowing · 5 Unbowed |
+| `elf_m` | 1 Aloof · 2 Sunny · 3 Shrewd · 4 Patient · 5 Restless |
+| `elf_f` | 1 Steadfast · 2 Radiant · 3 Droll · 4 Ageless · 5 Blithe |
+| `dwarf_m` | 1 Dour · 2 Eager · 3 Canny · 4 Proud · 5 Jovial |
+| `dwarf_f` | 1 Steady · 2 Hearty · 3 Stern · 4 Jolly · 5 Bold |
+| `halfling_m` | 1 Merry · 2 Freckled · 3 Hearty · 4 Grizzled · 5 Keen |
+| `halfling_f` | 1 Wry · 2 Rosy · 3 Serene · 4 Kindly · 5 Bold |
+| `zo_m` | 1 Craggy · 2 Beaming · 3 Gentle · 4 Gruff · 5 Flinty |
+| `zo_f` | 1 Assured · 2 Ruddy · 3 Stately · 4 Motherly · 5 Wily |
+| `thoom_f` | 1 Astute · 2 Perky · 3 Imperious · 4 Feisty · 5 Mellow |
+| `thoom_m` | 1 Gawky · 2 Brawny · 3 Lanky · 4 Hoary · 5 Surly |
+| `fen_f` | 1 Regal · 2 Nimble · 3 Venerable · 4 Bountiful · 5 Sardonic |
+| `fen_m` | 1 Unhurried · 2 Gangly · 3 Grim · 4 Burly · 5 Furtive |
+
+Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 2, 4 and 5, `thoom_f` 1, 3 and 4, `thoom_m` 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
+
+To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` ([what a job may say](../../../../tools/looks/npc_shot.gd)).
+
+## How it is made
+
+- [garb.gd](../../../../game/garb.gd) dresses a resident: the new head, hair and beard as a traveller has them, the outfit in their own cloth, an apron. [headgear.gd](../../../../game/headgear.gd) makes hats and the helm from a few rings. Neither changes anything a player chooses, saves or sends.
+- **Cloth.** [cloth_masks.py](../../../../tools/looks/cloth_masks.py) says where the three cloths are on each painted figure, by place and colour. The shader keeps the painter's folds, weave, gold thread and turns of colour, and puts the dye under them. Varn's scars are painted by the same script.
+- **Under a hat** the hair draws in only down to the rim ([the nape used to be ragged](../hair/README.md#hoods-hats-and-helms)). Below it plaits, tails and beards hang as they were. It works for every hairstyle, with no new files, so a traveller could wear a hat one day: `Headgear.wear(skeleton, body, "straw", ["b08d50", "5a3d2a"])`.
+- **Aprons** are a sheet of 264 triangles laid over the front of each figure and tucked under the belt ([aprons.py](../../../../tools/looks/aprons.py)).
+- **Smaller pictures.** Residents have the same pictures as travellers at half the size ([folk_small.py](../../../../tools/looks/folk_small.py)). Run it again if a face or a figure is made anew.
+
+| Step | From the repository's root |
+| --- | --- |
+| Where the cloths are | `python3 tools/looks/cloth_masks.py`, or `… fen_f --look out.png` to see it in false colours |
+| The smaller pictures | `python3 tools/looks/folk_small.py` |
+| Aprons | `python3 tools/looks/aprons.py` |
+| The sheet for hats and aprons | `python3 tools/looks/wear_paint.py` |
+
+They need NumPy, SciPy, Pillow and OpenCV. Everything is drawn by these scripts from the project's own paintings.

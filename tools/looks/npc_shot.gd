@@ -1,8 +1,10 @@
 extends SceneTree
 # Pictures of residents as the game draws them (neighbors.gd, garb.gd). Run by npc_shot.sh.
-# args: jobs.json out.png. A job: {"id": a resident, "body": or a body, "guise": [ten numbers],
-#   "cloth": {...}, "over": [...], "kit": "spear", "turn": 200, "view": "full", "head", "talk" or "play",
-#   "clip": "Walk", "at": .3, "bare": true for a figure as painted}. Everything but id or body is optional.
+# args: jobs.json out.png. jobs.json: {"cols": 6, "wide": 320, "tall": 400, "items": [jobs]}. A job:
+#   {"id": a resident, or "aboard": "captain", "barber" or "zo m", or "body": a figure with "guise": [ten numbers],
+#   "view": "fit" (all of them), "full" (all, at one scale), "waist", "head" ("span" metres of it, .5) or "play",
+#   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run"}.
+# Only the first of these is needed.
 const Traveler = preload("res://traveler.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Residents = preload("res://residents.gd")
@@ -47,6 +49,12 @@ func go():
 			Neighbors.likeness(actor,it.id)
 			vp.add_child(actor)
 			Neighbors.figure(actor,it.id)
+		elif it.has("aboard"):
+			# "captain", "barber", or one of the seven as a man or a woman: "zo m".
+			var says: Dictionary = preload("res://content.gd").data("voyage")
+			var who: String = it.aboard
+			actor.play(says[who].look if says.has(who) else says.people[who.get_slice(" ",0)].look[who.get_slice(" ",1)])
+			vp.add_child(actor)
 		else:
 			actor.set_body(it.body)
 			actor.guise = it.get("guise",[]).map(func(n): return int(n))

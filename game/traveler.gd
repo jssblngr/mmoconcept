@@ -140,6 +140,9 @@ func blend(label: String, a: String, b: String):
 func sample(clip: String, t: float):
 	tree.set("parameters/"+clip+"Clock/seek_request",t)
 
+# Too far from whoever is watching for loose cloth and hair to show (neighbors.gd).
+var distant := false
+
 func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	if dt == 0 and state.health > 0:
 		phase = 0
@@ -196,6 +199,11 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			Painted.left_fist(self)
 		if acting:
 			acting.act(self,dt)
+		if distant:
+			for cloth in [cape_cloth,mantle_cloth]:
+				if cloth:
+					cloth.carry()
+			return
 		# Tail, ears, forearms and fingers are in the painted clips. Loose cloth
 		# is worked out here, so it answers to real steps, turns and stops.
 		if cape_cloth:

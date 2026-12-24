@@ -53,7 +53,7 @@ const RANKS := {
 }
 # The cloth somebody the game has made up may have in a colour of their own (garb.gd).
 const CLOTH := ["outer","under","third","hands","apron"]
-const HATS := ["straw","cap","felt"]
+const HATS := ["straw","cap","felt","circlet"]
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -413,7 +413,7 @@ static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
 	var Guise = load("res://guise.gd")
 	var look: Dictionary = c.group(d,"look",where)
 	where += " look"
-	c.only(look,["body","cloth","hat"]+Guise.FIELDS,where)
+	c.only(look,["body","cloth","hat","scars"]+Guise.FIELDS,where)
 	var body := c.text(look,"body",where)
 	var bodies: Array = data("guises").faces.keys()
 	if body not in bodies:
@@ -435,6 +435,12 @@ static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
 	for part in cloth:
 		if not Color.html_is_valid(cloth[part]):
 			c.say('%s cloth: "%s" should be a colour like "a55836".' % [where,part])
+	# Only the Knott man's bare arms have any (tools/looks/cloth_masks.py SCARS).
+	if look.get("scars",false)==true:
+		if body!="zo_m":
+			c.say("%s: scars are only painted for zo_m." % where)
+		else:
+			cloth["scars"] = true
 	# A kind of hat, its colour and its band's.
 	if look.has("hat"):
 		var hat = look.hat

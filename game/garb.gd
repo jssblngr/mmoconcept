@@ -4,7 +4,7 @@
 # the one under it (tunic or dress) and the third (breeches, or the Minou man's sash). A
 # colour left out stays as painted, and so do leather, metal, thread, linen sleeves and
 # fur. "hands" is for whoever has theirs in a dye vat or a charcoal heap all day, "apron"
-# gives them one, and "hat" is a kind of headgear.gd's, its colour and its band's.
+# gives them one, "scars" are Varn's, and "hat" is a kind of headgear.gd's, its colour and its band's.
 #
 # There are 47 of them and hardly two have a picture in common, so theirs are half the
 # size of a traveller's (tools/looks/folk_small.py). Nobody sees them closer than across a
@@ -105,6 +105,8 @@ static func outfit(body: String,all: Array,cloth: Dictionary) -> ShaderMaterial:
 	m = m.duplicate()
 	m.shader = load("res://art/painted_garb.gdshader")
 	m.set_shader_parameter("cloth",load(FOLK+body+"_cloth.png"))
+	if cloth.has("scars"):
+		m.set_shader_parameter("scars",load(FOLK+body+"_scars.png"))
 	dye(m,body,cloth)
 	return keep(key,m)
 

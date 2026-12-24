@@ -1,5 +1,5 @@
-# What goes on a head (0.61): the soldiers' kettle helm, a straw hat, a knitted cap and a
-# felt one. Made in code from a few rings each and one small picture they all share
+# What goes on a head (0.61): the soldiers' kettle helm, a straw hat, a knitted cap, a felt
+# one and the champion's circlet. Made in code from a few rings each and one small picture they all share
 # (tools/looks/wear_paint.py). Residents wear them. Nothing here is about residents, so a
 # traveller could too, one day.
 #
@@ -19,10 +19,11 @@ const SKULL := {
 	"dwarf_m": [.0,1.391,-.029,.092,.101], "dwarf_f": [.009,1.366,.0,.077,.098],
 	"halfling_m": [.013,1.109,-.008,.088,.095], "halfling_f": [.008,1.059,-.025,.084,.089],
 	"zo_m": [.0,2.136,-.002,.101,.113], "zo_f": [.0,2.109,-.042,.096,.103],
-	"fen_m_1": [.004,1.796,-.047,.082,.108], "fen_m_2": [.005,1.797,-.044,.080,.104], "fen_m_3": [.004,1.795,-.043,.091,.102],
-	"fen_m_4": [.005,1.795,-.043,.107,.105], "fen_m_5": [.005,1.794,-.051,.077,.116],
-	"fen_f_1": [.006,1.743,-.006,.083,.103], "fen_f_2": [.006,1.745,-.001,.079,.095], "fen_f_3": [.005,1.746,-.005,.089,.102],
-	"fen_f_4": [.006,1.741,.002,.098,.097], "fen_f_5": [.005,1.745,-.007,.077,.107],
+	# Their eyes are high, so theirs are the skulls lifted 3 cm: a hat sits up between the ears.
+	"fen_m_1": [.004,1.826,-.047,.082,.108], "fen_m_2": [.005,1.827,-.044,.080,.104], "fen_m_3": [.004,1.825,-.043,.091,.102],
+	"fen_m_4": [.005,1.825,-.043,.107,.105], "fen_m_5": [.005,1.824,-.051,.077,.116],
+	"fen_f_1": [.006,1.773,-.006,.083,.103], "fen_f_2": [.006,1.775,-.001,.079,.095], "fen_f_3": [.005,1.776,-.005,.089,.102],
+	"fen_f_4": [.006,1.771,.002,.098,.097], "fen_f_5": [.005,1.775,-.007,.077,.107],
 }
 const ROOM := .019        # between skin and hat: hair needs .013 of it (tests/hair.gd)
 # Which square of the sheet each stuff is painted in.
@@ -45,9 +46,13 @@ const HATS := {
 		[.0,-.040,"knit",null,1.05],[.34,-.038,"knit",null,1.05],[.70,-.022,"knit",null,1.0],[.94,.006,"knit",null,1.0],[1.02,.040,"knit",null,.92],
 		[1.03,.042,"knit",null,.6],[1.15,.046,"knit",null,1.08],[1.18,.064,"knit",null,1.05],[1.14,.082,"knit",null,.95],[1.0,.084,"knit",null,.5]]},
 	"felt": {"rim": .074, "tilt": .08, "sides": 26, "rings": [
-		[.0,-.046,"cloth",null,.80],[.30,-.050,"cloth",null,.86],[.62,-.060,"cloth",null,1.05],[.86,-.048,"cloth",null,1.05],[.98,.0,"cloth",null,1.0],[1.03,.048,"cloth",null,.92],
+		[.0,-.026,"cloth",null,.80],[.30,-.030,"cloth",null,.86],[.62,-.040,"cloth",null,1.05],[.86,-.030,"cloth",null,1.05],[.98,.008,"cloth",null,1.0],[1.03,.048,"cloth",null,.92],
 		[1.06,.049,"cloth","band",1.0],[1.07,.074,"cloth","band",.9],[1.05,.076,"cloth",null,.6],
 		[1.24,.080,"cloth",null,.95],[1.50,.074,"cloth",null,1.0],[1.64,.058,"cloth",null,1.1],[1.65,.064,"cloth",null,.75],[1.48,.082,"cloth",null,.5],[1.0,.086,"cloth",null,.35]]},
+	# Worn over the hair, which stays as it is. Leather between two wires, as the
+	# bristle circlet is.
+	"circlet": {"rim": .092, "tilt": .10, "sides": 40, "over": true, "rings": [
+		[.94,.082,"cloth","band",.6],[1.0,.082,"cloth","band",1.4],[1.005,.087,"cloth","band",1.3],[.985,.088,"cloth",null,1.0],[.99,.104,"cloth",null,1.05],[1.01,.105,"cloth","band",1.4],[1.005,.110,"cloth","band",1.3],[.94,.111,"cloth","band",.5]]},
 }
 static var _made := {}
 static var _paint: ShaderMaterial
@@ -75,7 +80,8 @@ static func wear(skeleton: Skeleton3D,body: String,hat: String,colours := []) ->
 	seat.add_child(piece)
 	piece.transform = skeleton.get_bone_global_rest(skeleton.find_bone("Head")).affine_inverse()
 	piece.layers = skeleton.get_node("Outfit").layers
-	draw_in(skeleton,bone[1]-HATS[hat].rim)
+	if not HATS[hat].get("over",false):
+		draw_in(skeleton,bone[1]-HATS[hat].rim)
 	return piece
 
 static func paint() -> ShaderMaterial:

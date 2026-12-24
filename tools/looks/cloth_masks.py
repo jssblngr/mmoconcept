@@ -126,12 +126,14 @@ class Sheet:
         if belt:
             out = self.box(-1, 1, *belt, "") * (1 - step(.3, .5, self.d["arm"])) * (1 - step(.4, .7, self.d["drape"]))
         for x0, x1, y0, y1, *side in boxes:
-            out = np.maximum(out, self.box(x0, x1, y0, y1, *side) * (1 - step(.4, .7, self.d["drape"])))
+            # Cloth beside a pouch is paler or yellower than leather is.
+            hide = step(29, 23, self.wb) * step(56, 47, self.wl)
+            out = np.maximum(out, self.box(x0, x1, y0, y1, *side) * hide * (1 - step(.4, .7, self.d["drape"])))
         return out
 
 
 def human_m(s):
-    pin = s.disc(-.10, 1.487, .046)
+    pin = s.disc(-.115, 1.488, .029)
     chest = s.shape([(-.115, 1.10), (-.095, 1.40), (-.05, 1.47), (-.05, 1.70), (.05, 1.70), (.04, 1.50), (.075, 1.36), (.10, 1.10)])
     green = np.maximum(step(7, 3.5, s.wa), (1 - chest) * (s.y > 1.22)) * s.between(1.13, 1.7) * (1 - step(.4, .6, s.d["arm"]) * (s.y < 1.2))
     cloak = np.maximum(green, step(.3, .6, s.d["drape"])) * (1 - pin)
@@ -144,7 +146,7 @@ def human_m(s):
 
 
 def human_f(s):
-    pin = s.disc(-.09, 1.437, .050)
+    pin = s.disc(-.086, 1.438, .035)
     chest = s.shape([(-.075, 1.06), (-.06, 1.42), (-.04, 1.60), (.05, 1.60), (.045, 1.45), (.07, 1.06)])
     blue = np.maximum(step(6, 3, s.wa) * (1 - step(48, 56, s.wl)), (1 - chest) * (s.y > 1.20)) * s.between(1.08, 1.56) * (1 - step(.4, .6, s.d["arm"]) * (s.y < 1.14))
     cloak = np.maximum(blue, step(.3, .6, s.d["drape"])) * (1 - pin)
@@ -157,7 +159,7 @@ def human_f(s):
 
 
 def elf_m(s):
-    pin = s.disc(-.095, 1.552, .046)
+    pin = s.disc(-.094, 1.550, .036)
     # Purple has more red in it than yellow. Leather and wool have not.
     knees = s.front & (np.abs(s.x) < .11) & (s.y < .95) & (s.d["leg"] > .5)
     purple = step(2.5, -1.5, s.wb - s.wa) * step(3, 6, s.wa) * (1 - knees) * s.between(.34, 1.66) * (1 - step(.4, .6, s.d["arm"]) * (s.y < 1.24))
@@ -166,17 +168,17 @@ def elf_m(s):
     chest = s.shape([(-.10, 1.46), (.0, 1.51), (.11, 1.47), (.13, 1.24), (.18, .80), (-.14, .80), (-.12, 1.24)])
     over = s.between(1.27, 1.66) * (1 - chest) * (1 - neck)
     cloak = np.maximum.reduce([purple * (1 - chest) * (1 - neck), over, behind, step(.3, .6, s.d["drape"])]) * (1 - pin)
-    straps = s.leather((1.225, 1.262), (.055, .19, 1.02, 1.25)) * s.front
+    straps = s.leather((1.225, 1.262), (.055, .19, 1.02, 1.25)) * s.front * step(2.5, 5, s.wa)
     tunic = s.between(.83, 1.68) * (1 - cloak) * (1 - straps) * (1 - pin)
     legs = s.between(.49, .95) * (1 - tunic) * (s.d["leg"] > .3) * (1 - cloak) * (1 - straps)
     return cloak * (1 - s.thread), tunic, legs
 
 
 def elf_f(s):
-    pin = s.disc(-.09, 1.512, .042)
+    pin = s.disc(-.103, 1.512, .029)
     orange = step(11, 16, s.wa) * s.between(.48, 1.62) * (1 - step(.4, .6, s.d["arm"]) * (s.y < 1.25))
     cloak = np.maximum(orange, step(.3, .6, s.d["drape"])) * (1 - pin)
-    straps = s.leather((1.165, 1.215), (.06, .20, 1.01, 1.20)) * s.front
+    straps = s.leather((1.165, 1.215), (.06, .20, 1.01, 1.20)) * s.front * step(2.5, 5, s.wa)
     cloak = cloak * (1 - straps)
     tunic = s.between(.82, 1.6) * (1 - cloak) * (1 - straps) * (1 - pin)
     legs = s.between(.48, .95) * (1 - tunic) * (s.d["leg"] > .3) * (1 - cloak) * (1 - straps)
@@ -184,7 +186,7 @@ def elf_f(s):
 
 
 def dwarf_m(s):
-    pin = s.disc(-.128, 1.110, .041)
+    pin = s.disc(-.128, 1.110, .039)
     chest = s.shape([(-.155, .80), (-.135, 1.08), (-.06, 1.24), (.08, 1.24), (.12, 1.08), (.165, .80)])
     green = np.maximum(step(8, 4.5, s.wa), (1 - chest) * (s.y > .90)) * s.between(.845, 1.24) * (1 - step(.4, .6, s.d["arm"]) * (s.y < .89))
     cloak = np.maximum(green, step(.3, .6, s.d["drape"])) * (1 - pin)
@@ -196,23 +198,23 @@ def dwarf_m(s):
 
 
 def dwarf_f(s):
-    pin = s.disc(-.085, 1.105, .036)
+    pin = s.disc(-.083, 1.105, .027)
     red = step(9.5, 12.5, s.wb) * step(9, 13, s.wa)
     back = step(.3, .6, s.d["drape"])
     straps = s.leather((.798, .895), (.06, .20, .69, .82), (-.05, .06, .79, .90)) * (s.front | (np.abs(s.x) < .085))
-    sleeves = step(.35, .6, s.d["arm"]) * s.between(.77, .945) * step(9, 12, s.wb)
+    sleeves = step(.35, .6, s.d["arm"]) * s.between(.822, .945) * step(9, 12, s.wb)
     middle = (np.abs(s.x) < .115 + .02 * (s.y < .8)) & s.front & (s.y > .505) & (s.y < 1.07)
     tunic = np.maximum(np.where(middle, np.maximum(red, s.between(.52, .80)), 0) * (1 - back), sleeves) * (1 - straps) * (1 - pin)
-    cloak = np.maximum(back, s.between(.33, 1.17) * (1 - tunic) * np.where(s.y < .53, step(2, -1.5, s.wb - s.wa), 1)) * (1 - straps) * (1 - pin)
+    cloak = np.maximum(back, s.between(.33, 1.17) * (1 - tunic) * (1 - step(.3, .5, s.d["arm"] + s.d["hand"]) * (s.y < .95)) * np.where(s.y < .53, step(2, -1.5, s.wb - s.wa), 1)) * (1 - straps) * (1 - pin)
     legs = s.between(.345, .56) * (1 - tunic) * (1 - cloak) * (s.d["leg"] > .3)
     return cloak * (1 - s.thread), tunic, legs
 
 
 def halfling_m(s):
-    pin = s.disc(-.095, .845, .033)
+    pin = s.disc(-.087, .851, .036)
     ochre = step(9, 13, s.wa) * step(18, 24, s.wb) * s.between(.64, .945) * (1 - step(.3, .6, s.flesh))
     cloak = np.maximum(ochre, step(.3, .6, s.d["drape"])) * (1 - pin)
-    straps = s.leather((.515, .548), (.085, .20, .42, .54), (.06, .22, .42, .56, "back"))
+    straps = s.leather((.515, .548), (.085, .20, .42, .54), (.06, .22, .42, .56, "back")) * step(3, 6, s.wa)
     linen = step(38, 46, s.wl) * step(.02, .05, s.y - .43)
     vest = s.between(.425, .86) * (1 - cloak) * (1 - straps) * (1 - pin) * (1 - linen) * (1 - step(.35, .6, s.d["arm"]))
     vest = vest * np.where(s.y < .475, step(9, 6, s.wa), 1)
@@ -221,7 +223,7 @@ def halfling_m(s):
 
 
 def halfling_f(s):
-    pin = s.disc(-.095, .806, .030)
+    pin = s.disc(-.065, .806, .037)
     green = step(9, 5, s.wa) * s.between(.60, .865) * step(42, 36, s.wl) * (1 - step(.35, .6, s.d["arm"]) * (s.y < .625))
     cloak = np.maximum(green, step(.3, .6, s.d["drape"])) * (1 - pin)
     straps = s.leather((.560, .590), (.055, .15, .43, .585))
@@ -277,7 +279,7 @@ def thoom_f(s):
     pin = s.disc(.0, 1.115, .024)
     cape = np.maximum(step(.35, .6, s.d["drape"]) * (s.y > .95), s.between(1.035, 1.23) * (1 - ((np.abs(s.x) < .055 + (1.12 - s.y) * .6) & s.front & (s.y < 1.105)))) * (1 - pin)
     linen = step(36, 44, s.wl) * step(16, 20, s.wb)
-    straps = s.leather((.895, .935), (-.125, -.015, .74, .89))
+    straps = s.leather((.895, .935), (-.125, -.015, .74, .89)) * step(3, 5.5, s.wa)
     dress = s.between(.385, 1.13) * (1 - cape) * (1 - straps) * (1 - linen) * (1 - pin) * (1 - step(.45, .7, s.d["arm"]))
     dress = dress * np.where(s.y < .50, step(10.5, 8, s.wb), 1)
     legs = s.between(.31, .52) * (1 - dress) * (s.d["leg"] > .3) * step(5, 7, s.wb)
@@ -285,7 +287,7 @@ def thoom_f(s):
 
 
 def fen_m(s):
-    pin = s.disc(-.092, 1.523, .032)
+    pin = s.disc(-.060, 1.535, .027)
     warm = step(8, 11, s.wa)
     fur = step(.3, .5, np.maximum(s.d["tail"], s.flesh))
     cape = s.between(1.30, 1.60) * warm * step(24, 30, s.wb) * (1 - fur) * (1 - step(.45, .7, s.d["arm"]) * (s.y < 1.40)) * (1 - pin)
@@ -301,6 +303,36 @@ def fen_f(s):
     legs = s.between(.385, 1.02) * (1 - dress) * (1 - sash) * (s.d["arm"] + s.d["hand"] < .3) * step(11, 9, s.wa) * (1 - fur) * step(32, 28, s.wl)
     # Its roses and borders stay as they were sewn, but for the red in them.
     return dress * (1 - step(12, 7, s.a) * step(24, 34, s.L)) * (1 - s.thread * step(19, 14, s.a)), sash * (1 - s.thread), legs
+
+
+# Varn's, who has a name for each: Agatha on one elbow, Gertrude down the other arm from the night on
+# the east road, and Bernard on the hand he doesn't let you shake. Lines on the resting figure seen from
+# the front, and how wide at their widest.
+SCARS = {"zo_m": [
+    ([(-.405, 1.475), (-.392, 1.445), (-.396, 1.415)], .0065), ([(-.378, 1.470), (-.370, 1.445)], .0055),
+    ([(.300, 1.735), (.335, 1.640), (.352, 1.540), (.350, 1.470)], .0085), ([(.328, 1.745), (.364, 1.645), (.378, 1.545)], .0080),
+    ([(.275, 1.700), (.306, 1.610), (.322, 1.520)], .0070), ([(.385, 1.120), (.402, 1.070), (.395, 1.020)], .0065)]}
+
+
+def scars(s):
+    """Red where the skin healed pale, green where it is dark and drawn in at the edge."""
+    pale, dark = np.zeros((N, N)), np.zeros((N, N))
+    bare = s.front & (s.d["arm"] + s.d["hand"] > .5)
+    for line, wide in SCARS[s.body]:
+        line = np.array(line)
+        steps = np.linalg.norm(np.diff(line, axis=0), axis=1)
+        whole, gone = steps.sum(), 0
+        for a, b, step_ in zip(line, line[1:], steps):
+            t = np.clip(((s.x - a[0]) * (b[0] - a[0]) + (s.y - a[1]) * (b[1] - a[1])) / step_ ** 2, 0, 1)
+            far = np.hypot(s.x - a[0] - t * (b[0] - a[0]), s.y - a[1] - t * (b[1] - a[1]))
+            at = (gone + t * step_) / whole
+            # Thin at both ends, uneven between, with the mark of a stitch here and there.
+            thick = wide * (.35 + .65 * np.sin(np.pi * np.clip(at, .04, .96)) ** .6) * (1 + .22 * np.sin(at * 41 + wide * 900))
+            stitch = (np.abs((at * whole / .017) % 1 - .5) < .10) * (far < thick * 1.9)
+            pale = np.maximum(pale, bare * np.maximum(step(thick * .62, thick * .34, far), stitch * .7))
+            dark = np.maximum(dark, bare * step(thick * 1.1, thick * .7, far))
+            gone += step_
+    return np.stack([pale, dark * (1 - pale), np.zeros_like(pale)], 2)
 
 
 RULES = {f.__name__: f for f in [human_m, human_f, elf_m, elf_f, dwarf_m, dwarf_f, halfling_m, halfling_f,
@@ -365,6 +397,9 @@ def main():
         image = Image.fromarray((np.clip(sheet, 0, 1) * 255).astype(np.uint8))
         image = Image.merge("RGBA", [b.resize((SMALL, SMALL), Image.BOX).point(lambda v: min(255, int(v / 17 + .5) * 17)) for b in image.split()])
         image.save(FOLDER / "folk" / (body + "_cloth.png"), optimize=True)
+        if body in SCARS:
+            image = Image.fromarray((np.clip(ndimage.gaussian_filter(scars(s), (.5, .5, 0)), 0, 1) * 255).astype(np.uint8))
+            image.save(FOLDER / "folk" / (body + "_scars.png"), optimize=True)
         # The middling colour of each cloth, in the picture's own space.
         facts[body] = [[round(float((s.rgb[..., k] / 255 * m[..., i]).sum() / max(m[..., i].sum(), 1)), 3) for k in range(3)] for i in range(3)]
         print(body, facts[body], ["%.0f%%" % (m[..., i].mean() * 100) for i in range(3)])

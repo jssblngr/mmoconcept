@@ -116,6 +116,7 @@ func what_they_wear():
 		if person.has("kit"):
 			troop[cloth.outer+cloth.third] = true
 			check(not cloth.has("hat") and not Headgear.skull(person.look.body,person.look.guise[Guise.FACE]).is_empty(),id+" can wear the helm")
+	check(Residents.PEOPLE.hollow.look.cloth.has("scars"),"Varn has Agatha, Bernard and Gertrude")
 	check(troop.size()==1,"the soldiers are dressed as one troop")
 
 func how_they_are_made(aboard: Dictionary):
@@ -161,7 +162,7 @@ func how_they_are_made(aboard: Dictionary):
 		var hatted: bool = look.cloth.has("hat") or Residents.PEOPLE.has(id) and Residents.PEOPLE[id].has("kit")
 		check(bones.has_node("Headgear")==hatted,id+" has a hat only if they should")
 		check(bones.has_node("Apron")==look.cloth.has("apron"),id+" has an apron only if they should")
-		if hatted:
+		if hatted and look.cloth.get("hat",["helm"])[0]!="circlet":
 			var hair: MeshInstance3D = bones.get_node_or_null("Hair")
 			check(hair==null or hair.get_blend_shape_value(0)==1.0 and hair.mesh.has_meta("rim"),id+" has hair under the hat, and as it was below the rim")
 			var jewel = bones.get_node_or_null("Ornament")
