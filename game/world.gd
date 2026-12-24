@@ -107,10 +107,17 @@ class Guest:
 	func _init():
 		fight.archery = preload("res://archery.gd").new()
 
-	func halt():
+	# Whatever their hands are at ends, and their feet go on (coast.gd).
+	func free_hands():
 		fight.care.release()
 		fight.archery.lower()
+
+	func halt():
+		free_hands()
 		active = false
+		# Steering sent before whatever stopped them must not set them off again.
+		for input in pending.values():
+			input[1] = false
 		direction = Vector2.ZERO
 		fight.motion.velocity = Vector2.ZERO
 
@@ -230,6 +237,8 @@ func join(who: String,peer: int,owner:="") -> String:
 		if not g.book.save():
 			return "Cannot open this traveler. Check the server archive."
 		make_room(f.motion,g)
+		if f.motion.rescued:
+			f.log_event(f.motion.rescued)
 		people[who] = g
 	g.who = who
 	g.peer = peer
@@ -271,6 +280,10 @@ func checkpoint(g: Guest):
 
 func interrupt(g: Guest):
 	g.halt()
+	untended(g)
+
+# Nobody goes on healing whoever has just been moved from under their hands.
+func untended(g: Guest):
 	for other in people.values():
 		if other.fight.care.target==g.fight.get_instance_id():
 			other.fight.care.release()
@@ -440,7 +453,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			if not draw.free_to(b,g.who):
 				continue
 			if f.motion.storey==0 and f.motion.point.distance_to(b.point)<4.75:
-				g.halt()
+				g.free_hands()
 				# What does not fit, or is a second of something they wear,
 				# stays for whoever comes next (0.47).
 				var got: Dictionary = g.book.gather(b.items)
@@ -471,7 +484,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		var items: Array = g.book.set_down(id,key=="all")
 		if items.is_empty():
 			return {}
-		g.halt()
+		g.free_hands()
 		if beside:
 			beside[0].items = beside[0].items+items
 			beside[0].until = tick+PILE_TICKS
@@ -481,7 +494,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		f.log_event("Set down %d  %s" % [items.size(),g.book.ITEMS[id].title])
 	elif verb in ["meet","answer"] and id and in_talk(g,id) and not g.threatened():
 		making.stop(g.who,"left")
-		g.halt()
+		g.free_hands()
 		var path: String = g.book.profession
 		if verb=="meet":
 			g.speaker = id
@@ -489,7 +502,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			result = Services.greet(g.book,id,context(g))
 		elif g.speaker==id:
 			result = Services.answer(g.book,id,key,g.safe(),context(g))
-			g.tending = g.tending or result.has("tending")
+			if result.has("tending"):
+				g.halt()
+				g.tending = true
 			if g.book.profession!=path:
 				# Fighters are Varn’s news, Healers everybody’s.
 				if g.book.profession=="Fighter":
@@ -540,13 +555,15 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# Whoever is still out on a lake when its ice goes scrambles to the shore.
+# Whoever is still out on a lake when its ice goes is brought to the shore, from
+# an island in it too. Not in the middle of a fight, if they have dry land.
 func thawed(g: Guest):
 	var m = g.fight.motion
-	if m.adrift():
-		m.point = m.ashore(m.point)
-		m.velocity = Vector2.ZERO
-		g.fight.log_event(Weather.THAWED)
+	if g.threatened() and not m.adrift():
+		return
+	var line: String = m.thaw()
+	if line:
+		g.fight.log_event(line)
 		g.dirty = true
 
 # The residents' day: who is near, and who is being spoken to.
@@ -1221,8 +1238,11 @@ func pull(g: Guest):
 	var old: Vector2 = m.point
 	m.point = dest.point
 	dest.point = old
+	# Each keeps the way they had on them, so one who came running up behind
+	# runs on in front, and the other walks or stands as they did (0.59.1).
 	for guest in [g,partner]:
-		interrupt(guest)
+		guest.free_hands()
+		untended(guest)
 		guest.pulled = tick
 		guest.fight.log_event("You swap places.")
 		checkpoint(guest)

@@ -8,14 +8,17 @@
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
 | Elf woman | 1, the woman of the painting, for review | [Head](elf_f.jpg) · [Hood and movement](elf_f-worn.jpg) |
+| Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
 ![The Halfling women](halfling_f.jpg)
 
+![The Dwarf women](dwarf_f.jpg)
+
 ## Who they are
 
-None is taken from a real person or a photograph. Number 1 of each Halfling five is the person in the painting, made again.
+None is taken from a real person or a photograph. Number 1 of the Halflings and Dwarf women is the person in the painting, made again.
 
 | File | In the mirror | Who | What sets them apart |
 | --- | --- | --- | --- |
@@ -32,6 +35,11 @@ None is taken from a real person or a photograph. Number 1 of each Halfling five
 | `halfling_f_3` | Serene | Of African forebears, about 35 | High smooth cheeks, full mouth, a level amused look, coils |
 | `halfling_f_4` | Kindly | East Asian grandmother, about 75 | Every line of it from smiling, white hair in a low knot |
 | `halfling_f_5` | Bold | Dark and proud, about 30 | Strong dark brows, a long nose, large brown eyes, black waves |
+| `dwarf_f_1` | Steady | The woman of the painting, about 40 | Square jaw, ruddy freckled cheeks, a dry smile, copper forge plaits |
+| `dwarf_f_2` | Hearty | Of African forebears, about 30 | High round cheeks, a wide warm smile, coils |
+| `dwarf_f_3` | Stern | Past 70 | Grey plait crown, pale blue eyes, a hooked nose, a mouth that waits for an answer |
+| `dwarf_f_4` | Jolly | From the eastern steppe, about 45 | Heavy and round, laughing already, two black plaits |
+| `dwarf_f_5` | Bold | From the southern passes, not yet 25 | Thick black brows, a proud nose, hazel eyes, shaved sides |
 
 ## In the game
 
@@ -90,6 +98,8 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 **What went wrong before, so that it needn't again.**
 
+- **Measure how far apart the painting's eyes are** (about 66 mm on the Dwarf woman) and set `drop` so that yours match. Set by eye, her face came out a quarter too large and she read as a boy.
+- **A woman's jaw is not greyer than her cheek.** `like` one of the first three men brings his shaved jaw along: give `jaw` a colour near the base.
 - **Look at a picture under a new file name.** A viewer may show you the old one.
 - **Measure the painting's colour, don't judge it.** Painted faces are darker and yellower than they seem: `bright` .43 to .47 for tan skin, `warm` near (16, 25), (21, 30), (19, 30).
 - **Reshape bones, not the finished surface.** Fitting ears point by point crumples them. The builder moves each ear whole.

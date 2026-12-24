@@ -147,6 +147,8 @@ func valid(d,items,subjects) -> bool:
 		return false
 	if c.has("storey") and (not number(c.storey,-128,127) or c.storey!=floor(c.storey)):
 		return false
+	if c.has("ice") and not c.ice is bool:
+		return false
 	if d.version>=3:
 		if d.get("profession") not in ["Traveller","Fighter","Healer"] or not d.get("stone") is bool:
 			return false

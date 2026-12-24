@@ -319,7 +319,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## 0.60 · Looks
 
-Protocol 52, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
+Protocol 53, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
 
 | File | Role |
 | --- | --- |
@@ -336,7 +336,7 @@ Protocol 52, archive 16. [Looks](looks.md) has the nine numbers, the pictures be
 
 ## 0.59 · Seasons and weather
 
-Protocol 51, archive 15. Nothing about weather is in a traveller's save.
+Protocol 51, archive 15. A traveller's save says nothing about weather, except `ice` in its state while they are out over a frozen lake.
 
 | File | Role |
 | --- | --- |
@@ -344,7 +344,7 @@ Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 | [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
-| [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`, `adrift`: walking in it |
+| [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
 | [skies.gd](../game/skies.gd), [star_signs.gd](../game/star_signs.gd) | What it looks like. Clients only, and they decide nothing |
 | [weather.gdshaderinc](../game/art/weather.gdshaderinc) | The same sums for every shader |
 | [forecast.gd](../game/forecast.gd) | The W panel. Built only in solo play |
@@ -356,6 +356,10 @@ Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 **An hour at a time.** Each hour adds what falls as snow, melts by the degrees above freezing, washes away in rain and settles. Ice follows the cold of the past six days. Going back or far ahead plays the year again from midsummer, when nothing lies.
 
 **Walking.** `footing` returns how much pace is kept, how slippery it is and any slide downhill. With no snow it returns nothing and movement is the same to the bit, which the seeded replay confirms. Creatures use it too. A lake is `frozen` only if its water is still and its ice bears, so rivers and the sea never are.
+
+**The thaw.** `thaw()` runs once a second for each traveller, in solo play and on the server. `ashore` looks along 96 lines and leaps as far as the water chart allows, so the widest lake takes about a millisecond and 20 at the very most. `mainland` floods the chart from a place until it is 240 m away, and keeps the answer. `crossed` is set by a step on ice and cleared on the mainland, or by a door. `resume` does the same at login.
+
+**Spring.** `Weather.leaves` gives leaves turned and leaves gone. Gone but not turned means spring, and [flora.gdshader](../game/art/flora.gdshader) then draws the same sprays from [buds.png](../game/art/flora/buds.png) until each is due its leaves. No extra draws, and fewer sprays than in summer.
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
 
@@ -507,6 +511,15 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Cost, measured on Linux.** Ten travellers running through the Warrens with 18 creatures after them: 2.1 ms a world step at the middle, 3.0 ms at the 95th percentile and 19 ms at worst, against a budget of 16.7. The worst is a new scent field in a large room and happens now and then; if it is ever felt, the cure is to spread one flood over several steps.
 
 **Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.
+## 0.59.1 · Hands and feet
+
+**Protocol 52.** No message changed. The server's rules did, and a client that expects the old ones would drop conversations early.
+
+- **`free_hands()` and `stop()`** in [coast.gd](../game/coast.gd), `free_hands()` and `halt()` in [world.gd](../game/world.gd). The first ends care and lowers a bow. The second also ends the run. Gathering, setting down, speaking, reaching for a find and changing places use the first on both sides, so a client's prediction holds. A new action should too, unless it is done standing.
+- **`halt()` also stills the steering still queued.** A client's last few steps arrive with, or just ahead of, the action that stops them. They used to be walked afterwards, and one was enough to end a rest that had just begun.
+- **`pointer()`** in coast.gd is where the cursor steers from, ashore and aboard. It keeps the last 20 ticks of the cursor and answers with the oldest of them while the cursor is over a page or a conversation. Aiming reads the cursor itself.
+- **`LEASH`** in [residents.gd](../game/residents.gd) is how far a conversation reaches, for the client that closes it and the server that answers.
+
 ## 0.48 · The open frontier
 
 **Protocol 21 on its branch, 47 since [0.56](#056--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.
