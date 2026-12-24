@@ -585,6 +585,60 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
+## Barrow, who drives the coach
+
+**The creator's direction, 24 December.** Somebody takes the supplies from the pier to Fort Rostock, on the road, with a cart. "He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." *The colours session builds him: one way a day, and he sleeps where he ends up.*
+
+**Proposed: he thinks the goods are passengers.** He isn't carrying supplies. He's driving a coach. Thirty-one of them got on at the pier, very politely, and not one has asked him a thing. He pulls it himself, he announces the stops, and he worries about whether they're comfortable.
+
+**Barrow is a Knott,** broad, slow and gentle, and he never shortens a word. One of his people says aboard the Marigold: "We walk a long way and carry the ones who can't." He took that to heart. "They cannot walk. I looked. No legs."
+
+**Why it fits.** Edda already tells newcomers at the bridge: "The last one your size came back in a barrow." Oswin already counts and comes out short: "Thirty-nine. Thirty-nine?" The missing blankets are no mystery to Barrow. Three passengers got off at Mab's.
+
+**What is under it.** *Nobody ever comes back.* He's full one way and empty the other, and he has decided that they must be very happy there. He's the only person on the island who says it aloud, and he means barrels.
+
+### On the road
+
+*Muttered now and then, eighty characters at most.*
+
+| | |
+| --- | --- |
+| **Setting out** | "Everybody on? Good. Nobody says no." · "Next stop, the bridge. Do not get up." · "Thirty-one. And a ham." |
+| **Loaded** | "That was a bump. I am sorry. That was the road." · "On the left, a tree. On the right, another one." · "Hush. Some of them are asleep." · "You at the back. The pickles. Settle down." · "Do not lean out." · "We are nearly there. We are always nearly there." · "It is a coach. It has wheels, and somebody in front." · "Nobody is complaining. They are a very good lot today." |
+| **Empty** | "Nobody today. They must like it there." · "It is very quiet. I do not care for it." · "Full one way. Empty the other. I think about that." · "I keep their places." |
+| **Rain, snow, night** | "Hoods up, everybody." · "Blankets round you. You are blankets. Well done." · "I will go slowly now. I always go slowly." |
+| **Beside the Requited** | "The ones who sing always walk. I always offer." |
+| **A creature comes** | "Stay in your seats!" · "Not them! Here! Me!" |
+
+### If you stop him
+
+- **First words:** "You may get on if there is room. There is not. That is a barrel's seat."
+- **Later:** "Walk beside us, if you like. They enjoy a new face."
+
+| He's asked | He says |
+| --- | --- |
+| **What are you carrying?** | "I am not carrying. I am driving. They got on at the pier. It is a long way for somebody with no legs." |
+| **Isn't that rope?** | "That is a family of rope. They are travelling together." |
+| **Does anybody come back?** | "One did. He lay down the whole way. He was very tired. The others must be happy there. I would like one of them to say so." |
+| **Where's your horse?** | "I had one. It kept looking at them. They did not like it." |
+
+### The ones he passes every day
+
+- **Chum:** "By order of the mayor, that cart may leave." Barrow: "It is a coach." Chum: "By order of the mayor, it's a coach." Barrow: "He is a good mayor." *He's the only person who believes it.*
+- **Wenna:** "Anything on the road?" Barrow: "Us."
+- **Mab:** "Tea, love? And for them?" Barrow: "They are fine. The ham would like one." *She pours it.*
+- **Tolliver:** "How many?" Barrow: "Thirty-one. And a ham." Tolliver: "Goods go free." Barrow: "He says that in front of them."
+- **Oswin:** "Forty blankets. I sent for forty." Barrow: "Forty got on. Three got off at Mab's." Oswin: "They *what?*" Barrow: "I do not ask why. People have their reasons."
+- **Oswin, another day:** "Where's the salt pork?" Barrow: "He wanted to sit by himself."
+
+### If he falls
+
+- **Raised by a healer:** "Is everybody all right? ... Not me. Them." · "Who was driving?" · "I saw the ground. I was against it." · And always: "You ride free now. Mind the barrel."
+- **If nobody came,** at dawn, back on the road: "I overslept. There are thirty-one of them, and nobody woke me."
+- He never thinks of his own hurts. *He costs a healer nothing to like.*
+
+**What to take care of.** He isn't stupid, and nobody tells him he's wrong. Those who know him answer as if it were a coach. *The number of passengers should be the same all along the road* and change from day to day, so that a sharp ear notices when Oswin's count doesn't match.
+
 ## Who notices how you lean
 
 *The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
