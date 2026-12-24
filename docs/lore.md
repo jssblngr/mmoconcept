@@ -569,12 +569,12 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
 | **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
 | **Winter's three** | "Put them down, put them down. Bigger ones." · "Kettle's on. Everybody in." · "Wrong song. Nice, though." |
-| **His own things** | "Good board." · "Forty-one. Forty-one. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
+| **His own things** | "Good board." · "Hundred and fifty-four. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
 
-**He isn't only a clue.** He has things he likes: the forty-one boards of the pier, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
+**He isn't only a clue.** He has things he likes: the hundred and fifty-four boards of the pier *(counted: 117 along it and 37 across the end)*, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
 - Chum: "That's my brother. He's busy."
 - Sella: "He's eaten. He won't have noticed. I notice for him."
-- Tarn: "Forty-one boards. I laid them, and I'd have said forty. I went and counted."
+- Tarn: "Tibb says a hundred and fifty-four boards in the pier. I laid them. I'd have said a hundred and fifty. I went and counted."
 - Varn: "He came and stood beside me once. A whole afternoon. I didn't move. My foot went to sleep. Best afternoon I've had."
 - Vey: "I sew his pockets double. He carries stones. They're good stones."
 
