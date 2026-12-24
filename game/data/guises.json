@@ -1,0 +1,102 @@
+{
+	"about": "The colours and patterns a traveller may choose at the barber's mirror. A colour is six letters and digits, as in \"b5501f\". Saved travellers remember a choice by its place in its list, so change a colour or a name freely, but add new ones only at the end and never take one out or move it. To stop offering one, take its number out of offers below: the first in a list is 1, and 0 is always as painted. Hides (Frosk, thoom in the files) and coats (Minou, fen in the files) have three colours: the markings, the skin or fur itself, and its pale parts. offers says what each people may choose, in the order the mirror shows it. Faces belong to one body each: their names, in the order of the files in art/painted/faces; the painted face is 0 and is not listed. The blank lines let several people add faces at once.",
+	"skins": [
+		["Porcelain", "e6bda6"], ["Fair", "dcab8c"], ["Rosy", "d29278"], ["Honey", "c98d66"], ["Olive", "b48560"], ["Tan", "b0764d"],
+		["Bronze", "9b633c"], ["Copper", "96532f"], ["Umber", "7b492e"], ["Chestnut", "663a25"], ["Walnut", "502e1f"], ["Ebony", "3d241b"],
+		["Moonlit", "c9bbc0"], ["Birch", "b8ab9e"], ["Dusk", "7f7389"], ["Granite", "90867f"], ["Slate", "6c7079"], ["Clay", "ad5f40"], ["Basalt", "4d484a"]
+	],
+	"hides": [
+		["Duckweed", "3f5a1f", "86a84a", "d2dba0"], ["Lagoon", "1f4f5e", "5fb0b5", "cfe8dc"], ["Foxglove", "4a2f6e", "9a86c4", "e0d4ec"],
+		["Persimmon", "6e2a18", "dd8540", "f6d9a4"], ["Chalk", "5a5a60", "d5d2c2", "f6f4ec"], ["Salamander", "e0ac2c", "33333a", "8a8a90"],
+		["Poppy", "3a1014", "b83a34", "f0b09a"], ["Cornflower", "16245a", "4a6fc4", "c8d8f2"], ["Mustard", "5a4212", "c9a437", "f0e3ac"],
+		["Rosewater", "8a3a58", "e0a3b0", "f8e2e2"], ["Mossy stone", "2b3a2a", "5c7058", "b8c4a4"], ["Newt", "2f1c14", "8a5234", "e8a860"],
+		["Mint", "2f7a5a", "93cba8", "eefae4"], ["Plum", "1e1024", "5c3560", "c89ac0"], ["Storm", "22282e", "6f7f8a", "c4d0d4"]
+	],
+	"coats": [
+		["Russet", "3a1c10", "b0622f", "f0d2a6"], ["Barley", "5a3c1c", "cf9c52", "f6e4bc"], ["Sand", "6a5038", "cdb08a", "f4e8d2"],
+		["Cream", "8c6a4c", "e6d2b0", "fbf5e6"], ["Snow", "8e9096", "dededc", "ffffff"], ["Silver", "35383e", "a4a8ac", "eef0f0"],
+		["Rain", "1f242c", "6a7682", "ced6dc"], ["Slate", "15171c", "474d56", "d6dadd"], ["Midnight", "0a0a0d", "232329", "dcd8d4"],
+		["Chocolate", "1c100b", "5a3826", "ecd6b8"], ["Cinnamon", "4a2010", "a85c34", "f2c89a"], ["Ember", "2a0f08", "c8551e", "f8dcb0"],
+		["Lilac", "5c4a52", "b29ea2", "efe2e0"], ["Apricot", "8a4a2a", "e3a878", "fbe6cc"], ["Bark", "241c16", "7a6652", "dccbb0"],
+		["Lichen", "2c3428", "7f8a6c", "dfe3c8"], ["Twilight", "201c34", "5f5a86", "cfcbe4"]
+	],
+	"hairs": [
+		["Raven", "201c1d"], ["Dark brown", "36271f"], ["Chestnut", "5b3621"], ["Walnut", "7a5538"], ["Auburn", "7a301d"], ["Copper", "b1521f"],
+		["Ginger", "cd742c"], ["Honey", "b68845"], ["Straw", "d5b46c"], ["Flaxen", "e8d6a6"], ["Iron", "6e6b6c"], ["Silver", "b3b2b4"], ["White", "e6e3dd"],
+		["Moss", "5f7040"], ["Deep water", "2c6a72"], ["Indigo", "40427e"], ["Plum", "6f3463"], ["Rose", "c46a80"]
+	],
+	"crests": [
+		["Marigold", "f0a13a"], ["Butter", "f3d25a"], ["Sky", "5aa0d0"], ["Crimson", "b13a5a"], ["Violet", "8a5cc0"], ["Leaf", "6aa84a"],
+		["Teal", "2f9a94"], ["Ink", "2a2a33"], ["Bone", "efe8d4"], ["Flame", "e0562a"]
+	],
+	"eyes": [
+		["Brown", "6b4526"], ["Dark", "33231c"], ["Hazel", "86693a"], ["Green", "5f8a4c"], ["Sea", "4a9390"], ["Blue", "437ab0"], ["Ice", "abc9d8"],
+		["Grey", "8d9398"], ["Amber", "c8842c"], ["Violet", "8464b4"], ["Gold", "e0b030"], ["Ruby", "c03a2a"], ["Turquoise", "2fb8ae"],
+		["Pearl", "dcdcd0"], ["Ink", "20242b"], ["Rose", "e07090"], ["Copper", "bd662c"], ["Lime", "9db82c"]
+	],
+	"markings": [
+		["Ink", "121216"], ["Bark", "3a2417"], ["Rust", "8a3a1c"], ["Amber", "d9932e"], ["Butter", "ecd27c"], ["Bone", "f2ecdc"], ["Moss", "4a6332"],
+		["Teal", "1f6f74"], ["Sky", "6fb4dc"], ["Indigo", "2c3474"], ["Violet", "6a3f8c"], ["Crimson", "a02336"], ["Rose", "e08a9c"]
+	],
+	"coat_patterns": [["Plain", "plain"], ["Points", "points"], ["Shirtfront", "shirtfront"], ["Rosettes", "rosettes"], ["Tiger", "tiger"], ["Spots", "spots"], ["Patchwork", "patches"], ["Smoke", "smoke"]],
+	"hide_patterns": [["Plain", "plain"], ["Bands", "bands"], ["Speckles", "speckles"], ["Blotches", "blotches"], ["Stripe", "stripe"], ["Net", "net"], ["Dipped", "dipped"], ["Rings", "rings"]],
+	"faces": {
+		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart"],
+
+		"human_f": ["Poised", "Bright", "Welcoming", "Knowing", "Unbowed"],
+
+		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless"],
+
+		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe"],
+
+		"dwarf_m": ["Dour", "Eager", "Canny", "Proud", "Jovial"],
+
+		"dwarf_f": ["Steady", "Hearty", "Stern", "Jolly", "Bold"],
+
+		"halfling_m": ["Merry", "Freckled", "Hearty", "Grizzled", "Keen"],
+
+		"halfling_f": ["Wry", "Rosy", "Serene", "Kindly", "Bold"],
+
+		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty"],
+
+		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily"],
+
+		"thoom_f": ["Astute", "Perky", "Imperious", "Feisty", "Mellow"],
+
+		"thoom_m": ["Gawky", "Brawny", "Lanky", "Hoary", "Surly"],
+
+		"fen_f": ["Regal", "Nimble", "Venerable", "Bountiful", "Sardonic"],
+
+		"fen_m": ["Unhurried", "Gangly", "Grim", "Burly", "Furtive"]
+	},
+	"ornaments": [
+		"Poppy",
+		"Circlet",
+		"Wreath",
+		"Carved comb",
+		"Ribbon",
+		"Woven headband",
+		"Beads",
+		"Sea glass",
+		"Silver leaves",
+		"Hammered discs",
+		"Barley and berries",
+		"Pheasant feathers"
+	],
+	"adorned": {
+		"human_f": [1, 3, 5, 6, 2, 4, 7, 8],
+		"elf_f": [1, 3, 5, 6, 2, 4, 7, 9],
+		"dwarf_f": [1, 3, 5, 6, 2, 4, 7, 10],
+		"halfling_f": [1, 3, 5, 6, 2, 4, 7, 11],
+		"zo_f": [1, 3, 5, 6, 2, 4, 7, 12]
+	},
+	"offers": {
+		"human": {"skin": [1,2,3,4,5,6,7,8,9,10,11,12], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},
+		"elf": {"skin": [13,1,2,3,4,5,6,7,8,9,10,11,12,14,15], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9,10,11]},
+		"dwarf": {"skin": [1,2,3,4,5,6,7,8,18,9,10,11,12,16,17], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},
+		"halfling": {"skin": [1,2,3,4,5,6,7,8,9,10,11,12], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},
+		"zo": {"skin": [2,3,4,5,6,7,8,18,9,10,11,12,16,19], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},
+		"thoom": {"skin": [1,13,2,15,8,3,14,10,7,4,12,9,5,11,6], "pattern": [1,2,3,4,5,6,7,8], "mark": [1,2,3,4,5,6,7,8,9,10,11,12,13], "tone": [1,2,10,4,5,3,7,6,9,8], "eyes": [18,11,9,17,12,16,10,6,13,7,14,15]},
+		"fen": {"skin": [1,12,11,2,14,3,4,5,13,6,7,8,9,17,16,15,10], "pattern": [1,2,3,4,5,6,7,8], "mark": [1,2,3,4,5,6], "eyes": [9,11,17,4,18,5,13,7,6,8,10]}
+	}
+}

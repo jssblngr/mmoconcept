@@ -11,21 +11,23 @@ const FOLDER := "res://art/painted/"
 const CLIPS := ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Metres tall, ground covered by a walk and a run cycle with the speeds between
 # which one hands over to the other, and the size of the hand and what it holds.
+# head (0.60): how large the head is drawn beside the painting's, where the
+# creator asked for another size. No clip touches a head's size, so it stays.
 const CAST := {
 	"human_m": {"title": "Human M", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 	"human_f": {"title": "Human F", "height": 1.76, "gait": [1.236, 2.821, 1.85, 4.6], "hand": 0.92},
-	"elf_m": {"title": "Elf M", "height": 1.88, "gait": [1.318, 3.009, 1.85, 4.6], "hand": 1.00},
-	"elf_f": {"title": "Elf F", "height": 1.84, "gait": [1.290, 2.945, 1.85, 4.6], "hand": 0.95},
+	"elf_m": {"title": "Alder M", "height": 1.88, "gait": [1.318, 3.009, 1.85, 4.6], "hand": 1.00},
+	"elf_f": {"title": "Alder F", "height": 1.84, "gait": [1.290, 2.945, 1.85, 4.6], "hand": 0.95},
 	"dwarf_m": {"title": "Dwarf M", "height": 1.40, "gait": [0.744, 2.376, 1.85, 4.6], "hand": 1.08},
 	"dwarf_f": {"title": "Dwarf F", "height": 1.37, "gait": [0.737, 2.355, 1.85, 4.6], "hand": 0.86},
 	"halfling_m": {"title": "Halfling M", "height": 1.14, "gait": [0.596, 1.905, 1.5, 3.9], "hand": 0.78},
 	"halfling_f": {"title": "Halfling F", "height": 1.10, "gait": [0.545, 1.742, 1.5, 3.9], "hand": 0.68},
-	"zo_m": {"title": "Zo M", "height": 2.13, "gait": [1.345, 3.070, 1.85, 4.6], "hand": 1.30},
-	"zo_f": {"title": "Zo F", "height": 2.09, "gait": [1.335, 3.046, 1.85, 4.6], "hand": 1.24},
-	"thoom_m": {"title": "Thoom M", "height": 1.44, "gait": [0.674, 2.153, 1.85, 4.6], "hand": 1.00},
-	"thoom_f": {"title": "Thoom F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
-	"fen_m": {"title": "Fen M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00},
-	"fen_f": {"title": "Fen F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92},
+	"zo_m": {"title": "Knott M", "height": 2.13, "gait": [1.345, 3.070, 1.85, 4.6], "hand": 1.30},
+	"zo_f": {"title": "Knott F", "height": 2.09, "gait": [1.335, 3.046, 1.85, 4.6], "hand": 1.24},
+	"thoom_m": {"title": "Frosk M", "height": 1.44, "gait": [0.674, 2.153, 1.85, 4.6], "hand": 1.00, "head": 0.86},
+	"thoom_f": {"title": "Frosk F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
+	"fen_m": {"title": "Minou M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
+	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
 # The arm that carries each prop. Its clips replace only that arm.
@@ -71,7 +73,9 @@ static func figure(id: String) -> Node3D:
 	skin.roughness = .85
 	skin.metallic_specular = .3
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
-	model.get_node("Traveler/Skeleton3D/Outfit").set_surface_override_material(0,skin)
+	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
+	bones.get_node("Outfit").set_surface_override_material(0,skin)
+	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
 	return model
 
 # The figure's own picture with a resident's wool, hair and skin (0.58). look is

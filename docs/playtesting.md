@@ -34,6 +34,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
+| 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again: longer, brighter, about 5 dB louder, six instead of four. Measured, not yet heard in the game by the creator. |
 
 ## Automated baseline
@@ -1339,6 +1340,70 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.60 · Plash's mirror
+
+**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
+
+**Linux, Godot 4.7.2, isolated saves,** on the merge with 0.58.1:
+
+| Suite | Result |
+| --- | --- |
+| The seven core suites, `tools/life.sh` | Pass before and after. The seeded replay still matches 1440734 |
+| `tests/guise.gd` (new) | Pass, 3,308 checks. What each people is offered, nonsense refused from clients and saves, saving, a hood, the bookmark aboard, what others receive, landing, head sizes, and a click on everything in the mirror |
+| `tests/voyage.gd` | Pass. It now chooses at the mirror, and lands in a black coat with a white front |
+| `tools/online.sh`, `tools/shared.sh`, shared, accounts, sharing, select, wire | Pass. The online client now asks for colours a Zo can't have, and gets none of them |
+| content, chunking, night, departure, untraining, satchel, character_studio | Pass. Those that name the version, protocol or archive were brought up to date |
+
+**Two faults the tests found, both fixed.** The server refused the first form of the message, so nobody could have landed online. After landing, the figure in the satchel stayed somebody else until the next start, in 0.58 too.
+
+**Looked at in real renders** (software drawing, not the Mac): [the mirror](art/looks/mirror.jpg) for eight bodies, [every people](art/looks/people.jpg), [every pattern](art/looks/patterns.jpg), [every colour](art/looks/swatches.jpg), raised hoods on the Halflings, and everybody [on deck](art/looks/aboard.jpg) at both zooms.
+
+**Failing before this work too:** `tests/cost.gd` stops on an error of its own.
+
+**Not run:** the suites not named here, and exported Mac or Windows programs.
+
+**New faces, on `claude/looks-faces-human-m`,** with the weather and the hair joined in. The seven core suites, life, online, shared, accounts, sharing, content, voyage, hair and guise (now 4,886 checks) pass with [five new Human men, ten Halflings and five Dwarf women](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, comes with hair, takes every hairstyle and every colour, fits under a hood, and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror. **Known flaw:** with her hood up, a wisp of hair shows through on one side of the Halfling woman's.
+
+**Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
+
+**Joined with the hair and crests, the finished Halflings, and the spring buds and lake rescue from `main`, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (4,713 checks), hair (1,883), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk, blows, raising and group. After the last faces, which changed only art, guise, hair, voyage, traveler and content ran again. `tools/shared.sh` failed once, on one refused connection while four programs shared the machine, with every check in it passed. By itself it passes. Looked at in renders: the mirror for four bodies, ten Halflings from the front, and eight travellers with new hair by the font at two zooms.
+
+**Joined with 0.59.1 from `main`, on Linux.** 0 failures in all of those again, and in `tests/stride.gd`. `main` had taken protocol 52, so this is 53. Plash stops a runner before she sits them down.
+
+**Joined with the Dwarf women, ears that fit under a hood, and the thinning hair, on Linux.** 0 failures in all of those once more (guise 4,952 checks, hair 1,952, 100 pieces of at most 3,481 triangles). Looked at in renders: the five Dwarf women from the front, from behind and hooded, Halflings hooded, the thinning style on four men, and both Zo in the palest and darkest skins from six sides. **Seen and not mended yet:** torn-looking threads at the left of the Dwarf women's collar. The new Elves' ears are straighter than the painted ones, which lift toward the tip.
+
+**Joined with the Human man's last two faces, on Linux.** 0 failures in the same 31 suites (guise 5,035 checks). Looked at in renders: both new men from the front, three-quarter, the side and behind.
+
+**Skin that follows its colour, and cloth that doesn't.** Bare necks, chests and shoulders of both Zo and both Humans are marked as skin wherever they show, and cloth under lifted hair stays cloth ([every body in the palest and darkest skin](art/looks/hair/skins.jpg)). Joined with the first Human woman, the Zo men, both Elves, all five Human women, the Zo women, hair that goes over the ear instead of through it, and hair cut to the new heads' even skulls: 0 failures in the 31 suites (guise 5,915 checks, hair 2,202).
+
+**Joined with the five Dwarf men, on Linux.** 0 failures in guise (6,145 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, wire, departure, raising and stride. Looked at in renders: all five from the front, three-quarter, the side and behind, and the mirror with the painted face and with a new one. The beard row goes away when he is shaved. **Nothing tried on a Mac.**
+
+**The women's hair, joined, on Linux.** 0 failures in guise (18,654 checks), hair, traveler, voyage, content, select, accounts, sharing, leaks, stride, life, combat, route, replay and online. Shared failed once on "authority patrols away from players", which fails by chance now and then, and passed when run again. Looked at in renders: all 25 new pieces on new faces from the front and behind, four women in the mirror, and ten under a helm and a hood. A second round mended blotches on fair hair drawn back tight, the ribbon, the comb and the silver leaves. After it the same suites and hunt, settlement and respawn were run again, with 0 failures, shared among them. Nothing on a Mac.
+
+**The beards, second round, joined, on Linux.** Tight curls are new. Beards match the blackest hair, and the dark patch on the old Halfling's throat is gone. 0 failures in guise (10,988 checks), hair, traveler, voyage, content, select, accounts, sharing, leaks, life, online and shared. Looked at beside the hair on seven men, and in the mirror on three. Nothing on a Mac.
+
+**The ten Frosk and their crowns, joined, on Linux.** 0 failures in guise (10,683 checks), hair (2,145), traveler, voyage, content, select, accounts, sharing, life, online and shared. Looked at in renders: all ten from the front, three-quarter and side, every crown on every woman, the mirror, Plash and Rill. A look saved with the old painted head, or sent by a client, comes back with the first new face. Not looked at: a whole passage played through with them. Nothing on a Mac.
+
+**The beards, joined, on Linux.** 0 failures in guise (10,115 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, leaks and stride. Looked at in renders: all fourteen on eleven faces, front and side, in the palest and darkest skin, on the move and in the mirror. *Seen, and mended in the second round:* a dark patch on an old Halfling's throat under side whiskers, and beards a little greyer than the blackest hair. Nothing on a Mac.
+
+**A tenth number in every look, on Linux,** for what is worn in the hair. Nothing can be chosen there yet, and a look saved with nine still opens. 0 failures in guise, hair, content, voyage, online, shared, select, traveler, accounts, wire and replay.
+
+**Mouths and brows, on Linux.** The black speck at the mouth's corners is now a soft brown shadow, seen only very close up, on the other forty-five faces. Gone with it is a thin orange line between the lips in dark skins. Brows no longer keep an edge of the old skin when a new one is chosen. 0 failures in online, guise, hair, traveler, voyage, content and select. Compared before and after in rendered close-ups: mouths on four faces in their own and in the darkest skin, brows on five.
+
+**With the ten Minou, on Linux.** 0 failures in the same 34 suites. `shared` failed once with four suites running at a time: the players took 16 seconds to load and its server waits 17. Alone they took 9, and it passed. Then the mirror's single page for Minou: 0 failures in guise, voyage, hair and content. Seen in rendered stills: all ten from the front and turned, two in the mirror. **Nothing tried on a Mac.**
+
+**With `main` (0.59.2) merged in, on Linux.** Version 0.60.0, protocol 54, archive 16. 0 failures in 34 suites: group, respawn, online, shared, hunt, voyage, life, content, combat, traveler, stride, guise, raising, replay, select, sharing, route, settlement, departure, accounts, wire, hair, chunking, indoors, roofs, thunder, mayors_house, weather, system, night, outlook, character_studio, leaks and untraining. Then the Dwarf men's third round: 0 failures again in guise, hair, traveler, voyage, content and online. **Nothing tried on a Mac.**
+
+**The Dwarf men's second round, on Linux.** 0 failures in the same suites and in group: guise (6,161 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, wire, departure, raising, group and stride. Looked at in renders: all five from the front and three-quarter, Dour from the side, behind and in the mirror. Known: a dark speck at the corners of the mouth, very close up, softened for the Dwarf men in the third round and for the other forty-five faces after that. Left: a small torn corner of trim at the widest swing. **Nothing tried on a Mac.**
+
+**What a new face costs, measured on Linux only.** The first new face put on a body took 21 to 39 ms, and changing to another 4 to 6 ms, on the bodies tried. (Changing took 13 ms for an Elf until the mended piece of cloak was kept between faces.) That is processor time in this container, not a frame rate. With a new face a Dwarf woman has 21,500 to 23,100 triangles (20,838 as painted), a Human man 21,300 to 23,300 (20,031), and a Halfling fewer than before: 15,000 to 16,500 (about 19,400). One face adds about 0.6 MB to the download, so five for each of nine bodies come to roughly 27 MB. **For the Mac:** is there a hitch the first time a face is picked, or when a stranger with one walks into view?
+
+**One check in `tests/shared.gd` fails by chance,** here and on `main` alike: "authority patrols away from players". If the den lands somewhere hemmed in, the creature can't stray 3 metres in the ten seconds the check allows. That was 2 of 368 fresh worlds here and 1 of 231 on `main`. Run it again if you see it.
+
+**Another in `tests/online.gd` fails now and then:** "Sella greets", and the two checks after it. Seen once in five runs and twice in seven, on two branches, with other suites running. 20 more runs, up to seven at a time, all passed: the traveller reached her each time after about 1,405 of the 1,800 steps allowed. So the cause is not known. It might be too little time, or a creature near enough to stop a conversation. The test now prints where the traveller stood when it fails.
+
+**Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
 ## 0.59.1 · Keep running
 

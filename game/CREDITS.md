@@ -196,6 +196,42 @@ fourteen characters in game/art/painted are the project's own, made from its own
 sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
 machine. No third-party model or texture is included and no attribution is required.
 
+## Hair for the painted travellers
+
+The hair, crests, bald heads and their pictures in game/art/painted/hair are the project's
+own, made by tools/looks/hair*.py. Two shapes in them start from the MakeHuman base mesh:
+the curve of the skull under the hair, and one ear, reshaped for each people (the elves keep
+their painted ears).
+
+| Source | Author | Licence | Used for |
+| --- | --- | --- | --- |
+| [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
+
+## Worn in the hair
+
+The flowers, circlets, combs, ribbons, beads, leaves, discs and feathers in
+game/art/painted/ornaments, and their pictures, are the project's own, made by
+tools/looks/hair_ornaments.py from no photograph and nobody's model.
+
+## Beards
+
+The beards and their pictures in game/art/painted/beards are the project's own, painted and grown by
+tools/looks/beard_*.py from no photograph and no painting. They are fitted to the new faces below, and
+no part of a MakeHuman mesh is in them.
+
+### New faces · MakeHuman
+
+Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
+attribution. The heads in game/art/painted/faces begin from the hm08 base mesh and shape
+targets of MakeHuman (https://github.com/makehumancommunity/makehuman, commit a8bc2d54ff0a, Data
+Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md). Changes: reshaped
+into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
+triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
+after no real person.
+
+The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
+shape, hide, eyes and crowns are drawn by tools/looks/frosk_*.py.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

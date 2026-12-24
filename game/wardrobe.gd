@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Content = preload("res://content.gd")
+const Guise = preload("res://guise.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -45,6 +46,7 @@ static func chosen(id) -> bool:
 #   sex    "", "m" or "f", from the washroom
 #   people "", or human, elf, dwarf, halfling, zo, thoom, fen, from the mess
 #   rats   how many are dealt with
+#   guise  their colours and pattern, from the barber's mirror (0.60, guise.gd)
 const STAGES := ["wake","mess","barber","captain","rats","report","bunk","port"]
 const PEOPLES := ["human","elf","dwarf","halfling","zo","thoom","fen"]
 static var PASSAGE: Dictionary = Content.data("voyage")
@@ -58,13 +60,21 @@ var blade := "Sword"
 const BLADES := ["Sword","Dagger"]
 # Who a hooded game master is underneath.
 var under := ""
+# The colours and pattern chosen at the barber's mirror (0.60, guise.gd). Like
+# the body it is only a picture. It stays with them under a hood.
+var guise: Array = Guise.PLAIN.duplicate()
+
+# What others see of it.
+func shown_guise() -> Array:
+	return Guise.PLAIN if body==HOODED else guise
 
 static func embark() -> Dictionary:
-	return {"stage":0,"sex":"","people":"","rats":0}
+	return {"stage":0,"sex":"","people":"","rats":0,"guise":Guise.PLAIN.duplicate()}
 
 # A client's or a save's word for how far they have come, or nothing.
 static func passage(d) -> Dictionary:
-	if not d is Dictionary or d.size()!=4:
+	# Bookmarks from 0.58 say nothing of a guise.
+	if not d is Dictionary or d.size()!=(5 if d.has("guise") else 4):
 		return {}
 	for key in ["stage","rats"]:
 		if not (d.get(key) is float or d.get(key) is int) or d[key]!=floorf(d[key]):
@@ -76,17 +86,18 @@ static func passage(d) -> Dictionary:
 	# Nobody is further on than what they have chosen allows.
 	if (d.stage>=1 and d.sex=="") or (d.stage>=2 and d.people==""):
 		return {}
-	return {"stage":int(d.stage),"sex":d.sex,"people":d.people,"rats":int(d.rats)}
+	return {"stage":int(d.stage),"sex":d.sex,"people":d.people,"rats":int(d.rats),"guise":Guise.tidy(choice(d),d.get("guise"))}
 
 static func choice(v: Dictionary) -> String:
 	return v.people+"_"+v.sex if v.get("people","") and v.get("sex","") else ""
 
 # Down the gangway: who they chose to be, for good, with what the captain gave
 # them. The same for everyone, whatever a client says happened on the way.
-func land(as_body: String) -> bool:
+func land(as_body: String,as_guise = null) -> bool:
 	if voyage.is_empty() or not chosen(as_body):
 		return false
 	body = as_body
+	guise = Guise.tidy(as_body,as_guise)
 	under = ""
 	if not sailed:
 		blade = "Dagger"
@@ -101,7 +112,7 @@ func sail_again() -> bool:
 	if voyage:
 		return false
 	var now := under if chosen(under) else body if chosen(body) else PERSON
-	voyage = {"stage":STAGES.size()-1,"sex":now.right(1),"people":now.left(-2),"rats":RATS}
+	voyage = {"stage":STAGES.size()-1,"sex":now.right(1),"people":now.left(-2),"rats":RATS,"guise":Guise.tidy(now,guise)}
 	sailed = true
 	return true
 
@@ -786,6 +797,8 @@ func record() -> Dictionary:
 		data["sailed"] = true
 	if under:
 		data["under"] = under
+	if guise!=Guise.PLAIN:
+		data["guise"] = guise
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -843,7 +856,7 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
-	return {"body":body,"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
@@ -856,6 +869,7 @@ func restore_view(data: Dictionary):
 	stone = data.get("stone",false)
 	hood = data.get("hood",false)
 	body = body_of(data.get("body"))
+	guise = Guise.tidy(body,data.get("guise"))
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
 	worn = data.get("worn",worn).duplicate()
 	bag = data.get("bag",{}).duplicate()
@@ -905,6 +919,7 @@ func restore_record(data):
 	voyage = passage(data.get("voyage",{}))
 	sailed = data.get("sailed",false)
 	under = data.get("under","") if chosen(data.get("under")) else ""
+	guise = Guise.tidy(under if under else body,data.get("guise"))
 	worn = data.worn.duplicate()
 	bag = data.bag.duplicate()
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG

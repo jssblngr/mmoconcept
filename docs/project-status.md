@@ -1,6 +1,51 @@
-# The Clearing · POC 0.59.2
+# The Clearing · POC 0.60.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.60 · Plash's mirror · 24 December
+
+**Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
+
+**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+
+![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
+
+- **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
+- **Hair by picture.** Nine styles from cropped to long for each man with hair (seven for the Knott), and the one they came with. [Fourteen for each woman](art/looks/hair/README.md#the-womens-hair). Human, Elf, Dwarf and Halfling men have a tenth, thinning on top, for older faces. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk.
+- **[Worn in the hair](art/looks/hair/women-ornaments.jpg)**, by women with hair: seven for all, such as a poppy, a wreath, a circlet and beads, and one of its own for each people. The mirror shows those that go with the hair she has. All of it goes away under a hood.
+- **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. A beard can differ in colour from the hair.
+- **[Beards](art/looks/beards/README.md)** on the five new faces of the Human, Alder, Halfling, Knott and Dwarf men. Nine are shared, from clean-shaven to the collarbone, one of them in tight curls. [Six more](art/looks/beards/dwarves.jpg) belong to Dwarves alone and reach the belly or the belt. They [swing](art/looks/beards/moving.jpg) when you run. The server refuses a Dwarf's beard on anybody else.
+- **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Frosk** have 15 skins, eight kinds of markings and a colour for those. The women also choose a [crown](art/looks/faces/thoom_f-crowns.jpg) and its colour: pearls, tall horns, a brow fringe, short horns, curled horns, or none.
+- **Bare skin takes the colour everywhere it shows,** down to the Zo man's open collar and both Zo's shoulders.
+- **Heads.** Thoom men 86% of what they were, both Fen 122%.
+- **[Every colour on a face](art/looks/swatches.jpg),** with its name.
+- **The [Halflings' faces](art/looks/halflings-level.jpg) are level.**
+- **Saved, and seen by everyone online.** Travellers from before look exactly as they did.
+- **Fixed on the way.** After landing, the figure in the satchel stayed somebody else until the game was restarted.
+
+**Mac playtest route (about 6 minutes, solo).**
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to 0.59.
+1. In GitHub Desktop choose `main` and pull. It is a large update, about 140 MB. Open Godot, let the import finish and press **F5**.
+2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
+3. See Plash. Pick each new face, and look at the ones you like from the side. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
+4. Talk to her again and sit down once more. Then put the cloak back on, become a Minou or a Frosk, and go back to her.
+5. Choose long hair. On deck, run, stop and turn, and raise your hood (**H**). Look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
+
+**To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
+
+**[New faces](art/looks/faces/README.md) are in the mirror**: [seventy](art/looks/faces/all.jpg), five for every body. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight. The creator on seeing them: "you cooked, as the kids say!!" The Dwarf men and the Minou came after that.
+
+**To judge on the Mac.** Do they belong beside the painted people? Which of the seventy would you change? Is there a pause when one is picked, or a beard? Do Dour's orange plaits stand out enough from his orange tunic at play size? And should the painted Halfling faces still be offered?
+
+**The Dwarf man's new faces [arrive bearded](art/looks/beards/arrive.jpg),** each in another of the six. *Recommended, for the creator to change:* Dour the two plaits from the painting, Eager the door knocker, Canny white to the belt, Proud ring-bound, Jovial forked. With his painted face he keeps his painted beard. All five faces were worked over twice more on 24 December.
+
+**The Minou's ten** each bring a coat of their own, which gives way to whatever coat and pattern the player picks. The men have broad jaws, so that men and women can be told apart: the creator's request. A Minou has no hair to choose, so the mirror shows them everything on one page.
+
+**The Frosk are frogs now.** The Thoom became the **Frosk** ([decision](decisions.md#24-december--new-names-for-the-peoples)): [ten heads](art/looks/faces/README.md#the-frosk) of three kinds, common frog, bullfrog and horned frog. Gawky's eyes point two ways. The old painted head is set aside and shows nowhere in the game. A traveller saved with it gets the first new face. Plash is a Frosk of her own now, rosewater pink with pearls, and Rill in the mess is lagoon blue. Hands and feet are still the painted ones. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
+
+**Not in this step.** A barber ashore and villagers using the same colours come after the creator has looked.
+
+[Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
 
 ## Inside, the outside is hidden · 24 December
 
@@ -219,7 +264,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
 - **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
 - **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
-- **The barber takes your hood down.** Hair and skin are listed there as *To come*.
+- **The barber takes your hood down.** Hair and skin were listed there as *To come* until [0.60](#060--plashs-mirror--24-december).
 - **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
 - **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
 - **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.
