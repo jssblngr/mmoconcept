@@ -66,9 +66,13 @@ static func ranks(book) -> int:
 static func night_of(day: float) -> int:
 	return floori(day-.5)
 
+# As dark as the pool wants it. The keeper's night lines (voices.gd) go by it too.
+static func nightfall(hour: float) -> bool:
+	return Clock.dark(hour)>=POOL.dark
+
 # Any hour of a night that has a moon, risen yet or not.
 static func moonlit_night(hour: float,age: float) -> bool:
-	return Clock.period(hour)=="night" and Clock.phase(age)!="new moon"
+	return nightfall(hour) and Clock.phase(age)!="new moon"
 
 # Whether they come with empty hands: a torch or an ember is a light of its own.
 static func empty_handed(book) -> bool:

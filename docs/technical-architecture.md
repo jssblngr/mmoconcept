@@ -344,6 +344,8 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 
+**When it can’t.** `moonpool.gd dare` is the brightness of the eggs for somebody who stands still in the water on a right night with a light in the way. It goes out in the same byte as always. `Moonlight.nightfall` says when it is dark enough, for the pool and for Pip’s night lines ([voices.gd](../game/voices.gd)). For everybody else night begins at 21, as before.
+
 **Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.
 
 **Is it lit by moonlight?** `world.gd moonlit(place, storey)` on the server and `coast.gd moonlit` on a client both come down to `Moonlight.falls_on`. Whatever is one day only to show in it should ask there.
