@@ -128,7 +128,7 @@ def collared(name, p, c, s):
     lim = map_coordinates(room, [(g[:, 1] - low) / .003 - .5, (turn + 180) / 5 - .5], order=1, mode="grid-wrap") - .004
     lim = np.where(g[:, 1] > low + .308, .2, lim)
     # No shoulders behind or at the sides: a round neck goes down into the cloth. The open throat may widen.
-    lim = np.minimum(lim, thick * 1.06 + .15 * (1 - F.step(np.abs(turn), 45, 85)))
+    lim = np.minimum(lim, thick * H.trait(name, "slim", 1.06) + .15 * (1 - F.step(np.abs(turn), 45, 85)))
     soft = .008
     new = np.where(r > lim - soft, lim - soft * np.exp(-(r - lim + soft) / soft), r)
     g[:, [0, 2]] = [x, z] + d * (1 + (new / np.maximum(r, 1e-6) - 1) * under)[:, None]

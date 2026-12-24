@@ -11,7 +11,7 @@ BODY = dict(
     eyes=(.013, 1.0262, -.070),          # between the eyeballs, on the worked head
     neck=(.017, .005, .052),             # middle of the collar (x, z) and how thick the neck is, on the figure
     rest={"Chest": (0, .57867, .00215), "Head": (0, .93324, -.00424)},
-    cut=by_colour((.017, .005, .052), .927, .835),
+    cut=by_colour((.017, .005, .052), .927, .835, locks=.875),
     scraps=.84,
     tall=1.14,
 )
