@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -180,6 +180,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"teachers": return build_teachers(c,source,raw("residents",sources),raw("names",sources))
 		"routines": return build_routines(c,source,raw("residents",sources))
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
+		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -639,7 +640,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 # 0.61: the small things people in Pebblewick are missing (needs.gd).
 const NEED := ["thing","title","mutters","tell","give","thanks"]
 static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","each_day","question","nothing","done","late","residents"],"the file")
+	c.only(source,["about","each_day","question","nothing","done","late","residents","quiet"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var out := {"each_day":c.whole(source,"each_day","the file",1),"question":c.text(source,"question","the file"),"late":c.text(source,"late","the file"),"residents":{}}
@@ -699,6 +700,69 @@ static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictio
 						c.say('%s: "%s…" and "%s…" are said together and are too long. Keep them under %d letters.' % [at,line.left(16),slip.left(16),LINE+40])
 			made.needs.append(need)
 		out.residents[id] = made
+	# Somebody who is always missing something and never says so.
+	var q: Dictionary = c.group(source,"quiet","the file")
+	c.only(q,["resident","after","thing","title","from","ask","handed","give","thanks","sits","slips"],"quiet")
+	var quiet := {"after":c.whole(q,"after","quiet"),"sits":c.number(q,"sits","quiet",0,600),
+		"thanks":c.lines(q,"thanks","quiet",LINE,places),"slips":c.lines(q,"slips","quiet",LINE,places)}
+	for key in ["resident","thing","title","from","ask","handed","give"]:
+		quiet[key] = c.fill(c.text(q,key,"quiet"),places,"quiet")
+	for key in ["resident","from"]:
+		if residents is Dictionary and not known.has(quiet[key]):
+			c.say('quiet: "%s" is "%s", but there is no resident with this id.%s' % [key,quiet[key],c.guess(quiet[key],known.keys())])
+	if people.has(quiet.resident):
+		c.say('quiet: "%s" is also under residents. They can only be in one of the two.' % quiet.resident)
+	if quiet.thing in things:
+		c.say('quiet: "%s" is used twice. Give every thing an id of its own.' % quiet.thing)
+	for line in quiet.thanks:
+		for slip in quiet.slips:
+			if (line+" "+slip).length()>LINE+40:
+				c.say('quiet: "%s…" and "%s…" are said together and are too long. Keep them under %d letters.' % [line.left(16),slip.left(16),LINE+40])
+	out["quiet"] = quiet
+	return out
+
+# 0.61: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
+const CALLS := ["begin","cloud","clear","up","down","half","nearly","lit","cold","night"]
+static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var out := {"enough":c.whole(source,"enough","the file",1),"coal":[],"sella":{},"keeper":{}}
+	for key in ["done","helped","dulled"]:
+		out[key] = c.fill(c.text(source,key,"the file"),places,"the file")
+	if not source.get("coal") is Array or source.coal.size()!=out.enough+1:
+		c.say('"coal" should be a list with one entry more than "enough", which is %d.' % out.enough)
+	for i in source.coal.size() if source.get("coal") is Array else 0:
+		var where := "coal, step %d" % (i+1)
+		var step = source.coal[i]
+		if not step is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			step = {}
+		c.only(step,["title","feels"],where)
+		out.coal.append({"title":c.text(step,"title",where),"feels":c.fill(c.text(step,"feels",where),places,where)})
+	var sella: Dictionary = c.group(source,"sella","the file")
+	c.only(sella,["gives","waits","ready","spring","lit","terms"],"sella")
+	for key in ["gives","ready","spring","lit","terms"]:
+		out.sella[key] = c.fill(c.text(sella,key,"sella"),places,"sella")
+	out.sella["waits"] = c.lines(sella,"waits","sella",LINE,places)
+	if out.sella.waits.size()!=out.enough:
+		c.say('sella: "waits" should have %d lines, one for each step before the coal is awake.' % out.enough)
+	var keeper: Dictionary = c.group(source,"keeper","the file")
+	var said := ["warm","chilly","golden","how","told","ask","cold","night","cloud","busy","yes"]
+	c.only(keeper,said+["resident","calls"],"keeper")
+	for key in said+["resident"]:
+		out.keeper[key] = c.fill(c.text(keeper,key,"keeper"),places,"keeper")
+	if residents is Dictionary and not known.has(out.keeper.resident):
+		c.say('keeper: there is no resident "%s" in residents.json.%s' % [out.keeper.resident,c.guess(out.keeper.resident,known.keys())])
+	for group in [out.sella,out.keeper]:
+		for key in group:
+			if group[key] is String and group[key].length()>LINE+10:
+				c.say('"%s…" is too long to be read. Keep it under %d letters.' % [group[key].left(24),LINE])
+	var calls: Dictionary = c.group(keeper,"calls","keeper")
+	c.only(calls,CALLS,"keeper calls")
+	out.keeper["calls"] = {}
+	for key in CALLS:
+		out.keeper.calls[key] = c.lines(calls,key,"keeper calls",SPOKEN,places)
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An

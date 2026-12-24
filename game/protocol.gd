@@ -183,7 +183,9 @@ static func token(code: String) -> int:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, 21 bytes (put_beast) }, u8 piles { u32 serial, 2 × f32 },
 # the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
-# u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd).
+# u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd),
+# u8 whether the lighthouse's glass is at work, and if so { u8 strength, u16 glass, u16 gleam,
+# u16 how far the light has crept, u8 heat, u8 flash } (0.61, sunglass.gd state).
 # A row keeps the 34-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
@@ -243,7 +245,7 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_float(r[1].x)
 		s.put_float(r[1].y)
 		s.put_u8(roundi(fposmod(r[2].angle(),TAU)/TAU*256.0)%256)
-		s.put_u8(int(r[3])|int(r[4])<<1)
+		s.put_u8(int(r[3])|int(r[4])<<1|int(r.size()>5 and r[5])<<2)
 	var finds: Dictionary = frame[10] if frame.size()>10 else {}
 	s.put_u8(finds.size())
 	for n in finds:
@@ -251,6 +253,15 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u8(item_ids().find(finds[n][0]))
 		for k in [1,2,3]:
 			s.put_u8(finds[n][k])
+	var glass: Array = frame[12] if frame.size()>12 else []
+	s.put_u8(1 if glass.size()==6 else 0)
+	if glass.size()==6:
+		s.put_u8(roundi(clampf(glass[0],0,1)*255))
+		s.put_u16(roundi(fposmod(glass[1],360.0)*100))
+		s.put_u16(65535 if glass[2]<0 else roundi(fposmod(glass[2],360.0)*100))
+		s.put_u16(roundi(fposmod(glass[3],1.0)*65535))
+		s.put_u8(roundi(clampf(glass[4],0,1)*255))
+		s.put_u8(roundi(clampf(glass[5],0,1)*255))
 	return s.data_array
 
 # One creature in 21 bytes instead of 44 (0.56): more of them live near any
@@ -342,7 +353,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var look := Vector2.from_angle(s.get_u8()/256.0*TAU)
 		var marks := s.get_u8()
 		if n<ids.size():
-			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0])
+			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0,marks&4!=0])
 	var finds := {}
 	for i in s.get_u8():
 		var n := s.get_u32()
@@ -350,9 +361,14 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var told := [s.get_u8(),s.get_u8(),s.get_u8()]
 		if item<item_ids().size() and piles.has(n):
 			finds[n] = [item_ids()[item]]+told
+	var glass := []
+	if s.get_u8()==1:
+		glass = [s.get_u8()/255.0,s.get_u16()/100.0]
+		var gleam := s.get_u16()
+		glass.append_array([-1.0 if gleam==65535 else gleam/100.0,s.get_u16()/65535.0,s.get_u8()/255.0,s.get_u8()/255.0])
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown,glass]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:

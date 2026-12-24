@@ -163,7 +163,7 @@
 		"spring": {
 			"any": [
 				"Breathe out first. Everyone forgets that half.",
-				"I was listening to the pipe under the shrine. It was saying something rude, I think.",
+				"I was listening to the pipe under the porch. It was saying something rude, I think.",
 				"You have more left than you believe. You’re also spending it faster than you believe."
 			],
 			"dawn": [
@@ -182,6 +182,14 @@
 			"hurt": [
 				"You’re running on the bottom of the jug. Mend first. Learn after."
 			]
+		},
+		"keeper": {
+			"any": ["It’s a lighthouse. I expect somebody told you.", "Don’t mind the ladder. It isn’t doing anything today.", "I’ve been polishing. You can never have a lamp too clean. That’s all it is, a clean lamp.", "Was that you on the stairs, or was it the stairs?"],
+			"dawn": ["Up already? So am I. I’m always up for it. For no reason. I like mornings.", "I used to sleep without a blanket, you know. I’ve got four now. I’m not going back."],
+			"day": ["Lovely light today. I mean weather. Lovely weather.", "You’ve caught me at the busy time. Nothing’s happening. That’s what I’m busy with."],
+			"dusk": ["That’s my day done. Yes, I know. At a lighthouse. People do point it out.", "She’s nearly down. The evening, I mean."],
+			"night": ["It does the nights by itself. It’s very good at nights. I was asleep.", "The lamp? It lights when it’s dark. I’ve never asked it how."],
+			"hurt": ["You’re bleeding on the decoration. Sella’s across the bay, and she’s better at it than I am."]
 		},
 		"hospice": {
 			"any": [
@@ -1087,7 +1095,7 @@
 		},
 		"master": {
 			"Where are the specialists?": [
-				"Kest and Orla drill Fighters in the yard. Ena and Tovin keep Healers near the shrine. In the evening you’ll find most of them warm somewhere."
+				"Kest and Orla drill Fighters in the yard. Ena and Tovin keep Healers by {bellward}. In the evening you’ll find most of them warm somewhere."
 			]
 		},
 		"guard": {
@@ -1144,7 +1152,7 @@
 			]
 		},
 		"moonwright": {
-			"How do you grow a stone?": [
+			"How do you hatch a moon egg?": [
 				"You start with a small dark and keep it company. Salt helps. Singing helps, if it’s bad enough. One day it hums back."
 			]
 		},
@@ -1256,6 +1264,7 @@
 		"guard": ["Lamp. Gate. Lane.", "Who left that open?", "Heel, then toe."],
 		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
 		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
+		"keeper": ["It’s a lighthouse.", "Who left the door open? I did. It’s noon.", "Up at five for no reason at all.", "Four blankets. Four."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
 		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
 		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],

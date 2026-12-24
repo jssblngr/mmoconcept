@@ -42,6 +42,7 @@ class Life:
 	var leg := 0
 	var waiting := 0.0
 	var pause := 0.0
+	var seated := 0.0            # seconds left sitting down
 	var quiet := 20.0            # until they may next speak aloud unasked
 
 var motion
@@ -119,6 +120,19 @@ func turn_up(life: Life):
 	life.person.heading = face_at(life)
 	life.person.solid = false
 
+# Tovin, with a hot cup in his hands (needs.json quiet).
+func sit(id: String,seconds: float):
+	var life: Life = lives[id]
+	settle(life,life.person.place,life.person.heading)
+	life.person["seated"] = true
+	life.person.solid = true
+	life.seated = seconds
+	life.rest = maxf(life.rest,seconds+4.0)
+	seekers.erase(id)
+	if search and search.id==id:
+		search = null
+	solidify()
+
 func stay(life: Life) -> float:
 	var linger: Array = life.hours[life.hour_entry].linger if life.hour_entry>=0 else [60.0,120.0]
 	return rng.randf_range(linger[0],linger[1])
@@ -146,6 +160,10 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	var changed := false
 	for life in lives.values():
 		var person: Dictionary = life.person
+		if life.seated>0:
+			life.seated -= dt
+			if life.seated<=0:
+				person["seated"] = false
 		var nearest := INF
 		for p in people:
 			nearest = minf(nearest,p.distance_squared_to(person.place))

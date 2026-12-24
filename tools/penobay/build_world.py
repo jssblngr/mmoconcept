@@ -526,6 +526,7 @@ def populate_world(builders, land):
     high = land.elevation(lx, ln)
     prop("res://props/buildings/lighthouse.tscn", lx, ln, 0, 1.0, "Lighthouse", y=round(high+.18,2))
     marker("site", lx, ln, "LighthouseGlass", 0, {"site": "lighthouse", "part": "glass"})
+    marker("resident", lx-3.86, ln-.54, "Merrin", 0, {"resident": "keeper"})
     marker("region", lx, ln-12, "LighthouseRegion", 0, {"region": "lighthouse"})
     prop("res://props/village/bench.tscn", lx-9.6, ln+6.4, 130, 1.45, "LighthouseBench")
     prop("res://props/wood/log_stack.tscn", lx+8.0, ln+1.2, 88, 1.25, "LighthouseLogs")

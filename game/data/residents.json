@@ -71,6 +71,19 @@
 			"hello": "Vanguard trains Balance, recovery, aim, damage, dodge and Health together. Finish Bram’s Fitness first. Press L to train.",
 			"topics": {}
 		},
+		"keeper": {
+			"title": "Merrin  ·  Lighthouse keeper",
+			"cut": "loom",
+			"size": [0.98, 1.0, 0.98],
+			"look": {"body": "elf", "wool": "4d5a66", "hair": "efe3c2", "skin": "b06a44"},
+			"hello": "Mind your head. Mind the stairs. It’s a lighthouse, before you ask. Nobody asks. I like to have said it.",
+			"topics": {
+				"What’s it for?": "Boats. They come along at night, they see the light, and they don’t hit us. Nobody’s hit us yet. Tarn did once, but he was rowing backwards, and it was noon.",
+				"Can I go up?": "Everyone should. It’s a good many stairs, and there’s nothing at the top but everything. Hold on to the rail, and don’t lean on the glass. It’s looking at something.",
+				"What’s that line on the floor?": "That? Decoration. Very old. You can stand on it. Just don’t stand on it as though you meant something by it.",
+				"Where are you from?": "Along. Further along. We got up very early there, and we were very cheerful about it. Would you like some tea? There isn’t any. I’ll make some."
+			}
+		},
 		"spring": {
 			"title": "Ena  ·  Healer reserves",
 			"cut": "loom",
@@ -210,7 +223,7 @@
 			"topics": {}
 		},
 		"moonwright": {
-			"title": "Pip  ·  Moonstone grower",
+			"title": "Pip  ·  Moon egg keeper",
 			"cut": "loom",
 			"size": [
 				1.09,
@@ -225,7 +238,8 @@
 			},
 			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
 			"topics": {
-				"How do you grow a stone?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep."
+				"How do you hatch a moon egg?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep.",
+				"May I have one?": "Oh, they’re not ready. They used to go to anybody with a kind face, and that was a mistake. I don’t know yet what they’re for. They know. They’re not saying."
 			}
 		},
 		"holewatch": {
@@ -247,7 +261,7 @@
 			"cut": "loom",
 			"size": [0.95, 1.05, 0.95],
 			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
-			"hello": "I teach the walk of the shallows. Looking for a moonstone? Follow the lanterns north to Pip’s pool on the hill.",
+			"hello": "I teach the walk of the shallows. If you hear humming, that’s Pip, on the hill. Follow the lanterns north. Don’t hum back.",
 			"topics": {}
 		},
 		"unweaver": {

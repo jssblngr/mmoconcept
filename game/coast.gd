@@ -52,6 +52,8 @@ var burden := 0      # spaces in use when last looked at
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
+const Sunglass = preload("res://sunglass.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The lagoon (0.40): solo play runs it here; online the server sends it.
@@ -145,6 +147,7 @@ func _ready():
 	neighbors.populate(land,not serving)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
+	glass = Sunglass.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
@@ -512,7 +515,7 @@ func let_go():
 	if fight.archery:
 		fight.archery.release(fight)
 
-# Whatever the hands are at ends: a bow held up, a moonstone. The feet go on.
+# Whatever the hands are at ends: a bow held up, an ember. The feet go on.
 # Opening a page, picking something up and speaking to somebody come here and
 # not to stop(), so that nobody who is running is ever stopped by a key (0.59.1).
 func free_hands():
@@ -1030,6 +1033,7 @@ func _physics_process(dt: float):
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
 	tide(heading,dt)
+	shine(dt)
 	live(dt)
 	if fight.player.health>0 and not weather.bare:
 		weather.trails.walk("",motion.point,motion)
@@ -1117,12 +1121,59 @@ func settle_folk(rows: Array):
 		person.heading = r[2]
 		person.walking = r[3]
 		person.solid = r[4]
+		person["seated"] = r.size()>5 and r[5]
 		if r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
 	for id in Residents.PEOPLE:
 		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
 			Residents.PEOPLE[id].place = folk.AWAY
 			Residents.PEOPLE[id].walking = false
+
+# Solo: the glass on the lighthouse (0.61, sunglass.gd; world.gd shine does
+# the same on the server). The development helper can stand at it too.
+var glass
+func shine(dt: float):
+	if not glass.present():
+		return
+	var near := []
+	if fight.player.health>0 and motion.point.distance_to(glass.centre)<World.TOWER:
+		near.append(["you",motion.point,motion.storey,int(Coal.awake(book)) if Coal.carried(book) else -1])
+	if helper_at.is_finite() and helper_at.distance_to(glass.centre)<World.TOWER:
+		near.append(["helper",helper_at,helper_level,-1])
+	for event in glass.advance(dt,clock.hour,Sunglass.hidden(weather,glass.centre),near):
+		if event[0]=="call":
+			var lines: Array = Coal.DATA.keeper.calls[event[1]]
+			murmurs.say(Coal.DATA.keeper.resident,lines[randi()%lines.size()])
+		elif event[1]=="you":
+			if event[0]=="lit":
+				Coal.light(book)
+				persist()
+			else:
+				fight.log_event(Coal.DATA[event[0]])
+			refresh()
+	set_glass(glass.state() if glass.busy() else [])
+
+# A Healer's ember in the palm. In the hall of the lighthouse a Traveller's
+# coal is out as well, as warm as it is by now.
+func hold_out(anyhow:=false):
+	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
+	hero.warm_ember(1.0 if book.profession=="Healer" else coal_heat(motion.point))
+	if anyhow or hero.holding_stone()!=(book.stone or coal):
+		hero.show_stone(book.stone or coal)
+
+func in_the_hall(p: Vector2,level: int) -> bool:
+	return glass.present() and level==0 and p.distance_to(glass.centre)<Sunglass.HALL
+
+# The one in the light glows with what the glass has given it.
+func coal_heat(p: Vector2) -> float:
+	if lighthouse_view and lighthouse_view.glass_state.size()==6 and p.distance_to(lighthouse_view.centre+lighthouse_view.light_at())<1.6:
+		return lerpf(.10,.95,lighthouse_view.heat)
+	return .10
+
+# What the glass is doing, from the solo game or the server's snapshot.
+func set_glass(state: Array):
+	if lighthouse_view:
+		lighthouse_view.glass_state = state
 
 # Solo: the hero (and the development helper) at the lagoon.
 func tide(heading: Vector2,dt: float):
@@ -1270,6 +1321,8 @@ func present(travel: Vector2, dt: float):
 	hud.queue_redraw()
 	if waymark:
 		waymark.advance(dt)
+		if motion.point.distance_to(lighthouse_view.centre)<20:
+			hold_out()
 	if needs_view:
 		needs_view.advance(dt)
 	if dt>0:
@@ -1295,7 +1348,7 @@ func present(travel: Vector2, dt: float):
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
-		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Equip your moonstone to offer care"
+		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
@@ -1459,7 +1512,7 @@ func refresh():
 	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
-	hero.show_stone(book.stone)
+	hold_out(true)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)
 	hero.outfit_from(book)
@@ -1810,7 +1863,7 @@ func update_actions(dt: float):
 	mend.visible = stone.visible and book.stone
 	mend.text = "5 · Stop" if fight.care.self_active else "5 · Mend self"
 	mend.disabled = fight.player.health>=fight.player.vitality
-	stone.text = "Stow stone" if book.stone else "Equip moonstone"
+	stone.text = "Stow ember" if book.stone else "Hold ember"
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):
@@ -1865,7 +1918,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook()}
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -1899,6 +1952,10 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("turn"):
+		glass.ask("you")
+	if result.has("sits"):
+		folk.sit(id,result.sits)
 	apply_answer(result)
 	refresh()
 	persist()

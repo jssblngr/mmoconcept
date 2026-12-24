@@ -55,7 +55,17 @@ static func today(day: int) -> Dictionary:
 		_today[id] = need
 	return _today
 
+# What one of them is missing today, or nothing. Tovin always is.
+static func need_of(id: String,day: int) -> Dictionary:
+	return DATA.quiet if DATA.get("quiet",{}).get("resident","")==id else today(day).get(id,{})
+
+# How many times this traveller has been of use to anybody.
+static func kindness(book) -> int:
+	return book.slips.values().reduce(func(total,n): return total+n,0)
+
 static func need_by(thing: String) -> Array:
+	if DATA.get("quiet",{}).get("thing","")==thing:
+		return [DATA.quiet.resident,DATA.quiet]
 	for id in DATA.get("residents",{}):
 		for need in DATA.residents[id].needs:
 			if need.thing==thing:
@@ -161,6 +171,9 @@ static func offers(book,id: String,day: int) -> Array:
 		var need: Dictionary = all[other]
 		if need.get("from","")==id and book.errands.asked.get(other,-1)==day and not book.errands.held.has(need.thing) and not helped(book,other,day):
 			out.append([FETCH+other,need.ask])
+	var quiet: Dictionary = DATA.get("quiet",{})
+	if quiet.get("from","")==id and kindness(book)>=quiet.after and not book.errands.held.has(quiet.thing) and not helped(book,quiet.resident,day):
+		out.append([FETCH+quiet.resident,quiet.ask])
 	if DATA.get("residents",{}).has(id) and not holding:
 		out.append([ASK,DATA.question])
 	return out
@@ -181,11 +194,14 @@ static func reply(book,id: String,key: String,day: int,rng: RandomNumberGenerato
 		var need := open(book,id,day)
 		book.errands.held.erase(need.thing)
 		book.errands.helped[id] = day
-		return {"message":need.thanks[rng.randi()%need.thanks.size()]+" "+slip(book,id),"met":id}
+		var done := {"message":need.thanks[rng.randi()%need.thanks.size()]+" "+slip(book,id),"met":id}
+		if need.has("sits"):
+			done["sits"] = need.sits
+		return done
 	if key.begins_with(FETCH):
 		var other := key.trim_prefix(FETCH)
 		if offers(book,id,day).any(func(o): return o[0]==key):
-			var need: Dictionary = today(day)[other]
+			var need := need_of(other,day)
 			book.errands.held[need.thing] = day
 			return {"message":need.handed}
 	return {}
@@ -193,9 +209,9 @@ static func reply(book,id: String,key: String,day: int,rng: RandomNumberGenerato
 # The odd thing they let out about the lighthouse, a new one each time until
 # they have told them all.
 static func slip(book,id: String) -> String:
-	var lines: Array = DATA.residents[id].slips
+	var lines: Array = DATA.quiet.slips if id==DATA.quiet.resident else DATA.residents[id].slips
 	var told: int = book.slips.get(id,0)
-	book.slips[id] = (told+1)%(lines.size()*8)
+	book.slips[id] = mini(told+1,999)
 	return lines[told%lines.size()]
 
 # Said aloud to nobody by whoever is missing something, or an empty list.
@@ -215,9 +231,12 @@ static func on_their_mind(book,id: String,day: int,rng: RandomNumberGenerator) -
 static func settled(book,line: Array,day: int) -> bool:
 	return line[1] in mutters(line[0],day) and (helped(book,line[0],day) or holds(book,line[0]))
 
-# What is in a traveller's pocket, in words, for the satchel.
+# What is in a traveller's pocket, in words, for the satchel. The coal too.
 static func pocket(book) -> String:
 	var names: Array = book.errands.held.keys().map(func(thing): return need_by(thing)[1].title if need_by(thing) else "").filter(func(t): return t!="")
+	var coal: String = book.coal_title()
+	if coal:
+		names.append(coal)
 	if names.is_empty():
 		return ""
 	return "In your pocket: "+(names[0] if names.size()==1 else ", ".join(names.slice(0,-1))+" and "+names[-1])

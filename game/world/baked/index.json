@@ -24066,7 +24066,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "dcfd1837165b190f9ea20ead600245710a96870c012f114b464b0a9364d53658",
+	"digest": "82f7c87f3858ff1ce7fc8bd4b9401ce38aaf31698a28be29fcbd481c6cff0215",
 	"extent": [
 		384.0,
 		960.0,
@@ -25880,6 +25880,18 @@
 			"tile": [
 				28,
 				21
+			]
+		},
+		{
+			"at": [
+				1062.14,
+				4283.46
+			],
+			"name": "Merrin",
+			"resident": "keeper",
+			"tile": [
+				5,
+				22
 			]
 		},
 		{

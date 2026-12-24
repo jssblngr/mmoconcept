@@ -129,9 +129,14 @@ func animate(point: Vector2,dt: float):
 			var look: Vector2 = drawn[id].direction_to(point)
 			angle = -atan2(look.x,look.y) if distance<FACING else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
+		var sits: bool = person.get("seated",false)
+		if sits and not actor.acting and actor.painted:
+			preload("res://sitting.gd").new().begin(actor)
+		elif not sits and actor.acting:
+			actor.acting.rise()
 		state.mending = sella_glow if id=="care" else 0.0
 		actor.pose(walked[id],owed[id],state,false)
-		if still:
+		if still and not actor.acting:
 			var rig: Skeleton3D = actor.skeleton
 			var bone := rig.find_bone("Head")
 			var nod := .13*sin(clock*4) if distance<3 else .06*cos(clock+id.hash()%64)

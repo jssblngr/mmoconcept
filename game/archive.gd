@@ -122,14 +122,9 @@ func valid(d,items,subjects) -> bool:
 	# Hidden departure debt, from version 8. Missing means none owed.
 	if d.has("debt") and (not count(d.debt) or d.debt>1e6):
 		return false
-	# What they have fetched and for whom, and how warm their coal is (0.61).
-	# Missing means nothing yet. What they say is read with care (needs.gd read,
-	# coal.gd), so a spoiled one never loses the traveller.
-	for key in ["errands","slips"]:
-		if d.has(key) and not d[key] is Dictionary:
-			return false
-	if d.has("coal") and not d.coal is Array:
-		return false
+	# What they have fetched and for whom, and how warm their coal is (0.61),
+	# are read with care instead (wardrobe.gd restore_record): a spoiled pocket
+	# empties itself and never loses the traveller.
 	# Untraining, from version 10: times unpicked and the standing kept.
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false

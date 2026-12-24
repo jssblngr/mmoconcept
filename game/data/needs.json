@@ -1,5 +1,5 @@
 {
-	"about": "The small things people in Pebblewick are missing (0.61, needs.gd). Every day of the world a lot is drawn, the same for everybody: each_day of the people below are each missing one thing. Nobody is told. They mutter about it, or say so when asked the question. Bring them the thing for a word of thanks. Under residents each person has slips, odd things they let out about the lighthouse once you have helped them, told in this order and then again from the start, and needs, the things they can be missing. A need has: thing, an internal id used only once in this file (leave it as it is); title, what the satchel calls it; mutters, said aloud to nobody and to you when you come by (80 letters at most); tell, what they answer when asked; give, what you say as you hand it over; and thanks. Then either it lies somewhere: places, each [metres east, metres north, \"what they say about where\"], one of them drawn by lot; look, its shape, one of the LOOKS in content.gd; color; and found, the line in the log as you pick it up. Or somebody else has it: from, their id; ask, what you say to them once you know; and handed, what they answer. Tovin isn’t in here on purpose: he never asks (see docs/teachers.md). No numbers anywhere: players are never told how many.",
+	"about": "The small things people in Pebblewick are missing (0.61, needs.gd). Every day of the world a lot is drawn, the same for everybody: each_day of the people below are each missing one thing. Nobody is told. They mutter about it, or say so when asked the question. Bring them the thing for a word of thanks. Under residents each person has slips, odd things they let out about the lighthouse once you have helped them, told in this order and then again from the start, and needs, the things they can be missing. A need has: thing, an internal id used only once in this file (leave it as it is); title, what the satchel calls it; mutters, said aloud to nobody and to you when you come by (80 letters at most); tell, what they answer when asked; give, what you say as you hand it over; and thanks. Then either it lies somewhere: places, each [metres east, metres north, \"what they say about where\"], one of them drawn by lot; look, its shape, one of the LOOKS in content.gd; color; and found, the line in the log as you pick it up. Or somebody else has it: from, their id; ask, what you say to them once you know; and handed, what they answer. quiet is Tovin, who never says that he needs anything: once you have helped people as many times as after says, somebody else (from) thinks of him, on any day; sits is how many seconds he sits down for. No numbers anywhere: players are never told how many.",
 	"each_day": 8,
 	"question": "Are you missing anything?",
 	"nothing": ["Not a thing. I’ve counted. Ask me tomorrow, I’m sure to have lost something by then.", "No. It’s all here. It’s making me nervous.", "Nothing today. I keep checking my pockets anyway.", "Me? No. You could ask somebody who puts things down."],
@@ -104,5 +104,16 @@
 				{"thing": "sailcloth", "title": "a square of sailcloth", "mutters": ["I’ve nothing to draw on but me.", "Look at my arm. That’s all of South Beach."], "tell": "Something to draw on. Tarn keeps me the offcuts from his sails. I’ve started on my arm and I’m nearly at the elbow.", "from": "quay", "ask": "Do you have an offcut for Ula?", "handed": "I saved her a good one. It’s only been in the sea twice. Tell her that’s the front.", "give": "Tarn sent you an offcut", "thanks": ["Oh, that’s lovely, it’s already got fog on it. Hold my arm still while I copy it over."]}
 			]
 		}
+	},
+	"quiet": {
+		"resident": "hospice", "after": 4,
+		"thing": "hotcup", "title": "a hot cup for Tovin",
+		"from": "host",
+		"ask": "Has anybody brought Tovin anything?",
+		"handed": "Tovin? He’d never say. Here, it’s hot. Put it in his hand. If you put it down beside him, he’ll only wash it.",
+		"give": "Sit down. This is yours",
+		"thanks": ["Who is it for? Oh. For— well. Just for a minute, then. It’s still hot. I’d forgotten they come hot."],
+		"sits": 75,
+		"slips": ["Healers went up there poorly and came down singing. It wasn’t the stairs.", "I fold a sheet for the lighthouse every week. It comes back warm. I’ve never said anything."]
 	}
 }

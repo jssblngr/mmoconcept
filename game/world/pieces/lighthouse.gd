@@ -621,7 +621,7 @@ func shelf(a: float,r: float,y: float,long: float,tone:=OAK_):
 # let into it. Nobody remembers what for.
 func hall(y: float,r: float):
 	flat(2.12,r+.02,y+.006,0,360,FLAG.darkened(.12),FLAGS,1.0,7.5)
-	flat(0,2.12,y+.012,0,360,Color("d9cdb2"),PLAIN,1.0,7.5,.03)
+	flat(0,2.12,y+.012,0,360,Color("9d8f74"),PLAIN,1.0,7.5,.03)
 	hoop(2.06,2.14,y,y+.022,BRASS_,METAL,0,360,7.5,.08)
 	var last := Vector3.INF
 	for i in 49:

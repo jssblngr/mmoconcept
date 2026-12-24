@@ -582,7 +582,9 @@
 		{"name":"Meadow5_22m","creature":"hare","count":3,"at":[1117.5,4354.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Beach5_22u","creature":"piper","count":7,"at":[1046.5,4409.5],"variant":"shore_piper"}
 	],
-	"residents": [],
+	"residents": [
+		{"name":"Merrin","resident":"keeper","at":[1062.14,4283.46]}
+	],
 	"regions": [
 		{"name":"LighthouseRegion","region":"lighthouse","at":[1066.0,4272.0]}
 	],
