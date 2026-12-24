@@ -263,30 +263,56 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 1. **The lock goes.** Nobody is stuck with what they first chose.
 2. **Nothing you trained lies idle.** Training with a pure healer pulls some of your old fighting ranks over and turns them into healing, and the other way round. So it feels as if you were learning faster, but you are only shifting. Old ranks that do nothing would still make creatures judge you as stronger than you are.
 3. **Some trainers pull harder than others.** It is the same for all three: a fighter may later give their life to scholarship.
-4. **It takes long,** above all for somebody highly trained. *Example:* a fighter of 1,000 ranks would have to earn 750 healing ranks to bring everything over.
-5. **Untraining is the short cut,** and costs ranks.
-6. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
-7. **A new healer is fairly limited,** above all with somebody who has trained their Health.
+4. **Every lesson from the purest healer gives a whole healing rank, and a bit more,** because you forget some fighting and it goes into your healing. It takes long, above all for somebody highly trained. *Example:* a fighter of 1,000 ranks would have to earn 750 healing ranks to bring everything over.
+5. **The middle is hard.** Every healing rank makes you a worse fighter, and you are still a poor healer. Creatures judge you by all your ranks, as if they lay at one end, so it gets no easier to learn.
+6. **Untraining is the short cut,** and costs ranks.
+7. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
+8. **A new healer is fairly limited,** above all with somebody who has trained their Health.
 
 ### Proposals
 
 ![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every lesson brings one and a half times its own worth across from the far sides. It takes from what lies furthest from that trainer first.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
 
-**The numbers.** The creator's three quarters holds at every size:
+**The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
 
-| Fighting ranks | Healing ranks to earn | Time, at five hours a week | You end as a healer of | Ommet, on the spot |
-| ---: | ---: | --- | ---: | ---: |
-| 100 | 75 | 2 hours, an evening | 118 | 76 |
-| 300 | 225 | 15 hours, three weeks | 354 | 228 |
-| 600 | 450 | 61 hours, three months | 708 | 458 |
-| 1,000 | 750 | 172 hours, eight months | 1,180 | 763 |
+| Healing lessons | Fighting | Healing |
+| ---: | ---: | ---: |
+| 0 | 10 | 0 |
+| 1 | 8.67 | 2.33 |
+| 2 | 7.33 | 4.67 |
+| 3 | 6 | 7 |
+| 5 | 3.33 | 11.67 |
+| 8 | 0 | 15.3 |
 
-- **About 1,180 and not 1,750.** What moves has to be the experience, not the count of ranks, because a rank costs more the higher you are in a skill. 1,750 healing ranks are worth 2.2 times everything that person ever earned. If ranks moved one for one, the quickest way to become a healer would be to become a fighter first.
-- **Walking beats Ommet by about a tenth** in the end, and he is there at once. After the same 172 hours his way gives 1,067.
+**One and a third, not three quarters.** The creator's two examples use different rates. 9.25 and 1.75 after the first lesson means three quarters of a rank for each one earned. A fighter of 1,000 would then have to earn 1,333, in about 890 hours. 750 for 1,000 means one and a third.
 
-**The first ten ranks of a skill stay yours.** Otherwise somebody with 40 healing ranks who goes to a Mauler has lost them all in half an hour. You never forget how to hold a bandage, or how to make a fist.
+| Fighting ranks | Healing ranks to earn | Time | At five hours a week | You end as a healer of | Ommet, on the spot |
+| ---: | ---: | ---: | --- | ---: | ---: |
+| 100 | 75 | 5 h | a week | 144 | 76 |
+| 300 | 225 | 34 h | seven weeks | 432 | 229 |
+| 600 | 450 | 134 h | half a year | 863 | 458 |
+| 1,000 | 750 | 382 h | a year and a half | 1,438 | 764 |
+
+**The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
+
+**The middle, for the fighter of 1,000**
+
+| Hours of healing lessons | Fighting | Healing | Had you stayed one thing: a fighter of, or a healer of | Creatures judge you like a fighter of |
+| ---: | ---: | ---: | --- | ---: |
+| 0 | 1,000 | 0 | 1,000 or 913 | 1,000 |
+| 10 | 844 | 273 | 1,019 or 931 | 1,039 |
+| 50 | 650 | 613 | 1,093 or 998 | 1,088 |
+| 100 | 504 | 868 | 1,178 or 1,076 | 1,124 |
+| 200 | 297 | 1,186 | 1,333 or 1,217 | 1,144 |
+| 382 | 0 | 1,438 | 1,575 or 1,438 | 1,028 |
+
+After 50 hours you fight like somebody of 650, heal like somebody of 613, and creatures treat you as somebody of nearly 1,100. That is the hard middle the creator wants.
+
+**The dial.** At two ranks for each one earned, the fighter of 1,000 needs 221 hours and ends at 1,245. At three, 133 hours and 1,124. Whatever the rate, nobody ends ahead.
+
+**Dabbling costs.** A Mauler of 300 with 40 healing ranks keeps some of them through about 30 lessons, four or five hours of hunting. No ranks need to be safe from the pull, as was suggested earlier.
 
 **Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson.
 
@@ -305,7 +331,7 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 **What the map shows.** Hardly anyone stands between the corners today: only Bram is in the middle, and Hale alone between Earth and Sun. Somebody who wants to be both can only stay both by training with people who stand between. So the healer with a bow exists on the day there is a trainer for it, and how many of those there are decides how many mixed characters there will be.
 
-**Turned down on the way:** ranks that fade when you lean the other way. Moving them is better, since nothing lies idle.
+**Turned down on the way:** ranks that fade when you lean the other way. Moving them is better, since nothing lies idle. Also moving only the experience: a fighter of 1,000 would have had 282 healing ranks after ten hours, and lost only 30 fighting ones.
 
 Figures use today's rank costs, six fighting skills and five healing ones, and the hours in [the projection](economy.md#ranks-over-years-of-play) for a regular three. The places on the map are a first guess.
 
