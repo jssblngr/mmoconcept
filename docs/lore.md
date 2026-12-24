@@ -86,7 +86,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 | | **Spring** | | | |
 | 1 | **The Bear** | Earth | Lay down all winter to pay the Earth back, and then got up. The Earth says it doesn't count if you get up. | Tam: "She stood up, so I sat down, and we both felt better." Dov's bear "with a scar and a name" |
 | 2 | **The Swallow** | Sun | Borrows a summer and brings it back every year, on the day. Then asks for another. | Ula's stitched tails, "so the swallows know you're kin". Aldous's bridge |
-| 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The lagoon that never listened to one person. Ula went alone "and stood there like a post" |
+| 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The two flat stones on the lagoon's shore. Ula: "They did something once, if two people agreed on it. Nobody's agreed on it in years." |
 | | **Summer** | | | |
 | 4 | **The Queen** | Earth | Borrowed one body, then ten thousand more, and has paid for none of them. | The Redjaw Queen. Corrie counts what comes out |
 | 5 | **The Late Arrow** | Sun | Shot straight up at noon on the longest day, to ask for a little more. It hasn't come down. | Linnet, of Gerald: "none is ever lost, only late" |
@@ -720,6 +720,12 @@ On his way back to the pier it's the same, the other way round.
 - *The Moon:* "I didn't hear you cross. I always hear people cross." · "All these years, and you're the first I've had to count twice."
 
 **The name.** The first to say it doesn't make anything of it. Marra: "Move up, there's a Mauler wants to sit." Then, a while later and somewhere else, Aldous: "Morning, Mauler. ... That's what they said. Isn't it?" The trainer last, and only if asked: "Is that what they're calling you? I didn't tell them."
+
+**The way to Pip,** by the creator's word on 24 December. "There's some faint rocks under the water creating a path to Pip, but only when there's some moonlight. You can't cross the water there during the day, and you can't cross during a new moon. The rocks remain faint, even during a full moon, but are visible for exploring players." So the Moon lends the way as well, and takes it back every morning. The two flat stones on the shore no longer do anything. They stay, because they're older than whoever forgot what they were for.
+- *In the pool* you glow for a few minutes, and may get in again when it has worn off. Players may joke that it's radioactive. That's fine.
+- *The first nine ranks* with Pip only make it last longer, five minutes at most. "The first who train this may think that's all it does." At the tenth it's yours.
+- *Proposed:* on a night without a moon, somebody's own moonlight shows the rocks and carries whoever walks in it.
+- Ula: "I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again."
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
