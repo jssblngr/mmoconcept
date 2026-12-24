@@ -10,7 +10,7 @@ After seeing snow on the tavern's tables: "Fix the snow falling inside buildings
 
 Then: "what if rain added some random mud puddles in some places? also lightning flashes and thunder for some summer storm systems?"
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.1 from `main`, *Keep running* included. An earlier build of this branch was also called 0.59.1; it is not the one on `main`. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
+**On `main` for playtest** since 24 December, at the creator's word. How it plays on the Mac has not been reported yet. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
 
 | First steps on deck | The end of the day |
 | --- | --- |
@@ -62,7 +62,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 **The taverns** are as before: a few steps of street show at each door, daylight falls in at the dormers, and the hearth and candles burn for whoever is inside.
 
 **Mac playtest route (about 20 minutes, solo).** **F3** shows position and frame rate.
-1. In GitHub Desktop fetch, then choose the branch `claude/gifted-keller-m4knbi`. Open Godot, let the import finish and press **F5**.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
 2. **The mayor's house** at (1424, 3982). Walk in from the south, go down to the cellar, then up to the study. Does the house still seem to move?
 3. Press **N** to sail again. It doesn't touch your purse. Play it through from the bunk, or press **N** aboard to skip to the next part.
 4. Below deck: can you tell you're at sea before you've seen it?

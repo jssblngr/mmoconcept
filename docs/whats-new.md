@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.59.2 · Indoors, puddles and thunder · 24 December 2026
+
+![Rain on the farm road, sun after it, and lightning by night outside and in the tavern](art/indoors/thunder.jpg)
+
+- **Go in, and the street is gone.** The taverns and the mayor's house close round you, lit by their own windows, hearths and candles. A few steps of street still show at the door.
+- **The mayor's cellar holds still.** The garden used to show around it, which made the house seem to slide.
+- **The Marigold keeps the sea for the deck.** New travelers first see it when they climb the stair, and watch the sunset with the captain before bed. They land at whatever hour it is in the world.
+- **Rain and snow stop at a roof,** a tent or a market stall as much as a house. Torches stay lit there.
+- **Rain leaves puddles.** They splash, and they don't slow you.
+- **Some summer storms bring thunder.** Everyone sees the same lightning, and it hurts nobody. **System → Lightning flashes** turns the flashes off.
+
 ## 0.59.1 · Keep running · 24 December 2026
 
 - **No key stops you any more.** Open your satchel, pick something up, change the camera or speak to somebody, and you run on. A click or **Esc** stops you.
