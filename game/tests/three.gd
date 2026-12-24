@@ -145,7 +145,7 @@ func window():
 	scene.motion.ensure_at(scene.motion.point)
 	scene.update_actions(.1)
 	check("Three" in scene.action.text,"a prompt: "+scene.action.text)
-	var actor = scene.neighbors.actors[WHO]
+	var actor = scene.neighbors.somebody(WHO)
 	scene.neighbors.animate(scene.motion.point,1.0/60)
 	var rig: Skeleton3D = actor.skeleton
 	var hips := rig.find_bone("Hips")

@@ -143,8 +143,8 @@ func light():
 	check(not house.roofing.visible and not house.shafts.visible and not house.curtain.visible,"and nothing left over")
 
 func others():
-	var orris = scene.neighbors.actors.values()[0]
-	var id = scene.neighbors.actors.keys()[0]
+	var id := "host"
+	var orris = scene.neighbors.somebody(id)
 	var person: Dictionary = scene.neighbors.Residents.PEOPLE[id]
 	var home: Vector2 = person.place
 	var seen := func(at: Vector2,from: Vector2) -> bool:

@@ -125,7 +125,7 @@ func mount():
 	tree.tree_root = graph
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
-	if painted:
+	if painted and not bare:
 		colour_in()
 		for item in held:
 			carry(held[item],item)
@@ -676,6 +676,9 @@ func play(look: Dictionary):
 	garb = look.cloth
 	if painted and skeleton:
 		colour_in()
+
+# For whoever makes somebody a part at a time (neighbors.gd): only the body for now.
+var bare := false
 
 func colour_in():
 	if garb:

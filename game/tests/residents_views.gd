@@ -72,6 +72,7 @@ func run():
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)
 		scene.stream.update(at,false)
+		scene.neighbors.everybody(at)
 		scene.sync_view()
 		scene.vista.update(at,10.0)
 		scene.vista.update(at,10.0)

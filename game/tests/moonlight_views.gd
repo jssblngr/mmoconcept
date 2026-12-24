@@ -162,5 +162,6 @@ func settle(scene,at: Vector2,hour: float,moon: float):
 		scene.lamps.advance(hour,scene.hero.position,3.0)
 	for i in 30:
 		scene.hero.pose(Vector2.ZERO,.05,scene.fight.player)
+	scene.neighbors.everybody(at)
 	scene.neighbors.animate(at,.1)
 	scene.hero.reset_physics_interpolation()

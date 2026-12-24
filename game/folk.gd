@@ -61,7 +61,7 @@ class Life:
 	var pause := 0.0
 	var seated := 0.0            # seconds left sitting down
 	var quiet := 20.0            # until they may next speak aloud unasked
-	var left := -INF             # when the last person near enough to matter went (since)
+	var left := 0.0              # when the last person near enough to matter went (since)
 	var recent := []             # what they last muttered (voices.gd aside)
 	var goal := Vector2.INF      # where in the end, for one who strays
 	var stroll := 0.0            # seconds of walking until they next stop for no reason
@@ -169,7 +169,7 @@ func start(hour: float):
 	late.clear()
 	for life in lives.values():
 		life.hour_entry = entry(life,hour)
-		life.left = -INF
+		life.left = since
 		turn_up(life)
 		if life.hours.size()>1:
 			for part in life.hours:

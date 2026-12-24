@@ -4,6 +4,7 @@ const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 const Kit = preload("res://kit.gd")
 const Headgear = preload("res://headgear.gd")
+const Garb = preload("res://garb.gd")
 var sella_glow := 0.0
 var dark := 0.0         # coast.gd: 0 by day, 1 at night
 var actors := {}
@@ -70,32 +71,168 @@ static func head_mirror(actor):
 		disc.height = part[1]
 		actor.ornament(disc,Vector3(.024,.016,-skull[4]-.030+part[3]),Vector3.ONE,part[2],seat).rotation = Vector3(-1.40,0,.20)
 
+# Nobody has a figure until a traveller comes near, so that a world of thousands costs no
+# more than the few dozen who are about (tests/crowd.gd). First their files are read, on
+# the other core. Then they are put together out of sight, a part at a time, in frames with
+# time for it, and long before they can be seen.
+const READ := 80.0       # metres
+const MAKE := 60.0
+const GONE := 100.0      # and here they are put away again
+const LATE := 32.0       # somebody this near can't wait for a quiet frame. That is after a jump,
+const RUSH := 8000       # and may cost this many microseconds of a frame until everybody is there
+const GLANCE := 15       # frames between two looks round
+var stream               # world/stream.gd, or null where there are no tiles
+var _at := Vector2.INF   # where the traveller is
+var _looked := Vector2.INF
+var _glance := 0
+var _unread := []        # whose files are still to be asked for, and
+var _wanted := []        # who is to be made, the nearest first
+var _asked := {}         # id -> files being read
+var _kept := {}          # id -> what was read, for as long as they have a figure
+var _half := {}          # id -> a figure not finished yet
+
 # visuals is false on the server, where residents are pure data. Whoever
 # stands in the way is in motion.bodies, never in the land's collision.
 func populate(land,visuals:=true):
-	if not visuals:
+	set_process(visuals)
+	if visuals:
+		ground = land
+		process_priority = 5          # after the tiles have had their turn in a frame
+
+func _process(_dt: float):
+	if not _at.is_finite():
 		return
-	ground = land
-	for id in Residents.PEOPLE:
-		var person = Residents.PEOPLE[id]
-		var p: Vector2 = person.place
-		var actor := Traveler.new()
-		likeness(actor,id)
-		add_child(actor)
-		figure(actor,id)
-		actor.position = land.at(p.x,p.y)
-		actor.rotation.y = PI
-		actor.time = p.x
-		actors[id] = actor
-		drawn[id] = p
-		last[id] = p
-		since[id] = 0.0
-		walked[id] = Vector2.ZERO
-		owed[id] = 0.0
+	_glance -= 1
+	if _glance<=0 or _at.distance_squared_to(_looked)>9.0:
+		look_round()
+	if _unread and not (stream and stream.busy()):
+		ask(_unread.pop_front())
+	var began := Time.get_ticks_usec()
+	while _wanted:
+		var id := ""
+		for other in _wanted.slice(0,4):
+			if is_read(other):
+				id = other
+				break
+		if id=="":
+			return
+		var late: bool = is_late(id)
+		if not late and stream and stream.busy():
+			return
+		more(id)
+		if not late or Time.get_ticks_usec()-began>RUSH:
+			return
+
+func is_late(id: String) -> bool:
+	var place: Vector2 = Residents.PEOPLE[id].place
+	return _at.distance_to(place)<LATE and not (stream and stream.hides(place))
+
+# Who is about, and who no longer is.
+func look_round():
+	_glance = GLANCE
+	_looked = _at
+	var far := {}
+	var places := [_at]
+	if stream and stream.map:
+		places += stream.map.beyond_seams(_at,LATE)
+	for there in places:
+		for id in Residents.near(there,READ):
+			far[id] = minf(far.get(id,INF),there.distance_to(Residents.PEOPLE[id].place))
+	_wanted = far.keys().filter(func(id): return not actors.has(id))
+	# Whoever is begun is finished first.
+	_wanted.sort_custom(func(a,b): return far[a]-(READ if _half.has(a) else 0.0)<far[b]-(READ if _half.has(b) else 0.0))
+	_unread = _wanted.filter(func(id): return not _asked.has(id) and not _kept.has(id))
+	_wanted = _wanted.filter(func(id): return far[id]<MAKE or _half.has(id))
+	for id in actors.keys()+_half.keys()+_asked.keys():
+		if not far.has(id) and _at.distance_to(Residents.PEOPLE[id].place)>GONE:
+			put_away(id)
+
+func ask(id: String):
+	if _asked.has(id) or _kept.has(id):
+		return
+	_asked[id] = Garb.files(Residents.PEOPLE[id].look)
+	for path in _asked[id]:
+		ResourceLoader.load_threaded_request(path)
+
+func is_read(id: String) -> bool:
+	return _kept.has(id) or _asked.has(id) and _asked[id].all(func(path): return ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_IN_PROGRESS)
+
+# One more part of somebody: the body, then how they look, then what they hold.
+func more(id: String):
+	if not _half.has(id):
+		if not _kept.has(id):
+			ask(id)
+			_kept[id] = _asked[id].map(func(path): return ResourceLoader.load_threaded_get(path))
+			_asked.erase(id)
+		var body := Traveler.new()
+		likeness(body,id)
+		body.bare = true
+		body.visible = false
+		add_child(body)
+		_half[id] = body
+		return
+	var actor = _half[id]
+	if actor.bare:
+		actor.bare = false
+		actor.colour_in()
+		return
+	_half.erase(id)
+	_wanted.erase(id)
+	figure(actor,id)
+	var p: Vector2 = Residents.PEOPLE[id].place
+	actor.position = ground.at(p.x,p.y)
+	actor.rotation.y = PI
+	actor.time = p.x
+	actors[id] = actor
+	drawn[id] = p
+	last[id] = p
+	since[id] = 0.0
+	walked[id] = Vector2.ZERO
+	owed[id] = 0.0
+
+# Their figure now, whatever it costs.
+func somebody(id: String):
+	while not actors.has(id):
+		more(id)
+	return actors[id]
+
+# Everybody who can be seen from here, one after another, for behind the loading screen
+# (splash.gd).
+func missing(p: Vector2) -> Array:
+	return Residents.near(p,LATE).filter(func(id): return not actors.has(id))
+
+# All of them at once, for tests and pictures.
+func everybody(p: Vector2):
+	for id in missing(p):
+		somebody(id)
+
+func put_away(id: String):
+	for path in _asked.get(id,[]):
+		# Not while it is still being read, or this would wait for it.
+		if ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+	for path in _asked.get(id,[]):
+		ResourceLoader.load_threaded_get(path)
+	_asked.erase(id)
+	var actor = actors.get(id,_half.get(id))
+	if actor:
+		actor.queue_free()
+	_kept.erase(id)
+	for list in [actors,_half,drawn,last,since,walked,owed]:
+		list.erase(id)
+	few.erase(id)
+
+func _exit_tree():
+	for id in _asked:
+		for path in _asked[id]:
+			ResourceLoader.load_threaded_get(path)
+	_asked.clear()
 
 # Called every step. Walkers are posed every other step and the rest every
 # third, which reads the same and costs half as much.
-func animate(point: Vector2,dt: float,stream: Node=null):
+func animate(point: Vector2,dt: float,tiles: Node=null):
+	_at = point
+	stream = tiles
 	clock += dt
 	beat += 1
 	if beat%12==1:

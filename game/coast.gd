@@ -623,7 +623,7 @@ func _unhandled_input(event):
 					return
 				var id := "" if stage.at_it else nearby_resident()
 				if not typing and id and fight.player.health>0:
-					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
+					var target: Vector2 = camera.unproject_position(neighbors.somebody(id).position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
 						# A click always ends a run, on somebody or not. E does not.
 						stop()

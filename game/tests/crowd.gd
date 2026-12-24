@@ -1,63 +1,249 @@
-# Cost of a crowd of dressed travellers at play zoom. Run with a display after import:
-#   godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd.gd
-# The crowd alternates human and elf unless told who stands in it:
-#   ... -s tests/crowd.gd -- who=human_m,elf_f,halfling_m,halfling_f
-# Prints draw calls, primitives and mean frame time for 24 actors walking in place.
 extends SceneTree
 
-const CUTS := ["ember","fern","dusk","tide",""]
-const SHIRTS := ["flax","white","rust"]
+# An empty place costs nothing (0.68). The creator: "we should keep that in mind as
+# this world grows exponentially." So here it has grown a good deal already.
+const Residents = preload("res://residents.gd")
+const Neighbors = preload("res://neighbors.gd")
+const Traveler = preload("res://traveler.gd")
+const Folk = preload("res://folk.gd")
+const Garb = preload("res://garb.gd")
+const Firsts = preload("res://firsts.gd")
+const Motion = preload("res://motion.gd")
+const Clock = preload("res://clock.gd")
+const World = preload("res://world.gd")
+const MANY := 5000
+var HERE: Vector2 = Residents.PEOPLE.care.home      # by the font in Pebblewick
+const RUN := 9.0                       # m/s, faster than anybody
+var checks := 0
+var failures := 0
+
+func check(ok: bool,what: String):
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("ERROR: FAIL "+what)
 
 func _initialize():
 	run.call_deferred()
 
 func run():
-	var Traveler = load("res://traveler.gd")
-	var Player = load("res://player.gd")
-	var camera := Camera3D.new()
-	root.add_child(camera)
-	camera.fov = 25
-	camera.position = Vector3(0,sin(deg_to_rad(34)),cos(deg_to_rad(34)))*40.6
-	camera.look_at(Vector3.ZERO)
-	var sun := DirectionalLight3D.new()
-	root.add_child(sun)
-	sun.rotation_degrees = Vector3(-41,-67,0)
-	sun.shadow_enabled = true
-	var who := ["human_m","elf_f"]
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("who="):
-			who = Array(a.trim_prefix("who=").split(","))
-	var actors := []
-	for i in 24:
-		var actor = Traveler.new()
-		root.add_child(actor)
-		actor.position = Vector3((i%6-2.5)*1.6,0,(i/6-1.5)*1.6)
-		actor.set_body(who[i%who.size()])
-		actor.dress(CUTS[i%CUTS.size()],"crown" if i%3==0 else "",SHIRTS[i%SHIRTS.size()],"slate","hide",i%4==1)
-		actors.append(actor)
-	var state = Player.new()
-	for frame in 10:
-		for actor in actors:
-			actor.pose(Vector2.DOWN*.03,1.0/60,state)
-		await RenderingServer.frame_post_draw
-	var start := Time.get_ticks_usec()
-	for frame in 60:
-		for actor in actors:
-			actor.pose(Vector2.DOWN*.03,1.0/60,state)
-		await RenderingServer.frame_post_draw
-	var mean := (Time.get_ticks_usec()-start)/60.0/1000.0
-	var tris := 0
-	var most := 0
-	for actor in actors:
-		var count := 0
-		for mesh in actor.find_children("*","MeshInstance3D",true,false):
-			if mesh.visible and mesh.is_visible_in_tree() and mesh.mesh:
-				count += mesh.mesh.get_faces().size()/3
-		tris += count
-		most = maxi(most,count)
-	print("crowd 24 triangles per actor mean ",tris/24," max ",most)
-	print("crowd 24 draws ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
-		" primitives ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
-		" mean frame ms ",snappedf(mean,.01))
-	root.get_texture().get_image().save_png("user://crowd.png")
-	quit()
+	squares()
+	await wardrobe()
+	await approach()
+	the_day()
+	# From here on there are thousands.
+	costs()
+	print("Crowd: %d checks, failures %d" % [checks,failures])
+	quit(1 if failures else 0)
+
+func squares():
+	for at in [HERE,Vector2(3764,3876),Vector2(-40,17)]:
+		for reach in [2.65,30.0,110.0]:
+			var slow := Residents.PEOPLE.keys().filter(func(id): return Residents.PEOPLE[id].place.distance_to(at)<=reach)
+			var quick := Residents.near(at,reach)
+			slow.sort()
+			quick.sort()
+			check(slow==quick,"near %s within %.0f m: %d, not %d" % [at,reach,quick.size(),slow.size()])
+	var tarn: Dictionary = Residents.PEOPLE.quay
+	Residents.put("quay",Vector2(9000,-9000))
+	check(Residents.near(Vector2(9001,-9000),2)==["quay"] and "quay" not in Residents.near(tarn.home,50),"whoever moves is found where they went")
+	Residents.put("quay",tarn.home)
+	check("quay" in Residents.near(tarn.home,1),"and back")
+
+# What a figure is made of is known before it is made, and nothing they have on is new to
+# the renderer when they come along.
+func wardrobe():
+	var stage := Node3D.new()
+	root.add_child(stage)
+	await process_frame
+	var all := pictures("res://art/")
+	var lacking := {}
+	var kinds := {}
+	for id in Residents.PEOPLE:
+		var need := Garb.files(Residents.PEOPLE[id].look)
+		var with := {}
+		for path in need:
+			with[path] = true
+			for part in ResourceLoader.get_dependencies(path):
+				with[part.get_slice("::",2) if "::" in part else part] = true
+		var before := {}
+		for path in all:
+			if ResourceLoader.has_cached(path):
+				before[path] = true
+		var actor := Traveler.new()
+		Neighbors.likeness(actor,id)
+		stage.add_child(actor)
+		Neighbors.figure(actor,id)
+		for path in all:
+			if not before.has(path) and not with.has(path) and ResourceLoader.has_cached(path):
+				lacking[path] = id
+		var on := {}
+		for thing in actor.find_children("*","MeshInstance3D",true,false):
+			if thing.mesh and thing.mesh.get_surface_count()>0:
+				on[look_of(thing)] = true
+		kinds[id] = on
+		actor.free()
+	check(lacking.is_empty(),"read while somebody is made and not before (garb.gd files): %s" % lacking)
+	var shown := {}
+	for id in Firsts.PEOPLE:
+		shown.merge(kinds[id])
+	for id in kinds:
+		for kind in kinds[id]:
+			check(shown.has(kind),"%s has on something drawn like nothing behind the loading screen (firsts.gd PEOPLE): %s" % [id,kind])
+	stage.free()
+
+func pictures(folder: String) -> Array:
+	var out := []
+	for file in DirAccess.get_files_at(folder):
+		if file.get_extension() in ["jpg","png","gdshader","tres"]:
+			out.append(folder+file)
+	for inner in DirAccess.get_directories_at(folder):
+		out.append_array(pictures(folder+inner+"/"))
+	return out
+
+func look_of(thing: MeshInstance3D) -> String:
+	var names := []
+	for m in Firsts.materials(thing):
+		names.append(m.shader.resource_path if m is ShaderMaterial else str([m.transparency,m.shading_mode,m.blend_mode,m.cull_mode,m.vertex_color_use_as_albedo,m.normal_enabled,m.emission_enabled]))
+	return "%s %d" % [names,thing.mesh.surface_get_format(0) if thing.mesh is ArrayMesh else 0]
+
+# Up to the village at a run, and away again, as fast as frames really pass.
+func approach():
+	var land := GDScript.new()
+	land.source_code = "extends RefCounted\nfunc at(x,y): return Vector3(x,0,-y)\n"
+	land.reload()
+	var village := Neighbors.new()
+	root.add_child(village)
+	village.populate(land.new())
+	check(village.actors.is_empty(),"nobody has a figure to begin with")
+	var p := HERE+Vector2(170,0)
+	var before := Time.get_ticks_usec()
+	var worst := 0.0
+	var late := {}
+	var gap := 0.0
+	while p.x>HERE.x:
+		await process_frame
+		var now := Time.get_ticks_usec()
+		var dt := minf((now-before)/1e6,.1)
+		before = now
+		gap = maxf(gap,dt)
+		p.x -= RUN*dt
+		village.animate(p,dt)
+		for id in Residents.near(p,Neighbors.SIGHT):
+			if not village.actors.has(id):
+				late[id] = snappedf(p.distance_to(Residents.PEOPLE[id].place),.1)
+		await process_frame
+	check(late.is_empty(),"everybody is there before they can be seen: %s" % late)
+	var about := Residents.near(p,Neighbors.SIGHT)
+	check(about.size()>=5 and about.all(func(id): return village.actors[id].visible),"and to be seen (%d)" % about.size())
+	check(village.actors.size()<Residents.PEOPLE.size()*.8,"the others are not made (%d of %d)" % [village.actors.size(),Residents.PEOPLE.size()])
+	# At once, somewhere else.
+	p = Vector2(3764,3876)
+	var from := Time.get_ticks_msec()
+	while Time.get_ticks_msec()-from<4000 and village.missing(p):
+		village.animate(p,1.0/60)
+		await process_frame
+	check(village.missing(p).is_empty(),"after a jump they are all there within %d ms" % (Time.get_ticks_msec()-from))
+	print("a jump to the halfway house: %d ms until all %d are there" % [Time.get_ticks_msec()-from,Residents.near(p,Neighbors.LATE).size()])
+	p = Vector2(-9000,-9000)
+	from = Time.get_ticks_msec()
+	while Time.get_ticks_msec()-from<4000 and (village.actors or village._half or village._asked):
+		village.animate(p,1.0/60)
+		await process_frame
+	check(village.actors.is_empty() and village._half.is_empty() and village._asked.is_empty() and village._kept.is_empty() and village.drawn.is_empty(),"with nobody about, nothing is left of them")
+	await process_frame
+	check(village.get_child_count()==0,"nor of their figures (%d)" % village.get_child_count())
+	village.free()
+
+# Nobody sees them, and still everybody is where the hour has them.
+func the_day():
+	var folk := Folk.new(Motion.new())
+	folk.start(5.0)
+	var astray := {}
+	for i in 24*60:
+		var hour := fposmod(5.0+i/60.0,24.0)
+		folk.step(2.0,hour,[],{})
+		if i%60==30:
+			for life in folk.lives.values():
+				if life.hours and (life.hour_entry!=Folk.entry(life,hour) or life.path or life.spot not in life.hours[life.hour_entry].spots+["home"]):
+					astray[life.id] = hour
+	check(astray.is_empty(),"unseen, they keep their hours: %s" % astray)
+	check(folk.awake.is_empty() and folk.motion.bodies.is_empty(),"and stand in nobody's way")
+	# Somebody comes by for a moment, and somebody is there.
+	folk.step(.05,12.0,[HERE],{})
+	check(folk.awake.size()>5 and folk.awake.size()<folk.lives.size() and folk.motion.bodies.size()>3,"with a traveller there they are about (%d)" % folk.awake.size())
+	folk.step(.05,12.0,[],{})
+	check(folk.awake.is_empty(),"and gone again")
+	folk.home()
+
+# Thousands more, in villages of their own far away. What does a step cost, and what goes
+# to each traveller?
+func costs():
+	var folk := Folk.new(Motion.new())
+	folk.start(12.0)
+	var few := cost(folk)
+	folk.home()
+	var known := Residents.PEOPLE.keys()
+	var spots: Dictionary = Folk.ROUTINES.spots
+	var own := spots.keys()
+	for n in MANY:
+		# Whole villages, each a copy of everything there is, with its own places to go.
+		var village := n/known.size()
+		var off := Vector2(20000+8000*(village%10),8000*(village/10))
+		var like: String = known[n%known.size()]
+		if n%known.size()==0:
+			for name in own:
+				var spot: Dictionary = spots[name].duplicate()
+				spot.at += off
+				spots["%s@%d" % [name,village]] = spot
+		var person: Dictionary = Residents.PEOPLE[like].duplicate()
+		person.home += off
+		person.cell = Vector2i(1<<20,n)
+		var id := "extra%d" % n
+		Residents.PEOPLE[id] = person
+		Residents._cells[person.cell] = [id]
+		Residents.put(id,person.home)
+		if Folk.ROUTINES.residents.has(like):
+			Folk.ROUTINES.residents[id] = Folk.ROUTINES.residents[like].map(func(part):
+				var there: Dictionary = part.duplicate()
+				there.spots = part.spots.map(func(name): return name if name=="home" else "%s@%d" % [name,village])
+				return there)
+	folk = Folk.new(Motion.new())
+	var began := Time.get_ticks_usec()
+	folk.start(12.0)
+	began = Time.get_ticks_usec()-began
+	var many := cost(folk)
+	print("a step: %.3f ms with %d residents, %.3f ms with %d. With nobody about: %.3f and %.3f ms. Beginning the day: %.0f ms" % [few[0],known.size(),many[0],Residents.PEOPLE.size(),few[1],many[1],began/1000.0])
+	check(many[0]<few[0]*2+.1,"%d more residents cost %.3f ms a step instead of %.3f" % [MANY,many[0],few[0]])
+	check(many[1]<.05,"and nothing with nobody about (%.3f ms)" % many[1])
+	var spent := Time.get_ticks_usec()
+	for i in 200:
+		Residents.near(HERE,World.INTEREST)
+	check((Time.get_ticks_usec()-spent)/200.0<400,"who is near a traveller is known at once (%.0f µs)" % ((Time.get_ticks_usec()-spent)/200.0))
+	folk.home()
+	for id in Residents.PEOPLE.keys():
+		if id.begins_with("extra"):
+			Residents._cells.erase(Residents.PEOPLE[id].cell)
+			Residents.PEOPLE.erase(id)
+			Folk.ROUTINES.residents.erase(id)
+	for name in spots.keys():
+		if "@" in name:
+			spots.erase(name)
+
+# The middle one of many steps, with a traveller in Pebblewick and with none anywhere. Then a day
+# goes by. ms.
+func cost(folk) -> Array:
+	var out := []
+	for people in [[HERE],[]]:
+		var took := []
+		for i in 600:
+			var began := Time.get_ticks_usec()
+			folk.step(1.0/20,12.0+i*.001,people,{})
+			took.append(Time.get_ticks_usec()-began)
+			# Looking for a way takes a set time, whoever looks.
+			folk.seekers.clear()
+			folk.search = null
+		folk.said.clear()
+		took.sort()
+		out.append(took[300]/1000.0)
+	return out

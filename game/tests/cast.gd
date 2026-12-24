@@ -89,7 +89,7 @@ func who_is_waiting():
 		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
 		check(own[2]==0 or ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
 	check(brothers.chum.cloth.has("stains") and not brothers.tibb.cloth.has("stains") and brothers.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
-	check(waiting.three.cloth.get("head","")=="three" and waiting.three.cloth.has("blankets"),"Three has a head of his own, and his blankets")
+	check(people.three.look.cloth.get("head","")=="three" and people.three.look.cloth.has("blankets"),"Three has a head of his own, and his blankets")
 	var barrow: Dictionary = waiting.carrier
 	check(barrow.guise[Guise.FACE]>0 and Guise.tidy(barrow.body,barrow.guise)==barrow.guise,"Barrow could have been chosen at the barber's")
 	for id in Residents.PEOPLE:
@@ -247,6 +247,7 @@ func in_the_street():
 	village.populate(land.new())
 	for id in ["hollow","care","tollcaptain","watchman"]:
 		var at: Vector2 = Residents.PEOPLE[id].place+Vector2(.4,-1.2)
+		village.everybody(at)
 		for i in 14:
 			village.animate(at,1/60.0)
 		var live: Array = village.actors.keys().filter(func(who): return village.actors[who].visible and not village.actors[who].distant)
@@ -322,7 +323,7 @@ func child_sits():
 func blankets():
 	var state := preload("res://player.gd").new()
 	var actor := Traveler.new()
-	actor.play(waiting.three)
+	actor.play(Residents.PEOPLE.three.look)
 	root.add_child(actor)
 	var bones: Skeleton3D = actor.skeleton
 	var wool: MeshInstance3D = bones.get_node_or_null("Blankets")

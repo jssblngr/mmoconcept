@@ -164,7 +164,7 @@ func talking():
 	# Clicking on somebody is a click: it stops you and speaks to them.
 	off()
 	Residents.put("factor",game.motion.point+Vector2(-1.5,1.0))
-	game.neighbors.actors.factor.position = Vector3(nib.place.x,game.motion.height_at(nib.place),-nib.place.y)
+	game.neighbors.somebody("factor").position = Vector3(nib.place.x,game.motion.height_at(nib.place),-nib.place.y)
 	game.sync_view()
 	click(game.camera.unproject_position(game.neighbors.actors.factor.position+Vector3.UP))
 	check(game.talk.visible and not game.following and game.motion.velocity==Vector2.ZERO,"a click on somebody stops you to talk")

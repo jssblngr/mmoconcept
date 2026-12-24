@@ -66,7 +66,7 @@ func his_line(scene):
 	var folk = scene.folk
 	folk.start(12.0)
 	var chum: Dictionary = Residents.PEOPLE.chum
-	var actor = scene.neighbors.actors.chum
+	var actor = scene.neighbors.somebody("chum")
 	var beside: Vector2 = chum.place+Vector2(1.4,-1.0)
 	for i in 240:
 		scene.neighbors.animate(beside,DT)
