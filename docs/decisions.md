@@ -1124,11 +1124,11 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 0.65 · Healers give of themselves
+## 0.68 · Healers give of themselves
 
 **Creator decision, 24 December.** The rules for healers that the class session worked out are accepted whole. "Love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage". The rest "sounds great". From the direction above: healers have a small pool that comes back by itself and fast, and for somebody new it comes back incredibly slowly.
 
-**Built, with [numbers](economy.md#065--a-new-healer-begins-small):** slow return for everybody untrained; Ena's one combined lesson, Kindling (working name); a new Healer who mends less and pays more; no lessons in the size of the pool from Healers' trainers; mending that counts after the fight; giving of oneself.
+**Built, with [numbers](economy.md#068--a-new-healer-begins-small):** slow return for everybody untrained; Ena's one combined lesson, Kindling (working name); a new Healer who mends less and pays more; no lessons in the size of the pool from Healers' trainers; mending that counts after the fight; giving of oneself.
 
 **Chosen while building, open to change:**
 
@@ -1145,6 +1145,21 @@ They are gone from today's files. The Git history still has them.
 **Creator direction, the same evening, on the glow of mending:** it "should glow, but not be so bright as to make a moonglow spell or torches unnecessary". So it sinks with the light about it. By day it is as before, and in the dark it shows who mends whom and nothing of the way.
 
 **Not built:** a dim ember that wastes Spirit, the cold after a Moon art, anything the Moon teaches.
+
+## 0.66 · Gawky and the bar
+
+**Creator decision, 24 December.** "Instead of kettlewick, call it Frog Lord. It'll be an inside joke with my friends and test group", and "just for the title screen tho". So the heading over the sign-in and the characters says Frog Lord. The town, the server's name and the loading screen keep theirs.
+
+**Creator direction, 24 December.** A loading screen with "a weird awkward portrait" of a Frosk "with eyes looking in different directions", the words "mmoconcept" and the version, and a loading bar. "Maybe we add account name and character selection there also?"
+
+**Made while building, open to change:**
+
+- **It is Gawky,** the first of the Frosk men's faces, whose eyes already looked two ways. The creator had said of that face: "I absolutely adore that detail".
+- **The bar tells the truth.** It moves when a part is done, by the share of the wait that part was measured to take. It never creeps along by itself.
+- **The loading screen takes on the hitches of the first visit.** A few seconds more behind a bar, against two seconds of standing still at the mouth of the hive. Only the hive is done so far.
+- **Nothing is looked over twice.** A start that finds every file in order remembers what they were. Whoever changes one still hears of a mistake at once.
+- **Solo play waits** until the curtain is up. Online the world doesn't wait for anybody, but nobody is in it before they have signed in.
+- **Signing in stays where it was in the order of things:** after the world has been built. Asking for the name while it loads would save time, but the two would have to be taken apart. Not done.
 
 ## 0.63 · Smoother roads
 

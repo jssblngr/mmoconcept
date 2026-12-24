@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.65 · Healers give of themselves · 24 December 2026
+## 0.68 · Healers give of themselves · 24 December 2026
 
 ![A Healer out of Spirit goes on with their own Health, in red light, beside somebody mended in gold](art/healing/giving-day.jpg)
 
@@ -16,7 +16,17 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **A new Healer begins small.** Mending is slower and costs more at first, and grows with lessons in Mending.
 - **Healers you already have** keep everything. Your ranks in Spirit and Flow have become Kindling, for exactly what they cost you, and unfinished lessons go on. Your Spirit bar holds less than before and fills much faster.
 - **The archer at Fort Rostock is called Quill.** There was one Hale too many.
-- **Host and players update together.** Once 0.65 has saved a traveler, 0.64 can’t open them.
+- **Host and players update together.** Once 0.68 has saved a traveler, older versions can’t open them.
+
+## 0.66 · Gawky and the bar · 24 December 2026
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+- **Gawky keeps you company while the game loads.** One eye is on you. A bar shows how far it has come.
+- **The game no longer looks over all its files at every start,** only when one has changed. The first start after an update is still the longest.
+- **Walking into the hive should no longer stop the game** the first time. What it needs is made ready while the bar runs.
+- **You sign in and choose your traveler beside him.**
+- **Host and players update together.**
 
 ## 0.64 · Quiet at the lagoon · 24 December 2026
 
@@ -32,7 +42,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
 - **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
-- The version is still 0.63.0. This is only on your side: pull `main` and you have it, even if your host, on 0.63.0, hasn't.
+- This came without a new version of its own. From 0.64 on, you and your host need the same one again.
 
 ## Healers learn after the fight too · 24 December 2026
 

@@ -45,7 +45,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
-| **Kindling** (working name, 0.65) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
+| **Kindling** (working name, 0.68) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -57,7 +57,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.65 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
 **Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Kindling 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 

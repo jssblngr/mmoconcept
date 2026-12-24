@@ -402,7 +402,7 @@ func run():
 	idle(90)
 	check(since(mark).has("care_end") and not sound.care.playing,"care loop fades out when the glow ends")
 
-	# A Healer giving their own Health (0.65): a heartbeat for each the server
+	# A Healer giving their own Health (0.68): a heartbeat for each the server
 	# counts, louder as they grow pale, softer for whoever has it, and nothing
 	# for anybody else. None of it is the sound of being hurt.
 	var p = scene.fight.player

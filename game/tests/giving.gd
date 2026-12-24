@@ -1,4 +1,4 @@
-# A Healer who goes on with their own Health once Spirit is out (0.65, care.gd):
+# A Healer who goes on with their own Health once Spirit is out (0.68, care.gd):
 # always a choice, never the last of it, and what others are told of it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/giving.gd
 extends SceneTree

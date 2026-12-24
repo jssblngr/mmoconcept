@@ -1,4 +1,4 @@
-# Ena's one lesson in place of two (0.65): travellers saved by 0.62 open with
+# Ena's one lesson in place of two (0.68): travellers saved by 0.62 open with
 # everything they had, whatever state it was in, and what a rank of it does.
 # saves_062.json was written by the 0.62.0 game itself. Seven of the seventeen
 # it couldn't open again (training.gd, rested).

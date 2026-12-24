@@ -25,7 +25,7 @@ var raised := false
 var lifted := []
 var holding := false
 var practice_patient
-# Giving of oneself (0.65). When Spirit runs out the hand lets go, and nobody
+# Giving of oneself (0.68). When Spirit runs out the hand lets go, and nobody
 # ever slides from Spirit into their own Health. Only a Healer who lets go too,
 # and then presses again, goes on with that.
 #   refused  the hand has let go for want of Spirit, and none has come back

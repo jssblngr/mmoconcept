@@ -132,7 +132,7 @@ func valid(d,items,subjects) -> bool:
 		return false
 	if d.has("former_ranks") and not count(d.former_ranks):
 		return false
-	# Ranks that went into fewer, larger ones (0.65, wardrobe.gd melt).
+	# Ranks that went into fewer, larger ones (0.68, wardrobe.gd melt).
 	if d.has("melted") and not count(d.melted):
 		return false
 	# Tolls paid but not yet used (0.48).

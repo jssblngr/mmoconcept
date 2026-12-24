@@ -91,7 +91,7 @@ const WEATHER := {
 	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 }
-# A Healer giving their own Health (0.65, care.gd): a heartbeat for every so much
+# A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
 # as they grow pale, and whoever they give to hears it softer. Nobody else does.
 const HEART := [["heart_1","heart_2"],-15.0,.35,"voice"]

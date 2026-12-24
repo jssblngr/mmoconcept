@@ -2,7 +2,7 @@
 # clients (tools/ember.sh). Mara stands in the hall with a coal that is awake,
 # Thorn is up at the glass. Each goes only by what their own client is told.
 # Then both are Healers, Mara goes home the hard way, and Thorn lights her
-# ember from theirs. Last (0.65), Mara runs out of Spirit beside Thorn, who is
+# ember from theirs. Last (0.68), Mara runs out of Spirit beside Thorn, who is
 # hurt, lets go, presses again and gives of herself.
 extends SceneTree
 

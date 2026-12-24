@@ -1311,7 +1311,7 @@ func snapshot(viewer: Guest = null) -> Array:
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
 			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
 			# Giving their own Health, 2 if it is to whoever sees this, and how
-			# many heartbeats that has taken, so that both hear the same (0.65).
+			# many heartbeats that has taken, so that both hear the same (0.68).
 			(2 if viewer and p.given_to==viewer.fight.get_instance_id() else 1) if p.giving>0 else 0,p.beats if p.giving>0 else 0]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last

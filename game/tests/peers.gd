@@ -505,7 +505,7 @@ func stage_hunt():
 	a.fight.player.cooldown = 0
 	b.fight.player.health = 80
 	# As quick as after some lessons, to close a wound while the fight lasts
-	# (0.65: a new Healer's hand is slower than that).
+	# (0.68: a new Healer's hand is slower than that).
 	b.fight.player.ally_rate = 5.0
 	b.fight.player.ally_cost = 1.2
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")

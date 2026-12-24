@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled;
-// Over the face of a Healer who is giving their own Health (0.65, traveler.gd):
+// Over the face of a Healer who is giving their own Health (0.68, traveler.gd):
 // the colour goes out of it. Lit like the face itself, so that nobody glows in
 // the dark for being pale.
 uniform float pale = 0.0;
