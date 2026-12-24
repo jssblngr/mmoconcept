@@ -660,13 +660,13 @@ func _unhandled_input(event):
 				if event.shift_pressed and not net:
 					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
 							"Tide • G sword • H hood","Tide human • equipped gear",
-							"Zo • G sword • H hood","Zo • equipped gear",
+							"Knott • G sword • H hood","Knott • equipped gear",
 							"Frosk • G sword • H hood","Frosk • equipped gear",
 							"Male Elf • Shift+C cloak • G sword • H hood","Male Elf • equipped gear • Shift+C cloak",
 							"Female Elf • Shift+C cloak • G sword • H hood","Female Elf • equipped gear • Shift+C cloak",
 							"Male Dwarf • Shift+C cloak • G sword • H hood","Male Dwarf • equipped gear • Shift+C cloak",
 							"Female Dwarf • Shift+C cloak • G sword • H hood","Female Dwarf • equipped gear • Shift+C cloak",
-							"Female Zo • G sword • H hood","Female Zo • equipped gear",
+							"Female Knott • G sword • H hood","Female Knott • equipped gear",
 							"Female Frosk • G sword • H hood","Female Frosk • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
 					hero.preview_fern(mode)

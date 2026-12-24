@@ -764,11 +764,12 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
-## 24 December · The Frosk
+## 24 December · The Frosk and the Knott
 
 **Creator decisions.**
 - **The Thoom become a frog people, the Frosk.** This carries out [the decision of 17 December](#17-december--direction-after-037). The reason: the game is "evolving into it's own special world, and I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work."
-- **Zo and Fen may change too.** The creator is "open to suggested name changes for Fen and Zo". Not chosen yet.
+- **The Zo become the Knott.** "I like Knott. The confusion adds so much flavor and fun dialog. These are strong characters, but not always the brightest." The creator's own lines are aboard the Marigold: "Are you a Knott or not?", "You've been Knotty!!!!" and "You smell like a mountain. Not a compliment."
+- **The Fen's new name is open.** The creator suggested Minou, French for a kitty. In French it is also a familiar word for a woman's private parts, so it waits for the creator's answer.
 
 **Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
 

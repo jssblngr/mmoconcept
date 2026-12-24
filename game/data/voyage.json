@@ -158,11 +158,11 @@
 			}
 		},
 		"zo": {
-			"one": "a Zo",
+			"one": "a Knott",
 			"build": "tall",
 			"name": "Oru",
 			"title": "Going out to walk",
-			"hello": "The deck creaks when I cross it. It creaked for you as well, a little. Nobody else noticed. Stand up straight in there and let me see how much of you there is. Are you {people}?",
+			"hello": "The deck creaks when I cross it. It creaked for you as well, a little. Stand up straight in there. Are you a Knott or not? You’re not a Knott, or are a Knott? Hm?",
 			"sure": "Then there are two of us to hold the table down. Good.",
 			"knew": "Forward, on the right. Mind your head. Then mind it again.",
 			"again": "Now I can see your eyes. That’s better manners all round.",
@@ -171,8 +171,8 @@
 				"even": "You and the cloak are the same length. It was cut for you, or you were cut for it.",
 				"tall": "That cloak hid how tall you are. You may stop bending your knees now."
 			},
-			"wish": "It is a pity you cannot put it back on. I was nearly certain there was {people} under there. I had made room on the bench. It was a lot of room.",
-			"back": "You have gone back in. I will guess again, slowly. There is no hurry. Are you {people}?",
+			"wish": "It is a pity you cannot put it back on. I was nearly certain there was {people} under there. There was not. I had made room on the bench. It was a lot of room.",
+			"back": "You have gone back in. You’ve been Knotty!!!! I will guess again, slowly. Are you a Knott, or are you not?",
 			"talk": [
 				"The stranger does not stoop. I like that. It may be one of mine.",
 				"I am told the islands have hills. I will be the judge of that."
@@ -223,6 +223,7 @@
 			"wish": "Shame you can’t get back in that cloak. I was almost sure it was one of mine under there. It sat still like one of mine.",
 			"back": "Back in the wool. Now I can’t smell anything but wool. That’s cheating. Go on, then. Are you {people}?",
 			"talk": [
+				"You smell like a mountain. Not a compliment.",
 				"The hood is watching me watch it. I could do this all day.",
 				"There were rats in the wall last night. I counted five. I was comfortable, so I left them."
 			],
