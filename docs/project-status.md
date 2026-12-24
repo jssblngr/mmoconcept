@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It includes everything on `main` up to 0.59.2: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
@@ -24,8 +24,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Fixed on the way.** After landing, the figure in the satchel stayed somebody else until the game was restarted.
 
 **Mac playtest route (about 6 minutes, solo).**
-0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to `main`.
-1. In GitHub Desktop fetch, choose the branch `claude/zealous-hamilton-fny8lc` and pull. Open Godot, let the import finish and press **F5**.
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to 0.59.
+1. In GitHub Desktop choose `main` and pull. It is a large update, about 140 MB. Open Godot, let the import finish and press **F5**.
 2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
 3. See Plash. Pick each new face, and look at the ones you like from the side. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
 4. Talk to her again and sit down once more. Then put the cloak back on, become a Minou or a Frosk, and go back to her.

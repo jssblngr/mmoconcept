@@ -57,7 +57,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 **When the branches meet.** The lore session's branch, `claude/lore`, is also at protocol 54, for other reasons (stars that everyone shares, message 114, a new `sky.json` in the world's data). Whoever joins the two takes 55. It began before `main`'s 0.59.2 and has none of the new faces.
 
-**Who does what while several sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Nothing goes to `main` until the creator says so. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
+**Who does what while several sessions work.** They met on the branch `claude/zealous-hamilton-fny8lc`. On 24 December the creator said "Put it on main", and it went there as one commit, because the branches hold about 420 MB of drafts and the finished files are 143 MB. **Never merge a `claude/looks-*` branch, or a branch made from one, into `main`:** the drafts would come along. Bring its changes over instead. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
 | Session | Does | Files it may change |
 | --- | --- | --- |

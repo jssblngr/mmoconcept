@@ -14,7 +14,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Beards** for Human, Alder, Dwarf, Halfling and Knott men. Six of the longest belong to Dwarves alone.
 - **Skins, furs, markings and eyes.** The cat people have 17 coats and eight patterns, the frog people 15 skins and eight markings. Their women can grow horns.
 - **New names for four peoples.** The Elves are the Alder, the Zo the Knott, the Fen the Minou, and the Thoom are frogs now, called the Frosk.
-- **Travelers from before look as they did,** but for the Frosk, who all have new heads. Alone, press **N** to sail in again and sit down with Plash. Online, only new travelers meet her for now.
+- **Travelers from before look as they did,** but for the Frosk, who all have new heads. Alone, press **N** to sail in again and sit down with Plash. Online, ask your host, who can send you back to sea with `sail NAME`.
 
 ## 0.59.2 · Indoors, puddles and thunder · 24 December 2026
 
