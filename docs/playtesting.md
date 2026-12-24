@@ -1473,6 +1473,15 @@ All of that was run again after 0.58.1 was merged in.
 
 **The first twelve figures taken out, later on 24 December.** [Why](decisions.md#24-december--clan-lords-own-work-taken-out). On Linux with Godot 4.7.2 and isolated saves, 0 failures before and after in the seven gameplay suites, `weather`, content, `sh tools/life.sh` and `sh tools/online.sh`, and after only in wire, outlook, night, system, leaks, chunking, `sh tools/shared.sh` and `sh tools/snow.sh`. The sky at the first midnight of winter and two hours later was drawn before and after and compared: only the figures and their lines are gone, and every other star is where it was. The solo panel lists *Month 1* to *Month 12*. `tests/weather.gd` now also accepts a month without a figure. **Nothing tried on a Mac.**
 
+**Twelve figures of our own, and stars that stay put, still 24 December.** [What changed](technical-architecture.md#059--seasons-and-weather). On Linux with Godot 4.7.2 and isolated saves, 0 failures before and after in the seven gameplay suites, `weather`, content, night and `sh tools/life.sh`, and after only in system, voyage, outlook, chunking, leaks, wire, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+- **The old faults were real.** Between a new and a full moon the shader dropped about four in ten stars, whatever their brightness, and it chose them by a sum that graphics chips round differently.
+- **New checks in `tests/weather.gd`.** The numbers behind every star add up to one known sum. The stars are spread evenly, and none stands on a figure's own star. The drawing has nothing in it that could switch a star off at once. Dusk, dawn and the moon never change the sky by more than 3% in a minute of the world. Every figure keeps inside its box. The server's own words for the weather name no month.
+- **Measured on renders** (software drawing, 1280 × 720). Every bright star at midnight that was still in the picture an hour and a half later stood where the turning sky should have put it, to about a sixth of a pixel, and so did those in the same patch of sky under a full moon. None was missing. Over five patches there were 396 ordinary stars to count, and 434 in the old sky.
+- **All twelve were looked at** at midnight on their first night. Every name fits in the W panel.
+
+**Nothing tried on a Mac or on Windows.**
+
 **Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The night sky on a real screen.
 
 ## Inside, the outside is hidden

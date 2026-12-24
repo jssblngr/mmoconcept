@@ -2,18 +2,22 @@
 
 ![The Penobay Reach Class Web & Core Attributes](art/concepts/maps/class-web.png)
 
+*This picture was painted before 24 December and still has the old arrangement: healers under the Moon, scholars under the Sun. The text below is right.*
+
 *Shareable overview of the Penobay Reach class system. For the full settlement trainer map, detailed attribute table and world bible, see [Class Web, Attributes & Progression](class-web-progression.md) and [The Penobay Reach](penobay-reach.md).*
 
 ---
 
-## Overview: Earth, Moon, and Sun
+*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then. The lock between paths is being talked over again; what this page says of it is how it stands today.*
 
-Our class system is a discovery-driven, horizontal **Class Web** built around three pillars—**Earth (Fighter)**, **Moon (Healer)**, and **Sun (Scholar)**—with **no hard level cap** and **hidden numbers** (players feel growth through combat, movement, bars, and qualitative teacher remarks).
+## Overview: Earth, Sun, and Moon
+
+Our class system is a discovery-driven, horizontal **Class Web** built around three pillars—**Earth (Fighter)**, **Sun (Healer)**, and **Moon (Scholar)**—with **no hard level cap** and **hidden numbers** (players feel growth through combat, movement, bars, and qualitative teacher remarks).
 
 Everyone begins as an uncommitted **Traveller**:
-- **Fighter (Earth)** and **Healer (Moon)** are **permanent Core Guild choices** (they survive untraining; only a full character reset restores Traveller status).
-- **Staying an uncommitted Traveller** is a valid long-term path: Travellers cap out around modest Wayfarer-tier combat, can master **all crafting guilds and obscure secondary arts without penalty**, and are the **only** path to uncovering the ultra-rare, hidden **Scholar (Sun)** class.
-- **Scholar (Sun)** has minimal combat impact—Scholars are masters of lore, mapping, world mysteries, and non-combat utility. To avoid player-council gatekeeping while keeping the class exceedingly rare, each Traveller's path to Scholar is **world-gated and uniquely seeded per character** from a larger pool of hidden puzzles and obscure skills.
+- **Fighter (Earth)** and **Healer (Sun)** are **permanent Core Guild choices** (they survive untraining; only a full character reset restores Traveller status).
+- **Staying an uncommitted Traveller** is a valid long-term path: Travellers cap out around modest Wayfarer-tier combat, can master **all crafting guilds and obscure secondary arts without penalty**, and are the **only** path to uncovering the ultra-rare, hidden **Scholar (Moon)** class.
+- **Scholar (Moon)** has minimal combat impact—Scholars are masters of lore, mapping, world mysteries, and non-combat utility. To avoid player-council gatekeeping while keeping the class exceedingly rare, each Traveller's path to Scholar is **world-gated and uniquely seeded per character** from a larger pool of hidden puzzles and obscure skills.
 
 ## Emergent Disciplines (Slow-Curve Progression)
 
@@ -23,12 +27,12 @@ Once a character has trained deeply in a direction, specialized masters recogniz
 
 - **Fighter Wing (11 Disciplines — matching party ratios):**
   - *Pure Earth (6):* **Anchor** (line-holder tank), **Fencer** (evasion/counter tank), **Strider** (hills/flank skirmisher), **Mauler** (heavy physical debuffer), **Lancer** (polearm reach/momentum; penalized if too close), **Ranger** (distance sweet-spot bowman).
-  - *Earth ∩ Moon — Opposed Moonstone Shard (2):* **Paladin** (heavy forged plate + attuned shard for self-mend/wards) and **Blightblade** (corrupted shard; fights at low Health for heavy damage & debuffs). Both get capped Moonstone/Spirit access and are **mutually exclusive**—you cannot hold both at once.
-  - *Earth ∩ Sun — Obscure/Craft-Unlocked Supports (3):* **Herald** (frontline Balance/tempo support via Music/Instruments), **Warden** (fauna-reader & light snares via Skinning/Leatherworking), **Viper** (poisons, flasks, darts & flanks via Alchemy).
+  - *Earth ∩ Sun — Opposed Moonstone Shard (2):* **Paladin** (heavy forged plate + attuned shard for self-mend/wards) and **Blightblade** (corrupted shard; fights at low Health for heavy damage & debuffs). Both get capped Moonstone/Spirit access and are **mutually exclusive**—you cannot hold both at once.
+  - *Earth ∩ Moon — Obscure/Craft-Unlocked Supports (3):* **Herald** (frontline Balance/tempo support via Music/Instruments), **Warden** (fauna-reader & light snares via Skinning/Leatherworking), **Viper** (poisons, flasks, darts & flanks via Alchemy).
 - **Healer Wing (5 Disciplines):**
-  - *Pure Moon (2):* **Lifecaller** (strictly **close-range** deep raising & crisis triage), **Beacon** (far-reach & group mending, no deep raising).
-  - *Earth ∩ Moon (1):* **Wayfarer** (wilderness/situational healer with limited combat and light defensive peel).
-  - *Moon ∩ Sun — Obscure/Craft-Unlocked Supports (2):* **Conduit** (Spirit sharing / Refresh & enfeebling via Water-Fording + Alchemy), **Geomancer** (stone aspect of the moonstone; placed terrain cairns via Mining/Lumberjacking).
+  - *Pure Sun (2):* **Lifecaller** (strictly **close-range** deep raising & crisis triage), **Beacon** (far-reach & group mending, no deep raising).
+  - *Earth ∩ Sun (1):* **Wayfarer** (wilderness/situational healer with limited combat and light defensive peel).
+  - *Sun ∩ Moon — Obscure/Craft-Unlocked Supports (2):* **Conduit** (Spirit sharing / Refresh & enfeebling via Water-Fording + Alchemy), **Geomancer** (stone aspect of the moonstone; placed terrain cairns via Mining/Lumberjacking).
 
 ## Changing Direction, Hybrids & Trade-Offs
 

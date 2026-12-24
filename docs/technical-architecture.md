@@ -341,7 +341,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | File | Role |
 | --- | --- |
 | [clock.gd](../game/clock.gd) | The hour, moon, month, season and `day`, a count of world days since 1970. Months begin at the new moon |
-| [zodiac.json](../game/data/zodiac.json) | The twelve months, and a figure for each: its stars and the lines between them. All are empty since [24 December](decisions.md#24-december--clan-lords-own-work-taken-out). How many months are listed sets the length of the year |
+| [zodiac.json](../game/data/zodiac.json) | The twelve months, and a figure for each: its stars and the lines between them. How many months are listed sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
 | [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
@@ -367,11 +367,15 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight. A month with no stars draws nothing.
 
+**The plain stars** are a list too, since 24 December: `ordinary()` in star_signs.gd, about 6,440 of them in one mesh, made at start in about 40 ms. Before, sky.gdshader worked them out for every pixel from a sum that graphics chips round differently. Now each star's place and brightness come from its own number through `lot()`, in whole numbers, on the processor, so everybody has the same ones and no star depends on another. [stars.gdshader](../game/art/stars.gdshader) can only dim them: by dusk and moonlight (`clearness()`), haze, cloud and the moon standing before them, the faint first. The sky and the stars read the same thin clouds from [high_cloud.gdshaderinc](../game/art/high_cloud.gdshaderinc). A star could be added later without moving any other. `tests/weather.gd` keeps the sum of all the numbers and fails if anybody's sky would change.
+
+**Names of months** are for the solo panel. `Weather.describe()` numbers them, because the server's log and console use it.
+
 **Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
 
 **Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
 
-**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+**Arguments** for solo play and a development server: `season=winter` or `month=9` (the first of spring is 0), `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
 
 ## 0.59.2 · Puddles and thunder
 
