@@ -53,6 +53,20 @@ var _look_again := 0
 var rooms := []              # building footprints: [inverse transform, half size]
 var idle := DisplayServer.get_name()=="headless"    # nothing to see; tests wake it
 var _here := Vector2i(1<<20,0)
+# How much of it is laid (display.gd). Always the first plants of each cell, so
+# fewer of the same ones in the same places. Laid afresh when it changes.
+var share := 1.0:
+	set(value):
+		if is_equal_approx(share,value):
+			return
+		share = value
+		for node in cells.values():
+			if node:
+				node.queue_free()
+		cells.clear()
+		waiting.clear()
+		job = {}
+		_here = Vector2i(1<<20,0)
 var _odds := {}
 
 func build(owner_coast):
@@ -305,7 +319,7 @@ func lay(count: int) -> bool:
 	var wild: bool = job.wild
 	var tidal: bool = job.tidal
 	for i in count:
-		if job.tried>=PER_CELL:
+		if job.tried>=PER_CELL*share:
 			return true
 		job.tried += 1
 		var spot := Vector2(rng.randf(),rng.randf())*CELL

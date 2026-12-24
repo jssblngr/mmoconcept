@@ -1,6 +1,33 @@
-# The Clearing · POC 0.60.2
+# The Clearing · POC 0.61.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.61 · Graphics settings · 24 December
+
+**Creator direction.** "We're finally hitting a wall with the M1 Air, where it stutters sometimes when encountering new areas/hitting a large scale load, or with a lot going on when it's at full retina resolution." Keep the unscaled game as a choice. Add full screen, borderless and windowed, a resolution, low to max detail, and a frame rate lock.
+
+**Built and tested on Linux, not yet tried on a Mac.** On branch `claude/affectionate-tesla-o6c6hl`. Version `0.61.0`; protocol 55, archive 16 and tile check `d7baca502e52` are unchanged. **Host and players update together.**
+
+![The Graphics page](art/system/graphics.jpg)
+
+- **System has a Graphics page:** window, resolution, frame rate, level of detail, and how the game is running now. With nothing chosen the game is as it was.
+- **A lower resolution draws the world smaller and leaves words sharp.** On an M1 Air at its usual setting, 1920 × 1080 draws 1728 × 1080 of 2880 × 1800, 36% of the pixels.
+- **New land is set down one step a frame.** On the same walk past 40 tiles, frames over 33 ms went from 13 to 2 on a Linux PC, and the longest from 59 ms to 38.
+- **Also fixed:** "Lightning flashes off" was forgotten at every start.
+
+**Mac playtest route (about 10 minutes, solo).**
+1. In GitHub Desktop choose the branch, pull, let the import finish and press **F5**. If the window choices are grey, turn off **Embed Game on Next Play** in the menu of Godot's Game tab and press F5 again.
+2. Run from Pebblewick into country you have not loaded yet, with **F3** on. Note the FPS and the longest frame.
+3. **Esc** twice, then **Graphics**: **Borderless**, **1920 × 1080**, **Max**. Run the same way again. Is it sharp enough? Is it smoother?
+4. If it still dips, try **High**, then **Medium**. Can you tell them apart at play zoom?
+5. Go between the three window choices and press **F11** a few times, quickly too. Switch to another app from borderless and come back.
+6. Quit and press **F5**. Is everything as you left it?
+
+**A frame rate lock cannot hide a loading hitch.** The lock leaves the Mac time in hand and keeps it cooler, but a hitch is one long frame of work. The Air's own screen already holds the game to 60. On a 75 Hz monitor a lock at 60 is uneven, so **Display** is better there.
+
+**Proposals, not built.** Build the ground of new tiles on another processor core, which is the next real step against the hitch. Slow the game down while it is in the background.
+
+[Checks](playtesting.md#061--graphics-settings) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail) · [Decision](decisions.md#061--graphics-settings)
 
 ## 0.60 · Plash's mirror · 24 December
 

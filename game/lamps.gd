@@ -97,6 +97,7 @@ var places := []      # every light on the placed tiles: {at, look, slot}
 var slots := []       # the POOL: {lamp, place, level}
 var fires := []       # every flame on the placed tiles: {node, lit}
 var caster            # the slot whose light throws shadows
+var casts := true     # whether any may (display.gd)
 var _told := -1.0
 var pane_look: StandardMaterial3D
 var panes := []
@@ -370,7 +371,7 @@ func throw_shadows(point: Vector3,dt: float):
 			var away: float = -1.0 if slot.place.get("own",false) else slot.place.at.distance_to(point)-(3.0 if slot==caster else 0.0)
 			if away<CASTS and (best==null or away<best[0]):
 				best = [away,slot]
-	var wanted = best[1] if best and maxf(dark,shelter)>CASTS_DARK else null
+	var wanted = best[1] if casts and best and maxf(dark,shelter)>CASTS_DARK else null
 	if caster!=null:
 		var lamp: OmniLight3D = caster.lamp
 		lamp.shadow_opacity = move_toward(lamp.shadow_opacity,.85 if caster==wanted else 0.0,dt*2.5)

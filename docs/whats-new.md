@@ -4,6 +4,19 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.61 · Graphics settings · 24 December 2026
+
+![The Graphics page of the System window](art/system/graphics.jpg)
+
+- **System (Esc) has a Graphics page.** Everything on it is kept on your computer. Until you change something, the game looks and runs as before.
+- **Full screen, borderless or a window.** F11 goes to full screen and back to whichever you had.
+- **Resolution.** Match the display, or choose 1280 × 720 up to 3840 × 2160. When the game fills the screen, a lower resolution draws the world with fewer pixels, and words and windows stay sharp. In a window, it sets the window's size. **Any size** lets you drag it.
+- **Frame rate.** Hold it to 30 or 60, follow your display, or set no limit.
+- **Level of detail.** Low, Medium, High or Max. Max is the game as it was.
+- **Fewer hitches as you enter new country.** The land ahead is now set down in smaller steps.
+- **Lightning flashes stay off** if you turned them off. They used to come back at the next start.
+- **Host and players update together.**
+
 ## 0.60.2 · Only the new faces · 24 December 2026
 
 - **The painted faces are gone from the mirror.** Everybody picks from the five new ones.
