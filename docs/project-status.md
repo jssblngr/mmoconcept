@@ -1,20 +1,30 @@
-# The Clearing · POC 0.63.0
+# The Clearing · POC 0.64.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## The supply road · 24 December
+## 0.64 · Faces in the village, Chum, Tibb and the supply road · 24 December
 
-**On the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It joins `main` with the residents' new looks.
+**On the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It waits for the creator's word. Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`, protocol 56 and archive 17 as before, tile check `d70f2497040b`. **Host and players update together.** Saves are untouched.
 
-**Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."
+![Residents where they stand](art/looks/npcs/places.jpg)
+
+- **Everybody has a head, hair and clothes of their own.** Creator direction: a builder that "replaces every NPC with a new model that it gets to customize and choose how they look". No two of the 50 share a face. [Who they are, and why](art/looks/npcs/README.md)
+- **Chum** sits on a keg at the end of the pier and fishes, from half past six to eight in the evening, and sleeps in the hall of the mayor's house. He makes his proclamations at random, to his float. [The creator's words](decisions.md#24-december--chum-tibb-and-tolliver)
+- **The errand.** Tarn walks to meet whoever steps off the boat and says they'll want to see the mayor. He gives no details. Chum approves whatever it was.
+- **Tibb** wanders, says only what is true just then, and can't be spoken to. Built by the lore side.
+- **Tolliver** is an imposing Knott. The toll "goes to the mayor", whom he has never met.
+- **The supply road** is 13 m wide and clear from Pebblewick to the fort. Before, it ran through a log cabin, a market stall, a picnic table and the walls of a ruin, and four dens lay in it. [Everything that was changed](decisions.md#24-december--the-supply-road)
 
 ![The road before and after, before the toll, at the toll, at the halfway house and by the ruin](art/frontier/supply-road.jpg)
 
-- **It wasn't clear.** It ran through a log cabin and a market stall before the toll, a picnic table at the halfway house and the walls of a ruin before the fort. Four dens lay in the middle of it.
-- **Now it passes them all,** 13 m wide instead of 10 from the edge of Pebblewick to the fort. The dens are 30 m to the side. Carts stand with their loads at four places. [Everything that was changed, and why](decisions.md#24-december--the-supply-road)
-- **The tile check changes** to `d70f2497040b`, with the lighthouse of 0.62 in it, so **host and players update together.** Saves are untouched.
+**Mac playtest route (about 15 minutes).**
+1. Pull, let the import finish (longer than usual) and press **F5**. Walk round the green and into the tavern. Does everybody look like who they are, at play zoom? Is it as smooth as before?
+2. Begin a new traveller, or land one, and step off the boat by day. Does Tarn reach you? Talk to him, then look for the mayor.
+3. Talk to Chum, then to Tarn again. Stand by Chum a while: do his proclamations come too often, or not often enough?
+4. Find Tibb and follow him a while.
+5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
-**Try it on the Mac.** **F9**, *Chum's Toll, at the bar*, and run back towards Pebblewick as far as the halfway house. Then run on from the toll to the fort. Is it wide enough, or too wide? Does it look used?
+**Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
 
 ## Mending after the fight · 24 December
 

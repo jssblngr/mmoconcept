@@ -98,7 +98,7 @@ That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarv
 
 ![Barrow, beside Tolliver, Varn and Hob](barrow.jpg)
 
-Tibb lives in Pebblewick. `chum` and `carrier` are made and not in the world yet: they have `"waiting": true` in residents.json. Where they stand and what they say come later.
+Chum fishes at the end of the pier, and Tibb wanders. `carrier` is made and not in the world yet: he has `"waiting": true` in residents.json.
 
 | Who | Now | Why |
 | --- | --- | --- |

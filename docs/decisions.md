@@ -1071,6 +1071,22 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Chum, Tibb and Tolliver
+
+**Creator direction.**
+- **Chum** "needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him."
+- **"Pebblewick doesn't have a mayor."** "So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself."
+- **"Any early game quests may send you to see the mayor, with no details.** Maybe someone who greets you after coming off the boat."
+- **No weekdays,** and no scripted moment: "Maybe he declares it a fishing holiday and then returns to his fishing?" "Shouldn't be a scripted event though where he says it immediately after Tarn."
+- **Tolliver** is "an imposing Knott taking the tolls". Chum's Toll is "a compounded joke that the tolls they collect go to the fake mayor... which of course they don't."
+
+**How it was built,** open to change.
+- **He sits where you land.** A newcomer who is told to find the mayor has just walked past him.
+- **Tarn comes to meet you** if he is anywhere about the pier, and says it once. In the evening he is in the tavern, and nobody does. He says it again when you first speak to him.
+- **Four things nobody will answer:** the father, the house, Sella's kindness and the toll. People have theories, and they don't agree. [The lore](lore.md) has them.
+- **There is no reward.** "Approved" is all you get, and Tarn asks about it once.
+- **He looks round at whoever stands beside him,** and stays sitting. He has a bite now and then and does nothing about it.
+
 ## 24 December · The supply road
 
 **Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."

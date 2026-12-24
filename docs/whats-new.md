@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.64 · Faces in the village · 24 December 2026
+
+![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)
+
+- **Everybody in the world has a face of their own.** All the villagers, teachers and soldiers, and the crew of the Marigold, are made anew in the way of the faces in Plash's mirror. No two share one, and each wears what suits them. Watch for the scars on Varn's arms and the dye on Ula's hands.
+- **New in Pebblewick: Chum.** Step off the boat and Tarn will tell you to see the mayor. He won't tell you where.
+- **And Tibb,** who wanders about the village and the shore with no errand at all. You can't speak to him. He may still have something to say.
+- **Tolliver keeps the toll now** as a Knott, and a large one. Ask him where the money goes.
+- **The road to Fort Rostock is a road.** It is wider and clear all the way from Pebblewick, with carts and their loads beside it. Dens no longer lie in the middle of it. Things still wander across.
+- **Host and players update together.** Travelers are untouched.
+
 ## Healers learn after the fight too · 24 December 2026
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
