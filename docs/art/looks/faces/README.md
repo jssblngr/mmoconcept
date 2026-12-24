@@ -10,7 +10,7 @@
 | Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
-| Human woman | 1 of 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
+| Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
 
@@ -92,7 +92,7 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 
 ## Measured
 
-A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,917 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,916 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 

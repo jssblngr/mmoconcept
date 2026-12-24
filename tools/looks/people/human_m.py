@@ -16,9 +16,9 @@ def cut(c, tint, head):
     low = (c[:, 1] < 1.505) & front
     cloth = ~((tint[:, 0] > .42) & (tint[:, 0] / tint[:, 1] > 1.2))
     kept = cloth & (c[:, 1] < 1.505) & ~((out < .0755) & (c[:, 1] > 1.492))
-    # Four bits of collar stand up into the neck, a dark notch in the middle of the opening.
-    stray = (np.abs(c - (.0215, 1.4675, -.127)) < (.0115, .0035, .006)).all(1)
-    return np.where(top, out < .16, (c[:, 1] > 1.452) & (out < np.where(low, .088, .0795)) & ~kept) | stray
+    # A spike of the collar's lining leans into the neck, a dark notch in the middle of the opening: three triangles.
+    spike = (np.abs(c - (-.0015, 1.4895, -.0577)) < (.0045, .0025, .0040)).all(1)
+    return np.where(top, out < .16, (c[:, 1] > 1.452) & (out < np.where(low, .088, .0795)) & ~kept) | spike
 
 
 BODY = dict(
