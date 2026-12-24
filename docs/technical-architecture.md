@@ -322,7 +322,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## The way over the lagoon, and the pool on the hill
 
-**Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 58 on its branch. The archive stays as it was, and no tile was changed.
+**Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 57, since 0.64.0. The archive stays as it was, and no tile was changed.
 
 **The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The marker `LagoonSpring` on tile 7_31 means nothing any more and was left, so that nothing had to be baked.
 

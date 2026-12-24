@@ -1346,7 +1346,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
 
-**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Protocol 58 on the branch `claude/lore-moon`, archive as before. No tile was changed and nothing baked.
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Version 0.64.0, protocol 57, archive as before. No tile was changed and nothing baked.
 
 | Run | What it covers |
 | --- | --- |
@@ -1369,6 +1369,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
 **Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
+**Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
 ## A wisp's speed, and where you have walked
 
