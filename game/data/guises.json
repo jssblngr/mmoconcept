@@ -43,7 +43,7 @@
 	"faces": {
 		"human_m": ["Genial", "Watchful", "Weathered"],
 
-		"human_f": [],
+		"human_f": ["Steady"],
 
 		"elf_m": [],
 
