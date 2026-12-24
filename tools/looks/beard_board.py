@@ -90,11 +90,12 @@ def guise(face, beard=0, skin=0, tone=0, chin=0):
 def shared():
     """Every shared beard on every people, another man each time."""
     c, t = 340, titles()
-    order = {"human_m": (2, 4, 1, 5, 3, 1, 2, 4), "elf_m": (1, 2, 3, 4, 5, 1, 2, 3), "halfling_m": (1, 2, 3, 4, 5, 1, 2, 4), "zo_m": (1, 2, 3, 4, 5, 1, 3, 4), "dwarf_m": (1, 2, 3, 4, 5, 1, 3, 4)}
-    items = [dict(body=b, guise=guise(f, n), turn=207, wide=1.6, up=.17) for b, fs in order.items() for n, f in zip(range(1, 9), fs)]
+    order = {"human_m": (2, 4, 5, 5, 3, 4, 2, 4, 1), "elf_m": (1, 2, 3, 4, 5, 1, 4, 3, 2), "halfling_m": (1, 2, 5, 4, 4, 1, 2, 4, 3), "zo_m": (1, 3, 5, 4, 5, 1, 4, 4, 2), "dwarf_m": (1, 2, 3, 4, 5, 1, 3, 4, 2)}
+    ns = (1, 2, 3, 4, 5, 6, 7, 8, 15)
+    items = [dict(body=b, guise=guise(f, n), turn=207, wide=1.6, up=.17) for b, fs in order.items() for n, f in zip(ns, fs)]
     pics = shoot(items, c)
-    note = lambda b: "\n".join("%d %s on %s" % (n, t[n], FACES[b][f - 1]) for n, f in zip(range(1, 9), order[b]))
-    board("shared", "The eight beards that five peoples share, 1 to 8", [(WHO[b], note(b), pics[k * 8:k * 8 + 8]) for k, b in enumerate(order)], c, label=330, width=2800)
+    note = lambda b: "\n".join("%d %s on %s" % (n, t[n], FACES[b][f - 1]) for n, f in zip(ns, order[b]))
+    board("shared", "The beards that five peoples share", [(WHO[b], note(b), pics[k * 9:k * 9 + 9]) for k, b in enumerate(order)], c, label=330, width=2800)
 
 
 def dwarves():
@@ -141,7 +142,7 @@ def small_():
     t = titles()
     rows = []
     for zoom, m in ((18, 3), (11, 2)):
-        for body, men in (("human_m", {n: 4 for n in range(1, 9)}), ("dwarf_m", {9: 1, 10: 5, 11: 5, 12: 3, 13: 4, 14: 2})):
+        for body, men in (("human_m", {n: 4 for n in (1, 2, 3, 4, 5, 6, 7, 8, 15)}), ("dwarf_m", {9: 1, 10: 5, 11: 5, 12: 3, 13: 4, 14: 2})):
             ns = list(men)
             c = round(1080 / zoom * TALL[body] * 1.15)
             ims = shoot([far(body, guise(men[n], n), zoom, m, 0)[0] for n in ns], c)

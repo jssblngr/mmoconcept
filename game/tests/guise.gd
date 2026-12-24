@@ -66,7 +66,7 @@ func lists(bodies: Array):
 	# Beards: eight for the men of five peoples, and more that only Dwarves may have.
 	for body in bodies:
 		var men: bool = body in ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
-		check(Guise.offers(body,Guise.BEARD).size()==(15 if body=="dwarf_m" else 9 if men else 1),"%s: %d beards" % [body,Guise.offers(body,Guise.BEARD).size()])
+		check(Guise.offers(body,Guise.BEARD).size()==(16 if body=="dwarf_m" else 10 if men else 1),"%s: %d beards" % [body,Guise.offers(body,Guise.BEARD).size()])
 		check(not Guise.BEARD in Guise.choices(body,Guise.PLAIN) and (Guise.BEARD_TONE in Guise.choices(body,Guise.PLAIN))==(body=="dwarf_m"),body+": no beard for the painted face, but the Dwarf's own can be dyed")
 	for style in range(9,15):
 		check(["human_m","elf_m","halfling_m","zo_m"].all(func(b): return Guise.tidy(b,[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==0) and Guise.tidy("dwarf_m",[1,0,0,0,style,0,0,0,0,0])[Guise.BEARD]==style,"beard %d is for Dwarves alone" % style)
@@ -440,7 +440,7 @@ func bearded():
 				check(range(beard.skin.get_bind_count()).all(func(i): return String(beard.skin.get_bind_name(i)) in ["Head","Chest","Hips","Belly","Waist","Spine"] and bones.find_bone(beard.skin.get_bind_name(i))>=0),name+": on the head and the chest, and never on the cloak")
 				var count: int = beard.mesh.surface_get_array_index_len(0)/3
 				most = maxi(most,count)
-				check(count<=(2500 if style>=8 or really>=9 else 1300) and beard.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
+				check(count<=(2500 if really in range(8,15) else 1300) and beard.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
 				# As the hair, and then as chosen.
 				var hair: Color = Face.tint(body,face,null)
 				check(beard.get_surface_override_material(0).get_shader_parameter("tint")==hair,name+": like the hair")

@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from hair_paint import UP, Canvas, cord, down, metal, noise, oil, step
+from hair_paint import UP, Canvas, cord, down, metal, noise, oil, ringlets, step
 
 OUT = Path(__file__).resolve().parents[2] / "game/art/painted/beards/beard.png"
 SIZE = 1024
@@ -24,7 +24,8 @@ SHEET = {
     "leaf2": (832, 192, 96, 192), "leaf3": (928, 192, 96, 192),
     "long0": (0, 384, 128, 640), "long1": (128, 384, 128, 640), "long2": (256, 384, 128, 640),
     "bed": (384, 384, 256, 256), "short": (640, 384, 256, 256), "edge": (384, 640, 384, 128), "ring": (384, 768, 256, 128), "band": (640, 768, 128, 128),
-    "cord": (896, 384, 64, 256), "knot": (960, 384, 64, 128), "bead": (960, 512, 64, 128), "brush": (768, 640, 128, 256), "bristle": (384, 896, 384, 128), "spare": (768, 896, 256, 128),
+    "cord": (896, 384, 64, 256), "knot": (960, 384, 64, 128), "bead": (960, 512, 64, 128), "curls": (768, 640, 256, 256), "bristle": (384, 896, 384, 128),
+    "coil0": (768, 896, 128, 128), "coil1": (896, 896, 128, 128),
 }
 
 
@@ -195,6 +196,15 @@ def engraved(w, h, seed, color):
         bow = v - at + .42 * np.abs(p) ** 1.1
         leaves = np.maximum(leaves, np.exp(-(bow / .055) ** 2) * (np.abs(p) < (.66 - .11 * k)))
     s += .46 * np.maximum(stem, leaves) - .22 * np.exp(-((np.abs(p) - .93) / .05) ** 2) * (np.abs(v) < .5) - .06 * (np.abs(v) < .50)
+    # Worn: a few dents, dark above and bright below, and scratches.
+    for i in range(7):
+        cx, cy, r = rng.random(), rng.uniform(-.8, .8), rng.uniform(.030, .055)
+        q = np.hypot(((u - cx + .5) % 1 - .5) * W / H * 2, v - cy) / (r * 4)
+        s += np.exp(-(q * 1.5) ** 2) * .34 * np.clip((v - cy) / (r * 4) * 1.6, -1, 1)
+    for i in range(16):
+        cx, cy, d = rng.random(), rng.uniform(-.9, .9), rng.normal(0, .35)
+        far = np.abs(((u - cx + .5) % 1 - .5) - d * (v - cy) * .1) * W
+        s += np.exp(-(far / UP) ** 2) * (np.abs(v - cy) < rng.uniform(.06, .2)) * rng.choice([-.16, .20])
     grain = ndimage.gaussian_filter(rng.normal(size=(H, W)), UP * 1.6, mode=("nearest", "wrap"))
     glow = 1.0 + .40 * np.exp(-((v + .28) / .34) ** 2)
     s = ndimage.gaussian_filter(s * (1 + .10 * grain / grain.std()) * glow, 1.)
@@ -266,7 +276,12 @@ def paint():
     put("bead", *metal(*s("bead"), 83, (.84, .66, .34)))
     put("cord", *cord(*s("cord"), 84, (.42, .25, .14)))
     put("knot", *cord(*s("knot"), 85, (.42, .25, .14), turns=7))
-    put("brush", *tuft(*s("brush"), 91, clumps=6, strands=120, wave=.05, turns=1.1, taper=.30, ragged=.24, hook=.10, sheen=(.30, .16)))
+    # Tight curls, as the hair's: a tile of them, and clumps with an edge.
+    v, a = ringlets(*s("curls"), 91, 430, 12.5, 3.7, wrap=True)
+    put("curls", np.clip(.11 + v * 1.17, 0, 1), a)
+    for k in range(2):
+        v, a = ringlets(*s("coil0"), 92 + k, 120, 13., 3.9, .42)
+        put("coil%d" % k, np.clip(.11 + v * 1.17, 0, 1), a)
     OUT.parent.mkdir(exist_ok=True)
     Image.fromarray((np.clip(sheet, 0, 1) * 255 + .5).astype(np.uint8), "RGBA").save(OUT, optimize=True)
     tot = num = 0
