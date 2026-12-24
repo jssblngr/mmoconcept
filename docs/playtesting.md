@@ -32,6 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
+| 0.59 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.59. Not yet confirmed on the Mac. |
 
 ## Automated baseline
 
@@ -1336,6 +1337,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.59 · Plash's mirror
+
+**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.59.0, protocol 51, archive 16. [Status](project-status.md#059--plashs-mirror--24-december) · [How it works](looks.md).
+
+**Linux, Godot 4.7.2, isolated saves,** on the merge with 0.58.1:
+
+| Suite | Result |
+| --- | --- |
+| The seven core suites, `tools/life.sh` | Pass before and after. The seeded replay still matches 1440734 |
+| `tests/guise.gd` (new) | Pass, 3,308 checks. What each people is offered, nonsense refused from clients and saves, saving, a hood, the bookmark aboard, what others receive, landing, head sizes, and a click on everything in the mirror |
+| `tests/voyage.gd` | Pass. It now chooses at the mirror, and lands in a black coat with a white front |
+| `tools/online.sh`, `tools/shared.sh`, shared, accounts, sharing, select, wire | Pass. The online client now asks for colours a Zo can't have, and gets none of them |
+| content, chunking, night, departure, untraining, satchel, character_studio | Pass. Those that name the version, protocol or archive were brought up to date |
+
+**Two faults the tests found, both fixed.** The server refused the first form of the message, so nobody could have landed online. After landing, the figure in the satchel stayed somebody else until the next start, in 0.58 too.
+
+**Looked at in real renders** (software drawing, not the Mac): [the mirror](art/looks/mirror.jpg) for eight bodies, [every people](art/looks/people.jpg), [every pattern](art/looks/patterns.jpg), [every colour](art/looks/swatches.jpg), raised hoods on the Halflings, and everybody [on deck](art/looks/aboard.jpg) at both zooms.
+
+**Failing before this work too:** `tests/cost.gd` stops on an error of its own.
+
+**Not run:** the suites not named here, and exported Mac or Windows programs.
+
+**Needs the Mac.** Whether the mirror opens without a pause, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
 ## 0.58.1 · Woods without a ruler
 

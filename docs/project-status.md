@@ -1,6 +1,37 @@
-# The Clearing · POC 0.58.1
+# The Clearing · POC 0.59.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.59 · Plash's mirror · 24 December
+
+**Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
+
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** This is the first of four steps: colours, patterns, markings, head sizes and the mirror. Version `0.59.0`, protocol 51, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes 0.58.1. Once 0.59 has saved a traveller, 0.58 can't open them.
+
+![Four of the mirror's pages](art/looks/mirror.jpg)
+
+- **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
+- **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. The Dwarf man's beard can differ from his hair.
+- **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Thoom** have 15 skins, eight kinds of markings, a colour for those and one for the crest.
+- **Heads.** Thoom men 86% of what they were, both Fen 122%.
+- **[Every colour on a face](art/looks/swatches.jpg),** with its name.
+- **The [Halflings' faces](art/looks/halflings-level.jpg) are level.**
+- **Saved, and seen by everyone online.** Travellers from before look exactly as they did.
+- **Fixed on the way.** After landing, the figure in the satchel stayed somebody else until the game was restarted.
+
+**Mac playtest route (about 6 minutes, solo).**
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to `main`.
+1. In GitHub Desktop fetch, choose the branch `claude/zealous-hamilton-fny8lc` and pull. Open Godot, let the import finish and press **F5**.
+2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
+3. See Plash. Try every row, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
+4. Talk to her again and sit down once more. Then put the cloak back on, become a Fen or a Thoom, and go back to her.
+5. On deck, look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
+
+**To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause?
+
+**Not in this step.** Hairstyles and crests, and three new faces for the Human man, are being made in two sessions of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
+
+[Why](decisions.md#059--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#059--plashs-mirror)
 
 ## 0.58.1 · Woods without a ruler · 24 December
 
@@ -69,7 +100,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
 - **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
 - **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
-- **The barber takes your hood down.** Hair and skin are listed there as *To come*.
+- **The barber takes your hood down.** Hair and skin were listed there as *To come* until [0.59](#059--plashs-mirror--24-december).
 - **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
 - **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
 - **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.

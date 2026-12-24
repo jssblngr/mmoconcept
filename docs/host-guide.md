@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.58.1. The server uses protocol 50 and should report tile check `b6f69e722c06`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 15 from then on, so **back up world-data first**: 0.57 and earlier cannot read a traveler saved since 0.58. Keep your world-data folder when updating.
+Update players and host together to 0.59.0. The server uses protocol 51 and should report tile check `b6f69e722c06`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 16 from then on, so **back up world-data first**: 0.58 and earlier cannot read a traveler saved since 0.59. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -301,6 +301,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.59.0 build uses protocol 51 and traveler archive 16, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.58 and earlier refuse a traveler saved by 0.59. New travelers choose their colours at the ship's barber. Travelers you already have look as they did. Use `sail NAME` for anyone who would like to choose. Nothing needs setting up.
 
 The 0.58.1 build uses protocol 50, so the server and every player must update together. Woods near the farms have changed shape, and trees block the way. Saves stay at archive 15. Nothing needs setting up, and a traveler left where a tree now stands wakes a step beside it.
 

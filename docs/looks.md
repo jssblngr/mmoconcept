@@ -2,6 +2,8 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
+**Built so far.** Step 1, in 0.59: [status and playtest route](project-status.md#059--plashs-mirror--24-december). Steps 2 and 4 are being tried in their own sessions.
+
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces, if the trial of new ones is good enough. Then a barber ashore.
 
 ## What the first tests showed
@@ -28,9 +30,20 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | beard_tone | Beard colour. 0 follows the hair |
 | pattern | A Fen's coat pattern, a Thoom's markings |
 | eyes | Eye colour |
-| mark | Freckles, scars, age. Not used yet |
+| mark | The colour of a Fen's or Thoom's markings. 0 matches the coat or skin |
 
-**Files.** Everything is beside the figure it belongs to in `game/art/painted`, named from the body: `<body>_mask.png` red for the cloak, green for hair or crest, blue for skin or fur. Hairstyles go in `game/art/painted/hair`, faces in `game/art/painted/faces`.
+**Files.** Everything is beside the figure it belongs to in `game/art/painted`, named from the body: `<body>_look.png` red for hair or crest, green for skin or fur, blue for the iris. Its fourth channel is the beard on the Dwarf man. On Thoom and Fen it is the skin's or fur's own light with the painted markings lifted out. `<body>_<pattern>.jpg` is dark for a marking, mid grey for the coat, white for its pale parts. `looks.json` holds each part's painted colour. (The older `human_?_mask.png` belong to the residents.) Hairstyles go in `game/art/painted/hair`, faces in `game/art/painted/faces`.
+
+**Rules that keep saves and players in step.**
+
+- A choice is stored as its place in its list in [guises.json](../game/data/guises.json). Add at the end. Never take one out or move it. To stop offering one, take it out of `offers`.
+- `Guise.tidy(body,guise)` is the only gate. Anything a body isn't offered becomes 0. Use it on every guise from a client or a file.
+- `Guise.carry(from,to,guise)` keeps what means the same on both bodies.
+- A client sends a guise as one line of text (`Guise.spell`, `Guise.read`), because its messages may hold no lists.
+- The Compatibility renderer works in the picture's own colour space throughout. Don't add a gamma step to the shader.
+- The look pictures import with `compress/high_quality` on and `fix_alpha_border` off. Without the first, brows and hairlines turn blocky.
+
+**Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
 **Who owns what while three sessions work.**
 
@@ -42,4 +55,14 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 
 ## Tools
 
-`tools/looks/shot.sh` renders any figure close up from a list of jobs. The other scripts there are the throwaway studies behind the picture above. `bpy` 5.3.1, `trimesh`, SciPy, NumPy and Pillow come from pip. Godot 4.7.2 comes from its GitHub release.
+`tools/looks/shot.sh` renders any figure close up from a list of jobs. `masks.py` writes the look pictures from hairlines and eyes traced in `heads.py`, `patterns.py` draws the coats and markings, and `straighten.py` levelled the Halflings. `faces.py`, `hair.py`, `maps.py` and `probe.py` are the throwaway studies behind the picture above. `game/tests/guise_views.gd` takes pictures of the mirror and of everybody on deck. `bpy` 5.3.1, `trimesh`, SciPy, NumPy and Pillow come from pip. Godot 4.7.2 comes from its GitHub release.
+
+## Small flaws, known
+
+- Dwarf man: his beard's colour runs onto the cloak at one shoulder, as his painted beard does.
+- Dwarf woman, one loose strand, and Halfling man, some curls by the jaw: they take the skin's colour.
+- Halfling woman: her kerchief takes the hair's colour.
+- Elf woman, the braid at her neck, and Human woman, a patch on the bun: they stay partly as painted.
+- Thoom: a little of the painted olive shows at the neck in pale skins.
+
+Those in the hair go when the new hairstyles replace it.

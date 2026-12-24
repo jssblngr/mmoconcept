@@ -41,12 +41,15 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 
 1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
 2. In the mess, talk to one of the people you would like to be, and tell them so.
-3. See the barber, then the captain on deck. She has a small job for you in the hold.
-4. Sleep in your bunk until you land.
+3. See the barber. She takes your hood down and turns you to the mirror.
+4. See the captain on deck. She has a small job for you in the hold.
+5. Sleep in your bunk until you land.
+
+At the mirror you choose the colours of your skin, hair, beard and eyes. Fen choose a coat and its pattern. Thoom choose a skin, its markings and the colour of the crest, if they have one. Click a colour, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you played before 0.58 you stay ashore, and your traveler now looks like one of the painted people. Ask your host if you would like to choose again.
+If you were ashore before 0.59, your traveler looks as before. Ask your host to put you back aboard if you would like to choose colours.
 
 Playing together
 ----------------

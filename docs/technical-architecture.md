@@ -317,6 +317,23 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.59 · Looks
+
+Protocol 51, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
+
+| File | Role |
+| --- | --- |
+| [guise.gd](../game/guise.gd) | What each people may choose, what a guise means, and laying it over a painted figure |
+| [guises.json](../game/data/guises.json) | Every colour and pattern, its name, and who is offered it |
+| [painted_guise.gdshader](../game/art/painted_guise.gdshader) | The colours themselves. Only a figure that has chosen something uses it |
+| [mirror.gd](../game/voyage/mirror.gd) | The barber's mirror. `voyage.gd` opens it after the haircut |
+
+**What the server believes.** `passage` and `land` carry the guise as nine numbers in one line of text, because a client's message may hold no lists. `Guise.tidy` puts back to 0 whatever that body isn't offered. It reads clients, saves and bookmarks alike, so a spoilt guise costs somebody their colours and never their traveller.
+
+**What others receive.** The byte that says which body also says, by its highest bit, whether nine more follow. A traveller as painted costs nothing extra.
+
+**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller shows none and keeps their own.
+
 ## 0.58 · The passage
 
 Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the shared world until they go ashore.
@@ -331,7 +348,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **Three floors.** `HOLD` 0, `BELOW` 1 and `ABOVE` 2 in the plan. Creatures live on the lowest floor of any building, so the hold is the lowest. To move a wall, change the plan: the ship and `tests/voyage.gd` follow it. The test also measures the open floor of every room and fails if one becomes cramped again.
 
-**What the server believes.** `passage` carries four values: stage, sex, people, rats. `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
+**What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.59, the [guise](#059--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
 **Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
