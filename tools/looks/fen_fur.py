@@ -303,12 +303,12 @@ def leather(c, start=-.05, full=.05):
     """1 on the bare leather of the nose, rising from `start` to `full` centimetres within its edge."""
     from fen_form import LEATHER
     q = np.array(LEATHER)
-    ang = lambda x, y: np.arctan2(y + 4.0, x)
-    a, r = ang(q[:, 0], q[:, 1]), np.hypot(q[:, 0], q[:, 1] + 4.0)
+    ang = lambda x, y: np.arctan2(y + 4.35, x)
+    a, r = ang(q[:, 0], q[:, 1]), np.hypot(q[:, 0], q[:, 1] + 4.35)
     i = np.argsort(a)
     x, y = np.abs(c[:, 0]), c[:, 1]
     edge = np.interp(ang(x, y), a[i], r[i])
-    d = edge - np.hypot(x, y + 4.0)
+    d = edge - np.hypot(x, y + 4.35)
     return step(d, start, full) * (c[:, 2] > 3.0)
 
 

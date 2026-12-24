@@ -3,7 +3,7 @@ bodies, so that one set of coat patterns serves them.
 
     python3 tools/looks/fen_layout.py          # after fen_form.py; writes layout.npz in FEN_CACHE (about a minute)
 
-Seven patches: the face with cheeks and throat; the back of the head and nape, whose edge runs down behind each ear the way
+Eight patches: the face with its cheeks; the throat and the chest that shows in an open collar; the back of the head and nape, whose edge runs down behind each ear the way
 the hair lies; each ear's inside and back; and what is under the collar. The corners that are left over hold the eyes, the
 whiskers and the woman's ear rings (fen_game.py).
 """
@@ -13,16 +13,17 @@ import numpy as np
 
 import fen_form as A
 
-EYES_AT = ((.074, .262), (.925, .085))                      # her left eye, her right: the middle of each patch, v upward
+EYES_AT = ((.4434, .0703), (.4434, .2109))                      # her left eye, her right: the middle of each patch, v upward
 EYE_HALF = .068
-PARTS = 7
+PARTS = 8
 HEM = -13.6                                                 # below this the neck is a patch of its own, mostly inside the collar
-PLAIN_AT = {"whisker": (.84, .20), "gold": (.88, .20), "garnet": (.92, .20), "mouth": (.96, .20)}     # small dabs of one colour
+PLAIN_AT = {"whisker": (.022, .0225), "gold": (.062, .0225), "garnet": (.102, .0225), "mouth": (.142, .0225)}     # small dabs of one colour
 
 
 def parts(p, t):
     """For each triangle: 0 the head, 1 and 2 the inside and back of the left ear, 3 and 4 of the right, 5 the neck under
-    the collar, 6 the back of the head."""
+    the collar, 6 the back of the head, 7 the
+    throat and the chest in the open collar."""
     A.base(p[:1])
     c = p[t].mean(1)
     far = A._field(c, *A._kept["base"])
@@ -31,7 +32,9 @@ def parts(p, t):
     neck = c[:, 1] < HEM
     before = (d > 0) & (np.abs(c[:, 0]) > 2.4) & (c[:, 1] > -.6)                       # in the open cup of an ear: that is still the face's
     edge = np.where(c[:, 1] > 1.5, np.interp(np.abs(c[:, 0]), [0, 2.75, 8.0], [-6.4, -6.0, -10.7]), np.interp(c[:, 1], [HEM, 1.5], [-9.8, -10.7]))
-    return np.where(ear, np.where(d > 0, 1, 2) + np.where(c[:, 0] > 0, 0, 2), np.where(neck, 5, np.where((c[:, 2] < edge) & ~before, 6, 0)))
+    bib = (c[:, 1] < -10.4) & (c[:, 2] < -2.5) & (np.degrees(np.arctan2(np.abs(c[:, 0]), c[:, 2] + 9.1)) < 62)
+    neck = neck & ~bib
+    return np.where(bib, 7, np.where(ear, np.where(d > 0, 1, 2) + np.where(c[:, 0] > 0, 0, 2), np.where(neck, 5, np.where((c[:, 2] < edge) & ~before, 6, 0))))
 
 
 def tidy(t, label):
@@ -68,7 +71,9 @@ def worth(p):
     near = lambda at, wide: np.exp(-(((q - at) / wide) ** 2).sum(1))
     d = np.sqrt((p[:, 0] / 5.2) ** 2 + ((p[:, 1] + 2.0) / 6.0) ** 2 + (np.minimum(p[:, 2] - .5, 0) / 5.5) ** 2)
     much = np.clip(1.25 - d * .36, .44, .95) + .75 * near([3.4, 0, .3], [2.6, 1.9, 3]) + .85 * near([0, -4.8, 4.2], [2.9, 2.3, 3.2])
-    return np.where(p[:, 1] < HEM, .36, np.where(p[:, 2] < -3.4, much + (.40 - much) * A.step(p[:, 1], -8.0, -10.5), much))
+    ahead = np.degrees(np.arctan2(np.abs(p[:, 0]), p[:, 2] + 9.1)) < 64
+    low = np.where(ahead, .50, .40)
+    return np.where((p[:, 1] < HEM) & ~ahead, .22, np.where(p[:, 2] < -3.0, much + (low - much) * A.step(p[:, 1], -8.0, -10.5), much))
 
 
 def calmed(p, t, rounds=60):
@@ -174,27 +179,21 @@ def unwrap(p, t, label):
     return uv
 
 
-# Where each patch goes: how it is turned, its middle and its size in the picture for each centimetre (0: as wide as fits).
-# The ears lie on their long outer edges, point up and point down by turns.
-PLACE = {0: (0, .3740, .6428, .0375), 1: (-90, .150, .106, .038), 2: (-90, .309, .106, .038), 3: (90, .490, .106, .038), 4: (90, .649, .106, .038),
-         5: (0, .8201, .8649, .024, True), 6: (80, .8314, .4470, .035, True)}               # True: turned from how it was laid, not from upright
+# Where each patch goes, found by trying: how it is turned from how it was laid, its middle, its size in the picture for each
+# centimetre.
+PLACE = {0: (63.0, .3770, .6475, .0360), 1: (180, .8428, .8887, .0360), 2: (0, .8418, .1123, .0360), 3: (300, .8818, .3477, .0360),
+         4: (270, .6396, .1582, .0360), 5: (30, .0566, .9463, .0240), 6: (165, .1895, .1670, .0320), 7: (105, .8750, .6484, .0310)}
 
 
 def upright(p, t, uv, label):
     uv = uv.copy()
     for k in range(PARTS):
         m = label == k
-        u, q = uv[m].reshape(-1, 2), p[t[m]].reshape(-1, 3)
-        near = np.exp(-((q[:, 0]) ** 2 + (q[:, 1] + 1) ** 2 + (np.minimum(q[:, 2], 0) * 2) ** 2) / 30) if k == 0 else np.ones(len(q))
-        w = near / near.sum()
-        cu, cp = (u * w[:, None]).sum(0), (q * w[:, None]).sum(0)
-        g = ((u - cu) * (w * (q[:, 1] - cp[1]))[:, None]).sum(0)
-        extra, x, y, s = PLACE[k][:4]
-        a = np.radians(extra) + (np.arctan2(g[0], g[1]) if len(PLACE[k]) == 4 else 0)
-        u = (u - cu) @ np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]).T
+        u = uv[m].reshape(-1, 2)
+        extra, x, y, s = PLACE[k]
+        a = np.radians(extra)
+        u = u @ np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]).T
         lo, hi = u.min(0), u.max(0)
-        s = s or min(.992 / (hi[0] - lo[0]), .80 / (hi[1] - lo[1]))
-        y = y if y is not None else .996 - s * (hi[1] - lo[1]) / 2
         uv[m] = ((u - (lo + hi) / 2) * s + [x, y]).reshape(-1, 3, 2)
         print("patch %d: %6d triangles, %.1f by %.1f, scale %.4f, %s to %s" % (k, m.sum(), *(hi - lo), s, uv[m].reshape(-1, 2).min(0).round(3), uv[m].reshape(-1, 2).max(0).round(3)))
     return uv

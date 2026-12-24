@@ -135,9 +135,9 @@ def collared(name, p, c):
     d = g[:, [0, 2]] - [x, z]
     r = np.hypot(*d.T)
     turn = np.degrees(np.arctan2(d[:, 0], -d[:, 1]))
-    front = np.clip(np.cos(np.radians(turn * .95)), 0, 1) ** 1.5 * (np.abs(turn) < 95)
+    front = 1 - step(np.abs(turn), 35, 105)
     want = r + (np.maximum(np.interp(g[:, 1], *body["throat"]), r) - r) * front
-    lim = map_coordinates(room, [(g[:, 1] - low) / .003 - .5, (turn + 180) / 5 - .5], order=1, mode="grid-wrap") - .0035
+    lim = map_coordinates(room, [(g[:, 1] - low) / .003 - .5, (turn + 180) / 5 - .5], order=1, mode="grid-wrap") - .0035 + .0020 * front
     lim = np.where(g[:, 1] > low + .308, .2, lim)
     soft = .006
     new = np.where(want > lim - soft, lim - soft * np.exp(-np.clip(want - lim + soft, 0, None) / soft), want)
@@ -235,7 +235,7 @@ def eye_picture(name, n):
     pw, ph = who["pupil"]
     pupil = 1 - step(np.hypot(x / pw, y / ph), .90, 1.08)
     on = (1 - step(t, .97, 1.05)) * (1 - pupil)
-    ground = np.array([.20, .135, .085]) * (1 - .45 * step(t, 1.0, 1.7))[..., None]
+    ground = np.array([.25, .17, .11]) * (1 - .45 * step(t, 1.0, 1.7))[..., None]
     pic = ground * (1 - (1 - step(t, .97, 1.05))[..., None]) + iris * (1 - step(t, .97, 1.05))[..., None]
     pic = pic * (1 - pupil)[..., None] + np.array([.018, .014, .014]) * pupil[..., None]
     shade = 1 - .62 * step(y + .10 * x, .30 - who["lid"], .85 - who["lid"])              # the upper lid's shadow
@@ -278,7 +278,7 @@ def paint(name):
     mean = cv2.GaussianBlur(d.picture((k.c[:, 0] * 0 + 1).astype(np.float32), False), (0, 0), 24)
     about = cv2.GaussianBlur(np.where(d.hit, hair, 0), (0, 0), 24) / np.maximum(mean, .02)
     grain = hair / np.maximum(about, .2)
-    grain = 1 + (grain - 1) * .95
+    grain = 1 + (cv2.GaussianBlur(grain, (0, 0), .55) - 1) * .95
     # The light on the head's own shape, softened, so that brow and muzzle stand out in any coat.
     lit = np.load(A.CACHE / name / "lit.npy")
     lit = lit[d._near[0], d._near[1]].astype(np.float32)
@@ -304,13 +304,13 @@ def paint(name):
     dark = np.array([[.085, .060, .050]])
     dark = dark + np.array([.075, .040, .030]) * step(out, -.05, -.30)[:, None]                 # within the corner of the eye it is flesh
     skin = skin + (dark * (1 + .3 * noise(q, .2, 6))[:, None] - skin) * np.maximum(rim, step(out, .5, .2) * (1 - ear_in))[:, None]
-    leather = np.array(who["nose"]) * (1 + .10 * noise(q, .35, 7, 2) - .10 * step(np.abs(noise(q, .10, 9, 2)), .10, 0) + .16 * step(q[:, 1], -4.1, -3.2))[:, None]
-    hole = np.clip(1 - cKDTree(np.array([(.52, -4.16), (.68, -4.18), (.88, -4.10), (1.04, -3.98), (1.16, -3.84)])).query(np.c_[np.abs(q[:, 0]), q[:, 1]])[0] / np.interp(np.abs(q[:, 0]), [.5, 1.2], [.25, .10]), 0, 1)
+    leather = np.array(who["nose"]) * (1 + .10 * noise(q, .35, 7, 2) - .10 * step(np.abs(noise(q, .10, 9, 2)), .10, 0) + .16 * step(q[:, 1], -4.45, -3.55))[:, None]
+    hole = np.clip(1 - cKDTree(np.array([(.52, -4.53), (.68, -4.55), (.88, -4.47), (1.04, -4.34), (1.18, -4.20)])).query(np.c_[np.abs(q[:, 0]), q[:, 1]])[0] / np.interp(np.abs(q[:, 0]), [.5, 1.2], [.25, .10]), 0, 1)
     leather = leather * (1 - .82 * step(hole, .05, .75))[:, None]
-    edge = step(G.leather(q, -.02, .26), 1.0, .2) + .55 * np.exp(-(q[:, 0] / .07) ** 2) * (q[:, 1] < -3.9)
+    edge = step(G.leather(q, -.02, .26), 1.0, .2) + .55 * np.exp(-(q[:, 0] / .07) ** 2) * (q[:, 1] < -4.25)
     leather = leather * (1 - .55 * np.clip(edge, 0, 1))[:, None]
     skin = skin + (leather - skin) * nose[:, None]
-    lips = np.array([.26, .14, .115]) + (np.array([.62, .36, .30]) - np.array([.26, .14, .115])) * (step(q[:, 1], -6.12, -6.42) * step(k.x, 1.0, .2))[:, None]
+    lips = np.array([.26, .14, .115]) + (np.array([.62, .36, .30]) - np.array([.26, .14, .115])) * (step(q[:, 1], -6.30, -6.58) * step(k.x, 1.0, .2))[:, None]
     skin = skin + (lips - skin) * (lip * (1 - nose))[:, None]
     bare = d.picture(skin.astype(np.float32)) * np.clip(shade, .4, 1.3)[..., None] ** 1.25
     # Moist leather and lids take a little light of their own.
@@ -427,19 +427,19 @@ def whiskers(name, p, c, r):
     long, droop = PEOPLE[name]["whiskers"]
     tree = cKDTree(c)
     out = []
-    rows = [(-4.72, (2.2, 3.0)), (-5.15, (1.9, 2.6, 3.3)), (-5.58, (2.2, 3.0))]
+    rows = [(-4.95, (2.2, 3.0)), (-5.35, (1.9, 2.6, 3.3)), (-5.75, (2.2, 3.0))]
     for side in (1, -1):
         for y, xs in rows:
             for i, x in enumerate(xs):
                 z = float(np.interp(x, [1.5, 3.8], [4.3, 1.9]))
                 root = p[tree.query([x * side, y, z])[1]]
                 far = long * (4.3 + 1.1 * i + r.normal(0, .4))
-                up = .16 * (-5.15 - y) * -1.6 - .05 + r.normal(0, .035) - droop * .25
+                up = .16 * (-5.35 - y) * -1.6 - .05 + r.normal(0, .035) - droop * .25
                 way = np.array([side * (.93 - .05 * i), up, -.10 - .16 * i + r.normal(0, .03)])
                 way /= np.linalg.norm(way)
                 s = np.linspace(0, 1, 5)[:, None]
                 line = root - way * .15 + way * far * s + np.array([side * -.1, -(.55 + droop) * 1.5, -1.1]) * long * s ** 2.2
-                v, f = ribbon(line, .050, np.array([0, 1., 0]))
+                v, f = ribbon(line, .075, np.array([0, 1., 0]))
                 out.append((v, f))
     return out
 
@@ -487,6 +487,7 @@ def loose(name, p, c, t, uv, label, r):
     if chin > 1:
         grow((lab == 0) & (y < -8.9) & (y > -10.2) & (z > -1.5) & (z < 1.8) & (x < 2.4), 9, .95 * chin, .30, .16, 3)
     grow(np.isin(lab, (2, 4)) & (np.abs(s) > .84) & (up > .15) & (up < .9), 30, .85, .24, .06, 4)
+    grow(np.isin(lab, (1, 3)) & (s < -.42) & (up > .06) & (up < .62), 26, 2.3, .20, .13, 6)                  # pale hair combed across the open ear
     grow(np.isin(lab, (2, 4)) & (up > .93), 7, 1.0 * tip, .22, .05, 5)
     return out
 

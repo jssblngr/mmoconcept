@@ -22,12 +22,12 @@ JOIN, CUT, SWELL = 0, 1, 2                                 # melt on, take out, 
 EYE = np.array([3.46, -.12, -1.92])                        # the middle of the left eyeball
 EYE_R = 2.02
 # The opening of the lids, seen from in front: across from the inner corner to the outer, and how high each lid stands.
-SLIT_X = np.array([2.02, 2.22, 2.52, 2.96, 3.5, 4.06, 4.56, 4.94, 5.20])
-SLIT_UP = np.array([-.80, -.44, -.03, .40, .63, .70, .62, .47, .32])
-SLIT_LOW = np.array([-.80, -.95, -1.01, -1.01, -.95, -.80, -.48, -.08, .32])
+SLIT_X = np.array([1.92, 2.15, 2.50, 2.97, 3.5, 4.06, 4.62, 5.04, 5.36])
+SLIT_UP = np.array([-.74, -.40, -.02, .36, .56, .63, .60, .51, .40])
+SLIT_LOW = np.array([-.74, -.90, -.97, -.98, -.92, -.77, -.46, -.03, .40])
 
 # An ear: its two feet on the skull and its tip.
-EAR_IN, EAR_OUT, EAR_TIP = np.array([2.75, 7.0, -5.6]), np.array([8.0, 1.7, -10.6]), np.array([9.6, 14.3, -8.2])
+EAR_IN, EAR_OUT, EAR_TIP = np.array([2.45, 7.1, -5.2]), np.array([8.35, 1.0, -10.5]), np.array([9.6, 14.2, -8.2])
 
 
 def turn(pitch=0, yaw=0, roll=0):
@@ -147,31 +147,31 @@ def masses():
     toy of a cat's head is round cheeks on a round skull, so the planes of brow, bridge, cheekbone and jaw come first."""
     c = Clay()
     c.rod((0, -7.5, -9.2), (0, -13.5, -9.0), 4.65, 4.6, 1, both=False, flat=1.05)                 # neck
-    c.rod((0, -13.5, -9.0), (0, -21, -9.4), 4.6, 5.3, 1.5, both=False, flat=1.10)
+    c.rod((0, -13.5, -9.0), (0, -30, -9.2), 4.6, 5.1, 1.5, both=False, flat=1.10)
     c.ball((0, .9, -7.9), (6.8, 6.5, 6.6), 2.5, both=False)                                       # braincase
     c.ball((0, -3.4, -9.3), (6.0, 5.8, 5.6), 3.0, both=False)                                     # back of the head, down to the nape
     c.ball((0, 2.4, -4.5), (5.9, 3.65, 4.7), 2.4, both=False, pitch=-18)                          # forehead
-    c.ball((4.45, -2.6, -5.3), (3.8, 3.9, 4.6), 2.8, yaw=6)                                      # cheek: bone above, muscle below
-    c.ball((3.1, -4.9, -5.0), (3.0, 3.0, 3.9), 2.6, yaw=8, pitch=8)                               # chewing muscle
+    c.ball((4.50, -2.10, -5.1), (3.85, 3.35, 4.7), 2.8, yaw=6)                                     # cheekbone, high and wide
+    c.ball((3.45, -4.55, -4.8), (3.05, 2.85, 3.9), 2.8, yaw=8, pitch=8)                               # chewing muscle
     c.ball((4.9, .7, -8.2), (3.0, 3.4, 3.8), 2.2)                                                 # behind the temple, under the ear
     c.rod((0, -1.7, -2.0), (0, -5.1, 1.95), 3.9, 2.55, 2.4, both=False, flat=1.46)                 # snout
-    c.rod((0, 2.3, -.75), (0, -3.15, 4.2), 1.30, 1.0, 1.4, both=False, flat=1.55)                 # bridge of the nose, broad and flat on top
-    c.ball((.85, -3.0, 3.35), (1.45, .95, 1.6), 1.3, yaw=18, pitch=34)                            # beside the nose: the bridge spreads into it
+    c.rod((0, 2.3, -.75), (0, -3.55, 4.4), 1.28, .98, 1.4, both=False, flat=1.66)                 # bridge of the nose, broad and flat on top
+    c.ball((.85, -3.35, 3.45), (1.45, .95, 1.6), 1.3, yaw=18, pitch=34)                            # beside the nose: the bridge spreads into it
     c.rod((.75, -8.05, 1.9), (3.1, -6.6, -5.0), 1.50, 2.1, 1.8)                                   # lower jaw
-    c.ball((0, -7.85, 2.50), (2.55, 1.7, 1.85), 1.2, both=False)                                   # chin
+    c.ball((0, -7.85, 2.55), (2.15, 1.65, 1.85), 1.1, both=False)                                   # chin
     c.ball((.75, -6.9, 2.6), (1.75, .75, 1.75), .7, yaw=20)                                       # lower lip
-    c.ball((1.45, -5.18, 2.25), (1.78, 1.18, 2.70), 1.3, yaw=24, pitch=12)                           # whisker pads
+    c.ball((1.45, -5.42, 2.25), (1.75, 1.05, 2.70), 1.3, yaw=24, pitch=12)                           # whisker pads
     return c
 
 
 def planes(c):
     """What stands out and what falls in between: brow bones, temples, the stop, hollows before the cheekbones."""
-    c.line([(1.3, 1.35, .4), (2.7, 1.95, .3), (4.3, 1.95, -.5), (5.7, 1.25, -2.0, .6)], .36, .85)               # brow bone
+    c.line([(1.2, 1.05, .6), (2.7, 1.62, .4), (4.3, 1.70, -.4), (5.8, 1.15, -2.0, .6)], .40, .75)               # brow bone
     c.line([(0, 3.1, .3), (0, 5.2, -1.2)], -.10, 1.2, both=False)                                                # furrow of the forehead
     c.line([(6.2, 2.9, -3.6), (6.8, 1.7, -5.4)], -.30, 1.7)                                                     # temple
     c.line([(1.95, -.6, 1.3), (2.15, -1.7, 1.7), (2.35, -2.9, 2.2)], -.12, .8)                                  # beside the bridge
-    c.line([(3.0, -2.3, .8), (4.8, -1.9, -.8), (6.6, -1.2, -3.4, .8), (7.6, -.6, -6.0, .5)], .26, 1.0)          # under the eye, the cheekbone
-    c.line([(3.4, -4.0, 1.0), (5.0, -4.3, -.9), (6.2, -4.3, -3.2)], -.12, 1.2)                                  # hollow beneath it
+    c.line([(3.0, -2.3, .8), (4.8, -1.9, -.8), (6.6, -1.2, -3.4, 1.), (7.6, -.6, -6.0, .8)], .34, 1.0)          # under the eye, the cheekbone
+    c.line([(3.4, -4.0, 1.0), (5.0, -4.3, -.9), (6.2, -4.3, -3.2)], -.10, 1.2)                                  # hollow beneath it
     c.line([(4.9, -6.6, -5.8), (4.2, -7.5, -3.4)], .08, 1.2)                                                    # corner of the jaw
     c.line([(1.7, -9.0, -5.2), (1.8, -14, -5.2), (1.3, -19, -5.2)], .14, 1.0)                                   # cords of the neck
     c.line([(0, -10, -4.3), (0, -18, -4.6)], -.12, .9, both=False)
@@ -216,8 +216,8 @@ def sheet(p, feet=(EAR_IN, EAR_OUT), tip=EAR_TIP):
     lean = (tip - mid) @ w
     # Its two edges: nearly straight on the inner side, full on the outer.
     rise = np.array([-.5, -.2, 0, .12, .25, .4, .55, .7, .82, .91, .965, 1.0, 1.06])
-    inner = np.array([-1.02, -1.02, -1.0, -.94, -.84, -.69, -.525, -.36, -.23, -.14, -.095, -.045, .10])
-    outer = np.array([1.05, 1.05, 1.03, 1.02, .98, .89, .75, .555, .37, .225, .145, .055, -.08])
+    inner = np.array([-1.02, -1.02, -1.0, -.93, -.82, -.67, -.51, -.35, -.23, -.14, -.095, -.045, .10])
+    outer = np.array([1.05, 1.05, 1.04, 1.05, 1.03, .96, .83, .63, .42, .255, .160, .060, -.08])
     l = np.interp(at, rise, inner) * half + lean * np.clip(at, 0, 1)
     r = np.interp(at, rise, outer) * half + lean * np.clip(at, 0, 1)
     mx, hw = (l + r) / 2, np.maximum((r - l) / 2, .05)
@@ -236,14 +236,14 @@ def sheet(p, feet=(EAR_IN, EAR_OUT), tip=EAR_TIP):
 
 def nose(c):
     """Nose leather and the wings of the nose."""
-    c.rod((0, -3.45, 4.95), (0, -4.80, 4.62), .74, .26, .5, both=False, flat=1.50)
-    c.ball((.94, -3.74, 4.35), (.58, .46, .95), .55, yaw=26, roll=-20)
+    c.rod((0, -3.80, 5.0), (0, -5.15, 4.62), .74, .26, .5, both=False, flat=1.50)
+    c.ball((.96, -4.09, 4.4), (.58, .46, .95), .55, yaw=26, roll=-20)
 
 
 # Lines of the face as they are seen from in front: where they lie in depth is asked of the surface itself.
-LEATHER = [(0, -3.08), (.7, -3.08), (1.28, -3.28), (1.50, -3.62), (1.26, -4.02), (.78, -4.48), (.34, -4.92), (0, -5.14)]
-PARTING = [(0, -5.1), (0, -5.6), (0, -6.1)]
-MOUTH = [(0, -6.05), (.6, -6.30), (1.35, -6.55), (2.1, -6.60), (2.7, -6.42, .8), (3.1, -6.24, .4), (3.4, -6.1, .0)]
+LEATHER = [(0, -3.40), (.7, -3.40), (1.30, -3.62), (1.54, -3.98), (1.30, -4.38), (.80, -4.86), (.35, -5.30), (0, -5.50)]
+PARTING = [(0, -5.45), (0, -5.85), (0, -6.2)]
+MOUTH = [(0, -6.22), (.6, -6.42), (1.35, -6.62), (2.1, -6.62), (2.7, -6.48, .8), (3.1, -6.34, .4), (3.4, -6.2, .0)]
 
 
 def ahead(f, points, sink=0.):
@@ -269,7 +269,7 @@ def base(p):
         c.ball((3.0, -.25, 1.75), (1.85, 1.08, 1.6), 1.1, CUT, yaw=-16)         # room for the eye beside the nose
         nose(c)
         _kept["base"] = c.arrays()
-    return melt(_field(np.ascontiguousarray(p, dtype=float), *_kept["base"]), sheet(p)[0], .95)
+    return melt(_field(np.ascontiguousarray(p, dtype=float), *_kept["base"]), sheet(p)[0], 1.35)
 
 
 def cuts():
@@ -277,7 +277,7 @@ def cuts():
         d = Clay()
         d.line(ahead(base, LEATHER), -.05, .12, sharp=.5)                       # round the leather a fine step, where fur ends
         # Each nostril a comma, open to the front and curling out to the side.
-        a, b, e = (np.array(q[:3]) for q in ahead(base, [(.52, -4.16), (.86, -4.12), (1.14, -3.86)]))
+        a, b, e = (np.array(q[:3]) for q in ahead(base, [(.52, -4.52), (.86, -4.48), (1.16, -4.22)]))
         d.rod(a + [0, 0, .03], a + [.05, .30, -.9], .18, .10, .14, CUT)
         d.line([a, b, [*e, .5]], -.24, .15, sharp=.3)
         d.line(ahead(base, PARTING), -.24, .17, both=False, sharp=.6)           # parting of the upper lip
@@ -324,7 +324,7 @@ def _more(p, f0, ops, pts):
     return out
 
 
-LOW, HIGH = np.array([0, -20.5, -17.5]), np.array([12.2, 15.2, 7.0])
+LOW, HIGH = np.array([0, -27.5, -17.5]), np.array([12.2, 15.6, 7.0])
 
 
 def mesh(cell=.12, of=None):
@@ -364,7 +364,7 @@ def mesh(cell=.12, of=None):
     t = t[~low]
     use, back = np.unique(t, return_inverse=True)
     p, t = p[use], back.reshape(-1, 3)
-    p, t = welded(p, t, cell * .22)
+    p, t = welded(p, t, cell * .30)
     p = eased(p, t)
     # Mirror and sew.
     k = len(p)

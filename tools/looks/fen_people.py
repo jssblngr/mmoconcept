@@ -35,8 +35,8 @@ MAN = [
 
 PEOPLE = {
     # The woman of the painting: level eyes, a straight broad bridge, a mouth that has just been polite to you.
-    "fen_f_1": fen("The woman of the painting, about 30", "Regal", ("Barley", "rosettes", None, "Gold"), rings=("garnet", "garnet"), nose=(.50, .30, .235), inner=(.62, .43, .33), iris=1.12, pupil=(.48, .52), lid=.16,
-                   own=((.205, .145, .100), (.615, .430, .245), (.830, .710, .560), (.50, .385, .165))),
+    "fen_f_1": fen("The woman of the painting, about 30", "Regal", ("Barley", "rosettes", None, "Gold"), rings=("garnet", "garnet"), nose=(.50, .30, .235), inner=(.62, .43, .33), iris=1.17, pupil=(.40, .45), lid=.14,
+                   own=((.205, .145, .100), (.615, .430, .245), (.830, .745, .640), (.50, .385, .165))),
     # The rest are bones only so far: rough shapes to choose between, their coats a first thought.
     # Not yet grown into her ears: a small short face, great round eyes, a pointed chin, sand cat and serval.
     "fen_f_2": fen("Not yet 20, from the dunes", "Nimble", ("Sand", "spots", None, "Green"), [

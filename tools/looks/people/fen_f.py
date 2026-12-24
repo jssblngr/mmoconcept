@@ -14,7 +14,15 @@ def cut(c, tint, head):
     at = np.einsum("kc,tcu->tku", w, uv[tris])
     n = fur.shape[0]
     fur = fur[(at[..., 1] * n).astype(int) % n, (at[..., 0] * n).astype(int) % n].mean(1)
-    return (head > .55) | (fur > .5) & (np.abs(c[:, 0]) < .13) & (c[:, 1] > 1.42)
+    gone = (head > .55) | (fur > .5) & (np.abs(c[:, 0]) < .13) & (c[:, 1] > 1.42)
+    # In the open collar her chest was one piece with the linen. The linen's own band stays, to the left of a line down
+    # to the point of the V; what is pale on the near side of it was fur. So were the tatters that stand up from the collar.
+    x, y, ahead = -(c[:, 0] - .0055) * 100, (c[:, 1] - 1.669) * 100, -(c[:, 2] + .052) * 100 > -8
+    r, g, b = tint.T
+    pale = (tint.min(1) > .30) & (r - b < .32)
+    gone |= pale & ahead & (x < np.interp(y, [-24, -23, -22, -20, -18, -16, -14], [1.95, 1.75, 1.95, 2.95, 3.9, 4.55, 4.9])) & (y > -24.1) & (x > -6.5)
+    top = (p[tris][..., 1].max(1) - 1.669) * 100
+    return gone | ((y > -14.75) | (top > -14.2)) & (np.abs(c[:, 0]) < .10) & (g / np.maximum(r, .01) > .60)
 
 
 BODY = dict(
@@ -23,7 +31,7 @@ BODY = dict(
     origin=(.0055, 1.669, -.052),       # where the point between the eyes stands on the figure
     neck=(.0055, .037, .050),
     cut=cut,
-    throat=((1.42, 1.44, 1.46, 1.48, 1.50, 1.52, 1.55), (.090, .081, .071, .060, .054, .050, .046)),       # how far out her throat stands in the open collar, by height
+    throat=((1.39, 1.42, 1.44, 1.46, 1.48, 1.50, 1.52, 1.55), (.110, .099, .087, .077, .065, .057, .051, .046)),       # how far out her throat stands in the open collar, by height
     follow=(1.525, 1.615),              # between these heights the neck passes from the chest to the head
     scraps=1.40,
     tall=1.80,
