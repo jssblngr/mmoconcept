@@ -1360,7 +1360,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
 
-RESULTS
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+
+**Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
 
 **Looked at in real renders** (software drawing, not the Mac), by day, under a thin, a half and a full moon, and with none in the sky.
 
