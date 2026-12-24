@@ -1023,7 +1023,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
 
-- **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. What becomes of earlier ranks is [being worked out](lore.md#leaning-instead-of-a-lock). Not built.
+- **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
 

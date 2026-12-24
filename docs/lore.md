@@ -2,7 +2,7 @@
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 
-[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Leaning](#leaning-instead-of-a-lock) · [Still to talk about](#still-to-talk-about)
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [Still to talk about](#still-to-talk-about)
 
 ## Decided
 
@@ -254,64 +254,65 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **Turned down on the way:** a keeper who had left the zealots. An ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
 
-## Leaning, instead of a lock
+## Trainers that pull
 
-*Being worked out with the creator since 24 December. Nothing is built.*
+*In place of the lock between fighter and healer. Being worked out with the creator since 24 December. Nothing is built.*
 
-**Decided by the creator:** the lock between fighter and healer goes. Open: what becomes of what you trained before.
+### The creator's direction
 
-### Proposal
+1. **The lock goes.** Nobody is stuck with what they first chose.
+2. **Nothing you trained lies idle.** Training with a pure healer pulls some of your old fighting ranks over and turns them into healing, and the other way round. So it feels as if you were learning faster, but you are only shifting. Old ranks that do nothing would still make creatures judge you as stronger than you are.
+3. **Some trainers pull harder than others.** It is the same for all three: a fighter may later give their life to scholarship.
+4. **It takes long,** above all for somebody highly trained. *Example:* a fighter of 1,000 ranks would have to earn 750 healing ranks to bring everything over.
+5. **Untraining is the short cut,** and costs ranks.
+6. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
+7. **A new healer is fairly limited,** above all with somebody who has trained their Health.
 
-**Nothing you trained is ever lost. What changes is how much of it answers.** Every skill belongs to the Earth, the Sun or the Moon. Whichever you have trained most is the way you lean. What you lean toward comes easily. What you lean away from gets rusty, never forgotten.
+### Proposals
 
-- **Six parts in ten is enough.** If at least 60% of your ranks are one lender's, everything of that lender's works in full. Below that it fades evenly, down to a third or so, and never to nothing. Train that way again and it comes back.
-- **You can see it: the ember burns as bright as you lean to the Sun.** A healer's is gold-white. A Mauler's is a dull red. Anybody can tell at a glance, and there is no number. On the Earth's side, arms get heavy: a swing costs more Balance.
-- **It has to cover the ember itself, not only the ranks.** A new ember with no training already heals two thirds as well as one with 300 healing ranks. If it burned as bright for everybody, everyone would carry one and nobody would need a healer.
-- **Bram's lessons lean nobody.** Fitness, Renewal and finding your way belong to everyone.
-- **A master's own trick,** Mauler and the like, answers only while you lean that way. Otherwise it goes quiet.
+![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**First example: an ember and some Spirit, then a pure Mauler.** The ember stays yours and burns low. You can still stop a friend's bleeding, a bit less than half as well as a brand-new healer. Your fighting is not held back at all.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every lesson brings one and a half times its own worth across from the far sides. It takes from what lies furthest from that trainer first.
 
-| Fighting ranks, with 40 healing ranks | The ember heals, against a brand-new healer's | Fighting ranks work at |
-| ---: | ---: | ---: |
-| 0 | 109% | (none) |
-| 100 | 69% | 100% |
-| 300 | 48% | 100% |
-| 600 | 41% | 100% |
+**The numbers.** The creator's three quarters holds at every size:
 
-**Second example: 300 fighting ranks, then a healer,** without seeing Ommet. At first your ember is dim and your arms are as good as ever. They stay so until about 200 healing ranks. After that they rust slowly. You end up a healer who is very hard to kill.
+| Fighting ranks | Healing ranks to earn | Time, at five hours a week | You end as a healer of | Ommet, on the spot |
+| ---: | ---: | --- | ---: | ---: |
+| 100 | 75 | 2 hours, an evening | 118 | 76 |
+| 300 | 225 | 15 hours, three weeks | 354 | 228 |
+| 600 | 450 | 61 hours, three months | 708 | 458 |
+| 1,000 | 750 | 172 hours, eight months | 1,180 | 763 |
 
-| Healing ranks, with 300 fighting ranks | The ember heals, against a brand-new healer's | Fighting ranks work at |
-| ---: | ---: | ---: |
-| 0 | 30% | 100% |
-| 50 | 52% | 100% |
-| 100 | 72% | 100% |
-| 200 | 108% | 100% |
-| 300 | 138% | 88% |
-| 450 | 175%, in full | 77% |
-| 900 | 216%, in full | 59% |
+- **About 1,180 and not 1,750.** What moves has to be the experience, not the count of ranks, because a rank costs more the higher you are in a skill. 1,750 healing ranks are worth 2.2 times everything that person ever earned. If ranks moved one for one, the quickest way to become a healer would be to become a fighter first.
+- **Walking beats Ommet by about a tenth** in the end, and he is there at once. After the same 172 hours his way gives 1,067.
 
-The first ranks of anything are cheap, so the change is quicker than it sounds: 100 healing ranks cost about a seventh of the experience that the 300 fighting ranks did, 200 about half, 300 a little more than the same again.
+**The first ten ranks of a skill stay yours.** Otherwise somebody with 40 healing ranks who goes to a Mauler has lost them all in half an hour. You never forget how to hold a bandage, or how to make a fist.
 
-**What Ommet is for, then.** He is the short cut. He turns 300 fighting ranks into about 228 healing ranks on the spot, and the rest slops away. Walking there yourself is slower and keeps everything.
+**Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson.
 
-**Why nobody ends up good at everything**
-1. *Leaning.* Only one side at a time is in full.
-2. *Two hands.* An ember takes the left, a bow or a Mauler's weapon takes both. You can know it all, but not do it all at once.
-3. *Creatures judge you by all you've learned.* This is in the game already. Whoever spreads out outgrows easy prey sooner, without being as strong as their ranks say.
+**The outermost trainers take only those who already stand near them:** "Come back when you're closer." That replaces the active discipline, dormant skills, the second study at half depth and the formal switch on the class pages. People simply start calling you a Mauler.
 
-**What it replaces.** The class pages have an active discipline, dormant skills, a second study at half depth and a formal switch. One rule does the work of all four.
+**A new healer, weaker.** From 5 Health a second to 2, growing faster with Mending, and as strong as today from about 60 ranks of it.
 
-**Varn and Sella stay.** They open a door each. Neither shuts the other's.
+| | Today | Proposed |
+| --- | ---: | ---: |
+| Mended with one full Spirit, untrained | 83 | 33 |
+| That is, of a newcomer's 100 Health | 83% | 33% |
+| Of a trained fighter's 215 | 39% | 16% |
+| A second, at 0, 10, 20, 40 and 60 ranks of Mending | 5, 5.6, 6.1, 7, 7.8 | 2, 3.6, 4.8, 6.6, 7.8 |
 
-**Weak spots.** Somebody exactly half and half has both at 88%, which may be too good. In a group of three friends it is a blessing, though. A veteran turns slowly, because a thousand old ranks weigh a lot. And it is hard to feel a rule nobody explains, so the ember, the arms and the teachers' words have to say it. *First test:* the bots that already fight for the balance tables, with half-and-half people among them, before anything is built.
+It also stops every fighter from carrying an ember instead of bringing a healer. The ember burns as bright as you have trained to heal, so anybody can see it. *Careful:* healers already learn slowest at first, about 16 ranks on the first evening in a group of three, where a Fighter gets 73. If they heal less they must learn quicker, or nobody stays one.
 
-Figures use today's curves with the strength of one lender's ranks at 30% + 70% × (its share ÷ 60%), and are only a first try.
+**What the map shows.** Hardly anyone stands between the corners today: only Bram is in the middle, and Hale alone between Earth and Sun. Somebody who wants to be both can only stay both by training with people who stand between. So the healer with a bow exists on the day there is a trainer for it, and how many of those there are decides how many mixed characters there will be.
+
+**Turned down on the way:** ranks that fade when you lean the other way. Moving them is better, since nothing lies idle.
+
+Figures use today's rank costs, six fighting skills and five healing ones, and the hours in [the projection](economy.md#ranks-over-years-of-play) for a regular three. The places on the map are a first guess.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are.
-4. **[Leaning](#leaning-instead-of-a-lock):** whether it is the right rule, and what half and half should be able to do.
+4. **[Trainers that pull](#trainers-that-pull):** how hard, what is safe from it, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
