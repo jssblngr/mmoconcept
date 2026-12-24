@@ -696,6 +696,26 @@ def through_ears(light):
     return light
 
 
+def shine(name, pic, d, c):
+    """Light on moist skin, painted in on the lamp's side as a painter sets it: along the nose and at its tip, on the
+    cheekbones, the lower lip and the chin. The shader itself stays matt, so that nothing glitters at play size."""
+    much = H.trait(name, "shine", 0)
+    if not much:
+        return pic
+    z = np.load(M.CACHE / name / "form.npz")
+    n = d.of(F.normals(z["p"], z["q"]))
+    way = np.array([-.34, .30, 1.])
+    e = lambda at, r, both=True: H.ellipse(c, at, r, both)
+    on, s, _ = H.lips(c)
+    where = .8 * e((0, -1.6, 2.6), (.75, 1.9, 2.2), False) + .75 * e((3.7, -2.5), (1.9, .75)) \
+        + 1.1 * on * F.bump(s + .5, .32) * F.bump(c[:, 0] + .2, 1.2) + .85 * e((-.2, -9.5), (1.3, .8), False) \
+        + .35 * e((-.8, 4.2), (3.0, 1.8), False) + .3 * e((3.2, 2.3), (1.6, .45))
+    w = np.clip(n @ (way / np.linalg.norm(way)), 0, 1) ** 11 * np.clip(where, 0, 1.2)
+    w = w + 1.1 * e((-.32, -3.25, 3.7), (.55, .34, 1.4), False)
+    w = cv2.GaussianBlur(d.picture(w.astype(np.float32)), (0, 0), 1.5)[..., None] * much
+    return pic + (np.array([1, .86, .72], np.float32) - pic) * np.clip(w * .55, 0, .6)
+
+
 def finish(name):
     """The game's colour picture: calm the grain, set the brightness, brush it, and light the eyes."""
     z = M.build()
@@ -722,6 +742,7 @@ def finish(name):
     print("%s: face %.3f, gain %.2f" % (name, now, gain))
     pic = to_picture(pic * gain).astype(np.float32)
     pic = grade(name, pic, where, d.hit)
+    pic = shine(name, pic, d, c).astype(np.float32)
     pic = painted(pic, .14 if "neck" not in BODIES[body_of(name)] else .24)
     # The eyes: their own light, then the glints that make them alive.
     y, x = np.mgrid[0:PAGE, 0:PAGE]

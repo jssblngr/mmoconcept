@@ -299,6 +299,10 @@ def lids(name, p, c, rings):
     p = over(p, rgb(.62, .30, .26) if not dusk else rgb(.42, .20, .16), step(edge - .06 - d, 0, .07) * (.45 + .4 * corner))
     p = over(p, rgb(.70, .45, .38) if not dusk else rgb(.40, .22, .17), .5 * bump(d - edge + .08, .035) * (1 - up) * (1 - step(t, .55, .8)))
     dark = LASH[name]
+    shade = trait(name, "lid", 0)
+    if shade:                                       # a brown upper lid, and its line drawn a little past the outer corner
+        p = over(p, SKIN[name]["deep"] * [.62, .55, .52], .8 * shade * up * step(1.15 - d, 0, .75) * step(t, -.15, .35))
+        p = over(p, dark, .8 * shade * ellipse(c, (4.52, -.10), (.40, .085)))
     p = over(p, dark * 1.6, .75 * step(edge - .02 - d, 0, .07) * step(t, .78, .95))
     p = over(p, dark, up * (.95 if not pale else .75) * bump(d - edge, .065) * step(t, -.06, .22) * (1 - .5 * step(t, .85, 1.1)))
     p = over(p, dark, (1 - up) * (.42 if not pale else .32) * bump(d - edge, .05) * step(t, .15, .6) * (1 - .6 * step(t, .8, 1.0)))
