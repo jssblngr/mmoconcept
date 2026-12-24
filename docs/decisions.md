@@ -1049,6 +1049,8 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **New characters start with the dagger the boat's captain gave them,** "and not much else".
 - **The first real sword is bought or crafted, never given.** "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later." *Open:* what that means for the forge, which stands in Pebblewick today.
 - **New healers begin by fighting too.** "We expect that new healers will probably fight and kill rats or low level creatures that they can still hit in order to get their first few dozen ranks anyway, so they should keep up with fighters in early game while they can still fight and gain ranks against easy monsters. Only after they outgrow the lowest level of monsters do they need to start working in groups, which should align with monsters scaling and fighters wanting to bring healers along for more organized hunts anyway."
+- **Three new trainers:** Moth, a Minou in Cedarhearth, for dodgers; Posy, a Halfling in the Copper Kettle, for things that are thrown; Osric, the old knight by Fort Rostock's east gate, for Paladins. "Yes those new trainers sound good." *Said in another session and passed on.* [Part C](classes.md#c-trainers)
+- **What is built first without the lock:** Mab teaches everybody a fighting and a healing lesson, and a Fighter may carry an ember. After Spirit and before the peoples. "Yes, build that first." *Passed on too.* [How](classes.md#the-first-build-mab-and-a-fighters-coal)
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
 ## 24 December · Clan Lord's own work taken out

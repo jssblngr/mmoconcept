@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | **Accepted by the creator, 24 December.** To be built after Spirit |
 | [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** Being built on `claude/lore-spirit` |
-| [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
-| [D. When they open](#d-when-they-open) | Doors along the way | Drafted. A first build specified |
+| [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | **Moth, Posy and Osric accepted by the creator, 24 December.** The rest drafted, two new skills measured |
+| [D. When they open](#d-when-they-open) | Doors along the way | **The first build is decided:** "Yes, build that first." After Spirit, before the peoples. The doors are drafted |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
 | [F. First steps to the Moon](#f-first-steps-to-the-moon) | The glow, the book, meditation | Drafted. A tiny first experiment |
 | G. Crafts | How many, without guilds | Next |
@@ -563,7 +563,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 **What can be built first:** Mab's two lessons and Linnet's Drawing. They need no new items. [How exactly](#the-first-build-mab-and-a-fighters-coal), since a Fighter needs an ember to do any healing at all. Moth's Answer waits for light weapons: measured again, it would otherwise be a must for everybody.
 
-**Tell me if one of the three new people is wrong.** Otherwise I go on with when each of them opens.
+**The three new people are accepted by the creator,** 24 December: "Yes those new trainers sound good."
 
 ## The pull, exactly
 
@@ -794,7 +794,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 
 **The first thing to build is small, and it's the first piece of a world without the lock:** Mab's two lessons, and a Fighter who may carry an ember. [Below.](#the-first-build-mab-and-a-fighters-coal)
 
-**The question:** may that be built?
+**Decided by the creator, 24 December:** "Yes, build that first." The Spirit session builds it, after Spirit and before the peoples.
 
 ## What the creator said
 
@@ -823,7 +823,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 | **Moth** | Answer | 80 | 112, 5 h | | |
 | **Moth,** second | Flank | 200 | 268, 22 h | | |
 | **Osric** | Amber | 220, and amber to wear | 335, 32 h | | 189, 12 h |
-| **Brunna, Quill, Hale at the late door** | one more thing for each area, below | 500 | 587, 91 h | | |
+| **Brunna, Lorne, Hale at the late door** | one more thing for each area, below | 500 | 587, 91 h | | |
 | **The Earth's last doors** | a name, and the art of the area (part E) | 950 | 1,108, 320 h | | |
 | **Maud** | Reach | 25 | | 40, 1 h | 30 |
 | **Hesk** | Raising | 40 | | 50, 1 h | |
@@ -843,11 +843,12 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 | --- | --- | --- |
 | **Brunna,** Mauler | *Knock* | A hard blow with something heavy makes them miss a beat |
 | **Hale,** Anchor | *Lean in* | With a shield: whoever stands close behind you is hurt less |
-| **Quill** at the fort, Ranger | *The long look* | The first arrow at something that hasn't noticed you counts double |
+| **Lorne** at the fort, Ranger | *The long look* | The first arrow at something that hasn't noticed you counts double |
 | **Hesk,** Lifecaller, Beacon | *Afterglow* | Your mending goes on for a breath or two after you let go. Made for the Blackspruce, where an ember mustn't be held for long |
 | **Mab,** Wayfarer | *Up you get* | Somebody you raise stands up with more in them |
 
-- **Between 600 and 1,100 ranks nothing opens,** and that's most of a year. I'd fill it with places and deeds rather than lessons. Fort Rostock, the Blackspruce and the crafters' great works are all meant for just that time.
+- **Between 600 and 1,100 ranks nothing opens,** and that's most of a year. It belongs to places and deeds rather than lessons. The lore session makes the proposals for that stretch.
+- **The name at the last door** is first used by people who weren't told, one after the other, and never by the trainer first.
 
 ## How a player learns that a door is near
 
@@ -856,7 +857,7 @@ No numbers, no marks on the map, nothing in the ledger. Four voices:
 1. **Somebody you know sends you.** A little before a door opens, the trainer you fetch your books from says so. *Drafts:*
    - **Bram,** early: "One at a time. They don't queue, so you'll have to."
    - **Sella,** to a healer when the rats run dry: "The rats have started to look relieved when they see you. That's not a good sign. Go and find somebody who's bigger than you, and keep them standing." *(The lore session's.)*
-   - **Kest,** of Moth: "There's a Minou up in Cedarhearth who sleeps all day. Things keep missing her. Go and see why."
+   - **Kest,** of Moth: "There's a Minou up in Cedarhearth who sleeps all day. Things keep missing her. It's annoying. Go and see how it's done." *(Corrected by the lore session: Kest never praises.)*
    - **Tovin,** of Hesk: he already says that somebody under a broken arch reaches deeper.
    - **Ena,** of Oda: "There's a ring of stones up on the Highsward, and a woman who won't talk to one person. Take somebody."
    - **Varn,** before the toll: "Captain Edda's been asking about you. I said nice things. Most of them were true."
@@ -876,7 +877,7 @@ No numbers, no marks on the map, nothing in the ledger. Four voices:
 
 ## The first build: Mab, and a Fighter's coal
 
-*Asked for by the lore session. The first real piece of a world without the lock, small enough to try in an evening, and it leaves every other lock where it is.*
+***Decided by the creator, 24 December.*** *Asked for by the lore session. The first real piece of a world without the lock, small enough to try in an evening, and it leaves every other lock where it is.*
 
 **What a player notices**
 - **Mab, at the Halfway fire, teaches everybody.** She'd never call it that. *Keeping watch* for the fighting, *Tending* for the healing.
@@ -895,10 +896,10 @@ No numbers, no marks on the map, nothing in the ledger. Four voices:
 
 **And a healer?** Keeping watch works for them at once. It doesn't dim their ember much: a hundred ranks of watch beside 300 of healing leave it at 90%.
 
-**What happens to the pledge.** It stays, but it stops being for ever. It says who takes you in and what people call you. Two lines are no longer true and need new words:
-- **Varn** says today: "No moonstone. Permanent even through untraining." *Draft:* "Fighters swing longer and get their breath back sooner. And if you want to carry a coal about as well, that's between you and Sella."
+**What happens to the pledge.** It stays, but it stops being for ever. It says who takes you in and what people call you. Two lines are no longer true and need new words. *These are the lore session's, to be used as they stand:*
+- **Varn** says today: "No moonstone. Permanent even through untraining." *Now:* "Fighters swing longer and get their breath back sooner! And if you want to carry a coal about as well, that's between you and Sella. She'll be nicer about it than I am."
 - **Sella,** to a Fighter who asks for one: "You? Well. You've had your hands on enough people. Here. It's cold, and it won't like you at first. It didn't like me."
-- **Sella,** when it's lit: "It's not much of a light, is it? No. Give it something to do." *There's no pledge at the font for them. They were never asked to be a healer.*
+- **Sella,** when it's lit: "It's not much of a light, is it? No. Give it something to do. They grow." *Somebody has to say that it can get brighter. There's no pledge at the font for them. They were never asked to be a healer.*
 
 **For whoever builds it.** Start from `main`, after the Spirit session has landed.
 1. Two blends in `teachers.json`, taught by Mab (`halfway`) to everybody. The numbers are [above](#the-new-lessons).
