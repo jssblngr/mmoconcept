@@ -3,7 +3,7 @@ from face_person import WARM, person
 
 # Tall narrow people: long fine-boned faces, high cheekbones, long necks, and ears that stand out sideways like a leaf.
 KIND = {"ears/{}-ear-lobe-decr": .5, "head/head-oval": .3, "forehead/forehead-temple-incr": .6, "head/head-fat-decr": .3, "cheek/{}-cheek-bones-incr": .7, "cheek/{}-cheek-volume-decr": .2,
-        "neck/neck-scale-horiz-decr": .3, "neck/neck-scale-depth-decr": .3}
+        "neck/neck-scale-horiz-decr": .3, "neck/neck-scale-depth-decr": .3, "neck/neck-back-scale-depth-decr": .6}
 
 
 def cut(c, tint, head):
@@ -36,6 +36,9 @@ BODY = dict(
     leaf=dict(tip=(18.6, -.2, -14.0), high=5.2, belly=.15, thin=1.4, cup=1.2),
 )
 
+# His skull is broad at the temples, where every face must meet it, and his neck comes forward out of a high collar.
+MEET = [((6.0, 1.3, -3.4), 1.9, (.55, 0, .2)), ((0, -13.0, -13.0), 3.2, (0, 0, 1.6)), ((3.5, -13.0, -11.5), 2.6, (-.3, 0, 1.0))]
+
 # Red and yellow (Lab a, b) in the dark, middle and light parts of the painted Elf man's face.
 GOLD = ((14, 21), (18, 26), (15, 22))
 
@@ -49,7 +52,7 @@ PEOPLE = {
                  "mouth/mouth-upperlip-volume-decr": .05, "mouth/mouth-lowerlip-volume-incr": .1, "mouth/mouth-cupidsbow-incr": .5, "mouth/mouth-scale-horiz-incr": .05,
                  "asym/asym-brown-1-r": .3, "asym/asym-mouth-1-l": .25, "asym/asym-nose-3-l": .25, "asym/asym-eye-2-r": .25},
         {"mouth-corner-puller": .05, "eye-{}-slit": .28, "eyebrows-{}-down": .15},
-        [((4.6, -5.9, -.4), 1.8, (-.3, 0, -.15)), ((4.7, -7.4, -1.6), 2.0, (-.3, 0, 0))],
+        MEET + [((4.6, -5.9, -.4), 1.8, (-.3, 0, -.15)), ((4.7, -7.4, -1.6), 2.0, (-.3, 0, 0))],
         people={"caucasian": 1.0}, age=.15, muscle=.62, weight=.32, drop=.1040, shut=.05, folds="firm", deep=1.1,
         skin=dict(base=(.80, .585, .45), like="human_m_3", blush=.75, hair=(.70, .67, .62), scalp=.30, stubble=(.45, .37, .31), crease=(.70, .50, .42), upper=(.60, .345, .29), lower=(.69, .42, .36), wet=(.68, .36, .32), mottle=.04),
         brows=dict(like="human_m_2", col=(.16, .115, .09), vary=.04, n=1150, thick=1.05, up=-.32, soft=.65, long=.65), stubble=(3000, .11, .3), shadow=.05,
@@ -62,7 +65,7 @@ PEOPLE = {
                  "eyes/{}-eye-scale-incr": .55, "eyes/{}-eye-corner2-up": .35, "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .45,
                  "asym/asym-brown-1-l": .3, "asym/asym-mouth-1-r": .35, "asym/asym-nose-2-l": .3, "asym/asym-eye-3-l": .25},
         {"mouth-corner-puller": .95, "eye-{}-slit": .10, "eyebrows-{}-up": .2},
-        [((3.6, -2.8, .7), 1.7, (.06, .22, .28)), ((0, 1.6, 2.4), 1.6, (0, -.10, .10)), ((4.7, -7.0, -1.6), 2.0, (-.3, 0, 0))],
+        MEET + [((3.6, -2.8, .7), 1.7, (.06, .22, .28)), ((0, 1.6, 2.4), 1.6, (0, -.10, .10)), ((4.7, -7.0, -1.6), 2.0, (-.3, 0, 0))],
         people={"african": 1.0}, age=.0, muscle=.55, weight=.36, drop=.1130, shut=.045, folds="young", deep=1.7, dusk=True,
         skin=dict(base=(.335, .205, .145), like="human_m_1", stubble=(.09, .065, .055), beard=.5, mottle=.04, upper=(.27, .14, .12), lower=(.40, .205, .175), wet=(.47, .235, .205)),
         brows=dict(like="human_m_1", n=900, thick=.8), stubble=(3500, .10, 1.2), shadow=.10,
@@ -76,8 +79,8 @@ PEOPLE = {
                  "mouth/mouth-upperlip-volume-decr": .35, "mouth/mouth-scale-horiz-incr": .35,
                  "asym/asym-brown-2-l": .8, "asym/asym-mouth-2-r": .75, "asym/asym-nose-1-l": .3, "asym/asym-eye-5-l": .35},
         {"mouth-corner-puller": .42, "eye-{}-slit": .15, "eyebrows-left-up": .3},
-        [((3.6, -2.8, .7), 1.5, (.04, .12, .18)), ((4.6, -5.8, -.6), 1.7, (-.3, 0, -.2)), ((4.7, -7.4, -1.6), 1.9, (-.3, 0, 0))],
-        people={"asian": 1.0}, age=.92, muscle=.48, weight=.22, drop=.1130, shut=.06, folds="old", deep=.72, spots=.5, hoary=True, slim=.96,
+        MEET + [((3.6, -2.8, .7), 1.5, (.04, .12, .18)), ((4.6, -5.8, -.6), 1.7, (-.3, 0, -.2)), ((4.7, -7.4, -1.6), 1.9, (-.3, 0, 0))],
+        people={"asian": 1.0}, age=.92, muscle=.48, weight=.22, drop=.1130, shut=.10, folds="old", deep=.72, spots=.5, hoary=True, slim=.96,
         skin=dict(base=(.80, .605, .45), like="human_m_2", blush=.55, hair=(.84, .82, .78), stubble=(.82, .80, .77), scalp=.12, beard=.5, crease=(.68, .49, .41), mottle=.05),
         brows=dict(like="human_m_3", col=(.66, .63, .58), n=620, long=1.15, thick=.85, soft=.2), wiry=True, stubble=(1500, .18, .3), shadow=.02,
         lash=(.17, .12, .10), iris=((.12, .075, .045), (.31, .19, .11)), white=(.78, .73, .66), glint=-.10, bright=.495, warm=WARM["tan"], own=dict(style=9, tint="c9c5bd")),
@@ -89,7 +92,7 @@ PEOPLE = {
                  "eyes/{}-eye-scale-incr": .5, "eyes/{}-eye-corner2-down": .2, "eyes/{}-eye-bag-incr": .5, "eyes/{}-eye-eyefold-down": .3, "mouth/mouth-scale-horiz-incr": .4, "mouth/mouth-lowerlip-volume-incr": .2, "mouth/mouth-cupidsbow-incr": .3,
                  "asym/asym-brown-1-l": .35, "asym/asym-mouth-1-r": .3, "asym/asym-nose-2-l": .3, "asym/asym-eye-3-l": .3},
         {"mouth-corner-puller": .7, "eye-{}-slit": .10, "eyebrows-{}-inner-up": .2},
-        [((3.6, -2.9, .7), 1.7, (.08, .2, .26)), ((3.2, 1.7, 1.6), 1.5, (0, -.10, .16))],
+        MEET + [((3.6, -2.9, .7), 1.7, (.08, .2, .26)), ((3.2, 1.7, 1.6), 1.5, (0, -.10, .16))],
         [([(4.7, -.2), (5.3, -.9), (5.6, -1.8)], .025, .10)],
         people={"caucasian": .85, "african": .15}, age=.48, muscle=.6, weight=.56, drop=.1130, shut=.055, folds="middle", deep=1.35, moles=True,
         skin=dict(base=(.56, .37, .25), like="human_m_2", blush=.55, hair=(.16, .13, .12), scalp=.5, stubble=(.24, .20, .185), beard=.75, crease=(.66, .48, .41), upper=(.44, .235, .195), lower=(.52, .295, .25), wet=(.56, .29, .25), mottle=.045),
@@ -103,7 +106,7 @@ PEOPLE = {
                  "eyes/{}-eye-scale-incr": .2, "eyes/{}-eye-eyefold-down": .35, "eyebrows/eyebrows-trans-forward": .45, "eyebrows/eyebrows-trans-down": .35, "mouth/mouth-upperlip-volume-decr": .3, "mouth/mouth-scale-horiz-incr": .2, "mouth/mouth-angles-down": .2,
                  "asym/asym-brown-2-r": .5, "asym/asym-mouth-2-l": .35, "asym/asym-nose-1-r": .85, "asym/asym-nose-4-r": .5, "asym/asym-eye-5-r": .3},
         {"eye-{}-slit": .22, "eyebrows-{}-down": .4},
-        [((3.2, 1.7, 1.6), 1.5, (0, -.14, .2)), ((4.6, -5.9, -.4), 1.7, (-.12, 0, -.15))],
+        MEET + [((3.2, 1.7, 1.6), 1.5, (0, -.14, .2)), ((4.6, -5.9, -.4), 1.7, (-.12, 0, -.15))],
         [([(2.15, 1.9), (2.6, 2.6), (2.95, 3.4)], .03, .06)],
         people={"caucasian": 1.0}, age=.22, muscle=.75, weight=.42, drop=.1130, shut=.055, folds="firm", deep=1.35,
         skin=dict(base=(.845, .64, .525), like="human_m_3", blush=.95, hair=(.55, .27, .13), scalp=.5, stubble=(.60, .34, .19), beard=.6, crease=(.70, .48, .41), upper=(.64, .38, .33), lower=(.70, .43, .38), mottle=.05),
