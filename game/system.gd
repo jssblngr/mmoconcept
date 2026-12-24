@@ -43,7 +43,7 @@ const COLUMNS := [
 			["Enter","Speak aloud","online"],
 			["Cmd + click","Select a traveler","online"],
 			["S / U","Share with them, or stop","online"],
-			["P","Change places, side by side","online"],
+			["P","Change places, even at a run","online"],
 			["F6","Back to your travelers","online"],
 		]],
 	],
