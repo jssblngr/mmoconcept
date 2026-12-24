@@ -10,7 +10,7 @@ The newest drawn map of the world, and the look to aim for. The [unlabelled pain
 
 [![Everywhere a traveller can walk](art/travel-map.jpg)](art/travel-map.jpg)
 
-The world as built in 0.58.0, seen from straight above. The game drew it from its own tiles, trees and buildings. Everything bright inside the gold line can be walked on the first day, about 25 km².
+The world as built in 0.58.1, seen from straight above. The game drew it from its own tiles, trees and buildings. Everything bright inside the gold line can be walked on the first day, about 25 km².
 
 | From Pebblewick to | Running, by the shortest line |
 | --- | --- |
@@ -23,7 +23,6 @@ The world as built in 0.58.0, seen from straight above. The game drew it from it
 The game's own movement code ran each of these, slopes included, with no creatures in the way. By road it is a little longer.
 
 - **The edge is always cliff or water.** Nobody meets an invisible wall.
-- **Known fault:** the woods stop along two straight lines, one east of the farms and one where the southern forest begins. They are to be blended.
 - **Not built yet:** Crosswind, Mudpool and Longreach, the land past the eastern cliffs, and the forest beyond the southern edge.
 
 **Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs.
