@@ -1102,6 +1102,8 @@ The plan, open to change:
   - Proposal: people along the road say that he hasn't come by, each what they know, so that a Healer can work out where to look.
   - A traveller alone may never meet a Healer. Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn. It would serve solo play too.
   - What the class session asks for the shop: no weapons or armour, and no arrows while nobody can shoot them. Bandages and rations only at rest, never to raise anybody, less than an ember does, and dearer least of all.
+  - Its numbers, untried and not the creator's yet. **Bandage,** 3 glints: standing or sitting with nothing after you, 1 Health a second up to half of full Health; it is used up when you begin, and a bite ends it. **Ration,** 2 glints: for ten minutes Health comes back 0.1 a second faster while nothing is after you; a second one only starts the ten minutes again. Neither teaches anybody anything. For comparison, a new Healer mends 2 a second, up to full and in a fight.
+  - While Barrow lies there: rations 2, 3 and then 4 glints, bandages 3 and then 4.
 - **Who he is:** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator said "Yes, build Barrow" to the lore session, which has his lines on its page (`claude/lore`). For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
 - **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
 
