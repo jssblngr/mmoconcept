@@ -1336,6 +1336,32 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.59 · Seasons and weather
+
+**Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 50. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
+
+**New checks.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
+| `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by 8 mm at most |
+| `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
+
+**Measured over 18 winters.** Days of snow at Cedarhearth: 17 to 97, in 3 to 11 spells. At Crosswind: 94 to 162. Lakes that bear at Crosswind: 24 to 50 days, 1.7 to 3.5 real ones. Winters had 5 to 25 storms, summers 8 to 21 spells of rain.
+
+**Nobody gets stuck.** On a 3 m grid over the snow country that can be walked today, about a million cells, every place that can be reached in deep snow can also be left. About 26 steep cells can't be climbed to.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in the seven gameplay suites, `weather`, accounts, sharing, select, respawn, wire, night, water, pace, landmarks, content, chunking, system, lagoon, leaks, ways, wild, creatures, folk, roads, toll, archery, blows, care, balance, danger, departure, doorway, facing, hands, felling, forge, fishing, voyage, tavern, teachers, training, untraining, moonstone, muse, granary, group, hearths, hive, hive_fights, identity, landscape, mayors_house, outlook, raising, satchel, signs, smooth, delivery, fauna_art, workshop and `audio/trace.gd`, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+**Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
+
+**Cost.** In this container's software renderer, snow adds about 9% to a frame at Cedarhearth and 64 draw calls, and a storm 2 to 5% more. That says little about an M1 Air.
+
+**Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
+
+**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
+
 ## Blows that land
 
 **Change.** A sound, drops and a flinch when a blade lands, voices for four creatures, and the ship's sound fault. Clients only. [Status](project-status.md#blows-that-land--23-december) · [Sound measurements](sound.md#what-was-verified-linux-godot-472).
