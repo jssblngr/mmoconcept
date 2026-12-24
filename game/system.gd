@@ -34,9 +34,8 @@ const COLUMNS := [
 		]],
 		["Windows",[
 			["C","Character"],
-			["I","Satchel"],
+			["I / L","Satchel, ledger"],
 			["A","Abilities, and your bar"],
-			["L","Ledger"],
 			["M","Map"],
 			["Shift + G","Show your own clothes"],
 			["O","Travelers","online"],
