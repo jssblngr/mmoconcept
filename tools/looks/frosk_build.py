@@ -1,6 +1,6 @@
-"""Builds a Thoom's head: its form, folds and hide, the light on it, then the small game model.
+"""Builds a Frosk's head: its form, folds and hide, the light on it, then the small game model.
 
-    FACES_CACHE=<scratch folder> python3 tools/looks/thoom_build.py thoom_f_1 [form look bake finish game]
+    FACES_CACHE=<scratch folder> python3 tools/looks/frosk_build.py thoom_f_1 [form look bake finish game]
 
 "form" shapes and paints the fine head, "look" takes quick pictures of it, "bake" lights it into the game's picture,
 "finish" lays the colours on, "game" writes the model. With no step it does all but look. The studio, the brush and the way
@@ -16,10 +16,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-import thoom_mesh as M
-import thoom_skin as K
+import frosk_mesh as M
+import frosk_skin as K
 from face_field import Dots, noise, normals
-from thoom_shape import Form, bump, step, unit
+from frosk_shape import Form, bump, step, unit
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game/art/painted/faces"
@@ -64,23 +64,6 @@ def fine_uv(uv, face, spot):
     return (c[:, :, 0] * (1 - a) + c[:, :, 1] * a) * (1 - b) + (c[:, :, 3] * (1 - a) + c[:, :, 2] * a) * b
 
 
-def parted(F, v, line, ring, who):
-    """The lips drawn a little apart, so that teeth show: widest a little to each side of the middle."""
-    much = who.get("part", 0)
-    if not much:
-        return v
-    from scipy.spatial import cKDTree
-    lips = F.lips(80)
-    d, i = cKDTree(lips).query(np.c_[np.abs(v[:, 0]), v[:, 1:]])
-    s = i / 80
-    wide = np.interp(s, *who.get("grin", ((0, .20, .33, .46, .65, .85, 1), (.85, 1, .72, .38, .17, .05, 0))))
-    d = np.where(ring < 0, 0, d)
-    up = line < M.CORNER
-    v = v.copy()
-    v[:, 1] += much * wide * np.where(up, .62 * np.exp(-(d / 1.5) ** 2), -np.exp(-(d / 1.9) ** 2)) * (ring < 16)
-    return v
-
-
 def uneven(F, v, ring, who):
     """One corner of the mouth higher than the other, and the cheek above it: only the face, never the skull."""
     much = who.get("lift", 0)
@@ -99,7 +82,7 @@ def shape(name):
     half = M.lay(F)
     v, q, of, side = M.whole(half)
     ring, line, seen = M.lines_and_rings()
-    v = uneven(F, parted(F, v, line, ring, who), ring, who)
+    v = uneven(F, v, ring, who)
     return who, body, F, v, (ring, line, seen)
 
 
@@ -148,8 +131,8 @@ def pits(name):
     return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))), (0, 0), 1.3)[..., None]
 
 
-# ---- eyes and teeth ------------------------------------------------------------------------------------------------
-KNEE, SLOW, MOST = 48.0, .35, 118.0             # an iris gets the most of the picture; the far white of the eye is drawn small
+# ---- eyes ------------------------------------------------------------------------------------------------
+KNEE, SLOW, MOST = 76.0, .35, 122.0             # an iris gets the most of the picture; what lies behind it is drawn small
 FAR = KNEE + (MOST - KNEE) * SLOW
 
 
@@ -217,107 +200,50 @@ def entry(key, title):
     return next(i for i, row in enumerate(lists()[key]) if row[0] == title)
 
 
+def iris_of(who):
+    return np.array(who["iris"]) if "iris" in who else colour_of(lists()["eyes"][entry("eyes", who["eyes"])][1])
+
+
 def eye_picture(e, who, n=640):
-    """One eye as it is before any light falls on it."""
+    """One eye as it is before any light falls on it. A frog's is nearly all iris, metal flecked with dark, and its pupil lies level."""
     y, x = np.mgrid[0:n, 0:n]
     x, y = (x + .5) / n * 2 - 1, 1 - (y + .5) / n * 2
     d = e.way(x, y)
     q = d.reshape(-1, 3) * e.r
-    old = who.get("age", .3)
     up = unit(np.array([0, 1, 0]) - e.gaze * e.gaze[1])
     side = np.cross(up, e.gaze)
-    t = np.degrees(np.arccos(np.clip(d @ e.gaze, -1, 1))) / e.iris
-    a = np.arctan2(d @ up, d @ side)
+    far = np.degrees(np.arccos(np.clip(d @ e.gaze, -1, 1)))
+    t, a = far / e.iris, np.arctan2(d @ up, d @ side)
+    u, v = far * np.cos(a), far * np.sin(a)                                     # degrees from the middle of the look
     fine = lambda size, seed, k=3: noise(q, size, seed, k).reshape(n, n)
-    white = np.array(who.get("white", (.84, .745, .615)))[None, None] * np.ones((n, n, 1))
-    far = step(np.degrees(np.arccos(np.clip(d @ e.axis, -1, 1))), 42, 84)[..., None]
-    white = white * (1 - far * np.array([.10, .22, .30])) * (1 + .035 * fine(1.6, 3)[..., None])
-    vein = np.abs(noise(q * [1, 1, 1] + .25 * np.stack([noise(q, 1.1, s) for s in (5, 6, 7)], 1), 1.9, 9, 3)).reshape(n, n)
-    white = white * (1 - (.34 + .3 * old) * (np.exp(-(vein / .030) ** 2) * step(t, 1.15, 1.9))[..., None] * np.array([.10, .62, .70]))
-    own = np.array(who["iris"]) if "iris" in who else colour_of(lists()["eyes"][entry("eyes", who["eyes"])][1])
-    pick = noise(np.stack([np.cos(a) * 3, np.sin(a) * 3, t * .45], -1).reshape(-1, 3), .30, 12, 3).reshape(n, n)
-    thread = noise(np.stack([np.cos(a) * 3, np.sin(a) * 3, t * .25], -1).reshape(-1, 3), .10, 13, 2).reshape(n, n)
-    pool = np.clip(.55 - .50 * np.sin(a) * t + .12 * np.cos(a) * t, 0, 1)            # light gathers low in an iris
-    m = np.clip(.40 + .78 * pool + .15 * pick + .09 * thread, .05, 1.4)[..., None]
-    iris = own * m
-    # Gold round the pupil, a darker band half way, and the dark ring at its edge.
-    gold = np.clip(own * np.array([1.35, 1.12, .75]) + [.10, .06, 0], 0, 1)
-    iris = iris + (gold * m - iris) * (.50 * np.exp(-((t - .34) / .24) ** 2) * np.clip(.7 + .4 * pick, 0, 1))[..., None]
-    iris = iris * (1 - .10 * np.exp(-((t - .66 - .05 * pick) / .10) ** 2))[..., None]
-    iris = iris * (1 - .70 * step(t, .86, 1.0))[..., None]
-    v, u = d @ up / np.sin(np.radians(e.iris)), d @ side / np.sin(np.radians(e.iris))
-    slit, tall = who.get("slit", .16), who.get("tall", .70)
-    wide = slit * np.clip(1 - np.abs(v / tall) ** 1.7, 0, 1) * (1 + .10 * thread)
-    pupil = step(wide - np.abs(u), -.028, .028) * (np.abs(v) < tall) * (d @ e.gaze > 0)
-    iris = iris * (1 - pupil)[..., None] + .018 * pupil[..., None]
-    iris = iris * (1 - .30 * np.exp(-((np.abs(u) - wide - .03) / .05) ** 2) * (1 - pupil) * (np.abs(v) < tall))[..., None]
-    w = 1 - step(t, .965, 1.045)
-    return white * (1 - w[..., None]) + iris * w[..., None], t, pupil
-
-
-TALL = .95                                      # half the height of the strip of teeth, in centimetres
-
-
-def teeth_strip(F, v, n=25):
-    """Teeth and gums behind the lips, from corner to corner: places, triangles, picture corners. Both halves share a picture."""
-    lips = F.lips(60)[np.linspace(0, 60, n).round().astype(int)]             # as far as the corner, or one looks through the head
-    out = np.gradient(lips, axis=0)
-    out = unit(np.c_[-out[:, 2], 0 * out[:, 0], out[:, 0]])
-    out *= np.sign((out * (lips - [0, 0, 8])).sum(1))[:, None]
-    s = np.linspace(0, 1, n)
-    back = lips - out * np.interp(s, [0, .75, .92, 1], [.60, .60, .62, .50])[:, None]
-    tall = TALL * np.interp(s, [0, .70, .92, 1], [1, .9, .50, .22])[:, None] * [0, 1, 0]
-    rows = [back + tall - out * .25, back + tall * .3, back - tall * .3, back - tall - out * .25]
-    left, low, right, high = M.TEETH
-    P, FF, U = [], [], []
-    for side in (1, -1):
-        base = len(P) * n
-        for r in rows:
-            P.append(r * [side, 1, 1])
-        for k in range(3):
-            i = base + k * n + np.arange(n - 1)
-            q = np.stack([i, i + 1, i + n + 1, i + n], 1)
-            q = q[:, ::-1] if side > 0 else q                # seen from in front
-            FF.append(q)
-        for h in (1, .65, .35, 0):
-            U.append(np.c_[np.full(n, left + (right - left) * h), high - (high - low) * s])
-    P, q, U = np.concatenate(P), np.concatenate(FF), np.concatenate(U)
-    f = np.r_[q[:, [0, 1, 2]], q[:, [0, 2, 3]]]
-    return P, f, U[f]
-
-
-def teeth_picture(who, long=1000, high=200):
-    """Along the mouth from its middle, by height: a few small blunt teeth, no two alike, soft against each other and half
-    sunk in the gums, and the dark between."""
-    y, x = np.mgrid[0:high, 0:long]
-    x, y = (x + .5) / long * 17.0, (1 - (y + .5) / high * 2) * TALL                 # centimetres
-    q = np.stack([x, y, 0 * x], -1).reshape(-1, 3)
-    n = lambda size, seed, k=2: noise(q, size, seed, k).reshape(high, long)
-    gum = np.array(who.get("gum", (.56, .36, .31))) * (1 + .12 * n(.6, 4, 3))[..., None]
-    pic = gum.copy()
-    bone = np.array(who.get("teeth", (.78, .68, .54)))
-    line = -.20 + .03 * n(2.5, 6)                                                   # where the two rows meet
-    for up, seed, wide, tall in ((1, 1, .78, .40), (-1, 2, .70, .22)):
-        r = np.random.default_rng(seed + who.get("seed", 0))
-        edge = np.r_[0, np.cumsum(wide * r.uniform(.72, 1.34, 40))]
-        k = np.clip(np.searchsorted(edge, x[0] + .05 * n(1.0, 8)[high // 2]) - 1, 0, 38)
-        t = (x - edge[k]) / (edge[k + 1] - edge[k])                                 # 0 to 1 across a tooth
-        lot, lot2 = r.random(40)[k], r.random(40)[k]
-        s = (y - line) * up - .02 - .07 * lot                                       # from its tip into the gum
-        size = tall * (.72 + .5 * lot2)
-        curve = .10 * (2 * t - 1) ** 2 + .05 * (2 * t - 1) ** 6                     # a rounded tip, and corners that round off
-        on = step(s - curve, -.015, .05) * (1 - step(s, size - .10, size + .10))
-        side = np.minimum(t, 1 - t) * (edge[k + 1] - edge[k])
-        shade = (.90 + .14 * lot) * (1 - .30 * np.exp(-(side / .045) ** 2)) * (1 - .22 * step(s, .1, size))
-        lean = 1 + (lot2 - .5)[..., None] * np.array([.03, 0, -.14])
-        pic = pic * (1 - on[..., None]) + bone * shade[..., None] * lean * on[..., None]
-    pic *= (1 - .80 * np.exp(-((y - line) / .055) ** 2))[..., None]
-    return np.clip(pic * (1 - .45 * step(np.abs(y), .5, .95))[..., None], 0, 1)
+    rays = noise(np.stack([np.cos(a) * 3, np.sin(a) * 3, t * .35], -1).reshape(-1, 3), .16, 12, 3).reshape(n, n)
+    own = iris_of(who)
+    pool = np.clip(.62 - .42 * np.sin(a) * np.minimum(t, 1), 0, 1.1)                  # light gathers low in an iris
+    m = np.clip(.58 + .62 * pool + .13 * rays + .10 * fine(.45, 14), .05, 1.4)
+    iris = own * m[..., None]
+    # Leaf metal, broken by a dark net, darkest in a band to both sides of the pupil.
+    net = np.exp(-(np.abs(noise(q * [1, 1, 1] + .16 * np.stack([noise(q, .7, s) for s in (5, 6, 7)], 1), .62, 15, 3)).reshape(n, n) / .10) ** 2)
+    band = np.exp(-(v / 13) ** 2) * step(np.abs(u), 22, 40)
+    iris = iris * (1 - .30 * net * step(t, .25, .6))[..., None] * (1 - .42 * band)[..., None]
+    kind = who.get("pupil", "level")
+    if kind == "level":                                                            # a lens on its side, its lower edge a little fuller
+        wide, tall = who.get("slit", (29, 13.5))
+        hole = np.sqrt((u / wide) ** 2 + (v / (tall * np.where(v > 0, .92, 1.08) * (1 - .22 * np.clip(np.abs(u) / wide, 0, 1)))) ** 2)
+    else:
+        hole = far / 20.0
+    ring = np.clip(own * np.array([1.40, 1.25, .95]) + [.12, .09, .02], 0, 1)
+    iris = iris + (ring * (.75 + .4 * pool[..., None]) - iris) * (.80 * np.exp(-((hole - 1.13) / .10) ** 2))[..., None]
+    pupil = 1 - step(hole, .97, 1.05)
+    iris = iris * (1 - pupil)[..., None] + np.array([.022, .020, .018]) * pupil[..., None]
+    iris = iris * (1 - .55 * step(t, .78, 1.0))[..., None]
+    back = own * .30 + np.array([.05, .035, .02])                                   # what one sees of the ball behind it
+    w = 1 - step(t, .97, 1.05)
+    return back * (1 - w[..., None]) + iris * w[..., None], t, pupil
 
 
 # ---- the studio --------------------------------------------------------------------------------------------------
 def scene(name, tint=True):
-    """The painted fine head, its eyes and teeth, in the human heads' own studio."""
+    """The painted fine head, its eyes, in the human heads' own studio."""
     import bpy
     from face_build import picture, solid, studio
     who, body = person(name)
@@ -363,21 +289,6 @@ def scene(name, tint=True):
         o.data.materials.append(em)
         o["page"] = uv.ravel().tolist()
         more.append(o)
-    f = CACHE / name / "teeth.png"
-    cv2.imwrite(str(f), (np.clip(teeth_picture(who), 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
-    v, tr, uv = teeth_strip(F, z["v"])
-    left, low, right, high = M.TEETH
-    o = solid("teeth", v, tr, np.stack([(high - uv[..., 1]) / (high - low), (uv[..., 0] - left) / (right - left)], -1))
-    tm = bpy.data.materials.new("teeth")
-    tm.use_nodes = True
-    n = tm.node_tree.nodes.new("ShaderNodeTexImage")
-    n.image = picture(f)
-    g = tm.node_tree.nodes["Principled BSDF"]
-    tm.node_tree.links.new(n.outputs[0], g.inputs["Base Color"])
-    g.inputs["Roughness"].default_value = .3
-    o.data.materials.append(tm)
-    o["page"] = uv.ravel().tolist()
-    more.append(o)
     return head, more
 
 
@@ -511,7 +422,7 @@ def healed(z, dots, pic):
 def finish(name):
     """The game's colours: the light calmed and brushed, the hide and its markings laid on, wet light in the eyes."""
     from face_build import brushed, painted, spread, to_picture
-    from thoom_marks import tones
+    from frosk_marks import tones
     who, body = person(name)
     F = form_of(who, body)
     z = np.load(CACHE / name / "form.npz")
@@ -545,7 +456,7 @@ def finish(name):
     grain = np.where(grain < 1, grain, 1 + (grain - 1) * .50)          # as far from dark to bright as the painted heads go
     grain = np.clip(grain, .32, 1.98)
     if who.get("calm"):             # a white marking in the sun has no room left to be brighter
-        from thoom_marks import common, tones
+        from frosk_marks import common, tones
         cd, ck = common(PAGE)
         kind = dict(lists()["hide_patterns"])[who["pattern"]]
         white = 1 - step(cd.picture(tones(body_of(name), ck, (kind,))[kind].astype(np.float32)), .15, .5)
@@ -561,9 +472,32 @@ def finish(name):
     turn = turn * (1 + lean * np.array([.035, .008, .02]) * np.where(lean > 0, 1.0, .8) - np.maximum(-lean, 0) * np.array([.03, -.015, 0]))
     pit = pits(name)
     grain, turn = grain * (1 - pit[..., 0]) + .33 * pit[..., 0], turn * (1 - pit) + np.array([.97, 1.03, .92]) * pit
+    # Where the lips roll in there is no pink: it is the hide's own colour, in shadow, and never so dark that it is a hole.
+    grain, turn = grain * hide + .42 * (1 - hide), turn * hide[..., None] + np.array([1.0, .98, .94]) * (1 - hide[..., None])
+    hide = np.where(dots.hit, 1.0, hide).astype(np.float32)
+    # Damp: a soft shine where the skin turns to the light, broken where it is drier.
+    n = dots.of(normals(z["p"], z["q"]))
+    c = dots.of(z["p"])
+    wet = np.zeros(len(n))
+    for way, tight, much in (((-.42, .80, .42), 44, .85), ((-.36, .86, .36), 9, .16), ((.60, .55, .55), 60, .36)):
+        h = unit(np.array(way) + [0, .10, .35])
+        wet += much * np.clip(n @ h, 0, 1) ** tight
+    wet *= np.clip(.80 + .45 * noise(c, 2.2, 121, 2) + .25 * noise(c, .5, 122, 2), .15, 1.4) * who.get("damp", 1.0) * (1 - .45 * step(who.get("age", .3), .5, 1))
+    # The mouth: one long soft dark line, with nothing shining in it.
+    from scipy.spatial import cKDTree
+    lips = F.lips(400)
+    lips = np.r_[lips, lips * [-1, 1, 1]] + 0.0
+    lips[:, 1] += abs(who.get("lift", 0)) * np.exp(-((lips - F.lips(4)[-1] * [np.sign(who.get("lift", 0)) or 1, 1, 1]) ** 2).sum(1) / 9.0)
+    d = cKDTree(lips).query(c)[0]
+    wet *= step(d, .25, .9)
+    grain = np.clip(grain + dots.picture(wet.astype(np.float32)) * hide, .32, 1.98)
+    grain = grain * (1 - dots.picture((.46 * np.exp(-(d / .20) ** 2) + .16 * np.exp(-(d / .55) ** 2)).astype(np.float32)))
+    # The studio's lamp throws the head's shadow on the neck. In the game the light comes from elsewhere: most of it is taken out.
+    t = dots.picture((.65 * step(-c[:, 1], 3.6, 6.0)).astype(np.float32))
+    grain = grain * (1 - t) + np.clip(cv2.GaussianBlur(grain, (0, 0), 1.5) ** .25, .8, 1.1) * .92 * t
     # Hide and markings.
     mark, skin, pale = coat_of(who, body_of(name))
-    from thoom_marks import common
+    from frosk_marks import common
     cd, ck = common(PAGE)
     kind = dict(lists()["hide_patterns"])[who["pattern"]] if who.get("pattern") else who.get("painted")
     tone = cd.picture(tones(body_of(name), ck, (kind,))[kind].astype(np.float32)) if kind else np.full((PAGE, PAGE), .5, np.float32)
@@ -572,9 +506,6 @@ def finish(name):
     tone = tone[..., None]
     coat = np.where(tone < .5, mark + (skin - mark) * np.clip(tone * 2, 0, 1), skin + (pale - skin) * np.clip(tone * 2 - 1, 0, 1))
     out = np.clip(lit(coat, grain) * turn, 0, 1)
-    inner = pic / np.median(L[on]) * who.get("level", 1.0) * .50
-    inner = np.maximum(inner, (.17, .085, .07))                         # no mouth is so dark that it is a hole
-    out = out * hide[..., None] + inner * (1 - hide[..., None])
     look = np.zeros((PAGE, PAGE, 4), np.float32)
     look[..., 1], look[..., 3] = hide, grain / 2
     gain = float(who.get("bright", .245)) / mid
@@ -589,11 +520,6 @@ def finish(name):
         half = 220
         put = lambda a: cv2.remap(a.astype(np.float32), ((x + 1) * half - .5).astype(np.float32), ((1 - y) * half - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         bare, t, pupil = put(bare), put(t), put(pupil)
-        # No white is whiter than the light on it, nor does it lose its warmth there.
-        bright = lightness(c)[..., None]
-        calm = np.where(bright > .68, .68 + (bright - .68) * .45, bright)
-        ivory = calm * (np.array(who.get("white", (.84, .745, .615))) / lightness(np.array(who.get("white", (.84, .745, .615)))) * .55 + .45 * c / np.maximum(bright, .02))
-        c = c + (ivory - c) * step(t, .98, 1.06)[..., None]
         lost = c.max(2) < .01
         c = np.where(lost[..., None], bare * .35, np.maximum(c, bare * .30))
         # The lid's shadow over the top of the ball.
@@ -603,7 +529,7 @@ def finish(name):
         up = unit(np.array([0, 1, 0]) - e.gaze * e.gaze[1])
         across = np.cross(up, e.gaze)
         gx, gy = d @ across, d @ up
-        ir = np.sin(np.radians(e.iris))
+        ir = np.sin(np.radians(44))
         # A window high on the lamp's side, its paler echo across from it, and a wet line along the lower lid.
         wx, wy, wr = who.get("glint", (-.40, .42, .20))
         q = np.exp(-(((gx / ir - wx) / wr) ** 2 + ((gy / ir - wy) / (wr * 1.15)) ** 2) ** 2.2)
@@ -615,15 +541,8 @@ def finish(name):
         out[m] = c[m]
         iris = step(1.03 - t, 0, .05) * (1 - pupil) * (1 - np.clip(q * 1.3 + q2, 0, 1))
         look[m] = np.stack([0 * t, 0 * t, iris, np.full_like(t, .5)], -1)[m]
-        was_eyes = np.median(out[m & (iris > .9)], 0)
-    left, low, right, high = M.TEETH
-    x, y = square(((left + right) / 2, (low + high) / 2), 1)
-    m = (np.abs(x) < (right - left) / 2 + .004) & (np.abs(y) < (high - low) / 2 + .004)
-    teeth = to_picture(lit_ * gain * 1.2)
-    hit = teeth.max(2) > .004
-    teeth = np.maximum(spread(teeth, hit | ~m), (.17, .085, .07))
-    out[m], look[m] = teeth[m], (0, 0, 0, .5)
-    known_ = dots.hit | m | (look[..., 2] > 0) | np.any([(np.hypot(*square(e_, M.EYE_HALF)) < 1.03) for e_ in M.EYES], 0)
+        was_eyes = np.percentile(out[m & (iris > .9)], 64, axis=0)          # the shader lets nothing be much brighter than this
+    known_ = dots.hit | (look[..., 2] > 0) | np.any([(np.hypot(*square(e_, M.EYE_HALF)) < 1.03) for e_ in M.EYES], 0)
     out = spread(out.astype(np.float32), known_)
     look = spread(look, known_)
     cv2.imwrite(str(CACHE / name / "color.png"), (np.clip(out, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
@@ -635,7 +554,7 @@ def finish(name):
 
 
 # ---- the game's model ---------------------------------------------------------------------------------------------
-BUDGET = 3860                                   # triangles of skin, before eyes and teeth
+BUDGET = 3860                                   # triangles of skin, before the eyes
 
 
 def to_game(body, p):
@@ -725,9 +644,9 @@ def small(name):
     k = K.Places(F, p, canon, ring, line, seen)
     # What must stay sharp: the lids' edge, the lips and their corners, the nose.
     keep = .02 + .04 * step(p[:, 2], -4, 6)
-    keep = np.maximum(keep, .75 * np.exp(-(k.past / .5) ** 2) * (k.off < 2.5))
+    keep = np.maximum(keep, .97 * np.exp(-(k.past / .42) ** 2) * (k.off < 2.5))
     keep = np.maximum(keep, .16 * np.exp(-(np.maximum(k.past, 0) / 2.6) ** 2) * (k.off < 3))
-    keep = np.maximum(keep, .40 * np.exp(-(k.lip / .55) ** 2) * (ring < 5))
+    keep = np.maximum(keep, .60 * np.exp(-(k.lip / .40) ** 2) * (ring < 5))
     keep = np.maximum(keep, .62 * np.exp(-(k.nose / .85) ** 2))
     keep = np.maximum(keep, .10 * np.exp(-(k.lip / 2.5) ** 2) * (k.along > .8))
     keep = np.where(seen < .5, .02, keep)
@@ -793,9 +712,6 @@ def relief_of(name, v, f, uv, tan, nor):
     out = out * (1 - pit) + np.array([.5, .5, 1]) * pit
     for e in M.EYES:
         out[np.hypot(*square(e, M.EYE_HALF)) < 1.03] = (.5, .5, 1)
-    left, low, right, high = M.TEETH
-    x, y = square(((left + right) / 2, (low + high) / 2), 1)
-    out[(np.abs(x) < (right - left) / 2 + .004) & (np.abs(y) < (high - low) / 2 + .004)] = (.5, .5, 1)
     return out
 
 
@@ -879,8 +795,6 @@ def game(name):
         FF.append(t + sum(len(k) for k in V)), V.append(p), UV.append(u), NN.append(nn), TT.append(tt)
     for side in (1, -1):
         add(*Eye(F, side, who).ball(7, 18))
-    p, t, u = teeth_strip(F, z["v"], 13)
-    add(p, t, u, smooth_normals(p, t))
     v, f = np.concatenate(V), np.concatenate(FF)
     uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
     P = to_game(body, v)

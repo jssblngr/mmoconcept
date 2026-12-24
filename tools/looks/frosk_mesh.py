@@ -1,8 +1,8 @@
-"""The grid every Thoom's head is laid on, both bodies and all their faces: 80 lines run from the lips back to the neck,
+"""The grid every Frosk's head is laid on, both bodies and all their faces: 80 lines run from the lips back to the neck,
 and 60 rings cross them. Rings of their own go round each eye and nostril. Because they all share it they share one picture
 layout, and so the eight markings.
 
-    python3 tools/looks/thoom_mesh.py        # lays the layout out once and keeps it in tools/looks/people/thoom.npz
+    python3 tools/looks/frosk_mesh.py        # lays the layout out once and keeps it in tools/looks/people/frosk.npz
 
 Half a head is worked, from the line over the crown to the line under the throat, and then mirrored.
 """
@@ -15,17 +15,20 @@ from scipy.sparse import coo_matrix, csr_matrix, diags, identity, vstack
 
 from scipy.spatial import cKDTree
 
-from thoom_shape import Form, bump, step, unit
+from frosk_shape import Form, step, unit
 
 HERE = Path(__file__).resolve().parent
-KEPT = HERE / "people" / "thoom.npz"
+KEPT = HERE / "people" / "frosk.npz"
 CACHE = Path(os.environ.get("FACES_CACHE", "/tmp"))
 RINGS, LINES, CORNER = 60, 40, 24               # rings from lips to neck; lines on half a head; the one at the corner of the mouth
-EYE = (9, 25, 6, 20)                           # rings and lines the eye's own rings replace
+EYE = (10, 26, 4, 18)                          # rings and lines the eye's own rings replace
 NOSE = (4, 8, 1, 5)
 LIDS, WINGS = 10, 4                             # rings from the grid in to the edge of the lids, and of the nostril
 TUCK = 3                                        # rings that turn in under a lid
 AHEAD = 8                                       # where round the eye its box begins: a little above straight ahead
+HOLD = .10                                      # how firmly the grid is tied to its first place when it is evened out
+SPACED = (np.arange(0, 61, 5) / 60, (0, .0244, .0519, .0832, .1186, .1632, .2164, .2803, .3569, .4568, .5946, .8015, 1))    # how far out each ring lies
+ALONG = ((0, 4, 11, 18, 24), (0, 2.6, 8.2, 13.5, 24))     # where along the lips each line over the head begins: closer where the eye is
 INNER = 3                                       # rings that turn in behind the lips
 
 
@@ -89,30 +92,141 @@ def near():
     return w
 
 
-def globe(r, j, F):
-    """Where a crossing of the grid lies on a globe round the head: the rings close in on the mouth at one end and on the
-    neck at the other, long over the crown and short under the throat."""
-    zm, zk = np.tan(np.radians(-28) / 2), np.tan(np.radians(-118) / 2)       # both poles in the middle plane, seen from behind
-    u = np.interp(r / SHOULDER, [0, .12, .40, .75, 1], [-1.75, -1.15, -.25, .40, 1.05])
-    turn = np.pi * np.interp(j, [0, CORNER, LINES], [0, .60, 1])
-    w = np.exp(u + 1j * turn)
-    z = (zm - w * zk) / (1 - w + 1e-9)
-    # Back from the plane to the globe: the real line is the middle plane, ahead at 0 and up for positive.
-    d = 1 + np.abs(z) ** 2
-    ahead, up, across = (1 - np.abs(z) ** 2) / d, 2 * z.real / d, 2 * np.abs(z.imag) / d
-    return np.stack([across, up, ahead], -1)
+def within(p, line):
+    """Which places lie inside a closed outline."""
+    a, b = line, np.roll(line, -1, 0)
+    x, y = p[:, 0:1], p[:, 1:2]
+    cross = (a[:, 1] > y) != (b[:, 1] > y)
+    return ((cross & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1] + 1e-15) + a[:, 0])).sum(1) % 2) == 1
+
+
+def flattened(F, gap=2.6):
+    """Half the skin laid flat on the grid's rectangle: places on it, triangles, and the ring and line each place gets. Every inner
+    place is the middle of its neighbours, so nothing can fold (Tutte). The lips are its near edge, slit open; the collar is the
+    far edge; the lines over the crown and under the throat are its sides."""
+    from scipy.sparse.linalg import spsolve
+    from scipy.spatial import Delaunay
+    o = np.array([0, -1.0, F.d["middle"]])
+
+    def disk(p):
+        """A way out from the middle of the head, as a place on a disk: its rim is the middle line, its centre the ear."""
+        w = unit(p - o)
+        a = np.arccos(np.clip(w[:, 0], -1, 1)) / (np.pi / 2)
+        b = np.arctan2(w[:, 1], w[:, 2])
+        return np.c_[a * np.cos(b), a * np.sin(b)]
+
+    def way(q):
+        a, b = np.hypot(*q.T) * np.pi / 2, np.arctan2(q[:, 1], q[:, 0])
+        return np.c_[np.cos(a), np.sin(a) * np.sin(b), np.sin(a) * np.cos(b)]
+    lips = F.lips(110)
+    ends = F.foot(np.pi * np.linspace(0, 1, 90))
+    L, E = disk(lips), disk(ends)
+    L[0] /= np.hypot(*L[0])
+    E[[0, -1]] /= np.hypot(*E[[0, -1]].T)[:, None]
+    size = np.radians(gap) / (np.pi / 2)
+    g = np.stack(np.meshgrid(np.arange(-1, 1, size), np.arange(-1, 1, size * .87)), -1)
+    g[1::2, :, 0] += size / 2
+    g = g.reshape(-1, 2)
+    b = np.linspace(0, 2 * np.pi, int(4 / size * 1.6), False)
+    rim = np.c_[np.cos(b), np.sin(b)]
+    near = lambda q, much: cKDTree(np.r_[L, E]).query(q)[0] > size * much
+    fine_ = L[-1] + np.concatenate([np.c_[np.cos(b_), np.sin(b_)] * size * k for k, b_ in ((.35, np.arange(0, 6.2, .7)), (.8, np.arange(0, 6.2, .5)), (1.4, np.arange(0, 6.2, .35)))])
+    g = np.r_[g[(np.hypot(*g.T) < 1 - size * .55) & (cKDTree(L[-1:]).query(g)[0] > size * 1.8)], fine_]
+    q = np.r_[L, E, rim[near(rim, .6)], g[near(g, .55)]]
+    # Away with what lies beyond the collar.
+    a0, a1 = np.arctan2(E[-1, 1], E[-1, 0]), np.arctan2(E[0, 1], E[0, 0])
+    arc = np.linspace(a1, a0 if a0 > a1 else a0 + 2 * np.pi, 60)
+    under = np.r_[E[::-1], np.c_[np.cos(arc), np.sin(arc)] * 1.2]
+    m = len(L) + len(E)
+    keep = np.r_[np.ones(m, bool), ~within(q[m:], under)]
+    q = q[keep]
+    t = Delaunay(q).simplices
+    mid = q[t].mean(1)
+    u, v = q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]
+    area = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+    t = t[(np.abs(area) > 1e-9) & ~within(mid, under)]
+    # Each place out on the skin.
+    w = way(q)
+    P = np.zeros((len(q), 3))
+    P[:len(L)], P[len(L):m] = lips, ends
+    x = np.linspace(30, 1, 291)
+    f = np.stack([F.inside(o + w[m:] * k) for k in x])
+    k = np.argmax(f < 0, 0)
+    a, b_ = f[np.maximum(k - 1, 0), np.arange(len(k))], f[k, np.arange(len(k))]
+    P[m:] = o + w[m:] * (x[np.maximum(k - 1, 0)] + (x[k] - x[np.maximum(k - 1, 0)]) * np.clip(a / np.maximum(a - b_, 1e-9), 0, 1))[:, None]
+    # The slit: what touches the lips from below gets lips of its own.
+    n, nl = len(q), len(L)
+    c = q[t].mean(1)
+    d, i = cKDTree(L).query(c)
+    v = np.gradient(L, axis=0)[i]
+    below = (v[:, 0] * (c - L[i])[:, 1] - v[:, 1] * (c - L[i])[:, 0]) > 0
+    if np.mean(P[t].mean(1)[below & (d < size * 2), 1]) > np.mean(P[t].mean(1)[~below & (d < size * 2), 1]):
+        below = ~below
+    t = t.copy()
+    swap = below[:, None] & (t < nl - 1)
+    t[swap] += n
+    P, both = np.r_[P, lips[:-1]], np.r_[q, L[:-1]]
+    N_ = len(P)
+    # Weights by the shape of the triangles, never below a little.
+    w = {}
+    e = []
+    for a in range(3):
+        i, j, k = t[:, a], t[:, (a + 1) % 3], t[:, (a + 2) % 3]
+        u, v = P[i] - P[k], P[j] - P[k]
+        cot = (u * v).sum(1) / np.maximum(np.linalg.norm(np.cross(u, v), axis=1), 1e-9)
+        e.append(np.c_[i, j, np.clip(cot, .08, 6)])
+    e = np.concatenate(e)
+    W = coo_matrix((np.r_[e[:, 2], e[:, 2]], (np.r_[e[:, 0], e[:, 1]].astype(int), np.r_[e[:, 1], e[:, 0]].astype(int))), (N_, N_)).tocsr()
+    A = diags(np.asarray(W.sum(1)).ravel()) - W
+
+    def solve(fixed, value):
+        free = np.ones(N_, bool)
+        free[fixed] = False
+        out = np.zeros(N_)
+        out[fixed] = value
+        out[free] = spsolve(A[free][:, free].tocsc(), -(A[free] @ out))
+        return out
+    at_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(lips, axis=0), axis=1))]
+    at_ /= at_[-1]
+    upper, lower, collar = np.arange(nl), n + np.arange(nl - 1), nl + np.arange(len(E))
+    ring = solve(np.r_[upper, lower, collar], np.r_[np.zeros(nl + nl - 1), np.full(len(E), 1.0)])
+    edge = np.nonzero((np.hypot(*both.T) > 1 - 1e-6))[0]
+    edge = edge[(edge >= m) & (edge < n)]
+    lip_y, neck_front = P[0, 1], P[collar[-1], 1]
+    a = np.arctan2(both[edge, 1], both[edge, 0])
+    under_ = (P[edge, 1] < lip_y) & (P[edge, 2] > (P[collar[0], 2] + P[collar[-1], 2]) / 2)
+    over_ = edge[~under_]
+    under_ = edge[under_]
+    line = solve(np.r_[upper, lower, collar, over_, under_], np.r_[at_ * CORNER, LINES - at_[:-1] * (LINES - CORNER), np.linspace(0, 1, len(E)) * LINES, np.zeros(len(over_)), np.full(len(under_), float(LINES))])
+    return P, t, ring, line
+
+
+def start(F, r, c):
+    """Where each crossing of the grid lies on a form, read back from its skin laid flat."""
+    P, t, ring, line = flattened(F)
+    want = np.interp(r / RINGS, *SPACED)
+    x, y = np.clip(want, 1e-5, 1 - 1e-5), np.clip(np.where(c <= CORNER, np.interp(c, *ALONG), c), 1e-3, LINES - 1e-3)
+    A = np.c_[ring[t[:, 0]], line[t[:, 0]]]
+    u, v = np.c_[ring[t[:, 1]], line[t[:, 1]]] - A, np.c_[ring[t[:, 2]], line[t[:, 2]]] - A
+    d = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+    d = np.where(np.abs(d) < 1e-14, 1e-14, d)
+    w0, w1 = x[:, None] - A[:, 0], y[:, None] - A[:, 1]
+    b1, b2 = (w0 * v[:, 1] - w1 * v[:, 0]) / d, (u[:, 0] * w1 - u[:, 1] * w0) / d
+    least = np.minimum(np.minimum(b1, b2), 1 - b1 - b2)
+    k = np.argmax(least, 1)
+    row = np.arange(len(x))
+    b1, b2, lost = b1[row, k], b2[row, k], least[row, k] < -1e-3
+    T = t[k]
+    q = P[T[:, 0]] * (1 - b1 - b2)[:, None] + P[T[:, 1]] * b1[:, None] + P[T[:, 2]] * b2[:, None]
+    if lost.any():
+        q[lost] = P[cKDTree(np.c_[ring * LINES, line]).query(np.c_[x, y][lost] * [LINES, 1])[1]]
+    return q
 
 
 def smoother(free, mids, much):
     """A solver that evens the free places out among their neighbours, much at a time."""
     from scipy.sparse.linalg import splu
     w = near().tolil()
-    # Behind the corner of the mouth a ring would pull itself forward over the ones before it. There it hardly pulls at all.
-    for r in range(4, RINGS):
-        for c in range(max(CORNER - 14, 0), min(CORNER + 14, LINES)):
-            a, b = GRID[r, c], GRID[r, c + 1]
-            if a >= 0 and b >= 0:
-                w[a, b] = w[b, a] = 1 - .97 * np.exp(-((c + .5 - CORNER) / 6) ** 2) * np.exp(-(max(r - 4, 0) / 13) ** 2)
     # On the middle lines the other half's neighbour is one's own, mirrored.
     inner = np.r_[GRID[:, 1], GRID[:, LINES - 1]]
     edge = np.r_[GRID[:, 0], GRID[:, LINES]]
@@ -133,7 +247,8 @@ def places(F):
     """What is fixed by the form itself: the lips, the lids' edge, the nostrils and the end of the neck."""
     p, fixed = np.zeros((N, 3)), np.zeros(N, bool)
     eye, nose = LOOPS["eye"], LOOPS["nose"]
-    p[GRID[0]] = np.r_[F.lips(CORNER), F.lips(LINES - CORNER)[::-1][1:]]
+    lips, t = F.lips(480), np.r_[np.interp(np.arange(CORNER + 1), *ALONG) / CORNER, (LINES - np.arange(CORNER + 1, LINES + 1)) / (LINES - CORNER)]
+    p[GRID[0]] = np.stack([np.interp(t, np.linspace(0, 1, 481), lips[:, k]) for k in range(3)], 1)
     p[GRID[-1]] = F.foot(np.pi * np.linspace(0, 1, LINES + 1))
     m = eye.shape[1]
     phi = AHEAD - 360 * np.arange(m) / m                    # from ahead, down, back and up
@@ -142,31 +257,11 @@ def places(F):
     side = unit(np.cross([0, 1, 0], way))
     up, k = np.cross(way, side), nose.shape[1]
     b = np.radians(225 + 360 * np.arange(k) / k)             # its box starts below, on the inner side
-    w, h = F.d["nostril"][2:4]
+    w, h = F.d["nostril"]
     # A slanted comma: long and low, its outer end higher and drawn out thin.
     lean, x, y = np.radians(F.d.get("slant", 0)), np.cos(b) * w, np.sin(b) * h
     y = y * (1 - .45 * step(x, 0, w)) + .22 * h * step(x, -.2 * w, w)
     p[nose[WINGS]] = F.onto(at_ + (np.cos(lean) * x - np.sin(lean) * y)[:, None] * side + (np.sin(lean) * x + np.cos(lean) * y)[:, None] * up)
-    # Three rings round the lips, each a little further off, fanned out round the corner: evened out by itself the grid
-    # would fold there.
-    line = p[GRID[0]]
-    c = np.arange(LINES + 1)
-    way = np.gradient(line, axis=0) * np.where(c <= CORNER, 1, -1)[:, None]
-    way[CORNER] = line[CORNER] - (line[CORNER - 1] + line[CORNER + 1]) / 2
-    way[[0, -1]] = (1, 0, 0)
-    n = unit(F.slope(line + unit(F.slope(line)) * .02))
-    n[:, 1] *= .3                                            # a lip rolls in; the cheek beside it does not
-    n = unit(n)
-    way = unit(way - n * (way * n).sum(1)[:, None])
-    up = np.cross(n, way)
-    up *= np.sign(up[:, 1])[:, None]
-    fan = np.radians(np.interp(np.abs(c - CORNER), [0, 1, 2, 3, 4], [0, 48, 78, 88, 90])) * np.where(c <= CORNER, 1, -1)
-    for i, far in enumerate(((.40, .16), (.88, .34), (1.45, .55))):
-        d = np.interp(np.abs(c - CORNER), [0, 9], far[::-1])[:, None]
-        q = F.onto(line + (np.cos(fan)[:, None] * way + np.sin(fan)[:, None] * up) * d, 5, .5)
-        q[[0, -1], 0] = 0
-        p[GRID[i + 1]] = q
-        fixed[GRID[i + 1]] = True
     for i in (GRID[0], GRID[-1], eye[LIDS], nose[WINGS]):
         fixed[i] = True
     return p, fixed
@@ -175,34 +270,13 @@ def places(F):
 SHOULDER = 51              # from this ring on the grid simply runs down the neck
 
 
-def lay(F, turns=26):
+def lay(F, turns=6):
     """The grid laid evenly over a form. Returns the places of half a head."""
     p, fixed = places(F)
     eye, nose, lip = LOOPS["eye"], LOOPS["nose"], LOOPS["lip"]
     r, c = np.nonzero(GRID >= 0)
-    way = globe(r, c, F)
-    o = np.array([0, -4.0, 5.0])
-    lo, hi = np.full(len(r), 1.0), np.full(len(r), 32.0)
-    first = F.inside(o + way * 32.0) > 0
-    for x in np.linspace(32, 1, 63):                         # the outermost skin along each line from the middle
-        hit = first & (F.inside(o + way * x) < 0)
-        lo[hit], first[hit] = x, False
     q = np.zeros((N, 3))
-    q[GRID[r, c]] = o + way * lo[:, None]
-    # The neck: level rings, from a tilted one under the jaw.
-    from thoom_shape import at
-    a = np.pi * c / LINES
-    foot, s = F.foot(a), np.clip((r - SHOULDER) / (RINGS - SHOULDER), 0, 1)
-    nape, throat = F.d["shoulder"]
-    y = ((nape + throat) / 2 + (nape - throat) / 2 * np.cos(a)) * (1 - s) + foot[:, 1] * s
-    mid, rx, rz = at(F.column, y).T
-    ring = np.c_[np.sin(a) * rx, y, mid - np.cos(a) * rz]
-    ring += (foot - ring) * step(s, .5, 1)[:, None]
-    k = step(r, SHOULDER - 9, SHOULDER)[:, None]
-    q[GRID[r, c]] = q[GRID[r, c]] * (1 - k) + ring * k
-    # The first rings follow this one's own lips.
-    pull = (p[GRID[3]] - q[GRID[3]])[c] * np.exp(-(np.maximum(r - 3, 0) / 9.0) ** 2)[:, None]
-    q[GRID[r, c]] = F.onto(q[GRID[r, c]] + pull, 3, 3.0)
+    q[GRID[r, c]] = start(F, r, c)
     q[fixed] = p[fixed]
     p = q
     mids = np.r_[GRID[:, 0], GRID[:, LINES]]
@@ -226,10 +300,12 @@ def lay(F, turns=26):
     free = ~fixed & ~hidden
     mids = np.r_[GRID[:, 0], GRID[:, LINES]]
     mids = mids[mids >= 0]
-    # Only a little evening out: left to itself the grid would slip off the crown like a rubber band off a ball.
-    ease = smoother(free, mids, 1.0)
+    # Only a little evening out, and tied to where it began: left to itself the grid would slip off the head like a rubber band
+    # off a ball, forward over the corners of the mouth.
+    first, tie = p.copy(), HOLD
+    ease = smoother(free, mids, .5)
     for i in range(turns):
-        p[free] = ease(p)[free]
+        p[free] = (ease(p) * (1 - tie) + first * tie)[free]
         p[mids, 0] = 0
         p[free] = F.onto(p[free], 2, 4.0)
         p[mids, 0] = 0
@@ -242,44 +318,28 @@ def lay(F, turns=26):
     there = np.zeros(N, bool)
     there[eye[1:LIDS]] = True
     there |= free & (r >= EYE[0] - 3) & (r <= EYE[1] + 2) & (c >= EYE[2] - 3) & (c <= EYE[3] + 3)
-    corner = free & (r >= 4) & (r <= 16) & (c >= CORNER - 9) & (c <= CORNER + 9)
-    for some, times in ((here, 50), (there, 25), (corner, 60)):
+    for some, times in ((here, 30), (there, 25)):
         ease = smoother(some, mids, 3.0)
         for _ in range(times):
-            p[some] = ease(p)[some]
+            p[some] = (ease(p) * (1 - tie) + first * tie)[some]
             p[mids, 0] = 0
             p[some] = F.onto(p[some], 1, 2.0)
             p[mids, 0] = 0
     p = unfolded(F, p)
     p[free] = F.onto(p[free], 4)
     p[mids, 0] = 0
-    # In the crease behind the corner of the mouth "onto the skin" jumps from one wall to the other. There it is evened out freely.
-    a, b = np.nonzero(GRID >= 0)
-    crease = np.exp(-((b - CORNER) / 7.0) ** 2) * step(a, 7, 11) * (1 - step(a, 40, 50))
-    w = near().tocsr()
-    w = diags(1 / np.asarray(w.sum(1)).ravel()) @ w
-    here = GRID[a, b][free[GRID[a, b]]]
-    much = np.zeros(N)
-    much[GRID[a, b]] = crease
-    for _ in range(14 if F.d.get("even") else 0):              # only for one who needs it
-        p[here] += ((w @ p)[here] - p[here]) * (.6 * much[here])[:, None]
-    p[mids, 0] = 0
+    for foot, way, wide in F.d["horns"]:                      # soft points of skin over the eyes
+        foot, way = np.array(foot, float), np.array(way, float)
+        w, c = way / np.linalg.norm(way), p - foot
+        d = np.linalg.norm(c - (c @ w)[:, None] * w, axis=1)
+        k = np.clip(1 - d / wide, 0, 1) ** 1.25 * (np.linalg.norm(c, axis=1) < wide * 2.2) * free
+        p = p + way * k[:, None]
     return turned_in(F, p)
 
 
-def unfolded(F, p, turns=160):
-    """Winslow's way of evening a grid out, which cannot fold it at a sharp turn: used round the corner of the mouth."""
-    # The other half's places come after this half's, so that the middle lines have neighbours on both sides.
-    g = np.c_[GRID[:, 1] + N * (GRID[:, 1] >= 0), GRID, GRID[:, LINES - 1] + N * (GRID[:, LINES - 1] >= 0)]
+def unfolded(F, p):
+    """Winslow's way of evening a grid out, which cannot fold it: used on the rings round eye and nostril."""
     patches = []
-    for top, low, left, times in ((2, 15, CORNER - 13, turns), (2, 50, CORNER - 4, turns)):
-        r, c = np.nonzero(GRID >= 0)
-        k = (r >= top) & (r <= low) & (c >= left) & (c <= (CORNER + 13 if low < 20 else LINES))
-        r, c = r[k], c[k] + 1
-        all_ = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
-        whole_ = np.all([g[r + a, c + b] >= 0 for a, b in all_], 0)
-        r, c = r[whole_], c[whole_]
-        patches.append(tuple(g[r + a, c + b] for a, b in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1))) + (times,))
     for loops, many in ((LOOPS["eye"], LIDS), (LOOPS["nose"], WINGS)):
         i = np.arange(1, many)
         o = lambda a, b: np.roll(loops, -b, 1)[i + a].ravel()
@@ -323,8 +383,8 @@ def folded(F, p):
 
 
 def turned_in(F, p):
-    """What lies out of sight: the lids' edge rolled in against the eyeball, the lips rolled in behind each other, the pits of
-    the nose."""
+    """What lies out of sight: the lids' edge rolled in against the eyeball, the pits of the nose, and the lips, each rolled in and
+    past the other, so that no crack between them shows the inside of the head."""
     eye, nose, lip, lid = LOOPS["eye"], LOOPS["nose"], LOOPS["lip"], F.d["eye"]["lid"]
     m = eye.shape[1]
     phi = AHEAD - 360 * np.arange(m) / m
@@ -341,13 +401,13 @@ def turned_in(F, p):
     line = p[lip[0]]
     out = np.gradient(line, axis=0)
     out = unit(np.c_[-out[:, 2], 0 * out[:, 0], out[:, 0]] + 1e-9)
-    out *= np.sign((out * (line - [0, 0, 8])).sum(1) + 1e-9)[:, None]
+    out *= np.sign((out * (line - [0, 0, F.d["middle"] - 4])).sum(1) + 1e-9)[:, None]
     out[0], out[-1] = (0, 0, 1), (0, 0, 1)
-    out[CORNER] = unit(np.array([.7, 0, .7]))
-    turn = np.where(np.arange(LINES + 1) < CORNER, 1, -1) * (np.arange(LINES + 1) != CORNER)
+    out[CORNER] = unit(out[CORNER - 1] + out[CORNER + 1])
+    turn = np.where(np.arange(LINES + 1) < CORNER, -1, 1) * (np.arange(LINES + 1) != CORNER)
     # Near the corner there is less room.
     room = np.minimum(np.abs(np.arange(LINES + 1) - CORNER) / 5, 1)
-    for i, (deep, rise) in enumerate(((.30, .06), (.75, .40), (1.5, .85))):
+    for i, (deep, rise) in enumerate(((.16, .10), (.42, .34), (.95, .70))):
         q = line - out * deep * (.35 + .65 * room)[:, None]
         q[:, 1] += turn * rise * room
         q[[0, -1], 0] = 0
@@ -431,12 +491,10 @@ def whole(p):
 
 
 # ---- the picture layout ------------------------------------------------------------------------------------------
-# What else is in the picture, as the middle and half the size of each square (v upward): her left eye, her right, and the
-# strip of teeth and gums as left, low, right, high.
+# What else is in the picture, as the middle and half the size of each square (v upward): the left eye and the right.
 SHRINK, LEAN = .982, -42.0
-EYES = ((.8936, .3193), (.8936, .1064))
-EYE_HALF = .104
-TEETH = (.906, .60, .991, .995)
+EYES = ((.874, .372), (.874, .124))
+EYE_HALF = .122
 
 
 def layout():
@@ -450,7 +508,7 @@ def unroll():
     F = Form()
     v, q, of, side = whole(lay(F))
     # The neck needs less of the picture than the face does.
-    low = np.maximum(-14.0 - v[:, 1], 0)
+    low = np.maximum(-5.0 - v[:, 1], 0)
     w = v.copy()
     w[:, 1] += low * .15
     k = 1 - .22 * step(low, 0, 5)

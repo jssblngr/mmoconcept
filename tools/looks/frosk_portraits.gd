@@ -1,12 +1,12 @@
 extends SceneTree
-# The Thoom's likenesses in the barber's mirror. As face_portraits.gd, but a Thoom's eyes stand far apart and the man's
-# head hangs far ahead of him, so the lens looks at the middle of the head and takes in both eyes.
-#   cd game; xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/thoom_portraits.gd -- thoom_f thoom_m
+# The Frosk's likenesses in the barber's mirror. As face_portraits.gd, but a Frosk's head is broad and its eyes stand far
+# apart, so the lens looks at the middle of the head and takes in both.
+#   cd game; xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/frosk_portraits.gd -- thoom_f thoom_m
 const Traveler = preload("res://traveler.gd")
 const Guise = preload("res://guise.gd")
 const ONE := 128
 # The middle of the head on the figure, a little above the eyes, and how much of it is taken in.
-const SEEN := {"thoom_f": [Vector3(0,1.405,-.05),.385],"thoom_m": [Vector3(-.005,1.28,-.17),.43]}
+const SEEN := {"thoom_f": [Vector3(0,1.335,-.05),.385],"thoom_m": [Vector3(0,1.255,-.105),.42]}
 
 func _init():
 	run()

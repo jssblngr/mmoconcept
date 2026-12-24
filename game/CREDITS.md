@@ -217,8 +217,8 @@ into new people, folds and pores sculpted by script, a new picture layout, thinn
 triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
 after no real person.
 
-The Thoom heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
-shape, folds, hide, eyes and teeth are drawn by tools/looks/thoom_*.py.
+The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
+shape, hide and eyes are drawn by tools/looks/frosk_*.py.
 
 ## Engine
 

@@ -1,10 +1,9 @@
-"""Boards of the new Thoom heads, as the game wears them.
+"""Boards of the Frosk's heads, as the game wears them.
 
-    GODOT=<4.7.2> python3 tools/looks/thoom_board.py thoom_f [first heads worn hides crests]
+    GODOT=<4.7.2> python3 tools/looks/frosk_board.py thoom_f [heads worn hides]
 
-first: face 1 alone beside the painted one, from every side, in other hides, and at play size. heads: every face from every
-side. worn: standing, running, swinging and at play size. hides: every marking and many hides. crests: every crest. They go to
-docs/art/looks/faces/<body>[-<board>].jpg. Needs the faces built and the project imported.
+heads: every face from every side, and as outlines. worn: standing, running, swinging and at play size. hides: every marking and
+many hides, on every face. They go to docs/art/looks/faces/<body>[-<board>].jpg. Needs the faces built and the project imported.
 """
 import sys
 
@@ -15,15 +14,15 @@ from face_board import C, OUT, board, play, shoot
 from face_bodies import BODIES
 
 VIEWS = (("Front", 180, 0), ("Three-quarter", 215, 0), ("Side", 270, 0), ("Back", 0, 0), ("From above", 205, 50))
-NEAR = dict(wide=2.0, up=.44)
-FAR = dict(wide=2.45, up=.30)                   # the man holds his head far out ahead of him
-#        hide, crest, its colour, markings, eyes
-DRESS = ((2, 34, 0, 3, 11), (7, 32, 2, 8, 18), (5, 31, 8, 2, 12), (6, 33, 10, 4, 14), (13, 30, 0, 5, 0), (8, 33, 0, 6, 9), (4, 34, 1, 7, 0), (14, 32, 0, 1, 13))
+NEAR = dict(wide=1.75, up=.34)
+FAR = dict(wide=1.95, up=.28)
+#        hide, markings, eyes
+DRESS = ((2, 3, 11), (7, 8, 18), (5, 2, 12), (6, 4, 14), (1, 5, 11), (8, 6, 9), (4, 7, 17), (12, 1, 13))
 
 
 def dressed(face, k):
-    hide, crest, tone, marks, eyes = DRESS[k]
-    return [face, hide, crest, tone, 0, 0, marks, eyes, 0]
+    hide, marks, eyes = DRESS[k]
+    return [face, hide, 0, 0, 0, 0, marks, eyes, 0]
 
 
 def small(body, n, zoom, times):
@@ -50,17 +49,8 @@ def main(body, which):
     near = FAR if body.endswith("_m") else NEAR
     people = BODIES[body]["people"]
     title, n = BODIES[body]["title"], len(people) + 1
-    names = ["The painted face (0)"] + ["%d · %s" % (k, p["who"]) for k, p in people.items()]
+    names = ["The painted head it replaces"] + ["%d · %s" % (k, p["who"]) for k, p in people.items()]
     row = lambda **a: shoot([dict(body=body, guise=[k] + [0] * 8, **a) for k in range(n)], n, C)
-    if "first" in which:
-        five = lambda k: shoot([dict(body=body, guise=[k] + [0] * 8, turn=t, pitch=p, **near) for _, t, p in VIEWS], 5, C)
-        others = shoot([dict(body=body, guise=dressed(1, k), turn=212, **near) for k in (0, 1, 2, 3, 4)], 5, C)
-        size = Image.new("RGB", (C * 5, max(small(body, 2, z, t).height for z, t in ((18, 3), (11, 2)))), (39, 54, 58))
-        for i, (z, t) in enumerate(((18, 3), (11, 2))):
-            size.paste(small(body, 2, z, t), (int(i * C * 2.4), 0))
-        board(OUT / (body + "-first.jpg"), "The first new face for %s" % title, [v[0] for v in VIEWS],
-              [("The painted head (0)", five(0)), ("The new head (1), in the painting's own colours", five(1)), ("The same new head in other hides, markings, eyes and crests from the mirror", others),
-               ("As small as they are in play, painted and new: at zoom 18 (left) and 11 (right) on a 1080 line window, then the same dots larger", size)])
     if "heads" in which:
         seen = [(c, row(turn=t, pitch=p, **near)) for c, t, p in VIEWS]
         board(OUT / (body + ".jpg"), "New faces for %s, beside the painted one" % title, names, seen + [("The same in outline, from the front and the side", black(seen[0][1])), ("", black(seen[2][1]))])
@@ -72,11 +62,7 @@ def main(body, which):
     if "hides" in which:
         board(OUT / (body + "-hides.jpg"), "Every marking, in many hides, on every face", names[1:],
               [("%s" % ("Speckles", "Rings", "Bands", "Blotches", "Stripe", "Net", "Dipped", "Plain")[k], shoot([dict(body=body, guise=dressed(f, k), turn=212, **near) for f in range(1, n)], n - 1, C)) for k in range(8)])
-    if "crests" in which:
-        board(OUT / (body + "-crests.jpg"), "Every crest, on every face", names[1:],
-              [(("Low ridge", "Sail", "Spines", "Swept back")[c - 31], shoot([dict(body=body, guise=[f, 0, c] + [0] * 6, turn=t, pitch=p, **near) for f in range(1, n)], n - 1, C))
-               for c in (31, 32, 33, 34) for t, p in ((225, 0),)])
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:] or ["heads", "worn", "hides", "crests"])
+    main(sys.argv[1], sys.argv[2:] or ["heads", "worn", "hides"])
