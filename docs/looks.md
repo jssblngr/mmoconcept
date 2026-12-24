@@ -58,11 +58,13 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | Faces: Elves | Five for each | Only those bodies' own files |
 | Faces: Zo | Five for each | Only those bodies' own files |
 
-The Dwarf man's faces wait for the beards. Thoom and Fen need another approach, because there is no free anatomy to start them from. **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
+The Dwarf man's faces wait for the beards. Thoom and Fen need another approach, because there is no free anatomy to start them from. The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pushed the builder, the guide and ten Halflings. **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
 
 **What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
 
-**Recommended, not yet built.** A new face should arrive in one of the shared hairstyles, not in hair of its own. Hair of its own is half of the 1.25 MB each face takes, and there will be sixty faces. Stubble should be a layer of its own, so that a beard can replace it.
+**Built since:** new faces arrive in one of the shared hairstyles, not in hair of their own, which halves what each one weighs. Stubble is a layer of its own, so that a beard can replace it. The first three Human men still have their own hair until the lead remakes them.
+
+**Hair in the mirror.** On the night of 24 December the creator left it to the coordinating session whether hair should go into Plash's mirror at once or wait. It goes in now, made by the hair session on top of the new faces.
 
 ## Tools
 

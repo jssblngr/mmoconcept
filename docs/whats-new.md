@@ -8,11 +8,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ![Autumn in the woods, and a snowstorm by Cedarhearth](art/snowfall.jpg)
 
-- **The seasons turn.** Leaves change and fall, and winter follows. A season lasts nearly six real days.
+- **The seasons turn.** Leaves change and fall, and winter follows. In spring the trees bud, then leaf. A season lasts nearly six real days.
 - **Weather comes and goes,** and everyone shares it: sun, cloud, rain, storms and snow. Clouds cast shadows as they pass.
 - **Snow in the north.** It slows you, makes you slide and shuts the steepest slopes. You leave footprints, and a path people keep walking gets quicker.
 - **Rain is hard on a torch.** Snow isn't.
-- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery.
+- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery. Nobody is left behind when it melts.
 
 ## 0.58.1 · Woods without a ruler · 24 December 2026
 
