@@ -130,9 +130,11 @@ class Head:
         x, h, d = q @ w, q @ u, q @ n
         a = np.clip(h / tall, 0, 1.05)
         if round:
-            # The tip is drawn down and the shoulders of the leaf fill out.
-            h = h - round * tall * .20 * step(a, .55, 1.0)
-            x = x * (1 + round * .55 * step(a, .35, .8))
+            # The leaf fills out towards a round top: how wide it is, and how wide it should be, at each height.
+            up_ = [0, .25, .4, .55, .7, .82, .91, .965, 1.05]
+            is_, be = np.interp(a, up_, [1, .91, .79, .64, .46, .30, .18, .12, .05]), np.interp(a, up_, [1, .97, .92, .83, .71, .57, .42, .28, .08])
+            x = x + np.clip(self.s, -1.1, 1.1) * (be - is_) * round * np.linalg.norm(A.EAR_OUT - A.EAR_IN) / 2
+            h = h - round * tall * .10 * step(a, .5, 1.0)
         h, x = h * (1 + long), x * (1 + wide)
         d = d * (1 + .5 * wide)
         v = np.outer(x, w) + np.outer(h, u) + np.outer(d, n)

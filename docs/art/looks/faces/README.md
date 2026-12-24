@@ -168,6 +168,10 @@ There is no free anatomy of a cat person, so they have one of their own, made by
 
 Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. Then import and look as for the others. `form` and `light` alone are enough for bones. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
 
+![Ten Fen in bare bones](fen-bones.jpg)
+
+Only the first woman is finished. The other nine are rough shapes to choose between.
+
 - **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All faces share them, so any coat fits any face.
 - **A face costs** about 4,120 triangles and 1.6 MB of files. The eight patterns are 0.4 MB for each body.
 - **Face 1 brings no coat from the list.** She wears the painted one, so that head, hands and tail stay as in the painting.
