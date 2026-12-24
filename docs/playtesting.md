@@ -1370,7 +1370,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with 0.59.1 from `main`, on Linux.** 0 failures in all of those again, and in `tests/stride.gd`. `main` had taken protocol 52, so this is 53. Plash stops a runner before she sits them down.
 
-**Joined with the Dwarf women, ears that fit under a hood, and the thinning hair, on Linux.** 0 failures in all of those once more (guise 4,952 checks, hair 1,952, 100 pieces of at most 3,481 triangles). Looked at in renders: the five Dwarf women from the front, from behind and hooded, Halflings hooded, the thinning style on four men, and both Zo in the palest and darkest skins from six sides. **Seen and not mended yet:** torn-looking threads at the left of the Dwarf women's collar.
+**Joined with the Dwarf women, ears that fit under a hood, and the thinning hair, on Linux.** 0 failures in all of those once more (guise 4,952 checks, hair 1,952, 100 pieces of at most 3,481 triangles). Looked at in renders: the five Dwarf women from the front, from behind and hooded, Halflings hooded, the thinning style on four men, and both Zo in the palest and darkest skins from six sides. **Seen and not mended yet:** torn-looking threads at the left of the Dwarf women's collar. On the Zo man, tied hair, braids and locs stand a little off the temples along the edge of the bald crown.
 
 **Joined with the Human man's last two faces, on Linux.** 0 failures in the same 31 suites (guise 5,035 checks). Looked at in renders: both new men from the front, three-quarter, the side and behind.
 

@@ -363,11 +363,11 @@ func faced():
 			check(bones.get_node("Face")==head and head.material_override is ShaderMaterial,name+" in other colours")
 			for other in [Guise.SKIN,Guise.EYES]:
 				check(not Guise.swatch(body,other,0,guise).is_empty(),name+" can be shown as they came")
-			# Ears go flat under a hood, whichever comes first, and stand again.
+			# Ears go flat under a hood, whichever comes first, and stand again. The Zo have none.
 			actor.raise_hood(true)
 			var tucked: float = head.get_blend_shape_value(0) if head.get_blend_shape_count() else 1.0
 			actor.raise_hood(false)
-			check(tucked==1.0 and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
+			check((tucked==1.0 or not Painted.has_hood(body)) and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
 		actor.set_guise(Guise.PLAIN)
 		check(outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the painted head again")
 		# A resident who borrows the figure has the painted head and their own dye.
