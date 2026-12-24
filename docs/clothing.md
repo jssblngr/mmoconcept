@@ -83,7 +83,7 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
    | Whelk | dye whelk on Ebbrock, at low water | Hard |
 
    - **Each dip soaks in less than the last,** because the cloth fills up. The first dips decide the colour, and a mistake can hardly be put right.
-   - **Dye only ever darkens.** So white can't be reached, and the Healer's linen stays theirs alone.
+   - **Dye only ever darkens.** So white can't be reached, and the Healer's linen stays theirs alone. The lore session reports why it is white, in the creator's words: "white represents the purest form of light, uncorrupted". Undyed linen is therefore cream, and nothing sold or made for others may be as white.
    - **Black** takes at least twelve pots in the right shares, mostly woad and madder. Madder, gale and woad in turn never quite get there: it stays a very dark brown. *Weak point:* on cloth many things look nearly black after about twelve dips. If that's too easy, a cloth can be made to hold less.
    - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
    - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.
