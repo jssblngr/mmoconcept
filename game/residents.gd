@@ -12,6 +12,8 @@ const ERRAND_TOPIC := Content.ERRAND_TOPIC
 # home is that marker. Since 0.43 residents follow the hours (folk.gd), so
 # place is where they are now, heading the way they face, walking whether
 # they are on the move and solid whether they stand in the way.
+# Someone "apart" (residents.json) keeps to himself: nobody can speak to him,
+# here or on the server, and he never hides whoever else is near.
 static var ON_TILES: Dictionary = {}
 static var PEOPLE: Dictionary = placed(Content.data("residents"))
 
@@ -35,6 +37,8 @@ static func nearest(p: Vector2) -> String:
 	var best := REACH
 	var result := ""
 	for id in PEOPLE:
+		if PEOPLE[id].apart:
+			continue
 		var distance := p.distance_to(PEOPLE[id].place)
 		if distance<best:
 			best = distance
@@ -43,4 +47,4 @@ static func nearest(p: Vector2) -> String:
 
 # Close enough to go on talking, even when someone else has come nearer.
 static func within(p: Vector2,id: String) -> bool:
-	return PEOPLE.has(id) and p.distance_to(PEOPLE[id].place)<LEASH
+	return PEOPLE.has(id) and not PEOPLE[id].apart and p.distance_to(PEOPLE[id].place)<LEASH

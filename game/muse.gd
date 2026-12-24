@@ -276,7 +276,7 @@ static func character(id: String,hour: float) -> String:
 		facts += "- Asked \"%s\", you say: %s\n" % [question,person.topics[question]]
 	var others := []
 	for other in Residents.PEOPLE:
-		if other!=id and Residents.PEOPLE[other].home.distance_to(person.home)<160:
+		if other!=id and not Residents.PEOPLE[other].apart and Residents.PEOPLE[other].home.distance_to(person.home)<160:
 			others.append(Residents.PEOPLE[other].title.replace("  ·  "," ("))
 	return """You are %s, a character in a small hand-made fantasy game for friends. Your calling: %s. You live in or near %s, %s. A traveller has stopped to talk and asks you something in their own words. Answer as this character.
 

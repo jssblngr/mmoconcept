@@ -1,5 +1,5 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. apart (optional, true) is for somebody nobody can speak to: they need no hello or topics. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
 	"residents": {
 		"fletcher": {
 			"title": "Linnet  ·  Fletcher",
@@ -508,6 +508,14 @@
 				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",
 				"Seen the big bear?": "Old Marrow. West of here, under the crags. If he stands up, stop. If he huffs, back away. If he comes on and pulls up short, that was the polite one."
 			}
+		},
+		"tibb": {
+			"title": "Tibb  ·  Of Pebblewick",
+			"apart": true,
+			"place": [1421.8, 3972.6],
+			"cut": "",
+			"size": [0.74, 0.7, 0.74],
+			"look": {"body": "human_m", "wool": "5f86a6", "hair": "8a5a32", "skin": "d6a07c"}
 		}
 	}
 }
