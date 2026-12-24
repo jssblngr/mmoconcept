@@ -270,7 +270,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 7. **Untraining is the short cut,** and costs ranks.
 8. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
 9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
-10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
+10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 835, not 1,050, which is where the same hours of healing alone would have led.
 11. **A trainer halfway between Earth and Sun leaves both alone.** They pull neither your fighting nor your healing. So a healer with a bow can stay one for good.
 12. **A mix heals about half as well as a healer,** somebody half and half, like a paladin. Otherwise everybody would want them instead of a healer. A fighter who only dabbles heals "minimally". *(The words were "at least half". Read here as about half and no more, because of the reason given.)*
 
@@ -295,10 +295,38 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 | Fighting ranks | Healing ranks to earn | Time | At five hours a week | You end as a healer of | Ommet, on the spot |
 | ---: | ---: | ---: | --- | ---: | ---: |
-| 100 | 75 | 5 h | a week | 144 | 76 |
-| 300 | 225 | 34 h | seven weeks | 432 | 229 |
-| 600 | 450 | 134 h | half a year | 863 | 458 |
-| 1,000 | 750 | 382 h | a year and a half | 1,438 | 764 |
+| 100 | 76 | 5 h | a week | 138 | 76 |
+| 300 | 226 | 34 h | seven weeks | 417 | 229 |
+| 600 | 451 | 134 h | half a year | 835 | 458 |
+| 1,000 | 751 | 382 h | a year and a half | 1,393 | 764 |
+
+*Lessons and healers are counted with the game's own lesson book, by the class session's [prototype](pull.md) on `claude/lore-classes`. My first figures (144, 432, 863 and 1,438) were reckoned in fractions of a rank and came out 3 to 4% too high. So do the last rows of the table about the middle, below. It's as fair as before: whoever heals from the first day for just as long ends at the same place.*
+
+**What you notice when something goes.** *Drafts, for [step 4 of the plan](pull.md) on `claude/lore-classes`.* One quiet line in the log, once for a lesson, and none when only a part of a rank went. It says what it feels like, never what it was called, never a side and never a number. The four that belong to everybody (Fitness, Renewal, Endurance, Pathfinding) never go, so they have none.
+
+| What goes | What the log says |
+| --- | --- |
+| Force | "The sword's a little heavier than it was." |
+| Aim | "You aren't sure where that last one would have landed." |
+| Vanguard | "You'd have gone in first, once. You wait to see who else is going." |
+| Fury | "You try to get angry. You have to think of something." |
+| Poise | "A good shove would find you now." |
+| Footwork | "Your feet ask each other who goes first." |
+| Dodge | "You'd have stepped out of the way of that, a while ago." |
+| Challenge | "You clear your throat. Nothing looks round." |
+| Mending | "Your hands take a moment to remember where to press." |
+| Solace | "You used to be better at looking after yourself." |
+| Stewardship | "You forget to look round and count everybody." |
+| Raising | "You'd still kneel down. You're less sure what comes next." |
+| Spirit | "The well isn't as deep as you left it." |
+| Flow | "It comes back more slowly. You notice the wait." |
+| Reach | "They'd have to come a step closer now." |
+| Surge | "You were quicker once, when it was bad." |
+| Circle | "You could warm one of them. You'd have to think about the rest." |
+| Wellspring | "Something that used to fill by itself has to be asked." |
+| Houndlore | "The hound looks at you, and you can't tell what it means by it." |
+| Tidewalking | "You look at the water, and it's only water." |
+| *The last of anything* | "You had the trick of that. You can't think how it went." |
 
 **The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
 
