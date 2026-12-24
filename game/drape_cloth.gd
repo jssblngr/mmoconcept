@@ -123,6 +123,16 @@ func _init(skeleton: Skeleton3D, shape: Mesh, bind: Skin, net: Dictionary, label
 func reset():
 	settled = false
 
+# Somebody too far off for it to show: the cloth goes where the chest goes, in one piece.
+# It falls into its folds again as soon as advance() is asked.
+func carry():
+	settled = false
+	var chest := _ride("Chest")
+	var turn := chest.basis.get_rotation_quaternion()
+	for i in count:
+		rig.set_bone_pose_position(bones[i],chest*rest[i])
+		rig.set_bone_pose_rotation(bones[i],turn)
+
 func advance(travel: Vector2, yaw: float, dt: float):
 	if not rides.is_empty():
 		sway(travel,yaw,dt)

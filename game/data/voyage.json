@@ -1,17 +1,13 @@
 {
-	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage. sunset: the four things the captain says at the rail, in order. deck: what the first breath of sea air is like. Nobody aboard may say what hour it will be on landing: that is the world’s own, day or night.",
+	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: look is how each is drawn, as a man and as a woman, written as in residents.json. build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage. sunset: the four things the captain says at the rail, in order. deck: what the first breath of sea air is like. Nobody aboard may say what hour it will be on landing: that is the world’s own, day or night.",
 	"ship": "Marigold",
 	"rats": 5,
 	"pay": 4,
 	"captain": {
 		"name": "Hesper Rudd",
 		"title": "Master of the {ship}",
-		"look": {
-			"body": "human_f",
-			"wool": "2f4358",
-			"hair": "a9a39a",
-			"skin": "b98362"
-		},
+		"look": {"body": "human_f", "face": 5, "hair": 15, "cloth": {"outer": "2a3d54", "under": "a08a6c", "third": "2f3138"}, "hat": ["felt", "2c3745", "212a35"]},
+
 		"early": "Morning. You’ll have salt in your eyes and wool in your mouth, I expect. Get yourself seen to below first: washroom, breakfast, barber. Then come and find me.",
 		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and she’ll get you to the islands. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",
 		"yes": "I’ll see to them",
@@ -43,7 +39,7 @@
 	"barber": {
 		"name": "Plash",
 		"title": "Barber",
-		"body": "thoom_f",
+		"look": {"body": "thoom_f", "face": 5, "skin": 10, "hair": 31, "tone": 9, "pattern": 3, "mark": 1, "cloth": {"outer": "5a4668", "under": "8d8794", "third": "4a4452", "apron": "b7a78c"}},
 		"early": "Not yet, dear. I cut what’s there, and you haven’t decided what’s there. Go and have your breakfast.",
 		"hello": "Sit, sit. The islands next, and you with a head like a gull’s nest. I assume. Hood down, please. I’ve never had a hair in my life, which is why I’m so careful with other people’s.",
 		"trim": "Tidy me up",
@@ -73,6 +69,10 @@
 			"build": "even",
 			"name": "Wren Tolley",
 			"title": "Going out to family",
+			"look": {
+				"m": {"body": "human_m", "face": 4, "cloth": {"outer": "6a4a2c", "under": "9a8666", "third": "403830"}},
+				"f": {"body": "human_f", "face": 2, "hair": 24, "tone": 3, "cloth": {"outer": "6e3a2c", "under": "a18a68", "third": "403830"}}
+			},
 			"hello": "Hold still, the light’s poor. That’s a human chin, or it’s a very good copy. I’ve had one myself for years. Are you one of us, under there?",
 			"sure": "Thought so. It’s the way you looked at the porridge.",
 			"knew": "Go and get that hair seen to. Plash is through the door forward, on the right. You’ll be fine. We usually are.",
@@ -98,6 +98,10 @@
 			"build": "tall",
 			"name": "Ilen",
 			"title": "Going out to listen",
+			"look": {
+				"m": {"body": "elf_m", "face": 3, "cloth": {"outer": "3e5548", "under": "84826c", "third": "35332e"}},
+				"f": {"body": "elf_f", "face": 4, "cloth": {"outer": "3e5548", "under": "84826c", "third": "35332e"}}
+			},
 			"hello": "You stood in the door and listened before you came in. Hardly anybody does. Turn your head a little. Is that the point of an ear, holding the wool up? Are you an Alder?",
 			"sure": "I hoped so. I’ve had nobody to be quiet with since the harbour.",
 			"knew": "The barber is forward, on the right. Sit still for her. She talks so that you will.",
@@ -122,6 +126,10 @@
 			"build": "short",
 			"name": "Keth Undermantle",
 			"title": "Going out to dig",
+			"look": {
+				"m": {"body": "dwarf_m", "face": 3, "cloth": {"outer": "4d3a30", "under": "8a6a3c", "third": "3a332c"}},
+				"f": {"body": "dwarf_f", "face": 4, "cloth": {"outer": "4d3a30", "under": "8a6a3c", "third": "3a332c"}}
+			},
 			"hello": "Low beam, that door. Everybody hits it. You didn’t. So either you’re careful or you’re built sensibly. Let’s have a look in there. Dwarf, are you?",
 			"sure": "Ha! I said so. I said so before you sat down.",
 			"knew": "Go on forward and get a trim. Not too much off. It took you years.",
@@ -147,6 +155,10 @@
 			"build": "short",
 			"name": "Tansy Pell",
 			"title": "Going out for the food",
+			"look": {
+				"m": {"body": "halfling_m", "face": 3, "cloth": {"outer": "8c4a2c", "under": "4f6148", "third": "463a2e"}},
+				"f": {"body": "halfling_f", "face": 5, "hair": 26, "ornament": 1, "cloth": {"outer": "8c4a2c", "under": "4f6148", "third": "463a2e"}}
+			},
 			"hello": "That is a great deal of cloak. There could be one of anybody in there, or two of us, one on the other’s shoulders. I’m only asking because there’s cheese. Are you a halfling?",
 			"sure": "Oh, good. Shove up. I’ll save you the end piece.",
 			"knew": "The barber’s through there, on the right. Take some cheese. Take some for her as well.",
@@ -171,6 +183,10 @@
 			"build": "tall",
 			"name": "Oru",
 			"title": "Going out to walk",
+			"look": {
+				"m": {"body": "zo_m", "face": 5, "cloth": {"outer": "35506a", "under": "9c8462", "third": "3d3832"}},
+				"f": {"body": "zo_f", "face": 1, "hair": 29, "ornament": 12, "cloth": {"outer": "35506a", "under": "9c8462", "third": "3d3832"}}
+			},
 			"hello": "The deck creaks when I cross it. It creaked for you as well, a little. Stand up straight in there. Are you a Knott or not? You’re not a Knott, or are a Knott? Hm?",
 			"sure": "Then there are two of us to hold the table down. Good.",
 			"knew": "Forward, on the right. Mind your head. Then mind it again.",
@@ -195,6 +211,10 @@
 			"build": "short",
 			"name": "Rill",
 			"title": "Going out for the ponds",
+			"look": {
+				"m": {"body": "thoom_m", "face": 3, "skin": 2, "pattern": 5, "cloth": {"outer": "8f6a38", "third": "4c4032"}},
+				"f": {"body": "thoom_f", "face": 1, "skin": 2, "hair": 30, "pattern": 5, "cloth": {"outer": "8f6a38", "under": "5c5a48", "third": "4c4032"}}
+			},
 			"hello": "You haven’t blinked since you came in. Nor have I. It’s restful, isn’t it? And there’s a damp sort of shine on you, or that’s the lamp. Are you {people}?",
 			"sure": "I thought I heard rain in your voice. Welcome.",
 			"knew": "Plash is one of ours as well. Forward, on the right. She’ll say she isn’t pleased to see you. She is.",
@@ -220,6 +240,10 @@
 			"build": "even",
 			"name": "Sedge",
 			"title": "Going out, that’s all",
+			"look": {
+				"m": {"body": "fen_m", "face": 4, "cloth": {"outer": "56604a", "under": "6c6354", "third": "8a4a34"}},
+				"f": {"body": "fen_f", "face": 3, "cloth": {"outer": "56604a", "under": "8a4a34", "third": "3a352e"}}
+			},
 			"hello": "Soap. Wool. Somebody trying hard not to be looked at. And your eyes caught the lamp just now, both at once, the way mine do. Don’t bristle. Are you {people}?",
 			"sure": "Of course you are. I wasn’t asking for my own sake.",
 			"knew": "The barber’s forward, on the right. Let her do the ears. She’s good with ears.",

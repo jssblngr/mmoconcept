@@ -29,7 +29,7 @@ A small, organic coastal fishing village (~10–12 structures, replacing Tallowq
 - **West Pier & Shore:** Where arriving Travellers step ashore; fishing boats and drying racks.
 - **Village Green, Spring & Font:** Central social hub with clear paths north, east, and south.
 - **The Salt and Lantern (Inn/Tavern):** Gathering hall and hearth of the **Cooking Guild**.
-- **Unofficial Mayor's House:** Self-appointed local organizer's cottage and notice board (story hook for later).
+- **Unofficial Mayor's House:** The biggest house in Pebblewick. Chum sleeps in its hall and is the mayor only as a joke, since the village has none *(creator direction, 24 December; he is in the game from 0.67)*. The notice board is still an idea.
 - **Adventurer Tents:** Campfire and canvas tents where newly arriving Travellers sleep and pick up early Traveller training.
 - **Starter Fighter's Yard & Healer's Moonstone Shrine:** Core guild training yards beside the green.
 - **Fisher & Town NPC Cottages:** A handful of modest homes for basic trade and local rumours.

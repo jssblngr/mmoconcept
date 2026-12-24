@@ -157,6 +157,8 @@ func _init(map,place=false):
 	glass = Sunglass.new(habitat.motion.map)
 	pool = Moonpool.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
+	folk.clock = clock
+	folk.weather = weather
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
@@ -226,6 +228,7 @@ func land(g: Guest,body: String,guise = null) -> bool:
 		return false
 	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
 	g.fight.motion.point = g.fight.motion.resume(spot)
+	folk.welcome()
 	return g.book.save()
 
 # Owner is empty only for trusted local fixtures. Online play always passes

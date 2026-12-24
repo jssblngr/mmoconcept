@@ -1,23 +1,21 @@
 extends RefCounted
 
 # What the soldiers at the toll and the fort carry (0.48): a kettle helm on
-# the head, a studded collar, and a spear, shield or bow. Small coloured
-# meshes made in code and shared, set on the figure's own bones. Client only.
+# the head (headgear.gd), and a spear, shield or bow. Small coloured meshes
+# made in code and shared. Client only.
 
 const Forge = preload("res://world/pieces/forge.gd")
-const Character = preload("res://character.gd")
+const Headgear = preload("res://headgear.gd")
 const STEEL := Color("8b8f93")
 const DARK := Color("4a4d50")
 const ASH := Color("8a6b48")
 const RED := Color("7c2f2a")
 const LEATHER := Color("4d3626")
-# Where a helm sits on the painted figures, measured from their models.
-const SKULL := {"human_m":Vector3(.008,1.746,-.002),"human_f":Vector3(.012,1.712,-.032)}
 static var _made := {}
 
 static func made(what: String) -> ArrayMesh:
 	if not _made.has(what):
-		_made[what] = {"helm":helm,"spear":spear,"shield":shield,"bow":bow}[what].call()
+		_made[what] = {"spear":spear,"shield":shield,"bow":bow}[what].call()
 	return _made[what]
 
 # On top of dress(): actor is a traveler.gd figure.
@@ -26,33 +24,9 @@ static func equip(actor,what: String):
 		old.queue_free()
 	if what=="":
 		return
-	var rig: Skeleton3D = actor.skeleton
-	var head := BoneAttachment3D.new()
-	head.name = "KitHead"
-	rig.add_child(head)
-	head.bone_name = "Head"
-	var crown := piece("helm")
-	head.add_child(crown)
-	# Stand the helm upright on the crown, whichever way this body's head bone lies.
-	var rest := rig.get_bone_global_rest(rig.find_bone("Head"))
-	var top := 0.0
-	var outfit: MeshInstance3D = rig.get_node_or_null("Outfit")
-	if outfit and outfit.mesh:
-		top = outfit.mesh.get_aabb().end.y
-	var at := Vector3(rest.origin.x,top-.115*(top-rest.origin.y)/.27,rest.origin.z)
-	var lean := Basis()
-	if SKULL.has(actor.body):
-		# Painted heads (0.58) stand forward of their bone, and the hair draws in
-		# as it does under a hood.
-		at = SKULL[actor.body]
-		var tuck := outfit.find_blend_shape_by_name("HoodTuck")
-		if tuck>=0:
-			outfit.set_blend_shape_value(tuck,1.0)
-		# Pushed back a little, to see out from under.
-		lean = Basis(Vector3.RIGHT,.14)
-	crown.transform = rest.affine_inverse()*Transform3D(lean.scaled(Vector3.ONE*(top-rest.origin.y)/.27),at)
+	Headgear.wear(actor.skeleton,actor.body,"helm")
 	# The shaft stands on the ground beside them; a shield hangs on the left arm.
-	var tall := top/1.8
+	var tall: float = actor.stature()
 	var held := piece(what)
 	held.name = "KitHeld"
 	actor.add_child(held)
@@ -71,18 +45,6 @@ static func piece(what: String) -> MeshInstance3D:
 	out.name = "Kit"+what.capitalize()
 	out.mesh = made(what)
 	return out
-
-# A kettle helm: a round skull, a turned-down brim and a riveted band.
-static func helm() -> ArrayMesh:
-	var f := Forge.new()
-	var ring := [[.0,.128],[.05,.124],[.095,.104],[.125,.070],[.140,.030],[.145,.0]]
-	for i in ring.size()-1:
-		f.stick(Vector3(0,ring[i][0],0),Vector3(0,ring[i+1][0],0),ring[i][1],maxf(.004,ring[i+1][1]),STEEL.darkened(.05*(i%2)),12)
-	f.stick(Vector3(0,-.030,0),Vector3(0,.004,0),.196,.132,STEEL.darkened(.12),12)
-	f.stick(Vector3(0,-.036,0),Vector3(0,-.029,0),.193,.197,DARK,12)
-	f.stick(Vector3(0,.004,0),Vector3(0,.026,0),.133,.131,DARK,12)
-	f.box(Vector3(0,.10,0),Vector3(.022,.10,.20),DARK)
-	return f.finish()
 
 static func spear() -> ArrayMesh:
 	var f := Forge.new()

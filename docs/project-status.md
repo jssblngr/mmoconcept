@@ -1,6 +1,30 @@
-# The Clearing · POC 0.66.0
+# The Clearing · POC 0.67.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.67 · Faces in the village, Chum, Tibb and the supply road · 24 December
+
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.67.0`, protocol 57 and archive 17 as before, tile check `d70f2497040b`. **Host and players update together.** Saves are untouched.
+
+![Residents where they stand](art/looks/npcs/places.jpg)
+
+- **Everybody has a head, hair and clothes of their own.** Creator direction: a builder that "replaces every NPC with a new model that it gets to customize and choose how they look". No two of the 50 share a face. [Who they are, and why](art/looks/npcs/README.md)
+- **Chum** sits on a keg at the end of the pier and fishes, from half past six to eight in the evening, and sleeps in the hall of the mayor's house. He makes his proclamations at random, to his float. [The creator's words](decisions.md#24-december--chum-tibb-and-tolliver)
+- **The errand.** Tarn walks to meet whoever steps off the boat and says they'll want to see the mayor. He gives no details. Chum approves whatever it was.
+- **Tibb** wanders, says only what is true just then, and can't be spoken to. Built by the lore side.
+- **Tolliver** is an imposing Knott. The toll "goes to the mayor", whom he has never met.
+- **The supply road** is 13 m wide and clear from Pebblewick to the fort. Before, it ran through a log cabin, a market stall, a picnic table and the walls of a ruin, and four dens lay in it. [Everything that was changed](decisions.md#24-december--the-supply-road)
+
+![The road before and after, before the toll, at the toll, at the halfway house and by the ruin](art/frontier/supply-road.jpg)
+
+**Mac playtest route (about 15 minutes).**
+1. Pull, let the import finish (longer than usual) and press **F5**. Walk round the green and into the tavern. Does everybody look like who they are, at play zoom? Is it as smooth as before?
+2. Begin a new traveller, or land one, and step off the boat by day. Does Tarn reach you? Talk to him, then look for the mayor.
+3. Talk to Chum, then to Tarn again. Stand by Chum a while: do his proclamations come too often, or not often enough?
+4. Find Tibb and follow him a while.
+5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
+
+**Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
 
 ## 0.66 · Gawky and the bar · 24 December
 
@@ -464,7 +488,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **To decide.**
 1. **Painted outfits are fixed.** Shirts, dyes, the circlet and the Healer's white can still be owned and worn but no longer show on a traveller. Cutting one figure into pieces is the smallest experiment.
-2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
+2. **Settled: the captain is a woman,** Hesper Rudd. The creator, on 24 December: "no, absolutely not. Captain Hesper Rudd is the strongest woman I know." Her name, words and looks are in [voyage.json](../game/data/voyage.json).
 3. **All names aboard are placeholders.**
 
 [Decisions](decisions.md#058--the-passage-to-pebblewick) · [How it works](technical-architecture.md#058--the-passage) · [Checks](playtesting.md#058--the-passage)

@@ -7,7 +7,7 @@
 			"keeper": "tollcaptain",
 			"takes": ["tollcaptain", "tollkeeper"],
 			"wave": "Captain Edda looks you over once and lifts her chin. The bar goes up.",
-			"halt": "Captain Edda steps across. “Not yet, friend. Talk to me, pay Chum, or turn round.”",
+			"halt": "Captain Edda steps across. “Not yet, friend. Talk to me, pay Tolliver, or turn round.”",
 			"paid": "The bar goes up. “Straight across. No stopping to look at ducks.”",
 			"used": "Behind you, the bar comes down again.",
 			"ask": "Am I strong enough for the fort?",

@@ -6,6 +6,7 @@ extends RefCounted
 # by a default. boot.gd refuses to start the world while any file is wrong,
 # and tests/content.gd runs the same check headless.
 
+const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
 const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
@@ -13,7 +14,6 @@ const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
 const KITS := ["spear","shield","bow"]
-const CUTS := ["","host","factor","care","loom","reed"]
 # What something that is missing can look like (needs_view.gd draws them).
 const LOOKS := ["lump","stool","spoon","cup","bundle","whistle","plumb","flag","arrow","letter","lace","stick","shears","pear"]
 # The madder-root errand starts from this question to Iri (services.gd).
@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -54,9 +54,13 @@ const RANKS := {
 	"Houndlore":["evasion","evasion_limit","extra_damage","extra_damage_limit"],
 	"Tidewalking":["Footwork","Renewal","Endurance","Pathfinding"],
 }
-# Bodies a resident may have and what a look sets: the two painted humans
-# (painted.gd dyed), and those made of pieces (traveler.gd LOOKS).
-const RESIDENT_BODIES := ["human_m","human_f","elf","dwarf_m","dwarf_f","halfling_m","halfling_f"]
+# The cloth somebody the game has made up may have in a colour of their own (garb.gd).
+const CLOTH := ["outer","under","third","hands","apron"]
+const HATS := ["straw","cap","felt","circlet"]
+# What their clothes have been through (tools/looks/cloth_masks.py), and whose figure it is painted for.
+const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"]}
+# Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
+const HEADS := {"chum":"heavy_m","tibb":"child_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -198,13 +202,13 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 # The passage from the mainland (0.58): words, how many rats and what the
 # captain pays. Everything the game says must be there; names are filled in.
 const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","sunset","rest","port","hooded","jokes","asks"],
-	"barber":["name","title","body","early","hello","trim","style","mirror","fresh","suits","done","again","hooded","jokes","asks"],
+	"barber":["name","title","look","early","hello","trim","style","mirror","fresh","suits","done","again","hooded","jokes","asks"],
 	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
 	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
 	"bunk":["title","hello","sleep","stay","early"],"review":["title","hello","yes","change","how"],
 	"gangway":["title","hello","yes","no","warning","early","wait"],"doors":["mess","passage","barber","stair","stores"],
 	"steps":["wake","mess","barber","captain","rats","report","bunk","port","cloaked"]}
-const ABOARD := ["one","build","name","title","hello","sure","knew","again","jokes","wish","back","talk","asks"]
+const ABOARD := ["one","build","name","title","look","hello","sure","knew","again","jokes","wish","back","talk","asks"]
 # How somebody turns out against the cloak they came in, which all wear alike.
 const BUILDS := ["short","even","tall"]
 const VOYAGERS := ["human","elf","dwarf","halfling","zo","thoom","fen"]
@@ -225,6 +229,8 @@ static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
 		for key in VOYAGE[part]:
 			c.missing(group,key,part)
 		out[part] = filled(c,group,known,part)
+		if "look" in VOYAGE[part]:
+			out[part]["look"] = build_look(c,group,part)
 	var aboard: Dictionary = c.group(source,"people","the file")
 	c.only(aboard,VOYAGERS,"people")
 	out["people"] = {}
@@ -238,6 +244,15 @@ static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
 		var own: Dictionary = known.duplicate()
 		own["people"] = person.get("one","")
 		out.people[id] = filled(c,person,own,"people "+id)
+		# As a man or a woman, by who is asking (voyage.gd muster).
+		var looks: Dictionary = c.group(person,"look","people "+id)
+		c.only(looks,["m","f"],"people "+id+" look")
+		out.people[id]["look"] = {}
+		for sex in ["m","f"]:
+			var look := build_look(c,{"look":c.group(looks,sex,"people "+id+" look")},"people %s %s" % [id,sex])
+			if look.body!=id+"_"+sex:
+				c.say("people %s look: %s should have the body %s_%s." % [id,sex,id,sex])
+			out.people[id].look[sex] = look
 	for kind in ["hair","thoom","fen"]:
 		if not out.barber.get("mirror") is Dictionary or not out.barber.mirror.get(kind) is String:
 			c.say("barber: mirror needs a line for %s." % kind)
@@ -401,6 +416,80 @@ static func build_hints(c: Checker,source: Dictionary,names) -> Dictionary:
 static func hint(id: String) -> String:
 	return data("hints").get(id,"")
 
+# Somebody the game has made up: a body, the numbers a traveller picks at the
+# barber's (guise.gd FIELDS) and the cloth they wear (garb.gd). A number left out is 0,
+# a colour left out stays as painted.
+static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
+	var Guise = load("res://guise.gd")
+	var look: Dictionary = c.group(d,"look",where)
+	where += " look"
+	c.only(look,["body","head","cloth","hat"]+WEAR.keys()+Guise.FIELDS,where)
+	var body := c.text(look,"body",where)
+	var bodies: Array = data("guises").faces.keys()
+	if look.has("head"):
+		return build_head(c,look,body,where)
+	if body not in bodies:
+		if look.has("body"):
+			c.say('%s: body "%s" should be one of %s.' % [where,body,", ".join(bodies)])
+		body = "human_m"
+	var guise := []
+	for field in Guise.FIELDS:
+		guise.append(c.whole(look,field,where) if look.has(field) else 0)
+	if guise[Guise.FACE]==0:
+		c.say("%s: face is missing. The painted heads belong to nobody but travellers." % where)
+	var worn: Array = Guise.tidy(body,guise)
+	for i in guise.size():
+		if worn[i]!=guise[i]:
+			c.say("%s: %s %d does not go with this body, face or hair (docs/looks.md)." % [where,Guise.FIELDS[i],guise[i]])
+	var cloth := build_cloth(c,look,body,where)
+	# A kind of hat, its colour and its band's.
+	if look.has("hat"):
+		var hat = look.hat
+		if not hat is Array or hat.size()<2 or hat.size()>3 or hat[0] not in HATS or not hat.slice(1).all(func(h): return h is String and Color.html_is_valid(h)):
+			c.say('%s: hat should be one of %s and a colour or two, like ["straw", "b98f4a", "7a2c22"].' % [where,", ".join(HATS)])
+		elif body.begins_with("thoom"):
+			c.say("%s: a Frosk has eyes where a hat would go." % where)
+		else:
+			cloth["hat"] = hat
+	return {"body":body,"guise":worn,"cloth":cloth}
+
+# Somebody with a head of their own. Their guise is only what else is known of them, as of a Human man.
+static func build_head(c: Checker,look: Dictionary,body: String,where: String) -> Dictionary:
+	var Guise = load("res://guise.gd")
+	var head := c.text(look,"head",where)
+	if not HEADS.has(head):
+		c.say('%s: head "%s" should be one of %s.' % [where,head,", ".join(HEADS.keys())])
+		return {"body":"human_m","guise":Guise.plain("human_m"),"cloth":{"outer":"555555"}}
+	if body!=HEADS[head]:
+		c.say('%s: the head "%s" goes on the body %s.' % [where,head,HEADS[head]])
+	c.only(look,["body","head","hair","tone","cloth"]+WEAR.keys(),where)
+	var cloth := build_cloth(c,look,HEADS[head],where)
+	cloth["head"] = head
+	# Another hairstyle or colour than they come with, of those a Human man may have.
+	var guise: Array = Guise.plain("human_m")
+	for field in [Guise.HAIR,Guise.TONE]:
+		var wanted: int = c.whole(look,Guise.FIELDS[field],where) if look.has(Guise.FIELDS[field]) else 0
+		if wanted in Guise.offers("human_m",field) or field==Guise.HAIR and Guise.Hair.fitting("human_m",wanted)>0:
+			guise[field] = wanted
+		else:
+			c.say("%s: %s %d does not go with this head (docs/looks.md)." % [where,Guise.FIELDS[field],wanted])
+	return {"body":HEADS[head],"guise":guise,"cloth":cloth}
+
+static func build_cloth(c: Checker,look: Dictionary,body: String,where: String) -> Dictionary:
+	var cloth: Dictionary = c.texts(look,"cloth",where)
+	c.only(cloth,CLOTH,where+" cloth")
+	c.missing(cloth,"outer",where+" cloth")
+	for part in cloth:
+		if not Color.html_is_valid(cloth[part]):
+			c.say('%s cloth: "%s" should be a colour like "a55836".' % [where,part])
+	for wear in WEAR:
+		if look.get(wear,false)==true:
+			if body not in WEAR[wear]:
+				c.say("%s: %s are only painted for %s." % [where,wear," and ".join(WEAR[wear])])
+			else:
+				cloth[wear] = true
+	return cloth
+
 static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","residents"],"the file")
 	var places := section(names,"places")
@@ -412,19 +501,31 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","cut","size","hello","topics","look","wears","kit"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
+		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
+		if d.get("waiting",false)==true:
+			c.only(d,["title","size","look","waiting"],where)
+			person["look"] = build_look(c,d,where)
+			var large: Array = c.numbers(d,"size",3,where) if d.has("size") else [1,1,1]
+			person["size"] = Vector3(large[0],large[1],large[2]) if large.size()==3 else Vector3.ONE
+			out[id] = person
+			continue
 		# A resident marker on a workshop tile can give the place instead.
 		if d.has("place") or not placed_on_tile(id):
 			person["place"] = c.point(d,"place",where)
-		person["cut"] = c.text(d,"cut",where)
-		if d.get("cut") is String and d.cut not in CUTS:
-			c.say('%s: cut "%s" is not a clothing style. Use one of %s.' % [where,d.cut,", ".join(CUTS.slice(1))+" or empty \"\""])
-		var size: Array = c.numbers(d,"size",3,where)
+		var size: Array = c.numbers(d,"size",3,where) if d.has("size") else [1,1,1]
 		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
-		person["hello"] = c.fill(c.text(d,"hello",where),places,where+" hello")
-		var topics: Dictionary = c.texts(d,"topics",where)
+		# Someone apart is never spoken to, so there is nothing to answer.
+		person["apart"] = d.get("apart",false)
+		if not person.apart is bool:
+			c.wrong(where,"apart","true or false",person.apart)
+			person.apart = false
+		if person.apart and (d.has("hello") or d.has("topics")):
+			c.say('%s: nobody can speak to someone apart, so "hello" and "topics" are never heard. Put what they mutter under asides in voices.json.' % where)
+		person["hello"] = "" if person.apart else c.fill(c.text(d,"hello",where),places,where+" hello")
+		var topics: Dictionary = {} if person.apart else c.texts(d,"topics",where)
 		var filled := {}
 		for topic in topics:
 			filled[topic] = c.fill(topics[topic],places,'%s topic "%s"' % [where,topic])
@@ -434,20 +535,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			person["kit"] = c.text(d,"kit",where)
 			if person.kit not in KITS:
 				c.say('%s: kit "%s" is not something they can carry. Use one of %s.' % [where,person.kit,", ".join(KITS)])
-		# 0.40: an optional look so new residents differ without new models.
-		if d.has("look"):
-			var look: Dictionary = c.group(d,"look",where)
-			c.only(look,["body","wool","hair","skin"],where+" look")
-			var colours := []
-			for key in ["wool","hair","skin"]:
-				var hex := c.text(look,key,where+" look")
-				if hex and not Color.html_is_valid(hex):
-					c.say('%s look: "%s" should be a colour like "a55836".' % [where,key])
-				colours.append(hex)
-			var body := c.text(look,"body",where+" look")
-			if body and body not in RESIDENT_BODIES:
-				c.say('%s look: body "%s" should be one of %s.' % [where,body,", ".join(RESIDENT_BODIES)])
-			person["look"] = colours+[body]
+		person["look"] = build_look(c,d,where)
 		# 0.48: things a traveller can own too. Whoever wears a shirt of their
 		# own also carries a sword, as travellers do (traveler.gd dress).
 		if d.has("wears"):
@@ -537,12 +625,17 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 		if id=="home":
 			c.say('%s: "home" always means a resident\'s own marker. Call this spot something else.' % where)
 		var v = spots[id]
+		var manner := ""
+		if v is Array and v.size()==5 and v[4] is String and v[4] in ["up","line"]:
+			manner = v[4]
+			v = v.slice(0,4)
 		if not v is Array or v.size() not in [2,4] or v.any(func(n): return not (n is float or n is int)):
-			c.wrong(where,"at","[east, north] or [east, north, look east, look north]",v)
+			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky, or \"line\" for someone who sits and fishes there",v)
 			continue
 		out.spots[id] = {"at":Vector2(v[0],v[1])}
 		if v.size()==4:
 			out.spots[id].face = Vector2(v[2],v[3])
+			out.spots[id].manner = manner
 	var people: Dictionary = c.group(source,"residents","the file")
 	for id in people:
 		var where := 'routine "%s"' % id
@@ -557,7 +650,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if not entry is Dictionary:
 				c.say('%s: each hour should be a group in { }.' % where)
 				continue
-			c.only(entry,["from","at","linger","potter"],where)
+			c.only(entry,["from","at","linger","potter","stray","over"],where)
 			var from := c.number(entry,"from",where,0,24)
 			if from<=last:
 				c.say('%s: hours should run from early to late. %s comes after %s.' % [where,str(from),str(last)])
@@ -566,14 +659,16 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if not at is Array or at.is_empty() or at.any(func(n): return not n is String):
 				c.wrong(where,"at",'a list of spots like ["home", "well"]',at)
 				at = ["home"]
-			for name in at:
+			var over := c.text(entry,"over",where) if entry.has("over") else ""
+			for name in at+([over] if over else []):
 				if name!="home" and not spots.has(name):
 					c.say('%s: there is no spot "%s".%s' % [where,name,c.guess(name,spots.keys()+["home"])])
 			var linger: Array = c.numbers(entry,"linger",2,where) if entry.has("linger") else [50.0,120.0]
 			if linger.size()==2 and (linger[0]<5 or linger[1]<linger[0]):
 				c.say('%s: linger is the shortest and longest stay in seconds, like [50, 120].' % where)
 			hours.append({"from":from,"spots":at,"linger":linger if linger.size()==2 else [50.0,120.0],
-				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0})
+				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0,
+				"stray":c.number(entry,"stray",where,0,6) if entry.has("stray") else 0.0,"over":over})
 		out.residents[id] = hours
 	return out
 
@@ -619,7 +714,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 	var asides: Dictionary = c.group(source,"asides","the file")
 	for id in asides:
 		someone.call(id,'asides "%s"' % id)
-		out.asides[id] = c.lines(asides,id,"asides",SPOKEN,places)
+		out.asides[id] = build_asides(c,asides,id,places)
 	if not source.get("exchanges") is Array:
 		c.say('exchanges should be a list in [ ].')
 	else:
@@ -658,6 +753,48 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 			for word in told[kind]:
 				line = line.replace("<"+word+">","{"+word+"}")
 			return line)
+	return out
+
+# A line to nobody is text, or {"say": ..., "when": ...} for one that is only true
+# at certain moments (voices.gd fits). Months go by the figures of zodiac.json.
+const WHEN := ["time","hours","moon","up","season","month","clear"]
+static func build_asides(c: Checker,asides: Dictionary,id: String,places: Dictionary) -> Array:
+	var where := 'asides "%s"' % id
+	if not asides[id] is Array or not asides[id].any(func(one): return one is Dictionary):
+		return c.lines(asides,id,"asides",SPOKEN,places)
+	var known := {"time":PERIODS,"moon":Clock.PHASES,"season":Clock.SEASONS,"month":Clock.SIGNS.map(func(s): return s.name)}
+	var out := []
+	for one in asides[id]:
+		var say: Array = c.lines({"line":[one.get("say") if one is Dictionary else one]},"line",where,SPOKEN,places)
+		if not one is Dictionary:
+			out.append(say[0])
+			continue
+		c.only(one,["say","when"],where)
+		var spoken := '%s, "%s"' % [where,say[0]]
+		var given: Dictionary = c.group(one,"when",spoken)
+		c.only(given,WHEN,spoken)
+		if given.is_empty():
+			c.say('%s: "when" is empty. For a line that fits at any time, write only the line.' % spoken)
+		var when := {}
+		for key in given:
+			var v = given[key]
+			if key in known:
+				if not v is Array or v.is_empty() or v.any(func(word): return word not in known[key]):
+					c.wrong(spoken,key,"a list from "+", ".join(known[key]),v)
+					continue
+				when[key] = v.map(func(word): return known[key].find(word)) if key=="month" else v
+			elif key=="hours":
+				var span: Array = c.numbers(given,key,2,spoken)
+				if span.size()!=2 or span.any(func(h): return h<0 or h>24):
+					c.wrong(spoken,key,"two hours from 0 to 24, such as [21, 4]",v)
+					continue
+				when[key] = span
+			elif key in WHEN:
+				if not v is bool:
+					c.wrong(spoken,key,"true or false",v)
+					continue
+				when[key] = v
+		out.append({"say":say[0],"when":when})
 	return out
 
 # 0.62: the small things people in Pebblewick are missing (needs.gd).

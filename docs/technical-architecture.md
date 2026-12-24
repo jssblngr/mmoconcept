@@ -57,6 +57,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [display.gd](../game/display.gd) | The window, resolution, frame rate and level of detail. [How it works](#061--the-window-and-the-level-of-detail) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
+**An empty place costs nothing.** The creator's rule for a world that keeps growing. Residents don't follow it fully yet: [what was measured and what is to be done](decisions.md#an-empty-place-costs-nothing).
+
 ## Order matters
 
 1. The physics callback samples cursor offset. Motion corrects the heading for pitch while speed uses distance relative to viewport height.
@@ -719,3 +721,10 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 
 **Light that fades in colour.** Beside a fire that throws shadows, the Compatibility renderer draws an added (`blend_add`) surface once more without its alpha. Fireflies became bright squares. Additive shaders here now fade their colour and leave alpha at 1.
 
+## A resident who goes his own way
+
+Tibb of Pebblewick. No new message, protocol, archive number or tile.
+
+- **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
+- **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.
+- **When** (voices.json, `Voices.fits`). `folk.present` says what is so: the hour, the day, the moon and whether the sky is clear. A line whose facts aren't known isn't said. The server chooses and sends the words, so everybody near hears the same.

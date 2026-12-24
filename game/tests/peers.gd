@@ -261,7 +261,10 @@ func run():
 	coast.respond("pledge "+role)
 	await until(func():return coast.book.profession==role,"chose "+role)
 	await until(func():return coast.motion.point.distance_to(DOOR+Vector2(0 if lead else .9,0))<.3,"doorway")
+	mark(net.who+"stands")
 	if lead:
+		# Not before the other has seen itself there: the swap moves both.
+		await until(func():return seen(buddy+"stands"),"both in the doorway")
 		net.send("pull")
 	await until(func():return absf(coast.motion.point.x-(DOOR.x+.9 if lead else DOOR.x))<.05,"doorway swap")
 	mark(net.who+"door")

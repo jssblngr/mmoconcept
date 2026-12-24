@@ -112,7 +112,12 @@ func day(motion):
 	var movers := been.keys().filter(func(id): return folk.lives[id].hours.size()>1)
 	check(movers.size()>=12,"the village has %d people about" % movers.size())
 	for id in movers:
-		check(been[id].size()>=3,"%s goes places (%s)" % [id,been[id].keys()])
+		# Chum goes to one place, and home again.
+		var spots := {}
+		for entry in folk.lives[id].hours:
+			for name in entry.spots:
+				spots[name] = true
+		check(been[id].size()>=mini(3,spots.size()),"%s goes places (%s)" % [id,been[id].keys()])
 		check(walked[id]>20,"%s walks (%d m)" % [id,walked[id]])
 	check(walked.care==0,"Sella has not moved")
 	check(spoken>20,"%d lines overheard in a day" % spoken)
@@ -228,7 +233,7 @@ func words():
 		for l in lines:
 			check(l[0] in ["host","factor","quay"],"only those present speak")
 	for id in Residents.PEOPLE:
-		check(Voices.VOICES.greetings.has(id),"%s has more to say" % id)
+		check(Voices.VOICES.greetings.has(id)!=Residents.PEOPLE[id].apart,"%s has more to say" % id)
 	var bad := Content.problems_in("voices",{"soon":["Hm."],"unsure":["Hm."],"greetings":{"qauy":{"any":["Hello."]}},"topics":{},"asides":{"host":["x".repeat(90)]},"exchanges":[],"news":{"raised":["{whom}"],"fell":["a"],"hunt":["a"],"pledge":["a"],"joined":["a"]}})
 	# What activities have to tell (making.json news) is not this fixture's business.
 	bad = bad.filter(func(l): return not "is missing" in l)
