@@ -78,7 +78,7 @@ PEOPLE = {
         [([(4.7, -.2), (5.3, -.9), (5.6, -1.8)], .025, .10), ([(-3.4, 4.0), (-1.7, 4.4), (0, 4.2), (1.7, 4.4), (3.4, 4.0)], .03, .13)],
         people={"african": 1.0}, age=.28, muscle=.85, weight=.8, drop=.1225, shut=.05, folds="firm", deep=1.6, dusk=True, moles=True,
         skin=dict(base=(.42, .262, .175), like="human_m_1", hair=(.10, .08, .07), scalp=.06, stubble=(.20, .17, .15), beard=.85, mottle=.055),
-        brows=dict(like="human_m_1", n=1050, thick=1.05), stubble=(11000, .16, 1.2), shadow=.30,
+        brows=dict(like="human_m_1", n=1050, thick=1.05), stubble=(11000, .16, 1.2), shadow=.30, fade=1,
         lash=(.05, .035, .03), iris=((.14, .07, .04), (0.34, 0.18, 0.10)), white=(0.72, 0.64, 0.56), glint=-.09, bright=.325, warm=WARM["dark"], own=dict(style=11, tint="2b2320")),
     # A quarryman from the cold north, past seventy: a nose broken twice, one brow always up.
     4: person(
@@ -100,7 +100,7 @@ PEOPLE = {
         "male", KIND, {"head/head-diamond": .5, "head/head-square": .25, "head/head-scale-horiz-incr": .55, "cheek/{}-cheek-bones-incr": 1.1, "cheek/{}-cheek-trans-up": .3, "cheek/{}-cheek-volume-decr": .3, "cheek/{}-cheek-inner-decr": .25, "chin/chin-prognathism-incr": .3,
                  "nose/nose-volume-incr": .35, "nose/nose-width2-incr": .3, "nose/nose-hump-incr": .3, "nose/nose-trans-forward": .35, "nose/nose-scale-vert-incr": .1, "nose/nose-nostrils-width-incr": .3,
                  "eyes/{}-eye-epicanthus-in": .35, "eyes/{}-eye-eyefold-convex": .5, "eyes/{}-eye-corner2-up": .45, "eyes/{}-eye-scale-incr": .35, "eyebrows/eyebrows-angle-up": .15,
-                 "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .3, "mouth/mouth-lowerlip-volume-incr": .15, "mouth/mouth-angles-down": .15,
+                 "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .15, "mouth/mouth-lowerlip-volume-decr": .5, "mouth/mouth-upperlip-volume-decr": .45, "mouth/mouth-angles-down": .15,
                  "asym/asym-brown-2-r": .35, "asym/asym-mouth-2-l": .35, "asym/asym-nose-1-r": .3, "asym/asym-eye-5-r": .3},
         {"eyebrows-{}-down": .4, "eye-{}-slit": .08, "mouth-corner-puller": .08},
         [((4.6, -2.0, .3), 1.4, (.16, .10, .24)), ((5.0, -7.8, -1.8), 2.0, (.12, -.05, .05)), ((0, 4.6, 1.2), 2.4, (0, 0, .35)), ((5.0, 1.7, -.3), 1.5, (-.22, -.05, -.16))],
