@@ -9,7 +9,7 @@ files plus game/audio/sounds.json (the manifest the game reads).
     python3 tools/sounds.py --only=care,raise   # build just these, keep the rest
     python3 tools/sounds.py --verify            # only measure the files already built
 
-The moonstone sounds (care, raise) are synthesised here and need no download.
+The ember's sounds (care, raise) are synthesised here and need no download.
 
 Needs Python 3 with NumPy and SciPy, ffmpeg with libvorbis, and 7z (p7zip)
 for the .7z archives. The cache defaults to ~/.cache/mmoconcept-sounds and can
@@ -221,7 +221,7 @@ def glide(points, t):
 
 
 def build_moonstone(sources, spec, channels):
-    """The moonstone's voice, made from nothing but sines.
+    """The voice of a Healer's ember (a moonstone until 0.61), made from nothing but sines.
 
     Three detuned, hollow hums at a low root run through a low-pass that opens
     and closes once per wub. Over them, far back in a long echo, ghost voices

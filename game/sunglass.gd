@@ -298,4 +298,5 @@ func busy() -> bool:
 # the gleam is, where the light lies, how hot the coal is, and the flash.
 # A client is told nothing at all while nothing is going on.
 func state() -> Array:
-	return [strength,aim,gleam if sky!="night" else -1.0,along,heat,flash]
+	var again: float = warming.values().max()/AGAIN if warming else 0.0
+	return [strength,aim,gleam if sky!="night" else -1.0,along,maxf(heat,clampf(again,0.0,1.0)),flash]

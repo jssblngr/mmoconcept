@@ -1124,7 +1124,8 @@ They are gone from today's files. The Git history still has them.
 **The ember.**
 
 - **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
-- **The healing glow is still blue, and the hum is the same.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
+- **An ember hums low while it heals and is silent otherwise,** as the creator asked. That is the hum healing already had. The warm spot in the lighthouse hums too while something is being lit there, and barely.
+- **The healing glow is still blue.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
 - **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
 - **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
 

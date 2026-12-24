@@ -240,6 +240,15 @@ func arc(r0: float,r1: float,wide: float) -> MeshInstance3D:
 func light_at() -> Vector2:
 	return Sunglass.cast_at(_along,aim,_gleam if _gleam>=0 else aim)
 
+# How far along whatever is being lit in the hall is, 0 when nothing is, and
+# where that is in the world. The warm spot hums then (audio/soundscape.gd).
+func being_lit() -> float:
+	return maxf(glass_state[4],glass_state[5]) if glass_state.size()==6 else 0.0
+
+func spot_place() -> Vector3:
+	var at := light_at()
+	return Vector3(centre.x+at.x,base+.2,-centre.y-at.y)
+
 func by_day(dt: float,there: bool,within: bool):
 	var told := glass_state.size()==6
 	strength = move_toward(strength,glass_state[0] if told else 0.0,dt*1.6)

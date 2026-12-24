@@ -126,6 +126,7 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 | Alone, with Cobb on the rope | 100 s |
 | If either strays | it cools, from all but lit to dull in 30 s. The coal itself stays awake. |
 | Under a cloud, or rain | nothing moves and nothing is lost |
+| What you hear | the hum of healing, a little lower and barely there, while something is being lit. Cobb: "I don’t go in there. It hums." |
 | Hours | 7.0 to 19.5, about 52 of every 100 minutes |
 | Clouds | on a fair day the glass is covered about a quarter of the time, for a minute and a half at the most. Over the years the Sun reaches it two daylight hours in three. |
 | A cold coal | is refused, by the light and by Cobb. Knowing the secret isn’t enough, but nothing else is locked. |

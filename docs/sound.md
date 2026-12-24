@@ -31,8 +31,9 @@
 | A hard storm, rain or snow | `bed_blow`, a low rush of wind | The same |
 | Walking in snow | `step_snow`, a dry crunch, instead of the ground under it | `motion.underfoot` |
 | Falling | A soft body thud | Health reaching zero |
-| Moonstone care | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
-| A traveller rises by moonstone | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
+| An ember mending somebody | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
+| A traveller is raised by an ember | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
+| Something being lit in the lighthouse (0.61) | The same hum, a little lower and barely there, from the warm spot on the floor. It grows as the light does its work | `lighthouse_view.gd being_lit`, for whoever is in the hall. Light on the floor alone is silent |
 | Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts (any resident, teacher or Ommet) | The panels opening and closing |
 | A lesson completes | One soft low ring, no fanfare, nothing to count | The ledger's line "… lesson completed." in the message log, solo or from the server |
 | Untraining | Nothing beyond Ommet's page turn. Losing lessons does not chime; the walk home is silent | |
@@ -42,6 +43,7 @@ No music. There is no looping gameplay music, and no CC0 piece was found that cl
 ## Choices and their reasons
 
 - **Healing is the signature, so it is made, not picked.** No CC0 "heal" sound fitted: the candidates were harp arpeggios or game chimes, which read as rewards. The first version, built from two slowed bells, went the same way: the creator heard "the weird bell sound" and asked for a low, slow "wub wub wub, almost a hum", eerie, "like something coming from a moon... or a moonSTONE" (22 December). It is now synthesised in `tools/sounds.py` with no recording behind it. A hum on a low D opens and closes 18 times in a sixteen-second loop, and two quiet voices far behind it slide between notes a semitone apart, which is where the eeriness comes from. Each heal starts at the beginning of a wub. The raise is the same voice stepping root, fifth and octave at the same pace, so a rescue sounds like care completing rather than a separate effect.
+- **An ember hums only while it heals** (the creator, 24 December: "solar embers should only hum when healing someone. Don't need it humming all the time when standing around"). In a hand it is silent. That is what the hum did already, so the voice made for the moonstone stayed, note for note, and now belongs to the ember. It is one small piece, [hum.gd](../game/audio/hum.gd): give it a place and how loud, and it swells, stays and dies away. Anything else that should hum the same way needs only one more of them.
 - **The low note has to survive a laptop.** The M1 Air's speakers carry little of a 73 Hz note, so a gentle overdrive adds overtones the ear hears it by. Through a filter standing in for small speakers, the wub keeps its full depth (about 12 dB between open and shut) and the loop measures 3 dB quieter than the bells did, so its volume went up 2 dB.
 - **Birds are placed, not baked.** The bird calls are six short phrases played at random points around you, so they thin out in the village and by the sea, and follow the hour: most at dawn, almost none after dark. One line in `soundscape.gd` (`density` in `birds()`) controls it.
 - **The village has no hens and no busy bed.** No CC0 hen recording was found. Pebblewick is the country wind filtered as if heard between walls, with two place sounds: a hammer at the anvil in the Fighter's Yard, and a creak (a sign by the font, ropes and boats at the pier). The hammer stops in the evening, when Orla and Hale leave the yard; nobody is shown swinging it yet.
@@ -252,6 +254,8 @@ Two passes gave: 13 stone footfalls across the green; the hammer 4 and 6 times i
 - Suites: see [the project status](project-status.md) for 0.40.1 with assets.
 
 **Moonstone hum, 22 December.** Two builds gave identical files. In `audio/trace.gd` the care loop starts and fades with the glow and the raise plays once; the listening room plays both.
+
+**An ember’s hum, 24 December (0.61).** In `audio/trace.gd` a held ember is silent, mending hums and stops, light on the lighthouse floor alone is silent, the warm spot hums while a coal is being lit and can’t be heard outside. It is 6 to 13 dB quieter than mending. Nobody has heard it yet: is the warm spot loud enough to notice at all?
 
 **Not verified.** None of this was heard while it was built, and the new fit to the Reach has not been heard since. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise or lesson were not exercised (the trace is solo; the server's lesson line was emulated by calling the same `log_event`). CPU cost was measured only on Linux; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds, and about 300 ground lookups four times a second.
 
