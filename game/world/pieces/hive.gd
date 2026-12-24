@@ -140,8 +140,16 @@ static func nearest_wall(solid: Callable,here: Vector2,tall:=false) -> Vector3:
 		d += .1
 	return Vector3(pull.x,pull.y,d if d<REACH else near)
 
+static func name_of(what: String,which: int) -> String:
+	return "%s_%d" % [what,posmod(which-1,MADE[what])]
+
+# What has to be loaded before this can stand (world/tile_maker.gd).
+func wants() -> Array:
+	var id := name_of(kind,number)
+	return [] if _meshes.has(id) or DisplayServer.get_name()=="headless" else ["res://art/hive/%s.glb" % id]
+
 static func model(what: String,which: int) -> Mesh:
-	var id := "%s_%d" % [what,posmod(which-1,MADE[what])]
+	var id := name_of(what,which)
 	if not _meshes.has(id):
 		var scene: Node = load("res://art/hive/%s.glb" % id).instantiate()
 		_meshes[id] = scene.find_children("*","MeshInstance3D",true,false)[0].mesh

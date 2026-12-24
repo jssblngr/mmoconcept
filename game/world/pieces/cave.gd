@@ -16,6 +16,7 @@ extends "res://world/prop.gd"
 
 const Forge = preload("res://world/pieces/forge.gd")
 const Crags = preload("res://world/pieces/crags.gd")
+const Ground = preload("res://world/ground.gd")
 const GRAIN := preload("res://world/grain.tres")
 #
 # Since 0.49 there is more than one: a plan says what is dug and how it looks.
@@ -52,6 +53,7 @@ const SIGHT := .58
 const VIEWS := [0.0,30.0,45.0]          # coast.gd
 
 static var _shapes := {}
+static var _shaping := Mutex.new()     # the rock may be cut on another thread
 static var _rocks := {}
 static var _glow: StandardMaterial3D
 static var _outlines := {}
@@ -122,8 +124,14 @@ static func beyond(p: Vector2) -> float:
 
 # The posts everything is drawn between, nudged so no rows show.
 static func shape(plan_:=WICKLESS) -> Dictionary:
-	if _shapes.has(plan_.id):
-		return _shapes[plan_.id]
+	_shaping.lock()
+	if not _shapes.has(plan_.id):
+		_shapes[plan_.id] = shaped(plan_)
+	var out: Dictionary = _shapes[plan_.id]
+	_shaping.unlock()
+	return out
+
+static func shaped(plan_: Dictionary) -> Dictionary:
 	var at := PackedVector2Array()
 	var solid := PackedFloat32Array()
 	var hill := PackedFloat32Array()
@@ -142,8 +150,7 @@ static func shape(plan_:=WICKLESS) -> Dictionary:
 			solid.append(maxf(e,-o))
 			# Open a little past the arch, so the dark in it stands clear.
 			hill.append(maxf(e,-maxf(o,-beyond(p)-1.1)))
-	_shapes[plan_.id] = {"at":at,"solid":solid,"hill":hill,"open":open,"rim":rim,"floor":under}
-	return _shapes[plan_.id]
+	return {"at":at,"solid":solid,"hill":hill,"open":open,"rim":rim,"floor":under}
 
 static func sampled(field: PackedFloat32Array,p: Vector2) -> float:
 	var q := p/CELL+Vector2((COLS-1)*.5,(ROWS-1)*.5)
@@ -294,13 +301,42 @@ static func outline_map() -> ImageTexture:
 func show_hill(ground: Callable):
 	shell = MeshInstance3D.new()
 	shell.name = "_Hill"
+	shell.mesh = cut.hill if cut else hill_mesh(ground,hill_look(plan()),plan())
+	add_child(shell)
+
+static func hill_look(plan_: Dictionary) -> ShaderMaterial:
 	var skin := ShaderMaterial.new()
 	skin.shader = preload("res://art/cave_hill.gdshader")
 	skin.set_shader_parameter("grain",GRAIN)
-	if plan().clay:
+	if plan_.clay:
 		skin.set_shader_parameter("clay",1.0)
-	shell.mesh = hill_mesh(ground,skin,plan())
-	add_child(shell)
+	return skin
+
+# The hill and the room in it, cut beforehand on another thread
+# (world/tile_maker.gd, 0.63), or empty.
+var cut := {}
+
+# What quarry() needs to know, gathered on the main thread before the cave is
+# in the tree. posts are the heights of its own tile, so {} if the hill runs on
+# into the next one: then it is cut when it is shown.
+func order(tile: Node3D,posts: PackedFloat32Array) -> Dictionary:
+	var here := preload("res://world/shape.gd").relative(self,tile)
+	var half := HALF*1.1+Vector2(.5,.5)
+	var hill := here*AABB(Vector3(-half.x,0,-half.y),Vector3(half.x*2,1,half.y*2))
+	if hill.position.x<0 or hill.end.x>Ground.TILE or hill.position.z<-Ground.TILE or hill.end.z>0:
+		return {}
+	rock_look(plan())
+	glow()
+	return {"cave":self,"plan":plan(),"skin":hill_look(plan()),"here":here,"posts":posts}
+
+# Any thread. The same rock as show_hill() and _process() would cut.
+static func quarry(job: Dictionary) -> Dictionary:
+	var here: Transform3D = job.here
+	var posts: PackedFloat32Array = job.posts
+	var ground := func(p: Vector2) -> float:
+		var there := here*Vector3(p.x,0,p.y)
+		return Ground.height(posts,there.x,-there.z)-here.origin.y
+	return {"hill":hill_mesh(ground,job.skin,job.plan),"room":inside_mesh(ground,job.plan)}
 
 # The tile's ground under a point of ours, against our own foot.
 func lay_of_the_land(p: Vector2) -> float:
@@ -342,7 +378,7 @@ func _process(dt: float):
 		return
 	reveal = next
 	if reveal>0 and not room.mesh:
-		room.mesh = inside_mesh(lay_of_the_land,plan())
+		room.mesh = cut.room if cut else inside_mesh(lay_of_the_land,plan())
 		var _rock: ShaderMaterial = _rocks[dug]
 		_rock.set_shader_parameter("mouth",global_transform*Vector3(MOUTH.x,0,MOUTH.y))
 		var out := global_transform.basis*Vector3(OUT.x,0,OUT.y)
@@ -458,7 +494,7 @@ static func inner_height(p: Vector2,plan_:=WICKLESS) -> float:
 			d += CELL*.5
 	return most
 
-static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
+static func rock_look(plan_: Dictionary) -> ShaderMaterial:
 	if not _rocks.has(plan_.id):
 		var look := ShaderMaterial.new()
 		look.shader = preload("res://art/cave.gdshader")
@@ -468,7 +504,19 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 			look.set_shader_parameter("trodden",preload("res://art/hive/floor.png"))
 			look.set_shader_parameter("chewed",preload("res://art/hive/wall.png"))
 		_rocks[plan_.id] = look
-	var _rock: ShaderMaterial = _rocks[plan_.id]
+	return _rocks[plan_.id]
+
+# Pale caps that shine a little by themselves: the only landmark in here.
+static func glow() -> StandardMaterial3D:
+	if not _glow:
+		_glow = StandardMaterial3D.new()
+		_glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_glow.vertex_color_use_as_albedo = true
+		_glow.vertex_color_is_srgb = true
+	return _glow
+
+static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
+	var _rock := rock_look(plan_)
 	var s := shape(plan_)
 	var forge = Forge.new(31)
 	var tops := {}
@@ -498,12 +546,6 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 			var size := rng.randf_range(.12,.34)
 			forge.box(Vector3(p.x,ground.call(p)+size*.2,p.y),Vector3(size*1.5,size,size*1.2),Color(.9,.88,.86),Basis.from_euler(Vector3(rng.randf(),rng.randf()*6.0,rng.randf())))
 	var mesh: ArrayMesh = forge.finish(_rock)
-	# Pale caps that shine a little by themselves: the only landmark in here.
-	if not _glow:
-		_glow = StandardMaterial3D.new()
-		_glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_glow.vertex_color_use_as_albedo = true
-		_glow.vertex_color_is_srgb = true
 	var shine = Forge.new(41)
 	for c in plan_.caps:
 		for i in 7:
@@ -514,7 +556,7 @@ static func inside_mesh(ground: Callable,plan_:=WICKLESS) -> ArrayMesh:
 			var head: Vector3 = low+Vector3(cos(way)*.03,tall,sin(way)*.03)
 			shine.stick(low,head,.016*c[2],.012*c[2],Color("2d5f63"),5)
 			shine.stick(head-Vector3(0,.015,0),head+Vector3(0,.055*c[2],0),.085*c[2]*(1.0-.07*i),.02*c[2],Color("63cfc6") if i%3 else Color("8fe8d8"),7)
-	return shine.finish(_glow,mesh)
+	return shine.finish(glow(),mesh)
 
 static func cover(forge,face: Array,top: Callable,tone: Color):
 	var a: Vector3 = top.call(face[0])

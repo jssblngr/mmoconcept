@@ -13,19 +13,27 @@ static var mask: Image
 # meadow.gd keeps this material told where the traveller is.
 static var look: ShaderMaterial
 
-static func plant(tile: Node3D, key: Vector2i, posts: PackedFloat32Array, kinds: PackedByteArray):
+# Whether corn may stand on a tile, with the mask made ready for sow(). On the
+# main thread.
+static func fields(key: Vector2i) -> bool:
 	if not Rect2i(ORIGIN,Vector2i(5,12)).has_point(key) or DisplayServer.get_name()=="headless":
-		return
+		return false
 	if not mask:
 		mask = Image.new()
 		if mask.load_png_from_buffer(FileAccess.get_file_as_bytes("res://world/crops.png"))!=OK:
 			mask = null
 			push_error("Missing Penobay crop mask")
-			return
+			return false
 		look = ShaderMaterial.new()
 		look.shader = preload("res://art/meadow.gdshader")
 		look.set_shader_parameter("atlas",load("res://art/flora/trees.png"))
 		look.set_shader_parameter("reach",105.0)
+	return true
+
+# Where each sheaf stands, one list for every 48 m square that has any. Any
+# thread, once fields() has said yes (0.63).
+static func sow(key: Vector2i,posts: PackedFloat32Array,kinds: PackedByteArray) -> Array:
+	var beds := []
 	var corner := (key-ORIGIN)*Ground.PIXELS
 	var rng := RandomNumberGenerator.new()
 	rng.seed = key.y*100+key.x
@@ -47,23 +55,27 @@ static func plant(tile: Node3D, key: Vector2i, posts: PackedFloat32Array, kinds:
 					# As in meadow.gd: size, tint, then which card and its spread.
 					sheaves.append_array([tall*.86,0,0,point.x, 0,tall,0,point.y, 0,0,0,point.z,
 						tint.r,tint.g,tint.b,1, 7,2.0 if rng.randf()<.5 else 3.0,-1.0 if rng.randf()<.5 else 1.0,.34])
-			if sheaves.is_empty():
-				continue
-			var batch := MultiMesh.new()
-			batch.transform_format = MultiMesh.TRANSFORM_3D
-			batch.use_colors = true
-			batch.use_custom_data = true
-			batch.mesh = load("res://meadow.gd").tuft()
-			batch.instance_count = sheaves.size()/20
-			batch.buffer = sheaves
-			var patch := MultiMeshInstance3D.new()
-			patch.multimesh = batch
-			patch.material_override = look
-			patch.extra_cull_margin = 1.5
-			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			patch.visibility_range_end = 105
-			patch.visibility_range_end_margin = 8
-			tile.add_child(patch)
+			if not sheaves.is_empty():
+				beds.append(sheaves)
+	return beds
+
+static func plant(tile: Node3D,beds: Array):
+	for sheaves in beds:
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.use_colors = true
+		batch.use_custom_data = true
+		batch.mesh = load("res://meadow.gd").tuft()
+		batch.instance_count = sheaves.size()/20
+		batch.buffer = sheaves
+		var patch := MultiMeshInstance3D.new()
+		patch.multimesh = batch
+		patch.material_override = look
+		patch.extra_cull_margin = 1.5
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		patch.visibility_range_end = 105
+		patch.visibility_range_end_margin = 8
+		tile.add_child(patch)
 
 # Which crop stands at a place east and north, or 0.
 static func crop_at(p: Vector2) -> int:

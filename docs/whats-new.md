@@ -8,7 +8,14 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
 - **Fixed: a rested Healer could be shut out.** With some amounts of training, a Healer who signed out with all their Spirit was told “Cannot open this traveler.” Nothing was lost, and they can sign in again.
-- The version is still 0.62.0, but the server decides both, so they begin when your host has updated.
+- The version is still 0.63.0, but the server decides both, so they begin when your host has updated.
+
+## 0.63 · Smoother roads · 24 December 2026
+
+- **Entering new country hardly hitches.** The land ahead is made ready on another processor core and set down a little at a time. Forts, caves and the doorways of the hive gain the most, and nothing looks different.
+- **The game slows down in the background.** While another program is in front it is drawn 30 times a second, and 15 when you can't see it. The world goes on at its own pace, and everything speeds up again when you come back.
+- **You can turn that off.** On the Graphics page, set **In the background** to **Full speed**, for example to run two travelers side by side.
+- **Host and players update together.**
 
 ## 0.62 · The lighthouse · 24 December 2026
 
