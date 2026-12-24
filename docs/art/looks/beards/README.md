@@ -89,17 +89,16 @@ It needs `pip install bpy==5.3.1 numpy scipy pillow numba opencv-python-headless
 | Pictures | one 1024 sheet shared by every beard, one 512 shadow shared by every face. The mirror's pictures load with the mirror |
 | Files in the repository | about 8 MB |
 
-`tests/guise.gd` puts every beard on every face, and checks its colour, its bones, its size, the hood, the bent head, the swing, who may have it, and that the mirror's page fits with nothing over anything: 10,115 checks in all, no failures.
+`tests/guise.gd` puts every beard on every face, and checks its colour, its bones, its size, the hood, the bent head, the swing, who may have it, and that the mirror's page fits with nothing over anything: 10,420 checks in all, no failures.
 
 Two are over the 1,200 suggested for a shared beard: Full by 28 and Long by 256. Pictures are from Linux with software drawing. **Nothing has been tried on a Mac, and frame rate is not measured.**
 
 ## Known flaws
 
-- **Dour's orange plaits lie on an orange tunic,** as in the painting, so from the ordinary view they are the hardest of the fourteen to make out. The others are told by their outline.
+- **Dour's orange plaits lie on an orange tunic,** as in the painting, so from the ordinary view they are the hardest of all to make out. The others are told by their outline.
 - **The plaits are more regular than the painted ones,** though a few hairs have come loose and the rings are dented.
 - **Tight curls are one dark shape** in black hair, unless you come close: the curls show in the light.
 - **Close up, tufts have corners.** They are flat strips, bent. It shows when a face fills the screen, not in the mirror.
-- **From the side, a black Full beard** has a dark hollow under the jaw.
 - **In the widest part of a swing** his brooch comes through one side of the Door knocker.
 - **A head turned far over the shoulder** wrings the plaits thin, and the top ring of Ring-bound goes flat. No traveller does this today, only the ship's crew.
 - **Watchful and Genial** have a beard's shadow painted into their skin, so they still show a little of it when clean-shaven.
