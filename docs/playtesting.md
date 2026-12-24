@@ -37,6 +37,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
+| 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1892,6 +1893,57 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 **A mistake in the first round, put right.** A headless window has no cursor: it always answers from the top left corner. The chase check therefore ran with the cursor there, and not ahead of the runner as this page implied. It now uses a cursor the test moves (`cursor` in [coast.gd](../game/coast.gd)), and passes.
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
+
+## 0.66 · Gawky and the bar
+
+**Change.** A loading screen, a start that looks over only what has changed, and the hive's shaders made ready behind the bar. Protocol 57, archive 17 and the tile check are those of 0.64. [Status](project-status.md#066--gawky-and-the-bar--24-december) · [How it works](technical-architecture.md#066--the-loading-screen).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/splash.gd` | The version in words, the engine's own picture and ground, and no edge round it. The bar only goes forward, with and without a look at every file. A real world built behind it: solo play waits, nothing is drawn too soon, and afterwards everything moves, at full size. Work that never ends is given up. One letter changed, a file added and a file gone are each a change. What is prepared for the hive has a shader, once each. |
+
+**Run on the final code, 0 failures:** replay, system, hunt, route, combat, guise, settlement, workshop, traveler, display, identity, indoors, doorway, night, voyage, thunder, accounts, weather, sharing, hive, leaks, respawn, lagoon, roofs, water, outlook, hearths, lighthouse, smooth, moonstone, needs, departure, landmarks, ember, tavern, mayors_house, atlas, signs, wild, tiles, creatures, group, chunking and select, display with real windows, and `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. The title Frog Lord came after them, and was looked at in renders of both screens. `tests/relief.gd` and `tests/west.gd` test the old map and failed before this as well.
+
+**Joined with 0.64.0 (the bar on 1 to 6, the lagoon and the hill) and run again:** all of these, with bar, satchel, archery, moonlight, walks, wire, folk and `moon.sh`, 0 failures in the end, and the way into the hive measured again by both doors. Two scripts with real clients failed once beside other programs and passed alone: `snow.sh`, where one client was put right by 8 cm in deep snow and 1 cm is usual, and `moon.sh`, which says itself that it wants the computer to itself.
+
+**Mistakes still stop the world.** In a copy of the game with everything in order and remembered: a comma missing from `creatures.json`, and a den with a creature that doesn't exist. Each was told of at two starts running, and the mended file went straight through.
+
+**Found by running it.** The first draft waited for a frame to be drawn. When the window can't be seen none is, so it stood still, and the world behind it stayed held after it gave up. Both are mended.
+
+**The hive, for the first time.** What the driver still has to make on the way in, from a fresh start with nothing remembered, 4 cores, drawing in software. The Mac is several times faster: there the mouth took 2 seconds. `sh tools/firsts.sh mouth` measures it, with `bare` for before.
+
+| Metres from the line | Before, at the mouth | After | Before, at the crack | After |
+| --- | --- | --- | --- | --- |
+| -22 | 4 programs, 2.0 s | 0, 0.01 s | 4 programs, 2.1 s | 0 |
+| -9 | 17 programs, 1.4 s | 0, 0.6 s | 0 | 0 |
+| -5 | 24 programs, 3.8 s | 0, 0.04 s | 0, 0.3 s | 0, 0.06 s |
+| -1 | 11 programs, 4.4 s | 0, 0.1 s | 0 | 0 |
+| 1 | 15 programs, 2.3 s | 0, 0.03 s | 41 programs, 6.5 s | 0, 0.09 s |
+| 5 | 1 program, 0.2 s | 0 | 0 | 0 |
+| 12 | 1 program, 0.3 s | 0 | 2 programs, 0.6 s | 1, 0.2 s |
+
+Times vary by a second or more from run to run, the numbers of programs by a few. The 0.6 s at 9 m came back in every run with no program behind it, and is not explained.
+
+Fewer programs were not enough. Drawn on plain boxes beforehand they were all made, and the way in still took seconds: the driver also goes by the mesh and the smoothing of edges. The real meshes brought it to nothing.
+
+**What it costs.** 117 programs behind the bar, 19 s here in software when nothing is remembered. By the 2 seconds the mouth cost on the Mac that is 3 to 4 there, *a guess*. When the driver here had kept them, 2.4 to 3.4 s.
+
+**The start,** until the world stands and before anything of it is drawn, three times each:
+
+| | |
+| --- | --- |
+| 0.63, every time | 10.1, 10.8, 10.6 s |
+| 0.66, nothing changed | 5.8, 5.7, 5.7 s |
+| 0.66, after a change, once | 12.7 s |
+
+
+**Left as it is.** 34 to 44 m before the mouth, and wherever else something is first drawn, there is still a hitch: 3 to 23 programs at each of the two in this test, which starts at the font and jumps there. These are a likely source of the "occasional loading hiccup". Only the hive is seen to so far.
+
+**Looked at in renders:** the loading screen at five points of the bar, the way it gives onto the ship, and the real client: Gawky moving over, the sign-in and the characters.
+
+**Still for the Mac:** how long both starts take, the longest frame at the mouth, whether later starts are quick or prepare everything again, and the picture while the Mac slides into full screen.
 
 ## 0.63 · Smoother roads
 
