@@ -7,7 +7,9 @@ hole from throat to belly. This writes game/art/painted/faces/dwarf_m_mend.glb, 
   the chest   one smooth sheet of his tunic, from cloak to cloak, laced to the throat. It runs on a hair beneath the painted
               linen that stays, with the very same place in the picture, so the ragged edge of the cut doesn't show;
   the band    a collar of the knotwork from the tunic's own hem;
-  two rolls   the edges of the cloak turned in, from behind the neck down to the brooch and to the yellow trim.
+  two rolls   the edges of the cloak turned in, from behind the neck down to the brooch and to the yellow trim, and sewn all
+              along to the edge the cut left;
+  a lining    inside the band, where one looks down beside the neck.
 It has no picture of its own: every place in it is a place in the figure's own (borrowed), so it is dyed with the outfit.
 Then it measures the collar again, for the necks to stay inside (people/dwarf_m.npz).
 
@@ -338,6 +340,19 @@ def band(cloth, of, z, weigh):
         cloth.sheet(of, V[:, i], s[:, i], W[:, i], out[i].mean(0))
 
 
+def lining(cloth, of, weigh):
+    """Linen inside the band, down and in to the neck: when he turns, the gap beside his neck shows this and no dark hole. The
+    necks are not measured against it (main): they stand in front of it."""
+    turn = np.radians(np.linspace(-125, 125, 17))
+    x = THICK * np.sin(turn)
+    y = THROAT + RISE * np.minimum(np.abs(x), .1) ** 2
+    ring = lambda r, down: np.stack([X + r * np.sin(turn), y - down, Z - r * np.cos(turn)], 1)
+    V = np.stack([ring(THICK + .0125, .004), ring(THICK + .004, .016), ring(THICK - .012, .034)])
+    s = np.stack([np.stack([.075 + .45 * THICK * turn, np.full(len(turn), h)], -1) for h in (.700, .686, .664)])
+    # Seen from above and from the middle.
+    cloth.sheet(of, V, s, weigh(V), [0, 1, 0])
+
+
 ROLLS = {
     # Along the edge the cut left, from behind the neck down to the brooch, and down to the trim on his left:
     # (across, height, depth, half as wide, half as thick).
@@ -348,7 +363,9 @@ ROLLS = {
 CREST = [(-.121, 1.138), (-.063, 1.096), (.000, 1.066), (.021, 1.062), (.084, 1.079), (.146, 1.121)]
 
 
-def roll(cloth, of, line, weigh):
+def roll(cloth, of, line, edge, load):
+    """edge: the corners of the torn edge beside it, in order, and load: what bones each goes with. The roll goes with them, and
+    a strip runs from inside it to every one of them, so that nothing opens between the two however he moves."""
     q = np.array(line)
     t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, :3], axis=0), axis=1))]
     at = np.linspace(0, t[-1], 9)
@@ -371,7 +388,29 @@ def roll(cloth, of, line, weigh):
     along = ct[-1] / 2 - at[-1] / 2 + at
     crest = PchipInterpolator(ct, c)(along)
     s = np.stack([np.repeat(crest[:, :1], len(a), 1), crest[:, 1:] + np.sign(q[0, 0]) * np.sin(a / 1.9)[None] * .021], -1)
-    W = weigh(V)
+    d, i = cKDTree(edge).query(path, k=4)
+    k = 1 / (d + .004)
+    w = (load[i] * k[..., None]).sum(1) / k.sum(1)[:, None]
+    for _ in range(2):
+        w = np.concatenate([w[:1], (w[:-2] + 2 * w[1:-1] + w[2:]) / 4, w[-1:]])
+    W = np.repeat(w[:, None], len(a), 1)
+    # The strip: each corner of the edge to the nearest place on the line inside the roll.
+    fine = np.linspace(0, len(path) - 1, 97)
+    inner, weight = (np.stack([np.interp(fine, range(len(path)), y) for y in x.T], 1) for x in (path, w))
+    j = cKDTree(inner).query(edge)[1]
+    strip = np.stack([edge, inner[j] - .3 * np.interp(fine[j], range(len(path)), q[:, 4])[:, None] * out[np.rint(fine[j]).astype(int)]], 1)
+    held_ = np.stack([load, weight[j]], 1)
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(edge, axis=0), axis=1))]
+    mid = PchipInterpolator(ct, c)(np.clip(ct[-1] / 2 - run[-1] / 2 + run, 0, ct[-1]))
+    place = np.stack([mid + [0, .022], mid + [0, .004]], 1)
+    for i in range(len(edge) - 1):
+        for corner in (((i, 0), (i + 1, 0), (i + 1, 1)), ((i, 0), (i + 1, 1), (i, 1))):
+            k = tuple(np.array(corner).T)
+            v = strip[k]
+            face = np.cross(v[1] - v[0], v[2] - v[0])
+            if np.linalg.norm(face) > 1e-7:
+                face *= np.sign(face @ out[int(np.rint(fine[j[i]]))]) / np.linalg.norm(face)
+                cloth.patch(of, place[k], v, np.tile(face, (3, 1)), held_[k])
     for i in range(len(V) - 1):
         for j in range(len(a) - 1):
             for corner in (((i, j), (i, j + 1), (i + 1, j + 1)), ((i, j), (i + 1, j + 1), (i + 1, j))):
@@ -444,15 +483,29 @@ def main():
     print("   chest", sum(map(len, cloth.f)))
     band(cloth, front, z, lambda V: np.tile(chest_, V.shape[:-1] + (1,)))
     print("   band", sum(map(len, cloth.f)))
-    for line in ROLLS.values():
-        roll(cloth, rear, line, of_wool)
+    # The edge the cut left round his neck and chest, as one ring of corners; each roll has the piece of it beside it.
+    _, first, key = np.unique(p.round(5), axis=0, return_index=True, return_inverse=True)
+    q, key = p[first], key.ravel()[tris]
+    ring = np.array(max(face_mend.rings(key, keep), key=len))
+    for side, line in ROLLS.items():
+        s = 1 if side == "right" else -1
+        low = min(k[1] for k in line)
+        mine = (q[ring][:, 0] * s > .05) & (q[ring][:, 1] > low - .012) & (q[ring][:, 2] < .055)
+        start = np.nonzero(mine & ~np.roll(mine, 1))[0]
+        runs = [[r for r in np.arange(a, a + len(ring)) % len(ring)][:next((n for n in range(len(ring)) if not mine[(a + n) % len(ring)]), len(ring))] for a in start]
+        run = ring[max(runs, key=len)]
+        print("   the %s roll is sewn to %d corners of the edge" % (side, len(run)))
+        roll(cloth, rear, line, q[run], held[first][run])
     print("   rolls", sum(map(len, cloth.f)))
     clean(cloth, rear, p, tris, held, BODIES[BODY]["stained"](c, face_cut.colours(pic(BODY), uv[tris])))
+    shell = cloth.count
+    lining(cloth, front, lambda V: np.tile(chest_, V.shape[:-1] + (1,)))
     v, n, t, w, f = np.concatenate(cloth.v), np.concatenate(cloth.n), np.concatenate(cloth.t), np.concatenate(cloth.w), np.concatenate(cloth.f)
     n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
     if cloth.bare:
         print("   %d patches had a chink to fill" % cloth.bare)
     # Corners that are the same are one.
+    close = np.concatenate([p, v]), np.concatenate([tris[keep], f[f.max(1) < shell] + len(p)])      # without the lining
     _, first, index = np.unique(np.c_[v.round(5), t.round(5), n.round(2)], axis=0, return_index=True, return_inverse=True)
     f = index.ravel()[f]
     f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
@@ -461,7 +514,7 @@ def main():
     # face_mend.py writes it: four bones to a corner, resting where the figure's own do.
     face_mend.BODY = BODY
     face_mend.write(A / "faces" / (BODY + "_mend.glb"), v, f, t, n, w[:, use] / w[:, use].sum(1)[:, None], [bones[b] for b in use])
-    face_cut.collar(BODY, np.concatenate([p, v]), np.concatenate([tris[keep], f + len(p)]))
+    face_cut.collar(BODY, *close)
 
 
 if __name__ == "__main__":
