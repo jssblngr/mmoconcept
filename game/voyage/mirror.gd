@@ -26,6 +26,8 @@ const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
 # from the last of one to the first of the next.
 const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+# A Minou has no hair to choose, so everything fits on one.
+const FUR_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 const TOP := 126.0            # where the choices begin
 const FOOT := TALL-66.0       # and must have ended
 # Pictures of hairstyles are as large as the page has room for.
@@ -156,7 +158,7 @@ func rows() -> Array:
 # The pages this body needs, each with what is on it.
 func pages() -> Array:
 	var all := rows()
-	return PAGES.map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
+	return (FUR_PAGES if Guise.people(body)=="fen" else PAGES).map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
 
 func page() -> int:
 	var field: int = rows()[row]
@@ -170,9 +172,9 @@ func turn_to(which: int):
 func page_title(which: Array) -> String:
 	if Guise.SKIN in which:
 		return "Skin and eyes"
-	var top: String = {"thoom":"crest","fen":""}.get(Guise.people(body),"hair")
+	var top: String = {"thoom":"crest"}.get(Guise.people(body),"hair")
 	if Guise.FACE in which:
-		return "Face and "+top if top else "Face"
+		return "Face and "+top
 	return top.capitalize()
 
 func choose(field: int,value: int):

@@ -14,8 +14,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
-| Minou woman (`fen_f`) | 5, waiting to be looked at | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
-| Minou man (`fen_m`) | 5, waiting to be looked at | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
+| Minou woman (`fen_f`) | 5, in the mirror | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
+| Minou man (`fen_m`) | 5, in the mirror | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
