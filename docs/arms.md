@@ -158,7 +158,8 @@ The axe wastes its weight on small things and is at its best against one big one
 3. **Two hands.** A battle axe, a pike and a bow leave no hand for a torch or an ember. Today a torch in the right hand only puts the sword away in the picture, and you go on striking as if it were there.
 4. **What armour takes in,** and what it costs in Dodge, Balance and Spirit.
 5. ~~Where the forge stands.~~ **Decided, 24 December: it moves to Fort Rostock.** Moving it falls to whoever builds the first made weapon.
-6. **What today's sword becomes.** It hits like a longsword. Everybody who has it can use it, so it had better stay "the sword you came with" and ask for nothing.
+6. **What a people can't wear.** *Decided by the creator, 24 December:* "Race dictates some equipment choices: halflings and frock can't wear shoes or boots, for instance." (Frosk.) That's a second gate beside training, and no training opens it. The equipment session keeps the list. *One thing to watch:* boots do nothing today. If they ever do, such as holding on ice, bare feet need something as good. Otherwise two peoples carry a shortfall that the [40 and 20 ranks](classes.md#the-rule-exactly) of part A don't count.
+7. **What today's sword becomes.** It hits like a longsword. Everybody who has it can use it, so it had better stay "the sword you came with" and ask for nothing.
 
 ## What it costs to build
 
