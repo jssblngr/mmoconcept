@@ -1037,7 +1037,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
-- **The Requited give lamps away.** A knight with a sun on the tabard hands them to players for nothing. They shine like a torch and last for ever, and a torch will last about one night. Once 20 or more players have one, the world begins to change. Scholars have to find out why, over a long time. *Nothing of it is built.* **Spoilers:** [the free lamps](lore.md#the-free-lamps)
+- **The Requited give lamps away.** A knight with a sun on the tabard hands them to players for nothing. They shine like a torch and last for ever, and a torch will last about one night. Once 20 or more players have one, the world begins to change. Scholars have to find out why, over a long time. Only Pip's pool destroys a lamp. Once over half of them are destroyed some of it goes away, and over three quarters the knight leaves, puts up a note, and every lamp that's left goes dark. *Nothing of it is built.* **Spoilers:** [the free lamps](lore.md#the-free-lamps)
 
 ## 24 December · Classes without a lock
 

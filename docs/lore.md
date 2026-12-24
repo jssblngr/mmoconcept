@@ -452,6 +452,11 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 2. **They replace torches.** A torch runs out after a set time. A lamp gives the same light, costs nothing and lasts for ever.
 3. **It only begins to show once 20 or more players have taken one.**
 4. **It's a long quest for scholars to investigate, and it changes the actual world.**
+5. **Pip's pool destroys a lamp.** The rocks on the way there show as long as you aren't *holding* one, "that way people can be told to just go there and put it out. They still have to go during moonlight."
+6. **The world counts:** how many were given out, how many went into the pool, and how many were dropped or lost some other way.
+7. **It gets worse by numbers and better by shares.** From 20 given out the effects begin, and they grow up to 60 and more. Once over half of all lamps are destroyed some effects go. **Over three quarters, and the knight leaves,** "leaving behind a note saying that no one appreciated his gift".
+8. **When the knight leaves, every lamp that's left goes dark.** "After the knight leaves, following the 75% threshold, all of the lamps go dark."
+9. **Players get no dream for it.** *(One had been proposed.)*
 
 **What it takes from everybody.** The Moon lends dreams, and he only comes round at night. Where a lamp burns all night he can't get in. Cobb gets up in the night and stands looking at the one in the lighthouse. He thinks it's his knees. *He hasn't had a dream since they put it in.*
 
@@ -463,16 +468,24 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 #### Proposals
 
-**The lamp has one fault, and it sounds like a virtue: it can't be put out.** Not in the rain, not in the satchel, not when you'd like to be alone. "Why would you want to?" In the Blackspruce you would. A lamp is warm, wisps gather round it, and [them](#them) too.
+**The lamp has one fault, and it sounds like a virtue: it can't be put out.** Only put away. "Why would you want to?" In the satchel it glows through the seams, and it stays warm. In the Blackspruce that matters: wisps gather round it, and [them](#them) too.
 
-**What counts is how many lamps there are now,** not how many were ever handed out. So it can get better again. One for each player and not for each of their travellers. The number stands in one place in a file. *In a world with fewer than forty regular players twenty would hardly ever be reached, so there it should be about half of them.*
-
-| Lamps out | What changes in the world |
+| Lamps given out | What changes in the world |
 | --- | --- |
 | Under 20 | Nothing, except for Cobb |
 | **20** | Nobody in Pebblewick dreams any more. A few small stars are missing above the town, and only there |
 | **40** | People run out of ideas. Nib's prices don't change. Tarn sews the same sail twice. More things get lost |
 | **60** | Over the town you can hardly make out the twelve figures, and a new star not at all. So nobody there notices when somebody has gone to ground. The rocks to Pip are fainter, though they carry you as before. *And Tibb has stopped talking* |
+| **Over half destroyed** | Tibb talks again. The figures are back, and so are the ideas. What's left is what 20 does |
+| **Over three quarters** | People dream, the small stars are back, Clement is gone, and every lamp is dark |
+
+*In a world with fewer than forty regular players twenty would hardly ever be reached, so there it should begin at about half of them.*
+
+**How to count, so that nobody can cheat the shares**
+- *People are counted, not lamps.* Otherwise one person could take a lamp and throw it into the pool, forty times in an evening, and reach three quarters alone. So each player stands in one of three places: has one, has destroyed theirs, or never took one. Whoever fetches a new one is back among those who have one.
+- *Dropping it doesn't help.* If it did, nobody would need Pip. A lamp you leave lying goes on burning, and next morning Clement has found it. "You dropped this!" He's so pleased for you.
+- *Whoever has stopped playing* isn't counted at all, neither among the given nor among the destroyed. After a few weeks away. Then three quarters can always be reached.
+- *It should hold for a night or two* before anything changes, so that it doesn't flicker around the half.
 
 **Nothing is ever taken from a player:** no rank, no way, no door. It gets quieter and poorer, and it's sad. That's enough.
 
@@ -480,31 +493,34 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 1. *Listen.* In town everybody sleeps splendidly and is tired. Mab, out at her fire, tells you what she dreamt, whether you ask or not.
 2. *Count.* The same evening, the same patch of sky, once from the green and once from Mab's fire. Someone who has been drawing the sky for weeks is the first to know.
 3. *Look underneath.* In blue light there are strokes on the bottom of every lamp, in the Moon's hand: one for each night it has burned. It was never a present. Somebody owes for it, and it isn't you. It's whoever sleeps nearby.
-4. *Try to put it out.* Water won't, wind won't. Pip's pool does, by night, while the Moon is in it. The lamp goes dark and something small and blue goes up.
-5. *Next morning somebody in Pebblewick has had a dream,* and has to tell it to everyone. One lamp, one dream.
+4. *Try to put it out.* Water won't, wind won't. Pip's pool does, by night, while the Moon is in it. The lamp goes dark for good, and something small and blue goes up.
+5. *Next morning somebody in Pebblewick has had a dream,* and has to tell it to everyone.
 
 **And then the hard part:** persuading everybody else to give theirs up. No resident will do that for them.
 
-**Getting rid of a lamp** *(the creator, 24 December: "GM intervention and a story event, or do we get players to dispose of lanterns somehow with a scripted mechanism?" What follows is my proposal: the world does the work, and the host may choose the evening.)*
-- *Only Pip's pool puts one out,* and getting there with a lamp is a riddle of its own. Beside a lamp the moonlight on the water is drowned, so whoever carries one can't see the rocks. They still carry you, but somebody without a lamp has to walk ahead.
-- *You can hand yours to somebody else.* So a scholar may collect a dozen and carry them over, lit up like a fair, with every wisp in the neighbourhood behind them. It keeps the pool a secret from those who don't want to know. It also means trusting somebody with a present.
-- *Each lamp gives something back.* In town somebody has had a dream. And whoever gave the lamp up dreams as well, the next time they come into the world: one line, true, about something hidden that they haven't found. That's worth more than a light, and only those who gave one up will ever know.
-- *Nobody can block it by staying away.* A lamp counts only while its owner still plays. And it needn't be the last one: under ten, the town is well enough for the rest.
+**How it ends,** *without a host having to do anything.* When over three quarters are destroyed, Clement is gone in the morning. A note hangs on the notice board, very neatly written. *A draft:*
 
-**How it ends.** The first lamp is the one in the lighthouse, and it's too big to carry. The ships need a light. So the town has to keep Cobb's old wood fire burning again, for one whole night, with everybody hauling. If the fire holds until morning, the lamp isn't needed any more. If it doesn't, they may try again another night. "I told them," Cobb says, "it's not the light I minded. It's that nobody had to get up for it." *The glass that lights the embers is something else and stays.*
-- *It gets ready by itself* once fewer than ten lamps are left. Cobb begins to stack wood.
-- *The host chooses the evening,* so that many can be there, and may play it up with the weather and a notice to everyone, both of which exist. If the host does nothing for a couple of weeks, Cobb lights it himself.
-- *It happens once, and it stays.* Smoke over the lighthouse for good, a different light on the water, and the names of those who carried wood scratched into the stair. Cobb looks ten years younger.
-- *Clemence isn't beaten.* "You've been so kind to try. I'll see whether they'd like some in Tamarak." So the story can go on somewhere else, and those who come later get a part of it too.
-- *And if nobody bothers,* it stays as it is. That's an ending as well.
+> I gave you light and you put it in a pond. I counted.
+>
+> It was a present. You needn't have said thank you. You might have said no.
+>
+> I'm not angry. It's only rather dark, where I'm standing.
+>
+> *Clement*
 
-**The knight.** Working name **Clemence,** as in clement weather. Comes down the road in the morning, stands by the green, never sits, never drinks tea. Kind, patient and entirely sincere. Bare hands, blue at the fingertips. *On the tabard the rays of the sun point inward.* From a distance nobody notices.
+- **Every lamp there still is goes dark that same night,** in hands and in satchels. He took the light with him. So nobody has to chase the last quarter, and torches and lanterns are worth something again. It's still a pretty lamp. It just doesn't do anything. *Nobody who was out with one stands there blind:* they still see a few steps, as always, and it happens towards morning.
+- **The one in the lighthouse too.** *(Told to the creator as part of it.)* So Cobb lights his old wood fire. "It's not the light I minded. It's that nobody had to get up for it." From then on there's smoke over the lighthouse and a warmer light on the water, for good. He looks ten years younger. *The glass that lights the embers is something else and stays.* A host who likes may make an evening of it, with everybody hauling wood.
+- *And later* somebody mentions that they're giving away lamps in Tamarak.
+- *If nobody bothers,* it stays as it is. That's an ending as well.
+
+**The knight.** Working name **Clement,** as in clement weather. Comes down the road in the morning, stands by the green, never sits, never drinks tea. Kind, patient and entirely sincere. Bare hands, blue at the fingertips. *On the tabard the rays of the sun point inward.* From a distance nobody notices.
 
 - *Hello:* "You've been carrying that torch a long time. Here. Put it down. Have this."
 - *What does it cost?* "Nothing! People always ask. Isn't it awful, that they have to ask?"
 - *Is it a loan?* "Oh, we don't lend."
 - *How do I put it out?* "Why would you?" And if you ask again: "No, really. Why?"
 - *Giving it back:* "It was a present. I couldn't. I'd owe you."
+- *After you've put one in the pool:* "You've lost it? Never mind! There's always another." He looks at your sleeves. They're wet.
 - *At night:* "Isn't it lovely? You can't even tell it's late."
 - *About the stars:* "Oh, those. We don't look at those. They haven't paid."
 
@@ -551,6 +567,8 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 ### The shivering monk
 
+*He sits by Mab's fire on this branch since 24 December and isn't on `main` yet. Oswin has a line that goes with him: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."*
+
 **To be built,** by the creator's word on 24 December. *Everything below is a draft.* He sits at Mab's fire on the East Road, in three blankets, shivering. He's friendly, a little too quick, and about to change the subject. The monks don't speak. He didn't for four winters, and is catching up.
 
 - **First words:** "Shut the door, would you? ... There isn't one. That's what's wrong with this place."
@@ -576,7 +594,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 - He: "I don't know what I owe you." Mab: "Shift your feet. That'll do it."
 
 **Others about him**
-- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the snow, smiling. So I gave him one. Then I gave him one."
+- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the middle of winter, smiling. So I gave him one. Then I gave him one."
 - Oswin at the fort: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."
 
 **What he never says:** what became of the others, whose lights those are, what is in the forest, or that the pages are his. If he's asked he's suddenly very interested in your tea. *The pages of his memoir come later,* when there are things to find and read.
