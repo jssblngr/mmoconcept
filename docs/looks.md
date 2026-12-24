@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Sixty new faces, five for each body, are in the mirror too: Humans, Halflings, Alder, Knott, Dwarves and Minou. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten are being made, in three kinds. Hair and crests are in the mirror as well, on the painted heads and the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Sixty new faces, five for each body, are in the mirror too: Humans, Halflings, Alder, Knott, Dwarves and Minou. The Dwarf men had two more rounds, which gave Dour his frown and his weather, and the Minou one, which opened their eyes. The Frosk's ten are being made, in three kinds. Hair and crests are in the mirror as well, on the painted heads and the new ones. So are [beards](art/looks/beards/README.md), on the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -26,7 +26,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 | skin | Skin colour, or a Fen's coat colours |
 | hair | Hairstyle, or a Thoom's crest. 0 is the painted hair, or the style a new face comes in |
 | tone | Hair or crest colour |
-| beard | Beard style |
+| beard | Beard style, for the new faces. [The list](art/looks/beards/README.md#the-list) |
 | beard_tone | Beard colour. 0 follows the hair |
 | pattern | A Fen's coat pattern, a Thoom's markings |
 | eyes | Eye colour |
@@ -86,7 +86,7 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 *For whoever draws them:* [Clan Lord's manual](https://deltatao.com/clanlord/manual/what_to_do.html) gives its Thoom wide-set eyes, slack wrinkled green or brown skin and throat sacs, names them for the noise they make, and makes them sailors and scholars. So a new name isn't enough. *Recommended:* a real frog's flat head and wide mouth, eyes on top, smooth damp skin, no snout, and a trade of their own.
 
-**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. All fourteen are built there, eight shared and six for Dwarves, and chosen in the mirror. Not joined yet: small corrections and a tightly curled one are still to come.
+**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. All fourteen are built, joined and [listed](art/looks/beards/README.md), eight shared and six for Dwarves. Small corrections and a tightly curled one are still to come.
 
 **For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". *Recommended:* more hairstyles and things worn in the hair (beads, flowers, combs, scarves, circlets), since hair shows best from the game's camera. **The creator chose to start on that** the same day. A session of its own does, on the branch `claude/looks-womens-hair`. Not breast size: it would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
 
