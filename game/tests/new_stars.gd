@@ -95,7 +95,8 @@ func where():
 					if up>3.5 and up<18.5 and absf(side-Signs.FACES)<27 and Signs.clearness(fposmod(now,1.0)*24,0)>.6:
 						hours += 1/12.0
 				least = minf(least,hours)
-				check(apart(NewStars.way(star),Signs.fixed(k)*Vector3.FORWARD)<42,"near the month's own figure")
+				var middle: Vector3 = Signs.turned(floorf(day)+1).inverse()*(Signs.turned(0)*Signs.fixed(0)*Vector3.FORWARD)
+				check(apart(NewStars.way(star),middle)<36,"near what the usual view shows at midnight")
 			check(least>=1.4,"every one is in the usual view for a while, month %d, night %d: %.1f hours at least" % [k+1,date+1,least])
 
 func crowds():
