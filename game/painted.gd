@@ -16,8 +16,8 @@ const CLIPS := ["Idle","Walk","Run","Hit","Swing","Fall"]
 const CAST := {
 	"human_m": {"title": "Human M", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 	"human_f": {"title": "Human F", "height": 1.76, "gait": [1.236, 2.821, 1.85, 4.6], "hand": 0.92},
-	"elf_m": {"title": "Elf M", "height": 1.88, "gait": [1.318, 3.009, 1.85, 4.6], "hand": 1.00},
-	"elf_f": {"title": "Elf F", "height": 1.84, "gait": [1.290, 2.945, 1.85, 4.6], "hand": 0.95},
+	"elf_m": {"title": "Alder M", "height": 1.88, "gait": [1.318, 3.009, 1.85, 4.6], "hand": 1.00},
+	"elf_f": {"title": "Alder F", "height": 1.84, "gait": [1.290, 2.945, 1.85, 4.6], "hand": 0.95},
 	"dwarf_m": {"title": "Dwarf M", "height": 1.40, "gait": [0.744, 2.376, 1.85, 4.6], "hand": 1.08},
 	"dwarf_f": {"title": "Dwarf F", "height": 1.37, "gait": [0.737, 2.355, 1.85, 4.6], "hand": 0.86},
 	"halfling_m": {"title": "Halfling M", "height": 1.14, "gait": [0.596, 1.905, 1.5, 3.9], "hand": 0.78},

@@ -79,18 +79,19 @@
 			"back": "Oh, the hood’s up again. Are we starting over? I’d like another go at the chin, if we’re starting over. Are you one of us?",
 			"talk": [
 				"Whoever it is, they walk like they’re late for something. Human. I’d put a spoon on it.",
-				"My cousin says there’s work on the islands. My cousin says a lot of things."
+				"My cousin says there’s work on the islands. My cousin says a lot of things.",
+				"Respect your Alders, my gran always told me. I thought she just couldn’t spell."
 			],
 			"asks": {
 				"What are your people like?": "Curious, mostly. We’ll live anywhere and complain about the weather there. Nobody expects anything in particular of us, and that’s the best part."
 			}
 		},
 		"elf": {
-			"one": "an elf",
+			"one": "an Alder",
 			"build": "tall",
 			"name": "Ilen",
 			"title": "Going out to listen",
-			"hello": "You stood in the door and listened before you came in. Hardly anybody does. Turn your head a little. Is that the point of an ear, holding the wool up? Are you an elf?",
+			"hello": "You stood in the door and listened before you came in. Hardly anybody does. Turn your head a little. Is that the point of an ear, holding the wool up? Are you an Alder?",
 			"sure": "I hoped so. I’ve had nobody to be quiet with since the harbour.",
 			"knew": "The barber is forward, on the right. Sit still for her. She talks so that you will.",
 			"again": "You look more like yourself. It suits you.",
@@ -100,7 +101,7 @@
 				"tall": "So that cloak was hiding how tall you were. It must have been tired by evening."
 			},
 			"wish": "I’m sorry it’s back on its peg. If you could only put it on again. I was almost certain I’d heard ears under there, and I’m not often wrong about ears.",
-			"back": "Hood up. Good. I listen better when there’s less to see. Say something, and I’ll tell you if it’s an elf who said it.",
+			"back": "Hood up. Good. I listen better when there’s less to see. Say something, and I’ll tell you if it’s an Alder who said it.",
 			"talk": [
 				"The one in the hood is listening to us. Good evening, one in the hood.",
 				"Hear that? The ship has stopped arguing with the wind."
