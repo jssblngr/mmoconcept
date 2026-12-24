@@ -925,7 +925,7 @@ On his way back to the pier it's the same, the other way round.
 
 *The class session has found that a scholar could learn from things that show only in blue light, and left it to this page to say what they are. All of it is proposed.*
 
-**The answer is in the story every child knows.** "The Moon said nothing. But there was a mark on it that hadn't been there the night before." There are marks *here* too. On stones, under benches, on the backs of things, all over the island. They show only in moonlight that somebody carries, and nobody but a scholar has that. Nobody in the game ever says so, and nobody ever says who makes them. *We don't either: the Moon is a rock.* Somebody will remember the story, one night, and sit down.
+**The answer is in the story every child knows.** "The Moon said nothing. But there was a mark on it that hadn't been there the night before." There are marks *here* too. On stones, under benches, on the backs of things, all over the island. They show only in moonlight that somebody carries: a scholar, or anybody who has had ten lessons with Pip. Whoever sees one gets the line below. *Learning* from them takes somebody who studies with Pip or Seren. Nobody in the game ever says so, and nobody ever says who makes them. *We don't either: the Moon is a rock.* Somebody will remember the story, one night, and sit down.
 
 **What it looks like.** Small cold dots on a stone, joined by hair-thin lines, as if a bit of sky had been pressed there. No word, no name, no sign for a number. **Each of the twelve is drawn just as it stands in the sky,** star for star. The place says what it is, and the shape says where to look for it. That is the whole key to the zodiac, in twelve pieces.
 
