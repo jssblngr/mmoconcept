@@ -61,7 +61,7 @@ def collar(body, p, tris):
     w = np.random.default_rng(0).dirichlet((1, 1, 1), 60)
     s = np.einsum("kc,tcu->tku", w, p[tris]).reshape(-1, 3)
     r = np.hypot(s[:, 0] - x, s[:, 2] - z)
-    top = BODIES[body]["scraps"] + .13
+    top = BODIES[body].get("top") or BODIES[body]["scraps"] + .13
     s, r = s[(r < .16) & (s[:, 1] < top)], r[(r < .16) & (s[:, 1] < top)]
     turn = np.degrees(np.arctan2(s[:, 0] - x, -(s[:, 2] - z)))
     out = np.full((104, 72), .20)                       # 3 mm of height, 5 degrees
@@ -114,8 +114,13 @@ def cut(body):
     gone = agree(p, tris, BODIES[body]["cut"](p[tris].mean(1), colours(pic(body), uv[tris]), head), body)
     if "mended" in BODIES[body]:
         gone |= mended(body, p, tris, uv, BODIES[body]["mended"])
-    if "neck" in BODIES[body]:
-        collar(body, p, tris[~gone])
+    if "join" in BODIES[body]:
+        import face_join
+        face_join.measure_skin(body, p, tris, uv, (weights * (joints == bones.index("Head"))).sum(1), pic(body))
+    elif "neck" in BODIES[body]:
+        flesh = BODIES[body].get("flesh")
+        bare = flesh(p[tris].mean(1), colours(pic(body), uv[tris]), head) if flesh else np.zeros(len(tris), bool)
+        collar(body, p, tris[~gone & ~bare])
     dots(A / "faces" / (body + "_cut.png"), uv[tris].mean(1), gone)
 
 
