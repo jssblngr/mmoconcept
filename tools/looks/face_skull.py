@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from face_bodies import measure, measured
+from face_bodies import BODIES, measure, measured
 
 HERE = Path(__file__).resolve().parent
 TURN, DEEP, NA, NR = .14, .34, 360, 170
@@ -67,7 +67,7 @@ class Skull:
         return (np.interp(az, a, r) - rho) * 100
 
 
-def evened(k):
+def evened(k, swell=None):
     """The same skull with both sides alike, and the one move that brings hair cut for the old one on to it."""
     from scipy.interpolate import LinearNDInterpolator
     from scipy.ndimage import gaussian_filter
@@ -89,9 +89,13 @@ def evened(k):
     near = (at[:, 0] > -200) & (at[:, 0] < 200)
     moved = LinearNDInterpolator(at[near], np.tile(r2[m], 3)[near])(np.c_[az, rho * 1000]).reshape(k.R.shape)
     moved = np.where(np.isfinite(moved), moved, k.R)
-    # Under the hair it may shrink from the bigger side as it likes, and swell a little on the smaller.
+    # Under the hair it may shrink from the bigger side as it likes. At the hairline it may swell a little on the smaller;
+    # deeper in it may not, or the scalp comes through cornrows and locs. ("swell" in BODY: so much everywhere.)
     low = np.minimum(moved, moved[:, ::-1])
-    want = np.minimum((moved + moved[:, ::-1]) / 2, low + .005)
+    deep = np.clip((into.reshape(k.R.shape) + .2) / 1.0, 0, 1)
+    deep = deep * deep * (3 - 2 * deep)
+    more = swell if swell is not None else .003 * (1 - deep) - .0007 * deep
+    want = np.minimum((moved + moved[:, ::-1]) / 2, low + more)
     want = gaussian_filter(want, 2.5, mode=("nearest", "wrap"))
     want = (want + want[:, ::-1]) / 2
     off = (moved - want).ravel()[hair] * 1000
@@ -127,7 +131,7 @@ def read(folder, body, spec):
             r[k] = np.linalg.norm(np.array(hit) - o[k])
     r = r.reshape(NR, NA)
     # Not the ears, nor cloth beside the neck.
-    ear = spec["ear"]
+    ear = spec.get("ear") or BODIES[body]["ear"]        # the hair tools kept the Elves' own ears, and give no place for one
     off = np.zeros(r.shape, bool)
     for side in (-1, 1):
         off |= ((az - side * (ear[0] + 7)) / (27 + 700 * ear[4])) ** 2 + ((rho - ear[1] - .004 + ear[4]) / (.046 * ear[2] ** 2 + ear[4])) ** 2 < 1
@@ -155,6 +159,6 @@ if __name__ == "__main__":
         got = read(folder, body, heads.HEADS[body])
         k = Skull.__new__(Skull)
         k.C, k.R, k.line, k.ear = got["c"], got["r"], got["line"], got["ear"]
-        got["even"], got["move"] = evened(k)
+        got["even"], got["move"] = evened(k, BODIES[body].get("swell"))
         measure(body, **got)
         print(body, "skull", got["r"][0].mean().round(4), "brow", got["r"][40, NA // 2].round(4), "back", got["r"][60, 0].round(4))
