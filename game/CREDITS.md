@@ -218,7 +218,7 @@ triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, fro
 after no real person.
 
 The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
-shape, hide and eyes are drawn by tools/looks/frosk_*.py.
+shape, hide, eyes and crowns are drawn by tools/looks/frosk_*.py.
 
 ## Engine
 

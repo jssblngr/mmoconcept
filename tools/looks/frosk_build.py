@@ -754,11 +754,13 @@ def game(name):
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
     cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(CACHE / name / "parts.png"), -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     was = json.loads((CACHE / name / "was.json").read_text())
-    from frosk_crest import fit
+    from frosk_crown import fit
     comes = dict(who.get("comes", {}))
     for field, key, mine in (("skin", "hides", "hide"), ("pattern", "hide_patterns", "pattern"), ("mark", "markings", "mark"), ("eyes", "eyes", "eyes"), ("tone", "crests", "tone")):
         if who.get(mine):
             comes[field] = entry(key, who[mine]) + 1
+    if who.get("crown"):            # a woman's, by its number in frosk_crown.py
+        comes["hair"] = who["crown"]
     known(name, dict(was, comes=comes, hang=fit(F, body, body_of(name)).round(5).ravel().tolist()))
     say("%d triangles in all, %d of them skin" % (len(f), len(FF[0])))
 

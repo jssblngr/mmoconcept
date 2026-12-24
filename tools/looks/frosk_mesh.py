@@ -334,6 +334,12 @@ def lay(F, turns=6):
         d = np.linalg.norm(c - (c @ w)[:, None] * w, axis=1)
         k = np.clip(1 - d / wide, 0, 1) ** 1.25 * (np.linalg.norm(c, axis=1) < wide * 2.2) * free
         p = p + way * k[:, None]
+    for line, way, wide in F.d.get("brows", []):              # a heavy blunt ridge: the skin along a line lifted, with no point to it
+        line, d = np.array(line, float), np.full(len(p), 1e3)
+        for a, b in zip(line, line[1:]):
+            h = np.clip(((p - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+            d = np.minimum(d, np.linalg.norm(p - a - h[:, None] * (b - a), axis=1))
+        p = p + np.array(way, float) * (np.maximum(1 - (d / wide) ** 2, 0) ** 1.6 * free)[:, None]
     return turned_in(F, p)
 
 

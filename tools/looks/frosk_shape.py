@@ -32,6 +32,7 @@ def soft(a, b, k):
 # blunt it is from the side; cheek: how square the head is from the front (1 is round).
 # mouth: corner is where it ends (z), arch how far it turns up there, sag how far it dips before that, peak a lift in the middle.
 # horns: soft points of skin over the eye, drawn out of the finished lid (frosk_mesh.py): from where, how far and which way, how wide.
+# brows: the same without a point, along a line. The women's horns are pieces of their own (frosk_crown.py).
 # eye: r its size, lid the thickness of its skin, out and up which way it stands, gaze where it looks, wide how far the lids open,
 # high and low how far each lid comes over it (degrees), tilt: above 0 the upper lid hangs lower ahead (stern), below 0 behind (kind).
 BASE = dict(wide=11.0, long=11.0, back=8.2, middle=-1.5, high=6.0, tip=3.7, deep=4.6, chin=2.9, blunt=2.2, lips=3.2, cheek=1.35, round=2.1,
@@ -224,11 +225,11 @@ def vary(base, **own):
     """One person's form from their kind's: what is a dict changes only what it names, "also" is added to its ridges and swellings."""
     d = dict(base)
     for k, v in own.items():
-        if isinstance(v, dict):
-            d[k] = {**d.get(k, {}), **v}
-        elif k == "also":                           # ridges and swellings on top of the kind's own
+        if k == "also":                             # ridges and swellings on top of the kind's own
             for one in v:
                 d[one] = list(d.get(one, [])) + list(v[one])
+        elif isinstance(v, dict):
+            d[k] = {**d.get(k, {}), **v}
         else:
             d[k] = v
     return d

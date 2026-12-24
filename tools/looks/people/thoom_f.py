@@ -59,10 +59,10 @@ PEOPLE = {
     # Used to being waited for.
     3: dict(who="A horned frog, past 60", form=vary(vary(HORNED, **HER), wide=13.6, long=10.2, high=7.4, deep=5.2, drum=dict(r=0), mouth=dict(arch=-.9, sag=.15, peak=.45),
                                              eye=dict(high=30, low=8, tilt=5, gaze=(30, -4))),
-            age=.65, smile=.1, seed=3, bumps=.7, size=1.4, hide="Salamander", pattern="Blotches", eyes="Pearl", comes={}),
+            age=.65, smile=.1, seed=3, bumps=.7, size=1.4, hide="Salamander", pattern="Blotches", eyes="Pearl", crown=32, comes={}),
     # Ready to be cross with you, and to share her dinner.
     4: dict(who="A horned frog, about 28", form=vary(vary(HORNED, **HER), wide=14.6, long=9.2, deep=5.8, drum=dict(r=0), eye=dict(r=3.3, high=5, low=14, tilt=-9, gaze=(28, 4))),
-            age=.2, smile=0, seed=4, bumps=1.0, size=1.6, flecks=.55, hide="Poppy", pattern="Plain", eyes="Gold", comes={}),
+            age=.2, smile=0, seed=4, bumps=1.0, size=1.6, flecks=.55, hide="Poppy", pattern="Plain", eyes="Gold", crown=34, comes={}),
     # Has seen it all and slept through some of it.
     5: dict(who="A bullfrog, past 70", form=vary(vary(BULL, **HER), wide=12.6, high=5.5, deep=5.6, drum=dict(r=1.6), mouth=dict(arch=2.4, sag=.15, peak=-.55),
                                              eye=dict(high=34, low=22, tilt=-7, lid=.85, gaze=(28, -4))), age=.85, smile=.9, seed=5,

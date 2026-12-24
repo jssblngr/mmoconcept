@@ -61,12 +61,12 @@ PEOPLE = {
             hide="Duckweed", pattern="Stripe", mark="Bark", eyes="Gold", comes={}),
     # So old that the green has gone out of him.
     4: dict(who="A common frog, past 90", form=vary(vary(COMMON, **HIM), wide=10.8, long=11.2, high=5.4, deep=4.4, drum=dict(r=2.4), mouth=dict(arch=1.0, sag=.35, peak=-.10),
-                                             eye=dict(high=33, low=16, tilt=-12, lid=.90, r=3.3, gaze=(30, -5)), also=dict(grow=[((8.2, 3.4, -4.6), (2.4, 2.4, 2.6), -.7), ((3.4, 6.0, -1.0), (1.4, 1.2, 3.4), .35)])),
+                                             eye=dict(high=33, low=16, tilt=-12, lid=.90, r=3.3, gaze=(30, -5))),
             age=1.0, smile=.3, seed=14, level=.84, hide="Chalk", pattern="Plain", eyes="Amber",
             scars=[((-3.4, 5.6, 7.6), (-6.6, 3.4, 6.6), .13), ((-4.6, 5.2, 7.4), (-5.6, 3.2, 7.4), .10), ((5.4, 6.4, -4.4), (8.2, 4.4, -5.6), .14)], comes={}),
     # As broad as a door, and as talkative.
     5: dict(who="A horned frog, about 45", form=vary(vary(HORNED, **HIM), drum=dict(r=1.9, at=(1.2, -5.6)), eye=dict(high=22, low=14, tilt=9, gaze=(32, -2)),
                                              # No points: two heavy blunt brows.
-                                             also=dict(bars=[([(4.0, 9.7, 4.7), (6.4, 11.3, 3.9), (9.0, 11.3, 2.5), (10.9, 9.3, .2)], (.70, 1.20, 1.20, .60), .9)])),
+                                             brows=[([(3.9, 8.8, 3.6), (5.9, 10.9, 2.4), (8.6, 11.2, 1.0), (10.4, 9.8, -.6)], (.45, 1.15, .75), 2.6)]),
             age=.45, smile=0, seed=15, bumps=1.0, size=1.7, hide="Newt", pattern="Blotches", eyes="Lime", comes={}),
 }
