@@ -1094,7 +1094,13 @@ The plan, open to change:
 - **The body and the cart are made when somebody comes near** and put away again.
 - **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
 - **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
-- **If no Healer comes** (proposal): he lies there until the next dawn. Then he is on the road again by the clock, and has his own account of what happened. All that is kept meanwhile is where and when he fell.
+- **If no Healer comes, he stays there.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?"
+  - All that is kept is where and when he fell, in the server's save, so that a restart doesn't raise him. The price is worked out from that and the clock when somebody asks for it. It costs nothing meanwhile.
+  - **Fort Rostock has no shop yet.** It needs one first. Proposal: Oswin, who already counts what comes in, sells rations, arrows, stakes and bandages, which [the trade page](crafting/trade.md) already gives the fort.
+  - Proposals for the numbers: a step dearer each day of the world, up to double. Prices come down when his cart next reaches the fort, not when he is raised. Only what the fort sells gets dearer, never what anybody is paid, so that nobody gains by leaving him there.
+  - Proposal: he doesn't get harder to raise. A traveller's fall deepens by 4 a minute up to 60, against 14 that a new Healer can reach, so after a quarter of an hour no new Healer could help him.
+  - Proposal: people along the road say that he hasn't come by, each what they know, so that a Healer can work out where to look.
+  - In solo play there may be no Healer at all. Proposal: there, and only there, he is up again at dawn.
 - **Who he is** (proposal, waiting for the creator): Barrow, a Knott who thinks the goods are passengers and the cart a coach. The lore page on `claude/lore` has his lines. For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
 - **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
 
