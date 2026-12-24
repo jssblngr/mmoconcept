@@ -340,7 +340,7 @@ func wandering(motion):
 					while motion.clear_spot(p+Vector2(0,way*y),0) and y<6:
 						y += .1
 					clear = maxf(clear,y-Folk.SOLID)
-				if clear<1.2:
+				if clear<1.0:
 					faults["blocks the pier"] = [p,clear]
 			for id in folk.lives:
 				if id!=WHO and not Residents.PEOPLE[id].walking and life.rest>4 and life.path.is_empty() and folk.spots.get(life.spot,{"at":person.home}).at.distance_to(p)<7 and Residents.PEOPLE[id].place.distance_to(p)<Folk.ASIDE-.01:

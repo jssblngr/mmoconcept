@@ -171,7 +171,7 @@
 		],
 		"tibb": [
 			{"from": 0, "at": ["home", "mayor’s birch", "by the notice board", "stars by the house", "stars by the birch", "stars on the path"], "linger": [15, 160], "stray": 2},
-			{"from": 5.5, "at": ["home", "mayor’s hedge", "mayor’s birch", "by the notice board", "north path", "west of the green", "south of the green", "under the spruce", "east ring", "Bram’s road", "south road", "cottage lane", "west road", "bay bench", "the good board", "pier rail", "pier steps", "north sand", "by the rocks", "south sand", "far south sand"], "linger": [5, 95], "stray": 4},
+			{"from": 5.5, "at": ["home", "mayor’s hedge", "mayor’s birch", "by the notice board", "north path", "west of the green", "south of the green", "under the spruce", "east ring", "Bram’s road", "south road", "cottage lane", "west road", "bay bench", "the good board", "pier rail", "pier steps", "north sand", "by the rocks", "the good board", "pier rail", "south sand", "far south sand"], "linger": [5, 95], "stray": 4},
 			{"from": 19.5, "at": ["home", "mayor’s hedge", "mayor’s birch", "by the notice board", "north path", "west of the green", "under the spruce", "south of the green", "east ring"], "linger": [6, 110], "stray": 3},
 			{"from": 21.5, "at": ["home", "mayor’s birch", "by the notice board", "stars by the house", "stars by the birch", "stars on the path"], "linger": [15, 160], "stray": 2}
 		],
