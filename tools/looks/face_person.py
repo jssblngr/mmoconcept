@@ -22,15 +22,17 @@ def person(who, sex, kind, shape, mood, push=(), lines=(), **more):
     return dict(who=who, sex=sex, shape={**kind, **shape}, mood=mood, push=list(push), lines=list(lines), **more)
 
 
-def by_colour(neck, brow, throat, tails=9, locks=9):
+def by_colour(neck, brow, throat, tails=9, locks=9, cloth=None):
     """A cut (face_cut.py) for a neck that touches its collar: below the brow line skin, hair and kerchief are told from
-    wool and linen by their colour. Above it there is no cloth. tails: how far down a kerchief hangs outside the cloak.
-    locks: above here, dark is hair and not a fold."""
+    wool and linen by their colour. Above it there is no cloth. tails: how far down a kerchief (or a knot of hair) hangs outside the cloak.
+    locks: above here, dark is hair and not a fold. cloth: which colours are cloth, of (red, green, blue), if not
+    ochre, olive or linen."""
     def rule(c, tint, head):
         r, g, b = tint.T
-        cloth = ((g / r > .725) | (b / r < .36) & (r > .22)) & ~((c[:, 1] > locks) & (r < .32))
+        wool = cloth(r, g, b) if cloth else (g / r > .725) | (b / r < .36) & (r > .22)
+        wool = wool & ~((c[:, 1] > locks) & (r < .32))
         near = np.hypot(c[:, 0] - .02, c[:, 2] - .02) < .10
-        red = (g / r < .60) & (r > .16) & (c[:, 1] > tails) & (c[:, 2] > .085)
+        red = (~wool if cloth else (g / r < .60) & (r > .16)) & (c[:, 1] > tails) & (c[:, 2] > .085)
         inner = np.hypot(c[:, 0] - neck[0], c[:, 2] - neck[1]) < neck[2]          # a lid of cloth across the neck
-        return (c[:, 1] > brow) | (c[:, 1] > throat) & (near & ~cloth | inner) | red
+        return (c[:, 1] > brow) | (c[:, 1] > throat) & (near & ~wool | inner) | red
     return rule
