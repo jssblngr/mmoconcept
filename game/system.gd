@@ -25,17 +25,17 @@ const COLUMNS := [
 			["Click someone","Speak to them"],
 			["E","Speak, gather, work or rest"],
 			["Esc","Close or stop. Then this"],
-			["5","Mend yourself, as a Healer"],
+			["1 – 6","Your bar. Shift: other hand"],
 			["1 – 9","Choose, in a conversation"],
 			["F","Your torch. Shift: other hand"],
 			["Right click","Hold to turn, or aim a bow"],
 			["Space","The same"],
 			["Q","Take up your bow, or not"],
-			["B","Where am I?"],
 		]],
 		["Windows",[
 			["C","Character"],
 			["I","Satchel"],
+			["A","Abilities, and your bar"],
 			["L","Ledger"],
 			["M","Map"],
 			["O","Travelers","online"],
@@ -50,6 +50,7 @@ const COLUMNS := [
 	],
 	[
 		["View and sound",[
+			["B","Where am I?"],
 			["V","Camera angle"],
 			["Scroll, +, −","Zoom"],
 			["F11","Full screen"],

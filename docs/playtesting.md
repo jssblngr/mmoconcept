@@ -2078,3 +2078,24 @@ Linux, Godot 4.7.2, 22 December 2026.
 **Looked at in rendered stills:** all fifteen from the side and both quarters with empty hands, three of them with sword, torch, moonstone and bow, and a film at the game's camera angle.
 
 **Needs the Mac.** How it looks in motion at the usual distance, and in a fight.
+
+## The bar and the Abilities page
+
+**Change.** Six places on 1 to 6 and a page to arrange them. No change to the protocol, saves, the version or any rule. [Status](project-status.md#the-bar-on-1-to-6-and-the-abilities-page--24-december) · [The spec](abilities.md).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | Checks |
+| --- | --- |
+| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
+| `tests/bar.gd`, with a display | The same, dropping things with a real pointer (`xvfb-run`). Headless there is none, so there the drop is handed to the bar. |
+| `tools/shared.sh` | A Healer mends with 5 and Mara puts her bow away with 4, both through the bar and answered by a real server. |
+| `tests/identity.gd`, `system.gd`, `satchel.gd`, `atlas.gd` | Changed where they pressed the old buttons or counted pages. |
+
+**0 failures on the finished change:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, accounts, sharing and select, with `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it.
+
+**`tests/hands.gd` fails twice, with and without this change:** "with a busy snapshot it is one datagram (1399 bytes)" and "the page has its example". Not looked into.
+
+Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
+
+**Not tested.** A Mac, a trackpad, and a keyboard where the numbers need Shift.

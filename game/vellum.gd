@@ -1,6 +1,7 @@
 extends Control
 
 const Wardrobe = preload("res://wardrobe.gd")
+const Deeds = preload("res://abilities.gd")
 const GOLD := Color("d6ae64")
 const PAPER := Color("fff1cc")
 const INK := Color("10201efa")
@@ -72,6 +73,7 @@ const PICTURES := {
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
 	"map":"hud/map","satchel":"hud/satchel","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
+	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
 }
@@ -119,6 +121,32 @@ func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 			sketch(id,center)
 	elif Wardrobe.BAGS.has(id):
 		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
+
+# Something from abilities.gd, for a hand or to do.
+func emblem(id: String,center: Vector2,across: float,fade:=1.0):
+	var about: Dictionary = Deeds.ALL[Deeds.plain(id)]
+	var tint := Color(Color(about.tint),fade)
+	if about.picture=="bow":
+		draw_bow(center,across,tint)
+	else:
+		glyph(about.picture,center,across,tint)
+
+# The icon library has no bow, so this one is drawn: a limb, its string and an
+# arrow across it, leaning as the sword does.
+func draw_bow(center: Vector2,across: float,tint: Color):
+	var away := Vector2(1,-1).normalized()
+	var hub := center-away*across*.30
+	var ends := [hub+away.rotated(-1.15)*across*.62,hub+away.rotated(1.15)*across*.62]
+	var tail := center-away*across*.52
+	var tip := center+away*across*.56
+	for pass_ in 2:
+		var ink := Color(0,0,0,.55*tint.a) if pass_==0 else tint
+		var more := 2.0 if pass_==0 else 0.0
+		draw_arc(hub,across*.62,away.angle()-1.15,away.angle()+1.15,20,ink,across*.10+more,true)
+		draw_line(ends[0],ends[1],ink,across*.035+more,true)
+		draw_line(tail,tip,ink,across*.06+more,true)
+		var barb := across*.17
+		draw_colored_polygon([tip+away*barb*.6,tip-away*barb*.7+away.orthogonal()*barb*.75,tip-away*barb*.7-away.orthogonal()*barb*.75],ink)
 
 const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
 

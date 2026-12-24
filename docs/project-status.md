@@ -2,6 +2,30 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## The bar on 1 to 6 and the Abilities page · 24 December
+
+**Creator direction.** "Should be able to hotkey items to swap them. That way I can quickly equip a torch or a sword or my solar ember as needed without taking my mouse away from movement." Some of today's actions go to an actions or abilities pane, to make way for others.
+
+![A Healer's bar, with a torch in the right hand and the moonstone in the left](art/interface/bar.jpg)
+
+- **Six places on 1 to 6:** sword, torch, moonstone, bow, mend yourself, and one to spare. Press for what you want in your hand, and whatever is in the way goes away.
+- **Each thing has its own hand.** Shift and the number for the other. The bar shows an L or an R for what you hold.
+- **An Abilities page (A)** lists what you have. Drag from it to the bar, or point and press a number.
+- **The two buttons under the Spirit bar are gone.** Mending is still on 5. F, Q, P and B still work.
+- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. Somebody with this can play with anybody on 0.61.0. The bar is kept on your computer.
+
+**On the branch `claude/peaceful-dirac-sbgfq6`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. The ember of 0.62 isn't in it yet, so it says moonstone.
+
+**Mac playtest route (about 5 minutes, solo).**
+1. In GitHub Desktop fetch, choose the branch `claude/peaceful-dirac-sbgfq6` and pull. Press **F5**.
+2. Run about and press **2**, **1**, **2**, **Shift+2**, **1** without stopping. Borrow Linnet's bow and go between **4**, **1** and **2**.
+3. As a Healer, press **3**, **2**, **1**, get hurt, and press **5**.
+4. Press **A**. Drag things about with the trackpad, then point and press numbers. Drag one off. Quit and start again. Is it as you left it?
+
+*To judge:* does each key put the thing in the hand you expected? Is the bar in the way when you run south? Can you see what's in your hands at a glance? Can your left hand find 5 and 6 without looking?
+
+[The rules, and what comes next](abilities.md) · [Checks](playtesting.md#the-bar-and-the-abilities-page)
+
 ## Running arms · 24 December
 
 **Creator direction.** "When running, with almost all races - they have a bug where their forearm and wrist point down. We need to straighten that to make it look more natural." Shown three ways to treat the sword hand: "same fix as the empty hand looks better".

@@ -175,7 +175,7 @@ func page():
 	await process_frame
 	var panel = scene.panel
 	var atlas = panel.atlas
-	check(panel.tabs()==["character","satchel","ledger","map"] and scene.dock.pages()==panel.tabs()+["system"],"a button and a tab for it")
+	check(panel.tabs()==["character","satchel","abilities","ledger","map"] and scene.dock.pages()==panel.tabs()+["system"],"a button and a tab for it")
 	scene.following = true
 	key(scene,KEY_M)
 	await process_frame

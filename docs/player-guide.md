@@ -61,12 +61,13 @@ Playing together
 | E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
+| 1 to 6 | Your bar: sword, torch, moonstone, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
-| 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
@@ -95,6 +96,17 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 
 - **In a conversation,** click to stop and stay. If you run on instead, it closes by itself after a few steps. Clicking on somebody stops you and speaks to them.
 - **With the pointer on an open page or a conversation,** you keep going the way you were. Move it off and it steers again. The map is the exception: the pointer steers over it too.
+
+### Your bar
+
+The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
+
+- **Which hand.** The sword is always in the right, a moonstone in the left, and a bow takes both. A torch goes in the left, or in the right if a moonstone has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **What you hold is lit,** with an L or an R for the hand.
+- **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
+- **In a conversation** the numbers choose an answer, and the bar is away.
+
+It is kept on your computer, for each traveler by themselves.
 
 **System** (Esc, or the cog at the lower right) has three pages. **Settings** holds sound, volume, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. **Graphics** is described below. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
 
