@@ -65,7 +65,7 @@ PEOPLE = {
         [((3.6, -2.8, .7), 1.5, (.08, .15, .18)), ((5.0, -7.8, -1.8), 2.0, (.15, -.05, 0))],
         [([(4.7, -.2), (5.3, -.8), (5.6, -1.5)], .015, .09)],
         people={"caucasian": .5, "asian": .3, "african": .2}, age=.25, muscle=.8, weight=.5, drop=.1200, shut=.05, folds="firm", deep=1.2,
-        skin=dict(base=(.77, .50, .335), like="human_m_3", blush=.9, brow=(.76, .50, .345), hair=(.15, .11, .09), scalp=.06, stubble=(.17, .13, .11), crease=(.68, .48, .40), upper=(.63, .35, .28), lower=(.70, .41, .33), wet=(.70, .36, .30), mottle=.05),
+        skin=dict(base=(.77, .50, .335), jaw=(0.747, 0.477, 0.318), like="human_m_3", blush=.9, brow=(.76, .50, .345), hair=(.15, .11, .09), scalp=.06, stubble=(.17, .13, .11), crease=(.68, .48, .40), upper=(.63, .35, .28), lower=(.70, .41, .33), wet=(.70, .36, .30), mottle=.05),
         brows=dict(like="human_m_2", col=(.085, .06, .05), n=1300, thick=1.1, up=-.05, soft=.6, long=.65), lashes=1.3,
         lash=(.06, .04, .035), iris=((.14, .09, .05), (0.36, 0.24, 0.13)), white=(0.77, 0.70, 0.62), glint=-.07, bright=.45, warm=ZO, own=dict(style=20, tint="45362a")),
     # Barely twenty, from the cold north: wind-red and freckled, arms like a smith, and laughing already.
@@ -78,7 +78,7 @@ PEOPLE = {
         {"mouth-corner-puller": .85, "eyebrows-{}-up": .15, "eye-{}-slit": .08},
         [((3.6, -2.9, .7), 1.7, (.10, .20, .28)), ((5.0, -7.8, -1.8), 2.0, (.10, -.05, 0))],
         people={"caucasian": 1.0}, age=.0, muscle=.8, weight=.6, drop=.1180, shut=.05, folds="young", deep=1.4,
-        skin=dict(base=(.86, .64, .52), like="human_m_3", blush=1.15, brow=(.86, .645, .525), hair=(.52, .25, .12), scalp=.06, stubble=(.60, .36, .23), crease=(.74, .54, .47), upper=(.70, .39, .35), lower=(.77, .46, .41), wet=(.75, .41, .38), mottle=.055),
+        skin=dict(base=(.86, .64, .52), jaw=(0.834, 0.611, 0.494), like="human_m_3", blush=1.15, brow=(.86, .645, .525), hair=(.52, .25, .12), scalp=.06, stubble=(.60, .36, .23), crease=(.74, .54, .47), upper=(.70, .39, .35), lower=(.77, .46, .41), wet=(.75, .41, .38), mottle=.055),
         freckles=.8, brows=dict(like="human_m_2", col=(.38, .20, .11), vary=.06, n=1000, thick=1.05, up=.05, soft=.45, long=.65), lashes=1.3,
         lash=(.26, .14, .08), iris=((.15, .20, .15), (0.43, 0.50, 0.38)), white=(0.80, 0.76, 0.70), glint=-.05, bright=.535, warm=WARM["fair"], own=dict(style=13, tint="8a4a24")),
     # Of African forebears, about forty-five: long cheekbones, a level brow, used to being listened to.
@@ -92,7 +92,7 @@ PEOPLE = {
         [((3.7, -2.4, .6), 1.5, (.08, .14, .2)), ((0, 1.6, 2.4), 1.6, (0, -.08, .10))],
         [([(4.7, -.2), (5.3, -.8), (5.6, -1.6)], .018, .09), ([(.75, .9), (.62, 1.5), (.70, 2.2)], .04, .13)],
         people={"african": 1.0}, age=.3, muscle=.75, weight=.42, drop=.1205, shut=.045, folds="firm", deep=1.6, dusk=True, moles=True,
-        skin=dict(base=(.40, .245, .163), like="human_m_1", hair=(.09, .07, .06), scalp=.06, stubble=(.11, .08, .07), mottle=.055, upper=(.33, .17, .14), lower=(.45, .24, .20), wet=(.50, .26, .22)),
+        skin=dict(base=(.40, .245, .163), jaw=(0.388, 0.234, 0.155), like="human_m_1", hair=(.09, .07, .06), scalp=.06, stubble=(.11, .08, .07), mottle=.055, upper=(.33, .17, .14), lower=(.45, .24, .20), wet=(.50, .26, .22)),
         brows=dict(like="human_m_1", n=950, thick=.8, up=.0, soft=.5), lashes=1.3,
         lash=(.045, .03, .025), iris=((.13, .065, .035), (0.33, 0.17, 0.09)), white=(0.74, 0.66, 0.58), glint=-.07, bright=.345, warm=WARM["dark"], own=dict(style=14, tint="2a211d")),
     # A grandmother from the islands, close on seventy: raised nine children and could still lift any of them.
@@ -105,7 +105,7 @@ PEOPLE = {
         {"mouth-corner-puller": .85, "eye-{}-slit": .20, "eyebrows-{}-inner-up": .15},
         [((3.7, -2.7, .6), 1.7, (.12, .22, .30)), ((5.0, -8.0, -1.8), 2.0, (.10, -.1, 0))],
         people={"asian": .45, "african": .35, "caucasian": .2}, age=.9, muscle=.6, weight=.75, drop=.1190, shut=.055, folds="old", deep=.75, spots=.45, hoary=True,
-        skin=dict(base=(.60, .40, .275), like="human_m_2", blush=.7, brow=(.60, .40, .28), hair=(.80, .78, .74), scalp=.06, stubble=(.82, .80, .77), crease=(.64, .47, .40), upper=(.45, .25, .21), lower=(.53, .31, .26), wet=(.56, .30, .26), mottle=.065),
+        skin=dict(base=(.60, .40, .275), jaw=(0.582, 0.382, 0.261), like="human_m_2", blush=.7, brow=(.60, .40, .28), hair=(.80, .78, .74), scalp=.06, stubble=(.82, .80, .77), crease=(.64, .47, .40), upper=(.45, .25, .21), lower=(.53, .31, .26), wet=(.56, .30, .26), mottle=.065),
         brows=dict(like="human_m_2", col=(.42, .38, .34), vary=.12, n=700, thick=.85, up=.05, soft=.3, long=.7), lashes=.8,
         lash=(.12, .08, .07), iris=((.12, .07, .04), (0.31, 0.19, 0.11)), white=(0.75, 0.68, 0.60), glint=-.12, bright=.425, warm=WARM["brown"], own=dict(style=15, tint="aca79e")),
     # East Asian, about thirty: a wrestler with a nose that has been set by an amateur, and an opinion about you.
@@ -118,7 +118,7 @@ PEOPLE = {
         {"mouth-corner-puller": .45, "eye-{}-slit": .18, "eyebrows-left-up": .4, "eyebrows-right-down": .2},
         [((4.6, -2.0, .3), 1.4, (.12, .08, .2)), ((5.0, -7.8, -1.8), 2.0, (.12, -.05, 0))],
         people={"asian": 1.0}, age=.08, muscle=.85, weight=.5, drop=.1190, shut=.07, folds="firm", deep=1.1,
-        skin=dict(base=(.80, .59, .435), like="human_m_2", blush=.8, brow=(.80, .59, .44), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), mottle=.05),
+        skin=dict(base=(.80, .59, .435), jaw=(0.776, 0.563, 0.413), like="human_m_2", blush=.8, brow=(.80, .59, .44), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), mottle=.05),
         brows=dict(like="human_m_2", col=(.075, .055, .05), n=950, thick=.9, up=.0, soft=.5, long=.65), lashes=1.2,
         lash=(.055, .04, .035), iris=((.13, .075, .045), (0.32, 0.19, 0.11)), white=(0.78, 0.72, 0.65), glint=-.06, bright=.485, warm=WARM["tan"], own=dict(style=1, tint="1d1714")),
 }
