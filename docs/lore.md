@@ -634,8 +634,35 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 ### If he falls
 
 - **Raised by a healer:** "Is everybody all right? ... Not me. Them." · "Who was driving?" · "I saw the ground. I was against it." · And always: "You ride free now. Mind the barrel."
-- **If nobody came,** at dawn, back on the road: "I overslept. There are thirty-one of them, and nobody woke me."
+- **Raised after a long time:** "Is it tomorrow? There are thirty-one of them, and nobody woke me." · "I closed my eyes at the bend. They let me sleep. They are very considerate."
+- **Nobody raises him by himself.** The creator: "I'd say let him lie there until someone heals him. And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?"
 - He never thinks of his own hurts. *He costs a healer nothing to like.*
+
+### When he doesn't come
+
+*Proposals.* Nobody knows where he is. Each knows only whether he's been by, and that is enough to work out which stretch of the road he's lying on.
+
+| From west to east | He's been by today | He hasn't |
+| --- | --- | --- |
+| **Chum,** on the pier | "He's off. By order of me. I waved." | "Still here. He's seating somebody." |
+| **Wenna** | "He went by. Wheels and all. He asked me to keep my voice down." | "No wheels today. I've written it down." |
+| **Mab** | "He's had his tea. So has the ham. He'll be east of here." | "That's his cup, going cold. He'd never walk past a cup. So he's not got this far." |
+| **Tolliver** | "He came through. He is on the far side." | "Nobody has told me how many. I do not like it." |
+| **Rook,** at the fort's gate | "He's in. Mind the coach. Cart. Mind the cart." | "No coach yet. And I've just heard myself say coach." |
+
+On his way back to the pier it's the same, the other way round.
+
+**Oswin, and his prices**
+- *The first day:* "It's a bit more today. There's a bit less of it."
+- *Then:* "More again. I've been counting the same four things since breakfast."
+- *Then:* "It isn't the price that's gone up. It's everything else that's gone down."
+- *As high as it goes:* "That's the most I can ask. I've run out of chalk."
+- *When he's back:* "He's here! Old prices! Take the good rope. No. Not the good rope."
+
+**Three things to settle in the build**
+- *Whoever plays without a healer must not be stuck.* Proposed: find out where he lies and tell **Hesk,** under the broken arch, who reaches the deeply fallen. By the next dawn he's back on the road. So everybody can help, a healer at once and the others by legwork.
+- *Any healer should be able to raise him,* also a new one, however long he's been lying there. His fall doesn't get deeper: "He's only resting," as he'd say himself.
+- *The prices stop climbing* after a few days, and what somebody needs to get home, such as bandages, climbs least.
 
 **What to take care of.** He isn't stupid, and nobody tells him he's wrong. Those who know him answer as if it were a coach. *The number of passengers should be the same all along the road* and change from day to day, so that a sharp ear notices when Oswin's count doesn't match.
 
