@@ -7,6 +7,7 @@ extends SceneTree
 # can, so they move with the world.
 # From game/:
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s audio/trace.gd
+# With -- ice at the end, only the lake that breaks up (half a minute).
 # A first pass confirms that without the force flag a headless run removes
 # the soundscape, as the dedicated server and the test suites rely on.
 
@@ -80,6 +81,38 @@ func arrive(goal: Vector2,where: String):
 
 func since(mark: int) -> Array:
 	return sound.trace.filter(func(t): return t[0]>mark).map(func(t): return t[1])
+
+# A frozen lake that breaks up (0.59, weather.gd), out on it and on an island.
+func breaking():
+	scene.clock.running = false
+	scene.weather.start(scene.clock,[])
+	for place in [Vector2(5300,6250),Vector2(5467,6206)]:
+		var isle: bool = place.x>5400
+		scene.motion.ensure_at(place)
+		scene.motion.point = place
+		scene.motion.crossed = true
+		scene.forecast.break_up()
+		scene.fight.player.health = scene.fight.player.vitality
+		idle(90)
+		scene.motion.creaking = 0
+		var mark: int = sound.frame
+		var counts := []
+		var parts := [48,75,12]
+		for part in 3:
+			for s in parts[part]:
+				scene.clock.skip(1.0/250.0)
+				scene.weathered()
+				idle(60)
+				if s%20==0:
+					await process_frame
+			var heard := since(mark)
+			mark = sound.frame
+			counts.append(["ice_groan","ice_crack","ice_break"].map(func(id): return heard.count(id)))
+		var where := "on an island" if isle else "out on the ice"
+		print("a lake breaking up, ",where,": groans, cracks and the end, by turns ",counts)
+		check(counts[0][0]>=3 and counts[0][1]==0,"it groans at first, "+where)
+		check(counts[1][1]>=15 and counts[1][2]==0,"then it cracks")
+		check(counts[2][2]==(0 if isle else 1) and counts[2][1]<=8,"and then it is over")
 
 # How loud a sound is at the traveller's ear, as the engine works it out.
 func loudness(t: Array,ear: Vector3) -> float:
@@ -158,10 +191,17 @@ func run():
 	check(not sound.library.is_empty(),"manifest and streams load (%d sounds)"%sound.library.size())
 	for id in ["bed_country","bed_coast","bed_town","bird","step_grass","step_stone","step_wood","swing","miss","strike","hit",
 			"glance","fall","rat_hurt","rat_die","bristle_stir","bristle_bite","bristle_die","bear_growl","bear_die","care","raise","lesson",
-			"ui_satchel","ui_ledger_open","ui_ledger_close","ui_page","town_hammer","town_creak"]:
+			"ui_satchel","ui_ledger_open","ui_ledger_close","ui_page","town_hammer","town_creak",
+			"bed_rain","bed_blow","step_snow","ice_groan","ice_crack","ice_break"]:
 		check(sound.library.has(id),"library has "+id)
 	check(sound.library.bed_country.streams[0].loop and not sound.library.swing.streams[0].loop,"loop flags applied")
 	var map = scene.motion.map
+	if "ice" in OS.get_cmdline_user_args():
+		await breaking()
+		print("Trace failures ",failures)
+		scene.free()
+		quit(failures)
+		return
 
 	# Every creature kind has a voice entry, and every voice is in the library.
 	var kinds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/creatures.json")).creatures
@@ -468,6 +508,7 @@ func run():
 	print("a minute in the meadow: ",heard.count("bird")," birds")
 	check(heard.count("bird")>=1 and heard.count("bird")<=14 and heard.count("town_hammer")==0,"sparse birds in the fields")
 	check(sound.beds.bed_coast.gain<.01 and sound.beds.bed_country.gain>.95,"the beds have settled on open country")
+	await breaking()
 	print("Trace failures ",failures)
 	scene.free()
 	quit(failures)

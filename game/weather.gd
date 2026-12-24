@@ -71,6 +71,7 @@ var fall := 0.0                      # how hard it rains or snows, 0 to 1
 var warmth := 18.0                   # degrees by the shore at Pebblewick
 var wind := Vector2(2,0)             # where it blows to, metres a second. Only looks.
 var wet := 0.0                       # how wet the ground is
+var thunder := 0.0                   # how much lightning there is, 0 to 1 (thunder.gd)
 var snow := none()                   # centimetres lying
 var drifts := none()                 # centimetres lying on a frozen lake
 var ice := none()                    # centimetres of ice along a lake's shore
@@ -123,14 +124,19 @@ const HISSES := "Your torch hisses in the rain and won’t catch. Try again, or 
 # land they manage alone. Further out, and for those who were not in the world
 # when it went, it is nobody's business to explain who brought them in.
 const THAWED := "The ice gives way. You scramble ashore, cold and dripping."
+const CHILLED := "The dark water takes you. Something unseen drags you ashore, half frozen."
 const SAVED := "The dark water takes you. Something unseen carries you ashore, soaked to the skin."
 const WASHED_UP := "The ice melted while you were away. You wake ashore, soaked. Who pulled you out?"
 # The same for whoever stands dry on an island when the way back melts.
 const MAROONED := "The ice is gone, and the way back with it. You blink, and you are on the far shore."
 const CARRIED := "The ice melted while you were away. You wake on the mainland, and can’t say how."
 const SCRAMBLE := 15.0          # metres
-static func rescue(metres: float) -> String:
-	return THAWED if metres<=SCRAMBLE else SAVED
+static func rescue(metres: float,warned:=false) -> String:
+	return THAWED if metres<=SCRAMBLE else CHILLED if warned else SAVED
+# What it says before that, on the ice and on an island in it (motion.gd listen).
+# The words are also what a client goes by to let the ice be heard.
+const GROANS := "The ice groans, long and low, from one shore to the other."
+const CRACKS := "Cracks race across the ice. It won’t hold much longer."
 
 # A lake bears once it is frozen from end to end. Until then its ice is a rim
 # along the shore that nobody can stand on (RIM in art/weather.gdshaderinc).
@@ -138,7 +144,22 @@ const BEARS := 24.0
 func bears(p: Vector2,height: float) -> bool:
 	return not bare and look(ice,coldness(p,height))>=BEARS
 
-const SIZE := 62
+# How soon it will let go: 0 not for a while, 1 GROANING hours or less, 2
+# CRACKING hours or less, 3 it has. This is no guess: whoever works the weather
+# out knows the next hour of it, rounded as it will be. A client is not told.
+const GROANING := 1.0                # hours of the world: 4 minutes 10
+const CRACKING := .3                 # 75 seconds. From the middle of the widest lake is a minute's run
+var ice_soon := none()
+var ice_later := none()
+func gives(p: Vector2,height: float) -> int:
+	if not bears(p,height):
+		return 3
+	if not running:
+		return 0
+	var c := coldness(p,height)
+	return 2 if look(ice_soon,c)<BEARS else 1 if look(ice_later,c)<BEARS else 0
+
+const SIZE := 63
 func pack() -> PackedByteArray:
 	var out := PackedByteArray()
 	out.resize(SIZE)
@@ -154,6 +175,7 @@ func pack() -> PackedByteArray:
 		for k in KNOTS:
 			out.encode_u16(i,clampi(roundi(kept[k]*100.0),0,65535))
 			i += 2
+	out[i] = roundi(clampf(thunder,0,1)*255)
 	return out
 
 # False for bytes that are not a weather, which change nothing.
@@ -175,6 +197,7 @@ func take(data: PackedByteArray) -> bool:
 		if kept==0: snow = row
 		elif kept==1: drifts = row
 		else: ice = row
+	thunder = data[i]/255.0
 	# Ice begins as a rim nobody stands on: only what holds or slows counts.
 	bare = snow[KNOTS-1]<=0 and drifts[KNOTS-1]<=0 and ice[KNOTS-1]<BEARS and look(snow,7.0)<=0 and look(ice,7.0)<BEARS
 	told += 1
@@ -186,6 +209,9 @@ func take(data: PackedByteArray) -> bool:
 # in a wet season than in a dry one. How wet a season is, it draws once.
 const SLOT := 2.0
 const STORMY := {"spring":.45,"summer":.34,"autumn":.45,"winter":.42}
+# Some of the harder storms of summer are thunderstorms. The lightning comes and
+# goes in them, an hour of the world at a time.
+const THUNDERY := .6
 const DRIEST := .3
 const WETTEST := 1.55
 const FALLS := 30.0                  # centimetres of snow in a day of the hardest storm
@@ -203,10 +229,11 @@ var running := false
 var number := 1                      # the seed
 var shift := 0.0                     # degrees warmer or colder than it should be (development)
 var held := ""                       # the sky held at one of SKIES (development)
-const SKIES := {"clear":[0.0,0.0],"fair":[.35,0.0],"cloudy":[.95,0.0],"drizzle":[.9,.3],"storm":[1.0,.95]}
+const SKIES := {"clear":[0.0,0.0],"fair":[.35,0.0],"cloudy":[.95,0.0],"drizzle":[.9,.3],"storm":[1.0,.95],"thunder":[1.0,.95]}
 var _hour := -1                      # hours of the world worked out so far
 var _before := {}
 var _after := {}
+var _later := {}                     # and an hour on from that, which is kept to
 var _storms := {}
 
 # On the command line, solo or on a development server: weather=storm (or any
@@ -247,10 +274,14 @@ func run(when: float):
 		for k in KNOTS:
 			_after.chill[k] = 12.0
 		_before = _after
+		_later = {}
 	while _hour<=hour:
 		_before = _after
-		_after = _next(_before,(_hour+.5)/24.0)
+		_after = _later if _later else _next(_before,(_hour+.5)/24.0)
+		_later = {}
 		_hour += 1
+	if not _later:
+		_later = _next(_after,(_hour+.5)/24.0)
 	tell(when)
 
 # An hour more of snow, thaw and frost on each of the coldnesses.
@@ -283,6 +314,7 @@ func tell(when: float):
 	day = when
 	cloud = now.cloud
 	fall = now.fall
+	thunder = now.thunder
 	warmth = now.warmth
 	wind = now.wind
 	wet = lerpf(_before.wet,_after.wet,f)
@@ -291,15 +323,38 @@ func tell(when: float):
 		drifts[k] = lerpf(_before.drifts[k],_after.drifts[k],f)
 		ice[k] = hardness(lerpf(_before.chill[k],_after.chill[k],f))
 	take(pack())
+	ice_soon = _ice_at(f+CRACKING)
+	ice_later = _ice_at(f+GROANING)
+
+# The ice so many hours after _before, rounded as pack() will round it.
+func _ice_at(hours: float) -> PackedFloat32Array:
+	var out := none()
+	for k in KNOTS:
+		var chill: float = lerpf(_before.chill[k],_after.chill[k],hours) if hours<1 else lerpf(_after.chill[k],_later.chill[k],minf(hours-1,1))
+		out[k] = roundi(hardness(chill)*100.0)/100.0
+	return out
 
 # Snow to try things on, or none at all with lay(0) (development).
 func lay(deep: float):
 	if not running:
 		return
-	for state in [_before,_after]:
+	for state in [_before,_after,_later]:
 		for k in KNOTS:
 			state.snow[k] = maxf(state.snow[k],deep*smoothstep(0.0,4.0,(k+1)*STEP)) if deep>0 else 0.0
 			state.drifts[k] = state.snow[k] if hardness(state.chill[k])>=BEARS else 0.0
+	tell(day)
+
+# As wet as this sky would leave the ground in an hour or two, at once
+# (development). It dries in its own time.
+func soak():
+	if not running:
+		return
+	# The hour ahead was worked out under another sky. Ice that is breaking up goes on.
+	var chill: PackedFloat32Array = _later.chill
+	_later = _next(_after,(_hour+.5)/24.0)
+	_later.chill = chill
+	for state in [_before,_after,_later]:
+		state.wet = maxf(state.wet,clampf(sky(day).fall*(1.0-white(warmth))*1.6,0.0,1.0))
 	tell(day)
 
 # Freeze or thaw every lake at once, as after weeks of it (development).
@@ -309,6 +364,18 @@ func still_waters():
 	for state in [_before,_after]:
 		for k in KNOTS:
 			state.chill[k] = season_warmth(day)+shift-(k+1)*STEP
+	_later = _next(_after,(_hour+.5)/24.0)
+	tell(day)
+
+# Or have every lake frozen, and break up this many hours from now, 1 at most.
+func break_up(hours: float):
+	if not running:
+		return
+	var f := clampf(day*24.0-(_hour-1),0.0,1.0)
+	_later = _next(_after,(_hour+.5)/24.0)
+	for i in 3:
+		for k in KNOTS:
+			[_before,_after,_later][i].chill[k] = RIMMED-BEARS/HARDENS+.5*(i-f-hours)
 	tell(day)
 
 # ------------------------------------------------------------ the sky at a moment
@@ -320,6 +387,7 @@ func sky(when: float) -> Dictionary:
 	var falls := 0.0
 	var turn := 0.0
 	var blow := 0.0
+	var cracks := 0.0
 	var slot := floori(when/SLOT)
 	for k in [slot-1,slot,slot+1]:
 		var storm := storm_in(k)
@@ -334,16 +402,19 @@ func sky(when: float) -> Dictionary:
 		var here := smoothstep(0.0,.10,x)*(1.0-smoothstep(storm.lasts-.16,storm.lasts,x))
 		blow = maxf(blow,close*storm.strength)
 		falls = maxf(falls,here*storm.strength*(.78+.22*wander(3,when*22.0)))
+		if storm.thunder:
+			cracks = maxf(cracks,here*smoothstep(-.5,.4,wander(16,when*24.0)))
 	var cover := maxf(fair,over)
 	if held:
 		cover = SKIES[held][0]
 		falls = SKIES[held][1]*(.88+.12*wander(3,when*22.0))
 		blow = maxf(blow,falls)
+		cracks = 1.0 if held=="thunder" else 0.0
 	var degrees := season_warmth(when)+shift+year_warmth(when)+3.2*wander(4,when/6.0)+1.6*wander(5,when/2.1)+turn
 	degrees += 1.8*cos((fposmod(when,1.0)*24.0-15.0)/24.0*TAU)*(1.0-.6*cover)
 	var way := PI*.2+wander(6,when/3.0)*2.4
 	var speed := 1.2+2.4*absf(wander(7,when/.7))+5.5*blow
-	return {"cloud":cover,"fall":falls if falls>.02 else 0.0,"warmth":degrees,"wind":Vector2.from_angle(way)*speed}
+	return {"cloud":cover,"fall":falls if falls>.02 else 0.0,"warmth":degrees,"wind":Vector2.from_angle(way)*speed,"thunder":cracks}
 
 # By the shore at Pebblewick: warmest at midsummer, coldest a little after
 # midwinter, with a few weeks in the depth of it that are colder still.
@@ -372,6 +443,7 @@ func storm_in(slot: int) -> Dictionary:
 	if chance(10,slot)<STORMY[Clock.season(at_)]*dampness(at_):
 		storm = {"begins":at_+chance(11,slot)*SLOT*.85,"lasts":.30+1.05*chance(12,slot),
 			"strength":.35+.65*chance(13,slot),"turn":lerpf(-2.4,3.4,chance(14,slot))}
+		storm.thunder = Clock.season(storm.begins)=="summer" and storm.strength>.5 and chance(15,slot)<THUNDERY
 	_storms[slot] = storm
 	return storm
 
@@ -413,4 +485,6 @@ func describe() -> String:
 	words += " · cloud %d%%" % roundi(cloud*100)
 	if fall>0:
 		words += ", falling %d%%" % roundi(fall*100)
+	if thunder>0:
+		words += ", thunder"
 	return words+" · snow %d cm at Cedarhearth, %d cm at Crosswind" % [roundi(look(snow,4.8)),roundi(look(snow,8.4))]

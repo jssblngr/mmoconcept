@@ -125,7 +125,7 @@ The server reads its own copy and decides. Changing the file on a client only ch
 
 ## The passage
 
-Since 0.58 **voyage.json** holds everything said aboard the Marigold, how many `rats` the captain wants (1 to 12) and what she `pay`s. The `about` line at its top explains each part. `{captain}`, `{rats}` and the like are filled in. Leave `<joke>`, `<people>` and `<who>` where they are: the game fills those. `people` needs all seven, because they are the choices a traveller has.
+Since 0.58 **voyage.json** holds everything said aboard the Marigold, how many `rats` the captain wants (1 to 12) and what she `pay`s. The `about` line at its top explains each part. `{captain}`, `{rats}` and the like are filled in. Leave `<joke>`, `<people>` and `<who>` where they are: the game fills those. `people` needs all seven, because they are the choices a traveller has. The captain's `sunset` needs four lines, spoken in turn at the rail, and `deck` is the first breath of sea air. Nobody aboard should say what hour it will be on landing: that is the world's own, day or night.
 
 `tests/content.gd` names anything missing. `tests/voyage.gd` plays the crossing.
 

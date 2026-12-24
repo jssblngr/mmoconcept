@@ -240,6 +240,7 @@ const SLIDE := 2.6           # metres a second down such a slope
 const TRODDEN := .4          # how much of the snow is left lying on a road
 const TRACK := 10.0          # and the most there ever is, in centimetres
 const HOLDS := .35           # a road's slope counts for this much less
+const BANK := 4.0            # and so does a bank this close to water: nobody is kept out on the ice
 
 # What is underfoot at p: x centimetres of snow to wade through, y how slippery
 # it is, 0 to 1. Where others have trodden it down there is less of it, but it
@@ -259,7 +260,7 @@ func snowed(p: Vector2,level:=0) -> Vector2:
 	if weather==null or weather.bare or level!=0 or p.y<=Weather.BRIDGE or Ground.under(p):
 		return Vector2.ZERO
 	var kind: int = map.kind_at(p)
-	if kind==Ground.DECK or map.building_at(p) or map.on_stair(p):
+	if kind==Ground.DECK or map.building_at(p) or map.on_stair(p) or map.roofed(p):
 		return Vector2.ZERO
 	var c: float = Weather.coldness(p,map.height(p))
 	if kind==Ground.WATER:
@@ -290,7 +291,7 @@ func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
 	if under.y<=0 and under.x<=0:
 		return []
 	var kind: int = map.kind_at(p)
-	var road := kind==Ground.EARTH or kind==Ground.COBBLES
+	var road := kind==Ground.EARTH or kind==Ground.COBBLES or absf(Ground.from_shore(p.x,p.y))<BANK
 	var ease := wade(under.x)
 	var slip := Vector2.ZERO
 	var tilt := slope_at(p)
@@ -495,7 +496,7 @@ func rain() -> float:
 	return weather.rain_at(point,map.height(point))
 
 func open_sky() -> bool:
-	return storey==0 and not Ground.under(point) and map.building_at(point)==null
+	return storey==0 and not Ground.under(point) and map.building_at(point)==null and not map.roofed(point)
 
 # By such a lake or on it, where its shore is no longer an edge.
 func by_ice(p: Vector2) -> bool:
@@ -507,37 +508,75 @@ func by_ice(p: Vector2) -> bool:
 # Whoever came by a causeway or a door never crossed, and is left alone.
 var crossed := false         # over a frozen lake, and not yet back on the mainland
 func marooned(p:=point) -> bool:
+	return cut_off(p)==3
+
+# How soon that is, as weather.gd gives(): the ice that will last longest counts.
+func cut_off(p: Vector2) -> int:
 	if not crossed or storey!=0 or p.y<=Weather.BRIDGE or not map.covers(p) or Ground.from_shore(p.x,p.y)>=0 or mainland(p):
-		return false
+		return 0
+	var soon := 3
 	for i in 12:
 		var way := Vector2.from_angle(i*TAU/12)
 		for r in range(4,int(ISLET),4):
 			var q := p+way*r
 			if Ground.from_shore(q.x,q.y)>=6:
 				if frozen(q):
-					return false
+					soon = mini(soon,weather.gives(q,map.height(q)))
 				break
-	return true
+		if soon==0:
+			break
+	return soon
+
+# Once a second as well: what the ice says to whoever is out on it before it
+# goes. The line to tell them, once for the groaning and once for the cracks.
+const HEED := 45             # seconds of it, and nobody can say they weren't told
+var creaking := 0
+var warned := 0              # seconds they have stayed out there since
+var _hush := 0
+func listen() -> String:
+	var now := 0
+	if weather!=null and not weather.bare and storey==0:
+		now = weather.gives(point,map.height(point)) if frozen(point) and not on_way(point) else cut_off(point)
+	if now==0 or now==3:
+		_hush += 1
+		if _hush>30:
+			creaking = 0
+			warned = 0
+		return ""
+	_hush = 0
+	warned += 1
+	if now<=creaking:
+		return ""
+	creaking = now
+	return Weather.GROANS if now==1 else Weather.CRACKS
 
 # Once a second, for whoever may be out there: a lake that no longer bears gives
 # them back to its shore. Solo play and the server both come here. The line to
 # tell them, or nothing.
+var swept := 0.0             # metres of cold water, the last time, or none
+var dared := false           # and whether they had been told and stayed
 func thaw() -> String:
-	var from := point
+	swept = 0.0
+	dared = false
 	if adrift():
-		come_ashore()
-		return Weather.rescue(from.distance_to(point))
+		var shore := ashore(point)
+		swept = shore.distance_to(point)
+		dared = warned>=HEED
+		land(shore)
+		return Weather.rescue(swept,dared)
 	if crossed and (point.y<=Weather.BRIDGE or (storey==0 and map.kind_at(point)!=Ground.WATER and mainland(point))):
 		crossed = false
 	elif marooned():
-		come_ashore()
+		land(ashore(point))
 		return Weather.MAROONED
 	return ""
 
-func come_ashore():
-	point = ashore(point)
+func land(shore: Vector2):
+	point = shore
 	velocity = Vector2.ZERO
 	crossed = false
+	creaking = 0
+	warned = 0
 
 # The nearest place on land to somebody on a lake, for when its ice is gone.
 # Lakes are wide (a quarter of a kilometre to the nearest land, at worst), so
@@ -557,7 +596,7 @@ func ashore(p: Vector2) -> Vector2:
 			var out := Ground.from_shore(q.x,q.y)
 			if out>=0:
 				r += maxf(out-4.0,1.5)
-			elif map.covers(q) and mainland(q) and clear_spot(q,0):
+			elif map.covers(q) and mainland(q) and map.kind_at(q)!=Ground.WATER and clear_spot(q,0):
 				best = r
 				found = q
 			else:

@@ -15,6 +15,9 @@ extends Node3D
 const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
 const Trails = preload("res://trails.gd")
+const Roofs = preload("res://world/roofs.gd")
+const Map = preload("res://world/map.gd")
+const Thunder = preload("res://thunder.gd")
 const PACE := Vector2(3.1,-1.7)      # how fast clouds go, metres a second east and south
 const ROUND := 1026528.0             # metres after which their pattern starts over
 const DARK := .74                    # how much of the sun a cloud takes
@@ -33,8 +36,14 @@ var white := 0.0                     # how much of what falls here is snow
 var wind := Vector2(2,0)
 var wet := 0.0
 var open := 1.0                      # 1 under the sky, 0 under a roof
+var air := 1.0                       # how much of what falls is seen: none from indoors
 var shade := 0.0                     # of a cloud, where the traveller is
 var lying := 0.0                     # snow under the traveller, cm
+var flash := 0.0                     # of lightning, this moment (daylight.gd)
+var flashes := true                  # may be shown at all (system.gd)
+var _bolt := {"age":INF,"far":0.0}
+var _strike := -1
+var _claps := []                     # thunder on its way here: seconds yet, and metres
 var signs                            # star_signs.gd
 var _seconds := 0.0                  # the clouds' own clock
 var _day := -1.0
@@ -59,30 +68,33 @@ func build(owner_):
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var cards := loose_cards()
 	for flakes in 2:
-		var air := MeshInstance3D.new()
-		air.name = ["Rain","Snow"][flakes]
-		air.mesh = cards
+		var sheet := MeshInstance3D.new()
+		sheet.name = ["Rain","Snow"][flakes]
+		sheet.mesh = cards
 		var look := ShaderMaterial.new()
 		look.shader = preload("res://art/falling.gdshader")
 		look.set_shader_parameter("flakes",float(flakes))
 		look.render_priority = 2
-		air.material_override = look
-		air.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		air.custom_aabb = AABB(Vector3(-2e4,-2e3,-2e4),Vector3(4e4,4e3,4e4))
-		air.visible = false
-		add_child(air)
-		_air.append(air)
+		sheet.material_override = look
+		sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sheet.custom_aabb = AABB(Vector3(-2e4,-2e3,-2e4),Vector3(4e4,4e3,4e4))
+		sheet.visible = false
+		add_child(sheet)
+		_air.append(sheet)
 	_coat = ShaderMaterial.new()
 	_coat.shader = preload("res://art/snowed.gdshader")
 	_path_look = ShaderMaterial.new()
 	_path_look.shader = preload("res://art/trail.gdshader")
 	lay_steps()
+	lay_rings()
 	signs = preload("res://star_signs.gd").new()
 	signs.name = "Signs"
 	add_child(signs)
 	signs.build(coast)
 	if coast.stream:
-		coast.stream.coverage_changed.connect(func(): _look = 0.0)
+		coast.stream.coverage_changed.connect(func():
+			_look = 0.0
+			_about = Vector2(INF,INF))
 
 func loose_cards() -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
@@ -118,7 +130,25 @@ static func four(kept: PackedFloat32Array,from: int) -> Vector4:
 
 # ------------------------------------------------------------ each frame
 
-func advance(dt: float):
+# At sea on the way over (voyage/voyage.gd) it is always fair, whatever the day is
+# ashore. The world's own weather is there at once when she has landed.
+func calm():
+	_begun = false
+	_seen = -1
+	cloud = 0.0
+	fall = 0.0
+	wet = 0.0
+	shade = 0.0
+	flash = 0.0
+	_bolt.age = INF
+	_claps.clear()
+	signs.shown = 0.0
+	signs.hide()
+	for cards in _air:
+		cards.visible = false
+
+# shut is how far the ship's rooms are closed about them, in port.
+func advance(dt: float,shut:=0.0):
 	var p: Vector2 = coast.motion.point
 	var height: float = coast.motion.height_at(p)
 	var part := 1.0-exp(-dt*.6)
@@ -130,9 +160,14 @@ func advance(dt: float):
 	wet = lerpf(wet,weather.wet,part)
 	wind = wind.lerp(weather.wind,part)
 	white = lerpf(white,Weather.white(weather.warmth_at(p,height)),part)
-	open = move_toward(open,1.0 if coast.motion.open_sky() else 0.0,dt*2.5)
+	open = move_toward(open,1.0 if coast.motion.open_sky() and shut<.5 else 0.0,dt*2.5)
+	# Under a tent or a porch it still falls all round (roofs.gd). In a house or
+	# a cave nothing outside is seen.
+	var walls: float = maxf(coast.stream.housed() if coast.stream else 0.0,coast.light.shelter if coast.light else 0.0)
+	air = move_toward(air,0.0 if Ground.under(p) else 1.0-maxf(walls,shut),dt*5.0)
 	carry_clouds(dt)
 	shade = shade_at(p)
+	lightning(dt,p)
 	_clock += dt*(1.0+4.0*fall*white)
 	if weather.told!=_seen:
 		_seen = weather.told
@@ -155,6 +190,29 @@ func carry_clouds(dt: float):
 		else:
 			_seconds = lerpf(_seconds,due,.1)
 		_day = weather.day
+
+# A strike when its moment comes, seen at once and heard when it gets here.
+func lightning(dt: float,p: Vector2):
+	var n := Thunder.stretch(_seconds)
+	var late := _seconds-Thunder.strikes_at(n)
+	if n!=_strike and late>=0:
+		_strike = n
+		if late<1.0 and _bolt.age>=Thunder.REST and Thunder.strikes(n,weather.thunder):
+			_bolt = {"age":0.0,"far":Thunder.metres(n,p)}
+			_claps.append([Thunder.delay(_bolt.far),_bolt.far])
+	_bolt.age += dt
+	# No window lets it down into a cellar.
+	flash = Thunder.glow(_bolt.age,_bolt.far) if flashes and coast.motion.storey>=0 else 0.0
+	for clap in _claps:
+		clap[0] -= dt
+	while _claps and _claps[0][0]<-2.0:
+		_claps.pop_front()       # with nobody to hear it
+
+# How far off each clap is that is heard now (audio/soundscape.gd).
+func claps() -> Array:
+	var now := _claps.filter(func(c): return c[0]<=0)
+	_claps = _claps.filter(func(c): return c[0]>0)
+	return now.map(func(c): return c[1])
 
 func gone() -> Vector2:
 	return Vector2(fposmod(_seconds*PACE.x,ROUND),fposmod(_seconds*PACE.y,ROUND))
@@ -192,7 +250,7 @@ func shade_at(p: Vector2) -> float:
 func cast(sun_part: float):
 	var way := gone()
 	put("cloud_cast",Vector4(way.x,way.y,edge(),DARK*sun_part*contrast()))
-	put("sky_state",Vector4(cloud,fall*(1.0-white)*open,fall*white*open,shade))
+	put("sky_state",Vector4(cloud,fall*(1.0-white)*air,fall*white*air,shade))
 	put("air_cover",cloud)
 
 func show_snow():
@@ -208,21 +266,103 @@ func show_snow():
 # ------------------------------------------------------------ in the air
 
 func blow(dt: float):
+	shelter(coast.motion.point)
 	var focus: Vector3 = coast.hero.get_global_transform_interpolated().origin if coast.hero.is_inside_tree() else Vector3.ZERO
 	for flakes in 2:
-		var falls: float = fall*open*(white if flakes else 1.0-white)
-		var air := _air[flakes]
-		air.visible = falls>.015
-		if not air.visible:
+		var falls: float = fall*air*(white if flakes else 1.0-white)
+		var cards := _air[flakes]
+		cards.visible = falls>.015
+		if not cards.visible:
 			continue
 		var way := Vector3(wind.x,0,-wind.y)*(.55 if flakes else .42)-Vector3.UP*(SNOW_FALLS if flakes else RAIN_FALLS)
 		var run: Vector3 = _run[flakes]+way*dt
 		_run[flakes] = Vector3(fposmod(run.x,BOX.x),fposmod(run.y,BOX.y),fposmod(run.z,BOX.z))
-		var look: ShaderMaterial = air.material_override
+		var look: ShaderMaterial = cards.material_override
 		look.set_shader_parameter("focus",focus)
 		look.set_shader_parameter("run",_run[flakes])
 		look.set_shader_parameter("along",way.normalized())
 		look.set_shader_parameter("amount",pow(falls,.8))
+
+# The roofs near enough to fall on, the nearest first.
+const ABOUT := 40.0
+var _about := Vector2(INF,INF)
+func shelter(p: Vector2):
+	if p.distance_to(_about)<4.0:
+		return
+	_about = p
+	var near := []
+	for y in [-1,0,1]:
+		for x in [-1,0,1]:
+			var tile = coast.motion.map.tiles.get(Map.key_at(p)+Vector2i(x,y)) if coast.motion.map.get("tiles") else null
+			if tile and tile.data.has("roofs"):
+				near.append_array(tile.data.roofs)
+	var far := func(b): return p.distance_to(Vector2(b[0],b[1]))-maxf(b[4],b[5])
+	near = near.filter(func(b): return far.call(b)<ABOUT)
+	near.sort_custom(func(a,b): return far.call(a)<far.call(b))
+	for cards in _air:
+		Roofs.tell(cards.material_override,near)
+
+# ------------------------------------------------------------ puddles
+
+# The same sums as weather.gdshaderinc: how deep the water stands at a place, 0
+# to 1. Only for looks and sound. Nobody is slowed by it.
+static func puddle_bed(p: Vector2) -> float:
+	var q := Vector2(p.x*.82-p.y*.57,-p.y*.82-p.x*.57)
+	return noise(q/2.9)*.52+noise(q/1.3+Vector2(31,31))*.20+noise(q/26.0+Vector2(7,7))*.28
+
+static func puddle_edge(wet_: float) -> float:
+	return lerpf(.84,.635,pow(clampf(wet_*1.06-.06,0.0,1.0),.6))
+
+const HOLDS := {Ground.EARTH:0.0,Ground.COBBLES:.035,Ground.GRASS:.12}
+const LEVEL := .19                   # metres down for each metre along
+func puddle_at(p: Vector2,level:=0) -> float:
+	if wet<.1 or level!=0 or Ground.under(p):
+		return 0.0
+	var map = coast.motion.map
+	var kind: int = map.kind_at(p)
+	if not HOLDS.has(kind) or map.on_boards(p) or map.building_at(p) or map.roofed(p):
+		return 0.0
+	var deep: float = puddle_bed(p)-puddle_edge(wet)-HOLDS[kind]
+	if deep<=0 or coast.motion.slope_at(p).length()>LEVEL or coast.motion.snowed(p,level).x>.5:
+		return 0.0
+	return clampf(deep*9.0,.1,1.0)
+
+const SPLASHES := 48
+var _rings: MultiMeshInstance3D
+var _ring := 0
+func lay_rings():
+	var made := SurfaceTool.new()
+	made.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k in 8:
+		var way := Vector2.from_angle(k*2.4)*(.55+.45*draw(k,3))
+		var tone := Color(way.x*.5+.5,way.y*.5+.5,draw(k,9),1.0) if k else Color(0,0,0,0)
+		for corner in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
+			made.set_color(tone)
+			made.set_uv(corner)
+			made.add_vertex(Vector3(corner.x-.5,0,corner.y-.5))
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_custom_data = true
+	many.mesh = made.commit()
+	many.instance_count = SPLASHES
+	for i in SPLASHES:
+		many.set_instance_transform(i,Transform3D(Basis.IDENTITY,Vector3(0,-500,0)))
+		many.set_instance_custom_data(i,Color(0,-1000,0,0))
+	_rings = MultiMeshInstance3D.new()
+	_rings.name = "Splashes"
+	_rings.multimesh = many
+	_rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_rings.custom_aabb = AABB(Vector3(-2e4,-2e3,-2e4),Vector3(4e4,4e3,4e4))
+	_rings.material_override = ShaderMaterial.new()
+	_rings.material_override.shader = preload("res://art/splash.gdshader")
+	_rings.visible = false
+	add_child(_rings)
+
+func splash(p: Vector2,size: float):
+	var place := Vector3(p.x,coast.motion.map.height(p)+.035,-p.y)
+	_rings.multimesh.set_instance_transform(_ring,Transform3D(Basis.IDENTITY,place))
+	_rings.multimesh.set_instance_custom_data(_ring,Color(size,_clock,0,0))
+	_ring = (_ring+1)%SPLASHES
 
 # ------------------------------------------------------------ steps in the snow
 
@@ -250,10 +390,11 @@ func lay_steps():
 	add_child(_steps)
 
 func leave_steps(_dt: float):
-	if weather.bare:
-		_steps.visible = false
+	_steps.visible = not weather.bare
+	_rings.visible = wet>=.1
+	_rings.material_override.set_shader_parameter("clock",_clock)
+	if weather.bare and wet<.1:
 		return
-	_steps.visible = true
 	_steps.material_override.set_shader_parameter("clock",_clock)
 	tread("",coast.motion.point,coast.motion.storey,.34,false)
 	if coast.net and coast.net.get("others"):
@@ -277,10 +418,12 @@ func tread(id,p: Vector2,level: int,size: float,paw: bool):
 	if by.length()>stride*3 or level!=0:
 		return
 	var under: Vector2 = coast.motion.underfoot(p,level)
-	if under.x<1.5:
-		return
 	var way := by.normalized()
 	var at: Vector2 = p+way.orthogonal()*last[1]*size*(.5 if paw else .34)
+	if under.x<1.5:
+		if puddle_at(at,level)>0:
+			splash(at,size*(1.4 if paw else 1.0))
+		return
 	var tilt: Vector2 = coast.motion.slope_at(at)
 	var up := Vector3(-tilt.x,1,tilt.y).normalized()
 	var ahead := Vector3(way.x,tilt.dot(way),-way.y).normalized()
@@ -370,7 +513,8 @@ func lay_path(key: Vector2i,stamp: int):
 # in tiles where some lies. The world's own shaders draw theirs themselves.
 func coat(dt: float):
 	_look -= dt
-	if _look>0 or not coast.stream:
+	# Nor while nothing outside is to be seen: some of it is put away (walk_in.gd).
+	if _look>0 or not coast.stream or coast.stream.housed()>=1.0:
 		return
 	_look = 1.5
 	for tile in coast.stream.shown.values():
@@ -383,18 +527,30 @@ func coat(dt: float):
 			cover_up(tile,wanted)
 
 func cover_up(tile: Node,on: bool):
+	var coat_ := coat_for(tile)
 	for thing in tile.find_children("*","GeometryInstance3D",true,false):
 		if on:
 			if thing.material_overlay==null and wears(thing):
-				thing.material_overlay = _coat
-		elif thing.material_overlay==_coat:
+				thing.material_overlay = coat_
+		elif thing.material_overlay==coat_:
 			thing.material_overlay = null
+
+# A tile with roofs in it has a coat of its own, which knows where they are.
+func coat_for(tile: Node) -> ShaderMaterial:
+	if not tile.has_meta("coat"):
+		var known = coast.motion.map.tiles.get(Map.key_at(Vector2(tile.position.x+1,1-tile.position.z)))
+		var own := _coat
+		if known and known.data.has("roofs"):
+			own = _coat.duplicate()
+			Roofs.tell(own,known.data.roofs)
+		tile.set_meta("coat",own)
+	return tile.get_meta("coat")
 
 func wears(thing: GeometryInstance3D) -> bool:
 	if not thing.visible or thing.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 		return false
 	for up in [thing,thing.get_parent()]:
-		if up.name in ["Ground","Water"]:
+		if up.name in ["Ground","Water","_Room"]:
 			return false
 	var look: Material = thing.material_override
 	if look==null and thing is MeshInstance3D and thing.mesh and thing.mesh.get_surface_count()>0:

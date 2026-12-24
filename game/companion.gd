@@ -57,6 +57,8 @@ func animate(coast,dt):
 	var storey: int = row[26]
 	var place: Vector2 = coast.doorway.seen(point) if coast.doorway else point
 	visible = place.distance_to(coast.motion.point)<35 and coast.motion.map.connected(point,storey,coast.motion.point,coast.motion.storey)
+	if coast.stream and coast.stream.hides(point):
+		visible = false
 	if not visible:
 		return
 	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
