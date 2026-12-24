@@ -13,7 +13,7 @@ const PULL := 4.0/3
 # belongs into teachers.json, one for each skill.
 static var PLACES := {"Fitness":[1/3.0,1/3.0,1/3.0],"Renewal":[1/3.0,1/3.0,1/3.0],"Endurance":[1/3.0,1/3.0,1/3.0],"Pathfinding":[1/3.0,1/3.0,1/3.0],
 	"Force":[1,0,0],"Vanguard":[1,0,0],"Fury":[1,0,0],"Aim":[.8,.1,.1],"Poise":[.7,.15,.15],"Footwork":[.7,.15,.15],"Dodge":[.7,.15,.15],"Challenge":[.6,.35,.05],
-	"Mending":[0,1,0],"Solace":[0,1,0],"Stewardship":[0,1,0],"Raising":[0,1,0],"Spirit":[.1,.8,.1],"Flow":[.1,.8,.1],"Reach":[.3,.65,.05],"Surge":[.3,.65,.05],
+	"Mending":[0,1,0],"Solace":[0,1,0],"Stewardship":[0,1,0],"Raising":[0,1,0],"Kindling":[.1,.8,.1],"Spirit":[.1,.8,.1],"Flow":[.1,.8,.1],"Reach":[.3,.65,.05],"Surge":[.3,.65,.05],
 	"Circle":[.05,.65,.3],"Wellspring":[0,.5,.5],"Houndlore":[.5,.1,.4],"Tidewalking":[.25,.25,.5]}
 
 const Training = preload("res://training.gd")
@@ -178,7 +178,8 @@ func turn():
 func random(seed_: int):
 	var luck := RandomNumberGenerator.new()
 	luck.seed = seed_
-	var skills: Array = PLACES.keys()
+	# Before 0.63 Ena taught Spirit and Flow, since then Kindling.
+	var skills: Array = PLACES.keys().filter(func(skill): return Training.teacher("",skill)!="")
 	var lessons := 0
 	var taken := 0
 	var saves := 0

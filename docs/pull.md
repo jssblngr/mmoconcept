@@ -40,7 +40,7 @@
 
 - One line for each skill in `teachers.json`: its share of Earth, Sun and Moon. The places are [in part C](classes.md#everybody-who-teaches). `content.gd` checks that they add up to one.
 - One function, `lean()`, says how far somebody leans to each side. The ember, the doors, the crafts and [whoever notices](classes.md#h-who-notices) all ask it, and nobody else works it out again.
-- **Careful with the ember.** If every lesson counted, today's healers who learned from Grell or Seren would find theirs a tenth dimmer overnight, and new ones by far more. *Proposed:* for the ember only the tug between Earth and Sun counts, and hunting lore counts for neither. Then no healer who exists today loses anything. *Calculated.*
+- **Careful with the ember.** By the places alone, today's healers would find theirs a tenth dimmer overnight, some of them more. Even Reach and Surge stand a little towards the Earth. *So for the ember a lesson counts wholly for the Earth or for the Sun, whichever is nearer, and Mab's half for each.* That's how the first build does it. Hunting lore and the Moon's lessons count for neither. Then nothing a healer can learn today takes any light from them. *Agreed with the lore session.*
 - **Tests:** the places add up. A healer of today shines as before, with every lesson they could have.
 
 ### 2. The save
@@ -62,8 +62,8 @@
 
 - The switch goes on for solo and development play only. Their saves are separate, so nothing can reach the server.
 - **The words** come before the first book, only to somebody who has something to lose. They are [in part C](classes.md#what-they-say).
-- **What the log says** when something goes: a word for what it was and never which side, as "Your sword arm feels a little further off." *Draft, for the lore session.* Once for each lesson, and not at all when only a part of a rank went.
-- **The list of what you know gets shorter** when the last rank of something goes. That's right, and it should be seen.
+- **What the log says** when something goes: one quiet line that says how it feels, as "The sword's a little heavier than it was." The lore session has written one for each lesson that can go, under "What you notice when something goes" in [the lore](lore.md). Once for each lesson finished, and not at all when only a part of a rank went.
+- **The list of what you know gets shorter** when the last rank of something goes: "You had the trick of that. You can't think how it went."
 - **A playtest route:** the solo panel gives you a Fighter of 100. Ask Ena, hear the warning, say yes, finish three lessons. Look at your bars. Go back to Orla.
 
 ### 5. On, for everybody
@@ -85,6 +85,88 @@ A Fighter swings longer and gets their breath back sooner today, because they ar
 
 Varn takes you in, Sella gives you a coal, and neither is for ever. The word "permanent" goes from everything they say. What people call you comes from [how you lean](classes.md#the-name).
 
+## Brief for steps 1 to 3
+
+*For the session that builds them. **Only when the creator says so,** after Mab and a Fighter's coal are on `main`. Three commits, one for each step, and all three may go out together. Nobody may notice anything.*
+
+**Numbers.** The Spirit build takes archive 18 and protocol 57, the first build probably 19 and 58. Take the next free one of each, and look first.
+
+### Step 1, places
+
+| File | What |
+| --- | --- |
+| `data/teachers.json` | `"places"`: for each skill that's taught, three shares of Earth, Sun and Moon. Copy them from `PLACES` in [tools/pull.gd](../tools/pull.gd). Add Mab's two, `[0.5, 0.5, 0]`. Two or three sentences in `about` |
+| `content.gd` | Every taught skill has a place, no other has one, no share is below nothing, and the three add up to 1 within a hundredth |
+| `training.gd` | `places`, and `lean(xp)`: ranks for the Earth, for the Sun and for the Moon, and in all. `strength(on, by)` as in the prototype |
+| `wardrobe.gd` | `ember()` asks `lean()` instead of its own list from the first build |
+
+**For the ember** a skill counts one rank for whichever of Earth and Sun has the larger share, half for each if they're equal and larger than the Moon's, and nothing if all three are equal, if the Moon's is largest, or if it's in `LORE`. *Wellspring has as much Sun as Moon and counts for the Sun.* A lesson near the middle counts less: twice (1 − three times its smallest share), and never more than one. That changes nothing for today's lessons. It's for Drawing and Throwing, when they come, so that a healer's bow costs them little light.
+
+**Done when** `ember()` gives the same as before for every save in the tests, and exactly 1 for a healer with any mix of what healers can learn today, Houndlore and Tidewalking included.
+
+### Step 2, the save
+
+| Field | What | Written | If it's wrong |
+| --- | --- | --- | --- |
+| `kept` | whole experience, 0 or more | only when more than 0 | the save is refused, as with `reserve` |
+| `tug` | 0 up to, but not, 1 | only when more than 0 | the same |
+| `before` | `{"lessons": …, "kept": …, "day": …}`, a copy | only when there is one | it's dropped, and never costs anybody their traveller |
+
+- **The sum in `valid_ledger`** becomes lessons + `reserve` + `kept` = `practice`. For older saves `kept` is 0.
+- **From this version on a skill is allowed if anybody teaches it.** Older versions are judged as today, by profession, melted Spirit and Flow included. `limit` and `batch` have to work without a profession as well. Endurance is taught by two people with books of 6 and 8, so allow 8.
+- **In `wardrobe.gd`:** read and write the three. `unlearn()` counts `kept` in what it takes its share of, then empties it, `tug` and `before`. `standing()` and `yard_ranks()` count it with `reserve`.
+- **Nothing goes to the client.** `view()` stays as it is, and `tests/wire.gd` says so.
+
+**Done when**
+- every old save in the tests opens, and written again and read again it says the same,
+- a save with all three fields survives the same,
+- a Fighter's save with Mending in it opens, and in version 18 is still refused,
+- a save whose sum is off by one is refused, whichever part is wrong,
+- a spoiled `before` disappears and the traveller stays,
+- the game before this one leaves such a save alone and says so.
+
+### Step 3, the pull, switched off
+
+| File | What |
+| --- | --- |
+| `pull.gd` | new. `lesson_done`, `furthest` and `take` from the prototype |
+| `data/teachers.json` | `"across": false`, and `"gone"`: a line for each skill that can go, and one for the last of anything |
+| `training.gd` | `teacher(role, skill)` leaves out the role when `across` is on. *That one line is the lock* |
+| `wardrobe.gd` | in `absorb()`, after the lesson has been noted: once for each lesson finished by this gain, and only when `across` is on |
+| `server/admin.gd` | `rehearse NAME SKILL LESSONS` |
+
+**In `absorb()`, in this order:**
+1. Note `lessons`, `materials`, `starts`, `kept` and `tug`.
+2. `lesson_done` for each lesson finished.
+3. Add it all up. If it isn't `practice`, put back what you noted in 1, and write one line to the host's log: who, which lesson, how much it's off. The player's lesson counts.
+4. Close the book if the paid lessons have finished it.
+5. `apply_training()`, then cut Health, Balance and Spirit down to what there's room for now.
+
+**What a rehearsal says,** for the host's eyes, so with numbers:
+
+```
+> rehearse Mara Mending 10
+Mara, Fighter: 100 ranks. Ten lessons in Mending would
+  take 13: Force 4, Vanguard 4, Fury 3, Aim 2
+  give 13 more: Mending 0 -> 23
+  leave 1,840 kept
+Nothing was changed.
+```
+
+*The numbers in it are made up.* It works on a copy, and on somebody who isn't signed in as well.
+
+**Done when**
+- the random travellers of [tools/pull.gd](../tools/pull.gd) are a suite, `tests/pull.gd`, with `across` switched on inside the test only, seeds 1 to 4, in about a minute,
+- a Fighter of 100 ends as a healer of 138 after 76 lessons, and one of 1,000 as 1,393 after 751,
+- each [trap](#traps) has a test that fails without its remedy,
+- with the switch off, a Fighter and a healer who are fed the same thousand kills before and after have the same record to the last point,
+- after a rehearsal the record is the same as before,
+- a sum made wrong on purpose changes nothing and writes the line.
+
+**Run before and after:** the seven suites, `life.sh`, and `training`, `untraining`, `teachers`, `content`, `wire`, `toll`, `care`, `raising`, `satchel`, then accounts, sharing, select, `shared.sh` and `online.sh`, each with its own storage.
+
+**Not in these three steps:** any word a player can read, any change to who teaches whom, doors, and what guilds give.
+
 ## Traps
 
 *Found while trying it. Each needs a test of its own.*
@@ -100,6 +182,7 @@ Varn takes you in, Sella gives you a coal, and neither is for ever. The word "pe
 | **Paid lessons pull as well** | One lesson would set off a landslide | Only lessons you earned pull |
 | **`kept` is treated as saved practice** | All of it would pour into the new lessons at once | Keep the two apart |
 | **Ommet forgets about `kept`** | A way round his price | He takes his part of it as well |
+| **Creatures don't see `kept`** | Whoever is turning looks weaker than they are, and everything teaches them more | It counts like saved practice when creatures judge somebody |
 
 ## What it does, in numbers
 
@@ -125,5 +208,5 @@ Never ahead, never behind. *The [lore page](lore.md#trainers-that-pull) says 144
 
 ## How it was tried
 
-- `sh tools/pull.sh turn` and `sh tools/pull.sh random 1`, up to 4. They copy the game's scripts of 0.63.0 into a temporary folder. The lesson book is the game's own, and so is the check of the save.
+- `sh tools/pull.sh turn` and `sh tools/pull.sh random 1`, up to 4. They copy the game's scripts into a temporary folder. Run on 0.63.0 and again on the Spirit branch, where Ena teaches Kindling. The lore session ran 720 more travellers. No faults. The lesson book is the game's own, and so is the check of the save.
 - **Not tried:** anything in play, online, or on a Mac. The clamping of the bars is in the plan and not in the prototype, since there's nobody with bars in it.

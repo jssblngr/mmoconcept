@@ -16,7 +16,7 @@
 | [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
-**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
+**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted, [planned in steps](peoples.md))*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
 
 **Open with the creator**
 1. [Crafts:](#g-crafts) all seven for the middle and for scholars, two fully for everybody else. If somebody from the middle then turns to a side, do the other five wait until they come back?
@@ -56,7 +56,7 @@ Three words are used strictly here. **Decided** is the creator's. **Proposed** i
 
 **What follows from it**
 - Your people stays final once you step ashore, as it is today. The mirror only changes looks.
-- Whoever arrived before this existed may sail in once more and choose again.
+- Whoever arrived before this existed stays exactly as they are, and may sail in once more if they like.
 - The seven aboard the Marigold tell a newcomer what they're good at, before anything is settled.
 
 **Accepted by the creator on 24 December,** passed on by the lore session: "Yes, I agree with that scaling." Half as strong and hardly anybody would notice. Half as strong again and a Halfling loses to one vicious rat nearly every third time, and to a bristleback every second.
@@ -241,9 +241,9 @@ At least three for every area, and the Human for all of them.
 | Ashore | No. "This is who you are, for good" | The same |
 | The host's `sail NAME` | Puts somebody back aboard | The same, sparingly |
 
-**Travellers who already exist.** They chose a face, not a fate, so it would be unfair to hand them a shortfall unasked. *Proposed:* the next time they sign in they may take the crossing once more, with everything they own and know, or say no and stay. For somebody with 300 ranks it's a difference of a few hundredths either way.
+**Travellers who already exist** stay exactly as they are. They chose a face, not a fate, so it would be unfair to hand them a shortfall unasked. *Proposed:* they may ask Tarn at the pier for one more crossing, with everything they own and know, and come ashore as one of the born. Or they never ask. [How](peoples.md#5-one-more-crossing)
 
-**Nothing has to be saved.** What a traveller is born with follows from the people already in their record. No archive changes, and whoever sails again leaves nothing behind.
+**Next to nothing has to be saved.** What a traveller is born with follows from the people already in their record. Only one mark is needed, that they were born at all.
 
 **How a newcomer finds out, without a number.** Three things, in this order:
 
@@ -287,7 +287,7 @@ At least three for every area, and the Human for all of them.
 
 **With the new Spirit rules** a rank of Mending or of return is worth several times what it was. The table is made for them: an Alder starts with 2.4 Health a second where others have 2, a Minou gets 1.7 Spirit a second and a Frosk 0.4, where others have 0.8. If the Spirit build changes what one rank of Flow or Mending gives, tell the class session, and the table changes with it.
 
-**Travellers who exist** are offered the crossing once, the next time they sign in. `sail_again()` does the rest. It needs one saved mark, that they've been asked, so a new save version. *Draft:* "The Marigold's in, and Hesper Rudd says you left in a hurry. She'd have you back aboard for one crossing. You keep everything." *Yes, take me back* or *I know who I am.* Whoever stays gets the birth of the body they have.
+**Travellers who exist** stay as they are until they ask to sail once more. [The plan, step by step](peoples.md), says how, and what has to be saved. It replaces what stood here.
 
 **The words aboard:** [the seven lines above](#what-follows-from-it) go under `asks` in `voyage.json`, as "What are we good at?" for one's own people and "What are your people good at?" for everybody else.
 
@@ -296,7 +296,7 @@ At least three for every area, and the Human for all of them.
 - All seven beat one mill rat nearly always and a bristleback at least seven times in ten, untrained.
 - At 1,000 ranks nobody is more than a tenth ahead of anybody.
 - Two travellers with the same lessons and different peoples learn the same from the same creature.
-- A save of a Frosk with full Spirit opens again. An old save opens and is asked once.
+- A save of a Frosk with full Spirit opens again. An old save opens with the same values as before.
 - Balance, pace and training suites as before.
 
 ## What I would challenge

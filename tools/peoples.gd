@@ -61,7 +61,11 @@ static func bear(p,xp: Dictionary,role: String,born: Dictionary):
 	p.spirit_rate = maxf(.3,p.spirit_rate+more(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at,born,"Flow"))
 	# Under the accepted Spirit rules a rank of Mending is worth more at first.
 	var tried = (Training as GDScript).get("TRY")
-	if tried is Dictionary and tried.has("heal"):
+	if "ally_rate" in p:
+		# Since 0.63 the game has them.
+		p.ally_rate += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
+		p.ally_cost = maxf(Training.MENDING.cheapest,Training.MENDING.spends/p.ally_rate)
+	elif tried is Dictionary and tried.has("heal"):
 		p.ally_speed += more(.184,12.3,at,born,"Mending")/5.0
 	else:
 		p.ally_speed += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
@@ -163,7 +167,7 @@ func first():
 	print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
 	for who in peoples():
 		var p = somebody(who,"Traveller",{}).player
-		print("| %s | %d | %d | %.1f | %d%% | %d%% | %d%% | %d | %.1f | %d%% |" % [who,roundi(p.vitality),roundi(p.capacity),p.recovery,roundi(100*(1-p.miss)),roundi(100*p.bonus_hit),roundi(100*evaded(who)),roundi(p.spirit_max),p.spirit_rate,roundi(100*p.ally_speed)])
+		print("| %s | %d | %d | %.1f | %d%% | %d%% | %d%% | %d | %.1f | %d%% |" % [who,roundi(p.vitality),roundi(p.capacity),p.recovery,roundi(100*(1-p.miss)),roundi(100*p.bonus_hit),roundi(100*evaded(who)),roundi(p.spirit_max),p.spirit_rate,roundi(100*mends(p)/5)])
 		sure(who)
 	print("")
 	const PREY := [["mill_rat",1],["mill_rat",2],["vicious_rat",1],["reed_stoat",2],["shingle_crab",1],["bristleback",1],["grey_strider",1],["holt_hound",1]]
@@ -205,8 +209,12 @@ func sure(who: String):
 			var e := Encounter.new(Duel.arena(),false)
 			Training.apply(e.player,role,Duel.experience(ranks))
 			var p = somebody(who,role,ranks).player
-			for key in ["vitality","capacity","recovery","swing_cost","precision","miss","quick","dodge","bonus_hit","regen","spirit_max","spirit_rate","ally_speed","self_speed","hand"]:
+			for key in ["vitality","capacity","recovery","swing_cost","precision","miss","quick","dodge","bonus_hit","regen","spirit_max","spirit_rate","ally_rate" if "ally_rate" in e.player else "ally_speed","self_speed","hand"]:
 				check(absf(p[key]-e.player[key])<1e-6,"%s of a plain %s (%f, %f)" % [key,role,p[key],e.player[key]])
+
+# Health a second for somebody else, before 0.63 and since.
+func mends(p) -> float:
+	return p.ally_rate if "ally_rate" in p else 5*p.ally_speed
 
 # Blows landed before falling to something that never dies (balance.gd stand).
 func hold(who: String,role: String,ranks: Dictionary,seeds: int,lesson: float) -> float:
@@ -358,7 +366,7 @@ func trip(who: String,company_: Array,total: int,id: String,where: Array,mine: i
 		var p = somebody(who if i==mine else "Nobody",members[i][0],members[i][1]).player
 		lost += p.vitality*maxf(0,1-r.health)
 		if members[i][0]=="Healer":
-			heal += 3*p.self_speed if alone_ else 5*p.ally_speed
+			heal += 3*p.self_speed if alone_ else mends(p)
 			flow += p.spirit_rate
 	var rest: float = lost/heal+lost*(1.6 if alone_ else 1.2)/flow if heal>0 else maxf(0,1-r.health)/.5*(2*middle[0]/PACE+20)
 	var falls: float = (1-r.clean)*(2*middle[0]/PACE+60)
