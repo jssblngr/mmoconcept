@@ -391,7 +391,8 @@ func yard_bow():
 		press(KEY_SPACE,false)
 		await until(func():return bow.arrows==Archery.QUIVER-1 and coast.fight.events.any(func(l):return "Dead centre." in str(l)),"an arrow in the straw, by the server's word")
 		await until(func():return seen("Thornsaw"),"and Thorn saw it")
-		press(KEY_Q,true)
+		# The same from the bar, where a bow is on 4 from the start (bar.gd).
+		press(KEY_4,true)
 		await until(func():return not bow.bow and coast.hero.bow==null,"the bow put away")
 	else:
 		await until(func():return net.others[buddy].bow!=null,"a bow in Mara's hands")

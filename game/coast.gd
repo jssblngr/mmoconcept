@@ -42,8 +42,8 @@ var save_clock := 0.0
 var dirty := false
 var save_path := ""
 var action := Button.new()
-var mend := Button.new()
-var stone := Button.new()
+const Bar = preload("res://bar.gd")
+var bar := Bar.new()
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
@@ -258,7 +258,7 @@ func _ready():
 		label.add_theme_color_override("font_outline_color",Color("20241fd0"))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	hint.position.y -= 76
+	hint.position.y -= 80
 	info.position = Vector2(20,132)
 	fight.defeated.connect(reward)
 	fight.archery = preload("res://archery.gd").new()
@@ -282,6 +282,7 @@ func _ready():
 			net.send("bye")
 	)
 	panel.atlas.coast = self
+	panel.coast = self
 	add_child(panel)
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
@@ -299,6 +300,9 @@ func _ready():
 	panel.request_outfit.connect(show_gear)
 	system.coast = self
 	add_child(system)
+	add_child(bar)
+	bar.build(self)
+	bar.set_process(not serving)
 	add_child(dock)
 	dock.build(self)
 	dock.open.connect(open_page)
@@ -337,28 +341,17 @@ func _ready():
 	if fight.player.health<=0:
 		hero.fallen = 1
 	refresh()
-	for button in [action,mend,stone]:
-		add_child(button)
-		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_color_override("font_color",hud.PAPER)
-		button.add_theme_color_override("font_disabled_color",Color("b4b9a8"))
-		for style in ["normal","hover","pressed","disabled"]:
-			var edge := StyleBoxFlat.new()
-			edge.bg_color = hud.INK if style in ["normal","disabled"] else Color("40503a")
-			edge.border_color = hud.GOLD
-			edge.set_border_width_all(1)
-			edge.set_corner_radius_all(6)
-			button.add_theme_stylebox_override(style,edge)
-	mend.position = Vector2(20,125)
-	mend.size = Vector2(126,32)
-	mend.tooltip_text = "5 · Mend until well or toggle off. Both heals together double Health drain."
-	mend.pressed.connect(mend_self)
-	stone.position = Vector2(152,125)
-	stone.tooltip_text = "Keep Spirit above the notch to raise a lightly fallen companion"
-	stone.size = Vector2(154,32)
-	stone.pressed.connect(toggle_stone)
-	mend.hide()
-	stone.hide()
+	add_child(action)
+	action.focus_mode = Control.FOCUS_NONE
+	action.add_theme_color_override("font_color",hud.PAPER)
+	action.add_theme_color_override("font_disabled_color",Color("b4b9a8"))
+	for style in ["normal","hover","pressed","disabled"]:
+		var edge := StyleBoxFlat.new()
+		edge.bg_color = hud.INK if style in ["normal","disabled"] else Color("40503a")
+		edge.border_color = hud.GOLD
+		edge.set_border_width_all(1)
+		edge.set_corner_radius_all(6)
+		action.add_theme_stylebox_override(style,edge)
 	action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	action.size = Vector2(300,36)
 	# Longer words widen it both ways (0.49.1).
@@ -367,7 +360,7 @@ func _ready():
 		var edge: StyleBox = action.get_theme_stylebox(style)
 		edge.content_margin_left = 16
 		edge.content_margin_right = 16
-	action.position -= Vector2(150,100)
+	action.position -= Vector2(150,108)   # clear of the bar
 	action.pressed.connect(interact)
 	action.hide()
 	sync_view()
@@ -641,11 +634,14 @@ func _unhandled_input(event):
 				if not event.is_command_or_control_pressed():
 					open_page("map")
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
-				# 5 is also a Healer's own care, when nobody is being answered.
-				if event.keycode==KEY_5 and not talk.visible:
-					mend_self()
-				else:
+				# Answers in a conversation, and the bar at any other time (bar.gd).
+				if talk.visible:
 					talk.pick(event.keycode-KEY_0)
+				elif not event.is_command_or_control_pressed():
+					bar.number(event.keycode-KEY_0,event.shift_pressed)
+			KEY_A:
+				if not event.is_command_or_control_pressed():
+					open_page("abilities")
 			KEY_E: interact()
 			KEY_SPACE: take_aim()
 			KEY_Q:
@@ -1354,7 +1350,7 @@ func present(travel: Vector2, dt: float):
 	hero.show_arc(streak,fight.player)
 	sync_view()
 	if surveying:
-		for control in [hint,info,action,mend,stone]:
+		for control in [hint,info,action]:
 			control.hide()
 		return
 	info.visible = debug
@@ -1898,12 +1894,7 @@ func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
 	hud.healer = book.profession=="Healer"
-	info.position.y = 180 if hud.healer else 112
-	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
-	mend.visible = stone.visible and book.stone and not book.dark
-	mend.text = "5 · Stop" if fight.care.self_active else "5 · Mend self"
-	mend.disabled = fight.player.health>=fight.player.vitality
-	stone.text = "Stow ember" if book.stone else "Hold ember"
+	info.position.y = 146 if hud.healer else 112
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):

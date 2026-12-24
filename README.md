@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.62.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.63.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,10 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**Since 0.63.0.** Six keys for your hands: press 1 to 6 for sword, torch, ember or bow without stopping, and arrange them on the new Abilities page (A). Healers go on learning from the wounds they mend for a little while after a fight. A rested Healer is no longer turned away at sign-in.
+
+**0.63 · Smoother roads.** The land ahead is made ready on another processor core, so entering new country hardly hitches. The game slows down while you use another program, to save heat and battery.
 
 **0.62 · The lighthouse.** Climb it for the view. People in Pebblewick lose things and are glad to have them back. Healers carry a sun ember now, and there is a new way to become one: ask Sella.
 
@@ -103,7 +107,8 @@ Once ashore, the malt yard northeast of the font has rats for a first fight. Var
 | E | Talk, gather, use |
 | M · B | Map · where am I? |
 | C · I · L · O | Character · Satchel · Ledger · who is online |
-| 5 | Mend yourself, as a Healer |
+| 1 – 6 | Your bar: sword, torch, ember, bow, and mend yourself on 5. Shift for the other hand |
+| A | Abilities, to arrange your bar |
 | F | Torch |
 | Q, then hold the right button | Bow in hand, then aim. Let go to shoot. |
 | V · wheel or pinch | Camera angle · zoom |

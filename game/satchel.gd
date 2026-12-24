@@ -3,6 +3,7 @@ extends "res://vellum.gd"
 # The traveller's own window at the right (0.47), one page at a time:
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
+#   abilities  what they can take in hand or do, and which key does it
 #   ledger     training materials
 #   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)
@@ -25,8 +26,8 @@ const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
 const ACROSS := 336.0
-const TABS := {"character":"Character","satchel":"Satchel","ledger":"Ledger","map":"Map","travelers":"Travelers"}
-const KEYS := {"character":"C","satchel":"I","ledger":"L","map":"M","travelers":"O"}
+const TABS := {"character":"Character","satchel":"Satchel","abilities":"Abilities","ledger":"Ledger","map":"Map","travelers":"Travelers"}
+const KEYS := {"character":"C","satchel":"I","abilities":"A","ledger":"L","map":"M","travelers":"O"}
 const HEAD := 50.0           # below the tabs
 const STEEL := Color("d8d4c4")
 const EMBER := Color("ffd98a")
@@ -36,12 +37,15 @@ var ledger: bool:
 	get: return page=="ledger"
 	set(on): page = "ledger" if on else "satchel"
 var book
+var coast                    # for the Abilities page: what is in hand, and the bar
 var who := ""                # shared play: this traveller's name
 var guest: Control           # the travelers page, when there is one
 var atlas := preload("res://atlas.gd").new()
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
+var sources := {}            # rect -> what can go on the bar, on the Abilities page
+var standing := []           # what the Abilities page showed last
 var confirm := ""
 # Satchel
 var selected := "flax"
@@ -105,6 +109,7 @@ func open(next: String):
 	turning = false
 	controls.clear()
 	slots.clear()
+	sources.clear()
 	visible = true
 	hover = get_local_mouse_position()
 	settle()
@@ -136,6 +141,12 @@ func typing() -> bool:
 func _process(dt):
 	if visible and page=="character":
 		actor.pose(Vector2.ZERO,dt,state,false)
+	# Some of it goes on or ends by itself, with nobody touching the page.
+	elif visible and page=="abilities":
+		var now := Deeds.ALL.keys().map(func(id): return [Deeds.has(coast,id),Deeds.lit(coast,id),Deeds.dull(coast,id)])
+		if now!=standing:
+			standing = now
+			queue_redraw()
 
 # ---------------------------------------------------------------- what the bag holds
 
@@ -178,9 +189,13 @@ var TURN: Rect2:
 func tabs() -> Array:
 	return TABS.keys().filter(func(id): return id!="travelers" or guest!=null)
 
+# Six tabs, in shared play, are written a little smaller.
+func lettering() -> int:
+	return 13 if tabs().size()>5 else 14
+
 # As wide as its word needs, with the rest shared out evenly.
 func tab(i: int) -> Rect2:
-	var wide: Array = tabs().map(func(id): return measure(TABS[id],14))
+	var wide: Array = tabs().map(func(id): return measure(TABS[id],lettering()))
 	var spare: float = (WIDE-52-wide.reduce(func(a,b): return a+b))/wide.size()
 	var from := 10.0
 	for before in i:
@@ -240,6 +255,7 @@ func act(pair: Array):
 		"hood": ask("hood",book.hood)
 		"outfit": request_outfit.emit(not book.geared)
 		"stone": request_stone.emit()
+		"over": coast.bar.start_over()
 		"hold": request_hold.emit(pair[0])
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
@@ -255,6 +271,29 @@ func act(pair: Array):
 		"train":
 			confirm = ""
 			ledger_action.emit(pair[0],"train")
+
+# What the pointer is on that could go on the bar (bar.gd), or "".
+func pointed() -> String:
+	return source(hover) if visible else ""
+
+func source(point: Vector2) -> String:
+	# The small ones lie on top of their row, and were drawn after it.
+	var under := sources.keys()
+	under.reverse()
+	for rect in under:
+		if rect.has_point(point):
+			return sources[rect]
+	for rect in slots:
+		if page=="satchel" and rect.has_point(point) and Deeds.known(slots[rect][0]):
+			return slots[rect][0]
+	return ""
+
+func _get_drag_data(point: Vector2):
+	var id := source(point)
+	if not id:
+		return null
+	set_drag_preview(preload("res://bar.gd").ghost(id))
+	return {"ability":id}
 
 func ask(id: String,remove: bool):
 	if request_change.has_connections():
@@ -275,6 +314,7 @@ func _draw():
 	if not book:
 		return
 	slots.clear()
+	sources.clear()
 	controls.clear()
 	var over := atlas.OVER if page=="map" else 0.0
 	frame(Rect2(-over,0,WIDE+over,HIGH),INK,GOLD)
@@ -286,12 +326,13 @@ func _draw():
 		var on: bool = list[i]==page
 		if on:
 			frame(rect,Color("27403a"),GOLD)
-		words(TABS[list[i]],Vector2(rect.position.x,rect.position.y+21),rect.size.x,14,GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+		words(TABS[list[i]],Vector2(rect.position.x,rect.position.y+21),rect.size.x,lettering(),GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	glyph("close",CLOSE.get_center(),16,PAPER if CLOSE.has_point(hover) else MUTED)
 	draw_line(Vector2(10-over,44),Vector2(WIDE-10,44),Color("615638"),1)
 	match page:
 		"character": draw_character()
 		"satchel": draw_satchel()
+		"abilities": draw_abilities()
 		"ledger": draw_ledger()
 
 func button(rect: Rect2,subject: String,verb: String,label: String,live:=true):
@@ -534,6 +575,55 @@ func draw_card(rect: Rect2):
 		var count: int = book.bag.get(selected,0)
 		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"one","Set one down",count>0)
 		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
+
+# ---- abilities
+
+func draw_abilities():
+	var y := 72.0
+	for group in [["hands","In your hands"],["deeds","Things you can do"]]:
+		caption(group[1],LEFT,y,ACROSS)
+		y += 8
+		for id in Deeds.listed(coast,group[0]):
+			draw_ability(id,y)
+			y += 54
+		y += 24
+	passage("Drag one to the bar, or point at it and press 1 to 6. Drag it off the bar to clear a place.",Vector2(LEFT,HIGH-76),ACROSS,13,MUTED,2)
+	button(Rect2(LEFT+ACROSS-132,HIGH-38,132,26),"","over","As it was at first",coast.bar.layout!=coast.bar.FIRST)
+
+func draw_ability(id: String,y: float):
+	var row := Rect2(LEFT-4,y,ACROSS+8,50)
+	var here := source_drawn(row,id)
+	if here:
+		frame(row,Color("203630"),Color("615638"))
+	socketed(Rect2(LEFT,y+3,44,44),id,30)
+	var room := ACROSS-54.0
+	if id=="torch":
+		# For one hand and no other.
+		room -= 80
+		for i in 2:
+			var one: String = id+":"+["Left","Right"][i]
+			var small := Rect2(LEFT+ACROSS-74+38*i,y+8,34,34)
+			source_drawn(small,one)
+			socketed(small,one,20)
+			words(["L","R"][i],small.position+Vector2(4,small.size.y-4),20,10,MUTED)
+	words(Deeds.title(coast,id),Vector2(LEFT+54,y+21),room,16,GOLD if Deeds.lit(coast,id) else PAPER)
+	snug(Deeds.note(coast,id),Vector2(LEFT+54,y+39),room,13,MUTED)
+
+# Something that can be pointed at or dragged. True when it is pointed at.
+func source_drawn(rect: Rect2,id: String) -> bool:
+	sources[rect] = id
+	controls[rect] = [id,"source"]
+	return source(hover)==id
+
+# With the number that does it, if it is on the bar.
+func socketed(rect: Rect2,id: String,across: float):
+	frame(rect,Color("354334") if Deeds.lit(coast,id) else DARK,GOLD if source(hover)==id or Deeds.lit(coast,id) else Color("786440"))
+	emblem(id,rect.get_center(),across,1.0,Deeds.dull(coast,id))
+	var n: int = coast.bar.key_of(id)
+	if n>0:
+		var tag := Rect2(rect.end-Vector2(15,15),Vector2(14,14))
+		draw_rect(tag,Color("0b1414e0"))
+		words(str(n),tag.position+Vector2(0,11),14,12,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
 
 # ---- ledger
 

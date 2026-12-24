@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 57
+const PROTOCOL := 59
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -384,7 +384,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
 	s.put_u8(flags)
 	# The highest bit of what they are says that a Healer's ember is dark (0.62), and
-	# that of the cloak that they show the clothes they wear (0.63).
+	# that of the cloak that they show the clothes they wear (0.66).
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k])|(128 if (k==15 and row.size()>35 and row[35]) or (k==9 and row.size()>36 and row[36]) else 0))
 	s.put_u32(row[11])

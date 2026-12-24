@@ -4,6 +4,29 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## A bar for your hands · 24 December 2026
+
+![A Healer's bar, with a torch in the right hand and the ember in the left](art/interface/bar.jpg)
+
+- **Press 1 to 6 for what you want in your hand,** and keep running. At first they are sword, torch, ember, bow and mend yourself. Whatever is in the way goes away by itself, and pressing again puts the thing away (all but the sword). You see only what you have.
+- **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
+- **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
+- **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
+- The version is still 0.63.0. This is only on your side: pull `main` and you have it, even if your host, on 0.63.0, hasn't.
+
+## Healers learn after the fight too · 24 December 2026
+
+- **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
+- **Fixed: a rested Healer could be shut out.** With some amounts of training, a Healer who signed out with all their Spirit was told “Cannot open this traveler.” Nothing was lost, and they can sign in again.
+- The version is still 0.63.0, but the server decides both, so they begin when your host has updated.
+
+## 0.63 · Smoother roads · 24 December 2026
+
+- **Entering new country hardly hitches.** The land ahead is made ready on another processor core and set down a little at a time. Forts, caves and the doorways of the hive gain the most, and nothing looks different.
+- **The game slows down in the background.** While another program is in front it is drawn 30 times a second, and 15 when you can't see it. The world goes on at its own pace, and everything speeds up again when you come back.
+- **You can turn that off.** On the Graphics page, set **In the background** to **Full speed**, for example to run two travelers side by side.
+- **Host and players update together.**
+
 ## 0.62 · The lighthouse · 24 December 2026
 
 ![The bay from the lighthouse gallery](art/lighthouse/deck-town.jpg)

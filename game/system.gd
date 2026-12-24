@@ -25,19 +25,20 @@ const COLUMNS := [
 			["Click someone","Speak to them"],
 			["E","Speak, gather, work or rest"],
 			["Esc","Close or stop. Then this"],
-			["5","Mend yourself, as a Healer"],
+			["1 – 6","Your bar. Shift: other hand"],
 			["1 – 9","Choose, in a conversation"],
 			["F","Your torch. Shift: other hand"],
 			["Right click","Hold to turn, or aim a bow"],
 			["Space","The same"],
 			["Q","Take up your bow, or not"],
-			["B","Where am I?"],
 		]],
 		["Windows",[
 			["C","Character"],
 			["I","Satchel"],
+			["A","Abilities, and your bar"],
 			["L","Ledger"],
 			["M","Map"],
+			["Shift + G","Show your own clothes"],
 			["O","Travelers","online"],
 		]],
 		["With others",[
@@ -50,8 +51,8 @@ const COLUMNS := [
 	],
 	[
 		["View and sound",[
+			["B","Where am I?"],
 			["V","Camera angle"],
-			["Shift + G","Show your own clothes"],
 			["Scroll, +, −","Zoom"],
 			["F11","Full screen"],
 			["F4","Hide the interface"],
@@ -163,6 +164,7 @@ func act(pair: Array):
 			coast.display.set_window(pair[1])
 		"pixels": coast.display.set_pixels(pair[1])
 		"rate": coast.display.set_rate(pair[1])
+		"eases": coast.display.set_eases(pair[1])
 		"level": coast.display.set_level(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
@@ -269,16 +271,18 @@ func draw_graphics():
 	var box := Rect2(WIDE-LEFT-PICK,135,PICK-6,30)
 	row(176,"Frame rate",rate_note(it))
 	choice(176,"rate",[[30,"30"],[60,"60"],[it.OWN,"Display"],[it.FREE,"No limit"]],it.rate)
-	caption("Detail",LEFT,246,ACROSS)
-	row(254,"Level of detail","How much of the world is drawn")
-	choice(254,"level",it.LEVELS.keys().map(func(k): return [k,it.LEVELS[k].name]),it.level)
-	passage(it.LEVELS[it.level].about,Vector2(LEFT,318),ACROSS,13,PAPER)
-	caption("Right now",LEFT,378,ACROSS)
+	row(222,"In the background",ease_note(it))
+	choice(222,"eases",[[true,"Slow down"],[false,"Full speed"]],it.eases,room)
+	caption("Detail",LEFT,292,ACROSS)
+	row(300,"Level of detail","How much of the world is drawn")
+	choice(300,"level",it.LEVELS.keys().map(func(k): return [k,it.LEVELS[k].name]),it.level)
+	passage(it.LEVELS[it.level].about,Vector2(LEFT,364),ACROSS,13,PAPER)
+	caption("Right now",LEFT,420,ACROSS)
 	var size: Vector2i = it.drawn()
-	fact(400,"Frames per second","%d" % Engine.get_frames_per_second())
-	fact(422,"Longest frame, last 5 seconds","%d ms" % ceili(it.longest()))
-	fact(444,"The world is drawn at","%d × %d" % [size.x,size.y])
-	passage("If the game is slow all the time, lower the resolution first, then the detail. A single hitch as you enter new country is the land being loaded, which these settings cannot fully hide.",Vector2(LEFT,480),ACROSS,13,MUTED)
+	fact(442,"Frames per second","%d" % Engine.get_frames_per_second())
+	fact(464,"Longest frame, last 5 seconds","%d ms" % ceili(it.longest()))
+	fact(486,"The world is drawn at","%d × %d" % [size.x,size.y])
+	passage("If the game is slow all the time, lower the resolution first, then the detail.",Vector2(LEFT,522),ACROSS,13,MUTED)
 	draw_foot()
 	# Last, for it lies over the rest.
 	button(box,"list",null,it.name_of(it.pixels))
@@ -311,6 +315,9 @@ func size_note(it) -> String:
 	if it.pixels==it.NATIVE:
 		return "Drag a corner of the window"
 	return "The window stays this size" if get_window().size==it.pixels else "As much of it as there is room for"
+
+func ease_note(it) -> String:
+	return "Drawn less often behind other programs" if it.eases else "Drawn as often behind other programs"
 
 func rate_note(it) -> String:
 	var own: int = it.beat()

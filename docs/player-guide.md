@@ -61,12 +61,13 @@ Playing together
 | E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
+| 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
-| 5 | Mend yourself (Healers). In a conversation it is the fifth choice, like the other numbers. |
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
@@ -104,8 +105,20 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 2. **Level of detail** next. **High** only softens the sun's shadows. **Medium** also thins the plants underfoot, and fires throw no shadows. **Low** goes further and leaves edges rougher. Creatures, people and paths are the same on every level.
 3. **Frame rate** last. **Display** suits most screens. **60** is for a faster screen, and **30** runs cooler on a battery. The page tells you if a limit would look uneven on your screen.
 
+- **In the background.** *Slow down* draws the game less often while another program is in front, and seldom while it can't be seen, which saves heat and battery. The world goes on as usual. *Full speed* is for running two travelers side by side.
 - **Window.** *Full screen* is its own space on a Mac. *Borderless* covers the screen without one. On a Mac, a borderless game hides while you use another app and comes back when you click it in the Dock.
 - **Playing from the Godot editor:** the window choices are grey while the game runs inside the editor's Game tab. In that tab's menu, turn off **Embed Game on Next Play**, then start the game again.
+
+### Your bar
+
+The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
+
+- **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **What you hold is lit,** with an L or an R for the hand.
+- **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
+- **In a conversation** the numbers choose an answer, and the bar is away.
+
+It is kept on your computer, for each traveler by themselves.
 
 Finding your way
 ----------------
@@ -284,7 +297,7 @@ Sharing gives a small part of what you learn to a companion. It takes from your 
 
 You learn from a fight as far as your own part in it went. If a much stronger friend strikes a creature down for you, there is little left for you to learn. So when you help someone in country you have outgrown, let them do the striking. Draw the bites, mend their wounds, and raise them if they fall. If they share with you, you learn a little by helping.
 
-A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. The harder the blow that felled your companion, the more there is to learn from raising them.
+A Healer learns by mending and raising, but only once the creature that did the harm has fallen too. Mend while the fight lasts if you can. If it is over before you get there, the wounds are still worth closing, for a little while and for a little less. The harder the blow that felled your companion, the more there is to learn from raising them.
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 

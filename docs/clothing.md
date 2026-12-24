@@ -28,7 +28,7 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. Everybody starts as painted.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** One bit a traveller on the wire, protocol 57, version 0.63.0. Saves stay archive 17.
+- **Saved and shared.** One bit a traveller on the wire, protocol 59, version 0.66.0 for now: `claude/lore-spirit` and `claude/lore-moon` hold 57 and 58. Saves stay archive 17.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
 
@@ -59,6 +59,10 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
 5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?
 
+## The villagers' dyes
+
+The looks session has dyes of its own for the *painted* outfits, on `claude/zealous-hamilton-fny8lc`, not on `main`: outer cloth, under cloth and third, with aprons and hats. The villagers wear them. They and these are for different figures and go together. Both branches changed the shader for travellers' colours, so whoever joins second has some sorting out to do. *A possibility:* travellers could one day dye their painted outfit too.
+
 ## Proposed: clothing and dyes
 
 *To be agreed with the creator, a question or two at a time.*
@@ -71,4 +75,4 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 
 ## Later: equipment
 
-Left by the [class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) for this page: what each weapon does, one thing that sets each apart, two-handed things, what armour takes in and costs, where the forge stands, and what today's sword becomes. **Nothing of this is built.**
+Left by the [class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) for this page: what each weapon does, one thing that sets each apart, two-handed things, what armour takes in and costs, and what today's sword becomes. **Decided since:** the forge moves from Pebblewick to Fort Rostock, as the class session reports. **Nothing of this is built.**

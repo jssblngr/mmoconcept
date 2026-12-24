@@ -91,7 +91,7 @@ func valid(d,items,subjects) -> bool:
 	# means nothing to them is left out (guise.gd tidy).
 	if d.has("guise") and not d.guise is Array:
 		return false
-	# Whether their clothes show (0.63). Missing means their people's own outfit.
+	# Whether their clothes show (0.66). Missing means their people's own outfit.
 	if d.has("geared") and not d.geared is bool:
 		return false
 	# The larger bag (0.47). Missing means the one everyone starts with. How
@@ -162,7 +162,9 @@ func valid(d,items,subjects) -> bool:
 			return false
 		if d.version>=6 and not valid_ledger(d):
 			return false
-		var maximum := Training.spirit_max(d.lessons) if d.version>=6 else 100.0
+		# A number read back from JSON can come out a hair larger than it was
+		# written, and a rested Healer is exactly full (wardrobe.gd clamps it).
+		var maximum := (Training.spirit_max(d.lessons) if d.version>=6 else 100.0)+.001
 		if not number(c.get("spirit"),0,maximum) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):
 			return false
 	elif d.has("profession") or d.has("stone"):

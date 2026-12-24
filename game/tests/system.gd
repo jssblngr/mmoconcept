@@ -1,5 +1,5 @@
 # The System window (system.gd): Esc and the cog, the settings and how they are
-# kept, a list of keys that is complete, 5 to mend and M for the map.
+# kept, a list of keys that is complete, 5 on the bar to mend and M for the map.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/system.gd
 extends SceneTree
 
@@ -82,8 +82,8 @@ func listed():
 	for path in ["res://coast.gd","res://audio/soundscape.gd","res://hearth.gd"]:
 		for hit in pattern.search_all(FileAccess.get_file_as_string(path)):
 			var name_: String = hit.get_string(1)
-			if name_ in ["0","2","3","4","6","7","8"]:
-				continue          # 1 – 9
+			if name_ in ["0","2","3","4","5","7","8"]:
+				continue          # 1 – 6 and 1 – 9
 			found += 1
 			check(spelled.get(name_,name_) in shown,"%s in %s is on the Keys page" % [name_,path])
 	check(found>40,"the keys were found (%d)" % found)
@@ -185,8 +185,7 @@ func numbers():
 	check(not scene.fight.care.self_active,"nor 4")
 	key(KEY_5)
 	check(scene.fight.care.self_active,"5 mends a Healer")
-	scene.update_actions(0)
-	check(scene.mend.text=="5 · Stop","and the button says so")
+	check(scene.Bar.Deeds.lit(scene,"mend"),"and the bar shows it")
 	key(KEY_5)
 	check(not scene.fight.care.self_active,"5 again stops")
 	key(KEY_5)
@@ -294,6 +293,10 @@ func graphics():
 	check(it.rate==60 and Engine.max_fps==it.limit(60,it.beat()),"no more than sixty frames")
 	await choose("rate",it.OWN)
 	check(Engine.max_fps==0,"as many as the display shows")
+	await choose("eases",false)
+	check(not it.eases,"full speed in the background")
+	await choose("eases",true)
+	check(it.eases,"or slower, as at first")
 	await choose("list")
 	check(system.listing,"the resolutions open")
 	await process_frame
@@ -343,6 +346,9 @@ func fits():
 	for level in it.LEVELS.values():
 		var font: Font = ThemeDB.fallback_font
 		check(font.get_multiline_string_size(level.about,HORIZONTAL_ALIGNMENT_LEFT,system.ACROSS,13).y<45,"two lines at most for %s" % level.name)
+	for slow in [false,true]:
+		it.eases = slow
+		check(system.measure(system.ease_note(it),11)<=system.ACROSS-system.PICK-10,"room for “%s”" % system.ease_note(it))
 	it.window = "window"
 	it.pixels = it.NATIVE
 	it.rate = it.OWN

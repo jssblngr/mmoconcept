@@ -1,4 +1,4 @@
-# The clothes a traveller wears, on their figure (0.63, docs/clothing.md): saved, shown
+# The clothes a traveller wears, on their figure (0.66, docs/clothing.md): saved, shown
 # to others, and worn by all fourteen bodies with every face, hair and beard they may have.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/clothes.gd
 extends SceneTree

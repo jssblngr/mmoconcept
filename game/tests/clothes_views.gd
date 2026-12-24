@@ -1,4 +1,4 @@
-# Pictures of travellers in the clothes they wear (0.63), in the town at play zoom.
+# Pictures of travellers in the clothes they wear (0.66), in the town at play zoom.
 # Not a test: somebody looks at them. clothes.gd says what they cost to pose.
 #   XDG_DATA_HOME=$(mktemp -d) VIEWS=/tmp/pictures xvfb-run -a godot --path game --rendering-driver opengl3 -s res://tests/clothes_views.gd -- --ashore hour=13 season=summer weather=clear
 extends SceneTree

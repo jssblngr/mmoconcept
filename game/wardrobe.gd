@@ -160,7 +160,7 @@ var stone := false
 var hood := false
 var body := PERSON
 # Whether others see the clothes they wear, or the outfit their people are painted
-# in (0.63, docs/clothing.md). Changing a garment shows it.
+# in (0.66, docs/clothing.md). Changing a garment shows it.
 var geared := false
 # Left and Right are the hands (0.46). An item whose slot is Hand goes in
 # either. The sword is always at the right hip and is put away while something
@@ -1063,7 +1063,7 @@ func restore_record(data):
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)
 		p.cooldown = c.cooldown
-		p.spirit = c.get("spirit",100)
+		p.spirit = minf(c.get("spirit",100),p.spirit_max)
 		p.quiet = c.get("quiet",0)
 		p.blow = c.get("blow",0)
 		p.facing = Vector2(c.dx,c.dn).normalized()
