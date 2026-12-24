@@ -197,6 +197,20 @@ func while_busy():
 	key(KEY_5)
 	check(not scene.fight.care.self_active and said==str(scene.fight.events.back()) and Deeds.title(scene,"stone")=="Dark ember","a dark ember says so")
 	book.dark = false
+	# An open page keeps up with what ends by itself, and is otherwise at rest.
+	scene.open_page("abilities")
+	scene.fight.care.self_active = true
+	await frames(3)
+	var drawn := [0]
+	var count := func(): drawn[0] += 1
+	scene.panel.draw.connect(count)
+	await frames(3)
+	check(drawn[0]==0,"the page rests while nothing changes")
+	scene.fight.care.self_active = false
+	await frames(3)
+	check(drawn[0]>0,"and shows that mending has ended")
+	scene.panel.draw.disconnect(count)
+	scene.panel.hide()
 	# The numbers answer whoever is spoken to.
 	scene.talk.begin("care",book)
 	await frames()

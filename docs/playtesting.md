@@ -2179,7 +2179,7 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 | Suite | Checks |
 | --- | --- |
-| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words, a dark ember's too. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
+| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words, a dark ember's too. The open page shows what ends by itself, and rests otherwise. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
 | `tests/bar.gd`, with a display | The same, dropping things with a real pointer (`xvfb-run`). Headless there is none, so there the drop is handed to the bar. |
 | `tools/shared.sh` | A Healer mends with 5 and Mara puts her bow away with 4, both through the bar and answered by a real server. |
 | `tests/identity.gd`, `system.gd`, `satchel.gd`, `atlas.gd` | Changed where they pressed the old buttons or counted pages. |

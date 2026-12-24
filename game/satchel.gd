@@ -44,6 +44,7 @@ var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
 var sources := {}            # rect -> what can go on the bar, on the Abilities page
+var standing := []           # what the Abilities page showed last
 var confirm := ""
 # Satchel
 var selected := "flax"
@@ -139,6 +140,12 @@ func typing() -> bool:
 func _process(dt):
 	if visible and page=="character":
 		actor.pose(Vector2.ZERO,dt,state,false)
+	# Some of it goes on or ends by itself, with nobody touching the page.
+	elif visible and page=="abilities":
+		var now := Deeds.ALL.keys().map(func(id): return [Deeds.has(coast,id),Deeds.lit(coast,id),Deeds.dull(coast,id)])
+		if now!=standing:
+			standing = now
+			queue_redraw()
 
 # ---------------------------------------------------------------- what the bag holds
 
