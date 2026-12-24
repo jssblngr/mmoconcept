@@ -11,6 +11,8 @@ const ONE := 128
 # How far each is turned, so that what hangs behind can be seen beside the face.
 const TURN := 2.18
 const TURNS := {"thoom_m": 1.95, "thoom_f": 1.95}
+var heart: Vector3          # the middle of this one's head
+var stand: Vector3          # where the camera stands for hairstyles
 
 func _init():
 	run()
@@ -56,6 +58,8 @@ func run():
 		var across := head*(1.75 if Guise.people(body)=="thoom" else 1.52)
 		var middle: Vector3 = sitter.basis*skull(bones,chin.y+head*.12)
 		lens.position = Vector3(middle.x+head*.10*signf(middle.x-(sitter.basis*Vector3(0,0,-1)).x),chin.y+head*.50,across*.5/tan(deg_to_rad(10)))
+		heart = skull(bones,chin.y+head*.12)
+		stand = lens.position
 		var looks := []
 		for style in Guise.offers(body,Guise.HAIR):
 			looks.append(Guise.PLAIN.duplicate())
@@ -63,25 +67,32 @@ func run():
 		await strip(glass,sitter,looks,Hair.PIECES+body+"_styles.jpg")
 		var worn := Guise.offers(body,Guise.ORNAMENT)
 		if worn.size()>1:
-			# On one hairstyle that takes most of them, and any other on one that takes it.
+			# On a plain hairstyle, beads on a plait that hangs before the shoulder, and any other on one that takes it.
 			var hair := Guise.offers(body,Guise.HAIR).slice(1)
-			var takes := func(style): return worn.filter(func(n): return Guise.Ornament.goes(body,style,n)).size()
-			var most: int = hair.reduce(func(best,style): return style if takes.call(style)>takes.call(best) else best)
+			hair = [15,8,13,24].filter(func(style): return style in hair)+hair
 			looks = []
 			for n in worn:
 				looks.append(Guise.PLAIN.duplicate())
-				looks[-1][Guise.HAIR] = most if Guise.Ornament.goes(body,most,n) else hair.filter(func(style): return Guise.Ornament.goes(body,style,n))[0]
+				looks[-1][Guise.HAIR] = hair.filter(func(style): return Guise.Ornament.goes(body,style,n))[0]
 				looks[-1][Guise.ORNAMENT] = n
-			# A little closer, and turned to the ear they are worn over.
-			lens.position.z *= .86
-			await strip(glass,sitter,looks,Guise.Ornament.FOLDER+body+".jpg")
+			await strip(glass,sitter,looks,Guise.Ornament.FOLDER+body+".jpg",lens,head)
 		glass.queue_free()
 	quit()
 
-func strip(glass: SubViewport,sitter: Node3D,looks: Array,to: String):
+# What hangs behind is looked at from behind, a comb with room above it, beads where the plait ends:
+# how far they are turned, how much higher to look, in heads, and how much closer.
+const SEEN := {"ear": [2.3,0.0,.86], "brow": [2.3,.06,.86], "comb": [.95,.10,.92], "knot": [.62,-.06,1.05], "ends": [2.62,-.62,1.12], "feathers": [2.3,.14,1.05]}
+
+func strip(glass: SubViewport,sitter: Node3D,looks: Array,to: String,lens: Camera3D = null,head := 0.0):
 	var out := Image.create_empty(ONE*looks.size(),ONE,false,Image.FORMAT_RGB8)
 	for i in looks.size():
 		sitter.set_guise(looks[i])
+		if lens:
+			var n: int = looks[i][Guise.ORNAMENT]
+			var seen: Array = SEEN["feathers" if n==12 else Guise.Ornament.HANGS.get(n,"ear")]
+			sitter.rotation.y = seen[0]
+			var skull: Vector3 = sitter.basis*heart
+			lens.position = Vector3(skull.x,stand.y+head*seen[1],stand.z*seen[2])
 		for n in 4:
 			await process_frame
 		var shot := glass.get_texture().get_image()

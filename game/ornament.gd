@@ -184,7 +184,7 @@ static func silver(work: Work,at: Array,size: float):
 	work.band(at,"silver",4,func(_i): return .0045*size,func(_i): return .0045*size,.0018*size)
 	for i in range(n/2-6,n/2+7):
 		var off := i-n/2
-		work.put(pieces("silver"),stood(at[i],size*(.62+.72*ahead(i,n,42.0)),-.13*off,null,at[i].n*.0020),at[i])
+		work.put(pieces("silver"),stood(at[i],size*(.58+.60*ahead(i,n,42.0)),-.15*off,null,at[i].n*.0020),at[i])
 
 # A gold disc over each ear.
 static func discs(work: Work,at: Array,size: float):
