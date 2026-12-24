@@ -2,8 +2,8 @@ shader_type spatial;
 // Hair and crests for the painted travellers (game/hair.gd). One grey sheet of
 // painted locks carries all the light and strand detail; the colour is one tint.
 // Vertex colour: red is shade (halved light where hair lies under hair), green
-// fades the edge, blue marks ties and pins that keep their own colours, alpha is
-// how freely the point swings.
+// fades the edge, blue marks ties and pins that keep their own colours (1) and cloth
+// that is dyed (.75), alpha is how freely the point swings.
 render_mode cull_disabled;
 
 uniform sampler2D sheet : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -12,6 +12,8 @@ uniform vec3 tint : source_color = vec3(.25,.17,.11);
 uniform vec3 painted : source_color = vec3(.560);
 uniform float detail = .72;
 instance uniform vec3 swing = vec3(0.0);
+// A headscarf's cloth. Deep madder unless another colour is chosen.
+instance uniform vec3 dye : source_color = vec3(.46,.090,.075);
 
 void vertex() {
 	VERTEX += swing*COLOR.a;
@@ -42,7 +44,15 @@ void fragment() {
 	// Black hair is seen by its gloss: a cool light along the locks, and never a hole.
 	float black = 1.0-smoothstep(.06,.24,dot(tint,vec3(.299,.587,.114)));
 	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
-	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
+	vec3 kept = paint.rgb;
+	if (COLOR.b>.6 && COLOR.b<.9) {
+		// The sheet says how light the cloth is, where its pattern is and where its dark
+		// lines are. The pattern is cream, or dark on a pale cloth.
+		vec2 print = pow(paint.gb,vec2(.4545));
+		vec3 cream = mix(vec3(.72,.60,.40),dye*.16,smoothstep(.22,.42,dot(dye,vec3(.299,.587,.114))));
+		kept = mix(mix(dye,cream,print.x),dye*.22,print.y)*paint.r/.66;
+	}
+	ALBEDO = clamp(mix(locks,kept*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
 	ALPHA = clamp(paint.a*COLOR.g*(1.0+.28*small),0.0,1.0);
 	ALPHA_SCISSOR_THRESHOLD = .42;

@@ -284,23 +284,21 @@ def cloth(w, h, seed, color, weave=2.2):
 
 
 def woven(w, h, seed):
-    """A headscarf's cloth, along the way it is wound: saffron, a madder border with a dark line in it, and
-    small dyed marks between. Folds run along the band. Repeats down the sheet."""
+    """A headscarf's cloth, along the way it is wound. It is dyed in the game (hair.gdshader), so this says only how light it
+    is (red), where its pattern is (green) and where its dark lines are (blue): a broad pale border, a narrow one, and
+    a row of lozenges between. Folds run along the band. Repeats down the sheet."""
     rng = np.random.default_rng(seed); H, W = h * UP, w * UP
     y, x = np.mgrid[0:H, 0:W].astype(float); u = (x + .5) / W; t = y / H
-    ground, madder, dark, pale = (np.array(c) for c in ((.635, .425, .195), (.47, .165, .125), (.17, .19, .23), (.80, .68, .45)))
-    c = np.broadcast_to(ground, (H, W, 3)).copy(); wob = .010 * np.sin(2 * np.pi * t * 2) + .006 * np.sin(2 * np.pi * t * 5 + 1)
-    def lay(where, color, much=1.): c[:] = c * (1 - where[..., None] * much) + color * where[..., None] * much
+    pale, dark = np.zeros((H, W)), np.zeros((H, W)); wob = .010 * np.sin(2 * np.pi * t * 2) + .006 * np.sin(2 * np.pi * t * 5 + 1)
     bar = lambda a, b: step(a - .012, a, u + wob) * (1 - step(b, b + .012, u + wob))
-    lay(bar(.70, .90), madder); lay(bar(.755, .785), dark); lay(bar(.815, .845), pale, .8); lay(bar(.055, .10), madder, .9)
-    n = 12          # marks: small lozenges, printed by hand and not quite level
+    pale = np.maximum(pale, bar(.76, .87)); pale = np.maximum(pale, bar(.070, .105)); dark = np.maximum(dark, bar(.70, .735)); dark = np.maximum(dark, bar(.895, .925))
+    n = 9           # lozenges, printed by hand and not quite level, each with a heart of the ground
     for k in range(n):
-        for row, (cu, size) in enumerate(((.27, .052), (.50, .052))):
-            cy = (k + .5 * row + .06 * rng.normal()) / n; d = np.abs(u + wob - cu - .006 * rng.normal()) / size + np.abs((t - cy + .5) % 1 - .5) * h / w / size
-            lay(np.clip((1 - d) * 5, 0, 1), madder if row else dark, .62); lay(np.clip((.42 - d) * 7, 0, 1), pale, .55)
+        cy = (k + .10 * rng.normal()) / n; d = np.abs(u + wob - .40 - .006 * rng.normal()) / .135 + np.abs((t - cy + .5) % 1 - .5) * h / w / .105
+        pale = np.maximum(pale, np.clip((1 - d) * 5, 0, 1)); pale *= 1 - np.clip((.48 - d) * 7, 0, 1)
     fold = noise(rng, W, W * .055) * .55 + noise(rng, W, W * .02) * .25; slow = ndimage.gaussian_filter(rng.normal(size=(H, W)), (H * .10, W * .05), mode="wrap"); slow /= slow.std()
-    thread = .035 * np.sin(y / UP * 2.4) * np.sin(x / UP * 2.4); light = .86 + .15 * fold + .08 * slow + thread
-    return np.clip(c * np.clip(light, .35, 1.25)[..., None], 0, 1), np.ones((H, W))
+    thread = .035 * np.sin(y / UP * 2.4) * np.sin(x / UP * 2.4); light = .90 + .15 * fold + .08 * slow + thread
+    return np.stack([np.clip(light, .35, 1.25) * .72, pale * .92, dark * .8], -1), np.ones((H, W))
 
 
 def cord(w, h, seed, color, turns=16):

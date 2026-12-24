@@ -378,7 +378,7 @@ func likeness_of(field: int,place: int) -> Array:
 # One choice: what it is, what it is now, and everything it could be. Returns
 # where the next begins.
 func draw_choice(field: int,y: float,here: bool,picture: float,dab: float) -> float:
-	var title := Guise.title(body,field)
+	var title := Guise.title(body,field,guise)
 	words(title,Vector2(RIGHT,y+12),300,15,GOLD if here else PAPER)
 	var from := RIGHT+measure(title,15)+10
 	var shown: int = guise[field]
@@ -392,7 +392,7 @@ func draw_choice(field: int,y: float,here: bool,picture: float,dab: float) -> fl
 	var all := Guise.offers(body,field)
 	for value in Guise.offers(body,field,guise):
 		var place := all.find(value)
-		var label := Guise.named(body,field,value)
+		var label := Guise.named(body,field,value,guise)
 		var wide := tall if likeness else measure(label,14)+20 if named else dab
 		if at.x+wide>RIGHT+ACROSS:
 			at = Vector2(RIGHT,at.y+tall+GAP)
@@ -413,7 +413,7 @@ func draw_choice(field: int,y: float,here: bool,picture: float,dab: float) -> fl
 		else:
 			draw_swatch(rect,Guise.swatch(body,field,value,guise),on,hot,value==0)
 		at.x += wide+GAP
-	words(Guise.named(body,field,shown),Vector2(from,y+12),260,14,PAPER if peek else MUTED)
+	words(Guise.named(body,field,shown,guise),Vector2(from,y+12),260,14,PAPER if peek else MUTED)
 	if here:
 		draw_rect(Rect2(RIGHT-12,y+1,3,at.y+tall-y-1),GOLD)
 	return at.y+tall+16

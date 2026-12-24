@@ -17,6 +17,7 @@ RING = 28          # points round the head
 # What each style gives, and where it differs from the usual. () is the usual.
 #   brow   a ring round the head: how far before the hairline it runs in front (less than 0: behind it), how far
 #          down from the crown at the sides and behind, and how far off the skull it may stand (higher hair covers it)
+#          With it goes "stone", one place on the forehead below its front, where something can hang from it
 #   ear    over the ear: how far round and how far down. Three rows: how a flower looks out over the left ear, which
 #          the mirror shows, a little forward; how the head itself does there; and the same over the right ear
 #   comb   where a comb stands in the hair: the way round, how far down, and how far it leans back
@@ -78,6 +79,11 @@ def brow(f, front, side, back, most):
     c = P.mean(0); up = np.cross(P[RING * 3 // 4] - P[RING // 4], P[RING // 2] - P[0]); up = unit(up * np.sign(up[1])); D = unit(np.roll(P, -1, 0) - np.roll(P, 1, 0)); N = unit(np.cross(up, D)); N *= np.sign(((P - c) * N).sum(1, keepdims=True)); lean = f.h.ray(az, rho)[1]; N = unit(N * .7 + lean * .3); return P, N
 
 
+def stone(f, front, *_):
+    """On the skin of the forehead, a little below the front of that ring."""
+    rho = f.g.line(0.) + front + .0225; R = [f.out(0., rho + d, True) for d in (-.004, .004)]; P = f.h.solid(np.zeros(2), rho + np.array([-.004, .004]), np.array(R)); down = unit(P[1] - P[0]); return P.mean(0)[None], unit(np.cross(down, [1., 0, 0]))[None] * np.sign(-np.cross(down, [1., 0, 0])[2])
+
+
 def ear(f, az, rho, more=0.):
     """Where a stem goes in over the ear: a flower lies on the hair just before it."""
     P, N = [], []
@@ -121,9 +127,10 @@ def find(body, styles):
         if style in (8, 9, 11, 13, 15, 16, 17, 20) or style >= 22 and ("knot" in wants or "ends" in wants):          # the style says where its ties are
             q = Groom.__new__(Groom); q.__dict__.update(g.__dict__, rng=np.random.default_rng(style * 101 + 7), parts=[], close={}, whole=[], marks={}, full=("crown" not in h.spec) or style in FULL); [q.__dict__.pop(k, None) for k in ("E", "tidy", "_rim")]; STYLES[style](q); marks = q.marks
         still = lambda P: [(0., [("Head", 1.)], None)] * len(P)
+        if "brow" in wants: wants["stone"] = wants["brow"] or USUAL["brow"]
         for name, own in wants.items():
             given = bool(own); own = own or USUAL[name]; more = [(None, 0.)] * RING; ties = [] if name == "knot" and given else marks.get("end" if name == "ends" else name, [])
-            if name in ("brow", "ear", "comb"): (P, N), (P2, N2) = ({"brow": brow, "ear": ear, "comb": comb}[name](f, *own) for f in both); hold = still(P); more = [(None, 0.)] * len(P)
+            if name in ("brow", "stone", "ear", "comb"): (P, N), (P2, N2) = ({"brow": brow, "stone": stone, "ear": ear, "comb": comb}[name](f, *own) for f in both); hold = still(P); more = [(None, 0.)] * len(P)
             elif name == "ends":
                 P, N, along, rad = (np.array(v) for v in zip(*[(p, n, a, r) for p, n, a, r in ties])); hold = held(both[0], g, P); P2 = P + np.array([m for *_, m in hold]); N2 = N; more = [(a, r) for a, r in zip(along, rad)]
             else:
@@ -141,7 +148,7 @@ def find(body, styles):
             P, N, P2, N2 = h.back(P), h.way(N), h.back(P2), h.way(N2); rows = []
             for i in range(len(P)):
                 r = [round(float(x), 4) for x in (*P[i], *N[i], *P2[i], *N2[i])]
-                if name not in ("brow", "ear", "comb"):
+                if name not in ("brow", "stone", "ear", "comb"):
                     a, rad = more[i]; a = h.way(a) if a is not None else np.zeros(3); r += [hold[i][0]] + [round(float(x), 3) for x in a] + [round(float(rad) * h.scale, 5)]
                     for b, w in hold[i][1]: bones.append(b) if b not in bones else None; r += [bones.index(b), w]
                 rows.append(r)

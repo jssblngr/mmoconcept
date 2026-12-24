@@ -5,6 +5,7 @@ import numpy as np
 
 from hair_styles import *
 
+DYED = .75          # cloth of the chosen colour: hair.gdshader
 SHORT = [.40, .20, .30, .05, .05]
 
 
@@ -63,14 +64,24 @@ def pixie(g):
 def shoulder_plait(g, length=.43):
     """Drawn over from a parting at her right into one thick plait, brought forward over her left shoulder."""
     s = g.size; under(g); side = -1.; to = (side * 128, .178); line = lambda a: g.line(a) / s; part = 30.
-    puff = rising(g, lambda A, R: .0085 + .0065 * step(.025, .075, R) * step(.20, .15, R))
+    # The parting, brow to crown: what grows along it lies over to either side, and rises slowly from it.
+    along = lambda z: line(part) * np.sin(np.radians(part)) * (1 - .55 * step(-.07, .03, z))
+    def puff(A, R):
+        x, z = R * np.sin(np.radians(A)), -R * np.cos(np.radians(A)); near = step(.040, .002, np.abs(x - along(z))) * step(.075, .040, z) * float(g.full)
+        return rising(g, lambda A, R: .0085 + .0065 * step(.025, .075, R) * step(.20, .15, R))(A, R) * (1 - .66 * near)
     goal = drawn(g, to, puff=0., lift=puff, taper=.5, rows=((1., 0.), (.60, -.0024), (.28, -.0040)), round_=None if g.full else .150)
-    # The parting, brow to crown: what grows along it lies over to either side.
-    z = np.linspace(-(line(part) * np.cos(np.radians(part)) - .003), .030, 7)
+    if g.full:
+        # Behind, on the far side, the locks fan out on their way round: a lower ring so that nothing gapes between them.
+        az = np.linspace(84, 192, 8); P = g.at(az, np.full(8, .078 * s)); dist = np.linalg.norm(P - goal, axis=1)
+        ps = g.comb_out(az, np.full(8, .078 * s), lambda p, a, rho, d, N: unit(goal - p) + np.array([0, -.35, .25]) * step(.14, .20, np.linalg.norm(goal - p, axis=1) / s)[:, None], dist * 1.3, steps=20, keep=.3)
+        g.layer([over_ears(g, stop(g, q, goal, .012 * s)) for q in ps], .040, ["slick"], off=-.0050, segs=6, wide=3, tilt=0., bulge=.012, emerge=.004, meet=1.9, sway=0., early=0., hold=.001, cover=(.045, 1.), shade=1.0, brow=EAR)
+    # Nearly flat and level with the lock along the brow, or a hollow gapes behind that one. What goes to her left starts
+    # a little to the right, so that it has risen by the time it is seen.
+    z = np.linspace(-(line(part) * np.cos(np.radians(part)) - .003), .036, 8)
     for sd in (1., -1.) if g.full else ():
-        x = line(part) * np.sin(np.radians(part)) * (1 - .55 * step(-.07, .03, z)) + sd * .0022; az = np.degrees(np.arctan2(x, -z)); r = np.hypot(x, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
+        x = along(z) + (.0022 if sd > 0 else .0090); az = np.degrees(np.arctan2(x, -z)); r = np.hypot(x, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
         away = np.array([sd * .9, 0, .55 if sd > 0 else 0.]); ps = g.comb_out(az, r, lambda p, a, rho, d, N: unit(goal - p) * (.35 + .65 * step(.03, .09, d / s))[:, None] + away * (1 - step(.03, .10, d / s))[:, None], np.minimum(dist * 1.5 + .02 * s, .34 * s), steps=22, keep=.3)
-        g.layer([over_ears(g, stop(g, q, goal, .012 * s)) for q in ps], .036, ["slick"], off=-.0034 + .0004 * np.arange(7)[::-1], segs=7, wide=3, tilt=.05 * sd, bulge=.02, emerge=.010, meet=1.7, sway=0., early=0., hold=.001, cover=(.045, 1.), shade=1.0, brow=EAR)
+        g.layer([over_ears(g, stop(g, q, goal, .012 * s)) for q in ps], .036, ["slick"], off=-.0006 + .0003 * np.arange(8)[::-1], segs=7, wide=3, tilt=.012 * sd, bulge=.012, emerge=.007, meet=1.8, sway=0., early=0., hold=.001, cover=(.045, 1.), shade=1.0, brow=EAR)
     n = g.out(to[0], to[1] * s)[0]
     def pull(p, d):
         # Down the side of the neck to the shoulder, over it, and then straight down before it.
@@ -99,7 +110,7 @@ def ribbon_of(g, P, N, half, tile, every, mask=1., shade=1.05, rows=4, puff=.35,
 
 
 def headwrap(g):
-    """A length of printed cloth wound round and round over hair put up behind, and tucked into a knot before."""
+    """A length of printed cloth, of whatever colour is chosen, wound round and round over hair put up behind, and tucked into a knot before."""
     s = g.size; bare = "crown" in g.h.spec; g.full = not bare; under(g); g.full = True; line = lambda a: g.line(a) / s; g.soften, g.hollow = .30, .50
     # A little of the hair shows before the cloth, combed back under it. A Knott's brow is bare.
     az = np.linspace(-66, 66, 13); az = az[np.abs(az) > 50] if bare else az; r = np.array([line(a) - .002 for a in az]); g.form(lift=.0062, cling=.5, clear=.010, ears=False)
@@ -117,7 +128,7 @@ def headwrap(g):
         for k in range(m): V.append(P[k] + N[k] * (fold[k] - .0012) * s); Q.append(N[k]); U.append(((x + 1 + (w - 2) * (.36 + .16 * (i % 2))) / SHEET_SIZE, (y + 1 + (h_ - 2) * (.08 + k * .13)) / SHEET_SIZE))
     for i in range(len(az) - 1):
         for k in range(m - 1): a = i * m + k; T += [[a, a + 1, a + m + 1], [a, a + m + 1, a + m]]
-    g.add(V, T, Q, U, shade=np.array([.86 + .20 * (i % 2) for i in range(len(az)) for _ in range(m)]), sway=np.zeros(len(V)), mask=1.)
+    g.add(V, T, Q, U, shade=np.array([.86 + .20 * (i % 2) for i in range(len(az)) for _ in range(m)]), sway=np.zeros(len(V)), mask=DYED)
     # The turns, from the crown outwards: each dips to one side of the brow and rises to the other, so they cross before.
     turns = ((.020, .036, 0., .015), (.040, .078, 26., .021), (.050, .100, -26., .022), (.070, .134, 34., .023), (.078, .150, -34., .023), (None, None, 0., .015))
     for b, (front, back, skew, half) in enumerate(turns):
@@ -125,11 +136,11 @@ def headwrap(g):
         if front is None: r = np.array([edge(q) - .0105 for q in a])
         else: r = front + (back - front) * step(10, 165, a_(a)) + .020 * np.sin(np.radians(a)) * np.sign(skew) * (abs(skew) / 34) * step(170, 90, a_(a)); r = np.minimum(r, [edge(q) - .015 for q in a])
         P, N = g.frame(a, r * s); P = P + N * (.0002 + .0011 * b) * s; P[-1] = P[0]; N[-1] = N[0]
-        ribbon_of(g, P, N, half * s, "cloth", .34 * s, flip=b % 2 == 1, puff=.26, start=.23 * b, shade=.98 + .02 * b)
+        ribbon_of(g, P, N, half * s, "cloth", .34 * s, flip=b % 2 == 1, puff=.26, start=.23 * b, mask=DYED, shade=.98 + .02 * b)
     # Tucked in front, a little to her left: the end wound into a knot, with a short tail standing out of it.
     a0, r0 = -13., line(-13) - .036; P, N = g.frame(np.array([a0]), np.array([r0 * s])); c, n = P[0] + N[0] * .013 * s, N[0]; up = unit(np.array([0, 1., 0]) - n * n[1]); sd = np.cross(n, up)
     t = np.linspace(0, 1, 26); an = t * 1.45 * 2 * np.pi + .4; rr = .021 * s * (1 - .70 * t); pts = c + sd * (np.cos(an) * rr)[:, None] + up * (np.sin(an) * rr)[:, None] + n * (.017 * s * t)[:, None]
-    g.tube(pts, ([0, .2, .8, 1.], [.008 * s, .0125 * s, .012 * s, .006 * s]), "cloth", sides=6, segs=13, normal=unit(n * .7 + unit(pts - c) * .7), mask=1., every=.12 * s, shade=1.06, squash=.85)
+    g.tube(pts, ([0, .2, .8, 1.], [.008 * s, .0125 * s, .012 * s, .006 * s]), "cloth", sides=6, segs=13, normal=unit(n * .7 + unit(pts - c) * .7), mask=DYED, every=.12 * s, shade=1.06, squash=.85)
 
 
 def shorn_side(g):

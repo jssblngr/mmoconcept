@@ -1,5 +1,5 @@
 # What a woman wears in her hair (guise.gd ORNAMENT, the barber's mirror). A hairstyle
-# gives places: "brow" a ring round the head, "ear" a spot over each ear, "comb" where
+# gives places: "brow" a ring round the head, "stone" on the forehead below it, "ear" a spot over each ear, "comb" where
 # one stands, "knot" where a ribbon is tied, "ends" the ends of its plaits. places.json
 # has them for every style, as it lies on the painted skull and on the even one of the
 # new faces, measured from the hair itself (tools/looks/hair_places.py). An ornament
@@ -80,11 +80,12 @@ static func shaped(body: String,style: int,ornament: int,even: bool) -> ArrayMes
 	if kept and kept.get_ref():
 		return kept.get_ref()
 	var size: float = _places[body].size
-	var at: Array = places(body,style)[HANGS[ornament]].map(func(row): return Spot.new(row,even))
+	var here := places(body,style)
+	var at: Array = here[HANGS[ornament]].map(func(row): return Spot.new(row,even))
 	var work := Work.new()
 	match ornament:
 		1: poppy(work,at,size)
-		2: circlet(work,at,size)
+		2: circlet(work,at,Spot.new(here.stone[0],even),size)
 		3: wreath(work,at,size)
 		4: work.put(pieces("comb"),stood(at[0],size,0.0,null,Vector3.DOWN*.007),at[0])
 		5: ribbon(work,at,size)
@@ -119,11 +120,11 @@ class Spot:
 			thick = row[16]
 			hold = range(17,row.size(),2).map(func(k): return [int(row[k]),float(row[k+1])])
 
-# A place to stand a piece: looking out, upright, turned a little if asked.
-static func stood(spot: Spot,size: float,turn := 0.0,along = null,off := Vector3.ZERO) -> Transform3D:
+# A place to stand a piece: looking out, upright, turned a little or looking up if asked.
+static func stood(spot: Spot,size: float,turn := 0.0,along = null,off := Vector3.ZERO,up := 0.0) -> Transform3D:
 	var z := spot.n
 	var x := (along as Vector3 if along!=null else Vector3.UP.cross(z)).slide(z).normalized()
-	return Transform3D(Basis(x,z.cross(x),z)*Basis(Vector3.BACK,turn)*Basis.from_scale(Vector3.ONE*size),spot.p+off*size)
+	return Transform3D(Basis(x,z.cross(x),z)*Basis(Vector3.RIGHT,-up)*Basis(Vector3.BACK,turn)*Basis.from_scale(Vector3.ONE*size),spot.p+off*size)
 
 # A poppy tucked in over the ear, its leaves lying back along the head.
 static func poppy(work: Work,at: Array,size: float):
@@ -134,12 +135,14 @@ static func poppy(work: Work,at: Array,size: float):
 static func ahead(i: int,n: int,wide: float) -> float:
 	return exp(-pow((360.0*i/n-180.0)/wide,2.0))
 
-# A band of gold, rising to a stone over the brow.
-static func circlet(work: Work,at: Array,size: float):
+# A band of gold that dips to a point over the brow, with a stone hanging from it.
+static func circlet(work: Work,at: Array,stone: Spot,size: float):
 	var n := at.size()
-	work.band(at,"gold",7,func(_i): return .0075*size,func(i): return (.0075+.0170*ahead(i,n,17.0))*size,.0024*size)
-	var front: Spot = at[n/2]
-	work.put(pieces("gem"),stood(front,size,0.0,null,front.n*.0030+Vector3.UP*.0050),front)
+	var dip: Vector3 = stone.p-at[n/2].p
+	for i in n:
+		at[i].p += dip*.50*ahead(i,n,13.0)
+	work.band(at,"gold",7,func(_i): return .0075*size,func(_i): return .0075*size,.0024*size)
+	work.put(pieces("gem"),stood(stone,size,0.0,null,stone.n*.0030),stone)
 
 # Small flowers and leaves, all the way round.
 static func wreath(work: Work,at: Array,size: float):
@@ -147,7 +150,9 @@ static func wreath(work: Work,at: Array,size: float):
 	var order := ["white","pink","white","blue","white","pink","blue"]
 	for i in n:
 		if i%2:
-			work.put(pieces(order[(i/2)%order.size()]),stood(at[i],size*(1.0+.12*sin(i*2.1)),i*1.3,null,at[i].n*.004+Vector3.UP*.004*(1 if i%4==1 else -1)),at[i])
+			# They look up as well as out, every other one more: the game is seen from above.
+			var high := i%4==1
+			work.put(pieces(order[(i/2)%order.size()]),stood(at[i],size*(1.0+.12*sin(i*2.1)),i*1.3,null,at[i].n*.005+Vector3.UP*(.0075 if high else -.002),.95 if high else .35),at[i])
 		else:
 			work.put(pieces("sprig"),stood(at[i],size,.25*sin(i*1.7),at[(i+1)%n].p-at[posmod(i-1,n)].p),at[i])
 

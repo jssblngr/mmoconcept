@@ -226,6 +226,8 @@ func worn(bodies: Array):
 		var guise := Guise.plain(body)
 		for field in Guise.choices(body):
 			guise[field] = Guise.offers(body,field)[-1]
+		if guise[Guise.HAIR]==Guise.Hair.SCARF:          # Its colour is the cloth's: see combed() for that.
+			guise[Guise.HAIR] = Guise.offers(body,Guise.HAIR)[-2]
 		actor.set_guise(guise)
 		var coat := func(): return outfit.material_override if outfit.material_override else outfit.get_surface_override_material(0)
 		check(coat.call()==Guise.material(body,guise) and coat.call() is ShaderMaterial,body+" in colour")
@@ -283,7 +285,12 @@ func combed(bodies: Array):
 			guise[Guise.SKIN] = Guise.offers(body,Guise.SKIN)[2]
 			actor.set_guise(guise)
 			if hair:
-				check(bones.get_node("Hair")==hair and hair.get_surface_override_material(0).get_shader_parameter("tint")==Color(Guise.entry(body,Guise.TONE,guise[Guise.TONE])[1]),"%s %d in another" % [body,style])
+				# A headscarf takes the colour itself, and the hair beside it stays as it was.
+				var chosen_ink := Color(Guise.entry(body,Guise.TONE,guise[Guise.TONE])[1])
+				var worn_ink: Color = hair.get_surface_override_material(0).get_shader_parameter("tint")
+				var cloth = hair.get_instance_shader_parameter("dye")
+				check(bones.get_node("Hair")==hair and worn_ink==(Hair.NATURAL[body] if style==Hair.SCARF else chosen_ink) and (cloth==chosen_ink if style==Hair.SCARF else cloth.is_equal_approx(Hair.MADDER)),"%s %d in another" % [body,style])
+				check((Guise.title(body,Guise.TONE,guise)=="Scarf colour")==(style==Hair.SCARF),"%s %d: the mirror says what it colours" % [body,style])
 			if outfit.mesh.get_surface_count()==2:
 				var scalp: ShaderMaterial = outfit.get_surface_override_material(1)
 				check(outfit.material_override==null and scalp.get_shader_parameter("skin")==Guise.material(body,guise).get_shader_parameter("skin"),"%s %d: skull and face the same skin" % [body,style])
@@ -312,15 +319,16 @@ func combed(bodies: Array):
 		# Two with the same new face and hair, one of them dyed.
 		if Guise.offers(body,Guise.FACE).size()>1:
 			var pair := []
+			var last: int = Guise.offers(body,Guise.HAIR).filter(func(one): return one!=Hair.SCARF)[-1]
 			for i in 2:
 				pair.append(Traveler.new())
 				root.add_child(pair[i])
 				pair[i].dress("","","flax")
 				pair[i].set_body(body)
-				pair[i].set_guise([1,0,Guise.offers(body,Guise.HAIR)[-1],0,0,0,0,0,0])
+				pair[i].set_guise([1,0,last,0,0,0,0,0,0])
 			var tints := func(): return pair.map(func(who): return who.skeleton.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint"))
 			var both: Array = tints.call()
-			pair[1].set_guise([1,0,Guise.offers(body,Guise.HAIR)[-1],Guise.offers(body,Guise.TONE)[-1],0,0,0,0,0])
+			pair[1].set_guise([1,0,last,Guise.offers(body,Guise.TONE)[-1],0,0,0,0,0])
 			var then: Array = tints.call()
 			check(both[0]==both[1] and then[0]==both[0] and then[1]!=both[1],body+": dyeing one new face leaves the other")
 			for who in pair:
@@ -420,6 +428,16 @@ func adorned():
 			var guise := Guise.PLAIN.duplicate()
 			guise[Guise.FACE] = face
 			check(Guise.hair_on(body,guise)==int(Guise.Face.known(body,face).style) and Guise.offers(body,Guise.ORNAMENT,guise).size()>2,"%s %d can wear something in the hair she comes with" % [body,face])
+		# On a new face the scarf's colour leaves her hair and brows alone, and goes when the scarf does.
+		if Hair.SCARF in Hair.styles(body):
+			actor.set_guise([1,0,Hair.SCARF,0,0,0,0,0,0,0])
+			var own_paint: Material = bones.get_node("Face").material_override
+			var own_ink: Color = bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")
+			actor.set_guise([1,0,Hair.SCARF,15,0,0,0,0,0,0])
+			var scarf: MeshInstance3D = bones.get_node("Hair")
+			check(scarf.get_instance_shader_parameter("dye")==Color(Guise.entry(body,Guise.TONE,15)[1]) and scarf.get_surface_override_material(0).get_shader_parameter("tint")==own_ink and bones.get_node("Face").material_override==own_paint,body+": a dyed scarf over her own hair")
+			actor.set_guise([1,0,Hair.SCARF,0,0,0,0,0,0,0])
+			check(bones.get_node("Hair").get_instance_shader_parameter("dye").is_equal_approx(Hair.MADDER) and Guise.swatch(body,Guise.TONE,0,[1,0,Hair.SCARF,0,0,0,0,0,0,0])==[Hair.MADDER],body+": and madder when nobody has dyed it")
 		# Painted hair has no places, so it has no row of its own to choose from.
 		check(not Guise.ORNAMENT in Guise.choices(body,Guise.PLAIN),body+": nothing for painted hair")
 		# Under a hood it goes, and comes back. It is no paint, and costs none.

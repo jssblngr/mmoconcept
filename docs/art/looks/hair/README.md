@@ -23,7 +23,7 @@ Fourteen new hairstyles, so that each woman has fourteen to choose from where sh
 
 ![Ornaments, one of each](women-ornaments.jpg)
 
-Also: [running, swinging and hooded](women-motion.jpg), [at the size they are played](women-play.jpg), [in the mirror](women-mirror.jpg), [under a helm and a hood](women-under-a-hat.jpg).
+Also: [running, swinging and hooded](women-motion.jpg), [at the size they are played](women-play.jpg), [in the mirror](women-mirror.jpg), [headscarves](women-scarves.jpg), [under a helm and a hood](women-under-a-hat.jpg).
 
 **One of its own for each people.** Human: Bound curls, from her painting. Alder: Corded tail, from hers. Dwarf: Shield knot, from hers, and Ear coils. Halfling: Ringlets, beside the Mop and the Kerchief she had. Knott: Cairn, small knots piled up behind the bare crown. A Knott's crown stays bare in all but Tight coils, Cornrows and Headscarf.
 
@@ -44,6 +44,10 @@ Also: [running, swinging and hooded](women-motion.jpg), [at the size they are pl
 
 The number is the guise's tenth, and is saved, so the list only grows at the end. The mirror shows only what goes with the hair she has on. With her painted hair on her painted face there is nothing to hang one on, so the row is not there.
 
+**The headscarf takes the colour.** With one on, the mirror's hair colour row becomes Scarf colour and dyes the cloth. Her hair and brows stay her own. Nobody's choice makes it deep madder. It is the same saved number, so taking the scarf off leaves the hair in that colour. One file gives nineteen scarves: the sheet only says where the cloth is light, where its pattern is and where its dark lines are, and `hair.gdshader` does the rest (`Hair.dye()`).
+
+![One scarf, ten of its colours](women-scarves.jpg)
+
 **One place decides.** `Ornament.goes(body, style, ornament)` in [ornament.gd](../../../../game/ornament.gd). The mirror offers what it allows, and `Guise.tidy()`, which the server runs on every look it is sent, takes off what it doesn't. Which people have which is `adorned` in `data/guises.json`. Each hairstyle's places are measured from the hair itself, on the painted skull and the even one, and kept in `places.json`.
 
 ### Hoods, hats and helms
@@ -61,10 +65,11 @@ Two things are left for whoever makes the first hat. **The nape is ragged** belo
 
 ### What is weak
 
-- **Circlet** is the faintest at play size. It is a thin line of gold.
+- **Circlet** is still the faintest at play size, a thin line of gold, though it now dips to a point with the stone on the forehead.
 - **Beads** can't be seen from behind when the plait hangs in front.
 - **Pixie** from in front is close to any pulled-back style at play size. From behind it is plain.
-- **Headscarf** on the Halfling is near the colour of her cloak. It has one colour for everybody.
+- **Headscarf** in madder is close to red hair and to the Dwarf's cloak. Any other colour stands out.
+- **Shoulder plait** shows a faint line behind the lock along the Human's brow, from the side. The hole that was there is closed.
 - **Ringlets, High cloud and Tight coils** lose their curls in black hair and read as one dark shape.
 - **Silver leaves** are partly hidden by Plait crown.
 - **Ribbon** tails sink a little into the Dwarf's cloak with Two plaits.
@@ -207,7 +212,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 118 of hair, 864 to 3,481 triangles. The 25 new ones have 1,821 to 3,380, and six of those are over 3,000 |
+| Pieces | 118 of hair, 864 to 3,481 triangles. The 25 new ones have 1,821 to 3,380, and eight of those are over 3,000 |
 | Ornaments | 256 triangles at most, put together from shared pieces |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 512 sheet shared by all ornaments, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair. An ornament is one more |
@@ -230,7 +235,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,867 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks close enough for a hat, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/guise.gd` checks every ornament with every style it is offered with, 18,529 checks in all. `tests/traveler.gd` and `tests/voyage.gd` pass too, and so do `tools/online.sh` and `tests/select.gd`. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,867 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks close enough for a hat, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/guise.gd` checks every ornament with every style it is offered with, and the scarf's colours, 18,654 checks in all. `tests/traveler.gd` and `tests/voyage.gd` pass too, and so do `tools/online.sh` and `tests/select.gd`. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 

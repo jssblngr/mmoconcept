@@ -9,6 +9,8 @@ extends RefCounted
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
+const MADDER := Color(.46,.090,.075)     # A headscarf nobody has dyed, as hair.gdshader has it.
+const SCARF := 36                # Cloth: the hair colour chosen dyes that, and the hair stays its own.
 const CRESTS := [31,32,33,34,35]     # Crowns, not hair: painted on a sheet of their own.
 
 # Append only: the number is what is saved. bodies are offered it. faces are bodies
@@ -231,6 +233,12 @@ static func strands(style: int, color: Color) -> Material:
 		paint.set_shader_parameter("painted",Color(.43,.43,.43))
 	paint.set_shader_parameter("tint",color)
 	return keep(key,paint)
+
+# The colour of a headscarf. Null is the cloth's own. Each has its own, whoever shares the paint.
+static func dye(rig: Skeleton3D, cloth):
+	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
+	if hair:
+		hair.set_instance_shader_parameter("dye",cloth)
 
 # Under a raised hood or a helm the hair draws in close and the length goes inside
 # the collar, as the painted hair does.

@@ -60,6 +60,10 @@ static func list_of(body: String,field: int) -> String:
 static func hair_on(body: String,guise: Array) -> int:
 	return guise[HAIR] if guise[HAIR]>0 or guise[FACE]==0 else int(Face.known(body,guise[FACE]).get("style",0))
 
+# Whether what covers the hair is cloth, which then takes the colour chosen for hair.
+static func scarfed(body: String,guise: Array) -> bool:
+	return not guise.is_empty() and hair_on(body,guise)==Hair.SCARF
+
 # How this body looks until somebody chooses.
 static func plain(body: String) -> Array:
 	var out := PLAIN.duplicate()
@@ -176,13 +180,13 @@ static func full(body: String,guise: Array) -> Array:
 	return out
 
 # What the mirror calls each choice, and each choice's name.
-static func title(body: String,field: int) -> String:
+static func title(body: String,field: int,guise := []) -> String:
 	var who := people(body)
 	match field:
 		FACE: return "Face"
 		SKIN: return "Coat" if who=="fen" else "Skin"
 		HAIR: return "Crown" if who=="thoom" else "Hair"
-		TONE: return "Crown colour" if who=="thoom" else "Hair colour"
+		TONE: return "Crown colour" if who=="thoom" else "Scarf colour" if scarfed(body,guise) else "Hair colour"
 		BEARD: return "Beard"
 		BEARD_TONE: return "Beard colour"
 		PATTERN: return "Markings" if who=="thoom" else "Pattern"
@@ -191,9 +195,11 @@ static func title(body: String,field: int) -> String:
 		ORNAMENT: return "In the hair"
 	return ""
 
-static func named(body: String,field: int,value: int) -> String:
+static func named(body: String,field: int,value: int,guise := []) -> String:
 	if value>0:
 		return entry(body,field,value)[0]
+	if field==TONE and scarfed(body,guise):
+		return "Madder"
 	return "Like the hair" if field==BEARD_TONE else "To match" if field==MARK or (field==TONE and people(body)=="thoom") else "Nothing" if field==ORNAMENT else "As you came"
 
 static func chance(body: String,dice: RandomNumberGenerator) -> Array:
@@ -222,6 +228,8 @@ static func ink(hex: String) -> Vector3:
 static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 	if value>0:
 		return entry(body,field,value).slice(1).map(func(hex): return Color(hex))
+	if field==TONE and scarfed(body,guise):
+		return [Hair.MADDER]
 	var was: Dictionary = painted()[body]
 	# As they came means as the face came.
 	if guise[FACE]>0 and field in [SKIN,TONE,BEARD_TONE,EYES,MARK]:
@@ -338,6 +346,11 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 # Lay a guise over a painted figure's own surfaces.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	guise = tidy(body,guise)
+	# With a headscarf on, the colour chosen is the cloth's, and the hair and brows are her own.
+	var cloth = null
+	if scarfed(body,guise):
+		cloth = Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else null
+		guise[TONE] = 0
 	var all := full(body,guise)
 	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
 	var paint := material(body,guise)
@@ -357,6 +370,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		skeleton.get_node("Mend").material_override = paint
 	if style:
 		Hair.wear(skeleton,body,style,Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else Hair.NATURAL[body],paint)
+	Hair.dye(skeleton,cloth)
 	Ornament.wear(skeleton,body,hair_on(body,guise),guise[ORNAMENT],guise[FACE],func(skin): return Face.fitted(skin,Face.known(body,guise[FACE]).get("hang",[])) if guise[FACE]>0 else skin)
 	# The Fen man's eyes are two glass beads with a picture of their own. A new
 	# head has eyes and whiskers itself.

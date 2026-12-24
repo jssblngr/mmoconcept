@@ -1,7 +1,7 @@
 """Boards of the women's hair and what is worn in it, as the game wears them:
     python3 tools/looks/hair_women.py out.jpg halfling_f:1 --styles 22,24 [--ornaments 0,1] [--views front,three,side,back] [--cell 420]
 A row for every look and a column for every view. Import once first. GODOT is the 4.7.2 editor.
-    python3 tools/looks/hair_women.py boards [bodies ornaments play motion hats]      # those in docs/art/looks/hair"""
+    python3 tools/looks/hair_women.py boards [bodies ornaments play motion scarves hats]      # those in docs/art/looks/hair"""
 import argparse, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -119,6 +119,12 @@ def motion():
     grid([(named(b, f, s, o), [dict(body=b, guise=guise(f, s, o), **v) for v in (dict(turn=62, run=.72, wide=2.6, up=-.05, pitch=6), dict(turn=155, run=.95, wide=2.8, up=-.25, pitch=8), dict(VIEWS["swing"], up=-.05), dict(VIEWS["hood"], wide=1.6))]) for b, f, s, o in pick], 2, 290).save(DOCS / "women-motion.jpg", quality=84)
 
 
+def scarves():
+    """One headscarf in madder, and dyed in some of the hair colours."""
+    tones = (0, 1, 3, 6, 8, 12, 14, 15, 16, 17)
+    sheet([("%s  ·  %s" % (PEOPLE[b[:-2]], ", ".join(["Madder"] + [LISTS["hairs"][t - 1][0] for t in tones[1:]])), [dict(body=b, guise=guise(f, 36, 0, t), turn=30, pitch=12, wide=1.9, up=.36) for t in tones]) for b, f in (("human_f", 2), ("dwarf_f", 2), ("halfling_f", 4), ("zo_f", 3))], 230).save(DOCS / "women-scarves.jpg", quality=84)
+
+
 def hats():
     """The tallest hair and what is worn in it, then the same under the soldiers' helm and under the hood, where she has one."""
     big = {"human_f": 1., "elf_f": 1.01, "dwarf_f": 1.09, "halfling_f": .95, "zo_f": 1.155}
@@ -128,7 +134,7 @@ def hats():
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["boards"]:
-    for name in sys.argv[2:] or ["bodies", "ornaments", "playing", "motion", "hats"]: globals()[{"play": "playing"}.get(name, name)]()
+    for name in sys.argv[2:] or ["bodies", "ornaments", "playing", "motion", "scarves", "hats"]: globals()[{"play": "playing"}.get(name, name)]()
 elif __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("who"); a.add_argument("--styles", default="0"); a.add_argument("--ornaments", default="0"); a.add_argument("--views", default="front,three,side,back"); a.add_argument("--cell", type=int, default=420)
     a.add_argument("--tone", type=int, default=0); a.add_argument("--wide", type=float); a.add_argument("--up", type=float); n = a.parse_args(); more = {k: v for k, v in (("wide", n.wide), ("up", n.up)) if v is not None}
