@@ -185,8 +185,8 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 | twice | 1.5 | 10 min | 50 min | 1½ h |
 | three times | 2.4 | 17 min | 1 h 20 | 2½ h |
 | five times | 3.9 | 27 min | 2 h | 4 h |
-| ten times | 6.5 | 46 min | 3½ h | 6½ h |
-| twenty times | 8.9 | 1 h | 5 h | 9 h |
+| ten times | 6.6 | 46 min | 3½ h | 6½ h |
+| twenty times | 9.1 | 1 h | 5 h | 9 h |
 | the most | 10 | 70 min | 5½ h | 10 h |
 
 Rough minutes of play for somebody mostly in company, from [the projection](economy.md#ranks-over-years-of-play), at 7, 33 and 60 minutes a rank. Somebody always alone, or with thousands of ranks, needs two hours or more for one, so the ten hours should be a limit in time as well as in ranks.
