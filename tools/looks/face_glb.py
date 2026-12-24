@@ -102,3 +102,37 @@ def meshes(path, pictured=False):
             uv = p["attributes"].get("TEXCOORD_0")
             out.append(one + (None if uv is None else rows(uv).astype(float),) if pictured else one)
     return out
+
+
+def skinned(path, name, places, tris, uv, normal, joints, weights, names, rest):
+    """A piece that any of the figure's bones may carry, up to four to a place, all of it per vertex and as the game has
+    it. names: all the bones, rest: where each is at rest."""
+    used = np.unique(joints[weights > 0])
+    slot = np.zeros(len(names), int)
+    slot[used] = range(len(used))
+    data = (("POSITION", places.astype("<f4"), "VEC3", 5126), ("NORMAL", normal.astype("<f4"), "VEC3", 5126), ("TEXCOORD_0", uv.astype("<f4"), "VEC2", 5126),
+            ("JOINTS_0", np.where(weights > 0, slot[joints], 0).astype("u1"), "VEC4", 5121), ("WEIGHTS_0", weights.astype("<f4"), "VEC4", 5126))
+    blob, views, acc, at = b"", [], [], {}
+
+    def put(a, kind, comp, bounds=False):
+        nonlocal blob
+        blob += b"\0" * (-len(blob) % 4)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": a.nbytes})
+        blob += a.tobytes()
+        acc.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(a), "type": kind, **({"min": a.min(0).tolist(), "max": a.max(0).tolist()} if bounds else {})})
+        return len(acc) - 1
+    for key, a, kind, comp in data:
+        at[key] = put(a, kind, comp, key == "POSITION")
+    faces = put(tris.reshape(-1).astype("<u2"), "SCALAR", 5123)
+    bind = np.tile(np.eye(4, dtype="<f4"), (len(used), 1, 1))
+    for i, j in enumerate(used):
+        bind[i, 3, :3] = -np.array(rest[names[j]])
+    binds = put(bind.reshape(-1, 16), "MAT4", 5126)
+    nodes = [{"name": names[j], "translation": [float(v) for v in rest[names[j]]]} for j in used] + [{"name": name, "mesh": 0, "skin": 0}]
+    doc = {"asset": {"version": "2.0", "generator": "tools/looks"}, "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes,
+           "meshes": [{"name": name, "primitives": [{"attributes": at, "indices": faces}]}], "skins": [{"joints": list(range(len(used))), "inverseBindMatrices": binds}],
+           "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    text = json.dumps(doc, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    blob += b"\0" * (-len(blob) % 4)
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)

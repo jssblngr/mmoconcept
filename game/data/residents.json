@@ -459,6 +459,11 @@
 			"waiting": true,
 			"size": [1.06, 1.0, 1.08],
 			"look": {"body": "zo_m", "face": 2, "skin": 7, "tone": 3, "beard": 15, "stains": true, "mends": true, "cloth": {"outer": "8a6a2c", "under": "5a6468", "third": "4c4133"}, "hat": ["straw", "a98c50", "5a3d2a"]}
+		},
+		"three": {
+			"title": "Three  ·  By Mab’s fire",
+			"waiting": true,
+			"look": {"body": "human_m", "head": "three", "blankets": true, "cloth": {"outer": "6a6458", "under": "8d8776", "third": "57524a"}}
 		}
 	}
 }

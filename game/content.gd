@@ -58,9 +58,9 @@ const RANKS := {
 const CLOTH := ["outer","under","third","hands","apron"]
 const HATS := ["straw","cap","felt","circlet"]
 # What their clothes have been through (tools/looks/cloth_masks.py), and whose figure it is painted for.
-const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"]}
+const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"],"blankets":["human_m"]}
 # Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
-const HEADS := {"chum":"heavy_m","tibb":"child_m"}
+const HEADS := {"chum":"heavy_m","tibb":"child_m","three":"human_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits

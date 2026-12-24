@@ -79,7 +79,7 @@ func who_is_waiting():
 		if people[id].has("place") or Residents.PEOPLE.has(id):
 			continue
 		waiting[id] = people[id].look
-	check(waiting.keys()==["carrier"],"Barrow waits: %s" % [waiting.keys()])
+	check(waiting.keys()==["carrier","three"],"Barrow and Three wait: %s" % [waiting.keys()])
 	for id in ["chum","tibb"]:
 		brothers[id] = people[id].look
 	check(brothers.chum.cloth.get("head","")=="chum" and brothers.tibb.cloth.get("head","")=="tibb","each with a head of his own")
@@ -87,8 +87,9 @@ func who_is_waiting():
 	for id in Garb.HEADS:
 		var own: Array = Garb.HEADS[id]
 		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
-		check(ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
+		check(own[2]==0 or ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
 	check(brothers.chum.cloth.has("stains") and not brothers.tibb.cloth.has("stains") and brothers.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
+	check(waiting.three.cloth.get("head","")=="three" and waiting.three.cloth.has("blankets"),"Three has a head of his own, and his blankets")
 	var barrow: Dictionary = waiting.carrier
 	check(barrow.guise[Guise.FACE]>0 and Guise.tidy(barrow.body,barrow.guise)==barrow.guise,"Barrow could have been chosen at the barber's")
 	for id in Residents.PEOPLE:
@@ -288,9 +289,87 @@ func child():
 	check(tall.tibb[1]>tall.chum[1]*1.15,"a child's head is large for him (%.3f, a man's %.3f)" % [tall.tibb[1],tall.chum[1]])
 	check(tall.tibb[2]<tall.chum[2]*1.02,"and his shoulders are narrow")
 
+# How Tibb sits down is stored for the emotes to come (tools/looks/sit_pose.gd): on his own bones, from
+# standing to seated, with his weight on the ground at the end.
+func child_sits():
+	var clip: Animation = load("res://art/painted/child_m_sit.tres")
+	var actor := Traveler.new()
+	actor.play(brothers.tibb)
+	root.add_child(actor)
+	var bones: Skeleton3D = actor.skeleton
+	var from: Node = actor.player.get_node(actor.player.root_node)
+	check(clip.resource_name=="Sit" and clip.length>1.0 and clip.loop_mode==Animation.LOOP_NONE,"he sits down once")
+	var known := true
+	for i in clip.get_track_count():
+		known = known and from.get_node_or_null(NodePath(clip.track_get_path(i).get_concatenated_names()))==bones and bones.find_bone(clip.track_get_path(i).get_concatenated_subnames())>=0
+	check(known and clip.get_track_count()>40,"every track is a bone of his, named as in his other clips")
+	var ankle := {}
+	for at in [0.0,clip.length]:
+		for i in clip.get_track_count():
+			var bone := bones.find_bone(clip.track_get_path(i).get_concatenated_subnames())
+			if clip.track_get_type(i)==Animation.TYPE_POSITION_3D:
+				bones.set_bone_pose_position(bone,clip.position_track_interpolate(i,at))
+			else:
+				bones.set_bone_pose_rotation(bone,clip.rotation_track_interpolate(i,at))
+		ankle[at] = ["BootL","BootR","Hips","Head"].map(func(n): return bones.get_bone_global_pose(bones.find_bone(n)).origin.y)
+	check(ankle[0.0][2]>.55 and ankle[clip.length][2]<.10,"from his feet to the ground (%.2f to %.2f)" % [ankle[0.0][2],ankle[clip.length][2]])
+	check(range(2).all(func(i): return ankle[clip.length][i]>.02 and ankle[clip.length][i]<.14),"his boots are on it")
+	check(ankle[clip.length][3]>.45 and ankle[clip.length][3]<.65,"and he sits up straight")
+	actor.free()
+
+# He sits by a fire in them, shivers, drinks and looks about, and they stay on him: over his head,
+# round his shoulders and on the ground, and never up in the air or far below it.
+func blankets():
+	var state := preload("res://player.gd").new()
+	var actor := Traveler.new()
+	actor.play(waiting.three)
+	root.add_child(actor)
+	var bones: Skeleton3D = actor.skeleton
+	var wool: MeshInstance3D = bones.get_node_or_null("Blankets")
+	check(wool!=null and actor.cape_cloth==null,"three blankets, and no cape beneath them to work out")
+	var sitting = preload("res://sitting.gd").new()
+	sitting.begin(actor)
+	for i in 90:
+		actor.pose(Vector2.ZERO,1/60.0,state,false)
+	var arrays := wool.mesh.surface_get_arrays(0)
+	check(arrays[Mesh.ARRAY_INDEX].size()/3<6000,"they are light")
+	var places: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var each: int = arrays[Mesh.ARRAY_BONES].size()/places.size()
+	var seat: Vector3 = bones.get_bone_global_pose(bones.find_bone("Hips")).origin
+	var before := PackedVector3Array()
+	for beat in 6:
+		var now := PackedVector3Array()
+		var carry := range(wool.skin.get_bind_count()).map(func(b): return bones.get_bone_global_pose(bones.find_bone(wool.skin.get_bind_name(b)))*wool.skin.get_bind_pose(b))
+		var low := INF
+		var high := -INF
+		var wide := 0.0
+		for v in range(0,places.size(),3):
+			var at := Vector3.ZERO
+			for k in each:
+				var share: float = arrays[Mesh.ARRAY_WEIGHTS][v*each+k]
+				if share>0:
+					at += carry[arrays[Mesh.ARRAY_BONES][v*each+k]]*places[v]*share
+			now.append(at)
+			low = minf(low,at.y)
+			high = maxf(high,at.y)
+			wide = maxf(wide,Vector2(at.x-seat.x,at.z-seat.z).length())
+		var crown: float = bones.get_bone_global_pose(bones.find_bone("Head")).origin.y
+		check(low>-.08 and low<.06 and high>crown+.18 and high<crown+.40 and wide<1.15,"the blankets lie where he sits (%.2f to %.2f, %.2f wide)" % [low,high,wide])
+		if before:
+			var most := 0.0
+			for v in now.size():
+				most = maxf(most,now[v].distance_to(before[v]))
+			check(most<.2,"and stay there (%.2f)" % most)
+		before = now
+		for i in 95:
+			actor.pose(Vector2.ZERO,1/60.0,state,false)
+	actor.free()
+
 # Every hat goes over every skull, and over the hair drawn in beneath it.
 func hats():
 	child()
+	child_sits()
+	blankets()
 	for body in Guise.LISTS.faces:
 		if Guise.people(body)=="thoom":
 			check(Headgear.skull(body,1).is_empty(),"a Frosk has eyes where a hat would go")
