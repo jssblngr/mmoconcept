@@ -431,6 +431,15 @@ func adorned():
 		check(bones.get_node("Ornament").visible!=Painted.has_hood(body),body+": and one put on under it stays under it")
 		actor.raise_hood(false)
 		check(bones.get_node("Ornament").visible,body+": and out again")
+		# The same for anything else on the head, for those with no hood as well (face.gd tuck()).
+		for one in Guise.offers(body,Guise.ORNAMENT,[1,0,own,0,0,0,0,0,0,0]):
+			Guise.Face.tuck(bones,true)
+			actor.set_guise([1,0,own,0,0,0,0,0,0,one])
+			var worn: Node = bones.get_node_or_null("Ornament")
+			check((worn==null)==(one==0) and (worn==null or not worn.visible) and bones.get_node("Hair").get_blend_shape_value(0)==1.,"%s: nothing of %s shows under a hat"%[body,Guise.named(body,Guise.ORNAMENT,one)])
+			Guise.Face.tuck(bones,false)
+			check(worn==null or worn.visible,"%s: and it is back when the hat is off"%body)
+		actor.set_guise([1,0,own,0,0,0,0,0,0,3])
 		check(Guise.material(body,[1,0,own,0,0,0,0,0,0,3])==Guise.material(body,[1,0,own,0,0,0,0,0,0,0]),body+": it is no paint")
 		for i in 20:
 			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())

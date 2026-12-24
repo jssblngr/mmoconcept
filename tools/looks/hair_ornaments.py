@@ -163,7 +163,7 @@ def band_of(name, seed, color, lines=0):
 def paint():
     sheet = np.zeros((SIZE, SIZE, 4))
     for t in (petal(), heart(), round_flower("white", 2, 9, "e9e2cc", "fbf6e6", "e2a62c"), round_flower("blue", 3, 5, "4a63b8", "7f9ae0", "f0d060", notch=.10, fat=1.1), round_flower("pink", 4, 6, "c8487c", "ef9ab8", "f3dc7a", notch=.06), leaf(), leaves(), gold(), stone(), weave(), ribbon(), comb(), silver(), sprung(),
-              drop("drop", 15, "3fa39a", "e8fff8"), drop("drop2", 16, "3a6fa8", "e2f0ff"), disc(), ear(), feather(), berry(), band_of("bead", 21, "2f7fc0"), band_of("ring", 22, "ecc060", 1)): t.onto(sheet)
+              drop("drop", 15, "3fa39a", "e8fff8"), drop("drop2", 16, "3a6fa8", "e2f0ff"), disc(), ear(), feather(), berry(), band_of("bead", 21, "38b4d0"), band_of("ring", 22, "ecc060", 1)): t.onto(sheet)
     OUT.mkdir(parents=True, exist_ok=True); Image.fromarray((np.clip(sheet, 0, 1) * 255 + .5).astype(np.uint8), "RGBA").save(OUT / "sheet.png", optimize=True); print("sheet.png %.0f KB" % ((OUT / "sheet.png").stat().st_size / 1024))
 
 

@@ -1,6 +1,7 @@
 """Boards of the women's hair and what is worn in it, as the game wears them:
     python3 tools/looks/hair_women.py out.jpg halfling_f:1 --styles 22,24 [--ornaments 0,1] [--views front,three,side,back] [--cell 420]
-A row for every look and a column for every view. Import once first. GODOT is the 4.7.2 editor."""
+A row for every look and a column for every view. Import once first. GODOT is the 4.7.2 editor.
+    python3 tools/looks/hair_women.py boards [bodies ornaments play motion hats]      # those in docs/art/looks/hair"""
 import argparse, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -77,7 +78,58 @@ def play(who, picks, zoom=18, up=4, turns=(35, 205), cell=112):
     return o
 
 
-if __name__ == "__main__":
+DOCS = HERE.parents[1] / "docs/art/looks/hair"
+WHO = ["human_f", "elf_f", "dwarf_f", "halfling_f", "zo_f"]
+
+
+def grid(looks_, cols, cell, title=None):
+    """looks_: (caption, items), several looks to a line, every one with as many pictures."""
+    n = len(looks_[0][1]); f = font(max(cell // 15, 13)); bar = max(cell // 11, 20); im = shoot([x for _, i in looks_ for x in i], n * cols, cell); rows = -(-len(looks_) // cols); top = bar + 10 if title else 0
+    o = Image.new("RGB", (n * cols * cell, rows * (cell + bar) + top), "#1e2a2d"); d = ImageDraw.Draw(o)
+    if title: d.text((10, 6), title, fill="#ffffff", font=font(max(cell // 11, 16)))
+    for k, (said, _) in enumerate(looks_):
+        r, c = divmod(k, cols); o.paste(im.crop((c * n * cell, r * cell, (c + 1) * n * cell, (r + 1) * cell)), (c * n * cell, top + r * (cell + bar) + bar)); d.text((c * n * cell + 10, top + r * (cell + bar) + bar // 6), said, fill="#f0c878", font=f)
+    return o
+
+
+def bodies():
+    """Every style of each woman, going round her five faces."""
+    from hair_list import WEARS
+    for b in WHO:
+        rows = [("%d  %s" % (s, STYLES[s][0]), [dict(body=b, guise=guise(k % 5 + 1, s), wide=1.88, up=.47, **VIEWS[v]) for v in ("front", "three", "side", "back")]) for k, s in enumerate(sorted(WEARS[b]))]
+        grid(rows, 2, 250, "%s woman" % PEOPLE[b[:-2]]).save(DOCS / (b + ".jpg"), quality=82); print(b)
+
+
+def ornaments():
+    behind = dict(turn=150, pitch=8, wide=1.9); ends = dict(turn=24, pitch=4, wide=2.7, up=-.12)
+    pick = [("human_f", 2, 6, 1, {}), ("elf_f", 2, 27, 2, {}), ("halfling_f", 2, 13, 3, {}), ("dwarf_f", 3, 8, 4, behind), ("human_f", 3, 15, 5, behind), ("human_f", 1, 10, 6, {}), ("elf_f", 5, 13, 7, ends), ("human_f", 4, 24, 8, {}), ("elf_f", 1, 28, 9, {}), ("dwarf_f", 1, 40, 10, {}), ("halfling_f", 5, 26, 11, {}), ("zo_f", 2, 41, 12, {})]
+    grid([(named(b, f, s, o).split(" · ", 1)[0] + " · " + LISTS["ornaments"][o - 1], [dict(dict(body=b, guise=guise(f, s, o), wide=1.75), **v) for v in (dict(VIEWS["front"], **more) if more is ends else VIEWS["front"], dict(VIEWS["three"], **more), VIEWS["back"])]) for b, f, s, o, more in pick], 3, 300).save(DOCS / "women-ornaments.jpg", quality=84)
+
+
+def playing():
+    from hair_list import WEARS
+    parts = [play([(b, f)], [(s, 0) for s in sorted(WEARS[b])], 18, 3) for b, f in zip(WHO, (2, 2, 1, 2, 2))] + [play([(b, f)], [(s, o) for o in [0] + LISTS["adorned"][b]], 18, 4) for b, f, s in (("human_f", 4, 24), ("elf_f", 2, 13), ("dwarf_f", 1, 13), ("halfling_f", 5, 13), ("zo_f", 5, 13))]
+    o = Image.new("RGB", (max(p.width for p in parts), sum(p.height for p in parts)), "#1e2a2d"); y = 0
+    for p in parts: o.paste(p, (0, y)); y += p.height
+    o.save(DOCS / "women-play.jpg", quality=86)
+
+
+def motion():
+    pick = [("human_f", 5, 24, 7), ("halfling_f", 2, 13, 5), ("elf_f", 5, 29, 7), ("elf_f", 1, 38, 9), ("dwarf_f", 1, 17, 10), ("zo_f", 4, 20, 12), ("human_f", 1, 37, 8), ("elf_f", 3, 28, 5)]
+    grid([(named(b, f, s, o), [dict(body=b, guise=guise(f, s, o), **v) for v in (dict(turn=62, run=.72, wide=2.6, up=-.05, pitch=6), dict(turn=155, run=.95, wide=2.8, up=-.25, pitch=8), dict(VIEWS["swing"], up=-.05), dict(VIEWS["hood"], wide=1.6))]) for b, f, s, o in pick], 2, 290).save(DOCS / "women-motion.jpg", quality=84)
+
+
+def hats():
+    """The tallest hair and what is worn in it, then the same under the soldiers' helm and under the hood, where she has one."""
+    big = {"human_f": 1., "elf_f": 1.01, "dwarf_f": 1.09, "halfling_f": .95, "zo_f": 1.155}
+    pick = [("human_f", 1, 10, 1), ("human_f", 4, 9, 8), ("elf_f", 2, 27, 9), ("elf_f", 5, 29, 7), ("dwarf_f", 1, 25, 10), ("dwarf_f", 2, 36, 1), ("halfling_f", 5, 26, 11), ("halfling_f", 2, 25, 3), ("zo_f", 2, 27, 12), ("zo_f", 5, 10, 3)]
+    def on(b): x, y, z = HEADS[b]["c"]; k = big[b]; return dict(hat=[x, y + .044 * k, z - .012 * k, k])
+    grid([(named(b, f, s, o), [dict(body=b, guise=guise(f, s, o), wide=1.9, up=.42, **v) for v in (VIEWS["three"], dict(VIEWS["front"], **on(b)), dict(VIEWS["three"], **on(b)), dict(VIEWS["rear"], **on(b)), dict(VIEWS["hood"]))]) for b, f, s, o in pick], 2, 230).save(DOCS / "women-under-a-hat.jpg", quality=84)
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["boards"]:
+    for name in sys.argv[2:] or ["bodies", "ornaments", "playing", "motion", "hats"]: globals()[{"play": "playing"}.get(name, name)]()
+elif __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("who"); a.add_argument("--styles", default="0"); a.add_argument("--ornaments", default="0"); a.add_argument("--views", default="front,three,side,back"); a.add_argument("--cell", type=int, default=420)
     a.add_argument("--tone", type=int, default=0); a.add_argument("--wide", type=float); a.add_argument("--up", type=float); n = a.parse_args(); more = {k: v for k, v in (("wide", n.wide), ("up", n.up)) if v is not None}
     o = sheet(looks(n.who.split(","), [int(x) for x in n.styles.split(",")], [int(x) for x in n.ornaments.split(",")], n.views.split(","), n.tone, **more), n.cell); Path(n.out).parent.mkdir(parents=True, exist_ok=True); o.save(n.out, quality=86); print(n.out, o.size)

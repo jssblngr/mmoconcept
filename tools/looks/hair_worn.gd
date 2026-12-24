@@ -1,7 +1,8 @@
 extends SceneTree
 # Pictures of whole looks as the game wears them, standing, running or swinging, with the hair
 # and what is worn in it moving. Run by hair_women.py.
-# jobs {cols, cell, items: [{body, guise: [ten numbers], turn, pitch, wide, up, full, hood, run: seconds, swing: seconds}]}
+# jobs {cols, cell, items: [{body, guise: [ten numbers], turn, pitch, wide, up, full, hood, hat: [x,y,z,size], run: seconds, swing: seconds}]}
+# hat: the soldiers' kettle helm (kit.gd) put on there, to see what any hat would have to clear.
 # wide: how many heads across. up: how far up the head to look, in heads. full: the whole of them, from the game's own height.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
@@ -51,6 +52,16 @@ func go():
 		var bones: Skeleton3D = s.skeleton
 		if w.get("hood",false):
 			s.raise_hood(true)
+		if w.has("hat"):
+			var hat := BoneAttachment3D.new()
+			bones.add_child(hat)
+			hat.bone_name = "Head"
+			var helm := MeshInstance3D.new()
+			helm.mesh = preload("res://kit.gd").made("helm")
+			hat.add_child(helm)
+			var at := Transform3D(Basis(Vector3.RIGHT,.14).scaled(Vector3.ONE*float(w.hat[3])),Vector3(w.hat[0],w.hat[1],w.hat[2]))
+			helm.transform = bones.get_bone_global_rest(bones.find_bone("Head")).affine_inverse()*at
+			preload("res://face.gd").tuck(bones,true)
 		for i in 20:
 			s.pose(Vector2.ZERO,DT,man,false)
 		for i in roundi(w.get("run",0.0)/DT):

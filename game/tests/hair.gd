@@ -10,6 +10,7 @@ const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfli
 const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
 const UNEVEN := ["dwarf_m","zo_m","zo_f","halfling_m","human_f","elf_f","dwarf_f","thoom_f"]     # Painted heads too lopsided for their hair to fit a new face as it is.
 const MOST := 3500          # Triangles in one piece.
+const CLEAR := .018         # How far off the skull hair may stand, in metres, with anything on the head: what a hat must clear.
 const FAR := {"short": .30, "medium": .50, "long": .95, "waist": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
 var failures := 0
@@ -40,6 +41,7 @@ func run():
 	catalogue()
 	var pieces := 0
 	var most := 0
+	var tallest := 0.0
 	for body in BODIES:
 		var figure: Node3D = Painted.figure(body)
 		root.add_child(figure)
@@ -92,13 +94,48 @@ func run():
 			round_plaits(hair.mesh,name)
 			Hair.tuck(rig,true)
 			check(hair.get_blend_shape_value(0)==1.,name+" tucks")
+			if not style in Hair.CRESTS:
+				var stands := covered(hair.mesh,bare.mesh)
+				tallest = maxf(tallest,stands)
+				check(stands<CLEAR,"%s stands %.0f mm off the skull under a hood or a hat"%[name,stands*1000])
 			Hair.tuck(rig,false)
 			swings(rig,hair,name)
 			hair.free()
 		dressed(rig,body,offered)
 		figure.free()
 	print("Hair: %d pieces, at most %d triangles. %d checks, %d failures"%[pieces,most,checks,failures])
+	print("With anything on the head, no hair stands more than %.0f mm off the skull"%(tallest*1000))
 	quit(1 if failures else 0)
+
+# How far hair stands off the bald head when it is drawn in, where a hat would sit:
+# straight out from the middle of the head, above the brow and the ears.
+func covered(hair: ArrayMesh, bald: ArrayMesh) -> float:
+	if not heads.has(bald):
+		var scalp := Array(bald.surface_get_arrays(1)[Mesh.ARRAY_VERTEX])
+		var top: float = scalp.map(func(p): return p.y).max()
+		var crown := scalp.filter(func(p): return p.y>top-.06)
+		var middle: Vector3 = crown.reduce(func(sum,p): return sum+p,Vector3.ZERO)/crown.size()
+		heads[bald] = [bald.generate_triangle_mesh(),Vector3(middle.x,top-.115,middle.z)]
+	var head: TriangleMesh = heads[bald][0]
+	var mid: Vector3 = heads[bald][1]
+	check(hair.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED,"a tuck says where each point goes")
+	var drawn: PackedVector3Array = hair.surface_get_blend_shape_arrays(0)[0][Mesh.ARRAY_VERTEX]
+	var out := 0.0
+	for i in range(0,drawn.size(),2):
+		var p := drawn[i]
+		if p.y<mid.y+.03:
+			continue
+		# Three looks close together: one alone can slip in at the seam along the hairline.
+		var skull := 0.0
+		for aside in [Vector3.ZERO,Vector3(.003,.003,0),Vector3(-.003,.003,.003)]:
+			var way: Vector3 = (p+aside-mid).normalized()
+			var hit: Dictionary = head.intersect_ray(mid+way,-way)
+			if hit:
+				skull = maxf(skull,Vector3(hit.position).distance_to(mid))
+		out = maxf(out,p.distance_to(mid)-skull)
+	return out
+
+var heads := {}
 
 func catalogue():
 	for style in Hair.STYLES:

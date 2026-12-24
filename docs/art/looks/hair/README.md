@@ -2,9 +2,9 @@
 
 > **The crests are gone.** The Thoom became the Frosk. Their women choose [crowns](../faces/README.md#the-frosk) with the same numbers, and the men have none. What is said of crests below is how it was.
 
-**For the creator's review, 24 December, second round.** Hairstyles for the ten haired travellers and crests for both Thoom. They can be chosen in the barber's mirror. Beards are not part of this.
+**For the creator's review, 24 December, third round:** [more for the women, and things to wear in the hair](#the-womens-hair). Hairstyles are for the ten haired travellers and are chosen in the barber's mirror. Beards are not part of this. Players read Alder for Elf and Knott for Zo.
 
-Every style on every body, from the front, three-quarter, side, back and above, with the painted figure first:
+Every style on every body. The men and Thoom are on the painted figure. The five women go round their five new faces, front, three-quarter, side and back:
 
 | | Men | Women |
 | --- | --- | --- |
@@ -17,9 +17,69 @@ Every style on every body, from the front, three-quarter, side, back and above, 
 
 Also: [the best and the weakest, closer](best-and-weakest.jpg), [walking, running, swinging and hooded](motion-and-hoods.jpg), [at the size they are played](play-size.jpg), [in other colours](colours.jpg).
 
+## The women's hair
+
+Fourteen new hairstyles, so that each woman has fourteen to choose from where she had nine, and twelve ornaments, eight for each. The men are not offered them. The five new faces keep the hair they arrive with.
+
+![Ornaments, one of each](women-ornaments.jpg)
+
+Also: [running, swinging and hooded](women-motion.jpg), [at the size they are played](women-play.jpg), [in the mirror](women-mirror.jpg), [under a helm and a hood](women-under-a-hat.jpg).
+
+**One of its own for each people.** Human: Bound curls, from her painting. Alder: Corded tail, from hers. Dwarf: Shield knot, from hers, and Ear coils. Halfling: Ringlets, beside the Mop and the Kerchief she had. Knott: Cairn, small knots piled up behind the bare crown. A Knott's crown stays bare in all but Tight coils, Cornrows and Headscarf.
+
+| | Ornament | Where it sits | For | Not with |
+| --- | --- | --- | --- | --- |
+| 1 | Poppy | over the left ear | all | |
+| 2 | Circlet | round the head | all | Kerchief |
+| 3 | Wreath | round the head | all | Kerchief |
+| 4 | Carved comb | standing at the crown, or behind a Knott's | all | Cropped, Shaved sides, Pixie, Shorn side, Forge plaits, Kerchief, Headscarf, Cairn |
+| 5 | Ribbon | at the tie, or at the back | all | Cropped, Shaved sides, Cornrows, Pixie, Forge plaits, Kerchief, Headscarf, Shield knot, Cairn |
+| 6 | Woven headband | round the head | all | Kerchief |
+| 7 | Beads | the ends of plaits | all | anything without plaits hanging. It goes with 11, 13, 16, 17, 20, 24, 29, 41 |
+| 8 | Sea glass | round the head | Human | |
+| 9 | Silver leaves | round the head | Alder | |
+| 10 | Hammered discs | over both ears | Dwarf | |
+| 11 | Barley and berries | over the left ear | Halfling | |
+| 12 | Pheasant feathers | over the left ear | Knott | |
+
+The number is the guise's tenth, and is saved, so the list only grows at the end. The mirror shows only what goes with the hair she has on. With her painted hair on her painted face there is nothing to hang one on, so the row is not there.
+
+**One place decides.** `Ornament.goes(body, style, ornament)` in [ornament.gd](../../../../game/ornament.gd). The mirror offers what it allows, and `Guise.tidy()`, which the server runs on every look it is sent, takes off what it doesn't. Which people have which is `adorned` in `data/guises.json`. Each hairstyle's places are measured from the hair itself, on the painted skull and the even one, and kept in `places.json`.
+
+### Hoods, hats and helms
+
+The creator, 24 December: "need to be careful with some of these accessories that they don't impact hoods or other hats/helmets/headgear in the future."
+
+- **Every ornament goes away whole** while anything is on the head, and comes back after. None is ever fitted round a hat, so no hat has to make room for one.
+- **All hair draws in too.** At most 13 mm is left standing off the skull, on men and women, the tallest styles included. A hat with 18 mm of room inside clears them all.
+- **One call does it:** `Face.tuck(skeleton, true)`. The hood calls it now. Any headgear made later must as well, and keep it true while either is on: a hood let down over a helm must not bring the poppy back.
+- `tests/hair.gd` measures the 13 mm for every style, and `tests/guise.gd` checks every ornament, so a new one that breaks this fails.
+
+![Tall hair and ornaments, then under the soldiers' helm, then the hood. The Knott have no hood](women-under-a-hat.jpg)
+
+Two things are left for whoever makes the first hat. **The nape is ragged** below a hat's rim, seen from behind, because hair is drawn in to be hidden by a hood: hats want a second shape that leaves the hair below the rim alone, and `hair_groom.py` `tucked()` is where to make it. **The painted Knott heads** have no hood, so their painted hair can't draw in at all. Knott with a new face or a hairstyle can. The Frosk women's crowns have not been tried under a hat.
+
+### What is weak
+
+- **Circlet** is the faintest at play size. It is a thin line of gold.
+- **Beads** can't be seen from behind when the plait hangs in front.
+- **Pixie** from in front is close to any pulled-back style at play size. From behind it is plain.
+- **Headscarf** on the Halfling is near the colour of her cloak. It has one colour for everybody.
+- **Ringlets, High cloud and Tight coils** lose their curls in black hair and read as one dark shape.
+- **Silver leaves** are partly hidden by Plait crown.
+- **Ribbon** tails sink a little into the Dwarf's cloak with Two plaits.
+- **Very close,** petals are flat from the side and the Cairn's knots look like folded cloth. The long loose styles, To the waist among them, are still strips.
+
+### Mended on the way
+
+- Gold rings and cloth went grey at play size. They keep their colour now, on the men too.
+- The ties on plaits stayed behind when the plait swung. All 22 plaited pieces, men's and women's, were built again so that a plait and its ties move as one. At rest they are where they were.
+
+**An idea for the Minou,** not made: a gold ring in the edge of one ear.
+
 ## What there is
 
-The number is what gets saved. 0 is always the figure exactly as painted. The list only ever grows at the end.
+The number is what gets saved. 0 is always the figure exactly as painted. The list only ever grows at the end. 30 to 35 are the Frosk women's crowns.
 
 | | Style | Length | Human | Elf | Dwarf | Halfling | Zo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,8 +104,22 @@ The number is what gets saved. 0 is always the figure exactly as painted. The li
 | 19 | Kerchief (halfling women only) | medium | | | | f | |
 | 20 | Mountain plait (Zo only) | long | | | | | m f |
 | 21 | Thinning | short | m | m | m | m | |
+| 22 | Pixie | short | f | f | | f | |
+| 23 | Shorn side | medium | f | | | | |
+| 24 | Shoulder plait | long | f | | | f | f |
+| 25 | Two knots | medium | | | f | f | |
+| 26 | Ringlets | medium | | | | f | |
+| 27 | High cloud | medium | | f | f | | f |
+| 28 | To the waist | waist | | f | | | |
+| 29 | Fine plaits | long | | f | | | f |
+| 36 | Headscarf | short | f | | f | f | f |
+| 37 | Bound curls | medium | f | | | | |
+| 38 | Corded tail | long | | f | | | |
+| 39 | Shield knot | medium | | | f | | |
+| 40 | Ear coils | medium | | | f | | |
+| 41 | Cairn | medium | | | | | f |
 
-Ten for the Human, Elf, Dwarf and Halfling men, nine for the women, seven for the Zo man. The Zo keep their bald crown in every style but Tight coils and Cornrows.
+Ten for the Human, Elf, Dwarf and Halfling men, seven for the Zo man, fourteen for each woman. The Zo keep their bald crown in every style but Tight coils, Cornrows and Headscarf.
 
 **One more, that is not in the mirror's row.** The Human man's own curls from his painting are number 2 on his body. They are for the new face made from him, which can come with them (`"faces"` in `STYLES`). His list stays at ten.
 
@@ -119,22 +193,26 @@ That shape also tidies two styles for the Dwarf man's shaved faces. In Tousled a
 
 1. **The clean head.** `python3 hair_head.py bald <body>` cuts the painted hair away along an outline drawn by hand for each head, and closes it with one smooth skull. The skin round the edge is carried on across it. Eight get a new ear; the elves keep theirs. Tails, plaits and ribbons painted over the clothes are taken off and the cloth beneath is made from the cloth to either side.
 2. **The hair.** `python3 hair_build.py human_m:1,7` grows a style on a body. Each style is a form the hair makes as a whole, then rings of locks combed along it, the last over the ones before. The form comes from that body's skull, ears, shoulders and cape, so one description fits every people. `hair_paint.py` paints the sheet of locks.
+   The women's own are in `hair_styles_women.py`.
 3. **The crests.** `python3 hair_crest.py thoom_m thoom_f`, along the middle line of the head.
-4. **Pictures.** `python3 hair_board.py out.jpg human_m --styles 1,7`, and `python3 hair_review.py` for the four boards that compare them. The boards only show the head: look at long styles down to the chest as well, front and back.
+4. **What is worn in it.** `python3 hair_ornaments.py` paints the one picture and shapes the small pieces, and only needs running to change them. `python3 hair_places.py human_f` finds the places on every style of a body: run it whenever a woman's hair is built again. `GIVES` in it says which places a style has. `ornament.gd` puts the pieces together in the game.
+5. **The mirror's pictures.** From `game`, after an import: `xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/hair_portraits.gd -- human_f`. Then import again.
+6. **Pictures.** `python3 hair_board.py out.jpg human_m --styles 1,7`, and `python3 hair_review.py` for the four boards that compare them. `python3 hair_women.py boards` makes all the women's again, as the game wears them. The other boards only show the head: look at long styles down to the chest as well, front and back.
 
 Step 1 leaves a map of each skull in `/tmp` that steps 2 and 3 read, so on a fresh machine run it first. Then import once with `godot --headless --path game --import`.
 
-The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It is recorded in [the credits](../../../../game/CREDITS.md). Everything else is the project's own.
+The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It is recorded in [the credits](../../../../game/CREDITS.md). Everything else is the project's own: all hair, ornaments and cloth are drawn and shaped by these scripts, from no photograph, no person and nobody else's art.
 
 ## Measured
 
 | | |
 | --- | --- |
-| Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
-| Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
-| Draws | two more than the painted figure: the scalp and the hair |
-| Files in the repository | 35 MB |
-| Added to a Mac download | about 29 MB zipped |
+| Pieces | 118 of hair, 864 to 3,481 triangles. The 25 new ones have 1,821 to 3,380, and six of those are over 3,000 |
+| Ornaments | 256 triangles at most, put together from shared pieces |
+| Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 512 sheet shared by all ornaments, one 1024 scalp for each body |
+| Draws | two more than the painted figure: the scalp and the hair. An ornament is one more |
+| Files in the repository | 41 MB, and 0.7 for ornaments. The women's third round is 6.9 of that |
+| Added to a Mac download | about 29 MB zipped before the third round, which adds about 3.3 |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
@@ -143,16 +221,16 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Elf man | 20,027 | 19,369 | 22,816 (+14%) |
 | Elf woman | 19,657 | 20,833 | 24,186 (+23%) |
 | Dwarf man | 20,112 | 19,884 | 23,365 (+16%) |
-| Dwarf woman | 19,194 | 17,687 | 20,966 (+9%) |
+| Dwarf woman | 19,194 | 17,687 | 20,964 (+9%) |
 | Halfling man | 19,347 | 13,470 | 16,903 (-13%) |
 | Halfling woman | 19,551 | 13,231 | 16,376 (-16%) |
 | Zo man | 19,502 | 20,432 | 23,386 (+20%) |
-| Zo woman | 19,369 | 21,192 | 24,436 (+26%) |
+| Zo woman | 19,369 | 21,192 | 24,572 (+27%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,213 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,867 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks close enough for a hat, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/guise.gd` checks every ornament with every style it is offered with, 18,529 checks in all. `tests/traveler.gd` and `tests/voyage.gd` pass too, and so do `tools/online.sh` and `tests/select.gd`. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
@@ -163,12 +241,12 @@ The halflings get cheaper even in their heaviest style. The others cost up to ab
 - **At the collar** of both elves, the Dwarf woman, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **Thinning on a painted head** has a faint shadow on the bare crown, where the painted man's hair was. New faces do not.
-- **The kerchief** goes under the curls in places.
+- **The kerchief** goes under the curls in places. Only what sits over the ear goes with it.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
 
 ## Not made
 
-- A style that belongs only to humans. Theirs are all shared.
+- A style that belongs only to human men. Theirs are all shared.
 - More than seven for the Zo man.
 - Beards, and hair for the residents and soldiers, who all wear the painted heads.

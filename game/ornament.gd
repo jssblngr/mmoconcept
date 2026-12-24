@@ -54,7 +54,8 @@ static func wear(skeleton: Skeleton3D,body: String,style: int,ornament: int,face
 	piece.skeleton = NodePath("..")
 	tuck(skeleton,skeleton.get_meta("hooded",false))
 
-# Under a raised hood there is no room for it.
+# Under a raised hood or anything else on the head there is no room for it. All of it goes, the
+# beads on a plait too: the plait is inside the collar. Only face.gd tuck() calls this.
 static func tuck(skeleton: Skeleton3D,away: bool):
 	var piece: MeshInstance3D = skeleton.get_node_or_null("Ornament")
 	if piece:
@@ -161,14 +162,14 @@ static func ribbon(work: Work,at: Array,size: float):
 # Rings and glass beads on the plaits: a ring over the tie and a bead or two above it,
 # fewer on each where there are many plaits.
 static func beads(work: Work,at: Array,size: float):
-	var row := [["ring",0.0],["bead",-.021],["ring",-.040]] if at.size()<=2 else [["ring",0.0],["bead",-.021]] if at.size()<=4 else [["bead",-.008]]
+	var row := [["ring",0.0],["bead",-.026],["ring",-.052]] if at.size()<=2 else [["ring",0.0],["bead",-.026]] if at.size()<=4 else [["bead",-.010]]
 	for spot in at:
 		# Never so thin that it is lost.
-		var fat: float = maxf(spot.thick,.0085*size)
+		var fat: float = maxf(spot.thick*1.12,(.0135 if at.size()<=4 else .0095)*size)
 		var y: Vector3 = spot.along
 		var x: Vector3 = y.cross(spot.n).normalized()
 		for one in row:
-			work.put(pieces(one[0]),Transform3D(Basis(x*fat,y*.010*size,x.cross(y)*fat),spot.p+y*one[1]*size),spot)
+			work.put(pieces(one[0]),Transform3D(Basis(x*fat,y*.0165*size,x.cross(y)*fat),spot.p+y*one[1]*size),spot)
 
 # Drops of sea glass on a cord of gold, smaller toward the sides.
 static func sea_glass(work: Work,at: Array,size: float):

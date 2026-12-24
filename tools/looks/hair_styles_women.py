@@ -338,7 +338,7 @@ def ear_coils(g):
     s = g.size; under(g); halves(g, (90., .118), tie=.020); ear = g.h.spec["ear"]
     for sd in (1., -1.):
         o = g.out(sd * (ear[0] + 8), (ear[1] - .018) * s)[0]; c = g.spot(sd * (ear[0] + 8), (ear[1] - .018) * s, .011 * s); o = unit(o + np.array([0, .10, .02])); bun(g, c, o, .045 * s, turns=2.2, pin=False, every=.24, segs=21)
-        g.tube(np.stack([c + o * .020 * s, c + o * .033 * s]), .0085 * s, "bead", sides=8, segs=1, normal=np.array([0, 1., 0]), mask=1.); g.card(c + o * .0335 * s, o, np.array([0, 1., 0]), .019 * s, .019 * s, "gold", mask=1., bend=.05, shade=1.1)
+        g.tube(np.stack([c + o * .020 * s, c + o * .042 * s]), .0085 * s, "bead", sides=8, segs=1, normal=np.array([0, 1., 0]), mask=1.); g.card(c + o * .0425 * s, o, np.array([0, 1., 0]), .022 * s, .022 * s, "gold", mask=1., bend=.05, shade=1.1)
     g.marks.pop("knot")          # a ribbon goes behind, not on one side
 
 

@@ -102,6 +102,9 @@ static func beast(skeleton: Skeleton3D,body: String,face: int,hide: Material,sty
 		top(skeleton,body,face,style,crest)
 
 # Under a raised hood the hair draws in and the ears lie flat, so that nothing pokes through it.
+# Whatever else is ever put on a head has to call this too, a hat or a helm: hair then stands
+# no more than CLEAR (tests/hair.gd) off the skull and what is worn in it is put away. True for
+# as long as anything is on, so a hood let down over a helm must not say false.
 static func tuck(skeleton: Skeleton3D,away: bool):
 	skeleton.set_meta("hooded",away)
 	Hair.tuck(skeleton,away)
