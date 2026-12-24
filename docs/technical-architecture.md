@@ -317,6 +317,39 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.62 · The lighthouse, the needs and the coal
+
+Protocol 56, archive 17. **Spoilers.**
+
+| File | Role |
+| --- | --- |
+| [lighthouse.gd](../game/world/pieces/lighthouse.gd) | The tower: its six floors, walls and stairs, all made in code, and the numbers the glass needs |
+| [lighthouse_view.gd](../game/lighthouse_view.gd) | What moves and shines on it, by night and by day. Client only |
+| [farland.gd](../game/farland.gd) | Woods, houses and lamps too far away for their tiles, for whoever stands on the gallery |
+| [needs.gd](../game/needs.gd), [needs.json](../game/data/needs.json) | What people are missing: the day’s lot, what each traveller has done about it, and the words |
+| [needs_view.gd](../game/needs_view.gd) | The things themselves, where they lie. Client only |
+| [coal.gd](../game/coal.gd), [ember.json](../game/data/ember.json) | The coal: how awake it is, what Sella and Cobb make of it, and what happens when an ember goes dark, and what older saves turn into |
+| [sunglass.gd](../game/sunglass.gd) | The lighting. The lagoon’s pattern: `advance` with everybody near, `state` for the snapshot |
+| [ember.gd](../game/ember.gd) | The lump in the palm, black to gold, in place of the painted figures’ moonstone mesh |
+| [hum.gd](../game/audio/hum.gd) | The hum of an ember at work, for mending and for the warm spot. Reusable |
+| [sitting.gd](../game/sitting.gd) | How somebody sits down with a cup |
+
+**Who decides.** The server online, the game solo, as with the lagoon. `world.gd shine` and `coast.gd shine` do the same thing in the two places. A client sends only `find`, with no place and no thing, and the usual answers in a conversation.
+
+**The day’s lot is worked out, not sent.** Everyone has needs.json and the day, so a client knows for itself what lies about. It is told which things its own traveller holds and whom they have helped, never when. That is enough to draw the rest.
+
+**The coal is told in words.** `view()` sends its name, never how far along it is. In the hall of the lighthouse a Traveller’s coal shows in their hand, through the bit of the player’s row that says a Healer has theirs out.
+
+**The Sun and the cloud are the ones you see.** `Sunglass.azimuth` reads the light’s own path in [daylight.gd](../game/daylight.gd), and `hidden` the sums of the cloud shadows in [skies.gd](../game/skies.gd), which are static now so that the server can do them. It has no sky.
+
+**How bright an ember burns** is one number in one place, `wardrobe.gd ember()`, 0 to 1. `care.gd equipped` asks it whether the ember mends, and `coast.gd hold_out` and `companion.gd` how it looks. Today it is only 0 or 1. Anything that should make an ember burn lower belongs there. `Coal.put_out` is called in `Services.depart`, beside the new star. For others a dark ember is the highest bit of the byte that says what somebody is.
+
+**In the snapshot** the glass takes one byte, and eleven while somebody is at it, for viewers within 600 m.
+
+**What an old save becomes.** `moonpool_call` in `visits` is somebody the spring had answered: Sella gives them a coal that is awake. `unbound_moonstone` means an ember that is lit but not pledged. Healers need nothing changed. A spoiled pocket or coal empties itself and never costs anybody their traveller.
+
+**The gallery’s camera** swings round behind whoever walks the rail ([vista.gd](../game/vista.gd) `gallery`). Steering turns with it (`coast.gd turn`). Nothing else in the game turns the view.
+
 ## 0.60 · Looks
 
 Protocol 53, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
@@ -551,7 +584,7 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 
 ## A resident who goes his own way
 
-Built on a branch after 0.60.1. No new message, protocol or archive number. The tile check changes.
+Tibb of Pebblewick. No new message, protocol, archive number or tile.
 
 - **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
 - **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.

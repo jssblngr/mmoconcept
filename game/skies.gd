@@ -157,18 +157,27 @@ func carry_clouds(dt: float):
 		_day = weather.day
 
 func gone() -> Vector2:
-	return Vector2(fposmod(_seconds*PACE.x,ROUND),fposmod(_seconds*PACE.y,ROUND))
+	return drifted(_seconds)
+
+static func drifted(seconds: float) -> Vector2:
+	return Vector2(fposmod(seconds*PACE.x,ROUND),fposmod(seconds*PACE.y,ROUND))
 
 # The edge of a cloud in the pattern: the lower, the more of them. EDGES is
 # measured from the pattern itself, for a tenth more of the ground at a time.
 const EDGES := [.98,.711,.643,.592,.545,.501,.456,.409,.357,.288,.012]
 func edge() -> float:
-	var x := clampf(cloud*.9,0.0,1.0)*10.0
+	return edge_of(cloud)
+
+static func edge_of(cover: float) -> float:
+	var x := clampf(cover*.9,0.0,1.0)*10.0
 	return lerpf(EDGES[int(x)],EDGES[mini(int(x)+1,10)],fposmod(x,1.0))
 
 # Shadows with edges need some sun: none under a clear sky or a whole one.
 func contrast() -> float:
-	return smoothstep(.04,.20,cloud)*(1.0-smoothstep(.68,.94,cloud))
+	return edged(cloud)
+
+static func edged(cover: float) -> float:
+	return smoothstep(.04,.20,cover)*(1.0-smoothstep(.68,.94,cover))
 
 # The same sums as weather.gdshaderinc, for the one place the sun is set by.
 static func draw(x: float,y: float) -> float:
@@ -183,9 +192,14 @@ static func noise(p: Vector2) -> float:
 	return lerpf(lerpf(draw(i.x,i.y),draw(i.x+1,i.y),f.x),lerpf(draw(i.x,i.y+1),draw(i.x+1,i.y+1),f.x),f.y)
 
 func shade_at(p: Vector2) -> float:
-	var at := Vector2(p.x,-p.y)-gone()
+	return shade_over(p,cloud,_seconds)
+
+# The same from the weather alone, for whoever decides (sunglass.gd).
+static func shade_over(p: Vector2,cover: float,seconds: float) -> float:
+	var at := Vector2(p.x,-p.y)-drifted(seconds)
 	var n := noise(at/96.0)*.66+noise(at/37.0+Vector2(19,19))*.34
-	return smoothstep(edge()-.07,edge()+.09,n)
+	var from := edge_of(cover)
+	return smoothstep(from-.07,from+.09,n)
 
 # Called by daylight.gd as it sets the sun, so that the shadows on the ground
 # and the light on the traveller are always of the same moment.

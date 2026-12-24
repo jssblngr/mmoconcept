@@ -22,6 +22,7 @@ extends RefCounted
 const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
 const Voices = preload("res://voices.gd")
+const Needs = preload("res://needs.gd")
 const PACE := 1.45
 # As the old baked circle: their body .24 and the traveller's .28.
 const SOLID := .52
@@ -53,6 +54,7 @@ class Life:
 	var leg := 0
 	var waiting := 0.0
 	var pause := 0.0
+	var seated := 0.0            # seconds left sitting down
 	var quiet := 20.0            # until they may next speak aloud unasked
 	var recent := []             # what they last muttered (voices.gd aside)
 	var goal := Vector2.INF      # where in the end, for one who strays
@@ -155,6 +157,19 @@ func turn_up(life: Life,people := []):
 	life.person.heading = face_at(life)
 	life.person.solid = false
 
+# Tovin, with a hot cup in his hands (needs.json quiet).
+func sit(id: String,seconds: float):
+	var life: Life = lives[id]
+	settle(life,life.person.place,life.person.heading)
+	life.person["seated"] = true
+	life.person.solid = true
+	life.seated = seconds
+	life.rest = maxf(life.rest,seconds+4.0)
+	seekers.erase(id)
+	if search and search.id==id:
+		search = null
+	solidify()
+
 func stay(life: Life) -> float:
 	var linger: Array = life.hours[life.hour_entry].linger if life.hour_entry>=0 else [60.0,120.0]
 	if strays(life):
@@ -191,6 +206,10 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 	var changed := false
 	for life in lives.values():
 		var person: Dictionary = life.person
+		if life.seated>0:
+			life.seated -= dt
+			if life.seated<=0:
+				person["seated"] = false
 		var nearest := INF
 		for p in people:
 			nearest = minf(nearest,p.distance_squared_to(person.place))
@@ -516,6 +535,9 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 			settle(life,next,person.heading)
 			person.heading = face_at(life)
 			life.rest = stay(life)
+			if lives.values().any(func(other): return other!=life and other.person.place.distance_to(next)<ASIDE):
+				# Somebody has come to stand here meanwhile. Not for long, then.
+				life.rest = minf(life.rest,3.0)
 	return false
 
 # The next step toward target that comes no nearer to anybody than it must.
@@ -523,6 +545,16 @@ func stray_on(life: Life,people: Array,dt: float) -> bool:
 func round_them(life: Life,beside: Array,target: Vector2,dt: float) -> Vector2:
 	var here: Vector2 = life.person.place
 	var ahead := here.direction_to(target)*minf(PACE*dt,here.distance_to(target))
+	if not life.off:
+		# To begin with, the side with room to pass, as on a narrow pier.
+		var who: Vector2 = beside[0]
+		for p in beside:
+			if p.distance_squared_to(here)<who.distance_squared_to(here):
+				who = p
+		for side in [life.side,-life.side]:
+			if open_at(who+ahead.normalized().rotated(side*PI*.5)*(BERTH+.1)):
+				life.side = side
+				break
 	for turn in [0.0,.35,.7,1.05,1.4,1.75,2.1]:
 		for side in [life.side,-life.side]:
 			var next := here+ahead.rotated(turn*side)
@@ -553,6 +585,7 @@ class Search:
 	var next := 0
 	var path := PackedVector2Array()
 	var known := {}       # places looked at, in half steps from the goal
+	var again := false    # to be looked for once more, knowing better
 	var part := []        # the two spots it is a way between, to be kept
 	var straight := false # with no care for lanes, which takes far less looking
 
@@ -572,6 +605,13 @@ func seek() -> bool:
 	var state := 1
 	if search.found:
 		if not straighten(search):
+			return false
+		if search.again:
+			var next := begin(search.id,search.start,search.goal)
+			next.known = search.known
+			next.part = search.part
+			next.straight = true
+			search = next
 			return false
 	else:
 		state = advance(search,EFFORT)
@@ -666,6 +706,11 @@ func straighten(s: Search) -> bool:
 		if (s.straight or effort_of(s.here,s.posts[j])<=effort_along(s.here,s.posts,i,j)*1.03) and clear_line(s.here,s.posts[j]):
 			reach = j
 			break
+	if s.straight and reach==i and i>0 and not clear_line(s.here,s.posts[i]):
+		# Something thin stands between two places looked at. Not this way, then.
+		s.known[Vector2i(((s.here-s.goal)/STEP).round())+Vector2i(((s.posts[i]-s.goal)/STEP).round())] = false
+		s.again = true
+		return true
 	s.here = s.posts[reach]
 	s.path.append(s.here)
 	s.next = reach+1
@@ -771,7 +816,8 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 		for other in lives.values():
 			if other!=life and not other.person.walking and not held.has(other.id) and other.person.place.distance_to(life.person.place)<4.2:
 				beside.append(other.id)
-		var lines: Array = Voices.exchange(life.id,beside,hour,rng,present(hour),life.recent)
+		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
+		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent)
 		var delay := 0.0
 		for line in lines:
 			_script.append([delay,line[0],line[1]])

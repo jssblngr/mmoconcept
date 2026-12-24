@@ -1,5 +1,5 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. apart (optional, true) is for somebody nobody can speak to: they need no hello or topics. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
 	"residents": {
 		"fletcher": {
 			"title": "Linnet  ·  Fletcher",
@@ -70,6 +70,19 @@
 			"size": [1, 1, 1],
 			"hello": "Vanguard trains Balance, recovery, aim, damage, dodge and Health together. Finish Bram’s Fitness first. Press L to train.",
 			"topics": {}
+		},
+		"keeper": {
+			"title": "Cobb  ·  Lighthouse keeper",
+			"cut": "factor",
+			"size": [1.0, 0.94, 1.02],
+			"look": {"body": "human_m", "wool": "6a5a48", "hair": "dcd8cf", "skin": "b9805f"},
+			"hello": "Mind the woodpile. It’s for when that thing upstairs goes wrong. It hasn’t yet. Four years. It’s only a matter of time.",
+			"topics": {
+				"What’s wrong with the light?": "It eats sunshine. All day it sits there eating, and all night it shines. And who’s paying for that? Somebody’s paying. I don’t trust it. A fire tells you when it’s hungry.",
+				"Who put it in?": "They did. For nothing. Very cheerful people. Wouldn’t even take tea. I’ve never trusted a man who won’t take tea. They said I could have a rest now. I’ve never been so tired.",
+				"Can I go up?": "Everybody does. Forty years I carried wood up those stairs. Look at these knees. Lovely knees. Now I’ve nothing to do, and they’ve started to hurt.",
+				"What’s the warm spot on the floor?": "What folk do with that is their affair. I don’t go in there. It hums."
+			}
 		},
 		"spring": {
 			"title": "Ena  ·  Healer reserves",
@@ -210,7 +223,7 @@
 			"topics": {}
 		},
 		"moonwright": {
-			"title": "Pip  ·  Moonstone grower",
+			"title": "Pip  ·  Moon egg keeper",
 			"cut": "loom",
 			"size": [
 				1.09,
@@ -225,7 +238,8 @@
 			},
 			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
 			"topics": {
-				"How do you grow a stone?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep."
+				"How do you hatch a moon egg?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep.",
+				"May I have one?": "Oh, they’re not ready. They used to go to anybody with a kind face, and that was a mistake. I don’t know yet what they’re for. They know. They’re not saying."
 			}
 		},
 		"holewatch": {
@@ -247,7 +261,7 @@
 			"cut": "loom",
 			"size": [0.95, 1.05, 0.95],
 			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
-			"hello": "I teach the walk of the shallows. Looking for a moonstone? Follow the lanterns north to Pip’s pool on the hill.",
+			"hello": "I teach the walk of the shallows. If you hear humming, that’s Pip, on the hill. Follow the lanterns north. Don’t hum back.",
 			"topics": {}
 		},
 		"unweaver": {
@@ -380,16 +394,8 @@
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
 				"Why is it guarded?": "{fort_rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
 				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
-				"Who’s that wandering about?": "That’s my brother. He’s busy.",
 				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
 			}
-		},
-		"tollbrother": {
-			"title": "Tibb  ·  Chum’s brother",
-			"apart": true,
-			"cut": "loom",
-			"size": [1.02, 0.9, 1.02],
-			"look": {"body": "dwarf_m", "wool": "5f86a6", "hair": "b5682f", "skin": "d9a07a"}
 		},
 		"fortshield": {
 			"title": "Brin  ·  East gate",
@@ -502,6 +508,14 @@
 				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",
 				"Seen the big bear?": "Old Marrow. West of here, under the crags. If he stands up, stop. If he huffs, back away. If he comes on and pulls up short, that was the polite one."
 			}
+		},
+		"tibb": {
+			"title": "Tibb  ·  Of Pebblewick",
+			"apart": true,
+			"place": [1421.8, 3972.6],
+			"cut": "",
+			"size": [0.74, 0.7, 0.74],
+			"look": {"body": "human_m", "wool": "5f86a6", "hair": "8a5a32", "skin": "d6a07c"}
 		}
 	}
 }

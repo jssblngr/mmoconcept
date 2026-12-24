@@ -188,7 +188,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 ## What healers carry
 
-*In place of the moonstone. Worked out with the creator on 24 December, and being built since. Not "sunstone": Clan Lord has one.*
+*In place of the moonstone. Worked out with the creator on 24 December. **Built in 0.62** and on `main` since that day: the coal, the needs, the lighthouse, the lighting, Cobb and the ember that goes dark. [How it plays](teachers.md#a-playtest-route). Not "sunstone": Clan Lord has one.*
 
 ### The creator's direction
 
@@ -208,7 +208,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's walked off with my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
 - It stays there afterwards for anybody, for thanks and a bit of gossip.
-- *Built on the ember's branch, not on `main`:* fourteen people with two things each, and eight of them missing one on any day, the same for everybody. Half of the things lie about in the open, half somebody else has. All the words are in `game/data/needs.json`. The coal itself isn't in yet.
+- *As built:* fourteen people with two things each, and eight of them missing one on any day, the same for everybody. Half of the things lie about in the open, half somebody else has. All the words are in `game/data/needs.json`.
 - *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
 
 **How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
@@ -225,7 +225,7 @@ Knowing isn't locked. If a friend has told you, walk straight in, but the coal h
 
 By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by.
 
-**The keeper.** *Working name Cobb.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
+**The keeper, Cobb.** *Built.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
 - "Forty years I carried wood up those stairs. Look at these knees. Lovely knees. Now I've nothing to do and they've started to hurt."
 - "It eats sunshine. All day it sits there eating, and all night it shines. And who's paying for that? Somebody's paying."
 - "I don't trust it. A fire tells you when it's hungry."
@@ -358,6 +358,7 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 - **It makes turning around as hard as it was meant to be.** The fighter of 1,000 who goes over to healing heals 23% as well after 10 hours, 49% after 50, 65% after 100 and 83% after 200.
 - **What is learned in the middle counts for no side.** Everybody trains with Bram first. A new healer's ember must not be dim because of it.
 - **How deep a fall you can raise somebody from should follow the glow as well.** A light fall anybody with a lit ember can mend, a deep one only a true healer.
+- **A dim ember also gives less for the same Spirit.** Small pools that fill quickly would otherwise let somebody half and half mend without a pause, and be nearly as good as a healer again.
 - No rank is lost, none lies idle, and an ember's glow can be seen by all, so nobody has to be told the rule.
 
 **The same for the Earth.** The quicker breath and lighter swing that the Fighter's guild gives today would come from how far you lean to the Earth. Somebody half and half then fights about three quarters as hard as a fighter and stands 85% as much. *Open:* whether that is little enough. A suggestion is to leave it: nobody can fight and heal at the same moment, and somebody at half in both would be wanted by nobody.
@@ -377,19 +378,24 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 3. **They may be the main force that makes soldiers and knights,** who venture into the Blackspruce, towards the mountains and further inland.
 4. **Most of Pebblewick doesn't want to be linked with them,** and so nobody there says what the lighthouse is.
 5. **The deeper into the Blackspruce, the likelier you meet a wisp of one of the Sun's knights.** Nobody ever says whose wisps they are, but it's "hard not to figure it out with the talk of those crusader like knights dying in those woods".
-6. **Not "Early Risers".** The name should go deeper and fit our world.
+6. **They are the Requited.** "They do feel they are loved in return, by the sun. But Requited sounds more like an order of knights."
+7. **"She's quit"** is what they say when one of them falls. They might ask you: "Are you Requited?" And jokes may be made of it: "I quit the Requits. Things got... strange."
 
 ### Proposals
 
-*Name, proposed: the **Quittance**.* An old word, in English since the 14th century, for being released from a debt, and also for the receipt that proves it. Further back it comes from the Latin for a quieting. So it grows colder the longer you look, as they do.
-- *In Pebblewick:* "the Quits". "Oh, them. They're quits with the Sun. Lovely people. We've a lighthouse."
-- *They themselves:* the Quittance, and somebody who has given it all back "is quit". They say it smiling.
-- *Nobody ever explains the last meaning.* It's there for whoever looks it up.
-- *Also possible:* **the Requited**, since to requite is to pay back, and it sounds like being loved in return. **The Unowing**, plainer. A quick search found no game or book with a people called the Quittance or the Requited. It wasn't a thorough one.
+**What the name does.** To requite is to pay back, and also to love in return. They mean both.
+- *Everybody else is unrequited.* They say it with real pity. "Oh, you poor unrequited thing. Come in, come in."
+- *"Are you Requited?"* is how they greet you, and it sounds like a question about your love life. Pebblewick has a few answers ready. Nib: "Not since the harvest dance."
+- *In Pebblewick* they're "the Requits". "Oh, them. Lovely people. We've a lighthouse."
+- *Somebody who got out,* working idea: a man at Mab's fire, wearing three blankets, who won't sit by the door. "I quit the Requits. Things got... strange." How strange? "Are you going to finish that tea?"
 
-**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Quittance thinks that's rude. They'd like to give it all back now, and they'd love to help you do the same.
+**The saddest thing about them** is in the story that every child knows. When the Nobody came to borrow, the Sun said: "A little back every evening will do." She never asked for all of it. She doesn't know they're coming. So of everybody on the island they are the ones who aren't requited. *No one says this either.* It's there for whoever puts the two together.
 
-**Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody has ever come back from the mountains. "Well, no," they say, delighted. "Would you?"
+*Turned down:* Early Risers, the Quittance. A quick search found no game or book with a people called the Requited. It wasn't a thorough one.
+
+**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Requited think that's rude. They'd like to give it all back now, and they'd love to help you do the same.
+
+**Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody is known to have come back from the mountains. "Well, no," they say, delighted. "Would you?"
 
 **Four layers, each a little colder than the last**
 
@@ -400,13 +406,58 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | **When you look closer** | Behind the outpost some of them sit in a row, facing east, in the frost, in their shirts. They don't shiver. "They're nearly quit. Don't they look well? Don't put anything round them, please" |
 | **At the bottom** | They refuse the Earth's statue, so their fallen have nowhere to come back to. **The wisps in the Blackspruce are their own knights,** and there are more of them the deeper you go. They come towards you and shy away again because they've forgotten what they wanted. The outpost knows. Nobody says so |
 
-**What they do with Paladins.** Everybody on the island asks a price. The Quittance doesn't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
+**What they do with Paladins.** Everybody on the island asks a price. The Requited don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
 - **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
 - **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
 
-**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Quittance that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
+**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
 **The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
+
+### The monks in the mountains
+
+**The creator's text, 24 December,** as somebody in the world wrote it:
+
+> The Unrequited Knights might seem fanatical, but you haven't met their monks, have you? They live in a small monastery, high in the mountains east and through the Blackspruce. No one visits them... no one can reach them because of the *mumbles about an unknown threat.*
+>
+> I heard they don't speak, and only hum lowly, the same way those solar embers do.
+>
+> Someone else told me that when they finally reach the peak of their studies, they climb to the peak of the mountain, high above the monastery, and make their bed in the snow. You do know they don't sleep under any covers, right? That's their way of paying the rest of their debt - as close to the sun as they can get, and it's somehow the coldest place they could find.
+>
+> *Memoirs of a fallen monk*
+
+**So it is true from now on that** the Requited have monks and a monastery in the mountains beyond the Blackspruce; something keeps everybody from reaching it; the monks don't speak, they hum; a solar ember hums in the same way, but only while it heals somebody; and those who have finished their studies climb to the peak and lie down in the snow.
+
+**Settled since, with the creator**
+- **He calls them the *Un*requited.** It was a slip, and it stays: "sometimes those things happen magically". Nobody else in the game does it. He's the one person who has understood.
+- **"I heard." "Someone else told me."** He is writing about himself and can't bring himself to write *I*. He climbed up, lay down, and got cold. Then he came back down, and that's what makes him fallen.
+- **He is the man in three blankets at Mab's fire,** who quit the Requits. The pages turn up here and there. Nobody says that they're his.
+- **An ember hums only while it heals,** not all the time. Some of the wisps in the Blackspruce hum too. So a hum among the trees is a healer at work, or it isn't.
+
+**Still proposals**
+- **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
+- **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
+- **The man himself.** He won't give a name: "I gave it back." So Mab calls him Three, on account of the blankets. And Oswin at the fort, who counts everything: "Forty blankets. I sent for forty. Thirty-seven came."
+
+### Them
+
+**Decided, 24 December.** What keeps everybody from the monastery finds you *by your warmth*. A healer needn't let their ember go dark, "they just can't be holding it for very long or it'll attract 'them'". The one light that doesn't draw them is a cold one: the scholars' blue glow.
+
+**They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
+- Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
+- Greta, who mends the fort's walls: "They lean on the walls, we send another trunk. I'd like to know what's that heavy."
+- Brannoch: "The crews in the Blackspruce stopped coming back for supper." Supper means a fire.
+
+They lean on Fort Rostock because it's the only warm thing in the forest. They aren't angry, and they aren't hunting. *They're cold.* They would like to be nearer, and they are very heavy.
+
+**How it might play**
+- *Warmth gathers while you hold it and fades when you put it away.* A torch gathers steadily, a campfire quickly, an ember while it's in the hand. The blue glow gathers none.
+- *So every mending is a wager.* Heal quickly, put it away, move on. A healer who takes their time brings them.
+- *Before they come it gets quiet.* No birds, no wind in the needles. Then a tree creaks that isn't in the wind. You never see one whole.
+- *The monks and the lost knights are safe from them,* since they have no warmth left. A wisp that shies away from nothing at all is a warning.
+- *A company needs all three:* somebody to fight, somebody to heal in short breaths, and somebody whom the Moon has taught to be a light.
+
+**Never named.** People say "them", or stop talking. No picture, no name over a head, no entry anywhere. At the fort there are rules that nobody explains: no fires on the east wall, and no singing after dark. The Requited sing.
 
 **What others say**
 - A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
@@ -425,19 +476,58 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **What to take care of.** They're never stupid, never cruel and never shout. Nobody explains them. Each layer is something you see or overhear, not a speech. It must stay possible to like them.
 
-## The man at Chum's
+## Chum and Tibb
 
 ### The creator's direction
 
-A new resident who seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He lives in Chum's house.
+**Chum,** 24 December: "Chum needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him, arranging to have his house cleaned and that he and his brother are fed. Maybe she just feels bad for them?"
 
-### Proposals
+**The mayor.** "Pebblewick doesn't have a mayor. If there were one, it'd probably be Sella. Or Varn. Or anyone but Chum. [...] So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself, but it's so obvious that you have a hard time believing he doesn't know the truth of it, either." Early errands may send you to see the mayor, with no details. He lives in the mayor's house.
 
-*Working name: **Tibb**. "Saint Tib's Eve" is an old way of saying a day that isn't in any calendar. Chum's younger brother, and a dwarf like him.*
+**His brother Tibb** "can look just like him, maybe with different clothes. Also, maybe a custom model where he's child sized. Children will be exceedingly rare to see in this game, so he would stand out a lot." He seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He's always right, and may have the most to say of anybody in the game. A few people here and there may call him **Saint Tibb**.
 
-**He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits by the river long enough will.
+**The bridge is still Chum's Toll,** "a compounded joke that the tolls they collect go to the fake mayor... which of course they don't. It's not the Requited taking the tolls, so it's not quite clear who's profiting off those tolls or why." The tollkeeper is **Tolliver,** "an imposing Knott".
 
-**He never names a figure as a figure.** He only sounds like a man talking about his supper. "Kettle's on. Everybody in." He says that in the Kettle's month and in no other. So he is the best clue to the twelve there is, and no player is told.
+**Pebblewick is the only port.** Supplies for Fort Rostock come in by sea and go over the bridge, on a road that is "clear and well travelled".
+
+**The days have no names we know.** "We aren't calling days of the week the same here. Maybe he declares it a fishing holiday and then returns to his fishing?"
+
+*The colours session builds Chum, his house, Tolliver and the road. Tibb is being built on `claude/lore-tibb`. We read "child sized" as a real child of nine or ten.*
+
+### Three things nobody knows
+
+*Proposal:* the father, the house and Sella's kindness are never answered, and neither is a fourth, who gets the toll. People have theories, and no two agree.
+
+| | What they say |
+| --- | --- |
+| **The father** | Orris: "He told me a prince. He told Vey a prince's cousin. It gets further away every time." · Tarn: "I asked him what of. He looked at his float for the rest of the afternoon." |
+| **The house** | Orla: "Somebody built that properly. Three floors, a study, two staircases. He sleeps in the hall, with his boots on." · Ula: "It's on the oldest map I have. It says 'mayor' there too. I don't like that at all." |
+| **Sella** | Ena: "I asked her once. She told me about the weather." · Kest: "She takes the basket over at dusk. She stays till it's empty. I look the other way. It's a good way to look." |
+| **The toll** | Tolliver: "It goes to the mayor." Have you met the mayor? "No." · Oswin at the fort, who counts everything: "Rope, pitch, salt pork, blankets. I've never had a toll." |
+
+### The mayor, to his float
+
+*Drafts, muttered now and then while he fishes, whether or not anybody is there.*
+
+- "I hereby declare a fishing holiday." And, after a while: "Carried."
+- "By order of me."
+- "The mayor isn't in. Try the pier." *(He's on the pier.)*
+- "All those against? Nobody. There's never anybody."
+- "I've a meeting. It's with a mackerel."
+- "Taxes are put off. Something's nibbling."
+- "Let it be known. No. I've lost it. Let it not be known."
+- "My father would've had a man for this."
+- *Sent to him by somebody who told you to see the mayor:* "You've found him! What's it about? No, don't tell me. Approved."
+
+**What he won't say about his brother.** "He tells me when, and I throw. I've never gone home with an empty bucket. I'm a very good fisherman." He half believes it. It's the one thing he does all day that he does for somebody else: he fishes where Tibb can see him.
+
+### Tibb
+
+*"Saint Tib's Eve" is an old way of saying a day that isn't in any calendar.*
+
+**He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits on the pier long enough will.
+
+**He never names a figure as a figure.** He only sounds like a boy thinking about his supper. "Kettle's on. Everybody in." He says that in the Kettle's month and in no other. So he is the best clue to the twelve there is, and no player is told.
 
 | | What he might mumble |
 | --- | --- |
@@ -448,13 +538,19 @@ A new resident who seems to be autistic and doesn't talk with anybody, but mumbl
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
 | **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
 | **Winter's three** | "Put them down, put them down. Bigger ones." · "Kettle's on. Everybody in." · "Wrong song. Nice, though." |
-| **His own things** | "Good plank." · "Forty-one. Forty-one. Good." · "Duck paid." · "Warm stone. Warm stone. Mine." |
+| **His own things** | "Good board." · "Forty-one. Forty-one. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
 
-**He isn't only a clue.** He has things he likes: one plank of the bridge, one warm stone, the duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Those who live there are simply used to him, and fond of him:
+**He isn't only a clue.** He has things he likes: the forty-one boards of the pier, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
 - Chum: "That's my brother. He's busy."
-- Edda, who stops everybody: "He goes through. He's never once asked and I've never once minded."
-- Gil: "Sat with him a whole night, my first week back from the fort. Best company I've had."
-- Chum again: "He says the duck's paid. So the duck's paid. I've crossed it out."
+- Sella: "He's eaten. He won't have noticed. I notice for him."
+- Tarn: "Forty-one boards. I laid them, and I'd have said forty. I went and counted."
+- Varn: "He came and stood beside me once. A whole afternoon. I didn't move. My foot went to sleep. Best afternoon I've had."
+- Vey: "I sew his pockets double. He carries stones. They're good stones."
+
+**Saint Tibb.** Said in passing, by people far from Pebblewick who have only met him once or heard of him. Never by Chum, who'd be embarrassed. Nobody means that he works wonders. They mean that you feel better after standing next to him.
+- Mab: "Bring a coat. Saint Tibb was on about the river."
+- Corrie: "I'll do it on Saint Tibb's day." Which day is that? "Ask him. He'll know."
+- Marra: "My mother swears by Saint Tibb. I said he's nine, Mother. She said that proves it."
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
@@ -464,7 +560,7 @@ A new resident who seems to be autistic and doesn't talk with anybody, but mumbl
 
 **Why it matters more than it seems.** The game shows no numbers. These people are then the only mirror a player has: the one way to find out how far they've gone, and that they've gone at all. So a remark should change a few times along the way, and never say how much.
 
-**Nobody has a clock** *(the creator, 24 December: "they don't have clocks or watches, probably")*. People go by the sun, the moon, the tide, meals and tired legs. No o'clock, and no roads measured in minutes. "Give it a minute" is only a manner of speaking and may stay.
+**Nobody has a clock** *(the creator, 24 December: "they don't have clocks or watches, probably")*. People go by the sun, the moon, the tide, meals and tired legs. No o'clock, and no roads measured in minutes. The days of the week have no names we know either. "Give it a minute" is only a manner of speaking and may stay.
 
 **Each side sees the other two as slightly rude.** Nobody is unkind about it.
 
@@ -477,12 +573,13 @@ A new resident who seems to be autistic and doesn't talk with anybody, but mumbl
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
-**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
+**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** their name, and the free lights.
-4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
-5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
+3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
+4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
+5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
+6. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

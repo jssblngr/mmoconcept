@@ -2,6 +2,8 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Guise = preload("res://guise.gd")
+const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -133,13 +135,30 @@ var reviewing := ""
 var heard := {}
 var greeted := {}
 var told := []
+# What they have fetched for people in Pebblewick and for whom, each with the
+# day of the world it was (0.62, needs.gd), and how many odd things each has
+# let slip to them.
+var errands := Needs.blank()
+var slips := {}
+# How far their coal has woken (0.62, coal.gd), or -1 without one. A client
+# is told only what to call it.
+var coal := Coal.NONE
+var coal_called := ""
+# Whether their ember is out (0.62, coal.gd put_out).
+var dark := false
+
+# How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
+# whether it mends anybody (care.gd equipped). Whatever is ever to make one
+# burn lower than another belongs here.
+func ember() -> float:
+	return 0.0 if dark else 1.0
 var profession := "Traveller"
 var stone := false
 var hood := false
 var body := PERSON
 # Left and Right are the hands (0.46). An item whose slot is Hand goes in
 # either. The sword is always at the right hip and is put away while something
-# else is in that hand; a Healer's moonstone needs the left.
+# else is in that hand; a Healer's ember needs the left.
 const HANDS := ["Left","Right"]
 const TORCH := "torch"
 var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":""}
@@ -294,7 +313,7 @@ func charts_due(who: String) -> Array:
 
 # Take something in the Left or Right hand, or put it away with "". False when
 # they have none or it is already so. One pair of hands: the left cannot hold
-# a torch and a moonstone, so taking up one puts the other by.
+# a torch and an ember, so taking up one puts the other by.
 func hold(id: String,hand: String) -> bool:
 	if not ITEMS.has(id) or ITEMS[id].slot!="Hand" or (hand!="" and hand not in HANDS):
 		return false
@@ -323,11 +342,11 @@ func holding(id: String) -> String:
 	return "Left" if worn.get("Left")==id else "Right" if worn.get("Right")==id else ""
 
 # Where a torch goes when nobody says: the left, so the sword stays out,
-# unless that hand has a moonstone in it.
+# unless that hand has an ember in it.
 func free_hand() -> String:
 	return "Right" if stone else "Left"
 
-# A Healer's moonstone in the palm, or stowed. A torch there changes hands.
+# A Healer's ember in the palm, or stowed. A torch there changes hands.
 func show_stone(out: bool) -> bool:
 	if profession!="Healer":
 		return false
@@ -344,7 +363,7 @@ func show_stone(out: bool) -> bool:
 	return true
 
 # The practice bow (archery.gd), once Linnet has lent them one. It takes both
-# hands, so a torch or a moonstone is put by, and the sword stays at the hip.
+# hands, so a torch or an ember is put by, and the sword stays at the hip.
 # It is not an item: whether it is in hand is never saved.
 func take_bow(out: bool) -> bool:
 	var archery = fight.archery if fight else null
@@ -375,7 +394,7 @@ func torch_line() -> String:
 		return "You put out your torch."
 	if hand=="Right":
 		return "Torch lit, in your right hand. Your sword is put away."
-	return "Torch lit, in your left hand."+(" Your moonstone is stowed." if profession=="Healer" else "")
+	return "Torch lit, in your left hand."+(" Your ember is stowed." if profession=="Healer" else "")
 
 const Training = preload("res://training.gd")
 const Care = preload("res://care.gd")
@@ -457,16 +476,27 @@ func apply_training():
 	fight.motion.passes.merge(Toll.open(self,fight.motion.map.gates))
 
 # These personal milestones travel with the existing resident/errand flags.
-# A raw stone never equips or enables care. Sella binds it at the pledge.
-const CALLED := "moonpool_call"
-const RAW_STONE := "unbound_moonstone"
+# An ember that is lit never equips or enables care. Sella does, at the pledge.
+const CALLED := Coal.CALLED
+const RAW_STONE := Coal.LIT
 
 func quest_hint() -> String:
+	if Coal.dark(self):
+		return "Your ember is dark. Sella knows about that"
+	if profession!="Traveller":
+		return ""
 	if RAW_STONE in visits:
-		return "Take your moonstone to Sella at the font"
+		return "Show Sella your ember, at the font"
 	if CALLED in visits:
-		return "Find Pip on the Moonpool hill"
-	return ""
+		return "Ask Sella about healing, at the font"
+	var pocketed := coal_title()
+	if pocketed==Coal.DATA.coal[-1].title:
+		return "The coal is awake. Sella may know what it wants"
+	return "People in Pebblewick are always missing something" if pocketed else ""
+
+# What the coal in the pocket is called, wherever the record lives.
+func coal_title() -> String:
+	return coal_called if viewing else Coal.title(self)
 
 # Varn takes a Traveller once they have trained a little (0.48, teachers.json
 # champion). Any skills count.
@@ -480,6 +510,7 @@ func choose(role: String) -> bool:
 		return false
 	visits.erase(CALLED)
 	visits.erase(RAW_STONE)
+	coal = Coal.NONE
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
@@ -799,6 +830,14 @@ func record() -> Dictionary:
 		data["under"] = under
 	if guise!=Guise.PLAIN:
 		data["guise"] = guise
+	if not Needs.bare(errands):
+		data["errands"] = errands
+	if slips:
+		data["slips"] = slips
+	if coal>=0:
+		data["coal"] = coal
+	if dark:
+		data["dark"] = true
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -858,6 +897,7 @@ func view() -> Dictionary:
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
 	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 
@@ -882,6 +922,14 @@ func restore_view(data: Dictionary):
 	focus = data.get("focus","")
 	exhausted = data.get("exhausted","")
 	paid = data.get("paid",false)
+	# Only today's, and without its day: enough to know what still lies about.
+	errands = Needs.blank()
+	var done: Dictionary = data.get("errands",{})
+	for key in ["held","helped"]:
+		for id in done.get(key,[]):
+			errands[key][id] = Needs.HERE
+	coal_called = data.get("coal","")
+	dark = data.get("dark",false)
 	materials.clear()
 	for row in ledger_rows():
 		materials[row[0]] = 0
@@ -955,6 +1003,16 @@ func restore_record(data):
 		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	tolls = data.get("tolls",[]).duplicate()
+	errands = Needs.read(data.get("errands"))
+	slips = {}
+	var let_slip = data.get("slips",{})
+	for id in let_slip if let_slip is Dictionary else {}:
+		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
+			slips[id] = clampi(int(let_slip[id]),0,999)
+	var out = data.get("dark",false)
+	dark = profession=="Healer" and out is bool and out
+	var warmth = data.get("coal")
+	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession=="Traveller" and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

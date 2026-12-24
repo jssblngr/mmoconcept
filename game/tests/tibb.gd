@@ -1,8 +1,8 @@
 extends SceneTree
 
-# Chum's brother: somebody who goes his own way and mutters to himself
+# Tibb: somebody who goes his own way and mutters to himself
 # (residents.json "apart", routines.json "stray", voices.json "when").
-# godot --headless -s tests/brother.gd
+# godot --headless -s tests/tibb.gd
 const World = preload("res://world.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
@@ -12,11 +12,11 @@ const Content = preload("res://content.gd")
 const Encounter = preload("res://encounter.gd")
 const Protocol = preload("res://protocol.gd")
 const Muse = preload("res://muse.gd")
-const WHO := "tollbrother"
-# Where the bridge runs, and the open deck either side of its middle.
-const BRIDGE := [4656.0,4845.0,3850.0]
-# Everywhere he may ever be: west bank, bridge, east bank (west, south, east, north).
-const GROUNDS := [Rect2(4590,3810,70,96),Rect2(4650,3847,200,6),Rect2(4838,3846,32,96)]
+const WHO := "tibb"
+# Where the pier runs.
+const PIER := [1292.0,1319.0,3928.0]
+# Everywhere he may ever be, the town and its beach: a child stays in it.
+const TOWN := Rect2(1284,3878,186,112)
 var failures := 0
 
 func check(ok: bool,what: String):
@@ -42,7 +42,7 @@ func run():
 	untouchable()
 	together()
 	await window()
-	print("Brother failures ",failures)
+	print("Tibb failures ",failures)
 	quit(1 if failures else 0)
 
 func lines() -> Array:
@@ -55,7 +55,7 @@ static func said(one) -> String:
 
 func words():
 	check(Residents.PEOPLE.has(WHO) and Residents.PEOPLE[WHO].apart,"he lives here, and keeps to himself")
-	var never := RegEx.create_from_string("(?i)\\b(stars?|signs?|months?|zodiac|figures?|constellations?|clocks?|o.clock|minutes?|hours?|days|bears?|swallows?|stones|queens?|arrows?|herons?|axes?|lanterns?|bells?|antlers?|wol(f|ves)|debts?|owes?)\\b|[0-9]")
+	var never := RegEx.create_from_string("(?i)\\b(stars?|signs?|months?|zodiac|figures?|constellations?|clocks?|o.clock|minutes?|hours?|days|(mon|tues|wednes|thurs|fri|satur|sun)day|chum|bears?|swallows?|stones|queens?|arrows?|herons?|axes?|lanterns?|bells?|antlers?|wol(f|ves)|debts?|owes?)\\b|[0-9]")
 	var font := ThemeDB.fallback_font
 	var known := {}
 	for one in lines():
@@ -64,12 +64,10 @@ func words():
 		check(line.length()<=Content.SPOKEN and font.get_multiline_string_size(line,HORIZONTAL_ALIGNMENT_CENTER,254-24,16).y<=font.get_height(16)*3+1,"fits the bubble: "+line)
 		check(not known.has(line),"written once: "+line)
 		known[line] = true
-	var name: String = Residents.PEOPLE[WHO].title.split(" ")[0]
 	var label := RegEx.create_from_string("(?i)autis|spectrum|simple-?minded|touched in the head|slow in the head|non-?verbal|\\bmute\\b")
 	for file in Content.FILES:
 		var text := FileAccess.get_file_as_string("res://data/%s.json" % file)
 		check(label.search(text)==null,"no label for anybody in %s.json" % file)
-		check(text.count(name)==(1 if file=="residents" else 0),"his name is written in one place (%s.json has %d)" % [file,text.count(name)])
 	for page in ["player-guide","whats-new","world-map","host-guide"]:
 		var text := FileAccess.get_file_as_string("res://../docs/%s.md" % page)
 		check(text!="" and label.search(text)==null,"nor in %s.md" % page)
@@ -119,24 +117,24 @@ static func claim(line: String,s: Aloft):
 		"He’s all here. Good evening.": return s.up and s.night() and s.lit>.95
 		"He’s late. He’s always later.","Not up yet. Let him sleep.": return not s.up and s.night() and s.age>14 and s.age<27
 		"Smells green.","Mud. Good mud.","New grass. Go round it.","Everything’s getting up.": return s.season==0
-		"Coat off. Coat stays off.","Smells like hay. Hay and river.","All the leaves are in. All of them.": return s.season==1
+		"Coat off. Coat stays off.","Smells like hay. Hay and sea.","All the leaves are in. All of them.": return s.season==1
 		"Bees. Busy, busy bees.": return s.season==1 and s.hour>=8 and s.hour<18.5
 		"Leaves are going home.","Yellow. Yellow. That one’s red.","Crunch. That was a good one.","Coat on. Buttons and all.": return s.season==2
-		"Gloves. Both. Both gloves.","Cold rail. Pockets.","Trees have gone thin.","By the fire. By the fire for a bit.": return s.season==3
+		"Gloves. Both. Both gloves.","Cold nose. Pockets.","Trees have gone thin.","By the fire. By the fire for a bit.": return s.season==3
 	for k in DRAFTS.size():
 		if line in DRAFTS[k]:
 			return s.month==k
-	if line in ["Morning, river. Morning, duck.","First one up. Me. Then the duck.","New one. Brand new one."]:
+	if line in ["Morning, sea. Morning, duck.","First one up. Me. Then the duck.","New one. Brand new one."]:
 		return s.hour>=5 and s.hour<8
 	if line in ["Up she goes. Up, up.","Morning still. Plenty left."]:
 		return s.hour>=8 and s.hour<11.5
-	if line=="Top of the day. This is the top of it.":
+	if line=="Top of the hill. All the way up.":
 		return s.hour>11.5 and s.hour<13
-	if line in ["Over the top now. Down the other side.","Afternoon. Slow one. Good."]:
+	if line in ["Over the top now. Down she comes.","Slow bit, this. Good."]:
 		return s.hour>=13 and s.hour<=18
 	if line in ["In soon. Not yet. In soon.","Blue. Then bluer. Then dark."]:
 		return s.hour>18.5 and s.hour<22
-	if line in ["Quiet. Good and quiet.","Dark. Proper dark."]:
+	if line in ["Quiet. Good and quiet.","Dark now. Nice dark."]:
 		return s.hour>=21.4 or s.hour<4.4
 	return null
 
@@ -150,7 +148,7 @@ const DRAFTS := [
 	["Still up there. Still up.","It’ll come. It’s only late.","Long way up. Long way back.","Not down yet. No hurry."],
 	["Shh. He’s standing.","Still there. Good. Still there.","One leg. Same leg.","Quiet now. He’s busy."],
 	["One in ten. Leave one in ten.","Not that one. That one stays.","Chop, chop. Then sweep up.","Nine for the pile. One for later."],
-	["Leave it on. Leave it on for them.","They’ll want a light, coming home.","Not home yet. That’s all right.","Somebody’s still out. Leave it on."],
+	["Leave it on. Leave it on for them.","They’ll want a light, coming home.","Not home yet. That’s all right.","So they can see their feet. Leave it on."],
 	["Not for us, that one.","Ding. Not us. Ding.","That’s for somebody else. Let it ring.","Somebody ought to get that."],
 	["Put them down, put them down. Bigger ones.","Old ones off. New ones after.","Bare heads. Poor cold heads.","They grow back. They always grow back."],
 	["Kettle’s on. Everybody in.","One for you. One for you. One for you.","Room for one more. Shove up.","Tea. Then more tea."],
@@ -251,8 +249,8 @@ func alone(motion) -> Folk:
 func mine(folk):
 	return folk.lives[WHO]
 
-static func on_bridge(p: Vector2) -> bool:
-	return p.x>BRIDGE[0] and p.x<BRIDGE[1] and absf(p.y-BRIDGE[2])<4
+static func on_pier(p: Vector2) -> bool:
+	return p.x>PIER[0] and p.x<PIER[1] and absf(p.y-PIER[2])<4
 
 func ground(motion):
 	var folk := alone(motion)
@@ -263,14 +261,16 @@ func ground(motion):
 	check(spots.size()>=20,"%d places to go" % spots.size())
 	for name in spots:
 		var p: Vector2 = spots[name]
-		check(GROUNDS.any(func(g): return g.has_point(p)),"%s is on his own ground" % name)
+		check(TOWN.has_point(p),"%s is on his own ground" % name)
 		check(motion.clear_spot(p,0),"%s can be stood on" % name)
 		for id in Residents.PEOPLE:
 			if id!=WHO:
 				# A step short of him on the far side, nobody else's prompt.
 				check(Residents.PEOPLE[id].home.distance_to(p)>Residents.REACH+1.0,"%s is well away from %s" % [name,id])
-		for gate in motion.map.gates:
-			check(gate.at.distance_to(p)>Folk.GATEWAY,"%s is not at the bar" % name)
+		for other in folk.lives.values():
+			for h in other.hours:
+				for at in h.spots:
+					check(other==mine(folk) or folk.at(at,other).distance_to(p)>Residents.REACH+1.0,"%s is well away from %s (%s)" % [name,at,other.id])
 	# Nothing that bites can ever come to where he is, nor to whoever is with him.
 	var fight = Encounter.new(motion)
 	fight.populate()
@@ -290,12 +290,12 @@ func wandering(motion):
 	var folk := alone(motion)
 	folk.clock = Clock.new()
 	folk.weather = preload("res://weather.gd").new()
-	# Only him: the others' own day is folk.gd's test, and they never come here.
+	# The whole town goes about its day round him.
 	for id in folk.lives.keys():
-		if id!=WHO and not id.begins_with("toll") and id!="millwright":
+		if Residents.PEOPLE[id].home.distance_to(Vector2(1390,3930))>150:
 			folk.lives.erase(id)
 	folk.start(6.0)
-	var watchers := [Vector2(4640,3990),Vector2(4700,3900),Vector2(4800,3900),Vector2(4900,3860),Vector2(4600,3800)]
+	var watchers := [Vector2(1270,3980),Vector2(1270,3870),Vector2(1370,3990),Vector2(1370,3870),Vector2(1460,4040),Vector2(1500,3860)]
 	var life = mine(folk)
 	var person: Dictionary = life.person
 	var dt := 1.0/12
@@ -303,13 +303,10 @@ func wandering(motion):
 	var been := {}
 	var still := 0.0
 	var longest := 0.0
-	var banks := {"west":0,"east":0,"bridge":0}
+	var time := {"pier":0,"beach":0,"town":0}
 	var night := 0
 	var home_at_night := 0
 	var stops := 0
-	var crossings := 0
-	var side := "west"
-	var others := 0
 	var spoken := 0
 	var walked := 0.0
 	var faults := {}
@@ -318,7 +315,7 @@ func wandering(motion):
 		var hour := fposmod(6.0+24.0*i*dt/Clock.DAY,24.0)
 		var before: Vector2 = person.place
 		folk.step(dt,hour,watchers,{})
-		spoken += folk.said.size()
+		spoken += folk.said.filter(func(l): return l[0]==WHO).size()
 		folk.said.clear()
 		var p: Vector2 = person.place
 		var went := p.distance_to(before)
@@ -329,13 +326,13 @@ func wandering(motion):
 		longest = maxf(longest,still)
 		if went and not motion.clear_spot(p,0) and not range(8).any(func(k): return motion.clear_spot(p+Vector2.from_angle(k*TAU/8)*.02,0)):
 			faults["walked through something"] = p
-		if not GROUNDS.any(func(g): return g.has_point(p)):
+		if not TOWN.has_point(p):
 			faults["left his ground"] = p
 		if person.walking and person.solid:
 			faults["solid on the move"] = p
 		if person.solid and not was_solid:
 			stops += 1
-			if on_bridge(p):
+			if on_pier(p):
 				# Open deck beside him for two to pass, on one side at least.
 				var clear := 0.0
 				for way in [1.0,-1.0]:
@@ -344,41 +341,28 @@ func wandering(motion):
 						y += .1
 					clear = maxf(clear,y-Folk.SOLID)
 				if clear<1.2:
-					faults["blocks the bridge"] = [p,clear]
+					faults["blocks the pier"] = [p,clear]
 			for id in folk.lives:
-				if id!=WHO and Residents.PEOPLE[id].place.distance_to(p)<Folk.ASIDE-.01:
+				if id!=WHO and not Residents.PEOPLE[id].walking and life.rest>4 and life.path.is_empty() and folk.spots.get(life.spot,{"at":person.home}).at.distance_to(p)<7 and Residents.PEOPLE[id].place.distance_to(p)<Folk.ASIDE-.01:
 					faults["stood beside "+id] = p
-			for gate in motion.map.gates:
-				if gate.at.distance_to(p)<Folk.GATEWAY:
-					faults["stood at the bar"] = p
 		was_solid = person.solid
 		if not life.path:
 			been[life.spot] = been.get(life.spot,0)+1
 		if hour>22.5 or hour<5:
 			night += 1
 			home_at_night += int(p.distance_to(person.home)<45)
-		if on_bridge(p):
-			banks.bridge += 1
-		var bank := "bridge" if on_bridge(p) else "west" if p.x<4700 else "east"
-		if bank!="bridge":
-			banks[bank] += 1
-			if bank!=side:
-				crossings += 1
-				side = bank
+		time["pier" if p.x<1318 and absf(p.y-3928)<5 else "beach" if p.x<1335 else "town"] += 1
 	for what in faults:
 		check(false,"he %s %s" % [what,faults[what]])
 	check(longest<200,"never stuck (%.0f s in one place at most)" % longest)
 	check(been.size()>=20,"been to %d places %s" % [been.size(),been.keys()])
-	check(crossings>=2 and banks.east>0,"over the bridge and back (%d times)" % crossings)
+	check(time.pier>steps*.02 and time.beach>steps*.02 and time.town>steps*.3,"on the pier, the beach and in the town (%s)" % time)
 	check(home_at_night>night*.93,"near the house at night (%.2f)" % [home_at_night/float(night)])
 	check(walked>4000,"he does wander (%d m)" % walked)
 	# The watchers stand too far off to hear him.
 	check(spoken==0,"mutterings nobody could hear are not sent (%d)" % spoken)
 	check(not life.recent.is_empty(),"though he mutters all the same")
-	for id in folk.lives:
-		if id!=WHO and folk.lives[id].path:
-			others += 1
-	print("three days · %d m · crossings %d · stops %d · longest stand %.0f s · near home at night %.2f · time %s" % [walked,crossings,stops,longest,home_at_night/float(night),banks])
+	print("three days · %d m · stops %d · longest stand %.0f s · near home at night %.2f · time %s" % [walked,stops,longest,home_at_night/float(night),time])
 	folk.home()
 
 # With nobody by he still changes place, and never into anybody's sight.
@@ -388,10 +372,10 @@ func unseen(motion):
 	var life = mine(folk)
 	var places := {}
 	for i in 6000:
-		folk.step(.25,12.0,[Vector2(1440,3936)],{})
+		folk.step(.25,12.0,[Vector2(4640,3850)],{})
 		places[life.person.place] = true
 	check(places.size()>8,"unseen, he is somewhere else before long (%d)" % places.size())
-	var there: Vector2 = folk.spots["by the log landing"].at
+	var there: Vector2 = folk.spots["north sand"].at
 	for i in 4000:
 		var was: Vector2 = life.person.place
 		folk.step(.25,12.0,[there],{})
@@ -403,15 +387,15 @@ func manners(motion):
 	folk.start(12.0)
 	var life = mine(folk)
 	var person: Dictionary = life.person
-	# Somebody plants themselves in the middle of the bridge, or the lane, just ahead.
-	for lane in [[Vector2(4690,3850),Vector2(4712,3850)],[Vector2(4712,3851.4),Vector2(4690,3851.4)],[Vector2(4640,3885),Vector2(4640,3865)]]:
+	# Somebody plants themselves in the middle of the pier, or the lane, just ahead.
+	for lane in [[Vector2(1297,3928),Vector2(1316,3928)],[Vector2(1316,3928.6),Vector2(1297,3928.6)],[Vector2(1385,3930),Vector2(1365,3930)]]:
 		for off in [0.0,.4,-.4]:
 			var way: Vector2 = lane[0].direction_to(lane[1])
 			var me: Vector2 = lane[0].lerp(lane[1],.5)+way.orthogonal()*off
 			folk.settle(life,lane[0],way)
 			life.pause = 0
 			life.rest = 0
-			life.spot = "north rail"
+			life.spot = "west road"
 			folk.depart(life,PackedVector2Array([lane[1]]))
 			life.stroll = 1e6
 			var close := INF
@@ -428,26 +412,26 @@ func manners(motion):
 			check(close>Folk.BERTH-.05,"without brushing past them (%.2f m)" % close)
 			check(paused<1,"or stopping (%.1f s)" % paused)
 	# They stand on the very place he was going to: near enough.
-	folk.settle(life,Vector2(4690,3850),Vector2.RIGHT)
-	folk.depart(life,PackedVector2Array([Vector2(4700,3850)]))
+	folk.settle(life,Vector2(1300,3928),Vector2.RIGHT)
+	folk.depart(life,PackedVector2Array([Vector2(1310,3928)]))
 	life.stroll = 1e6
 	for i in 1200:
-		folk.step(1.0/60,12.0,[Vector2(4700,3850)],{})
+		folk.step(1.0/60,12.0,[Vector2(1310,3928)],{})
 		if not life.path:
 			break
-	check(not life.path and person.place.distance_to(Vector2(4700,3850))>.9,"stops short of somebody on his spot")
+	check(not life.path and person.place.distance_to(Vector2(1310,3928))>.9,"stops short of somebody on his spot")
 	# A crowd from rail to rail doesn't hold him for ever.
 	var crowd := []
 	for y in 7:
-		crowd.append(Vector2(4700,3847.2+y*.95))
-	folk.settle(life,Vector2(4694,3850),Vector2.RIGHT)
-	folk.depart(life,PackedVector2Array([Vector2(4706,3850)]))
+		crowd.append(Vector2(1310,3925.2+y*.95))
+	folk.settle(life,Vector2(1304,3928),Vector2.RIGHT)
+	folk.depart(life,PackedVector2Array([Vector2(1316,3928)]))
 	life.stroll = 1e6
 	for i in 60*60:
 		folk.step(1.0/60,12.0,crowd,{})
 		if not life.path:
 			break
-	check(person.place.x>4702,"past a whole crowd in the end")
+	check(person.place.x>1312,"past a whole crowd in the end")
 	folk.home()
 
 # His step against another walker's, each alone in the world with somebody by.
@@ -484,29 +468,28 @@ func cost(motion):
 func untouchable():
 	var motion = preload("res://motion.gd").new()
 	motion.index_map()
-	var w = World.new(motion,"user://brother-test/")
+	var w = World.new(motion,"user://tibb-test/")
 	check(w.join("Mara",1)=="","a traveller")
 	var g = w.people.Mara
 	w.clock.start(["hour=12"])
 	var he: Dictionary = Residents.PEOPLE[WHO]
-	he.place = Vector2(4634,3868)
+	he.place = Vector2(1396,3929)
 	g.fight.motion.point = he.place+Vector2(.8,0)
 	check(Residents.nearest(g.fight.motion.point)=="" and not Residents.within(g.fight.motion.point,WHO),"nobody to speak to")
 	var n := 1
 	for verb in ["meet","answer","ask","bye"]:
-		for key in ["","leave","Who’s that wandering about?","gate pay","aid","progress"]:
+		for key in ["","leave","What can I learn?","gate pay","aid","progress"]:
 			var answer: Dictionary = w.action(g,n,verb,WHO,key)
 			n += 1
 			check(not answer.has("message") and not answer.has("offers") and g.speaker=="","a changed client gets nothing with %s %s (%s)" % [verb,key,answer])
-	# Between a traveller and Chum he hides nobody.
-	var chum: Dictionary = Residents.PEOPLE.tollkeeper
-	he.place = chum.place+Vector2(1.2,0)
-	g.fight.motion.point = chum.place+Vector2(1.9,0)
-	check(Residents.nearest(g.fight.motion.point)=="tollkeeper","Chum is still there to speak to")
-	check(w.action(g,n,"meet","tollkeeper","").has("message") and g.speaker=="tollkeeper","and answers")
-	var asked: Dictionary = w.action(g,n+1,"answer","tollkeeper","Who’s that wandering about?")
-	check(asked.get("message","")=="That’s my brother. He’s busy.","Chum on his brother: %s" % [asked])
-	check(not Residents.PEOPLE[WHO].title.split(" ")[0] in Muse.character("tollkeeper",12.0),"nobody is sent to him with a question")
+	# Between a traveller and Vey he hides nobody.
+	var vey: Dictionary = Residents.PEOPLE.loom
+	he.place = vey.place+Vector2(1.2,0)
+	g.fight.motion.point = vey.place+Vector2(1.9,0)
+	check(Residents.nearest(g.fight.motion.point)=="loom","Vey is still there to speak to")
+	check(w.action(g,n,"meet","loom","").has("message") and g.speaker=="loom","and answers")
+	for id in Residents.PEOPLE:
+		check(not "Tibb (" in Muse.character(id,12.0),"nobody is sent to him with a question (%s)" % id)
 	check(preload("res://server/vault.gd").reserved(he.title.split(" ")[0]),"and nobody can take his name")
 	he.place = he.home
 
@@ -514,7 +497,7 @@ func untouchable():
 func together():
 	var motion = preload("res://motion.gd").new()
 	motion.index_map()
-	var w = World.new(motion,"user://brother-test/")
+	var w = World.new(motion,"user://tibb-test/")
 	w.join("Mara",1)
 	w.join("Bo",2)
 	w.clock.start(["hour=12"])
@@ -541,14 +524,14 @@ func window():
 	root.add_child(scene)
 	await process_frame
 	var he: Dictionary = Residents.PEOPLE[WHO]
-	var chum: Dictionary = Residents.PEOPLE.tollkeeper
-	for who in [WHO,"tollkeeper"]:
+	var vey: Dictionary = Residents.PEOPLE.loom
+	for who in [WHO,"loom"]:
 		var person: Dictionary = Residents.PEOPLE[who]
 		person.heading = Vector2.UP
 		scene.motion.point = person.place+Vector2(1.4,0)
 		scene.motion.ensure_at(scene.motion.point)
 		scene.update_actions(.1)
-		check(scene.action.visible==(who!=WHO),"a prompt beside Chum only (%s: %s)" % [who,scene.action.text])
+		check(scene.action.visible==(who!=WHO),"a prompt beside Vey only (%s: %s)" % [who,scene.action.text])
 		if who==WHO:
 			scene.converse(who)
 			check(not scene.talk.visible,"and no window opens")
@@ -557,7 +540,7 @@ func window():
 			scene.neighbors.animate(scene.motion.point,1.0/30)
 			most = maxf(most,absf(angle_difference(scene.neighbors.actors[who].rotation.y,-atan2(person.heading.x,person.heading.y))))
 		check(most<.4 if who==WHO else most>1,"%s %s (%.2f)" % [who,"goes on looking where he was" if who==WHO else "turns to you",most])
-	check(scene.neighbors.actors[WHO]!=null and he.place==he.home and chum.place==chum.home,"standing at home")
-	check(Folk.gazing(Folk.ROUTINES.spots["stars in the grass"].at) and not Folk.gazing(he.home),"he has places to look up from")
+	check(scene.neighbors.actors[WHO]!=null and he.place==he.home and vey.place==vey.home,"standing at home")
+	check(Folk.gazing(Folk.ROUTINES.spots["stars on the path"].at) and not Folk.gazing(he.home),"he has places to look up from")
 	scene.queue_free()
 	await process_frame

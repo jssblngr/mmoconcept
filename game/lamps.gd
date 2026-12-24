@@ -70,6 +70,12 @@ const KINDS := {
 			["+x",5.25,1.8,6.135,"leaded"],["+x",5.25,4.8,6.135,"leaded"],["-z",-4.0,1.8,7.135,"leaded"],["-z",-4.0,4.8,7.135,"leaded"],["-z",4.0,1.8,7.135,"leaded"],
 			["-z",4.0,4.8,7.135,"leaded"],["-x",-5.25,1.8,6.135,"leaded"],["-x",-5.25,4.8,6.135,"leaded"],["-x",-1.75,1.8,6.135,"leaded"],["-x",-1.75,4.8,6.135,"leaded"],
 			["-x",1.75,1.8,6.135,"leaded"],["-x",1.75,4.8,6.135,"leaded"],["-x",5.25,1.8,6.135,"leaded"],["-x",5.25,4.8,6.135,"leaded"],["+z",0.0,5.0,7.135,"leaded"]]},
+	"res://props/buildings/lighthouse.tscn":{"lights":[[Vector3(1.86,2.05,7.0),LAMP,3.4,10.0,.02,0.0],
+		[Vector3(-4.33,2.2,-2.50),LAMP,3.8,11.0,.03,0.0],
+		[Vector3(-4.13,6.8,-2.02),LAMP,3.2,9.5,.03,0.0],
+		[Vector3(-4.17,11.4,-1.04),LAMP,3.2,9.5,.03,0.0],
+		[Vector3(-3.96,16.0,-0.84),LAMP,3.2,9.5,.03,0.0],
+		[Vector3(-3.90,20.6,0.14),LAMP,3.2,9.5,.03,0.0]]},
 	"res://props/buildings/cottage_c.tscn":{"lights":[[Vector3(0,1.9,2.9),LAMP,3.6,10.0,.02,0.0]]},
 	"res://props/buildings/stilt_hut.tscn":{"lights":[[Vector3(0,1.8,1.6),LAMP,2.6,9.0,.02,0.0]]},
 	# What shines in the hive (0.49) does so at every hour.

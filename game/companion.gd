@@ -72,7 +72,9 @@ func animate(coast,dt):
 		reset_physics_interpolation()
 	preload("res://prediction.gd").pose(state,row)
 	if row.size()>=21:
+		warm_ember((0.0 if row.size()>35 and row[35] else 1.0) if row[15]=="Healer" else coast.coal_heat(point))
 		show_stone(row[16])
+		from_water = row[13]
 		var condition := ""
 		if state.health<=0:
 			condition = " · Can be raised" if state.fall==1 else " · Deep fall"

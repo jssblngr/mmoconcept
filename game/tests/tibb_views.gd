@@ -1,14 +1,14 @@
-# Pictures of Chum's brother at play zoom: xvfb-run -a -s "-screen 0 1920x1080x24"
-#   godot --path game --rendering-driver opengl3 -s tests/brother_views.gd -- out=/tmp/x [day] [night] [sky]
-# sky raises the view as a hilltop would. Nobody sees that by the river in play.
+# Pictures of Tibb at play zoom: xvfb-run -a -s "-screen 0 1920x1080x24"
+#   godot --path game --rendering-driver opengl3 -s tests/tibb_views.gd -- out=/tmp/x [day] [night] [sky]
+# sky raises the view as a hilltop would. Nobody sees that in the town.
 extends SceneTree
 
-const WHO := "tollbrother"
+const WHO := "tibb"
 # name: spot, hour, moon, month, where the traveller stands from him, line.
 const SHOTS := {
-	"day": ["the good plank",15.0,9.0,1,Vector2(-2.6,-1.6),"Good plank."],
-	"night": ["stars by the house",22.5,11.0,10,Vector2(3.0,-2.6),"Kettle’s on. Everybody in."],
-	"sky": ["stars in the grass",.2,0.0,10,Vector2(-2.6,-2.0),""],
+	"day": ["the good board",15.0,9.0,1,Vector2(-3.0,-1.2),"Good board."],
+	"night": ["stars by the house",22.5,11.0,10,Vector2(-2.8,-1.2),"Kettle’s on. Everybody in."],
+	"sky": ["stars on the path",.2,0.0,10,Vector2(-2.6,-2.0),""],
 }
 
 func _initialize():
@@ -60,6 +60,6 @@ func run():
 				scene.murmurs.bubbles[WHO].remaining = 60.0
 			await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_jpg(out.path_join("brother-%s.jpg" % shot),.9)
+		root.get_texture().get_image().save_jpg(out.path_join("tibb-%s.jpg" % shot),.9)
 		print("Rendered ",shot)
 	quit()

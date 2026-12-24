@@ -1,9 +1,9 @@
-# Chum's brother as two real clients meet him (tools/brother.sh). The server
+# Tibb as two real clients meet him (tools/tibb.sh). The server
 # hurries his mutterings; what each client shows is written down and compared.
 extends SceneTree
 
 const Residents = preload("res://residents.gd")
-const WHO := "tollbrother"
+const WHO := "tibb"
 const LINES := 6
 var coast
 var net

@@ -6,6 +6,8 @@ const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
+const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
@@ -26,6 +28,8 @@ static func depart(book):
 	var motion = fight.motion
 	if motion.weather:
 		motion.weather.new_stars.light(motion.weather.day)
+	# And a Healer's ember goes dark (coal.gd).
+	var gone := Coal.put_out(book)
 	# The font nearest to where they fell (0.48), not always the first.
 	motion.storey = 0
 	motion.point = motion.return_point(motion.point)
@@ -43,6 +47,8 @@ static func depart(book):
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
 	fight.log_event("The font calls you home.")
+	if gone:
+		fight.log_event(gone)
 	if book.owe()>0:
 		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
 
@@ -72,15 +78,18 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = encourage(book)
 	if id=="care" and book.profession=="Traveller":
 		message = "You’ve seen a hunt. Will you stand in front or put someone back on their feet? Train with Bram, and Varn will make a Fighter of you. Healers begin with me." if book.practice else preload("res://content.gd").hint("sella_first_hunt")
-		if Wardrobe.RAW_STONE in book.visits:
-			message = "A moonstone from Pip! Ask me about becoming a Healer when you’re ready to bind it."
+		if Coal.lit(book):
+			message = Coal.DATA.sella.lit
 		elif Wardrobe.CALLED in book.visits:
-			message = "The spring knows your name. Find Pip’s pool atop the island, then bring your moonstone here."
-	if id=="moonwright" and book.profession=="Traveller":
-		if Wardrobe.RAW_STONE in book.visits:
-			message = "It’s humming in your pocket. Sella can bind it at the font in Pebblewick."
-		elif Wardrobe.CALLED not in book.visits:
-			message = "I can’t hear your note. Stand at the spring while two friends hold the shore stones together. Then come back up."
+			message = "You’ve been to the spring, haven’t you? Ask me about the Healer. I’ve something for you."
+		elif Coal.awake(book):
+			message = Coal.DATA.sella.ready
+		elif Coal.carried(book):
+			message = Coal.DATA.sella.waits[book.coal]
+	if id=="care" and Coal.dark(book):
+		message = Coal.DATA.sella.dark
+	if Coal.keeps(id) and Coal.hello(book):
+		message = Coal.hello(book)
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
@@ -94,10 +103,20 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
-		message = Voices.greeting(book,id,message,context,chance) if message==person.hello else "Welcome back. "+message
+		# Whoever is missing something has that on their mind first (needs.gd).
+		var missed := Needs.on_their_mind(book,id,context.day,chance) if context.has("day") else ""
+		if Coal.keeps(id) and Coal.hello(book):
+			pass
+		elif message!=person.hello:
+			message = (missed if missed else "Welcome back.")+" "+message
+		else:
+			message = missed if missed else Voices.greeting(book,id,message,context,chance)
 	else:
 		book.visits.append(id)
-	return {"message":message,"offers":offers(book,id,context),"review":""}
+	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
+
+static func errands(book,id: String,context: Dictionary) -> Array:
+	return Needs.offers(book,id,context.day) if context.has("day") else []
 
 # Whoever has the practice bow gets its arrows for nothing, by saying hello.
 static func fill_quiver(book):
@@ -167,8 +186,8 @@ static func remark(book,id: String) -> String:
 # The lessons a teacher offers this traveller now: [key, label] pairs.
 static func offers(book,id: String,context:={}) -> Array:
 	var list := []
-	if id=="moonwright" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
-		return [["harvest","Lift a moonstone from the pool"]]
+	if Coal.keeps(id):
+		return Coal.offers(book)
 	if id==Training.UNTRAINING.resident:
 		# Two steps (0.40): ask, hear the warning, then confirm or not.
 		if book.reviewing=="unlearn":
@@ -247,7 +266,7 @@ static func hand_over(book,id: String) -> Array:
 
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
-	result.offers = offers(book,id,context)
+	result.offers = offers(book,id,context)+errands(book,id,context)
 	if result.erase("drill"):
 		result.offers = [["cover","Stand close and hold my swing"],["rush","Spend my last Balance attacking"]]
 	return result
@@ -269,27 +288,40 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
+	if Needs.is_ours(key) and context.has("day"):
+		var pocket := Needs.pocket(book)
+		var said := Needs.reply(book,id,key,context.day,chance)
+		if said:
+			result.message = said.message
+			if said.has("sits"):
+				result.sits = said.sits
+			if said.has("met"):
+				# The coal notices, if they have one (coal.gd).
+				var felt := Coal.warm(book)
+				if felt:
+					fight.log_event(felt)
+			if key.begins_with(Needs.FETCH) and Needs.pocket(book)!=pocket:
+				fight.log_event("You pocket %s." % Needs.need_by(book.errands.held.keys().back())[1].title)
+		return result
 	var gate := Toll.answer(book,id,key)
 	if gate:
 		result.merge(gate)
 		return result
-	if id=="moonwright" and key=="harvest" and book.profession=="Traveller" and Wardrobe.CALLED in book.visits:
-		book.visits.erase(Wardrobe.CALLED)
-		book.visits.append(Wardrobe.RAW_STONE)
-		result.message = "That one chose you. Carry it back to Sella in Pebblewick. Don’t let it hear any more of my singing."
-		fight.log_event("Moonstone gathered. Return to Sella.")
+	if Coal.keeps(id) and Coal.carried(book) and key in ["glass","how"]:
+		result.merge(Coal.ask_keeper(book,key,context.get("glass","")))
 	elif path and key==path and book.profession=="Traveller":
-		if key=="Healer" and Wardrobe.RAW_STONE not in book.visits:
+		if key=="Healer" and not Coal.lit(book):
+			var told := Coal.ask_sella(book)
 			result.review = "trial"
-			result.message = "Take two friends up the north beach to Moonpool. Stand at the spring as they hold one shore stone each. Cross and bring back a moonstone from Pip’s hilltop pool."
-			if Wardrobe.CALLED in book.visits:
-				result.message = "You’ve answered the spring. Find Pip at the top of the island and bring a moonstone here."
+			result.message = told.message
+			if told.log:
+				fight.log_event(told.log)
 		elif key=="Fighter" and not book.seasoned_enough():
 			result.message = varn.not_yet if book.practice>0 else varn.before
 		else:
 			book.reviewing = key
 			result.review = key
-			result.message = varn.terms if key=="Fighter" else "Moonstone care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
+			result.message = varn.terms if key=="Fighter" else Coal.DATA.sella.terms
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:
