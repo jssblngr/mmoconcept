@@ -104,6 +104,7 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 2. **Level of detail** next. **High** only softens the sun's shadows. **Medium** also thins the plants underfoot, and fires throw no shadows. **Low** goes further and leaves edges rougher. Creatures, people and paths are the same on every level.
 3. **Frame rate** last. **Display** suits most screens. **60** is for a faster screen, and **30** runs cooler on a battery. The page tells you if a limit would look uneven on your screen.
 
+- **In the background.** *Slow down* draws the game less often while another program is in front, and seldom while it can't be seen, which saves heat and battery. The world goes on as usual. *Full speed* is for running two travelers side by side.
 - **Window.** *Full screen* is its own space on a Mac. *Borderless* covers the screen without one. On a Mac, a borderless game hides while you use another app and comes back when you click it in the Dock.
 - **Playing from the Godot editor:** the window choices are grey while the game runs inside the editor's Game tab. In that tab's menu, turn off **Embed Game on Next Play**, then start the game again.
 

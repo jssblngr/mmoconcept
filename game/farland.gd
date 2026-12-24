@@ -36,15 +36,11 @@ var lands := {}              # Vector2i -> what stands on that tile
 var spots := PackedVector3Array()      # where lamps are, for the glints
 var glints: MultiMeshInstance3D
 var _left := 0.0
-var _maker: Node3D
 var _told := -1
 
 func build(owner_):
 	coast = owner_
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_maker = Stand.new()
-	_maker.name = "Maker"
-	add_child(_maker)
 	glints = MultiMeshInstance3D.new()
 	glints.name = "Glints"
 	var dot := QuadMesh.new()
@@ -199,7 +195,7 @@ func lay(key: Vector2i,scene):
 		for n in trees[kind].size():
 			if n%skip==0:
 				some.append(trees[kind][n])
-		var part: Array = _maker.parts(kind).back()
+		var part: Array = Stand.parts(kind,self).back()
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
 		many.mesh = part[0]

@@ -9,8 +9,13 @@ extends Node3D
 
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
+const Harvest = preload("res://world/harvest.gd")
 
 var key := Vector2i.ZERO
+# Set by tile_maker.gd (0.63), which lays the ground itself and sets down what
+# stands on it a piece at a time. Those still to come are kept here.
+var made := false
+var waiting: Array[Node] = []
 var _stamps := {}
 var _clock := 0.0
 
@@ -22,15 +27,30 @@ func _ready():
 		preview()
 		return
 	set_process(false)
-	var map = Map.shared()
-	var tile = map.ensure_chunk(key)
+	if made:
+		return
+	var tile = Map.shared().ensure_chunk(key)
 	if tile and Ground.deep(key):
-		add_child(preload("res://world/hollow.gd").new())
+		dig()
 	elif tile:
-		add_child(Ground.node(tile.posts,tile.kinds,1.0,key))
-		if tile.data.has("roofs"):
-			preload("res://world/roofs.gd").tell(get_node("Ground").get_child(0).material_override,tile.data.roofs)
-		preload("res://world/harvest.gd").plant(self,key,tile.posts,tile.kinds)
+		Ground.prime()
+		lay(tile,Ground.survey(tile.posts,tile.kinds,key),Harvest.sow(key,tile.posts,tile.kinds) if Harvest.fields(key) else [])
+
+# The ground, and the corn on it, from what was reckoned out beforehand.
+func lay(tile,land: Dictionary,beds: Array):
+	add_child(Ground.raise(land))
+	if tile.data.has("roofs"):
+		preload("res://world/roofs.gd").tell(get_node("Ground").get_child(0).material_override,tile.data.roofs)
+	Harvest.plant(self,beds)
+
+# Down in the hive the walls are dug out in the background, once the lights
+# that shine on them are known.
+func dig():
+	add_child(preload("res://world/hollow.gd").new())
+
+# Everything that stands on it, set down yet or not.
+func props() -> Array:
+	return (get_node("Props").get_children() if has_node("Props") else [])+waiting
 
 # All nine patches of this tile share one material. Let the local cutaway
 # expose the stairwell and the room below the terrain without changing

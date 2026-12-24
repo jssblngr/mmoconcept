@@ -1,4 +1,4 @@
-# The Clearing · POC 0.62.0
+# The Clearing · POC 0.63.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -12,13 +12,36 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Also fixed: a rested Healer could be shut out.** About one Healer in ten who signed out with all their Spirit was told “Cannot open this traveler.” It depended on their exact training: eight ranks of Spirit, one full set from Ena, was one of the unlucky numbers. A number read back from a file came out a hair larger than the most they may have, and the save was taken for a forged one. Nothing was lost. Those travellers open again as they are.
 
-No change to saves, the protocol or the version, 0.62.0. The server decides it, so only the host needs it. Built and tested on Linux, not yet tried on a Mac.
+No change to saves, the protocol or the version, 0.63.0. The server decides it, so only the host needs it. Built and tested on Linux, not yet tried on a Mac. On `main` since 24 December, at the creator’s word.
 
 **Mac playtest route (5 minutes, with a Healer and a friend).**
 1. Pull, let the import finish, and start your server again. Sign in, one as a Healer and one as anybody else, both still new.
 2. Go to the mill. Let the friend take a few bites. The Healer waits until the last rat is down.
 3. Press into the friend at once. After a moment the log says "You learn by mending them."
 4. Do it once more, and wait more than a minute before you press. They are mended, and nothing is said.
+
+## 0.63 · Smoother roads · 24 December
+
+**Creator direction.** "Begin the fix to build new ground on a second core, and slow the game down in the background."
+
+**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+
+- **New land is reckoned on another core and set down a few milliseconds a frame.** It stays out of sight until it is whole, and comes out the same as before.
+- **It was more than the ground.** The longest hitches were a cave's rock, the timbers of Fort Rostock, models loaded for the first time, and the hive's walls holding up every other load.
+- **Longest frame on four runs,** on a Linux PC without drawing: 47 ms to 23, 104 to 14, 454 to 23, and 123 to 16 on the way to the lighthouse.
+- **In the background** it draws 30 times a second, or 15 when it can't be seen. The Graphics page can turn that off.
+
+**Mac playtest route (about 8 minutes, solo).**
+0. If you haven’t played 0.62 yet, copy your traveller first, [as described there](#062--the-lighthouse-small-needs-and-the-ember--24-december): 0.61 can’t open one that 0.62 or 0.63 has saved.
+1. In GitHub Desktop pull `main`, let the import finish and press **F5**.
+2. Turn on **F3**. Press **F9**, choose **The Rostock timber mill**, let it settle, then run east along the road to Fort Rostock. Note the longest frame, and how it felt against 0.61.
+3. **F9** to **Ryebarrow**, run to the hive's mouth, go in and come out. Does the doorway hold still?
+4. Look at the edges of the view while you run. Does anything appear late?
+5. Click on another app for a while with the game still in sight, then cover it. Is the Mac cooler or quieter? Come back: is it smooth at once?
+
+**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **Still to prove on the Mac:** the first time a new material is drawn, the graphics driver prepares it, and that can hitch too. It can't be measured here.
+
+[Checks](playtesting.md#063--smoother-roads) · [How it works](technical-architecture.md#063--tiles-made-on-another-core) · [Decision](decisions.md#063--smoother-roads)
 
 ## 0.62 · The lighthouse, small needs and the ember · 24 December
 
@@ -87,7 +110,7 @@ Healers move from the moonstone to a sun ember, by the creator’s decision. **H
 
 **A frame rate lock cannot hide a loading hitch.** The lock leaves the Mac time in hand and keeps it cooler, but a hitch is one long frame of work. The Air's own screen already holds the game to 60. On a 75 Hz monitor a lock at 60 is uneven, so **Display** is better there.
 
-**Proposals, not built.** Build the ground of new tiles on another processor core, which is the next real step against the hitch. Slow the game down while it is in the background.
+**Both proposals of 0.61 are built in 0.63:** new ground on another processor core, and slowing down in the background.
 
 [Checks](playtesting.md#061--graphics-settings) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail) · [Decision](decisions.md#061--graphics-settings)
 

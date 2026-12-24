@@ -501,6 +501,29 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.63 · Tiles made on another core
+
+**[tile_maker.gd](../game/world/tile_maker.gd)** makes one tile at a time for [stream.gd](../game/world/stream.gd), clients only. It is a list of steps; `work(until)` goes on with them until a time, and `hurry()` finishes them at once.
+
+| Where | What |
+| --- | --- |
+| Another core, first job (`survey`) | Read the baked file, work out what blocks, the ground and water meshes, the two pictures its shader reads, the corn, and the edges that meet the distant land (`Vista.rims`). |
+| Main thread | Unpack the scene, ask for models nobody has seen yet, learn what each kind of tree is made of. |
+| Another core, second job (`set_out`) | Where every tree goes (`Stand.lay`), and the rock of caves (`Cave.quarry`). |
+| Main thread | Put up the ground, then each prop, `SPARE` (2.5 ms) a frame. The tile is hidden until `finish`. |
+
+**What a job may touch.** Only its own dictionary, which nobody else reads until the job is waited for. Tables that are shared are made beforehand by `Ground.prime()` and only read after that. A job may fill an `ArrayMesh` (the engine queues the upload for the main thread) but never touches a node.
+
+**The same tile either way.** `Ground.survey` with `Ground.raise`, `Stand.lay` and `Harvest.sow` serve [tile.gd](../game/world/tile.gd) too, which still makes a tile in one go: for arrivals, for the editor, and for anything nearer than `MUST`. What blocks at a tile's edge depends on which neighbours are loaded, so `Map.adopt` works it out again if they changed meanwhile.
+
+**Jobs go in as high priority.** Godot lets only a third of its worker threads take the other kind, and everything the engine loads is that kind. One tile of the hive takes 0.9 s to dig ([hollow.gd](../game/world/hollow.gd)), and while it dug, nothing else could load on four cores.
+
+**What is modelled in code is made once.** The outside of the [lighthouse](../game/world/pieces/lighthouse.gd) takes 50 ms. It is kept from the start of the game, when the distant view needs it, so its tile finds it ready. Its floors are still made as somebody first climbs to them, 40 to 55 ms each, on the main thread.
+
+**Doorways.** The far side of a seam must be there within `SEAM` (60 m) of it and is begun at `SOON` (140 m).
+
+**In the background** ([display.gd](../game/display.gd)): when the window loses its place in front, `slacken()` lowers `Engine.max_fps` to `ASIDE` (30), or `HIDDEN` (15) if `window_can_draw()` says no. `HIDDEN` may not go under 8, because the engine takes at most eight physics steps a frame and the world would fall behind. Kept as `eases` under `[picture]`. Not used inside the editor's Game tab.
+
 ## 0.61 · The window and the level of detail
 
 **[display.gd](../game/display.gd)** is a child of the scene, on clients only. It holds the four choices of the Graphics page and keeps them through `coast.keep_setting` under `[picture]`: `window`, `pixels`, `rate`, `detail`, and the last free window's `size` and `filled`. The old `full_screen` key is still read.
@@ -512,8 +535,6 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 **Frame rate.** Vertical sync stays on except for *No limit*. Where the display can show the chosen rate evenly, `limit()` sets the engine's own cap slightly above it and lets the display do the holding. Two clocks at the same rate drift, and lose a frame now and then.
 
 **Levels** are the table `LEVELS`. To add something to them, measure it first. The sun's shadow map costs the same at every resolution, so it is the first to go. `meadow.share` lays the first part of the same plants, and `lamps.casts` lets the nearest fire throw shadows. Levels must not hide anything a player needs to see.
-
-**Tiles in hand.** In [stream.gd](../game/world/stream.gd) a tile nearer than `MUST` is still placed at once. One with time to spare has its ground read in one frame and is placed in the next, and only one such step is taken per frame.
 
 ## 0.56 · One world
 

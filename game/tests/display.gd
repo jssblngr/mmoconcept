@@ -43,6 +43,7 @@ func run():
 	remembered()
 	detail()
 	pace()
+	aside()
 	if DisplayServer.get_name()=="headless":
 		await tree()
 	else:
@@ -71,6 +72,10 @@ func sums():
 	# [chosen, the display, what the engine holds to, whether it is even]
 	for case in [[60,60,64,true],[60,59,64,true],[60,0,60,true],[60,75,60,false],[60,120,64,true],[60,144,60,false],[60,50,60,true],[30,60,32,true],[30,75,30,false],[30,120,32,true],[Display.OWN,75,0,true],[Display.FREE,60,0,true]]:
 		check(Display.limit(case[0],case[1])==case[2] and Display.even(case[0],case[1])==case[3],"%d on a %d Hz display" % [case[0],case[1]])
+	# [when in front, the display, whether it can be seen, what it is held to behind]
+	for case in [[0,60,true,32],[0,60,false,15],[64,60,true,32],[30,75,true,30],[30,75,false,15],[20,60,true,20],[10,60,false,10],[0,0,true,30]]:
+		check(Display.eased(case[0],case[1],case[2])==case[3],"in the background: %s" % [case])
+	check(Engine.physics_ticks_per_second/Display.HIDDEN<Engine.max_physics_steps_per_frame,"the world still keeps its pace")
 	for name_ in Display.LEVELS:
 		check(nearest_po2(Display.LEVELS[name_].sun)==Display.LEVELS[name_].sun,"the renderer rounds a shadow map to a power of two (%s)" % name_)
 
@@ -91,6 +96,10 @@ func remembered():
 	check(Engine.max_fps==Display.limit(60,it.beat()),"the lock is on from the start")
 	it.recall(file({"window":"sideways","pixels":"lots","rate":61,"detail":"ultra","size":"tiny"}))
 	check([it.window,it.pixels,it.rate,it.level]==["window",Display.NATIVE,Display.OWN,"max"],"nonsense in the file is ignored")
+	it.recall(file({"eases":false}))
+	check(not it.eases,"full speed in the background is remembered")
+	it.recall(file({"eases":"perhaps"}))
+	check(it.eases,"and slowing down is the rule")
 	it.set_rate(61)
 	it.set_level("ultra")
 	it.set_window("sideways")
@@ -106,6 +115,29 @@ func pace():
 	check(Engine.max_fps==0,"no limit")
 	it.set_rate(Display.OWN)
 	check(Engine.max_fps==0,"nor any but the display's own")
+
+# Another program in front, and back again.
+func aside():
+	var seen: bool = DisplayServer.window_can_draw()
+	var slow := Display.eased(0,it.beat(),seen)
+	Engine.max_fps = 90                # as --max-fps would
+	it._full = 90
+	it._peaks.assign([200.0])
+	it.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	it._process(0)
+	check(Engine.max_fps==slow,"slower behind another program (%d)" % Engine.max_fps)
+	it.set_eases(false)
+	check(Engine.max_fps==90 and stand.kept.eases==false,"unless that is not wanted")
+	it.set_eases(true)
+	check(Engine.max_fps==slow,"and slower again")
+	it.set_rate(60)
+	check(Engine.max_fps==Display.eased(Display.limit(60,it.beat()),it.beat(),seen),"a rate chosen meanwhile waits")
+	it._peak = 66.0
+	it.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	it._process(0)
+	check(Engine.max_fps==Display.limit(60,it.beat()) and it.longest()==0.0,"and holds once it is in front, with no stutter told")
+	it.set_rate(Display.OWN)
+	check(Engine.max_fps==0,"as before")
 
 # ---------------------------------------------------------------- detail
 
@@ -237,6 +269,20 @@ func windows():
 	root.mode = Window.MODE_WINDOWED
 	await create_timer(1.5).timeout
 	check(it.window=="window","and let go again")
+	# Out of sight: minimised, and up again.
+	it.set_rate(60)
+	root.mode = Window.MODE_MINIMIZED
+	await create_timer(1.5).timeout
+	check(it._aside and Engine.max_fps==Display.HIDDEN,"minimised, it is drawn seldom (%d)" % Engine.max_fps)
+	var ticks := Engine.get_physics_frames()
+	await create_timer(1.0,true,false,true).timeout
+	ticks = Engine.get_physics_frames()-ticks
+	check(ticks>=52 and ticks<=68,"and the world goes on as fast as ever (%d in a second)" % ticks)
+	root.mode = Window.MODE_WINDOWED
+	root.grab_focus()
+	await create_timer(1.5).timeout
+	check(not it._aside and Engine.max_fps==Display.limit(60,it.beat()),"and as often as before once it is back (%d)" % Engine.max_fps)
+	it.set_rate(Display.OWN)
 	# Where things are on the screen does not depend on how they are drawn.
 	var eye := Camera3D.new()
 	root.add_child(eye)
