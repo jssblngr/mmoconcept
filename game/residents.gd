@@ -30,6 +30,7 @@ static func placed(people: Dictionary) -> Dictionary:
 			person.heading = Vector2.DOWN
 			person.walking = false
 			person.solid = true
+			person.seated = person.sits
 			out[id] = person
 	return out
 

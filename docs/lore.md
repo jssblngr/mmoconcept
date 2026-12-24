@@ -567,6 +567,8 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 ### The shivering monk
 
+*He sits by Mab's fire on this branch since 24 December and isn't on `main` yet. Oswin has a line that goes with him: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."*
+
 **To be built,** by the creator's word on 24 December. *Everything below is a draft.* He sits at Mab's fire on the East Road, in three blankets, shivering. He's friendly, a little too quick, and about to change the subject. The monks don't speak. He didn't for four winters, and is catching up.
 
 - **First words:** "Shut the door, would you? ... There isn't one. That's what's wrong with this place."
@@ -592,7 +594,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 - He: "I don't know what I owe you." Mab: "Shift your feet. That'll do it."
 
 **Others about him**
-- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the snow, smiling. So I gave him one. Then I gave him one."
+- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the middle of winter, smiling. So I gave him one. Then I gave him one."
 - Oswin at the fort: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."
 
 **What he never says:** what became of the others, whose lights those are, what is in the forest, or that the pages are his. If he's asked he's suddenly very interested in your tea. *The pages of his memoir come later,* when there are things to find and read.
