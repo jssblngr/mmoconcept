@@ -95,7 +95,7 @@ class Guest:
 	var pulled := -120
 	var last_health := 1.0
 	var idle_tick := 0
-	var spring_ticks := 0
+	var kindled := 0.0     # seconds a lit ember has been held to their dark one
 	var paths := {}       # what they have been told of trails.gd
 	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
 	var mended := {}
@@ -300,7 +300,7 @@ func leave(who: String):
 	paid(g)
 	making.forget(who)
 	g.peer = 0
-	g.spring_ticks = 0
+	g.kindled = 0.0
 	g.tending = false
 	g.expires = tick+480
 	checkpoint(g)
@@ -391,6 +391,8 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.speaker = ""
 		g.book.reviewing = ""
 		return {}
+	elif verb=="mend" and Coal.dark(g.book) and key=="on":
+		f.log_event(Coal.DATA.again.cold)
 	elif verb=="mend" and f.care.equipped(g.book) and key in ["on","off"]:
 		g.tending = false
 		f.care.self_care(g.book,key=="on")
@@ -915,6 +917,7 @@ func step():
 					g.dirty = true
 	tide()
 	shine()
+	kindle()
 	# Only creatures near somebody are up (encounter.gd waken). Keep the
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
@@ -1052,7 +1055,7 @@ func shine():
 	for g in people.values():
 		var f = g.fight
 		if g.peer and f.player.health>0 and f.motion.point.distance_squared_to(glass.centre)<TOWER*TOWER:
-			near.append([g.who,f.motion.point,f.motion.storey,int(Coal.awake(g.book)) if Coal.carried(g.book) else -1])
+			near.append([g.who,f.motion.point,f.motion.storey,Sunglass.brings(g.book)])
 	for event in glass.advance(DT,clock.hour,Sunglass.hidden(weather,glass.centre),near):
 		if event[0]=="call":
 			var lines: Array = Coal.DATA.keeper.calls[event[1]]
@@ -1061,13 +1064,36 @@ func shine():
 		var g: Guest = people.get(event[1])
 		if not g:
 			continue
-		if event[0]=="lit":
-			Coal.light(g.book)
+		if event[0] in ["lit","lamp"]:
+			if event[0]=="lit":
+				Coal.light(g.book)
+			else:
+				Coal.rekindle(g.book,"lamp")
 			g.changed = true
 			checkpoint(g)
 		else:
 			g.fight.log_event(Coal.DATA[event[0]])
 		g.dirty = true
+
+# One Healer lights another's ember from their own (0.61, coal.gd).
+func kindle():
+	for g in people.values():
+		if not Coal.dark(g.book):
+			continue
+		var from: Guest = null
+		if g.peer and g.fight.player.health>0:
+			for other in people.values():
+				if other!=g and other.peer and other.fight.motion.shares_space(g.fight.motion) and Coal.holds_to(other.book,other.active,other.direction,other.fight.motion.point,g.fight.motion.point):
+					from = other
+		g.kindled = g.kindled+DT if from else maxf(0.0,g.kindled-DT)
+		if g.kindled>=Coal.TAKES:
+			g.kindled = 0.0
+			Coal.rekindle(g.book,"given")
+			from.fight.log_event(Coal.DATA.again.gave)
+			from.dirty = true
+			g.changed = true
+			g.dirty = true
+			checkpoint(g)
 
 # 0.40: how deep the Healers near each fallen traveller could raise them
 # together, and the band the fallen (and those near) are shown.
@@ -1193,7 +1219,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise()]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book)]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.

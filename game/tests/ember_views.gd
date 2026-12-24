@@ -2,7 +2,7 @@
 # SPOILERS. Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/ember_views.gd -- out=/tmp/ember size=960x640 hall:.5 ring:.5 healer:noon
-# hall:heat[:along], done (just lit), ring:heat, bay:hour (seen from the pier as one is lit),
+# dark:hour (a Healer whose ember is out, on the pale round), hall:heat[:along], done (just lit), ring:heat, bay:hour (seen from the pier as one is lit),
 # healer:hour[:body[:zoom[:torch]]] by the font.
 extends SceneTree
 
@@ -50,6 +50,7 @@ func run():
 		view.glass_state = []
 		scene.book.profession = "Traveller"
 		scene.book.stone = false
+		scene.book.dark = false
 		scene.book.worn.Left = ""
 		scene.book.coal = scene.Coal.enough()
 		match part[0]:
@@ -68,6 +69,14 @@ func run():
 				at = centre+Lighthouse.way(150,2.9)
 				level = Lighthouse.GALLERY
 				zoom = 14.0
+			"dark":
+				hour = float(ask.call(1,"1"))
+				scene.book.profession = "Healer"
+				scene.book.stone = true
+				scene.book.dark = true
+				at = centre+Vector2(.4,-.3)
+				view.glass_state = [.9,180.0,-1.0,.30,0.0,0.0]
+				zoom = 12.0
 			"bay":
 				hour = float(ask.call(1,"12"))
 				view.glass_state = [1.0,180.0,180.0,along,0.0,1.0]

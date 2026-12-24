@@ -123,17 +123,26 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 | | |
 | --- | --- |
 | Lighting it with a friend | 62 s in the light |
-| Alone, with Merrin on the rope | 100 s |
+| Alone, with Cobb on the rope | 100 s |
 | If either strays | it cools, from all but lit to dull in 30 s. The coal itself stays awake. |
 | Under a cloud, or rain | nothing moves and nothing is lost |
 | Hours | 7.0 to 19.5, about 52 of every 100 minutes |
 | Clouds | on a fair day the glass is covered about a quarter of the time, for a minute and a half at the most. Over the years the Sun reaches it two daylight hours in three. |
-| A cold coal | is refused, by the light and by Merrin. Knowing the secret isn’t enough, but nothing else is locked. |
+| A cold coal | is refused, by the light and by Cobb. Knowing the secret isn’t enough, but nothing else is locked. |
 | Without any coal | anybody can walk the ring and see what the glass does |
 
-**Merrin keeps the lighthouse,** and says so more often than anybody asks. What is hidden: a yellow band round every sleeve, four blankets, up at five, asleep all night at a lighthouse, and "we got up very early there, and we were very cheerful about it". Where *there* is stays open.
+**Cobb keeps the lighthouse,** an old man who carried wood up it for forty years and doesn’t trust the new light, because it’s too easy. He knows that people do something with the warm spot on his floor. He doesn’t ask. "Very cheerful people" put the light in, for nothing, and wouldn’t even take tea. That is all anybody hears of the followers of the Sun.
+- His firewood is stacked on both sides of the door, behind the tower and in the store. The basket the old fire burned in is up in the works. The cap is black inside, the top rooms are sooty, and the stairs are worn in the middle.
 
 **From outside,** the glass flares when a coal is lit. Everyone within 600 m can see it.
+
+**When a Healer departs, their ember goes dark** ([decided by the creator](decisions.md#24-december--earth-sun-and-moon)). Being raised doesn’t put it out. Until it burns again it mends nobody, themselves included, raises nobody, and doesn’t set the tide. It shows in their hand as a black coal.
+- *Another Healer* lights it from theirs, anywhere and at any hour, by pressing close as in mending, for 1.6 s. Theirs must be out, lit and in their hand.
+- *The lighthouse* does it too, at any hour: stand on the pale round in the hall for 4 s. The light comes to you. Nobody has to turn anything.
+- Sella says it without saying it: "Ask about for the warmest floor in town."
+- Nobody’s ember was dark when 0.61 came. It begins with their next departing.
+
+![Lit again, in the middle of the night](art/lighthouse/lit-again-at-night.jpg)
 
 **Solo testing.** **F10** on the brass ring leaves a helper at the glass, and it holds the glass as long as the gleam stays near them. **T** skips an hour. The solo panel’s weather holds a clear sky.
 
@@ -151,11 +160,12 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 1. Press **N** for a new traveller, or play on with a Traveller you have. Ask Sella about the Healer.
 2. Listen, ask about, and help five people. Look at the bottom of the satchel (**I**) now and then. After the fourth, ask Orris about Tovin.
 3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse. **T** skips an hour if it is night.
-4. Talk to Merrin, ask for the glass to be turned, and stand in the light. Walk with it.
+4. Talk to Cobb, ask him to hold the glass, and stand in the light. Walk with it.
 5. Then the other job: climb to the gallery and walk round the brass ring with the gleam.
 6. Go back to Sella and pledge. Heal somebody.
+7. Find something that is too strong for you, fall, and return to the font. Look at your hand. Ask Sella, and get it lit again.
 
-**To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Merrin say too much?
+**To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Cobb say too much? Is a dark ember a fair price for departing, or only a nuisance?
 
 ## The lagoon (tile 2_15)
 

@@ -45,7 +45,7 @@ func practice():
 	release()
 
 static func equipped(book) -> bool:
-	return book.profession=="Healer" and book.stone and book.fight.player.health>0
+	return book.profession=="Healer" and book.stone and book.ember()>0 and book.fight.player.health>0
 
 func advance(p,dt):
 	if practice_patient:

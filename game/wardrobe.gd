@@ -144,6 +144,14 @@ var slips := {}
 # is told only what to call it.
 var coal := Coal.NONE
 var coal_called := ""
+# Whether their ember is out (0.61, coal.gd put_out).
+var dark := false
+
+# How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
+# whether it mends anybody (care.gd equipped). Whatever is ever to make one
+# burn lower than another belongs here.
+func ember() -> float:
+	return 0.0 if dark else 1.0
 var profession := "Traveller"
 var stone := false
 var hood := false
@@ -473,6 +481,8 @@ const CALLED := Coal.CALLED
 const RAW_STONE := Coal.LIT
 
 func quest_hint() -> String:
+	if Coal.dark(self):
+		return "Your ember is dark. Sella knows about that"
 	if profession!="Traveller":
 		return ""
 	if RAW_STONE in visits:
@@ -826,6 +836,8 @@ func record() -> Dictionary:
 		data["slips"] = slips
 	if coal>=0:
 		data["coal"] = coal
+	if dark:
+		data["dark"] = true
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -885,7 +897,7 @@ func view() -> Dictionary:
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
 	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
-		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),
+		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 
@@ -917,6 +929,7 @@ func restore_view(data: Dictionary):
 		for id in done.get(key,[]):
 			errands[key][id] = Needs.HERE
 	coal_called = data.get("coal","")
+	dark = data.get("dark",false)
 	materials.clear()
 	for row in ledger_rows():
 		materials[row[0]] = 0
@@ -996,6 +1009,8 @@ func restore_record(data):
 	for id in let_slip if let_slip is Dictionary else {}:
 		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
 			slips[id] = clampi(int(let_slip[id]),0,999)
+	var out = data.get("dark",false)
+	dark = profession=="Healer" and out is bool and out
 	var warmth = data.get("coal")
 	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession=="Traveller" and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:

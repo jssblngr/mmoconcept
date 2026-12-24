@@ -328,7 +328,7 @@ Protocol 56, archive 17. **Spoilers.**
 | [farland.gd](../game/farland.gd) | Woods, houses and lamps too far away for their tiles, for whoever stands on the gallery |
 | [needs.gd](../game/needs.gd), [needs.json](../game/data/needs.json) | What people are missing: the day’s lot, what each traveller has done about it, and the words |
 | [needs_view.gd](../game/needs_view.gd) | The things themselves, where they lie. Client only |
-| [coal.gd](../game/coal.gd), [ember.json](../game/data/ember.json) | The coal: how awake it is, what Sella and Merrin make of it, and what older saves turn into |
+| [coal.gd](../game/coal.gd), [ember.json](../game/data/ember.json) | The coal: how awake it is, what Sella and Cobb make of it, and what happens when an ember goes dark, and what older saves turn into |
 | [sunglass.gd](../game/sunglass.gd) | The lighting. The lagoon’s pattern: `advance` with everybody near, `state` for the snapshot |
 | [ember.gd](../game/ember.gd) | The lump in the palm, black to gold, in place of the painted figures’ moonstone mesh |
 | [sitting.gd](../game/sitting.gd) | How somebody sits down with a cup |
@@ -340,6 +340,8 @@ Protocol 56, archive 17. **Spoilers.**
 **The coal is told in words.** `view()` sends its name, never how far along it is. In the hall of the lighthouse a Traveller’s coal shows in their hand, through the bit of the player’s row that says a Healer has theirs out.
 
 **The Sun and the cloud are the ones you see.** `Sunglass.azimuth` reads the light’s own path in [daylight.gd](../game/daylight.gd), and `hidden` the sums of the cloud shadows in [skies.gd](../game/skies.gd), which are static now so that the server can do them. It has no sky.
+
+**How bright an ember burns** is one number in one place, `wardrobe.gd ember()`, 0 to 1. `care.gd equipped` asks it whether the ember mends, and `coast.gd hold_out` and `companion.gd` how it looks. Today it is only 0 or 1. Anything that should make an ember burn lower belongs there. `Coal.put_out` is called in `Services.depart`, beside the new star. For others a dark ember is the highest bit of the byte that says what somebody is.
 
 **In the snapshot** the glass takes one byte, and eleven while somebody is at it, for viewers within 600 m.
 

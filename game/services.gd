@@ -28,6 +28,8 @@ static func depart(book):
 	var motion = fight.motion
 	if motion.weather:
 		motion.weather.new_stars.light(motion.weather.day)
+	# And a Healer's ember goes dark (coal.gd).
+	var gone := Coal.put_out(book)
 	# The font nearest to where they fell (0.48), not always the first.
 	motion.storey = 0
 	motion.point = motion.return_point(motion.point)
@@ -45,6 +47,8 @@ static func depart(book):
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
 	fight.log_event("The font calls you home.")
+	if gone:
+		fight.log_event(gone)
 	if book.owe()>0:
 		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
 
@@ -82,6 +86,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = Coal.DATA.sella.ready
 		elif Coal.carried(book):
 			message = Coal.DATA.sella.waits[book.coal]
+	if id=="care" and Coal.dark(book):
+		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
 		message = Coal.hello(book)
 	if id in Wardrobe.Training.COURSES:

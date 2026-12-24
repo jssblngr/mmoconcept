@@ -52,6 +52,7 @@ func run():
 	strangers()
 	saves()
 	wire()
+	gone_dark()
 	await solo()
 	print("Ember failures ",failures)
 	quit(1 if failures else 0)
@@ -555,6 +556,108 @@ func wire():
 	client.restore_view(view)
 	check(client.coal==Coal.NONE and client.coal_title()==view.coal and view.coal in Needs.pocket(client),"which the satchel shows")
 
+# ------------------------------------------------------------ gone dark
+
+func healer(g):
+	g.book.profession = "Healer"
+	g.book.dark = false
+	g.book.show_stone(true)
+	g.fight.player.health = 100
+
+func fall(g):
+	g.fight.player.health = 0
+	act(g,"return")
+
+# One Healer pressing toward another for some seconds.
+func press(from,to,seconds: float,apart:=1.1):
+	for i in int(seconds/DT):
+		stand(from,to.fight.motion.point+Vector2(apart,0))
+		w.steer(from,from.sequence+1,Vector2(-1,0),true)
+		w.step()
+	from.halt()
+
+func gone_dark():
+	var g = w.people.Mara
+	var b = w.people.Thorn
+	var open := Vector2(1440,3925)
+	at_hour(12)
+	clear_glass()
+	fresh(g)
+	fresh(b)
+	# Nobody but a Healer has anything to go out.
+	g.book.coal = 3
+	fall(g)
+	check(not g.book.dark and g.book.coal==3,"a Traveller’s coal is as it was")
+	healer(g)
+	healer(b)
+	check(g.book.ember()==1 and g.fight.care.equipped(g.book),"a Healer’s ember burns")
+	check(not g.book.record().has("dark"),"and nothing is said of it")
+	# Raised is not departed.
+	g.fight.player.health = 0
+	g.fight.player.health = 40
+	w.step()
+	check(not g.book.dark,"being raised doesn’t put it out")
+	fall(g)
+	check(g.book.dark and g.book.ember()==0 and g.book.stone,"departing does")
+	check(not g.fight.care.equipped(g.book),"and then it mends nobody")
+	check(g.fight.player.health>0 and "dark" in g.book.quest_hint(),"which is said")
+	g.fight.player.health = 30
+	act(g,"mend","","on")
+	check(not g.fight.care.self_active,"nor themselves")
+	fall(g)
+	check(g.book.dark,"twice is no worse")
+	check(reread(g.book.record()).dark,"it is saved")
+	var spoiled: Dictionary = g.book.record()
+	for bad in ["yes",1,null,[]]:
+		spoiled.dark = bad
+		check(not reread(spoiled).dark,"and only the plain truth is read back")
+	check(g.book.view().dark==true,"the client is told")
+	var row: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(g),w.habitat.actors),w.habitat.actors)[1].Mara
+	check(row[35]==true and row[15]=="Healer","and so is everybody who can see it")
+	check(Coal.DATA.sella.dark in meet(g,"care").message and Coal.DATA.keeper.dark in meet(g,"keeper").message,"Sella and Cobb know about it")
+	check(keys(meet(g,"keeper")).is_empty(),"nobody has to turn anything")
+	# From another Healer's, close to, and from nobody else's.
+	act(g,"bye")
+	stand(g,open)
+	b.fight.player.health = 100
+	press(b,g,3.0,4.0)
+	check(g.book.dark,"not from over there")
+	b.book.show_stone(false)
+	press(b,g,3.0)
+	check(g.book.dark,"nor from a pocket")
+	b.book.show_stone(true)
+	b.book.dark = true
+	press(b,g,3.0)
+	check(g.book.dark and b.book.dark,"nor from one that is dark itself")
+	b.book.dark = false
+	b.book.profession = "Fighter"
+	press(b,g,3.0)
+	check(g.book.dark,"nor from a Fighter")
+	healer(b)
+	press(b,g,.8)
+	check(g.book.dark,"it takes a moment")
+	press(b,g,2.0)
+	check(not g.book.dark and not b.book.dark and g.fight.care.equipped(g.book),"and then both of them burn")
+	# In the lighthouse, by itself, in the middle of the night.
+	fall(g)
+	check(g.book.dark,"out again")
+	stand(b,open)
+	at_hour(1)
+	stand(g,glass.centre+Vector2(-4,-1))
+	for i in 600:
+		w.step()
+	check(g.book.dark and glass.strength==0,"not anywhere in the hall")
+	stand(g,glass.centre+Vector2(.3,.2))
+	for i in int(2/DT):
+		w.step()
+	check(g.book.dark and glass.strength>.5 and glass.spot().distance_to(Vector2(.3,.2))<1.2,"the light comes to them")
+	check(Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(g),w.habitat.actors),w.habitat.actors)[12].size()==6,"for all to see")
+	for i in int(3/DT):
+		w.step()
+	check(not g.book.dark,"and it burns again, at any hour")
+	fresh(g)
+	fresh(b)
+
 # ------------------------------------------------------------ the solo game
 
 # The same from beginning to end where the client decides for itself.
@@ -615,5 +718,21 @@ func solo():
 		scene.motion.point = scene.glass.centre+scene.glass.spot()
 		scene.shine(1/60.0)
 	check(scene.glass.turner=="helper" and scene.glass.heat>0,"solo: a helper can stand at the glass")
+	# A solo Healer who departs, and the way back.
+	scene.helper_at = Vector2.INF
+	scene.book.profession = "Healer"
+	scene.book.coal = Coal.NONE
+	scene.book.show_stone(true)
+	scene.motion.storey = 0
+	scene.clock.hour = 1.0
+	scene.fight.player.health = 0
+	scene.interact()
+	check(scene.book.dark and scene.fight.player.health>0,"solo: departing puts it out")
+	scene.hold_out(true)
+	check(scene.hero.ember_heat==0.0 and scene.hero.holding_stone(),"solo: and it is a coal in the hand")
+	for i in 400:
+		scene.motion.point = scene.glass.centre+Vector2(.2,-.4)
+		scene.shine(1/60.0)
+	check(not scene.book.dark,"solo: the lighthouse lights it again by night")
 	scene.queue_free()
 	await process_frame

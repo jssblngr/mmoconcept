@@ -329,7 +329,7 @@ func draw_character():
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
 					elif book.profession=="Healer":
-						glyph("stone",rect.get_center(),32,EMBER if book.stone else Color(EMBER,.33))
+						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER if book.stone else Color(EMBER,.33))
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
 					if book.worn[place]:
@@ -399,9 +399,9 @@ func draw_hand(y: float) -> Array:
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
-			"Your ember is stowed. Hold it to offer care." if stowed else "Your ember would be stowed." if healer else "Healers hold a sun ember in this hand."])
+			"Your ember is stowed."+("" if book.dark else " Hold it to offer care.") if stowed else "Your ember would be stowed." if healer else "Healers hold a sun ember in this hand."])
 		if healer:
-			choices.append(["stone",book.stone,["","stone"],"Sun ember","In your palm, ready to mend." if book.stone else "Hold it to offer care."])
+			choices.append(["stone",book.stone,["","stone"],"Dark ember" if book.dark else "Sun ember","It has to be lit again. Ask Sella." if book.dark else "In your palm, ready to mend." if book.stone else "Hold it to offer care."])
 	for id in Wardrobe.ITEMS:
 		if Wardrobe.ITEMS[id].slot=="Hand" and (book.bag.has(id) or book.holding(id)):
 			choices.append([id,book.worn[hand]==id,[hand,"hold"],Wardrobe.ITEMS[id].title,
@@ -416,7 +416,7 @@ func draw_hand(y: float) -> Array:
 		socket(rect,c[1])
 		match c[0]:
 			"sword": glyph("sword",rect.get_center(),32,STEEL)
-			"stone": glyph("stone",rect.get_center(),32,EMBER)
+			"stone": glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
 			_: icon(c[0],rect.get_center(),32)
 		if under or (c[1] and not told[0]):

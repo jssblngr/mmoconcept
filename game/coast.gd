@@ -432,6 +432,9 @@ func disembark():
 		figure.set_guise(book.shown_guise())
 
 func mend_self():
+	if Coal.dark(book) and not panel.visible and not talk.visible and fight.player.health>0:
+		fight.log_event(Coal.DATA.again.cold)
+		return
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
 		return
 	var enabled: bool = not fight.care.self_active
@@ -1137,7 +1140,7 @@ func shine(dt: float):
 		return
 	var near := []
 	if fight.player.health>0 and motion.point.distance_to(glass.centre)<World.TOWER:
-		near.append(["you",motion.point,motion.storey,int(Coal.awake(book)) if Coal.carried(book) else -1])
+		near.append(["you",motion.point,motion.storey,Sunglass.brings(book)])
 	if helper_at.is_finite() and helper_at.distance_to(glass.centre)<World.TOWER:
 		near.append(["helper",helper_at,helper_level,-1])
 	for event in glass.advance(dt,clock.hour,Sunglass.hidden(weather,glass.centre),near):
@@ -1148,6 +1151,9 @@ func shine(dt: float):
 			if event[0]=="lit":
 				Coal.light(book)
 				persist()
+			elif event[0]=="lamp":
+				Coal.rekindle(book,"lamp")
+				persist()
 			else:
 				fight.log_event(Coal.DATA[event[0]])
 			refresh()
@@ -1157,7 +1163,7 @@ func shine(dt: float):
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
 	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
-	hero.warm_ember(1.0 if book.profession=="Healer" else coal_heat(motion.point))
+	hero.warm_ember(book.ember() if book.profession=="Healer" else coal_heat(motion.point))
 	if anyhow or hero.holding_stone()!=(book.stone or coal):
 		hero.show_stone(book.stone or coal)
 
@@ -1348,7 +1354,7 @@ func present(travel: Vector2, dt: float):
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
-		hint.text = "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
+		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
@@ -1860,7 +1866,7 @@ func update_actions(dt: float):
 	hud.healer = book.profession=="Healer"
 	info.position.y = 180 if hud.healer else 112
 	stone.visible = hud.healer and fight.player.health>0 and not panel.visible and not talk.visible
-	mend.visible = stone.visible and book.stone
+	mend.visible = stone.visible and book.stone and not book.dark
 	mend.text = "5 · Stop" if fight.care.self_active else "5 · Mend self"
 	mend.disabled = fight.player.health>=fight.player.vitality
 	stone.text = "Stow ember" if book.stone else "Hold ember"

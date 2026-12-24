@@ -195,6 +195,8 @@ People in Pebblewick can help you with it, if you help them first. Listen to wha
 
 When it is done, Sella asks once more. Confirm your pledge and you are a Healer. The world remembers how far you were if you sign out along the way.
 
+If you depart, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
+
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
 ### Lessons

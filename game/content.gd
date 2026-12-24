@@ -724,7 +724,7 @@ static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictio
 # 0.61: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
 const CALLS := ["begin","cloud","clear","up","down","half","nearly","lit","cold","night"]
 static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled"],"the file")
+	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled","again"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var out := {"enough":c.whole(source,"enough","the file",1),"coal":[],"sella":{},"keeper":{}}
@@ -741,14 +741,14 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		c.only(step,["title","feels"],where)
 		out.coal.append({"title":c.text(step,"title",where),"feels":c.fill(c.text(step,"feels",where),places,where)})
 	var sella: Dictionary = c.group(source,"sella","the file")
-	c.only(sella,["gives","waits","ready","spring","lit","terms"],"sella")
-	for key in ["gives","ready","spring","lit","terms"]:
+	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"],"sella")
+	for key in ["gives","ready","spring","lit","terms","dark"]:
 		out.sella[key] = c.fill(c.text(sella,key,"sella"),places,"sella")
 	out.sella["waits"] = c.lines(sella,"waits","sella",LINE,places)
 	if out.sella.waits.size()!=out.enough:
 		c.say('sella: "waits" should have %d lines, one for each step before the coal is awake.' % out.enough)
 	var keeper: Dictionary = c.group(source,"keeper","the file")
-	var said := ["warm","chilly","golden","how","told","ask","cold","night","cloud","busy","yes"]
+	var said := ["warm","chilly","golden","dark","how","told","ask","cold","night","cloud","busy","yes"]
 	c.only(keeper,said+["resident","calls"],"keeper")
 	for key in said+["resident"]:
 		out.keeper[key] = c.fill(c.text(keeper,key,"keeper"),places,"keeper")
@@ -758,6 +758,11 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		for key in group:
 			if group[key] is String and group[key].length()>LINE+10:
 				c.say('"%s…" is too long to be read. Keep it under %d letters.' % [group[key].left(24),LINE])
+	var again: Dictionary = c.group(source,"again","the file")
+	c.only(again,["out","cold","given","gave","lamp"],"again")
+	out["again"] = {}
+	for key in ["out","cold","given","gave","lamp"]:
+		out.again[key] = c.fill(c.text(again,key,"again"),places,"again")
 	var calls: Dictionary = c.group(keeper,"calls","keeper")
 	c.only(calls,CALLS,"keeper calls")
 	out.keeper["calls"] = {}

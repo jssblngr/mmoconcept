@@ -1118,7 +1118,8 @@ They are gone from today's files. The Git history still has them.
 - **It never fails for good.** The coal may go dull, and it stays awake.
 - **Lighting it is not the pledge.** Sella still asks, and it is still permanent. That was not ours to change.
 - **Everybody can try the glass.** Two people without a coal between them can find out what it does. That is how the secret should come out.
-- **The keeper is called Merrin.** An old Elf, sunburnt, in a grey cloak. Nobody says *he* or *she* of Merrin yet, so nor do we.
+- **The keeper is Cobb,** as the creator decided while this was being built: an old man who fed the fire with wood for forty years and doesn’t trust a light that needs nothing. My first keeper, somebody who had left the Sun’s followers, is gone.
+- **His woodpile is enormous.** The logs stand on both sides of the door. What people let slip was changed to fit him.
 
 **The ember.**
 
@@ -1127,4 +1128,11 @@ They are gone from today's files. The Git history still has them.
 - **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
 - **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
 
-**Left open on purpose.** Whether an ember goes dark when you depart: everything a departing traveller loses is settled in one place (`Services.depart`), so it can be added there. Who the followers of the Sun are, and where Merrin comes from. What moon eggs are for.
+**When an ember goes dark.** The creator decided that it does, when its Healer departs. The rest is ours.
+
+- **Pressing close lights it,** as in mending, and takes a breath and a half. No new key, and it looks like what it is.
+- **In the lighthouse you only have to stand there,** for about as long as it takes to notice that the light has come to you. The difficult part is the walk.
+- **A Healer with a dark ember still wears white and still learns.** Only the mending stops.
+- **Raising puts nothing out.** So being fetched by a friend is worth a little more than it was.
+
+**Left open on purpose.** Who the followers of the Sun are. What moon eggs are for. How bright a half-trained Healer’s ember should burn: there is one place for that number.

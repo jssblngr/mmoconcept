@@ -18,6 +18,7 @@ extends RefCounted
 
 const Lighthouse = preload("res://world/pieces/lighthouse.gd")
 const Daylight = preload("res://daylight.gd")
+const Coal = preload("res://coal.gd")
 const Skies = preload("res://skies.gd")
 const SITE := "lighthouse"
 const RING := [1.9,3.9]      # standing this far from the middle holds the glass, m
@@ -33,6 +34,8 @@ const TOGETHER := 62.0       # seconds to light a coal, with somebody at the gla
 const ALONE := 100.0         # and with the keeper on the rope
 const COOLS := 30.0          # from all but lit to dull
 const WAITS := 240.0         # how long the keeper stands ready with the rope
+const AGAIN := 4.0           # seconds on the pale round to light one that burned before
+const ROUND := 2.05          # which is this wide, from its middle, m
 const SEEN := 600.0          # a coal being lit can be seen from here, m
 const SPEAKS := 7.0          # seconds between one call and the next, at least
 
@@ -49,6 +52,7 @@ var turner := ""             # who has the glass, or "" for nobody or the keeper
 var asked := ""              # for whom the keeper has the rope
 var rope := 0.0              # seconds the keeper still waits
 var flash := 0.0             # a coal has just been lit
+var warming := {}            # whose dark ember has been on the pale round, and how long
 var _murk := 0.0
 var _quiet := 0.0
 var _told := {}
@@ -69,6 +73,11 @@ func present() -> bool:
 static func azimuth(hour: float) -> float:
 	var yaw := deg_to_rad(Daylight.angle(clampf(hour,Daylight.SUN_UP,Daylight.SUN_DOWN-.01)).y)
 	return fposmod(rad_to_deg(atan2(sin(yaw),-cos(yaw))),360.0)
+
+# What somebody has in their hand that light could do something to: -1 nothing,
+# 0 a coal that isn't awake, 1 one that is, 2 an ember that has gone dark.
+static func brings(book) -> int:
+	return 2 if Coal.dark(book) else int(Coal.awake(book)) if Coal.carried(book) else -1
 
 # How much of the Sun is hidden over a place, 0 to 1. The same cloud that
 # passes over the grass (skies.gd), worked out from the weather alone.
@@ -109,7 +118,7 @@ static func cast_at(part: float,faces: float,sun: float) -> Vector2:
 # ------------------------------------------------------------ every step
 
 # hour and hidden: the Sun. people: [who, where, storey, coal] for everyone
-# alive and connected near the tower; coal -1 none, 0 not awake yet, 1 awake.
+# alive and connected near the tower; coal as in brings().
 # Returns what has just happened: [what, who], for others to say and do.
 func advance(dt: float,hour: float,covered: float,people: Array) -> Array:
 	var out := []
@@ -120,6 +129,7 @@ func advance(dt: float,hour: float,covered: float,people: Array) -> Array:
 		turner = ""
 		holder = ""
 		_told.clear()
+		warming.clear()
 		sky = "night" if hour<FROM or hour>UNTIL else "cloud" if covered>.5 else "fine"
 		return out
 	clock += dt
@@ -137,6 +147,8 @@ func advance(dt: float,hour: float,covered: float,people: Array) -> Array:
 		want = 1.0-smoothstep(TRUE_,LOST,off(aim,gleam))
 		if sky=="cloud":
 			want *= .12
+	if again(dt,people,out) and not working:
+		want = .9
 	strength = move_toward(strength,want,dt*1.1)
 	var on := working and sky=="fine"
 	if on and strength>.3:
@@ -151,6 +163,28 @@ func advance(dt: float,hour: float,covered: float,people: Array) -> Array:
 			call_out(out,"night",true)
 	_was = sky
 	return out
+
+# An ember that burned before needs no Sun of its own and nobody at the glass:
+# the lamp has been drinking it all day. The light comes to wherever they
+# stand on the pale round.
+func again(dt: float,people: Array,out: Array) -> bool:
+	var still := {}
+	for p in people:
+		if p[3]==2 and p[2]==0 and p[1].distance_to(centre)<ROUND:
+			still[p[0]] = warming.get(p[0],0.0)+dt
+			if turner=="" and asked=="":
+				var best := INF
+				for i in 32:
+					var d: float = p[1].distance_squared_to(centre+spot_at(i/32.0))
+					if d<best:
+						best = d
+						along = i/32.0
+			if still[p[0]]>=AGAIN:
+				still.erase(p[0])
+				out.append(["lamp",p[0]])
+				flash = maxf(flash,.5)
+	warming = still
+	return not still.is_empty()
 
 func find_people(people: Array):
 	turner = ""
@@ -188,7 +222,7 @@ func hold(dt: float,people: Array,working: bool,on: bool,out: Array):
 	var mine := {}
 	var next := []
 	for p in people:
-		if p[3]>=0 and p[2]==0 and p[1].distance_to(centre)<HALL:
+		if p[3] in [0,1] and p[2]==0 and p[1].distance_to(centre)<HALL:
 			if p[0]==holder:
 				mine = {"at":p[1],"coal":p[3]}
 			elif p[1].distance_to(light)<LIGHT:
@@ -258,7 +292,7 @@ func outlook() -> String:
 	return "busy" if turner and sky=="fine" else sky
 
 func busy() -> bool:
-	return strength>0 or heat>0 or flash>0 or turner!="" or asked!=""
+	return strength>0 or heat>0 or flash>0 or turner!="" or asked!="" or not warming.is_empty()
 
 # What a client is shown: strength, which way the glass faces and which way
 # the gleam is, where the light lies, how hot the coal is, and the flash.

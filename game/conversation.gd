@@ -221,7 +221,7 @@ func groups() -> Array:
 		if book.profession=="Traveller":
 			out.append(["Choose a path",[row("plain","Healer","Tell me about the Healer","Healer")]])
 		var care := []
-		if book.stone:
+		if book.stone and book.ember()>0:
 			care.append(row("plain","practice","Practise on Sella’s sore hand","stone"))
 		care.append(row("plain","aid","Tend my wounds","aid"))
 		out.append(["Care",care])

@@ -58,6 +58,33 @@ static func light(book):
 		book.visits.append(LIT)
 	book.fight.log_event(DATA.done)
 
+# ------------------------------------------------------------ gone dark
+# A Healer's ember goes dark when they depart, and not when they are raised.
+# It stays awake, so another Healer can light it from theirs by pressing close,
+# and so can the lamp of the lighthouse, at any hour (sunglass.gd).
+
+const TAKES := 1.6           # seconds of a lit ember held to a dark one
+const NEAR := 1.7            # and how close, m
+
+static func dark(book) -> bool:
+	return book.profession=="Healer" and book.ember()<=0
+
+# Services.depart, beside the new star. The line for the log, or nothing.
+static func put_out(book) -> String:
+	if book.profession!="Healer" or book.dark:
+		return ""
+	book.dark = true
+	return DATA.again.out
+
+static func rekindle(book,how: String):
+	book.dark = false
+	book.fight.log_event(DATA.again[how])
+
+# Whether somebody is holding their ember to another's: lit, pressing, and
+# toward them. As close as mending.
+static func holds_to(book,active: bool,heading: Vector2,from: Vector2,to: Vector2) -> bool:
+	return book.fight.care.equipped(book) and active and heading.length()>.18 and from.distance_to(to)<NEAR and heading.normalized().dot(from.direction_to(to))>.7
+
 # ------------------------------------------------------------ the keeper
 
 static func keeps(id: String) -> bool:
@@ -66,7 +93,7 @@ static func keeps(id: String) -> bool:
 # What the keeper says first to somebody with something in their hand.
 static func hello(book) -> String:
 	var k: Dictionary = DATA.keeper
-	return k.golden if lit(book) else k.warm if awake(book) else k.chilly if carried(book) else ""
+	return k.dark if dark(book) else k.golden if lit(book) else k.warm if awake(book) else k.chilly if carried(book) else ""
 
 static func offers(book) -> Array:
 	var out := []

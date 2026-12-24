@@ -1,5 +1,5 @@
 {
-	"about": "The coal and the lighting (0.61, coal.gd and sunglass.gd). SPOILERS: this file gives the lighthouse away. enough is how many people a traveller must have helped before the coal is awake; players are never told. coal is one entry for each step from cold to awake, so there must be one more of them than enough: title is what the satchel calls it, and feels is the line in the log as it gets there. sella is what she says about it: gives with the coal, waits while it warms (one line for each step), ready when it is awake, spring to somebody who had answered the spring before there were embers, lit when they come back with it, and terms before the vow. gave is the line in the log. keeper is Cobb in the lighthouse, who remembers the wood fire, doesn’t trust the light and would never say what the place is: ask and how are what you can say, the rest are answers. calls are called out while the two of you are at it, 80 letters at most: begin, cloud, clear, up (whoever is at the glass has strayed), down (whoever has the coal has strayed), half, nearly, lit, cold (the coal isn’t awake) and night. done is the line in the log for whoever held the coal, helped for whoever turned the glass, and dulled when it has cooled right down. Nobody but the coal itself may say outright what the lighthouse is.",
+	"about": "The coal and the lighting (0.61, coal.gd and sunglass.gd). SPOILERS: this file gives the lighthouse away. enough is how many people a traveller must have helped before the coal is awake; players are never told. coal is one entry for each step from cold to awake, so there must be one more of them than enough: title is what the satchel calls it, and feels is the line in the log as it gets there. sella is what she says about it: gives with the coal, waits while it warms (one line for each step), ready when it is awake, spring to somebody who had answered the spring before there were embers, lit when they come back with it, and terms before the vow. gave is the line in the log. keeper is Cobb in the lighthouse, who remembers the wood fire, doesn’t trust the light and would never say what the place is: ask and how are what you can say, the rest are answers. calls are called out while the two of you are at it, 80 letters at most: begin, cloud, clear, up (whoever is at the glass has strayed), down (whoever has the coal has strayed), half, nearly, lit, cold (the coal isn’t awake) and night. again is for a Healer whose ember went dark when they departed: out as it happens, cold when they try to mend with it, given when another Healer has lit it, gave for that Healer, and lamp when the lighthouse has. sella and keeper each have a word for it too, under dark. done is the line in the log for whoever held the coal, helped for whoever turned the glass, and dulled when it has cooled right down. Nobody but the coal itself may say outright what the lighthouse is.",
 	"enough": 5,
 	"coal": [
 		{
@@ -39,7 +39,8 @@
 		"ready": "It’s awake! Now it wants more Sun than I can lend you, and I’m not supposed to say where. But you’ve helped half the town, and nobody here can keep a secret. What did they tell you?",
 		"spring": "The spring sang for you? Then half my work is done. Here, it’s awake already. It wants more Sun than I can lend you. I can’t say where. Help people here, and listen to what they let slip.",
 		"lit": "Show me your hand. Oh, you found the place. Don’t tell me where. Ask me about becoming a Healer when you’re ready to keep it.",
-		"terms": "An ember’s care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear."
+		"terms": "An ember’s care costs Spirit and Health. Swings cost more as you train. Permanent even through untraining. Keep your training and gear.",
+		"dark": "It’s gone dark. They do, when you’ve been that far. It’s still awake. Another Healer can light it from theirs. Or ask about for the warmest floor in town. I never said that."
 	},
 	"keeper": {
 		"resident": "keeper",
@@ -90,9 +91,17 @@
 			"night": [
 				"That’s it done eating for today. Come back tomorrow."
 			]
-		}
+		},
+		"dark": "Gone out, has it? They told me they don’t go out. Well. Stand on the warm spot. It’ll do that at any hour, it’s been eating all day. I don’t ask."
 	},
 	"done": "The coal opens like an eye. It’s gold inside, and it doesn’t burn you. Sella will want to see this.",
 	"helped": "Far down in the tower, something goes gold.",
-	"dulled": "The coal has gone dull again. It isn’t cold, only sulking."
+	"dulled": "The coal has gone dull again. It isn’t cold, only sulking.",
+	"again": {
+		"out": "Your ember has gone dark.",
+		"cold": "Your ember is dark. It has to be lit again before you can mend anyone.",
+		"given": "Your ember takes from theirs, and burns.",
+		"gave": "Their ember takes from yours. Yours is no smaller for it.",
+		"lamp": "The light finds your ember, and it opens its eye again."
+	}
 }
