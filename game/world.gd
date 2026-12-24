@@ -1099,8 +1099,8 @@ func steep():
 	for who in bathers:
 		var g: Guest = people.get(who)
 		if g and g.fight.motion.storey==0:
-			var may: bool = g.peer!=0 and g.fight.player.health>0 and Moonlight.empty_handed(g.book) and Moonlight.due(g.book)
-			near.append([who,g.fight.motion.point,may,Moonlight.warm(g.book)])
+			var may: bool = g.peer!=0 and g.fight.player.health>0 and Moonlight.due(g.book)
+			near.append([who,g.fight.motion.point,may,Moonlight.warm(g.book),Moonlight.empty_handed(g.book)])
 	for who in pool.advance(DT,Moonlight.moonlit_night(clock.hour,clock.moon),near):
 		var g: Guest = people[who]
 		Moonlight.give(g.book,clock.day)

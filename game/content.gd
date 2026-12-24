@@ -799,7 +799,7 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
-	c.only(pool,["keeper","beside","reach","near","waits","brightens","spoils","given","scolds"],"pool")
+	c.only(pool,["keeper","beside","reach","near","dark","waits","brightens","spoils","given","scolds"],"pool")
 	var out := {"pool":{"keeper":c.text(pool,"keeper","pool"),"beside":[0.0,0.0]},"gift":{}}
 	if residents is Dictionary and not known.has(out.pool.keeper):
 		c.say('pool: there is no resident "%s" in residents.json.%s' % [out.pool.keeper,c.guess(out.pool.keeper,known.keys())])
@@ -808,6 +808,7 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 		out.pool.beside = beside
 	for key in ["reach","near","waits","brightens","spoils"]:
 		out.pool[key] = c.number(pool,key,"pool",.1)
+	out.pool["dark"] = c.number(pool,"dark","pool",.01,1)
 	for key in ["given","scolds"]:
 		out.pool[key] = c.fill(c.text(pool,key,"pool"),places,"pool")
 	if out.pool.brightens>=out.pool.waits:

@@ -193,7 +193,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
 
-**So get in the pool.** At night, with nothing burning in your hands, and stand still. After about twenty breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. After a few breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
 
 | | |
 | --- | --- |
@@ -203,13 +203,17 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 | What it takes | Exactly |
 | --- | --- |
-| Night | from the hour Pip begins to say that line until first light, 21 to 5 |
+| Night | as soon as it is really dark, about half past eight, until about five in the morning. Pip says that line in the same hours |
 | A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen, but without it nobody new gets over the water |
-| In the water | within 1.3 m of the middle |
+| In the water | anywhere in it, up to the rim |
 | Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
-| Standing still | 60 seconds: 34 in which only the eggs brighten, 26 in which the blue climbs. A step to the side costs six of them |
+| Standing still | 40 seconds: 23 in which only the eggs brighten, 17 in which the blue climbs. A step to the side costs four of them |
 | Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
 | None of it left on you | once it has worn off, get in again, as often as you like |
+
+**It answers when it can’t.** Whoever stands still in it on such a night with a torch or an ember in hand, or beside somebody else’s, sees the eggs come up part of the way after three seconds and shrink back, every seven seconds. No words. By day and at new moon nothing happens, and nothing beside the water. *After the creator’s first try, on 24 December: they knew the secret, stood in the pool, and saw nothing at all.*
+
+![It would like to, and doesn’t dare](art/moonlight/try.jpg)
 
 **What it gives.** A light of your own for 2 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 15 seconds it sinks back down. Every step leaves a ring in the grass, as on water. It costs nothing.
 - **The log says one thing:** “It’s cold, and it isn’t yours.”
@@ -227,10 +231,10 @@ Solo, about five minutes.
 
 1. Press **F9** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
 2. Press **T**, an hour at a time, until it is night. If the log says “New moon” or a crescent, press **Y** until it says “Full moon”. Look at the water, and walk over.
-3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for a minute.
+3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for forty seconds. Then try it with a torch in your hand.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
 5. Talk to Pip. Then press **T** until morning and wade home.
 
-**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
+**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
 **Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.

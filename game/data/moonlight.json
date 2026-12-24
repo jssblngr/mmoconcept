@@ -1,15 +1,16 @@
 {
-	"about": "SPOILERS: this file gives the pool on the hill away. No page a player reads may explain it. The light that is borrowed from the Moon (moonlight.gd, moonpool.gd), and the way over the lagoon (lagoon.gd). way: light is how much moonlight there has to be on the water before the rocks under it carry anybody, from 0 to 1 under a full moon high up. pool: keeper is the resident who looks after it and beside is how far east and north of their marker its middle lies, in metres. reach is how near the middle you have to stand, and near how far off anybody is looked for at all. waits is how many seconds you stand still in it: for the first brightens of them only the eggs grow brighter, then the blue climbs up you. spoils is how far off somebody else’s torch or ember still spoils it. given is the line in the log, and scolds what the keeper says the next time you talk that night. gift: how many seconds the light stays with you, how many metres it reaches, and for how many of those seconds it is already fading. Whoever has none left may get in again.",
+	"about": "SPOILERS: this file gives the pool on the hill away. No page a player reads may explain it. The light that is borrowed from the Moon (moonlight.gd, moonpool.gd), and the way over the lagoon (lagoon.gd). way: light is how much moonlight there has to be on the water before the rocks under it carry anybody, from 0 to 1 under a full moon high up. pool: keeper is the resident who looks after it and beside is how far east and north of their marker its middle lies, in metres. reach is how near the middle you have to stand: a little more than the water is wide, so that wet feet are enough. near is how far off anybody is looked for at all. dark is how dark it has to be, from 0 by day to 1; the keeper’s night lines begin and end with it. waits is how many seconds you stand still in it: for the first brightens of them only the eggs grow brighter, then the blue climbs up you. spoils is how far off somebody else’s torch or ember still spoils it. Whoever stands still in it then, or with something in their own hands, sees the eggs come up part of the way and shrink back, again and again. given is the line in the log, and scolds what the keeper says the next time you talk that night. gift: how many seconds the light stays with you, how many metres it reaches, and for how many of those seconds it is already fading. Whoever has none left may get in again.",
 	"way": {
 		"light": 0.05
 	},
 	"pool": {
 		"keeper": "moonwright",
 		"beside": [1.75, 0.5],
-		"reach": 1.3,
+		"reach": 1.55,
 		"near": 14,
-		"waits": 60,
-		"brightens": 34,
+		"dark": 0.95,
+		"waits": 40,
+		"brightens": 23,
 		"spoils": 9,
 		"given": "It’s cold, and it isn’t yours.",
 		"scolds": "I said don’t. … Well. It likes you. It doesn’t like everybody. It didn’t like the goose."

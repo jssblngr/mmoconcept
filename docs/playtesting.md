@@ -1368,7 +1368,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
-**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+**Nothing was tried on a Mac** before it went to `main`.
+
+**The first try on a Mac, 24 December.** The creator walked over and talked to Pip. In the pool nothing happened, though they knew the secret. The rules worked as written, but three things kept them from showing anything: an ember still in the hand, a place at the rim that was wet and didn’t count, and dusk that looks like night. Since then the whole water counts, it begins when it is really dark, it takes 40 seconds instead of 60, and with a light in the way the eggs come up part of the way and shrink back. `tests/moonlight.gd` checks each of those, and plays it once as a player does, with every step of the solo game: a Healer at the rim at half past eight, ember in hand, who puts it away with its key. At first the eggs came up to a third. In a render beside a torch that could hardly be seen, so it is two thirds.
 
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
