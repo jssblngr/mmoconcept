@@ -70,8 +70,8 @@ class Skin:
         self.pale = np.maximum.reduce([self.muzzle, self.under, .85 * self.brow, .75 * self.pouch])
         # The dark round the eyes: along the rim, down beside the nose, out at the corner. It is there in every coat.
         r = G.rim(c)[1]
-        self.liner = np.maximum.reduce([step(r, np.where(y > np.interp(x, A.SLIT_X, (A.SLIT_UP + A.SLIT_LOW) / 2), .34, .12), .03) * bare, self.line([(1.98, -.86, .9), (1.80, -1.2, 1.6), (1.78, -1.8, 2.2), (1.92, -2.4, 2.6)], .20, .14, taper=.7),
-                                        self.line([(5.30, .46, -.8), (6.0, .72, -1.7), (7.0, .78, -3.1)], .27, .14, taper=.75)])
+        self.liner = np.maximum.reduce([step(r, np.where(y > np.interp(x, A.SLIT_X, (A.SLIT_UP + A.SLIT_LOW) / 2), .25, .12), .03) * bare, self.line([(1.98, -.86, .9), (1.80, -1.2, 1.6), (1.78, -1.8, 2.2), (1.92, -2.4, 2.6)], .17, .20, taper=.95, rough=.03),
+                                        self.line([(5.30, .46, -.8), (6.0, .72, -1.7), (7.0, .78, -3.1)], .25, .18, taper=.85, rough=.04)])
         self.lips = step(self.near([(0, -5.6, 4.8), (0, -6.22, 4.6), (.7, -6.45, 4.5), (1.5, -6.62, 4.1), (2.4, -6.58, 3.1), (3.2, -6.30, 2.1)]), .17, .05) * bare
 
     def near(self, points):
@@ -113,8 +113,8 @@ def spots(k, gap, size, seed, where, soft=.30, spread=.25, apart=.0):
 
 def finish(k, t, pale=.95, ear=.0):
     """What every Fen has, over any pattern."""
-    t = lay(t, .5 + .8 * (pale - .5), .62 * k.brow)
-    t = lay(t, .5 + .8 * (pale - .5), .60 * k.pouch)
+    t = lay(t, .5 + .7 * (pale - .5), .42 * k.brow)
+    t = lay(t, .5 + .8 * (pale - .5), .52 * k.pouch)
     # Ears: dark behind with their pale eye, pale within, a dark line round the rim.
     ring = np.hypot((k.at - .46) / .180, (k.s - .02) / .55) + .10 * k.rough
     back = lay(np.full(len(t), ear), .96, step(ring, 1.12, .92) * step(ring, .40, .54))
@@ -170,11 +170,11 @@ def coats(k):
     t = lay(t, .0, a * (1 - hole) * broken)
     out["rosettes"] = finish(k, lay(t, .34, a * hole))
     # Tiger: bars in from the sides over cheek, crown and neck, three lines up the brow.
-    bars = [[(.0, 2.6, .8), (.0, 4.2, -.2), (.0, 6.2, -2.2), (0, 7.2, -5.5)], [(1.0, 2.0, 1.1), (1.25, 3.4, .3), (1.0, 5.0, -.8), (1.35, 6.4, -3)],
-            [(2.3, 2.4, .4), (2.9, 3.6, -.3), (2.9, 5.0, -1.5), (3.0, 6.1, -3.4)], [(3.6, 2.4, .0), (4.6, 3.4, -1.1), (4.7, 4.7, -2.4)], [(5.2, 1.9, -1.2), (6.1, 2.7, -2.9), (6.0, 3.9, -4.0)],
-            [(5.6, -.5, -.9), (6.8, -1.0, -2.6), (7.9, -.8, -5.0), (7.9, -1.6, -7.6)], [(4.9, -2.2, -.2), (6.3, -3.0, -1.8), (7.5, -2.9, -4.4), (7.4, -3.8, -7.0)],
-            [(5.0, -4.0, -.4), (6.2, -5.0, -2.4), (6.6, -5.6, -5.0), (6.0, -6.2, -7.6)], [(4.6, -6.0, -.6), (5.2, -7.0, -3.2), (4.9, -8.0, -5.6)]]
-    tig = np.maximum.reduce([k.line(b, .34, .18, taper=.55, rough=.13) for b in bars])
+    bars = [(.40, [(0, 2.2, 1.0), (0, 3.8, .1), (0, 5.6, -1.5), (0, 7.2, -5)]), (.46, [(.95, 1.9, 1.1), (1.3, 3.2, .4), (2.3, 4.5, -.8), (3.0, 5.8, -2.8)]),
+            (.48, [(2.2, 2.3, .5), (3.2, 3.2, -.3), (4.5, 3.9, -1.9), (5.2, 4.6, -3.4)]), (.38, [(3.8, 2.2, .0), (4.9, 2.6, -1.2), (6.1, 2.7, -3.0)]), (.30, [(.75, 4.9, -.8), (1.3, 5.8, -1.8), (1.6, 6.7, -3.6)]),
+            (.40, [(5.6, .5, -1.0), (6.6, .4, -2.6), (7.6, .5, -4.8), (7.9, 1.0, -6.8)]), (.48, [(5.2, -1.0, -.5), (6.5, -1.4, -2.2), (7.9, -1.2, -4.8), (8.1, -1.8, -7.4)]), (.28, [(6.4, -.4, -2.2), (7.4, -.4, -4.0)]),
+            (.47, [(4.9, -2.5, -.2), (6.2, -3.1, -1.9), (7.4, -3.0, -4.4), (7.5, -3.6, -7.0)]), (.45, [(5.6, -4.3, -1.6), (6.5, -4.9, -3.4), (6.6, -5.2, -5.6), (6.4, -5.6, -7.4)]), (.36, [(4.6, -6.2, -1.0), (5.2, -6.9, -3.2), (5.0, -7.6, -5.6)])]
+    tig = np.maximum.reduce([k.line(q, w, .18, taper=.5, rough=.15) for w, q in bars])
     band = (y - .55 * x) / 2.35 + .22 * noise(k.c, 3, 9)
     rear = step(np.abs((band % 1) - .5) * 2 + .10 * k.rough, .60, .42) * step(z + .3 * k.big, -7.4, -9.0) * step(x, .55, .9)
     spine = step(x + .12 * k.rough, .55, .30) * step(z, -9, -11)
@@ -234,6 +234,7 @@ def make():
     root, faint = strayed(d, groom["root"], groom["px"], label)
     # Long hair would carry a mark a long way from its place and smear it: there less of the edge is the hairs' own.
     own = .88 - .42 * step(G.long(c, lab), .8, 1.6)
+    own = own * (1 - step(k.liner, .05, .4)) * (1 - step(.62 - G.rim(c)[1], .0, .3))             # none stray over the lids
     out = {name: hairs(root, d, v).astype(np.float32) * own.astype(np.float32) + (1 - own.astype(np.float32)) * v.astype(np.float32) for name, v in coats(k).items()}
     deep = .03 + .09 * noise(c, 1.6, 51, 2) + .20 * faint                                # a marking is not one flat dark
     for v in out.values():

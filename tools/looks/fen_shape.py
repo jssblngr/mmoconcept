@@ -135,8 +135,9 @@ class Head:
             is_, be = np.interp(a, up_, [1, .91, .79, .64, .46, .30, .18, .12, .05]), np.interp(a, up_, [1, .97, .92, .83, .71, .57, .42, .28, .08])
             x = x + np.clip(self.s, -1.1, 1.1) * (be - is_) * round * np.linalg.norm(A.EAR_OUT - A.EAR_IN) / 2
             h = h - round * tall * .10 * step(a, .5, 1.0)
-        h, x = h * (1 + long), x * (1 + wide)
-        d = d * (1 + .5 * wide)
+        leaf = np.where(self.ear > .54, step(self.at, .0, .42), 0)        # it grows from its foot up: a foot that grew would stand round it as a cuff
+        h, x = h * (1 + long * leaf), x * (1 + wide * leaf)
+        d = d * (1 + .5 * wide * leaf)
         v = np.outer(x, w) + np.outer(h, u) + np.outer(d, n)
         v = spin(v, u, np.full(len(v), np.radians(twist)))
         v = spin(v, [0, 0, 1], -np.radians(out) * np.ones(len(v)))
@@ -160,7 +161,7 @@ class Head:
         mirror = np.array([side, 1, 1.])
         on = self.ear * (self.side == side)
         hinge = (self.p * on[:, None] * (np.abs(self.at - up) < .03)[:, None]).sum(0) / max((on * (np.abs(self.at - up) < .03)).sum(), 1e-6)
-        a = np.radians(angle) * step(self.at, up - .10, up + .16)
+        a = np.radians(angle) * step(self.at, up - .16, up + .20)
         v = spin((self.p - hinge) * mirror, w, a) * mirror + hinge
         self.p += (v - self.p) * on[:, None]
 

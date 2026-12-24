@@ -13,7 +13,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
-| Fen woman | 1 of 5, waiting to be looked at | [Beside the painting, in other coats, at play size](fen_f.jpg) |
+| Fen woman | 5, waiting to be looked at | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
+| Fen man | 5, waiting to be looked at | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -77,6 +78,15 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
 | `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
+| `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round green eyes, ears she has not grown into, a sand cat's faint bars |
+| `fen_f_3` | Venerable | From the snow line, past 70 | Hollow temples, a bitten ear, drooping lids, a lynx's tufts, silver smoke gone white at the muzzle |
+| `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
+| `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
+| `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
+| `fen_m_2` | Eager | From the tall grass, 19 | All ears and neck, wide yellow eyes, a serval's spots and a cheetah's tear lines |
+| `fen_m_3` | Dour | A mountain guide, past 70 | A snow leopard with a flat broken nose, one ear hanging, grey eyes almost shut |
+| `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
+| `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long level profile, a dark mask, blue eyes, one brow that knows better |
 
 ## In the game
 
@@ -151,31 +161,33 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
+**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen have their own way, below. The Dwarf man waits for the beard work, because his beard is part of his face.
 
 ## The Fen'Neko
 
-**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`MAN` in [fen_people.py](../../../../tools/looks/fen_people.py)): a square jaw as wide as the cheekbones, a heavy chin and muzzle, a strong brow and a thick neck.
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`MAN` in [fen_people.py](../../../../tools/looks/fen_people.py)): a square jaw nearly as wide as the cheekbones, a heavy chin and muzzle, a strong brow and a thick neck. At the height of the jaw the men are 13.6 to 18.5 cm wide and the women 9.9 to 13.5. The jaw is 85 to 95% as wide as the cheekbones on the men and 63 to 78% on the women.
+
+![Women and men, at the same scale](fen-pair.jpg)
 
 There is no free anatomy of a cat person, so they have one of their own, made by script and measured against the painted woman. No surface of a painted head is in it, and nothing by anybody else.
 
 | Step | Command, from `tools/looks`, with `FEN_CACHE=<scratch>` | Takes |
 | --- | --- | --- |
 | 1. The shared head, its picture layout, its hair, its coats | `python3 fen_form.py; python3 fen_layout.py; python3 fen_fur.py; python3 fen_coats.py` | 1 min, once |
-| 2. The old head off | `python3 face_cut.py fen_f` | 2 s, once |
+| 2. The old heads off | `python3 face_cut.py fen_f fen_m` | 4 s, once |
 | 3. One face | `python3 fen_build.py fen_f_1` | 20 s |
 | 4. The coats for a body | `python3 fen_build.py fen_f` | 1 s |
+| 5. The mirror's likenesses, after an import | `face_portraits.gd -- fen_f` and `fen_portraits.gd -- fen_m` | 5 s |
+| 6. These pictures | `python3 fen_board.py` | 1½ min |
 
-Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. Then import and look as for the others. `form` and `light` alone are enough for bones. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
+Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
 
-![Ten Fen in bare bones](fen-bones.jpg)
+![Ten Fen in bare bones, and as black shapes](fen-bones.jpg)
 
-Only the first woman is finished. The other nine are rough shapes to choose between.
-
-- **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All faces share them, so any coat fits any face.
-- **A face costs** about 4,120 triangles and 1.6 MB of files. The eight patterns are 0.4 MB for each body.
-- **Face 1 brings no coat from the list.** She wears the painted one, so that head, hands and tail stay as in the painting.
-- **Known flaws.** In black coats the head's shape is hard to see, because the coat's colour is only multiplied. Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork.
+- **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All ten faces share them, so any coat fits any face.
+- **A face costs** 4,390 to 4,550 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.
+- **Face 1 of each body brings no coat from the list.** It wears the painted one, so that head, hands and tail stay as in the painting. The other eight each bring their own, no two alike.
+- **Known flaws.** Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork. The old woman reads as old by her ear, lids and grey more than by wrinkles, because fur hides them. The old man's hanging ear shows a plain dark back. Under a heavy brow the men's upper lids are a little ragged close up.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 

@@ -30,7 +30,7 @@ T0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game/art/painted/faces"
 PAGE = 1024
-BUDGET = 3500                                               # skin triangles; eyes, whiskers and loose hair come on top
+BUDGET = 3850                                               # skin triangles; eyes, whiskers and loose hair come on top
 EYE_HALF_CM = 1.80                                          # half of an eye's patch of the picture
 LISTS = json.loads((ROOT / "game/data/guises.json").read_text())
 
@@ -231,7 +231,9 @@ def eye_picture(name, n):
     tone = 1.12 - .50 * step(t, .45, .95) + .20 * ray + .07 * fleck
     tone *= 1 - .62 * step(t, .82, 1.02)
     tone *= .80 + .40 * step(-y - .3 * x, -.9, .8)                             # light gathers opposite the window it reflects
-    iris = coat_of(name)[3][None, None] * tone[..., None]
+    colour = coat_of(name)[3]
+    colour = colour + (np.array([.62, .66, .66]) - colour) * .28 * who["age"]                  # old eyes are a little clouded
+    iris = colour[None, None] * tone[..., None]
     pw, ph = who["pupil"]
     pupil = 1 - step(np.hypot(x / pw, y / ph), .90, 1.08)
     on = (1 - step(t, .97, 1.05)) * (1 - pupil)
@@ -279,18 +281,24 @@ def paint(name):
     about = cv2.GaussianBlur(np.where(d.hit, hair, 0), (0, 0), 24) / np.maximum(mean, .02)
     grain = hair / np.maximum(about, .2)
     grain = 1 + (cv2.GaussianBlur(grain, (0, 0), .55) - 1) * .95
+    grain = 1 + (grain - 1) * (1 - .40 * d.picture(np.maximum(k.under, .6 * k.muzzle).astype(np.float32)))                # soft at the throat
     # The light on the head's own shape, softened, so that brow and muzzle stand out in any coat.
     lit = np.load(A.CACHE / name / "lit.npy")
     lit = lit[d._near[0], d._near[1]].astype(np.float32)
     lit = .45 * cv2.bilateralFilter(lit, 7, .05, 2) + .55 * cv2.GaussianBlur(lit, (0, 0), 4)
     face = (q[:, 2] > -5) & (lab == 0) & (nose < .1)
     where = d.picture(face.astype(np.float32), False) > .5
-    shade = np.clip(lit / np.median(lit[where]), .12, 2.2) ** .52
+    shade = np.clip(lit / np.median(lit[where]), .12, 2.2) ** (.52 + .22 * who["age"])                                  # an old face is all folds
     shade = np.clip(shade * who["light"], .50, 1.32)
-    whole = grain * shade
-    whole = np.where(whole > 1.08, 1.08 + (whole - 1.08) * .55, whole)              # pale fur has not much room left above it
     mark, coat, pale, eyes = coat_of(name)
     tone = small_(np.load(A.CACHE / "coats.npz")[who["comes"][1]] / 255.)
+    # Pale fur has not much room left above it: there the light stops short, so that its hairs still show.
+    lum_ = lambda v: float(np.dot(v, [.299, .587, .114]))
+    fair = step(np.where(tone < .5, lum_(mark) + (lum_(coat) - lum_(mark)) * tone * 2, lum_(coat) + (lum_(pale) - lum_(coat)) * (tone * 2 - 1)), .55, .85)
+    cap = 1.22 - .20 * np.maximum(fair, d.picture(np.maximum(k.muzzle, k.under).astype(np.float32)))
+    shade = np.where(shade > cap - .15, cap - .15 + .15 * np.tanh((shade - cap + .15) / .15), shade)
+    whole = grain * shade
+    whole = np.where(whole > 1.08, 1.08 + (whole - 1.08) * .55, whole)
     tone = tone[..., None]
     if who["own"]:
         # As in the painting the coat is not one colour: more gold here, more grey there.
@@ -321,6 +329,15 @@ def paint(name):
     wet = d.picture(wet.astype(np.float32))[..., None]
     bare = bare + (np.array([1, .88, .80]) - bare) * wet
     pic = bare * (1 - fur_[..., None]) + ramp * whole[..., None] * fur_[..., None]
+    if who["grey"]:
+        # Frost: single white hairs, thickest at mouth, chin, brows and about the eyes. They are white in any coat.
+        thick = np.maximum.reduce([k.muzzle, .5 * k.brow, .7 * k.pouch, .55 * step(np.linalg.norm((np.c_[k.x, k.y, k.z] - [0, -3.0, 3.0]) / [5.5, 5.5, 6.5], axis=1), 1.25, .4), np.full(len(q), .10)]) * who["grey"]
+        thick = d.picture((thick * (1 - k.liner) * fur).astype(np.float32))
+        n = G.SIZE
+        chance = np.random.default_rng(11).random(n * n).astype(np.float32)[groom["root"]]
+        white = small_((chance < cv2.resize(thick, (n, n)) * .75).astype(np.float32))[..., None] * .85
+        pic = pic * (1 - white) + np.array([.80, .79, .76]) * np.clip(whole, .7, 1.15)[..., None] * white
+        fur_ = fur_ * (1 - white[..., 0])
     look = np.zeros((PAGE, PAGE, 4), np.float32)
     look[..., 1], look[..., 3] = fur_, np.clip(.5 + (whole - 1) / 1.25, 0, 1)
     # Eyes.
