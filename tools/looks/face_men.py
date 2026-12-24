@@ -11,7 +11,7 @@ from face_skin import Hairs, Lines, beard_area, ellipse, front, grow, hairline, 
 MEN = {
     # West African, about thirty-five: broad brow, high round cheeks, a wide soft nose, full lips, warm.
     "human_m_1": {
-        "people": {"african": 1.0}, "age": .0, "shut": .045, "muscle": .62, "weight": .5,
+        "people": {"african": 1.0}, "age": .0, "drop": .1185, "shut": .045, "muscle": .62, "weight": .5,
         "shape": {
             "head/head-oval": .15, "head/head-scale-horiz-incr": .45, "head/head-scale-vert-decr": .12, "head/head-scale-depth-decr": .1,
             "forehead/forehead-scale-vert-decr": .3, "forehead/forehead-temple-incr": .3,
@@ -27,7 +27,7 @@ MEN = {
     },
     # East Asian, middle forties: wide cheekbones, square jaw, low bridge, single lids, watchful.
     "human_m_2": {
-        "people": {"asian": 1.0}, "age": .38, "shut": .085, "muscle": .7, "weight": .42,
+        "people": {"asian": 1.0}, "age": .38, "drop": .1185, "shut": .085, "muscle": .7, "weight": .42,
         "shape": {
             "head/head-square": .3, "head/head-diamond": .4, "head/head-scale-horiz-incr": .3, "head/head-fat-decr": .3,
             "head/head-back-scale-depth-decr": .5,
@@ -44,7 +44,7 @@ MEN = {
     },
     # A fisherman from the cold north, past seventy: long bones, a big hooked nose, everything let down.
     "human_m_3": {
-        "people": {"caucasian": 1.0}, "age": 1.0, "shut": .06, "muscle": .42, "weight": .34,
+        "people": {"caucasian": 1.0}, "age": 1.0, "drop": .1205, "shut": .06, "muscle": .42, "weight": .34,
         "shape": {
             "head/head-rectangular": .4, "head/head-age-incr": .5, "head/head-scale-vert-incr": .12, "head/head-fat-decr": .25,
             "forehead/forehead-temple-decr": .6, "head/head-back-scale-depth-incr": .2,

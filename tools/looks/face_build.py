@@ -5,6 +5,7 @@
 Steps: "form" shapes and paints the fine head, "look" also takes quick pictures of it, "bake" lights it into the
 game's picture, "game" writes the model. With no step it does form, bake and game. See docs/art/looks/faces.
 """
+import json
 import math
 import os
 import sys
@@ -22,7 +23,10 @@ import face_men as H
 import face_mesh as M
 import face_paint as K
 import face_shape as S
+from face_bodies import BODIES, body_of
 from face_skin import Surface
+from face_skull import TURN, Skull, axis, flat, ray
+from scipy.spatial import cKDTree
 
 warnings.filterwarnings("ignore")
 T0 = time.time()
@@ -30,9 +34,6 @@ T0 = time.time()
 
 def say(*a):
     print("%5.1fs" % (time.time() - T0), *a, flush=True)
-
-
-DEEP = -15.8
 
 
 def bones(name):
@@ -49,11 +50,6 @@ def bones(name):
             p += w[:, None] * np.array([way[0] * side, way[1], way[2]])
     # The crown a little lower, as the painted people have it, and a neck that fits inside the collar.
     p[:, 1] -= .55 * np.exp(-((c - [0, 10.5, -6]) ** 2).sum(1) / 5.5 ** 2)
-    # The painted hood is cut close: no skull may be deeper than this behind the eyes.
-    behind = p[c[:, 1] > -3, 2].min()
-    if behind < DEEP:
-        squeeze = (DEEP + 8) / (behind + 8)
-        p[:, 2] = np.where(p[:, 2] < -8, -8 + (p[:, 2] + 8) * (1 - (1 - squeeze) * F.step(c[:, 1], -9, -3)), p[:, 2])
     low = F.step(-c[:, 1], 10.5, 14)
     wide = 6.7 + 2.4 * F.step(-c[:, 1], 14.5, 20) * F.step(c[:, 2], -12, -7)
     x, z = wide * np.tanh(p[:, 0] / wide * 1.08), np.maximum(p[:, 2], -14.6 + .4 * np.tanh(p[:, 2] + 14.6))
@@ -64,6 +60,60 @@ def bones(name):
     p[:, 1] -= 3.0 * hem
     p[:, 2] -= .8 * hem
     return p, M.eyes(v)
+
+
+def ears(c):
+    """How far each place on the average man is from the nearer ear, in centimetres; 0 on the ear itself."""
+    L = M.build()
+    e = np.zeros(20000)
+    for side in "lr":
+        i, d = S.target("ears/%s-ear-wing-incr" % side)
+        e[i] = np.linalg.norm(d, axis=1)
+    on = (e[L["use"]] > .012).astype(float)
+    whole = F.fine(np.c_[on, on * 0, on * 0], "ears")[0][:, 0]        # the same quads, finely divided
+    fine = F.fine(L["canon"], "canon")[0]
+    return cKDTree(fine[whole > .98]).query(c, distance_upper_bound=4, workers=-1)[0].clip(0, 4)
+
+
+def to_game(name, p, s):
+    return p * s * np.array([-1, 1, -1.]) + np.array(BODIES[body_of(name)]["eyes"])
+
+
+def seat(name, p, c, s):
+    """Gives the head the skull and ears' place its body's hair is cut for. Returns the places and, for each,
+    how many centimetres it is inside the hairline."""
+    skull = Skull(body_of(name))
+    g = to_game(name, p, s)
+    az, rho, r = flat(g, skull.C)
+    d = skull.inside(az, rho)
+    ear = ears(c)
+    # Whole under the hair, fading out over the brow, the temples and the nape.
+    w = F.step(d, -2.6, .2)
+    o, way = ray(az, rho, skull.C)
+    want = skull.radius(az, rho) - .0004
+    move = way * ((want - r) * w)[:, None]
+    # An ear is one piece: it goes with the skin round it, and slides to where the hair leaves room for it.
+    stays = 1 - F.step(ear, .0, 1.1)
+    for side in (-1, 1):
+        mine = np.sign(g[:, 0] - skull.C[0]) == side
+        ring = mine & (ear > .25) & (ear < 1.0)
+        lobe = mine & (ear < .05)
+        whole = move[ring].mean(0)
+        at = g[lobe].mean(0) + whole
+        goal = axis(np.array([skull.C[1] + TURN - skull.ear[1]]), skull.C)[0]
+        rr = np.hypot(at[0] - goal[0], at[2] - goal[2])
+        turn = np.radians(skull.ear[0] + EAR_BACK)
+        goal = goal + rr * np.array([np.sin(turn) * side, 0, -np.cos(turn)])
+        slide = np.clip(goal - at, -.012, .012) * [0, 1, 1]
+        print("ear moves in %.1f mm, slides %.1f up, %.1f back" % (-whole[0] * side * 1000, slide[1] * 1000, slide[2] * 1000))
+        move[mine] = (move * (1 - stays[:, None]) + (whole + slide) * stays[:, None])[mine]
+    g2 = g + move
+    back = (g2 - np.array(BODIES[body_of(name)]["eyes"])) / (s * np.array([-1, 1, -1.]))
+    az, rho, _ = flat(g2, skull.C)
+    return back, skull.inside(az, rho)
+
+
+EAR_BACK = 6        # the middle of an ear lies this many degrees behind its root
 
 
 def shut(p, c, more=.03):
@@ -127,7 +177,11 @@ def form(name):
     coarse, eyes = bones(name)
     p, _, _ = F.fine(coarse)
     p = shut(p, cf, H.MEN[name].get("shut", .03))
+    size = scale_of(name, p, cf)
+    p, into = seat(name, p, cf, size)
+    into_v = into
     h, _ = H.sculpt(name, lines, cf)
+    h = h * (1 - .85 * F.step(into, -.8, .6))        # hair lies on a smooth skull
     p = p + F.normals(p, q) * h[:, None]
     say("sculpted")
     _, d = H.sculpt(name, lines, c)
@@ -135,7 +189,8 @@ def form(name):
     skin = K.lids(name, skin, c, rims())
     skin = K.inside(skin, c, rim((0, -7.2, 2.4), 3.2))
     skin = K.shadow_of_beard(name, skin, c)
-    skin, _ = K.scalp(name, skin, c)
+    into = dots.of(into)
+    skin = K.scalp(name, skin, c, into)
     r = np.random.default_rng(7)
     hairs = K.Hairs(dots, c)
     K.stubble(name, surface, hairs, c, r)
@@ -155,9 +210,14 @@ def form(name):
     gloss = dots.picture(gloss.astype(np.float32)) + .2 * hairs.a
     out = M.CACHE / name
     out.mkdir(exist_ok=True)
-    np.savez(out / "form.npz", p=p, q=q, uv=uv, eye=np.array([[*e[0], e[1]] for e in eyes]), coarse=coarse)
+    np.savez(out / "form.npz", p=p, q=q, uv=uv, eye=np.array([[*e[0], e[1]] for e in eyes]), scale=size, into=into_v)
     cv2.imwrite(str(out / "skin.png"), (np.clip(pic, 0, 1)[..., ::-1] * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "height.png"), (np.clip(height / .1 + .5, 0, 1) * 65535).astype(np.uint16))
+    # What the barber may change (painted_guise.gdshader): red hair, green skin; the eyes are added later.
+    inner = K.inside(np.zeros((len(c), 3)), c, rim((0, -7.2, 2.4), 3.2)).max(1) > .05
+    hair = np.clip(hairs.a * 1.15, 0, 1)
+    flesh = dots.picture((1 - inner).astype(np.float32)) * (1 - hair)
+    cv2.imwrite(str(out / "parts.png"), (np.dstack([np.zeros_like(hair), flesh, hair]) * 255 + .5).astype(np.uint8))
     cv2.imwrite(str(out / "gloss.png"), (np.clip(gloss, 0, 1) * 65535).astype(np.uint16))
     say("form done")
 
@@ -511,6 +571,22 @@ def finish(name):
     dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
     pic[dab] = np.array([.33, .15, .12]) * (.8 if name == "human_m_1" else 1)
     cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
+    parts = cv2.resize(cv2.imread(str(M.CACHE / name / "parts.png")), (PAGE, PAGE), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255
+    on = on_eyes()
+    parts[on] = 0
+    iris = np.zeros((PAGE, PAGE), np.float32)
+    for a, b in EYES_AT:
+        rr = np.hypot(u - a, v - b) / EYE_HALF * 1.45
+        iris = np.maximum(iris, F.step(IRIS_R * 1.04 - rr, 0, .06) * F.step(rr, IRIS_R * .36, IRIS_R * .46))
+    glint = F.step(pic.max(2), .62, .80)
+    parts[..., 2] = np.where(on, iris * (1 - glint), 0)
+    cv2.imwrite(str(M.CACHE / name / "look.png"), (parts[..., ::-1] * 255 + .5).astype(np.uint8))
+    face = where & (parts[..., 1] > .9)
+    tone = lambda m: [round(float(x), 4) for x in np.median(pic[m], 0)]
+    brow = parts[..., 0] > .8
+    was = {"hair": tone(brow), "skin": tone(face), "eyes": tone((parts[..., 2] > .8) & (pic.max(2) > .08))}
+    (M.CACHE / name / "was.json").write_text(json.dumps(was))
+    print(name, "as painted", was)
     say("finished")
 
 
@@ -521,9 +597,6 @@ GLINT = {"human_m_1": -.06, "human_m_2": -.04, "human_m_3": -.14}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game/art/painted/faces"
 BUDGET = 4150                       # skin triangles, before the eyes
-# Where the painted man's eyes are, and how tall his face is from them to the chin, in metres.
-EYES_HERE = np.array([.008, 1.692, -.0715])
-CHIN_DROP = {"human_m_1": .1185, "human_m_2": .1185, "human_m_3": .1205}
 
 
 def small(name):
@@ -669,9 +742,9 @@ def game(name):
     uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
     # Into the game: metres, turned to face -z, eyes where the painted man's are.
     L = M.build()
-    s = scale_of(name)
+    s = float(z["scale"])
     turn = np.array([-1, 1, -1.])
-    P = v * s * turn + EYES_HERE
+    P = to_game(name, v, s)
     canon_y = np.r_[nearest(v[: len(V[0])], z["p"], F.fine(L["canon"], "canon")[0]), np.zeros((len(v) - len(V[0]), 3))]
     head = F.step(canon_y[:, 1], -15.2, -11.2)
     tan = tan.copy()
@@ -680,14 +753,30 @@ def game(name):
     write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head)
     cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    was = json.loads((M.CACHE / name / "was.json").read_text())
+    known(name, dict(was, hands=was["skin"]))
+    cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(M.CACHE / name / "look.png")), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     say("%d triangles in all" % len(f))
 
 
-def scale_of(name):
-    """Metres to the centimetre, so that his face is as tall as CHIN_DROP says."""
-    p, c = np.load(M.CACHE / name / "form.npz")["p"], F.fine(M.build()["canon"], "canon")[0]
+def known(name, more):
+    """Adds what is known of a face to faces.json, which game/face.gd reads: its colours as made."""
+    import fcntl
+    path = OUT / "faces.json"
+    with open(path, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)          # several heads may be building at once
+        f.seek(0)
+        all_ = json.loads(f.read() or "{}")
+        all_.setdefault(name, {}).update(more)
+        f.seek(0), f.truncate()
+        rows = ["\t%s: %s" % (json.dumps(k), json.dumps(all_[k])) for k in sorted(all_)]
+        f.write("{\n" + ",\n".join(rows) + "\n}\n")
+
+
+def scale_of(name, p, c):
+    """Metres to the centimetre, so that the face is as tall from eyes to chin as its "drop" says."""
     chin = p[(np.abs(p[:, 0]) < 1) & (c[:, 2] > -.5) & (c[:, 1] < -9)]
-    return CHIN_DROP[name] / -np.percentile(chin[:, 1], 3)
+    return H.MEN[name]["drop"] / -np.percentile(chin[:, 1], 3)
 
 
 def nearest(p, fine, values):

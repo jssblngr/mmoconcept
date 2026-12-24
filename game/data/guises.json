@@ -1,5 +1,5 @@
 {
-	"about": "The colours and patterns a traveller may choose at the barber's mirror. A colour is six letters and digits, as in \"b5501f\". Saved travellers remember a choice by its place in its list, so change a colour or a name freely, but add new ones only at the end and never take one out or move it. To stop offering one, take its number out of offers below: the first in a list is 1, and 0 is always as painted. Hides (Thoom) and coats (Fen) have three colours: the markings, the skin or fur itself, and its pale parts. offers says what each people may choose, in the order the mirror shows it.",
+	"about": "The colours and patterns a traveller may choose at the barber's mirror. A colour is six letters and digits, as in \"b5501f\". Saved travellers remember a choice by its place in its list, so change a colour or a name freely, but add new ones only at the end and never take one out or move it. To stop offering one, take its number out of offers below: the first in a list is 1, and 0 is always as painted. Hides (Thoom) and coats (Fen) have three colours: the markings, the skin or fur itself, and its pale parts. offers says what each people may choose, in the order the mirror shows it. Faces belong to one body each: their names, in the order of the files in art/painted/faces; the painted face is 0 and is not listed.",
 	"skins": [
 		["Porcelain", "e6bda6"], ["Fair", "dcab8c"], ["Rosy", "d29278"], ["Honey", "c98d66"], ["Olive", "b48560"], ["Tan", "b0764d"],
 		["Bronze", "9b633c"], ["Copper", "96532f"], ["Umber", "7b492e"], ["Chestnut", "663a25"], ["Walnut", "502e1f"], ["Ebony", "3d241b"],
@@ -40,6 +40,9 @@
 	],
 	"coat_patterns": [["Plain", "plain"], ["Points", "points"], ["Shirtfront", "shirtfront"], ["Rosettes", "rosettes"], ["Tiger", "tiger"], ["Spots", "spots"], ["Patchwork", "patches"], ["Smoke", "smoke"]],
 	"hide_patterns": [["Plain", "plain"], ["Bands", "bands"], ["Speckles", "speckles"], ["Blotches", "blotches"], ["Stripe", "stripe"], ["Net", "net"], ["Dipped", "dipped"], ["Rings", "rings"]],
+	"faces": {
+		"human_m": ["Genial", "Watchful", "Weathered"]
+	},
 	"offers": {
 		"human": {"skin": [1,2,3,4,5,6,7,8,9,10,11,12], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},
 		"elf": {"skin": [13,1,2,3,4,5,6,7,8,9,10,11,12,14,15], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9,10,11]},

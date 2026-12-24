@@ -692,6 +692,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		if armed and torch_hand!="Right":
 			wearing.append(weapon)
 		if resident:
+			Guise.wear(skeleton,painted,[])
 			skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident)
 		else:
 			Guise.wear(skeleton,painted,guise)
@@ -1106,4 +1107,5 @@ func show_mending(remaining: float):
 	ripple.scale = Vector3.ONE*maxf(.01,strength)*lerpf(1,tall,.6)
 	halo.material_override.set_shader_parameter("strength",strength)
 	rim.set_shader_parameter("strength",strength)
-	skeleton.get_node("Outfit").material_overlay = rim if halo.visible else null
+	for part in Guise.Face.parts(skeleton):
+		part.material_overlay = rim if halo.visible else null

@@ -1360,6 +1360,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Not run:** the suites not named here, and exported Mac or Windows programs.
 
+**New faces, on `claude/looks-faces-human-m`.** The seven core suites, life, online, shared, accounts, sharing, select, content, voyage and guise (now 3,378 checks) pass with three [new Human men](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, takes every colour and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror.
+
 **Needs the Mac.** Whether the mirror opens without a pause, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
 ## 0.58.1 · Woods without a ruler

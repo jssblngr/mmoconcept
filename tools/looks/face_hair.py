@@ -1,9 +1,9 @@
-"""Simple hair for the pictures, so each man can be judged as a person. Kept apart from the heads, which are bald.
+"""The simple hair each new face comes with, until a hairstyle is chosen. Kept apart from the heads, which are bald.
 
     python3 tools/looks/face_hair.py human_m_1
 
 A shell is lifted off the head's own skin where hair grows, single hairs are drawn on it, it is lit like the
-head, and its thin edges are cut out by the picture. The game's real hairstyles are another piece of work.
+head, and its thin edges are cut out by the picture. The barber's hairstyles are another piece of work (game/hair.gd).
 """
 import sys
 
@@ -11,29 +11,26 @@ import bpy
 import cv2
 import numpy as np
 from scipy.ndimage import map_coordinates
-from scipy.spatial import cKDTree
 
 import face_build as B
 import face_field as F
 import face_mesh as M
 import face_paint as K
 from face_glb import write
-from face_skin import Surface, grow, hairline
+from face_skin import Surface, grow
 
 PAGE = 1024
 HAIR = {
-    # Close coils, cut round and even. / Long black hair drawn up into a knot. / What is left, white and a little long.
+    # Close coils, cut round and even. / Long black hair drawn back into a low knot. / What is left, white and a little long.
     "human_m_1": dict(lift=.85, start=-.10, slope=.7, tris=1300, n=0),
     "human_m_2": dict(lift=.62, start=-.05, slope=.8, tris=1200, n=15000),
     "human_m_3": dict(lift=1.0, start=-.15, slope=1.1, tris=1300, n=12000),
 }
 
 
-def thickness(name, c):
+def thickness(name, c, into):
     """How far hair stands off the skin, in centimetres, and how dense it is (0..1)."""
-    k = HAIR[name]
-    line = K.SKIN[name]["line"]
-    w, d = hairline(c, *line[:3], recede=line[3])
+    k, d = HAIR[name], into.copy()
     # Not on the ears, nor under them.
     x, y, z = np.abs(c[:, 0]), c[:, 1], c[:, 2]
     d = np.minimum(d, 9)
@@ -49,14 +46,8 @@ def thickness(name, c):
         lift = lift * (1 - .9 * bald) + .55 * F.step(x, 5, 6.5) * F.step(-6.5 - z, 0, 3) * F.step(3 - y, 0, 5) * rise
         full = full * (1 - .93 * bald)
         lift = lift * (.18 + .82 * F.step(9.6 - y, 0, 4.5)) * (.2 + .8 * F.step(z, -15.5, -8))        # flat towards the crown
-    # Clear of the ears by a finger's breadth.
-    L = M.build()
-    e = np.zeros(20000)
-    for side in "lr":
-        i, dd = B.S.target("ears/%s-ear-wing-incr" % side)
-        e[i] = np.linalg.norm(dd, axis=1)
-    tips = L["canon"][e[L["use"]] > .012]
-    ear = 1 - F.step(cKDTree(tips).query(c, distance_upper_bound=2, workers=-1)[0].clip(0, 2), .18, .45)
+    # Close round the ears, never on them.
+    ear = 1 - F.step(B.ears(c), .04, .22)
     full = full * (1 - ear)
     lift = lift * (1 - ear)
     return lift, full, d
@@ -68,13 +59,13 @@ def build(name):
     z = np.load(M.CACHE / name / "form.npz")
     base = z["p"]
     n = F.normals(base, q)
-    lift, full, d = thickness(name, cf)
+    lift, full, d = thickness(name, cf, z["into"])
     dots = F.Dots(q, uv)
     c = dots.of(cf)
     r = np.random.default_rng(3)
     s = Surface(cf, F.normals(cf, q))
     hairs = K.Hairs(dots, c)
-    _, fd, dd = thickness(name, c)
+    _, fd, dd = thickness(name, c, dots.of(z["into"]))
     pic = np.zeros((len(c), 3)) + K.SKIN[name]["hair"]
     if name == "human_m_1":
         # Tight coils: little packed knots of light and dark.
@@ -94,7 +85,7 @@ def build(name):
         i = r.choice(len(cf), want, p=(full > .2) * full / ((full > .2) * full).sum())
         root = cf[i]
         if name == "human_m_2":
-            knot = np.array([0, 9.2, -12.5])
+            knot = np.array([0, -2.2, -16.8])
             way = knot - root
             far = np.linalg.norm(way, axis=1)
             long = np.minimum(far, r.uniform(3, 7, want))
@@ -133,18 +124,18 @@ def build(name):
     B.say("hair laid")
 
 
-KNOT = ((0, 9.6, -13.6), (2.1, 1.75, 1.9))      # his knot: where, on the average man, and how big
+KNOT = ((0, -2.6, -16.4), (2.0, 1.5, 1.8))      # his knot, low at the back so that a hood goes over it: where, and how big
 PATCH = (.34, .30, .66, .52)                    # its place in the picture, where the face would be
 
 
 def knot(name, base, cf):
-    """A knot of hair tied high at the back, as a fine ball with twisted strands."""
+    """A knot of hair tied at the back, as a fine ball with twisted strands."""
     i = np.argmin(((cf - KNOT[0]) ** 2).sum(1))
     m = F.normals(base, F.fine(M.build()["canon"], "canon")[1])[i]
     up = m / np.linalg.norm(m)
     side = np.array([1., 0, 0])
     ahead = np.cross(side, up)
-    mid = base[i] + up * 1.25
+    mid = base[i] + up * 1.05
     nu, nv = 160, 90
     u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
     a, b = u * 2 * np.pi, .05 + v * (np.pi * .93 - .05)
@@ -223,8 +214,9 @@ def light(name, samples=24):
         x0, y0, x1, y1 = [int(k * PAGE / n) for k in box]
         alpha[y0:y1, x0:x1] = 1
     pic = B.spread(pic, hit)
+    B.known(name, {"locks": [round(float(x), 4) for x in np.percentile(pic[hit & (alpha > .5)], 66, axis=0)]})
     B.OUT.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(HERE / (name + "_hair_color.png")), (np.dstack([np.clip(pic, 0, 1)[..., ::-1], np.clip(alpha, 0, 1)]) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    cv2.imwrite(str(B.OUT / (name + "_hair_color.png")), (np.dstack([np.clip(pic, 0, 1)[..., ::-1], np.clip(alpha, 0, 1)]) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     # The small shell: the shared quads themselves, thinned.
     k = len(L["canon"])
     keep = (z["full"][:k][L["quads"]] > .04).any(1)
@@ -246,16 +238,15 @@ def light(name, samples=24):
     if ball:
         rel[y0:y1, x0:x1] = (0, 0, 1)
     rel /= np.linalg.norm(rel, axis=2)[..., None]
-    cv2.imwrite(str(HERE / (name + "_hair_relief.jpg")), ((rel * .5 + .5)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
-    scale, turn = B.scale_of(name), np.array([-1, 1, -1.])
+    cv2.imwrite(str(B.OUT / (name + "_hair_relief.jpg")), ((rel * .5 + .5)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    scale, turn = float(form["scale"]), np.array([-1, 1, -1.])
     tan = tan.copy()
     tan[..., :3] *= turn
-    write(HERE / (name + "_hair.glb"), "Hair", v * scale * turn + B.EYES_HERE, f, t2, nor * turn, tan, np.ones(len(v)))
+    write(B.OUT / (name + "_hair.glb"), "Hair", B.to_game(name, v, scale), f, t2, nor * turn, tan, np.ones(len(v)))
     B.say("%d hair triangles" % len(f))
 
 
 SHINE = {"human_m_1": 1.5, "human_m_2": 1.45, "human_m_3": 2.1}
-HERE = B.ROOT / "tools/looks/face_hair"
 
 
 def thin(p, q, uv, budget):

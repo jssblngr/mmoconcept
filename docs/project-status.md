@@ -29,7 +29,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause?
 
-**Not in this step.** Hairstyles and crests, and three new faces for the Human man, are being made in two sessions of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
+**Three [new faces for the Human man](art/looks/faces/README.md) are in the mirror**, on the branch `claude/looks-faces-human-m`, which includes all of the above. To judge: do they belong beside the painted man on the Mac's screen? Is there a pause when one is picked? Five for each Halfling are next.
+
+**Not in this step.** Hairstyles and crests are being made in a session of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
 [Why](decisions.md#059--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#059--plashs-mirror)
 

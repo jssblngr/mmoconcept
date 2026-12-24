@@ -93,14 +93,14 @@ def paint(name, c, d):
     return np.clip(p, .01, 1)
 
 
-def scalp(name, p, c):
+def scalp(name, p, c, into):
     """A shaved head: the ghost of the hairline, so hair pieces sit on something believable."""
     k = SKIN[name]
-    w, _ = hairline(c, *k["line"][:3], recede=k["line"][3])
+    w = step(into - .3 * noise(c, .5, 5, 2), -.45, .55)
     fleck = .75 + .5 * noise(c, .10, 61, 2)
     ear = step(np.abs(c[:, 0]), 6.75, 7.1) * step(c[:, 2], -10, -9.2) * step(-6 - c[:, 2], 0, .6) * step(1.0 - c[:, 1], 0, .5) * step(c[:, 1], -5.2, -4.6)
     return over(p, over(p, k["stubble"], np.full(len(p), .5)) * .92 if name != "human_m_3" else over(p, rgb(.80, .72, .66), np.full(len(p), .7)),
-                w * (1 - ear) * k["scalp"] * np.clip(fleck, 0, 1.3)), w * (1 - ear)
+                w * (1 - ear) * k["scalp"] * np.clip(fleck, 0, 1.3))
 
 
 def field(points, x):

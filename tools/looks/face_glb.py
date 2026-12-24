@@ -69,3 +69,26 @@ def write(path, name, places, tris, uv, normal, tangent, head, rest=REST):
     blob += b"\0" * (-len(blob) % 4)
     path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text
                      + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
+
+
+def meshes(path):
+    """Names, places and triangles of everything drawn in a .glb."""
+    data = path.read_bytes()
+    size = struct.unpack("<I", data[12:16])[0]
+    doc, base = json.loads(data[20:20 + size]), 28 + size
+    out = []
+
+    def rows(i):
+        a = doc["accessors"][i]
+        v = doc["bufferViews"][a["bufferView"]]
+        t = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}[a["componentType"]]
+        n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+        w = np.dtype(t).itemsize * n
+        step = v.get("byteStride", 0) or w
+        at = base + v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        raw = np.frombuffer(data, np.uint8, step * (a["count"] - 1) + w, at)
+        return np.lib.stride_tricks.as_strided(raw, (a["count"], w), (step, 1)).copy().view(t).reshape(-1, n)
+    for m in doc["meshes"]:
+        for p in m["primitives"]:
+            out.append((m["name"], rows(p["attributes"]["POSITION"]).astype(float), rows(p["indices"]).astype(int).reshape(-1, 3)))
+    return out

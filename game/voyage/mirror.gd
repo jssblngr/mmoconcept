@@ -22,11 +22,13 @@ const RIGHT := 444.0
 const ACROSS := WIDE-RIGHT-24
 const SWATCH := 30.0
 const GAP := 5.0
+const PORTRAIT := 58.0
 const NEAR_TURN := 2.72
 
 var body := ""
 var guise: Array = []
 var words_said := ""
+var portraits: Texture2D     # one likeness after another, if this body has faces
 var hover := Vector2(-1,-1)
 var spots := {}              # what is where: Rect2 -> what it does
 var row := 0                 # which choice the arrow keys are on
@@ -81,6 +83,7 @@ func open(who: String,now: Array,said: String):
 	body = who
 	guise = now.duplicate()
 	words_said = said
+	portraits = load(Guise.Face.FACES+body+"_portraits.jpg") if Guise.offers(body,Guise.FACE).size()>1 else null
 	row = 0
 	turn = NEAR_TURN
 	away = 0.0
@@ -268,19 +271,26 @@ func draw_choice(field: int,y: float,here: bool) -> float:
 	var peek := false
 	var at := Vector2(RIGHT,y+22)
 	var named := Guise.list_of(body,field).ends_with("patterns")
+	# A face is chosen by its likeness (tools/looks/face_portraits.gd).
+	var likeness: Texture2D = portraits if field==Guise.FACE else null
+	var tall := PORTRAIT if likeness else 28.0 if named else SWATCH
 	for value in Guise.offers(body,field):
 		var label := Guise.named(body,field,value)
-		var wide := measure(label,14)+20 if named else SWATCH
+		var wide := PORTRAIT if likeness else measure(label,14)+20 if named else SWATCH
 		if at.x+wide>RIGHT+ACROSS:
-			at = Vector2(RIGHT,at.y+SWATCH+GAP)
-		var rect := Rect2(at,Vector2(wide,28.0 if named else SWATCH))
+			at = Vector2(RIGHT,at.y+maxf(tall,SWATCH)+GAP)
+		var rect := Rect2(at,Vector2(wide,tall))
 		spots[rect] = [field,value]
 		var hot := rect.has_point(hover)
 		if hot:
 			shown = value
 			peek = true
 		var on: bool = guise[field]==value
-		if named:
+		if likeness:
+			frame(rect.grow(3 if on or hot else 0),Color("0b1414"),GOLD if on else MUTED if hot else Color("0b1414"))
+			var one := likeness.get_height()
+			draw_texture_rect_region(likeness,rect,Rect2(value*one,0,one,one))
+		elif named:
 			frame(rect,Color("4a3a24") if on else Color("2f473a") if hot else Color("1a2e29"),GOLD if on or hot else Color("4b553f"))
 			words(label,Vector2(rect.position.x,rect.get_center().y+5),wide,14,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 		else:
@@ -288,8 +298,8 @@ func draw_choice(field: int,y: float,here: bool) -> float:
 		at.x += wide+GAP
 	words(Guise.named(body,field,shown),Vector2(from,y+12),260,14,PAPER if peek else MUTED)
 	if here:
-		draw_rect(Rect2(RIGHT-12,y+1,3,at.y+(28 if named else SWATCH)-y-1),GOLD)
-	return at.y+(28 if named else SWATCH)+16
+		draw_rect(Rect2(RIGHT-12,y+1,3,at.y+tall-y-1),GOLD)
+	return at.y+tall+16
 
 func draw_swatch(rect: Rect2,tints: Array,on: bool,hot: bool,came: bool):
 	if on or hot:

@@ -7,6 +7,7 @@
 extends RefCounted
 
 const Content = preload("res://content.gd")
+const Face = preload("res://face.gd")
 const FOLDER := "res://art/painted/"
 const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark"]
 const PLAIN := [0,0,0,0,0,0,0,0,0]
@@ -34,6 +35,8 @@ static func list_of(body: String,field: int) -> String:
 	if not LISTS.offers.has(who):
 		return ""
 	match field:
+		# Each body has faces of its own, so nobody takes one along to another.
+		FACE: return "faces_"+body if LISTS.faces.has(body) else ""
 		SKIN: return {"thoom":"hides","fen":"coats"}.get(who,"skins")
 		TONE:
 			if who=="fen" or (who=="thoom" and not body in CRESTED):
@@ -51,6 +54,8 @@ static func offers(body: String,field: int) -> Array:
 	var list := list_of(body,field)
 	if list=="":
 		return [0]
+	if field==FACE:
+		return [0]+range(1,LISTS.faces[body].size()+1)
 	var key: String = "tone" if field==BEARD_TONE else FIELDS[field]
 	return [0]+LISTS.offers[people(body)].get(key,[])
 
@@ -60,6 +65,8 @@ static func choices(body: String) -> Array:
 	return [FACE,SKIN,PATTERN,MARK,HAIR,TONE,BEARD,BEARD_TONE,EYES].filter(func(field): return offers(body,field).size()>1)
 
 static func entry(body: String,field: int,value: int) -> Array:
+	if value>0 and field==FACE:
+		return LISTS.faces[body][value-1]
 	return LISTS[list_of(body,field)][value-1] if value>0 else []
 
 # As one line of text, because a client's message holds no lists
@@ -100,6 +107,7 @@ static func carry(from: String,to: String,guise: Array) -> Array:
 static func title(body: String,field: int) -> String:
 	var who := people(body)
 	match field:
+		FACE: return "Face"
 		SKIN: return "Coat" if who=="fen" else "Skin"
 		TONE: return "Crest" if who=="thoom" else "Hair"
 		BEARD_TONE: return "Beard"
@@ -138,6 +146,9 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 	if value>0:
 		return entry(body,field,value).slice(1).map(func(hex): return Color(hex))
 	var was: Dictionary = painted()[body]
+	# As they came means as the face came.
+	if guise[FACE]>0 and field in [SKIN,TONE,EYES]:
+		was = Face.known(body,guise[FACE])
 	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
 	match field:
 		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
@@ -173,6 +184,10 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 		if kind:
 			m.set_shader_parameter("mark",ink(row[1]))
 			m.set_shader_parameter("pale",ink(row[3]))
+	elif guise[FACE]>0:
+		# The hands go with the face.
+		m.set_shader_parameter("own_skin",true)
+		m.set_shader_parameter("skin",colour(Face.known(body,guise[FACE]).hands))
 	if kind:
 		if kind==2:
 			m.set_shader_parameter("tones",Vector3(was.tones[0],was.tones[1],was.tones[2]))
@@ -207,6 +222,8 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 # Lay a guise over a painted figure's own surfaces.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	guise = tidy(body,guise)
+	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
+	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR]==0)
 	skeleton.get_node("Outfit").material_override = material(body,guise)
 	# The Fen man's eyes are two glass beads with a picture of their own.
 	for bead in ["Fen_Eye0","Fen_Eye1"]:

@@ -279,7 +279,7 @@ const GUISE_LISTS := {"skin":{"thoom":"hides","fen":"coats","":"skins"},"tone":{
 	"pattern":{"thoom":"hide_patterns","fen":"coat_patterns"},"mark":{"thoom":"markings","fen":"markings"}}
 
 static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
-	c.only(source,["about","offers"]+GUISES.keys(),"the file")
+	c.only(source,["about","offers","faces"]+GUISES.keys(),"the file")
 	var out := {}
 	for list in GUISES:
 		out[list] = []
@@ -297,6 +297,22 @@ static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
 				c.say("%s, number %d: should be a name and %s." % [list,i+1,"the name of its picture" if tints==0 else "a colour like \"b5501f\"" if tints==1 else "three colours like \"b5501f\""])
 				row = ["?","808080"] if tints<2 else ["?","808080","808080","808080"]
 			out[list].append(row)
+	out["faces"] = {}
+	var faces: Dictionary = c.group(source,"faces","the file")
+	for body in faces:
+		if not (body.get_slice("_",0) in VOYAGERS and body.get_slice("_",1) in ["m","f"] and body.get_slice_count("_")==2):
+			c.say("faces: there is nobody called %s." % body)
+			continue
+		var rows := []
+		for name in faces[body] if faces[body] is Array else []:
+			if not name is String or name=="":
+				c.say("faces %s, number %d: should be a name." % [body,rows.size()+1])
+				name = "?"
+			rows.append([name])
+		if rows.is_empty() or rows.size()>255:
+			c.say("faces %s: should be a list of up to 255 names." % body)
+			continue
+		out.faces[body] = rows
 	var offers: Dictionary = c.group(source,"offers","the file")
 	c.only(offers,VOYAGERS,"offers")
 	out["offers"] = {}

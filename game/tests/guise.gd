@@ -32,6 +32,7 @@ func run():
 	sent()
 	landed()
 	await worn(bodies)
+	await faced()
 	await mirrored(bodies)
 	print("Guise: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -46,7 +47,10 @@ func lists(bodies: Array):
 			var offers := Guise.offers(body,field)
 			check(offers[0]==0 and offers.size()==offers.reduce(func(seen,v): return seen if v in seen else seen+[v],[]).size(),"%s: as painted first, and no %s twice" % [body,Guise.FIELDS[field]])
 			for value in offers:
-				if field in fields:
+				if field==Guise.FACE:
+					# A face is shown by its likeness (faced).
+					check(Guise.named(body,field,value)!="","%s face %d has a name" % [body,value])
+				elif field in fields:
 					check(Guise.named(body,field,value)!="" and not Guise.swatch(body,field,value,Guise.PLAIN).is_empty() if not Guise.list_of(body,field).ends_with("patterns") else true,"%s %s %d can be shown" % [body,Guise.FIELDS[field],value])
 				if field==Guise.PATTERN and value>0:
 					check(ResourceLoader.exists(Guise.FOLDER+body+"_"+Guise.entry(body,field,value)[1]+".jpg"),"%s has its %s" % [body,Guise.named(body,field,value)])
@@ -191,6 +195,65 @@ func worn(bodies: Array):
 	actor.queue_free()
 	await process_frame
 
+# Faces of their own (game/face.gd): every one there and whole, hung on the body
+# and taken off again, with hands and hair to go with it.
+func faced():
+	var Face = Guise.Face
+	check(Guise.offers("human_m",Guise.FACE).size()>=4,"three new men beside the painted one")
+	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0])[Guise.FACE]==0,"a face stays with its body")
+	check(Guise.offers("fen_f",Guise.FACE)==[0] and Guise.offers("cloaked",Guise.FACE)==[0],"no faces where there are none")
+	var actor := Traveler.new()
+	root.add_child(actor)
+	actor.dress("","","flax")
+	for body in Guise.LISTS.faces:
+		actor.set_body(body)
+		var bones: Skeleton3D = actor.skeleton
+		var outfit: MeshInstance3D = bones.get_node("Outfit")
+		var whole: Mesh = outfit.mesh
+		var all: int = whole.surface_get_array_index_len(0)/3
+		check(load(Face.FACES+body+"_portraits.jpg").get_width()==load(Face.FACES+body+"_portraits.jpg").get_height()*Guise.offers(body,Guise.FACE).size(),body+" has a likeness for each face")
+		for face in Guise.offers(body,Guise.FACE).slice(1):
+			var name := "%s_%d" % [body,face]
+			var known: Dictionary = Face.known(body,face)
+			check(["skin","hair","eyes","hands","locks"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
+			var guise := Guise.PLAIN.duplicate()
+			guise[Guise.FACE] = face
+			actor.set_guise(guise)
+			var head: MeshInstance3D = bones.get_node_or_null("Face")
+			var locks: MeshInstance3D = bones.get_node_or_null("FaceHair")
+			check(head!=null and locks!=null and locks.visible,name+" is worn, with hair")
+			if not head:
+				continue
+			var count: int = head.mesh.surface_get_array_index_len(0)/3
+			check(count>3000 and count<=4500 and head.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
+			var gone: int = all-outfit.mesh.surface_get_array_index_len(0)/3
+			check(gone>800 and gone<all*.6,"%s: %d of %d triangles were the old head" % [name,gone,all])
+			for piece in [head,locks]:
+				for i in piece.skin.get_bind_count():
+					var bone := bones.find_bone(piece.skin.get_bind_name(i))
+					check(bone>=0 and (bones.get_bone_global_rest(bone).affine_inverse().origin-piece.skin.get_bind_pose(i).origin).length()<.0005,"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
+			check(head.material_override is StandardMaterial3D and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
+			check(outfit.material_override.get_shader_parameter("skin").is_equal_approx(Face.colour(known.hands)),name+": the very colour")
+			for field in Guise.choices(body):
+				if field!=Guise.FACE:
+					guise[field] = Guise.offers(body,field)[-1]
+			actor.set_guise(guise)
+			check(bones.get_node("Face")==head and head.material_override is ShaderMaterial,name+" in other colours")
+			for other in [Guise.SKIN,Guise.EYES]:
+				check(not Guise.swatch(body,other,0,guise).is_empty(),name+" can be shown as they came")
+		actor.raise_hood(true)
+		actor.raise_hood(false)
+		actor.set_guise(Guise.PLAIN)
+		check(outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the painted head again")
+		# A resident who borrows the figure has the painted head and their own dye.
+		var one := Guise.PLAIN.duplicate()
+		one[Guise.FACE] = 1
+		actor.set_guise(one)
+		actor.set_body("human_f" if body!="human_f" else "human_m")
+		check(actor.skeleton.get_node_or_null("Face")==null,"and nobody else gets a face by mistake")
+	actor.queue_free()
+	await process_frame
+
 func mirrored(bodies: Array):
 	var mirror := Mirror.new()
 	root.add_child(mirror)
@@ -209,12 +272,13 @@ func mirrored(bodies: Array):
 				check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
 		check(low>200 and low<Mirror.TALL-62,"%s: everything fits above the buttons, %.0f" % [body,low])
 		heard.clear()
+		var first: int = Guise.choices(body)[0]
 		mirror.key(KEY_RIGHT)
-		check(heard.size()==1 and heard[0][Guise.SKIN]==Guise.offers(body,Guise.SKIN)[1],body+": an arrow key tries the next one")
+		check(heard.size()==1 and heard[0][first]==Guise.offers(body,first)[1],body+": an arrow key tries the next one")
 		mirror.key(KEY_LEFT)
 		check(mirror.guise==Guise.PLAIN,"and back")
 		mirror.key(KEY_LEFT)
-		check(mirror.guise[Guise.SKIN]==Guise.offers(body,Guise.SKIN)[-1],"round to the end")
+		check(mirror.guise[first]==Guise.offers(body,first)[-1],"round to the end")
 		mirror.key(KEY_UP)
 		check(mirror.row==Guise.choices(body).size()-1,"up to the last choice")
 		mirror.surprise()

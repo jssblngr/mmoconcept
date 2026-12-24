@@ -62,15 +62,16 @@ def mix(value, low, mid, high):
 def compose(man):
     """All of MakeHuman's vertices for one man, in decimetres."""
     v = base()[0].copy()
+    sex = man.get("sex", "male")
     for age, wa in (("young", 1 - man.get("age", 0)), ("old", man.get("age", 0))):
         if wa <= 0:
             continue
         for people, w in man["people"].items():
-            add(v, f"macrodetails/{people}-male-{age}", w * wa)
+            add(v, f"macrodetails/{people}-{sex}-{age}", w * wa)
         for m, wm in mix(man.get("muscle", .6), "minmuscle", "averagemuscle", "maxmuscle").items():
             for h, wh in mix(man.get("weight", .5), "minweight", "averageweight", "maxweight").items():
                 if wm * wh > 0:
-                    add(v, f"macrodetails/universal-male-{age}-{m}-{h}", wa * wm * wh)
+                    add(v, f"macrodetails/universal-{sex}-{age}-{m}-{h}", wa * wm * wh)
     for name, w in man.get("shape", {}).items():
         for n in ([name.replace("{}", s) for s in ("l", "r")] if "{}" in name else [name]):
             add(v, n, w)
