@@ -43,7 +43,7 @@
 	"faces": {
 		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart"],
 
-		"human_f": [],
+		"human_f": ["Poised"],
 
 		"elf_m": [],
 

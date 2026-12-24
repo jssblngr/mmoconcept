@@ -122,7 +122,7 @@ class Head:
                     UV[i, j] = bary(np.array(hit[0]), P[f]) @ uv[f]
         if not own:
             return R
-        color = look(self.pic, UV)
+        color = look(self.pic, UV); self.seen = UV          # where on the figure's pictures each place is
         color[np.isnan(R)] = 0
         return color, R
 

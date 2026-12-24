@@ -1,5 +1,6 @@
 """Builds a clean bald head. Called by hair_head.py, which explains the maps."""
 import json, struct
+from types import SimpleNamespace
 from pathlib import Path
 
 import numpy as np
@@ -259,7 +260,19 @@ def clone(col, ok, gap):
     return np.clip(full * soft + made * (1 - soft), 0, 1)
 
 
-def mend(h, keep, gone, P, N, WT, UV, pic):
+def room(used, w, t):
+    """A place on the scalp's picture where nothing is drawn yet: a corner if there is one. Takes it."""
+    if not hasattr(used, "full"):
+        i = Image.new("L", (SIDE, SIDE)); d = ImageDraw.Draw(i)
+        for uv, tris in used.drawn:
+            for f in uv[tris] * SIDE: d.polygon([tuple(q) for q in f], fill=255, outline=255)
+        used.full = ndimage.binary_dilation(np.asarray(i) > 0, iterations=5)
+    lay = [(156, 6), (156, SIDE - 232), (SIDE - 238, 6), (SIDE - 238, SIDE - 232)] + [(x, y) for y in range(6, SIDE - t - 6, 8) for x in range(6, SIDE - w - 6, 8)]
+    x, y = next(q for q in lay if not used.full[q[1]:q[1] + t, q[0]:q[0] + w].any()); used.full[max(y - 5, 0):y + t + 5, max(x - 5, 0):x + w + 5] = True
+    return x, y
+
+
+def mend(h, keep, gone, P, N, WT, UV, pic, used):
     """Where hair was painted into the cloth, lifting it leaves a hole. Each is closed with a smooth
     sheet laid just under the edges, that carries on the cloth round it: its shape, colour and weave."""
     import bpy
@@ -280,10 +293,10 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
     mark = np.zeros(R.shape, bool); c = np.concatenate([P[gone].mean(1), P[gone].reshape(-1, 3)]); d = c - low(c[:, 1]); az = np.degrees(np.arctan2(d[:, 0], -d[:, 2]))
     i = np.round((h.C[1] - high - c[:, 1]) / dy).astype(int); j = np.round((az + 180) / da).astype(int) % len(A); ok = (i >= 0) & (i < len(Y)); mark[i[ok], j[ok]] = True
     mark = ndimage.binary_dilation(ndimage.binary_closing(np.concatenate([mark] * 3, 1), iterations=2), iterations=1)[:, len(A):2 * len(A)]
-    lab, n = ndimage.label(np.concatenate([mark, mark], 1)); out = []; corner = [(156, 6), (156, SIDE - 232), (SIDE - 238, 6), (SIDE - 238, SIDE - 232)]; seen = np.zeros_like(mark)
+    lab, n = ndimage.label(np.concatenate([mark, mark], 1)); out = []; seen = np.zeros_like(mark)
     for k in 1 + np.argsort(-np.bincount(lab.ravel(), minlength=n + 1)[1:]):      # whole ones before those the map's edge cuts
         ii, jj = np.where(lab == k); jm = jj % len(A)
-        if len(ii) < 8 or seen[ii, jm].any() or not corner: continue
+        if len(ii) < 8 or seen[ii, jm].any(): continue
         seen[ii, jm] = True; i0, i1, j0, j1 = max(ii.min() - 9, 0), min(ii.max() + 10, len(Y)), jj.min() - 9, jj.max() + 10
         wrap = np.arange(j0, j1) % len(A); sub = R[i0:i1][:, wrap]; hole = mark[i0:i1][:, wrap]
         ang = np.radians(-180 + da * np.arange(j0, j1)); yy = Y[i0:i1]; mean = np.nanmedian(sub); known = ~hole & ~np.isnan(sub) & (np.abs(sub - ndimage.median_filter(np.nan_to_num(sub, nan=mean), 5)) < .012)
@@ -314,9 +327,9 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
             for w, xv in enumerate(gx):
                 rr, hit = out_(-yv, xv / mean)
                 if np.isnan(rr) or not -.045 < rr - target[q, w] < .070: continue
-                if h.body == "zo_f":        # her bare arms are no cloth
+                if h.body == "zo_f":        # her bare arms and chest are no cloth
                     at_ = h.back(np.array(hit[0])[None])[0]
-                    if abs(at_[0]) > .14 and at_[1] < 1.82:
+                    if abs(at_[0]) > .14 and at_[1] < 1.82 or np.cos(xv / mean) > .1:
                         t3 = whole[hit[2]]; c3_ = look(h.pic, (bary(np.array(hit[0]), P[t3]) @ UV[t3])[None])[0]
                         if skin_(*c3_): continue
                 t3 = whole[hit[2]]; col[q, w] = look(h.pic, (bary(np.array(hit[0]), P[t3]) @ UV[t3])[None])[0]; ok[q, w] = True
@@ -324,8 +337,9 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
         if h.body in NOT_CLOTH:
             even_ = ndimage.gaussian_filter(np.where(ok[..., None], col, 0), (3, 3, 0)) / np.maximum(ndimage.gaussian_filter(ok.astype(float), 3), 1e-3)[..., None]
             ok &= ~ndimage.binary_dilation(ndimage.binary_opening(ok & NOT_CLOTH[h.body](even_[..., 0], even_[..., 1], even_[..., 2]), iterations=2), iterations=5)
-        done = clone(col, ok, inhole)[m:-m, m:-m]; x0, y0 = corner.pop(0); pic[y0:y0 + H_, x0:x0 + W_] = done
+        done = clone(col, ok, inhole)[m:-m, m:-m]; x0, y0 = room(used, W_, H_); pic[y0:y0 + H_, x0:x0 + W_] = done
         uv = np.stack([(x0 + 4 + (ang[gj] * mean - lo_x) / px) / SIDE, (y0 + 4 + (-yy[gi] - lo_y) / px) / SIDE], -1)
+        h.patches.append((x0, y0, W_, H_, look(h.mask, UV[use][who].mean(1))[:, 0].mean() > .5 if h.mask is not None else False))
         out.append((V, T, normals(V, T), uv, we, np.zeros_like(V))); print("   mended %.0f by %.0f cm of cloth, %d triangles" % ((hi_x - lo_x) * 100, (hi_y - lo_y) * 100, len(T)))
     return out
 
@@ -336,6 +350,7 @@ def backing(h, r, R0, cover, P, WT, used, reach):
     a0, a1, r0, r1 = h.spec["behind"]; AZ, RHO = h.grid(); wrap = ("nearest", "wrap")
     near = ndimage.gaussian_filter(ndimage.binary_dilation(np.concatenate([~cover] * 3, 1), structure=np.ones((21, 41)))[:, cover.shape[1]:2 * cover.shape[1]].astype(float), 1.)
     deep = ndimage.gaussian_filter(ndimage.minimum_filter(np.minimum(r, R0), 9, mode=wrap), 2., mode=wrap) - .0025
+    if "neck" in h.spec: k = int(.225 / DEEP * NR); deep[k:] = np.minimum.accumulate(deep[k:], 0)      # a neck, that never spreads over the collar
     out = []
     for side in (-1, 1):
         a = side * np.arange(a0, a1 + .1, 8.); q = np.arange(r0, r1 + .001, .0165); A, Q = np.meshgrid(a, q); n, m = A.shape; on = sample(near, A.ravel(), Q.ravel()).reshape(n, m) > .1
@@ -454,9 +469,34 @@ def mottle(shape, seed):
     return out
 
 
+def mirrored(got, ok):
+    """Carry a picture on into a gap by folding what lies beside it over the edge, so its markings
+    run on at their own size."""
+    ok = ok & (ndimage.gaussian_filter(ok.astype(float), 7) > .90); near = np.array(ndimage.distance_transform_edt(~ok, return_distances=False, return_indices=True)); at = np.indices(ok.shape)
+    fold = np.clip(2 * near - at, 0, np.array(ok.shape)[:, None, None] - 1); good = ok[fold[0], fold[1]]; i, j = (np.where(good, f, n) for f, n in zip(fold, near))
+    return np.where(ok, got, got[i, j])
+
+
+def told(h, body, light, paz, prho, cover):
+    """What painted_guise.gdshader and painted_dyed.gdshader need to know of the scalp picture: which
+    of it is skin and which is cloth made good. light: on Thoom, the skin's own, for the fourth channel."""
+    small = lambda a, n=512: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).resize((n, n), Image.BOX)
+    skin = np.ones((SIDE, SIDE)); cloak = np.zeros((SIDE, SIDE))
+    for x0, y0, w, t, wool in h.patches: skin[y0:y0 + t, x0:x0 + w] = 0; cloak[y0:y0 + t, x0:x0 + w] = wool
+    none = small(skin * 0); parts = [none, small(skin), none] + ([small(light)] if light is not None else [])
+    Image.merge("RGBA" if light is not None else "RGB", parts).save(OUT / (body + "_scalp_look.png"), optimize=True)
+    if h.mask is not None: Image.merge("RGB", [small(cloak), none, small(skin)]).save(OUT / (body + "_scalp_mask.png"), optimize=True)
+    if light is None: return
+    # Its markings, each carried on from both sides.
+    ok = sample(cover.astype(float), paz, np.clip(prho, 0, DEEP - .001)) > .99; ok &= prho < DEEP - .004
+    for name in json.loads((GAME / "data/guises.json").read_text())["hide_patterns"]:
+        mark = np.asarray(Image.open(GAME / ("art/painted/%s_%s.jpg" % (body, name[1]))).convert("RGB"), float) / 255
+        small(mirrored(sample(look(mark, h.seen)[..., 0], paz, np.clip(prho, 0, DEEP - .001)), ok)).save(OUT / ("%s_scalp_%s.jpg" % (body, name[1])), quality=88, optimize=True)
+
+
 def bald(body):
-    print(body)
-    h = Head(body); plain = Plain(); reach = REACH if body not in SHED else .40
+    print(body); mask = ART / (body + "_mask.png")
+    h = Head(body); h.patches = []; h.mask = np.asarray(Image.open(mask).convert("RGB"), float) / 255 if mask.exists() else None; plain = Plain(); reach = REACH if body not in SHED else .40
     AZ, RHO = h.grid()
     # ---- cut the figure
     az, rho, rad = h.flat(h.P)
@@ -486,9 +526,16 @@ def bald(body):
     if "fin" not in h.spec: strip |= full & (np.abs(R0 - prior) < .010) & (RHO > .2)
     r = prior + fill(R0 - prior, strip, 1.2e-5 if "fin" not in h.spec else 1e-9)
     r = np.where((sd > .012) & known, R0, r)
+    under_hair = r
+    if "neck" in h.spec:
+        # Her own neck is narrower than any skull bent to her head: below the hairline the skin comes in
+        # to meet it. Hair, and every new face, is still shaped on the skull as it was.
+        own_ = known & (sd > 0) & (RHO > .235) & (look(np.asarray(Image.open(ART / (body + "_look.png")).split()[1], float)[..., None] / 255, h.seen)[..., 0] > .6)
+        r = r + step(*h.spec["neck"], RHO) * fill(np.where(own_, R0 - r, 0), own_, 1e-5)
+        k_ = int(h.spec["neck"][1] / DEEP * NR); r[k_:] = np.where(back_[k_:], np.minimum(r[k_:], r[k_]) - .020 * step(RHO[k_, 0], .292, RHO[k_:]), r[k_:])      # and goes straight down inside the collar
     if len(ends):
         # Below the nape it draws in, to go down inside the collar and never over it.
-        r = r - back_ * step(.238, .285, RHO) * h.spec.get("draw", .022)
+        in_ = back_ * step(.238, .285, RHO) * h.spec.get("draw", .022); under_hair = under_hair - in_; r = r if "neck" in h.spec else r - in_
     hair_gap = (Rh - r)[(sd < -.006) & ~np.isnan(Rall) & (RHO < .2)]
     print("   hair stands %.1f mm off the skull, %.0f%% under it" % (np.median(hair_gap) * 1e3, (hair_gap < 0).mean() * 100))
     # ---- colour: the skin's own, carried on
@@ -564,6 +611,11 @@ def bald(body):
     grain = mottle((SIDE, SIDE), 7)
     pic = skin * (1 + grain * step(0, .02, near))[..., None] + sample(fine, paz, inside)
     pic = pic * (1 - roots(h, paz, inside)[..., None] * [.15, .17, .18])
+    light = None
+    if body.startswith("thoom"):        # its skin's light without the painted markings (masks.py), carried on in the same way
+        a_ = look(np.asarray(Image.open(ART / (body + "_look.png")).split()[3], float)[..., None] / 255, h.seen)[..., 0]
+        even_ = ndimage.gaussian_filter(np.where(strip, a_, 0), 4, mode=("nearest", "wrap")) / np.maximum(w, 1e-6); mid_ = np.median(a_[brow_])
+        light = sample(mid_ + fill(np.where(strip, even_ - mid_, 0), strip, h.spec.get("pull", .0005), smooth=False), paz, inside) * (1 + grain * step(0, .02, near)) + sample(fill(np.where(strip, a_ - even_, 0), strip, .6, smooth=False), paz, inside)
     # ---- ears
     draw_in = np.zeros_like(S)
     if body == "halfling_f":            # her hood is a tight one: the skull gives a little beneath it
@@ -612,7 +664,7 @@ def bald(body):
             mid = sample(base, np.array([side * (h.spec["ear"][0] - 26)]), np.array([h.spec["ear"][1]]))[0]
             k = step(.001, .006, hi)[:, None]
             warm = np.array(h.spec.get("ear_warm", (1.06, .86, .80)))
-            lit = (.36 + .74 * shade ** .8)[:, None]
+            lit = (.36 + .74 * shade ** .8)[:, None] * h.spec.get("ear_lit", 1.)
             lit = lit * (1 - k) * 0 + (1 - k) * (1 - .55 * (1 - shade[:, None])) + k * lit
             thin = step(.008, .017, hi)[:, None]
             tone = root * (1 - k) + mid * k
@@ -631,9 +683,9 @@ def bald(body):
                 painted = got[near_i[0], near_i[1]]
                 pic[box] = painted[box]
     if "behind" in h.spec: sets += backing(h, r, R0, cover, P, WT, np.unique(keep), reach)
-    if len(h.away): sets += mend(h, keep, h.away, P, N, WT, UV, pic)
+    if len(h.away): sets += mend(h, keep, h.away, P, N, WT, UV, pic, SimpleNamespace(drawn=[(q_[3], q_[1]) for q_ in sets]))
     dark = h.spec.get("dim", 1.)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True); told(h, body, light, paz, prho, cover)
     Image.fromarray((np.clip(pic * dark, 0, 1) * 255 + .5).astype(np.uint8)).save(OUT / (body + "_scalp.jpg"), quality=90, subsampling=0)
     # ---- write
     used, inv = np.unique(keep, return_inverse=True)
@@ -646,7 +698,7 @@ def bald(body):
     write(h, parts, OUT / (body + "_bald.glb"), tuck=h.has_tuck)
     was = (h.head[h.tris].mean(1) > .5).sum(); now = (WT[keep][..., hb].mean(1) > .5).sum() + len(parts[1][1])
     print("   head triangles %d -> %d, figure %d -> %d" % (was, now, len(h.tris), len(keep) + len(parts[1][1])))
-    np.savez_compressed(Path("/tmp") / ("hair_%s_skull.npz" % body), r=r, sd=sd, tone=crown)
+    np.savez_compressed(Path("/tmp") / ("hair_%s_skull.npz" % body), r=under_hair, sd=sd, tone=crown)
 
 
 def normals_at(h, r, az, rho):
