@@ -130,7 +130,10 @@ ALL_ROADS = [
     (CAVE_PATH,1.5),
     (HIVE_PATH,1.7),
     (ROAD_NORTH, 4.5),
-    (ROAD_EAST, 5.0),
+    # Everything the fort eats comes ashore at Pebblewick and goes up this one
+    # by cart, so it is the widest there is once it leaves the village.
+    (ROAD_EAST[:3], 5.0),
+    (ROAD_EAST[2:], 6.5),
     (ROAD_SOUTH, 4.5),
     (TRAIL_NORTH_BEACH, 3.8),
     (TRAIL_SOUTH_BEACH, 3.8),
@@ -858,7 +861,9 @@ def add_wildlife(builders, land):
     trail("SouthLane", ROAD_SOUTH, [
         (182,-5,hare),(390,-3,stoats),(585,1,nest),(765,-2,reeds),(935,2,web),
         (1090,0,hunt),(1245,-2,runner),(1395,1,dark),(1515,2,pair)])
-    trail("EastLane", ROAD_EAST, [(312,-3,stoats),(485,2,nest),(625,-1,reeds),(815,1,hunt)])
+    # Beside the supply road, not on it: carts go by all day.
+    trail("EastLane", ROAD_EAST, [(312,34,stoats),(485,30,nest),(625,30,reeds),(815,34,hunt)])
+    den("Wild10_20",2065,3985,*nest)              # rolled below until those moved nearer
     # The lane up to the hive is for travellers of about a hundred ranks.
     trail("NorthOrchard", ROAD_NORTH_FARM_SPUR, [(135,2,stoats),(356,-1,nest),(575,2,reeds),(815,0,("redjaw","redjaw_worker",2))])
     trail("SouthOrchard", ROAD_SOUTH_FARM_SPUR, [(148,-2,nest),(340,2,reeds),(561,0,hunt)])

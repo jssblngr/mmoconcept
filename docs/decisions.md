@@ -1071,6 +1071,21 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · The supply road
+
+**Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."
+
+**What was wrong.** The road was 10 m wide, but it wasn't clear. It had been given its bends after the camps along it were placed, and ran straight through three of them: a log cabin and a market stall before the toll, a picnic table and a fence at the halfway house, and the walls of a ruin before the fort. The gateway at the toll was 1.6 m wide. Four dens lay in the middle of the road.
+
+**What was done,** open to change.
+- **13 m wide** from the edge of Pebblewick to the fort. The north and south roads stay at 8 to 9 m, so this is plainly the main one. Inside the village it keeps its width.
+- **It runs past those three places, not through them.** The road bends a little further south at the halfway house, and the ruin now stands beside it. No tent, wall, tree or stone reaches into it between the village and the fort.
+- **A gateway at the toll** that takes a loaded cart, about 6 m.
+- **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
+- **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
+
+**Proposal, not built.** A carrier who really walks it, pier to fort and back, with a cart. It would make the road busy, and give somebody to travel beside or guard. It needs a resident who can walk 4 km and pull something, which none can yet.
+
 ## 24 December · Earth, Sun and Moon
 
 **Creator decisions.**

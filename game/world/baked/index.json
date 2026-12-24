@@ -10529,8 +10529,8 @@
 		},
 		{
 			"at": [
-				1808.5,
-				3924.5
+				1810.5,
+				3961.5
 			],
 			"count": 2.0,
 			"creature": "stoat",
@@ -10571,8 +10571,8 @@
 		},
 		{
 			"at": [
-				1981.5,
-				3918.5
+				1983.5,
+				3946.5
 			],
 			"count": 1.0,
 			"creature": "bristleback",
@@ -10641,8 +10641,8 @@
 		},
 		{
 			"at": [
-				2121.5,
-				3909.5
+				2122.5,
+				3940.5
 			],
 			"count": 3.0,
 			"creature": "stoat",
@@ -10670,7 +10670,7 @@
 		{
 			"at": [
 				2311.5,
-				3904.5
+				3937.5
 			],
 			"count": 2.0,
 			"creature": "hound",
@@ -24080,7 +24080,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "d7baca502e524351b1d42e9e4d05f405d67a8723c5b2954fa3375254d46eafed",
+	"digest": "6725399a0a81b8858b42f7a2364c1fbb590594a8df2f7873c1bb9c1cd800161e",
 	"extent": [
 		384.0,
 		960.0,
@@ -25757,7 +25757,7 @@
 				4645.0,
 				3858.4
 			],
-			"name": "Chum",
+			"name": "Tolliver",
 			"resident": "tollkeeper",
 			"tile": [
 				24,

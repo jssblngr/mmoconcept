@@ -1341,6 +1341,16 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## The supply road
+
+**On Linux, 24 December,** on the branch, before it joins the residents' new looks. The world was built again from `tools/penobay`. Built without the change it gives the same tiles as before, except for harmless numbering in `7_20`, which was kept as it is on `main`. 951 tiles baked, no problems. The same 1,719 dens with the same creatures, four of them moved.
+
+**0 failures** in roads (every road walked both ways, 190 minutes of walking), signs, toll, ways, landmarks, landscape, chunking, route, traveler, hunt, replay, settlement, combat, respawn, content, creatures, danger, wild, folk, hearths, muse, life, workshop, stride, weather, online and, run by itself, shared play (once).
+
+**A check of its own:** the solid parts of everything that stands within reach of the road were measured against its middle. From the last house of Pebblewick to the fort's gate only a torch at the halfway house, the toll's gateway, torches and bar stand within 6.5 m of it.
+
+**Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.** The travel map has to be drawn again before this goes to `main`.
+
 ## 0.60 · Plash's mirror
 
 **Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).

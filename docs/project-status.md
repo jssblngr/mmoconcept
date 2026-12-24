@@ -2,6 +2,20 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## The supply road · 24 December
+
+**On the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It joins `main` with the residents' new looks.
+
+**Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."
+
+![The road before and after, before the toll, at the toll, at the halfway house and by the ruin](art/frontier/supply-road.jpg)
+
+- **It wasn't clear.** It ran through a log cabin and a market stall before the toll, a picnic table at the halfway house and the walls of a ruin before the fort. Four dens lay in the middle of it.
+- **Now it passes them all,** 13 m wide instead of 10 from the edge of Pebblewick to the fort. The dens are 30 m to the side. Carts stand with their loads at four places. [Everything that was changed, and why](decisions.md#24-december--the-supply-road)
+- **The tile check changes** to `6725399a0a81`, so **host and players update together.** Saves are untouched.
+
+**Try it on the Mac.** **F9**, *Chum's Toll, at the bar*, and run back towards Pebblewick as far as the halfway house. Then run on from the toll to the fort. Is it wide enough, or too wide? Does it look used?
+
 ## 0.60 · Plash's mirror · 24 December
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
